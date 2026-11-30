@@ -1,11 +1,11 @@
 # Docs i18n — canonical endpoint inventory
 
-Generated: 2026-11-30T02:40:39.049Z
+Generated: 2026-11-30T22:48:32.684Z
 
-- **Files scanned:** 843
+- **Files scanned:** 846
 - **Unique endpoint URLs:** 509
 - **Duplicate URL groups (SEO / aliases):** 67
-- **Docs without `### Endpoint` block:** 240
+- **Docs without `### Endpoint` block:** 243
 
 ## Summary by priority (canonical primary path only)
 
@@ -765,6 +765,9 @@ Generated: 2026-11-30T02:40:39.049Z
 These files have no `### Endpoint` + fenced URL block (guides, intros, duplicates handled elsewhere, etc.):
 
 - `access/access.md`
+- `access/oidc-and-jwks.md`
+- `access/passkeys-magic-links-mfa.md`
+- `access/users-sessions-webhooks.md`
 - `accounts/authentication.mdx`
 - `accounts/authentication/api-key-access-via-phone.md`
 - `accounts/authentication/create-new-token-and-revoke-previous-tokens.mdx`
