@@ -180,6 +180,8 @@ const sidebars = {
 						"access/oidc-and-jwks",
 						"access/passkeys-magic-links-mfa",
 						"access/users-sessions-webhooks",
+						"access/bot-protection-and-attack-mode",
+						"access/step-up-authentication",
 					],
 				},
 				"smartenroll/smartenroll",

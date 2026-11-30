@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-30T22:48:32.682Z",
+  "generatedAt": "2026-11-30T23:38:49.882Z",
   "docsRoot": "docs/",
-  "totalFilesScanned": 846,
+  "totalFilesScanned": 848,
   "filesWithEndpoint": 509,
   "uniqueEndpointUrls": 509,
   "duplicateUrlGroups": 67,
-  "noEndpointCount": 243,
+  "noEndpointCount": 245,
   "canonical": [
     {
       "endpointUrl": "api/clients",
@@ -3723,8 +3723,10 @@
   ],
   "filesWithoutEndpoint": [
     "access/access.md",
+    "access/bot-protection-and-attack-mode.md",
     "access/oidc-and-jwks.md",
     "access/passkeys-magic-links-mfa.md",
+    "access/step-up-authentication.md",
     "access/users-sessions-webhooks.md",
     "accounts/authentication.mdx",
     "accounts/authentication/api-key-access-via-phone.md",
