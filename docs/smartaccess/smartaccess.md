@@ -65,8 +65,11 @@ This initial setup provides a solid base, ensuring that all subsequent steps ali
 
 The **Login Methods** step is where you define how your users will authenticate themselves. SmartAccess offers a robust range of options that you can customize extensively to meet your business requirements:
 
-* **Email Verification:** Enable or disable email-based authentication. If enabled, you can customize how the email OTPs (One-Time Passwords) are generated and sent. This includes setting the expiration time for OTPs, customizing the email templates to reflect your brand, and deciding whether to require additional verification steps, such as two-factor authentication (2FA).
-* **Phone Verification:** SmartAccess supports phone-based verification via SMS and WhatsApp. You can choose to enable one or both options depending on your user base's preferences. Customize the messaging format, language, and delivery time to ensure a seamless experience. Additionally, you can configure fallback options in case the primary method fails, such as sending a second OTP through a different channel.
+* **Email Verification:** Enable or disable Mailgun-backed email OTP authentication and customize per-language OTP email templates (copy, colors, or custom HTML) to match your brand.
+* **Phone Verification:** SmartAccess supports phone-based verification via SMS and WhatsApp. Choose SMS, WhatsApp, or both depending on your user base, with automatic WhatsApp-to-SMS fallback when enabled on your project.
+* **Zero-Knowledge HumanID / HumanAuthn:** Link a HumanAuthn project to authenticate users via 1:1 cryptographic face verification without storing central biometric templates (supports `cloud`, `ipfs`, or zero-storage `none` QR/proof modes).
+* **Biometric Step-Up:** Enable `requireBiometricStepUp` to require a live facial liveness verification after Email or Phone OTP before a full session is unlocked.
+* **Linked SmartEnroll KYC/KYB Projects:** Resolve identities directly against completed SmartEnroll onboarding or business registrations across linked projects.
 
 #### Biometric Authentication
 
@@ -117,7 +120,7 @@ In the **Customize** step, you can fine-tune the appearance of your SmartAccess 
 
 <img src="/img/smartaccess/image-customization.png" alt="Image Customization" />
 
-* **Color Scheme:** Tailor the color scheme of your project to reflect your brand's identity. You can customize the colors for various elements, including titles, text, buttons, and backgrounds. SmartAccess provides a palette of predefined colors as well as the option to input custom HEX codes for precise color matching.
+* **Color Scheme & Visual Presets:** Tailor the color scheme of your project (logo, cover image, background, buttons, title, and body colors with custom HEX codes) and choose from 6 hosted visual layout presets (`a`–`f`).
 
 <img src="/img/smartaccess/color-scheme.png" alt="Color Scheme Customization" />
 

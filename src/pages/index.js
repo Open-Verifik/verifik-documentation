@@ -64,6 +64,12 @@ const PRODUCTS = [
 		icon: "face",
 	},
 	{
+		href: "/smartaccess",
+		title: "SmartAccess",
+		text: "Passwordless OTP, face liveness, and zero-knowledge HumanID login.",
+		icon: "lock",
+	},
+	{
 		href: "/business-validation/kyb-business-verification-guide",
 		title: "Business",
 		text: "Company records and KYB verification by country.",
@@ -141,6 +147,14 @@ function ProductIcon({ name }) {
 			<svg {...common}>
 				<path d="M4 15h16v3a1 1 0 0 1-1 1h-1.2a1.8 1.8 0 0 1-3.6 0H9.8a1.8 1.8 0 0 1-3.6 0H5a1 1 0 0 1-1-1v-3Z" />
 				<path d="M5.2 15 7 9.8A2 2 0 0 1 8.9 8.5h6.2A2 2 0 0 1 17 9.8L18.8 15" />
+			</svg>
+		);
+	}
+	if (name === "lock") {
+		return (
+			<svg {...common}>
+				<rect x="5" y="11" width="14" height="9" rx="2.5" />
+				<path d="M8 11V8a4 4 0 0 1 8 0v3" />
 			</svg>
 		);
 	}
