@@ -182,6 +182,7 @@ const sidebars = {
 						"access/users-sessions-webhooks",
 						"access/bot-protection-and-attack-mode",
 						"access/step-up-authentication",
+						"access/usage-mau-and-sandbox",
 					],
 				},
 				"smartenroll/smartenroll",
