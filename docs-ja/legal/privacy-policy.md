@@ -1,767 +1,1009 @@
 ---
 id: privacy-policy
 title: プライバシーポリシー
-description: Verifikのプライバシーポリシーとデータ保護
+description: "Verifik LLCのプライバシーポリシー。最終更新日：2026年12月1日。"
 slug: /legal/privacy-policy
 ---
 
-# プライバシーポリシー
+# Privacy Policy - 2026 {#s-privacy-policy-2026}
 
-**Last updated: October 21, 2026**
+Last updated: December 1, 2026
 
-This Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You.
+Verifik LLC (and its affiliated, reseller, associated, related companies, and the like, such as Say Shannon Colombia SAS) (“Verifik”, “We”, “Us” or “Our”) recognizes the importance of privacy and the protection of Personal Data and undertakes to process it in a responsible and transparent manner and in accordance with applicable laws and regulations.
 
-We use Your Personal data to provide and improve the Service. By using the Service, You agree to the collection and use of information in accordance with this Privacy Policy.
+This Privacy Policy explains how Verifik collects, uses, stores, protects, discloses and, where applicable, transfers Personal Data in connection with our website, platform, applications, products and services (together, the “Service”).
 
-### **Interpretation and Definitions**
+This Policy also explains the rights that may belong to Data Subjects and how they may exercise them.
 
-#### **Interpretation**
+Verifik may play different roles in relation to the processing of Personal Data. In some cases, Verifik acts as Controller, when it determines the purposes and means of the processing. In other cases, Verifik acts as Processor, when it processes Personal Data on behalf of and on the instructions of our customers.
 
-The words of which the initial letter is capitalized have meanings defined under the following conditions. The following definitions shall have the same meaning regardless of whether they appear in singular or in plural.
+The application of this Policy will depend on the nature of the processing and on the role Verifik plays in each case. When Verifik acts as Processor on behalf of a customer, that customer is responsible for determining the purposes of the processing and for providing Data Subjects with the information that corresponds, in accordance with applicable law.
 
-#### **Definitions**
+We recommend that you read this Privacy Policy in order to understand how we process Personal Data and what your rights are.
 
-For the purposes of this Privacy Policy:
+## CONTENTS {#s-contents}
 
-* **Account** means a unique account created for You to access our Service or parts of our Service.
+[1. Identification of the Controller and Scope of this Policy](#s-1)
 
-* **Affiliate** means an entity that controls, is controlled by or is under common control with a party, where "control" means ownership of 50% or more of the shares, equity interest or other securities entitled to vote for election of directors or other managing authority.
+- [1.1 Territorial scope](#s-1-1)
 
-* **Application** refers to VERIFIK, the software program provided by the Company.
+[2. Interpretation and Definitions](#s-2)
 
-* **Business** , for the purpose of CCPA/CPRA, refers to the Company as the legal entity that collects Consumers' personal information and determines the purposes and means of the processing of Consumers' personal information, or on behalf of which such information is collected and that alone, or jointly with others, determines the purposes and means of the processing of consumers' personal information, that does business in the State of California.
+- [2.1 Interpretation](#s-2-1)
+- [2.2 Definitions](#s-2-2)
 
-* **CCPA** and/or **CPRA** refers to the California Consumer Privacy Act (the "CCPA") as amended by the California Privacy Rights Act of 2020 (the "CPRA").
+[3. Verifik's Roles in the Processing of Personal Data](#s-3)
 
-* **Company** (referred to as either "the Company", "We", "Us" or "Our" in this Agreement) refers to VERIFIK LLC, 30 N Gould St, Ste 30338, Sheridan, WY 82801. For the purpose of the GDPR, the Company is the Data Processor.
+- [3.1 Verifik as Controller](#s-3-1)
+- [3.2 Verifik as Processor](#s-3-2)
+- [3.3 Responsibility of the Customer as Controller](#s-3-3)
+- [3.4 Determination of the applicable role](#s-3-4)
 
-* **Consumer** , for the purpose of the CCPA/CPRA, means a natural person who is a California resident. A resident, as defined in the law, includes (1) every individual who is in the USA for other than a temporary or transitory purpose, and (2) every individual who is domiciled in the USA who is outside the USA for a temporary or transitory purpose.
+[4. Personal Data We Collect and Sources](#s-4)
 
-* **Cookies** are small files that are placed on Your computer, mobile device or any other device by a website, containing the details of Your browsing history on that website among its many uses.
+- [4.1 Data processed as Controller](#s-4-1)
+- [4.2 Data processed as Processor](#s-4-2)
+- [4.3 Sources of Personal Data](#s-4-3)
 
-* **Country** refers to: Wyoming, United States.
+[5. Purposes of Processing](#s-5)
 
-* **Data Controller** , for the purposes of the GDPR (General Data Protection Regulation), refers to the Company as the legal person which alone or jointly with others determines the purposes and means of the processing of Personal Data.
+- [5.1 Purposes when Verifik acts as Controller](#s-5-1)
+- [5.2 Processing carried out on behalf of our Customers](#s-5-2)
 
-* **Device** means any device that can access the Service such as a computer, a cellphone or a digital tablet.
+[6. Legal Bases for Processing](#s-6)
 
-* **Do Not Track** (DNT) is a concept that has been promoted by US regulatory authorities, in particular the U.S. Federal Trade Commission (FTC), for the Internet industry to develop and implement a mechanism for allowing internet users to control the tracking of their online activities across websites.
+- [6.1 Verifik as Controller](#s-6-1)
+- [6.2 Verifik as Processor](#s-6-2)
 
-* **GDPR** refers to EU General Data Protection Regulation.
+[7. Cookies and Similar Technologies](#s-7)
 
-* **Personal Data** is any information that relates to an identified or identifiable individual. For the purposes of GDPR, Personal Data means any information relating to You such as a name, an identification number, location data, online identifier or to one or more factors specific to the physical, physiological, genetic, mental, economic, cultural or social identity. For the purposes of the CCPA/CPRA, Personal Data means any information that identifies, relates to, describes or is capable of being associated with, or could reasonably be linked, directly or indirectly, with You.
+[8. Sharing and Disclosure of Personal Data](#s-8)
 
-* **Service** refers to the Application or the Website or both.
+- [8.1 Verifik as Controller](#s-8-1)
+- [8.2 Verifik as Processor and use of Sub-processors](#s-8-2)
+- [8.3 Service Providers and Sub-processors](#s-8-3)
+- [8.4 Detailed Information on the Processing of your Personal Data](#s-8-4)
 
-* **Service Provider** means any natural or legal person who processes the data on behalf of the Company. It refers to third-party companies or individuals employed by the Company to facilitate the Service, to provide the Service on behalf of the Company, to perform services related to the Service or to assist the Company in analyzing how the Service is used. For the purpose of the GDPR, Service Providers are considered Data Processors.
+[9. International Data Transfers](#s-9)
 
-* **Usage Data** refers to data collected automatically, either generated by the use of the Service or from the Service infrastructure itself (for example, the duration of a page visit).
+- [9.1 Data under Verifik's responsibility](#s-9-1)
+- [9.2 Data processed on behalf of Customers](#s-9-2)
 
-* **Website** refers to VERIFIK, accessible from [verifik.co](http://www.verifik.co/).
+[10. Retention and Deletion of Data](#s-10)
 
-* **You** means the individual accessing or using the Service, or the company, or other legal entity on behalf of which such individual is accessing or using the Service, as applicable. Under GDPR, You can be referred to as the Data Subject or as the User as you are the individual using the Service.
+- [10.1 Verifik as Controller](#s-10-1)
+- [10.2 Verifik as Processor](#s-10-2)
 
-### **Collecting and Using Your Personal Data**
+[11. Information Security](#s-11)
 
-#### **Types of Data Collected**
+[12. Rights of Data Subjects](#s-12)
 
-#### **Personal Data**
+- [12.1 Data under Verifik's responsibility](#s-12-1)
+- [12.2 Data processed on behalf of Customers](#s-12-2)
 
-While using Our Service, We may ask You to provide Us with certain personally identifiable information that can be used to contact or identify You. Personally identifiable information may include, but is not limited to:
+[13. Sensitive Data and Biometric Data](#s-13)
 
-* Email address
+- [13.1 Traditional biometrics and HumanAuthn](#s-13-1)
+- [13.2 Processing as Controller](#s-13-2)
+- [13.3 Processing as Processor](#s-13-3)
 
-* First name and last name
+[14. Jurisdiction-Specific Provisions](#s-14)
 
-* Phone number
+- [14.1 General Data Protection Regulation (GDPR)](#s-14-1)
+- [14.2 Colombia](#s-14-2)
+- [14.3 Panama](#s-14-3)
+- [14.4 California CCPA/CPRA](#s-14-4)
+- [14.5 “Do Not Track” Policy (CalOPPA)](#s-14-5)
+- [14.6 California “Shine the Light” Law](#s-14-6)
+- [14.7 Rights of California minors (Section 22581)](#s-14-7)
+- [14.8 Mexico](#s-14-8)
+- [14.9 Peru](#s-14-9)
+- [14.10 Brazil](#s-14-10)
+- [14.11 Other applicable jurisdictions](#s-14-11)
 
-* Address, State, Province, City, ZIP/Postal code
+[15. Privacy of Children and Minors](#s-15)
 
-* Usage Data
+[16. Third-Party Websites and Services](#s-16)
 
-#### **Usage Data**
+[17. Changes to this Privacy Policy](#s-17)
 
-Usage Data is collected automatically when using the Service.
+[18. Contact and Privacy Requests](#s-18)
 
-Usage Data may include information such as Your Device's Internet Protocol address (e.g. IP address), browser type, browser version, the pages of our Service that You visit, the time and date of Your visit, the time spent on those pages, unique device identifiers and other diagnostic data.
+## 1. Identification of the Controller and Scope of this Policy {#s-1}
 
-When You access the Service by or through a mobile device, We may collect certain information automatically, including, but not limited to, the type of mobile device You use, Your mobile device unique ID, the IP address of Your mobile device, Your mobile operating system, the type of mobile Internet browser You use, unique device identifiers and other diagnostic data.
+**Verifik LLC** (and its affiliated, reseller, associated, related companies, and the like, such as **Say Shannon Colombia SAS**, reseller of Verifik's Services for the Colombian market) (“Verifik”, “We”, “Us” or “Our”) is a company incorporated under the laws of Wyoming, with its address at **30 N Gould St, Ste 30338, Sheridan, Wyoming 82801, United States**, and is responsible for the processing of Personal Data in the cases in which it determines the purposes and means of the processing, in accordance with applicable law.
 
-We may also collect information that Your browser sends whenever You visit our Service or when You access the Service by or through a mobile device.
+All inquiries and requests relating to this Policy are handled by email at **[legal@verifik.co](mailto:legal@verifik.co)** (see section [18](#s-18)).
 
-#### **Information Collected while Using the Application**
+This Privacy Policy explains how Verifik collects, uses, stores, discloses, protects and, where applicable, transfers Personal Data in connection with **verifik.co, the Verifik platform, its applications, products and services** (together, the “Service”).
 
-While using Our Application, in order to provide features of Our Application, We may collect, with Your prior permission:
+This Policy applies to Personal Data processed by Verifik in relation to:
 
-* Device's camera.
+- persons who visit our websites;
+- users who create or administer an account on Verifik;
+- the representatives, employees, contractors and contacts of our business customers;
+- persons who interact with Verifik, including those who communicate with our sales, support or customer-service teams; and
+- other persons whose Personal Data is processed directly by Verifik in the course of its own activities and services.
 
-* Name of the business.
+**When Verifik processes Personal Data on behalf of a customer**, acting as Processor or an equivalent role under applicable law, the processing is carried out in accordance with that customer's documented instructions and the applicable contractual terms, including, where applicable, the data processing agreement entered into between Verifik and the customer. In these cases, the customer is the one who determines the purposes and essential means of the processing and is responsible for providing the Data Subject with the corresponding information about that processing.
 
-* Website.
+**THIS POLICY DOES NOT REPLACE THE POLICIES, PRIVACY NOTICES OR OTHER INFORMATION PROVIDED BY OUR CUSTOMERS TO THE PERSONS WHOSE PERSONAL DATA IS PROCESSED THROUGH VERIFIK'S SERVICES.**
 
-We use this information to provide features of Our Service, to improve and customize Our Service. The information may be uploaded to the Company's servers and/or a Service Provider's server or it may be simply stored on Your device.
+### 1.1 Territorial scope {#s-1-1}
 
-You can enable or disable access to this information at any time, through Your Device settings.
+This Policy applies to the processing of Personal Data carried out by Verifik, regardless of the country in which the Data Subject is located, when it is applicable under the corresponding data-protection legislation.
 
-#### **Tracking Technologies and Cookies**
+Where particular jurisdictions establish additional rights, obligations or requirements, these may be addressed in the jurisdiction-specific provisions included in this Policy.
 
-We use Cookies and similar tracking technologies to track the activity on Our Service and store certain information. Tracking technologies used are beacons, tags, and scripts to collect and track information and to improve and analyze Our Service. The technologies We use may include:
+## 2. Interpretation and Definitions {#s-2}
 
-* **Cookies or Browser Cookies.** A cookie is a small file placed on Your Device. You can instruct Your browser to refuse all Cookies or to indicate when a Cookie is being sent. However, if You do not accept Cookies, You may not be able to use some parts of our Service. Unless you have adjusted Your browser setting so that it will refuse Cookies, our Service may use Cookies.
+### 2.1 Interpretation {#s-2-1}
 
-* **Web Beacons.** Certain sections of our Service and our emails may contain small electronic files known as web beacons (also referred to as clear gifs, pixel tags, and single-pixel gifs) that permit the Company, for example, to count users who have visited those pages or opened an email and for other related website statistics (for example, recording the popularity of a certain section and verifying system and server integrity).
+Words whose first letter appears in capital letters have the meanings given to them in this section, whether they are used in the singular or the plural.
 
-Cookies can be "Persistent" or "Session" Cookies. Persistent Cookies remain on Your personal computer or mobile device when You go offline, while Session Cookies are deleted as soon as You close Your web browser.
+### 2.2 Definitions {#s-2-2}
 
-We use both Session and Persistent Cookies for the purposes set out below:
+- **Affiliate.** Means any entity that controls, is controlled by, or is under common control with Verifik, directly or indirectly.
+- **Customer.** Means any natural person, company, partnership, organization or other entity that contracts, subscribes to, uses or accesses Verifik's Services, whether directly or through an agreement with an authorized third party.
+- **Account.** Means the account created for a User or Customer for the purpose of accessing and using certain Verifik Services.
+- **Personal Data.** Means any information relating to an identified or identifiable natural person, or that can reasonably be linked or associated with that person, directly or indirectly, under applicable law.
+- **Sensitive Data.** Means Personal Data that, under applicable law, receives special protection because of its nature or because its processing may create a particular risk to the rights and freedoms of its Data Subject.
+- **Biometric Data.** Means Personal Data resulting from specific technical processing relating to the physical, physiological or behavioral characteristics of a person, which allow or may allow that person to be identified or authenticated uniquely, under applicable law.
+- **Usage Data.** Means information collected automatically as a result of accessing or using the Service or the technological infrastructure that provides it, including, where applicable, IP address, browser type and version, pages visited, date and time of access, duration of the visit, device identifiers and other diagnostic and security data.
+- **Processor.** Means Verifik or a third party that processes Personal Data on behalf of a Controller, following the Controller's documented instructions and in accordance with applicable law.
+- **Controller.** Means the natural or legal person that, alone or jointly with others, determines the purposes and means of the Processing of Personal Data, in accordance with applicable law.
+- **Sub-processor.** Means a third party engaged by Verifik to carry out certain Personal Data Processing activities on Verifik's behalf when Verifik acts as Processor of that data.
+- **Data Subject.** Means the natural person to whom the Personal Data relates.
+- **Processing.** Means any operation or set of operations performed on Personal Data, whether or not by automated means, including, among others, collection, access, consultation, recording, organization, storage, retention, use, analysis, transmission, disclosure, modification, retrieval, erasure or deletion.
+- **User.** Means the natural person who accesses or uses the Service, whether on that person's own behalf or on behalf of a Customer or another entity.
+- **End User.** Means the natural person whose Personal Data is provided, submitted, queried or processed through Verifik's Services by a Customer or another authorized User.
+- **Service.** Means the products, platforms, applications, APIs, tools, features and other services provided by Verifik, including those available through verifik.co and other domains, applications or interfaces operated by Verifik.
+- **Website.** Means Verifik's website currently available at verifik.co, as well as other websites operated by Verifik that are expressly subject to this Privacy Policy.
+- **Service Provider.** Means any third party that provides services to Verifik relating to the operation, security, infrastructure, support, analytics, payment processing or other functions necessary to provide and administer the Services.
+- **Biometric Template.** Means the mathematical representation or feature vector generated from a facial image or other physical characteristic, which makes it possible to compare and identify or authenticate a person.
+- **HumanAuthn.** Means Verifik's facial-authentication technology that combines biometrics, cryptography and stored randomness to authenticate a person without storing Biometric Templates, feature vectors or facial images.
+- **Say Shannon Colombia SAS.** Means the company that resells Verifik's Services for the Colombian market, mentioned in Verifik's Terms and Conditions among its affiliated, reseller, associated or related companies.
 
-* **Necessary / Essential Cookies**
+## 3. Verifik's Roles in the Processing of Personal Data {#s-3}
 
-Type: Session Cookies
+Verifik may play different roles in relation to the Processing of Personal Data, depending on the nature of the Services provided, the relationship with the person whose Personal Data is processed, and who determines the purposes and means of the Processing.
 
-Administered by: Us
+In some cases, Verifik acts as **Controller**. In other cases, Verifik acts as **Processor,** processing Personal Data on behalf of its Customers and following their documented instructions.
 
-Purpose: These Cookies are essential to provide You with services available through the Website and to enable You to use some of its features. They help to authenticate users and prevent fraudulent use of user accounts. Without these Cookies, the services that You have asked for cannot be provided, and We only use these Cookies to provide You with those services.
+The role Verifik plays is determined for each Processing activity and not exclusively by the type of product or service used.
 
-* **Cookies Policy / Notice Acceptance Cookies**
+### 3.1 Verifik as Controller {#s-3-1}
 
-Type: Persistent Cookies
+Verifik acts as Controller when it determines, alone or jointly with others, the purposes and means of the Processing of Personal Data.
 
-Administered by: Us
+This may occur, among other cases, when Verifik processes Personal Data relating to:
 
-Purpose: These Cookies identify if users have accepted the use of cookies on the Website.
+- the creation, administration and security of users' Accounts;
+- the management of the contractual and commercial relationship with our Customers;
+- the administration of Accounts and of the Customer Dashboard, and the provision of the Services to our Customers;
+- billing, payment management and financial administration;
+- handling requests, inquiries and communications with our users and Customers;
+- the security of our platforms, systems and infrastructure;
+- the prevention and detection of fraud, abuse, malicious or illegal activities relating to our own Services;
+- compliance with legal and regulatory obligations that apply directly to Verifik;
+- the analysis and improvement of our products, Services and operations; and
+- other purposes that are determined directly by Verifik and that are communicated in accordance with applicable law.
 
-* **Functionality Cookies**
+When Verifik acts as Controller, it is responsible for determining the purposes and means of the Processing and for complying with the obligations that apply to it under applicable law.
 
-Type: Persistent Cookies
+### 3.2 Verifik as Processor {#s-3-2}
 
-Administered by: Us
+Verifik acts as Processor when it processes Personal Data **on behalf of a Customer**, in accordance with that Customer's documented instructions and within the framework of the contracted Services.
 
-Purpose: These Cookies allow us to remember choices You make when You use the Website, such as remembering your login details or language preference. The purpose of these Cookies is to provide You with a more personal experience and to avoid You having to re-enter your preferences every time You use the Website.
+This may occur, among other cases, when our Customers use Verifik's Services for:
 
-* **Tracking and Performance Cookies**
+- identity verification;
+- validation of identity documents;
+- facial recognition and comparison;
+- detection of a person's activity or presence through liveness technologies;
+- KYC and KYB processes;
+- prevention, detection or investigation of fraud;
+- processes related to AML/CFT;
+- validation of natural or legal persons;
+- queries and verifications against public, official or authorized information sources;
+- risk assessment and analysis;
+- monitoring of activities or transactions; and
+- generation of results, verifications or reports requested by the Customer.
 
-Type: Persistent Cookies
+In these cases, **the Customer determines the purposes for which the Personal Data is processed and, where applicable, the essential means of the Processing**. Verifik processes that Personal Data in order to provide the contracted Services and in accordance with the Customer's documented instructions.
 
-Administered by: Third-Parties
+The relationship between Verifik and the Customer with respect to these processing activities may be further governed by a data processing agreement, a Data Processing Addendum (DPA) or another equivalent agreement, as applicable.
 
-Purpose: These Cookies are used to track information about traffic to the Website and how users use the Website. The information gathered via these Cookies may directly or indirectly identify you as an individual visitor. This is because the information collected is typically linked to a pseudonymous identifier associated with the device you use to access the Website. We may also use these Cookies to test new pages, features or new functionality of the Website to see how our users react to them.
+When Verifik acts as Processor, **it will not use the Personal Data processed on behalf of the Customer for purposes incompatible with the Customer's instructions or with the applicable contractual provisions**, except where that Processing is necessary to comply with a legal obligation that applies directly to Verifik.
 
-For more information about the cookies we use and your choices regarding cookies, please visit the Cookies section of our Privacy Policy.
+### 3.3 Responsibility of the Customer as Controller {#s-3-3}
 
-### **Use of Your Personal Data**
+When Verifik acts as Processor, the Customer is responsible for determining and documenting the purposes and legal bases of the Processing, and for providing Data Subjects with the information and privacy notices required by applicable law.
 
-The Company may use Personal Data for the following purposes:
+The Customer is also responsible for ensuring that it has a valid legal basis to collect and provide Verifik with the Personal Data necessary for the provision of the Services and that its instructions to Verifik are lawful.
 
-* **To provide and maintain our Service** , including to monitor the usage of our Service.
+Verifik may provide the Customer with the assistance that corresponds in order to handle Data Subject requests, security incidents and other obligations relating to the protection of Personal Data, in accordance with applicable law and the corresponding contractual terms.
 
-* **To manage Your Account:** to manage Your registration as a user of the Service. The Personal Data You provide can give You access to different functionalities of the Service that are available to You as a registered user.
+### 3.4 Determination of the applicable role {#s-3-4}
 
-* **For the performance of a contract:** the development, compliance and undertaking of the purchase contract for the products, items or services You have purchased or of any other contract with Us through the Service.
+The fact that Verifik processes a particular type of Personal Data **does not in itself determine that Verifik is Controller or Processor**.
 
-* **To contact You:** To contact You by email, telephone calls, SMS, or other equivalent forms of electronic communication, such as a mobile application's push notifications regarding updates or informative communications related to the functionalities, products or contracted services, including the security updates, when necessary or reasonable for their implementation.
+The role will be determined by considering, among other factors:
 
-* **To provide You** with news, special offers and general information about other goods, services and events which we offer that are similar to those that you have already purchased or enquired about unless You have opted not to receive such information.
+- who determines the purpose of the Processing;
+- who determines the essential means of the Processing;
+- the nature of the Service;
+- the instructions provided by the Customer;
+- the contractual relationship between the parties; and
+- applicable law.
 
-* **To manage Your requests:** To attend and manage Your requests to Us.
+Therefore, Verifik may act simultaneously as Controller with respect to certain Personal Data and as Processor with respect to other Personal Data, even in the context of the same commercial relationship or service.
 
-* **To deliver targeted advertising to You:** We may use Your information to develop and display content and advertising (and work with third-party vendors who do so) tailored to Your interests and/or location and to measure its effectiveness.
+## 4. Personal Data We Collect and Sources {#s-4}
 
-* **For business transfers:** We may use Your information to evaluate or conduct a merger, divestiture, restructuring, reorganization, dissolution, or other sale or transfer of some or all of Our assets, whether as a going concern or as part of bankruptcy, liquidation, or similar proceeding, in which Personal Data held by Us about our Service users is among the assets transferred.
+Verifik may process different categories of Personal Data depending on the Service used, the relationship with the Data Subject and the role Verifik plays in the Processing.
 
-* **For other purposes:** We may use Your information for other purposes, such as data analysis, identifying usage trends, determining the effectiveness of our promotional campaigns and to evaluate and improve our Service, products, services, marketing and your experience.
+The Personal Data processed may vary according to the product, feature, country, applicable regulatory requirements and the instructions provided by our Customers.
 
-We may share Your personal information in the following situations:
+### 4.1 Data processed as Controller {#s-4-1}
 
-* **With Service Providers:** We may share Your personal information with Service Providers to monitor and analyze the use of our Service, to show advertisements to You to help support and maintain Our Service, to advertise on third party websites to You after You visited our Service, for payment processing, to contact You.
+When Verifik acts as Controller, we may collect and process the following categories of Personal Data:
 
-* **For business transfers:** We may share or transfer Your personal information in connection with, or during negotiations of, any merger, sale of Company assets, financing, or acquisition of all or a portion of Our business to another company.
+#### A. Identification and contact data {#s-a-identification-and-contact-data}
 
-* **With Affiliates:** We may share Your information with Our affiliates, in which case we will require those affiliates to honor this Privacy Policy. Affiliates include Our parent company and any other subsidiaries, joint venture partners or other companies that We control or that are under common control with Us.
+- First and last names.
+- Email address.
+- Telephone number.
+- Information necessary to identify and administer an Account.
+- Professional contact information.
 
-* **With business partners:** We may share Your information with Our business partners to offer You certain products, services or promotions.
+#### B. Data relating to the Account and the commercial relationship {#s-b-account-and-commercial-relationship-data}
 
-* **With other users:** when You share personal information or otherwise interact in the public areas with other users, such information may be viewed by all users and may be publicly distributed outside.
+- Identifier, such as access credentials.
+- Information relating to the Account.
+- Information about the company or organization represented.
+- Position or function within an organization.
+- Information relating to the contracted Services.
+- Billing information and, where applicable, information relating to payments.
 
-* **With Your consent:** We may disclose Your personal information for any other purpose with Your consent.
+#### C. Usage and technical data {#s-c-usage-and-technical-data}
 
-The above excludes text messaging originator opt-in data and consent; this information will not be shared with any third parties.
+We may automatically collect information relating to the use of our Services, including:
 
-### **Retention of Your Personal Data**
+- IP address.
+- Browser type and version.
+- Device type.
+- Device identifiers.
+- Operating system.
+- Pages or features used.
+- Date and time of access.
+- Duration of sessions.
+- Diagnostic, security and performance data.
 
-The Company will retain Your Personal Data only for as long as is necessary for the purposes set out in this Privacy Policy. We will retain and use Your Personal Data to the extent necessary to comply with our legal obligations (for example, if we are required to retain your data to comply with applicable laws), resolve disputes, and enforce our legal agreements and policies.
+#### D. Communications data {#s-d-communications-data}
 
-The Company will also retain Usage Data for internal analysis purposes. Usage Data is generally retained for a shorter period of time, except when this data is used to strengthen the security or to improve the functionality of Our Service, or We are legally obligated to retain this data for longer time periods.
+We may process information contained in the communications we have with You, including support requests, inquiries, complaints and communications relating to our Services.
 
-For identity verification and similar API services, information submitted by or on behalf of our business customers is, by default, retained until the customer deletes it. Customers with compliance requirements may request a no-storage configuration in which verification results are returned only in the API response and no copy is stored.
+#### E. Data necessary for security, fraud prevention and compliance {#s-e-security-fraud-prevention-and-compliance-data}
 
-### **Transfer of Your Personal Data**
+Where necessary for our own purposes, we may process information necessary to:
 
-Your information, including Personal Data, is processed at the Company's operating offices and in any other places where the parties involved in the processing are located. It means that this information may be transferred to —and maintained on— computers located outside of Your state, province, country or other governmental jurisdiction where the data protection laws may differ than those from Your jurisdiction.
+- protect our platforms and systems;
+- detect and prevent unauthorized access;
+- investigate fraudulent or unlawful activities;
+- comply with legal or regulatory obligations applicable to Verifik; and
+- maintain records and evidence relating to security and compliance.
 
-Your consent to this Privacy Policy followed by Your submission of such information represents Your agreement to that transfer.
+#### F. Account authentication data {#s-f-account-authentication-data}
 
-The Company will take all steps reasonably necessary to ensure that Your data is treated securely and in accordance with this Privacy Policy and no transfer of Your Personal Data will take place to an organization or a country unless there are adequate controls in place including the security of Your data and other personal information.
+When You access your Verifik Account using one-time codes (OTP), we process your email address or telephone number in order to send You the code by email, SMS or WhatsApp and to verify it, as well as the associated login records.
 
-### **Delete Your Personal Data**
+#### G. Payment data {#s-g-payment-data}
 
-You have the right to delete or request that We assist in deleting the Personal Data that We have collected about You.
+We process the information necessary to process payments for the Services (for example, payer name, amount, date, reference and transaction status). Payment-card data is entered directly with the payment processors indicated in section [8.4](#s-8-4), and Verifik does not store it.
 
-Our Service may give You the ability to delete certain information about You from within the Service.
+#### H. Browsing, analytics and marketing data {#s-h-browsing-analytics-and-marketing-data}
 
-You may update, amend, or delete Your information at any time by signing in to Your Account, if you have one, and visiting the account settings section that allows you to manage Your personal information. You may also contact Us to request access to, correct, or delete any personal information that You have provided to Us.
+When You visit our websites, we may process, directly or through the analytics, customer-relationship management (CRM) and advertising-measurement tools indicated in sections [8.3](#s-8-3) and [8.4](#s-8-4): online and cookie identifiers, IP address and the approximate geographic location derived from it (country, region or city), interaction with pages, forms and ads, session recordings or interaction maps where the tool allows it, and your preferences for commercial communications.
 
-Please note, however, that We may need to retain certain information when we have a legal obligation or lawful basis to do so.
+#### I. Due-diligence data on our Customers {#s-i-customer-due-diligence-data}
 
-### **Disclosure of Your Personal Data**
+In order to know our own Customers and to comply with the obligations applicable to Verifik, we check new Customers and, where applicable, their representatives against the Boletín de Responsables Fiscales issued by the Contraloría General de la República, the Sistema para la Administración del Riesgo del Lavado de Activos y Financiación del Terrorismo (SARLAFT), the restrictive lists of the United Nations (UN) and of the Office of Foreign Assets Control of the United States Department of the Treasury (OFAC), the list of persons, groups and entities involved in terrorist acts and subject to restrictive measures of the European Union, and the list of foreign terrorist organizations of the United States Department of State. This check is in addition to the representations the Customer makes when accepting the Terms and Conditions, including the warranty that its funds are not derived from any illegal activity.
 
-#### **Business Transactions**
+### 4.2 Data processed as Processor {#s-4-2}
 
-If the Company is involved in a merger, acquisition or asset sale, Your Personal Data may be transferred. We will provide notice before Your Personal Data is transferred and becomes subject to a different Privacy Policy.
+When Verifik acts as Processor on behalf of a Customer, it may process Personal Data that the Customer provides, collects or makes available to Verifik through our Services, as well as the information Verifik obtains from public, official or authorized sources when carrying out the queries the Customer requests.
 
-#### **Law enforcement**
+The nature and categories of this Personal Data will depend on the contracted Service, the Customer's instructions and the purposes for which the Customer uses Verifik.
 
-Under certain circumstances, the Company may be required to disclose Your Personal Data if required to do so by law or in response to valid requests by public authorities (e.g. a court or a government agency).
+This data may include, among others:
 
-#### **Other legal requirements**
+#### A. Identification data {#s-a-identification-data}
 
-The Company may disclose Your Personal Data in the good faith belief that such action is necessary to:
+- First and last names.
+- Date of birth.
+- Nationality.
+- Number or information from identity documents.
+- Photograph contained in identity documents.
+- United States Social Security Number (SSN), when the Customer requests its verification.
+- Other identifiers necessary to carry out verification processes.
 
-* Comply with a legal obligation
+#### B. Document data {#s-b-document-data}
 
-* Protect and defend the rights or property of the Company
+We may process information contained in identity documents or other documents provided for validation, including information extracted by means of OCR technologies, including artificial-intelligence tools indicated in section [8.3](#s-8-3).
 
-* Prevent or investigate possible wrongdoing in connection with the Service
+#### C. Biometric data {#s-c-biometric-data}
 
-* Protect the personal safety of Users of the Service or the public
+Where the contracted Service requires it, we may process images, photographs, videos or other data used for recognition, facial comparison, authentication or liveness-detection processes, in accordance with the Customer's instructions and applicable law. In traditional biometrics services, this includes the generation and storage of Biometric Templates and facial images; HumanAuthn does not store Biometric Templates or facial images (see section [13.1](#s-13-1)).
 
-* Protect against legal liability
+#### D. Business data {#s-d-business-data}
 
-### **Security of Your Personal Data**
+In connection with KYB services, we may process information relating to:
 
-The security of Your Personal Data is important to Us, but remember that no method of transmission over the Internet, or method of electronic storage is 100% secure. While We strive to use commercially acceptable means to protect Your Personal Data, We cannot guarantee its absolute security.
+- companies and other legal persons;
+- legal representatives;
+- shareholders;
+- ultimate beneficial owners;
+- corporate structures; and
+- other business information necessary for the requested verification.
 
-### **Detailed Information on the Processing of Your Personal Data**
+#### E. Background and lists {#s-e-background-and-lists}
 
-The Service Providers We use may have access to Your Personal Data. These third-party vendors collect, store, use, process and transfer information about Your activity on Our Service in accordance with their Privacy Policies.
+Depending on the contracted Service, we may process:
 
-#### **Analytics**
+- criminal, judicial and police records, including records of national and international authorities;
+- disciplinary and tax records and judicial proceedings;
+- presence on sanctions lists, restrictive lists, wanted-persons lists and lists of politically exposed persons (PEP); and
+- adverse news or media.
 
-We may use third-party Service providers to monitor and analyze the use of our Service.
+#### F. Health and social security {#s-f-health-and-social-security}
 
-* **Google Analytics**
+Depending on the contracted Service, we may process affiliation status in health and social-security systems (for example, the ADRES/BDUA affiliation query in Colombia) and information from health-professional registries (for example, RETHUS in Colombia).
 
-Google Analytics is a web analytics service offered by Google that tracks and reports website traffic. Google uses the data collected to track and monitor the use of our Service. This data is shared with other Google services. Google may use the collected data to contextualize and personalize the ads of its own advertising network.
+#### G. Financial and debtor information {#s-g-financial-and-debtor-information}
 
-You can opt-out of having made your activity on the Service available to Google Analytics by installing the Google Analytics opt-out browser add-on. The add-on prevents the Google Analytics JavaScript (ga.js, analytics.js and dc.js) from sharing information with Google Analytics about visits activity.
+Depending on the contracted Service, we may process information reported in debtor bulletins, such as the Boletín de Deudores Morosos del Estado (BDME) in Colombia.
 
-You may opt-out of certain Google Analytics features through your mobile device settings, such as your device advertising settings or by following the instructions provided by Google in their Privacy Policy: https://policies.google.com/privacy
+#### H. Vehicles and driver's licenses {#s-h-vehicles-and-drivers-licenses}
 
-For more information on the privacy practices of Google, please visit the Google Privacy & Terms web page: https://policies.google.com/privacy
+Depending on the contracted Service, we may process license plates and vehicle data, compulsory insurance, traffic fines or infractions, and driver's-license data and data of the license holder.
 
-#### **Email Marketing**
+#### I. Contact, telephone, IP and authentication data {#s-i-contact-telephone-ip-and-authentication-data}
 
-We may use Your Personal Data to contact You with newsletters, marketing or promotional materials and other information that may be of interest to You. You may opt-out of receiving any, or all, of these communications from Us by following the unsubscribe link or instructions provided in any email We send or by contacting Us.
+Depending on the contracted Service, we may process:
+
+- telephone numbers and the associated information obtained in telephone lookups;
+- IP addresses and the approximate geolocation derived from them (country, region, city, internet provider, approximate coordinates and time zone); and
+- telephone numbers, email addresses and one-time codes (OTP) sent by SMS, WhatsApp or email in order to verify or authenticate End Users.
+
+#### J. Public academic, professional and electoral information {#s-j-public-academic-professional-and-electoral-information}
+
+Depending on the contracted Service, we may process academic certificates, professional registrations or licenses, and the public electoral information that the sources consulted allow.
+
+#### K. Information relating to risk, fraud and compliance {#s-k-risk-fraud-and-compliance-information}
+
+Depending on the contracted Service, we may process information used for:
+
+- identity verification;
+- fraud prevention and detection;
+- KYC/KYB;
+- AML/CFT;
+- risk assessment;
+- screening;
+- monitoring; and
+- compliance with regulatory requirements.
+
+#### L. Additional data provided by the Customer {#s-l-additional-data-provided-by-the-customer}
+
+Our Customers may provide other categories of Personal Data where they are necessary for the contracted Services. In these cases, the Customer is responsible for determining the categories of data it collects and provides to Verifik and for ensuring that such Processing is lawful.
+
+Some of the foregoing categories may constitute Sensitive Data or data relating to criminal records under applicable law. Their processing is also governed by section [13](#s-13).
+
+### 4.3 Sources of Personal Data {#s-4-3}
+
+The Personal Data processed by Verifik may come from different sources, depending on the Service and the role we play.
+
+#### A. Directly from the Data Subject {#s-a-directly-from-the-data-subject}
+
+We may receive Personal Data directly from You when You:
+
+- create an Account;
+- use our Services;
+- complete forms;
+- communicate with us;
+- provide information for verification processes; or
+- use features that require access to certain data or devices.
+
+#### B. From our Customers {#s-b-from-our-customers}
+
+When Verifik acts as Processor, we may receive Personal Data from our Customers, who collect it and provide it to Verifik for the provision of the contracted Services.
+
+#### C. From public, official or authorized sources {#s-c-from-public-official-or-authorized-sources}
+
+Depending on the Service and the applicable jurisdiction, we may obtain or consult information from public, official, governmental or regulatory sources, or from authorized third parties, where this is permitted by applicable law and is necessary to provide our Services.
+
+#### D. From providers and third parties {#s-d-from-providers-and-third-parties}
+
+We may receive information from technology providers, business partners and other third parties that participate in the provision of our Services, provided that such processing and transfer are carried out in accordance with applicable law.
+
+#### E. Collected automatically {#s-e-collected-automatically}
+
+We may automatically collect certain Usage Data and technical data when You access or use our websites, applications, APIs and other Services.
+
+## 5. Purposes of Processing {#s-5}
+
+### 5.1 Purposes when Verifik acts as Controller {#s-5-1}
+
+We process the Personal Data described in section [4.1](#s-4-1) in order to create, administer and protect Accounts, provide and administer the contracted Services, manage the commercial relationship and process the corresponding billing and payments. We also use it to respond to requests, provide support and manage communications relating to the Service.
+
+We may process Usage Data and other relevant data in order to diagnose failures, analyze and improve the operation of the Service, protect our systems and detect or investigate unauthorized access, fraud or abuse that affects our operations. We process the data necessary to comply with applicable legal obligations and, where appropriate, to establish, exercise or defend claims.
+
+We may also process contact and browsing data in order to send You newsletters and commercial communications about our Services, analyze the use of our websites and measure the performance of our advertising campaigns, as described in section [8.4](#s-8-4). You may object to receiving commercial communications at any time by using the unsubscribe link included in each message or by writing to [legal@verifik.co](mailto:legal@verifik.co).
+
+### 5.2 Processing carried out on behalf of our Customers {#s-5-2}
+
+When we act as Processor, we process the data described in section [4.2](#s-4-2) in order to carry out the verifications and other operations requested by the Customer, in accordance with its documented instructions and the applicable agreement. Depending on the contracted Service, these operations may include verifying identities or documents, comparing facial images, performing presence checks, consulting authorized sources and returning the results to the Customer.
+
+The Customer determines the purpose of those operations, for example user onboarding, KYC or KYB controls, fraud prevention, or compliance with anti-money-laundering and counter-terrorist-financing obligations. The Customer determines how it uses the results and is responsible for the decisions it makes on the basis of them.
+
+## 6. Legal Bases for Processing {#s-6}
+
+### 6.1 Verifik as Controller {#s-6-1}
+
+We apply the legal basis that corresponds to each purpose and to the applicable regime. Where the law recognizes these bases, we may process Personal Data in order to perform a contract with the Data Subject or to take pre-contractual steps at the Data Subject's request, to comply with a legal obligation applicable to Verifik, or to pursue legitimate interests, such as protecting the Service and preventing abuse, provided that the legal conditions are met and the Data Subject's rights do not override those interests.
+
+Where the Processing is based on consent, we will request it in the form required by applicable law. The Data Subject may withdraw it without affecting the lawfulness of Processing carried out before the withdrawal. In jurisdictions that require the Data Subject's prior authorization, we will obtain it unless a legal exception applies. Additional conditions for Sensitive Data are described in section [13](#s-13).
+
+### 6.2 Verifik as Processor {#s-6-2}
+
+The Customer identifies and documents the legal basis of the operations it entrusts to us and obtains the required authorizations, where they apply. Verifik processes that data in accordance with the documented instructions and the applicable agreement. If a rule directly requires Verifik to carry out an operation outside those instructions, we will comply with the applicable requirements, including notifying the Customer where that is required and permitted.
+
+## 7. Cookies and Similar Technologies {#s-7}
+
+Our websites may use cookies and similar technologies to maintain sessions and to enable features of the Service. They may also be used to remember preferences or to measure the use and performance of the sites, according to the applicable configuration.
+
+Where the law requires consent for the use of non-essential technologies, that consent must be obtained before they are activated and may be withdrawn. Preferences can be managed through the controls enabled on the site, where available, or through the browser settings. Blocking necessary cookies may affect the operation of some features. Section [14.4](#s-14-4) describes the rights that may apply in California.
+
+## 8. Sharing and Disclosure of Personal Data {#s-8}
+
+### 8.1 Verifik as Controller {#s-8-1}
+
+We may disclose the necessary Personal Data to Service Providers that support the operation, infrastructure, security, support or billing of the Services. Access is limited to the function entrusted to them, with the corresponding protection obligations.
+
+We may disclose information to competent authorities where there is a legal obligation or a valid request, or to the relevant recipients where it is necessary and permitted in order to establish, exercise or defend claims. In a reorganization, merger or acquisition, the necessary information may be disclosed with the safeguards and notices required by applicable law.
+
+### 8.2 Verifik as Processor and use of Sub-processors {#s-8-2}
+
+We deliver to the Customer, or to the recipients the Customer authorizes, the results that correspond to the contracted Service. Where we engage Sub-processors, their involvement is subject to the authorization and the procedure provided in the applicable agreement and to data-protection obligations consistent with those required of Verifik in respect of the operations entrusted to them. Where the law or the agreement requires it, we will provide the Customer with information about the Sub-processors and changes to them.
+
+In order to carry out a query requested by the Customer, Verifik transmits to the public or official source, or to the authorized information provider, the minimum identifiers necessary (for example, document type and number, vehicle license plate or telephone number) and receives the corresponding response, which is delivered to the Customer.
+
+### 8.3 Service Providers and Sub-processors {#s-8-3}
+
+The principal Service Providers and Sub-processors we use are the following. The “Verifik's role” column indicates whether the provider processes data for which Verifik is Controller, data that Verifik processes as Processor on behalf of its Customers, or both.
+
+| **Provider** | **Function** | **Verifik's role** | **Known location** |
+| --- | --- | --- | --- |
+| DigitalOcean, LLC | Servers for the Verifik API (api.verifik.co) and object storage (DigitalOcean Spaces) of verification images and files | Processor and Controller | United States (API servers in New Jersey). DigitalOcean Spaces region: United States |
+| Google Cloud (Google LLC) | Hosting of the verifik.co website and of the docs.verifik.co documentation | Controller | United States (Iowa) |
+| Cloudflare, Inc. | Content delivery network (CDN), DNS and security protection for the verifik.co website | Controller | Global network; headquarters in the United States |
+| Vercel Inc. | Hosting of web applications (app.verifik.co, ai.verifik.co, humanauthn.com) | Processor and Controller | United States (iad1 region, Washington, D.C.). Function execution region: United States |
+| MongoDB, Inc. (MongoDB Atlas) | Platform database | Processor and Controller | United States |
+| OpenAI | Structured extraction of data from document images (OCR with artificial intelligence) | Processor | United States |
+| Microsoft Azure OpenAI Service (Microsoft Corporation) | Extraction of data from documents (OCR with artificial intelligence) | Processor | United States |
+| Google Gemini (Google LLC) | OCR with artificial intelligence | Processor | United States |
+| Twilio Inc. | Sending of one-time codes (OTP) and verification messages by SMS and WhatsApp | Processor and Controller | United States |
+| Bold (bold.co) | Payment processing | Controller | Colombia |
+| Stripe, Inc. | Payment processing | Controller | United States |
+| HubSpot, Inc. | CRM, website forms and marketing email | Controller | United States |
+| Mailgun | Sending of emails | Controller | United States |
+| PostHog, Inc. | Website and product analytics | Controller | United States (app.posthog.com) |
+| Microsoft Clarity (Microsoft Corporation) | Website analytics, heat maps and session recording | Controller | United States |
+| Google Tag Manager, Google Analytics and Google Ads (Google LLC) | Tag management, analytics, conversion measurement and remarketing | Controller | United States. |
+| Microsoft 365 (Microsoft Corporation) | Corporate email, including [legal@verifik.co](mailto:legal@verifik.co) | Controller | United States |
+
+Verifik does not allow OpenAI or Azure OpenAI to use the data sent by Verifik to train their models, and Verifik does not use its Customers' data to train artificial-intelligence models. Where the law or the agreement with the Customer requires it, we will inform the Customer of changes to the Sub-processors.
+
+### 8.4 Detailed Information on the Processing of your Personal Data {#s-8-4}
+
+The Service Providers we use may have access to your Personal Data. These third-party providers collect, store, use, process and transfer information about your activity on our Service in accordance with their Privacy Policies.
+
+#### Analytics {#s-analytics}
+
+We may use third-party Service Providers to monitor and analyze the use of our Service.
+
+- **Google Analytics**
+
+Google Analytics is a web analytics service offered by Google that tracks and reports website traffic. Google uses the data collected to track and monitor the use of our Service. This data is shared with other Google services. Google may use the data collected to contextualize and personalize the ads of its own advertising network.
+
+You can opt out of having your activity on the Service made available to Google Analytics by installing the Google Analytics opt-out browser add-on. The add-on prevents the Google Analytics JavaScript from sharing information with Google Analytics about visit activity.
+
+You may opt out of certain features of Google Analytics through your mobile-device settings, such as your device's advertising settings, or by following the instructions provided by Google in its Privacy Policy: [https://policies.google.com/privacy](https://policies.google.com/privacy)
+
+For more information about Google's privacy practices, please visit the Google Privacy & Terms web page: [https://policies.google.com/privacy](https://policies.google.com/privacy)
+
+- **PostHog**
+
+PostHog is a product-analytics service that allows us to measure how our website and our Service are used. Its Privacy Policy can be viewed at [https://posthog.com/privacy](https://posthog.com/privacy)
+
+- **Microsoft Clarity**
+
+Microsoft Clarity is an analytics service that allows us to understand how visitors interact with our website through heat maps and session recordings. Its Privacy Statement can be viewed at [https://privacy.microsoft.com/privacystatement](https://privacy.microsoft.com/privacystatement)
+
+#### Email Marketing {#s-email-marketing}
+
+We may use your Personal Data to contact You with newsletters, marketing or promotional materials and other information that may be of interest to You. You may opt out of receiving any or all of these communications by following the unsubscribe link or the instructions provided in any email we send, or by writing to [legal@verifik.co](mailto:legal@verifik.co).
 
 We may use Email Marketing Service Providers to manage and send emails to You.
 
-* **Mailgun**
+- **Mailgun**: its Privacy Policy can be viewed at [https://www.mailgun.com/legal/privacy-policy/](https://www.mailgun.com/legal/privacy-policy/)
+- **HubSpot**: its Privacy Policy can be viewed at [https://legal.hubspot.com/es/privacy-policy](https://legal.hubspot.com/es/privacy-policy)
 
-Their Privacy Policy can be viewed at https://www.mailgun.com/legal/privacy-policy/
+#### Payments {#s-payments}
 
-* **HubSpot**
+We may provide paid products and/or services within the Service. In that case, we use third-party services for payment processing (payment processors).
 
-Their Privacy Policy can be viewed at https://legal.hubspot.com/es/privacy-policy
+We will not store or collect your payment-card details. That information is provided directly to our third-party payment processors, whose use of your personal information is governed by their Privacy Policy. These payment processors adhere to the standards set by PCI-DSS as managed by the PCI Security Standards Council, which is a joint effort of brands such as Visa, Mastercard, American Express and Discover. PCI-DSS requirements help ensure the secure handling of payment information.
 
-* **MailerLite**
+- **Stripe**: its Privacy Policy can be viewed at [https://stripe.com/us/privacy](https://stripe.com/us/privacy)
+- **Bold**: its Personal Data Processing Policy can be viewed at [https://bold.co/legal/privacidad-datos-personales](https://bold.co/legal/privacidad-datos-personales)
 
-Their Privacy Policy can be viewed at https://www.mailerlite.com/legal/privacy-policy
+#### Behavioral Remarketing {#s-behavioral-remarketing}
 
-#### **Payments**
+Verifik uses remarketing services to advertise to You after You have accessed or visited our Service. We and our third-party providers use cookies and non-cookie technologies to help us recognize your Device and understand how You use our Service, so that we can improve our Service to reflect your interests and serve You ads that are likely to be of more interest to You.
 
-We may provide paid products and/or services within the Service. In that case, we may use third-party services for payment processing (e.g. payment processors).
+These third-party providers collect, store, use, process and transfer information about your activity on our Service in accordance with their Privacy Policies and to enable us to:
 
-We will not store or collect Your payment card details. That information is provided directly to Our third-party payment processors whose use of Your personal information is governed by their Privacy Policy. These payment processors adhere to the standards set by PCI-DSS as managed by the PCI Security Standards Council, which is a joint effort of brands like Visa, Mastercard, American Express and Discover. PCI-DSS requirements help ensure the secure handling of payment information.
+- Measure and analyze traffic and browsing activity on our Service.
+- Show You ads for our products and/or services on third-party websites or applications.
+- Measure and analyze the performance of our advertising campaigns.
 
-* **Stripe**
+Some of these third-party providers may use non-cookie technologies that may not be affected by browser settings that block cookies. Your browser may not permit You to block such technologies. You can use the following third-party tools to decline the collection and use of information for the purpose of serving You interest-based advertising:
 
-Their Privacy Policy can be viewed at https://stripe.com/us/privacy
+- The NAI opt-out platform: [http://www.networkadvertising.org/choices/](http://www.networkadvertising.org/choices/)
+- The EDAA opt-out platform: [http://www.youronlinechoices.com/](http://www.youronlinechoices.com/)
+- The DAA opt-out platform: [http://optout.aboutads.info/?c=2&lang=EN](http://optout.aboutads.info/?c=2&lang=EN)
 
-* **ePayco**
+You may opt out of all personalized advertising by enabling privacy features on your mobile device, such as Limit Ad Tracking (iOS) and Opt out of Ads Personalization (Android). See your mobile device's help system for more information.
 
-Their Privacy Policy can be viewed at https://epayco.com/tratamiento-de-datos/
+We may share information, such as hashed email addresses (if available) or other online identifiers collected on our Service, with these third-party providers. This allows our third-party providers to recognize You and deliver ads to You across devices and browsers. To read more about the technologies used by these third-party providers and their cross-device capabilities, please see the Privacy Policy of each provider listed below.
 
-#### **Behavioral Remarketing**
+The third-party providers we use are:
 
-The Company uses remarketing services to advertise to You after You accessed or visited our Service. We and Our third-party vendors use cookies and non-cookie technologies to help Us recognize Your Device and understand how You use our Service so that We can improve our Service to reflect Your interests and serve You advertisements that are likely to be of more interest to You.
+- **Google Ads (AdWords)**
 
-These third-party vendors collect, store, use, process and transfer information about Your activity on Our Service in accordance with their Privacy Policies and to enable Us to:
+The Google Ads (AdWords) remarketing service is provided by Google LLC.
 
-* Measure and analyze traffic and browsing activity on Our Service
+You can opt out of Google Analytics for Display Advertising and customize ads on the Google Display Network by visiting the Google Ads Settings page: [http://www.google.com/settings/ads](http://www.google.com/settings/ads)
 
-* Show advertisements for our products and/or services to You on third-party websites or apps
+Google also recommends installing the Google Analytics Opt-out Browser Add-on ([https://tools.google.com/dlpage/gaoptout](https://tools.google.com/dlpage/gaoptout)) for your web browser. The Google Analytics Opt-out Browser Add-on provides visitors with the ability to prevent their data from being collected and used by Google Analytics.
 
-* Measure and analyze the performance of Our advertising campaigns
+For more information about Google's privacy practices, please visit the Google Privacy & Terms web page: [https://policies.google.com/privacy](https://policies.google.com/privacy)
 
-Some of these third-party vendors may use non-cookie technologies that may not be impacted by browser settings that block cookies. Your browser may not permit You to block such technologies. You can use the following third-party tools to decline the collection and use of information for the purpose of serving You interest-based advertising:
+- **YouTube Ads (Google Display)**
 
-* The NAI's opt-out platform: http://www.networkadvertising.org/choices/
+Its Privacy Policy can be viewed at [https://policies.google.com/privacy](https://policies.google.com/privacy)
 
-* The EDAA's opt-out platform: http://www.youronlinechoices.com/
+## 9. International Data Transfers {#s-9}
 
-* The DAA's opt-out platform: http://optout.aboutads.info/?c=2&lang=EN
+### 9.1 Data under Verifik's responsibility {#s-9-1}
 
-You may opt-out of all personalized advertising by enabling privacy features on Your mobile device such as Limit Ad Tracking (iOS) and Opt Out of Ads Personalization (Android). See Your mobile device Help system for more information.
+Depending on the operation, Personal Data may be processed in the United States, where the principal infrastructure of our hosting providers is located (see section [8.3](#s-8-3)), in Colombia, where Say Shannon Colombia SAS operates as reseller of the Services, or be accessible from another jurisdiction. Where the communication or access constitutes a regulated international transfer, we will apply the mechanism that corresponds to the flow and to applicable law, such as an adequacy decision, valid contractual safeguards or another available legal route. Where applicable, the Data Subject may request information about the safeguards and a copy of them through the channel in section [18](#s-18).
 
-We may share information, such as hashed email addresses (if available) or other online identifiers collected on Our Service with these third-party vendors. This allows Our third-party vendors to recognize and deliver You ads across devices and browsers. To read more about the technologies used by these third-party vendors and their cross-device capabilities please refer to the Privacy Policy of each vendor listed below.
+### 9.2 Data processed on behalf of Customers {#s-9-2}
 
-The third-party vendors We use are:
+Cross-border Processing on behalf of a Customer is governed by its documented instructions, the applicable agreement and the relevant legislation. The parties determine which mechanism corresponds to each flow, including those that involve access or processing by a Sub-processor. Where the law distinguishes between a disclosure to another Controller and a transmission to a Processor, the requirements specific to each operation will apply.
 
-* **Google Ads (AdWords)**
+## 10. Retention and Deletion of Data {#s-10}
 
-Google Ads (AdWords) remarketing service is provided by Google Inc.
+The retention periods and criteria differ depending on whether Verifik acts as Controller or as Processor.
 
-You can opt-out of Google Analytics for Display Advertising and customize the Google Display Network ads by visiting the Google Ads Settings page:
+### 10.1 Verifik as Controller {#s-10-1}
 
-http://www.google.com/settings/ads
+We retain the Personal Data for which we are Controller only for as long as necessary for the purposes described in this Policy, according to the following criteria:
 
-Google also recommends installing the Google Analytics Opt-out Browser Add-on - https://tools.google.com/dlpage/gaoptout - for your web browser. Google Analytics Opt-out Browser Add-on provides visitors with the ability to prevent their data from being collected and used by Google Analytics.
+- **Account and commercial-relationship data:** while the Account is active or the relationship with the Customer continues. It is deleted immediately when the Account is closed.
+- **Billing and payment data:** the name, email address, address and company name are retained until the Account is closed, except for records that the law requires to be retained (for example, for tax and accounting obligations). Verifik does not retain payment-card data; the payment providers (Stripe and Bold) hold it.
+- **Usage Data:** retained for internal analysis purposes for twelve (12) months, except where we are legally required to retain it for longer periods.
+- **Security and access records:** retained in accordance with applicable legal and regulatory requirements.
+- **Marketing data:** until You object or withdraw your authorization to receive commercial communications; we will retain only the record necessary to honor your decision.
+- **Communications and support:** until the Customer requests the deletion of its data.
 
-For more information on the privacy practices of Google, please visit the Google Privacy & Terms web page: https://policies.google.com/privacy
+When the purpose that justifies retention ends and any applicable legal obligation expires, the data will be deleted or, where appropriate, anonymized.
 
-* **Facebook**
+### 10.2 Verifik as Processor {#s-10-2}
 
-Facebook remarketing service is provided by Facebook Inc.
+The data of a query comprises the input data sent or collected in order to carry out the verification and the results generated for the Customer. Its retention is determined in accordance with the contracted Service, the Customer's documented instructions, the applicable agreement and the law, under the following rules:
 
-You can learn more about interest-based advertising from Facebook by visiting this page: https://www.facebook.com/help/516147308587266
+- **Configuration by the Customer:** the Customer may configure the retention policy at account, project and flow level, with three modes: «store» (files are retained for the number of hours defined by the Customer or, if no period is defined, until manual deletion or a change of policy), «ephemeral» (images are retained temporarily during the session and are deleted when the notification is delivered to the Customer or the session ends) and «none» (documents are processed in memory and images are not stored permanently). Settings may be defined by data type: document images, facial images, data extracted by OCR and document proof-of-life photographs. A less restrictive configuration cannot override a more restrictive configuration defined at a higher level.
+- **Default rule:** unless the Customer configures otherwise, the retention mode is «store», with no defined period, so the data is retained until the Customer deletes it or until termination of the agreement with the Customer, subject to the specific rule for Facial Recognition and SmartEnroll indicated below.
+- **Facial Recognition and SmartEnroll (traditional biometrics):** unless the Customer configures a different retention mode or period or deletes them earlier through the API, the data processed through the Facial Recognition API and SmartEnroll, including Biometric Templates and facial images of End Users, is retained while the Customer's Account remains active and for up to thirty (30) days after the Account is closed, and is then deleted.
+- **Notification window:** in the «ephemeral» and «none» modes, the data is retained for a minimum of 24 hours (configurable up to 72 hours) in order to ensure delivery of the notifications (webhooks) to the Customer before deletion.
+- **Data extracted by OCR in SmartEnroll:** the full OCR extraction is retained in encrypted form and is automatically deleted after thirty (30) days; a record with the masked data and the document number is retained for audit purposes.
+- **Deletion at the Customer's request:** the Customer may at any time, through the API, delete the images of a validation, all data and images of a registered person or, in bulk, the data of a project that is older than a specified date.
+- **Termination of the agreement:** the personal data of End Users will remain confidential for the term of the agreement with the Customer and will be deleted upon termination of that agreement, unless a legal obligation requires its retention. In the case of Facial Recognition and SmartEnroll data, deletion is completed within thirty (30) days after the Customer's Account is closed, in accordance with the rule above. In that case, use of the retained data will be limited to compliance with that obligation.
+- **HumanAuthn:** Customers that use HumanAuthn are not subject to the retention of biometric data, because HumanAuthn does not generate or store Biometric Templates or facial images of the End User. Biometric Templates exist only in the traditional biometrics services (see section [13.1](#s-13-1)).
+- **SmartCHECK and Database Screening queries:** queries to official lists and databases are not deleted immediately after the result is delivered to the Customer. The delivered result is automatically deleted after approximately thirty (30) days. The query record, including the input data (for example, the document number), is retained in the Customer's request history, with no automatic deletion period. The result obtained from the official source may be retained in a shared cache, not associated with a Customer, in order to serve later queries for the same identifier, until the source is updated or queried again. The Customer can consult this history in the dashboard. This retention is not covered by SmartEnroll's configurable retention policy.
 
-To opt-out from Facebook's interest-based ads, follow these instructions from Facebook: https://www.facebook.com/help/568137493302217
+Backup copies and logs that contain query data will be managed according to the obligations that apply to that data. Backup copies are rotated monthly.
 
-Facebook adheres to the Self-Regulatory Principles for Online Behavioural Advertising established by the Digital Advertising Alliance. You can also opt-out from Facebook and other participating companies through the Digital Advertising Alliance in the USA (http://www.aboutads.info/choices/), the Digital Advertising Alliance of Canada in Canada (http://youradchoices.ca/) or the European Interactive Digital Advertising Alliance in Europe (http://www.youronlinechoices.eu/), or opt-out using your mobile device settings.
+## 11. Information Security {#s-11}
 
-For more information on the privacy practices of Facebook, please visit Facebook's Data Policy: https://www.facebook.com/privacy/explanation
+We apply technical and organizational measures designed to protect Personal Data against unauthorized access, disclosure, alteration or loss, taking into account the nature of the data and the risks of the Processing. In the event of an incident, communications to Data Subjects or to the authority will be made where the law requires them.
 
-* **YouTube Ads (Google Display)**
+When Verifik acts as Processor, it notifies the Customer of incidents that affect the Personal Data processed on the Customer's behalf on the terms required by the law and the applicable agreement, and provides the corresponding assistance.
 
-Their Privacy Policy can be viewed at https://policies.google.com/privacy
+## 12. Rights of Data Subjects {#s-12}
 
-### **GDPR Privacy**
+### 12.1 Data under Verifik's responsibility {#s-12-1}
 
-#### **Legal Basis for Processing Personal Data under GDPR**
+Under applicable law, the Data Subject may request access to the Data Subject's Personal Data, its rectification, updating, erasure, restriction or portability, object to certain processing, and withdraw consent where consent is the basis of the Processing. The particulars of each jurisdiction are set out in section [14](#s-14).
 
-We may process Personal Data under the following conditions:
+Requests may be submitted through the channel in section [18](#s-18). Where appropriate, we may request the minimum information necessary to verify the identity of the requester or the authority of a person acting on the requester's behalf. We will respond within the applicable legal period and will indicate, where applicable, the reasons for a limitation or denial and the available avenues of complaint.
 
-* **Consent:** You have given Your consent for processing Personal Data for one or more specific purposes.
+### 12.2 Data processed on behalf of Customers {#s-12-2}
 
-* **Performance of a contract:** Provision of Personal Data is necessary for the performance of an agreement with You and/or for any pre-contractual obligations thereof.
+If your data was processed as part of a verification requested by a Customer, You may direct your request to the Customer that acts as Controller. If Verifik receives the request, it will handle it in accordance with the obligations that apply to it, including referring it to the Customer or assisting in the response where appropriate.
 
-* **Legal obligations:** Processing Personal Data is necessary for compliance with a legal obligation to which the Company is subject.
+## 13. Sensitive Data and Biometric Data {#s-13}
 
-* **Vital interests:** Processing Personal Data is necessary in order to protect Your vital interests or of another natural person.
+Verifik offers two types of facial technologies, with a different treatment of Biometric Data. The retention periods that apply to images, Biometric Templates, identity-document data or the results of a query are determined in accordance with section [10](#s-10).
 
-* **Public interests:** Processing Personal Data is related to a task that is carried out in the public interest or in the exercise of official authority vested in the Company.
+### 13.1 Traditional biometrics and HumanAuthn {#s-13-1}
 
-* **Legitimate interests:** Processing Personal Data is necessary for the purposes of the legitimate interests pursued by the Company.
+**Traditional biometrics.** In Verifik's facial-recognition services (including the registration of persons and collections, 1:N facial search, 1:1 verification against a registered person, and deduplication), as well as in SmartEnroll, SmartAccess, facial comparison and liveness detection, Verifik generates and stores, on behalf of and under the instructions of the Customer, Biometric Templates and facial images of the End User for purposes of registration or enrollment, search, matching and authentication. This data is retained in accordance with the Customer's configuration and the rules in section [10.2](#s-10-2): by default, for up to thirty (30) days after the Customer's Account is closed, after which it is deleted, and it may be deleted earlier at the Customer's request.
 
-In any case, the Company will gladly help to clarify the specific legal basis that applies to the processing, and in particular whether the provision of Personal Data is a statutory or contractual requirement, or a requirement necessary to enter into a contract.
+**HumanAuthn.** HumanAuthn performs 1:1 facial verification with liveness without storing Biometric Templates, feature vectors or facial images. Instead, it uses stored randomness and cryptographic operations conditioned by the face, so that the system does not reveal biometric information beyond the authentication result. For that reason, Customers that use HumanAuthn are not subject to the retention of biometric data: Biometric Templates exist only in the traditional biometrics services.
 
-#### **Your Rights under the GDPR**
+### 13.2 Processing as Controller {#s-13-2}
 
-The Company undertakes to respect the confidentiality of Your Personal Data and to guarantee You can exercise Your rights.
+Where an operation of our own requires Sensitive Data, the Processing must be limited to the data necessary for the purpose that was disclosed and must meet the general legal basis and the additional condition required by law. If explicit consent is required, it will be requested separately and in accordance with the applicable requirements.
 
-You have the right under this Privacy Policy, and by law if You are within the EU, to:
+### 13.3 Processing as Processor {#s-13-3}
 
-* **Request access to Your Personal Data.** The right to access, update or delete the information We have on You. Whenever made possible, you can access, update or request deletion of Your Personal Data directly within Your account settings section. If you are unable to perform these actions yourself, please contact Us to assist You. This also enables You to receive a copy of the Personal Data We hold about You.
+Depending on the Service and the Customer's documented instructions, we may process photographs, videos, Biometric Templates, data extracted from identity documents and data resulting from facial-comparison, authentication or presence-detection operations. An image may constitute Biometric Data when it is subjected to the technical processing provided for in applicable law.
 
-* **Request correction of the Personal Data that We hold about You.** You have the right to have any incomplete or inaccurate information We hold about You corrected.
+We may also process, on behalf of the Customer, other categories that may be Sensitive Data or data subject to special protection under applicable law, such as information on affiliation to health and social-security systems and the criminal, judicial or police records described in section [4.2](#s-4-2).
 
-* **Object to processing of Your Personal Data.** This right exists where We are relying on a legitimate interest as the legal basis for Our processing and there is something about Your particular situation, which makes You want to object to our processing of Your Personal Data on this ground. You also have the right to object where We are processing Your Personal Data for direct marketing purposes.
+It is for the Customer to inform Data Subjects and to determine the legal basis and the additional conditions required, including specific authorizations where they apply. Verifik uses the data received for the business verification entrusted to it, in accordance with the documented instructions and the applicable conditions of access, retention and deletion.
 
-* **Request erasure of Your Personal Data.** You have the right to ask Us to delete or remove Personal Data when there is no good reason for Us to continue processing it.
+## 14. Jurisdiction-Specific Provisions {#s-14}
 
-* **Request the transfer of Your Personal Data.** We will provide to You, or to a third-party You have chosen, Your Personal Data in a structured, commonly used, machine-readable format. Please note that this right only applies to automated information which You initially provided consent for Us to use or where We used the information to perform a contract with You.
+### 14.1 General Data Protection Regulation (GDPR) {#s-14-1}
 
-* **Withdraw Your consent.** You have the right to withdraw Your consent on using your Personal Data. If You withdraw Your consent, We may not be able to provide You with access to certain specific functionalities of the Service.
+This section applies to Processing subject to Regulation (EU) 2016/679 (GDPR), according to its territorial-scope criteria in the European Economic Area (EEA). These include Processing in the context of the activities of an establishment in the EEA and, in certain cases, the offering of goods or services to persons who are in the EEA or the monitoring of their behavior there. The Processing of biometric data for the purpose of uniquely identifying a person requires, in addition to a basis under Article 6, a condition under Article 9.
 
-#### **Exercising of Your GDPR Data Protection Rights**
+#### Legal basis for the processing of Personal Data under the GDPR {#s-legal-basis-gdpr}
 
-You may exercise Your rights of access, rectification, cancellation and opposition by contacting Us. Please note that we may ask You to verify Your identity before responding to such requests. If You make a request, We will try our best to respond to You as soon as possible.
+When it acts as Controller and the Regulation applies, Verifik may process Personal Data under the following conditions of Article 6:
 
-You have the right to complain to a Data Protection Authority about Our collection and use of Your Personal Data. For more information, if You are in the European Economic Area (EEA), please contact Your local data protection authority in the EEA.
+- **Consent:** You have given your consent for Personal Data to be processed for one or more specific purposes.
+- **Performance of a contract:** the provision of Personal Data is necessary for the performance of an agreement with You and/or for any pre-contractual obligation thereof.
+- **Legal obligations:** the processing of Personal Data is necessary for compliance with a legal obligation to which Verifik is subject.
+- **Vital interests:** the processing of Personal Data is necessary to protect your vital interests or those of another natural person.
+- **Public interest:** the processing of Personal Data is related to a task carried out in the public interest or in the exercise of official authority vested in Verifik.
+- **Legitimate interests:** the processing of Personal Data is necessary for the purposes of the legitimate interests pursued by Verifik, provided that your interests or fundamental rights and freedoms do not override those interests.
 
-### **CCPA/CPRA Privacy Notice**
+In any event, Verifik will help You clarify the specific legal basis that applies to the processing and, in particular, whether the provision of Personal Data is a statutory or contractual requirement, or a requirement necessary to enter into a contract.
 
-This privacy notice section for California residents supplements the information contained in Our Privacy Policy and it applies solely to all visitors, users, and others who reside in the State of California.
+#### Your rights under the GDPR {#s-your-rights-under-the-gdpr}
 
-#### **Categories of Personal Information Collected**
+Verifik undertakes to respect the confidentiality of your Personal Data and to ensure that You can exercise your rights. Under the conditions of Articles 12 to 22 of the GDPR, You have the right to:
 
-We collect information that identifies, relates to, describes, references, is capable of being associated with, or could reasonably be linked, directly or indirectly, with a particular Consumer or Device. The following is a list of categories of personal information which we may collect or may have been collected from California residents within the last twelve (12) months.
+- **Request access to your Personal Data.** The right to access, update or delete the information we hold about You. Whenever possible, You can access, update or request deletion of your Personal Data directly within your Account settings section. If You are unable to perform these actions yourself, contact us to assist You. This also enables You to receive a copy of the Personal Data we hold about You.
+- **Request correction of the Personal Data that we hold about You.** You have the right to have any incomplete or inaccurate information we hold about You corrected.
+- **Object to processing of your Personal Data.** This right exists where we rely on a legitimate interest as the legal basis for our processing and there is something about your particular situation that makes You want to object to that processing. You also have the right to object where we process your Personal Data for direct-marketing purposes.
+- **Request erasure of your Personal Data.** You have the right to ask us to delete or remove Personal Data where there is no good reason for us to continue processing it.
+- **Request restriction of processing** in the cases provided for in Article 18 of the GDPR.
+- **Request the transfer of your Personal Data.** We will provide to You, or to a third party You have chosen, your Personal Data in a structured, commonly used, machine-readable format. This right only applies to automated information that You initially authorized us to use or that we used to perform a contract with You.
+- **Withdraw your consent.** You have the right to withdraw your consent to the use of your Personal Data, without affecting the lawfulness of Processing carried out before the withdrawal. If You withdraw your consent, we may not be able to provide You with access to certain specific features of the Service.
+- **Not to be subject to solely automated decisions** with legal effects or similarly significant effects, where applicable, and to exercise the safeguards provided for in Article 22 of the GDPR.
 
-Please note that the categories and examples provided in the list below are those defined in the CCPA/CPRA. This does not mean that all examples of that category of personal information were in fact collected by Us, but reflects our good faith belief to the best of Our knowledge that some of that information from the applicable category may be and may have been collected. For example, certain categories of personal information would only be collected if You provided such personal information directly to Us.
+#### Exercising your data-protection rights under the GDPR {#s-exercising-gdpr-rights}
 
-* **Category A: Identifiers.**
+You may exercise your rights by writing to [legal@verifik.co](mailto:legal@verifik.co). We may ask You to verify your identity before responding to such requests. We will respond as soon as possible and, in any event, within the one-month period provided in Article 12 of the GDPR, which may be extended in the cases that Article permits.
 
-Examples: A real name, alias, postal address, unique personal identifier, online identifier, Internet Protocol address, email address, account name, driver's license number, passport number, or other similar identifiers.
+You have the right to lodge a complaint with a data-protection authority about our collection and use of your Personal Data. For more information, if You are in the European Economic Area (EEA), please contact your local data-protection authority.
 
-Collected: Yes.
+#### Verifik as Processor under the GDPR {#s-verifik-as-processor-under-the-gdpr}
 
-* **Category B: Personal information categories listed in the California Customer Records statute (Cal. Civ. Code § 1798.80(e)).**
+Where a Customer subject to the GDPR engages Verifik as Processor, Processing on behalf of that Customer is governed by an agreement that complies with Article 28. That agreement governs documented instructions, confidentiality, security, the use of Sub-processors and assistance to the Customer in responding to rights requests and complying with its obligations. The Customer determines the legal basis and, for biometric matching aimed at uniquely identifying a person, the applicable additional condition of Article 9. The Customer provides Data Subjects with the corresponding information about the verifications it requests.
 
-Examples: A name, signature, Social Security number, physical characteristics or description, address, telephone number, passport number, driver's license or state identification card number, insurance policy number, education, employment, employment history, bank account number, credit card number, debit card number, or any other financial information, medical information, or health insurance information. Some personal information included in this category may overlap with other categories.
+Where there is a regulated transfer outside the EEA, including onward transfers to Sub-processors, the corresponding mechanism of Chapter V will apply, as indicated in section [9](#s-9).
 
-Collected: Yes.
+### 14.2 Colombia {#s-14-2}
 
-* **Category C: Protected classification characteristics under California or federal law.**
+For the Colombian market, Verifik's Services are marketed through Verifik LLC and its affiliated, reseller, associated or related companies, such as Say Shannon Colombia SAS, reseller of Verifik's Services in Colombia.
 
-Examples: Age (40 years or older), race, color, ancestry, national origin, citizenship, religion or creed, marital status, medical condition, physical or mental disability, sex (including gender, gender identity, gender expression, pregnancy or childbirth and related medical conditions), sexual orientation, veteran or military status, genetic information (including familial genetic information).
+Where Law 1581 of 2012 applies, the Processing is governed by that law, its regulations compiled in Decree 1074 of 2015 (which incorporates Decree 1377 of 2013) and the special rules that apply. The Data Subject's prior, informed authorization is required, except for a legal exception. Where Sensitive Data is requested, the Data Subject will be informed that answering questions about it is optional, and explicit authorization will be obtained where it applies.
 
-Collected: No.
+The Data Subject may know, update and rectify the Data Subject's data, request proof of authorization where that is required, know the use given to the data and access it free of charge on the legal terms. The Data Subject may request revocation of the authorization or erasure where they apply.
 
-* **Category D: Commercial information.**
+Inquiries and complaints are submitted by email to [legal@verifik.co](mailto:legal@verifik.co). Inquiries will be answered within ten (10) business days from the date of receipt; where it is not possible to answer them within that period, the interested party will be informed of the reason for the delay and the date on which the inquiry will be answered, which will not exceed five (5) business days after the first period expires. Complaints will be answered within a maximum of fifteen (15) business days from the day after receipt; where it is not possible to answer them within that period, the interested party will be informed of the reason for the delay and the date on which the complaint will be answered, which will not exceed eight (8) business days after the first period expires. In order to file a complaint with the Superintendencia de Industria y Comercio, the inquiry or complaint procedure before the Controller or Processor, as applicable, must first be exhausted.
 
-Examples: Records and history of products or services purchased or considered.
+International transfers to another Controller are governed by Article 26 of Law 1581. International transmissions to a Processor acting on behalf of the Controller are governed by the transmission regime and by the corresponding contract where applicable.
 
-Collected: Yes.
+### 14.3 Panama {#s-14-3}
 
-* **Category E: Biometric Information.**
+Where the Panamanian regime applies, the Processing is governed by Law 81 of 2019 and Executive Decree 285 of 2021. The Data Subject may exercise the rights of access, rectification, cancellation, objection and portability on the conditions provided by those rules and may file a complaint with the Autoridad Nacional de Transparencia y Acceso a la Información (ANTAI).
 
-Examples: Facial images, selfies, face templates, and similar data used for liveness detection and identity verification.
+International communications subject to this regime must meet the applicable Panamanian conditions, including the level of protection of the destination, adequate safeguards or the corresponding legal exception. ANTAI has adopted model contractual clauses that may be used in flows that meet the corresponding requirements.
 
-Collected: **Yes, when You or Your end users use identity verification features.** We process biometric information solely to provide verification and authentication services to our business customers and their end users, and so those records can appear in the customer's account on our platform. Verifik does not collect this information for its own use. **We do not sell biometric information, and we are not interested in selling it, to anyone.** We do not share biometric information for cross-context behavioral advertising.
+### 14.4 California CCPA/CPRA {#s-14-4}
 
-* **Category F: Internet or other similar network activity.**
+This privacy-notice section for California residents supplements the information contained in this Policy and applies to the extent Verifik is subject to the California Consumer Privacy Act, as amended by the California Privacy Rights Act (CCPA/CPRA), with respect to the personal information of a California resident. Where Verifik acts as a service provider or contractor of a business subject to that regime, the Processing is governed by the legal and contractual restrictions applicable to that role.
 
-Examples: Interaction with our Service or advertisement.
+#### Categories of personal information collected {#s-categories-of-personal-information-collected}
 
-Collected: Yes.
+We collect information that identifies, relates to, describes, references, is capable of being associated with, or could reasonably be linked, directly or indirectly, with a particular Consumer or Device. The following is a list of categories of personal information that we may collect or that may have been collected from California residents within the last twelve (12) months.
 
-* **Category G: Geolocation data.**
+The categories and examples in the list are those defined in the CCPA/CPRA. This does not mean that all examples of each category were in fact collected by Us, but reflects our good-faith belief, to the best of our knowledge, that some information from the applicable category may be and may have been collected. For example, certain categories of personal information would only be collected if You provided it to us directly.
 
-Examples: Approximate physical location.
+- **Category A: Identifiers.** Examples: a real name, alias, postal address, unique personal identifier, online identifier, Internet Protocol address, email address, account name, driver's license number, passport number, or other similar identifiers. Collected: Yes.
+- **Category B: Categories of personal information listed in the California Customer Records statute (Cal. Civ. Code § 1798.80(e)).** Examples: a name, signature, Social Security number, physical characteristics or description, address, telephone number, passport number, driver's license or state identification card number, insurance policy number, education, employment, employment history, bank account number, credit card number, debit card number, or any other financial information, medical information, or health insurance information. Some personal information included in this category may overlap with other categories. Collected: Yes.
+- **Category C: Protected classification characteristics under California or federal law.** Examples: age (40 years or older), race, color, ancestry, national origin, citizenship, religion or creed, marital status, medical condition, physical or mental disability, sex, sexual orientation, veteran or military status, genetic information. Collected: No.
+- **Category D: Commercial information.** Examples: records and history of products or services purchased or considered. Collected: Yes.
+- **Category E: Biometric information.** Examples: facial images, selfies, facial Biometric Templates and similar data used for liveness detection and identity verification. Collected: Yes, when You or your End Users use traditional-biometrics identity-verification features. We process biometric information solely to provide verification and authentication services to our business Customers and their End Users, and so that those records can be displayed in the Customer's account on our platform. Verifik does not collect this information for its own use. HumanAuthn does not store Biometric Templates or facial images. We do not sell biometric information and we have no interest in selling it to anyone. We do not share biometric information for cross-context behavioral advertising.
+- **Category F: Internet or other similar network activity.** Examples: interaction with our Service or advertisements. Collected: Yes.
+- **Category G: Geolocation data.** Examples: approximate physical location. Collected: Yes, only the approximate location derived from the IP address through analytics tools.
+- **Category H: Sensory data.** Examples: audio, electronic, visual, thermal, olfactory, or similar information. Collected: No.
+- **Category I: Professional or employment-related information.** Examples: current or past job history or performance evaluations. Collected: No.
+- **Category J: Non-public education information** (per the Family Educational Rights and Privacy Act, 20 U.S.C. Section 1232g, 34 C.F.R. Part 99). Examples: education records of a student maintained by an educational institution. Collected: No.
+- **Category K: Inferences drawn from other personal information.** Examples: profile reflecting a person's preferences, characteristics, psychological trends, predispositions, behavior, attitudes, intelligence, abilities, and aptitudes. Collected: No.
+- **Category L: Sensitive personal information.** Examples: account log-in and password information. Collected: Yes.
 
-Collected: No.
+The foregoing categories refer to information that Verifik collects as a business. The information that Verifik processes as a service provider on behalf of its Customers (for example, background checks, public professional or academic information, IP-derived geolocation or vehicle data) is described in section [4.2](#s-4-2) and is governed by the agreement with the Customer.
 
-* **Category H: Sensory data.**
+#### Identity-verification data (biometric and identity documents) {#s-identity-verification-data}
 
-Examples: Audio, electronic, visual, thermal, olfactory, or similar information.
+Verifik processes biometric information and identity-document or legal-document data (including identification images, selfies, facial Biometric Templates and data extracted from identity documents) solely to provide verification and related services to our business Customers and for their convenience on our platform. We do not collect this information for Verifik's own use. Verifik does not sell biometric information or identification data used in its identity-verification services and has not sold that data in the last 12 months. This covers images of identity documents or other legal documents, identification documents issued by authorities, selfies submitted for verification, facial Biometric Templates and the data extracted from those documents for verification. Verifik also does not share this data for cross-context behavioral advertising.
 
-Collected: No.
+Under the CCPA/CPRA, personal information does not include:
 
-* **Category I: Professional or employment-related information.**
+- publicly available information from government records;
+- deidentified or aggregated consumer information; or
+- information excluded from the scope of the CCPA/CPRA, such as health or medical information covered by the Health Insurance Portability and Accountability Act of 1996 (HIPAA) and the California Confidentiality of Medical Information Act (CMIA) or clinical-trial data, and personal information covered by certain sector-specific privacy laws, including the Fair Credit Reporting Act (FCRA), the Gramm-Leach-Bliley Act (GLBA), the California Financial Information Privacy Act (FIPA) and the Driver's Privacy Protection Act of 1994.
 
-Examples: Current or past job history or performance evaluations.
-
-Collected: No.
-
-* **Category J: Non-public education information (per the Family Educational Rights and Privacy Act (20 U.S.C. Section 1232g, 34 C.F.R. Part 99)).**
-
-Examples: Education records directly related to a student maintained by an educational institution or party acting on its behalf, such as grades, transcripts, class lists, student schedules, student identification codes, student financial information, or student disciplinary records.
-
-Collected: No.
-
-* **Category K: Inferences drawn from other personal information.**
-
-Examples: Profile reflecting a person's preferences, characteristics, psychological trends, predispositions, behavior, attitudes, intelligence, abilities, and aptitudes.
-
-Collected: No.
-
-* **Category L: Sensitive personal information.**
-
-Examples: Account login and password information, geolocation data.
-
-Collected: Yes.
-
-
-#### **Identity verification data (biometric and identity documents)**
-
-Verifik processes biometric information and identity or legal document data (including ID images, selfies, face templates, and data extracted from identity documents) only to provide verification and related services to our business customers and for their convenience on our platform. We do not collect this information for Verifik's own use. We **do not sell** this information and are **not interested in selling it** to anyone. We **do not share** this information for cross-context behavioral advertising.
-
-Under CCPA/CPRA, personal information does not include:
-
-* Publicly available information from government records
-
-* Deidentified or aggregated consumer information
-
-* Information excluded from the CCPA/CPRA's scope, such as:
-
-  * Health or medical information covered by the Health Insurance Portability and Accountability Act of 1996 (HIPAA) and the California Confidentiality of Medical Information Act (CMIA) or clinical trial data
-
-  * Personal Information covered by certain sector-specific privacy laws, including the Fair Credit Reporting Act (FRCA), the Gramm-Leach-Bliley Act (GLBA) or California Financial Information Privacy Act (FIPA), and the Driver's Privacy Protection Act of 1994
-
-#### **Sources of Personal Information**
+#### Sources of personal information {#s-sources-of-personal-information}
 
 We obtain the categories of personal information listed above from the following categories of sources:
 
-* **Directly from You.** For example, from the forms You complete on our Service, preferences You express or provide through our Service, or from Your purchases on our Service.
+- **Directly from You.** For example, from the forms You complete on our Service, preferences You express or provide through our Service, or from your purchases on our Service.
+- **Indirectly from You.** For example, from observing your activity on our Service.
+- **Automatically from You.** For example, through cookies that We or our Service Providers set on your Device while You navigate our Service.
+- **From Service Providers.** For example, third-party vendors to monitor and analyze the use of our Service, to provide or deliver advertising, for payment processing, or other third-party vendors that we use to provide the Service to You.
 
-* **Indirectly from You.** For example, from observing Your activity on our Service.
+#### Use of personal information {#s-use-of-personal-information}
 
-* **Automatically from You.** For example, through cookies We or our Service Providers set on Your Device as You navigate through our Service.
+We may use or disclose the personal information we collect for “commercial purposes” or “business purposes” (as defined in the CCPA/CPRA), which may include the following examples:
 
-* **From Service Providers.** For example, third-party vendors to monitor and analyze the use of our Service, third-party vendors to provide advertising on our Service, third-party vendors to deliver targeted advertising to You, third-party vendors for payment processing, or other third-party vendors that We use to provide the Service to You.
+- To operate our Service and provide You with our Service.
+- To provide You with support and to respond to your inquiries, including to investigate and address your concerns and monitor and improve our Service.
+- To fulfill the reason for which You provided the information. For example, if You share your contact information to ask a question about our Service, we will use that information to respond to your inquiry; if You provide your information to purchase a product or service, we will use it to process your payment.
+- To respond to law-enforcement requests and as required by applicable law, court order, or governmental regulations.
+- As described to You when collecting your personal information or as otherwise set forth in the CCPA/CPRA.
+- For internal administrative and auditing purposes.
+- To detect security incidents and protect against malicious, deceptive, fraudulent or illegal activity, including, when necessary, to prosecute those responsible for such activities.
+- Other one-time uses.
 
-#### **Use of Personal Information**
+The examples above are illustrative and not exhaustive. For more detail on how we use this information, please see section [5](#s-5). If we decide to collect additional categories of personal information or use the personal information we collected for materially different, unrelated, or incompatible purposes, we will update this Privacy Policy.
 
-We may use or disclose personal information We collect for "business purposes" or "commercial purposes" (as defined under the CCPA/CPRA), which may include the following examples:
+#### Disclosure of personal information {#s-disclosure-of-personal-information}
 
-* To operate our Service and provide You with Our Service.
+We may use or disclose, and may have used or disclosed in the last twelve (12) months, the following categories of personal information for commercial or business purposes:
 
-* To provide You with support and to respond to Your inquiries, including to investigate and address Your concerns and monitor and improve our Service.
+- Category A: Identifiers.
+- Category B: Categories of personal information listed in the California Customer Records statute (Cal. Civ. Code § 1798.80(e)).
+- Category D: Commercial information.
+- Category E: Biometric information.
+- Category F: Internet or other similar network activity.
+- Category L: Sensitive personal information.
 
-* To fulfill or meet the reason You provided the information. For example, if You share Your contact information to ask a question about our Service, We will use that personal information to respond to Your inquiry. If You provide Your personal information to purchase a product or service, We will use that information to process Your payment and facilitate delivery.
+The categories listed are those defined in the CCPA/CPRA. This does not mean that all examples of that category were in fact disclosed, but reflects our good-faith belief that some information from the applicable category may be and may have been disclosed.
 
-* To respond to law enforcement requests and as required by applicable law, court order, or governmental regulations.
+#### Sharing of personal information {#s-sharing-of-personal-information}
 
-* As described to You when collecting Your personal information or as otherwise set forth in the CCPA/CPRA.
+We may share, and have shared in the last twelve (12) months, your personal information identified in the categories above with the following categories of third parties:
 
-* For internal administrative and auditing purposes.
+- Service Providers (see section [8.3](#s-8-3)).
+- Payment processors.
+- Our affiliated and reseller companies, such as Say Shannon Colombia SAS.
+- Our business partners.
+- Third parties to whom You or your agents authorize us to disclose your personal information in connection with products or services we provide to You.
 
-* To detect security incidents and protect against malicious, deceptive, fraudulent or illegal activity, including, when necessary, to prosecute those responsible for such activities.
+We do not share biometric information or identity-document or legal-document data described in “[Identity-verification data (biometric and identity documents)](#s-identity-verification-data)” for cross-context behavioral advertising.
 
-* Other one-time uses.
+#### Sale of personal information {#s-sale-of-personal-information}
 
-Please note that the examples provided above are illustrative and not intended to be exhaustive. For more details on how we use this information, please refer to the "Use of Your Personal Data" section.
+As defined in the CCPA/CPRA, “sell” and “sale” mean selling, renting, releasing, disclosing, disseminating, making available, transferring, or otherwise communicating orally, in writing, or by electronic or other means, a Consumer's personal information by the business to a third party for valuable consideration. This means that we may have received some kind of benefit in return for sharing personal information, but not necessarily a monetary benefit.
 
-If We decide to collect additional categories of personal information or use the personal information We collected for materially different, unrelated, or incompatible purposes We will update this Privacy Policy.
+We do not sell personal information as the term sell is commonly understood. We allow Service Providers to use your personal information for the business purposes described in this Policy, for activities such as advertising, marketing and analytics, and this may be deemed a sale or a share under the CCPA/CPRA for certain categories of information. We do not sell, and have not sold in the preceding twelve (12) months, Category E (Biometric information), or personal information in Categories A or B consisting of images of identity or legal documents, government-issued identification documents, selfies submitted for verification, facial Biometric Templates, or information extracted from such documents in connection with our identity-verification services.
 
-#### **Disclosure of Personal Information**
+We may sell, and may have sold in the last twelve (12) months, the following categories of personal information (excluding the categories described in the preceding paragraph):
 
-We may use or disclose and may have used or disclosed in the last twelve (12) months the following categories of personal information for business or commercial purposes:
+- Category A: Identifiers.
+- Category B: Categories of personal information listed in the California Customer Records statute (Cal. Civ. Code § 1798.80(e)).
+- Category D: Commercial information.
+- Category F: Internet or other similar network activity.
 
-* Category A: Identifiers
+The categories listed are those defined in the CCPA/CPRA. This does not mean that all examples of that category were in fact sold, but reflects our good-faith belief that some information from the applicable category may be and may have been shared for value.
 
-* Category B: Personal information categories listed in the California Customer Records statute (Cal. Civ. Code § 1798.80(e))
+#### Sale of personal information of minors under 16 years of age {#s-sale-of-personal-information-of-minors}
 
-* Category D: Commercial information
+We do not knowingly collect personal information from minors under 16 years of age through our Service, although certain third-party websites that we link to may do so. These third-party websites have their own terms of use and privacy policies, and we encourage parents and legal guardians to monitor their children's Internet use and instruct them never to provide information on other websites without their permission.
 
-* Category E: Biometric information
+We do not sell the personal information of Consumers we actually know are less than 16 years of age, unless we receive affirmative authorization (the “right to opt in”) from the Consumer who is between 13 and 16 years of age, or from the parent or guardian of a Consumer less than 13 years of age. Consumers who opt in to the sale of personal information may opt out of future sales at any time. To exercise the right to opt out, You (or your authorized representative) may submit a request to us at [legal@verifik.co](mailto:legal@verifik.co).
 
-* Category F: Internet or other similar network activity
+If You have reason to believe that a child under 13 (or 16) years of age has provided us with personal information, please contact us with sufficient detail to enable us to delete that information.
 
-* Category L: Sensitive personal information
+#### Your rights under the CCPA/CPRA {#s-your-rights-under-the-ccpa-cpra}
 
-Please note that the categories listed above are those defined in the CCPA/CPRA. This does not mean that all examples of that category of personal information were in fact disclosed, but reflects our good faith belief to the best of our knowledge that some of that information from the applicable category may be and may have been disclosed.
+Where Verifik acts as a business subject to the regime, California residents have the following rights:
 
-Disclosure of biometric information and identity or legal document data (including ID images, selfies, face templates, and extracted document data) to service providers is solely to operate and provide our verification services to our business customers—not for sale, and not for cross-context behavioral advertising.
+- **The right to notice.** You have the right to be notified of the categories of Personal Data being collected and the purposes for which they are used.
+- **The right to know/access.** You have the right to request that we disclose information to You about our collection, use, sale, disclosure for business purposes and sharing of personal information. Once we receive and confirm your request, we will disclose to You: the categories of personal information we collected about You; the categories of sources for that information; our business or commercial purpose for collecting or selling that information; the categories of third parties with whom we share it; the specific pieces of personal information we collected about You; and, if we sold or disclosed your personal information for a business purpose, the categories of personal information sold and the categories of personal information disclosed.
+- **The right to say no to the sale or sharing of Personal Data (opt out).** You have the right to direct us not to sell or share your personal information for cross-context behavioral advertising. To submit an opt-out request, please see the section “[Do Not Sell or Share My Personal Information](#s-do-not-sell-or-share)” or write to us at [legal@verifik.co](mailto:legal@verifik.co).
+- **The right to correct Personal Data.** You have the right to correct or rectify any inaccurate personal information about You that we collect. Once we receive and confirm your request, we will use commercially reasonable efforts to correct (and direct our Service Providers to correct) your personal information, unless an exception applies.
+- **The right to limit the use and disclosure of sensitive Personal Data.** You have the right to request that we limit the use or disclosure of certain sensitive personal information that we collect about You, unless an exception applies. Please see the section “[Limit the Use or Disclosure of My Sensitive Personal Information](#s-limit-sensitive-personal-information)” or write to us at [legal@verifik.co](mailto:legal@verifik.co).
+- **The right to delete Personal Data.** You have the right to request the deletion of your Personal Data under certain circumstances, subject to certain exceptions. Once we receive and confirm your request, we will delete (and direct our Service Providers to delete) your personal information from our records, unless an exception applies. We may deny your deletion request if retaining the information is necessary for Us or our Service Providers to: complete the transaction for which we collected the personal information, provide a good or service that You requested, take actions reasonably anticipated within the context of our ongoing business relationship with You, or otherwise perform our contract with You; detect security incidents, protect against malicious, deceptive, fraudulent, or illegal activity, or prosecute those responsible for such activities; debug products to identify and repair errors that impair existing intended functionality; exercise free speech, ensure the right of another consumer to exercise their free-speech rights, or exercise another right provided for by law; comply with the California Electronic Communications Privacy Act (Cal. Penal Code § 1546 et seq.); engage in public or peer-reviewed scientific, historical, or statistical research in the public interest that adheres to all other applicable ethics and privacy laws, when the deletion may render impossible or seriously impair the achievement of such research, if You previously provided informed consent; enable solely internal uses that are reasonably aligned with your expectations based on your relationship with Us; comply with a legal obligation; or make other internal and lawful uses of that information that are compatible with the context in which You provided it.
+- **The right not to be discriminated against.** You have the right not to be discriminated against for exercising any of your consumer rights, including by: denying You goods or services; charging You different prices or rates for goods or services, including through the use of discounts or other benefits or imposing penalties; providing You a different level or quality of goods or services; or suggesting that You will receive a different price or rate for goods or services or a different level or quality of goods or services.
 
-When We disclose personal information for a business purpose or a commercial purpose, We enter a contract that describes the purpose and requires the recipient to both keep that personal information confidential and not use it for any purpose except performing the contract.
+Where regulatory requirements on automated decision-making technology for significant decisions apply, the notices and access and opt-out rights provided by that regime will apply according to its conditions and compliance timeline.
 
-#### **Share of Personal Information**
+#### Exercising your data-protection rights under the CCPA/CPRA {#s-exercising-ccpa-cpra-rights}
 
-We may share, and have shared in the last twelve (12) months, Your personal information identified in the above categories with the following categories of third parties:
+Please see the sections “[Do Not Sell or Share My Personal Information](#s-do-not-sell-or-share)” and “[Limit the Use or Disclosure of My Sensitive Personal Information](#s-limit-sensitive-personal-information)” for more information on how to opt out and limit the use of sensitive information collected.
 
-* Service Providers
+To exercise any of your rights under the CCPA/CPRA, and if You are a California resident, You may write to us at [legal@verifik.co](mailto:legal@verifik.co).
 
-* Payment processors
+Only You, or a person registered with the California Secretary of State that You authorize to act on your behalf, may make a verifiable request related to your personal information. Your request must:
 
-* Our affiliates
+- provide sufficient information that allows us reasonably to verify that You are the person about whom we collected personal information or an authorized representative; and
+- describe your request with sufficient detail that allows us to properly understand, evaluate, and respond to it.
 
-* Our business partners
+We cannot respond to your request or provide You with the required information if we cannot verify your identity or authority to make the request and confirm that the personal information relates to You.
 
-* Third party vendors to whom You or Your agents authorize Us to disclose Your personal information in connection with products or services We provide to You
+We will disclose and deliver the required information free of charge within 45 days of receiving your verifiable request. The time period may be extended once by an additional 45 days when reasonably necessary and with prior notice. Any disclosures we provide will only cover the 12-month period preceding receipt of the verifiable request. For data-portability requests, we will select a format to provide your personal information that is readily usable and should allow You to transmit the information from one entity to another entity without hindrance.
 
-We do not share biometric information or identity or legal document data described in the "Identity verification data (biometric and identity documents)" section for cross-context behavioral advertising.
+#### Do Not Sell or Share My Personal Information {#s-do-not-sell-or-share}
 
-#### **Sale of Personal Information**
+You have the right to opt out of the sale or sharing of your personal information. Once we receive and confirm a verifiable request from You, we will stop selling or sharing your personal information. To exercise your right to opt out, write to us at [legal@verifik.co](mailto:legal@verifik.co).
 
-As defined in the CCPA/CPRA, "sell" and "sale" mean selling, renting, releasing, disclosing, disseminating, making available, transferring, or otherwise communicating orally, in writing, or by electronic or other means, a Consumer's personal information by the Business to a third party for valuable consideration. This means that We may have received some kind of benefit in return for sharing personal information, but not necessarily a monetary benefit.
+The Service Providers we work with (for example, our analytics or advertising partners) may use technology on the Service that sells or shares personal information as defined by the CCPA/CPRA. If You wish to opt out of the use of your personal information for interest-based advertising and these potential sales, You may do so by following the instructions below. Any opt-out is specific to the browser You use; You may need to opt out on every browser You use.
 
-We do not sell personal information as the term sell is commonly understood. We do allow Service Providers to use Your personal information for the business purposes described in Our Privacy Policy, for activities such as advertising, marketing, and analytics, and these may be deemed a sale under CCPA/CPRA for certain categories of information. **We do not sell—and have not sold in the preceding twelve (12) months—Category E (Biometric Information), or Category A or B personal information that consists of identity or legal document images, government-issued identification documents, selfies submitted for verification, face templates, or information extracted from such documents in connection with our identity verification services.**
+Valid opt-out preference signals, such as Global Privacy Control (GPC), must be treated as a request to opt out of sale or sharing in the cases provided by the regulations.
 
-We may sell and may have sold in the last twelve (12) months the following categories of personal information (excluding the categories described in the preceding paragraph):
+- **Website.** If available, click the “Privacy Preferences”, “Update Privacy Preferences” or “[Do Not Sell or Share My Personal Information](#s-do-not-sell-or-share)” buttons displayed on the Service to review your privacy preferences and opt out of cookies and other technologies we may use. In addition, You can opt out of receiving personalized ads from our Service Providers by using the NAI opt-out platform ([http://www.networkadvertising.org/choices/](http://www.networkadvertising.org/choices/)), the EDAA opt-out platform ([http://www.youronlinechoices.com/](http://www.youronlinechoices.com/)) or the DAA opt-out platform ([http://optout.aboutads.info/?c=2&lang=EN](http://optout.aboutads.info/?c=2&lang=EN)). Opting out will place a cookie on your computer that is unique to the browser You use; if You change browsers or delete saved cookies, You will need to opt out again.
+- **Mobile devices.** Your mobile device may give You the ability to opt out of the use of information about the apps You use in order to serve You ads targeted to your interests: “Opt out of interest-based ads” or “Opt out of Ads Personalization” on Android devices, and “Limit Ad Tracking” on iOS devices. You can also stop the collection of location information from your mobile device by changing the preferences on your device.
 
-* Category A: Identifiers
+#### Limit the Use or Disclosure of My Sensitive Personal Information {#s-limit-sensitive-personal-information}
 
-* Category B: Personal information categories listed in the California Customer Records statute (Cal. Civ. Code § 1798.80(e))
+If You are a California resident, You have the right to limit the use and disclosure of your sensitive personal information to that use which is necessary to perform the services or provide the goods reasonably expected by an average Consumer who requests such services or goods.
 
-* Category D: Commercial information
+We collect, use and disclose sensitive personal information in ways that are necessary to provide the Service. For more information on how we use your personal information, please see section [5](#s-5) or write to us at [legal@verifik.co](mailto:legal@verifik.co).
 
-* Category F: Internet or other similar network activity
+### 14.5 “Do Not Track” Policy (CalOPPA) {#s-14-5}
 
-* Category L: Sensitive personal information
+In accordance with the California Online Privacy Protection Act (CalOPPA), we inform You that our Service does not respond to “Do Not Track” signals. However, some third-party websites do track your browsing activities. If You visit such websites, You can set your browser to inform them that You do not wish to be tracked, from your browser's preferences or settings page. The foregoing does not affect the treatment of Global Privacy Control signals described in section [14.4](#s-14-4).
 
-Please note that the categories listed above are those defined in the CCPA/CPRA. This does not mean that all examples of that category of personal information were in fact sold, but reflects our good faith belief to the best of Our knowledge that some of that information from the applicable category may be and may have been shared for value in return.
+### 14.6 California “Shine the Light” Law {#s-14-6}
 
-#### **Sale of Personal Information of Minors Under 16 Years of Age**
+Under Section 1798.83 of the California Civil Code (the Shine the Light law), California residents with an established business relationship with us may request, once a year, information about the disclosure of their Personal Data to third parties for those third parties' direct-marketing purposes. If You wish to request this information and You are a California resident, You may write to us at [legal@verifik.co](mailto:legal@verifik.co).
 
-We do not knowingly collect personal information from minors under the age of 16 through our Service, although certain third party websites that we link to may do so. These third-party websites have their own terms of use and privacy policies and We encourage parents and legal guardians to monitor their children's Internet usage and instruct their children to never provide information on other websites without their permission.
+### 14.7 Rights of California minors (Section 22581) {#s-14-7}
 
-We do not sell the personal information of Consumers We actually know are less than 16 years of age, unless We receive affirmative authorization (the "right to opt-in") from either the Consumer who is between 13 and 16 years of age, or the parent or guardian of a Consumer less than 13 years of age. Consumers who opt-in to the sale of personal information may opt-out of future sales at any time. To exercise the right to opt-out, You (or Your authorized representative) may submit a request to Us by contacting Us.
+Section 22581 of the California Business and Professions Code permits California residents under 18 years of age who are registered users of online sites, services or applications to request and obtain removal of content or information they have publicly posted.
 
-If You have reason to believe that a child under the age of 13 (or 16) has provided Us with personal information, please contact Us with sufficient detail to enable Us to delete that information.
+To request removal of such data, and if You are a California resident, write to us at [legal@verifik.co](mailto:legal@verifik.co) and include the email address associated with your Account. Your request does not guarantee complete or comprehensive removal of content or information posted online, and the law may not permit or require removal in certain circumstances.
 
-#### **Your Rights under the CCPA/CPRA**
+### 14.8 Mexico {#s-14-8}
 
-The CCPA/CPRA provides California residents with specific rights regarding their personal information. If You are a resident of California, You have the following rights:
+Where the Mexican regime applies, the Processing is governed by the Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP), published in the Diario Oficial de la Federación on March 20, 2025, and by the provisions that derive from it.
 
-* **The right to notice.** You have the right to be notified which categories of Personal Data are being collected and the purposes for which the Personal Data is being used.
+The Data Subject, or the Data Subject's legal representative, may at any time exercise the rights of access, rectification, cancellation and objection (ARCO rights) with respect to the Personal Data concerning the Data Subject. The exercise of one of these rights is not a prerequisite for, and does not prevent the exercise of, another. The Data Subject may also revoke consent at any time, without retroactive effect.
 
-* **The right to know/access.** Under CCPA/CPRA, You have the right to request that We disclose information to You about Our collection, use, sale, disclosure for business purposes and share of personal information. Once We receive and confirm Your request, We will disclose to You:
+Requests to exercise ARCO rights and to revoke consent are submitted by email to [legal@verifik.co](mailto:legal@verifik.co). The request must include:
 
-  * The categories of personal information We collected about You
+- the Data Subject's name and an email address or other means for receiving notices;
+- the documents that prove the identity of the Data Subject or, where applicable, the identity and representation of the Data Subject's representative;
+- a clear and precise description of the Personal Data with respect to which the Data Subject seeks to exercise any of the ARCO rights, unless the right of access is concerned;
+- a description of the right the Data Subject intends to exercise or of what is requested; and
+- any other element or document that facilitates locating the Personal Data.
 
-  * The categories of sources for the personal information We collected about You
+In the case of rectification, the Data Subject must also indicate the modifications to be made and provide the documentation that supports the request.
 
-  * Our business or commercial purposes for collecting or selling that personal information
+Verifik will communicate the determination adopted to the Data Subject within a maximum of twenty (20) days counted from the date on which it received the request. If the request is granted, it will be made effective within fifteen (15) days following the date on which the response is communicated. Both periods may be extended once, for an equal period, when the circumstances of the case justify it. Delivery of the data in the exercise of the right of access is made after the identity of the Data Subject or of the Data Subject's legal representative has been accredited.
 
-  * The categories of third parties with whom We share that personal information
+If the Data Subject does not agree with the response, or does not receive it within the period, the Data Subject may file a data-protection request with the Secretaría Anticorrupción y Buen Gobierno, the competent authority under the LFPDPPP. The period is fifteen (15) days following the date on which the response is communicated; if there was no response, it may be filed from the time the response period expires.
 
-  * The specific pieces of personal information We collected about You
+Where Verifik acts as Processor on behalf of a Customer, the Data Subject must direct requests to the Customer, in its capacity as Controller. Verifik will assist the Customer in accordance with the applicable contract.
 
-  * If we sold Your personal information or disclosed Your personal information for a business purpose, We will disclose to You:
+### 14.9 Peru {#s-14-9}
 
-    * The categories of personal information categories sold
+Where the Peruvian regime applies, the Processing is governed by Law No. 29733, the Personal Data Protection Law, and by its Regulations, approved by Supreme Decree No. 016-2024-JUS.
 
-    * The categories of personal information categories disclosed
+The Data Subject has the right to:
 
-* **The right to say no to the sale or sharing of Personal Data (opt-out).** You have the right to direct Us to not sell Your personal information. To submit an opt-out request, please see the "Do Not Sell My Personal Information" section or contact Us.
+- **Information:** receive the information provided for in Article 18 of Law No. 29733 concerning the Processing of the Data Subject's data.
+- **Access:** know the Personal Data that is the subject of Processing, the manner in which it was collected, the reasons for the collection, at whose request it was carried out, and the transfers made or planned.
+- **Portability:** as a manifestation of the right of access, receive in a structured, commonly used and machine-readable format the Personal Data the Data Subject has provided, on the terms of the Regulations.
+- **Updating, inclusion and rectification:** obtain the updating of the data, the inclusion of missing information and the modification of inaccurate, erroneous or false data.
+- **Erasure or cancellation:** where the data has ceased to be necessary or relevant for the purpose for which it was collected, the period for its Processing has expired, the Data Subject has revoked consent, or in the other cases in which it is not processed in accordance with the law.
+- **Objection:** object to the Processing in the cases provided for in the law.
+- **Objective processing:** not to be subject to decisions, whether automated or not, that produce legal effects, discrimination, or significantly affect the Data Subject, with the exceptions provided in Article 23 of Law No. 29733.
 
-* **The right to correct Personal Data.** You have the right to correct or rectify any inaccurate personal information about You that We collected. Once We receive and confirm Your request, We will use commercially reasonable efforts to correct (and direct our Service Providers to correct) Your personal information, unless an exception applies.
+Requests are submitted by email to [legal@verifik.co](mailto:legal@verifik.co). Verifik will respond within the following maximum periods, counted in business days from the day after the request is submitted:
 
-* **The right to limit use and disclosure of sensitive Personal Data.** You have the right to request to limit the use or disclosure of certain sensitive personal information We collected about You, unless an exception applies. To submit, please see the "Limit the Use or Disclosure of My Sensitive Personal Information" section or contact Us.
+- eight (8) days for the right to information;
+- twenty (20) days for the right of access;
+- ten (10) days for the rights of rectification, cancellation or objection.
 
-* **The right to delete Personal Data.** You have the right to request the deletion of Your Personal Data under certain circumstances, subject to certain exceptions. Once We receive and confirm Your request, We will delete (and direct Our Service Providers to delete) Your personal information from our records, unless an exception applies. We may deny Your deletion request if retaining the information is necessary for Us or Our Service Providers to:
+Except for the period for the right to information, these periods may be extended once and for an equal period at most, when the circumstances justify it. The justification will be communicated to the Data Subject within the period that is sought to be extended.
 
-  * Complete the transaction for which We collected the personal information, provide a good or service that You requested, take actions reasonably anticipated within the context of our ongoing business relationship with You, or otherwise perform our contract with You.
+If the information in the request is insufficient or erroneous, Verifik may require the Data Subject to provide additional information or documentation within seven (7) days after receipt. In that case, the response period is suspended until the Data Subject complies with the requirement.
 
-  * Detect security incidents, protect against malicious, deceptive, fraudulent, or illegal activity, or prosecute those responsible for such activities.
+If Verifik denies the request, responds unsatisfactorily or does not respond within the period, the Data Subject may initiate a trilateral protection procedure before the Autoridad Nacional de Protección de Datos Personales (ANPD), through its Dirección de Protección de Datos Personales.
 
-  * Debug products to identify and repair errors that impair existing intended functionality.
+**Representative for Peruvian territory** (Article 7 of the Regulations): Shayako Sosa, [shayako@verifik.co](mailto:shayako@verifik.co).
 
-  * Exercise free speech, ensure the right of another consumer to exercise their free speech rights, or exercise another right provided for by law.
+Where Verifik acts as Processor on behalf of a Customer, the Data Subject must direct requests to the Customer, in its capacity as owner of the personal-data bank or Controller. Verifik will assist the Customer in accordance with the applicable contract.
 
-  * Comply with the California Electronic Communications Privacy Act (Cal. Penal Code § 1546 et. seq.).
+### 14.10 Brazil {#s-14-10}
 
-  * Engage in public or peer-reviewed scientific, historical, or statistical research in the public interest that adheres to all other applicable ethics and privacy laws, when the information's deletion may likely render impossible or seriously impair the research's achievement, if You previously provided informed consent.
+Where the Brazilian regime applies, the Processing is governed by Law No. 13.709 of 2018, the Lei Geral de Proteção de Dados Pessoais (LGPD).
 
-  * Enable solely internal uses that are reasonably aligned with consumer expectations based on Your relationship with Us.
+**Encarregado:** Verifik LLC, [legal@verifik.co](mailto:legal@verifik.co).
 
-  * Comply with a legal obligation.
+The Data Subject may obtain from Verifik, when it acts as controller, at any time and upon request:
 
-  * Make other internal and lawful uses of that information that are compatible with the context in which You provided it.
+- confirmation of the existence of Processing;
+- access to the data;
+- correction of incomplete, inaccurate or outdated data;
+- anonymization, blocking or deletion of unnecessary or excessive data or of data processed in non-compliance with the LGPD;
+- portability of the data to another service or product provider, upon express request, in accordance with the regulation of the national authority, and subject to commercial and industrial secrecy;
+- deletion of data processed with the Data Subject's consent, except in the cases of Article 16 of the LGPD;
+- information about the public and private entities with which Verifik has shared data;
+- information about the possibility of refusing consent and about the consequences of refusal; and
+- revocation of consent.
 
-* **The right not to be discriminated against.** You have the right not to be discriminated against for exercising any of Your consumer's rights, including by:
+The Data Subject may also object to Processing carried out on the basis of one of the hypotheses of waiver of consent, in the event of non-compliance with the LGPD. The Data Subject may likewise request the review of decisions taken solely on the basis of automated Processing of Personal Data that affect the Data Subject's interests.
 
-  * Denying goods or services to You
+Requests are submitted by email to the Encarregado, at [legal@verifik.co](mailto:legal@verifik.co), and will be handled at no cost to the Data Subject. Confirmation of existence or access to the data will be provided in a simplified format, immediately, or by means of a clear and complete declaration within a period of up to fifteen (15) days counted from the date of the request.
 
-  * Charging different prices or rates for goods or services, including the use of discounts or other benefits or imposing penalties
+The Data Subject has the right to file petitions regarding the Data Subject's data with the Autoridade Nacional de Proteção de Dados (ANPD) and with consumer-protection bodies.
 
-  * Providing a different level or quality of goods or services to You
+Where Verifik acts as operator on behalf of a Customer, the Data Subject must direct requests to the Customer, in its capacity as controller. Verifik will assist the Customer in accordance with the applicable contract.
 
-  * Suggesting that You will receive a different price or rate for goods or services or a different level or quality of goods or services
+### 14.11 Other applicable jurisdictions {#s-14-11}
 
-#### **Exercising Your CCPA/CPRA Data Protection Rights**
+If another jurisdiction establishes additional obligations or rights applicable to a Processing activity, those provisions will apply on the terms provided by that legislation. The Data Subject may use the channel in section [18](#s-18) to request information about the processing or the rights that correspond to the Data Subject's situation.
 
-Please see the "Do Not Sell My Personal Information" section and "Limit the Use or Disclosure of My Sensitive Personal Information" section for more information on how to opt out and limit the use of sensitive information collected.
+## 15. Privacy of Children and Minors {#s-15}
 
-Additionally, in order to exercise any of Your rights under the CCPA/CPRA, and if You are a California resident, You can contact Us:
+Our Service is not directed to anyone under the minimum age of consent established by applicable law in each jurisdiction. Verifik does not knowingly process, as Controller, Personal Data of those minors. If You are a parent or guardian and You know that your child has provided us with Personal Data, please contact us. If we become aware that we have collected Personal Data from a minor below that age without verification of parental consent, we will take steps to remove that information from our servers.
 
-* By email: privacy@verifik.co
+If we need to rely on consent as a legal basis for processing your information and your country requires the consent of a parent, we may require that consent before we collect and use that information.
 
-Only You, or a person registered with the California Secretary of State that You authorize to act on Your behalf, may make a verifiable request related to Your personal information.
+If the Processing of a minor's data is subject to special requirements, the conditions, authorizations and safeguards required by law will apply. Where Verifik acts as Processor in a procedure involving a minor, the Customer must determine the lawfulness of the Processing and provide the notices and obtain the authorizations that apply.
 
-Your request to Us must:
+A parent, guardian or legal representative may contact Verifik through the channel in section [18](#s-18) if that person considers that a minor's data has been processed without meeting the applicable requirements. Verifik will handle the communication according to its role and will coordinate with the Customer where the Processing was carried out on the Customer's behalf.
 
-* Provide sufficient information that allows Us to reasonably verify You are the person about whom We collected personal information or an authorized representative
+## 16. Third-Party Websites and Services {#s-16}
 
-* Describe Your request with sufficient detail that allows Us to properly understand, evaluate, and respond to it
+Our Service may contain links to other websites or services that are not operated by Us. If You click on a third-party link, You will be directed to that third party's site. We strongly advise You to review the Privacy Policy of every site You visit. We have no control over, and assume no responsibility for, the content, privacy policies or practices of any third-party sites or services.
 
-We cannot respond to Your request or provide You with the required information if We cannot:
+Where the third party processes data for its own purposes, its privacy notices will apply and rights may be exercised against that third party. Third parties that act on behalf of Verifik or of its Customers are governed by the conditions described in section [8](#s-8).
 
-* Verify Your identity or authority to make the request
+## 17. Changes to this Privacy Policy {#s-17}
 
-* And confirm that the personal information relates to You
+We may update this Privacy Policy from time to time. We will notify You of any changes by posting the new Privacy Policy on this page and updating the “Last updated” date shown at the beginning.
 
-We will disclose and deliver the required information free of charge within 45 days of receiving Your verifiable request. The time period to provide the required information may be extended once by an additional 45 days when reasonably necessary and with prior notice.
+We will let You know by email and/or by a prominent notice on our Service before the change becomes effective. Where the nature of the change or applicable law requires it, we will communicate the change with the corresponding advance notice and will obtain your authorization if it is necessary.
 
-Any disclosures We provide will only cover the 12-month period preceding the verifiable request's receipt.
+You are advised to review this Privacy Policy periodically. Changes to this Privacy Policy are effective when they are posted on this page, unless the law requires prior notice.
 
-For data portability requests, We will select a format to provide Your personal information that is readily usable and should allow You to transmit the information from one entity to another entity without hindrance.
+## 18. Contact and Privacy Requests {#s-18}
 
-#### **Do Not Sell My Personal Information**
+All inquiries, requests and complaints relating to this Policy or to the exercise of rights with respect to Personal Data under Verifik's responsibility are handled by email at [legal@verifik.co](mailto:legal@verifik.co). Identify the right or subject of your request and indicate the Service or the relationship with Verifik that allows the Processing to be located. Include only the information necessary to understand your request.
 
-As defined in the CCPA/CPRA, "sell" and "sale" mean selling, renting, releasing, disclosing, disseminating, making available, transferring, or otherwise communicating orally, in writing, or by electronic or other means, a Consumer's personal information by the Business to a third party for valuable consideration. This means that We may have received some kind of benefit in return for sharing personal information, but not necessarily a monetary benefit.
-
-We do not sell personal information as the term sell is commonly understood. We do allow Service Providers to use Your personal information for the business purposes described in Our Privacy Policy, for activities such as advertising, marketing, and analytics, and these may be deemed a sale under CCPA/CPRA for certain categories of information. We do not sell biometric information or identity or legal document data submitted through our verification services, and we do not share such data for cross-context behavioral advertising.
-
-You have the right to opt-out of the sale of Your personal information. Once We receive and confirm a verifiable consumer request from You, we will stop selling Your personal information. To exercise Your right to opt-out, please contact Us.
-
-The Service Providers we partner with (for example, our analytics or advertising partners) may use technology on the Service that sells personal information as defined by the CCPA/CPRA law. If you wish to opt out of the use of Your personal information for interest-based advertising purposes and these potential sales as defined under CCPA/CPRA law, you may do so by following the instructions below.
-
-Please note that any opt out is specific to the browser You use. You may need to opt out on every browser that You use.
-
-#### **Website**
-
-If applicable, click "Privacy Preferences", "Update Privacy Preferences" or "Do Not Sell My Personal Information" buttons listed on the Service to review your privacy preferences and opt out of cookies and other technologies that We may use. Please note that You will need to opt out from each browser that You use to access the Service.
-
-Additionally, You can opt out of receiving ads that are personalized as served by our Service Providers by following our instructions presented on the Service:
-
-* The NAI's opt-out platform: http://www.networkadvertising.org/choices/
-
-* The EDAA's opt-out platform: http://www.youronlinechoices.com/
-
-* The DAA's opt-out platform: http://optout.aboutads.info/?c=2&lang=EN
-
-The opt out will place a cookie on Your computer that is unique to the browser You use to opt out. If you change browsers or delete the cookies saved by your browser, You will need to opt out again.
-
-#### **Mobile Devices**
-
-Your mobile device may give You the ability to opt out of the use of information about the apps You use in order to serve You ads that are targeted to Your interests:
-
-* "Opt out of Interest-Based Ads" or "Opt out of Ads Personalization" on Android devices
-
-* "Limit Ad Tracking" on iOS devices
-
-You can also stop the collection of location information from Your mobile device by changing the preferences on Your mobile device.
-
-#### **Limit the Use or Disclosure of My Sensitive Personal Information**
-
-If You are a California resident, You have the right to limit the use and disclosure of Your sensitive personal information to that use which is necessary to perform the services or provide the goods reasonably expected by an average Consumer who requests such services or goods.
-
-We collect, use and disclose sensitive personal information in ways that are necessary to provide the Service. For more information on how We use Your personal information, please see the "Use of Your Personal Data" section or contact us.
-
-### **"Do Not Track" Policy as Required by California Online Privacy Protection Act (CalOPPA)**
-
-Our Service does not respond to Do Not Track signals.
-
-However, some third party websites do keep track of Your browsing activities. If You are visiting such websites, You can set Your preferences in Your web browser to inform websites that You do not want to be tracked. You can enable or disable DNT by visiting the preferences or settings page of Your web browser.
-
-### **Your California Privacy Rights (California's Shine the Light law)**
-
-Under California Civil Code Section 1798 (California's Shine the Light law), California residents with an established business relationship with us can request information once a year about sharing their Personal Data with third parties for the third parties' direct marketing purposes.
-
-If you'd like to request more information under the California Shine the Light law, and if You are a California resident, You can contact Us using the contact information provided below.
-
-### **California Privacy Rights for Minor Users (California Business and Professions Code Section 22581)**
-
-California Business and Professions Code Section 22581 allows California residents under the age of 18 who are registered users of online sites, services or applications to request and obtain removal of content or information they have publicly posted.
-
-To request removal of such data, and if You are a California resident, You can contact Us using the contact information provided below, and include the email address associated with Your account.
-
-Be aware that Your request does not guarantee complete or comprehensive removal of content or information posted online and that the law may not permit or require removal in certain circumstances.
-
-### **Children's Privacy**
-
-Our Service does not address anyone under the age of 13. We do not knowingly collect personally identifiable information from anyone under the age of 13. If You are a parent or guardian and You are aware that Your child has provided Us with Personal Data, please contact Us. If We become aware that We have collected Personal Data from anyone under the age of 13 without verification of parental consent, We take steps to remove that information from Our servers.
-
-If We need to rely on consent as a legal basis for processing Your information and Your country requires consent from a parent, We may require Your parent's consent before We collect and use that information.
-
-### **Links to Other Websites**
-
-Our Service may contain links to other websites that are not operated by Us. If You click on a third party link, You will be directed to that third party's site. We strongly advise You to review the Privacy Policy of every site You visit.
-
-We have no control over and assume no responsibility for the content, privacy policies or practices of any third party sites or services.
-
-### **Changes to this Privacy Policy**
-
-We may update Our Privacy Policy from time to time. We will notify You of any changes by posting the new Privacy Policy on this page.
-
-We will let You know via email and/or a prominent notice on Our Service, prior to the change becoming effective and update the "Last updated" date at the top of this Privacy Policy.
-
-You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.
-
-### **Contact Us**
-
-If you have any questions about this Privacy Policy, You can contact us:
-
-* By email: privacy@verifik.co
+If your data was processed on behalf of a Customer, You may submit your request to that Customer. If You do not know who requested the verification, You may write to [legal@verifik.co](mailto:legal@verifik.co) and provide a reference that allows us to identify it, if You have one.
