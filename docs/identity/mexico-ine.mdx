@@ -27,12 +27,12 @@ import TabItem from '@theme/TabItem';
 
 See the product page: [Mexico INE verification API](https://verifik.co/en/mexico-ine-verification-api/).
 
-Validate a Mexican **INE** (*Credencial para Votar*) against the electoral registry. Send `documentType=INE` and a primary identifier in `documentNumber`. The API auto-detects whether the value is a **CIC** (9 digits), **OCR** (13 digits), or **clave de elector** (18 characters).
+Validate a Mexican **INE** (*Credencial para Votar*) against the electoral registry. Send `documentType=INE` and a primary identifier in `documentNumber`. The API auto-detects whether the value is a **CIC** (`cic`, 9 digits), an **OCR** (`ocr`, 13 digits), or a **clave de elector** (`elector_key`, 18 alphanumeric uppercase characters).
 
-Optional fields cover card-model combinations required by the official source:
+Optional fields cover card-model combinations used by the INE nominal list validation:
 
-- **`citizenIdentifier`** — required for models **E, F, G, H** together with CIC
-- **`emissionNumber`** — required for model **C** together with OCR and clave de elector
+- **`citizenIdentifier`** (`citizen_identifier`, 9 digits) — required for models **E, F, G, H** together with CIC
+- **`emissionNumber`** (`emission_number`, 1–2 digits) — required for model **C** together with OCR and clave de elector
 - **`model`** — optional hint (`C`–`H`) to select the correct field combination
 
 For name and biographical lookup by **CURP**, use **[Mexican Citizen (CURP)](/identity/mexico)** (`v2/mx/curp`). To extract fields from INE images, use **[Mexico — INE OCR](/identity/mexico-ine-ocr)** (`v2/mx/ine/ocr`).
@@ -45,7 +45,7 @@ For name and biographical lookup by **CURP**, use **[Mexican Citizen (CURP)](/id
 https://api.verifik.co/v2/mx/ine
 ```
 
-Submit an INE identifier to obtain electoral **status**, **validity**, emission metadata, and related registry fields when the credential is recognized.
+Submit an INE identifier to obtain electoral **status**, **validity**, emission metadata, and related registry fields when the credential is recognized. The INE nominal list validation can take around 50 seconds, so set the client request timeout to at least 60 seconds.
 
 ### Headers
 
@@ -59,9 +59,9 @@ Submit an INE identifier to obtain electoral **status**, **validity**, emission 
 | Name | Type | Required | Description | Example |
 | --- | --- | --- | --- | --- |
 | `documentType` | string | Yes | Allowed value: `INE`. | `INE` |
-| `documentNumber` | string | Yes | CIC (9 digits), OCR (13 digits), or clave de elector (18 alphanumeric). | `187639699` |
-| `citizenIdentifier` | string | No | Citizen identifier from the back of the card. Needed for models E–H with CIC. | `031206745` |
-| `emissionNumber` | string | No | Emission number. Needed for model C. | `1` |
+| `documentNumber` | string | Yes | CIC (`cic`, 9 digits), OCR (`ocr`, 13 digits), or clave de elector (`elector_key`, 18 alphanumeric uppercase). | `187639699` |
+| `citizenIdentifier` | string | No | Citizen identifier (`citizen_identifier`, 9 digits) from the back of the card. Needed for models E–H with CIC. | `031206745` |
+| `emissionNumber` | string | No | Emission number (`emission_number`, 1–2 digits). Needed for model C. | `1` |
 | `model` | string | No | Optional card model hint: `C`, `D`, `E`, `F`, `G`, or `H`. | `E` |
 
 ### Request
@@ -77,6 +77,7 @@ const { data } = await axios.get("https://api.verifik.co/v2/mx/ine", {
     documentType: "INE",
     documentNumber: "187639699",
   },
+  timeout: 60000,
   headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
 });
 console.log(data);
@@ -91,7 +92,7 @@ import os, requests
 url = "https://api.verifik.co/v2/mx/ine"
 headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
 params = {"documentType": "INE", "documentNumber": "187639699"}
-r = requests.get(url, headers=headers, params=params)
+r = requests.get(url, headers=headers, params=params, timeout=60)
 print(r.json())
 ```
 
@@ -150,13 +151,27 @@ print(r.json())
 ```
 
   </TabItem>
+  <TabItem value="409-timeout" label="409 - Timeout">
+
+```json
+{
+  "code": "Conflict",
+  "message": "Endpoint timed out, try again later."
+}
+```
+
+  </TabItem>
 </Tabs>
 
 ### Notes
 
 - `documentType` must be `INE`.
-- `documentNumber` auto-detects CIC (9 digits), OCR (13 digits), or clave de elector (18 alphanumeric).
+- `documentNumber` auto-detects CIC (`cic`, 9 digits), OCR (`ocr`, 13 digits), or clave de elector (`elector_key`, 18 alphanumeric uppercase characters).
+- `citizenIdentifier` (`citizen_identifier`) is 9 digits. `emissionNumber` (`emission_number`) is 1–2 digits. Invalid formats are rejected before any charge.
 - Models E–H typically need `citizenIdentifier` with CIC; model C needs `emissionNumber` with OCR and clave de elector.
+- The INE nominal list validation can take around 50 seconds. Set the client request timeout to at least 60 seconds.
+- **4xx** and **5xx** responses are not charged. Only a successful **200** is charged, including a negative electoral verdict.
 - Negative electoral verdicts (for example not vigente) still return HTTP **200** with `status` and `message` reflecting the registry result.
+- If the lookup cannot finish in time, or the service is temporarily unavailable, the API returns a retryable **409** with message `Endpoint timed out, try again later.` Retrying later is safe and will not double-charge.
 - Sandbox fixtures: `187639699`, `0276031206745`, `CSFTGV76061131H400`. Document `900404019` returns **404**.
 - Related: [Mexican Citizen (CURP)](/identity/mexico), [Mexico — INE OCR](/identity/mexico-ine-ocr).
