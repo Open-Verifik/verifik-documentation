@@ -1,7 +1,7 @@
 ---
 id: mexico-ine-ocr
 title: Mexico — INE OCR
-description: Extract INE fields with Verifik Gemini OCR, then validate electoral status via Nexcar numbers in one request.
+description: Extract INE fields with Verifik Gemini OCR, then validate electoral status with the INE nominal list validation in one request.
 slug: /identity/mexico-ine-ocr
 keywords:
   - v2/mx/ine/ocr
@@ -28,7 +28,7 @@ One-shot flow for a Mexican **INE** (*Credencial para Votar*):
 
 1. **Verifik Gemini OCR** extracts credential fields from front (and optional back) images
 2. Verifik builds identifier params from that extraction
-3. **Nexcar validate** runs with numbers only (no vendor image OCR)
+3. **INE nominal list validation** runs with the extracted numbers only (no image OCR on that step)
 4. Response returns **`ocr`**, **`validation`**, and **`validateParamsUsed`**
 
 Send JSON with:
@@ -46,7 +46,7 @@ For numbers-only electoral validation (no images), use **[Mexico — INE Validat
 https://api.verifik.co/v2/mx/ine/ocr
 ```
 
-Submit front (and optional back) images. Verifik optimizes image size, runs Gemini OCR, then validates extracted identifiers with Nexcar. Allow client timeouts of at least 60 seconds.
+Submit front (and optional back) images. Verifik optimizes image size, runs Gemini OCR, then runs the INE nominal list validation on the extracted identifiers. A validation can take around 50 seconds, so set the client request timeout to at least 60 seconds.
 
 ### Headers
 
@@ -77,6 +77,7 @@ const { data } = await axios.post(
     back: "https://example.com/ine-back.jpg",
   },
   {
+    timeout: 60000,
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
@@ -101,7 +102,7 @@ payload = {
     "front": "https://example.com/ine-front.jpg",
     "back": "https://example.com/ine-back.jpg",
 }
-r = requests.post(url, headers=headers, json=payload)
+r = requests.post(url, headers=headers, json=payload, timeout=60)
 print(r.json())
 ```
 
@@ -175,14 +176,27 @@ print(r.json())
 ```
 
   </TabItem>
+  <TabItem value="409-timeout" label="409 - Timeout">
+
+```json
+{
+  "code": "Conflict",
+  "message": "Endpoint timed out, try again later."
+}
+```
+
+  </TabItem>
 </Tabs>
 
 ### Notes
 
-- Billed as **`mexico_api_ine_ocr`** once for the combined Gemini OCR + Nexcar validate shot.
+- Billed as **`mexico_api_ine_ocr`** once for the combined Gemini OCR and INE nominal list validation, and only on a successful **200** (including a negative electoral verdict). **4xx** and **5xx** responses are not charged.
 - `front` is required; `back` is optional but recommended for CIC, OCR, citizen identifier, and MRZ.
 - Images are resized/compressed before Gemini to reduce payload size.
-- If OCR cannot extract a usable identifier (`cic`, `ocr`, or clave de elector), the request returns **409** and Nexcar is not called.
-- If identifiers are extracted but Nexcar validate fails, the endpoint fails like `GET /v2/mx/ine` with those numbers.
+- Identifiers sent to the INE nominal list validation use these formats: `cic` and `citizen_identifier` are 9 digits, `ocr` is 13 digits, `elector_key` is 18 alphanumeric uppercase characters, and `emission_number` is 1–2 digits. Invalid formats are rejected before any charge.
+- The INE nominal list validation can take around 50 seconds. Set the client request timeout to at least 60 seconds.
+- If OCR cannot extract a usable identifier (`cic`, `ocr`, or clave de elector), the request returns **409** and the INE nominal list validation is not run.
+- If identifiers are extracted but the INE nominal list validation fails, the endpoint fails like `GET /v2/mx/ine` with those numbers.
+- If the lookup cannot finish in time, or the service is temporarily unavailable, the API returns a retryable **409** with message `Endpoint timed out, try again later.` Retrying later is safe and will not double-charge.
 - Sandbox: any valid `front` string returns a nested fixture; a `front` value containing `404` returns **404**.
 - Related: [Mexico — INE Validation](/identity/mexico-ine), [Mexican Citizen (CURP)](/identity/mexico).
