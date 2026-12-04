@@ -80,5 +80,5 @@ Content-Type: application/json
 Cuando el **Modo Sandbox** está activo:
 
 1. **Cero MAU facturables:** Los inicios de sesión y pruebas Step-Up incrementan únicamente los contadores `sandbox.*` y nunca incrementan `live.uniqueMau` ni `estimatedOverageUsd`.
-2. **Pruebas instantáneas de Magic Link sin envío de correo:** `POST /v3/auth/magic-link/send` omite el despacho externo de correo y devuelve `sandbox: true` junto con `sandboxVerifyUrl` directamente en `data` para que pruebas automatizadas y desarrolladores puedan verificar de inmediato.
+2. **Entrega estándar fuera de banda:** Los endpoints de OTP por correo, OTP por teléfono y Magic Link siguen enviando códigos/enlaces fuera de banda y marcan las respuestas con `sandbox: true`; nunca se devuelven OTPs ni URLs de verificación sin cifrar en las respuestas HTTP.
 3. **Etiquetado explícito de Sandbox:** Los JWTs de sesión y JWTs de Prueba ES256 Step-Up emitidos incluyen `"sandbox": true` para que los servicios consumidores nunca confundan tokens de sandbox con sesiones reales de producción.

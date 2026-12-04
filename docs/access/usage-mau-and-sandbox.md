@@ -80,5 +80,5 @@ Content-Type: application/json
 When **Sandbox Mode** is active:
 
 1. **Zero billable MAU:** Logins and Step-Up proofs increment only `sandbox.*` counters and never increment `live.uniqueMau` or `estimatedOverageUsd`.
-2. **Instant Magic Link testing without email delivery:** `POST /v3/auth/magic-link/send` skips external email dispatch and returns `sandbox: true` plus `sandboxVerifyUrl` directly in `data` so automated tests and developers can verify immediately.
+2. **Standard out-of-band delivery:** Email OTP, Phone OTP, and Magic Link endpoints still deliver codes/links out-of-band and mark responses with `sandbox: true` — raw OTPs and raw verification URLs are never returned in HTTP responses.
 3. **Explicit Sandbox tagging:** Issued session JWTs and Step-Up ES256 Proof JWTs carry `"sandbox": true` so downstream services never confuse sandbox tokens with live production sessions.
