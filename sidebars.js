@@ -566,6 +566,24 @@ const sidebars = {
 					label: "🌐 Global - Phone Lookup",
 					key: "identity-phone-lookup",
 				},
+				{
+					type: "doc",
+					id: "identity/identity-phone-basic",
+					label: "🌐 Global - Phone Basic",
+					key: "identity-phone-basic",
+				},
+				{
+					type: "doc",
+					id: "identity/identity-phone-social",
+					label: "🌐 Global - Phone Social",
+					key: "identity-phone-social",
+				},
+				{
+					type: "doc",
+					id: "identity/identity-phone-identity-enrichment",
+					label: "🌐 Global - Phone Identity Enrichment",
+					key: "identity-phone-identity-enrichment",
+				},
 			],
 		},
 		{
