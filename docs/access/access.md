@@ -61,7 +61,7 @@ Verifik API responses return a standard envelope containing `data`, `signature`,
 Public authentication endpoints enforce sliding-window rate limits and OTP attempt lockouts:
 
 - **HTTP `403` (`otp_does_not_match`)**: Invalid OTP code submitted (attempts 1–4).
-- **HTTP `429` (`otp_max_attempts_exceeded`)**: Validation record locked (`status: "failed"`) after 5 consecutive incorrect OTP attempts.
+- **HTTP `429` (`Too many requests. Try again later.`)**: Validation record locked (`status: "failed"`) and identifier locked for 1 hour after 5 consecutive incorrect OTP attempts.
 - **HTTP `429` (`otp_resend_cooldown`)**: Email OTP resend requested before the 60-second cooldown elapses.
 - **HTTP `429` (`RATE_LIMIT_EXCEEDED`)**: Request rate threshold exceeded; check the `Retry-After` response header.
 

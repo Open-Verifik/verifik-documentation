@@ -17,6 +17,15 @@ La API de Acceso proporciona acceso programático a toda la funcionalidad de Acc
 
 Empecemos diciendo que el camino **óptimo** es: Configurar todo en nuestra [aplicación web](https://app.verifik.co) (usando nuestra UI para guardar todo lo relacionado con la configuración ya que no hay necesidad de guardar todo vía API). Si aún quieres seguir todo vía API, listaré todos los endpoints que necesitan ser llamados para configurarlo manualmente o cambiar la información vía API también.
 
+### Guías de Autenticación Basadas en Estándares (SmartAccess v3)
+
+- **[OAuth 2.0 / OIDC y JWKS ES256](/verifik-es/acceso/oidc-y-jwks)** — Authorization Code + PKCE (`S256`), JWKS ES256 rotativo, rotación de refresh tokens con detección de reutilización, UserInfo, Revoke, Introspect y cierre de sesión iniciado por RP.
+- **[Passkeys, Magic Links y MFA TOTP](/verifik-es/acceso/passkeys-magic-links-mfa)** — Passkeys FIDO2/WebAuthn, Magic Links de un solo uso vinculados al mismo navegador y MFA con autenticador RFC 6238 con 10 códigos de recuperación únicos.
+- **[Usuarios Auth, Sesiones y Webhooks Firmados](/verifik-es/acceso/usuarios-sesiones-webhooks)** — Directorio unificado `AuthUser`, borrado GDPR, políticas de sesión en servidor `AuthSession` y webhooks `auth.*` firmados con HMAC-SHA256 (`X-Verifik-Signature`).
+- **[Protección contra Bots, Fraude y Modo Ataque](/verifik-es/acceso/proteccion-bots-y-modo-ataque)** — Escudo de riesgo de 6 políticas, lista de bloqueo persistente de dispositivos y Modo Ataque en un clic (`1h / 6h / 24h`).
+- **[API GA de Autenticación Step-Up](/verifik-es/acceso/autenticacion-step-up)** — Desafíos fail-closed vinculados a la acción con JWTs de Prueba JWKS ES256 (`POST /v3/auth/step-up`).
+- **[Medición MAU y Modo Sandbox sin Costo](/verifik-es/acceso/uso-mau-y-sandbox)** — Medición mensual deduplicada de MAU (`GET /v3/auth/usage`) y Modo Sandbox sin cuota (`POST /v3/auth/usage/sandbox-mode`).
+
 ### Pasos de Configuración
 
 <div className="row">
@@ -351,7 +360,59 @@ Authorization: Bearer <your_jwt_token>
 
 ---
 
-## Formato de Respuesta
+## Autenticación Zero-Knowledge HumanID (Biometría Criptográfica 1:1)
+
+Cuando tu flujo de SmartAccess vincula un proyecto de **HumanAuthn**, los usuarios pueden iniciar sesión con descifrado de prueba biométrica 1:1 sin almacenamiento centralizado de plantillas biométricas.
+
+### Preparación Opcional de Sesión Pre-Auth
+
+```http
+POST https://api.verifik.co/v2/app-logins/human-id/session
+Content-Type: application/json
+```
+
+```json
+{
+  "projectId": "YOUR_SMARTACCESS_PROJECT_ID",
+  "identifier": "user@example.com"
+}
+```
+
+Devuelve un `sessionCode` de un solo uso válido por 5 minutos para transferencias desde tu aplicación anfitriona.
+
+### Autenticar con Prueba HumanID + Selfie en Vivo
+
+```http
+POST https://api.verifik.co/v2/app-logins/human-id
+Content-Type: application/json
+```
+
+```json
+{
+  "projectId": "YOUR_SMARTACCESS_PROJECT_ID",
+  "faceBase64": "<BASE64_SELFIE_IMAGE>",
+  "identifier": "user@example.com"
+}
+```
+
+Para flujos sin almacenamiento (`storage: "none"`) con `allowDirectHumanIdInput: true`, envía `humanId` o `qrImageBase64` (o el `sessionCode` devuelto por `/human-id/session`) en lugar de `identifier`.
+
+---
+
+## Verificar una Sesión Activa de AppLogin
+
+Verifica siempre el `token` devuelto en tu backend antes de otorgar acceso al usuario:
+
+```bash
+curl -X GET "https://api.verifik.co/v2/app-logins/session" \
+  -H "Authorization: Bearer <APP_LOGIN_TOKEN>"
+```
+
+Devuelve el registro completo de `AppLogin`, su procedencia (`sourceType`, `sourceProject`, `appRegistration`) y los detalles de validación asociados. Los tokens con `stepUpPending: true` (`status: "pending_biometric"`) se rechazan con `403:biometric_step_up_required` hasta completar la verificación biométrica adicional.
+
+---
+
+## Formato de Respuesta y Semántica de Errores
 
 Todas las respuestas de API siguen un formato consistente:
 
@@ -382,8 +443,14 @@ Todas las respuestas de API siguen un formato consistente:
 }
 ```
 
-## Límites de Velocidad
+## Límites de Velocidad y Protección contra Fuerza Bruta
 
+Los endpoints públicos de autenticación aplican límites de velocidad por ventana deslizante y bloqueos progresivos por intentos fallidos de OTP:
+
+- **HTTP `403` (`otp_does_not_match`)**: Código OTP inválido enviado (intentos 1–4).
+- **HTTP `429` (`Too many requests. Try again later.`)**: Registro de validación bloqueado (`status: "failed"`) e identificador bloqueado por 1 hora tras 5 intentos OTP incorrectos consecutivos.
+- **HTTP `429` (`otp_resend_cooldown`)**: Reenvío de OTP por correo solicitado antes de cumplir el enfriamiento de 60 segundos.
+- **HTTP `429` (`RATE_LIMIT_EXCEEDED`)**: Umbral de tasa de solicitudes excedido; revisa el header de respuesta `Retry-After`.
 - **OTP de Correo**: 5 solicitudes por minuto por correo electrónico
 - **OTP de Teléfono**: 3 solicitudes por minuto por número de teléfono
 - **Biométrico**: 10 solicitudes por minuto por usuario
