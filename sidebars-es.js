@@ -316,6 +316,9 @@ const sidebars = {
 				{ type: "doc", id: "identity/latam-education-score", label: "LATAM — Score de educación" },
 				{ type: "doc", id: "identity/identity-ip-lookup", label: "🌐 Consulta de Geoubicación IP", key: "identity-ip-lookup" },
 				{ type: "doc", id: "identity/identity-phone-lookup", label: "🌐 Consulta de Teléfono", key: "identity-phone-lookup" },
+				{ type: "doc", id: "identity/identity-phone-basic", label: "🌐 Teléfono Básico", key: "identity-phone-basic" },
+				{ type: "doc", id: "identity/identity-phone-social", label: "🌐 Teléfono Social", key: "identity-phone-social" },
+				{ type: "doc", id: "identity/identity-phone-identity-enrichment", label: "🌐 Identidad por Teléfono", key: "identity-phone-identity-enrichment" },
 			],
 		},
 		{
