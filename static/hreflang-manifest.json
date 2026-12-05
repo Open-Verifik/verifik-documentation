@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T02:40:38.982Z",
+  "generatedAt": "2026-12-04T06:52:55.330Z",
   "siteUrl": "https://docs.verifik.co",
   "clusters": {
     "intro": {
@@ -4382,6 +4382,10 @@
       "en": "https://docs.verifik.co/access/",
       "es": "https://docs.verifik.co/verifik-es/acceso/"
     },
+    "access/passkeys-magic-links-mfa": {
+      "en": "https://docs.verifik.co/access/passkeys-magic-links-mfa/",
+      "es": "https://docs.verifik.co/verifik-es/acceso/passkeys-magic-links-mfa/"
+    },
     "transito/bolivia/vehicle-soat": {
       "es": "https://docs.verifik.co/verifik-es/transito/bolivia/vehicle-soat/",
       "pt": "https://docs.verifik.co/verifik-pt/transito/bolivia/vehicle-soat/"
@@ -7640,6 +7644,8 @@
     "https://docs.verifik.co/verifik-ja/background-check/colombia/verify-police-compliance-with-corrective-measures/": "background-check/colombia/verify-police-compliance-with-corrective-measures",
     "https://docs.verifik.co/access/": "access/access",
     "https://docs.verifik.co/verifik-es/acceso/": "access/access",
+    "https://docs.verifik.co/access/passkeys-magic-links-mfa/": "access/passkeys-magic-links-mfa",
+    "https://docs.verifik.co/verifik-es/acceso/passkeys-magic-links-mfa/": "access/passkeys-magic-links-mfa",
     "https://docs.verifik.co/verifik-es/transito/bolivia/vehicle-soat/": "transito/bolivia/vehicle-soat",
     "https://docs.verifik.co/verifik-pt/transito/bolivia/vehicle-soat/": "transito/bolivia/vehicle-soat",
     "https://docs.verifik.co/verifik-fr/vehicle-validation/peru/vehicle-information/": "vehicle-validation/peru/peru-vehicle-information",

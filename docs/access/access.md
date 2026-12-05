@@ -30,6 +30,15 @@ You can configure your project visually in [ai.verifik.co](https://ai.verifik.co
 3. **Configure Webhooks** — [Webhook Integration](/resources/webhook-integration)
 4. **Explore App Logins** — [App Logins Overview](/resources/app-logins)
 
+### Standards-Based Auth Guides (SmartAccess v3)
+
+- **[OAuth 2.0 / OIDC & ES256 JWKS](/access/oidc-and-jwks)** — Authorization Code + PKCE (`S256`), rotating ES256 JWKS, refresh token rotation with reuse detection, UserInfo, Revoke, Introspect, and RP-Initiated Logout.
+- **[Passkeys, Magic Links & TOTP MFA](/access/passkeys-magic-links-mfa)** — FIDO2/WebAuthn Passkeys, single-use same-browser Magic Links, and RFC 6238 Authenticator App MFA with 10 single-use recovery codes.
+- **[Auth Users, Sessions & Signed Webhooks](/access/users-sessions-webhooks)** — Unified `AuthUser` directory, GDPR erasure, server-side `AuthSession` policies, and HMAC-SHA256 signed `auth.*` webhooks (`X-Verifik-Signature`).
+- **[Bot & Fraud Protection & Attack Mode](/access/bot-protection-and-attack-mode)** — 6-policy auth risk shield, persistent device blocklist, and One-Click Attack Mode (`1h / 6h / 24h`).
+- **[GA Step-Up Authentication API](/access/step-up-authentication)** — Fail-closed action-bound challenges with ES256 JWKS Proof JWTs (`POST /v3/auth/step-up`).
+- **[MAU Metering & Zero-Cost Sandbox Mode](/access/usage-mau-and-sandbox)** — Deduplicated monthly MAU tracking (`GET /v3/auth/usage`) and zero-quota Sandbox Mode (`POST /v3/auth/usage/sandbox-mode`).
+
 ---
 
 ## Response Envelope & Error Semantics
@@ -52,7 +61,7 @@ Verifik API responses return a standard envelope containing `data`, `signature`,
 Public authentication endpoints enforce sliding-window rate limits and OTP attempt lockouts:
 
 - **HTTP `403` (`otp_does_not_match`)**: Invalid OTP code submitted (attempts 1–4).
-- **HTTP `429` (`otp_max_attempts_exceeded`)**: Validation record locked (`status: "failed"`) after 5 consecutive incorrect OTP attempts.
+- **HTTP `429` (`Too many requests. Try again later.`)**: Validation record locked (`status: "failed"`) and identifier locked for 1 hour after 5 consecutive incorrect OTP attempts.
 - **HTTP `429` (`otp_resend_cooldown`)**: Email OTP resend requested before the 60-second cooldown elapses.
 - **HTTP `429` (`RATE_LIMIT_EXCEEDED`)**: Request rate threshold exceeded; check the `Retry-After` response header.
 
