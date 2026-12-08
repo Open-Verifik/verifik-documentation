@@ -23,7 +23,7 @@ keywords:
 import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
 
-Générez, ajoutez ou modifiez des définitions structurées `ReportSection` à partir d'un `prompt` en langage naturel via Gemini (température `0.2`). Transmettez des données de vérification d'exemple dans `previewData` afin que le modèle aligne les liaisons `dataPath` des sections et les dispositions de colonnes avec la structure réelle de votre payload.
+Générez, ajoutez ou modifiez des définitions structurées `ReportSection` à partir d'un `prompt` en langage naturel via le modèle de mise en page Verifik (température `0.2`). Transmettez des données de vérification d'exemple dans `previewData` afin que le modèle aligne les liaisons `dataPath` des sections et les dispositions de colonnes avec la structure réelle de votre payload.
 
 Dans les générateurs de rapports headless et les pipelines d'agents IA, utilisez ce point de terminaison pour échafauder des mises en page complètes (`"create"`), ajouter des sections supplémentaires à un modèle existant (`"append"`) ou affiner une seule section (`"edit"`) sans écrire le JSON des sections manuellement. Associez cet appel à [Prévisualiser le HTML d'un modèle](/verifik-fr/smart-reports/preview-template-html) pour inspecter le rendu avant d'enregistrer avec [Créer un modèle de rapport](/verifik-fr/smart-reports/create-a-report-template) ou [Mettre à jour un modèle de rapport](/verifik-fr/smart-reports/update-a-report-template).
 

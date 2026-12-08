@@ -487,7 +487,7 @@ graph TB
 graph LR
     A[Usuario] -->|1. Foto documento| B[Frontend]
     B -->|2. Base64 image| C[Verifik API]
-    C -->|3. OCR| D[Google Gemini AI]
+    C -->|3. OCR| D[Verifik OCR]
     D -->|4. Datos extraídos| C
     C -->|5. Consulta| E[Registraduría]
     E -->|6. Datos oficiales| C

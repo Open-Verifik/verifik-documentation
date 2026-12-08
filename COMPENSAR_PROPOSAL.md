@@ -353,7 +353,7 @@ El centro de este bloque es **HumanAuthn + HumanID** (sin galería de plantillas
 │   Document     │ │   Biometric   │ │   OTP    │ │  Citizen │
 │  Validation    │ │   Validation  │ │ Services │ │   Data   │
 │                │ │               │ │          │ │ Extraction│
-│ - OCR (Gemini) │ │ - Face Match  │ │ - SMS    │ │          │
+│ - OCR (Verifik)│ │ - Face Match  │ │ - SMS    │ │          │
 │ - Validation   │ │ - Liveness    │ │ - Email  │ │ - Gov DB │
 │ - Anti-fraud   │ │ - Anti-spoof  │ │ - WhatsApp│ │ - Lookup │
 └───────┬────────┘ └────────┬──────┘ └───┬──────┘ └────┬─────┘
@@ -445,7 +445,7 @@ El centro de este bloque es **HumanAuthn + HumanID** (sin galería de plantillas
 1. **Captura de Documento**
 
     - Usuario toma foto de cédula (frente y reverso)
-    - OCR automático con Google Gemini
+    - OCR automático de Verifik
     - Extracción de datos: nombre, número, fecha nacimiento
 
 2. **Validación con Registraduría**
@@ -989,7 +989,7 @@ _Nota: Precios sujetos a negociación según volumen y alcance del proyecto_
 
 ### 2. Tecnología de Punta
 
--   ✅ IA generativa (Google Gemini) para OCR
+-   ✅ IA generativa de Verifik para OCR
 -   ✅ Deep learning para reconocimiento facial
 -   ✅ Liveness detection avanzado
 -   ✅ Actualización continua de modelos
