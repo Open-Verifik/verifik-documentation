@@ -23,7 +23,7 @@ keywords:
 import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
 
-Gere, adicione ou edite definições estruturadas de `ReportSection` a partir de um `prompt` em linguagem natural usando o Gemini (temperatura `0.2`). Passe dados de verificação de exemplo em `previewData` para que o modelo alinhe as vinculações de `dataPath` e os layouts de coluna das seções com a estrutura real do seu payload.
+Gere, adicione ou edite definições estruturadas de `ReportSection` a partir de um `prompt` em linguagem natural usando o modelo de layout da Verifik (temperatura `0.2`). Passe dados de verificação de exemplo em `previewData` para que o modelo alinhe as vinculações de `dataPath` e os layouts de coluna das seções com a estrutura real do seu payload.
 
 Em construtores de relatórios headless e pipelines de agentes de IA, use este endpoint para criar layouts completos (`"create"`), acrescentar novas seções a um template existente (`"append"`) ou refinar uma única seção (`"edit"`) sem escrever o JSON da seção manualmente. Combine esta chamada com [Pré-visualizar HTML do template](/verifik-pt/smart-reports/preview-template-html) para inspecionar o resultado renderizado antes de persistir com [Criar um template de relatório](/verifik-pt/smart-reports/create-a-report-template) ou [Atualizar um template de relatório](/verifik-pt/smart-reports/update-a-report-template).
 

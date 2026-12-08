@@ -23,7 +23,7 @@ keywords:
 import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
 
-使用 Gemini（temperature `0.2`）根据自然语言 `prompt` 生成、追加或编辑结构化的 `ReportSection` 定义。在 `previewData` 中传入示例核验数据，以便模型将区块的 `dataPath` 绑定及列布局与你的实际负载结构对齐。
+使用 Verifik 版式模型（temperature `0.2`）根据自然语言 `prompt` 生成、追加或编辑结构化的 `ReportSection` 定义。在 `previewData` 中传入示例核验数据，以便模型将区块的 `dataPath` 绑定及列布局与你的实际负载结构对齐。
 
 在无头报告构建器与 AI 智能体流水线中，可使用此端点快速搭建完整布局（`"create"`）、向现有模板追加后续区块（`"append"`）或微调单个区块（`"edit"`），而无需手写区块 JSON。将该调用与 [预览模板 HTML](/verifik-zh/smart-reports/preview-template-html) 配合使用，即可在通过 [创建报告模板](/verifik-zh/smart-reports/create-a-report-template) 或 [更新报告模板](/verifik-zh/smart-reports/update-a-report-template) 持久化之前检查渲染输出。
 

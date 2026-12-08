@@ -91,7 +91,7 @@ sidebar_position: 2
 
 **3. Tecnología de Punta**
 
--   IA generativa (Google Gemini) para OCR
+-   IA generativa de Verifik para OCR
 -   Deep learning para reconocimiento facial
 -   Liveness detection avanzado (anti-deepfake)
 -   Actualización continua de modelos
@@ -270,7 +270,7 @@ Elevemos el estándar de seguridad con nuestra tecnología única:
 
 **1. IA Generativa para OCR**
 
--   Google Gemini para extracción de datos
+-   OCR de Verifik para extracción de datos
 -   Mayor precisión que OCR tradicional
 -   Soporte para documentos complejos
 
