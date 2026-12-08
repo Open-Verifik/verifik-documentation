@@ -3996,6 +3996,18 @@ keywords:
   - "https://api.verifik.co/v2/lithuania-sanctions"
   - "GET v2/lithuania-sanctions"
   - "GET /v2/lithuania-sanctions"
+  - "v2/look-ups/id-enrichment"
+  - "/v2/look-ups/id-enrichment"
+  - "v2 look-ups id-enrichment"
+  - "look-ups/id-enrichment"
+  - "/look-ups/id-enrichment"
+  - "api/look-ups/id-enrichment"
+  - "/api/look-ups/id-enrichment"
+  - "api look-ups id-enrichment"
+  - "api.verifik.co/v2/look-ups/id-enrichment"
+  - "https://api.verifik.co/v2/look-ups/id-enrichment"
+  - "GET v2/look-ups/id-enrichment"
+  - "GET /v2/look-ups/id-enrichment"
   - "v2/look-ups/phone"
   - "/v2/look-ups/phone"
   - "v2 look-ups phone"
@@ -4008,6 +4020,30 @@ keywords:
   - "https://api.verifik.co/v2/look-ups/phone"
   - "GET v2/look-ups/phone"
   - "GET /v2/look-ups/phone"
+  - "v2/look-ups/phone-basic"
+  - "/v2/look-ups/phone-basic"
+  - "v2 look-ups phone-basic"
+  - "look-ups/phone-basic"
+  - "/look-ups/phone-basic"
+  - "api/look-ups/phone-basic"
+  - "/api/look-ups/phone-basic"
+  - "api look-ups phone-basic"
+  - "api.verifik.co/v2/look-ups/phone-basic"
+  - "https://api.verifik.co/v2/look-ups/phone-basic"
+  - "GET v2/look-ups/phone-basic"
+  - "GET /v2/look-ups/phone-basic"
+  - "v2/look-ups/phone-social"
+  - "/v2/look-ups/phone-social"
+  - "v2 look-ups phone-social"
+  - "look-ups/phone-social"
+  - "/look-ups/phone-social"
+  - "api/look-ups/phone-social"
+  - "/api/look-ups/phone-social"
+  - "api look-ups phone-social"
+  - "api.verifik.co/v2/look-ups/phone-social"
+  - "https://api.verifik.co/v2/look-ups/phone-social"
+  - "GET v2/look-ups/phone-social"
+  - "GET /v2/look-ups/phone-social"
   - "v2/lt/politically-exposed-persons"
   - "/v2/lt/politically-exposed-persons"
   - "v2 lt politically-exposed-persons"
@@ -6305,12 +6341,12 @@ keywords:
 
 # Endpoint URL → documentation page
 
-This page lists every Verifik API endpoint that has a canonical doc page (509 entries),
+This page lists every Verifik API endpoint that has a canonical doc page (512 entries),
 grouped by country or topic. Use it when you have a raw URL fragment (e.g. `v2/co/cedula`) and want to jump to the documentation.
 
 If the search bar didn't find your endpoint, this page lists every API path along with whitespace-tokenized aliases so it shows up regardless of how you typed the URL.
 
-_Last regenerated: 2026-12-01T22:17:07.608Z_
+_Last regenerated: 2026-12-08T06:32:59.269Z_
 
 ## Argentina
 
@@ -7339,7 +7375,10 @@ _Last regenerated: 2026-12-01T22:17:07.608Z_
 
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
+| `v2/look-ups/id-enrichment` | v2 look-ups id-enrichment look-ups/id-enrichment /look-ups/id-enrichment api/look-ups/id-enrichment /api/look-ups/id-enrichment api look-ups id-enrichment api.verifik.co/v2/look-ups/id-enrichment https://api.verifik.co/v2/look-ups/id-enrichment GET v2/look-ups/id-enrichment GET /v2/look-ups/id-enrichment | [Global - Phone Identity Enrichment](/identity/phone-identity-enrichment) |
 | `v2/look-ups/phone` | v2 look-ups phone look-ups/phone /look-ups/phone api/look-ups/phone /api/look-ups/phone api look-ups phone api.verifik.co/v2/look-ups/phone https://api.verifik.co/v2/look-ups/phone GET v2/look-ups/phone GET /v2/look-ups/phone | [Global - Phone Lookup](/identity/phone-lookup) |
+| `v2/look-ups/phone-basic` | v2 look-ups phone-basic look-ups/phone-basic /look-ups/phone-basic api/look-ups/phone-basic /api/look-ups/phone-basic api look-ups phone-basic api.verifik.co/v2/look-ups/phone-basic https://api.verifik.co/v2/look-ups/phone-basic GET v2/look-ups/phone-basic GET /v2/look-ups/phone-basic | [Global - Phone Basic](/identity/phone-basic) |
+| `v2/look-ups/phone-social` | v2 look-ups phone-social look-ups/phone-social /look-ups/phone-social api/look-ups/phone-social /api/look-ups/phone-social api look-ups phone-social api.verifik.co/v2/look-ups/phone-social https://api.verifik.co/v2/look-ups/phone-social GET v2/look-ups/phone-social GET /v2/look-ups/phone-social | [Global - Phone Social](/identity/phone-social) |
 
 ## Lt
 

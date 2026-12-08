@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T22:17:07.448Z",
+  "generatedAt": "2026-12-08T06:32:58.938Z",
   "siteUrl": "https://docs.verifik.co",
   "clusters": {
     "intro": {
@@ -2142,6 +2142,14 @@
       "ja": "https://docs.verifik.co/verifik-ja/identity/peru/",
       "zh": "https://docs.verifik.co/verifik-zh/identity/peru/"
     },
+    "identity/phone-basic": {
+      "en": "https://docs.verifik.co/identity/phone-basic/",
+      "es": "https://docs.verifik.co/verifik-es/identity/phone-basic/"
+    },
+    "identity/phone-identity-enrichment": {
+      "en": "https://docs.verifik.co/identity/phone-identity-enrichment/",
+      "es": "https://docs.verifik.co/verifik-es/identity/phone-identity-enrichment/"
+    },
     "identity/phone-lookup": {
       "en": "https://docs.verifik.co/identity/phone-lookup/",
       "es": "https://docs.verifik.co/verifik-es/identity/phone-lookup/",
@@ -2150,6 +2158,10 @@
       "ko": "https://docs.verifik.co/verifik-ko/identity/phone-lookup/",
       "ja": "https://docs.verifik.co/verifik-ja/identity/phone-lookup/",
       "zh": "https://docs.verifik.co/verifik-zh/identity/phone-lookup/"
+    },
+    "identity/phone-social": {
+      "en": "https://docs.verifik.co/identity/phone-social/",
+      "es": "https://docs.verifik.co/verifik-es/identity/phone-social/"
     },
     "identity/poland-citizen": {
       "en": "https://docs.verifik.co/identity/poland-citizen/",
@@ -4382,6 +4394,10 @@
       "en": "https://docs.verifik.co/access/",
       "es": "https://docs.verifik.co/verifik-es/acceso/"
     },
+    "access/passkeys-magic-links-mfa": {
+      "en": "https://docs.verifik.co/access/passkeys-magic-links-mfa/",
+      "es": "https://docs.verifik.co/verifik-es/acceso/passkeys-magic-links-mfa/"
+    },
     "transito/bolivia/vehicle-soat": {
       "es": "https://docs.verifik.co/verifik-es/transito/bolivia/vehicle-soat/",
       "pt": "https://docs.verifik.co/verifik-pt/transito/bolivia/vehicle-soat/"
@@ -5962,6 +5978,10 @@
     "https://docs.verifik.co/verifik-ko/identity/peru/": "identity/peru",
     "https://docs.verifik.co/verifik-ja/identity/peru/": "identity/peru",
     "https://docs.verifik.co/verifik-zh/identity/peru/": "identity/peru",
+    "https://docs.verifik.co/identity/phone-basic/": "identity/phone-basic",
+    "https://docs.verifik.co/verifik-es/identity/phone-basic/": "identity/phone-basic",
+    "https://docs.verifik.co/identity/phone-identity-enrichment/": "identity/phone-identity-enrichment",
+    "https://docs.verifik.co/verifik-es/identity/phone-identity-enrichment/": "identity/phone-identity-enrichment",
     "https://docs.verifik.co/identity/phone-lookup/": "identity/phone-lookup",
     "https://docs.verifik.co/verifik-es/identity/phone-lookup/": "identity/phone-lookup",
     "https://docs.verifik.co/verifik-fr/identity/phone-lookup/": "identity/phone-lookup",
@@ -5969,6 +5989,8 @@
     "https://docs.verifik.co/verifik-ko/identity/phone-lookup/": "identity/phone-lookup",
     "https://docs.verifik.co/verifik-ja/identity/phone-lookup/": "identity/phone-lookup",
     "https://docs.verifik.co/verifik-zh/identity/phone-lookup/": "identity/phone-lookup",
+    "https://docs.verifik.co/identity/phone-social/": "identity/phone-social",
+    "https://docs.verifik.co/verifik-es/identity/phone-social/": "identity/phone-social",
     "https://docs.verifik.co/identity/poland-citizen/": "identity/poland-citizen",
     "https://docs.verifik.co/verifik-es/identity/poland-citizen/": "identity/poland-citizen",
     "https://docs.verifik.co/verifik-fr/identity/poland-citizen/": "identity/poland-citizen",
@@ -7640,6 +7662,8 @@
     "https://docs.verifik.co/verifik-ja/background-check/colombia/verify-police-compliance-with-corrective-measures/": "background-check/colombia/verify-police-compliance-with-corrective-measures",
     "https://docs.verifik.co/access/": "access/access",
     "https://docs.verifik.co/verifik-es/acceso/": "access/access",
+    "https://docs.verifik.co/access/passkeys-magic-links-mfa/": "access/passkeys-magic-links-mfa",
+    "https://docs.verifik.co/verifik-es/acceso/passkeys-magic-links-mfa/": "access/passkeys-magic-links-mfa",
     "https://docs.verifik.co/verifik-es/transito/bolivia/vehicle-soat/": "transito/bolivia/vehicle-soat",
     "https://docs.verifik.co/verifik-pt/transito/bolivia/vehicle-soat/": "transito/bolivia/vehicle-soat",
     "https://docs.verifik.co/verifik-fr/vehicle-validation/peru/vehicle-information/": "vehicle-validation/peru/peru-vehicle-information",
