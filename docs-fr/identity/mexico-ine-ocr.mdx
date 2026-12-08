@@ -24,7 +24,7 @@ import TabItem from '@theme/TabItem';
 
 # Mexique — OCR INE
 
-Flux one-shot pour une **INE** mexicaine : OCR Gemini Verifik sur recto/verso, puis validation Nexcar avec les numéros extraits. La réponse contient `ocr`, `validation` et `validateParamsUsed`.
+Flux one-shot pour une **INE** mexicaine : OCR Verifik sur recto/verso, puis validation Nexcar avec les numéros extraits. La réponse contient `ocr`, `validation` et `validateParamsUsed`.
 
 - **`front`** (requis) — URL publique ou image en base64 du recto
 - **`back`** (optionnel) — URL publique ou base64 du verso ; recommandé pour CIC, OCR et MRZ
@@ -40,7 +40,7 @@ Pour une validation numéros seuls, utilisez **[Mexique — Validation INE](/ver
 https://api.verifik.co/v2/mx/ine/ocr
 ```
 
-Submit front (and optional back) images. Verifik runs Gemini OCR, then Nexcar number validation, and returns nested `ocr` + `validation` + `validateParamsUsed`.
+Submit front (and optional back) images. Verifik runs OCR, then Nexcar number validation, and returns nested `ocr` + `validation` + `validateParamsUsed`.
 
 ### Headers
 

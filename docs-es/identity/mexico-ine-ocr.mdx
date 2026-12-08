@@ -1,7 +1,7 @@
 ---
 id: mexico-ine-ocr
 title: México — OCR INE
-description: Extrae campos del INE con OCR Gemini de Verifik y valida el estatus electoral con Nexcar (solo números) en una sola petición.
+description: Extrae campos del INE con OCR de Verifik y valida el estatus electoral con Nexcar (solo números) en una sola petición.
 slug: /identity/mexico-ine-ocr
 keywords:
   - v2/mx/ine/ocr
@@ -26,7 +26,7 @@ import TabItem from '@theme/TabItem';
 
 Flujo en un solo request para una **INE** mexicana (*Credencial para Votar*):
 
-1. **OCR Gemini de Verifik** extrae campos del frente (y opcionalmente el reverso)
+1. **OCR de Verifik** extrae campos del frente (y opcionalmente el reverso)
 2. Verifik arma los identificadores a partir de esa extracción
 3. **Validación Nexcar** corre solo con números (sin OCR de imágenes del proveedor)
 4. La respuesta incluye **`ocr`**, **`validation`** y **`validateParamsUsed`**
@@ -46,7 +46,7 @@ Para validar solo con números (sin imágenes), usa **[México — Validación I
 https://api.verifik.co/v2/mx/ine/ocr
 ```
 
-Envía imágenes del frente (y opcionalmente del reverso). Verifik optimiza el tamaño, ejecuta Gemini OCR y valida los identificadores con Nexcar. Usa timeouts de cliente de al menos 60 segundos.
+Envía imágenes del frente (y opcionalmente del reverso). Verifik optimiza el tamaño, ejecuta el OCR de Verifik y valida los identificadores con Nexcar. Usa timeouts de cliente de al menos 60 segundos.
 
 ### Headers
 
@@ -179,9 +179,9 @@ print(r.json())
 
 ### Notes
 
-- Se cobra **`mexico_api_ine_ocr`** una vez por el shot combinado (Gemini OCR + validación Nexcar).
+- Se cobra **`mexico_api_ine_ocr`** una vez por el shot combinado (Verifik OCR + validación Nexcar).
 - `front` es requerido; `back` es opcional pero recomendado.
-- Las imágenes se redimensionan/comprimen antes de Gemini.
+- Las imágenes se redimensionan/comprimen antes del OCR de Verifik.
 - Si el OCR no obtiene un identificador usable, responde **409** y no llama a Nexcar.
 - Sandbox: cualquier `front` válido devuelve el fixture anidado; si contiene `404`, responde **404**.
 - Relacionado: [México — Validación INE](/identity/mexico-ine), [Ciudadano mexicano (CURP)](/identity/mexico).

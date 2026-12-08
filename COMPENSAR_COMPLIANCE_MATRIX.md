@@ -27,7 +27,7 @@
 
 **Solución Verifik:**
 
--   ✅ OCR con IA (Google Gemini) - Precisión >95%
+-   ✅ OCR con IA de Verifik - Precisión >95%
 -   ✅ Validación de autenticidad (detección de documentos falsos)
 -   ✅ Comparación con bases de datos oficiales (Registraduría, etc.)
 -   ✅ 18+ países soportados
