@@ -63,10 +63,12 @@ Authorization: Bearer <OPERATOR_JWT>
 
 ## 2. Zero-Cost Sandbox Mode
 
-Enable Sandbox Mode on your workspace via the SmartAccess Project Detail card or via API (`ClientSettings.sandboxMode: true`):
+Sandbox Mode exists only in the **sandbox environment** (`https://sandbox-api.verifik.co`). The production API (`https://api.verifik.co`) never treats a workspace as being in Sandbox Mode: production always delivers real codes and links and bills normally, and the toggle below returns `403 sandbox_mode_not_available_in_production` there.
+
+Enable Sandbox Mode on your sandbox workspace via the SmartAccess Project Detail card or via API (`ClientSettings.sandboxMode: true`):
 
 ```http
-POST https://api.verifik.co/v3/auth/usage/sandbox-mode
+POST https://sandbox-api.verifik.co/v3/auth/usage/sandbox-mode
 Authorization: Bearer <OPERATOR_JWT>
 Content-Type: application/json
 ```
@@ -80,5 +82,5 @@ Content-Type: application/json
 When **Sandbox Mode** is active:
 
 1. **Zero billable MAU:** Logins and Step-Up proofs increment only `sandbox.*` counters and never increment `live.uniqueMau` or `estimatedOverageUsd`.
-2. **Standard out-of-band delivery:** Email OTP, Phone OTP, and Magic Link endpoints still deliver codes/links out-of-band and mark responses with `sandbox: true` — raw OTPs and raw verification URLs are never returned in HTTP responses.
+2. **Fixed OTP, no real delivery:** Email OTP and Phone OTP use the fixed OTP configured on the project and never send an email, SMS or WhatsApp message. A sandbox project without a configured fixed OTP gets `412 sandbox_otp_not_configured` (no fallback send). Magic links are not emailed in Sandbox Mode (`sent: false`, `deliverySkipped: "sandbox_mode"`). Responses are marked `sandbox: true`, and raw OTPs and raw verification URLs are never returned in HTTP responses.
 3. **Explicit Sandbox tagging:** Issued session JWTs and Step-Up ES256 Proof JWTs carry `"sandbox": true` so downstream services never confuse sandbox tokens with live production sessions.
