@@ -27,10 +27,6 @@ Optional reference to the `AppRegistration` associated with this validation.
 Type: String (ObjectId)  
 Optional reference to the linked `DocumentValidation` record.
 
-#### `provider`
-Type: String  
-Liveness engine used to evaluate the document (`"gemini"` or `"legacy"`).
-
 #### `imageSaved` / `imageUrl`
 Type: Boolean / String  
 Indicates whether the processed image was stored (subject to `DataRetention`) and its URL when stored.
@@ -68,11 +64,11 @@ Image quality warnings detected across enabled pipelines (e.g., `DOCUMENT_CROPPE
 
 #### `decisionConfidence`
 Type: Object  
-Calibrated model confidence (`0`–`1`) for each enabled pipeline plus `overall` (Gemini provider).
+Calibrated model confidence (`0`–`1`) for each enabled pipeline plus `overall`.
 
 #### `forensicAnalysis`
 Type: Object (Optional)  
-Returned when `includeForensicReport: true` on the Gemini provider:
+Returned when `includeForensicReport: true`:
 * `summary` — concise forensic explanation (no sensitive PII repeated)
 * `suspiciousRegions` — array of `{ region, finding, severity }` (`LOW` | `MEDIUM` | `HIGH`)
 * `visualIndicators` — array of observable visual authenticity/fraud cues
@@ -88,7 +84,6 @@ Number of enabled pipelines billed (`$0.24` list price per pipeline).
 {
   "_id": "69001b0d3440483cbaae2d68",
   "client": "68f18d25aafc7dbd2a0bd416",
-  "provider": "gemini",
   "imageSaved": true,
   "imageUrl": "https://cdn.verifik.co/document-liveness/document-liveness-1761614605009",
   "validateScreenReplay": true,
