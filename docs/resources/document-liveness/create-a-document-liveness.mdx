@@ -113,7 +113,7 @@ Type: Boolean
 Required: No  
 Default: `false`
 
-When `true` (on the Gemini provider), includes a structured AI `forensicAnalysis` report (`summary`, `suspiciousRegions`, `visualIndicators`, `recommendation`) with zero server-side PII retention (`store: false`).
+When `true`, includes a structured AI `forensicAnalysis` report (`summary`, `suspiciousRegions`, `visualIndicators`, `recommendation`) with zero server-side PII retention.
 
 ### Request
 
@@ -279,7 +279,6 @@ func main() {
 {
   "data": {
     "client": "68f18d25aafc7dbd2a0bd416",
-    "provider": "gemini",
     "imageSaved": true,
     "imageUrl": "https://cdn.verifik.co/document-liveness/document-liveness-1761614605009",
     "validateScreenReplay": true,
