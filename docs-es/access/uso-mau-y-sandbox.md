@@ -63,10 +63,12 @@ Authorization: Bearer <OPERATOR_JWT>
 
 ## 2. Modo Sandbox sin Costo
 
+El Modo Sandbox existe solo en el **entorno sandbox** (`https://sandbox-api.verifik.co`). La API de producción (`https://api.verifik.co`) nunca trata un espacio de trabajo como Sandbox: en producción siempre se entregan códigos y enlaces reales y se factura normalmente, y el endpoint de activación responde `403 sandbox_mode_not_available_in_production`.
+
 Activa el Modo Sandbox en tu espacio de trabajo desde la tarjeta de Detalle de Proyecto SmartAccess o vía API (`ClientSettings.sandboxMode: true`):
 
 ```http
-POST https://api.verifik.co/v3/auth/usage/sandbox-mode
+POST https://sandbox-api.verifik.co/v3/auth/usage/sandbox-mode
 Authorization: Bearer <OPERATOR_JWT>
 Content-Type: application/json
 ```
@@ -80,5 +82,5 @@ Content-Type: application/json
 Cuando el **Modo Sandbox** está activo:
 
 1. **Cero MAU facturables:** Los inicios de sesión y pruebas Step-Up incrementan únicamente los contadores `sandbox.*` y nunca incrementan `live.uniqueMau` ni `estimatedOverageUsd`.
-2. **Entrega estándar fuera de banda:** Los endpoints de OTP por correo, OTP por teléfono y Magic Link siguen enviando códigos/enlaces fuera de banda y marcan las respuestas con `sandbox: true`; nunca se devuelven OTPs ni URLs de verificación sin cifrar en las respuestas HTTP.
+2. **OTP fijo, sin entrega real:** El OTP por correo y el OTP por teléfono usan el OTP fijo configurado en el proyecto y nunca envían correo, SMS ni WhatsApp. Un proyecto sandbox sin OTP fijo configurado recibe `412 sandbox_otp_not_configured` (sin envío de respaldo). Los Magic Links no se envían por correo en Modo Sandbox (`sent: false`, `deliverySkipped: "sandbox_mode"`). Las respuestas se marcan con `sandbox: true` y nunca se devuelven OTPs ni URLs de verificación en las respuestas HTTP.
 3. **Etiquetado explícito de Sandbox:** Los JWTs de sesión y JWTs de Prueba ES256 Step-Up emitidos incluyen `"sandbox": true` para que los servicios consumidores nunca confundan tokens de sandbox con sesiones reales de producción.
