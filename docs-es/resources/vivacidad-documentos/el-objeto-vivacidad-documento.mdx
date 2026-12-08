@@ -7,178 +7,137 @@ slug: /resources/el-objeto-vivacidad-documento
 
 ### Descripción
 
-El objeto de Vivacidad de Documento representa el resultado de todas las validaciones realizadas sobre un documento enviado como imagen en base64. Este objeto contiene información sobre diversas verificaciones anti-fraude, incluyendo detección de Reproducción en Pantalla, Copia Impresa, Sustitución de Retrato y Manipulación Digital.
+El objeto de Vivacidad de Documento representa el resultado de todas las validaciones realizadas sobre una imagen de documento de identidad (`POST /v2/document-liveness`). Incluye puntajes y probabilidades calibradas por pipeline (`1` = auténtico/vivo, `0` = fraude/ataque), calibración aplicada, advertencias de calidad, veredicto global `isLive`, niveles de confianza y un reporte forense opcional (`forensicAnalysis`).
 
 ### Atributos
 
+#### `_id`
+Tipo: String (ObjectId)  
+Identificador único del registro de vivacidad de documento.
+
 #### `client`
-
-Tipo: string (reference id)  
-Requerido: Sí
-
-Referencia al cliente propietario de este registro de vivacidad de documento.
+Tipo: String (ObjectId)  
+Referencia al cliente propietario de este registro.
 
 #### `appRegistration`
+Tipo: String (ObjectId)  
+Referencia opcional al `AppRegistration` asociado.
 
-Tipo: string (reference id)  
-Requerido: Sí
+#### `documentValidation`
+Tipo: String (ObjectId)  
+Referencia opcional al registro `DocumentValidation` vinculado.
 
-Referencia al registro de aplicación asociado con esta validación de vivacidad de documento.
+#### `provider`
+Tipo: String  
+Motor de vivacidad que evaluó el documento (`"gemini"` o `"legacy"`).
 
-#### `imageSaved`
+#### `imageSaved` / `imageUrl`
+Tipo: Boolean / String  
+Indica si la imagen procesada se almacenó (según `DataRetention`) y su URL cuando está almacenada.
 
+#### `validateScreenReplay`, `validatePrintedCopy`, `validatePortraitSubstitution`, `validateDigitalManipulation`
 Tipo: Boolean  
-Requerido: No  
-Predeterminado: false
+Indican qué pipelines de detección se ejecutaron (cada pipeline habilitado suma `1` a `chargesCount`).
 
-Indica si la imagen del documento procesado ha sido guardada en almacenamiento.
+#### `screenReplayProbability`, `printedCopyProbability`, `portraitSubstitutionProbability`, `digitalManipulationProbability`
+Tipo: Number (`0`–`1`)  
+Probabilidad calibrada de vivacidad por pipeline donde **`1` indica documento auténtico/vivo** y **`0` indica ataque/fraude**. Los campos de puntaje (`sreenReplayScore`, `printedCopyScore`, `portraitSubstitutionScore`, `digitalManipulationScore`) reflejan estos valores.
 
-#### `imageUrl`
+#### `sreenReplayCalibration`, `printedCopyCalibration`, `portraitSubstitutionCalibration`, `digitalManipulationCalibration`
+Tipo: String (`SOFT` | `REGULAR` | `HARD`)  
+Umbral de calibración aplicado a cada pipeline:
+* `SOFT`: aprueba desde `>= 0.35`
+* `REGULAR`: aprueba desde `>= 0.50` (predeterminado)
+* `HARD`: aprueba desde `>= 0.70`
 
-Tipo: String  
-Requerido: No  
-Predeterminado: ""
+#### `ignoreDocumentCroppedValidation`, `ignoreColourLessValidation`
+Tipo: Boolean  
+Controlan si se omiten las advertencias `DOCUMENT_CROPPED` y `COLORLESS_DOCUMENT`.
 
-URL donde se almacena la imagen del documento procesado (cuando imageSaved es true).
+#### `aggregatedScore`
+Tipo: Number (`0`–`1`)  
+Puntaje conservador agregado entre los pipelines habilitados (`min` de probabilidades habilitadas; `1` = auténtico/vivo, `0` = ataque).
 
-#### `status`
+#### `isLive`
+Tipo: Boolean  
+`true` únicamente cuando todos los pipelines habilitados superan su umbral de calibración.
 
-Tipo: String  
-Requerido: Sí
+#### `aggregateWarnings`
+Tipo: Array de Strings  
+Advertencias de calidad detectadas (por ejemplo, `DOCUMENT_CROPPED`, `COLORLESS_DOCUMENT`).
 
-El estado actual de la validación de vivacidad de documento. Puede ser:
-
-* `"new"` - Solicitud de validación creada pero aún no procesada (predeterminado)
-* `"processing"` - Documento en análisis
-* `"completed"` - Validación completada con éxito
-* `"failed"` - La validación falló
-
-#### `validationResults`
-
+#### `decisionConfidence`
 Tipo: Object  
-Requerido: No
+Confianza calibrada del modelo (`0`–`1`) por cada pipeline habilitado más `overall` (proveedor Gemini).
 
-Contiene los resultados de varias verificaciones:
+#### `forensicAnalysis`
+Tipo: Object (Opcional)  
+Se incluye cuando `includeForensicReport: true` en el proveedor Gemini:
+* `summary` — resumen forense conciso (sin repetir PII sensible)
+* `suspiciousRegions` — arreglo de `{ region, finding, severity }` (`LOW` | `MEDIUM` | `HIGH`)
+* `visualIndicators` — indicadores visuales observados
+* `recommendation` — `APPROVE` | `MANUAL_REVIEW` | `REJECT`
 
-* `screenReplay` - Resultado de detección de reproducción en pantalla
-* `printedCopy` - Resultado de detección de copia impresa
-* `portraitSubstitution` - Resultado de detección de sustitución de retrato
-* `digitalManipulation` - Resultado de detección de manipulación digital
-
-#### `calibrationSettings`
-
-Tipo: Object  
-Requerido: No
-
-Contiene la configuración de calibración utilizada para la validación:
-
-* `screenReplayCalibration` - Nivel de calibración: `SOFT`, `REGULAR`, `HARD`
-* `printedCopyCalibration` - Nivel de calibración: `SOFT`, `REGULAR`, `HARD`
-* `portraitSubstitutionCalibration` - Nivel de calibración: `SOFT`, `REGULAR`, `HARD`
-
-#### `validationFlags`
-
-Tipo: Object  
-Requerido: No
-
-Contiene banderas de configuración de validación:
-
-* `ignoreDocumentCroppedValidation` - Bandera booleana para ignorar recorte del documento
-* `ignoreColourLessValidation` - Bandera booleana para ignorar falta de color
-
-#### `riskScore`
-
+#### `chargesCount`
 Tipo: Number  
-Requerido: No
-
-Puntaje de evaluación de riesgo general del documento.
-
-#### `confidence`
-
-Tipo: Number  
-Requerido: No
-
-Puntaje de confianza para los resultados de validación.
-
-#### `createdAt`
-
-Tipo: Date  
-Requerido: Sí
-
-Marca de tiempo cuando se creó la validación de vivacidad de documento.
-
-#### `updatedAt`
-
-Tipo: Date  
-Requerido: Sí
-
-Marca de tiempo de la última actualización de la validación de vivacidad de documento.
-
-#### `completedAt`
-
-Tipo: Date  
-Requerido: No
-
-Marca de tiempo cuando la validación se completó exitosamente.
+Número de pipelines habilitados facturados (`$0.24` USD precio de lista por pipeline).
 
 ### Objeto de Ejemplo
 
 ```json
 {
-  "_id": "document_liveness_123456789",
-  "client": "client_123456789",
-  "appRegistration": "app_registration_123456789",
+  "_id": "69001b0d3440483cbaae2d68",
+  "client": "68f18d25aafc7dbd2a0bd416",
+  "provider": "gemini",
   "imageSaved": true,
-  "imageUrl": "https://cdn.verifik.co/images/document_123456789.jpg",
-  "status": "completed",
-  "validationResults": {
-    "screenReplay": {
-      "passed": true,
-      "score": 0.95,
-      "details": "No screen replay detected"
-    },
-    "printedCopy": {
-      "passed": true,
-      "score": 0.90,
-      "details": "No printed copy detected"
-    },
-    "portraitSubstitution": {
-      "passed": true,
-      "score": 0.88,
-      "details": "No portrait substitution detected"
-    },
-    "digitalManipulation": {
-      "passed": true,
-      "score": 0.92,
-      "details": "No digital manipulation detected"
-    }
+  "imageUrl": "https://cdn.verifik.co/document-liveness/document-liveness-1761614605009",
+  "validateScreenReplay": true,
+  "validatePrintedCopy": true,
+  "validatePortraitSubstitution": true,
+  "validateDigitalManipulation": true,
+  "sreenReplayScore": 0.875,
+  "printedCopyScore": 0.8542,
+  "portraitSubstitutionScore": 0.7764,
+  "digitalManipulationScore": 0.8015,
+  "screenReplayProbability": 0.875,
+  "printedCopyProbability": 0.8542,
+  "portraitSubstitutionProbability": 0.7764,
+  "digitalManipulationProbability": 0.8015,
+  "sreenReplayCalibration": "REGULAR",
+  "printedCopyCalibration": "REGULAR",
+  "portraitSubstitutionCalibration": "REGULAR",
+  "digitalManipulationCalibration": "REGULAR",
+  "ignoreDocumentCroppedValidation": false,
+  "ignoreColourLessValidation": false,
+  "screenReplayWarnings": [],
+  "printedCopyWarnings": [],
+  "portraitSubstitutionWarnings": [],
+  "digitalManipulationWarnings": [],
+  "screenReplayErrors": [],
+  "printedCopyErrors": [],
+  "portraitSubstitutionErrors": [],
+  "digitalManipulationErrors": [],
+  "aggregatedScore": 0.7764,
+  "isLive": true,
+  "aggregateWarnings": [],
+  "decisionConfidence": {
+    "overall": 0.7764,
+    "screenReplay": 0.875,
+    "printedCopy": 0.8542,
+    "portraitSubstitution": 0.7764,
+    "digitalManipulation": 0.8015
   },
-  "calibrationSettings": {
-    "screenReplayCalibration": "REGULAR",
-    "printedCopyCalibration": "REGULAR",
-    "portraitSubstitutionCalibration": "REGULAR"
+  "forensicAnalysis": {
+    "summary": "Document surface texture, natural lighting, and security overlays are consistent with an authentic physical ID.",
+    "suspiciousRegions": [],
+    "visualIndicators": [
+      "Intact fine guilloche background patterns across the portrait",
+      "No moire patterns, pixelation, or digital splicing artifacts"
+    ],
+    "recommendation": "APPROVE"
   },
-  "validationFlags": {
-    "ignoreDocumentCroppedValidation": false,
-    "ignoreColourLessValidation": false
-  },
-  "riskScore": 0.05,
-  "confidence": 0.91,
-  "createdAt": "2024-01-15T10:30:00Z",
-  "updatedAt": "2024-01-15T10:32:00Z",
-    "completedAt": "2024-01-15T10:32:00Z"
+  "chargesCount": 4,
+  "createdAt": "2026-12-08T12:00:00.000Z",
+  "updatedAt": "2026-12-08T12:00:00.000Z"
 }
 ```
-
-### Características
-
-- **Identificación única**: Cada validación tiene un ID único de referencia
-- **Múltiples estados**: Soporte para diferentes estados del proceso de validación
-- **Validaciones anti-fraude**: Cuatro tipos de detección de ataques
-- **Configuración de calibración**: Niveles SOFT, REGULAR y HARD
-- **Banderas de validación**: Configuraciones para ignorar recorte y falta de color
-- **Puntajes detallados**: Puntuaciones de confianza por cada tipo de validación
-- **Almacenamiento de imagen**: Opción para guardar imágenes en el CDN
-- **Evaluación de riesgo**: Puntaje general de riesgo del documento
-- **Marcas de tiempo completas**: Registro de creación, actualización y finalización
-- **Información de contexto**: Datos de cliente y registro de aplicación

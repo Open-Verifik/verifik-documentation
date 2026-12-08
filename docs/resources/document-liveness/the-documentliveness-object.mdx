@@ -7,180 +7,137 @@ slug: /resources/document-liveness/the-documentliveness-object
 
 ### Overview
 
-The Document Liveness object represents the result of all validations performed on a document passed via a base64 image. This object contains information about various anti-spoofing checks including Screen Replay, Printed Copy, Portrait Substitution, and Digital Manipulation detection.
+The Document Liveness object represents the result of all validations performed on an identity document image (`POST /v2/document-liveness`). It includes per-pipeline liveness scores and calibrated probabilities (`1` = authentic/live, `0` = spoof), calibration settings, image quality warnings, overall `isLive` verdict, confidence scores, and an optional AI `forensicAnalysis` report.
 
 ### Attributes
 
+#### `_id`
+Type: String (ObjectId)  
+Unique identifier of the Document Liveness record.
+
 #### `client`
-
-Type: string (reference id)  
-Required: Yes
-
+Type: String (ObjectId)  
 Reference to the client who owns this document liveness record.
 
 #### `appRegistration`
+Type: String (ObjectId)  
+Optional reference to the `AppRegistration` associated with this validation.
 
-Type: string (reference id)  
-Required: Yes
+#### `documentValidation`
+Type: String (ObjectId)  
+Optional reference to the linked `DocumentValidation` record.
 
-Reference to the app registration associated with this document liveness validation.
+#### `provider`
+Type: String  
+Liveness engine used to evaluate the document (`"gemini"` or `"legacy"`).
 
-#### `imageSaved`
+#### `imageSaved` / `imageUrl`
+Type: Boolean / String  
+Indicates whether the processed image was stored (subject to `DataRetention`) and its URL when stored.
 
+#### `validateScreenReplay`, `validatePrintedCopy`, `validatePortraitSubstitution`, `validateDigitalManipulation`
 Type: Boolean  
-Required: No  
-Default: false
+Flags indicating which detection pipelines were executed (each enabled pipeline counts as `1` charge toward `chargesCount`).
 
-Indicates whether the processed document image has been saved to storage.
+#### `screenReplayProbability`, `printedCopyProbability`, `portraitSubstitutionProbability`, `digitalManipulationProbability`
+Type: Number (`0`–`1`)  
+Calibrated liveness probability per pipeline where **`1` indicates authentic/live** and **`0` indicates a spoof/attack**. Corresponding score fields (`sreenReplayScore`, `printedCopyScore`, `portraitSubstitutionScore`, `digitalManipulationScore`) mirror these scores.
 
-#### `imageUrl`
+#### `sreenReplayCalibration`, `printedCopyCalibration`, `portraitSubstitutionCalibration`, `digitalManipulationCalibration`
+Type: String (`SOFT` | `REGULAR` | `HARD`)  
+Calibration threshold applied to each pipeline:
+* `SOFT`: passes at `>= 0.35`
+* `REGULAR`: passes at `>= 0.50` (default)
+* `HARD`: passes at `>= 0.70`
 
-Type: String  
-Required: No  
-Default: ""
+#### `ignoreDocumentCroppedValidation`, `ignoreColourLessValidation`
+Type: Boolean  
+Controls whether `DOCUMENT_CROPPED` and `COLORLESS_DOCUMENT` quality checks are skipped.
 
-URL where the processed document image is stored (when imageSaved is true).
+#### `aggregatedScore`
+Type: Number (`0`–`1`)  
+Overall conservative liveness score across enabled pipelines (`min` of enabled pipeline probabilities; `1` = authentic/live, `0` = spoof).
 
-#### `status`
+#### `isLive`
+Type: Boolean  
+`true` only when every enabled pipeline passes its configured calibration threshold.
 
-Type: String  
-Required: Yes
+#### `aggregateWarnings`
+Type: Array of Strings  
+Image quality warnings detected across enabled pipelines (e.g., `DOCUMENT_CROPPED`, `COLORLESS_DOCUMENT`).
 
-The current status of the document liveness validation. Can be:
-
-* `"new"` - Validation request created but not yet processed (default)
-* `"processing"` - Document is being analyzed
-* `"completed"` - Validation completed successfully
-* `"failed"` - Validation failed
-
-#### `validationResults`
-
+#### `decisionConfidence`
 Type: Object  
-Required: No
+Calibrated model confidence (`0`–`1`) for each enabled pipeline plus `overall` (Gemini provider).
 
-Contains the results of various validation checks:
+#### `forensicAnalysis`
+Type: Object (Optional)  
+Returned when `includeForensicReport: true` on the Gemini provider:
+* `summary` — concise forensic explanation (no sensitive PII repeated)
+* `suspiciousRegions` — array of `{ region, finding, severity }` (`LOW` | `MEDIUM` | `HIGH`)
+* `visualIndicators` — array of observable visual authenticity/fraud cues
+* `recommendation` — `APPROVE` | `MANUAL_REVIEW` | `REJECT`
 
-* `screenReplay` - Screen replay detection result
-* `printedCopy` - Printed copy detection result
-* `portraitSubstitution` - Portrait substitution detection result
-* `digitalManipulation` - Digital manipulation detection result
-
-#### `calibrationSettings`
-
-Type: Object  
-Required: No
-
-Contains the calibration settings used for validation:
-
-* `screenReplayCalibration` - Calibration level: `SOFT`, `REGULAR`, `HARD`
-* `printedCopyCalibration` - Calibration level: `SOFT`, `REGULAR`, `HARD`
-* `portraitSubstitutionCalibration` - Calibration level: `SOFT`, `REGULAR`, `HARD`
-
-#### `validationFlags`
-
-Type: Object  
-Required: No
-
-Contains validation configuration flags:
-
-* `ignoreDocumentCroppedValidation` - Boolean flag to ignore document cropping
-* `ignoreColourLessValidation` - Boolean flag to ignore lack of color
-
-#### `riskScore`
-
+#### `chargesCount`
 Type: Number  
-Required: No
-
-Overall risk assessment score for the document.
-
-#### `confidence`
-
-Type: Number  
-Required: No
-
-Confidence score for the validation results.
-
-#### `createdAt`
-
-Type: Date  
-Required: Yes
-
-Timestamp when the document liveness validation was created.
-
-#### `updatedAt`
-
-Type: Date  
-Required: Yes
-
-Timestamp when the document liveness validation was last updated.
-
-#### `completedAt`
-
-Type: Date  
-Required: No
-
-Timestamp when the validation was completed successfully.
+Number of enabled pipelines billed (`$0.24` list price per pipeline).
 
 ### Example Object
 
 ```json
 {
-  "_id": "document_liveness_123456789",
-  "client": "client_123456789",
-  "appRegistration": "app_registration_123456789",
+  "_id": "69001b0d3440483cbaae2d68",
+  "client": "68f18d25aafc7dbd2a0bd416",
+  "provider": "gemini",
   "imageSaved": true,
-  "imageUrl": "https://cdn.verifik.co/images/document_123456789.jpg",
-  "status": "completed",
-  "validationResults": {
-    "screenReplay": {
-      "passed": true,
-      "score": 0.95,
-      "details": "No screen replay detected"
-    },
-    "printedCopy": {
-      "passed": true,
-      "score": 0.90,
-      "details": "No printed copy detected"
-    },
-    "portraitSubstitution": {
-      "passed": true,
-      "score": 0.88,
-      "details": "No portrait substitution detected"
-    },
-    "digitalManipulation": {
-      "passed": true,
-      "score": 0.92,
-      "details": "No digital manipulation detected"
-    }
+  "imageUrl": "https://cdn.verifik.co/document-liveness/document-liveness-1761614605009",
+  "validateScreenReplay": true,
+  "validatePrintedCopy": true,
+  "validatePortraitSubstitution": true,
+  "validateDigitalManipulation": true,
+  "sreenReplayScore": 0.875,
+  "printedCopyScore": 0.8542,
+  "portraitSubstitutionScore": 0.7764,
+  "digitalManipulationScore": 0.8015,
+  "screenReplayProbability": 0.875,
+  "printedCopyProbability": 0.8542,
+  "portraitSubstitutionProbability": 0.7764,
+  "digitalManipulationProbability": 0.8015,
+  "sreenReplayCalibration": "REGULAR",
+  "printedCopyCalibration": "REGULAR",
+  "portraitSubstitutionCalibration": "REGULAR",
+  "digitalManipulationCalibration": "REGULAR",
+  "ignoreDocumentCroppedValidation": false,
+  "ignoreColourLessValidation": false,
+  "screenReplayWarnings": [],
+  "printedCopyWarnings": [],
+  "portraitSubstitutionWarnings": [],
+  "digitalManipulationWarnings": [],
+  "screenReplayErrors": [],
+  "printedCopyErrors": [],
+  "portraitSubstitutionErrors": [],
+  "digitalManipulationErrors": [],
+  "aggregatedScore": 0.7764,
+  "isLive": true,
+  "aggregateWarnings": [],
+  "decisionConfidence": {
+    "overall": 0.7764,
+    "screenReplay": 0.875,
+    "printedCopy": 0.8542,
+    "portraitSubstitution": 0.7764,
+    "digitalManipulation": 0.8015
   },
-  "calibrationSettings": {
-    "screenReplayCalibration": "REGULAR",
-    "printedCopyCalibration": "REGULAR",
-    "portraitSubstitutionCalibration": "REGULAR"
+  "forensicAnalysis": {
+    "summary": "Document surface texture, natural lighting, and security overlays are consistent with an authentic physical ID.",
+    "suspiciousRegions": [],
+    "visualIndicators": [
+      "Intact fine guilloche background patterns across the portrait",
+      "No moire patterns, pixelation, or digital splicing artifacts"
+    ],
+    "recommendation": "APPROVE"
   },
-  "validationFlags": {
-    "ignoreDocumentCroppedValidation": false,
-    "ignoreColourLessValidation": false
-  },
-  "riskScore": 0.05,
-  "confidence": 0.91,
-  "createdAt": "2024-01-15T10:30:00Z",
-  "updatedAt": "2024-01-15T10:32:00Z",
-    "completedAt": "2024-01-15T10:32:00Z"
+  "chargesCount": 4,
+  "createdAt": "2026-12-08T12:00:00.000Z",
+  "updatedAt": "2026-12-08T12:00:00.000Z"
 }
 ```
-}
-```
-
-### Features
-
-- **Unique Identification**: Each validation has a unique ID for reference
-- **Multiple States**: Support for different validation process states
-- **Anti-Spoofing Validations**: Four types of attack detection
-- **Calibration Configuration**: SOFT, REGULAR, and HARD levels
-- **Validation Flags**: Settings to ignore cropping and lack of color
-- **Detailed Scores**: Confidence scores for each validation
-- **Image Storage**: Option to save images to CDN
-- **Risk Assessment**: Overall document risk score
-- **Complete Timestamps**: Record of creation, update, and completion
-- **Context Information**: Client and application registration data
