@@ -1,11 +1,11 @@
 # Docs i18n — canonical endpoint inventory
 
-Generated: 2026-12-01T22:17:07.535Z
+Generated: 2026-12-08T07:37:36.587Z
 
-- **Files scanned:** 843
-- **Unique endpoint URLs:** 509
+- **Files scanned:** 852
+- **Unique endpoint URLs:** 512
 - **Duplicate URL groups (SEO / aliases):** 67
-- **Docs without `### Endpoint` block:** 240
+- **Docs without `### Endpoint` block:** 246
 
 ## Summary by priority (canonical primary path only)
 
@@ -13,7 +13,7 @@ Generated: 2026-12-01T22:17:07.535Z
 | --- | ---: | --- |
 | P0 | 27 | vehicle-validation/colombia |
 | P1 | 29 | vehicle-validation (other countries) |
-| P2 | 453 | identity, biometrics, resources, etc. |
+| P2 | 456 | identity, biometrics, resources, etc. |
 
 ## Duplicate URLs (keep one canonical; others are usually SEO)
 
@@ -570,7 +570,10 @@ Generated: 2026-12-01T22:17:07.535Z
 | P2 | `v2/lithuania-lpt-blocklist` | `background-check/international/lithuania-lpt-blocklist.mdx` |
 | P2 | `v2/lithuania-magnitsky` | `background-check/international/lithuania-magnitsky.mdx` |
 | P2 | `v2/lithuania-sanctions` | `background-check/international/lithuania-sanctions.mdx` |
+| P2 | `v2/look-ups/id-enrichment` | `identity/phone-identity-enrichment.mdx` |
 | P2 | `v2/look-ups/phone` | `identity/phone-lookup.mdx` |
+| P2 | `v2/look-ups/phone-basic` | `identity/phone-basic.mdx` |
+| P2 | `v2/look-ups/phone-social` | `identity/phone-social.mdx` |
 | P2 | `v2/lt/politically-exposed-persons` | `background-check/lithuania-politically-exposed-persons.mdx` |
 | P2 | `v2/luxembourg-cssf-sanctions` | `background-check/international/luxembourg-cssf-sanctions.mdx` |
 | P2 | `v2/lv/company` | `business-validation/latvia-company-lookup.mdx` |
@@ -765,6 +768,12 @@ Generated: 2026-12-01T22:17:07.535Z
 These files have no `### Endpoint` + fenced URL block (guides, intros, duplicates handled elsewhere, etc.):
 
 - `access/access.md`
+- `access/bot-protection-and-attack-mode.md`
+- `access/oidc-and-jwks.md`
+- `access/passkeys-magic-links-mfa.md`
+- `access/step-up-authentication.md`
+- `access/usage-mau-and-sandbox.md`
+- `access/users-sessions-webhooks.md`
 - `accounts/authentication.mdx`
 - `accounts/authentication/api-key-access-via-phone.md`
 - `accounts/authentication/create-new-token-and-revoke-previous-tokens.mdx`
