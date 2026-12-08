@@ -33,16 +33,22 @@ Requerido: Sí
 ### Parámetros de Cuerpo
 
 #### `image`
-Tipo: Blob  
+Tipo: String  
 Requerido: Sí
 
-El documento a probar en formato base64.
+Imagen del documento codificada en base64 (`JPEG`, `PNG` o `WebP`, máximo `8 MB` binarios / `12 MB` JSON, con o sin prefijo `data:image/...;base64,`) o una URL `https://` autorizada de almacenamiento de Verifik.
+
+#### `documentValidationId`
+Tipo: String  
+Requerido: No
+
+ID opcional de un registro `DocumentValidation` al que vincular esta verificación de vivacidad.
 
 #### `saveImage`
 Tipo: Boolean  
 Requerido: No
 
-Este booleano define si guardamos la imagen o no para futuras inspecciones.
+Define si se almacena la imagen en Verifik (sujeto a tu política de `DataRetention`) para inspecciones futuras.
 
 #### `validateScreenReplay`
 Tipo: Boolean  
@@ -72,19 +78,25 @@ Realiza una validación para comprobar si el ataque provino de una manipulación
 Tipo: String  
 Requerido: No
 
-Puedes ajustar la calibración entre `SOFT`, `REGULAR` o `HARD`. El valor por defecto es `REGULAR`.
+Ajusta la calibración entre `SOFT` (`>= 0.35`), `REGULAR` (`>= 0.50`) o `HARD` (`>= 0.70`). El valor por defecto es `REGULAR`. También se acepta el alias legado `sreenReplayCalibration`.
 
 #### `printedCopyCalibration`
 Tipo: String  
 Requerido: No
 
-Puedes ajustar la calibración entre `SOFT`, `REGULAR` o `HARD`. El valor por defecto es `REGULAR`.
+Ajusta la calibración entre `SOFT` (`>= 0.35`), `REGULAR` (`>= 0.50`) o `HARD` (`>= 0.70`). El valor por defecto es `REGULAR`.
 
 #### `portraitSubstitutionCalibration`
 Tipo: String  
 Requerido: No
 
-Puedes ajustar la calibración entre `SOFT`, `REGULAR` o `HARD`. El valor por defecto es `REGULAR`.
+Ajusta la calibración entre `SOFT` (`>= 0.35`), `REGULAR` (`>= 0.50`) o `HARD` (`>= 0.70`). El valor por defecto es `REGULAR`.
+
+#### `digitalManipulationCalibration`
+Tipo: String  
+Requerido: No
+
+Ajusta la calibración entre `SOFT` (`>= 0.35`), `REGULAR` (`>= 0.50`) o `HARD` (`>= 0.70`). El valor por defecto es `REGULAR`.
 
 #### `ignoreDocumentCroppedValidation`
 Tipo: Boolean  
@@ -97,6 +109,13 @@ Tipo: Boolean
 Requerido: No
 
 Ignora la falta de color en el documento.
+
+#### `includeForensicReport`
+Tipo: Boolean  
+Requerido: No  
+Predeterminado: `false`
+
+Cuando es `true` (con el proveedor Gemini), incluye un reporte forense estructurado con IA (`forensicAnalysis`: `summary`, `suspiciousRegions`, `visualIndicators`, `recommendation`) sin retención de PII en el servidor (`store: false`).
 
 ### Solicitud
 
