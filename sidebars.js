@@ -52,20 +52,6 @@ const sidebars = {
 			id: "changelog/index",
 			label: "Changelog",
 		},
-		// COMPENSAR - Hidden from sidebar, accessible only via direct URL
-		// {
-		// 	type: "category",
-		// 	label: "PROPUESTA COMPENSAR",
-		// 	collapsible: true,
-		// 	items: [
-		// 		"compensar/COMPENSAR_README",
-		// 		"compensar/COMPENSAR_EXECUTIVE_SUMMARY",
-		// 		"compensar/COMPENSAR_PROPOSAL",
-		// 		"compensar/COMPENSAR_COMPLIANCE_MATRIX",
-		// 		"compensar/COMPENSAR_API_REFERENCE",
-		// 		"compensar/COMPENSAR_FLOW_DIAGRAMS",
-		// 	],
-		// },
 		{
 			type: "category",
 			label: "Authentication",

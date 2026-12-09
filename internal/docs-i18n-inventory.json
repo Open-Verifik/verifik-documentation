@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-09T21:08:09.826Z",
+  "generatedAt": "2026-12-09T21:13:23.453Z",
   "docsRoot": "docs/",
-  "totalFilesScanned": 816,
+  "totalFilesScanned": 810,
   "filesWithEndpoint": 514,
   "uniqueEndpointUrls": 514,
   "duplicateUrlGroups": 48,
-  "noEndpointCount": 238,
+  "noEndpointCount": 232,
   "canonical": [
     {
       "endpointUrl": "api/clients",
@@ -3591,12 +3591,6 @@
     "changelog/index.mdx",
     "check-list/check-list-api-companion.mdx",
     "check-list/check-list.mdx",
-    "compensar/COMPENSAR_API_REFERENCE.md",
-    "compensar/COMPENSAR_COMPLIANCE_MATRIX.md",
-    "compensar/COMPENSAR_EXECUTIVE_SUMMARY.md",
-    "compensar/COMPENSAR_FLOW_DIAGRAMS.md",
-    "compensar/COMPENSAR_PROPOSAL.md",
-    "compensar/COMPENSAR_README.md",
     "demos/index.mdx",
     "driver-validation/driver-verification.md",
     "examples.mdx",
