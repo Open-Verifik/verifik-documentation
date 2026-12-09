@@ -1,7 +1,7 @@
 /**
  * Swizzled DocItem/Layout (hreflang alternates are injected at build time by
  * src/plugins/hreflang-inject.js so the client does not bundle hreflang-manifest.json).
- * Default layout logic from @docusaurus/theme-classic DocItem/Layout.
+ * Mounts <PageAgentActions /> in the top action row alongside DocBreadcrumbs.
  */
 
 import React from "react";
@@ -17,6 +17,7 @@ import DocItemTOCDesktop from "@theme/DocItem/TOC/Desktop";
 import DocItemContent from "@theme/DocItem/Content";
 import DocBreadcrumbs from "@theme/DocBreadcrumbs";
 import ContentVisibility from "@theme/ContentVisibility";
+import PageAgentActions from "@site/src/components/PageAgentActions";
 
 import styles from "./styles.module.css";
 
@@ -48,7 +49,12 @@ export default function DocItemLayout({ children }) {
 				<DocVersionBanner />
 				<div className={styles.docItemContainer}>
 					<article>
-						<DocBreadcrumbs />
+						<div className={styles.docTopBar}>
+							<div className={styles.docBreadcrumbsWrap}>
+								<DocBreadcrumbs />
+							</div>
+							<PageAgentActions title={metadata?.title} permalink={metadata?.permalink} />
+						</div>
 						<DocVersionBadge />
 						{docTOC.mobile}
 						<DocItemContent>{children}</DocItemContent>

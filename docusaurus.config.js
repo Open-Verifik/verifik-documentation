@@ -22,6 +22,13 @@ const config = {
 	// Additional favicon links and SEO metadata
 	headTags: [
 		{
+			tagName: "meta",
+			attributes: {
+				name: "color-scheme",
+				content: "light dark",
+			},
+		},
+		{
 			tagName: "link",
 			attributes: {
 				rel: "icon",
@@ -237,6 +244,7 @@ const config = {
 
 	// Docusaurus 3.10+ stricter MDX: keep HTML comments (blog <!-- truncate -->, generated files).
 	markdown: {
+		mermaid: true,
 		mdx1Compat: {
 			comments: true,
 			admonitions: true,
@@ -290,7 +298,7 @@ const config = {
 					},
 				},
 				theme: {
-					customCss: "./src/css/custom.css",
+					customCss: ["./src/css/tokens.css", "./src/css/custom.css"],
 				},
 			}),
 		],
@@ -400,6 +408,7 @@ const config = {
 	],
 
 	themes: [
+		"@docusaurus/theme-mermaid",
 		[
 			require.resolve("@easyops-cn/docusaurus-search-local"),
 			/** @type {import("@easyops-cn/docusaurus-search-local").PluginOptions} */
@@ -424,6 +433,17 @@ const config = {
 		({
 			// SEO: Social card image removed - using headTags instead to avoid duplicate cards
 			// image: "img/docusaurus-social-card.jpg", // Removed - using custom Verifik card in headTags
+			colorMode: {
+				defaultMode: "light",
+				disableSwitch: false,
+				respectPrefersColorScheme: true,
+			},
+			mermaid: {
+				theme: {
+					light: "neutral",
+					dark: "dark",
+				},
+			},
 			navbar: {
 				logo: {
 					alt: "Verifik Logo",
@@ -435,6 +455,7 @@ const config = {
 						type: "dropdown",
 						label: "Language",
 						position: "left",
+						className: "navbar-lang-dropdown",
 						items: [
 							{
 								type: "doc",
@@ -480,32 +501,36 @@ const config = {
 						],
 					},
 					{
-						type: "doc",
-						docId: "intro",
-						label: "Docs",
-						position: "left",
-					},
-					{
-						to: "/api-reference/overview/",
-						label: "API Reference",
-						position: "left",
-					},
-					{
-						to: "/blog",
-						label: "Blog",
-						position: "left",
-					},
-					{
 						type: "search",
 						position: "right",
 					},
 					{
-						to: "https://github.com/Open-Verifik/verifik-documentation",
+						type: "html",
+						position: "right",
+						className: "navbar-ask-ai-item",
+						value:
+							'<button type="button" class="verifik-ask-ai-btn" data-verifik-ask-ai="true" aria-label="Ask Verifik AI (Command+I)"><svg class="verifik-ask-ai-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg><span>Ask AI</span><kbd class="verifik-kbd">⌘I</kbd></button>',
+					},
+					{
+						href: "https://status.verifik.co",
+						label: "Status",
+						position: "right",
+						className: "navbar-status-link",
+					},
+					{
+						href: "https://github.com/Open-Verifik/verifik-documentation",
 						label: "GitHub",
 						position: "right",
+						className: "navbar-github-link",
+					},
+					{
+						href: "https://ai.verifik.co",
+						label: "Smart-Agent →",
+						position: "right",
+						className: "navbar-cta-pill",
 					},
 				],
-				hideOnScroll: true,
+				hideOnScroll: false,
 			},
 			footer: {
 				style: "light",
@@ -515,6 +540,7 @@ const config = {
 			prism: {
 				theme: prismThemes.github,
 				darkTheme: prismThemes.dracula,
+				additionalLanguages: ["bash", "json", "php", "java", "csharp", "go", "python", "http", "yaml"],
 			},
 			sidebar: {
 				hideable: false,

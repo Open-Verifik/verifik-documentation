@@ -1,0 +1,89 @@
+.tabBar {
+  width: 100%;
+  height: var(--verifik-navbar-row2-height, 44px);
+  min-height: var(--verifik-navbar-row2-height, 44px);
+  border-top: 1px solid var(--verifik-border, #e2e8f0);
+  background: transparent;
+  display: flex;
+  align-items: stretch;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tabBar::-webkit-scrollbar {
+  display: none;
+}
+
+.tabList {
+  display: flex;
+  align-items: stretch;
+  gap: 0.15rem;
+  padding: 0 1.25rem;
+  min-width: max-content;
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0 0.72rem;
+  color: var(--verifik-text-secondary, #475569);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition:
+    color var(--verifik-transition-fast, 140ms ease),
+    border-color var(--verifik-transition-fast, 140ms ease),
+    background-color var(--verifik-transition-fast, 140ms ease);
+}
+
+.tab:hover {
+  color: var(--verifik-text, #0f172a);
+  background: var(--verifik-surface-hover, #f1f5f9);
+  text-decoration: none;
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--verifik-brand, #2563eb);
+  outline-offset: -2px;
+  border-radius: var(--verifik-radius-xs, 4px);
+}
+
+.tabActive {
+  color: var(--verifik-brand, #2563eb);
+  font-weight: 600;
+  border-bottom-color: var(--verifik-brand, #2563eb);
+}
+
+.tabActive:hover {
+  color: var(--verifik-brand, #2563eb);
+  background: var(--verifik-brand-soft, rgba(37, 99, 235, 0.08));
+}
+
+.tabIcon {
+  flex-shrink: 0;
+  opacity: 0.78;
+}
+
+.tabActive .tabIcon {
+  opacity: 1;
+  color: var(--verifik-brand, #2563eb);
+}
+
+@media (max-width: 996px) {
+  .tabList {
+    padding: 0 0.75rem;
+    gap: 0.1rem;
+  }
+
+  .tab {
+    padding: 0 0.6rem;
+    font-size: 0.78rem;
+  }
+}

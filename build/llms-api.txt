@@ -1,0 +1,524 @@
+# Verifik API Endpoint Cheat-Sheet (llms-api.txt)
+# 240+ documented endpoints across 51 countries/regions
+# Format: METHOD | PATH | TITLE | COUNTRY | MD_URL
+# Base URL: https://api.verifik.co (Async Queue: https://async.verifik.co with ?type=queue)
+# Auth: Authorization: Bearer <VERIFIK_TOKEN>
+
+POST | /api/clients | create-account | Global | https://docs.verifik.co/api/accounts/create-account.md
+DELETE | /api/clients/{id} | delete-account | Global | https://docs.verifik.co/api/accounts/delete-account.md
+POST | /api/clients/auth | authenticate | Global | https://docs.verifik.co/api/accounts/authenticate.md
+PUT | /api/clients/sync | update-account | Global | https://docs.verifik.co/api/accounts/update-account.md
+PUT | /api/clients/sync/password | change-password | Global | https://docs.verifik.co/api/accounts/change-password.md
+POST | /api/licenses | create-license | Global | https://docs.verifik.co/api/licenses/create-license.md
+POST | /api/licenses/{licenseid} | delete-license | Global | https://docs.verifik.co/api/licenses/delete-license.md
+POST | /api/licenses/my-license | get-my-license | Global | https://docs.verifik.co/api/licenses/get-my-license.md
+POST | /api/tags/decrypt | decrypt-tag | Global | https://docs.verifik.co/api/tags/decrypt-tag.md
+GET | /api/tags/lease | lease-tag | Global | https://docs.verifik.co/api/tags/lease-tag.md
+POST | /api/tags/lease-offline | lease-offline | Global | https://docs.verifik.co/api/tags/lease-offline.md
+GET | /api/tags/lease-recovery | lease-recovery | Global | https://docs.verifik.co/api/tags/lease-recovery.md
+GET | /api/tags/preview | preview-tag | Global | https://docs.verifik.co/api/tags/preview-tag.md
+POST | /api/tags/preview-zelfproof | preview-zelfproof | Global | https://docs.verifik.co/api/tags/preview-zelfproof.md
+GET | /api/tags/search | search-tag | Global | https://docs.verifik.co/api/tags/search-tag.md
+GET | /api/tags/search-by-domain | search-by-domain | Global | https://docs.verifik.co/api/tags/search-by-domain.md
+POST | /api/zelf-proof/decrypt | decrypt-zelfproof | Global | https://docs.verifik.co/functions/decrypt-zelfproof.md
+POST | /api/zelf-proof/encrypt | create-qr-zelfproof | Global | https://docs.verifik.co/functions/create-qr-zelfproof.md
+GET | /v2/anti-kleptocracy-visa | Anti-Kleptocracy and Human Rights Visa Restrictions | Global | https://docs.verifik.co/background-check/international/anti-kleptocracy-visa.md
+GET | /v2/app-logins | List All App Logins | Global | https://docs.verifik.co/resources/list-all-app-logins.md
+GET | /v2/app-logins/{id} | Retrieve an App Login | Global | https://docs.verifik.co/resources/retrieve-an-app-login.md
+GET | /v2/app-registrations | Create an App Registration | Global | https://docs.verifik.co/resources/app-registrations/create-an-app-registration.md
+GET | /v2/app-registrations/{id} | Get App Registration | Global | https://docs.verifik.co/resources/app-registrations/retrieve-an-app-registration.md
+DELETE | /v2/app-registrations/{id}/data | Delete Enrollee Data (Right to Erasure) | Global | https://docs.verifik.co/resources/data-retention/delete-app-registration-data.md
+POST | /v2/app-registrations/{id}/resend-link | Resend an App Registration Link | Global | https://docs.verifik.co/resources/app-registrations/resend-an-app-registration-link.md
+PUT | /v2/app-registrations/{id}/sync | Sync App Registration Status | Global | https://docs.verifik.co/resources/app-registrations/sync-app-registration-status.md
+GET | /v2/ar/buenos-aires/technical-inspection | Buenos Aires Technical Inspection | Argentina | https://docs.verifik.co/vehicle-validation/argentina/buenos-aires-technical-inspection.md
+GET | /v2/ar/buenos-aires/traffic-infractions | Buenos Aires Traffic Infractions | Argentina | https://docs.verifik.co/vehicle-validation/argentina/buenos-aires-traffic-infractions.md
+GET | /v2/ar/cedula | Argentine Citizen | Argentina | https://docs.verifik.co/identity/argentina.md
+GET | /v2/ar/cedula/extra | Argentina - Complete Argentine Citizen | Argentina | https://docs.verifik.co/identity/argentina-extra.md
+GET | /v2/ar/company | Argentine Business Verification | Argentina | https://docs.verifik.co/business-validation/argentina.md
+GET | /v2/ar/dnrec/antecedentes | Argentina - Criminal Record Certificate | Argentina | https://docs.verifik.co/background-check/argentina-certificate-verify.md
+GET | /v2/ar/health-worker | Argentina — Health Worker & Medical Professional Verification (SISA / REFEPS) | Argentina | https://docs.verifik.co/identity/argentina-health-worker.md
+GET | /v2/ar/politically-exposed-persons | Argentina — Politically Exposed Persons (PEP / UIF Res. 35/2023) | Argentina | https://docs.verifik.co/background-check/argentina-politically-exposed-persons.md
+GET | /v2/ar/rto | Argentina RTO | Argentina | https://docs.verifik.co/vehicle-validation/argentina/rto.md
+GET | /v2/ar/vehicle | Argentina - Vehicle Information | Argentina | https://docs.verifik.co/vehicle-validation/argentina.md
+GET | /v2/argentina-repet | Argentina RePET Sanctions | Argentina | https://docs.verifik.co/background-check/international/argentina-repet.md
+GET | /v2/au/citizen | Australia — Citizen Identity & Sole Proprietor Verification (KYC) | Australia | https://docs.verifik.co/identity/australia-citizen.md
+GET | /v2/au/company | Australia — Business & Corporate Registry Lookup (KYB) | Australia | https://docs.verifik.co/business-validation/australia-company-lookup.md
+GET | /v2/australia-sanctions | Australian Sanctions Consolidated List | Global | https://docs.verifik.co/background-check/international/australia-sanctions.md
+GET | /v2/austria-sanctions | Austrian National Bank Terrorism Financing Restrictions | Global | https://docs.verifik.co/background-check/international/austria-sanctions.md
+GET | /v2/auth/session | Renew your token (JWT) | Global | https://docs.verifik.co/authentication/renew-your-token-jwt.md
+GET | /v2/azerbaijan-fms-sanctions | Azerbaijan Domestic List | Global | https://docs.verifik.co/background-check/international/azerbaijan-fms-sanctions.md
+POST | /v2/batch-configurations | Create a batch configuration | Global | https://docs.verifik.co/smart-reports/create-a-batch-configuration.md
+DELETE | /v2/batch-configurations/{id} | Delete a batch configuration | Global | https://docs.verifik.co/smart-reports/delete-a-batch-configuration.md
+GET | /v2/batch-configurations/{id}/input-schema | Retrieve configuration input schema | Global | https://docs.verifik.co/smart-reports/retrieve-configuration-input-schema.md
+GET | /v2/be/company | Belgium — Business & Corporate Registry Lookup (KYB) | Belgium | https://docs.verifik.co/business-validation/belgium-company-lookup.md
+GET | /v2/be/politically-exposed-persons | Belgium — Politically Exposed Persons (PEP) | Belgium | https://docs.verifik.co/background-check/belgium-politically-exposed-persons.md
+GET | /v2/belgium-sanctions | Belgian Financial Sanctions | Global | https://docs.verifik.co/background-check/international/belgium-sanctions.md
+POST | /v2/biometric-validations/app-login | Create an App Login Biometric Validation | Global | https://docs.verifik.co/resources/create-an-app-login-biometric-validation.md
+POST | /v2/biometric-validations/app-registration | Create an App Registration Biometric Validation | Global | https://docs.verifik.co/resources/app-registrations/create-an-app-registration-biometric-validation.md
+POST | /v2/biometric-validations/validate | Validate an App Login Biometric Validation | Global | https://docs.verifik.co/resources/validate-an-app-login-biometric-validation.md
+GET | /v2/bis-antiboycott-requesters | US Office of Antiboycott Compliance Requester List | Global | https://docs.verifik.co/background-check/international/bis-antiboycott-requesters.md
+GET | /v2/bka-wanted | Germany BKA Wanted Fugitives | Global | https://docs.verifik.co/background-check/international/bka-wanted.md
+GET | /v2/bo/cedula | Bolivian Citizen | Bolivia | https://docs.verifik.co/identity/bolivia.md
+GET | /v2/bo/company | Bolivian Business Verification | Bolivia | https://docs.verifik.co/business-validation/bolivia.md
+GET | /v2/bo/politically-exposed-persons | Bolivia — Politically Exposed Persons (PEP) | Bolivia | https://docs.verifik.co/background-check/bolivia-politically-exposed-persons.md
+GET | /v2/bo/vehicle | 🇧🇴 Bolivia - Vehicle Information | Bolivia | https://docs.verifik.co/vehicle-validation/bolivia.md
+GET | /v2/bo/vehicle-soat | Bolivia - Vehicle SOAT | Bolivia | https://docs.verifik.co/transit/bolivia/vehicle-soat.md
+GET | /v2/bo/votacion | Bolivia - Voting Location | Bolivia | https://docs.verifik.co/identity/bolivia/votacion.md
+GET | /v2/br/background-check | Background Check (CPF) | Brazil | https://docs.verifik.co/background-check/brazil.md
+GET | /v2/br/bcb-disqualified | Watchlist — Brazil BCB disqualified persons | Brazil | https://docs.verifik.co/background-check/international/brazil-bcb-disqualified.md
+GET | /v2/br/cedula | Brazilian Citizen | Brazil | https://docs.verifik.co/identity/brazil.md
+GET | /v2/br/company | Business Verification (CNPJ) | Brazil | https://docs.verifik.co/business-validation/brazil.md
+GET | /v2/br/medical-professional | Brazil — Medical Professional (CRM) | Brazil | https://docs.verifik.co/identity/brazil-medical-professional.md
+GET | /v2/br/politically-exposed-persons | Brazil — Politically Exposed Persons (PEP / COAF Resolução 40/2021) | Brazil | https://docs.verifik.co/background-check/brazil-politically-exposed-persons.md
+GET | /v2/br/tcu-disqualified | Watchlist — Brazil TCU public-service disqualification | Brazil | https://docs.verifik.co/background-check/international/brazil-tcu-disqualified.md
+GET | /v2/br/vehicle | Vehicle Information | Brazil | https://docs.verifik.co/vehicle-validation/brazil.md
+GET | /v2/bulgaria-sanctions | Bulgarian Persons of Interest | Global | https://docs.verifik.co/background-check/international/bulgaria-sanctions.md
+GET | /v2/by/politically-exposed-persons | Belarus — Politically Exposed Persons (PEP) | Global | https://docs.verifik.co/background-check/belarus-politically-exposed-persons.md
+GET | /v2/ca/company | Canadian Business Verification | Canada | https://docs.verifik.co/business-validation/canada.md
+GET | /v2/ca/ontario/driver-license | Ontario Driver License | Canada | https://docs.verifik.co/driver-validation/ontario-driver-license.md
+GET | /v2/ca/ontario/plate | 🇨🇦 Canada - Ontario Plate Expiry | Canada | https://docs.verifik.co/vehicle-validation/canada/ontario-plate.md
+GET | /v2/ca/politically-exposed-persons | Canada — Politically Exposed Persons (PEP) | Canada | https://docs.verifik.co/background-check/canada-politically-exposed-persons.md
+GET | /v2/canada-autonomous-sanctions | Canadian Consolidated Autonomous Sanctions List | Global | https://docs.verifik.co/background-check/international/canada-autonomous-sanctions.md
+GET | /v2/canada-facfoa | Canadian Freezing Assets of Corrupt Foreign Officials Act | Global | https://docs.verifik.co/background-check/international/canada-facfoa.md
+GET | /v2/canada-nro | Canadian Named Research Organizations | Global | https://docs.verifik.co/background-check/international/canada-nro.md
+GET | /v2/canada-terrorist-entities | Canadian Listed Terrorist Entities | Global | https://docs.verifik.co/background-check/international/canada-terrorist-entities.md
+GET | /v2/cbp-wro | CBP Withhold Release Orders and Findings | Global | https://docs.verifik.co/background-check/international/cbp-wro.md
+GET | /v2/ch/company | Switzerland — Business & Corporate Registry Lookup (KYB) | Switzerland | https://docs.verifik.co/business-validation/switzerland-company-lookup.md
+POST | /v2/check-lists | Create a checklist | Global | https://docs.verifik.co/check-list/create-a-check-list.md
+DELETE | /v2/check-lists/{id} | Delete a checklist | Global | https://docs.verifik.co/check-list/delete-a-check-list.md
+GET | /v2/china-sanctions | China Sanctions Research | Global | https://docs.verifik.co/background-check/international/china-sanctions.md
+GET | /v2/cia-world-leaders | CIA World Leaders (Foreign PEP Directory) | Global | https://docs.verifik.co/background-check/international/cia-world-leaders.md
+GET | /v2/cl/cedula | Chilean Citizen | Chile | https://docs.verifik.co/identity/chile.md
+GET | /v2/cl/company | 🇨🇱 Chile - Business Validation | Chile | https://docs.verifik.co/business-validation/chilean.md
+GET | /v2/cl/driver-license | 🇨🇱 Chile - Driver License | Chile | https://docs.verifik.co/driver-validation/chile-driver-license.md
+GET | /v2/cl/driver-license/block | 🇨🇱 Chile - Driver License Block Register | Chile | https://docs.verifik.co/driver-validation/chile-driver-license-block.md
+GET | /v2/cl/health-worker | Chile — Health Worker & Medical Professional Verification (SIS / RNPI) | Chile | https://docs.verifik.co/identity/chile-health-worker.md
+GET | /v2/cl/politically-exposed-persons | Chile — Politically Exposed Persons (PEP / Ley 19.913 & UAF) | Chile | https://docs.verifik.co/background-check/chile-politically-exposed-persons.md
+GET | /v2/cl/registro-civil/certificado | Chile - Civil Registry Certificate Verification | Chile | https://docs.verifik.co/background-check/chile-certificate-verify.md
+GET | /v2/cl/taxpayer | Chile — Taxpayer (RUT) lookup | Chile | https://docs.verifik.co/identity/chile-taxpayer.md
+GET | /v2/cl/transport-vehicle | 🇨🇱 Chile - Public Transport Vehicle | Chile | https://docs.verifik.co/vehicle-validation/chile/transport-vehicle.md
+GET | /v2/cl/validate/documents | Chile — Identity document validation | Chile | https://docs.verifik.co/identity/chile-validate-documents.md
+GET | /v2/cl/vehicle | 🇨🇱 Chile - Vehicle Information | Chile | https://docs.verifik.co/vehicle-validation/chile.md
+GET | /v2/cl/vehicle-soap | 🇨🇱 Chile - Vehicle SOAP | Chile | https://docs.verifik.co/vehicle-validation/chile/vehicle-soap.md
+GET | /v2/cl/vehicle-soap-plate | 🇨🇱 Chile - Vehicle SOAP (by plate) | Chile | https://docs.verifik.co/vehicle-validation/chile/vehicle-soap-plate.md
+GET | /v2/cl/vehicle-stolen | 🇨🇱 Chile - Stolen Vehicle | Chile | https://docs.verifik.co/vehicle-validation/chile/vehicle-stolen.md
+PUT | /v2/client-settings/data | Update Account Retention Policy | Global | https://docs.verifik.co/resources/data-retention/update-client-retention-policy.md
+GET | /v2/clients/me | Account Information | Global | https://docs.verifik.co/clients/account-information.md
+GET | /v2/co/adres | Colombia — ADRES (BDUA affiliation) | Colombia | https://docs.verifik.co/legal/colombia-adres.md
+GET | /v2/co/afiliaciones | Colombia — Health & social security affiliations | Colombia | https://docs.verifik.co/legal/verify-colombian-affiliations.md
+GET | /v2/co/bogota/taxi-drivers/card/{controlcardnumber} | Bogotá Taxi Driver Information by Control Card | Colombia | https://docs.verifik.co/vehicle-validation/colombia/vehicle-validation-colombia-bogota-taxi-drivers-by-control-card.md
+GET | /v2/co/bogota/taxi-drivers/plate | Bogotá Taxi Driver Information by Plate | Colombia | https://docs.verifik.co/vehicle-validation/colombia/vehicle-validation-colombia-bogota-taxi-drivers-by-plate.md
+GET | /v2/co/bogota/vehicle/accidentality | Vehicle Accidentality | Colombia | https://docs.verifik.co/vehicle-validation/colombia/bogota-vehicle-accidentality.md
+GET | /v2/co/bogota/vehicle/fines | Vehicle Fines Check | Colombia | https://docs.verifik.co/vehicle-validation/colombia/bogota-vehicle-fines.md
+GET | /v2/co/bogota/vehicle/tax | Taxes in Bogotá | Colombia | https://docs.verifik.co/vehicle-validation/colombia/bogota-taxes.md
+GET | /v2/co/cedula | Colombia ID Verification API (cédula / Registraduría) | Colombia | https://docs.verifik.co/identity/colombia.md
+POST | /v2/co/cedula/barcode | Colombia — Cédula barcode (PDF417) | Colombia | https://docs.verifik.co/identity-validation/colombia/colombian-cedula-barcode.md
+GET | /v2/co/cedula/by-name | Colombia — Citizen lookup by name (SCCRC) | Colombia | https://docs.verifik.co/identity-validation/colombia/colombian-citizen-by-name.md
+GET | /v2/co/cedula/extra | Colombia — National ID with extra data (CC) | Colombia | https://docs.verifik.co/identity/colombia-full-id.md
+GET | /v2/co/cedula/premium | Colombia — National ID premium lookup (CC) | Colombia | https://docs.verifik.co/identity-validation/colombia/colombian-cedula-premium.md
+GET | /v2/co/cedula/registraduria | Colombia — Citizen lookup via Registraduría (SCCRC) | Colombia | https://docs.verifik.co/identity/colombia-cedula-registraduria.md
+GET | /v2/co/cedula/rethus | Colombia — RETHUS (health professionals registry) | Colombia | https://docs.verifik.co/legal/colombia-rethus.md
+GET | /v2/co/cedula/vigencia | Colombia — National ID status (CC) | Colombia | https://docs.verifik.co/identity/colombia-cedula-vigencia.md
+GET | /v2/co/company/dian | Colombia DIAN Verification | Colombia | https://docs.verifik.co/business-validation/colombia-dian-verification.md
+GET | /v2/co/company/dian/invoicer | Colombia Legal Invoicer Verification | Colombia | https://docs.verifik.co/business-validation/colombia-legal-invoicer-verification.md
+GET | /v2/co/consejo-profesional | Colombia — Electrical and mechanical engineering license | Colombia | https://docs.verifik.co/identity/colombia-electrical-mechanical-license.md
+GET | /v2/co/contracts | Colombia - Public Contracts | Colombia | https://docs.verifik.co/background-check/colombia-public-contracts.md
+GET | /v2/co/contraloria/certificado | Colombia - Contraloría Certificate | Colombia | https://docs.verifik.co/background-check/colombia-comptroller-certificate.md
+GET | /v2/co/copnia | Colombia — COPNIA professional licenses by document | Colombia | https://docs.verifik.co/legal/colombia-copnia.md
+GET | /v2/co/copnia/matricula | Colombia — COPNIA professional license by matrícula | Colombia | https://docs.verifik.co/legal/colombia-copnia-license.md
+GET | /v2/co/cpae | Colombia — Business administration license (CPAE) | Colombia | https://docs.verifik.co/identity/colombia-cpae-license.md
+GET | /v2/co/cpiq | Colombia — Chemical engineering license (CPIQ) | Colombia | https://docs.verifik.co/identity/colombia-chemical-engineering-license.md
+GET | /v2/co/deudoresmorosos | Colombia — Delinquent debtors (BDME) | Colombia | https://docs.verifik.co/finance/delinquent-debtors.md
+GET | /v2/co/dian/proveedores-ficticios | Colombia — Fictitious or insolvent suppliers (DIAN) | Colombia | https://docs.verifik.co/business-validation/colombia-fictitious-suppliers.md
+GET | /v2/co/fasecolda/sinister | Claims Verification | Colombia | https://docs.verifik.co/vehicle-validation/colombia-fasecolda-claims-verification.md
+GET | /v2/co/fasecolda/values-by-code | Vehicle Values by Code | Colombia | https://docs.verifik.co/vehicle-validation/colombia-fasecolda-vehicle-by-code.md
+GET | /v2/co/fasecolda/values-by-plate | Vehicle Values by Plate | Colombia | https://docs.verifik.co/vehicle-validation/colombia-fasecolda-values-by-plate.md
+GET | /v2/co/foreigner-id/ce | Colombia — CE (Cédula de Extranjería) | Colombia | https://docs.verifik.co/identity/colombia-ce.md
+GET | /v2/co/foreigner-id/pep | Colombia — PEP (Special Stay Permit) | Colombia | https://docs.verifik.co/identity/colombia-pep-id.md
+GET | /v2/co/foreigner-id/ppt | Colombia — PPT (Temporary Protection Permit) | Colombia | https://docs.verifik.co/identity/colombia-ppt.md
+GET | /v2/co/inpec | Colombia - INPEC Prison Records Check | Colombia | https://docs.verifik.co/background-check/colombia-inpec.md
+GET | /v2/co/jcc | Colombia — Junta Central de Contadores (JCC) Sanctions | Colombia | https://docs.verifik.co/background-check/colombia-jcc-sanctions.md
+GET | /v2/co/medellin/vehicle/fines | Medellín - Transit Fines | Colombia | https://docs.verifik.co/vehicle-validation/colombia/medellin-vehicle-fines.md
+GET | /v2/co/media/adverse | Adverse Media & Google News RSS | Colombia | https://docs.verifik.co/background-check/adverse-media-google-rss.md
+GET | /v2/co/paco | Colombia — PACO Anti-Corruption Observatory | Colombia | https://docs.verifik.co/background-check/colombia-paco-anticorruption.md
+GET | /v2/co/pep/candidatos | Colombia — PEP electoral candidates | Colombia | https://docs.verifik.co/background-check/colombia-pep-electoral-candidates.md
+GET | /v2/co/pep/cuerpo-diplomatico | Colombia — PEP diplomatic corps | Colombia | https://docs.verifik.co/background-check/colombia-pep-diplomatic-corps.md
+GET | /v2/co/pep/estructura-gobierno | Colombia — PEP government structure | Colombia | https://docs.verifik.co/background-check/colombia-pep-government-structure.md
+GET | /v2/co/pep/misiones-exterior | Colombia — PEP foreign missions | Colombia | https://docs.verifik.co/background-check/colombia-pep-foreign-missions.md
+GET | /v2/co/pep/partidos-politicos | Colombia — PEP political party officials | Colombia | https://docs.verifik.co/background-check/colombia-pep-political-parties.md
+GET | /v2/co/policia/consultar | Colombia - Colombian Police Record Check | Colombia | https://docs.verifik.co/background-check/colombia-police-record-check.md
+GET | /v2/co/policia/rnmc | Colombia - Verify Police Compliance with Corrective Measures | Colombia | https://docs.verifik.co/background-check/colombia-police-compliance-corrective-measures.md
+GET | /v2/co/policia/rnmc/premium | Colombia - Police RNMC premium | Colombia | https://docs.verifik.co/background-check/colombia-police-compliance-corrective-measures-premium.md
+GET | /v2/co/politically-exposed-persons | Colombia — Politically exposed persons (PEP) lookup | Colombia | https://docs.verifik.co/identity-validation/colombia/colombian-politically-exposed-persons.md
+GET | /v2/co/procuraduria | Colombia — Citizen lookup via Procuraduría | Colombia | https://docs.verifik.co/identity/colombia-procuraduria.md
+GET | /v2/co/procuraduria/antecedentes | Colombia - Disciplinary Records in Colombia (attorney's office) | Colombia | https://docs.verifik.co/background-check/colombia-disciplinary-records-attorneys-office.md
+GET | /v2/co/rama/abogados | Colombia — Lawyer lookup | Colombia | https://docs.verifik.co/legal/lawyer-verification.md
+GET | /v2/co/rama/certificado/vigencia | Certificate of Validity for Legal Professionals | Colombia | https://docs.verifik.co/legal/certificate-of-validity-for-legal-professionals.md
+GET | /v2/co/rama/jepms | Colombia — Sentence Execution Courts (JEPMS) | Colombia | https://docs.verifik.co/background-check/colombia-rama-jepms.md
+GET | /v2/co/rama/juzgado/expedientes | Colombia — Judicial records (court files / expedientes) | Colombia | https://docs.verifik.co/legal/colombia-judicial-records.md
+GET | /v2/co/rama/proceso | Retrieve Details of a Legal Process by Number | Colombia | https://docs.verifik.co/legal/retrieve-details-of-a-legal-process-by-number.md
+GET | /v2/co/rama/procesos | Colombia — Judicial processes | Colombia | https://docs.verifik.co/legal/colombian-legal-processes.md
+GET | /v2/co/registraduria/certificado | Colombia — Registraduría ID validity certificate (CC) | Colombia | https://docs.verifik.co/identity/colombia-registraduria-certificate.md
+GET | /v2/co/registraduria/matrimonio | Colombia — Marriage civil registry (SCCRC) | Colombia | https://docs.verifik.co/identity/colombia-registraduria-matrimonio.md
+GET | /v2/co/registraduria/serial | Colombia — Civil registry lookup by serial (SCCRC) | Colombia | https://docs.verifik.co/identity/colombia-registraduria-serial.md
+GET | /v2/co/registraduria/votacion | Retrieve Voting Information for Colombian Citizens | Colombia | https://docs.verifik.co/legal/voting.md
+GET | /v2/co/rues | Colombia — RUES business lookup (v2 path) | Colombia | https://docs.verifik.co/business-validation/colombia-rues-v2.md
+GET | /v2/co/rues/complete | Colombia — RUES complete lookup (v2, legacy) | Colombia | https://docs.verifik.co/business-validation/colombia-rues-complete-v2.md
+GET | /v2/co/rui | Colombia — RUI Classification | Colombia | https://docs.verifik.co/background-check/colombia-rui.md
+GET | /v2/co/runt/conductor | RUNT - Driver's License (Premium) | Colombia | https://docs.verifik.co/vehicle-validation/colombia/runt-drivers-license.md
+GET | /v2/co/runt/propietarios | RUNT - Vehicle owners by plate | Colombia | https://docs.verifik.co/vehicle-validation/colombia/runt-vehicle-owners.md
+GET | /v2/co/runt/vehicle-by-plate | Vehicle Records by Plate | Colombia | https://docs.verifik.co/vehicle-validation/colombia/runt-vehicle-by-plate.md
+GET | /v2/co/runt/vehicle-by-plate-only | RUNT - Vehicle Records by Plate Only | Colombia | https://docs.verifik.co/vehicle-validation/colombia/runt-vehicle-by-plate-only.md
+GET | /v2/co/runt/vehicle-by-plate-simplified | Simplified Vehicle Records by Plate in RUNT | Colombia | https://docs.verifik.co/vehicle-validation/colombia/runt-vehicle-by-plate-simplified.md
+GET | /v2/co/runt/vehicle-by-vin | Vehicle Records by VIN | Colombia | https://docs.verifik.co/vehicle-validation/colombia/runt-vehicle-by-vin.md
+GET | /v2/co/runt/vehiculo | SOAT and RTM Validation in RUNT | Colombia | https://docs.verifik.co/vehicle-validation/colombia/runt-vehicle-soat-rtm.md
+GET | /v2/co/sena/certificados | Colombia — SENA Certificates | Colombia | https://docs.verifik.co/certificates/sena-certificates.md
+GET | /v2/co/sibga/valuation | SIBGA - Vehicle Commercial Valuation | Colombia | https://docs.verifik.co/vehicle-validation/colombia/sibga-vehicle-valuation.md
+GET | /v2/co/sicaac/cases | Colombia — Pre-Litigation & Conciliation Cases | Colombia | https://docs.verifik.co/legal/colombia-sicaac-cases.md
+GET | /v2/co/sigep/name | Colombia — SIGEP lookup by full name | Colombia | https://docs.verifik.co/legal/sigep-public-servant-by-name.md
+GET | /v2/co/sigep/number | Colombia — SIGEP lookup by document | Colombia | https://docs.verifik.co/legal/sigep-public-servant-by-number.md
+GET | /v2/co/simit/acuerdos | SIMIT - Agreements | Colombia | https://docs.verifik.co/vehicle-validation/colombia/simit-agreements.md
+GET | /v2/co/simit/comparendo | SIMIT - Subpoena Details | Colombia | https://docs.verifik.co/vehicle-validation/colombia/simit-comparendo-details.md
+GET | /v2/co/simit/comparendos | SIMIT - Fines | Colombia | https://docs.verifik.co/vehicle-validation/colombia/simit-fines.md
+GET | /v2/co/simit/consultar | SIMIT - General query by identification document | Colombia | https://docs.verifik.co/vehicle-validation/colombia/simit-general-query-by-document.md
+GET | /v2/co/simit/consultar/placa | SIMIT - General query by plate number | Colombia | https://docs.verifik.co/vehicle-validation/colombia/simit-general-query-by-plate.md
+GET | /v2/co/simit/resoluciones | SIMIT - Resolutions | Colombia | https://docs.verifik.co/vehicle-validation/colombia/simit-resolutions.md
+GET | /v2/co/simit/suspensiones | SIMIT - License suspensions | Colombia | https://docs.verifik.co/vehicle-validation/colombia/simit-suspensiones.md
+GET | /v2/co/sisconmp/trainings | SISCONMP Training Records | Colombia | https://docs.verifik.co/vehicle-validation/colombia/sisconmp-trainings.md
+GET | /v2/co/situacion-militar | Colombia — Military service status | Colombia | https://docs.verifik.co/identity/colombia-situacion-militar.md
+GET | /v2/co/sst/licencia | Colombia — Occupational safety license (SST) | Colombia | https://docs.verifik.co/identity/colombia-sst-license.md
+GET | /v2/co/superfinanciera/concordatos | Colombia — Financial insolvency and liquidation | Colombia | https://docs.verifik.co/business-validation/colombia-financial-insolvency.md
+GET | /v2/co/supersociedades/siis | Colombia — Corporate information system (SIIS) | Colombia | https://docs.verifik.co/business-validation/colombia-siis.md
+GET | /v2/co/supersolidaria/sanciones | Colombia — Solidarity-sector sanctions | Colombia | https://docs.verifik.co/business-validation/colombia-solidarity-sanctions.md
+GET | /v2/co/vehiculo/pico-y-placa | Pico y Placa | Colombia | https://docs.verifik.co/vehicle-validation/colombia/vehicle-validation-colombia-bogota-pico-y-placa.md
+POST | /v2/communication/email | Email OTP | Global | https://docs.verifik.co/communication/email-otp.md
+POST | /v2/communication/sms | SMS messaging | Global | https://docs.verifik.co/communication/sms.md
+POST | /v2/communication/whatsapp | WhatsApp messaging | Global | https://docs.verifik.co/communication/whatsapp.md
+GET | /v2/cr/cedula | Costa Rican Citizen (CCCR) | Costa Rica | https://docs.verifik.co/identity/costa-rica.md
+GET | /v2/cr/company | Costa Rican Business Verification (NITE) | Costa Rica | https://docs.verifik.co/business-validation/costa-rica.md
+GET | /v2/cr/politically-exposed-persons | Costa Rica — Politically Exposed Persons (PEP) | Costa Rica | https://docs.verifik.co/background-check/costa-rica-politically-exposed-persons.md
+GET | /v2/cr/traffic-infractions | Costa Rica — Traffic infractions | Costa Rica | https://docs.verifik.co/vehicle-validation/costa-rica/traffic-infractions.md
+GET | /v2/cr/vehicle | 🇨🇷 Costa Rica - Vehicle Information | Costa Rica | https://docs.verifik.co/vehicle-validation/costa-rica.md
+GET | /v2/cr/votacion | Costa Rica - Voting Location | Costa Rica | https://docs.verifik.co/identity/costa-rica/votacion.md
+GET | /v2/credits | List Credit Records | Global | https://docs.verifik.co/resources/list-all-credit-records.md
+GET | /v2/crypto/fbi-lazarus | Watchlist — FBI Lazarus crypto wallets | Global | https://docs.verifik.co/background-check/international/fbi-lazarus-crypto-wallets.md
+GET | /v2/crypto/ransomwhere | Watchlist — ransomwhe.re ransomware addresses | Global | https://docs.verifik.co/background-check/international/ransomwhere-crypto-addresses.md
+GET | /v2/csl | US Consolidated Screening List (CSL) | Global | https://docs.verifik.co/background-check/international/us-consolidated-screening-list.md
+GET | /v2/cu/politically-exposed-persons | Cuba — Politically Exposed Persons (PEP) | Global | https://docs.verifik.co/background-check/cuba-politically-exposed-persons.md
+GET | /v2/cuba-restricted | State Department Cuba Restricted List | Global | https://docs.verifik.co/background-check/international/cuba-restricted.md
+GET | /v2/cz/citizen | Czechia — Citizen Identity & Sole Proprietor Verification (KYC) | Czechia | https://docs.verifik.co/identity/czechia-citizen.md
+GET | /v2/cz/company | Czechia — Business & Corporate Registry Lookup (KYB) | Czechia | https://docs.verifik.co/business-validation/czechia-company-lookup.md
+GET | /v2/czech-sanctions | Czech Republic National Sanctions | Global | https://docs.verifik.co/background-check/international/czech-sanctions.md
+POST | /v2/data-retention/erase | Bulk Erase Data | Global | https://docs.verifik.co/resources/data-retention/erase-data-bulk.md
+GET | /v2/data-retention/policy | Retrieve Retention Policy | Global | https://docs.verifik.co/resources/data-retention/retrieve-data-retention-policy.md
+GET | /v2/ddtc-aeca-debarments | US DDTC AECA Debarments | Global | https://docs.verifik.co/background-check/international/ddtc-aeca-debarments.md
+GET | /v2/ddtc-penalties | US DDTC Penalties and Oversight Agreements | Global | https://docs.verifik.co/background-check/international/ddtc-penalties.md
+GET | /v2/de/politically-exposed-persons | Germany — Politically Exposed Persons (PEP) | Germany | https://docs.verifik.co/background-check/germany-politically-exposed-persons.md
+GET | /v2/dea | DEA Background Check | Global | https://docs.verifik.co/background-check/international/dea-background-check.md
+GET | /v2/dk/citizen | Denmark — Citizen Identity & Sole Proprietor Verification (KYC) | Denmark | https://docs.verifik.co/identity/denmark-citizen.md
+GET | /v2/dk/company | Denmark — Business & Corporate Registry Lookup (KYB) | Denmark | https://docs.verifik.co/business-validation/denmark-company-lookup.md
+GET | /v2/do/cedula | Dominican Citizen | Dominican Republic | https://docs.verifik.co/identity/dominican-republic.md
+GET | /v2/do/company | Dominican Republic — Business & Corporate Registry Lookup (KYB) | Dominican Republic | https://docs.verifik.co/business-validation/dominican-republic-company-lookup.md
+POST | /v2/document-liveness | Create a Document Liveness Validation | Global | https://docs.verifik.co/resources/create-a-document-liveness.md
+DELETE | /v2/document-validations/{id}/files | Delete Document Files | Global | https://docs.verifik.co/resources/data-retention/delete-document-validation-files.md
+POST | /v2/document-validations/app-registration | Create an App Registration Document Validation | Global | https://docs.verifik.co/resources/app-registrations/create-an-app-registration-document-validation.md
+GET | /v2/dod-chinese-military-companies | US DoD Chinese Military Companies | Global | https://docs.verifik.co/background-check/international/dod-chinese-military-companies.md
+GET | /v2/dss-most-wanted | Diplomatic Security Service (DSS) Most Wanted | Global | https://docs.verifik.co/background-check/international/dss-most-wanted.md
+GET | /v2/ec/cedula | Ecuadorian Citizen | Ecuador | https://docs.verifik.co/identity/ecuador.md
+GET | /v2/ec/politically-exposed-persons | Ecuador — Politically Exposed Persons (PEP) | Ecuador | https://docs.verifik.co/background-check/ecuador-politically-exposed-persons.md
+GET | /v2/ec/vehiculo/placa/multas | 🇪🇨 Ecuador - Vehicle Fines | Ecuador | https://docs.verifik.co/vehicle-validation/ecuador.md
+GET | /v2/ec/votacion | Ecuador — Voting location | Ecuador | https://docs.verifik.co/identity/ecuador/votacion.md
+GET | /v2/ee/citizen | Estonia — Citizen Identity & Sole Proprietor Verification (KYC) | Estonia | https://docs.verifik.co/identity/estonia-citizen.md
+GET | /v2/ee/company | Estonia — Business & Corporate Registry Lookup (KYB) | Estonia | https://docs.verifik.co/business-validation/estonia-company-lookup.md
+GET | /v2/ee/politically-exposed-persons | Estonia — Politically Exposed Persons (PEP) | Estonia | https://docs.verifik.co/background-check/estonia-politically-exposed-persons.md
+GET | /v2/egypt-terrorists | Egypt Domestic Terrorist List | Global | https://docs.verifik.co/background-check/international/egypt-terrorists.md
+POST | /v2/email-validations | Create an Email Validation | Global | https://docs.verifik.co/resources/create-an-email-validation.md
+PUT | /v2/email-validations/{id} | Validate an App Registration Email Validation | Global | https://docs.verifik.co/resources/app-registrations/validate-an-app-registration-email-validation.md
+POST | /v2/email-validations/{id}/validate | Validate an Email Validation | Global | https://docs.verifik.co/resources/validate-an-email-validation.md
+POST | /v2/email-validations/app-registration | Create an App Registration Email Validation | Global | https://docs.verifik.co/resources/app-registrations/create-an-app-registration-email-validation.md
+GET | /v2/es/cedula | Spanish Citizen | Spain | https://docs.verifik.co/identity/spain-citizen.md
+GET | /v2/es/company | Spanish Business Verification | Spain | https://docs.verifik.co/business-validation/spain.md
+GET | /v2/es/politically-exposed-persons | Spain — Politically Exposed Persons (PEP) | Spain | https://docs.verifik.co/background-check/spain-politically-exposed-persons.md
+GET | /v2/es/tax-id/validate | Spain — Tax ID Validation (NIF / NIE / CIF) | Spain | https://docs.verifik.co/business-validation/spain-tax-id-validation.md
+GET | /v2/es/vehicle | Spain | Spain | https://docs.verifik.co/vehicle-validation/spain.md
+GET | /v2/esma-sanctions | EU ESMA Sanctions | Global | https://docs.verifik.co/background-check/international/esma-sanctions.md
+GET | /v2/esma-suspensions | EU ESMA Suspensions and Removals | Global | https://docs.verifik.co/background-check/international/esma-suspensions.md
+GET | /v2/estonia-sanctions | Estonia International Sanctions Act List | Global | https://docs.verifik.co/background-check/international/estonia-sanctions.md
+GET | /v2/eu-council-sanctions | EU Council Official Journal Sanctioned Entities | Global | https://docs.verifik.co/background-check/international/eu-council-sanctions.md
+GET | /v2/eu-financial-sanctions | EU Consolidated Financial Sanctions (FSF) | Global | https://docs.verifik.co/background-check/international/eu-financial-sanctions.md
+GET | /v2/eu-sanctions-map | EU Sanctions Map | Global | https://docs.verifik.co/background-check/international/eu-sanctions-map.md
+GET | /v2/eu-terrorists | EU Terrorists Sanctions (CP931) | Global | https://docs.verifik.co/background-check/international/eu-terrorists.md
+GET | /v2/eu-travel-bans | EU Consolidated Travel Bans | Global | https://docs.verifik.co/background-check/international/eu-travel-bans.md
+GET | /v2/eu/vat | European Union — VIES VAT Validation | European Union | https://docs.verifik.co/business-validation/european-union-vies-vat.md
+GET | /v2/europol | Europol Background Check | Global | https://docs.verifik.co/background-check/international/europol-background-check.md
+POST | /v2/face-recognition/collections | Create a Collection | Global | https://docs.verifik.co/resources/create-a-collection.md
+GET | /v2/face-recognition/collections/{id} | Retrieve a Collection | Global | https://docs.verifik.co/resources/retrieve-a-collection.md
+POST | /v2/face-recognition/compare | Face Comparison | Global | https://docs.verifik.co/biometrics/compare.md
+POST | /v2/face-recognition/compare-live | Face Comparison (Live) | Global | https://docs.verifik.co/biometrics/compare-live.md
+POST | /v2/face-recognition/compare-with-liveness | Compare with Liveness (Sequential) | Global | https://docs.verifik.co/biometrics/compare-with-liveness.md
+POST | /v2/face-recognition/detect | Face Detection | Global | https://docs.verifik.co/verifik-biometrics-apis/liveness/face-detection.md
+POST | /v2/face-recognition/face-validation | Face Detection | Global | https://docs.verifik.co/biometrics/face-validation.md
+POST | /v2/face-recognition/liveness | Liveness Detection | Global | https://docs.verifik.co/biometrics/liveness.md
+POST | /v2/face-recognition/liveness-score | Liveness Score | Global | https://docs.verifik.co/biometrics/liveness-score.md
+POST | /v2/face-recognition/persons | Create a Person | Global | https://docs.verifik.co/resources/create-a-person.md
+GET | /v2/face-recognition/persons/{id} | Retrieve a Person | Global | https://docs.verifik.co/resources/retrieve-a-person.md
+GET | /v2/face-recognition/persons/lookup | Lookup a Person by Name | Global | https://docs.verifik.co/resources/lookup-a-person.md
+POST | /v2/face-recognition/persons/search-live-face | Create a Person with Liveness | Global | https://docs.verifik.co/resources/create-a-person-with-liveness.md
+POST | /v2/face-recognition/search | Face Search (1:N) | Global | https://docs.verifik.co/biometrics/search.md
+POST | /v2/face-recognition/search-active-user | Face Search 1:N (Active User) | Global | https://docs.verifik.co/biometrics/search-active-user.md
+POST | /v2/face-recognition/search-live-face | Face Search 1:N (Live) | Global | https://docs.verifik.co/biometrics/search-live-face.md
+POST | /v2/face-recognition/search/crops | Face Search 1:N (Crops) | Global | https://docs.verifik.co/biometrics/search-crops.md
+POST | /v2/face-recognition/verify | Verify Face (1:1 vs enrolled person) | Global | https://docs.verifik.co/biometrics/verify-face.md
+GET | /v2/fbi | FBI Background Check | Global | https://docs.verifik.co/background-check/international/fbi-background-check.md
+GET | /v2/fcc-covered-list | US FCC Covered List | Global | https://docs.verifik.co/background-check/international/fcc-covered-list.md
+GET | /v2/fdic-failed-banks | US FDIC Failed Banks | Global | https://docs.verifik.co/background-check/international/fdic-failed-banks.md
+GET | /v2/fed-reserve-actions | US Federal Reserve Enforcement Actions | Global | https://docs.verifik.co/background-check/international/fed-reserve-actions.md
+GET | /v2/fi/company | Finland — Business & Corporate Registry Lookup (KYB) | Finland | https://docs.verifik.co/business-validation/finland-company-lookup.md
+GET | /v2/fi/politically-exposed-persons | Finland — Politically Exposed Persons (PEP) | Finland | https://docs.verifik.co/background-check/finland-politically-exposed-persons.md
+GET | /v2/fincen-special-measures | FinCEN 311 and 9714 Special Measures | Global | https://docs.verifik.co/background-check/international/fincen-special-measures.md
+GET | /v2/finra-actions | US FINRA Enforcement Actions | Global | https://docs.verifik.co/background-check/international/finra-actions.md
+GET | /v2/fr/citizen | France — Citizen Identity & Sole Proprietor Verification (KYC) | France | https://docs.verifik.co/identity/france-citizen.md
+GET | /v2/fr/company | France — SIRENE Company Registry | France | https://docs.verifik.co/business-validation/france-company-sirene.md
+GET | /v2/fr/politically-exposed-persons | France — Politically Exposed Persons (PEP) | France | https://docs.verifik.co/background-check/france-politically-exposed-persons.md
+GET | /v2/france-amf-blacklist | France AMF Illegal Financial Services List | Global | https://docs.verifik.co/background-check/international/france-amf-blacklist.md
+GET | /v2/france-amf-sanctions | France AMF Regulatory Sanctions | Global | https://docs.verifik.co/background-check/international/france-amf-sanctions.md
+GET | /v2/france-gels-avoirs | French National Asset Freezing System | Global | https://docs.verifik.co/background-check/international/france-gels-avoirs.md
+GET | /v2/gb/company | United Kingdom — Company Lookup | United Kingdom | https://docs.verifik.co/business-validation/uk-company-lookup.md
+GET | /v2/georgia-otkhozoria-tatunashvili | Georgian Otkhozoria–Tatunashvili List | Global | https://docs.verifik.co/background-check/international/georgia-otkhozoria-tatunashvili.md
+GET | /v2/gt/cedula | Guatemalan Citizen | Guatemala | https://docs.verifik.co/identity/guatemala.md
+GET | /v2/gt/cedula/extra | Guatemala Extra | Guatemala | https://docs.verifik.co/identity/guatemala-extra.md
+GET | /v2/gt/politically-exposed-persons | Guatemala — Politically Exposed Persons (PEP) | Guatemala | https://docs.verifik.co/background-check/guatemala-politically-exposed-persons.md
+GET | /v2/guernsey-gfsc-prohibitions | Guernsey FSC Prohibitions and Disqualified Directors | Global | https://docs.verifik.co/background-check/international/guernsey-gfsc-prohibitions.md
+GET | /v2/health-exclusions | U.S. Health Exclusions (HHS OIG LEIE) | Global | https://docs.verifik.co/background-check/international/health-exclusions.md
+GET | /v2/hn/cedula | Honduran Citizen | Honduras | https://docs.verifik.co/identity/honduras.md
+GET | /v2/hn/politically-exposed-persons | Honduras — Politically Exposed Persons (PEP) | Honduras | https://docs.verifik.co/background-check/honduras-politically-exposed-persons.md
+GET | /v2/hn/votacion | Honduras - Voting Location | Honduras | https://docs.verifik.co/identity/honduras/votacion.md
+POST | /v2/human-id/decrypt | Decrypt HumanID | Global | https://docs.verifik.co/biometrics/humanID-decrypt.md
+POST | /v2/human-id/encrypt | Encrypt HumanID | Global | https://docs.verifik.co/biometrics/humanID-encrypt.md
+POST | /v2/human-id/encrypt-qr-code | Encrypt HumanID QR Code | Global | https://docs.verifik.co/biometrics/humanID-encrypt-qr-code.md
+POST | /v2/human-id/preview | Preview HumanID | Global | https://docs.verifik.co/biometrics/humanID-preview.md
+GET | /v2/iadb-sanctions | Inter-American Development Bank (IDB) Sanctions | Global | https://docs.verifik.co/background-check/international/iadb-sanctions.md
+GET | /v2/ice-most-wanted | US ICE Most Wanted Fugitives | Global | https://docs.verifik.co/background-check/international/ice-most-wanted.md
+GET | /v2/il/company | Israel — Business & Corporate Registry Lookup (KYB) | Israel | https://docs.verifik.co/business-validation/israel-company-lookup.md
+GET | /v2/in/epic | India EPIC (Voter ID) — Person & Name Lookup / Verifik | India | https://docs.verifik.co/legal/epic-eci.md
+GET | /v2/in/epic/votacion | India EPIC (Voter ID) — Polling & voting location / Verifik | India | https://docs.verifik.co/legal/voting-eci-epic.md
+GET | /v2/india-mha-banned | Indian Ministry of Home Affairs Banned Organizations | Global | https://docs.verifik.co/background-check/international/india-mha-banned.md
+GET | /v2/india-nse-debarred | India NSE Debarred Entities | Global | https://docs.verifik.co/background-check/international/india-nse-debarred.md
+GET | /v2/indonesia-dttot | Indonesian List of Suspected Terrorists (DTTOT) | Global | https://docs.verifik.co/background-check/international/indonesia-dttot.md
+GET | /v2/interpol | Interpol Background Check | Global | https://docs.verifik.co/background-check/international/interpol-background-check.md
+GET | /v2/ip-lookup | 🌐 IP Geolocation Lookup | Global | https://docs.verifik.co/identity/ip-lookup.md
+GET | /v2/iran-mfa-sanctions | Iran Sanctions List | Global | https://docs.verifik.co/background-check/international/iran-mfa-sanctions.md
+GET | /v2/ireland-unlawful-organisations | Ireland Unlawful Organisation Suppression Orders | Global | https://docs.verifik.co/background-check/international/ireland-unlawful-organisations.md
+GET | /v2/is/politically-exposed-persons | Iceland — Politically Exposed Persons (PEP) | Global | https://docs.verifik.co/background-check/iceland-politically-exposed-persons.md
+GET | /v2/isle-of-man-disqualified | Isle of Man FSA Disqualified Directors | Global | https://docs.verifik.co/background-check/international/isle-of-man-disqualified.md
+GET | /v2/israel-crypto-seizures | Israel Sanctioned Crypto Wallets List | Global | https://docs.verifik.co/background-check/international/israel-crypto-seizures.md
+GET | /v2/israel-mod-terrorists | Israel Terrorist Organizations and Unauthorized Associations | Global | https://docs.verifik.co/background-check/international/israel-mod-terrorists.md
+GET | /v2/israel-nbctf-wmd | Israel WMD Distribution and Financing Designations | Global | https://docs.verifik.co/background-check/international/israel-nbctf-wmd.md
+GET | /v2/japan-meti-end-user | Japan METI End User List | Global | https://docs.verifik.co/background-check/international/japan-meti-end-user.md
+GET | /v2/japan-mof-sanctions | Japan Economic Sanctions and List of Eligible People | Global | https://docs.verifik.co/background-check/international/japan-mof-sanctions.md
+GET | /v2/jp/company | Japan — Business & Corporate Registry Lookup (KYB) | Japan | https://docs.verifik.co/business-validation/japan-company-lookup.md
+GET | /v2/kazakhstan-afm-sanctions | Kazakh Terrorist and Terror Financing Lists | Global | https://docs.verifik.co/background-check/international/kazakhstan-afm-sanctions.md
+GET | /v2/kyrgyzstan-sfis-sanctions | Kyrgyz National List | Global | https://docs.verifik.co/background-check/international/kyrgyzstan-sfis-sanctions.md
+GET | /v2/latvia-fiu-sanctions | Latvia FIU Sanctions | Global | https://docs.verifik.co/background-check/international/latvia-fiu-sanctions.md
+GET | /v2/latvia-magnitsky | Latvia Magnitsky Law Sanctions List | Global | https://docs.verifik.co/background-check/international/latvia-magnitsky.md
+GET | /v2/lithuania-lb-blacklist | Lithuania Illegal Financial Services | Global | https://docs.verifik.co/background-check/international/lithuania-lb-blacklist.md
+GET | /v2/lithuania-lpt-blocklist | Lithuania Illegal Gambling Operators | Global | https://docs.verifik.co/background-check/international/lithuania-lpt-blocklist.md
+GET | /v2/lithuania-magnitsky | Lithuania Designated Persons – Magnitsky Amendments | Global | https://docs.verifik.co/background-check/international/lithuania-magnitsky.md
+GET | /v2/lithuania-sanctions | Lithuanian International Sanctions | Global | https://docs.verifik.co/background-check/international/lithuania-sanctions.md
+GET | /v2/look-ups/id-enrichment | Global - Phone Identity Enrichment | Global | https://docs.verifik.co/identity/phone-identity-enrichment.md
+GET | /v2/look-ups/phone | Global - Phone Lookup | Global | https://docs.verifik.co/identity/phone-lookup.md
+GET | /v2/look-ups/phone-basic | Global - Phone Basic | Global | https://docs.verifik.co/identity/phone-basic.md
+GET | /v2/look-ups/phone-social | Global - Phone Social | Global | https://docs.verifik.co/identity/phone-social.md
+GET | /v2/lt/politically-exposed-persons | Lithuania — Politically Exposed Persons (PEP) | Global | https://docs.verifik.co/background-check/lithuania-politically-exposed-persons.md
+GET | /v2/luxembourg-cssf-sanctions | Luxembourg Administrative Sanctions | Global | https://docs.verifik.co/background-check/international/luxembourg-cssf-sanctions.md
+GET | /v2/lv/company | Latvia — Business & Corporate Registry Lookup (KYB) | Latvia | https://docs.verifik.co/business-validation/latvia-company-lookup.md
+GET | /v2/lv/politically-exposed-persons | Latvia — Politically Exposed Persons (PEP) | Latvia | https://docs.verifik.co/background-check/latvia-politically-exposed-persons.md
+GET | /v2/malaysia-bnm-fca | Malaysia Financial Consumer Alert List | Global | https://docs.verifik.co/background-check/international/malaysia-bnm-fca.md
+GET | /v2/malaysia-moha-sanctions | Malaysia MOHA Sanctions List | Global | https://docs.verifik.co/background-check/international/malaysia-moha-sanctions.md
+GET | /v2/malaysia-sc-aob | Malaysia Securities Commission AOB Enforcements | Global | https://docs.verifik.co/background-check/international/malaysia-sc-aob.md
+GET | /v2/malaysia-sc-investor-alert | Malaysia Securities Commission Investor Alert List | Global | https://docs.verifik.co/background-check/international/malaysia-sc-investor-alert.md
+GET | /v2/moldova-sanctions | Moldovan Sanctions – Terrorism and WMD | Global | https://docs.verifik.co/background-check/international/moldova-sanctions.md
+GET | /v2/monaco-gel-fonds | Monaco National Fund Freezing List | Global | https://docs.verifik.co/background-check/international/monaco-gel-fonds.md
+GET | /v2/mx/cedula-profesional | Mexico — Professional License | Mexico | https://docs.verifik.co/identity/mexico-cedula-profesional.md
+GET | /v2/mx/company | Mexico - Mexican Business Verification | Mexico | https://docs.verifik.co/business-validation/mexico.md
+GET | /v2/mx/curp | Mexico — CURP | Mexico | https://docs.verifik.co/identity/mexico.md
+GET | /v2/mx/health-worker | Mexico — Health Worker License | Mexico | https://docs.verifik.co/identity/mexico-health-worker.md
+GET | /v2/mx/ine | Mexico INE Verification API (lista nominal) | Mexico | https://docs.verifik.co/identity/mexico-ine.md
+POST | /v2/mx/ine/ocr | Mexico — INE OCR | Mexico | https://docs.verifik.co/identity/mexico-ine-ocr.md
+GET | /v2/mx/issste/affiliation | Mexico — ISSSTE Social Security Affiliation | Mexico | https://docs.verifik.co/identity/mexico-issste.md
+GET | /v2/mx/politically-exposed-persons | Mexico — Politically Exposed Persons (PEP) | Mexico | https://docs.verifik.co/background-check/mexico-politically-exposed-persons.md
+GET | /v2/mx/siged/certificado | Mexico — Education Certificate (folio) | Mexico | https://docs.verifik.co/identity/mexico-siged-certificado.md
+GET | /v2/mx/vehiculo/placa | Mexico Vehicle by Plate | Mexico | https://docs.verifik.co/vehicle-validation/mexico.md
+GET | /v2/nca-most-wanted | UK NCA Most Wanted | Global | https://docs.verifik.co/background-check/international/nca-most-wanted.md
+GET | /v2/nepal-fiu-sanctions | Nepal Prohibited Persons or Groups | Global | https://docs.verifik.co/background-check/international/nepal-fiu-sanctions.md
+GET | /v2/netherlands-terrorist-sanctions | Netherlands National Sanctionlist Terrorism | Global | https://docs.verifik.co/background-check/international/netherlands-terrorist-sanctions.md
+GET | /v2/new-zealand-russia-sanctions | New Zealand Russia Sanctions | Global | https://docs.verifik.co/background-check/international/new-zealand-russia-sanctions.md
+GET | /v2/new-zealand-terrorists | New Zealand Designated Terrorist Entities | Global | https://docs.verifik.co/background-check/international/new-zealand-terrorists.md
+GET | /v2/ni/politically-exposed-persons | Nicaragua — Politically Exposed Persons (PEP) | Nicaragua | https://docs.verifik.co/background-check/nicaragua-politically-exposed-persons.md
+GET | /v2/nigeria-sanctions | Nigeria Sanctions List | Global | https://docs.verifik.co/background-check/international/nigeria-sanctions.md
+GET | /v2/nl/politically-exposed-persons | Netherlands — Politically Exposed Persons (PEP) | Netherlands | https://docs.verifik.co/background-check/netherlands-politically-exposed-persons.md
+GET | /v2/no/citizen | Norway — Citizen Identity & Sole Proprietor Verification (KYC) | Norway | https://docs.verifik.co/identity/norway-citizen.md
+GET | /v2/no/company | Norway — Business & Corporate Registry Lookup (KYB) | Norway | https://docs.verifik.co/business-validation/norway-company-lookup.md
+GET | /v2/no/politically-exposed-persons | Norway — Politically Exposed Persons (PEP) | Norway | https://docs.verifik.co/background-check/norway-politically-exposed-persons.md
+GET | /v2/norges-bank-exclusions | Norges Bank Observation and Exclusion | Global | https://docs.verifik.co/background-check/international/norges-bank-exclusions.md
+GET | /v2/nz/company | New Zealand — Business & Corporate Registry Lookup (KYB) | New Zealand | https://docs.verifik.co/business-validation/new-zealand-company-lookup.md
+GET | /v2/occ-actions | US OCC Enforcement Actions | Global | https://docs.verifik.co/background-check/international/occ-actions.md
+POST | /v2/ocr/scan-agent | Scan Agent (SmartScan) | Global | https://docs.verifik.co/ocr-engines/scan-agent.md
+POST | /v2/ocr/scan-gpt | Scan Agent | Global | https://docs.verifik.co/ocr-engines/scan-gpt.md
+POST | /v2/ocr/scan-prompt | Scan Prompt | Global | https://docs.verifik.co/ocr-engines/scan-prompt.md
+DELETE | /v2/ocr/scan-prompt/template/:id | Delete a Scan Prompt Template | Global | https://docs.verifik.co/ocr-engines/scan-prompt/delete-a-scan-prompt-template.md
+GET | /v2/ocr/scan-prompt/templates | List of Scan Prompt Templates | Global | https://docs.verifik.co/ocr-engines/scan-prompt/list-of-scan-prompt-templates.md
+GET | /v2/ofac | OFAC Background Check | Global | https://docs.verifik.co/background-check/international/ofac-background-check.md
+GET | /v2/offshore-leaks | ICIJ Offshore Leaks Database | Global | https://docs.verifik.co/background-check/international/icij-offshore-leaks.md
+GET | /v2/ofsi | UK OFSI Consolidated Sanctions | Global | https://docs.verifik.co/background-check/international/uk-ofsi-sanctions.md
+GET | /v2/ofsi-investment-bans | UK HMT/OFSI Investment Bans | Global | https://docs.verifik.co/background-check/international/ofsi-investment-bans.md
+GET | /v2/ohchr-settlements | OHCHR Companies Linked to Settlements in the West Bank | Global | https://docs.verifik.co/background-check/international/ohchr-settlements.md
+GET | /v2/onu | UN Background Check | Global | https://docs.verifik.co/background-check/international/onu-background-check.md
+GET | /v2/pa/cedula | Panamanian Citizen | Panama | https://docs.verifik.co/identity/panama.md
+GET | /v2/pa/company | Panamanian Business Verification | Panama | https://docs.verifik.co/business-validation/panama.md
+GET | /v2/pa/health-worker | Panama — Health Worker & Medical Professional Verification (MINSA / Consejo Técnico de Salud) | Panama | https://docs.verifik.co/identity/panama-health-worker.md
+GET | /v2/pa/lawyer/idoneidad | Panama — Lawyer idoneidad | Panama | https://docs.verifik.co/identity/panama-lawyer-idoneidad.md
+GET | /v2/pa/politically-exposed-persons | Panama — Politically Exposed Persons (PEP / Ley 23 de 2015 & SBP 10-2015) | Panama | https://docs.verifik.co/background-check/panama-politically-exposed-persons.md
+GET | /v2/pa/professional/jtia | Panama — Engineering and architecture license (JTIA) | Panama | https://docs.verifik.co/identity/panama-jtia-license.md
+GET | /v2/pakistan-nacta-proscribed | Pakistan NACTA Proscribed Persons | Global | https://docs.verifik.co/background-check/international/pakistan-nacta-proscribed.md
+GET | /v2/palestine-pma-freezing | Palestine Monetary Authority Local Freezing List | Global | https://docs.verifik.co/background-check/international/palestine-pma-freezing.md
+GET | /v2/passport/us/entries | United States - Passport & U.S. entries | United States | https://docs.verifik.co/background-check/united-states-passport-entries.md
+GET | /v2/pe/driver-license | Peru - Driver License | Peru | https://docs.verifik.co/driver-validation/peru-driver-license.md
+GET | /v2/pe/education/renacyt | Peru — SUNEDU degrees and CONCYTEC RENACYT | Peru | https://docs.verifik.co/identity/peru-renacyt.md
+GET | /v2/pe/foreigner-id/ce | 🇵🇪 Peru - Foreigner ID | Peru | https://docs.verifik.co/identity/peru-foreigner-id.md
+GET | /v2/pe/politically-exposed-persons | Peru — Politically Exposed Persons (PEP / SBS 2660-2015 & 4349-2016) | Peru | https://docs.verifik.co/background-check/peru-politically-exposed-persons.md
+GET | /v2/pe/vehiculo/captura-lima | Peru - Vehicle Capture Order (SAT Lima) | Peru | https://docs.verifik.co/vehicle-validation/peru/captura-lima.md
+GET | /v2/pe/vehiculo/inspeccion-tecnica | Peru - Vehicle Technical Inspection (CITV) | Peru | https://docs.verifik.co/vehicle-validation/peru/inspeccion-tecnica.md
+GET | /v2/pe/vehiculo/placa | Peru - Vehicle Information | Peru | https://docs.verifik.co/vehicle-validation/peru/vehicle-information.md
+GET | /v2/pe/vehiculo/setare-arequipa | Peru - SETARE Arequipa Taxi Permit | Peru | https://docs.verifik.co/vehicle-validation/peru/setare-arequipa.md
+GET | /v2/pe/vehiculo/soat | Peru - Vehicle Insurance | Peru | https://docs.verifik.co/vehicle-validation/peru/vehicle-insurance.md
+GET | /v2/philippines-procor-wanted | Philippines Most Wanted – Cordillera Region | Global | https://docs.verifik.co/background-check/international/philippines-procor-wanted.md
+GET | /v2/philippines-sec-advisories | Philippines SEC Advisories | Global | https://docs.verifik.co/background-check/international/philippines-sec-advisories.md
+PUT | /v2/phone-validations | Validate an App Registration Phone Validation | Global | https://docs.verifik.co/resources/app-registrations/validate-an-app-registration-phone-validation.md
+GET | /v2/phone-validations/{id} | Retrieve a Phone Validation | Global | https://docs.verifik.co/resources/retrieve-a-phone-validation.md
+POST | /v2/phone-validations/app-registration | Create an App Registration Phone Validation | Global | https://docs.verifik.co/resources/app-registrations/create-an-app-registration-phone-validation.md
+POST | /v2/phone-validations/manual | Create a Manual Phone Validation | Global | https://docs.verifik.co/resources/create-a-manual-phone-validation.md
+GET | /v2/pl/citizen | Poland — Citizen Identity & Sole Proprietor Verification (KYC) | Poland | https://docs.verifik.co/identity/poland-citizen.md
+GET | /v2/pl/company | Poland — Business & Corporate Registry Lookup (KYB) | Poland | https://docs.verifik.co/business-validation/poland-company-lookup.md
+GET | /v2/pl/politically-exposed-persons | Poland — Politically Exposed Persons (PEP) | Poland | https://docs.verifik.co/background-check/poland-politically-exposed-persons.md
+GET | /v2/poland-giif-sanctions | Polish Sanctions – Money Laundering and Terror Financing | Global | https://docs.verifik.co/background-check/international/poland-giif-sanctions.md
+GET | /v2/poland-mswia-sanctions | Polish List of Persons and Entities Subject to Sanctions | Global | https://docs.verifik.co/background-check/international/poland-mswia-sanctions.md
+GET | /v2/politie-opsporingslijst | Netherlands Police Nationale Opsporingslijst | Global | https://docs.verifik.co/background-check/international/politie-opsporingslijst.md
+GET | /v2/pr/company | Puerto Rico — Business & Corporate Registry Lookup (KYB) | Puerto Rico | https://docs.verifik.co/business-validation/puerto-rico-company-lookup.md
+POST | /v2/project-flows | Smart Enroll Project Flow | Global | https://docs.verifik.co/resources/project-flows/create-a-project-flow/smart-enroll-project-flow.md
+PUT | /v2/projects/{id}/data-retention | Update Project Retention Policy | Global | https://docs.verifik.co/resources/data-retention/update-project-retention-policy.md
+POST | /v2/projects/email-login | API Key Access via Email | Global | https://docs.verifik.co/authentication/api-key-access-via-email.md
+POST | /v2/projects/phone-login | API Key Access via Phone | Global | https://docs.verifik.co/authentication/api-key-access-via-phone.md
+GET | /v2/pt/company | Portugal — Business & Corporate Registry Lookup (KYB) | Portugal | https://docs.verifik.co/business-validation/portugal-company-lookup.md
+GET | /v2/py/cic | Paraguayan Citizen | Paraguay | https://docs.verifik.co/identity/paraguay.md
+GET | /v2/py/company | Paraguayan Business Verification | Paraguay | https://docs.verifik.co/business-validation/paraguay.md
+GET | /v2/py/politically-exposed-persons | Paraguay — Politically Exposed Persons (PEP) | Paraguay | https://docs.verifik.co/background-check/paraguay-politically-exposed-persons.md
+GET | /v2/py/vehicle | 🇵🇾 Paraguay - Vehicle Information | Paraguay | https://docs.verifik.co/vehicle-validation/paraguay.md
+GET | /v2/qatar-natc-sanctions | Qatar Unified Record of Sanctioned Persons and Entities | Global | https://docs.verifik.co/background-check/international/qatar-natc-sanctions.md
+GET | /v2/ro/citizen | Romania — Citizen Identity & Sole Proprietor Verification (KYC) | Romania | https://docs.verifik.co/identity/romania-citizen.md
+GET | /v2/ro/company | Romania — Business & Corporate Registry Lookup (KYB) | Romania | https://docs.verifik.co/business-validation/romania-company-lookup.md
+GET | /v2/romania-terrorists | Romania Suspected Terrorists under Decision 1.272/2005 | Global | https://docs.verifik.co/background-check/international/romania-terrorists.md
+GET | /v2/sam-exclusions | US SAM Procurement Exclusions | Global | https://docs.verifik.co/background-check/international/sam-exclusions.md
+GET | /v2/sam-special-exclusions | US Special Legislative Exclusions | Global | https://docs.verifik.co/background-check/international/sam-special-exclusions.md
+GET | /v2/score/education | LATAM — Unified education and license score | Global | https://docs.verifik.co/identity/latam-education-score.md
+GET | /v2/se/politically-exposed-persons | Sweden — Politically Exposed Persons (PEP) | Sweden | https://docs.verifik.co/background-check/sweden-politically-exposed-persons.md
+GET | /v2/sec | U.S. SEC Sanctions & Enforcement | Global | https://docs.verifik.co/background-check/international/sec-sanctions.md
+GET | /v2/secret-service | U.S. Secret Service Most Wanted | Global | https://docs.verifik.co/background-check/international/secret-service.md
+GET | /v2/serbia-apml-sanctions | Serbian Domestic List of Designated Persons | Global | https://docs.verifik.co/background-check/international/serbia-apml-sanctions.md
+GET | /v2/sg/company | Singapore — Business & Corporate Registry Lookup (KYB) | Singapore | https://docs.verifik.co/business-validation/singapore-company-lookup.md
+GET | /v2/singapore-mas-sanctions | Singapore Targeted Financial Sanctions | Global | https://docs.verifik.co/background-check/international/singapore-mas-sanctions.md
+GET | /v2/sk/citizen | Slovakia — Citizen Identity & Sole Proprietor Verification (KYC) | Slovakia | https://docs.verifik.co/identity/slovakia-citizen.md
+GET | /v2/sk/company | Slovakia — Business & Corporate Registry Lookup (KYB) | Slovakia | https://docs.verifik.co/business-validation/slovakia-company-lookup.md
+GET | /v2/smart-batch-presets | List report presets | Global | https://docs.verifik.co/smart-reports/list-report-presets.md
+POST | /v2/smart-batch-presets/{systemkey}/clone | Clone a report preset | Global | https://docs.verifik.co/smart-reports/clone-a-report-preset.md
+POST | /v2/smart-batches | Create a Smart Batch | Global | https://docs.verifik.co/smart-reports/create-a-smart-batch.md
+DELETE | /v2/smart-batches/{id} | Delete a Smart Batch | Global | https://docs.verifik.co/smart-reports/delete-a-smart-batch.md
+POST | /v2/smart-batches/{id}/cancel | Cancel a Smart Batch | Global | https://docs.verifik.co/smart-reports/cancel-a-smart-batch.md
+GET | /v2/smart-batches/{id}/estimate | Estimate Smart Batch cost | Global | https://docs.verifik.co/smart-reports/estimate-smart-batch-cost.md
+POST | /v2/smart-batches/{id}/pause | Pause a Smart Batch | Global | https://docs.verifik.co/smart-reports/pause-a-smart-batch.md
+GET | /v2/smart-batches/{id}/progress | Get Smart Batch progress | Global | https://docs.verifik.co/smart-reports/get-smart-batch-progress.md
+POST | /v2/smart-batches/{id}/resume | Resume a Smart Batch | Global | https://docs.verifik.co/smart-reports/resume-a-smart-batch.md
+POST | /v2/smart-batches/{id}/retry-failed | Retry failed Smart Batch rows | Global | https://docs.verifik.co/smart-reports/retry-failed-batch-rows.md
+POST | /v2/smart-batches/{id}/retry-steps | Retry Smart Batch row steps | Global | https://docs.verifik.co/smart-reports/retry-batch-row-steps.md
+GET | /v2/smart-batches/{id}/rows/{rowindex}/report | Retrieve Smart Batch row report | Global | https://docs.verifik.co/smart-reports/retrieve-batch-row-report.md
+POST | /v2/smart-batches/{id}/rows/append | Append rows to a Smart Batch | Global | https://docs.verifik.co/smart-reports/append-smart-batch-rows.md
+POST | /v2/smart-batches/{id}/start | Start a Smart Batch | Global | https://docs.verifik.co/smart-reports/start-a-smart-batch.md
+POST | /v2/smart-batches/from-file | Create a Smart Batch from a file | Global | https://docs.verifik.co/smart-reports/create-smart-batch-from-file.md
+GET | /v2/smart-batches/stats/{configid} | Get configuration batch stats | Global | https://docs.verifik.co/smart-reports/get-configuration-batch-stats.md
+POST | /v2/smart-report-templates | Create a report template | Global | https://docs.verifik.co/smart-reports/create-a-report-template.md
+DELETE | /v2/smart-report-templates/{id} | Delete a report template | Global | https://docs.verifik.co/smart-reports/delete-a-report-template.md
+POST | /v2/smart-report-templates/{id}/download-sample | Download template sample | Global | https://docs.verifik.co/smart-reports/download-template-sample.md
+POST | /v2/smart-report-templates/{id}/send-sample | Send template sample | Global | https://docs.verifik.co/smart-reports/send-template-sample.md
+POST | /v2/smart-report-templates/generate-layout | Generate template layout | Global | https://docs.verifik.co/smart-reports/generate-template-layout.md
+POST | /v2/smart-report-templates/introspect | Introspect sample data | Global | https://docs.verifik.co/smart-reports/introspect-sample-data.md
+POST | /v2/smart-report-templates/preview-html | Preview template HTML | Global | https://docs.verifik.co/smart-reports/preview-template-html.md
+GET | /v2/smart-report-templates/score-profiles | List score profiles | Global | https://docs.verifik.co/smart-reports/list-score-profiles.md
+GET | /v2/smart-report-templates/simulated-responses | List simulated responses | Global | https://docs.verifik.co/smart-reports/list-simulated-responses.md
+GET | /v2/smart-report-templates/simulated-responses/{code} | Retrieve a simulated response | Global | https://docs.verifik.co/smart-reports/retrieve-simulated-response.md
+GET | /v2/smart-report-templates/theme-starters | List theme starters | Global | https://docs.verifik.co/smart-reports/list-theme-starters.md
+POST | /v2/smart-reports | Create a Smart Report | Global | https://docs.verifik.co/smart-reports/create-a-smart-report.md
+DELETE | /v2/smart-reports/{id} | Delete a Smart Report | Global | https://docs.verifik.co/smart-reports/delete-a-smart-report.md
+GET | /v2/smart-reports/{id}/download | Download Smart Report PDF | Global | https://docs.verifik.co/smart-reports/download-smart-report-pdf.md
+POST | /v2/smart-reports/{id}/generate | Generate Smart Report PDF | Global | https://docs.verifik.co/smart-reports/generate-smart-report-pdf.md
+GET | /v2/smart-reports/{id}/html | Retrieve Smart Report HTML | Global | https://docs.verifik.co/smart-reports/retrieve-smart-report-html.md
+POST | /v2/smart-reports/{id}/send-email | Send Smart Report by Email | Global | https://docs.verifik.co/smart-reports/send-smart-report-email.md
+POST | /v2/smart-reports/run | Run a Smart Report | Global | https://docs.verifik.co/smart-reports/run-a-smart-report.md
+GET | /v2/south-africa-fic-tfs | South Africa Targeted Financial Sanctions | Global | https://docs.verifik.co/background-check/international/south-africa-fic-tfs.md
+GET | /v2/south-africa-wanted | South Africa Wanted Persons | Global | https://docs.verifik.co/background-check/international/south-africa-wanted.md
+GET | /v2/spain-police-wanted | Spain National Police Most Wanted List | Spain | https://docs.verifik.co/background-check/international/spain-police-wanted.md
+GET | /v2/sv/dui | Salvadoran Citizen | El Salvador | https://docs.verifik.co/identity/el-salvador.md
+GET | /v2/sv/politically-exposed-persons | El Salvador — Politically Exposed Persons (PEP) | El Salvador | https://docs.verifik.co/background-check/el-salvador-politically-exposed-persons.md
+GET | /v2/switzerland-finma-rulings | Swiss FINMA Final Rulings | Global | https://docs.verifik.co/background-check/international/switzerland-finma-rulings.md
+GET | /v2/switzerland-finma-warning | Swiss FINMA Warning List | Global | https://docs.verifik.co/background-check/international/switzerland-finma-warning.md
+GET | /v2/switzerland-seco-sanctions | Swiss SECO Sanctions and Embargoes | Global | https://docs.verifik.co/background-check/international/switzerland-seco-sanctions.md
+GET | /v2/thailand-amlo-sanctions | Thailand Designated Persons List | Global | https://docs.verifik.co/background-check/international/thailand-amlo-sanctions.md
+GET | /v2/tt/company | Trinidad and Tobago — Business & Corporate Registry Lookup (KYB) | Trinidad and Tobago | https://docs.verifik.co/business-validation/trinidad-and-tobago-company-lookup.md
+GET | /v2/turkey-masak-sanctions | Türkiye Asset Freezing Sanctions List (MASAK) | Global | https://docs.verifik.co/background-check/international/turkey-masak-sanctions.md
+GET | /v2/turkey-terror-wanted | Türkiye Ministry of Interior Terrorist Wanted List | Global | https://docs.verifik.co/background-check/international/turkey-terror-wanted.md
+GET | /v2/tw/company | Taiwan — Business & Corporate Registry Lookup (KYB) | Taiwan | https://docs.verifik.co/business-validation/taiwan-company-lookup.md
+GET | /v2/uae-local-terrorists | United Arab Emirates Local Terrorist List | Global | https://docs.verifik.co/background-check/international/uae-local-terrorists.md
+GET | /v2/uk-disqualified-directors | UK Companies House Disqualified Directors | Global | https://docs.verifik.co/background-check/international/uk-disqualified-directors.md
+GET | /v2/uk-proscribed-terrorists | UK Proscribed Terrorist Groups or Organizations | Global | https://docs.verifik.co/background-check/international/uk-proscribed-terrorists.md
+GET | /v2/ukraine-nsdc-sanctions | Ukraine NSDC State Register of Sanctions | Global | https://docs.verifik.co/background-check/international/ukraine-nsdc-sanctions.md
+GET | /v2/ukraine-sfms-blacklist | Ukraine SFMS Blacklist | Global | https://docs.verifik.co/background-check/international/ukraine-sfms-blacklist.md
+GET | /v2/us-terrorists | US State Department Terrorist Designations | Global | https://docs.verifik.co/background-check/international/us-state-terrorists.md
+GET | /v2/us/citizen | United States — Citizen Identity & Sole Proprietor Verification (KYC) | United States | https://docs.verifik.co/identity/united-states-citizen.md
+GET | /v2/usa/company | United States - United States Business Verification | United States | https://docs.verifik.co/business-validation/united-states.md
+POST | /v2/usa/driver-license/barcode | United States — Driver License Barcode (AAMVA PDF417) | United States | https://docs.verifik.co/identity-validation/united-states/driver-license-barcode.md
+POST | /v2/usa/driver-license/cross-check | United States — Driver License Barcode Cross-Check | United States | https://docs.verifik.co/identity-validation/united-states/driver-license-cross-check.md
+GET | /v2/usa/florida/driver-license | Florida Driver License | Global | https://docs.verifik.co/driver-validation/florida-driver-license.md
+GET | /v2/usa/kansas/driver-license | Kansas Driver License | Global | https://docs.verifik.co/driver-validation/kansas-driver-license.md
+GET | /v2/usa/ssn | United States SSN Verification | United States | https://docs.verifik.co/identity/united-states.md
+GET | /v2/usa/vehicle | 🇺🇸 United States - Vehicle Information | United States | https://docs.verifik.co/vehicle-validation/united-states.md
+GET | /v2/usa/vehicle-by-vin | United States - Vehicle by VIN | United States | https://docs.verifik.co/vehicle-validation/united-states/vehicle-by-vin.md
+GET | /v2/usa/vehicle/recalls | United States — Vehicle Safety Recalls | United States | https://docs.verifik.co/vehicle-validation/united-states/vehicle-safety-recalls.md
+GET | /v2/usage | Usage API | United States | https://docs.verifik.co/resources/usage.md
+GET | /v2/uy/cedula | Uruguayan Citizen | Uruguay | https://docs.verifik.co/identity/uruguay.md
+GET | /v2/uy/company | Uruguay — Business & Corporate Registry Lookup (KYB) | Uruguay | https://docs.verifik.co/business-validation/uruguay-company-lookup.md
+GET | /v2/uy/politically-exposed-persons | Uruguay — Politically Exposed Persons (PEP) | Uruguay | https://docs.verifik.co/background-check/uruguay-politically-exposed-persons.md
+GET | /v2/ve/cedula | Venezuelan Citizen (CCVE) | Venezuela | https://docs.verifik.co/identity/venezuela.md
+GET | /v2/ve/company | Venezuela — Business & Corporate Registry Lookup (KYB) | Venezuela | https://docs.verifik.co/business-validation/venezuela-company-lookup.md
+GET | /v2/ve/foreigner-id | 🇻🇪 Venezuela - Foreigner ID (CEVE) | Venezuela | https://docs.verifik.co/identity/venezuela-foreigner-id.md
+GET | /v2/ve/politically-exposed-persons | Venezuela — Politically Exposed Persons (PEP) | Venezuela | https://docs.verifik.co/background-check/venezuela-politically-exposed-persons.md
+POST | /v2/webhooks | Create a Webhook | Global | https://docs.verifik.co/resources/create-a-webhook.md
+GET | /v2/world-bank | World Bank Debarred Firms & Individuals | Global | https://docs.verifik.co/background-check/international/world-bank.md
+GET | /v2/world/lei | Global — Legal Entity Identifier (GLEIF LEI) | Global | https://docs.verifik.co/business-validation/world-gleif-lei.md
+GET | /v2/world/pep | Global — Politically Exposed Persons (PEP) | Global | https://docs.verifik.co/background-check/world-politically-exposed-persons.md
+GET | /v3/ar/vehicle | Argentina - Vehicle v3 | Argentina | https://docs.verifik.co/vehicle-validation/argentina/vehicle-v3.md
+POST | /v3/auth/step-up | Create Action-Bound Step-Up Challenge | Global | https://docs.verifik.co/access/step-up-authentication.md
+POST | /v3/auth/step-up/verify | Verify Step-Up Proof Token | Global | https://docs.verifik.co/access/step-up-authentication.md
+GET | /v3/cl/vehicle | 🇨🇱 Chile - Vehicle Technical Review | Chile | https://docs.verifik.co/vehicle-validation/chile/vehicle-technical-review.md
+GET | /v3/co/ministerio-de-trabajo/certificados | Colombia — Ministry of Labor certificates (v3) | Colombia | https://docs.verifik.co/certificates/colombia-ministerio-trabajo-certificados-v3.md
+GET | /v3/co/rues | Colombia — RUES business lookup (v3) | Colombia | https://docs.verifik.co/business-validation/colombia-rues-v3.md
+GET | /v3/co/rues-complete | Colombia - RUES Complete Business Validation (v3) | Colombia | https://docs.verifik.co/business-validation/rues-complete-v3.md
+GET | /v3/co/runt/conductor | RUNT - Driver's License (Basic) | Colombia | https://docs.verifik.co/vehicle-validation/colombia/runt-drivers-license-basic.md
+GET | /v3/ec/company | Ecuadorian Business Verification | Ecuador | https://docs.verifik.co/business-validation/ecuador.md
+GET | /v3/ec/vehiculo/placa | Ecuador — Vehicle by plate (v3) | Ecuador | https://docs.verifik.co/vehicle-validation/ecuador/vehicle-by-plate-v3.md
+POST | /v3/ocr/scan-studio | Scan Studio | Global | https://docs.verifik.co/ocr-engines/scan-studio.md
+GET | /v3/pe/cedula | Peruvian Citizen v3 | Peru | https://docs.verifik.co/identity/peru.md
+GET | /v3/pe/cedula/extra | 🇵🇪 Peru - Full ID | Peru | https://docs.verifik.co/identity/peru-full-id.md
+GET | /v3/pe/company | Peruvian Business Verification | Peru | https://docs.verifik.co/business-validation/peru.md
+GET | /v3/pe/vehiculo/placa | Peru - Vehicle Information | Peru | https://docs.verifik.co/vehicle-validation/peru/vehicle-v3.md
+DELETE | /v3/project-flows/{id} | Delete Project Flow | Global | https://docs.verifik.co/resources/project-flows/project-flows-delete.md
+POST | /v3/projects | Create Project | Global | https://docs.verifik.co/resources/projects/projects-create.md
+DELETE | /v3/projects/{id} | Delete Project | Global | https://docs.verifik.co/resources/projects/projects-delete.md

@@ -10,6 +10,24 @@
 	margin-top: 0;
 }
 
+.docTopBar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem 1rem;
+	margin-bottom: 0.75rem;
+}
+
+.docBreadcrumbsWrap {
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+.docBreadcrumbsWrap :global(.theme-doc-breadcrumbs) {
+	margin-bottom: 0;
+}
+
 @media (min-width: 997px) {
 	.docItemCol {
 		max-width: 75% !important;

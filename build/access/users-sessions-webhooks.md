@@ -1,0 +1,178 @@
+# Auth Users, Sessions & Signed Webhooks
+
+> Manage unified SmartAccess end-user identities, server-side sessions, GDPR erasure, and HMAC-SHA256 signed auth.* webhooks
+> Canonical docs: https://docs.verifik.co/access/users-sessions-webhooks/
+
+SmartAccess maintains a unified, per-project **`AuthUser`** directory, server-side **`AuthSession`** lifecycle tracking, and **HMAC-SHA256 signed `auth.*` webhooks** for real-time backend synchronization.
+
+---
+
+## 1. Unified Auth Users Directory (`/v3/auth/users`)
+
+Every successful SmartAccess authentication (Email OTP, Phone OTP, Magic Link, Passkey, Face Liveness, or HumanID) automatically creates or updates an `AuthUser` record keyed to the project and links its verified `identities`.
+
+All endpoints below require an operator JWT (`Authorization: Bearer `) with `smartAccess` permissions.
+
+| Endpoint | Method | Description |
+| --- | --- | --- |
+| `/v3/auth/users` | `GET` | Paginated directory (`project`, `search`, `status=active\|blocked\|all`, `page`, `perPage`, `sort`) |
+| `/v3/auth/users/:id` | `GET` | Detailed user profile including `identities`, `mfaEnabled`, `activeSessionCount`, and `recentSessions` |
+| `/v3/auth/users/:id/block` | `POST` | Block a user (`{ "reason": "fraud_check" }`), immediately revoking all active `AuthSession`s and pending magic links |
+| `/v3/auth/users/:id/unblock` | `POST` | Restore a blocked user to `active` |
+| `/v3/auth/users/:id` | `DELETE` | **GDPR Erase** — permanently deletes the `AuthUser`, all `AuthSession`s, `PasskeyCredential`s, `MfaFactor`s, and pending `MagicLinkToken`s |
+
+---
+
+## 2. Server-Side Session Engine (`/v3/auth/sessions`)
+
+Configure per-project session policies on `ProjectFlow.sessionSettings`:
+
+| Setting | Default | Range | Description |
+| --- | --- | --- | --- |
+| `accessTokenTtlSeconds` | `900` (15 min) | `60`–`86400` | Lifetime of issued access JWTs |
+| `sessionTtlSeconds` | `86400` (24 hr) | `300`–`2592000` | Absolute server-side session lifetime |
+| `idleTimeoutSeconds` | `0` (disabled) | `0`–`86400` | Sliding inactivity timeout |
+| `maxActiveSessions` | `10` | `1`–`100` | Maximum concurrent active sessions per user (oldest evicted automatically) |
+| `singleSessionOnly` | `false` | boolean | Revokes all existing sessions whenever the user signs in on a new device |
+
+### Session Management Endpoints
+
+| Endpoint | Method | Description |
+| --- | --- | --- |
+| `/v3/auth/sessions` | `GET` | List sessions (`project`, `authUser`, `status=active\|revoked\|expired\|all`, `page`, `perPage`) |
+| `/v3/auth/sessions/:id/revoke` | `POST` | Immediately revoke a single session (`{ "reason": "admin_revoked" }`) |
+| `/v3/auth/sessions/revoke-all` | `POST` | Bulk revoke active sessions for `{ "authUser": "..." }` or `{ "project": "..." }` |
+
+---
+
+## 3. HMAC-SHA256 Signed `auth.*` Webhooks
+
+When your SmartAccess `ProjectFlow` links a Webhook and has a signing secret configured, Verifik emits standardized, signed JSON events over HTTPS (protected against SSRF) on every auth lifecycle action.
+
+### Webhook Signing Endpoints (Operator)
+
+| Endpoint | Method | Description |
+| --- | --- | --- |
+| `/v3/auth/webhooks/:projectFlowId/signing` | `GET` | View webhook URL, signing secret preview (`whsec_••••xxxx`), and available `auth.*` event types |
+| `/v3/auth/webhooks/:projectFlowId/signing/rotate` | `POST` | Generate or rotate the `whsec_...` signing secret (plaintext shown once; stored AES-256-GCM encrypted at rest) |
+| `/v3/auth/webhooks/:projectFlowId/test` | `POST` | Send a signed `auth.webhook.test` delivery to the linked webhook URL and return delivery status |
+
+### Event Catalog
+
+| Event Type | Trigger |
+| --- | --- |
+| `auth.login.succeeded` | End-user session and JWT issued after authentication |
+| `auth.session.revoked` | Single session or bulk user sessions revoked |
+| `auth.user.blocked` | Operator blocked an `AuthUser` |
+| `auth.user.unblocked` | Operator unblocked an `AuthUser` |
+| `auth.user.erased` | Operator performed GDPR erasure of an `AuthUser` |
+| `auth.passkey.registered` | End user registered a new FIDO2 Passkey |
+| `auth.passkey.revoked` | Passkey credential revoked by user or operator |
+| `auth.mfa.enrolled` | End user confirmed TOTP authenticator enrollment |
+| `auth.mfa.reset` | Operator reset a user's MFA factors |
+| `auth.webhook.test` | Operator triggered a test webhook delivery |
+
+### Request Headers & Payload Envelope
+
+Every delivery includes:
+
+```http
+POST https://your-backend.example.com/webhooks/verifik
+Content-Type: application/json
+X-Verifik-Event: auth.login.succeeded
+X-Verifik-Delivery: evt_4f9b0c2e8a1d7c6b5e4a3f21
+X-Verifik-Timestamp: 1796070000
+X-Verifik-Signature: t=1796070000,v1=9e8f...64_hex_chars...
+```
+
+```json
+{
+  "id": "evt_4f9b0c2e8a1d7c6b5e4a3f21",
+  "type": "auth.login.succeeded",
+  "created": 1796070000,
+  "projectId": "YOUR_PROJECT_ID",
+  "projectFlowId": "YOUR_PROJECT_FLOW_ID",
+  "data": {
+    "authUserId": "USER_ID",
+    "sessionId": "SESSION_ID",
+    "email": "user@example.com",
+    "method": "magicLink",
+    "amr": ["ema", "mlk"],
+    "acr": "aal1",
+    "mfaPending": false
+  }
+}
+```
+
+### Signature Verification (Node.js)
+
+Always verify `X-Verifik-Signature` against the **exact raw request body bytes** (before JSON parsing) and reject timestamps older than 5 minutes (`300` seconds) to prevent replay attacks:
+
+```js
+import crypto from "crypto";
+
+export function verifyVerifikWebhook(rawBody, signatureHeader, signingSecret, toleranceSeconds = 300) {
+  if (!signatureHeader || !signingSecret) return false;
+
+  const parts = Object.fromEntries(
+    signatureHeader.split(",").map((segment) => {
+      const idx = segment.indexOf("=");
+      return [segment.slice(0, idx).trim(), segment.slice(idx + 1).trim()];
+    })
+  );
+
+  const timestamp = Number(parts.t);
+  if (!Number.isFinite(timestamp) || Math.abs(Math.floor(Date.now() / 1000) - timestamp) > toleranceSeconds) {
+    return false;
+  }
+
+  const expected = crypto
+    .createHmac("sha256", signingSecret)
+    .update(`${timestamp}.${rawBody}`, "utf8")
+    .digest("hex");
+
+  const actualBuf = Buffer.from(parts.v1 || "", "hex");
+  const expectedBuf = Buffer.from(expected, "hex");
+  return actualBuf.length === expectedBuf.length && crypto.timingSafeEqual(actualBuf, expectedBuf);
+}
+```
+
+### Signature Verification (Python)
+
+```python
+import hashlib
+import hmac
+import time
+
+def verify_verifik_webhook(
+    raw_body: bytes,
+    signature_header: str,
+    signing_secret: str,
+    tolerance_seconds: int = 300,
+) -> bool:
+    if not signature_header or not signing_secret:
+        return False
+
+    parts = {}
+    for segment in signature_header.split(","):
+        if "=" in segment:
+            k, v = segment.split("=", 1)
+            parts[k.strip()] = v.strip()
+
+    try:
+        timestamp = int(parts.get("t", "0"))
+    except ValueError:
+        return False
+
+    if abs(int(time.time()) - timestamp) > tolerance_seconds:
+        return False
+
+    signed_payload = f"{timestamp}.".encode("utf-8") + raw_body
+    expected = hmac.new(
+        signing_secret.encode("utf-8"),
+        signed_payload,
+        hashlib.sha256,
+    ).hexdigest()
+
+    return hmac.compare_digest(parts.get("v1", ""), expected)
+```

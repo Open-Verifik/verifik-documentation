@@ -32,6 +32,26 @@ const sidebars = {
 			id: "ai/mcp",
 			label: "AI & MCP",
 		},
+		{
+			type: "doc",
+			id: "ai/skills",
+			label: "Agent Skills",
+		},
+		{
+			type: "doc",
+			id: "demos/index",
+			label: "Interactive Demos",
+		},
+		{
+			type: "doc",
+			id: "sdks/index",
+			label: "SDKs & Libraries",
+		},
+		{
+			type: "doc",
+			id: "changelog/index",
+			label: "Changelog",
+		},
 		// COMPENSAR - Hidden from sidebar, accessible only via direct URL
 		// {
 		// 	type: "category",

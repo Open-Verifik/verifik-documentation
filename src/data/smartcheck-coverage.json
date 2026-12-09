@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T18:13:41.881Z",
+  "generatedAt": "2026-12-09T20:35:07.302Z",
   "source": "English docs sidebar",
   "countryCount": 51,
   "documentedEndpointCount": 240,
@@ -947,9 +947,7 @@
           "endpointCount": 1,
           "docId": "vehicle-validation/mexico",
           "href": "/vehicle-validation/mexico/",
-          "hrefs": {
-            "en": "/vehicle-validation/mexico/"
-          }
+          "hrefs": {}
         }
       ]
     },

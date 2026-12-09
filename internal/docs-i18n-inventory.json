@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-09T18:13:41.654Z",
+  "generatedAt": "2026-12-09T20:35:07.070Z",
   "docsRoot": "docs/",
-  "totalFilesScanned": 863,
-  "filesWithEndpoint": 513,
-  "uniqueEndpointUrls": 513,
-  "duplicateUrlGroups": 68,
-  "noEndpointCount": 255,
+  "totalFilesScanned": 816,
+  "filesWithEndpoint": 514,
+  "uniqueEndpointUrls": 514,
+  "duplicateUrlGroups": 48,
+  "noEndpointCount": 238,
   "canonical": [
     {
       "endpointUrl": "api/clients",
@@ -185,10 +185,8 @@
     },
     {
       "endpointUrl": "v2/ar/cedula",
-      "primaryPath": "identity-validation/argentina.mdx",
-      "duplicatePaths": [
-        "identity/argentina.mdx"
-      ],
+      "primaryPath": "identity/argentina.mdx",
+      "duplicatePaths": [],
       "priority": "P2"
     },
     {
@@ -319,25 +317,19 @@
     {
       "endpointUrl": "v2/biometric-validations/app-login",
       "primaryPath": "resources/app-logins/create-an-app-login-biometric-validation.mdx",
-      "duplicatePaths": [
-        "resources/biometric-validations/create-an-app-login-biometric-validation.mdx"
-      ],
+      "duplicatePaths": [],
       "priority": "P2"
     },
     {
       "endpointUrl": "v2/biometric-validations/app-registration",
       "primaryPath": "resources/app-registrations/create-an-app-registration-biometric-validation.mdx",
-      "duplicatePaths": [
-        "resources/biometric-validations/create-an-app-registration-biometric-validation.mdx"
-      ],
+      "duplicatePaths": [],
       "priority": "P2"
     },
     {
       "endpointUrl": "v2/biometric-validations/validate",
       "primaryPath": "resources/app-logins/validate-an-app-login-biometric-validation.mdx",
-      "duplicatePaths": [
-        "resources/biometric-validations/validate-an-app-login-biometric-validation.mdx"
-      ],
+      "duplicatePaths": [],
       "priority": "P2"
     },
     {
@@ -631,10 +623,8 @@
     },
     {
       "endpointUrl": "v2/clients/me",
-      "primaryPath": "accounts/clients/account-information.mdx",
-      "duplicatePaths": [
-        "clients/account-information.md"
-      ],
+      "primaryPath": "clients/account-information.md",
+      "duplicatePaths": [],
       "priority": "P2"
     },
     {
@@ -734,18 +724,13 @@
     {
       "endpointUrl": "v2/co/company/dian",
       "primaryPath": "business-validation/colombia-dian-verification.mdx",
-      "duplicatePaths": [
-        "business-validation/colombia/colombian-company-dian-verification.mdx"
-      ],
+      "duplicatePaths": [],
       "priority": "P2"
     },
     {
       "endpointUrl": "v2/co/company/dian/invoicer",
       "primaryPath": "business-validation/colombia-legal-invoicer-verification.mdx",
-      "duplicatePaths": [
-        "business-validation/colombia/verify-legal-invoicer-in-dian-for-colombian-companies.md",
-        "business-validation/colombia/verify-legal-invoicer-in-dian-for-colombian-companies.mdx"
-      ],
+      "duplicatePaths": [],
       "priority": "P2"
     },
     {
@@ -817,9 +802,7 @@
     {
       "endpointUrl": "v2/co/fasecolda/values-by-plate",
       "primaryPath": "vehicle-validation/colombia/fasecolda-values-by-plate.mdx",
-      "duplicatePaths": [
-        "vehicle-validation/colombia/vehicle-values-by-plate-fasecolda.mdx"
-      ],
+      "duplicatePaths": [],
       "priority": "P0"
     },
     {
@@ -1060,8 +1043,7 @@
       "endpointUrl": "v2/co/runt/vehiculo",
       "primaryPath": "vehicle-validation/colombia/runt-vehicle-soat-rtm.md",
       "duplicatePaths": [
-        "vehicle-validation/colombia/runt-vehiculo.mdx",
-        "vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document.mdx"
+        "vehicle-validation/colombia/runt-vehiculo.mdx"
       ],
       "priority": "P0"
     },
@@ -1115,19 +1097,16 @@
     },
     {
       "endpointUrl": "v2/co/simit/consultar",
-      "primaryPath": "vehicle-validation/colombia/general-query-of-simit-by-identification-document.mdx",
+      "primaryPath": "vehicle-validation/colombia/simit-consultation.mdx",
       "duplicatePaths": [
-        "vehicle-validation/colombia/simit-consultation.mdx",
         "vehicle-validation/colombia/simit-general-query-by-document.mdx"
       ],
       "priority": "P0"
     },
     {
       "endpointUrl": "v2/co/simit/consultar/placa",
-      "primaryPath": "vehicle-validation/colombia/general-query-of-simit-by-license-plate.mdx",
-      "duplicatePaths": [
-        "vehicle-validation/colombia/simit-general-query-by-plate.mdx"
-      ],
+      "primaryPath": "vehicle-validation/colombia/simit-general-query-by-plate.mdx",
+      "duplicatePaths": [],
       "priority": "P0"
     },
     {
@@ -1347,6 +1326,12 @@
       "priority": "P2"
     },
     {
+      "endpointUrl": "v2/document-liveness",
+      "primaryPath": "resources/document-liveness/create-a-document-liveness.mdx",
+      "duplicatePaths": [],
+      "priority": "P2"
+    },
+    {
       "endpointUrl": "v2/document-validations/{id}/files",
       "primaryPath": "resources/data-retention/delete-document-validation-files.mdx",
       "duplicatePaths": [],
@@ -1374,10 +1359,8 @@
     },
     {
       "endpointUrl": "v2/ec/cedula",
-      "primaryPath": "identity-validation/ecuador.mdx",
-      "duplicatePaths": [
-        "identity/ecuador.mdx"
-      ],
+      "primaryPath": "identity/ecuador.mdx",
+      "duplicatePaths": [],
       "priority": "P2"
     },
     {
@@ -1389,9 +1372,7 @@
     {
       "endpointUrl": "v2/ec/vehiculo/placa/multas",
       "primaryPath": "vehicle-validation/ecuador.mdx",
-      "duplicatePaths": [
-        "vehicle-validation/ecuador/vehicle-information-lookup.mdx"
-      ],
+      "duplicatePaths": [],
       "priority": "P1"
     },
     {
@@ -1428,9 +1409,7 @@
       "endpointUrl": "v2/email-validations",
       "primaryPath": "resources/email-validations/create-an-email-validation.mdx",
       "duplicatePaths": [
-        "resources/email-validations/create-email-validation.mdx",
-        "resources/email-validations/list-all-email-validations.mdx",
-        "resources/email-validations/list-of-email-validations.mdx"
+        "resources/email-validations/list-all-email-validations.mdx"
       ],
       "priority": "P2"
     },
@@ -1438,8 +1417,7 @@
       "endpointUrl": "v2/email-validations/{id}",
       "primaryPath": "resources/app-registrations/validate-an-app-registration-email-validation.mdx",
       "duplicatePaths": [
-        "resources/email-validations/retrieve-an-email-validation.mdx",
-        "resources/email-validations/validate-an-app-registration-email-validation.mdx"
+        "resources/email-validations/retrieve-an-email-validation.mdx"
       ],
       "priority": "P2"
     },
@@ -1452,17 +1430,13 @@
     {
       "endpointUrl": "v2/email-validations/app-registration",
       "primaryPath": "resources/app-registrations/create-an-app-registration-email-validation.mdx",
-      "duplicatePaths": [
-        "resources/email-validations/create-an-app-registration-email-validation.mdx"
-      ],
+      "duplicatePaths": [],
       "priority": "P2"
     },
     {
       "endpointUrl": "v2/es/cedula",
-      "primaryPath": "identity-validation/spain-citizen.mdx",
-      "duplicatePaths": [
-        "identity/spain-citizen.mdx"
-      ],
+      "primaryPath": "identity/spain-citizen.mdx",
+      "duplicatePaths": [],
       "priority": "P2"
     },
     {
@@ -1553,7 +1527,6 @@
       "endpointUrl": "v2/face-recognition/collections",
       "primaryPath": "resources/collections/create-a-collection.mdx",
       "duplicatePaths": [
-        "resources/collections/list-all-collection.mdx",
         "resources/collections/list-all-collections.mdx"
       ],
       "priority": "P2"
@@ -1605,8 +1578,7 @@
       "primaryPath": "biometrics/liveness.mdx",
       "duplicatePaths": [
         "verifik-biometrics-apis/liveness-detection.mdx",
-        "verifik-biometrics-apis/liveness.mdx",
-        "verifik-biometrics-apis/liveness/liveness-detection.mdx"
+        "verifik-biometrics-apis/liveness.mdx"
       ],
       "priority": "P2"
     },
@@ -1775,10 +1747,8 @@
     },
     {
       "endpointUrl": "v2/gt/cedula",
-      "primaryPath": "identity-validation/guatemala.mdx",
-      "duplicatePaths": [
-        "identity/guatemala.mdx"
-      ],
+      "primaryPath": "identity/guatemala.mdx",
+      "duplicatePaths": [],
       "priority": "P2"
     },
     {
@@ -2107,10 +2077,8 @@
     },
     {
       "endpointUrl": "v2/mx/company",
-      "primaryPath": "business-validation/mexican-companies.mdx",
-      "duplicatePaths": [
-        "business-validation/mexico.mdx"
-      ],
+      "primaryPath": "business-validation/mexico.mdx",
+      "duplicatePaths": [],
       "priority": "P2"
     },
     {
@@ -2158,9 +2126,7 @@
     {
       "endpointUrl": "v2/mx/vehiculo/placa",
       "primaryPath": "vehicle-validation/mexico.md",
-      "duplicatePaths": [
-        "vehicle-validation/mexico.mdx"
-      ],
+      "duplicatePaths": [],
       "priority": "P1"
     },
     {
@@ -2262,9 +2228,7 @@
     {
       "endpointUrl": "v2/ocr/scan-prompt",
       "primaryPath": "ocr-engines/scan-prompt.mdx",
-      "duplicatePaths": [
-        "verifik-biometrics-apis-1/scan-prompt.mdx"
-      ],
+      "duplicatePaths": [],
       "priority": "P2"
     },
     {
@@ -2423,10 +2387,8 @@
     },
     {
       "endpointUrl": "v2/pe/vehiculo/soat",
-      "primaryPath": "vehicle-validation/peru/peruvian-vehicle-insurance.mdx",
-      "duplicatePaths": [
-        "vehicle-validation/peru/vehicle-insurance.md"
-      ],
+      "primaryPath": "vehicle-validation/peru/vehicle-insurance.md",
+      "duplicatePaths": [],
       "priority": "P1"
     },
     {
@@ -2447,8 +2409,7 @@
       "duplicatePaths": [
         "resources/phone-validations/create-a-phone-validation.mdx",
         "resources/phone-validations/list-all-phone-validations.mdx",
-        "resources/phone-validations/validate-a-phone-validation.mdx",
-        "resources/phone-validations/validate-an-app-registration-phone-validation.mdx"
+        "resources/phone-validations/validate-a-phone-validation.mdx"
       ],
       "priority": "P2"
     },
@@ -2528,10 +2489,8 @@
     },
     {
       "endpointUrl": "v2/projects/email-login",
-      "primaryPath": "accounts/authentication/api-key-access-via-email.mdx",
-      "duplicatePaths": [
-        "authentication/api-key-access-via-email.mdx"
-      ],
+      "primaryPath": "authentication/api-key-access-via-email.mdx",
+      "duplicatePaths": [],
       "priority": "P2"
     },
     {
@@ -3069,10 +3028,8 @@
     },
     {
       "endpointUrl": "v2/uy/cedula",
-      "primaryPath": "identity-validation/uruguay-citizen.mdx",
-      "duplicatePaths": [
-        "identity/uruguay.mdx"
-      ],
+      "primaryPath": "identity/uruguay.mdx",
+      "duplicatePaths": [],
       "priority": "P2"
     },
     {
@@ -3231,9 +3188,8 @@
     },
     {
       "endpointUrl": "v3/projects",
-      "primaryPath": "api/projects/projects-create.mdx",
+      "primaryPath": "resources/projects/projects-create.mdx",
       "duplicatePaths": [
-        "resources/projects/projects-create.mdx",
         "resources/projects/projects-list.mdx"
       ],
       "priority": "P2"
@@ -3243,8 +3199,7 @@
       "primaryPath": "resources/projects/projects-delete.mdx",
       "duplicatePaths": [
         "resources/projects/projects-show.mdx",
-        "resources/projects/projects-update.mdx",
-        "resources/projects/update-a-project.md"
+        "resources/projects/projects-update.mdx"
       ],
       "priority": "P2"
     }
@@ -3279,13 +3234,6 @@
       ]
     },
     {
-      "url": "v2/ar/cedula",
-      "paths": [
-        "identity-validation/argentina.mdx",
-        "identity/argentina.mdx"
-      ]
-    },
-    {
       "url": "v2/batch-configurations",
       "paths": [
         "smart-reports/create-a-batch-configuration.mdx",
@@ -3298,27 +3246,6 @@
         "smart-reports/delete-a-batch-configuration.mdx",
         "smart-reports/retrieve-a-batch-configuration.mdx",
         "smart-reports/update-a-batch-configuration.mdx"
-      ]
-    },
-    {
-      "url": "v2/biometric-validations/app-login",
-      "paths": [
-        "resources/app-logins/create-an-app-login-biometric-validation.mdx",
-        "resources/biometric-validations/create-an-app-login-biometric-validation.mdx"
-      ]
-    },
-    {
-      "url": "v2/biometric-validations/app-registration",
-      "paths": [
-        "resources/app-registrations/create-an-app-registration-biometric-validation.mdx",
-        "resources/biometric-validations/create-an-app-registration-biometric-validation.mdx"
-      ]
-    },
-    {
-      "url": "v2/biometric-validations/validate",
-      "paths": [
-        "resources/app-logins/validate-an-app-login-biometric-validation.mdx",
-        "resources/biometric-validations/validate-an-app-login-biometric-validation.mdx"
       ]
     },
     {
@@ -3344,13 +3271,6 @@
       ]
     },
     {
-      "url": "v2/clients/me",
-      "paths": [
-        "accounts/clients/account-information.mdx",
-        "clients/account-information.md"
-      ]
-    },
-    {
       "url": "v2/co/cedula",
       "paths": [
         "identity-validation/colombia/colombian-citizen.mdx",
@@ -3362,28 +3282,6 @@
       "paths": [
         "identity-validation/colombia/colombian-citizen-with-extra-data.mdx",
         "identity/colombia-full-id.mdx"
-      ]
-    },
-    {
-      "url": "v2/co/company/dian",
-      "paths": [
-        "business-validation/colombia-dian-verification.mdx",
-        "business-validation/colombia/colombian-company-dian-verification.mdx"
-      ]
-    },
-    {
-      "url": "v2/co/company/dian/invoicer",
-      "paths": [
-        "business-validation/colombia-legal-invoicer-verification.mdx",
-        "business-validation/colombia/verify-legal-invoicer-in-dian-for-colombian-companies.md",
-        "business-validation/colombia/verify-legal-invoicer-in-dian-for-colombian-companies.mdx"
-      ]
-    },
-    {
-      "url": "v2/co/fasecolda/values-by-plate",
-      "paths": [
-        "vehicle-validation/colombia/fasecolda-values-by-plate.mdx",
-        "vehicle-validation/colombia/vehicle-values-by-plate-fasecolda.mdx"
       ]
     },
     {
@@ -3406,23 +3304,14 @@
       "url": "v2/co/runt/vehiculo",
       "paths": [
         "vehicle-validation/colombia/runt-vehicle-soat-rtm.md",
-        "vehicle-validation/colombia/runt-vehiculo.mdx",
-        "vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document.mdx"
+        "vehicle-validation/colombia/runt-vehiculo.mdx"
       ]
     },
     {
       "url": "v2/co/simit/consultar",
       "paths": [
-        "vehicle-validation/colombia/general-query-of-simit-by-identification-document.mdx",
         "vehicle-validation/colombia/simit-consultation.mdx",
         "vehicle-validation/colombia/simit-general-query-by-document.mdx"
-      ]
-    },
-    {
-      "url": "v2/co/simit/consultar/placa",
-      "paths": [
-        "vehicle-validation/colombia/general-query-of-simit-by-license-plate.mdx",
-        "vehicle-validation/colombia/simit-general-query-by-plate.mdx"
       ]
     },
     {
@@ -3433,55 +3322,23 @@
       ]
     },
     {
-      "url": "v2/ec/cedula",
-      "paths": [
-        "identity-validation/ecuador.mdx",
-        "identity/ecuador.mdx"
-      ]
-    },
-    {
-      "url": "v2/ec/vehiculo/placa/multas",
-      "paths": [
-        "vehicle-validation/ecuador.mdx",
-        "vehicle-validation/ecuador/vehicle-information-lookup.mdx"
-      ]
-    },
-    {
       "url": "v2/email-validations",
       "paths": [
         "resources/email-validations/create-an-email-validation.mdx",
-        "resources/email-validations/create-email-validation.mdx",
-        "resources/email-validations/list-all-email-validations.mdx",
-        "resources/email-validations/list-of-email-validations.mdx"
+        "resources/email-validations/list-all-email-validations.mdx"
       ]
     },
     {
       "url": "v2/email-validations/{id}",
       "paths": [
         "resources/app-registrations/validate-an-app-registration-email-validation.mdx",
-        "resources/email-validations/retrieve-an-email-validation.mdx",
-        "resources/email-validations/validate-an-app-registration-email-validation.mdx"
-      ]
-    },
-    {
-      "url": "v2/email-validations/app-registration",
-      "paths": [
-        "resources/app-registrations/create-an-app-registration-email-validation.mdx",
-        "resources/email-validations/create-an-app-registration-email-validation.mdx"
-      ]
-    },
-    {
-      "url": "v2/es/cedula",
-      "paths": [
-        "identity-validation/spain-citizen.mdx",
-        "identity/spain-citizen.mdx"
+        "resources/email-validations/retrieve-an-email-validation.mdx"
       ]
     },
     {
       "url": "v2/face-recognition/collections",
       "paths": [
         "resources/collections/create-a-collection.mdx",
-        "resources/collections/list-all-collection.mdx",
         "resources/collections/list-all-collections.mdx"
       ]
     },
@@ -3506,8 +3363,7 @@
       "paths": [
         "biometrics/liveness.mdx",
         "verifik-biometrics-apis/liveness-detection.mdx",
-        "verifik-biometrics-apis/liveness.mdx",
-        "verifik-biometrics-apis/liveness/liveness-detection.mdx"
+        "verifik-biometrics-apis/liveness.mdx"
       ]
     },
     {
@@ -3533,34 +3389,6 @@
       ]
     },
     {
-      "url": "v2/gt/cedula",
-      "paths": [
-        "identity-validation/guatemala.mdx",
-        "identity/guatemala.mdx"
-      ]
-    },
-    {
-      "url": "v2/mx/company",
-      "paths": [
-        "business-validation/mexican-companies.mdx",
-        "business-validation/mexico.mdx"
-      ]
-    },
-    {
-      "url": "v2/mx/vehiculo/placa",
-      "paths": [
-        "vehicle-validation/mexico.md",
-        "vehicle-validation/mexico.mdx"
-      ]
-    },
-    {
-      "url": "v2/ocr/scan-prompt",
-      "paths": [
-        "ocr-engines/scan-prompt.mdx",
-        "verifik-biometrics-apis-1/scan-prompt.mdx"
-      ]
-    },
-    {
       "url": "v2/ocr/scan-prompt/template/:id",
       "paths": [
         "ocr-engines/scan-prompt/delete-a-scan-prompt-template.mdx",
@@ -3575,20 +3403,12 @@
       ]
     },
     {
-      "url": "v2/pe/vehiculo/soat",
-      "paths": [
-        "vehicle-validation/peru/peruvian-vehicle-insurance.mdx",
-        "vehicle-validation/peru/vehicle-insurance.md"
-      ]
-    },
-    {
       "url": "v2/phone-validations",
       "paths": [
         "resources/app-registrations/validate-an-app-registration-phone-validation.mdx",
         "resources/phone-validations/create-a-phone-validation.mdx",
         "resources/phone-validations/list-all-phone-validations.mdx",
-        "resources/phone-validations/validate-a-phone-validation.mdx",
-        "resources/phone-validations/validate-an-app-registration-phone-validation.mdx"
+        "resources/phone-validations/validate-a-phone-validation.mdx"
       ]
     },
     {
@@ -3596,13 +3416,6 @@
       "paths": [
         "resources/app-registrations/create-an-app-registration-phone-validation.mdx",
         "resources/phone-validations/create-an-app-registration-phone-validation.mdx"
-      ]
-    },
-    {
-      "url": "v2/projects/email-login",
-      "paths": [
-        "accounts/authentication/api-key-access-via-email.mdx",
-        "authentication/api-key-access-via-email.mdx"
       ]
     },
     {
@@ -3679,13 +3492,6 @@
       ]
     },
     {
-      "url": "v2/uy/cedula",
-      "paths": [
-        "identity-validation/uruguay-citizen.mdx",
-        "identity/uruguay.mdx"
-      ]
-    },
-    {
       "url": "v2/ve/cedula",
       "paths": [
         "identity-validation/venezuela.mdx",
@@ -3739,7 +3545,6 @@
     {
       "url": "v3/projects",
       "paths": [
-        "api/projects/projects-create.mdx",
         "resources/projects/projects-create.mdx",
         "resources/projects/projects-list.mdx"
       ]
@@ -3749,8 +3554,7 @@
       "paths": [
         "resources/projects/projects-delete.mdx",
         "resources/projects/projects-show.mdx",
-        "resources/projects/projects-update.mdx",
-        "resources/projects/update-a-project.md"
+        "resources/projects/projects-update.mdx"
       ]
     }
   ],
@@ -3763,9 +3567,8 @@
     "access/usage-mau-and-sandbox.md",
     "access/users-sessions-webhooks.md",
     "accounts/authentication.mdx",
-    "accounts/authentication/api-key-access-via-phone.md",
-    "accounts/authentication/create-new-token-and-revoke-previous-tokens.mdx",
     "ai/mcp.mdx",
+    "ai/skills.mdx",
     "airdrop/airdrop-rules-es.md",
     "airdrop/airdrop-rules.md",
     "airdrop/pricing-per-domain.md",
@@ -3777,7 +3580,6 @@
     "background-check/chile-antecedentes.mdx",
     "background-check/chile-d80.mdx",
     "background-check/colombia.mdx",
-    "background-check/colombia/disciplinary-records-in-colombia-attorneys-office.md",
     "background-check/colombia/verify-police-compliance-with-corrective-measures.mdx",
     "background-check/document-types.mdx",
     "biometrics/face-image-requirements.mdx",
@@ -3786,6 +3588,7 @@
     "business-validation/business-verification.mdx",
     "business-validation/chile.mdx",
     "business-validation/colombia.mdx",
+    "changelog/index.mdx",
     "check-list/check-list-api-companion.mdx",
     "check-list/check-list.mdx",
     "compensar/COMPENSAR_API_REFERENCE.md",
@@ -3794,6 +3597,7 @@
     "compensar/COMPENSAR_FLOW_DIAGRAMS.md",
     "compensar/COMPENSAR_PROPOSAL.md",
     "compensar/COMPENSAR_README.md",
+    "demos/index.mdx",
     "driver-validation/driver-verification.md",
     "examples.mdx",
     "finance.mdx",
@@ -3810,7 +3614,6 @@
     "health/health.mdx",
     "health/verify-colombian-affiliations.mdx",
     "identity-validation.mdx",
-    "identity-validation/brazil.mdx",
     "identity-validation/canada.mdx",
     "identity-validation/chile.mdx",
     "identity-validation/chile/chilean-citizen-information.mdx",
@@ -3876,16 +3679,13 @@
     "resources/app-logins/create-an-app-login.mdx",
     "resources/app-logins/email-access-example.mdx",
     "resources/app-logins/the-app-login-object.mdx",
-    "resources/app-logins/the-applogin-object.mdx",
     "resources/app-registrations/app-registrations.mdx",
     "resources/app-registrations/the-app-registration-object.mdx",
     "resources/biometric-validations/biometric-validations.mdx",
     "resources/biometric-validations/create-a-biometric-validation.mdx",
-    "resources/biometric-validations/list-all-biometric-validations-slug.mdx",
     "resources/biometric-validations/list-all-biometric-validations.mdx",
     "resources/biometric-validations/retrieve-a-biometric-validation.mdx",
     "resources/biometric-validations/the-biometric-validation-object.mdx",
-    "resources/collections-1/list-all-collection.mdx",
     "resources/collections/the-collection-object.mdx",
     "resources/cost-centers/cost-centers.mdx",
     "resources/cost-centers/create-a-cost-center.mdx",
@@ -3901,21 +3701,18 @@
     "resources/data-retention/data-retention-overview.md",
     "resources/data-retention/the-data-retention-policy-object.mdx",
     "resources/document-liveness/capture-pricing-and-reliability.mdx",
-    "resources/document-liveness/create-a-document-liveness.mdx",
     "resources/document-liveness/delete-a-document-liveness.mdx",
     "resources/document-liveness/document-liveness.mdx",
     "resources/document-liveness/list-all-document-liveness.mdx",
     "resources/document-liveness/retrieve-a-document-liveness.mdx",
     "resources/document-liveness/scoring-and-forensics.mdx",
     "resources/document-liveness/the-document-liveness-object.mdx",
-    "resources/document-liveness/the-documentliveness-object.mdx",
     "resources/document-validations/create-a-name-validation.mdx",
     "resources/document-validations/delete-a-document-validation.mdx",
     "resources/document-validations/document-validations.mdx",
     "resources/document-validations/list-all-document-validations.mdx",
     "resources/document-validations/retrieve-a-document-validation.mdx",
     "resources/document-validations/the-document-validation-object.mdx",
-    "resources/document-validations/the-documentvalidation-object.mdx",
     "resources/document-validations/update-a-document-validation.mdx",
     "resources/email-validations/email-validations.mdx",
     "resources/email-validations/the-email-validation-object.mdx",
@@ -3954,6 +3751,7 @@
     "roadmap/q4-2025.md",
     "roadmap/roadmap-2026.md",
     "scandocs/scan-prompt.mdx",
+    "sdks/index.mdx",
     "services/background-check.mdx",
     "services/business-validation.mdx",
     "services/identity-validation.mdx",
@@ -3980,21 +3778,10 @@
     "team-and-access/overview-and-roles.mdx",
     "team-and-access/sub-teams-and-visibility.mdx",
     "vehicle-validation.mdx",
-    "vehicle-validation/chile/driver-license.md",
     "vehicle-validation/chile/driver-license.mdx",
-    "vehicle-validation/chile/vehicle-information.md",
     "vehicle-validation/chile/vehicle-information.mdx",
     "vehicle-validation/colombia.md",
-    "vehicle-validation/colombia/colombian-vehicle-information-service.mdx",
-    "vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card.mdx",
-    "vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods.mdx",
-    "vehicle-validation/colombia/runt-colombian-vehicle.mdx",
-    "vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified.mdx",
-    "vehicle-validation/colombia/sinister-verification-fasecolda.mdx",
     "vehicle-validation/colombia/vehicle-by-plate-and-identification-card-only.mdx",
-    "vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia.mdx",
-    "vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia.mdx",
-    "vehicle-validation/colombia/vehicle-values-by-code-fasecolda.mdx",
     "vehicle-validation/peru.mdx",
     "vehicle-validation/vehicle-verification.mdx",
     "verifik-biometrics-apis.mdx",
@@ -4860,17 +4647,13 @@
       {
         "endpointUrl": "v2/biometric-validations/app-login",
         "primaryPath": "resources/app-logins/create-an-app-login-biometric-validation.mdx",
-        "duplicatePaths": [
-          "resources/biometric-validations/create-an-app-login-biometric-validation.mdx"
-        ],
+        "duplicatePaths": [],
         "priority": "P2"
       },
       {
         "endpointUrl": "v2/biometric-validations/validate",
         "primaryPath": "resources/app-logins/validate-an-app-login-biometric-validation.mdx",
-        "duplicatePaths": [
-          "resources/biometric-validations/validate-an-app-login-biometric-validation.mdx"
-        ],
+        "duplicatePaths": [],
         "priority": "P2"
       }
     ],
@@ -4904,9 +4687,7 @@
       {
         "endpointUrl": "v2/biometric-validations/app-registration",
         "primaryPath": "resources/app-registrations/create-an-app-registration-biometric-validation.mdx",
-        "duplicatePaths": [
-          "resources/biometric-validations/create-an-app-registration-biometric-validation.mdx"
-        ],
+        "duplicatePaths": [],
         "priority": "P2"
       },
       {
@@ -4921,17 +4702,14 @@
         "endpointUrl": "v2/email-validations/{id}",
         "primaryPath": "resources/app-registrations/validate-an-app-registration-email-validation.mdx",
         "duplicatePaths": [
-          "resources/email-validations/retrieve-an-email-validation.mdx",
-          "resources/email-validations/validate-an-app-registration-email-validation.mdx"
+          "resources/email-validations/retrieve-an-email-validation.mdx"
         ],
         "priority": "P2"
       },
       {
         "endpointUrl": "v2/email-validations/app-registration",
         "primaryPath": "resources/app-registrations/create-an-app-registration-email-validation.mdx",
-        "duplicatePaths": [
-          "resources/email-validations/create-an-app-registration-email-validation.mdx"
-        ],
+        "duplicatePaths": [],
         "priority": "P2"
       },
       {
@@ -4940,8 +4718,7 @@
         "duplicatePaths": [
           "resources/phone-validations/create-a-phone-validation.mdx",
           "resources/phone-validations/list-all-phone-validations.mdx",
-          "resources/phone-validations/validate-a-phone-validation.mdx",
-          "resources/phone-validations/validate-an-app-registration-phone-validation.mdx"
+          "resources/phone-validations/validate-a-phone-validation.mdx"
         ],
         "priority": "P2"
       },
@@ -5018,58 +4795,13 @@
         "priority": "P1"
       }
     ],
-    "identity-validation": [
+    "identity": [
       {
         "endpointUrl": "v2/ar/cedula",
-        "primaryPath": "identity-validation/argentina.mdx",
-        "duplicatePaths": [
-          "identity/argentina.mdx"
-        ],
+        "primaryPath": "identity/argentina.mdx",
+        "duplicatePaths": [],
         "priority": "P2"
       },
-      {
-        "endpointUrl": "v2/ec/cedula",
-        "primaryPath": "identity-validation/ecuador.mdx",
-        "duplicatePaths": [
-          "identity/ecuador.mdx"
-        ],
-        "priority": "P2"
-      },
-      {
-        "endpointUrl": "v2/es/cedula",
-        "primaryPath": "identity-validation/spain-citizen.mdx",
-        "duplicatePaths": [
-          "identity/spain-citizen.mdx"
-        ],
-        "priority": "P2"
-      },
-      {
-        "endpointUrl": "v2/gt/cedula",
-        "primaryPath": "identity-validation/guatemala.mdx",
-        "duplicatePaths": [
-          "identity/guatemala.mdx"
-        ],
-        "priority": "P2"
-      },
-      {
-        "endpointUrl": "v2/uy/cedula",
-        "primaryPath": "identity-validation/uruguay-citizen.mdx",
-        "duplicatePaths": [
-          "identity/uruguay.mdx"
-        ],
-        "priority": "P2"
-      },
-      {
-        "endpointUrl": "v2/ve/cedula",
-        "primaryPath": "identity-validation/venezuela.mdx",
-        "duplicatePaths": [
-          "identity-validation/venezuela/venezuelan-citizen-information.mdx",
-          "identity/venezuela.mdx"
-        ],
-        "priority": "P2"
-      }
-    ],
-    "identity": [
       {
         "endpointUrl": "v2/ar/cedula/extra",
         "primaryPath": "identity/argentina-extra.mdx",
@@ -5233,14 +4965,32 @@
         "priority": "P2"
       },
       {
+        "endpointUrl": "v2/ec/cedula",
+        "primaryPath": "identity/ecuador.mdx",
+        "duplicatePaths": [],
+        "priority": "P2"
+      },
+      {
         "endpointUrl": "v2/ee/citizen",
         "primaryPath": "identity/estonia-citizen.mdx",
         "duplicatePaths": [],
         "priority": "P2"
       },
       {
+        "endpointUrl": "v2/es/cedula",
+        "primaryPath": "identity/spain-citizen.mdx",
+        "duplicatePaths": [],
+        "priority": "P2"
+      },
+      {
         "endpointUrl": "v2/fr/citizen",
         "primaryPath": "identity/france-citizen.mdx",
+        "duplicatePaths": [],
+        "priority": "P2"
+      },
+      {
+        "endpointUrl": "v2/gt/cedula",
+        "primaryPath": "identity/guatemala.mdx",
         "duplicatePaths": [],
         "priority": "P2"
       },
@@ -5407,6 +5157,12 @@
         "priority": "P2"
       },
       {
+        "endpointUrl": "v2/uy/cedula",
+        "primaryPath": "identity/uruguay.mdx",
+        "duplicatePaths": [],
+        "priority": "P2"
+      },
+      {
         "endpointUrl": "v2/ve/foreigner-id",
         "primaryPath": "identity/venezuela-foreigner-id.mdx",
         "duplicatePaths": [],
@@ -5465,18 +5221,13 @@
       {
         "endpointUrl": "v2/co/company/dian",
         "primaryPath": "business-validation/colombia-dian-verification.mdx",
-        "duplicatePaths": [
-          "business-validation/colombia/colombian-company-dian-verification.mdx"
-        ],
+        "duplicatePaths": [],
         "priority": "P2"
       },
       {
         "endpointUrl": "v2/co/company/dian/invoicer",
         "primaryPath": "business-validation/colombia-legal-invoicer-verification.mdx",
-        "duplicatePaths": [
-          "business-validation/colombia/verify-legal-invoicer-in-dian-for-colombian-companies.md",
-          "business-validation/colombia/verify-legal-invoicer-in-dian-for-colombian-companies.mdx"
-        ],
+        "duplicatePaths": [],
         "priority": "P2"
       },
       {
@@ -5601,10 +5352,8 @@
       },
       {
         "endpointUrl": "v2/mx/company",
-        "primaryPath": "business-validation/mexican-companies.mdx",
-        "duplicatePaths": [
-          "business-validation/mexico.mdx"
-        ],
+        "primaryPath": "business-validation/mexico.mdx",
+        "duplicatePaths": [],
         "priority": "P2"
       },
       {
@@ -6127,9 +5876,7 @@
       {
         "endpointUrl": "v2/ec/vehiculo/placa/multas",
         "primaryPath": "vehicle-validation/ecuador.mdx",
-        "duplicatePaths": [
-          "vehicle-validation/ecuador/vehicle-information-lookup.mdx"
-        ],
+        "duplicatePaths": [],
         "priority": "P1"
       },
       {
@@ -6141,9 +5888,7 @@
       {
         "endpointUrl": "v2/mx/vehiculo/placa",
         "primaryPath": "vehicle-validation/mexico.md",
-        "duplicatePaths": [
-          "vehicle-validation/mexico.mdx"
-        ],
+        "duplicatePaths": [],
         "priority": "P1"
       },
       {
@@ -6165,6 +5910,12 @@
       {
         "endpointUrl": "v2/auth/session",
         "primaryPath": "authentication/renew-your-token-jwt.mdx",
+        "duplicatePaths": [],
+        "priority": "P2"
+      },
+      {
+        "endpointUrl": "v2/projects/email-login",
+        "primaryPath": "authentication/api-key-access-via-email.mdx",
         "duplicatePaths": [],
         "priority": "P2"
       },
@@ -6538,13 +6289,11 @@
         "priority": "P1"
       }
     ],
-    "accounts/clients": [
+    "clients": [
       {
         "endpointUrl": "v2/clients/me",
-        "primaryPath": "accounts/clients/account-information.mdx",
-        "duplicatePaths": [
-          "clients/account-information.md"
-        ],
+        "primaryPath": "clients/account-information.md",
+        "duplicatePaths": [],
         "priority": "P2"
       }
     ],
@@ -6692,9 +6441,7 @@
       {
         "endpointUrl": "v2/co/fasecolda/values-by-plate",
         "primaryPath": "vehicle-validation/colombia/fasecolda-values-by-plate.mdx",
-        "duplicatePaths": [
-          "vehicle-validation/colombia/vehicle-values-by-plate-fasecolda.mdx"
-        ],
+        "duplicatePaths": [],
         "priority": "P0"
       },
       {
@@ -6747,8 +6494,7 @@
         "endpointUrl": "v2/co/runt/vehiculo",
         "primaryPath": "vehicle-validation/colombia/runt-vehicle-soat-rtm.md",
         "duplicatePaths": [
-          "vehicle-validation/colombia/runt-vehiculo.mdx",
-          "vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document.mdx"
+          "vehicle-validation/colombia/runt-vehiculo.mdx"
         ],
         "priority": "P0"
       },
@@ -6778,19 +6524,16 @@
       },
       {
         "endpointUrl": "v2/co/simit/consultar",
-        "primaryPath": "vehicle-validation/colombia/general-query-of-simit-by-identification-document.mdx",
+        "primaryPath": "vehicle-validation/colombia/simit-consultation.mdx",
         "duplicatePaths": [
-          "vehicle-validation/colombia/simit-consultation.mdx",
           "vehicle-validation/colombia/simit-general-query-by-document.mdx"
         ],
         "priority": "P0"
       },
       {
         "endpointUrl": "v2/co/simit/consultar/placa",
-        "primaryPath": "vehicle-validation/colombia/general-query-of-simit-by-license-plate.mdx",
-        "duplicatePaths": [
-          "vehicle-validation/colombia/simit-general-query-by-plate.mdx"
-        ],
+        "primaryPath": "vehicle-validation/colombia/simit-general-query-by-plate.mdx",
+        "duplicatePaths": [],
         "priority": "P0"
       },
       {
@@ -6932,6 +6675,14 @@
         "priority": "P2"
       }
     ],
+    "resources/document-liveness": [
+      {
+        "endpointUrl": "v2/document-liveness",
+        "primaryPath": "resources/document-liveness/create-a-document-liveness.mdx",
+        "duplicatePaths": [],
+        "priority": "P2"
+      }
+    ],
     "identity/ecuador": [
       {
         "endpointUrl": "v2/ec/votacion",
@@ -6945,9 +6696,7 @@
         "endpointUrl": "v2/email-validations",
         "primaryPath": "resources/email-validations/create-an-email-validation.mdx",
         "duplicatePaths": [
-          "resources/email-validations/create-email-validation.mdx",
-          "resources/email-validations/list-all-email-validations.mdx",
-          "resources/email-validations/list-of-email-validations.mdx"
+          "resources/email-validations/list-all-email-validations.mdx"
         ],
         "priority": "P2"
       },
@@ -6963,7 +6712,6 @@
         "endpointUrl": "v2/face-recognition/collections",
         "primaryPath": "resources/collections/create-a-collection.mdx",
         "duplicatePaths": [
-          "resources/collections/list-all-collection.mdx",
           "resources/collections/list-all-collections.mdx"
         ],
         "priority": "P2"
@@ -7011,8 +6759,7 @@
         "primaryPath": "biometrics/liveness.mdx",
         "duplicatePaths": [
           "verifik-biometrics-apis/liveness-detection.mdx",
-          "verifik-biometrics-apis/liveness.mdx",
-          "verifik-biometrics-apis/liveness/liveness-detection.mdx"
+          "verifik-biometrics-apis/liveness.mdx"
         ],
         "priority": "P2"
       },
@@ -7142,9 +6889,7 @@
       {
         "endpointUrl": "v2/ocr/scan-prompt",
         "primaryPath": "ocr-engines/scan-prompt.mdx",
-        "duplicatePaths": [
-          "verifik-biometrics-apis-1/scan-prompt.mdx"
-        ],
+        "duplicatePaths": [],
         "priority": "P2"
       },
       {
@@ -7223,10 +6968,8 @@
       },
       {
         "endpointUrl": "v2/pe/vehiculo/soat",
-        "primaryPath": "vehicle-validation/peru/peruvian-vehicle-insurance.mdx",
-        "duplicatePaths": [
-          "vehicle-validation/peru/vehicle-insurance.md"
-        ],
+        "primaryPath": "vehicle-validation/peru/vehicle-insurance.md",
+        "duplicatePaths": [],
         "priority": "P1"
       },
       {
@@ -7257,16 +7000,6 @@
         "endpointUrl": "v2/project-flows",
         "primaryPath": "resources/project-flows/create-a-project-flow/smart-enroll-project-flow.mdx",
         "duplicatePaths": [],
-        "priority": "P2"
-      }
-    ],
-    "accounts/authentication": [
-      {
-        "endpointUrl": "v2/projects/email-login",
-        "primaryPath": "accounts/authentication/api-key-access-via-email.mdx",
-        "duplicatePaths": [
-          "authentication/api-key-access-via-email.mdx"
-        ],
         "priority": "P2"
       }
     ],
@@ -7314,6 +7047,17 @@
         "priority": "P2"
       }
     ],
+    "identity-validation": [
+      {
+        "endpointUrl": "v2/ve/cedula",
+        "primaryPath": "identity-validation/venezuela.mdx",
+        "duplicatePaths": [
+          "identity-validation/venezuela/venezuelan-citizen-information.mdx",
+          "identity/venezuela.mdx"
+        ],
+        "priority": "P2"
+      }
+    ],
     "vehicle-validation/ecuador": [
       {
         "endpointUrl": "v3/ec/vehiculo/placa",
@@ -7334,25 +7078,21 @@
         "priority": "P2"
       }
     ],
-    "api/projects": [
+    "resources/projects": [
       {
         "endpointUrl": "v3/projects",
-        "primaryPath": "api/projects/projects-create.mdx",
+        "primaryPath": "resources/projects/projects-create.mdx",
         "duplicatePaths": [
-          "resources/projects/projects-create.mdx",
           "resources/projects/projects-list.mdx"
         ],
         "priority": "P2"
-      }
-    ],
-    "resources/projects": [
+      },
       {
         "endpointUrl": "v3/projects/{id}",
         "primaryPath": "resources/projects/projects-delete.mdx",
         "duplicatePaths": [
           "resources/projects/projects-show.mdx",
-          "resources/projects/projects-update.mdx",
-          "resources/projects/update-a-project.md"
+          "resources/projects/projects-update.mdx"
         ],
         "priority": "P2"
       }

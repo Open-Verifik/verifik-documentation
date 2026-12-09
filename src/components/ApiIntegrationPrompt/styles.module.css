@@ -1,7 +1,7 @@
 .wrapper {
   margin: 1.5rem 0 2rem;
   border: 1px solid #25304a;
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
   background: #0c1220;
   color: #e8edf8;
@@ -30,10 +30,10 @@
 
 .badge {
   padding: 0.18rem 0.5rem;
-  border: 1px solid rgba(126, 162, 255, 0.35);
+  border: 1px solid rgba(96, 165, 250, 0.35);
   border-radius: 999px;
-  background: rgba(67, 56, 245, 0.25);
-  color: #b9c8ff;
+  background: rgba(37, 99, 235, 0.25);
+  color: #bfdbfe;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -51,63 +51,63 @@
   align-items: center;
   gap: 0.38rem;
   padding: 0.38rem 0.72rem;
-  border: 1px solid #4a5d83;
+  border: 1px solid #3c4f75;
   border-radius: 8px;
   background: #182238;
   color: #ffffff;
   font: inherit;
   font-size: 0.78rem;
-  font-weight: 650;
+  font-weight: 600;
   cursor: pointer;
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
 .actionBtn:hover {
-  border-color: #7ea2ff;
+  border-color: #60a5fa;
   background: #202d49;
 }
 
 .actionBtn:focus-visible {
-  outline: 2px solid #7ea2ff;
+  outline: 2px solid #60a5fa;
   outline-offset: 2px;
 }
 
 .actionBtnPrimary {
-  border-color: #4c6ef5;
-  background: #364fc7;
+  border-color: #3b82f6;
+  background: #2563eb;
 }
 
 .actionBtnPrimary:hover {
-  border-color: #748ffc;
-  background: #4263eb;
+  border-color: #60a5fa;
+  background: #1d4ed8;
 }
 
-.pre {
-  margin: 0 !important;
-  padding: 1rem 1.1rem !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: #0c1220 !important;
-  color: #dce6ff !important;
-  font-size: 0.8rem !important;
-  line-height: 1.58 !important;
-  white-space: pre-wrap !important;
+.wrapper pre.pre {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  border: 0;
+  border-radius: 0;
+  background: #0c1220;
+  color: #dce6ff;
+  font-size: 0.8rem;
+  line-height: 1.58;
+  white-space: pre-wrap;
   overflow-x: auto;
-  box-shadow: none !important;
+  box-shadow: none;
 }
 
-.preCollapsed {
+.wrapper pre.preCollapsed {
   max-height: 19rem;
   overflow-y: auto;
 }
 
-.pre code {
-  border: 0 !important;
-  padding: 0 !important;
-  background: transparent !important;
-  color: #dce6ff !important;
-  font-size: inherit !important;
-  box-shadow: none !important;
+.wrapper pre.pre code.code {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #dce6ff;
+  font-size: inherit;
+  box-shadow: none;
 }
 
 .footer {
@@ -139,6 +139,6 @@
 }
 
 .status {
-  color: #8ce99a;
-  font-weight: 650;
+  color: #6ee7b7;
+  font-weight: 600;
 }

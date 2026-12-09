@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, ChevronUp, Copy, Terminal } from "lucide-react";
 import styles from "./styles.module.css";
 
@@ -16,7 +16,7 @@ const VERIFIK_API_PROMPT = `Integrate Verifik APIs into my backend for server-to
 
 ## Safety & Schema Discovery Rule (Important)
 - Do not guess country query parameters or body fields across 240+ local government registries.
-- Before calling any paid country endpoint, inspect its documentation or call MCP tools:
+- Before calling any paid country endpoint, inspect its documentation (.md mirror) or call MCP tools:
   1. verifik_list_catalog (free metadata)
   2. verifik_get_feature (free schema, method, fields, and credit cost)
 - No general public sandbox key is published for live registries; ask for human confirmation before running credit-consuming requests.
@@ -91,11 +91,12 @@ const liveRes = await fetch("https://api.verifik.co/v2/document-liveness", {
 });
 const liveness = await liveRes.json();
 
-## Docs & Discovery
-- API Reference Overview: https://docs.verifik.co/api-reference/overview/
-- Full Endpoint Index: https://docs.verifik.co/reference/endpoint-doc-index/
-- AI & MCP Setup: https://docs.verifik.co/ai/mcp/
-- Documentation Index (LLMs): https://docs.verifik.co/llms.txt`;
+## Agent-Native Docs & Discovery
+- Root Agent Skill: https://docs.verifik.co/skill.md
+- Documentation Index (LLMs): https://docs.verifik.co/llms.txt
+- Compact Endpoint Cheat-Sheet: https://docs.verifik.co/llms-api.txt
+- OpenAPI 3.1 Spec: https://docs.verifik.co/openapi.json
+- AI & MCP Setup: https://docs.verifik.co/ai/mcp/`;
 
 const VERIFIK_MCP_PROMPT = `Connect this application to Verifik through Verifik MCP (Model Context Protocol).
 
@@ -119,13 +120,14 @@ const VERIFIK_MCP_PROMPT = `Connect this application to Verifik through Verifik 
 ## Useful MCP Filters
 - VERIFIK_MCP_READ_ONLY=true — Disable POST and DELETE tools (or pass ?read_only=1 / x-verifik-read-only: true per request)
 - VERIFIK_MCP_COUNTRY=Colombia,Mexico — Scope tools to specific countries
-- VERIFIK_MCP_BASE_CATEGORY=identity,transit — Scope tools by domain
+- VERIFIK_MCP_BASE_CATEGORY=identity,business,vehicle,background — Scope tools by domain
 - VERIFIK_MCP_CODES=feature_code_1,feature_code_2 — Explicit feature allowlist
 - VERIFIK_MCP_SMARTCHECK_ONLY=true — Limit to SmartCheck-enabled features
 
-## Documentation & Discovery
+## Agent-Native Docs & Discovery
+- Root Agent Skill: https://docs.verifik.co/skill.md
 - AI & MCP Guide: https://docs.verifik.co/ai/mcp/
-- API Reference Overview: https://docs.verifik.co/api-reference/overview/
+- Agent Skills Hub: https://docs.verifik.co/ai/skills/
 - Full Documentation Index: https://docs.verifik.co/llms.txt`;
 
 const LABELS = {
@@ -137,6 +139,10 @@ const LABELS = {
 		mcp: {
 			title: "Verifik MCP Integration Prompt",
 			badge: "MCP-ready",
+		},
+		endpoint: {
+			title: "Endpoint AI Integration Prompt",
+			badge: "Endpoint",
 		},
 		copy: "Copy prompt",
 		copied: "Copied",
@@ -155,6 +161,10 @@ const LABELS = {
 			title: "Prompt de integración MCP de Verifik",
 			badge: "MCP",
 		},
+		endpoint: {
+			title: "Prompt IA de integración del endpoint",
+			badge: "Endpoint",
+		},
 		copy: "Copiar prompt",
 		copied: "Copiado",
 		expand: "Expandir",
@@ -171,6 +181,10 @@ const LABELS = {
 		mcp: {
 			title: "Prompt d'intégration MCP Verifik",
 			badge: "MCP",
+		},
+		endpoint: {
+			title: "Prompt IA d'intégration de l'endpoint",
+			badge: "Endpoint",
 		},
 		copy: "Copier le prompt",
 		copied: "Copié",
@@ -189,6 +203,10 @@ const LABELS = {
 			title: "Prompt de integração MCP da Verifik",
 			badge: "MCP",
 		},
+		endpoint: {
+			title: "Prompt IA de integração do endpoint",
+			badge: "Endpoint",
+		},
 		copy: "Copiar prompt",
 		copied: "Copiado",
 		expand: "Expandir",
@@ -205,6 +223,10 @@ const LABELS = {
 		mcp: {
 			title: "Verifik MCP 통합 프롬프트",
 			badge: "MCP",
+		},
+		endpoint: {
+			title: "엔드포인트 AI 통합 프롬프트",
+			badge: "Endpoint",
 		},
 		copy: "프롬프트 복사",
 		copied: "복사됨",
@@ -223,6 +245,10 @@ const LABELS = {
 			title: "Verifik MCP 統合プロンプト",
 			badge: "MCP",
 		},
+		endpoint: {
+			title: "エンドポイント AI 統合プロンプト",
+			badge: "Endpoint",
+		},
 		copy: "プロンプトをコピー",
 		copied: "コピー済み",
 		expand: "展開",
@@ -240,6 +266,10 @@ const LABELS = {
 			title: "Verifik MCP 集成提示词",
 			badge: "MCP",
 		},
+		endpoint: {
+			title: "接口 AI 集成提示词",
+			badge: "Endpoint",
+		},
 		copy: "复制提示词",
 		copied: "已复制",
 		expand: "展开",
@@ -250,20 +280,42 @@ const LABELS = {
 	},
 };
 
-export function ApiIntegrationPrompt({ locale = "en", variant = "api" }) {
+export function ApiIntegrationPrompt({ locale = "en", variant = "api", endpointPrompt, title, badge }) {
 	const t = LABELS[locale] || LABELS.en;
-	const headerCopy = t[variant] || t.api;
-	const promptText = variant === "mcp" ? VERIFIK_MCP_PROMPT : VERIFIK_API_PROMPT;
+	const hasEndpointPrompt = typeof endpointPrompt === "string" && endpointPrompt.trim().length > 0;
+	const headerCopy = hasEndpointPrompt ? t.endpoint : t[variant] || t.api;
+	const displayTitle = title || headerCopy.title;
+	const displayBadge = badge || headerCopy.badge;
+	const promptText = hasEndpointPrompt
+		? endpointPrompt.trim()
+		: variant === "mcp"
+			? VERIFIK_MCP_PROMPT
+			: VERIFIK_API_PROMPT;
+
 	const [copied, setCopied] = useState(false);
 	const [expanded, setExpanded] = useState(false);
 	const [status, setStatus] = useState("");
+	const timerRef = useRef(null);
+
+	useEffect(() => {
+		return () => {
+			if (timerRef.current) {
+				clearTimeout(timerRef.current);
+				timerRef.current = null;
+			}
+		};
+	}, []);
 
 	const handleCopy = async () => {
 		try {
 			await navigator.clipboard.writeText(promptText);
 			setCopied(true);
 			setStatus(t.copiedMsg);
-			setTimeout(() => setCopied(false), 2200);
+			if (timerRef.current) clearTimeout(timerRef.current);
+			timerRef.current = setTimeout(() => {
+				setCopied(false);
+				timerRef.current = null;
+			}, 2200);
 		} catch {
 			setStatus(t.copyFallback);
 		}
@@ -274,14 +326,15 @@ export function ApiIntegrationPrompt({ locale = "en", variant = "api" }) {
 			<div className={styles.header}>
 				<div className={styles.titleGroup}>
 					<Terminal size={16} aria-hidden="true" />
-					<span>{headerCopy.title}</span>
-					<span className={styles.badge}>{headerCopy.badge}</span>
+					<span>{displayTitle}</span>
+					<span className={styles.badge}>{displayBadge}</span>
 				</div>
 				<div className={styles.actions}>
 					<button
 						type="button"
 						className={styles.actionBtn}
 						onClick={() => setExpanded((prev) => !prev)}
+						aria-expanded={expanded}
 					>
 						{expanded ? <ChevronUp size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}
 						<span>{expanded ? t.collapse : t.expand}</span>
@@ -297,7 +350,7 @@ export function ApiIntegrationPrompt({ locale = "en", variant = "api" }) {
 				</div>
 			</div>
 			<pre className={`${styles.pre} ${expanded ? "" : styles.preCollapsed}`}>
-				<code>{promptText}</code>
+				<code className={styles.code}>{promptText}</code>
 			</pre>
 			<div className={styles.footer}>
 				<div className={styles.clients}>
@@ -307,7 +360,11 @@ export function ApiIntegrationPrompt({ locale = "en", variant = "api" }) {
 					<span>VS Code Copilot</span>
 					<span>Codex</span>
 				</div>
-				{status && <span className={styles.status} role="status">{status}</span>}
+				{status && (
+					<span className={styles.status} role="status" aria-live="polite">
+						{status}
+					</span>
+				)}
 			</div>
 		</div>
 	);

@@ -1,11 +1,11 @@
 # Docs i18n — canonical endpoint inventory
 
-Generated: 2026-12-09T18:13:41.656Z
+Generated: 2026-12-09T20:35:07.072Z
 
-- **Files scanned:** 863
-- **Unique endpoint URLs:** 513
-- **Duplicate URL groups (SEO / aliases):** 68
-- **Docs without `### Endpoint` block:** 255
+- **Files scanned:** 816
+- **Unique endpoint URLs:** 514
+- **Duplicate URL groups (SEO / aliases):** 48
+- **Docs without `### Endpoint` block:** 238
 
 ## Summary by priority (canonical primary path only)
 
@@ -13,7 +13,7 @@ Generated: 2026-12-09T18:13:41.656Z
 | --- | ---: | --- |
 | P0 | 27 | vehicle-validation/colombia |
 | P1 | 30 | vehicle-validation (other countries) |
-| P2 | 456 | identity, biometrics, resources, etc. |
+| P2 | 457 | identity, biometrics, resources, etc. |
 
 ## Duplicate URLs (keep one canonical; others are usually SEO)
 
@@ -29,9 +29,6 @@ Generated: 2026-12-09T18:13:41.656Z
 - `v2/app-registrations`
   - `resources/app-registrations/create-an-app-registration.mdx`
   - `resources/app-registrations/list-all-app-registrations.mdx`
-- `v2/ar/cedula`
-  - `identity-validation/argentina.mdx`
-  - `identity/argentina.mdx`
 - `v2/batch-configurations`
   - `smart-reports/create-a-batch-configuration.mdx`
   - `smart-reports/list-batch-configurations.mdx`
@@ -39,15 +36,6 @@ Generated: 2026-12-09T18:13:41.656Z
   - `smart-reports/delete-a-batch-configuration.mdx`
   - `smart-reports/retrieve-a-batch-configuration.mdx`
   - `smart-reports/update-a-batch-configuration.mdx`
-- `v2/biometric-validations/app-login`
-  - `resources/app-logins/create-an-app-login-biometric-validation.mdx`
-  - `resources/biometric-validations/create-an-app-login-biometric-validation.mdx`
-- `v2/biometric-validations/app-registration`
-  - `resources/app-registrations/create-an-app-registration-biometric-validation.mdx`
-  - `resources/biometric-validations/create-an-app-registration-biometric-validation.mdx`
-- `v2/biometric-validations/validate`
-  - `resources/app-logins/validate-an-app-login-biometric-validation.mdx`
-  - `resources/biometric-validations/validate-an-app-login-biometric-validation.mdx`
 - `v2/ca/ontario/driver-license`
   - `driver-validation/ontario-driver-license.md`
   - `identity/canada.mdx`
@@ -58,25 +46,12 @@ Generated: 2026-12-09T18:13:41.656Z
   - `check-list/delete-a-check-list.mdx`
   - `check-list/retrieve-a-check-list.mdx`
   - `check-list/update-a-check-list.mdx`
-- `v2/clients/me`
-  - `accounts/clients/account-information.mdx`
-  - `clients/account-information.md`
 - `v2/co/cedula`
   - `identity-validation/colombia/colombian-citizen.mdx`
   - `identity/colombia.mdx`
 - `v2/co/cedula/extra`
   - `identity-validation/colombia/colombian-citizen-with-extra-data.mdx`
   - `identity/colombia-full-id.mdx`
-- `v2/co/company/dian`
-  - `business-validation/colombia-dian-verification.mdx`
-  - `business-validation/colombia/colombian-company-dian-verification.mdx`
-- `v2/co/company/dian/invoicer`
-  - `business-validation/colombia-legal-invoicer-verification.mdx`
-  - `business-validation/colombia/verify-legal-invoicer-in-dian-for-colombian-companies.md`
-  - `business-validation/colombia/verify-legal-invoicer-in-dian-for-colombian-companies.mdx`
-- `v2/co/fasecolda/values-by-plate`
-  - `vehicle-validation/colombia/fasecolda-values-by-plate.mdx`
-  - `vehicle-validation/colombia/vehicle-values-by-plate-fasecolda.mdx`
 - `v2/co/foreigner-id/pep`
   - `identity-validation/colombia/special-stay-permit-pep.mdx`
   - `identity/colombia-pep-id.mdx`
@@ -88,41 +63,20 @@ Generated: 2026-12-09T18:13:41.656Z
 - `v2/co/runt/vehiculo`
   - `vehicle-validation/colombia/runt-vehicle-soat-rtm.md`
   - `vehicle-validation/colombia/runt-vehiculo.mdx`
-  - `vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document.mdx`
 - `v2/co/simit/consultar`
-  - `vehicle-validation/colombia/general-query-of-simit-by-identification-document.mdx`
   - `vehicle-validation/colombia/simit-consultation.mdx`
   - `vehicle-validation/colombia/simit-general-query-by-document.mdx`
-- `v2/co/simit/consultar/placa`
-  - `vehicle-validation/colombia/general-query-of-simit-by-license-plate.mdx`
-  - `vehicle-validation/colombia/simit-general-query-by-plate.mdx`
 - `v2/document-validations/app-registration`
   - `resources/app-registrations/create-an-app-registration-document-validation.mdx`
   - `resources/document-validations/create-an-app-registration-document-validation.mdx`
-- `v2/ec/cedula`
-  - `identity-validation/ecuador.mdx`
-  - `identity/ecuador.mdx`
-- `v2/ec/vehiculo/placa/multas`
-  - `vehicle-validation/ecuador.mdx`
-  - `vehicle-validation/ecuador/vehicle-information-lookup.mdx`
 - `v2/email-validations`
   - `resources/email-validations/create-an-email-validation.mdx`
-  - `resources/email-validations/create-email-validation.mdx`
   - `resources/email-validations/list-all-email-validations.mdx`
-  - `resources/email-validations/list-of-email-validations.mdx`
 - `v2/email-validations/{id}`
   - `resources/app-registrations/validate-an-app-registration-email-validation.mdx`
   - `resources/email-validations/retrieve-an-email-validation.mdx`
-  - `resources/email-validations/validate-an-app-registration-email-validation.mdx`
-- `v2/email-validations/app-registration`
-  - `resources/app-registrations/create-an-app-registration-email-validation.mdx`
-  - `resources/email-validations/create-an-app-registration-email-validation.mdx`
-- `v2/es/cedula`
-  - `identity-validation/spain-citizen.mdx`
-  - `identity/spain-citizen.mdx`
 - `v2/face-recognition/collections`
   - `resources/collections/create-a-collection.mdx`
-  - `resources/collections/list-all-collection.mdx`
   - `resources/collections/list-all-collections.mdx`
 - `v2/face-recognition/collections/{id}`
   - `resources/collections/delete-a-collection.mdx`
@@ -136,7 +90,6 @@ Generated: 2026-12-09T18:13:41.656Z
   - `biometrics/liveness.mdx`
   - `verifik-biometrics-apis/liveness-detection.mdx`
   - `verifik-biometrics-apis/liveness.mdx`
-  - `verifik-biometrics-apis/liveness/liveness-detection.mdx`
 - `v2/face-recognition/persons`
   - `resources/persons/create-a-person.mdx`
   - `resources/persons/list-all-persons.mdx`
@@ -147,39 +100,20 @@ Generated: 2026-12-09T18:13:41.656Z
 - `v2/face-recognition/search`
   - `biometrics/search.mdx`
   - `verifik-biometrics-apis/search/search-1-n-or-crop.mdx`
-- `v2/gt/cedula`
-  - `identity-validation/guatemala.mdx`
-  - `identity/guatemala.mdx`
-- `v2/mx/company`
-  - `business-validation/mexican-companies.mdx`
-  - `business-validation/mexico.mdx`
-- `v2/mx/vehiculo/placa`
-  - `vehicle-validation/mexico.md`
-  - `vehicle-validation/mexico.mdx`
-- `v2/ocr/scan-prompt`
-  - `ocr-engines/scan-prompt.mdx`
-  - `verifik-biometrics-apis-1/scan-prompt.mdx`
 - `v2/ocr/scan-prompt/template/:id`
   - `ocr-engines/scan-prompt/delete-a-scan-prompt-template.mdx`
   - `ocr-engines/scan-prompt/update-a-scan-prompt-template.mdx`
 - `v2/pe/foreigner-id/ce`
   - `identity-validation/peru/peruvian-foreigner-resident.mdx`
   - `identity/peru-foreigner-id.mdx`
-- `v2/pe/vehiculo/soat`
-  - `vehicle-validation/peru/peruvian-vehicle-insurance.mdx`
-  - `vehicle-validation/peru/vehicle-insurance.md`
 - `v2/phone-validations`
   - `resources/app-registrations/validate-an-app-registration-phone-validation.mdx`
   - `resources/phone-validations/create-a-phone-validation.mdx`
   - `resources/phone-validations/list-all-phone-validations.mdx`
   - `resources/phone-validations/validate-a-phone-validation.mdx`
-  - `resources/phone-validations/validate-an-app-registration-phone-validation.mdx`
 - `v2/phone-validations/app-registration`
   - `resources/app-registrations/create-an-app-registration-phone-validation.mdx`
   - `resources/phone-validations/create-an-app-registration-phone-validation.mdx`
-- `v2/projects/email-login`
-  - `accounts/authentication/api-key-access-via-email.mdx`
-  - `authentication/api-key-access-via-email.mdx`
 - `v2/smart-batches`
   - `smart-reports/create-a-smart-batch.mdx`
   - `smart-reports/list-smart-batches.mdx`
@@ -213,9 +147,6 @@ Generated: 2026-12-09T18:13:41.656Z
 - `v2/usa/vehicle`
   - `vehicle-validation/united-states.mdx`
   - `vehicle-validation/united-states/vehicle-information.mdx`
-- `v2/uy/cedula`
-  - `identity-validation/uruguay-citizen.mdx`
-  - `identity/uruguay.mdx`
 - `v2/ve/cedula`
   - `identity-validation/venezuela.mdx`
   - `identity-validation/venezuela/venezuelan-citizen-information.mdx`
@@ -240,14 +171,12 @@ Generated: 2026-12-09T18:13:41.656Z
   - `resources/project-flows/project-flows-delete.mdx`
   - `resources/project-flows/project-flows-update.mdx`
 - `v3/projects`
-  - `api/projects/projects-create.mdx`
   - `resources/projects/projects-create.mdx`
   - `resources/projects/projects-list.mdx`
 - `v3/projects/{id}`
   - `resources/projects/projects-delete.mdx`
   - `resources/projects/projects-show.mdx`
   - `resources/projects/projects-update.mdx`
-  - `resources/projects/update-a-project.md`
 
 ## Canonical list (primary path per URL)
 
@@ -281,7 +210,7 @@ Generated: 2026-12-09T18:13:41.656Z
 | P2 | `v2/app-registrations/{id}/sync` | `resources/app-registrations/sync-app-registration-status.mdx` |
 | P1 | `v2/ar/buenos-aires/technical-inspection` | `vehicle-validation/argentina/buenos-aires-technical-inspection.mdx` |
 | P1 | `v2/ar/buenos-aires/traffic-infractions` | `vehicle-validation/argentina/buenos-aires-traffic-infractions.mdx` |
-| P2 | `v2/ar/cedula` | `identity-validation/argentina.mdx` |
+| P2 | `v2/ar/cedula` | `identity/argentina.mdx` |
 | P2 | `v2/ar/cedula/extra` | `identity/argentina-extra.mdx` |
 | P2 | `v2/ar/company` | `business-validation/argentina.mdx` |
 | P2 | `v2/ar/dnrec/antecedentes` | `background-check/argentina-certificate-verify.mdx` |
@@ -352,7 +281,7 @@ Generated: 2026-12-09T18:13:41.656Z
 | P1 | `v2/cl/vehicle-soap-plate` | `vehicle-validation/chile/vehicle-soap-plate.mdx` |
 | P1 | `v2/cl/vehicle-stolen` | `vehicle-validation/chile/vehicle-stolen.mdx` |
 | P2 | `v2/client-settings/data` | `resources/data-retention/update-client-retention-policy.mdx` |
-| P2 | `v2/clients/me` | `accounts/clients/account-information.mdx` |
+| P2 | `v2/clients/me` | `clients/account-information.md` |
 | P2 | `v2/co/adres` | `legal/colombia-adres.mdx` |
 | P2 | `v2/co/afiliaciones` | `legal/verify-colombian-affiliations.mdx` |
 | P0 | `v2/co/bogota/taxi-drivers/card/{controlcardnumber}` | `vehicle-validation/colombia/bogota-taxi-drivers-by-control-card.mdx` |
@@ -429,8 +358,8 @@ Generated: 2026-12-09T18:13:41.656Z
 | P0 | `v2/co/simit/acuerdos` | `vehicle-validation/colombia/simit-agreements.mdx` |
 | P0 | `v2/co/simit/comparendo` | `vehicle-validation/colombia/simit-comparendo-details.mdx` |
 | P0 | `v2/co/simit/comparendos` | `vehicle-validation/colombia/simit-fines.mdx` |
-| P0 | `v2/co/simit/consultar` | `vehicle-validation/colombia/general-query-of-simit-by-identification-document.mdx` |
-| P0 | `v2/co/simit/consultar/placa` | `vehicle-validation/colombia/general-query-of-simit-by-license-plate.mdx` |
+| P0 | `v2/co/simit/consultar` | `vehicle-validation/colombia/simit-consultation.mdx` |
+| P0 | `v2/co/simit/consultar/placa` | `vehicle-validation/colombia/simit-general-query-by-plate.mdx` |
 | P0 | `v2/co/simit/resoluciones` | `vehicle-validation/colombia/simit-resolutions.mdx` |
 | P0 | `v2/co/simit/suspensiones` | `vehicle-validation/colombia/simit-suspensiones.mdx` |
 | P0 | `v2/co/sisconmp/trainings` | `vehicle-validation/colombia/sisconmp-trainings.mdx` |
@@ -467,11 +396,12 @@ Generated: 2026-12-09T18:13:41.656Z
 | P2 | `v2/dk/company` | `business-validation/denmark-company-lookup.mdx` |
 | P2 | `v2/do/cedula` | `identity/dominican-republic.mdx` |
 | P2 | `v2/do/company` | `business-validation/dominican-republic-company-lookup.mdx` |
+| P2 | `v2/document-liveness` | `resources/document-liveness/create-a-document-liveness.mdx` |
 | P2 | `v2/document-validations/{id}/files` | `resources/data-retention/delete-document-validation-files.mdx` |
 | P2 | `v2/document-validations/app-registration` | `resources/app-registrations/create-an-app-registration-document-validation.mdx` |
 | P2 | `v2/dod-chinese-military-companies` | `background-check/international/dod-chinese-military-companies.mdx` |
 | P2 | `v2/dss-most-wanted` | `background-check/international/dss-most-wanted.mdx` |
-| P2 | `v2/ec/cedula` | `identity-validation/ecuador.mdx` |
+| P2 | `v2/ec/cedula` | `identity/ecuador.mdx` |
 | P2 | `v2/ec/politically-exposed-persons` | `background-check/ecuador-politically-exposed-persons.mdx` |
 | P1 | `v2/ec/vehiculo/placa/multas` | `vehicle-validation/ecuador.mdx` |
 | P2 | `v2/ec/votacion` | `identity/ecuador/votacion.mdx` |
@@ -483,7 +413,7 @@ Generated: 2026-12-09T18:13:41.656Z
 | P2 | `v2/email-validations/{id}` | `resources/app-registrations/validate-an-app-registration-email-validation.mdx` |
 | P2 | `v2/email-validations/{id}/validate` | `resources/email-validations/validate-an-email-validation.mdx` |
 | P2 | `v2/email-validations/app-registration` | `resources/app-registrations/create-an-app-registration-email-validation.mdx` |
-| P2 | `v2/es/cedula` | `identity-validation/spain-citizen.mdx` |
+| P2 | `v2/es/cedula` | `identity/spain-citizen.mdx` |
 | P2 | `v2/es/company` | `business-validation/spain.mdx` |
 | P2 | `v2/es/politically-exposed-persons` | `background-check/spain-politically-exposed-persons.mdx` |
 | P2 | `v2/es/tax-id/validate` | `business-validation/spain-tax-id-validation.mdx` |
@@ -532,7 +462,7 @@ Generated: 2026-12-09T18:13:41.656Z
 | P2 | `v2/france-gels-avoirs` | `background-check/international/france-gels-avoirs.mdx` |
 | P2 | `v2/gb/company` | `business-validation/uk-company-lookup.mdx` |
 | P2 | `v2/georgia-otkhozoria-tatunashvili` | `background-check/international/georgia-otkhozoria-tatunashvili.mdx` |
-| P2 | `v2/gt/cedula` | `identity-validation/guatemala.mdx` |
+| P2 | `v2/gt/cedula` | `identity/guatemala.mdx` |
 | P2 | `v2/gt/cedula/extra` | `identity/guatemala-extra.mdx` |
 | P2 | `v2/gt/politically-exposed-persons` | `background-check/guatemala-politically-exposed-persons.mdx` |
 | P2 | `v2/guernsey-gfsc-prohibitions` | `background-check/international/guernsey-gfsc-prohibitions.mdx` |
@@ -587,7 +517,7 @@ Generated: 2026-12-09T18:13:41.656Z
 | P2 | `v2/moldova-sanctions` | `background-check/international/moldova-sanctions.mdx` |
 | P2 | `v2/monaco-gel-fonds` | `background-check/international/monaco-gel-fonds.mdx` |
 | P2 | `v2/mx/cedula-profesional` | `identity/mexico-cedula-profesional.mdx` |
-| P2 | `v2/mx/company` | `business-validation/mexican-companies.mdx` |
+| P2 | `v2/mx/company` | `business-validation/mexico.mdx` |
 | P2 | `v2/mx/curp` | `identity/mexico.mdx` |
 | P2 | `v2/mx/health-worker` | `identity/mexico-health-worker.mdx` |
 | P2 | `v2/mx/ine` | `identity/mexico-ine.mdx` |
@@ -638,7 +568,7 @@ Generated: 2026-12-09T18:13:41.656Z
 | P1 | `v2/pe/vehiculo/inspeccion-tecnica` | `vehicle-validation/peru/peru-vehicle-citv.mdx` |
 | P1 | `v2/pe/vehiculo/placa` | `vehicle-validation/peru/vehicle-information.md` |
 | P1 | `v2/pe/vehiculo/setare-arequipa` | `vehicle-validation/peru/peru-setare-arequipa.mdx` |
-| P1 | `v2/pe/vehiculo/soat` | `vehicle-validation/peru/peruvian-vehicle-insurance.mdx` |
+| P1 | `v2/pe/vehiculo/soat` | `vehicle-validation/peru/vehicle-insurance.md` |
 | P2 | `v2/philippines-procor-wanted` | `background-check/international/philippines-procor-wanted.mdx` |
 | P2 | `v2/philippines-sec-advisories` | `background-check/international/philippines-sec-advisories.mdx` |
 | P2 | `v2/phone-validations` | `resources/app-registrations/validate-an-app-registration-phone-validation.mdx` |
@@ -654,7 +584,7 @@ Generated: 2026-12-09T18:13:41.656Z
 | P2 | `v2/pr/company` | `business-validation/puerto-rico-company-lookup.mdx` |
 | P2 | `v2/project-flows` | `resources/project-flows/create-a-project-flow/smart-enroll-project-flow.mdx` |
 | P2 | `v2/projects/{id}/data-retention` | `resources/data-retention/update-project-retention-policy.mdx` |
-| P2 | `v2/projects/email-login` | `accounts/authentication/api-key-access-via-email.mdx` |
+| P2 | `v2/projects/email-login` | `authentication/api-key-access-via-email.mdx` |
 | P2 | `v2/projects/phone-login` | `authentication/api-key-access-via-phone.mdx` |
 | P2 | `v2/pt/company` | `business-validation/portugal-company-lookup.mdx` |
 | P2 | `v2/py/cic` | `identity/paraguay.mdx` |
@@ -740,7 +670,7 @@ Generated: 2026-12-09T18:13:41.656Z
 | P1 | `v2/usa/vehicle-by-vin` | `vehicle-validation/united-states/vehicle-by-vin.mdx` |
 | P1 | `v2/usa/vehicle/recalls` | `vehicle-validation/united-states/vehicle-safety-recalls.mdx` |
 | P2 | `v2/usage` | `resources/usage/usage.mdx` |
-| P2 | `v2/uy/cedula` | `identity-validation/uruguay-citizen.mdx` |
+| P2 | `v2/uy/cedula` | `identity/uruguay.mdx` |
 | P2 | `v2/uy/company` | `business-validation/uruguay-company-lookup.mdx` |
 | P2 | `v2/uy/politically-exposed-persons` | `background-check/uruguay-politically-exposed-persons.mdx` |
 | P2 | `v2/ve/cedula` | `identity-validation/venezuela.mdx` |
@@ -764,7 +694,7 @@ Generated: 2026-12-09T18:13:41.656Z
 | P2 | `v3/pe/company` | `business-validation/peru.mdx` |
 | P1 | `v3/pe/vehiculo/placa` | `vehicle-validation/peru/peru-vehicle-v3.mdx` |
 | P2 | `v3/project-flows/{id}` | `resources/project-flows/project-flows-delete.mdx` |
-| P2 | `v3/projects` | `api/projects/projects-create.mdx` |
+| P2 | `v3/projects` | `resources/projects/projects-create.mdx` |
 | P2 | `v3/projects/{id}` | `resources/projects/projects-delete.mdx` |
 
 ## Files without extractable Endpoint
@@ -779,9 +709,8 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `access/usage-mau-and-sandbox.md`
 - `access/users-sessions-webhooks.md`
 - `accounts/authentication.mdx`
-- `accounts/authentication/api-key-access-via-phone.md`
-- `accounts/authentication/create-new-token-and-revoke-previous-tokens.mdx`
 - `ai/mcp.mdx`
+- `ai/skills.mdx`
 - `airdrop/airdrop-rules-es.md`
 - `airdrop/airdrop-rules.md`
 - `airdrop/pricing-per-domain.md`
@@ -793,7 +722,6 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `background-check/chile-antecedentes.mdx`
 - `background-check/chile-d80.mdx`
 - `background-check/colombia.mdx`
-- `background-check/colombia/disciplinary-records-in-colombia-attorneys-office.md`
 - `background-check/colombia/verify-police-compliance-with-corrective-measures.mdx`
 - `background-check/document-types.mdx`
 - `biometrics/face-image-requirements.mdx`
@@ -802,6 +730,7 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `business-validation/business-verification.mdx`
 - `business-validation/chile.mdx`
 - `business-validation/colombia.mdx`
+- `changelog/index.mdx`
 - `check-list/check-list-api-companion.mdx`
 - `check-list/check-list.mdx`
 - `compensar/COMPENSAR_API_REFERENCE.md`
@@ -810,6 +739,7 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `compensar/COMPENSAR_FLOW_DIAGRAMS.md`
 - `compensar/COMPENSAR_PROPOSAL.md`
 - `compensar/COMPENSAR_README.md`
+- `demos/index.mdx`
 - `driver-validation/driver-verification.md`
 - `examples.mdx`
 - `finance.mdx`
@@ -826,7 +756,6 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `health/health.mdx`
 - `health/verify-colombian-affiliations.mdx`
 - `identity-validation.mdx`
-- `identity-validation/brazil.mdx`
 - `identity-validation/canada.mdx`
 - `identity-validation/chile.mdx`
 - `identity-validation/chile/chilean-citizen-information.mdx`
@@ -892,16 +821,13 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `resources/app-logins/create-an-app-login.mdx`
 - `resources/app-logins/email-access-example.mdx`
 - `resources/app-logins/the-app-login-object.mdx`
-- `resources/app-logins/the-applogin-object.mdx`
 - `resources/app-registrations/app-registrations.mdx`
 - `resources/app-registrations/the-app-registration-object.mdx`
 - `resources/biometric-validations/biometric-validations.mdx`
 - `resources/biometric-validations/create-a-biometric-validation.mdx`
-- `resources/biometric-validations/list-all-biometric-validations-slug.mdx`
 - `resources/biometric-validations/list-all-biometric-validations.mdx`
 - `resources/biometric-validations/retrieve-a-biometric-validation.mdx`
 - `resources/biometric-validations/the-biometric-validation-object.mdx`
-- `resources/collections-1/list-all-collection.mdx`
 - `resources/collections/the-collection-object.mdx`
 - `resources/cost-centers/cost-centers.mdx`
 - `resources/cost-centers/create-a-cost-center.mdx`
@@ -917,21 +843,18 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `resources/data-retention/data-retention-overview.md`
 - `resources/data-retention/the-data-retention-policy-object.mdx`
 - `resources/document-liveness/capture-pricing-and-reliability.mdx`
-- `resources/document-liveness/create-a-document-liveness.mdx`
 - `resources/document-liveness/delete-a-document-liveness.mdx`
 - `resources/document-liveness/document-liveness.mdx`
 - `resources/document-liveness/list-all-document-liveness.mdx`
 - `resources/document-liveness/retrieve-a-document-liveness.mdx`
 - `resources/document-liveness/scoring-and-forensics.mdx`
 - `resources/document-liveness/the-document-liveness-object.mdx`
-- `resources/document-liveness/the-documentliveness-object.mdx`
 - `resources/document-validations/create-a-name-validation.mdx`
 - `resources/document-validations/delete-a-document-validation.mdx`
 - `resources/document-validations/document-validations.mdx`
 - `resources/document-validations/list-all-document-validations.mdx`
 - `resources/document-validations/retrieve-a-document-validation.mdx`
 - `resources/document-validations/the-document-validation-object.mdx`
-- `resources/document-validations/the-documentvalidation-object.mdx`
 - `resources/document-validations/update-a-document-validation.mdx`
 - `resources/email-validations/email-validations.mdx`
 - `resources/email-validations/the-email-validation-object.mdx`
@@ -970,6 +893,7 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `roadmap/q4-2025.md`
 - `roadmap/roadmap-2026.md`
 - `scandocs/scan-prompt.mdx`
+- `sdks/index.mdx`
 - `services/background-check.mdx`
 - `services/business-validation.mdx`
 - `services/identity-validation.mdx`
@@ -996,21 +920,10 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `team-and-access/overview-and-roles.mdx`
 - `team-and-access/sub-teams-and-visibility.mdx`
 - `vehicle-validation.mdx`
-- `vehicle-validation/chile/driver-license.md`
 - `vehicle-validation/chile/driver-license.mdx`
-- `vehicle-validation/chile/vehicle-information.md`
 - `vehicle-validation/chile/vehicle-information.mdx`
 - `vehicle-validation/colombia.md`
-- `vehicle-validation/colombia/colombian-vehicle-information-service.mdx`
-- `vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card.mdx`
-- `vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods.mdx`
-- `vehicle-validation/colombia/runt-colombian-vehicle.mdx`
-- `vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified.mdx`
-- `vehicle-validation/colombia/sinister-verification-fasecolda.mdx`
 - `vehicle-validation/colombia/vehicle-by-plate-and-identification-card-only.mdx`
-- `vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia.mdx`
-- `vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia.mdx`
-- `vehicle-validation/colombia/vehicle-values-by-code-fasecolda.mdx`
 - `vehicle-validation/peru.mdx`
 - `vehicle-validation/vehicle-verification.mdx`
 - `verifik-biometrics-apis.mdx`
