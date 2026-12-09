@@ -161,8 +161,7 @@ function containsPath(item, pathname) {
 function directSharedItems(sidebar) {
 	return sidebar.filter(
 		(item) =>
-			item.type !== "category" &&
-			!/AI|MCP/i.test(item.label || "")
+			item.type !== "category"
 	);
 }
 
@@ -508,10 +507,16 @@ function scopeSidebar(sidebar, pathname) {
 		};
 
 	const globals = directSharedItems(sidebar);
+	const hasAi = globals.some((item) => /AI|MCP|IA/i.test(item.label || "") || /\/ai\/mcp/i.test(item.href || ""));
+	if (hasAi) return [...globals, scopedRoot];
+
+	const locale = localeForPath(pathname);
+	const prefix = Object.entries(LOCALE_FROM_PATH).find(([, value]) => value === locale)?.[0] || "/";
+	const aiHref = prefix === "/" ? "/ai/mcp/" : `${prefix}ai/mcp/`;
 	const aiLink = {
 		type: "link",
-		label: "AI & MCP",
-		href: "/ai/mcp/",
+		label: locale === "es" ? "IA y MCP" : "AI & MCP",
+		href: aiHref,
 	};
 
 	return [...globals, aiLink, scopedRoot];

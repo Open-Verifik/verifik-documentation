@@ -311,6 +311,10 @@ export default function Home() {
 										Start building
 										<ArrowIcon />
 									</Link>
+									<Link className={`${styles.cta} ${styles.ctaSecondary}`} to="/api-reference/overview">
+										API Reference
+										<ArrowIcon />
+									</Link>
 									<a className={`${styles.cta} ${styles.ctaSecondary}`} href="#ai-mcp">
 										Start with AI / MCP
 										<ArrowIcon />

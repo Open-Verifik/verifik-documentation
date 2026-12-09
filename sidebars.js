@@ -24,6 +24,11 @@ const sidebars = {
 		},
 		{
 			type: "doc",
+			id: "api-reference/overview",
+			label: "API Reference",
+		},
+		{
+			type: "doc",
 			id: "ai/mcp",
 			label: "AI & MCP",
 		},

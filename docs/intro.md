@@ -147,10 +147,10 @@ Use the guided product route when you want a configured experience. Use API and 
     <Card
       eyebrow="Build your own flow"
       icon={<Braces />}
-      title="REST APIs and SDKs"
-      description="Use direct endpoints for identity, business, vehicles, biometrics, OCR, authentication, validation sessions, webhooks, and bulk operations."
-      link="/services/verifik-enroll-code-solution-via-api/full-api-tutorial"
-      cta="Explore integration guides"
+      title="REST API Reference"
+      description="Explore Hosted Flows, 240+ Standalone APIs, SmartBatch & SmartReports orchestration, Management APIs, and an AI-ready integration prompt."
+      link="/api-reference/overview"
+      cta="Explore API Reference"
     />
   </div>
   <div className="col col--6">
@@ -174,5 +174,5 @@ Use the guided product route when you want a configured experience. Use API and 
 5. **Integrate everything** through REST, hosted flows, SDKs, or MCP.
 
 :::tip Choose a starting point
-If you are onboarding a person or business, begin with [SmartEnroll](/smartenroll). If you are signing users in, begin with [SmartAccess](/smartaccess). If you already have the data and only need verification, begin with [SmartCheck](/smartcheck) or [the API tutorial](/services/verifik-enroll-code-solution-via-api/full-api-tutorial).
+If you are onboarding a person or business, begin with [SmartEnroll](/smartenroll). If you are signing users in, begin with [SmartAccess](/smartaccess). If you are integrating programmatically, start at the [API Reference Overview](/api-reference/overview) or [SmartCheck](/smartcheck).
 :::

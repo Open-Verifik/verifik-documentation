@@ -36,9 +36,9 @@ import { Card } from '@site/src/components/Card';
     <Card
       eyebrow="Automate"
       title="REST API"
-      description="Call catalog endpoints directly from your backend with a Verifik bearer token."
-      link="/services/verifik-enroll-code-solution-via-api/full-api-tutorial"
-      cta="View API guide"
+      description="Explore Hosted Flows, 240+ Standalone endpoints, SmartBatch, and Management APIs."
+      link="/api-reference/overview"
+      cta="View API Reference"
     />
   </div>
 </div>

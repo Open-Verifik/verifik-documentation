@@ -27,7 +27,7 @@ import { Card } from '@site/src/components/Card';
     <Card eyebrow="Explora" title="SmartCheck" description="Busca, filtra y prueba APIs de verificación individuales en Smart-Agent." link="https://ai.verifik.co" cta="Abrir SmartCheck" />
   </div>
   <div className="col col--6">
-    <Card eyebrow="Integra" title="API REST" description="Consume endpoints del catálogo directamente desde tu backend." link="/verifik-es/services/verifik-enroll-code-solution-via-api/tutorial" cta="Ver guía de API" />
+    <Card eyebrow="Integra" title="API REST" description="Explora Flujos Alojados, 240+ APIs independientes, SmartBatch y gestión." link="/verifik-es/api-reference/overview" cta="Ver Referencia API" />
   </div>
 </div>
 
@@ -36,7 +36,7 @@ import { Card } from '@site/src/components/Card';
     <Card eyebrow="Escala" title="SmartBatch" description="Ejecuta verificaciones repetidas por archivo o API y procesa lotes de forma asíncrona." link="/verifik-es/smart-batch" cta="Explorar SmartBatch" />
   </div>
   <div className="col col--6">
-    <Card eyebrow="Conecta un agente" title="Verifik MCP" description="Permite que Claude, Cursor, VS Code y otros clientes MCP descubran endpoints de forma segura." link="/ai/mcp" cta="Conectar MCP" />
+    <Card eyebrow="Conecta un agente" title="Verifik MCP" description="Permite que Claude, Cursor, VS Code y otros clientes MCP descubran endpoints de forma segura." link="/verifik-es/ai/mcp" cta="Conectar MCP" />
   </div>
 </div>
 

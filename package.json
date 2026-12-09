@@ -8,7 +8,7 @@
 		"generate-endpoint-doc-index": "node scripts/inventory-docs-endpoints.js && node scripts/generate-endpoint-doc-index.js",
 		"inject-endpoint-keywords": "node scripts/inject-endpoint-keywords.js",
 		"check-endpoint-keywords": "node scripts/inject-endpoint-keywords.js --check",
-		"prebuild": "node scripts/generate-hreflang-manifest.js && node scripts/inventory-docs-endpoints.js && node scripts/generate-endpoint-doc-index.js && node scripts/generate-smartcheck-coverage.js",
+		"prebuild": "node scripts/generate-hreflang-manifest.js && node scripts/inventory-docs-endpoints.js && node scripts/generate-endpoint-doc-index.js && node scripts/generate-smartcheck-coverage.js && node scripts/generate-llms-txt.js",
 		"start": "docusaurus start",
 		"build": "docusaurus build",
 		"swizzle": "docusaurus swizzle",

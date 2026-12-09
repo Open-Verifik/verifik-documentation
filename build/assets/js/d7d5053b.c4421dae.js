@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkverifik_documentation=self.webpackChunkverifik_documentation||[]).push([["879424"],{104040(e,i,t){t.r(i),t.d(i,{default:()=>n});var r=t(474848);t(296540);var a=t(956347);function n(){return(0,r.jsx)(a.rd,{to:"/verifik-es/validacion-vehiculos/colombia/runt-soat-rtm"})}}}]);

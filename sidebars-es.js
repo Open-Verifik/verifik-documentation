@@ -16,6 +16,16 @@ const sidebars = {
 			label: "Bienvenido a Verifik",
 		},
 		{
+			type: "doc",
+			id: "api-reference/overview",
+			label: "Referencia API",
+		},
+		{
+			type: "doc",
+			id: "ai/mcp",
+			label: "IA y MCP",
+		},
+		{
 			type: "category",
 			label: "AUTENTICACIÓN",
 			collapsible: false,
@@ -167,13 +177,24 @@ const sidebars = {
 						"access/uso-mau-y-sandbox",
 					],
 				},
-				"smartenroll/smartenroll",
-				"smartenroll/smartenroll-flujo-kyc",
-				"smartenroll/smartenroll-reanudar",
-				"smartenroll/smartenroll-admin-revision-kyc",
-				"smartenroll/smartenroll-guia-api",
-				"smartenroll/retencion-de-datos",
-				"smart-enroll-auto-alojado/smart-enroll-self-hosted",
+				{
+					type: "category",
+					label: "SmartEnroll",
+					link: {
+						type: "doc",
+						id: "smartenroll/smartenroll",
+					},
+					collapsible: true,
+					collapsed: true,
+					items: [
+						"smartenroll/smartenroll-flujo-kyc",
+						"smartenroll/smartenroll-reanudar",
+						"smartenroll/smartenroll-admin-revision-kyc",
+						"smartenroll/smartenroll-guia-api",
+						"smartenroll/retencion-de-datos",
+						"smart-enroll-auto-alojado/smart-enroll-self-hosted",
+					],
+				},
 				"smart-scan/escaneo-inteligente",
 			],
 		},
@@ -688,6 +709,11 @@ const sidebars = {
 							type: "doc",
 							id: "validacion-vehiculos/colombia/pico-y-placa-bogota",
 							label: "Pico y Placa",
+						},
+						{
+							type: "doc",
+							id: "validacion-vehiculos/colombia/taxis-conductores-bogota-por-placa",
+							label: "Bogotá - Taxis (por placa)",
 						},
 						{
 							type: "doc",
@@ -2062,6 +2088,32 @@ const sidebars = {
 				},
 				{
 					type: "category",
+					label: "Flujos de Proyecto",
+					collapsible: true,
+					items: [
+						"resources/project-flows/project-flows",
+						"resources/flujos-de-proyecto/el-objeto-flujo-de-proyecto",
+						"resources/flujos-de-proyecto/actualizar-un-flujo-de-proyecto",
+						"resources/flujos-de-proyecto/eliminar-un-flujo-de-proyecto",
+					],
+				},
+				{
+					type: "category",
+					label: "Inicios de Sesión de Aplicación",
+					collapsible: true,
+					items: [
+						"resources/inicios-sesion-aplicacion/inicios-sesion-aplicacion",
+						"resources/inicios-sesion-aplicacion/el-objeto-inicio-sesion-aplicacion",
+						"resources/inicios-sesion-aplicacion/crear-un-inicio-sesion-aplicacion",
+						"resources/inicios-sesion-aplicacion/recuperar-un-inicio-sesion-aplicacion",
+						"resources/inicios-sesion-aplicacion/listar-todos-los-inicios-sesion-aplicacion",
+						"resources/inicios-sesion-aplicacion/crear-una-validacion-biometrica-inicio-sesion-aplicacion",
+						"resources/inicios-sesion-aplicacion/validar-una-validacion-biometrica-inicio-sesion-aplicacion",
+						"resources/inicios-sesion-aplicacion/ejemplo-acceso-por-email",
+					],
+				},
+				{
+					type: "category",
 					label: "Registros de Aplicación",
 					collapsible: true,
 					items: [
@@ -2090,6 +2142,28 @@ const sidebars = {
 						"resources/validaciones-biometricas/crear-una-validacion-biometrica",
 						"resources/validaciones-biometricas/recuperar-una-validacion-biometrica",
 						"resources/validaciones-biometricas/listar-todas-las-validaciones-biometricas",
+					],
+				},
+				{
+					type: "category",
+					label: "Colecciones",
+					collapsible: true,
+					items: [
+						"resources/colecciones/el-objeto-coleccion",
+						"resources/colecciones/crear-una-coleccion",
+						"resources/colecciones/listar-todas-las-colecciones",
+						"resources/colecciones/recuperar-una-coleccion",
+					],
+				},
+				{
+					type: "category",
+					label: "Créditos",
+					collapsible: true,
+					items: [
+						"resources/creditos/creditos",
+						"resources/creditos/el-objeto-credito",
+						"resources/creditos/listar-todos-los-registros-credito",
+						"resources/creditos/recuperar-un-registro-credito",
 					],
 				},
 				{
@@ -2209,6 +2283,21 @@ const sidebars = {
 						"resources/webhooks/eliminar-un-webhook",
 					],
 				},
+				{
+					type: "category",
+					label: "Retención y Borrado de Datos",
+					collapsible: true,
+					items: [
+						"resources/data-retention/data-retention-overview",
+						"resources/data-retention/the-data-retention-policy-object",
+						"resources/data-retention/retrieve-data-retention-policy",
+						"resources/data-retention/update-client-retention-policy",
+						"resources/data-retention/update-project-retention-policy",
+						"resources/data-retention/delete-document-validation-files",
+						"resources/data-retention/delete-app-registration-data",
+						"resources/data-retention/erase-data-bulk",
+					],
+				},
 			],
 		},
 		{
@@ -2229,6 +2318,12 @@ const sidebars = {
 			label: "HOJA DE RUTA",
 			collapsible: false,
 			items: ["hoja-ruta/roadmap-2026"],
+		},
+		{
+			type: "category",
+			label: "Referencia",
+			collapsible: false,
+			items: ["reference/endpoint-doc-index"],
 		},
 	],
 };

@@ -1,11 +1,11 @@
 # Docs i18n — canonical endpoint inventory
 
-Generated: 2026-12-09T17:03:27.570Z
+Generated: 2026-12-09T17:54:53.623Z
 
-- **Files scanned:** 862
+- **Files scanned:** 863
 - **Unique endpoint URLs:** 513
 - **Duplicate URL groups (SEO / aliases):** 68
-- **Docs without `### Endpoint` block:** 254
+- **Docs without `### Endpoint` block:** 255
 
 ## Summary by priority (canonical primary path only)
 
@@ -785,6 +785,7 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `airdrop/airdrop-rules-es.md`
 - `airdrop/airdrop-rules.md`
 - `airdrop/pricing-per-domain.md`
+- `api-reference/overview.mdx`
 - `api/projects/projects-update.mdx`
 - `authentication/authentication.md`
 - `authentication/create-new-token-and-revoke-previous-tokens.md`
