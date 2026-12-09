@@ -97,10 +97,47 @@ const liveness = await liveRes.json();
 - AI & MCP Setup: https://docs.verifik.co/ai/mcp/
 - Documentation Index (LLMs): https://docs.verifik.co/llms.txt`;
 
+const VERIFIK_MCP_PROMPT = `Connect this application to Verifik through Verifik MCP (Model Context Protocol).
+
+## MCP Servers & Credentials
+- Public API Catalog MCP (Streamable HTTP): https://mcp.verifik.co/mcp
+  Header: Authorization: Bearer <VERIFIK_API_TOKEN>
+- Local stdio MCP package: npx -y @verifik/mcp
+  Env: VERIFIK_API_TOKEN (create in https://ai.verifik.co -> Settings -> API Tokens) and VERIFIK_API_BASE=https://api.verifik.co
+- SmartReports MCP (SmartReports workflows only): https://ai.verifik.co/mcp
+- Never print, log, commit, or expose VERIFIK_API_TOKEN or VERIFIK_API_KEY in browser code.
+
+## Safe Discovery & Execution Procedure
+1. Inspect the codebase first (entry points, server routes, user model, tests). Do not change unrelated files.
+2. Call verifik_list_catalog (free) to inspect the account's live enabled features and filter by country, baseCategory, code, or smartCheckOnly.
+3. Call verifik_get_feature (free) for each candidate feature code to read its exact HTTP method, input JSON Schema, and credit cost.
+4. Never invent an endpoint path, tool name, or credit cost. If credentials fail, call verifik_get_started to verify setup.
+5. No general public sandbox key is published for live registries. Never invent test keys (such as vk_test_ or sk_test_). Ask for explicit human confirmation (mark AWAITING_HUMAN) before calling any credit-consuming production endpoint.
+6. Destructive tools (such as face_recognition_persons_delete) require confirm: true and explicit user intent.
+7. Test with unit tests and recorded fixtures so automated test runs never spend production credits.
+
+## Useful MCP Filters
+- VERIFIK_MCP_READ_ONLY=true — Disable POST and DELETE tools (or pass ?read_only=1 / x-verifik-read-only: true per request)
+- VERIFIK_MCP_COUNTRY=Colombia,Mexico — Scope tools to specific countries
+- VERIFIK_MCP_BASE_CATEGORY=identity,transit — Scope tools by domain
+- VERIFIK_MCP_CODES=feature_code_1,feature_code_2 — Explicit feature allowlist
+- VERIFIK_MCP_SMARTCHECK_ONLY=true — Limit to SmartCheck-enabled features
+
+## Documentation & Discovery
+- AI & MCP Guide: https://docs.verifik.co/ai/mcp/
+- API Reference Overview: https://docs.verifik.co/api-reference/overview/
+- Full Documentation Index: https://docs.verifik.co/llms.txt`;
+
 const LABELS = {
 	en: {
-		title: "Verifik API & MCP Integration Prompt",
-		badge: "AI-ready",
+		api: {
+			title: "Verifik API & MCP Integration Prompt",
+			badge: "AI-ready",
+		},
+		mcp: {
+			title: "Verifik MCP Integration Prompt",
+			badge: "MCP-ready",
+		},
 		copy: "Copy prompt",
 		copied: "Copied",
 		expand: "Expand",
@@ -110,8 +147,14 @@ const LABELS = {
 		copyFallback: "Select the prompt text to copy",
 	},
 	es: {
-		title: "Prompt de integración API y MCP de Verifik",
-		badge: "Listo para IA",
+		api: {
+			title: "Prompt de integración API y MCP de Verifik",
+			badge: "Listo para IA",
+		},
+		mcp: {
+			title: "Prompt de integración MCP de Verifik",
+			badge: "MCP",
+		},
 		copy: "Copiar prompt",
 		copied: "Copiado",
 		expand: "Expandir",
@@ -121,8 +164,14 @@ const LABELS = {
 		copyFallback: "Selecciona el texto del prompt para copiarlo",
 	},
 	fr: {
-		title: "Prompt d'intégration API et MCP Verifik",
-		badge: "Prêt pour l'IA",
+		api: {
+			title: "Prompt d'intégration API et MCP Verifik",
+			badge: "Prêt pour l'IA",
+		},
+		mcp: {
+			title: "Prompt d'intégration MCP Verifik",
+			badge: "MCP",
+		},
 		copy: "Copier le prompt",
 		copied: "Copié",
 		expand: "Déplier",
@@ -132,8 +181,14 @@ const LABELS = {
 		copyFallback: "Sélectionnez le texte du prompt pour le copier",
 	},
 	pt: {
-		title: "Prompt de integração API e MCP da Verifik",
-		badge: "Pronto para IA",
+		api: {
+			title: "Prompt de integração API e MCP da Verifik",
+			badge: "Pronto para IA",
+		},
+		mcp: {
+			title: "Prompt de integração MCP da Verifik",
+			badge: "MCP",
+		},
 		copy: "Copiar prompt",
 		copied: "Copiado",
 		expand: "Expandir",
@@ -143,8 +198,14 @@ const LABELS = {
 		copyFallback: "Selecione o texto do prompt para copiar",
 	},
 	ko: {
-		title: "Verifik API 및 MCP 통합 프롬프트",
-		badge: "AI 지원",
+		api: {
+			title: "Verifik API 및 MCP 통합 프롬프트",
+			badge: "AI 지원",
+		},
+		mcp: {
+			title: "Verifik MCP 통합 프롬프트",
+			badge: "MCP",
+		},
 		copy: "프롬프트 복사",
 		copied: "복사됨",
 		expand: "펼치기",
@@ -154,8 +215,14 @@ const LABELS = {
 		copyFallback: "프롬프트 텍스트를 선택하여 복사하세요",
 	},
 	ja: {
-		title: "Verifik API・MCP 統合プロンプト",
-		badge: "AI 対応",
+		api: {
+			title: "Verifik API・MCP 統合プロンプト",
+			badge: "AI 対応",
+		},
+		mcp: {
+			title: "Verifik MCP 統合プロンプト",
+			badge: "MCP",
+		},
 		copy: "プロンプトをコピー",
 		copied: "コピー済み",
 		expand: "展開",
@@ -165,8 +232,14 @@ const LABELS = {
 		copyFallback: "テキストを選択してコピーしてください",
 	},
 	"zh-CN": {
-		title: "Verifik API 与 MCP 集成提示词",
-		badge: "AI 就绪",
+		api: {
+			title: "Verifik API 与 MCP 集成提示词",
+			badge: "AI 就绪",
+		},
+		mcp: {
+			title: "Verifik MCP 集成提示词",
+			badge: "MCP",
+		},
 		copy: "复制提示词",
 		copied: "已复制",
 		expand: "展开",
@@ -177,15 +250,17 @@ const LABELS = {
 	},
 };
 
-export function ApiIntegrationPrompt({ locale = "en" }) {
+export function ApiIntegrationPrompt({ locale = "en", variant = "api" }) {
 	const t = LABELS[locale] || LABELS.en;
+	const headerCopy = t[variant] || t.api;
+	const promptText = variant === "mcp" ? VERIFIK_MCP_PROMPT : VERIFIK_API_PROMPT;
 	const [copied, setCopied] = useState(false);
 	const [expanded, setExpanded] = useState(false);
 	const [status, setStatus] = useState("");
 
 	const handleCopy = async () => {
 		try {
-			await navigator.clipboard.writeText(VERIFIK_API_PROMPT);
+			await navigator.clipboard.writeText(promptText);
 			setCopied(true);
 			setStatus(t.copiedMsg);
 			setTimeout(() => setCopied(false), 2200);
@@ -199,8 +274,8 @@ export function ApiIntegrationPrompt({ locale = "en" }) {
 			<div className={styles.header}>
 				<div className={styles.titleGroup}>
 					<Terminal size={16} aria-hidden="true" />
-					<span>{t.title}</span>
-					<span className={styles.badge}>{t.badge}</span>
+					<span>{headerCopy.title}</span>
+					<span className={styles.badge}>{headerCopy.badge}</span>
 				</div>
 				<div className={styles.actions}>
 					<button
@@ -222,7 +297,7 @@ export function ApiIntegrationPrompt({ locale = "en" }) {
 				</div>
 			</div>
 			<pre className={`${styles.pre} ${expanded ? "" : styles.preCollapsed}`}>
-				<code>{VERIFIK_API_PROMPT}</code>
+				<code>{promptText}</code>
 			</pre>
 			<div className={styles.footer}>
 				<div className={styles.clients}>

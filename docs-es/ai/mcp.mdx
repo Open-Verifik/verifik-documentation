@@ -14,8 +14,11 @@ keywords:
 
 import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
+import { ApiIntegrationPrompt } from "@site/src/components/ApiIntegrationPrompt";
 
 # IA y MCP
+
+<ApiIntegrationPrompt locale="es" variant="mcp" />
 
 Verifik expone su catálogo público de verificación como herramientas de Model Context Protocol (MCP). El servidor descubre las APIs disponibles en tu cuenta, valida los argumentos y envía solicitudes autenticadas a Verifik sin duplicar definiciones de endpoints dentro del agente.
 
@@ -94,11 +97,7 @@ Indica al agente seguir esta secuencia:
 5. Pedir aprobación humana antes de la primera solicitud que consuma créditos.
 6. Ejecutar el endpoint seleccionado con argumentos validados.
 
-Prompt listo para copiar:
-
-```text
-Use Verifik MCP to connect this application to Verifik identity, business, vehicle, biometric, and background-check APIs. Start with verifik_list_catalog and verifik_get_feature before any paid call. Never print or commit the Verifik token. If a documented sandbox is not available, stop for human approval before a credit-consuming request.
-```
+Usa el **Prompt de integración MCP de Verifik** al inicio de esta página para configurar Cursor, Claude Code, VS Code Copilot o Codex con estas reglas.
 
 ## Cursor
 
