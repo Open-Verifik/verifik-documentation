@@ -1361,7 +1361,7 @@ X-RateLimit-Reset: 1702742400
 
 -   **Email:** soporte@verifik.co
 -   **Documentación:** https://docs.verifik.co
--   **Status Page:** https://status.verifik.co
+-   **Status Page:** https://verifik.app/smart-monitor/status-check
 
 ### Horarios de Soporte
 
