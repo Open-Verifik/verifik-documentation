@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-09T17:03:27.569Z",
+  "generatedAt": "2026-12-09T17:50:05.583Z",
   "docsRoot": "docs/",
-  "totalFilesScanned": 862,
+  "totalFilesScanned": 863,
   "filesWithEndpoint": 513,
   "uniqueEndpointUrls": 513,
   "duplicateUrlGroups": 68,
-  "noEndpointCount": 254,
+  "noEndpointCount": 255,
   "canonical": [
     {
       "endpointUrl": "api/clients",
@@ -3769,6 +3769,7 @@
     "airdrop/airdrop-rules-es.md",
     "airdrop/airdrop-rules.md",
     "airdrop/pricing-per-domain.md",
+    "api-reference/overview.mdx",
     "api/projects/projects-update.mdx",
     "authentication/authentication.md",
     "authentication/create-new-token-and-revoke-previous-tokens.md",

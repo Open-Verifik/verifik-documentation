@@ -486,6 +486,11 @@ const config = {
 						position: "left",
 					},
 					{
+						to: "/api-reference/overview/",
+						label: "API Reference",
+						position: "left",
+					},
+					{
 						to: "/blog",
 						label: "Blog",
 						position: "left",

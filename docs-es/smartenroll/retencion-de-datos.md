@@ -2,7 +2,7 @@
 id: retencion-de-datos
 title: Retención de Datos y Privacidad
 description: Configure el ciclo de vida de almacenamiento, redacción de datos personales, cifrado y cumplimiento GDPR / Ley 1581 en Verifik.
-slug: /verifik-es/smartenroll/retencion-de-datos
+slug: /smartenroll/retencion-de-datos
 ---
 
 import { Shield, Clock, Lock, Trash2, Key, Database, RefreshCw, AlertTriangle } from 'lucide-react';

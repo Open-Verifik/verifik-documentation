@@ -148,20 +148,20 @@ export default function LocalizedOverview() {
 			"/verifik-es/smart-reports",
 			"/verifik-es/resources/vivacidad-documentos",
 			"/verifik-es/deteccion-vitalidad",
-			"/verifik-es/services/verifik-enroll-code-solution-via-api/tutorial",
-			"/ai/mcp",
+			"/verifik-es/api-reference/overview",
+			"/verifik-es/ai/mcp",
 		]
 		: [
 			`${prefix}/smartcheck`,
-			`${prefix}/smartenroll/smartenroll-api-companion`,
-			"/smartaccess",
+			`${prefix}/smartenroll`,
+			`${prefix}/smartaccess`,
 			`${prefix}/ocr-engines/scan-gpt`,
 			`${prefix}/smart-batch`,
 			`${prefix}/smart-reports`,
-			"/resources/document-liveness",
-			"/biometrics/liveness",
-			"/services/verifik-enroll-code-solution-via-api/full-api-tutorial",
-			"/ai/mcp",
+			`${prefix}/resources/document-liveness`,
+			`${prefix}/biometrics/liveness`,
+			`${prefix}/api-reference/overview`,
+			`${prefix}/ai/mcp`,
 		];
 
 	return (
@@ -173,7 +173,7 @@ export default function LocalizedOverview() {
 					<strong>{copy.ctaTitle}</strong>
 					<span>{copy.ctaText}</span>
 				</div>
-				<a href="/ai/mcp">{copy.cta} <span aria-hidden="true">→</span></a>
+				<a href={locale === "es" ? "/verifik-es/ai/mcp" : `${prefix}/ai/mcp`}>{copy.cta} <span aria-hidden="true">→</span></a>
 			</div>
 			<h2>{copy.choose}</h2>
 			{[0, 2, 4, 6, 8].map((start) => (

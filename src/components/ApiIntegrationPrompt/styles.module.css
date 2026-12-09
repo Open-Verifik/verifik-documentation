@@ -1,0 +1,144 @@
+.wrapper {
+  margin: 1.5rem 0 2rem;
+  border: 1px solid #25304a;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0c1220;
+  color: #e8edf8;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  padding: 0.68rem 0.9rem;
+  border-bottom: 1px solid #25304a;
+  background: #11192c;
+}
+
+.titleGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+  color: #dce6ff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.badge {
+  padding: 0.18rem 0.5rem;
+  border: 1px solid rgba(126, 162, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(67, 56, 245, 0.25);
+  color: #b9c8ff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.38rem 0.72rem;
+  border: 1px solid #4a5d83;
+  border-radius: 8px;
+  background: #182238;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.actionBtn:hover {
+  border-color: #7ea2ff;
+  background: #202d49;
+}
+
+.actionBtn:focus-visible {
+  outline: 2px solid #7ea2ff;
+  outline-offset: 2px;
+}
+
+.actionBtnPrimary {
+  border-color: #4c6ef5;
+  background: #364fc7;
+}
+
+.actionBtnPrimary:hover {
+  border-color: #748ffc;
+  background: #4263eb;
+}
+
+.pre {
+  margin: 0 !important;
+  padding: 1rem 1.1rem !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #0c1220 !important;
+  color: #dce6ff !important;
+  font-size: 0.8rem !important;
+  line-height: 1.58 !important;
+  white-space: pre-wrap !important;
+  overflow-x: auto;
+  box-shadow: none !important;
+}
+
+.preCollapsed {
+  max-height: 19rem;
+  overflow-y: auto;
+}
+
+.pre code {
+  border: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  color: #dce6ff !important;
+  font-size: inherit !important;
+  box-shadow: none !important;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.65rem 1rem;
+  border-top: 1px solid #25304a;
+  background: #11192c;
+  color: #a9b8d6;
+  font-size: 0.76rem;
+}
+
+.clients {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.clients span {
+  padding: 0.14rem 0.48rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #cdd8ef;
+  font-weight: 600;
+}
+
+.status {
+  color: #8ce99a;
+  font-weight: 650;
+}
