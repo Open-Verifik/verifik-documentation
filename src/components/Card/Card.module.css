@@ -1,32 +1,52 @@
 .card {
-  border: 1px solid var(--ifm-color-emphasis-200);
-  border-radius: 8px;
-  padding: 1rem;
-  margin-bottom: 1rem;
-  transition: all 0.2s ease;
-  background: var(--ifm-background-color);
+  position: relative;
+  overflow: hidden;
   height: 100%;
   display: flex;
   flex-direction: column;
+  min-height: 100%;
+  padding: 1.15rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 16px;
+  background: var(--ifm-background-color);
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
 .card:hover {
-  border-color: var(--ifm-color-primary);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-color: color-mix(in srgb, var(--ifm-color-primary) 46%, var(--ifm-color-emphasis-200));
+  background: color-mix(in srgb, var(--ifm-color-primary) 3%, var(--ifm-background-color));
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 12px 30px rgba(31, 47, 89, 0.08);
   transform: translateY(-2px);
+}
+
+.card:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--ifm-color-primary) 35%, transparent);
+  outline-offset: 3px;
 }
 
 .cardImage {
   width: 100%;
-  border-radius: 6px;
+  border-radius: 11px;
   margin-bottom: 1rem;
   overflow: hidden;
+  background: var(--ifm-background-surface-color);
 }
 
 .cardImage img {
   width: 100%;
   height: auto;
   display: block;
+  transition: transform 240ms ease;
+}
+
+.card:hover .cardImage img {
+  transform: scale(1.015);
 }
 
 .cardContent {
@@ -36,27 +56,93 @@
 }
 
 .cardTitle {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
+  margin: 0;
   color: var(--ifm-heading-color);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
 }
 
 .cardDescription {
   color: var(--ifm-color-content-secondary);
-  margin-bottom: 1rem;
+  margin: 0.45rem 0 1rem;
   flex: 1;
-  line-height: 1.5;
+  font-size: 0.92rem;
+  line-height: 1.55;
 }
 
 .cardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   color: var(--ifm-color-primary);
-  text-decoration: none;
-  font-weight: 500;
+  font-size: 0.86rem;
+  font-weight: 650;
   margin-top: auto;
 }
 
-.cardLink:hover {
-  color: var(--ifm-color-primary-dark);
-  text-decoration: none;
+.cardLink svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 160ms ease;
+}
+
+.card:hover .cardLink svg {
+  transform: translateX(3px);
+}
+
+.cardIcon {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  margin-bottom: 1rem;
+  border: 1px solid color-mix(in srgb, var(--ifm-color-primary) 18%, var(--ifm-border-color));
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--ifm-color-primary) 8%, var(--ifm-background-color));
+  color: var(--ifm-color-primary);
+}
+
+.cardIcon svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.cardEyebrow {
+  margin-bottom: 0.38rem;
+  color: var(--ifm-color-content-tertiary);
+  font-size: 0.69rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-theme='dark'] .card {
+  border-color: var(--ifm-border-color);
+  background: var(--ifm-background-surface-color);
+}
+
+[data-theme='dark'] .card:hover {
+  border-color: color-mix(in srgb, var(--ifm-color-primary) 54%, var(--ifm-border-color));
+  background: color-mix(in srgb, var(--ifm-color-primary) 7%, var(--ifm-background-surface-color));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .cardImage img,
+  .cardLink svg {
+    transition: none;
+  }
+
+  .card:hover,
+  .card:hover .cardImage img,
+  .card:hover .cardLink svg {
+    transform: none;
+  }
 }

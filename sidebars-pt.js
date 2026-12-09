@@ -10,6 +10,7 @@ const sidebars = {
 			label: "Serviços",
 			collapsible: false,
 			items: [
+				{ type: "doc", id: "smartcheck/smartcheck", label: "SmartCheck" },
 				{
 					type: "category",
 					label: "SmartBatch",
@@ -121,6 +122,7 @@ const sidebars = {
 					],
 				},
 				{ type: "doc", id: "smartenroll/smartenroll-api-companion", label: "SmartEnroll — Guia da API" },
+				{ type: "doc", id: "getting-started/data-retention", label: "Retenção de dados" },
 			],
 		},
 		{
@@ -277,8 +279,15 @@ const sidebars = {
 		{
 			type: "category",
 			label: "Carteira de motorista",
-			collapsible: false,
+			link: {
+				type: "doc",
+				id: "driver-validation/driver-verification",
+			},
+			collapsible: true,
+			collapsed: true,
 			items: [
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 Colômbia — RUNT habilitação (Premium)" },
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 Colômbia — RUNT habilitação (Básica)" },
 				{ type: "doc", id: "driver-validation/chile-driver-license", label: "🇨🇱 Chile — Carteira de motorista" },
 				{ type: "doc", id: "driver-validation/peru-driver-license", label: "🇵🇪 Peru — Carteira de motorista" },
 				{ type: "doc", id: "driver-validation/florida-driver-license", label: "🇺🇸 Flórida (EUA) — Carteira de motorista" },
@@ -326,8 +335,6 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-values-by-plate", label: "🇨🇴 Fasecolda — valores por placa" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-vehicle-by-code", label: "🇨🇴 Fasecolda — valores por código" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-claims-verification", label: "🇨🇴 Fasecolda — sinistros" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 RUNT — CNH (Premium)" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 RUNT — CNH (Basic)" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate", label: "🇨🇴 RUNT — veículo por placa (completo)" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate-only", label: "🇨🇴 RUNT — veículo somente pela placa" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-sibga-vehicle-valuation", label: "🇨🇴 SIBGA — avaliação comercial" },
@@ -362,6 +369,8 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-v3", label: "🇵🇪 Peru — Veículo por placa (v3)" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-insurance", label: "🇵🇪 Peru — Seguro SOAT" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-setare-arequipa", label: "🇵🇪 Peru — Permissão SETARE Arequipa" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-citv", label: "🇵🇪 Peru — Inspeção técnica (CITV)" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-sat-captura", label: "🇵🇪 Peru — Ordem de captura (SAT Lima)" },
 					],
 				},
 				{
@@ -377,6 +386,10 @@ const sidebars = {
 		{
 			type: "category",
 			label: "ANTECEDENTES",
+			link: {
+				type: "doc",
+				id: "background-check",
+			},
 			collapsible: false,
 			items: [
 				{ type: "doc", id: "background-check/brazil", label: "🇧🇷 Brasil", key: "background-check-brazil" },
@@ -1226,8 +1239,15 @@ const sidebars = {
 		{
 			type: "category",
 			label: "Carteira de motorista",
-			collapsible: false,
+			link: {
+				type: "doc",
+				id: "driver-validation/driver-verification",
+			},
+			collapsible: true,
+			collapsed: true,
 			items: [
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 Colômbia — RUNT habilitação (Premium)" },
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 Colômbia — RUNT habilitação (Básica)" },
 				{ type: "doc", id: "driver-validation/chile-driver-license", label: "🇨🇱 Chile — Carteira de motorista" },
 				{ type: "doc", id: "driver-validation/peru-driver-license", label: "🇵🇪 Peru — Carteira de motorista" },
 				{ type: "doc", id: "driver-validation/florida-driver-license", label: "🇺🇸 Flórida (EUA) — Carteira de motorista" },
@@ -1275,8 +1295,6 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-values-by-plate", label: "🇨🇴 Fasecolda — valores por placa" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-vehicle-by-code", label: "🇨🇴 Fasecolda — valores por código" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-claims-verification", label: "🇨🇴 Fasecolda — sinistros" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 RUNT — CNH (Premium)" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 RUNT — CNH (Basic)" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate", label: "🇨🇴 RUNT — veículo por placa (completo)" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate-only", label: "🇨🇴 RUNT — veículo somente pela placa" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-sibga-vehicle-valuation", label: "🇨🇴 SIBGA — avaliação comercial" },
@@ -1311,6 +1329,8 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-v3", label: "🇵🇪 Peru — Veículo por placa (v3)" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-insurance", label: "🇵🇪 Peru — Seguro SOAT" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-setare-arequipa", label: "🇵🇪 Peru — Permissão SETARE Arequipa" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-citv", label: "🇵🇪 Peru — Inspeção técnica (CITV)" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-sat-captura", label: "🇵🇪 Peru — Ordem de captura (SAT Lima)" },
 					],
 				},
 				{
@@ -1326,6 +1346,10 @@ const sidebars = {
 		{
 			type: "category",
 			label: "ANTECEDENTES",
+			link: {
+				type: "doc",
+				id: "background-check",
+			},
 			collapsible: false,
 			items: [
 				{ type: "doc", id: "background-check/brazil", label: "🇧🇷 Brasil", key: "background-check-brazil" },
@@ -2166,8 +2190,15 @@ const sidebars = {
 		{
 			type: "category",
 			label: "Carteira de motorista",
-			collapsible: false,
+			link: {
+				type: "doc",
+				id: "driver-validation/driver-verification",
+			},
+			collapsible: true,
+			collapsed: true,
 			items: [
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 Colômbia — RUNT habilitação (Premium)" },
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 Colômbia — RUNT habilitação (Básica)" },
 				{ type: "doc", id: "driver-validation/chile-driver-license", label: "🇨🇱 Chile — Carteira de motorista" },
 				{ type: "doc", id: "driver-validation/chile-driver-license-block", label: "🇨🇱 Chile — Bloqueio de carteira de motorista (Registro Civil)" },
 				{ type: "doc", id: "driver-validation/peru-driver-license", label: "🇵🇪 Peru — Carteira de motorista" },
@@ -2216,8 +2247,6 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-values-by-plate", label: "🇨🇴 Fasecolda — valores por placa" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-vehicle-by-code", label: "🇨🇴 Fasecolda — valores por código" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-claims-verification", label: "🇨🇴 Fasecolda — sinistros" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 RUNT — CNH (Premium)" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 RUNT — CNH (Basic)" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate", label: "🇨🇴 RUNT — veículo por placa (completo)" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate-only", label: "🇨🇴 RUNT — veículo somente pela placa" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-sibga-vehicle-valuation", label: "🇨🇴 SIBGA — avaliação comercial" },
@@ -2252,6 +2281,8 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-v3", label: "🇵🇪 Peru — Veículo por placa (v3)" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-insurance", label: "🇵🇪 Peru — Seguro SOAT" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-setare-arequipa", label: "🇵🇪 Peru — Permissão SETARE Arequipa" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-citv", label: "🇵🇪 Peru — Inspeção técnica (CITV)" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-sat-captura", label: "🇵🇪 Peru — Ordem de captura (SAT Lima)" },
 					],
 				},
 				{
@@ -2267,6 +2298,10 @@ const sidebars = {
 		{
 			type: "category",
 			label: "ANTECEDENTES",
+			link: {
+				type: "doc",
+				id: "background-check",
+			},
 			collapsible: false,
 			items: [
 				{ type: "doc", id: "background-check/brazil", label: "🇧🇷 Brasil", key: "background-check-brazil" },

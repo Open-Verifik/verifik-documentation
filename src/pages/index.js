@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import Layout from "@theme/Layout";
 import Link from "@docusaurus/Link";
 import useBaseUrl from "@docusaurus/useBaseUrl";
@@ -58,10 +58,22 @@ const PRODUCTS = [
 		icon: "id",
 	},
 	{
+		href: "/resources/document-liveness",
+		title: "Document Liveness",
+		text: "Detect screen replays, printed copies, portrait swaps, and digital edits in one API call.",
+		icon: "docLiveness",
+	},
+	{
 		href: "/smartenroll",
 		title: "Biometrics & Smart Enroll",
 		text: "Face liveness, comparison, and no-code onboarding.",
 		icon: "face",
+	},
+	{
+		href: "/smart-scan",
+		title: "Document Scanning & OCR",
+		text: "Extract structured identity fields, barcodes, and MRZ data ready for validation.",
+		icon: "scan",
 	},
 	{
 		href: "/smartaccess",
@@ -87,7 +99,29 @@ const PRODUCTS = [
 		text: "Criminal and watchlist screening where available.",
 		icon: "shield",
 	},
+	{
+		href: "/smart-reports",
+		title: "SmartReports & Batch",
+		text: "Scored HTML/PDF verification dossiers and asynchronous bulk checks.",
+		icon: "reports",
+	},
 ];
+
+const MCP_PROMPT =
+	"Use Verifik MCP to connect this application to Verifik identity, business, vehicle, biometric, and background-check APIs. Start with verifik_list_catalog and verifik_get_feature before any paid call. Never print or commit the Verifik token. If a documented sandbox is not available, stop for human approval before a credit-consuming request.";
+
+const MCP_SETUP = {
+	hosted: {
+		label: "Hosted MCP",
+		code: "https://mcp.verifik.co/mcp\nAuthorization: Bearer $VERIFIK_API_TOKEN",
+		note: "Connect from any Streamable HTTP MCP client. The token is sent per request and is never used as a shared server credential.",
+	},
+	local: {
+		label: "Local MCP",
+		code: "VERIFIK_API_TOKEN=YOUR_TOKEN npx -y @verifik/mcp",
+		note: "Runs over stdio on your machine and reads the token from VERIFIK_API_TOKEN.",
+	},
+};
 
 function ArrowIcon() {
 	return (
@@ -150,6 +184,31 @@ function ProductIcon({ name }) {
 			</svg>
 		);
 	}
+	if (name === "docLiveness") {
+		return (
+			<svg {...common}>
+				<path d="M14 3.5H7.5A2.5 2.5 0 0 0 5 6v12a2.5 2.5 0 0 0 2.5 2.5h9A2.5 2.5 0 0 0 19 18V8.5L14 3.5Z" />
+				<path d="M14 3.5V8.5h5" />
+				<path d="m9.2 14.3 1.9 1.9 3.8-4" />
+			</svg>
+		);
+	}
+	if (name === "scan") {
+		return (
+			<svg {...common}>
+				<path d="M4 8V6a2 2 0 0 1 2-2h2M20 8V6a2 2 0 0 0-2-2h-2M4 16v2a2 2 0 0 0 2 2h2M20 16v2a2 2 0 0 1-2 2h-2" />
+				<path d="M5 12h14" />
+			</svg>
+		);
+	}
+	if (name === "reports") {
+		return (
+			<svg {...common}>
+				<path d="M14 3.5H7.5A2.5 2.5 0 0 0 5 6v12a2.5 2.5 0 0 0 2.5 2.5h9A2.5 2.5 0 0 0 19 18V8.5L14 3.5Z" />
+				<path d="M14 3.5V8.5h5M9 16v-3M12 16v-5M15 16v-2" />
+			</svg>
+		);
+	}
 	if (name === "lock") {
 		return (
 			<svg {...common}>
@@ -202,6 +261,17 @@ export default function Home() {
 	const heroDesktop = useBaseUrl("/img/home/hero-1920.webp");
 	const heroDesktopSmall = useBaseUrl("/img/home/hero-1280.webp");
 	const heroMobile = useBaseUrl("/img/home/hero-mobile.webp");
+	const [mcpTransport, setMcpTransport] = useState("hosted");
+	const [copyStatus, setCopyStatus] = useState("");
+
+	const copyMcpPrompt = async () => {
+		try {
+			await navigator.clipboard.writeText(MCP_PROMPT);
+			setCopyStatus("Prompt copied");
+		} catch (error) {
+			setCopyStatus("Copy unavailable — select the prompt below");
+		}
+	};
 
 	return (
 		<Layout
@@ -224,7 +294,7 @@ export default function Home() {
 					</picture>
 					<div className={styles.wrap}>
 						<div className={styles.heroCopy}>
-								<p className={styles.eyebrow}>Identity · Biometrics · Business · Vehicles · Background checks</p>
+								<p className={styles.eyebrow}>Identity · Document Liveness · Biometrics · Business · Vehicles · Background checks</p>
 								<h1 className={styles.title}>
 									<span className={styles.brand}>Verifik</span>
 									<span className={styles.titleLine}>API documentation</span>
@@ -234,17 +304,17 @@ export default function Home() {
 									<span className={styles.titleLine}>verification need</span>
 								</h1>
 								<p className={styles.subtitle}>
-									Reference for the Verifik identity, business, vehicle, and background-check APIs. Start with the guide for your language, or open a country endpoint directly.
+									Connect Verifik to your product with clear API references, guided verification flows, and agent-ready MCP tools across identity, business, vehicle, biometric, and background checks.
 								</p>
 								<div className={styles.ctaRow}>
 									<Link className={styles.cta} to="/intro">
-										English documentation
+										Start building
 										<ArrowIcon />
 									</Link>
-									<Link className={styles.cta} to="/verifik-es/intro">
-										Documentación en español
+									<a className={`${styles.cta} ${styles.ctaSecondary}`} href="#ai-mcp">
+										Start with AI / MCP
 										<ArrowIcon />
-									</Link>
+									</a>
 								</div>
 								<nav className={styles.langNav} aria-label="Other languages">
 									<span className={styles.langLabel}>Other languages</span>
@@ -275,6 +345,87 @@ export default function Home() {
 									</li>
 								</ul>
 							</div>
+					</div>
+				</section>
+
+				<section className={styles.aiSection} aria-labelledby="ai-mcp">
+					<div className={styles.wrap}>
+						<div className={styles.aiPanel}>
+							<div className={styles.aiIntro}>
+								<p className={styles.aiEyebrow}>Agent-native integration</p>
+								<h2 id="ai-mcp">Start with your AI coding agent</h2>
+								<p className={styles.aiLede}>
+									Connect Verifik&apos;s public MCP catalog to Cursor, Claude, VS Code, Claude Code, or another MCP client. Discover available checks and schemas before any paid request.
+								</p>
+								<div className={styles.aiFacts} aria-label="MCP capabilities">
+									<span>409 APIs</span>
+									<span>51 countries</span>
+									<span>Free catalog discovery</span>
+								</div>
+								<div className={styles.promptBox}>
+									<div className={styles.promptBar}>
+										<span>Copyable integration prompt</span>
+										<button type="button" className={styles.copyButton} onClick={copyMcpPrompt}>
+											{copyStatus === "Prompt copied" ? "Copied" : "Copy prompt"}
+										</button>
+									</div>
+									<pre className={styles.promptCode}><code>{MCP_PROMPT}</code></pre>
+									<p className={styles.copyStatus} aria-live="polite">{copyStatus}</p>
+								</div>
+							</div>
+							<div className={styles.aiSetup}>
+								<div className={styles.transportTabs} role="tablist" aria-label="MCP connection type">
+									{Object.entries(MCP_SETUP).map(([key, setup]) => (
+										<button
+											key={key}
+											type="button"
+											role="tab"
+											aria-selected={mcpTransport === key}
+											className={`${styles.transportTab} ${mcpTransport === key ? styles.transportTabActive : ""}`}
+											onClick={() => setMcpTransport(key)}
+										>
+											{setup.label}
+										</button>
+									))}
+								</div>
+								<div role="tabpanel" className={styles.transportPanel}>
+									<pre className={styles.setupCode}><code>{MCP_SETUP[mcpTransport].code}</code></pre>
+									<p>{MCP_SETUP[mcpTransport].note}</p>
+								</div>
+								<ol className={styles.aiSteps}>
+									<li>
+										<span>1</span>
+										<div>Create an API token in Smart-Agent.</div>
+									</li>
+									<li>
+										<span>2</span>
+										<div>Connect the hosted or local MCP server.</div>
+									</li>
+									<li>
+										<span>3</span>
+										<div>
+											Call <code>verifik_list_catalog</code> and <code>verifik_get_feature</code>.
+										</div>
+									</li>
+									<li>
+										<span>4</span>
+										<div>Approve any credit-consuming request explicitly.</div>
+									</li>
+								</ol>
+								<div className={styles.aiActions}>
+									<Link className={styles.aiLink} to="/ai/mcp">
+										Open MCP setup guide
+										<ArrowIcon />
+									</Link>
+									<a className={styles.aiTextLink} href="https://mcp.verifik.co" target="_blank" rel="noreferrer">
+										Visit MCP server
+									</a>
+								</div>
+								<p className={styles.aiSafety}>
+									<strong>No paid call yet.</strong> A general public sandbox key is not currently published. The MCP flow starts with catalog discovery and requires human confirmation before a live credit-consuming call.
+								</p>
+							</div>
+						</div>
 					</div>
 				</section>
 

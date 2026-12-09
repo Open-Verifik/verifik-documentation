@@ -108,6 +108,17 @@ Referencia, guía antifraude y facturación: [Colombia — Código de barras de 
   </TabItem>
 </Tabs>
 
+### Retención de datos
+
+Los escaneos que no están vinculados a un proyecto usan la política de [retención de datos](/verifik-es/getting-started/data-retention) de la cuenta. La política predeterminada es `store`.
+
+| | Respuesta inmediata | Registro guardado del escaneo |
+| --- | --- | --- |
+| `url`, `backUrl` | Enlaces `https` que caducan después de una hora. Nunca son URI `data:`. | Los archivos de imagen se conservan durante el tiempo definido por la política seleccionada. |
+| Campos extraídos | Valores completos, tal como se leyeron del documento. | Se almacenan enmascarados; después de una purga, los campos personales que permanezcan conservan solo los últimos cuatro caracteres. |
+
+Los escaneos de SmartEnroll vinculados a un registro de aplicación usan las políticas de cuenta, proyecto y flujo. Una configuración hija no puede debilitar una política padre más estricta. Los cambios de política aplican a escaneos nuevos; los registros anteriores conservan el sello asignado al crearse.
+
 ### Notas
 
 - La validación del código requiere un **reverso** nítido; solo el frente puede marcar el paso como **`unreadable`**.

@@ -30,7 +30,7 @@ const sidebars = {
 			type: "category",
 			label: "CLIENTES",
 			collapsible: false,
-			items: ["clients/informacion-cuenta"],
+			items: ["clients/informacion-cuenta", "getting-started/data-retention"],
 		},
 		{
 			type: "category",
@@ -220,6 +220,25 @@ const sidebars = {
 		},
 		{
 			type: "category",
+			label: "VIVACIDAD DE DOCUMENTOS",
+			link: {
+				type: "doc",
+				id: "resources/vivacidad-documentos/vivacidad-documentos",
+			},
+			collapsible: true,
+			collapsed: true,
+			items: [
+				"resources/vivacidad-documentos/puntuacion-y-analisis-forense",
+				"resources/vivacidad-documentos/captura-precios-y-confiabilidad",
+				"resources/vivacidad-documentos/el-objeto-vivacidad-documento",
+				"resources/vivacidad-documentos/crear-una-vivacidad-documento",
+				"resources/vivacidad-documentos/recuperar-una-vivacidad-documento",
+				"resources/vivacidad-documentos/listar-todas-las-vivacidades-documentos",
+				"resources/vivacidad-documentos/eliminar-una-vivacidad-documento",
+			],
+		},
+		{
+			type: "category",
 			label: "COMUNICACIÓN",
 			collapsible: false,
 			items: [{ type: "doc", id: "communication/email-otp", label: "OTP por correo" }, { type: "doc", id: "communication/sms", label: "SMS" }, { type: "doc", id: "communication/whatsapp", label: "WhatsApp" }],
@@ -329,6 +348,9 @@ const sidebars = {
 				{ type: "doc", id: "identity/latam-education-score", label: "LATAM — Score de educación" },
 				{ type: "doc", id: "identity/identity-ip-lookup", label: "🌐 Consulta de Geoubicación IP", key: "identity-ip-lookup" },
 				{ type: "doc", id: "identity/identity-phone-lookup", label: "🌐 Consulta de Teléfono", key: "identity-phone-lookup" },
+				{ type: "doc", id: "identity/identity-phone-basic", label: "🌐 Teléfono Básico", key: "identity-phone-basic" },
+				{ type: "doc", id: "identity/identity-phone-social", label: "🌐 Teléfono Social", key: "identity-phone-social" },
+				{ type: "doc", id: "identity/identity-phone-identity-enrichment", label: "🌐 Identidad por Teléfono", key: "identity-phone-identity-enrichment" },
 			],
 		},
 		{
@@ -495,8 +517,15 @@ const sidebars = {
 		{
 			type: "category",
 			label: "VALIDACIÓN DE LICENCIAS DE MANEJO",
-			collapsible: false,
+			link: {
+				type: "doc",
+				id: "driver-validation/driver-verification",
+			},
+			collapsible: true,
+			collapsed: true,
 			items: [
+				{ type: "doc", id: "validacion-vehiculos/colombia/licencia-conducir-runt", label: "🇨🇴 Colombia — RUNT licencia (Premium)" },
+				{ type: "doc", id: "validacion-vehiculos/colombia/licencia-conducir-runt-basico", label: "🇨🇴 Colombia — RUNT licencia (Básica)" },
 				{
 					type: "doc",
 					id: "validaciones-conductores/chile-licencia-conducir",
@@ -687,18 +716,8 @@ const sidebars = {
 						},
 						{
 							type: "doc",
-							id: "validacion-vehiculos/colombia/licencia-conducir-runt",
-							label: "Licencia de Conducir (Premium)",
-						},
-						{
-							type: "doc",
-							id: "validacion-vehiculos/colombia/licencia-conducir-runt-basico",
-							label: "Licencia de Conducir (Básico)",
-						},
-						{
-							type: "doc",
 							id: "validacion-vehiculos/colombia/registros-vehiculos-por-placa-runt",
-							label: "Registros de Vehículos por Placa",
+							label: "RUNT - Validación de vehículos por placa y cédula",
 						},
 						{
 							type: "doc",
@@ -846,6 +865,16 @@ const sidebars = {
 							id: "validacion-vehiculos/peru/peru-setare-arequipa",
 							label: "Permiso de Taxi SETARE Arequipa",
 						},
+						{
+							type: "doc",
+							id: "validacion-vehiculos/peru/peru-inspeccion-tecnica",
+							label: "Certificado de Inspección Técnica Vehicular",
+						},
+						{
+							type: "doc",
+							id: "validacion-vehiculos/peru/peru-orden-captura",
+							label: "Orden de Captura Vehicular (SAT Lima)",
+						},
 					],
 				},
 				{
@@ -871,6 +900,10 @@ const sidebars = {
 		{
 			type: "category",
 			label: "VERIFICACIÓN DE ANTECEDENTES",
+			link: {
+				type: "doc",
+				id: "services/background-check",
+			},
 			collapsible: false,
 			items: [
 				{
@@ -2024,18 +2057,6 @@ const sidebars = {
 						"resources/validaciones-biometricas/crear-una-validacion-biometrica",
 						"resources/validaciones-biometricas/recuperar-una-validacion-biometrica",
 						"resources/validaciones-biometricas/listar-todas-las-validaciones-biometricas",
-					],
-				},
-				{
-					type: "category",
-					label: "Vivacidad de Documentos",
-					collapsible: true,
-					items: [
-						"resources/vivacidad-documentos/vivacidad-documentos",
-						"resources/vivacidad-documentos/el-objeto-vivacidad-documento",
-						"resources/vivacidad-documentos/crear-una-vivacidad-documento",
-						"resources/vivacidad-documentos/recuperar-una-vivacidad-documento",
-						"resources/vivacidad-documentos/listar-todas-las-vivacidades-documentos",
 					],
 				},
 				{

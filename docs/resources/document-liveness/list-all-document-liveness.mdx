@@ -1,256 +1,180 @@
 ---
 id: list-all-document-liveness
 title: List All Document Liveness Validations
-description: Retrieve a list of all document liveness validations with optional filtering and pagination
+description: Retrieve a paginated, tenant-scoped list of Document Liveness validations with optional filtering and relationship population.
 slug: /resources/list-all-document-liveness
+keywords:
+  - GET /v2/document-liveness
+  - list document liveness
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+# List All Document Liveness Validations
+
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/document-liveness`
 
-With this service, you can retrieve all document liveness validations that you have processed.
+Returns a paginated list of Document Liveness validation records owned by your authenticated client (or active onboarding `AppRegistration`). Saved `imageUrl` fields are automatically returned as time-limited presigned URLs.
 
 ### Headers
 
-#### Content-Type
-Type: String  
-Required: Yes
-
-`application/json`
-
-#### Authorization
-Type: String  
-Required: Yes
-
-`Bearer <token>`
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
 ### Query Parameters
 
-#### `page`
-Type: number  
-Required: No
-
-Page number for pagination (default: 1)
-
-#### `limit`
-Type: number  
-Required: No
-
-Number of records per page (default: 10, maximum: 100)
-
-#### `status`
-Type: string  
-Required: No
-
-Filter by status: `new`, `processing`, `completed`, `failed`
-
-#### `populates[]`
-Type: string  
-Required: No
-
-Optional array of related data to include. Available options: `client`, `appRegistration`.
+| Parameter | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `page` | `number` | `1` | Page number to retrieve. |
+| `perPage` | `number` | `25` | Number of records per page. |
+| `sort` | `string` | `-createdAt` | Sort order (e.g., `-createdAt`, `aggregatedScore`). |
+| `where_isLive` | `boolean` | — | Filter by overall verdict (`true` or `false`). |
+| `where_appRegistration` | `string` | — | Filter by associated `AppRegistration` ObjectId. |
+| `populates[]` | `string[]` | — | Optional related objects to expand (`client`, `appRegistration`). |
 
 ### Request
 
-<Tabs groupId="language">
-<TabItem value="nodejs" label="Node.js">
+<Tabs>
+  <TabItem value="curl" label="cURL" default>
+
+```bash
+curl -X GET "https://api.verifik.co/v2/document-liveness?page=1&perPage=10&where_isLive=false" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+
+  </TabItem>
+  <TabItem value="nodejs" label="Node.js">
 
 ```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/document-liveness',
-  params: {
-    page: 1,
-    limit: 10,
-    status: 'completed',
-    'populates[]': ['client', 'appRegistration']
-  },
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
+const res = await fetch(
+  "https://api.verifik.co/v2/document-liveness?page=1&perPage=10&where_isLive=false",
+  {
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
+    },
   }
-};
+);
 
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
+const { data, total, page, pages } = await res.json();
+console.log({ count: data.length, total, page, pages });
 ```
 
-</TabItem>
-<TabItem value="python" label="Python">
+  </TabItem>
+  <TabItem value="python" label="Python">
 
 ```python
-import http.client
+import os, requests
 
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-}
-
-conn.request("GET", "/v2/document-liveness?page=1&limit=10&status=completed&populates[]=client&populates[]=appRegistration", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
+res = requests.get(
+    "https://api.verifik.co/v2/document-liveness",
+    params={"page": 1, "perPage": 10, "where_isLive": "false"},
+    headers={
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}",
+    },
+    timeout=15,
+)
+print(res.json())
 ```
 
-</TabItem>
-<TabItem value="php" label="PHP">
+  </TabItem>
+  <TabItem value="php" label="PHP">
 
 ```php
 <?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/document-liveness', [
-  'headers' => [
-    'Content-Type' => 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ],
-  'query' => [
-    'page' => 1,
-    'limit' => 10,
-    'status' => 'completed',
-    'populates[]' => ['client', 'appRegistration']
-  ]
+$ch = curl_init('https://api.verifik.co/v2/document-liveness?page=1&perPage=10&where_isLive=false');
+curl_setopt_array($ch, [
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_HTTPHEADER => [
+        'Content-Type: application/json',
+        'Authorization: Bearer ' . getenv('VERIFIK_TOKEN'),
+    ],
 ]);
-
-echo $response->getBody();
+echo curl_exec($ch);
+curl_close($ch);
 ```
 
-</TabItem>
-<TabItem value="go" label="Go">
+  </TabItem>
+  <TabItem value="go" label="Go">
 
 ```go
 package main
 
 import (
-  "fmt"
-  "net/http"
-  "io/ioutil"
+	"fmt"
+	"io"
+	"net/http"
+	"os"
 )
 
 func main() {
-  url := "https://api.verifik.co/v2/document-liveness?page=1&limit=10&status=completed&populates[]=client&populates[]=appRegistration"
-
-  req, _ := http.NewRequest("GET", url, nil)
-
-  req.Header.Add("Content-Type", "application/json")
-  req.Header.Add("Authorization", "Bearer <your_token>")
-
-  res, _ := http.DefaultClient.Do(req)
-
-  defer res.Body.Close()
-  body, _ := ioutil.ReadAll(res.Body)
-
-  fmt.Println(string(body))
+	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/document-liveness?page=1&perPage=10&where_isLive=false", nil)
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		panic(err)
+	}
+	defer resp.Body.Close()
+	body, _ := io.ReadAll(resp.Body)
+	fmt.Println(string(body))
 }
 ```
 
-</TabItem>
+  </TabItem>
 </Tabs>
 
 ### Response
 
-<Tabs groupId="status">
-<TabItem value="200" label="200">
+<Tabs>
+  <TabItem value="200" label="200 OK" default>
 
 ```json
 {
-  "success": true,
   "data": [
     {
-      "_id": "document_liveness_123456789",
-      "client": {
-        "_id": "client_123456789",
-        "name": "Example Client",
-        "email": "client@example.com"
-      },
-      "appRegistration": {
-        "_id": "app_registration_123456789",
-        "fullName": "John Doe",
-        "email": "user@example.com",
-        "status": "completed"
-      },
-      "imageSaved": true,
-      "imageUrl": "https://cdn.verifik.co/images/document_123456789.jpg",
-      "status": "completed",
-      "validationResults": {
-        "screenReplay": {
-          "passed": true,
-          "score": 0.95
-        },
-        "printedCopy": {
-          "passed": true,
-          "score": 0.90
-        },
-        "portraitSubstitution": {
-          "passed": true,
-          "score": 0.88
-        },
-        "digitalManipulation": {
-          "passed": true,
-          "score": 0.92
-        }
-      },
-      "riskScore": 0.05,
-      "confidence": 0.91,
-      "createdAt": "2024-01-15T10:30:00Z",
-      "updatedAt": "2024-01-15T10:32:00Z",
-      "completedAt": "2024-01-15T10:32:00Z"
+      "_id": "69001b0d3440483cbaae2d69",
+      "client": "68f18d25aafc7dbd2a0bd416",
+      "imageSaved": false,
+      "imageUrl": null,
+      "validateScreenReplay": true,
+      "validatePrintedCopy": true,
+      "validatePortraitSubstitution": true,
+      "validateDigitalManipulation": true,
+      "screenReplayProbability": 0.085,
+      "printedCopyProbability": 0.842,
+      "portraitSubstitutionProbability": 0.911,
+      "digitalManipulationProbability": 0.887,
+      "isLive": false,
+      "aggregatedScore": 0.085,
+      "aggregateWarnings": [],
+      "createdAt": "2026-12-08T17:31:00.000Z",
+      "updatedAt": "2026-12-08T17:31:00.000Z"
     }
   ],
-  "pagination": {
-    "page": 1,
-    "limit": 10,
-    "total": 1,
-    "pages": 1
-  },
-  "signature": {
-    "dateTime": "April 11, 2023 12:25 PM",
-    "message": "Certified by Verifik.co"
-  }
+  "total": 1,
+  "limit": 10,
+  "page": 1,
+  "pages": 1
 }
 ```
 
   </TabItem>
-  <TabItem value="400" label="400">
+  <TabItem value="401-403" label="401 / 403">
 
 ```json
 {
-  "success": false,
-  "error": "Invalid query parameters",
-  "code": "INVALID_PARAMETERS"
+  "code": "Forbidden",
+  "message": "forbidden"
 }
-```
-
-</TabItem>
-</Tabs>
 ```
 
   </TabItem>
 </Tabs>
-
-### Features
-
-- **Complete Listing**: Retrieve all processed document liveness validations
-- **Pagination**: Control page and record limit per page
-- **Status Filtering**: Filter by status (new, processing, completed, failed)
-- **Data Population**: Include client and application registration information
-- **Validation Results**: Details of all anti-spoofing validations
-- **Confidence Scores**: Detailed scores for each validation type
-- **Image Storage**: Information about images saved to CDN
-- **Multiple Languages**: Support for JavaScript, Python, PHP, and Swift
-- **Detailed Information**: Includes timestamps, risk scores, and configuration

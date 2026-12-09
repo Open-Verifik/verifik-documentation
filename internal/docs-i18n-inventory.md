@@ -1,19 +1,19 @@
 # Docs i18n — canonical endpoint inventory
 
-Generated: 2026-12-04T06:52:55.404Z
+Generated: 2026-12-09T01:33:36.221Z
 
-- **Files scanned:** 849
-- **Unique endpoint URLs:** 509
-- **Duplicate URL groups (SEO / aliases):** 67
-- **Docs without `### Endpoint` block:** 246
+- **Files scanned:** 860
+- **Unique endpoint URLs:** 513
+- **Duplicate URL groups (SEO / aliases):** 68
+- **Docs without `### Endpoint` block:** 252
 
 ## Summary by priority (canonical primary path only)
 
 | Priority | Count | Scope |
 | --- | ---: | --- |
 | P0 | 27 | vehicle-validation/colombia |
-| P1 | 29 | vehicle-validation (other countries) |
-| P2 | 453 | identity, biometrics, resources, etc. |
+| P1 | 30 | vehicle-validation (other countries) |
+| P2 | 456 | identity, biometrics, resources, etc. |
 
 ## Duplicate URLs (keep one canonical; others are usually SEO)
 
@@ -165,9 +165,6 @@ Generated: 2026-12-04T06:52:55.404Z
 - `v2/pe/foreigner-id/ce`
   - `identity-validation/peru/peruvian-foreigner-resident.mdx`
   - `identity/peru-foreigner-id.mdx`
-- `v2/pe/vehiculo/placa`
-  - `vehicle-validation/peru/peruvian-vehicle.mdx`
-  - `vehicle-validation/peru/vehicle-information.md`
 - `v2/pe/vehiculo/soat`
   - `vehicle-validation/peru/peruvian-vehicle-insurance.mdx`
   - `vehicle-validation/peru/vehicle-insurance.md`
@@ -227,12 +224,18 @@ Generated: 2026-12-04T06:52:55.404Z
   - `business-validation/colombia-rues-business-information.mdx`
   - `business-validation/colombia-rues-business-registry.mdx`
   - `business-validation/rues-complete-v3.mdx`
+- `v3/ec/vehiculo/placa`
+  - `vehicle-validation/ecuador/vehicle-by-plate-v3.mdx`
+  - `vehicle-validation/ecuador/vehicle-by-plate.mdx`
 - `v3/pe/cedula`
   - `identity-validation/peru/peru-citizen.mdx`
   - `identity/peru.mdx`
 - `v3/pe/cedula/extra`
   - `identity-validation/peru/v3-peruvian-citizen.mdx`
   - `identity/peru-full-id.mdx`
+- `v3/pe/vehiculo/placa`
+  - `vehicle-validation/peru/peru-vehicle-v3.mdx`
+  - `vehicle-validation/peru/peruvian-vehicle.mdx`
 - `v3/project-flows/{id}`
   - `resources/project-flows/project-flows-delete.mdx`
   - `resources/project-flows/project-flows-update.mdx`
@@ -470,7 +473,6 @@ Generated: 2026-12-04T06:52:55.404Z
 | P2 | `v2/dss-most-wanted` | `background-check/international/dss-most-wanted.mdx` |
 | P2 | `v2/ec/cedula` | `identity-validation/ecuador.mdx` |
 | P2 | `v2/ec/politically-exposed-persons` | `background-check/ecuador-politically-exposed-persons.mdx` |
-| P1 | `v2/ec/vehiculo/placa` | `vehicle-validation/ecuador/vehicle-by-plate.mdx` |
 | P1 | `v2/ec/vehiculo/placa/multas` | `vehicle-validation/ecuador.mdx` |
 | P2 | `v2/ec/votacion` | `identity/ecuador/votacion.mdx` |
 | P2 | `v2/ee/citizen` | `identity/estonia-citizen.mdx` |
@@ -570,7 +572,10 @@ Generated: 2026-12-04T06:52:55.404Z
 | P2 | `v2/lithuania-lpt-blocklist` | `background-check/international/lithuania-lpt-blocklist.mdx` |
 | P2 | `v2/lithuania-magnitsky` | `background-check/international/lithuania-magnitsky.mdx` |
 | P2 | `v2/lithuania-sanctions` | `background-check/international/lithuania-sanctions.mdx` |
+| P2 | `v2/look-ups/id-enrichment` | `identity/phone-identity-enrichment.mdx` |
 | P2 | `v2/look-ups/phone` | `identity/phone-lookup.mdx` |
+| P2 | `v2/look-ups/phone-basic` | `identity/phone-basic.mdx` |
+| P2 | `v2/look-ups/phone-social` | `identity/phone-social.mdx` |
 | P2 | `v2/lt/politically-exposed-persons` | `background-check/lithuania-politically-exposed-persons.mdx` |
 | P2 | `v2/luxembourg-cssf-sanctions` | `background-check/international/luxembourg-cssf-sanctions.mdx` |
 | P2 | `v2/lv/company` | `business-validation/latvia-company-lookup.mdx` |
@@ -629,7 +634,9 @@ Generated: 2026-12-04T06:52:55.404Z
 | P2 | `v2/pe/education/renacyt` | `identity/peru-renacyt.mdx` |
 | P2 | `v2/pe/foreigner-id/ce` | `identity-validation/peru/peruvian-foreigner-resident.mdx` |
 | P2 | `v2/pe/politically-exposed-persons` | `background-check/peru-politically-exposed-persons.mdx` |
-| P1 | `v2/pe/vehiculo/placa` | `vehicle-validation/peru/peruvian-vehicle.mdx` |
+| P1 | `v2/pe/vehiculo/captura-lima` | `vehicle-validation/peru/peru-vehicle-sat-captura.mdx` |
+| P1 | `v2/pe/vehiculo/inspeccion-tecnica` | `vehicle-validation/peru/peru-vehicle-citv.mdx` |
+| P1 | `v2/pe/vehiculo/placa` | `vehicle-validation/peru/vehicle-information.md` |
 | P1 | `v2/pe/vehiculo/setare-arequipa` | `vehicle-validation/peru/peru-setare-arequipa.mdx` |
 | P1 | `v2/pe/vehiculo/soat` | `vehicle-validation/peru/peruvian-vehicle-insurance.mdx` |
 | P2 | `v2/philippines-procor-wanted` | `background-check/international/philippines-procor-wanted.mdx` |
@@ -774,6 +781,7 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `accounts/authentication.mdx`
 - `accounts/authentication/api-key-access-via-phone.md`
 - `accounts/authentication/create-new-token-and-revoke-previous-tokens.mdx`
+- `ai/mcp.mdx`
 - `airdrop/airdrop-rules-es.md`
 - `airdrop/airdrop-rules.md`
 - `airdrop/pricing-per-domain.md`
@@ -801,10 +809,12 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `compensar/COMPENSAR_FLOW_DIAGRAMS.md`
 - `compensar/COMPENSAR_PROPOSAL.md`
 - `compensar/COMPENSAR_README.md`
+- `driver-validation/driver-verification.md`
 - `examples.mdx`
 - `finance.mdx`
 - `functions/authentication.md`
 - `functions/create-zelfproof.md`
+- `getting-started/data-retention.md`
 - `getting-started/downloads.md`
 - `getting-started/how-it-works.md`
 - `getting-started/lite-paper.md`
@@ -904,10 +914,13 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `resources/credits/the-credit-object.mdx`
 - `resources/data-retention/data-retention-overview.md`
 - `resources/data-retention/the-data-retention-policy-object.mdx`
+- `resources/document-liveness/capture-pricing-and-reliability.mdx`
 - `resources/document-liveness/create-a-document-liveness.mdx`
+- `resources/document-liveness/delete-a-document-liveness.mdx`
 - `resources/document-liveness/document-liveness.mdx`
 - `resources/document-liveness/list-all-document-liveness.mdx`
 - `resources/document-liveness/retrieve-a-document-liveness.mdx`
+- `resources/document-liveness/scoring-and-forensics.mdx`
 - `resources/document-liveness/the-document-liveness-object.mdx`
 - `resources/document-liveness/the-documentliveness-object.mdx`
 - `resources/document-validations/create-a-name-validation.mdx`

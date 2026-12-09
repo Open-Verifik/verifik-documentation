@@ -30,6 +30,10 @@ Detects whether a submitted face image comes from a live person or a spoof (phot
 
 For the score-focused endpoint, see [`POST /v2/face-recognition/liveness-score`](/biometrics/liveness-score).
 
+:::tip Looking for ID card anti-spoofing?
+This endpoint verifies **face liveness** (live person vs. selfie spoof). To verify that an **identity document image** is a genuine physical card—not a screen replay, printed copy, swapped portrait, or digital edit—see [Document Liveness](/resources/document-liveness).
+:::
+
 ### Presentation attack detection (PAD)
 
 Verifik’s face liveness uses our biometric stack with presentation attack detection (PAD). Liveness is **iBeta Level 2 certified** and aligned with **ISO 30107 Level 1 and Level 2**. It is designed to detect common spoofing vectors such as **printed photos, video replay, and 3D masks**, using a single-image liveness check.

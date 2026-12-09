@@ -1,138 +1,33 @@
 ---
 id: resources-document-liveness-the-documentliveness-object
 title: The Document Liveness Object
-description: The Document Liveness object represents document authenticity validation results
+description: Complete field-by-field schema of the Document Liveness object returned by Verifik's Document Liveness API.
 slug: /resources/document-liveness/the-documentliveness-object
 ---
 
-### Overview
+# The Document Liveness Object
 
-The Document Liveness object represents the result of all validations performed on an identity document image (`POST /v2/document-liveness`). It includes per-pipeline liveness scores and calibrated probabilities (`1` = authentic/live, `0` = spoof), calibration settings, image quality warnings, overall `isLive` verdict, confidence scores, and an optional AI `forensicAnalysis` report.
+The Document Liveness object represents the complete result of authenticity and tampering validations performed on an identity document image via [`POST /v2/document-liveness`](/resources/create-a-document-liveness). See the canonical reference at [The Document Liveness Object](/resources/the-document-liveness-object) and the [Scoring, Calibrations & Forensic Analysis](/resources/document-liveness/scoring-and-forensics) guide.
 
-### Attributes
+## Attributes
 
-#### `_id`
-Type: String (ObjectId)  
-Unique identifier of the Document Liveness record.
-
-#### `client`
-Type: String (ObjectId)  
-Reference to the client who owns this document liveness record.
-
-#### `appRegistration`
-Type: String (ObjectId)  
-Optional reference to the `AppRegistration` associated with this validation.
-
-#### `documentValidation`
-Type: String (ObjectId)  
-Optional reference to the linked `DocumentValidation` record.
-
-#### `imageSaved` / `imageUrl`
-Type: Boolean / String  
-Indicates whether the processed image was stored (subject to `DataRetention`) and its URL when stored.
-
-#### `validateScreenReplay`, `validatePrintedCopy`, `validatePortraitSubstitution`, `validateDigitalManipulation`
-Type: Boolean  
-Flags indicating which detection pipelines were executed (each enabled pipeline counts as `1` charge toward `chargesCount`).
-
-#### `screenReplayProbability`, `printedCopyProbability`, `portraitSubstitutionProbability`, `digitalManipulationProbability`
-Type: Number (`0`–`1`)  
-Calibrated liveness probability per pipeline where **`1` indicates authentic/live** and **`0` indicates a spoof/attack**. Corresponding score fields (`sreenReplayScore`, `printedCopyScore`, `portraitSubstitutionScore`, `digitalManipulationScore`) mirror these scores.
-
-#### `sreenReplayCalibration`, `printedCopyCalibration`, `portraitSubstitutionCalibration`, `digitalManipulationCalibration`
-Type: String (`SOFT` | `REGULAR` | `HARD`)  
-Calibration threshold applied to each pipeline:
-* `SOFT`: passes at `>= 0.35`
-* `REGULAR`: passes at `>= 0.50` (default)
-* `HARD`: passes at `>= 0.70`
-
-#### `ignoreDocumentCroppedValidation`, `ignoreColourLessValidation`
-Type: Boolean  
-Controls whether `DOCUMENT_CROPPED` and `COLORLESS_DOCUMENT` quality checks are skipped.
-
-#### `aggregatedScore`
-Type: Number (`0`–`1`)  
-Overall conservative liveness score across enabled pipelines (`min` of enabled pipeline probabilities; `1` = authentic/live, `0` = spoof).
-
-#### `isLive`
-Type: Boolean  
-`true` only when every enabled pipeline passes its configured calibration threshold.
-
-#### `aggregateWarnings`
-Type: Array of Strings  
-Image quality warnings detected across enabled pipelines (e.g., `DOCUMENT_CROPPED`, `COLORLESS_DOCUMENT`).
-
-#### `decisionConfidence`
-Type: Object  
-Calibrated model confidence (`0`–`1`) for each enabled pipeline plus `overall`.
-
-#### `forensicAnalysis`
-Type: Object (Optional)  
-Returned when `includeForensicReport: true`:
-* `summary` — concise forensic explanation (no sensitive PII repeated)
-* `suspiciousRegions` — array of `{ region, finding, severity }` (`LOW` | `MEDIUM` | `HIGH`)
-* `visualIndicators` — array of observable visual authenticity/fraud cues
-* `recommendation` — `APPROVE` | `MANUAL_REVIEW` | `REJECT`
-
-#### `chargesCount`
-Type: Number  
-Number of enabled pipelines billed (`$0.24` list price per pipeline).
-
-### Example Object
-
-```json
-{
-  "_id": "69001b0d3440483cbaae2d68",
-  "client": "68f18d25aafc7dbd2a0bd416",
-  "imageSaved": true,
-  "imageUrl": "https://cdn.verifik.co/document-liveness/document-liveness-1761614605009",
-  "validateScreenReplay": true,
-  "validatePrintedCopy": true,
-  "validatePortraitSubstitution": true,
-  "validateDigitalManipulation": true,
-  "sreenReplayScore": 0.875,
-  "printedCopyScore": 0.8542,
-  "portraitSubstitutionScore": 0.7764,
-  "digitalManipulationScore": 0.8015,
-  "screenReplayProbability": 0.875,
-  "printedCopyProbability": 0.8542,
-  "portraitSubstitutionProbability": 0.7764,
-  "digitalManipulationProbability": 0.8015,
-  "sreenReplayCalibration": "REGULAR",
-  "printedCopyCalibration": "REGULAR",
-  "portraitSubstitutionCalibration": "REGULAR",
-  "digitalManipulationCalibration": "REGULAR",
-  "ignoreDocumentCroppedValidation": false,
-  "ignoreColourLessValidation": false,
-  "screenReplayWarnings": [],
-  "printedCopyWarnings": [],
-  "portraitSubstitutionWarnings": [],
-  "digitalManipulationWarnings": [],
-  "screenReplayErrors": [],
-  "printedCopyErrors": [],
-  "portraitSubstitutionErrors": [],
-  "digitalManipulationErrors": [],
-  "aggregatedScore": 0.7764,
-  "isLive": true,
-  "aggregateWarnings": [],
-  "decisionConfidence": {
-    "overall": 0.7764,
-    "screenReplay": 0.875,
-    "printedCopy": 0.8542,
-    "portraitSubstitution": 0.7764,
-    "digitalManipulation": 0.8015
-  },
-  "forensicAnalysis": {
-    "summary": "Document surface texture, natural lighting, and security overlays are consistent with an authentic physical ID.",
-    "suspiciousRegions": [],
-    "visualIndicators": [
-      "Intact fine guilloche background patterns across the portrait",
-      "No moire patterns, pixelation, or digital splicing artifacts"
-    ],
-    "recommendation": "APPROVE"
-  },
-  "chargesCount": 4,
-  "createdAt": "2026-12-08T12:00:00.000Z",
-  "updatedAt": "2026-12-08T12:00:00.000Z"
-}
-```
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `_id` | `string` | Unique 24-character MongoDB ObjectId of the Document Liveness record. |
+| `client` | `string \| object` | Owning client ID (or populated object). |
+| `appRegistration` | `string \| object` | Optional reference to an associated `AppRegistration`. |
+| `documentValidation` | `string` | Optional reference to a linked `DocumentValidation`. |
+| `imageSaved` | `boolean` | Whether the submitted image was persisted in private storage. |
+| `imageUrl` | `string \| null` | Time-limited presigned image URL when `imageSaved` is `true`; `null` otherwise. |
+| `isLive` | `boolean` | Overall authenticity verdict (`true` iff every enabled pipeline passes its calibration threshold). |
+| `aggregatedScore` | `number` | Minimum liveness probability across all enabled pipelines (`0`–`1`). |
+| `chargesCount` | `number` | Number of enabled pipelines billed (`1`–`4`). |
+| `aggregateWarnings` | `string[]` | Deduplicated advisory warnings (`DOCUMENT_CROPPED`, `COLORLESS_DOCUMENT`, `FORENSIC_REPORT_UNAVAILABLE`). |
+| `screenReplayScore` / `screenReplayProbability` | `number` | Screen Replay liveness score (`0`–`1`). |
+| `printedCopyScore` / `printedCopyProbability` | `number` | Printed Copy liveness score (`0`–`1`). |
+| `portraitSubstitutionScore` / `portraitSubstitutionProbability` | `number` | Portrait Substitution liveness score (`0`–`1`). |
+| `digitalManipulationScore` / `digitalManipulationProbability` | `number` | Digital Manipulation liveness score (`0`–`1`). |
+| `decisionConfidence` | `object` | Calibrated confidence (`0`–`1`) per enabled pipeline plus `overall`. |
+| `forensicAnalysis` | `object \| null` | Optional structured AI forensic report (`{ summary, suspiciousRegions, visualIndicators, recommendation }`) when `includeForensicReport: true`. |
+| `rawResponse` | `object` | Per-pipeline breakdown (`pipeline_results[]`, `charges_count`, `aggregate_liveness_probability`, `aggregate_is_live`, `aggregate_image_quality_warnings`). |
+| `createdAt` / `updatedAt` | `string` | ISO 8601 timestamps. |

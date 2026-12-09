@@ -10,6 +10,7 @@ const sidebars = {
 			label: "Services",
 			collapsible: false,
 			items: [
+				{ type: "doc", id: "smartcheck/smartcheck", label: "SmartCheck" },
 				{
 					type: "category",
 					label: "SmartBatch",
@@ -121,6 +122,7 @@ const sidebars = {
 					],
 				},
 				{ type: "doc", id: "smartenroll/smartenroll-api-companion", label: "SmartEnroll — Guide API" },
+				{ type: "doc", id: "getting-started/data-retention", label: "Conservation des données" },
 			],
 		},
 		{
@@ -278,10 +280,19 @@ const sidebars = {
 		{
 			type: "category",
 			label: "Permis de conduire",
-			collapsible: false,
+			link: {
+				type: "doc",
+				id: "driver-validation/driver-verification",
+			},
+			collapsible: true,
+			collapsed: true,
 			items: [
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 Colombie — RUNT permis (Premium)" },
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 Colombie — RUNT permis (Basique)" },
 				{ type: "doc", id: "driver-validation/chile-driver-license", label: "🇨🇱 Chili — Permis de conduire" },
 				{ type: "doc", id: "driver-validation/peru-driver-license", label: "🇵🇪 Pérou — Permis de conduire" },
+				{ type: "doc", id: "driver-validation/florida-driver-license", label: "🇺🇸 Floride — Permis de conduire" },
+				{ type: "doc", id: "driver-validation/kansas-driver-license", label: "🇺🇸 Kansas — Permis de conduire" },
 				{ type: "doc", id: "driver-validation/ontario-driver-license", label: "🇨🇦 Ontario — Permis de conduire" },
 			],
 		},
@@ -325,8 +336,6 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-values-by-plate", label: "🇨🇴 Fasecolda — valeur par plaque" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-vehicle-by-code", label: "🇨🇴 Fasecolda — valeur par code" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-claims-verification", label: "🇨🇴 Fasecolda — sinistres" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 RUNT — Permis (Premium)" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 RUNT — Permis (Basic)" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate", label: "🇨🇴 RUNT — véhicule par plaque (complet)" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate-only", label: "🇨🇴 RUNT — véhicule par plaque uniquement" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-sibga-vehicle-valuation", label: "🇨🇴 SIBGA — valeur commerciale" },
@@ -361,6 +370,8 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-v3", label: "🇵🇪 Pérou — Véhicule par plaque (v3)" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-insurance", label: "🇵🇪 Pérou — Assurance SOAT" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-setare-arequipa", label: "🇵🇪 Pérou — Permis taxi SETARE Arequipa" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-citv", label: "🇵🇪 Pérou — Inspection technique (CITV)" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-sat-captura", label: "🇵🇪 Pérou — Ordre de capture (SAT Lima)" },
 					],
 				},
 			],
@@ -368,6 +379,10 @@ const sidebars = {
 		{
 			type: "category",
 			label: "ANTÉCÉDENTS",
+			link: {
+				type: "doc",
+				id: "background-check",
+			},
 			collapsible: false,
 			items: [
 				{ type: "doc", id: "background-check/brazil", label: "🇧🇷 Brésil", key: "background-check-brazil" },
@@ -1218,8 +1233,15 @@ const sidebars = {
 		{
 			type: "category",
 			label: "Permis de conduire",
-			collapsible: false,
+			link: {
+				type: "doc",
+				id: "driver-validation/driver-verification",
+			},
+			collapsible: true,
+			collapsed: true,
 			items: [
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 Colombie — RUNT permis (Premium)" },
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 Colombie — RUNT permis (Basique)" },
 				{ type: "doc", id: "driver-validation/chile-driver-license", label: "🇨🇱 Chili — Permis de conduire" },
 				{ type: "doc", id: "driver-validation/peru-driver-license", label: "🇵🇪 Pérou — Permis de conduire" },
 				{ type: "doc", id: "driver-validation/ontario-driver-license", label: "🇨🇦 Ontario — Permis de conduire" },
@@ -1265,8 +1287,6 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-values-by-plate", label: "🇨🇴 Fasecolda — valeur par plaque" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-vehicle-by-code", label: "🇨🇴 Fasecolda — valeur par code" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-claims-verification", label: "🇨🇴 Fasecolda — sinistres" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 RUNT — Permis (Premium)" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 RUNT — Permis (Basic)" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate", label: "🇨🇴 RUNT — véhicule par plaque (complet)" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate-only", label: "🇨🇴 RUNT — véhicule par plaque uniquement" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-sibga-vehicle-valuation", label: "🇨🇴 SIBGA — valeur commerciale" },
@@ -1301,6 +1321,8 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-v3", label: "🇵🇪 Pérou — Véhicule par plaque (v3)" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-insurance", label: "🇵🇪 Pérou — Assurance SOAT" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-setare-arequipa", label: "🇵🇪 Pérou — Permis taxi SETARE Arequipa" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-citv", label: "🇵🇪 Pérou — Inspection technique (CITV)" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-sat-captura", label: "🇵🇪 Pérou — Ordre de capture (SAT Lima)" },
 					],
 				},
 			],
@@ -1308,6 +1330,10 @@ const sidebars = {
 		{
 			type: "category",
 			label: "ANTÉCÉDENTS",
+			link: {
+				type: "doc",
+				id: "background-check",
+			},
 			collapsible: false,
 			items: [
 				{ type: "doc", id: "background-check/brazil", label: "🇧🇷 Brésil", key: "background-check-brazil" },
@@ -2146,8 +2172,15 @@ const sidebars = {
 		{
 			type: "category",
 			label: "Permis de conduire",
-			collapsible: false,
+			link: {
+				type: "doc",
+				id: "driver-validation/driver-verification",
+			},
+			collapsible: true,
+			collapsed: true,
 			items: [
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 Colombie — RUNT permis (Premium)" },
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 Colombie — RUNT permis (Basique)" },
 				{ type: "doc", id: "driver-validation/chile-driver-license", label: "🇨🇱 Chili — Permis de conduire" },
 				{ type: "doc", id: "driver-validation/chile-driver-license-block", label: "🇨🇱 Chili — Blocage permis de conduire (Registro Civil)" },
 				{ type: "doc", id: "driver-validation/peru-driver-license", label: "🇵🇪 Pérou — Permis de conduire" },
@@ -2194,8 +2227,6 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-values-by-plate", label: "🇨🇴 Fasecolda — valeur par plaque" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-vehicle-by-code", label: "🇨🇴 Fasecolda — valeur par code" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-claims-verification", label: "🇨🇴 Fasecolda — sinistres" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 RUNT — Permis (Premium)" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 RUNT — Permis (Basic)" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate", label: "🇨🇴 RUNT — véhicule par plaque (complet)" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate-only", label: "🇨🇴 RUNT — véhicule par plaque uniquement" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-sibga-vehicle-valuation", label: "🇨🇴 SIBGA — valeur commerciale" },
@@ -2230,6 +2261,8 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-v3", label: "🇵🇪 Pérou — Véhicule par plaque (v3)" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-insurance", label: "🇵🇪 Pérou — Assurance SOAT" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-setare-arequipa", label: "🇵🇪 Pérou — Permis taxi SETARE Arequipa" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-citv", label: "🇵🇪 Pérou — Inspection technique (CITV)" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-sat-captura", label: "🇵🇪 Pérou — Ordre de capture (SAT Lima)" },
 					],
 				},
 			],
@@ -2237,6 +2270,10 @@ const sidebars = {
 		{
 			type: "category",
 			label: "ANTÉCÉDENTS",
+			link: {
+				type: "doc",
+				id: "background-check",
+			},
 			collapsible: false,
 			items: [
 				{ type: "doc", id: "background-check/brazil", label: "🇧🇷 Brésil", key: "background-check-brazil" },
