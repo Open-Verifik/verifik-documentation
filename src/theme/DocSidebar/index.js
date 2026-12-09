@@ -289,7 +289,17 @@ function countryName(flag, locale) {
 	}
 	if (flag === "🌎") return "LATAM";
 	const iso = ISO_BY_FLAG[flag];
-	if (!iso || iso === "EU") return flag === "🇪🇺" ? "European Union" : "Global";
+	if (flag === "🇪🇺") {
+		return {
+			es: "Unión Europea",
+			fr: "Union européenne",
+			pt: "União Europeia",
+			ko: "유럽 연합",
+			ja: "欧州連合",
+			"zh-CN": "欧盟",
+		}[locale] || "European Union";
+	}
+	if (!iso) return "Global";
 	try {
 		return new Intl.DisplayNames([locale], { type: "region" }).of(iso);
 	} catch {
