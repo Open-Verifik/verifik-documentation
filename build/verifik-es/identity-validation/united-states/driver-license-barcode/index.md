@@ -3,110 +3,39 @@
 > Decodifica y valida códigos de barras PDF417 de licencias de conducir e identificaciones de los 50 estados de EE. UU. y territorios según el estándar ANSI/AAMVA v01-v10, incluyendo validación REAL ID.
 > Canonical docs: https://docs.verifik.co/verifik-es/identity-validation/united-states/driver-license-barcode/
 
-La API de **Código de Barras de Licencia de Conducir de EE. UU.** de Verifik procesa, decodifica y audita códigos bidimensionales **PDF417** presentes en el reverso de licencias de conducir e identificaciones estatales emitidas en los 50 estados de Estados Unidos, Washington D.C., territorios estadounidenses y provincias de Canadá.
-
-Compatible con las versiones **01 a la 10 del estándar ANSI/AAMVA**, la API extrae más de 30 elementos de datos normalizados, mapea el código de emisor (IIN de 6 dígitos) contra la jurisdicción oficial, calcula flags de mayoría de edad (`age`, `isUnder18`, `isUnder21`), detecta fechas de vencimiento y audita el cumplimiento normativo **REAL ID**.
-
----
-
-## Casos de Uso
-
-- **Onboarding Digital Móvil y Web:** Extracción automática de nombres, dirección, fecha de nacimiento y número de licencia a partir de la captura del reverso del documento, eliminando la digitación manual.
-- **Verificación de Edad en Comercios Regulados:** Comprobación rigurosa de mayoría de edad para plataformas de apuestas en línea, alcohol o servicios restringidos.
-- **Validación Normativa REAL ID:** Confirmación de identificaciones certificadas bajo la ley federal REAL ID para acreditación de identidad.
-
----
-
 ### Endpoint
 
-```http
-POST https://api.verifik.co/v2/usa/driver-license/barcode
-```
+**POST** `https://api.verifik.co/v2/usa/driver-license/barcode`
+
+Decodifica y valida códigos de barras PDF417 de licencias de conducir e identificaciones de los 50 estados de EE. UU. y territorios según el estándar ANSI/AAMVA v01-v10, incluyendo validación REAL ID.
 
 ### Headers
 
-| Nombre | Valor | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `Accept` | `application/json` | Sí | Formato de respuesta JSON |
-| `Content-Type` | `application/json` | Sí | Formato de envío JSON |
-| `Authorization` | `Bearer <token>` | Sí | Token JWT de autenticación en Verifik |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Body Parameters
 
-| Parámetro | Tipo | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `rawBarcode` | string | **Condicional** | Contenido en texto sin formato del código de barras PDF417 (con encabezado ANSI/AAMVA). Requerido si no se envía `backImage`. |
-| `backImage` | string | **Condicional** | Imagen del reverso de la licencia con el código de barras legible en formato Base64 o URL HTTPS. Requerido si no se envía `rawBarcode`. |
-| `licenseNumber` | string | No | Número de licencia para comprobación adicional de consistencia. |
-| `state` | string | No | Código postal de 2 letras del estado emisor (ej. `CA`, `FL`, `TX`, `NY`). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `rawBarcode` | `string` | Conditional | — | Contenido en texto sin formato del código de barras PDF417 (con encabezado ANSI/AAMVA). Requerido si no se envía backImage. |
+| `backImage` | `string` | Conditional | — | Imagen del reverso de la licencia con el código de barras legible en formato Base64 o URL HTTPS. Requerido si no se envía rawBarcode. Example: `data:image/jpeg;base64,/9j/4AAQSkZJRg...`. |
+| `licenseNumber` | `string` | No | — | Número de licencia para comprobación adicional de consistencia. |
+| `state` | `string` | No | — | Código postal de 2 letras del estado emisor (ej. CA, FL, TX, NY). |
 
----
+### Example Request Body
 
-### Request
-
-#### Node.js (JavaScript)
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "POST",
-  url: "https://api.verifik.co/v2/usa/driver-license/barcode",
-  headers: {
-    Accept: "application/json",
-    "Content-Type": "application/json",
-    Authorization: "Bearer <tu_token>",
-  },
-  data: {
-    backImage: "data:image/jpeg;base64,/9j/4AAQSkZJRg...",
-    state: "CA",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(JSON.stringify(data, null, 2));
-} catch (error) {
-  console.error("Error al decodificar código AAMVA:", error.response?.data || error.message);
+```json
+{
+  "backImage": "data:image/jpeg;base64,/9j/4AAQSkZJRg...",
+  "state": "CA"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/usa/driver-license/barcode"
-headers = {
-    "Accept": "application/json",
-    "Content-Type": "application/json",
-    "Authorization": "Bearer <tu_token>"
-}
-payload = {
-    "backImage": "data:image/jpeg;base64,/9j/4AAQSkZJRg...",
-    "state": "CA"
-}
-
-response = requests.post(url, headers=headers, json=payload)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/usa/driver-license/barcode" \
-  -H "Accept: application/json" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer <tu_token>" \
-  -d '{
-    "backImage": "data:image/jpeg;base64,/9j/4AAQSkZJRg...",
-    "state": "CA"
-  }'
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Código AAMVA Decodificado)
 
@@ -161,6 +90,18 @@ curl -X POST "https://api.verifik.co/v2/usa/driver-license/barcode" \
 }
 ```
 
+La API de **Código de Barras de Licencia de Conducir de EE. UU.** de Verifik procesa, decodifica y audita códigos bidimensionales **PDF417** presentes en el reverso de licencias de conducir e identificaciones estatales emitidas en los 50 estados de Estados Unidos, Washington D.C., territorios estadounidenses y provincias de Canadá.
+
+Compatible con las versiones **01 a la 10 del estándar ANSI/AAMVA**, la API extrae más de 30 elementos de datos normalizados, mapea el código de emisor (IIN de 6 dígitos) contra la jurisdicción oficial, calcula flags de mayoría de edad (`age`, `isUnder18`, `isUnder21`), detecta fechas de vencimiento y audita el cumplimiento normativo **REAL ID**.
+
+---
+
+## Casos de Uso
+
+- **Onboarding Digital Móvil y Web:** Extracción automática de nombres, dirección, fecha de nacimiento y número de licencia a partir de la captura del reverso del documento, eliminando la digitación manual.
+- **Verificación de Edad en Comercios Regulados:** Comprobación rigurosa de mayoría de edad para plataformas de apuestas en línea, alcohol o servicios restringidos.
+- **Validación Normativa REAL ID:** Confirmación de identificaciones certificadas bajo la ley federal REAL ID para acreditación de identidad.
+
 ---
 
 ## Perfiles de Prueba Sandbox
@@ -182,3 +123,13 @@ Utilice los siguientes parámetros de prueba en modo Sandbox para simular cada e
 | **Licencia REAL ID de California Válida** | `licenseNumber: "D1234567"`, `state: "CA"` (o `rawBarcode` de ejemplo) | `200 OK` — `verdict: "decoded"`, `firstName: "JOHN"`, `lastName: "DOE"`, `iin: "636014"`, `issuerName: "California"`, `isRealIdCompliant: true` |
 | **Código de Barras Ilegible / Inválido** | `licenseNumber: "UNREADABLE"` o `rawBarcode: "INVALID"` | `404 Not Found` — `code: "NotFound"`, `message: "unreadable_barcode"` |
 | **Parámetros Faltantes** | Omitir `rawBarcode`, `backImage` y `licenseNumber` | `409 Conflict` — `code: "MissingParameter"` |
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/usa/driver-license/barcode
+```
+
+- Body params: `rawBarcode`, `backImage`, `licenseNumber`, `state`

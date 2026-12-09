@@ -3,68 +3,80 @@ id: actualizar-una-validacion-documento
 title: Actualizar una Validación de Documento
 description: Actualiza un registro de validación de documento existente
 slug: /resources/actualizar-una-validacion-documento
+hide_table_of_contents: true
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### Endpoint
+# Actualizar una Validación de Documento
 
-**PUT** `https://api.verifik.co/v2/document-validations/{id}`
-
-Método para actualizar una Validación de Documento existente. Para que el servicio funcione, se requiere el parámetro `id`, que se genera cuando se crea correctamente una Validación de Documento.
+<ApiEndpointWorkbench
+	method="PUT"
+	baseUrl="https://api.verifik.co"
+	path="/v2/document-validations/{id}"
+	title="Actualizar una Validación de Documento"
+	summary="Método para actualizar una Validación de Documento existente. Para que el servicio funcione, se requiere el parámetro id, que se genera cuando se crea correctamente una Validación de Documento."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Request payload format."
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "Your Verifik JWT Bearer token."
+		}
+	]}
+	pathParams={[
+		{
+			"name": "id",
+			"type": "string",
+			"required": true,
+			"description": "Unique id path parameter."
+		}
+	]}
+	bodyParams={[
+		{
+			"name": "status",
+			"type": "string",
+			"required": false,
+			"description": "Requerido: No Actualiza el estado de la validación"
+		},
+		{
+			"name": "documentData",
+			"type": "object",
+			"required": false,
+			"description": "Requerido: No Actualiza los campos de datos del documento"
+		}
+	]}
+	sampleParams={{"id":"id_123456"}}
+	responses={[
+		{
+			"status": 400,
+			"id": "400-0",
+			"label": "Error",
+			"body": {
+				"error": "Method not allowed",
+				"message": "method_not_set"
+			}
+		}
+	]}
+/>
 
 :::warning
 La funcionalidad de actualización de Validaciones de Documento actualmente no está implementada en el sistema. Este endpoint devolverá un error "method_not_set" si se invoca.
 :::
 
-### Encabezados
+### Notas Importantes
 
-#### Content-Type
-
-Tipo: String  
-Requerido: Sí
-
-`application/json`
-
-#### Authorization
-
-Tipo: String  
-Requerido: Sí
-
-`Bearer {YOUR_ACCESS_TOKEN}`
-
-### Parámetros de Ruta
-
-#### `id`
-
-Tipo: string  
-Requerido: Sí
-
-El identificador único de la validación de documento a actualizar.
-
-### Parámetros del Cuerpo
-
-#### `status`
-
-Tipo: string  
-Requerido: No
-
-Actualiza el estado de la validación
-
-#### `documentData`
-
-Tipo: object  
-Requerido: No
-
-Actualiza los campos de datos del documento
-
-#### `riskScore`
-
-**Tipo:** number  
-**Requerido:** No
-
-Actualiza el puntaje de evaluación de riesgo
+-   **Actualización no disponible**: La funcionalidad de actualización de Validaciones de Documento actualmente no está implementada en el sistema.
+-   **Métodos alternativos**: Para modificar los datos de una validación de documento, puede que necesites:
+    -   Crear un nuevo registro de Validación de Documento
+    -   Usar el endpoint de validación de nombres (`PUT /document-validations/{id}/validate`) para actualizaciones específicas
+    -   Contactar a soporte para actualizaciones manuales si es necesario
 
 ### Notas Importantes
 
@@ -74,25 +86,16 @@ Actualiza el puntaje de evaluación de riesgo
     -   Usar el endpoint de validación de nombres (`PUT /document-validations/{id}/validate`) para actualizaciones específicas
     -   Contactar a soporte para actualizaciones manuales si es necesario
 
-### Ejemplo de Respuesta
+<details>
+<summary>Referencia Markdown en texto plano</summary>
 
-<Tabs groupId="status">
-<TabItem value="error" label="Error">
+### Endpoint
 
-```json
-{
-    "error": "Method not allowed",
-    "message": "method_not_set"
-}
+```
+PUT https://api.verifik.co/v2/document-validations/{id}
 ```
 
-</TabItem>
-</Tabs>
+- Path params: `id`
+- Body params: `status`, `documentData`
 
-### Notas Importantes
-
--   **Actualización no disponible**: La funcionalidad de actualización de Validaciones de Documento actualmente no está implementada en el sistema.
--   **Métodos alternativos**: Para modificar los datos de una validación de documento, puede que necesites:
-    -   Crear un nuevo registro de Validación de Documento
-    -   Usar el endpoint de validación de nombres (`PUT /document-validations/{id}/validate`) para actualizaciones específicas
-    -   Contactar a soporte para actualizaciones manuales si es necesario
+</details>

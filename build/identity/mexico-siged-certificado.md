@@ -3,67 +3,38 @@
 > Validate a Mexican electronic education certificate by folio against the official education-certificate registry.
 > Canonical docs: https://docs.verifik.co/identity/mexico-siged-certificado/
 
-Validates a Mexican electronic education certificate by folio against the official education-certificate registry. Optionally send `fullName` or `curp` to confirm the certificate belongs to that person. When both are sent, `curp` wins. A mismatch returns **409** `name_mismatch`.
-
-This checks the certificate record. It does not prove identity on its own. For a CURP civil record, see [Mexican Citizen (CURP)](/identity/mexico). For a professional license, see [Professional License](/identity/mexico-cedula-profesional).
-
-## API reference
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/mx/siged/certificado
-```
+**GET** `https://api.verifik.co/v2/mx/siged/certificado`
 
-A match returns `folio`, `fullName`, `status`, `certificateType`, `career`, `institution`, `level`, `studyType`, `average`, `averageText`, `periodStart`, `periodEnd`, `registrationDate`, `laborTraining`, `federalEntity`, and `issueDate`. Empty fields are `null`.
+A match returns folio, fullName, status, certificateType, career, institution, level, studyType, average, averageText, periodStart, periodEnd, registrationDate, laborTraining, federalEntity, and issueDate. Empty fields are null.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `folio` | string | Yes | Folio printed on the electronic certificate. 4–64 characters. | `SIGED10000001` |
-| `fullName` | string | No | Expected full name. A mismatch returns 409 `name_mismatch`. Ignored when `curp` is also sent. 3–160 characters. | `Ana Lopez Ruiz` |
-| `curp` | string | No | CURP of the person. When sent, it overrides `fullName`. 17–18 characters. | `LOPE900501HDFGRN01` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `folio` | `string` | Yes | — | Folio printed on the electronic certificate. 4–64 characters. Example: `SIGED10000001`. |
+| `fullName` | `string` | No | — | Expected full name. A mismatch returns 409 name_mismatch. Ignored when curp is also sent. 3–160 characters. Example: `Ana Lopez Ruiz`. |
+| `curp` | `string` | No | — | CURP of the person. When sent, it overrides fullName. 17–18 characters. Example: `LOPE900501HDFGRN01`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/siged/certificado", {
-  params: {
-    folio: "SIGED10000001",
-    fullName: "Ana Lopez Ruiz",
-  },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "folio": "SIGED10000001",
+  "fullName": "Ana Lopez Ruiz",
+  "curp": "LOPE900501HDFGRN01"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/siged/certificado"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"folio": "SIGED10000001", "fullName": "Ana Lopez Ruiz"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-To check the holder by CURP, send `folio` and `curp` and omit `fullName`.
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -132,6 +103,12 @@ To check the holder by CURP, send `folio` and `curp` and omit `fullName`.
 }
 ```
 
+Validates a Mexican electronic education certificate by folio against the official education-certificate registry. Optionally send `fullName` or `curp` to confirm the certificate belongs to that person. When both are sent, `curp` wins. A mismatch returns **409** `name_mismatch`.
+
+This checks the certificate record. It does not prove identity on its own. For a CURP civil record, see [Mexican Citizen (CURP)](/identity/mexico). For a professional license, see [Professional License](/identity/mexico-cedula-profesional).
+
+## API reference
+
 ### Notes
 
 - `folio` is required. `fullName` and `curp` are optional owner checks. When both are sent, `curp` is used and `fullName` is ignored.
@@ -144,3 +121,13 @@ To check the holder by CURP, send `folio` and `curp` and omit `fullName`.
 - A missing `folio` returns **409** `MissingParameter`.
 - When the registry cannot be reached, the response is **409** `Endpoint_out_of_service`. Retry later.
 - Related: [Mexican Citizen (CURP)](/identity/mexico), [Professional License](/identity/mexico-cedula-profesional), [Health Worker License](/identity/mexico-health-worker).
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/siged/certificado
+```
+
+- Query params: `folio`, `fullName`, `curp`

@@ -1,105 +1,41 @@
 # Listar centros de costo
 
 > Lista los centros de costo de tu cuenta, con filtros opcionales de estado, país y página.
-
 > Canonical docs: https://docs.verifik.co/verifik-es/resources/centros-de-costo/listar-centros-de-costo/
+
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/cost-centers`
 
 Devuelve los centros de costo de tu cuenta. El orden es por país y luego por nombre.
 
-#### encabezados
+### Headers
 
-| Nombre        | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-#### parámetros de consulta
+### Query Parameters
 
-#### `active`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `active` | `boolean` | No | — | Requerido: No true devuelve solo los activos. false devuelve los inactivos. Si lo omites, devuelve ambos. |
+| `country` | `string` | No | — | Requerido: No Código de país ISO-2, por ejemplo ES. |
+| `page` | `number` | No | — | Requerido: No Número de página, desde 1. |
 
-**Tipo:** boolean
-**Requerido:** No
+### Example Query
 
-`true` devuelve solo los activos. `false` devuelve los inactivos. Si lo omites, devuelve ambos.
-
-#### `country`
-
-**Tipo:** string
-**Requerido:** No
-
-Código de país ISO-2, por ejemplo `ES`.
-
-#### `page`
-
-**Tipo:** number
-**Requerido:** No
-
-Número de página, desde 1.
-
-#### `limit`
-
-**Tipo:** number
-**Requerido:** No
-
-Elementos por página. 50 por defecto, hasta 100.
-
-### Ejemplo de solicitud
-
-#### cURL
-
-```bash
-curl "https://api.verifik.co/v2/cost-centers?active=true&country=ES&page=1&limit=50" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```json
+{
+  "active": true,
+  "country": "ES",
+  "page": 1,
+  "limit": 50
+}
 ```
 
-#### Node.js
-
-```javascript
-const axios = require("axios");
-
-const config = {
-  method: "get",
-  url: "https://api.verifik.co/v2/cost-centers",
-  headers: {
-    "Content-Type": "application/json",
-    "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-  },
-  params: {
-    active: true,
-    country: "ES",
-    page: 1,
-    limit: 50
-  }
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-response = requests.get(
-    "https://api.verifik.co/v2/cost-centers",
-    headers={"Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}"},
-    params={"active": "true", "country": "ES", "page": 1, "limit": 50},
-)
-
-print(response.json())
-```
-
-### Ejemplo de respuesta
+### Sample Responses
 
 #### 200 OK
 
@@ -124,15 +60,12 @@ print(response.json())
 }
 ```
 
-Cada elemento de `data` es un [objeto centro de costo](/verifik-es/resources/centros-de-costo/el-objeto-centro-de-costo).
+Referencia Markdown en texto plano
 
-## Respuestas de error
+### Endpoint
 
-Una consulta inválida, por ejemplo `limit` mayor que 100 o un `country` que no tiene dos letras:
-
-```json
-{
-  "message": "\"limit\" must be less than or equal to 100",
-  "code": "MissingParameter"
-}
 ```
+GET https://api.verifik.co/v2/cost-centers
+```
+
+- Query params: `active`, `country`, `page`

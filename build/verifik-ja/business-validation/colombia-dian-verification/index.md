@@ -3,71 +3,36 @@
 > コロンビア DIAN で NIT による企業の税務登録状態を確認します。GET /v2/co/company/dian。
 > Canonical docs: https://docs.verifik.co/verifik-ja/business-validation/colombia-dian-verification/
 
-Verifik の DIAN 確認 API は、公的データを用いてコロンビア企業の **税務当局（DIAN）** 登録状態を認証します。KYB（Know Your Business）の効率化、不正防止、規制要件への対応を支援します。
+### Endpoint
 
-コロンビアの企業・パートナー・ベンダーの税務ステータスと正当性を、迅速・安全・自動的に確認したいビジネス向けに構築しました。
+**GET** `https://api.verifik.co/v2/co/company/dian`
 
-## この API は何を検証しますか？
+アプリホストでも同一パス: GET https://verifik.app/v2/co/company/dian
 
-本 API は公式 **DIAN**（*Dirección de Impuestos y Aduanas Nacionales*）記録と直接接続し、以下を検証します。
+### Headers
 
--   **商号と NIT 番号**: *Número de Identificación Tributaria*（NIT）に対応します。
--   **税務ステータス**: DIAN における登録状態を返します。
--   **企業一致**: NIT と企業情報の一致、および有効な税務義務の確認。
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-## API リファレンス
+### Query Parameters
 
-### エンドポイント
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 必ず NIT。 |
+| `documentNumber` | `string` | Yes | — | 税 ID（NIT）。サーバー側で 空白除去；検証桁の有無は任意。API 検証上 最小 5 文字。 Example: `901708460`. |
 
-```
-GET https://api.verifik.co/v2/co/company/dian
-```
+### Example Query
 
-アプリホストでも同一パス: `GET https://verifik.app/v2/co/company/dian`
-
-### ヘッダー
-
-| 名前 | 値 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### パラメータ
-
-| 名前 | 型 | 必須 | 説明 |
-| --- | --- | --- | --- |
-| `documentType` | string | はい | 必ず **`NIT`**。 |
-| `documentNumber` | string | はい | 税 ID（NIT）。サーバー側で **空白除去**；検証桁の有無は任意。API 検証上 **最小 5 文字**。 |
-
-### リクエスト
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/company/dian", {
-  params: { documentType: "NIT", documentNumber: "901708460" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "documentType": "NIT",
+  "documentNumber": "901708460"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/company/dian"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "NIT", "documentNumber": "901708460"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### レスポンス
-
-200 成功時は **法人** または **自然人（persona natural）** の 2 パターンがあります。自然人の場合、Verifik が `nombreRazon` から氏名フィールドを分割します。
+### Sample Responses
 
 #### 200 - 法人
 
@@ -120,8 +85,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -133,6 +98,20 @@ print(r.json())
   "message": "documentType must be one of: [NIT]"
 }
 ```
+
+Verifik の DIAN 確認 API は、公的データを用いてコロンビア企業の **税務当局（DIAN）** 登録状態を認証します。KYB（Know Your Business）の効率化、不正防止、規制要件への対応を支援します。
+
+コロンビアの企業・パートナー・ベンダーの税務ステータスと正当性を、迅速・安全・自動的に確認したいビジネス向けに構築しました。
+
+## この API は何を検証しますか？
+
+本 API は公式 **DIAN**（*Dirección de Impuestos y Aduanas Nacionales*）記録と直接接続し、以下を検証します。
+
+-   **商号と NIT 番号**: *Número de Identificación Tributaria*（NIT）に対応します。
+-   **税務ステータス**: DIAN における登録状態を返します。
+-   **企業一致**: NIT と企業情報の一致、および有効な税務義務の確認。
+
+## API リファレンス
 
 ### 注意
 
@@ -158,3 +137,13 @@ print(r.json())
 -   **自動コンプライアンス**: KYB チェックを効率化し不正を防止
 -   **即時結果**: 数秒で照会、リアルタイムオンボーディングに最適
 -   **信頼できるデータ**: 公式税務記録に基づく情報
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/company/dian
+```
+
+- Query params: `documentType`, `documentNumber`

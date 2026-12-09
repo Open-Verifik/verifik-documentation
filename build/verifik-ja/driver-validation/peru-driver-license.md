@@ -3,54 +3,36 @@
 > GET /v2/pe/driver-license により DNI でペルーの運転免許を照会します。公式記録で利用可能な場合、区分、状態、有効期限、制限、発行情報を返します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/driver-validation/peru-driver-license/
 
-### エンドポイント
+### Endpoint
 
-```
-GET https://api.verifik.co/v2/pe/driver-license
-```
+**GET** `https://api.verifik.co/v2/pe/driver-license`
 
-**DNI** によりペルーの **運転免許** を照会します（区分、状態、有効期限、制限など）。
+DNI によりペルーの 運転免許 を照会します（区分、状態、有効期限、制限など）。
 
-### ヘッダー (Headers)
+### Headers
 
-| 名前           | 値                 |
-| -------------- | ------------------ |
-| Accept         | `application/json` |
-| Authorization  | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### パラメータ
+### Query Parameters
 
-| 名前              | 型     | 必須     | 説明                         | 例         |
-| ----------------- | ------ | -------- | ---------------------------- | ---------- |
-| `documentType`    | string | **はい** | 書類種別。値: `DNI`.         | `DNI`      |
-| `documentNumber`  | string | **はい** | DNI 番号（6〜8 桁）。        | `10000001` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 書類種別。値: DNI. |
+| `documentNumber` | `string` | Yes | — | DNI 番号（6〜8 桁）。 Example: `10000001`. |
 
-### リクエスト (Request)
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v2/pe/driver-license', {
-  params: { documentType: 'DNI', documentNumber: '10000001' },
-  headers: { Accept: 'application/json', Authorization: 'Bearer <トークン>' },
-});
-console.log(data);
+```json
+{
+  "documentType": "DNI",
+  "documentNumber": "10000001"
+}
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {"Accept": "application/json", "Authorization": "Bearer <トークン>"}
-conn.request("GET", "/v2/pe/driver-license?documentType=DNI&documentNumber=10000001", headers=headers)
-print(conn.getresponse().read().decode("utf-8"))
-```
-
-### レスポンス (Response)
+### Sample Responses
 
 #### 200
 
@@ -81,7 +63,11 @@ print(conn.getresponse().read().decode("utf-8"))
         "status": "Vigente"
       }
     ],
-    "regulatoryCourses": [{ "hours": 6 }],
+    "regulatoryCourses": [
+      {
+        "hours": 6
+      }
+    ],
     "tickets": [],
     "sanctions": null
   },
@@ -115,3 +101,13 @@ print(conn.getresponse().read().decode("utf-8"))
 - `documentType=DNI` のみサポートされています。
 - `hasProcedureInProgress` は、`hasProcedureInProgressA` または `hasProcedureInProgressB` が進行中の免許手続きを示す場合に `true` になります。
 - **サンドボックスモード**: `documentNumber` **10000001**–**10000010**; `90040401` → **404**。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pe/driver-license
+```
+
+- Query params: `documentType`, `documentNumber`

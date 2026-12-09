@@ -1,68 +1,40 @@
 # Scan Prompt
 
 > OCR API with prompt-based text extraction for legal documents
-
 > Canonical docs: https://docs.verifik.co/verifik-zh/ocr-engines/scan-prompt/
+
 ### Endpoint
 
-```
-https://api.verifik.co/v2/ocr/scan-prompt
-```
+**POST** `https://api.verifik.co/v2/ocr/scan-prompt`
 
 Scan Prompt Document Scanning with AI Integration is a powerful tool designed to streamline the extraction of text from legal documents, supporting your Know Your Customer (KYC) process. This service harnesses advanced AI to automatically detect document types and utilizes proprietary technology for accurate data extraction.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Body Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `image` | string | Yes | Image in Base64 encoded format or a URL where the image is hosted. |
-| `cropFace` | boolean | No | If you want to crop the face out of the document, pass this as `true`. |
-| `documentType` | string | No | You could specify the documentType so the AI doesn't have to guess what document type are we extracting. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `image` | `string` | Yes | — | Image in Base64 encoded format or a URL where the image is hosted. Example: `data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...`. |
+| `cropFace` | `boolean` | No | — | If you want to crop the face out of the document, pass this as true. |
+| `documentType` | `string` | No | — | You could specify the documentType so the AI doesn't have to guess what document type are we extracting. Example: `DNI`. |
 
-### Request
+### Example Request Body
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.post("https://api.verifik.co/v2/ocr/scan-prompt", {
-  image: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...",
-  cropFace: true,
-  documentType: "DNI"
-}, {
-  headers: {
-    "Content-Type": "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/ocr/scan-prompt"
-headers = {"Content-Type": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-payload = {
-    "image": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...",
-    "cropFace": True,
-    "documentType": "DNI"
+```json
+{
+  "image": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...",
+  "cropFace": true,
+  "documentType": "DNI"
 }
-r = requests.post(url, json=payload, headers=headers)
-print(r.json())
 ```
 
-### Response
+### Sample Responses
 
 #### 200
 
@@ -134,10 +106,20 @@ When `documentType` is `CC` (Colombian cédula) or `DRCC` (Colombian driver's li
 - A cédula sent as `DRCC` is the same in the other direction.
 - A passport, a vehicle card (`TLCC`), or a classification that could not run is `UNKNOWN`, with `isMatch` false.
 
-The same scan can continue into a SmartCheck from [Smart Agent](https://ai.verifik.co). The photo is read, and a check configured on that document type, such as the Colombian cédula lookup, can run from the number OCR extracted.
+The same scan can continue into a SmartCheck from [SmartScan](https://ai.verifik.co/smart-enroll/smart-scan). The photo is read, and a check configured on that document type, such as the Colombian cédula lookup, can run from the number OCR extracted.
 
 ### Notes
 
 - Use Base64 encoded images or direct URLs for the `image` parameter.
 - The `cropFace` parameter helps improve accuracy by focusing on document content.
 - Specify `documentType` when you know the document type for better results.
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/ocr/scan-prompt
+```
+
+- Body params: `image`, `cropFace`, `documentType`

@@ -3,59 +3,34 @@
 > 通过车辆车牌查询阿根廷 RTO 检验记录。
 > Canonical docs: https://docs.verifik.co/verifik-zh/vehicle-validation/argentina/rto/
 
-### 端点
+### Endpoint
 
-```
-GET https://api.verifik.co/v2/ar/rto
-```
+**GET** `https://api.verifik.co/v2/ar/rto`
 
 使用此端点通过车牌查询阿根廷 RTO 检验记录。响应包括检验结果、检验类型、检验与到期日期、证书、扩展类别、检验中心及警报类型。
 
-### 请求头
+### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 参数
+### Query Parameters
 
-| 名称 | 类型 | 必填 | 说明 |
-| ---- | ---- | -------- | ----------- |
-| `plate` | string | **Yes** | Mercosur 格式 `AA-123-BB`（以 `AA123BB` 发送，不含空格或标点）。 |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Mercosur 格式 AA-123-BB（以 AA123BB 发送，不含空格或标点）。 |
 
-### 请求
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v2/ar/rto', {
-  params: { plate: 'AA123BB' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-
-console.log(data);
+```json
+{
+  "plate": "AA123BB"
+}
 ```
 
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/ar/rto"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "AA123BB"}
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-### 响应
+### Sample Responses
 
 #### 200
 
@@ -132,3 +107,13 @@ print(response.json())
 
 - 当数据源返回可识别的日/月/年值时，日期字段会被标准化。
 - RTO 记录以 `inspections` 数组返回，以便处理同一车牌的多条记录。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/rto
+```
+
+- Query params: `plate`

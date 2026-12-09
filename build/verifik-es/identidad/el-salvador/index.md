@@ -3,110 +3,36 @@
 > Valida la identidad de personas en El Salvador con la API KYC de Verifik. Conecta con fuentes oficiales y verifica datos personales en segundos.
 > Canonical docs: https://docs.verifik.co/verifik-es/identidad/el-salvador/
 
-La API de Verificación de Identidad de Verifik te ayuda a autenticar ciudadanos salvadoreños usando datos oficiales del gobierno. Está diseñada para agilizar tus procesos de KYC (Conozca a su Cliente), prevenir fraudes y asegurar el cumplimiento normativo sin complicaciones.
-
-Creamos esta integración para empresas que necesitan una forma rápida, segura y automatizada de confirmar la verdadera identidad de usuarios, empleados o clientes.
-
-## ¿Qué valida esta API?
-
-Nuestra API se conecta directamente con registros oficiales para validar:
-
--   **Nombre Completo y Número DUI**: Soporta *Documento Único de Identidad* (DUI).
--   **Coincidencia de Identidad**: Verifica que el nombre proporcionado coincida con el número DUI.
--   **Verificación de Fecha de Nacimiento**: Valida que la fecha de nacimiento coincida con los registros oficiales.
-
-Al verificar estos detalles, puedes tener la certeza de que la persona con la que tratas es real y posee un documento válido, reduciendo significativamente el riesgo de suplantación y fraude.
-
-## Referencia de API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/sv/dui
-```
+**GET** `https://api.verifik.co/v2/sv/dui`
 
-### Encabezados
+Valida la identidad de personas en El Salvador con la API KYC de Verifik. Conecta con fuentes oficiales y verifica datos personales en segundos.
 
-| Nombre | Valor |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+### Headers
 
-### Parámetros
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| Nombre | Tipo | Requerido | Descripción |
-| --- | --- | --- | --- |
-| `documentNumber` | string | Sí | Número DUI sin espacios. |
-| `dateOfBirth` | string | Sí | Fecha de nacimiento en formato `DD/MM/YYYY`. |
+### Query Parameters
 
-### Solicitud
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | Número DUI sin espacios. Example: `123456789`. |
+| `dateOfBirth` | `string` | Yes | — | Fecha de nacimiento en formato DD/MM/YYYY. Example: `01/12/1995`. |
 
-#### Node.js
+### Example Query
 
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/sv/dui", {
-  params: { documentNumber: "123456789", dateOfBirth: "01/12/1995" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/sv/dui");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentNumber" => "123456789",
-    "dateOfBirth" => "01/12/1995"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/sv/dui?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/sv/dui"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "123456789", "dateOfBirth": "01/12/1995"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/sv/dui?documentNumber=123456789&dateOfBirth=01/12/1995"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
+```json
+{
+  "documentNumber": "123456789",
+  "dateOfBirth": "01/12/1995"
 }
 ```
 
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -116,7 +42,10 @@ func main() {
     "documentNumber": "123456789",
     "fullName": "Juan Pérez"
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "January 16, 2024 3:44 PM"
+  },
   "id": "SV001"
 }
 ```
@@ -143,10 +72,26 @@ func main() {
 
 ```json
 {
-    "code": "InternalServerError",
-    "message": "Server error."
+  "code": "InternalServerError",
+  "message": "Server error."
 }
 ```
+
+La API de Verificación de Identidad de Verifik te ayuda a autenticar ciudadanos salvadoreños usando datos oficiales del gobierno. Está diseñada para agilizar tus procesos de KYC (Conozca a su Cliente), prevenir fraudes y asegurar el cumplimiento normativo sin complicaciones.
+
+Creamos esta integración para empresas que necesitan una forma rápida, segura y automatizada de confirmar la verdadera identidad de usuarios, empleados o clientes.
+
+## ¿Qué valida esta API?
+
+Nuestra API se conecta directamente con registros oficiales para validar:
+
+-   **Nombre Completo y Número DUI**: Soporta *Documento Único de Identidad* (DUI).
+-   **Coincidencia de Identidad**: Verifica que el nombre proporcionado coincida con el número DUI.
+-   **Verificación de Fecha de Nacimiento**: Valida que la fecha de nacimiento coincida con los registros oficiales.
+
+Al verificar estos detalles, puedes tener la certeza de que la persona con la que tratas es real y posee un documento válido, reduciendo significativamente el riesgo de suplantación y fraude.
+
+## Referencia de API
 
 ### Notas
 
@@ -182,3 +127,13 @@ Nuestro servicio está monitoreado 24/7 para disponibilidad y ofrece controles d
 
 Verifik es una plataforma líder en verificación de identidad, cumplimiento y prevención de fraude en América Latina.
 Nuestras APIs automatizan procesos de KYC, KYB, AML y validación biométrica, conectando empresas con fuentes oficiales de datos en Colombia, México, Perú, Chile, Uruguay, Argentina, Brasil, El Salvador y más allá.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/sv/dui
+```
+
+- Query params: `documentNumber`, `dateOfBirth`

@@ -3,75 +3,41 @@
 > Retrieve a list of available scan prompt templates
 > Canonical docs: https://docs.verifik.co/ocr-engines/scan-prompt/list-of-scan-prompt-templates/
 
-Retrieve a list of available scan prompt templates. Super admins can see both system and client templates, while clients can only see their own templates and system templates.
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/ocr/scan-prompt/templates
-```
+**GET** `https://api.verifik.co/v2/ocr/scan-prompt/templates`
+
+Retrieve a list of available scan prompt templates. Clients see their own custom templates alongside Verifik system templates.
+
+- Free read call (0 credits)
+- System & Client Templates
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
 ### Query Parameters
 
-| Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
-| `documentType` | string | No | Filter templates by document type (e.g., "CC", "DNI") |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | No | — | Optional filter by document type (e.g. `CC`, `DNI`). |
 
-### Request
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/ocr/scan-prompt/templates',
-  params: {
-    documentType: 'CC' // Optional filter
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CC"
 }
 ```
 
-#### Python
+### Sample Responses
 
-```python
-import requests
+#### 200 OK
 
-url = "https://api.verifik.co/v2/ocr/scan-prompt/templates"
-headers = {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-}
-params = {
-    'documentType': 'CC'  # Optional filter
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-### Response
-
-#### 200
+List of matching system and client templates.
 
 ```json
 {
@@ -80,8 +46,15 @@ print(response.json())
       "_id": "template_id_123",
       "name": "CC - Escaneo de cédulas de Colombia",
       "description": "Template for scanning Colombian ID cards",
-      "documentTypes": ["CC"],
-      "fields": ["firstName", "lastName", "documentNumber", "dateOfBirth"],
+      "documentTypes": [
+        "CC"
+      ],
+      "fields": [
+        "firstName",
+        "lastName",
+        "documentNumber",
+        "dateOfBirth"
+      ],
       "prompt": "From the provided image of the legal document, extract the fields {{fields}} in {{format}} format.",
       "format": "json",
       "requiresBackSide": true,
@@ -93,8 +66,14 @@ print(response.json())
       "_id": "template_id_456",
       "name": "Custom CC Template",
       "description": "Custom template for CC documents",
-      "documentTypes": ["CC"],
-      "fields": ["firstName", "lastName", "documentNumber"],
+      "documentTypes": [
+        "CC"
+      ],
+      "fields": [
+        "firstName",
+        "lastName",
+        "documentNumber"
+      ],
       "prompt": "Extract these fields from the document: {{fields}} in {{format}} format.",
       "format": "json",
       "requiresBackSide": false,
@@ -107,7 +86,9 @@ print(response.json())
 }
 ```
 
-#### 401
+#### 401 Unauthorized
+
+Missing or invalid Bearer token.
 
 ```json
 {
@@ -123,3 +104,14 @@ print(response.json())
 - **Access Control**: Super admins see all templates, clients see their own and system templates
 - **System Templates**: Access to pre-configured system templates
 - **Client Templates**: Access to custom client-created templates
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ocr/scan-prompt/templates
+```
+
+- Headers: `Accept: application/json`, `Authorization: Bearer <token>`
+- Optional query params: `documentType`.

@@ -3,6 +3,7 @@ id: verificacion-antecendentes-colombia-rui
 title: Colombia — Clasificación RUI
 description: Consulta la clasificación del Registro Universal de Ingresos (RUI) en Ventanilla Social DNP vía GET /v2/co/rui.
 slug: /verificacion-antecendentes/verificacion-antecendentes-colombia-rui
+hide_table_of_contents: true
 keywords:
   - v2/co/rui
   - /v2/co/rui
@@ -22,6 +23,9 @@ keywords:
   - SISBEN
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -36,12 +40,94 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Colombia — Clasificación RUI
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/rui"
+	title="Colombia — Clasificación RUI"
+	summary="Este endpoint es solo GET (parámetros de consulta). También se acepta POST con los mismos campos en el body."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Uno de CC, CE, TI, PPT, PEP, RC.",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Número de documento sin espacios ni puntuación (5–15 caracteres).",
+			"example": "10000001"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"10000001"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"codMpio": "11001",
+					"departamento": "BOGOTA D.C.",
+					"documentNumber": "10000001",
+					"documentType": "CC",
+					"edad": "26",
+					"grupRui": "A",
+					"grupoIngresos": "Solo ingreso estimado",
+					"municipio": "BOGOTA",
+					"nivelRui": "A01",
+					"nombre": "MARIA ELENA LOPEZ GARCIA",
+					"sexo": "Femenino"
+				},
+				"signature": {
+					"dateTime": "August 10, 2026 8:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of [CC, CE, TI, PPT, PEP, RC]"
+			}
+		}
+	]}
+/>
 
 Verifik consulta el **Registro Universal de Ingresos (RUI)** en **Ventanilla Social DNP** usando **`documentType`** y **`documentNumber`**.
 
@@ -57,7 +143,14 @@ Este producto reemplaza la consulta SISBEN retirada (`GET /v2/co/sisben`). Use *
 - **Datos de la persona** — `nombre`, `sexo`, `edad` cuando existen
 - Identificadores del documento (`documentType`, `documentNumber`) y una respuesta **firmada** de Verifik
 
-## Referencia de la API
+## Notas
+
+- **Sandbox**: use los números de documento **`10000001`–`10000010`** (y los fixtures de error estándar del sandbox) para probar clasificaciones sin llamar a la fuente en vivo.
+- Trate las respuestas como **datos personales sensibles**; cumpla las normas de privacidad de Colombia.
+- La presencia de campos puede variar según la fuente; maneje siempre valores nulos en campos opcionales.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
 
 ### Endpoint
 
@@ -65,111 +158,6 @@ Este producto reemplaza la consulta SISBEN retirada (`GET /v2/co/sisben`). Use *
 GET https://api.verifik.co/v2/co/rui
 ```
 
-Este endpoint es **solo GET** (parámetros de consulta). También se acepta `POST` con los mismos campos en el body.
+- Query params: `documentType`, `documentNumber`
 
-### Encabezados
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parámetros
-
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentType` | string | sí | Uno de **`CC`**, **`CE`**, **`TI`**, **`PPT`**, **`PEP`**, **`RC`**. |
-| `documentNumber` | string | sí | Número de documento sin espacios ni puntuación (5–15 caracteres). |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/rui", {
-	params: {
-		documentType: "CC",
-		documentNumber: "10000001",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/rui"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "10000001"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"codMpio": "11001",
-		"departamento": "BOGOTA D.C.",
-		"documentNumber": "10000001",
-		"documentType": "CC",
-		"edad": "26",
-		"grupRui": "A",
-		"grupoIngresos": "Solo ingreso estimado",
-		"municipio": "BOGOTA",
-		"nivelRui": "A01",
-		"nombre": "MARIA ELENA LOPEZ GARCIA",
-		"sexo": "Femenino"
-	},
-	"signature": {
-		"dateTime": "August 10, 2026 8:00 PM",
-		"message": "Certified by Verifik.co"
-	}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "documentType must be one of [CC, CE, TI, PPT, PEP, RC]"
-}
-```
-
-  </TabItem>
-</Tabs>
-
-## Notas
-
-- **Sandbox**: use los números de documento **`10000001`–`10000010`** (y los fixtures de error estándar del sandbox) para probar clasificaciones sin llamar a la fuente en vivo.
-- Trate las respuestas como **datos personales sensibles**; cumpla las normas de privacidad de Colombia.
-- La presencia de campos puede variar según la fuente; maneje siempre valores nulos en campos opcionales.
+</details>

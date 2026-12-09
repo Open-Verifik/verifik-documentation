@@ -3,6 +3,80 @@
 > Consulta básica en RUES por NIT y categoría mediante GET /v3/co/rues.
 > Canonical docs: https://docs.verifik.co/verifik-es/business-validation/colombia-rues-v3/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v3/co/rues`
+
+GET por query: documentType=NIT, documentNumber y category obligatoria. Para el expediente completo, usar GET /v3/co/rues-complete.
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Debe ser NIT. |
+| `documentNumber` | `string` | Yes | — | Número de identificación tributaria (el servidor elimina signos). Example: `800096561`. |
+| `category` | `string` | Yes | — | Obligatoria. Una de RM, PROP, RUNEOL, RNT, ESAL, RESAL, JUEGOS, EXTRANJERAS. |
+
+### Example Query
+
+```json
+{
+  "documentType": "NIT",
+  "documentNumber": "800096561",
+  "category": "RM"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "businessName": "EJEMPLO SAS",
+    "documentNumber": "800096561",
+    "documentType": "NIT",
+    "fullNit": "800096561-7",
+    "location": "…",
+    "organizationType": "…",
+    "status": "ACTIVA",
+    "category": "RM",
+    "registration": "…",
+    "chamberCode": "…"
+  },
+  "signature": {
+    "dateTime": "January 16, 2024 3:44 PM",
+    "message": "Certified by Verifik.co"
+  }
+}
+```
+
+#### 404
+
+```json
+{
+  "code": "NotFound",
+  "message": "Record not found."
+}
+```
+
+#### 409
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "documentType must be [NIT]"
+}
+```
+
 Verifik consulta **RUES** (*Registro Único Empresarial y Social*) con **`NIT`**, **categoría** de registro y devuelve un **resumen** normalizado para esa línea. Es el endpoint **básico** **`/v3/co/rues`**; para el **expediente completo** usa **`/v3/co/rues-complete`**.
 
 ## ¿Cuál endpoint usar?
@@ -16,107 +90,6 @@ Verifik consulta **RUES** (*Registro Único Empresarial y Social*) con **`NIT`**
 
 Ver [Colombia — RUES expediente completo (v3)](/verifik-es/business-validation/rues-complete-v3).
 
-## Referencia de API
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v3/co/rues
-```
-
-**GET** por query: **`documentType`**=`NIT`, **`documentNumber`** y **`category`** obligatoria. Para el expediente **completo**, usar **`GET /v3/co/rues-complete`**.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parámetros
-
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentType` | string | sí | Debe ser **`NIT`**. |
-| `documentNumber` | string | sí | Número de identificación tributaria (el servidor elimina signos). |
-| `category` | string | sí | Obligatoria. Una de **`RM`**, **`PROP`**, **`RUNEOL`**, **`RNT`**, **`ESAL`**, **`RESAL`**, **`JUEGOS`**, **`EXTRANJERAS`**. |
-
-### Solicitud
-
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v3/co/rues", {
-	params: {
-		documentType: "NIT",
-		documentNumber: "800096561",
-		category: "RM",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v3/co/rues"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "NIT", "documentNumber": "800096561", "category": "RM"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Respuesta
-
-#### 200
-
-```json
-{
-	"data": {
-		"businessName": "EJEMPLO SAS",
-		"documentNumber": "800096561",
-		"documentType": "NIT",
-		"fullNit": "800096561-7",
-		"location": "…",
-		"organizationType": "…",
-		"status": "ACTIVA",
-		"category": "RM",
-		"registration": "…",
-		"chamberCode": "…"
-	},
-	"signature": {
-		"dateTime": "January 16, 2024 3:44 PM",
-		"message": "Certified by Verifik.co"
-	}
-}
-```
-
-#### 404
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-#### 409
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "documentType must be [NIT]"
-}
-```
-
 ## Casos de uso
 
 - Verificación **KYB** rápida
@@ -128,3 +101,13 @@ print(r.json())
 - **`/v2/co/rues`** es legado; nuevas integraciones en **v3**.
 - **`category`** es obligatoria. Valores permitidos: **`RM`**, **`PROP`**, **`RUNEOL`**, **`RNT`**, **`ESAL`**, **`RESAL`**, **`JUEGOS`**, **`EXTRANJERAS`**.
 - **`GET /v2/co/rues`** es un alias de este endpoint público y exige los mismos parámetros. El contrato antiguo de solo `nit` no está en el catálogo público.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/co/rues
+```
+
+- Query params: `documentType`, `documentNumber`, `category`

@@ -1,162 +1,55 @@
 # Retry Smart Batch row steps
 
 > Re-run specific step sequences on a single Smart Batch row while preserving results from all other steps.
-
 > Canonical docs: https://docs.verifik.co/smart-reports/retry-batch-row-steps/
-Clear and re-queue only specific `sequences` on a single row (`rowIndex`) of a `SmartBatch`, leaving every other step's stored output and every other row untouched. Both `rowIndex` and `sequences` are required.
-
-The server rejects the request with `409 Conflict` if the batch, target row, underlying `FeatureRunner` run, or run item is currently processing (`batch_is_processing`, `row_is_processing`, `run_is_processing`, `item_is_processing`).
 
 ### Endpoint
 
-```text
-POST https://api.verifik.co/v2/smart-batches/{id}/retry-steps
-```
+**POST** `https://api.verifik.co/v2/smart-batches/{id}/retry-steps`
 
-This endpoint is also reachable through the Smart-Agent proxy at `https://ai.verifik.co/v2/smart-batches/{id}/retry-steps` using your own per-client `Authorization: Bearer `. Shared x402 execution is blocked with `403 Forbidden`.
+This endpoint is also reachable through the Smart-Agent proxy at https://ai.verifik.co/v2/smart-batches/{id}/retry-steps using your own per-client Authorization: Bearer . Shared x402 execution is blocked with 403 Forbidden.
 
 ### Headers
 
-| Name            | Value                  | Description                              |
-| --------------- | ---------------------- | ---------------------------------------- |
-| `Content-Type`  | `application/json`     | Request payload format.                  |
-| `Authorization` | `Bearer ` | Client-scoped JWT (`authUser.clientId`). |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-### Parameters
+### Path Parameters
 
-| Name | Type   | Required | Description |
-| ---- | ------ | -------- | ----------- |
-| `id` | string | Yes      | `SmartBatch` ObjectId. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | SmartBatch ObjectId. |
 
-### Body
+### Body Parameters
 
-| Name        | Type      | Required | Description |
-| ----------- | --------- | -------- | ----------- |
-| `rowIndex`  | integer   | Yes      | `0`-based index (`>= 0`) of the row to partially retry. |
-| `sequences` | integer[] | Yes      | Step sequence numbers (`>= 0`, minimum `1`, maximum `200` items) to clear and re-execute on that row. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `rowIndex` | `integer` | Yes | — | 0-based index (>= 0) of the row to partially retry. Example: `2`. |
+| `sequences` | `integer[]` | Yes | — | Step sequence numbers (>= 0, minimum 1, maximum 200 items) to clear and re-execute on that row. |
 
-Unknown body keys or missing required fields are rejected by Joi validation with `409 MissingParameter`.
+### Example Path Parameters
 
-### Request
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-  const { data } = await axios.post(
-    `https://api.verifik.co/v2/smart-batches/${batchId}/retry-steps`,
-    {
-      rowIndex: 2,
-      sequences: [2, 3],
-    },
-    {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-$payload = [
-    "rowIndex" => 2,
-    "sequences" => [2, 3],
-];
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches/" . $batchId . "/retry-steps");
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-batch_id = "6801a2b3c4d5e6f7a8b9c0d3"
-url = f"https://api.verifik.co/v2/smart-batches/{batch_id}/retry-steps"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-payload = {
-    "rowIndex": 2,
-    "sequences": [2, 3],
-}
-
-response = requests.post(url, json=payload, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	batchID := "6801a2b3c4d5e6f7a8b9c0d3"
-	body, _ := json.Marshal(map[string]interface{}{
-		"rowIndex":  2,
-		"sequences": []int{2, 3},
-	})
-
-	req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/smart-batches/"+batchID+"/retry-steps", bytes.NewReader(body))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
+### Example Request Body
 
-```bash
-curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/retry-steps" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT" \
-  -d '{
-    "rowIndex": 2,
-    "sequences": [2, 3]
-  }'
+```json
+{
+  "rowIndex": 2,
+  "sequences": [
+    2,
+    3
+  ]
+}
 ```
 
-### Response
+### Sample Responses
 
 #### 200 OK
 
@@ -221,41 +114,9 @@ curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/r
 }
 ```
 
-#### 404 (Row)
+Clear and re-queue only specific `sequences` on a single row (`rowIndex`) of a `SmartBatch`, leaving every other step's stored output and every other row untouched. Both `rowIndex` and `sequences` are required.
 
-```json
-{
-  "message": "row_not_found",
-  "code": "NotFound"
-}
-```
-
-#### 409 (Processing)
-
-```json
-{
-  "message": "batch_is_processing",
-  "code": "Conflict"
-}
-```
-
-#### 409 (MissingParameter)
-
-```json
-{
-  "message": "\"sequences\" must contain at least 1 items",
-  "code": "MissingParameter"
-}
-```
-
-#### 422
-
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+The server rejects the request with `409 Conflict` if the batch, target row, underlying `FeatureRunner` run, or run item is currently processing (`batch_is_processing`, `row_is_processing`, `run_is_processing`, `item_is_processing`).
 
 ### Notes
 
@@ -272,3 +133,14 @@ curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/r
 - [Run a Smart Report](/smart-reports/run-a-smart-report)
 - [Retry failed Smart Batch rows](/smart-reports/retry-failed-batch-rows)
 - [Get Smart Batch progress](/smart-reports/get-smart-batch-progress)
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/smart-batches/{id}/retry-steps
+```
+
+- Path params: `id`
+- Body params: `rowIndex`, `sequences`

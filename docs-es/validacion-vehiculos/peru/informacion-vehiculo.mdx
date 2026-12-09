@@ -3,6 +3,7 @@ id: peru-informacion-vehiculo
 title: Perú - Información de Vehículo
 description: Consulta datos de vehículos peruanos por placa, incluidos identificadores y ficha técnica cuando estén disponibles mediante GET /v3/pe/vehiculo/placa.
 slug: /validacion-vehiculos/peru/informacion-vehiculo
+hide_table_of_contents: true
 keywords:
   - v3/pe/vehiculo/placa
   - /v3/pe/vehiculo/placa
@@ -11,12 +12,113 @@ keywords:
   - pe/vehiculo/placa
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Perú - Información de Vehículo
 
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v3/pe/vehiculo/placa"
+	title="Perú - Información de Vehículo"
+	summary="Consulta un vehículo peruano por plate (sin espacios ni puntos). La respuesta puede incluir brand, model, year, engineSerial, chasisSerial, vin, serial, color, status, owners y technicalSheet (engine, performance, dimensions) cuando estén disponibles. Útil para verificación, seguros, flotas y cumplimiento."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "plate",
+			"type": "string",
+			"required": true,
+			"description": "Número de placa a consultar, sin espacios ni puntos.",
+			"example": "ABC123"
+		}
+	]}
+	sampleQuery={{"plate":"ABC123"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"brand": "TOYOTA",
+					"chasisSerial": "CH000001",
+					"color": "PLATA METALICO",
+					"engineSerial": "EN000001",
+					"model": "COROLLA XLI",
+					"office": "LIMA",
+					"owners": [
+						"SANDBOX OWNER"
+					],
+					"plate": "ABC10001",
+					"serial": "CH000001",
+					"status": "EN CIRCULACION",
+					"technicalSheet": {
+						"engine": {
+							"engineDescription": "1.5L",
+							"fuel": "GASOLINA",
+							"powerHp": "105"
+						},
+						"performance": {
+							"cityConsumption": "12 km/L",
+							"highwayConsumption": "15 km/L"
+						},
+						"dimensions": {
+							"doors": "5",
+							"occupants": "7"
+						}
+					},
+					"vin": "CH000001",
+					"year": "2022"
+				},
+				"signature": {
+					"dateTime": "July 17, 2026 3:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing plate\n"
+			}
+		}
+	]}
+/>
+
 El servicio de Información de Vehículos Peruanos devuelve datos registrados para una placa (**`plate`**): marca, modelo, año, identificadores de motor y chasis, estado, propietarios cuando estén disponibles, y campos opcionales de ficha técnica.
+
+### Notas
+
+- `technicalSheet` puede ser `null` o estar parcialmente poblado cuando no hay datos técnicos coincidentes.
+- Placas de sandbox como `ABC10001`–`ABC10010` devuelven perfiles demo estables.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
 
 ### Endpoint
 
@@ -24,123 +126,6 @@ El servicio de Información de Vehículos Peruanos devuelve datos registrados pa
 GET https://api.verifik.co/v3/pe/vehiculo/placa
 ```
 
-Consulta un vehículo peruano por **`plate`** (sin espacios ni puntos). La respuesta puede incluir `brand`, `model`, `year`, `engineSerial`, `chasisSerial`, `vin`, `serial`, `color`, `status`, `owners` y `technicalSheet` (`engine`, `performance`, `dimensions`) cuando estén disponibles. Útil para **verificación**, **seguros**, **flotas** y **cumplimiento**.
+- Query params: `plate`
 
-### Headers
-
-| Nombre          | Valor              |
-| --------------- | ------------------ |
-| Accept | `application/json` |
-| Authorization   | `Bearer <token>`   |
-
-### Parámetros
-
-| Nombre    | Tipo   | Requerido | Descripción | Ejemplo |
-| --------- | ------ | --------- | ----------- | ------- |
-| `plate`   | string | **Sí**    | Número de placa a consultar, sin espacios ni puntos. | `ABC123` |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v3/pe/vehiculo/placa', {
-  params: { plate: 'ABC123' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v3/pe/vehiculo/placa"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "brand": "TOYOTA",
-    "chasisSerial": "CH000001",
-    "color": "PLATA METALICO",
-    "engineSerial": "EN000001",
-    "model": "COROLLA XLI",
-    "office": "LIMA",
-    "owners": ["SANDBOX OWNER"],
-    "plate": "ABC10001",
-    "serial": "CH000001",
-    "status": "EN CIRCULACION",
-    "technicalSheet": {
-      "engine": {
-        "engineDescription": "1.5L",
-        "fuel": "GASOLINA",
-        "powerHp": "105"
-      },
-      "performance": {
-        "cityConsumption": "12 km/L",
-        "highwayConsumption": "15 km/L"
-      },
-      "dimensions": {
-        "doors": "5",
-        "occupants": "7"
-      }
-    },
-    "vin": "CH000001",
-    "year": "2022"
-  },
-  "signature": {
-    "dateTime": "July 17, 2026 3:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing plate\n"
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Notas
-
-- `technicalSheet` puede ser `null` o estar parcialmente poblado cuando no hay datos técnicos coincidentes.
-- Placas de sandbox como `ABC10001`–`ABC10010` devuelven perfiles demo estables.
+</details>

@@ -4,6 +4,7 @@ title: "Bélgica — Consulta ao registro empresarial (KYB)"
 description: "A consulta ao registro empresarial de Bélgica verifica uma pessoa jurídica no registro oficial de empresas. Envie o número de registro ou o identificador fiscal (KBO / BCE / BE_VAT) em `documentNumber`. Use para onboarding KYB, diligência de fornecedores e triagem de contrapartes."
 sidebar_label: "🇧🇪 Bélgica — Registro empresarial"
 slug: "/business-validation/belgium-company-lookup"
+hide_table_of_contents: true
 keywords:
   - "v2/be/company"
   - "/v2/be/company"
@@ -13,10 +14,117 @@ keywords:
   - "belgium_api_company_lookup"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Bélgica — Consulta ao registro empresarial (KYB)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/be/company"
+	title="Bélgica — Consulta ao registro empresarial (KYB)"
+	summary="Consulte o registro oficial de empresas de Bélgica com documentNumber e um documentType opcional. Uma resposta bem-sucedida inclui a razão social, o status de registro, a data de constituição, o identificador fiscal (KBO / BCE / BE_VAT) e o endereço registrado. Use em um onboarding KYB ou na diligência de um fornecedor. O exemplo mostr…"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato da requisição"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato da resposta"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <seutoken>",
+			"required": true,
+			"description": "Token JWT de autenticação do cliente"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Número oficial de registro empresarial ou identificador fiscal (KBO / BCE / BE_VAT).",
+			"example": "0403446523"
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "Tipo de documento societário ou prefixo de registro. Exemplos aceitos: KBO, BCE, BE_VAT. Omita-o para enviar apenas o número oficial.",
+			"example": "KBO"
+		}
+	]}
+	sampleQuery={{"documentType":"KBO","documentNumber":"0403446523"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Registro encontrado)",
+			"body": {
+				"data": {
+					"documentType": "KBO",
+					"documentNumber": "0403446523",
+					"businessName": "Example BV",
+					"status": "ACTIVE",
+					"incorporationDate": "2014-03-18",
+					"taxIdentifier": "0403446523",
+					"address": {
+						"line1": "1 Example Street",
+						"locality": "Brussels",
+						"postalCode": "1000",
+						"country": "Belgium"
+					}
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (Parâmetro ausente)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404 (Não encontrado)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (Não autorizado)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (Registro indisponível)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official registry is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 A **consulta ao registro empresarial de Bélgica** verifica uma pessoa jurídica no registro oficial de empresas. Envie o número de registro ou o identificador fiscal (KBO / BCE / BE_VAT) em `documentNumber`. Use para onboarding KYB, diligência de fornecedores e triagem de contrapartes.
 
@@ -40,167 +148,6 @@ A **consulta ao registro empresarial de Bélgica** verifica uma pessoa jurídica
 
 ## Referência da API
 
-### Ponto de acesso
-
-```http
-GET https://api.verifik.co/v2/be/company
-```
-
-Consulte o registro oficial de empresas de Bélgica com `documentNumber` e um `documentType` opcional. Uma resposta bem-sucedida inclui a razão social, o status de registro, a data de constituição, o identificador fiscal (KBO / BCE / BE_VAT) e o endereço registrado. Use em um onboarding KYB ou na diligência de um fornecedor. O exemplo mostra esses campos. Os valores ao vivo, inclusive o texto de `status`, vêm do registro.
-
-### Cabeçalhos
-
-| Nome | Valor | Descrição |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato da requisição |
-| Accept | `application/json` | Formato da resposta |
-| Authorization | `Bearer <seu_token>` | Token JWT de autenticação do cliente |
-
-### Parâmetros
-
-| Nome | Tipo | Obrigatório | Exemplo | Descrição |
-| :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Sim** | `0403446523` | Número oficial de registro empresarial ou identificador fiscal (KBO / BCE / BE_VAT). |
-| `documentType` | string | Não | `KBO` | Tipo de documento societário ou prefixo de registro. Exemplos aceitos: `KBO`, `BCE`, `BE_VAT`. Omita-o para enviar apenas o número oficial. |
-
----
-
-### Requisição
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/be/company",
-  params: {
-    documentType: "KBO",
-    documentNumber: "0403446523",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <seu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/be/company"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <seu_token>",
-}
-params = {
-    "documentType": "KBO",
-    "documentNumber": "0403446523",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/be/company?documentType=KBO&documentNumber=0403446523" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <seu_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Resposta
-
-<Tabs>
-<TabItem value="200" label="200 (Registro encontrado)">
-
-```json
-{
-  "data": {
-    "documentType": "KBO",
-    "documentNumber": "0403446523",
-    "businessName": "Example BV",
-    "status": "ACTIVE",
-    "incorporationDate": "2014-03-18",
-    "taxIdentifier": "0403446523",
-    "address": {
-      "line1": "1 Example Street",
-      "locality": "Brussels",
-      "postalCode": "1000",
-      "country": "Belgium"
-    }
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Parâmetro ausente)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber"
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404 (Não encontrado)">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (Não autorizado)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (Registro indisponível)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official registry is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
-
 ### Observações
 
 - **Formato do identificador.** O número de empresa KBO/BCE tem 10 dígitos e costuma começar com zero. O IVA belga é o prefixo BE mais esses 10 dígitos. Envie o número de empresa sem espaços nem pontos.
@@ -222,3 +169,16 @@ Com a conta em modo sandbox, os mesmos parâmetros exercitam esta rota. A tabela
 | **Número desconhecido** | `documentNumber: "000000000"` | 404 `NotFound` quando o registro não tem ficha para esse número. |
 
 401 quando o token bearer está ausente ou é recusado.
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/be/company
+```
+
+- Query params: `documentNumber`, `documentType`
+
+</details>

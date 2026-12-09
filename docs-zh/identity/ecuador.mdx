@@ -3,12 +3,81 @@ id: ecuador
 title: 🇪🇨 厄瓜多尔公民（CCEC）
 description: 使用 CCEC 号码核验厄瓜多尔公民身份，对接官方数据源，适用于 KYC 与合规。
 slug: /identity/ecuador
+hide_table_of_contents: true
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # 厄瓜多尔身份核验
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ec/cedula"
+	title="🇪🇨 厄瓜多尔公民（CCEC）"
+	summary="使用 documentType=CCEC 与 documentNumber 查询厄瓜多尔公民身份。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "仅 CCEC。",
+			"example": "CCEC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "证件号码，不含空格或句点。",
+			"example": "0102260098"
+		}
+	]}
+	sampleQuery={{"documentType":"CCEC","documentNumber":"0102260098"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CCEC",
+					"documentNumber": "123456789",
+					"firstName": "Luis",
+					"lastName": "Vega",
+					"fullName": "Luis Vega"
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "January 16, 2024 3:44 PM"
+				},
+				"id": "EC001"
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-1",
+			"label": "400",
+			"body": {
+				"message": "Invalid document number",
+				"code": "INVALID_DOCUMENT"
+			}
+		}
+	]}
+/>
 
 Verifik 身份核验 API 可对接厄瓜多尔官方记录，核验公民身份，简化 KYC、防范欺诈并满足合规要求。
 
@@ -19,94 +88,19 @@ Verifik 身份核验 API 可对接厄瓜多尔官方记录，核验公民身份�
 
 ## API 参考
 
-### 端点
+### 备注
+
+- 证件号码请勿包含空格或句点。
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
 
 ```
 GET https://api.verifik.co/v2/ec/cedula
 ```
 
-使用 **`documentType`**=`CCEC` 与 **`documentNumber`** 查询厄瓜多尔公民身份。
+- Query params: `documentType`, `documentNumber`
 
-### 标头
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### 参数
-
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentType` | string | yes | 仅 **`CCEC`**。 |
-| `documentNumber` | string | yes | 证件号码，不含空格或句点。 |
-
-### 请求
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ec/cedula", {
-	params: { documentType: "CCEC", documentNumber: "0102260098" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/ec/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CCEC", "documentNumber": "0102260098"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### 响应
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"documentType": "CCEC",
-		"documentNumber": "123456789",
-		"firstName": "Luis",
-		"lastName": "Vega",
-		"fullName": "Luis Vega"
-	},
-	"signature": { "message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM" },
-	"id": "EC001"
-}
-```
-
-  </TabItem>
-  <TabItem value="400" label="400">
-
-```json
-{
-	"message": "Invalid document number",
-	"code": "INVALID_DOCUMENT"
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### 备注
-
-- 证件号码请勿包含空格或句点。
+</details>

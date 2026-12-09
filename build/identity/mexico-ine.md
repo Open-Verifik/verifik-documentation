@@ -9,6 +9,10 @@
 
 Validate a Mexican INE (Credencial para Votar) against the official electoral registry (lista nominal). Auto-detects CIC (9 digits), OCR (13 digits), or clave de elector (18 alphanumeric uppercase characters) to return electoral status, validity, and emission metadata.
 
+- Zero charge on 4xx / 5xx
+- Set client timeout >= 60s (~50s upstream)
+- Auto-detects CIC / OCR / Clave de Elector
+
 ### Headers
 
 | Name | Value | Required |
@@ -21,10 +25,10 @@ Validate a Mexican INE (Credencial para Votar) against the official electoral re
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `documentType` | `string` | Yes | — | Allowed value: `INE`. Values: `INE`. |
-| `documentNumber` | `string` | Yes | — | CIC (`cic`, 9 digits), OCR (`ocr`, 13 digits), or clave de elector (`elector_key`, 18 alphanumeric uppercase characters). |
-| `citizenIdentifier` | `string` | Conditional | — | Citizen identifier (`citizen_identifier`, 9 digits) from the back of the card. Required for models **E, F, G, H** together with CIC. |
+| `documentNumber` | `string` | Yes | — | CIC (`cic`, 9 digits), OCR (`ocr`, 13 digits), or clave de elector (`elector_key`, 18 alphanumeric uppercase characters). Example: `187639699`. |
+| `citizenIdentifier` | `string` | Conditional | — | Citizen identifier (`citizen_identifier`, 9 digits) from the back of the card. Required for models **E, F, G, H** together with CIC. Example: `031206745`. |
 | `emissionNumber` | `string` | Conditional | — | Emission number (`emission_number`, 1–2 digits). Required for model **C** together with OCR and clave de elector. |
-| `model` | `string` | No | — | Optional card model hint (`C`–`H`) to select the correct field combination. Values: `C`, `D`, `E`, `F`, `G`, `H`. |
+| `model` | `string` | No | — | Optional card model hint (`C`–`H`) to select the correct field combination. Values: `C`, `D`, `E`, `F`, `G`, `H`. Example: `E`. |
 
 Invalid parameter formats are rejected before any charge. Only a successful `200 OK` response is billed.
 
@@ -88,6 +92,17 @@ Missing required documentNumber query parameter (not billed).
 {
   "code": "MissingParameter",
   "message": "missing documentNumber\n"
+}
+```
+
+#### 409 Timeout
+
+Retryable upstream timeout; safe to retry later without double-charging.
+
+```json
+{
+  "code": "Conflict",
+  "message": "Endpoint timed out, try again later."
 }
 ```
 

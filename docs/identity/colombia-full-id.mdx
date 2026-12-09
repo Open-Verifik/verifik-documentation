@@ -3,6 +3,7 @@ id: colombia-full-id
 title: Colombia — National ID with extra data (CC)
 description: Verify Colombian Cédula de Ciudadanía with extended official fields via GET /v2/co/cedula/extra.
 slug: /identity/colombia-full-id
+hide_table_of_contents: true
 keywords:
   - v2/co/cedula/extra
   - /v2/co/cedula/extra
@@ -20,6 +21,9 @@ keywords:
   - /cedula/extra
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -34,12 +38,116 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Colombia — National ID with extra data (CC)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/cedula/extra"
+	title="Colombia — National ID with extra data (CC)"
+	summary="The same integration is available as POST with a JSON body containing the same fields. GET uses query parameters as shown below."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Must be CC.",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "CC number without spaces or punctuation.",
+			"example": "123456789"
+		},
+		{
+			"name": "date",
+			"type": "string",
+			"required": true,
+			"description": "Issue date of the document in DD/MM/YYYY.",
+			"example": "10/10/2020"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"123456789","date":"10/10/2020"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CC",
+					"documentNumber": "123456789",
+					"fullName": "MATEO VERIFIK",
+					"firstName": "MATEO",
+					"lastName": "VERIFIK",
+					"arrayName": [
+						"MATEO",
+						"VERIFIK"
+					],
+					"expeditionDate": "2022-05-10T00:00:00.000Z",
+					"expeditionPlace": {
+						"municipio": "BOGOTA D.C.",
+						"departamento": "BOGOTA"
+					},
+					"dateOfBirth": "1999-05-07T00:00:00.000Z",
+					"gender": "HOMBRE",
+					"isAlive": true
+				},
+				"signature": {
+					"dateTime": "August 23, 2022 11:42 AM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404 (Not Found)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409 (Out of Service / Missing Param)",
+			"body": {
+				"code": "Conflict",
+				"message": "Endpoint_out_of_service"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 (Out of Service / Missing Param) (2)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "date format required: DD/MM/YYYY\n"
+			}
+		}
+	]}
+/>
 
 See the product page: [Colombia KYC API](https://verifik.co/en/colombia-kyc-api/).
 
@@ -55,135 +163,6 @@ If you need the **same style of enriched record** but **without** supplying the 
 - **Expedition** metadata (date, place) aligned to the query
 - **Extended personal fields** such as **date of birth**, **gender**, and **isAlive** when available
 - **Signed** responses; repeat lookups may be **cached**
-
-## API reference
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/cedula/extra
-```
-
-The same integration is available as **`POST`** with a JSON body containing the same fields. **`GET`** uses **query parameters** as shown below.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentType` | string | yes | Must be **`CC`**. |
-| `documentNumber` | string | yes | CC number without spaces or punctuation. |
-| `date` | string | yes | **Issue date** of the document in **`DD/MM/YYYY`**. |
-
-### Request
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/cedula/extra", {
-	params: {
-		documentType: "CC",
-		documentNumber: "123456789",
-		date: "10/10/2020",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/cedula/extra"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789", "date": "10/10/2020"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"documentType": "CC",
-		"documentNumber": "123456789",
-		"fullName": "MATEO VERIFIK",
-		"firstName": "MATEO",
-		"lastName": "VERIFIK",
-		"arrayName": ["MATEO", "VERIFIK"],
-		"expeditionDate": "2022-05-10T00:00:00.000Z",
-		"expeditionPlace": {
-			"municipio": "BOGOTA D.C.",
-			"departamento": "BOGOTA"
-		},
-		"dateOfBirth": "1999-05-07T00:00:00.000Z",
-		"gender": "HOMBRE",
-		"isAlive": true
-	},
-	"signature": {
-		"dateTime": "August 23, 2022 11:42 AM",
-		"message": "Certified by Verifik.co"
-	}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404 (Not Found)">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-Returned when the official government registry (RNEC) confirms that the document does not exist or the issue date does not correspond to the document number (verified via 2 consecutive confirmed checks).
-
-  </TabItem>
-  <TabItem value="409" label="409 (Out of Service / Missing Param)">
-
-```json
-{
-	"code": "Conflict",
-	"message": "Endpoint_out_of_service"
-}
-```
-
-Returned when upstream government registries (RNEC / SIMO) are experiencing temporary degradation, maintenance, or connection timeouts. **No credits are deducted**. Clients should retry shortly or route to manual review rather than rejecting the customer.
-
-Also returned if the date parameter is missing or format is invalid:
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "date format required: DD/MM/YYYY\n"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ## Features
 
@@ -202,3 +181,16 @@ Also returned if the date parameter is missing or format is invalid:
 - Wrong **`DD/MM/YYYY`** format returns **409 `MissingParameter`**.
 - **`GET`** and **`POST`** share the same handler; use **`POST`** if you prefer a JSON body.
 - Returned fields may include **special-category personal data**; comply with Colombian privacy rules and your contracts.
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cedula/extra
+```
+
+- Query params: `documentType`, `documentNumber`, `date`
+
+</details>

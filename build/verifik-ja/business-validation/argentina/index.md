@@ -3,6 +3,96 @@
 > Verifik の KYB API を使用してアルゼンチン企業を検証します。公式ソースに直接接続し、企業データを数秒で確認できます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/business-validation/argentina/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/ar/company`
+
+documentType（CUIT）と documentNumber でアルゼンチンの法人を照会します。登記に基づく主要フィールドを返し、KYB、取引先審査、コンプライアンスに利用できます。
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 文書タイプ。許可される値: CUIT。 |
+| `documentNumber` | `string` | Yes | — | ハイフンなしの 11 桁の CUIT。 Example: `33516727409`. |
+
+### Example Query
+
+```json
+{
+  "documentType": "CUIT",
+  "documentNumber": "33516727409"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "businessName": "MERCADOLIBRE S.R.L.",
+    "contractDate": "15-07-1999",
+    "documentNumber": "30703088534",
+    "documentType": "CUIT",
+    "economicActivities": {
+      "mainActivity": [
+        {
+          "code": "620900 (F-883)",
+          "description": "SERVICIOS DE INFORMÁTICA N.C.P.",
+          "startDate": "04/2015"
+        }
+      ],
+      "secondaryActivity": [
+        {
+          "code": "731009 (F-883)",
+          "description": "SERVICIOS DE PUBLICIDAD N.C.P.",
+          "startDate": "12/2014"
+        },
+        {
+          "code": "649999 (F-883)",
+          "description": "SERVICIOS DE FINANCIACIÓN Y ACTIVIDADES FINANCIERAS N.C.P.",
+          "startDate": "12/2014"
+        },
+        {
+          "code": "829900 (F-883)",
+          "description": "SERVICIOS EMPRESARIALES N.C.P.",
+          "startDate": "12/2014"
+        },
+        {
+          "code": "523090 (F-883)",
+          "description": "SERVICIOS DE GESTIÓN Y LOGÍSTICA PARA EL TRANSPORTE DE MERCADERÍAS N.C.P.",
+          "startDate": "08/2017"
+        }
+      ]
+    },
+    "legalForm": "S.R.L."
+  },
+  "signature": {
+    "dateTime": "October 10, 2025 10:26 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "AXR7A"
+}
+```
+
+#### 404
+
+```json
+{
+  "code": "NotFound",
+  "message": "Record not found."
+}
+```
+
 Verifik の法人検証 API は、公的な政府データを利用してアルゼンチンの企業を認証します。KYB（Know Your Business）プロセスの効率化、不正防止、各種規制要件への対応を簡単に実現できるよう設計されています。
 
 企業、取引先、ベンダーの正当性を迅速・安全・自動的に確認したいビジネス向けに構築しました。
@@ -19,115 +109,6 @@ Verifik の法人検証 API は、公的な政府データを利用してアル�
 これらを検証することで、取引相手の企業が正当に登記されていることを確認でき、不正リスクの大幅な低減と法令遵守を実現できます。
 
 ## API リファレンス
-
-### エンドポイント
-
-```
-GET https://api.verifik.co/v2/ar/company
-```
-
-**`documentType`**（`CUIT`）と **`documentNumber`** でアルゼンチンの法人を照会します。登記に基づく主要フィールドを返し、**KYB**、**取引先審査**、**コンプライアンス**に利用できます。
-
-### ヘッダー
-
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### パラメーター
-
-| 名前             | 型     | 必須 | 説明                                       |
-| ---------------- | ------ | ---- | ------------------------------------------ |
-| `documentType`   | string | はい | 文書タイプ。許可される値: `CUIT`。            |
-| `documentNumber` | string | はい | ハイフンなしの 11 桁の CUIT。               |
-
-### リクエスト
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ar/company", {
-  params: { documentType: "CUIT", documentNumber: "33516727409" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/ar/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CUIT", "documentNumber": "33516727409"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### レスポンス
-
-#### 200
-
-```json
-{
-    "data": {
-        "businessName": "MERCADOLIBRE S.R.L.",
-        "contractDate": "15-07-1999",
-        "documentNumber": "30703088534",
-        "documentType": "CUIT",
-        "economicActivities": {
-            "mainActivity": [
-                {
-                    "code": "620900 (F-883)",
-                    "description": "SERVICIOS DE INFORMÁTICA N.C.P.",
-                    "startDate": "04/2015"
-                }
-            ],
-            "secondaryActivity": [
-                {
-                    "code": "731009 (F-883)",
-                    "description": "SERVICIOS DE PUBLICIDAD N.C.P.",
-                    "startDate": "12/2014"
-                },
-                {
-                    "code": "649999 (F-883)",
-                    "description": "SERVICIOS DE FINANCIACIÓN Y ACTIVIDADES FINANCIERAS N.C.P.",
-                    "startDate": "12/2014"
-                },
-                {
-                    "code": "829900 (F-883)",
-                    "description": "SERVICIOS EMPRESARIALES N.C.P.",
-                    "startDate": "12/2014"
-                },
-                {
-                    "code": "523090 (F-883)",
-                    "description": "SERVICIOS DE GESTIÓN Y LOGÍSTICA PARA EL TRANSPORTE DE MERCADERÍAS N.C.P.",
-                    "startDate": "08/2017"
-                }
-            ]
-        },
-        "legalForm": "S.R.L."
-    },
-    "signature": {
-        "dateTime": "October 10, 2025 10:26 AM",
-        "message": "Certified by Verifik.co"
-    },
-    "id": "AXR7A"
-}
-```
-
-#### 404
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
 
 ### 注意事項
 
@@ -163,3 +144,13 @@ print(r.json())
 
 Verifik は、ラテンアメリカ全域における本人確認、コンプライアンス、不正防止のためのリーディングプラットフォームです。
 当社の API は KYC、KYB、AML、生体検証プロセスを自動化し、コロンビア、メキシコ、ペルー、チリ、ウルグアイ、アルゼンチンなどの公式データソースとビジネスを接続します。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/company
+```
+
+- Query params: `documentType`, `documentNumber`

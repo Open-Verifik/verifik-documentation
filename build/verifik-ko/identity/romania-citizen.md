@@ -3,110 +3,37 @@
 > 루마니아 개인 신원 및 개인사업자 확인은 이 식별자(CUIRO)의 공식 출처에서 개인 또는 개인사업자를 확인합니다. 해당 번호를 `documentNumber`로 보내세요. 온보딩에 법적 이름, 등록 상태, 출처가 공개하는 신원 속성이 필요할 때 사용합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/identity/romania-citizen/
 
-**루마니아 개인 신원 및 개인사업자 확인**은 이 식별자(CUIRO)의 공식 출처에서 개인 또는 개인사업자를 확인합니다. 해당 번호를 `documentNumber`로 보내세요. 온보딩에 법적 이름, 등록 상태, 출처가 공개하는 신원 속성이 필요할 때 사용합니다.
+### Endpoint
 
-`documentNumber`는 필수입니다. `documentType`의 기본값은 `CUIRO`입니다. 기본값을 쓰려면 생략하고, 명시하려면 `CUIRO`을 보내세요.
+**GET** `https://api.verifik.co/v2/ro/citizen`
 
-## 등록부가 반환하는 항목
+documentNumber로 루마니아의 공식 신원·개인사업자 출처를 조회합니다. documentType은 식별자 종류(CUIRO)를 고릅니다. 성공 응답에는 법적 이름, 등록 상태, 보낸 식별자, 출처가 공개하는 공식 신원 속성이 포함됩니다. 개인 또는 개인사업자 KYC 온보딩에 사용하세요. 아래 예시는 그 필드를 보여 줍니다. 실제 값은 공식 출처에서 옵니다.
 
-- 개인 또는 개인사업자의 법적 이름
-- 등록 상태
-- 조회한 식별자
-- 출처가 공개하는 공식 신원 속성
+### Headers
 
-## 사용 사례
-
-- 온보딩 중 루마니아의 개인사업자 또는 등록 개인을 확인합니다.
-- 파일의 법적 이름을 공식 식별자와 맞춥니다.
-- 등록 상태와 공식 출처가 공개하는 신원 속성을 보관합니다.
-
----
-
-## API 레퍼런스
-
-### 엔드포인트
-
-```http
-GET https://api.verifik.co/v2/ro/citizen
-```
-
-`documentNumber`로 루마니아의 공식 신원·개인사업자 출처를 조회합니다. `documentType`은 식별자 종류(CUIRO)를 고릅니다. 성공 응답에는 법적 이름, 등록 상태, 보낸 식별자, 출처가 공개하는 공식 신원 속성이 포함됩니다. 개인 또는 개인사업자 KYC 온보딩에 사용하세요. 아래 예시는 그 필드를 보여 줍니다. 실제 값은 공식 출처에서 옵니다.
-
-### 헤더
-
-| 이름 | 값 | 설명 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | 요청 형식 |
-| Accept | `application/json` | 응답 형식 |
-| Authorization | `Bearer <your_token>` | 고객 JWT 인증 토큰 |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <yourtoken>` | Yes |
 
-### 매개변수
+### Query Parameters
 
-| 이름 | 유형 | 필수 | 예시 | 설명 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **예** | `12345678` | 개인 또는 개인사업자의 공식 신원·납세 번호(CUIRO). |
-| `documentType` | string | 아니요 | `CUIRO` | 문서 유형 식별자. 기본값은 `CUIRO`입니다. |
+| `documentNumber` | `string` | Yes | — | 개인 또는 개인사업자의 공식 신원·납세 번호(CUIRO). Example: `12345678`. |
+| `documentType` | `string` | No | — | 문서 유형 식별자. 기본값은 CUIRO입니다. |
 
----
+### Example Query
 
-### 요청
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/ro/citizen",
-  params: {
-    documentType: "CUIRO",
-    documentNumber: "12345678",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "CUIRO",
+  "documentNumber": "12345678"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/ro/citizen"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "CUIRO",
-    "documentNumber": "12345678",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/ro/citizen?documentType=CUIRO&documentNumber=12345678" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### 응답
+### Sample Responses
 
 #### 200 (기록 있음)
 
@@ -166,7 +93,26 @@ curl -X GET "https://api.verifik.co/v2/ro/citizen?documentType=CUIRO&documentNum
 }
 ```
 
+**루마니아 개인 신원 및 개인사업자 확인**은 이 식별자(CUIRO)의 공식 출처에서 개인 또는 개인사업자를 확인합니다. 해당 번호를 `documentNumber`로 보내세요. 온보딩에 법적 이름, 등록 상태, 출처가 공개하는 신원 속성이 필요할 때 사용합니다.
+
+`documentNumber`는 필수입니다. `documentType`의 기본값은 `CUIRO`입니다. 기본값을 쓰려면 생략하고, 명시하려면 `CUIRO`을 보내세요.
+
+## 등록부가 반환하는 항목
+
+- 개인 또는 개인사업자의 법적 이름
+- 등록 상태
+- 조회한 식별자
+- 출처가 공개하는 공식 신원 속성
+
+## 사용 사례
+
+- 온보딩 중 루마니아의 개인사업자 또는 등록 개인을 확인합니다.
+- 파일의 법적 이름을 공식 식별자와 맞춥니다.
+- 등록 상태와 공식 출처가 공개하는 신원 속성을 보관합니다.
+
 ---
+
+## API 레퍼런스
 
 ### 참고
 
@@ -189,3 +135,13 @@ curl -X GET "https://api.verifik.co/v2/ro/citizen?documentType=CUIRO&documentNum
 | **알 수 없는 번호** | `documentNumber: "000000000"` | 등록부에 해당 번호가 없으면 404 `NotFound`. |
 
 bearer 토큰이 없거나 거부되면 401.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ro/citizen
+```
+
+- Query params: `documentNumber`, `documentType`

@@ -4,6 +4,7 @@ title: "Costa Rica — Infractions routières"
 description: "Lit les amendes COSEVI par une plaque du Costa Rica de 3 à 6 caractères."
 sidebar_label: "🇨🇷 Costa Rica — Infractions routières"
 slug: "/vehicle-validation/costa-rica/traffic-infractions"
+hide_table_of_contents: true
 keywords:
   - "v2/cr/traffic-infractions"
   - "/v2/cr/traffic-infractions"
@@ -13,10 +14,109 @@ keywords:
   - "costa_rica_api_traffic_infractions"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Costa Rica — Infractions routières
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/cr/traffic-infractions"
+	title="Costa Rica — Infractions routières"
+	summary="Une correspondance contient plate, totalRecords et infractions avec série, numéro, date, statut, autorité et montants."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Format de la requête"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Format de la réponse"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <votretoken>",
+			"required": true,
+			"description": "JWT client"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "plate",
+			"type": "string",
+			"required": true,
+			"description": "Plaque, 3 à 6 caractères, sans espaces. Une plaque absente ou de mauvaise longueur répond avec le code 409:invalid_params.",
+			"example": "123456"
+		}
+	]}
+	sampleQuery={{"plate":"123456"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Enregistrement trouvé)",
+			"body": {
+				"data": {
+					"plate": "123456",
+					"totalRecords": "1",
+					"infractions": [
+						{
+							"series": "1996",
+							"number": "12052",
+							"plate": "123456",
+							"status": "CANCELADA",
+							"totalAmount": "2000.00"
+						}
+					]
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (Paramètre manquant)",
+			"body": {
+				"code": "409:invalid_params",
+				"message": "\"plate\" length must be at least 3 characters long"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404 (Introuvable)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (Non autorisé)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (Source indisponible)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official source is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 La consultation des **infractions routières du Costa Rica** lit les amendes COSEVI d'une plaque. `plate` est obligatoire et doit compter 3 à 6 caractères. Un échec de validation répond HTTP 409 avec le code `409:invalid_params`, pas `MissingParameter`. Une plaque sans amende est un 404 `NotFound`.
 
@@ -34,163 +134,6 @@ La consultation des **infractions routières du Costa Rica** lit les amendes COS
 ---
 
 ## Référence de l'API
-
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/cr/traffic-infractions
-```
-
-Une correspondance contient `plate`, `totalRecords` et `infractions` avec série, numéro, date, statut, autorité et montants.
-
-### Headers
-
-| Nom | Valeur | Description |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | Format de la requête |
-| Accept | `application/json` | Format de la réponse |
-| Authorization | `Bearer <votre_token>` | JWT client |
-
-### Parameters
-
-| Nom | Type | Requis | Exemple | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `plate` | string | **Oui** | `123456` | Plaque, 3 à 6 caractères, sans espaces. Une plaque absente ou de mauvaise longueur répond avec le code `409:invalid_params`. |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/cr/traffic-infractions",
-  params: {
-    plate: "123456",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/cr/traffic-infractions"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "plate": "123456",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/cr/traffic-infractions?plate=123456" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (Enregistrement trouvé)">
-
-```json
-{
-  "data": {
-    "plate": "123456",
-    "totalRecords": "1",
-    "infractions": [
-      {
-        "series": "1996",
-        "number": "12052",
-        "plate": "123456",
-        "status": "CANCELADA",
-        "totalAmount": "2000.00"
-      }
-    ]
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Paramètre manquant)">
-
-```json
-{
-  "code": "409:invalid_params",
-  "message": "\"plate\" length must be at least 3 characters long"
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404 (Introuvable)">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (Non autorisé)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (Source indisponible)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official source is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### Notes
 
@@ -212,3 +155,16 @@ curl -X GET "https://api.verifik.co/v2/cr/traffic-infractions?plate=123456" \
 | Valeur inconnue | `plate: "ABC"` | 404 NotFound si COSEVI n'a pas d'amende. |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cr/traffic-infractions
+```
+
+- Query params: `plate`
+
+</details>

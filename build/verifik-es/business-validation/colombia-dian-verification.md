@@ -1,64 +1,38 @@
 # Colombia — Verificación DIAN (NIT)
 
 > Consulta la información tributaria del contribuyente en DIAN por NIT mediante GET /v2/co/company/dian.
-
 > Canonical docs: https://docs.verifik.co/verifik-es/business-validation/colombia-dian-verification/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/company/dian
-```
+**GET** `https://api.verifik.co/v2/co/company/dian`
 
-Misma ruta en el host de la aplicación: `GET https://verifik.app/v2/co/company/dian`.
-
-Valida el estado y los datos del contribuyente ante **DIAN** (*Dirección de Impuestos y Aduanas Nacionales*) por **NIT**.
+Misma ruta en el host de la aplicación: GET https://verifik.app/v2/co/company/dian.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Sí | Debe ser **`NIT`**. |
-| `documentNumber` | string | Sí | NIT; el servidor elimina espacios; **longitud mínima 5** caracteres (validación de API). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Debe ser NIT. |
+| `documentNumber` | `string` | Yes | — | NIT; el servidor elimina espacios; longitud mínima 5 caracteres (validación de API). Example: `901708460`. |
 
-### Solicitud
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/company/dian", {
-  params: { documentType: "NIT", documentNumber: "901708460" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "documentType": "NIT",
+  "documentNumber": "901708460"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/company/dian"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "NIT", "documentNumber": "901708460"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Respuesta
-
-La API puede devolver dos tipos de respuestas exitosas (200):
-
-1. **Respuesta de Empresa**: Información estándar de empresa
-2. **Respuesta de Persona Natural**: Cuando el NIT pertenece a una "persona natural" registrada en DIAN, la respuesta incluye campos adicionales de nombre que son divididos por las funciones internas de Verifik.
+### Sample Responses
 
 #### 200 - Empresa
 
@@ -110,10 +84,9 @@ La API puede devolver dos tipos de respuestas exitosas (200):
 #### 404
 
 ```json
-
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -125,25 +98,13 @@ La API puede devolver dos tipos de respuestas exitosas (200):
   "message": "documentType must be one of: [NIT]"
 }
 ```
+
+#### 409 (2)
+
 ```json
 {
   "code": "MissingParameter",
   "message": "missing documentNumber\n"
-}
-```
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n"
-}
-```
-
-#### 500
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "Server error."
 }
 ```
 
@@ -152,3 +113,13 @@ La API puede devolver dos tipos de respuestas exitosas (200):
 - Solo **`GET`** con parámetros en query (sin cuerpo). Usa **`Accept`** para respuestas JSON.
 - NIT válido; el integrador gestiona formato y dígito de verificación según respuesta DIAN.
 - **División de Nombres para Personas Naturales**: Cuando la respuesta es para una "persona natural", Verifik divide automáticamente el nombre del campo `nombreRazon` en `firstName`, `lastName`, `fullName` y `arrayName` usando funciones internas. Sin embargo, dado que los datos de origen devuelven el nombre como un solo campo (`nombreRazon`), la división puede no ser siempre 100% precisa. El campo `nombreRazon` siempre contiene el nombre original sin modificar tal como lo devuelve DIAN.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/company/dian
+```
+
+- Query params: `documentType`, `documentNumber`

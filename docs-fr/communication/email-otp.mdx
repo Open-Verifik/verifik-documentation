@@ -4,6 +4,7 @@ title: "OTP par e-mail"
 description: "POST un code à usage unique par e-mail. La route réelle est POST /v2/communication/email."
 sidebar_label: "OTP par e-mail"
 slug: "/communication/email-otp"
+hide_table_of_contents: true
 keywords:
   - "v2/communication/email"
   - "/v2/communication/email"
@@ -13,10 +14,128 @@ keywords:
   - "communication_global_email_otp"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # OTP par e-mail
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/communication/email"
+	title="OTP par e-mail"
+	summary="Un envoi réussi renvoie la validation e-mail avec le statut sent. Confirmez le code avec l'endpoint de validation e-mail que votre projet utilise déjà."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Format de la requête"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Format de la réponse"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <votretoken>",
+			"required": true,
+			"description": "JWT client"
+		}
+	]}
+	bodyParams={[
+		{
+			"name": "project",
+			"type": "string",
+			"required": true,
+			"description": "Identifiant du projet propriétaire de l'OTP e-mail.",
+			"example": "project_id"
+		},
+		{
+			"name": "validationMethod",
+			"type": "string",
+			"required": true,
+			"description": "manual ou verificationCode.",
+			"example": "verificationCode"
+		},
+		{
+			"name": "email",
+			"type": "string",
+			"required": true,
+			"description": "Boîte qui reçoit le code. Une adresse invalide est un 409.",
+			"example": "person@example.com"
+		},
+		{
+			"name": "type",
+			"type": "string",
+			"required": true,
+			"description": "validation, login, onboarding ou oneTimeLink.",
+			"example": "validation"
+		}
+	]}
+	sampleBody={{
+		"project": "project_id",
+		"validationMethod": "verificationCode",
+		"email": "person@example.com",
+		"type": "validation"
+	}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Enregistrement trouvé)",
+			"body": {
+				"data": {
+					"email": "person@example.com",
+					"status": "sent",
+					"type": "validation",
+					"validationMethod": "verificationCode"
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (Paramètre manquant)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "\"project\" is required"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404 (Introuvable)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (Non autorisé)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (Source indisponible)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official source is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 **OTP par e-mail** envoie un code à usage unique. La méthode réelle est **POST** `https://api.verifik.co/v2/communication/email`, pas GET. Le corps exige `project`, `validationMethod` (`manual` ou `verificationCode`), `email` et `type` (`validation`, `login`, `onboarding` ou `oneTimeLink`). Champs facultatifs : `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`, `ipAddress` et `language`.
 
@@ -34,169 +153,6 @@ import TabItem from "@theme/TabItem";
 ---
 
 ## Référence de l'API
-
-### Endpoint
-
-```http
-POST https://api.verifik.co/v2/communication/email
-```
-
-Un envoi réussi renvoie la validation e-mail avec le statut `sent`. Confirmez le code avec l'endpoint de validation e-mail que votre projet utilise déjà.
-
-### Headers
-
-| Nom | Valeur | Description |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | Format de la requête |
-| Accept | `application/json` | Format de la réponse |
-| Authorization | `Bearer <votre_token>` | JWT client |
-
-### Parameters
-
-| Nom | Type | Requis | Exemple | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `project` | string | **Oui** | `project_id` | Identifiant du projet propriétaire de l'OTP e-mail. |
-| `validationMethod` | string | **Oui** | `verificationCode` | `manual` ou `verificationCode`. |
-| `email` | string | **Oui** | `person@example.com` | Boîte qui reçoit le code. Une adresse invalide est un 409. |
-| `type` | string | **Oui** | `validation` | `validation`, `login`, `onboarding` ou `oneTimeLink`. |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "POST",
-  url: "https://api.verifik.co/v2/communication/email",
-  headers: {
-    "Content-Type": "application/json",
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-  data: {
-    "project": "project_id",
-    "validationMethod": "verificationCode",
-    "email": "person@example.com",
-    "type": "validation"
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/communication/email"
-headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-payload = {
-    "project": "project_id",
-    "validationMethod": "verificationCode",
-    "email": "person@example.com",
-    "type": "validation",
-}
-
-response = requests.post(url, headers=headers, json=payload)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X POST "https://api.verifik.co/v2/communication/email" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>" \
-  -d '{"project":"project_id","validationMethod":"verificationCode","email":"person@example.com","type":"validation"}'
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (Enregistrement trouvé)">
-
-```json
-{
-  "data": {
-    "email": "person@example.com",
-    "status": "sent",
-    "type": "validation",
-    "validationMethod": "verificationCode"
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Paramètre manquant)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "\"project\" is required"
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404 (Introuvable)">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (Non autorisé)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (Source indisponible)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official source is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### Notes
 
@@ -218,3 +174,16 @@ curl -X POST "https://api.verifik.co/v2/communication/email" \
 | Valeur inconnue | `email: "not-an-email"` | 409 si le format d'e-mail est invalide. |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/communication/email
+```
+
+- Body params: `project`, `validationMethod`, `email`, `type`
+
+</details>

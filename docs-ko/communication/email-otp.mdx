@@ -4,6 +4,7 @@ title: "이메일 OTP"
 description: "이메일 일회용 코드를 POST합니다. 실제 경로는 POST /v2/communication/email입니다."
 sidebar_label: "이메일 OTP"
 slug: "/communication/email-otp"
+hide_table_of_contents: true
 keywords:
   - "v2/communication/email"
   - "/v2/communication/email"
@@ -13,10 +14,128 @@ keywords:
   - "communication_global_email_otp"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # 이메일 OTP
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/communication/email"
+	title="이메일 OTP"
+	summary="성공한 발송은 상태 sent인 이메일 검증을 반환합니다. 프로젝트가 이미 쓰는 이메일 검증 엔드포인트로 코드를 확인합니다."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "요청 형식"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "응답 형식"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "클라이언트 JWT"
+		}
+	]}
+	bodyParams={[
+		{
+			"name": "project",
+			"type": "string",
+			"required": true,
+			"description": "이메일 OTP를 소유한 프로젝트 id.",
+			"example": "project_id"
+		},
+		{
+			"name": "validationMethod",
+			"type": "string",
+			"required": true,
+			"description": "manual 또는 verificationCode.",
+			"example": "verificationCode"
+		},
+		{
+			"name": "email",
+			"type": "string",
+			"required": true,
+			"description": "코드를 받는 메일함. 잘못된 주소는 409입니다.",
+			"example": "person@example.com"
+		},
+		{
+			"name": "type",
+			"type": "string",
+			"required": true,
+			"description": "validation, login, onboarding, oneTimeLink.",
+			"example": "validation"
+		}
+	]}
+	sampleBody={{
+		"project": "project_id",
+		"validationMethod": "verificationCode",
+		"email": "person@example.com",
+		"type": "validation"
+	}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (레코드 있음)",
+			"body": {
+				"data": {
+					"email": "person@example.com",
+					"status": "sent",
+					"type": "validation",
+					"validationMethod": "verificationCode"
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (파라미터 누락)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "\"project\" is required"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404 (없음)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (인증 실패)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (원천 사용 불가)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official source is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 **이메일 OTP**는 일회용 코드를 보냅니다. 실제 메서드는 GET이 아니라 **POST** `https://api.verifik.co/v2/communication/email`입니다. 본문에는 `project`, `validationMethod`(`manual` 또는 `verificationCode`), `email`, `type`(`validation`, `login`, `onboarding`, `oneTimeLink`)이 필요합니다. 선택 필드는 `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`, `ipAddress`, `language`입니다.
 
@@ -34,169 +153,6 @@ import TabItem from "@theme/TabItem";
 ---
 
 ## API 레퍼런스
-
-### Endpoint
-
-```http
-POST https://api.verifik.co/v2/communication/email
-```
-
-성공한 발송은 상태 `sent`인 이메일 검증을 반환합니다. 프로젝트가 이미 쓰는 이메일 검증 엔드포인트로 코드를 확인합니다.
-
-### Headers
-
-| 이름 | 값 | 설명 |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | 요청 형식 |
-| Accept | `application/json` | 응답 형식 |
-| Authorization | `Bearer <token>` | 클라이언트 JWT |
-
-### Parameters
-
-| 이름 | 유형 | 필수 | 예시 | 설명 |
-| :--- | :--- | :--- | :--- | :--- |
-| `project` | string | **예** | `project_id` | 이메일 OTP를 소유한 프로젝트 id. |
-| `validationMethod` | string | **예** | `verificationCode` | `manual` 또는 `verificationCode`. |
-| `email` | string | **예** | `person@example.com` | 코드를 받는 메일함. 잘못된 주소는 409입니다. |
-| `type` | string | **예** | `validation` | `validation`, `login`, `onboarding`, `oneTimeLink`. |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "POST",
-  url: "https://api.verifik.co/v2/communication/email",
-  headers: {
-    "Content-Type": "application/json",
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-  data: {
-    "project": "project_id",
-    "validationMethod": "verificationCode",
-    "email": "person@example.com",
-    "type": "validation"
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/communication/email"
-headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-payload = {
-    "project": "project_id",
-    "validationMethod": "verificationCode",
-    "email": "person@example.com",
-    "type": "validation",
-}
-
-response = requests.post(url, headers=headers, json=payload)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X POST "https://api.verifik.co/v2/communication/email" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>" \
-  -d '{"project":"project_id","validationMethod":"verificationCode","email":"person@example.com","type":"validation"}'
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (레코드 있음)">
-
-```json
-{
-  "data": {
-    "email": "person@example.com",
-    "status": "sent",
-    "type": "validation",
-    "validationMethod": "verificationCode"
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (파라미터 누락)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "\"project\" is required"
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404 (없음)">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (인증 실패)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (원천 사용 불가)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official source is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### 참고
 
@@ -218,3 +174,16 @@ curl -X POST "https://api.verifik.co/v2/communication/email" \
 | 알 수 없는 값 | `email: "not-an-email"` | 이메일 형식이 틀리면 409. |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>일반 텍스트 Markdown 레퍼런스</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/communication/email
+```
+
+- Body params: `project`, `validationMethod`, `email`, `type`
+
+</details>

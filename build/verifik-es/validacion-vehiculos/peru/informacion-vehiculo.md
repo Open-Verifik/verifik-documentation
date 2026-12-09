@@ -3,60 +3,34 @@
 > Consulta datos de vehículos peruanos por placa, incluidos identificadores y ficha técnica cuando estén disponibles mediante GET /v3/pe/vehiculo/placa.
 > Canonical docs: https://docs.verifik.co/verifik-es/validacion-vehiculos/peru/informacion-vehiculo/
 
-El servicio de Información de Vehículos Peruanos devuelve datos registrados para una placa (**`plate`**): marca, modelo, año, identificadores de motor y chasis, estado, propietarios cuando estén disponibles, y campos opcionales de ficha técnica.
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v3/pe/vehiculo/placa
-```
+**GET** `https://api.verifik.co/v3/pe/vehiculo/placa`
 
-Consulta un vehículo peruano por **`plate`** (sin espacios ni puntos). La respuesta puede incluir `brand`, `model`, `year`, `engineSerial`, `chasisSerial`, `vin`, `serial`, `color`, `status`, `owners` y `technicalSheet` (`engine`, `performance`, `dimensions`) cuando estén disponibles. Útil para **verificación**, **seguros**, **flotas** y **cumplimiento**.
+Consulta un vehículo peruano por plate (sin espacios ni puntos). La respuesta puede incluir brand, model, year, engineSerial, chasisSerial, vin, serial, color, status, owners y technicalSheet (engine, performance, dimensions) cuando estén disponibles. Útil para verificación, seguros, flotas y cumplimiento.
 
 ### Headers
 
-| Nombre          | Valor              |
-| --------------- | ------------------ |
-| Accept | `application/json` |
-| Authorization   | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre    | Tipo   | Requerido | Descripción | Ejemplo |
-| --------- | ------ | --------- | ----------- | ------- |
-| `plate`   | string | **Sí**    | Número de placa a consultar, sin espacios ni puntos. | `ABC123` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Número de placa a consultar, sin espacios ni puntos. Example: `ABC123`. |
 
-### Solicitud
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v3/pe/vehiculo/placa', {
-  params: { plate: 'ABC123' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v3/pe/vehiculo/placa"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -69,7 +43,9 @@ print(response.json())
     "engineSerial": "EN000001",
     "model": "COROLLA XLI",
     "office": "LIMA",
-    "owners": ["SANDBOX OWNER"],
+    "owners": [
+      "SANDBOX OWNER"
+    ],
     "plate": "ABC10001",
     "serial": "CH000001",
     "status": "EN CIRCULACION",
@@ -116,7 +92,19 @@ print(response.json())
 }
 ```
 
+El servicio de Información de Vehículos Peruanos devuelve datos registrados para una placa (**`plate`**): marca, modelo, año, identificadores de motor y chasis, estado, propietarios cuando estén disponibles, y campos opcionales de ficha técnica.
+
 ### Notas
 
 - `technicalSheet` puede ser `null` o estar parcialmente poblado cuando no hay datos técnicos coincidentes.
 - Placas de sandbox como `ABC10001`–`ABC10010` devuelven perfiles demo estables.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/pe/vehiculo/placa
+```
+
+- Query params: `plate`

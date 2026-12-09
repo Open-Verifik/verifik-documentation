@@ -4,6 +4,7 @@ title: Pico y Placa
 description: Bogotá peak and plate restriction service
 sidebar_label: Bogota - Pico y Placa
 slug: /vehicle-validation/colombia/vehicle-validation-colombia-bogota-pico-y-placa
+hide_table_of_contents: true
 keywords:
   - v2/co/vehiculo/pico-y-placa
   - /v2/co/vehiculo/pico-y-placa
@@ -21,121 +22,96 @@ keywords:
   - /vehiculo/pico-y-placa
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### Endpoint
+# Pico y Placa
 
-```
-GET https://api.verifik.co/v2/co/vehiculo/pico-y-placa
-```
-
-This service provides **real-time** information on the **Pico y Placa** schedule for vehicles registered in **Bogotá, Colombia**. Pico y Placa is a traffic restriction policy that limits circulation based on the **last digit** of the license plate. The response can include **exceptions** or special conditions (for example disability or other approved exemptions) when they apply to the queried **`plate`**.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `plate` | string | Yes | License plate to query (no spaces; use Bogotá plate format). |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/vehiculo/pico-y-placa", {
-  params: { plate: "ABC123" },
-  headers: { 
-    Accept: "application/json", 
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` 
-  },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/vehiculo/pico-y-placa"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "placa": "ABC123",
-    "causalExcepcion": "Discapacidad - Documento #: 12345678",
-    "activoDesde": "16-06-2022 07:00:28 PM",
-    "estado": "ACTIVO",
-    "detalles": {
-      "informaciónDeLaExcepcion": [
-        "Tipo Excepción: Discapacidad",
-        "Descripción: vehiculos de personas con discapacidad.Automotores que transporten o sean conducidos por personas con discapacidad permanente, cuya condición motora, sensorial o mental limite su movilidad, siempre y cuando cumplan las normas establecidas.",
-        "Fecha Registro: 16-06-2022 05:25:29 PM"
-      ],
-      "observaciones": [
-        "Información validada ante en RUNT. "
-      ],
-      "informaciónDeLaPersonaEnCondicionDeDiscapacidad": [
-        "Nombres: MATEO VERIFIK",
-        "No. Documento: 1112345678"
-      ],
-      "informaciónDelvehiculo": [
-        "Placa: EHO820",
-        "ACTIVO"
-      ]
-    }
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "August 23, 2022 10:55 AM"}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing plate"
-}
-```
-
-  </TabItem>
-</Tabs>
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/vehiculo/pico-y-placa"
+	title="Pico y Placa"
+	summary="This service provides real-time information on the Pico y Placa schedule for vehicles registered in Bogotá, Colombia. Pico y Placa is a traffic restriction policy that limits circulation based on the last digit of the license plate. The response can include exceptions or special conditions (for example disability or other approved exem…"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "plate",
+			"type": "string",
+			"required": true,
+			"description": "License plate to query (no spaces; use Bogotá plate format).",
+			"example": "ABC123"
+		}
+	]}
+	sampleQuery={{"plate":"ABC123"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"placa": "ABC123",
+					"causalExcepcion": "Discapacidad - Documento #: 12345678",
+					"activoDesde": "16-06-2022 07:00:28 PM",
+					"estado": "ACTIVO",
+					"detalles": {
+						"informaciónDeLaExcepcion": [
+							"Tipo Excepción: Discapacidad",
+							"Descripción: vehiculos de personas con discapacidad.Automotores que transporten o sean conducidos por personas con discapacidad permanente, cuya condición motora, sensorial o mental limite su movilidad, siempre y cuando cumplan las normas establecidas.",
+							"Fecha Registro: 16-06-2022 05:25:29 PM"
+						],
+						"observaciones": [
+							"Información validada ante en RUNT. "
+						],
+						"informaciónDeLaPersonaEnCondicionDeDiscapacidad": [
+							"Nombres: MATEO VERIFIK",
+							"No. Documento: 1112345678"
+						],
+						"informaciónDelvehiculo": [
+							"Placa: EHO820",
+							"ACTIVO"
+						]
+					}
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "August 23, 2022 10:55 AM"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing plate"
+			}
+		}
+	]}
+/>
 
 ### Notes
 
@@ -143,3 +119,16 @@ print(r.json())
 - Pico y Placa restrictions are based on the last digit of the license plate.
 - Exceptions may apply for vehicles with special permits (disability, emergency, etc.).
 - Status "ACTIVO" indicates the exception is currently valid.
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/vehiculo/pico-y-placa
+```
+
+- Query params: `plate`
+
+</details>

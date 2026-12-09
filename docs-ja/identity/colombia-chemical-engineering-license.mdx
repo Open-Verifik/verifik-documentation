@@ -4,6 +4,7 @@ title: "コロンビア — 化学工学の免許（CPIQ）"
 description: "文書番号または免許番号でコロンビア CPIQ の化学工学免許を照会します。氏名だけでは拒否されます。"
 sidebar_label: "🇨🇴 コロンビア — CPIQ 免許"
 slug: "/identity/colombia-chemical-engineering-license"
+hide_table_of_contents: true
 keywords:
   - "v2/co/cpiq"
   - "/v2/co/cpiq"
@@ -13,10 +14,113 @@ keywords:
   - "colombia_api_cpiq"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # コロンビア — 化学工学の免許（CPIQ）
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/cpiq"
+	title="コロンビア — 化学工学の免許（CPIQ）"
+	summary="一致には fullName、licenseNumber、resolutionNumber、status、sanctionType、isRegistered、hasSanctions があります。CPIQ に行が無いと 404 NotFound です。"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "リクエスト形式"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "レスポンス形式"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "クライアント JWT"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "身元番号。licenseNumber を省くと必須です。fullName だけでは 409 です。",
+			"example": "79876543"
+		},
+		{
+			"name": "licenseNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "CPIQ の専門免許番号。documentNumber を省くと必須です。",
+			"example": "PQ-10293"
+		}
+	]}
+	sampleQuery={{"documentNumber":"79876543","licenseNumber":"PQ-10293"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (レコードあり)",
+			"body": {
+				"data": {
+					"documentType": "CC",
+					"documentNumber": "79876543",
+					"fullName": "LUIS GOMEZ",
+					"licenseNumber": "PQ-10293",
+					"profession": "INGENIERIA QUIMICA",
+					"status": "VIGENTE",
+					"isRegistered": true,
+					"hasSanctions": false
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (パラメータ不足)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "Either documentNumber or licenseNumber must be provided"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404 (該当なし)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (未認証)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (情報源が利用不可)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official source is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 **CPIQ 免許**照会は Consejo Profesional de Ingeniería Química を読みます。`documentNumber` または `licenseNumber` を送ります。モジュールは氏名では検索しません。`fullName` だけだと HTTP 409 `MissingParameter` とメッセージ `Either documentNumber or licenseNumber must be provided` が返ります。一致には免許、決議、状態、制裁の項目があります。
 
@@ -35,161 +139,6 @@ import TabItem from "@theme/TabItem";
 ---
 
 ## API リファレンス
-
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/co/cpiq
-```
-
-一致には `fullName`、`licenseNumber`、`resolutionNumber`、`status`、`sanctionType`、`isRegistered`、`hasSanctions` があります。CPIQ に行が無いと 404 `NotFound` です。
-
-### Headers
-
-| 名前 | 値 | 説明 |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | リクエスト形式 |
-| Accept | `application/json` | レスポンス形式 |
-| Authorization | `Bearer <token>` | クライアント JWT |
-
-### Parameters
-
-| 名前 | 型 | 必須 | 例 | 説明 |
-| :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **条件付き** | `79876543` | 身元番号。`licenseNumber` を省くと必須です。`fullName` だけでは 409 です。 |
-| `licenseNumber` | string | **条件付き** | `PQ-10293` | CPIQ の専門免許番号。`documentNumber` を省くと必須です。 |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/cpiq",
-  params: {
-    documentNumber: "79876543",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/cpiq"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "79876543",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/cpiq?documentNumber=79876543" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (レコードあり)">
-
-```json
-{
-  "data": {
-    "documentType": "CC",
-    "documentNumber": "79876543",
-    "fullName": "LUIS GOMEZ",
-    "licenseNumber": "PQ-10293",
-    "profession": "INGENIERIA QUIMICA",
-    "status": "VIGENTE",
-    "isRegistered": true,
-    "hasSanctions": false
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (パラメータ不足)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "Either documentNumber or licenseNumber must be provided"
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404 (該当なし)">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (未認証)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (情報源が利用不可)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official source is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### 注意
 
@@ -211,3 +160,16 @@ curl -X GET "https://api.verifik.co/v2/co/cpiq?documentNumber=79876543" \
 | 不明な値 | `documentNumber: "000000000"` | CPIQ に行が無いと 404 NotFound。 |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cpiq
+```
+
+- Query params: `documentNumber`, `licenseNumber`
+
+</details>

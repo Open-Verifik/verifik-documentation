@@ -19,7 +19,7 @@ This page is the A–Z for calling endpoints as a queue from your backend. For t
 Use `type=queue` when you do not want your HTTP client to wait on a slow lookup:
 
 - You will handle the result later with a webhook or email.
-- You will open the batch on [ai.verifik.co](https://ai.verifik.co) and watch the dashboard.
+- You will open the batch in [SmartBatch](https://ai.verifik.co/smart-reports/batch) and watch the dashboard.
 - You will poll `GET /v2/smart-batches/:id` on [api.verifik.co](https://api.verifik.co).
 
 Use sync (omit `type`, or send `type=sync`) when you need the identity payload on the same response.
@@ -248,7 +248,7 @@ On POST endpoints, send `type` in the JSON body with the rest of the fields. Do 
 | Field | Meaning |
 | --- | --- |
 | `status` | Always `queued` on a successful enqueue |
-| `batchId` | Smart Batch id. Open it on [ai.verifik.co](https://ai.verifik.co) or poll Node |
+| `batchId` | Smart Batch id. Open it in [SmartBatch](https://ai.verifik.co/smart-reports/batch) or poll Node |
 | `rowIndex` | Row in that batch (one-row API calls use `0`) |
 | `attemptCount` | Attempts already recorded (`0` at enqueue time) |
 
@@ -275,13 +275,13 @@ Credits are charged on the worker call, not on the `202`.
 
 ### Webhook or email
 
-Set **Webhook URL** and **Emails on completion** on the batch configuration in [ai.verifik.co](https://ai.verifik.co) (Create wizard → Review & Create, or edit the config). They are not query parameters.
+Set **Webhook URL** and **Emails on completion** on the batch configuration in [SmartBatch](https://ai.verifik.co/smart-reports/batch) (Create wizard → Review & Create, or edit the config). They are not query parameters.
 
-The webhook list and detail pages in Smart Monitor show which batch configurations are linked.
+The webhook list and detail pages in [Smart Monitor Webhooks](https://ai.verifik.co/smart-monitor/webhooks) show which batch configurations are linked.
 
 ### Smart-Agent dashboard
 
-Open [https://ai.verifik.co](https://ai.verifik.co), go to the batch (`batchId` from the `202`), and watch status, attempts, cost per row, and the linked webhook.
+Open [SmartBatch](https://ai.verifik.co/smart-reports/batch), go to the batch (`batchId` from the `202`), and watch status, attempts, cost per row, and the linked webhook.
 
 You can also create the configuration first (Run mode **Async**), then enqueue from the API so rows land on that recipe.
 

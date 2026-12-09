@@ -3,74 +3,42 @@
 > Valide uma credencial de eleitor mexicana (INE) no cadastro eleitoral usando CIC, OCR ou clave de elector.
 > Canonical docs: https://docs.verifik.co/verifik-pt/identity/mexico-ine/
 
-Valide uma **INE** mexicana (*Credencial para Votar*) no cadastro eleitoral. Envie `documentType=INE` e um identificador principal em `documentNumber`. A API detecta automaticamente se o valor é um **CIC** (`cic`, 9 dígitos), um **OCR** (`ocr`, 13 dígitos) ou uma **clave de elector** (`elector_key`, 18 caracteres alfanuméricos em maiúsculas).
-
-Campos opcionais cobrem combinações por modelo usadas pela validação da lista nominal do INE:
-
-- **`citizenIdentifier`** (`citizen_identifier`, 9 dígitos) — necessário para modelos **E, F, G, H** com CIC
-- **`emissionNumber`** (`emission_number`, 1–2 dígitos) — necessário para o modelo **C** com OCR e clave de elector
-- **`model`** — dica opcional (`C`–`H`) para selecionar a combinação correta
-
-Para consulta por **CURP**, use **[Cidadão mexicano (CURP)](/verifik-pt/identity/mexico)** (`v2/mx/curp`). Para extrair campos de imagens da INE, use **[México — OCR INE](/verifik-pt/identity/mexico-ine-ocr)** (`v2/mx/ine/ocr`).
-
-## API reference
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/mx/ine
-```
+**GET** `https://api.verifik.co/v2/mx/ine`
 
-Submit an INE identifier to obtain electoral **status**, **validity**, emission metadata, and related registry fields when the credential is recognized. The INE nominal list validation can take around 50 seconds, so set the client request timeout to at least 60 seconds.
+Submit an INE identifier to obtain electoral status, validity, emission metadata, and related registry fields when the credential is recognized. The INE nominal list validation can take around 50 seconds, so set the client request timeout to at least 60 seconds.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `documentType` | string | Yes | Allowed value: `INE`. | `INE` |
-| `documentNumber` | string | Yes | CIC (`cic`, 9 digits), OCR (`ocr`, 13 digits), or clave de elector (`elector_key`, 18 alphanumeric uppercase). | `187639699` |
-| `citizenIdentifier` | string | No | Citizen identifier (`citizen_identifier`, 9 digits) from the back of the card. Needed for models E–H with CIC. | `031206745` |
-| `emissionNumber` | string | No | Emission number (`emission_number`, 1–2 digits). Needed for model C. | `1` |
-| `model` | string | No | Optional card model hint: `C`, `D`, `E`, `F`, `G`, or `H`. | `E` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Allowed value: INE. Values: `INE`. |
+| `documentNumber` | `string` | Yes | — | CIC (cic, 9 digits), OCR (ocr, 13 digits), or clave de elector (elector_key, 18 alphanumeric uppercase). Example: `187639699`. |
+| `citizenIdentifier` | `string` | No | — | Citizen identifier (citizen_identifier, 9 digits) from the back of the card. Needed for models E–H with CIC. Example: `031206745`. |
+| `emissionNumber` | `string` | No | — | Emission number (emission_number, 1–2 digits). Needed for model C. |
+| `model` | `string` | No | — | Optional card model hint: C, D, E, F, G, or H. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/ine", {
-  params: {
-    documentType: "INE",
-    documentNumber: "187639699",
-  },
-  timeout: 60000,
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "documentType": "INE",
+  "documentNumber": "187639699",
+  "citizenIdentifier": "031206745",
+  "emissionNumber": "1",
+  "model": "E"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/ine"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "INE", "documentNumber": "187639699"}
-r = requests.get(url, headers=headers, params=params, timeout=60)
-print(r.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -127,6 +95,18 @@ print(r.json())
 }
 ```
 
+Valide uma **INE** mexicana (*Credencial para Votar*) no cadastro eleitoral. Envie `documentType=INE` e um identificador principal em `documentNumber`. A API detecta automaticamente se o valor é um **CIC** (`cic`, 9 dígitos), um **OCR** (`ocr`, 13 dígitos) ou uma **clave de elector** (`elector_key`, 18 caracteres alfanuméricos em maiúsculas).
+
+Campos opcionais cobrem combinações por modelo usadas pela validação da lista nominal do INE:
+
+- **`citizenIdentifier`** (`citizen_identifier`, 9 dígitos) — necessário para modelos **E, F, G, H** com CIC
+- **`emissionNumber`** (`emission_number`, 1–2 dígitos) — necessário para o modelo **C** com OCR e clave de elector
+- **`model`** — dica opcional (`C`–`H`) para selecionar a combinação correta
+
+Para consulta por **CURP**, use **[Cidadão mexicano (CURP)](/verifik-pt/identity/mexico)** (`v2/mx/curp`). Para extrair campos de imagens da INE, use **[México — OCR INE](/verifik-pt/identity/mexico-ine-ocr)** (`v2/mx/ine/ocr`).
+
+## API reference
+
 ### Notes
 
 - `documentType` must be `INE`.
@@ -139,3 +119,13 @@ print(r.json())
 - If the lookup cannot finish in time, or the service is temporarily unavailable, the API returns a retryable **409** with message `Endpoint timed out, try again later.` Retrying later is safe and will not double-charge.
 - Sandbox fixtures: `187639699`, `0276031206745`, `CSFTGV76061131H400`. Document `900404019` returns **404**.
 - Related: [Mexican Citizen (CURP)](/verifik-pt/identity/mexico), [Mexico — INE OCR](/verifik-pt/identity/mexico-ine-ocr).
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/ine
+```
+
+- Query params: `documentType`, `documentNumber`, `citizenIdentifier`, `emissionNumber`, `model`

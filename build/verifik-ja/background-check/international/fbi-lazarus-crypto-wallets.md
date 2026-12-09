@@ -3,107 +3,41 @@
 > FBI Lazarus グループの暗号ウォレット一覧に住所を照合します。住所は fullName に置きます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/background-check/international/fbi-lazarus-crypto-wallets/
 
-FBI Lazarus グループの暗号ウォレット一覧に住所を照合します。住所は fullName に置きます。
-
-## 応答に含まれる項目
-
-- `foundInCryptoFbiLazarus`
-- 一致時の `details`
-- `fullName`
-
-## 用途
-
-- 支払いや受付の前に照合します。
-- false のフラグをきれいな 200 として扱います。
-- 名前、または文書種別と番号を送ります。
-
----
-
-## API リファレンス
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/crypto/fbi-lazarus
-```
+**GET** `https://api.verifik.co/v2/crypto/fbi-lazarus`
 
-一致すると `foundInCryptoFbiLazarus` は true で `details` が埋まります。一覧に無い対象は HTTP 200 で `foundInCryptoFbiLazarus` は false、`details` は空です。
+一致すると foundInCryptoFbiLazarus は true で details が埋まります。一覧に無い対象は HTTP 200 で foundInCryptoFbiLazarus は false、details は空です。
 
 ### Headers
 
-| 名前 | 値 | 説明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | リクエスト形式 |
-| Accept | `application/json` | レスポンス形式 |
-| Authorization | `Bearer <token>` | クライアント JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 名前 | 型 | 必須 | 例 | 説明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | string | **条件付き** | `SAMPLE NAME` | 名前。ウォレット一覧なら住所。これだけで足ります。 |
-| `documentType` | string | **条件付き** | `CPF` | `fullName` を省くと `documentNumber` とセットで必須です。氏名のない CPF は `dateOfBirth` も必要です。 |
-| `documentNumber` | string | **条件付き** | `12345678901` | `fullName` を省くとき `documentType` と一緒に送る 5文字以上の識別子。 |
-| `dateOfBirth` | string | **条件付き** | `1990-01-15` | `fullName` を省き CPF、CI、CCPA、DUI、CCUY のとき必須です。 |
+| `fullName` | `string` | Conditional | — | 名前。ウォレット一覧なら住所。これだけで足ります。 Example: `SAMPLE NAME`. |
+| `documentType` | `string` | Conditional | — | fullName を省くと documentNumber とセットで必須です。氏名のない CPF は dateOfBirth も必要です。 |
+| `documentNumber` | `string` | Conditional | — | fullName を省くとき documentType と一緒に送る 5文字以上の識別子。 Example: `12345678901`. |
+| `dateOfBirth` | `string` | Conditional | — | fullName を省き CPF、CI、CCPA、DUI、CCUY のとき必須です。 Example: `1990-01-15`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/crypto/fbi-lazarus",
-  params: {
-    fullName: "0x1111111111111111111111111111111111111111",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "fullName": "0x1111111111111111111111111111111111111111",
+  "documentType": "CPF",
+  "documentNumber": "12345678901",
+  "dateOfBirth": "1990-01-15"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/crypto/fbi-lazarus"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "fullName": "0x1111111111111111111111111111111111111111",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/crypto/fbi-lazarus?fullName=0x1111111111111111111111111111111111111111" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (レコードあり)
 
@@ -166,7 +100,23 @@ curl -X GET "https://api.verifik.co/v2/crypto/fbi-lazarus?fullName=0x11111111111
 }
 ```
 
+FBI Lazarus グループの暗号ウォレット一覧に住所を照合します。住所は fullName に置きます。
+
+## 応答に含まれる項目
+
+- `foundInCryptoFbiLazarus`
+- 一致時の `details`
+- `fullName`
+
+## 用途
+
+- 支払いや受付の前に照合します。
+- false のフラグをきれいな 200 として扱います。
+- 名前、または文書種別と番号を送ります。
+
 ---
+
+## API リファレンス
 
 ### 注意
 
@@ -188,3 +138,13 @@ curl -X GET "https://api.verifik.co/v2/crypto/fbi-lazarus?fullName=0x11111111111
 | 不明な値 | `fullName: "CLEAN SAMPLE"` | 単に無ければ foundInCryptoFbiLazarus が false の 200。 |
 
 401 when the bearer token is missing or rejected.
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/crypto/fbi-lazarus
+```
+
+- Query params: `fullName`, `documentType`, `documentNumber`, `dateOfBirth`

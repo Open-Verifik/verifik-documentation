@@ -1,63 +1,38 @@
 # SIMIT - Consulta General por Documento de Identificación
 
 > Servicio de datos completos SIMIT por documento
-
 > Canonical docs: https://docs.verifik.co/verifik-es/validacion-vehiculos/colombia/consulta-general-por-documento-simit/
+
 ### Endpoint
 
-```
-https://api.verifik.co/v2/co/simit/consultar
-```
+**GET** `https://api.verifik.co/v2/co/simit/consultar`
 
 El Servicio de Comparendos y Multas permite a los usuarios acceder a información detallada sobre comparendos y multas asociados con un número de documento específico en Colombia. La respuesta incluye detalles completos sobre cada comparendo, como el tipo de violación, el monto de la multa y el estado actual del comparendo.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Yes | Tipo de documento. Parámetros válidos: `CC`, `PA`, `CE`, `TI`, `RC`, `NIT`. |
-| `documentNumber` | string | Yes | Número de documento a ser consultado, sin espacios ni puntos. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Tipo de documento. Parámetros válidos: CC, PA, CE, TI, RC, NIT. |
+| `documentNumber` | `string` | Yes | — | Número de documento a ser consultado, sin espacios ni puntos. Example: `123456789`. |
 
-### Solicitud
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/simit/consultar", {
-  params: {
-    documentType: "CC",
-    documentNumber: "123456789"
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/simit/consultar"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -121,7 +96,10 @@ print(r.json())
         "totalAcuerdosPagar": 11,
         "cantAcuerdosPagar": 0
       },
-      "signature": {"message": "Certified by Verifik.co", "dateTime": "August 31, 2022 4:16 PM"}
+      "signature": {
+        "message": "Certified by Verifik.co",
+        "dateTime": "August 31, 2022 4:16 PM"
+      }
     }
   }
 }
@@ -131,8 +109,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -152,3 +130,13 @@ print(r.json())
 - "Cursos" muestra cursos de educación vial tomados por la persona.
 - "AcuerdosPago" muestra acuerdos de pago para multas pendientes.
 - Los montos se proporcionan en Pesos Colombianos (COP).
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/simit/consultar
+```
+
+- Query params: `documentType`, `documentNumber`

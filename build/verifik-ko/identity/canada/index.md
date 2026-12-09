@@ -3,6 +3,33 @@
 > Verifik의 KYC API로 캐나다 운전면허를 검증합니다. 공식 출처와 직접 연결되어 수 초 내에 면허 데이터를 확인합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/identity/canada/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/ca/ontario/driver-license`
+
+온타리오 운전면허 서비스는 캐나다 온타리오주에서 발급된 운전면허에 대한 핵심 정보를 신속하게 조회할 수 있도록 합니다. 문서 번호를 제공하면 면허 상태와 관련 검증 번호 등 상세 정보를 확인할 수 있습니다.
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | 조회할 운전면허 번호. 모든 데이터는 면허에 표기된 그대로 입력해야 합니다. Example: `S123456789123456`. |
+
+### Example Query
+
+```json
+{
+  "documentNumber": "S123456789123456"
+}
+```
+
 Verifik의 운전면허 검증 API는 정부 공식 데이터를 활용해 캐나다 운전면허의 진위를 확인할 수 있도록 합니다. KYC(Know Your Customer) 절차를 자동화하고, 사기를 예방하며, 규제 요구사항을 손쉽게 충족할 수 있도록 설계되었습니다.
 
 온타리오주(州)에서 발급된 운전면허의 유효성을 빠르고 안전하게 자동으로 확인해야 하는 비즈니스를 위해 만들어졌습니다.
@@ -25,115 +52,6 @@ Verifik의 운전면허 검증 API는 정부 공식 데이터를 활용해 캐�
 | **온타리오**         | `/v2/ca/ontario/driver-license`             | 문서 번호로 온타리오 운전면허를 검증합니다.                    |
 
 ## 온타리오 운전면허
-
-### 엔드포인트
-
-```
-GET https://api.verifik.co/v2/ca/ontario/driver-license
-```
-
-온타리오 운전면허 서비스는 캐나다 온타리오주에서 발급된 운전면허에 대한 핵심 정보를 신속하게 조회할 수 있도록 합니다. 문서 번호를 제공하면 면허 상태와 관련 검증 번호 등 상세 정보를 확인할 수 있습니다.
-
-본 서비스를 활용해 온타리오 운전면허의 진위와 유효성을 효율적으로 검증할 수 있습니다. 신원 확인이나 규제 목적의 면허 유효성 확인에 적합한 정확하고 최신의 면허 정보를 제공합니다.
-
-### 헤더(Headers)
-
-| 이름           | 값                  |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
-
-### 매개변수(Parameters)
-
-| 이름             | 형식    | 필수 | 설명                                                                            | 예시                |
-| ---------------- | ------- | ---- | ------------------------------------------------------------------------------- | ------------------- |
-| `documentNumber` | string  | **예** | 조회할 운전면허 번호. 모든 데이터는 면허에 표기된 그대로 입력해야 합니다. | `S123456789123456`  |
-
-### 요청(Request)
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/ca/ontario/driver-license',
-  params: {
-    documentNumber: 'S123456789123456'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/ca/ontario/driver-license?documentNumber=S123456789123456"
-
-payload = {}
-headers = {}
-
-response = requests.request("GET", url, headers=headers, data=payload)
-
-print(response.text)
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/ca/ontario/driver-license?documentNumber=S123456789123456');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/ca/ontario/driver-license?documentNumber=S123456789123456")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
 
 ## 응답 예시
 
@@ -200,3 +118,13 @@ Verifik은 데이터 안전을 최우선으로 합니다. 고급 암호화(HTTPS
 
 Verifik은 라틴아메리카 및 북미 지역에서 신원 확인, 컴플라이언스, 사기 예방을 제공하는 선도적인 플랫폼입니다.
 저희 API는 KYC, KYB, AML, 생체 인증 절차를 자동화하며, 콜롬비아, 멕시코, 페루, 칠레, 우루과이, 아르헨티나, 브라질, 캐나다 및 그 외 지역의 공식 데이터 소스와 비즈니스를 연결합니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ca/ontario/driver-license
+```
+
+- Query params: `documentNumber`

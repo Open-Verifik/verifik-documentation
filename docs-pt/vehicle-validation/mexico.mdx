@@ -3,86 +3,79 @@ id: vehicle-validation-mexico-alt
 title: México
 description: Verifique informações de veículos mexicanos usando a placa.
 slug: /vehicle-validation/mexico
+hide_table_of_contents: true
 ---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # México
 
-### Endpoint
-
-```
-https://api.verifik.co/v2/mx/vehiculo/placa
-```
-
-O serviço de informações de veículo fornece dados detalhados sobre um veículo no México com base no número de sua placa. Este serviço retorna especificamente informações sobre marca, modelo, ano, VIN e outros detalhes relacionados. Envie a placa no parâmetro de query `plate` em uma requisição GET; as respostas incluem campos voltados ao registro quando há correspondência.
-
-### Cabeçalhos
-
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parâmetros
-
-| Nome   | Tipo   | Obrigatório | Descrição                              | Exemplo   |
-| ------ | ------ | ----------- | -------------------------------------- | --------- |
-| plate  | String | Sim         | Placa do veículo a ser consultada.     | `ABC1234` |
-
-### Requisição
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/mx/vehiculo/placa',
-  params: {plate: 'ABC1234'},
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <seu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-### Resposta
-
-```json
-{
-  "success": true,
-  "data": {
-    "plate": "ABC1234",
-    "make": "Nissan",
-    "model": "Sentra",
-    "year": "2021",
-    "engine": "2.0L",
-    "transmission": "CVT",
-    "fuelType": "Gasoline",
-    "vin": "1N4AL3AP8JC123456",
-    "registrationDate": "10/08/2021",
-    "status": "active",
-    "owner": "Carlos Rodríguez",
-    "state": "Jalisco",
-    "city": "Guadalajara"
-  }
-}
-```
-
-### Respostas de erro
-
-```json
-{
-  "success": false,
-  "error": "Vehicle not found",
-  "code": "VEHICLE_NOT_FOUND"
-}
-```
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/mx/vehiculo/placa"
+	title="México"
+	summary="O serviço de informações de veículo fornece dados detalhados sobre um veículo no México com base no número de sua placa. Este serviço retorna especificamente informações sobre marca, modelo, ano, VIN e outros detalhes relacionados. Envie a placa no parâmetro de query plate em uma requisição GET; as respostas incluem campos voltados ao…"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "plate",
+			"type": "String",
+			"required": true,
+			"description": "Placa do veículo a ser consultada.",
+			"example": "ABC1234"
+		}
+	]}
+	sampleQuery={{"plate":"ABC1234"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"success": true,
+				"data": {
+					"plate": "ABC1234",
+					"make": "Nissan",
+					"model": "Sentra",
+					"year": "2021",
+					"engine": "2.0L",
+					"transmission": "CVT",
+					"fuelType": "Gasoline",
+					"vin": "1N4AL3AP8JC123456",
+					"registrationDate": "10/08/2021",
+					"status": "active",
+					"owner": "Carlos Rodríguez",
+					"state": "Jalisco",
+					"city": "Guadalajara"
+				}
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-1",
+			"label": "400",
+			"body": {
+				"success": false,
+				"error": "Vehicle not found",
+				"code": "VEHICLE_NOT_FOUND"
+			}
+		}
+	]}
+/>
 
 ## Casos de uso
 
@@ -91,3 +84,16 @@ try {
 - **Gestão de frotas**: rastrear informações de veículos da empresa.
 - **Aplicação da lei**: verificar registro e propriedade do veículo.
 - **Diligência prévia**: verificar informações do veículo para transações.
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/vehiculo/placa
+```
+
+- Query params: `plate`
+
+</details>

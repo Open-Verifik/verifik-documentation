@@ -3,6 +3,65 @@
 > Verifik の KYC API でエクアドルの個人の本人確認を行います。公式ソースに直接接続し、個人情報を数秒で検証できます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/ecuador/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/ec/cedula`
+
+documentType（CCEC）と documentNumber でエクアドル国民の本人確認を行います。公式記録に基づく主要フィールドを返し、KYC や コンプライアンスに利用できます。
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 文書タイプ。許可される値: CCEC。 |
+| `documentNumber` | `string` | Yes | — | スペースや句点のない文書番号。 Example: `0102260098`. |
+
+### Example Query
+
+```json
+{
+  "documentType": "CCEC",
+  "documentNumber": "0102260098"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentType": "CCEC",
+    "documentNumber": "123456789",
+    "firstName": "Luis",
+    "lastName": "Vega",
+    "fullName": "Luis Vega"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "January 16, 2024 3:44 PM"
+  },
+  "id": "EC001"
+}
+```
+
+#### 400
+
+```json
+{
+  "message": "Invalid document number",
+  "code": "INVALID_DOCUMENT"
+}
+```
+
 Verifik の本人確認 API は、公的な政府データを利用してエクアドル市民を認証します。KYC（Know Your Customer）プロセスの効率化、不正防止、規制要件への対応を支援します。
 
 ユーザー、従業員、顧客の本人性を迅速・安全に確認したいビジネス向けに構築しました。
@@ -17,81 +76,6 @@ Verifik の本人確認 API は、公的な政府データを利用してエク�
 これらを検証することで、なりすましや不正のリスクを低減できます。
 
 ## API リファレンス
-
-### エンドポイント
-
-```
-GET https://api.verifik.co/v2/ec/cedula
-```
-
-**`documentType`**（`CCEC`）と **`documentNumber`** でエクアドル国民の本人確認を行います。公式記録に基づく主要フィールドを返し、**KYC** や **コンプライアンス**に利用できます。
-
-### ヘッダー
-
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### パラメーター
-
-| 名前             | 型     | 必須 | 説明                                       |
-| ---------------- | ------ | ---- | ------------------------------------------ |
-| `documentType`   | string | はい | 文書タイプ。許可される値: `CCEC`。            |
-| `documentNumber` | string | はい | スペースや句点のない文書番号。               |
-
-### リクエスト
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ec/cedula", {
-  params: { documentType: "CCEC", documentNumber: "0102260098" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/ec/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CCEC", "documentNumber": "0102260098"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### レスポンス
-
-#### 200
-
-```json
-{
-  "data": {
-    "documentType": "CCEC",
-    "documentNumber": "123456789",
-    "firstName": "Luis",
-    "lastName": "Vega",
-    "fullName": "Luis Vega"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "EC001"
-}
-```
-
-#### 400
-
-```json
-{
-  "message": "Invalid document number",
-  "code": "INVALID_DOCUMENT"
-}
-```
 
 ### 注意事項
 
@@ -123,3 +107,13 @@ HTTPS/TLS による通信の保護と厳格なプライバシー管理を重視�
 ## Verifik について
 
 Verifik はラテンアメリカ全域で本人確認・コンプライアンス・不正防止のためのプラットフォームです。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ec/cedula
+```
+
+- Query params: `documentType`, `documentNumber`

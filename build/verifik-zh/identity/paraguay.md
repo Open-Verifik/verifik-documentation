@@ -3,6 +3,62 @@
 > 使用 Verifik 的 KYC API 核验巴拉圭个人身份。直接对接官方数据源，在数秒内完成个人数据核验。
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity/paraguay/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/py/cic`
+
+使用 documentNumber（CIC 证件号码）核验巴拉圭公民身份。返回基于官方记录的关键字段，可用于 KYC 与 合规。
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | CIC 证件号码。 Example: `1234567`. |
+
+### Example Query
+
+```json
+{
+  "documentNumber": "1234567"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentNumber": "1234567",
+    "firstName": "Fernando",
+    "lastName": "Silva",
+    "fullName": "Fernando Silva"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "January 16, 2024 3:44 PM"
+  },
+  "id": "PY001"
+}
+```
+
+#### 400
+
+```json
+{
+  "message": "Invalid document number",
+  "code": "INVALID_DOCUMENT"
+}
+```
+
 Verifik 的身份核验 API 可基于政府官方数据对巴拉圭公民进行身份核实。该接口旨在简化您的 KYC（了解您的客户）流程、防范欺诈，并轻松满足合规要求。
 
 我们专为需要快速、安全且自动化确认用户、员工或客户真实身份的企业打造此集成。
@@ -17,79 +73,6 @@ Verifik 的身份核验 API 可基于政府官方数据对巴拉圭公民进行�
 通过验证这些信息，您可以确信对接的人员真实存在并持有有效证件，从而显著降低身份冒用与欺诈风险。
 
 ## API 参考
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/py/cic
-```
-
-使用 **`documentNumber`**（CIC 证件号码）核验巴拉圭公民身份。返回基于官方记录的关键字段，可用于 **KYC** 与 **合规**。
-
-### 请求头（Headers）
-
-| 名称           | 取值                |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
-
-### 参数（Parameters）
-
-| 名称              | 类型    | 必填 | 描述              |
-| ----------------- | ------- | ---- | ----------------- |
-| `documentNumber`  | string  | 是   | CIC 证件号码。    |
-
-### 请求（Request）
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/py/cic", {
-  params: { documentNumber: "1234567" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/py/cic"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "1234567"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### 响应（Response）
-
-#### 200
-
-```json
-{
-  "data": {
-    "documentNumber": "1234567",
-    "firstName": "Fernando",
-    "lastName": "Silva",
-    "fullName": "Fernando Silva"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "PY001"
-}
-```
-
-#### 400
-
-```json
-{
-  "message": "Invalid document number",
-  "code": "INVALID_DOCUMENT"
-}
-```
 
 ### 备注
 
@@ -125,3 +108,13 @@ print(r.json())
 
 Verifik 是拉丁美洲领先的身份核验、合规与反欺诈平台。
 我们的 API 自动化 KYC、KYB、AML 与生物识别验证流程，将企业与哥伦比亚、墨西哥、秘鲁、智利、乌拉圭、阿根廷、巴西、巴拉圭及更多地区的官方数据源相连。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/py/cic
+```
+
+- Query params: `documentNumber`

@@ -1,59 +1,36 @@
 # Fasecolda — Valeur par code
 
 > Récupérez les valeurs commerciales, la fiche technique et les prix par année via le code Fasecolda.
-
 > Canonical docs: https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/fasecolda-vehicle-by-code/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/fasecolda/values-by-code
-```
+**GET** `https://api.verifik.co/v2/co/fasecolda/values-by-code`
 
-Récupérez les attributs et valeurs commerciales du véhicule Fasecolda avec le paramètre **`codeFasecolda`** (code catalogue).
+Récupérez les attributs et valeurs commerciales du véhicule Fasecolda avec le paramètre codeFasecolda (code catalogue).
 
-### En-têtes
+### Headers
 
-| Nom | Valeur |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Paramètres
+### Query Parameters
 
-| Nom | Type | Obligatoire | Description |
-| --- | --- | --- | --- |
-| `codeFasecolda` | string | Oui | Code Fasecolda de la configuration du véhicule. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `codeFasecolda` | `string` | No | — | Code Fasecolda de la configuration du véhicule. Example: `08032036`. |
 
-### Requête
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/fasecolda/values-by-code", {
-  params: { codeFasecolda: "08032036" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "codeFasecolda": "08032036"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/fasecolda/values-by-code"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"codeFasecolda": "08032036"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Réponse
+### Sample Responses
 
 #### 200
 
@@ -125,7 +102,10 @@ print(r.json())
     ],
     "weight": "1108"
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "October 12, 2023 7:38 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "October 12, 2023 7:38 PM"
+  },
   "id": "mhlt7"
 }
 ```
@@ -134,8 +114,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -155,3 +135,13 @@ print(r.json())
 - Montants en pesos colombiens (COP).
 - **`bcpp`** : prix commercial de base.
 - **`estado: "USADO"`** : exemple de valeur pour un véhicule d'occasion.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/fasecolda/values-by-code
+```
+
+- Query params: `codeFasecolda`

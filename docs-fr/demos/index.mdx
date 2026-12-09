@@ -1,0 +1,122 @@
+---
+id: index
+title: Démos interactives et simulateurs
+description: Testez les seuils de calibration Verifik Document Liveness, explorez la couverture pays SmartCheck et découvrez les parcours hébergés SmartEnroll, SmartAccess et SmartReports.
+slug: /demos
+keywords:
+  - démos verifik
+  - simulateur document liveness
+  - playground kyc
+  - couverture smartcheck
+  - démo smartenroll
+  - démo smartaccess
+---
+
+import { Card } from "@site/src/components/Card";
+import DocumentLivenessSimulator from "@site/src/components/DocumentLivenessSimulator";
+import SmartCheckCatalog from "@site/src/components/SmartCheckCatalog";
+import {
+  FileBarChart2,
+  KeyRound,
+  ScanFace,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+
+# Démos interactives et simulateurs
+
+Expérimentez la logique de vérification Verifik, les seuils de calibration et les payloads JSON certifiés directement dans le navigateur avant d'écrire une seule ligne de code.
+
+## Laboratoire de calibration Document Liveness
+
+Activez individuellement les 4 pipelines anti-usurpation, observez comment les seuils `SOFT` (`0.35`), `REGULAR` (`0.50`) et `HARD` (`0.70`) réagissent aux relectures d'écran, photocopies et substitutions de portrait, et inspectez le rapport forensique IA à `0,00 $`.
+
+<DocumentLivenessSimulator />
+
+:::tip Essayez de changer de scénario et de seuil
+Sélectionnez **Printed Photocopy** (`0.421`) ou **Swapped Portrait** (`0.612`) ci-dessus, puis basculez sa calibration entre `SOFT`, `REGULAR` et `HARD` pour voir le moteur de décision Verifik basculer `isLive` et actualiser `forensicAnalysis.recommendation` en temps réel.
+:::
+
+---
+
+## Parcours produits guidés
+
+Découvrez les architectures complètes et les flux hébergés pour l'onboarding KYC, l'authentification sans mot de passe et le reporting de conformité automatisé.
+
+<div className="row" style={{ rowGap: "1rem", marginBottom: "1.5rem" }}>
+  <div className="col col--4">
+    <Card
+      eyebrow="Onboarding KYC sans code"
+      icon={<ScanFace size={20} />}
+      title="SmartEnroll"
+      description="Combinez OTP e-mail/SMS, OCR de pièce d'identité, Document Liveness, PAD facial iBeta Niveau 2 et registres officiels dans un parcours hébergé avec webhooks signés."
+      link="/verifik-fr/smartenroll/"
+      cta="Explorer SmartEnroll"
+    />
+  </div>
+  <div className="col col--4">
+    <Card
+      eyebrow="Auth sans mot de passe et OIDC"
+      icon={<KeyRound size={20} />}
+      title="SmartAccess"
+      description="Intégrez Passkeys FIDO2/WebAuthn, OAuth 2.0 / OIDC avec JWKS ES256, MFA TOTP, authentification biométrique renforcée et connexion HumanID zéro-connaissance."
+      link="/verifik-fr/smartaccess/"
+      cta="Explorer SmartAccess"
+    />
+  </div>
+  <div className="col col--4">
+    <Card
+      eyebrow="Dossiers de conformité headless"
+      icon={<FileBarChart2 size={20} />}
+      title="SmartReports"
+      description="Exécutez des préréglages multi-étapes, calculez des scores de risque, générez des dossiers PDF Puppeteer et envoyez-les par e-mail via un seul appel POST /v2/smart-reports/run."
+      link="/verifik-fr/smart-reports/run-a-smart-report/"
+      cta="Inspecter l'API SmartReports"
+    />
+  </div>
+</div>
+
+### Tests en direct dans Smart-Agent et MCP
+
+Vous souhaitez lancer de vraies requêtes contre des registres gouvernementaux ou laisser votre agent IA inspecter les schémas en direct ?
+
+<div className="row" style={{ rowGap: "1rem", marginBottom: "1.5rem" }}>
+  <div className="col col--4">
+    <Card
+      eyebrow="API Playground"
+      icon={<ShieldCheck size={20} />}
+      title="Playground API SmartCheck"
+      description="Testez chaque endpoint SmartCheck en direct, inspectez de véritables réponses officielles et générez des jetons JWT scopés dans Smart-Agent."
+      link="https://ai.verifik.co/postman"
+      cta="Ouvrir le Playground SmartCheck"
+    />
+  </div>
+  <div className="col col--4">
+    <Card
+      eyebrow="Labo biométrique en direct"
+      icon={<ScanFace size={20} />}
+      title="Démos Biométrie et HumanID"
+      description="Exécutez des tests caméra en direct dans le navigateur pour la vivacité iBeta Niveau 2, la comparaison 1:1, la recherche 1:N et les preuves HumanID."
+      link="https://ai.verifik.co/smart-enroll/demos"
+      cta="Ouvrir les démos biométriques"
+    />
+  </div>
+  <div className="col col--4">
+    <Card
+      eyebrow="Découverte sandbox par agent IA"
+      icon={<Sparkles size={20} />}
+      title="Serveur Verifik MCP"
+      description="Connectez Cursor, Claude Code ou VS Code à https://mcp.verifik.co/mcp pour inspecter les schémas et coûts en crédits sans aucune dépense."
+      link="/verifik-fr/ai/mcp/"
+      cta="Connecter Verifik MCP"
+    />
+  </div>
+</div>
+
+---
+
+## Catalogue interactif SmartCheck
+
+Filtrez chaque pays documenté, portée régionale et capacité de vérification ci-dessous — ou copiez un prompt MCP ciblé par pays directement dans votre agent IA.
+
+<SmartCheckCatalog />

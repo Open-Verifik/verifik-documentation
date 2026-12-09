@@ -3,6 +3,7 @@ id: lookup-a-person
 title: Buscar una Persona por Nombre
 description: Encuentra registros de personas por nombre y fecha de nacimiento opcional (metadatos Mongo, no búsqueda facial 1:N)
 slug: /resources/lookup-a-person
+hide_table_of_contents: true
 keywords:
   - v2/face-recognition/persons/lookup
   - /v2/face-recognition/persons/lookup
@@ -16,194 +17,112 @@ keywords:
   - face-recognition/persons/lookup
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### Endpoint
+# Buscar una Persona por Nombre
 
-```
-GET https://api.verifik.co/v2/face-recognition/persons/lookup
-```
-
-Encuentra personas ya guardadas para tu cliente por **nombre** (requerido) y **fecha de nacimiento** opcional. Úsalo cuando crear devuelve `412 person_already_set`, o antes de enrolar, para obtener el **`_id` de la persona** y los **`code`** de colección sin una búsqueda facial 1:N.
-
-Esto es una consulta de **metadatos en Mongo**, no un match de rostro. Los dígitos en `name` se eliminan igual que en create (`"Maria 123"` queda `"Maria"`). La coincidencia es **contains** e insensible a mayúsculas (`Maria` encuentra `Maria Perez Gonzalez`). Usa al menos 3 caracteres.
-
-Usa `collections[].code` (UUID de 36 caracteres) como `collection_id` en la búsqueda facial. No envíes el `_id` Mongo de la colección.
-
-### Encabezados
-
-| Nombre | Valor |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parámetros
-
-| Nombre | Tipo | Requerido | Descripción |
-| --- | --- | --- | --- |
-| `name` | string | Sí | Nombre parcial o completo (mínimo 3 caracteres después de quitar dígitos). Contains, sin distinguir mayúsculas. |
-| `date_of_birth` | string | No | `YYYY-MM-DD`. Si se envía, filtra ese día. |
-| `page` | number | No | Página (por defecto: `1`). |
-| `limit` | number | No | Tamaño de página (por defecto: `20`, máximo: `100`). |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const params = new URLSearchParams({
-    name: "Maria Perez",
-    date_of_birth: "1994-02-07",
-    page: "1",
-    limit: "20",
-  });
-
-  const res = await fetch(`https://api.verifik.co/v2/face-recognition/persons/lookup?${params}`, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-  });
-  console.log(await res.json());
-}
-
-run();
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$query = http_build_query([
-    "name" => "Maria Perez",
-    "date_of_birth" => "1994-02-07",
-    "page" => 1,
-    "limit" => 20,
-]);
-$ch = curl_init("https://api.verifik.co/v2/face-recognition/persons/lookup?" . $query);
-curl_setopt($ch, CURLOPT_HTTPGET, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/face-recognition/persons/lookup"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}",
-}
-params = {"name": "Maria Perez", "date_of_birth": "1994-02-07", "page": 1, "limit": 20}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "fmt"
-    "io"
-    "net/http"
-    "os"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/face-recognition/persons/lookup?name=Maria%20Perez&date_of_birth=1994-02-07&page=1&limit=20"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Content-Type", "application/json")
-    req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
-    res, err := http.DefaultClient.Do(req)
-    if err != nil {
-        panic(err)
-    }
-    defer res.Body.Close()
-    body, _ := io.ReadAll(res.Body)
-    fmt.Println(string(body))
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": [
-    {
-      "_id": "693c646dfd68b59e4e8d1d58",
-      "name": "Maria Perez",
-      "date_of_birth": "1994-02-07",
-      "gender": "F",
-      "thumbnails": [
-        {
-          "id": "thumb-1",
-          "thumbnail": "<base64>"
-        }
-      ],
-      "collections": [
-        {
-          "_id": "6612a020a55c329bfb3f62e6",
-          "code": "ed27d231-b437-42c5-94c5-a2130c447d1e",
-          "name": "CholloApp"
-        }
-      ]
-    }
-  ],
-  "total": 1
-}
-```
-
-Un nombre desconocido devuelve `200` con `"data": []` y `"total": 0`. No es un 404.
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "message": "name is required",
-  "code": "MissingParameter"
-}
-```
-
-o `"message": "name_too_short"` cuando el nombre tiene menos de 3 caracteres después de quitar dígitos.
-
-  </TabItem>
-  <TabItem value="401-403" label="401/403">
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-  </TabItem>
-</Tabs>
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/face-recognition/persons/lookup"
+	title="Buscar una Persona por Nombre"
+	summary="Encuentra personas ya guardadas para tu cliente por nombre (requerido) y fecha de nacimiento opcional. Úsalo cuando crear devuelve 412 person_already_set, o antes de enrolar, para obtener el _id de la persona y los code de colección sin una búsqueda facial 1:N."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "name",
+			"type": "string",
+			"required": true,
+			"description": "Nombre parcial o completo (mínimo 3 caracteres después de quitar dígitos). Contains, sin distinguir mayúsculas.",
+			"example": "Maria Perez"
+		},
+		{
+			"name": "dateofbirth",
+			"type": "string",
+			"required": false,
+			"description": "YYYY-MM-DD. Si se envía, filtra ese día."
+		},
+		{
+			"name": "page",
+			"type": "number",
+			"required": false,
+			"description": "Página (por defecto: 1).",
+			"default": 1,
+			"example": "1"
+		},
+		{
+			"name": "limit",
+			"type": "number",
+			"required": false,
+			"description": "Tamaño de página (por defecto: 20, máximo: 100).",
+			"default": 20,
+			"example": "20"
+		}
+	]}
+	sampleQuery={{"name":"Maria Perez","date_of_birth":"1994-02-07","page":1,"limit":20}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": [
+					{
+						"_id": "693c646dfd68b59e4e8d1d58",
+						"name": "Maria Perez",
+						"date_of_birth": "1994-02-07",
+						"gender": "F",
+						"thumbnails": [
+							{
+								"id": "thumb-1",
+								"thumbnail": "<base64>"
+							}
+						],
+						"collections": [
+							{
+								"_id": "6612a020a55c329bfb3f62e6",
+								"code": "ed27d231-b437-42c5-94c5-a2130c447d1e",
+								"name": "CholloApp"
+							}
+						]
+					}
+				],
+				"total": 1
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409",
+			"body": {
+				"message": "name is required",
+				"code": "MissingParameter"
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-2",
+			"label": "401/403",
+			"body": {
+				"message": "Authentication required",
+				"code": "UNAUTHORIZED"
+			}
+		}
+	]}
+/>
 
 ### Notas
 
@@ -211,3 +130,16 @@ o `"message": "name_too_short"` cuando el nombre tiene menos de 3 caracteres des
 - Un solo nombre de pila basta (`name=Maria`). Agrega `date_of_birth` si muchas personas comparten ese nombre.
 - La unicidad de `POST /v2/face-recognition/persons` también es **nombre + fecha de nacimiento** en una colección, no similitud facial.
 - `collections[].code` es el valor que la búsqueda facial espera como `collection_id`.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/face-recognition/persons/lookup
+```
+
+- Query params: `name`, `dateofbirth`, `page`, `limit`
+
+</details>

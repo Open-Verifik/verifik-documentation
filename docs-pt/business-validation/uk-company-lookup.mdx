@@ -3,6 +3,7 @@ id: business-validation-uk-company-lookup
 title: United Kingdom — Company Lookup
 description: Lookup and verify British corporations, directors, status, LEI, and public notices through the official corporate registry.
 slug: /business-validation/uk-company-lookup
+hide_table_of_contents: true
 keywords:
   - v2/gb/company
   - /v2/gb/company
@@ -14,10 +15,114 @@ keywords:
   - british business validation
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # United Kingdom — Company Lookup
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/gb/company"
+	title="United Kingdom — Company Lookup"
+	summary="Query the official corporate registry of the United Kingdom by company registration number or registered corporate name."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Request payload format"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Response format"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "Client JWT authentication token"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "companyNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "8-character alphanumeric UK company registration number (e.g., 00048839, SC123456, NI123456). Required if companyName is omitted.",
+			"example": "00048839"
+		},
+		{
+			"name": "companyName",
+			"type": "string",
+			"required": "conditional",
+			"description": "Registered corporate name (e.g., BARCLAYS PLC). Required if companyNumber is omitted."
+		}
+	]}
+	sampleQuery={{"companyNumber":"00048839"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Company Found)",
+			"body": {
+				"data": {
+					"companyNumber": "00048839",
+					"businessName": "BARCLAYS PLC",
+					"lei": "213800LBQA1Y9L22JB70",
+					"status": "ACTIVE",
+					"creationDate": "1896-07-20T00:00:00Z",
+					"jurisdiction": "GB",
+					"legalAddress": {
+						"addressLine1": "1 Churchill Place",
+						"locality": "London",
+						"postalCode": "E14 5HP",
+						"country": "United Kingdom"
+					},
+					"publicNotices": [
+						{
+							"date": "2024-05-10",
+							"type": "ANNUAL_RETURN",
+							"description": "Confirmation statement with updates"
+						}
+					]
+				},
+				"signature": {
+					"dateTime": "October 31, 2026 12:00 AM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-1",
+			"label": "400 (Bad Request)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "Either companyNumber or companyName must be provided."
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404 (Not Found)",
+			"body": {
+				"code": "NotFound",
+				"message": "No British corporate record found for the provided query."
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-3",
+			"label": "500 (Internal Server Error)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official corporate registry service is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 The **United Kingdom Company Lookup API** verifies businesses incorporated in England, Wales, Scotland, and Northern Ireland through the official corporate registry of Great Britain.
 
@@ -26,162 +131,6 @@ Retrieve real-time legal status, 8-character company numbers, Legal Entity Ident
 ---
 
 ## API Reference
-
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/gb/company
-```
-
-Query the official corporate registry of the United Kingdom by company registration number or registered corporate name.
-
-### Headers
-
-| Name | Value | Description |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <token>` | Client JWT authentication token |
-
-### Parameters
-
-| Parameter | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `companyNumber` | string | **Conditional** | 8-character alphanumeric UK company registration number (e.g., `00048839`, `SC123456`, `NI123456`). Required if `companyName` is omitted. |
-| `companyName` | string | **Conditional** | Registered corporate name (e.g., `BARCLAYS PLC`). Required if `companyNumber` is omitted. |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/gb/company",
-  params: {
-    companyNumber: "00048839",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/gb/company"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>"
-}
-params = {
-    "companyNumber": "00048839"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/gb/company?companyNumber=00048839" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (Company Found)">
-
-```json
-{
-  "data": {
-    "companyNumber": "00048839",
-    "businessName": "BARCLAYS PLC",
-    "lei": "213800LBQA1Y9L22JB70",
-    "status": "ACTIVE",
-    "creationDate": "1896-07-20T00:00:00Z",
-    "jurisdiction": "GB",
-    "legalAddress": {
-      "addressLine1": "1 Churchill Place",
-      "locality": "London",
-      "postalCode": "E14 5HP",
-      "country": "United Kingdom"
-    },
-    "publicNotices": [
-      {
-        "date": "2024-05-10",
-        "type": "ANNUAL_RETURN",
-        "description": "Confirmation statement with updates"
-      }
-    ]
-  },
-  "signature": {
-    "dateTime": "October 31, 2026 12:00 AM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="400" label="400 (Bad Request)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "Either companyNumber or companyName must be provided."
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404 (Not Found)">
-
-```json
-{
-  "code": "NotFound",
-  "message": "No British corporate record found for the provided query."
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (Internal Server Error)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official corporate registry service is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### Notes
 
@@ -201,3 +150,16 @@ Use the following test parameters in Sandbox mode to simulate each response scen
 | **Active UK PLC (by Name)** | `companyName: "BARCLAYS PLC"` | `200 OK` — `businessName: "BARCLAYS PLC"`, `companyNumber: "00048839"` |
 | **Not Found** | `companyNumber: "99999999"` | `404 Not Found` — `code: "NotFound"` |
 | **Missing Parameters** | Omit both `companyNumber` and `companyName` | `409 Conflict` — `code: "MissingParameter"` |
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/gb/company
+```
+
+- Query params: `companyNumber`, `companyName`
+
+</details>

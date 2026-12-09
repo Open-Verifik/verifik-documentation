@@ -3,54 +3,36 @@
 > GET /v2/pe/driver-license를 통해 DNI로 페루 운전면허를 조회합니다. 공식 기록에서 이용 가능한 경우 등급, 상태, 만료일, 제한 및 발급 정보를 반환합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/driver-validation/peru-driver-license/
 
-### 엔드포인트
+### Endpoint
 
-```
-GET https://api.verifik.co/v2/pe/driver-license
-```
+**GET** `https://api.verifik.co/v2/pe/driver-license`
 
-**DNI**로 페루 **운전면허**를 조회합니다(등급, 상태, 만료일, 제한 등).
+DNI로 페루 운전면허를 조회합니다(등급, 상태, 만료일, 제한 등).
 
-### 헤더 (Headers)
+### Headers
 
-| 이름           | 값                 |
-| -------------- | ------------------ |
-| Accept         | `application/json` |
-| Authorization  | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 매개변수
+### Query Parameters
 
-| 이름              | 형식   | 필수   | 설명                         | 예시       |
-| ----------------- | ------ | ------ | ---------------------------- | ---------- |
-| `documentType`    | string | **예** | 문서 유형. 값: `DNI`.        | `DNI`      |
-| `documentNumber`  | string | **예** | DNI 번호(6~8자리).           | `10000001` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 문서 유형. 값: DNI. |
+| `documentNumber` | `string` | Yes | — | DNI 번호(6~8자리). Example: `10000001`. |
 
-### 요청 (Request)
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v2/pe/driver-license', {
-  params: { documentType: 'DNI', documentNumber: '10000001' },
-  headers: { Accept: 'application/json', Authorization: 'Bearer <토큰>' },
-});
-console.log(data);
+```json
+{
+  "documentType": "DNI",
+  "documentNumber": "10000001"
+}
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {"Accept": "application/json", "Authorization": "Bearer <토큰>"}
-conn.request("GET", "/v2/pe/driver-license?documentType=DNI&documentNumber=10000001", headers=headers)
-print(conn.getresponse().read().decode("utf-8"))
-```
-
-### 응답 (Response)
+### Sample Responses
 
 #### 200
 
@@ -81,7 +63,11 @@ print(conn.getresponse().read().decode("utf-8"))
         "status": "Vigente"
       }
     ],
-    "regulatoryCourses": [{ "hours": 6 }],
+    "regulatoryCourses": [
+      {
+        "hours": 6
+      }
+    ],
     "tickets": [],
     "sanctions": null
   },
@@ -115,3 +101,13 @@ print(conn.getresponse().read().decode("utf-8"))
 - `documentType=DNI`만 지원됩니다.
 - `hasProcedureInProgress`는 `hasProcedureInProgressA` 또는 `hasProcedureInProgressB`가 진행 중인 면허 절차를 나타내면 `true`입니다.
 - **샌드박스 모드**: `documentNumber` **10000001**–**10000010**; `90040401` → **404**.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pe/driver-license
+```
+
+- Query params: `documentType`, `documentNumber`

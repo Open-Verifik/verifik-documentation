@@ -3,110 +3,37 @@
 > Détectez des visages avec POST /v2/face-recognition/face-validation. image est obligatoire. Les valeurs par défaut sont min_score 0.5 et search_mode FAST.
 > Canonical docs: https://docs.verifik.co/verifik-fr/biometrics/face-validation/
 
-**Détection de visage** est `POST /v2/face-recognition/face-validation`, un alias du moteur de détection. `image` est obligatoire. Si vous les omettez, cette route met `min_score` à `0.5` et `search_mode` à `FAST`. La charge réelle est `face_count`, `faces` (chacun avec `score` et `bbox`), `imageDimensions` et `engine`.
-
-## Ce que l'appel renvoie
-
-- `face_count`
-- `faces[].score` et `faces[].bbox`
-- `imageDimensions` et `engine`
-
-## Cas d'usage
-
-- Comptez les visages avant la preuve de vie.
-- Lisez la boîte du visage principal.
-- Utilisez le score et le mode par défaut si vous n'avez que l'image.
-
----
-
-## Référence de l'API
-
 ### Endpoint
 
-```http
-POST https://api.verifik.co/v2/face-recognition/face-validation
-```
+**POST** `https://api.verifik.co/v2/face-recognition/face-validation`
 
-Lisez d'abord `face_count`. Chaque élément de `faces` a `score` et `bbox`. `imageDimensions` est la largeur et la hauteur décodées. `engine` nomme le détecteur.
+Lisez d'abord face_count. Chaque élément de faces a score et bbox. imageDimensions est la largeur et la hauteur décodées. engine nomme le détecteur.
 
 ### Headers
 
-| Nom | Valeur | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Format de la requête |
-| Accept | `application/json` | Format de la réponse |
-| Authorization | `Bearer <votre_token>` | JWT client |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <votretoken>` | Yes |
 
-### Parameters
+### Body Parameters
 
-| Nom | Type | Requis | Exemple | Description |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `image` | string | **Oui** | `data:image/jpeg;base64,AAAA` | Image du visage en base64 ou data URI. Obligatoire. |
-| `min_score` | number | Non | `0.5` | Facultatif. Cette route le met à `0.5` par défaut. |
-| `search_mode` | string | Non | `FAST` | Facultatif. Cette route le met à `FAST` par défaut. L'autre valeur est `ACCURATE`. |
+| `image` | `string` | Yes | — | Image du visage en base64 ou data URI. Obligatoire. Example: `data:image/jpeg;base64,AAAA`. |
+| `minscore` | `number` | No | `.` | Facultatif. Cette route le met à 0.5 par défaut. |
+| `searchmode` | `string` | No | `.` | Facultatif. Cette route le met à FAST par défaut. L'autre valeur est ACCURATE. |
 
----
+### Example Request Body
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "POST",
-  url: "https://api.verifik.co/v2/face-recognition/face-validation",
-  headers: {
-    "Content-Type": "application/json",
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-  data: {
-    "image": "data:image/jpeg;base64,AAAA"
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "image": "data:image/jpeg;base64,AAAA"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/face-recognition/face-validation"
-headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-payload = {
-    "image": "data:image/jpeg;base64,AAAA",
-}
-
-response = requests.post(url, headers=headers, json=payload)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/face-recognition/face-validation" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>" \
-  -d '{"image":"data:image/jpeg;base64,AAAA"}'
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Enregistrement trouvé)
 
@@ -174,7 +101,23 @@ curl -X POST "https://api.verifik.co/v2/face-recognition/face-validation" \
 }
 ```
 
+**Détection de visage** est `POST /v2/face-recognition/face-validation`, un alias du moteur de détection. `image` est obligatoire. Si vous les omettez, cette route met `min_score` à `0.5` et `search_mode` à `FAST`. La charge réelle est `face_count`, `faces` (chacun avec `score` et `bbox`), `imageDimensions` et `engine`.
+
+## Ce que l'appel renvoie
+
+- `face_count`
+- `faces[].score` et `faces[].bbox`
+- `imageDimensions` et `engine`
+
+## Cas d'usage
+
+- Comptez les visages avant la preuve de vie.
+- Lisez la boîte du visage principal.
+- Utilisez le score et le mode par défaut si vous n'avez que l'image.
+
 ---
+
+## Référence de l'API
 
 ### Notes
 
@@ -196,3 +139,13 @@ curl -X POST "https://api.verifik.co/v2/face-recognition/face-validation" \
 | Valeur inconnue | `min_score: 0.8`, `search_mode: "ACCURATE"` | 200 avec le score et le mode envoyés. |
 
 401 when the bearer token is missing or rejected.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/face-recognition/face-validation
+```
+
+- Body params: `image`, `minscore`, `searchmode`

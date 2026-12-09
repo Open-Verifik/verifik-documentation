@@ -2,12 +2,110 @@
 title: Bolivia - Voting Location
 description: Query official Bolivian electoral registry (OEP Yo Participo) by CI and date of birth. Returns polling place, table, voting eligibility, and residence details.
 slug: /identity/bolivia/votacion
+hide_table_of_contents: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Bolivia - Voting Location
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/bo/votacion"
+	title="Bolivia - Voting Location"
+	summary="Query official Bolivian electoral registry (OEP Yo Participo) by CI and date of birth. Returns polling place, table, voting eligibility, and residence details."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Response format"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer \\<token\\>",
+			"required": true,
+			"description": "Your Verifik JWT"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "String",
+			"required": true,
+			"description": "Document type. Allowed value: CI.",
+			"enum": [
+				"CI"
+			],
+			"example": "CI"
+		},
+		{
+			"name": "documentNumber",
+			"type": "String",
+			"required": true,
+			"description": "Bolivian CI number without expedition code (5–13 characters).",
+			"example": "4511200"
+		},
+		{
+			"name": "dateOfBirth",
+			"type": "String",
+			"required": true,
+			"description": "Date of birth in DD/MM/YYYY format.",
+			"example": "27/03/1978"
+		},
+		{
+			"name": "force",
+			"type": "String",
+			"required": false,
+			"description": "Set to true to bypass cache and fetch fresh data."
+		}
+	]}
+	sampleQuery={{"documentType":"CI","documentNumber":"4511200","dateOfBirth":"27/03/1978"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CI",
+					"documentNumber": "4511200",
+					"fullName": "LIDIA IRIARTE TORREZ",
+					"votingStatus": "USTED ESTA HABILITADO/A PARA VOTAR",
+					"country": "BOLIVIA",
+					"department": "Cochabamba",
+					"locality": "Cercado, Cochabamba",
+					"election": "Elecciones Generales 2026",
+					"pollingPlace": "Unidad Educativa Santa Maria Micaela",
+					"pollingTable": "18"
+				},
+				"signature": {
+					"dateTime": "July 2, 2026 3:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing dateOfBirth\n"
+			}
+		}
+	]}
+/>
 
 Verifik queries **Yo Participo (OEP)** using **CI** and **date of birth**. Use this endpoint for **electoral verification**, **voter onboarding**, and **compliance** workflows where OEP data is permitted.
 
@@ -23,114 +121,22 @@ Returns electoral location details when the source provides them:
 - **Optional fields** — `isJury`, `jurySortDate`, `politicalMembership`, `latitude`, `longitude` when included by the source
 - **Signed** Verifik response
 
-### Endpoint
-
-```
-GET v2/bo/votacion
-```
-
-### Headers
-
-| Header | Value | Description |
-| --- | --- | --- |
-| Accept | application/json | Response format |
-| Authorization | Bearer \<token\> | Your Verifik JWT |
-
-### Parameters
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| documentType | String | Yes | Document type. Allowed value: `CI`. |
-| documentNumber | String | Yes | Bolivian CI number without expedition code (**5–13** characters). |
-| dateOfBirth | String | Yes | Date of birth in `DD/MM/YYYY` format. |
-| force | String | No | Set to `true` to bypass cache and fetch fresh data. |
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="JavaScript">
-
-```javascript
-const { data } = await axios.get("https://api.verifik.co/v2/bo/votacion", {
-  params: {
-    documentType: "CI",
-    documentNumber: "4511200",
-    dateOfBirth: "27/03/1978",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-url = "https://api.verifik.co/v2/bo/votacion"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CI", "documentNumber": "4511200", "dateOfBirth": "27/03/1978"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-</TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "documentType": "CI",
-    "documentNumber": "4511200",
-    "fullName": "LIDIA IRIARTE TORREZ",
-    "votingStatus": "USTED ESTA HABILITADO/A PARA VOTAR",
-    "country": "BOLIVIA",
-    "department": "Cochabamba",
-    "locality": "Cercado, Cochabamba",
-    "election": "Elecciones Generales 2026",
-    "pollingPlace": "Unidad Educativa Santa Maria Micaela",
-    "pollingTable": "18"
-  },
-  "signature": {
-    "dateTime": "July 2, 2026 3:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing dateOfBirth\n"
-}
-```
-
-</TabItem>
-</Tabs>
-
 ### Notes
 
 - **`documentType`** must be **`CI`**; **`dateOfBirth`** is required and must match OEP records.
 - Optional jury, militancy, and coordinate fields appear only when the source HTML/JSON includes them.
 - Use **`force=true`** when you need to bypass cached MongoDB records.
 - Treat responses as **sensitive personal data**; comply with applicable privacy laws.
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/bo/votacion
+```
+
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`, `force`
+
+</details>

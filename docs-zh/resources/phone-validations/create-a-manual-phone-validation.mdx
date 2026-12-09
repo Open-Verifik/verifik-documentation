@@ -3,6 +3,7 @@ id: create-a-manual-phone-validation
 title: 创建手动手机验证
 slug: /resources/create-a-manual-phone-validation
 description: 无需项目即可发送独立的 SMS 或 WhatsApp OTP（Smart Tools / API）
+hide_table_of_contents: true
 keywords:
   - v2/phone-validations/manual
   - /v2/phone-validations/manual
@@ -16,29 +17,42 @@ keywords:
   - smart tools sms
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### 端点
+# 创建手动手机验证
 
-```
-POST https://api.verifik.co/v2/phone-validations/manual
-```
-
-创建一次 **独立** 手机验证，并通过 SMS 或 WhatsApp 发送 OTP。无需 `project` 或 `projectFlow`。这与 **Smart Tools → WhatsApp / SMS Messages** 使用的端点相同。
-
-成功发送后，请继续使用 [验证手机验证](/verifik-zh/resources/validate-a-phone-validation)。
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/phone-validations/manual"
+	title="创建手动手机验证"
+	summary="创建一次 独立 手机验证，并通过 SMS 或 WhatsApp 发送 OTP。无需 project 或 projectFlow。这与 Smart Tools → WhatsApp / SMS Messages 使用的端点相同。"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer {YOURACCESSTOKEN}",
+			"required": true,
+			"description": ""
+		}
+	]}
+	sampleBody={{
+		"phone": "3001234567",
+		"countryCode": "+57",
+		"phoneGateway": "whatsapp",
+		"title": "Company ABC",
+		"language": "en"
+	}}
+/>
 
 :::info 计费
 在消息发送 **之前** 会按国家 SMS/WhatsApp 价格检查积分。仅当 OTP 实际投递成功（`sent: true`）时才会扣费。
 :::
-
-### 请求头
-
-| 名称 | 值 |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer {YOUR_ACCESS_TOKEN}` |
 
 ### Body 参数
 
@@ -70,102 +84,6 @@ POST https://api.verifik.co/v2/phone-validations/manual
   "whatsappTemplate": "flow2"
 }
 ```
-
-### 请求示例
-
-<Tabs groupId="language">
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X POST "https://api.verifik.co/v2/phone-validations/manual" \
-  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "phone": "3001234567",
-    "countryCode": "+57",
-    "phoneGateway": "whatsapp",
-    "title": "Company ABC",
-    "language": "en"
-  }'
-```
-
-</TabItem>
-<TabItem value="nodejs" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.post(
-  "https://api.verifik.co/v2/phone-validations/manual",
-  {
-    phone: "3001234567",
-    countryCode: "+57",
-    phoneGateway: "whatsapp",
-    title: "Company ABC",
-    language: "en",
-  },
-  {
-    headers: {
-      Authorization: "Bearer YOUR_ACCESS_TOKEN",
-      "Content-Type": "application/json",
-    },
-  }
-);
-
-console.log(data);
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-response = requests.post(
-    "https://api.verifik.co/v2/phone-validations/manual",
-    headers={
-        "Authorization": "Bearer YOUR_ACCESS_TOKEN",
-        "Content-Type": "application/json",
-    },
-    json={
-        "phone": "3001234567",
-        "countryCode": "+57",
-        "phoneGateway": "whatsapp",
-        "title": "Company ABC",
-        "language": "en",
-    },
-)
-
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="php" label="PHP">
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('POST', 'https://api.verifik.co/v2/phone-validations/manual', [
-  'headers' => [
-    'Authorization' => 'Bearer YOUR_ACCESS_TOKEN',
-    'Content-Type' => 'application/json',
-  ],
-  'json' => [
-    'phone' => '3001234567',
-    'countryCode' => '+57',
-    'phoneGateway' => 'whatsapp',
-    'title' => 'Company ABC',
-    'language' => 'en',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-</TabItem>
-</Tabs>
 
 ### 成功响应
 
@@ -218,3 +136,14 @@ echo $response->getBody();
 ### 下一步
 
 使用 [`PUT /v2/phone-validations`](/verifik-zh/resources/validate-a-phone-validation) 验证验证码。
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/phone-validations/manual
+```
+
+</details>

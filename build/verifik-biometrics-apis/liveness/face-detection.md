@@ -3,96 +3,38 @@
 > Detect and extract faces from images
 > Canonical docs: https://docs.verifik.co/verifik-biometrics-apis/liveness/face-detection/
 
-Detects and extracts faces from images. This endpoint can be used to identify and locate faces in images before performing liveness detection or face comparison.
-
 ### Endpoint
 
-```
-POST https://api.verifik.co/v2/face-recognition/detect
-```
+**POST** `https://api.verifik.co/v2/face-recognition/detect`
+
+Detect and extract faces from images
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Params
+### Body Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `image` | string | Yes | Base64 image data (data URI or raw base64). If an `https` URL is provided, it will be downloaded and converted internally. |
-| `return_landmarks` | boolean | No | Whether to return facial landmarks. Default: `false`. |
-| `return_attributes` | boolean | No | Whether to return face attributes (age, gender, etc.). Default: `false`. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `image` | `string` | Yes | — | Base64 image data (data URI or raw base64). If an https URL is provided, it will be downloaded and converted internally. Example: `<base64 or https url>`. |
+| `returnlandmarks` | `boolean` | No | `false` | Whether to return facial landmarks. Default: false. |
+| `returnattributes` | `boolean` | No | `false` | Whether to return face attributes (age, gender, etc.). Default: false. |
 
-### Request
+### Example Request Body
 
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const res = await fetch("https://api.verifik.co/v2/face-recognition/detect", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-    body: JSON.stringify({
-      image: "<base64 or https url>",
-      return_landmarks: true,
-      return_attributes: true
-    }),
-  });
-  console.log(await res.json());
+```json
+{
+  "image": "<base64 or https url>",
+  "return_landmarks": true,
+  "return_attributes": true
 }
-
-run();
 ```
 
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/face-recognition/detect");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$body = json_encode([
-    "image" => "<base64 or https url>",
-    "return_landmarks" => true,
-    "return_attributes" => true
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/face-recognition/detect"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
-}
-payload = {
-    "image": "<base64 or https url>",
-    "return_landmarks": True,
-    "return_attributes": True
-}
-r = requests.post(url, json=payload, headers=headers)
-print(r.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -110,10 +52,22 @@ print(r.json())
         },
         "confidence": 0.99,
         "landmarks": {
-          "left_eye": {"x": 150, "y": 200},
-          "right_eye": {"x": 250, "y": 200},
-          "nose": {"x": 200, "y": 250},
-          "mouth": {"x": 200, "y": 300}
+          "left_eye": {
+            "x": 150,
+            "y": 200
+          },
+          "right_eye": {
+            "x": 250,
+            "y": 200
+          },
+          "nose": {
+            "x": 200,
+            "y": 250
+          },
+          "mouth": {
+            "x": 200,
+            "y": 300
+          }
         },
         "attributes": {
           "age": 30,
@@ -157,8 +111,20 @@ print(r.json())
 }
 ```
 
+Detects and extracts faces from images. This endpoint can be used to identify and locate faces in images before performing liveness detection or face comparison.
+
 ### Notes
 
 - `image` may be base64 or an `https` URL. If URL, the service fetches and converts it internally.
 - `return_landmarks` and `return_attributes` are optional and default to `false` for faster processing.
 - The response includes bounding boxes for all detected faces in the image.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/face-recognition/detect
+```
+
+- Body params: `image`, `returnlandmarks`, `returnattributes`

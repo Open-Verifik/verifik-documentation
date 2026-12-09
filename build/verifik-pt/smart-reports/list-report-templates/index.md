@@ -1,160 +1,48 @@
 # Listar templates de relatório
 
+> Liste os templates de Smart Report disponíveis na sua conta de cliente, incluindo templates personalizados e modelos iniciais de sistema integrados
 > Canonical docs: https://docs.verifik.co/verifik-pt/smart-reports/list-report-templates/
-Liste os templates de Smart Report disponíveis para o cliente autenticado. Por padrão, este endpoint retorna tanto os templates personalizados pertencentes ao seu cliente quanto os templates `"System"` integrados da Verifik para que você possa descobrir IDs de templates reutilizáveis (`_id`), inspecionar configurações de layout e tema e escolher um template antes de disparar execuções `SmartBatch` ou renderizações de amostra.
-
-Em pipelines de verificação headless e fluxos com agentes de IA, chame este endpoint primeiro para localizar um template existente vinculado a uma `batchConfiguration`, filtrar templates `"System"` integrados por `country`, `category` ou `tier`, ou verificar se um template personalizado está ativo antes de cloná-lo ou atualizá-lo. Listar templates não renderiza PDFs nem consome créditos.
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/smart-report-templates
-```
+**GET** `https://api.verifik.co/v2/smart-report-templates`
 
-O proxy do Smart-Agent (`https://ai.verifik.co`) expõe os mesmos caminhos `/v2/...` e exige o seu próprio cabeçalho `Authorization: Bearer `.
+O proxy do Smart-Agent (https://ai.verifik.co) expõe os mesmos caminhos /v2/... e exige o seu próprio cabeçalho Authorization: Bearer .
 
-As respostas populam `batchConfiguration` e `client` e selecionam `+thumbnail.image` para que dashboards e pré-visualizações headless possam inspecionar miniaturas dos templates sem uma requisição adicional.
+### Headers
 
-### Cabeçalhos
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| Nome          | Valor                  |
-| ------------- | ---------------------- |
-| Accept        | `application/json`     |
-| Authorization | `Bearer ` |
+### Query Parameters
 
-### Parâmetros
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `batchConfiguration` | `string` | No | — | Filtra templates vinculados a um ObjectId específico de configuração SmartBatch. |
+| `type` | `string` | No | — | Filtra por origem: "client" ou "System". Quando omitido, retorna os templates do próprio cliente junto com os templates "System" integrados. |
+| `country` | `string` | No | — | Filtro de país. Convertido automaticamente para maiúsculas no servidor (por exemplo, CO, MX ou COLOMBIA). |
+| `category` | `string` | No | — | Filtro de categoria de domínio: "citizen", "company" ou "vehicle". |
+| `tier` | `string` | No | — | Filtro de nível do template: "essential" ou "comprehensive". |
+| `isActive` | `boolean` | No | — | Filtra pelo estado ativo (true ou false). |
+| `search` | `string` | No | — | Busca regex sem distinção entre maiúsculas e minúsculas em name e systemKey. Quando search é enviado sem type, busca nos seus templates e nos templates "System". |
+| `page` | `integer` | No | — | Número da página (base 1). Tanto page quanto limit devem ser fornecidos juntos para habilitar a paginação neste módulo. |
+| `limit` | `integer` | No | — | Tamanho da página. Deve ser fornecido junto com page para paginar os resultados. Example: `20`. |
+| `sort` | `string` | No | — | Especificação de ordenação. O padrão é type: 1, createdAt: -1 (ordenando por tipo de template e mais recentes primeiro). |
 
-Todos os parâmetros de consulta são opcionais.
+### Example Query
 
-| Nome                 | Tipo    | Obrigatório | Descrição                                                                                                                                                   |
-| -------------------- | ------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `batchConfiguration` | string  | Não         | Filtra templates vinculados a um ObjectId específico de configuração `SmartBatch`.                                                                          |
-| `type`               | string  | Não         | Filtra por origem: `"client"` ou `"System"`. Quando omitido, retorna os templates do próprio cliente junto com os templates `"System"` integrados.           |
-| `country`            | string  | Não         | Filtro de país. Convertido automaticamente para maiúsculas no servidor (por exemplo, `CO`, `MX` ou `COLOMBIA`).                                             |
-| `category`           | string  | Não         | Filtro de categoria de domínio: `"citizen"`, `"company"` ou `"vehicle"`.                                                                                    |
-| `tier`               | string  | Não         | Filtro de nível do template: `"essential"` ou `"comprehensive"`.                                                                                            |
-| `isActive`           | boolean | Não         | Filtra pelo estado ativo (`true` ou `false`).                                                                                                               |
-| `search`             | string  | Não         | Busca regex sem distinção entre maiúsculas e minúsculas em `name` e `systemKey`. Quando `search` é enviado sem `type`, busca nos seus templates e nos templates `"System"`. |
-| `page`               | integer | Não         | Número da página (base 1). Tanto `page` quanto `limit` devem ser fornecidos juntos para habilitar a paginação neste módulo.                                 |
-| `limit`              | integer | Não         | Tamanho da página. Deve ser fornecido junto com `page` para paginar os resultados.                                                                          |
-| `sort`               | string  | Não         | Especificação de ordenação. O padrão é `type: 1, createdAt: -1` (ordenando por tipo de template e mais recentes primeiro).                                  |
-
-### Requisição
-
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const params = new URLSearchParams({
-    category: "citizen",
-    isActive: "true",
-    page: "1",
-    limit: "20",
-  });
-
-  const res = await fetch(
-    `https://api.verifik.co/v2/smart-report-templates?${params.toString()}`,
-    {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(await res.json());
-}
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$query = http_build_query([
-    "category" => "citizen",
-    "isActive" => "true",
-    "page" => 1,
-    "limit" => 20,
-]);
-
-$ch = curl_init("https://api.verifik.co/v2/smart-report-templates?" . $query);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/smart-report-templates"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-params = {
-    "category": "citizen",
-    "isActive": "true",
-    "page": 1,
-    "limit": 20,
-}
-
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	url := "https://api.verifik.co/v2/smart-report-templates?category=citizen&isActive=true&page=1&limit=20"
-	req, _ := http.NewRequest("GET", url, nil)
-	req.Header.Set("Accept", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "category": "citizen",
+  "isActive": "true",
+  "page": 1,
+  "limit": 20
 }
 ```
 
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-report-templates?category=citizen&isActive=true&page=1&limit=20" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### Resposta
+### Sample Responses
 
 #### 200
 
@@ -211,6 +99,10 @@ curl -X GET "https://api.verifik.co/v2/smart-report-templates?category=citizen&i
 }
 ```
 
+Liste os templates de Smart Report disponíveis para o cliente autenticado. Por padrão, este endpoint retorna tanto os templates personalizados pertencentes ao seu cliente quanto os templates `"System"` integrados da Verifik para que você possa descobrir IDs de templates reutilizáveis (`_id`), inspecionar configurações de layout e tema e escolher um template antes de disparar execuções `SmartBatch` ou renderizações de amostra.
+
+Em pipelines de verificação headless e fluxos com agentes de IA, chame este endpoint primeiro para localizar um template existente vinculado a uma `batchConfiguration`, filtrar templates `"System"` integrados por `country`, `category` ou `tier`, ou verificar se um template personalizado está ativo antes de cloná-lo ou atualizá-lo. Listar templates não renderiza PDFs nem consome créditos.
+
 ### Notas
 
 - Tanto `page` quanto `limit` devem ser fornecidos juntos para paginar os resultados. Enviar apenas um parâmetro sem o outro não ativa a paginação.
@@ -226,3 +118,13 @@ curl -X GET "https://api.verifik.co/v2/smart-report-templates?category=citizen&i
 - [Criar um template de relatório](/verifik-pt/smart-reports/create-a-report-template)
 - [Consultar um template de relatório](/verifik-pt/smart-reports/retrieve-a-report-template)
 - [Listar temas iniciais](/verifik-pt/smart-reports/list-theme-starters)
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-report-templates
+```
+
+- Query params: `batchConfiguration`, `type`, `country`, `category`, `tier`, `isActive`, `search`, `page`, `limit`, `sort`

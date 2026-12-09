@@ -3,107 +3,39 @@
 > 按身份证号、执照号或姓名核验哥伦比亚电气、机械及相关工程专业执照。
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity/colombia-electrical-mechanical-license/
 
-**电气与机械工程执照**查询读取 Consejo Profesional Nacional de Ingenierías Eléctrica, Mecánica y Profesiones Afines。发送 `documentNumber`、`licenseNumber` 或 `fullName` 之一。响应包含执照、专业、状态以及是否有处分。
-
-## 调用返回的内容
-
-- `licenseNumber` 与 `specialty`
-- 例如 VIGENTE 的 `status`
-- `isRegistered` 与 `hasSanctions`
-- 多条记录时的 `registrations`
-
-## 使用场景
-
-- 开工前确认电气或机械工程师。
-- 读取执照旁的纪律处分。
-- 把合同姓名与理事会记录对齐。
-
----
-
-## API 参考
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/consejo-profesional
-```
+**GET** `https://api.verifik.co/v2/co/consejo-profesional`
 
-命中包含 `fullName`、`licenseNumber`、`specialty`、`status`、`isRegistered` 和 `hasSanctions`。理事会没有记录时返回 404 `NotFound`。
+命中包含 fullName、licenseNumber、specialty、status、isRegistered 和 hasSanctions。理事会没有记录时返回 404 NotFound。
 
 ### Headers
 
-| 名称 | 值 | 说明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | 请求格式 |
-| Accept | `application/json` | 响应格式 |
-| Authorization | `Bearer <token>` | 客户端 JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 名称 | 类型 | 必填 | 示例 | 说明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **条件必填** | `80123456` | 哥伦比亚身份号码，5 到 15 个字符。`documentType` 可以是 `CC`、`CE`、`TI`、`PEP` 或 `PPT`。 |
-| `licenseNumber` | string | **条件必填** | `AN205-27910` | 专业执照号，例如 AN205-27910。只发它即可。 |
-| `fullName` | string | **条件必填** | `ANA PEREZ` | 工程师姓名或姓氏，3 到 160 个字符。只发它即可。 |
+| `documentNumber` | `string` | Conditional | — | 哥伦比亚身份号码，5 到 15 个字符。documentType 可以是 CC、CE、TI、PEP 或 PPT。 Example: `80123456`. |
+| `licenseNumber` | `string` | Conditional | — | 专业执照号，例如 AN205-27910。只发它即可。 |
+| `fullName` | `string` | Conditional | — | 工程师姓名或姓氏，3 到 160 个字符。只发它即可。 Example: `ANA PEREZ`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/consejo-profesional",
-  params: {
-    documentNumber: "80123456",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentNumber": "80123456",
+  "licenseNumber": "AN205-27910",
+  "fullName": "ANA PEREZ"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/consejo-profesional"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "80123456",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/consejo-profesional?documentNumber=80123456" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200（找到记录）
 
@@ -162,7 +94,24 @@ curl -X GET "https://api.verifik.co/v2/co/consejo-profesional?documentNumber=801
 }
 ```
 
+**电气与机械工程执照**查询读取 Consejo Profesional Nacional de Ingenierías Eléctrica, Mecánica y Profesiones Afines。发送 `documentNumber`、`licenseNumber` 或 `fullName` 之一。响应包含执照、专业、状态以及是否有处分。
+
+## 调用返回的内容
+
+- `licenseNumber` 与 `specialty`
+- 例如 VIGENTE 的 `status`
+- `isRegistered` 与 `hasSanctions`
+- 多条记录时的 `registrations`
+
+## 使用场景
+
+- 开工前确认电气或机械工程师。
+- 读取执照旁的纪律处分。
+- 把合同姓名与理事会记录对齐。
+
 ---
+
+## API 参考
 
 ### 说明
 
@@ -184,3 +133,13 @@ curl -X GET "https://api.verifik.co/v2/co/consejo-profesional?documentNumber=801
 | 未知的值 | `documentNumber: "000000000"` | 理事会没有记录时为 404 NotFound。 |
 
 401 when the bearer token is missing or rejected.
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/consejo-profesional
+```
+
+- Query params: `documentNumber`, `licenseNumber`, `fullName`

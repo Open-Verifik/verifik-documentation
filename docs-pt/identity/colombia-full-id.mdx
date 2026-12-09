@@ -4,10 +4,114 @@ title: 🇨🇴 Colômbia — RG com dados estendidos
 description: CC com data de emissão em DD/MM/AAAA (dados estendidos).
 sidebar_label: 🇨🇴 RG (estendido)
 slug: /identity/colombia-full-id
+hide_table_of_contents: true
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# 🇨🇴 Colômbia — RG com dados estendidos
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/cedula/extra"
+	title="🇨🇴 Colômbia — RG com dados estendidos"
+	summary="documentType=CC, documentNumber, data de emissão date (DD/MM/AAAA). O mesmo em POST."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Apenas CC.",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Número sem espaços.",
+			"example": "123456789"
+		},
+		{
+			"name": "date",
+			"type": "string",
+			"required": true,
+			"description": "Data de emissão DD/MM/AAAA.",
+			"example": "10/10/2020"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"123456789","date":"10/10/2020"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CC",
+					"documentNumber": "123456789",
+					"fullName": "MATEO VERIFIK",
+					"gender": "HOMBRE",
+					"isAlive": true
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "August 23, 2022 11:42 AM"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404 (Não encontrado)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409 (Indisponível / Parâmetro incorreto)",
+			"body": {
+				"code": "Conflict",
+				"message": "Endpoint_out_of_service"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 (Indisponível / Parâmetro incorreto) (2)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "date format required: DD/MM/YYYY\n"
+			}
+		}
+	]}
+/>
+
+### Notas
+
+- **`date`** é a data de **emissão**, não de nascimento.
+- **Semântica 404 vs 409**: O status 404 é estritamente reservado para registros inexistentes confirmados. Falhas na fonte oficial retornam **409 `Endpoint_out_of_service`** sem cobrança.
+- Pode incluir dados pessoais sensíveis.
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
 
 ### Endpoint
 
@@ -15,114 +119,6 @@ import TabItem from "@theme/TabItem";
 GET https://api.verifik.co/v2/co/cedula/extra
 ```
 
-**`documentType`**=`CC`, **`documentNumber`**, data de emissão **`date`** (`DD/MM/AAAA`). O mesmo em **`POST`**.
+- Query params: `documentType`, `documentNumber`, `date`
 
-### Cabeçalhos
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parâmetros
-
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentType` | string | yes | Apenas **`CC`**. |
-| `documentNumber` | string | yes | Número sem espaços. |
-| `date` | string | yes | **Data de emissão** **`DD/MM/AAAA`**. |
-
-### Requisição
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/cedula/extra", {
-	params: { documentType: "CC", documentNumber: "123456789", date: "10/10/2020" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/cedula/extra"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789", "date": "10/10/2020"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Resposta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"documentType": "CC",
-		"documentNumber": "123456789",
-		"fullName": "MATEO VERIFIK",
-		"gender": "HOMBRE",
-		"isAlive": true
-	},
-	"signature": {
-		"message": "Certified by Verifik.co",
-		"dateTime": "August 23, 2022 11:42 AM"
-	}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404 (Não encontrado)">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-Retornado quando a fonte governamental oficial confirma que o documento não existe ou que a data de emissão não corresponde (após confirmação dupla).
-
-  </TabItem>
-  <TabItem value="409" label="409 (Indisponível / Parâmetro incorreto)">
-
-```json
-{
-	"code": "Conflict",
-	"message": "Endpoint_out_of_service"
-}
-```
-
-Retornado quando a fonte oficial (RNEC / SIMO) enfrenta instabilidade, manutenção ou tempo limite. **Nenhum crédito é debitado**.
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "date format required: DD/MM/YYYY\n"
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Notas
-
-- **`date`** é a data de **emissão**, não de nascimento.
-- **Semântica 404 vs 409**: O status 404 é estritamente reservado para registros inexistentes confirmados. Falhas na fonte oficial retornam **409 `Endpoint_out_of_service`** sem cobrança.
-- Pode incluir dados pessoais sensíveis.
+</details>

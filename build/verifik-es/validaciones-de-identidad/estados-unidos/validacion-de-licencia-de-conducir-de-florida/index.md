@@ -3,57 +3,34 @@
 > Valida licencias de conducir de Florida con la API KYC de Verifik
 > Canonical docs: https://docs.verifik.co/verifik-es/validaciones-de-identidad/estados-unidos/validacion-de-licencia-de-conducir-de-florida/
 
-La API de Verificación de Licencias de Conducir de Verifik te ayuda a autenticar licencias de conducir emitidas en el estado de Florida, Estados Unidos.
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/usa/florida/driver-license
-```
+**GET** `https://api.verifik.co/v2/usa/florida/driver-license`
 
-Consulta el estado, vigencia, restricciones, endosos y designaciones de una licencia de conducir de Florida mediante `documentNumber`.
+Consulta el estado, vigencia, restricciones, endosos y designaciones de una licencia de conducir de Florida mediante documentNumber.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| ---- | ---- | -------- | ----------- | ------- |
-| `documentNumber` | string | **Sí** | Número de licencia de conducir de Florida. | `D12345678901234` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | Número de licencia de conducir de Florida. Example: `D12345678901234`. |
 
-### Solicitud
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/usa/florida/driver-license',
-  params: {
-    documentNumber: 'D12345678901234'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentNumber": "D12345678901234"
 }
 ```
 
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -72,3 +49,15 @@ try {
   }
 }
 ```
+
+La API de Verificación de Licencias de Conducir de Verifik te ayuda a autenticar licencias de conducir emitidas en el estado de Florida, Estados Unidos.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/usa/florida/driver-license
+```
+
+- Query params: `documentNumber`

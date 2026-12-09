@@ -3,139 +3,34 @@
 > Valide habilitações de motorista canadenses com a API KYC da Verifik. Conecte-se a fontes oficiais e verifique dados de habilitação em segundos.
 > Canonical docs: https://docs.verifik.co/verifik-pt/identity/canada/
 
-A API de verificação de habilitação da Verifik permite autenticar habilitações canadenses usando dados oficiais do governo. Foi projetada para automatizar seus processos de KYC (*Know Your Customer*), prevenir fraudes e garantir o cumprimento de todos os requisitos regulatórios sem esforço.
-
-Construímos esta integração para empresas que precisam de uma forma rápida, segura e automatizada de confirmar a validade de habilitações emitidas em Ontário.
-
-## O que esta API valida?
-
-Nossa API conecta-se diretamente aos registros oficiais para validar:
-
--   **Número da habilitação**: verifica a autenticidade dos números de habilitação.
--   **Status da habilitação**: confirma se a habilitação está atualmente válida.
-
-Ao validar esses elementos, você pode confiar que a habilitação é autêntica e válida, reduzindo significativamente os riscos de fraude.
-
-Os serviços canadenses de validação de identidade incluem verificação de habilitações para Ontário. Este serviço permite verificar a autenticidade e validade das habilitações emitidas em Ontário.
-
-## Províncias suportadas
-
-| Província | Endpoint | Descrição |
-|-----------|----------|-----------|
-| **Ontário** | `/v2/ca/ontario/driver-license` | Verifica habilitações de Ontário com número do documento |
-
-## Habilitação - Ontário
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/ca/ontario/driver-license
-```
+**GET** `https://api.verifik.co/v2/ca/ontario/driver-license`
 
 O serviço de habilitação de Ontário permite obter rapidamente informações essenciais sobre uma habilitação emitida na província de Ontário, Canadá. Fornecendo o número do documento, é possível acessar detalhes como o status da licença e o número de verificação associado.
 
-Use este serviço para validar e verificar a autenticidade de habilitações de Ontário de forma eficiente. Seja para confirmar a validade de uma habilitação para fins de identificação ou regulatórios, este serviço fornece informações precisas e atualizadas da licença.
+### Headers
 
-### Cabeçalhos
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+### Query Parameters
 
-### Parâmetros
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | Habilitação a ser consultada; todos os dados devem ser informados exatamente como aparecem neste documento. Example: `S123456789123456`. |
 
-| Nome | Tipo | Obrigatório | Descrição | Exemplo |
-| ---- | ---- | ----------- | --------- | ------- |
-| `documentNumber` | string | **Sim** | Habilitação a ser consultada; todos os dados devem ser informados exatamente como aparecem neste documento. | `S123456789123456` |
+### Example Query
 
-### Requisição
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/ca/ontario/driver-license',
-  params: {
-    documentNumber: 'S123456789123456'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <seu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentNumber": "S123456789123456"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/ca/ontario/driver-license?documentNumber=S123456789123456"
-
-payload = {}
-headers = {}
-
-response = requests.request("GET", url, headers=headers, data=payload)
-
-print(response.text)
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/ca/ontario/driver-license?documentNumber=S123456789123456');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/ca/ontario/driver-license?documentNumber=S123456789123456")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-## Exemplos de resposta
+### Sample Responses
 
 #### 200 - Ontário
 
@@ -158,8 +53,8 @@ task.resume()
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -171,6 +66,29 @@ task.resume()
   "message": "missing documentNumber\n"
 }
 ```
+
+A API de verificação de habilitação da Verifik permite autenticar habilitações canadenses usando dados oficiais do governo. Foi projetada para automatizar seus processos de KYC (*Know Your Customer*), prevenir fraudes e garantir o cumprimento de todos os requisitos regulatórios sem esforço.
+
+Construímos esta integração para empresas que precisam de uma forma rápida, segura e automatizada de confirmar a validade de habilitações emitidas em Ontário.
+
+## O que esta API valida?
+
+Nossa API conecta-se diretamente aos registros oficiais para validar:
+
+-   **Número da habilitação**: verifica a autenticidade dos números de habilitação.
+-   **Status da habilitação**: confirma se a habilitação está atualmente válida.
+
+Ao validar esses elementos, você pode confiar que a habilitação é autêntica e válida, reduzindo significativamente os riscos de fraude.
+
+Os serviços canadenses de validação de identidade incluem verificação de habilitações para Ontário. Este serviço permite verificar a autenticidade e validade das habilitações emitidas em Ontário.
+
+## Províncias suportadas
+
+| Província | Endpoint | Descrição |
+|-----------|----------|-----------|
+| **Ontário** | `/v2/ca/ontario/driver-license` | Verifica habilitações de Ontário com número do documento |
+
+## Habilitação - Ontário
 
 ## Casos de uso comuns
 
@@ -200,3 +118,13 @@ Nosso serviço é monitorado 24/7 quanto à disponibilidade e oferece controles 
 
 A Verifik é uma plataforma líder em verificação de identidade, conformidade e prevenção a fraudes em toda a América Latina e do Norte.
 Nossas APIs automatizam processos de KYC, KYB, AML e validação biométrica, conectando empresas a fontes de dados oficiais na Colômbia, México, Peru, Chile, Uruguai, Argentina, Brasil, Canadá e além.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ca/ontario/driver-license
+```
+
+- Query params: `documentNumber`

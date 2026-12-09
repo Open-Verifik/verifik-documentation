@@ -3,6 +3,7 @@ id: mexico-ine-ocr
 title: 墨西哥 — INE OCR
 description: 通过 OCR 从墨西哥 INE 正反面图像中提取个人与证件字段。
 slug: /identity/mexico-ine-ocr
+hide_table_of_contents: true
 keywords:
   - v2/mx/ine/ocr
   - /v2/mx/ine/ocr
@@ -19,10 +20,118 @@ keywords:
   - INE OCR
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # 墨西哥 — INE OCR
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/mx/ine/ocr"
+	title="墨西哥 — INE OCR"
+	summary="Submit front (and optional back) images. Verifik runs OCR, then the INE nominal list validation on the extracted numbers, and returns nested ocr + validation + validateParamsUsed. A validation can take around 50 seconds, so set the client request timeout to at least 60 seconds."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	bodyParams={[
+		{
+			"name": "front",
+			"type": "string",
+			"required": true,
+			"description": "Front image as a public URL or base64 string (with or without data: prefix). Supported: JPG, JPEG, PNG, GIF, PDF.",
+			"example": "https://example.com/ine-front.jpg"
+		},
+		{
+			"name": "back",
+			"type": "string",
+			"required": false,
+			"description": "Back image as a public URL or base64 string. Improves OCR accuracy.",
+			"example": "https://example.com/ine-back.jpg"
+		}
+	]}
+	sampleBody={{
+		"front": "https://example.com/ine-front.jpg",
+		"back": "https://example.com/ine-back.jpg"
+	}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"ocr": {
+						"cic": "187639699",
+						"citizenIdentifier": "031206745",
+						"curp": "MAFC760611MYNRLR03",
+						"documentType": "INE",
+						"electorKey": "CSFTGV76061131H400",
+						"fullName": "CARLA ISABEL MARTINEZ FERNANDEZ",
+						"ocr": "0276031206745",
+						"subType": "E",
+						"type": "INE"
+					},
+					"validation": {
+						"cic": "187639699",
+						"documentNumber": "187639699",
+						"documentType": "INE",
+						"status": "OK",
+						"validity": "31 de diciembre de 2030"
+					},
+					"validateParamsUsed": {
+						"documentType": "INE",
+						"documentNumber": "187639699",
+						"ocr": "0276031206745",
+						"citizenIdentifier": "031206745",
+						"model": "E"
+					}
+				},
+				"signature": {
+					"dateTime": "July 14, 2026 10:00 AM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "front is required"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 - Timeout",
+			"body": {
+				"code": "Conflict",
+				"message": "Endpoint timed out, try again later."
+			}
+		}
+	]}
+/>
 
 从墨西哥 **INE**（*Credencial para Votar*）正面（以及可选背面）图像提取字段。发送包含以下内容的 JSON：
 
@@ -33,151 +142,7 @@ import TabItem from '@theme/TabItem';
 
 按标识符验证选举状态请使用 **[墨西哥 — INE 验证](/verifik-zh/identity/mexico-ine)**（`v2/mx/ine`）。CURP 请使用 **[墨西哥公民（CURP）](/verifik-zh/identity/mexico)**（`v2/mx/curp`）。
 
-
 ## API reference
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/mx/ine/ocr
-```
-
-Submit front (and optional back) images. Verifik runs OCR, then the INE nominal list validation on the extracted numbers, and returns nested `ocr` + `validation` + `validateParamsUsed`. A validation can take around 50 seconds, so set the client request timeout to at least 60 seconds.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `front` | string | Yes | Front image as a public URL or base64 string (with or without `data:` prefix). Supported: JPG, JPEG, PNG, GIF, PDF. | `https://example.com/ine-front.jpg` |
-| `back` | string | No | Back image as a public URL or base64 string. Improves OCR accuracy. | `https://example.com/ine-back.jpg` |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.post(
-  "https://api.verifik.co/v2/mx/ine/ocr",
-  {
-    front: "https://example.com/ine-front.jpg",
-    back: "https://example.com/ine-back.jpg",
-  },
-  {
-    timeout: 60000,
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-  }
-);
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/ine/ocr"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}",
-}
-payload = {
-    "front": "https://example.com/ine-front.jpg",
-    "back": "https://example.com/ine-back.jpg",
-}
-r = requests.post(url, headers=headers, json=payload, timeout=60)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "ocr": {
-      "cic": "187639699",
-      "citizenIdentifier": "031206745",
-      "curp": "MAFC760611MYNRLR03",
-      "documentType": "INE",
-      "electorKey": "CSFTGV76061131H400",
-      "fullName": "CARLA ISABEL MARTINEZ FERNANDEZ",
-      "ocr": "0276031206745",
-      "subType": "E",
-      "type": "INE"
-    },
-    "validation": {
-      "cic": "187639699",
-      "documentNumber": "187639699",
-      "documentType": "INE",
-      "status": "OK",
-      "validity": "31 de diciembre de 2030"
-    },
-    "validateParamsUsed": {
-      "documentType": "INE",
-      "documentNumber": "187639699",
-      "ocr": "0276031206745",
-      "citizenIdentifier": "031206745",
-      "model": "E"
-    }
-  },
-  "signature": {
-    "dateTime": "July 14, 2026 10:00 AM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "front is required"
-}
-```
-
-  </TabItem>
-  <TabItem value="409-timeout" label="409 - Timeout">
-
-```json
-{
-  "code": "Conflict",
-  "message": "Endpoint timed out, try again later."
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notes
 
@@ -189,3 +154,16 @@ print(r.json())
 - If the lookup cannot finish in time, or the service is temporarily unavailable, the API returns a retryable **409** with message `Endpoint timed out, try again later.` Retrying later is safe and will not double-charge.
 - Sandbox: any valid `front` string returns a fixture; a `front` value containing `404` returns **404**.
 - Related: [Mexico — INE Validation](/verifik-zh/identity/mexico-ine), [Mexican Citizen (CURP)](/verifik-zh/identity/mexico).
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/mx/ine/ocr
+```
+
+- Body params: `front`, `back`
+
+</details>

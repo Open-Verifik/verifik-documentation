@@ -3,7 +3,11 @@ id: mexico
 title: 墨西哥企业核验
 description: 使用 Verifik 的 KYB API 核验墨西哥企业。直接对接官方数据源，在数秒内完成企业数据核验。
 slug: /business-validation/mexico
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,12 +23,146 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # 墨西哥企业核验
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/mx/company"
+	title="墨西哥企业核验"
+	summary="该接口用于通过 FME（*Folio Mercantil Electrónico*）查询墨西哥法人实体。请使用 GET 方式，传入 documentType=FME 与 documentNumber，即可从政府工商登记数据源获取法定企业名称与所在城市等官方登记详情。"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "证件类型。允许取值：FME。",
+			"example": "FME"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "FME 编号（例如 N-2021007002）。",
+			"example": "N-2021007002"
+		}
+	]}
+	sampleQuery={{"documentType":"FME","documentNumber":"N-2021007002"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"business": "AMASIJO INSUMOS",
+					"city": "CHIHUAHUA",
+					"detail": {
+						"acts": [
+							{
+								"act": "Constitución de Sociedad por Acciones Simplificada",
+								"documentNumber": "",
+								"entryDate": "09/02/2021",
+								"modality": "Inscripción vía web inmediata",
+								"nci": "202100022232",
+								"preCodedForm": "M47 - Constitución de Sociedad por Acciones Simplificada",
+								"registrationDate": "09/02/2021"
+							}
+						],
+						"businessLine": "",
+						"companyDuration": "INDEFINIDA",
+						"corporatePurpose": "Comercio al por mayor de pan y pasteles y otros productos de panadería",
+						"curp": "",
+						"federalEntity": "Chihuahua",
+						"fme": "N-2021007002",
+						"fmeStatus": "Open",
+						"legalName": "AMASIJO INSUMOS",
+						"legalRegime": "Sociedad por Acciones Simplificada",
+						"mainPartner": "LYDIA ESPARZA VARELA",
+						"municipality": "Chihuahua",
+						"nationality": "Mexican",
+						"personType": "Legal entity",
+						"registrationBackground": "",
+						"registrationDate": "09/02/2021",
+						"registrationOffice": "Chihuahua",
+						"rfc": "",
+						"socialAddress": "COLEGIO SAN MARCOS  1631,  , MISIONES UNIVERSIDAD, CHIHUAHUA, C. P. 31124"
+					},
+					"documentNumber": "N-2021007002",
+					"documentType": "FME"
+				},
+				"signature": {
+					"dateTime": "June 2, 2026 5:11 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "DG5PL"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of: [FME]"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 (2)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber\n"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409 (3)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentType\n"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-5",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 Verifik 的企业核验 API 可基于政府官方数据对墨西哥企业进行身份核实。该接口旨在简化您的 KYB（了解您的企业）流程、防范欺诈，并轻松满足合规要求。
 
@@ -41,156 +179,6 @@ Verifik 的企业核验 API 可基于政府官方数据对墨西哥企业进行�
 通过验证这些信息，您可以确信对接的企业真实合法且依法登记，从而显著降低欺诈风险并保障合规。
 
 ## API 参考
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/mx/company
-```
-
-该接口用于通过 **FME**（*Folio Mercantil Electrónico*）查询墨西哥法人实体。请使用 GET 方式，传入 `documentType=FME` 与 `documentNumber`，即可从政府工商登记数据源获取法定企业名称与所在城市等官方登记详情。
-
-### 请求头（Headers）
-
-| 名称           | 取值                |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
-
-### 参数（Parameters）
-
-| 名称              | 类型    | 必填 | 描述                                |
-| ----------------- | ------- | ---- | ----------------------------------- |
-| `documentType`    | string  | 是   | 证件类型。允许取值：`FME`。           |
-| `documentNumber`  | string  | 是   | FME 编号（例如 `N-2021007002`）。    |
-
-### 请求（Request）
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/company", {
-  params: { documentType: "FME", documentNumber: "N-2021007002" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "FME", "documentNumber": "N-2021007002"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### 响应（Response）
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "business": "AMASIJO INSUMOS",
-    "city": "CHIHUAHUA",
-    "detail": {
-      "acts": [
-        {
-          "act": "Constitución de Sociedad por Acciones Simplificada",
-          "documentNumber": "",
-          "entryDate": "09/02/2021",
-          "modality": "Inscripción vía web inmediata",
-          "nci": "202100022232",
-          "preCodedForm": "M47 - Constitución de Sociedad por Acciones Simplificada",
-          "registrationDate": "09/02/2021"
-        }
-      ],
-      "businessLine": "",
-      "companyDuration": "INDEFINIDA",
-      "corporatePurpose": "Comercio al por mayor de pan y pasteles y otros productos de panadería",
-      "curp": "",
-      "federalEntity": "Chihuahua",
-      "fme": "N-2021007002",
-      "fmeStatus": "Open",
-      "legalName": "AMASIJO INSUMOS",
-      "legalRegime": "Sociedad por Acciones Simplificada",
-      "mainPartner": "LYDIA ESPARZA VARELA",
-      "municipality": "Chihuahua",
-      "nationality": "Mexican",
-      "personType": "Legal entity",
-      "registrationBackground": "",
-      "registrationDate": "09/02/2021",
-      "registrationOffice": "Chihuahua",
-      "rfc": "",
-      "socialAddress": "COLEGIO SAN MARCOS  1631,  , MISIONES UNIVERSIDAD, CHIHUAHUA, C. P. 31124"
-    },
-    "documentNumber": "N-2021007002",
-    "documentType": "FME"
-  },
-  "signature": {
-    "dateTime": "June 2, 2026 5:11 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "DG5PL"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [FME]"
-}
-```
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "Server error."
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### 备注
 
@@ -226,3 +214,16 @@ print(r.json())
 
 Verifik 是拉丁美洲领先的身份核验、合规与反欺诈平台。
 我们的 API 自动化 KYC、KYB、AML 与生物识别验证流程，将企业与哥伦比亚、墨西哥、秘鲁、智利、乌拉圭、阿根廷、巴西及更多地区的官方数据源相连。
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/company
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

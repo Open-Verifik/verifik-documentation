@@ -3,53 +3,34 @@
 > GET /v2/pe/vehiculo/setare-arequipa によりペルー・アレキパで有効な SETARE タクシー運行許可を保有しているか確認します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/peru/setare-arequipa/
 
-### エンドポイント
+### Endpoint
 
-```
-GET https://api.verifik.co/v2/pe/vehiculo/setare-arequipa
-```
+**GET** `https://api.verifik.co/v2/pe/vehiculo/setare-arequipa`
 
-ペルー・アレキパの公式自治体記録に基づき、車両ナンバー（**`plate`**）から **SETARE** タクシー運行許可の有無を確認し、`hasActivePermit`、`latestPermit`、`permits` を返します。
+ペルー・アレキパの公式自治体記録に基づき、車両ナンバー（plate）から SETARE タクシー運行許可の有無を確認し、hasActivePermit、latestPermit、permits を返します。
 
-### ヘッダー (Headers)
+### Headers
 
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### パラメータ
+### Query Parameters
 
-| 名前    | 型     | 必須     | 説明                                                       | 例       |
-| ------- | ------ | -------- | ---------------------------------------------------------- | -------- |
-| `plate` | string | **はい** | 照会する車両ナンバー（スペース・ハイフンなしの6桁英数字、例: `V3D236`）。 | `V3D236` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 照会する車両ナンバー（スペース・ハイフンなしの6桁英数字、例: V3D236）。 |
 
-### リクエスト (Request)
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v2/pe/vehiculo/setare-arequipa', {
-  params: { plate: 'V3D236' },
-  headers: { Accept: 'application/json', Authorization: 'Bearer <あなたのトークン>' },
-});
-console.log(data);
+```json
+{
+  "plate": "V3D236"
+}
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {"Accept": "application/json", "Authorization": "Bearer <あなたのトークン>"}
-conn.request("GET", "/v2/pe/vehiculo/setare-arequipa?plate=V3D236", headers=headers)
-print(conn.getresponse().read().decode("utf-8"))
-```
-
-### レスポンス (Response)
+### Sample Responses
 
 #### 200
 
@@ -110,3 +91,13 @@ print(conn.getresponse().read().decode("utf-8"))
 
 - `plate` はスペースやハイフンを含まない6桁の英数字で指定してください。
 - **サンドボックスモード**では、`ABC10001` が有効な許可（`Vigente`）、`ABC10002` が失効した許可（`Vencido`）を返します。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pe/vehiculo/setare-arequipa
+```
+
+- Query params: `plate`

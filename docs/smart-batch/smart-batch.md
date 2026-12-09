@@ -9,7 +9,7 @@ import { Layers, Zap, RefreshCw, Bell, FileSpreadsheet, Globe } from 'lucide-rea
 
 # SmartBatch
 
-**SmartBatch** runs one or many catalog lookups as a batch. You pick the endpoints, map the input fields, and choose how the batch should run. Use it from the Smart-Agent UI at [ai.verifik.co](https://ai.verifik.co) or from the API at [async.verifik.co](https://async.verifik.co).
+**SmartBatch** runs one or many catalog lookups as a batch. You pick the endpoints, map the input fields, and choose how the batch should run. Use it from the Smart-Agent UI at [SmartBatch](https://ai.verifik.co/smart-reports/batch) or from the API at [async.verifik.co](https://async.verifik.co).
 
 A **batch configuration** is the reusable recipe: name, country, steps (catalog features), merge strategy, run mode, and optional notifications. Each time you upload a file or enqueue a single lookup, SmartBatch creates a batch from that recipe.
 
@@ -104,7 +104,7 @@ On `async.verifik.co`, omit `type` or send `type=sync` to wait for the result. S
 
 ## Create a configuration on ai.verifik.co
 
-Open [https://ai.verifik.co](https://ai.verifik.co), go to **Smart Batch**, and choose **Create**.
+Open [SmartBatch Create](https://ai.verifik.co/smart-batch/create) (or open [SmartBatch](https://ai.verifik.co/smart-reports/batch) and choose **Create**).
 
 ### 1. Basic Information
 
@@ -139,15 +139,15 @@ From the configuration you can upload a file or start a run. The **dashboard** s
 - Status and progress per row
 - Attempt history for each row
 - Cost per row
-- The linked webhook (click through to Smart Monitor)
+- The linked webhook (click through to [Smart Monitor Webhooks](https://ai.verifik.co/smart-monitor/webhooks))
 
-Linked batch configurations also appear on the webhook list and detail pages in Smart Monitor.
+Linked batch configurations also appear on the webhook list and detail pages in [Smart Monitor Webhooks](https://ai.verifik.co/smart-monitor/webhooks).
 
 ## File batches and one-row API calls
 
 | How you start | Host | Result |
 | --- | --- | --- |
-| Upload a file in Smart-Agent | [ai.verifik.co](https://ai.verifik.co) | One batch with N rows |
+| Upload a file in Smart-Agent | [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch) | One batch with N rows |
 | `GET`/`POST` the catalog path with `type=queue` | [async.verifik.co](https://async.verifik.co) | `202` and a one-row batch |
 
 When the configuration is **Async**, both paths use the same background worker. See [Call endpoints as queue (async)](/smart-batch/async-queue) for the API A–Z.

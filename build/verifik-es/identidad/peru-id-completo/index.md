@@ -3,119 +3,36 @@
 > Verificación extendida de identidad de ciudadano peruano con detalles completos de DNI API v3
 > Canonical docs: https://docs.verifik.co/verifik-es/identidad/peru-id-completo/
 
-Esta llamada API realiza una verificación extendida de identidad para un ciudadano peruano usando su número de DNI (Documento Nacional de Identidad). Recupera información personal detallada: nombre completo, estado civil, fecha de nacimiento, desglose de dirección (departamento, provincia y distrito) y campos de identidad relacionados.
-
-**El header de Authorization es requerido para autenticación para acceder a esta información de forma segura.**
-
-## ¿Qué valida esta API?
-
-Nuestra API se conecta directamente con registros oficiales peruanos para validar:
-
--   **Nombre completo y número de DNI**: admite documentos *Documento Nacional de Identidad* (DNI).
--   **Coincidencia de identidad**: confirma que el nombre proporcionado coincide con el número de DNI.
--   **Datos personales extendidos**: devuelve estado civil, fecha de nacimiento, sexo, dirección, departamento, provincia y distrito.
--   **Componentes del nombre**: devuelve `firstName`, `lastName`, `paternalLastName`, `maternalLastName` y `arrayName`.
--   **Información del documento**: devuelve tipo y número de documento.
-
-Algunos campos siempre están presentes en la respuesta pero actualmente devuelven la cadena `not_available` (no se omiten): `photo`, `expeditionDate`, `expirationDate`, `ubigeoReniec` y `verificationDigit`. La foto no se ofrece actualmente en este endpoint.
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v3/pe/cedula/extra
-```
+**GET** `https://api.verifik.co/v3/pe/cedula/extra`
 
-Devuelve **datos extendidos de DNI RENIEC** para ciudadanos peruanos: nombre completo, estado civil, fecha de nacimiento, dirección (departamento, provincia y distrito) y campos de identidad relacionados. Envíe `documentType=DNI` y el `documentNumber` de 8 dígitos.
-
-`photo`, `expeditionDate`, `expirationDate`, `ubigeoReniec` y `verificationDigit` están incluidos en la forma de la respuesta pero actualmente devuelven `not_available`.
-
-Los campos de dirección siguen la jerarquía oficial: departamento, provincia y distrito. `department` es el departamento o la región (por ejemplo `ANCASH` o `LA LIBERTAD`). `province` es la provincia (por ejemplo `HUAYLAS` o `TRUJILLO`). `district` es el distrito (por ejemplo `CARAZ`). En este endpoint `homeDistrict` coincide con `district`. `area` no se devuelve.
+Devuelve datos extendidos de DNI RENIEC para ciudadanos peruanos: nombre completo, estado civil, fecha de nacimiento, dirección (departamento, provincia y distrito) y campos de identidad relacionados. Envíe documentType=DNI y el documentNumber de 8 dígitos.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| ---- | ---- | -------- | ----------- | ------- |
-| `documentType` | string | **Sí** | Tipo de documento. Valor permitido: DNI. | `DNI` |
-| `documentNumber` | string | **Sí** | Número de DNI de 8 dígitos (sin espacios). | `44868598` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Tipo de documento. Valor permitido: DNI. |
+| `documentNumber` | `string` | Yes | — | Número de DNI de 8 dígitos (sin espacios). Example: `44868598`. |
 
-### Solicitud
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v3/pe/cedula/extra',
-  params: {
-    documentType: 'DNI',
-    documentNumber: '44868598'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "DNI",
+  "documentNumber": "44868598"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v3/pe/cedula/extra?documentType=DNI&documentNumber=44868598"
-
-payload = {}
-headers = {
-  'Authorization': 'Bearer <token>'
-}
-
-response = requests.request("GET", url, headers=headers, data=payload)
-
-print(response.text)
-```
-
-#### Ruby
-
-```ruby
-require "uri"
-require "net/http"
-
-url = URI("https://api.verifik.co/v3/pe/cedula/extra?documentType=DNI&documentNumber=44868598")
-
-https = Net::HTTP.new(url.host, url.port)
-https.use_ssl = true
-
-request = Net::HTTP::Get.new(url)
-request["Authorization"] = "Bearer <token>"
-
-response = https.request(request)
-puts response.read_body
-```
-
-#### cURL
-
-```bash
-curl --location --request GET 'https://api.verifik.co/v3/pe/cedula/extra?documentType=DNI&documentNumber=44868598' \
---header 'Authorization: Bearer <token>'
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -161,8 +78,8 @@ curl --location --request GET 'https://api.verifik.co/v3/pe/cedula/extra?documen
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -183,6 +100,22 @@ curl --location --request GET 'https://api.verifik.co/v3/pe/cedula/extra?documen
   "message": "documentType must be one of: [DNI]"
 }
 ```
+
+Esta llamada API realiza una verificación extendida de identidad para un ciudadano peruano usando su número de DNI (Documento Nacional de Identidad). Recupera información personal detallada: nombre completo, estado civil, fecha de nacimiento, desglose de dirección (departamento, provincia y distrito) y campos de identidad relacionados.
+
+**El header de Authorization es requerido para autenticación para acceder a esta información de forma segura.**
+
+## ¿Qué valida esta API?
+
+Nuestra API se conecta directamente con registros oficiales peruanos para validar:
+
+-   **Nombre completo y número de DNI**: admite documentos *Documento Nacional de Identidad* (DNI).
+-   **Coincidencia de identidad**: confirma que el nombre proporcionado coincide con el número de DNI.
+-   **Datos personales extendidos**: devuelve estado civil, fecha de nacimiento, sexo, dirección, departamento, provincia y distrito.
+-   **Componentes del nombre**: devuelve `firstName`, `lastName`, `paternalLastName`, `maternalLastName` y `arrayName`.
+-   **Información del documento**: devuelve tipo y número de documento.
+
+Algunos campos siempre están presentes en la respuesta pero actualmente devuelven la cadena `not_available` (no se omiten): `photo`, `expeditionDate`, `expirationDate`, `ubigeoReniec` y `verificationDigit`. La foto no se ofrece actualmente en este endpoint.
 
 ### Campos de respuesta
 
@@ -206,3 +139,13 @@ curl --location --request GET 'https://api.verifik.co/v3/pe/cedula/extra?documen
 - **Manejo completo de errores**: respuestas de error detalladas para varios escenarios
 - **Integración con registro peruano**: acceso directo a base de datos oficial de ciudadanos peruanos
 - **Autenticación segura**: header de Authorization requerido para acceso seguro
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/pe/cedula/extra
+```
+
+- Query params: `documentType`, `documentNumber`

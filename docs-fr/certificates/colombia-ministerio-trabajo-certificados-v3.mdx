@@ -3,6 +3,7 @@ id: certificates-colombia-ministerio-trabajo-v3
 title: Colombie — Certificats Ministère du Travail (v3)
 description: Certificats du Ministère du Travail colombien, y compris formation en hauteur (*curso de alturas*), via GET v3.
 slug: /certificates/colombia-ministerio-trabajo-certificados-v3
+hide_table_of_contents: true
 keywords:
   - v3/co/ministerio-de-trabajo/certificados
   - /v3/co/ministerio-de-trabajo/certificados
@@ -20,6 +21,9 @@ keywords:
   - /ministerio-de-trabajo/certificados
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -34,12 +38,84 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Colombie — Certificats Ministère du Travail (v3)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v3/co/ministerio-de-trabajo/certificados"
+	title="Colombie — Certificats Ministère du Travail (v3)"
+	summary="GET with query parameters only for this route (no POST on the v3 router). The legacy v2 path uses the same parameter names with a different response shape; see Notes."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "L'une de CC, CE, PPT, PA.",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Numéro de document sans espaces ni ponctuation.",
+			"example": "123456789"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"123456789"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"records": []
+				},
+				"signature": {
+					"dateTime": "January 16, 2024 3:44 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of [CC, CE, PPT, PA]"
+			}
+		}
+	]}
+/>
 
 Ce point d'accès renvoie les certificats du **Ministère du Travail** for a Colombian individual, including data associated with **height / occupational safety** training (*curso de alturas*), sourced from Verifik’s **Bogotá microservice**. The **v3** handler returns the **full microservice payload** and exposes certificate rows under **`records`** (mapped from the upstream `constances` field).
 
@@ -50,109 +126,6 @@ Use it for **employment compliance**, **contractor onboarding**, and **workplace
 - **`records`** — list of certificate / constance rows returned by the integration (renamed from upstream `constances`)
 - Any **additional fields** returned by the microservice on `data` (structure may evolve with the source)
 - A **signed** Verifik response
-
-## API reference
-
-### Point d'accès
-
-```
-GET https://api.verifik.co/v3/co/ministerio-de-trabajo/certificados
-```
-
-**GET** with **query parameters** only for this route (**no** `POST` on the v3 router). The legacy **`v2`** path uses the same parameter names with a different response shape; see Notes.
-
-Query summary: **`documentType`**, **`documentNumber`**.
-
-### En-têtes
-
-| Nom | Valeur |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Paramètres
-
-| nom | type | requis | description |
-| --- | --- | --- | --- |
-| `documentType` | string | oui | L'une de **`CC`**, **`CE`**, **`PPT`**, **`PA`**. |
-| `documentNumber` | string | oui | Numéro de document **sans** espaces ni ponctuation. |
-
-### Requête
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v3/co/ministerio-de-trabajo/certificados", {
-	params: {
-		documentType: "CC",
-		documentNumber: "123456789",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v3/co/ministerio-de-trabajo/certificados"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Réponse
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"records": []
-	},
-	"signature": {
-		"dateTime": "January 16, 2024 3:44 PM",
-		"message": "Certified by Verifik.co"
-	}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "documentType must be one of [CC, CE, PPT, PA]"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ## Fonctionnalités
 
@@ -171,3 +144,16 @@ print(r.json())
 - The **`v2`** endpoint **`/v2/co/ministerio-de-trabajo/certificados`** uses the same microservice but returns a **narrower** payload (certificate array only in some paths); prefer **v3** when you need the **full** object plus **`records`**.
 - Microservice **token** and **availability** are environment-dependent; outages may return **5xx** errors.
 - Treat results as **personal / labor** data under Colombian law and your policies.
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/co/ministerio-de-trabajo/certificados
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

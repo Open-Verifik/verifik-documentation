@@ -3,116 +3,41 @@
 > Envíe por POST un código de un solo uso por correo. La ruta real es POST /v2/communication/email.
 > Canonical docs: https://docs.verifik.co/verifik-es/communication/email-otp/
 
-**OTP por correo** envía un código de un solo uso. El método real es **POST** `https://api.verifik.co/v2/communication/email`, no GET. El cuerpo exige `project`, `validationMethod` (`manual` o `verificationCode`), `email` y `type` (`validation`, `login`, `onboarding` o `oneTimeLink`). Campos opcionales: `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`, `ipAddress` y `language`.
-
-## Qué devuelve la llamada
-
-- `email` y `status`
-- `type` y `validationMethod`
-
-## Casos de uso
-
-- Envíe un código de acceso a un buzón.
-- Inicie un alta que sigue por correo.
-- Adjunte un webhook del estado de entrega.
-
----
-
-## Referencia de la API
-
 ### Endpoint
 
-```http
-POST https://api.verifik.co/v2/communication/email
-```
+**POST** `https://api.verifik.co/v2/communication/email`
 
-Un envío correcto devuelve la validación de correo con estado `sent`. Confirme el código con el endpoint de validación de correo que ya usa su proyecto.
+Un envío correcto devuelve la validación de correo con estado sent. Confirme el código con el endpoint de validación de correo que ya usa su proyecto.
 
 ### Headers
 
-| Nombre | Valor | Descripción |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato de la solicitud |
-| Accept | `application/json` | Formato de la respuesta |
-| Authorization | `Bearer <tu_token>` | JWT del cliente |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <tutoken>` | Yes |
 
-### Parameters
+### Body Parameters
 
-| Nombre | Tipo | Requerido | Ejemplo | Descripción |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `project` | string | **Sí** | `project_id` | Id del proyecto dueño del OTP de correo. |
-| `validationMethod` | string | **Sí** | `verificationCode` | `manual` o `verificationCode`. |
-| `email` | string | **Sí** | `person@example.com` | Buzón que recibe el código. Una dirección inválida es 409. |
-| `type` | string | **Sí** | `validation` | `validation`, `login`, `onboarding` o `oneTimeLink`. |
+| `project` | `string` | Yes | — | Id del proyecto dueño del OTP de correo. Example: `project_id`. |
+| `validationMethod` | `string` | Yes | — | manual o verificationCode. |
+| `email` | `string` | Yes | — | Buzón que recibe el código. Una dirección inválida es 409. Example: `person@example.com`. |
+| `type` | `string` | Yes | — | validation, login, onboarding o oneTimeLink. |
 
----
+### Example Request Body
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "POST",
-  url: "https://api.verifik.co/v2/communication/email",
-  headers: {
-    "Content-Type": "application/json",
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-  data: {
-    "project": "project_id",
-    "validationMethod": "verificationCode",
-    "email": "person@example.com",
-    "type": "validation"
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "project": "project_id",
+  "validationMethod": "verificationCode",
+  "email": "person@example.com",
+  "type": "validation"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/communication/email"
-headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-payload = {
-    "project": "project_id",
-    "validationMethod": "verificationCode",
-    "email": "person@example.com",
-    "type": "validation",
-}
-
-response = requests.post(url, headers=headers, json=payload)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/communication/email" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>" \
-  -d '{"project":"project_id","validationMethod":"verificationCode","email":"person@example.com","type":"validation"}'
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Registro encontrado)
 
@@ -167,7 +92,22 @@ curl -X POST "https://api.verifik.co/v2/communication/email" \
 }
 ```
 
+**OTP por correo** envía un código de un solo uso. El método real es **POST** `https://api.verifik.co/v2/communication/email`, no GET. El cuerpo exige `project`, `validationMethod` (`manual` o `verificationCode`), `email` y `type` (`validation`, `login`, `onboarding` o `oneTimeLink`). Campos opcionales: `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`, `ipAddress` y `language`.
+
+## Qué devuelve la llamada
+
+- `email` y `status`
+- `type` y `validationMethod`
+
+## Casos de uso
+
+- Envíe un código de acceso a un buzón.
+- Inicie un alta que sigue por correo.
+- Adjunte un webhook del estado de entrega.
+
 ---
+
+## Referencia de la API
 
 ### Notas
 
@@ -189,3 +129,13 @@ curl -X POST "https://api.verifik.co/v2/communication/email" \
 | Valor desconocido | `email: "not-an-email"` | 409 si el formato del correo es inválido. |
 
 401 when the bearer token is missing or rejected.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/communication/email
+```
+
+- Body params: `project`, `validationMethod`, `email`, `type`

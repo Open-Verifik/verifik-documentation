@@ -4,6 +4,7 @@ title: "감시 목록 — ransomwhe.re 랜섬웨어 주소"
 description: "ransomwhe.re 랜섬웨어 주소 목록에 주소를 대조합니다. 주소는 fullName에 넣습니다."
 sidebar_label: "감시 목록 — ransomwhe.re 랜섬웨어 주소"
 slug: "/background-check/international/ransomwhere-crypto-addresses"
+hide_table_of_contents: true
 keywords:
   - "v2/crypto/ransomwhere"
   - "/v2/crypto/ransomwhere"
@@ -13,10 +14,131 @@ keywords:
   - "world_api_crypto_ransomwhere"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # 감시 목록 — ransomwhe.re 랜섬웨어 주소
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/crypto/ransomwhere"
+	title="감시 목록 — ransomwhe.re 랜섬웨어 주소"
+	summary="일치하면 foundInCryptoRansomwhere가 true이고 details가 채워집니다. 목록에 없으면 HTTP 200이고 foundInCryptoRansomwhere는 false이며 details는 비어 있습니다."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "요청 형식"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "응답 형식"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "클라이언트 JWT"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "fullName",
+			"type": "string",
+			"required": "conditional",
+			"description": "이름. 지갑 목록이면 주소. 이것만으로 충분합니다.",
+			"example": "SAMPLE NAME"
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": "conditional",
+			"description": "fullName을 생략하면 documentNumber와 함께 필수입니다. 이름 없는 CPF는 dateOfBirth도 필요합니다.",
+			"example": "CPF"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "fullName을 생략하면 documentType과 함께 보내는 5자 이상 식별자.",
+			"example": "12345678901"
+		},
+		{
+			"name": "dateOfBirth",
+			"type": "string",
+			"required": "conditional",
+			"description": "fullName을 생략하고 CPF, CI, CCPA, DUI, CCUY일 때 필수입니다.",
+			"example": "1990-01-15"
+		}
+	]}
+	sampleQuery={{"fullName":"bc1qexampleaddress000000000000000000000","documentType":"CPF","documentNumber":"12345678901","dateOfBirth":"1990-01-15"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (레코드 있음)",
+			"body": {
+				"data": {
+					"fullName": "bc1qexampleaddress000000000000000000000",
+					"foundInCryptoRansomwhere": true,
+					"details": {
+						"listName": "Watchlist — ransomwhe.re ransomware addresses"
+					}
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (파라미터 누락)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing fullName or documentType|documentNumber"
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-2",
+			"label": "200 (일치 없음)",
+			"body": {
+				"data": {
+					"fullName": "CLEAN SAMPLE",
+					"foundInCryptoRansomwhere": false,
+					"details": {}
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (인증 실패)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (원천 사용 불가)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official source is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 ransomwhe.re 랜섬웨어 주소 목록에 주소를 대조합니다. 주소는 fullName에 넣습니다.
 
@@ -35,167 +157,6 @@ ransomwhe.re 랜섬웨어 주소 목록에 주소를 대조합니다. 주소는 
 ---
 
 ## API 레퍼런스
-
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/crypto/ransomwhere
-```
-
-일치하면 `foundInCryptoRansomwhere`가 true이고 `details`가 채워집니다. 목록에 없으면 HTTP 200이고 `foundInCryptoRansomwhere`는 false이며 `details`는 비어 있습니다.
-
-### Headers
-
-| 이름 | 값 | 설명 |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | 요청 형식 |
-| Accept | `application/json` | 응답 형식 |
-| Authorization | `Bearer <token>` | 클라이언트 JWT |
-
-### Parameters
-
-| 이름 | 유형 | 필수 | 예시 | 설명 |
-| :--- | :--- | :--- | :--- | :--- |
-| `fullName` | string | **조건부** | `SAMPLE NAME` | 이름. 지갑 목록이면 주소. 이것만으로 충분합니다. |
-| `documentType` | string | **조건부** | `CPF` | `fullName`을 생략하면 `documentNumber`와 함께 필수입니다. 이름 없는 CPF는 `dateOfBirth`도 필요합니다. |
-| `documentNumber` | string | **조건부** | `12345678901` | `fullName`을 생략하면 `documentType`과 함께 보내는 5자 이상 식별자. |
-| `dateOfBirth` | string | **조건부** | `1990-01-15` | `fullName`을 생략하고 CPF, CI, CCPA, DUI, CCUY일 때 필수입니다. |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/crypto/ransomwhere",
-  params: {
-    fullName: "bc1qexampleaddress000000000000000000000",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/crypto/ransomwhere"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "fullName": "bc1qexampleaddress000000000000000000000",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/crypto/ransomwhere?fullName=bc1qexampleaddress000000000000000000000" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (레코드 있음)">
-
-```json
-{
-  "data": {
-    "fullName": "bc1qexampleaddress000000000000000000000",
-    "foundInCryptoRansomwhere": true,
-    "details": {
-      "listName": "Watchlist — ransomwhe.re ransomware addresses"
-    }
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (파라미터 누락)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing fullName or documentType|documentNumber"
-}
-```
-
-</TabItem>
-<TabItem value="200-miss" label="200 (일치 없음)">
-
-```json
-{
-  "data": {
-    "fullName": "CLEAN SAMPLE",
-    "foundInCryptoRansomwhere": false,
-    "details": {}
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (인증 실패)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (원천 사용 불가)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official source is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### 참고
 
@@ -217,3 +178,16 @@ curl -X GET "https://api.verifik.co/v2/crypto/ransomwhere?fullName=bc1qexamplead
 | 알 수 없는 값 | `fullName: "CLEAN SAMPLE"` | 단순히 없으면 foundInCryptoRansomwhere이 false인 200. |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>일반 텍스트 Markdown 레퍼런스</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/crypto/ransomwhere
+```
+
+- Query params: `fullName`, `documentType`, `documentNumber`, `dateOfBirth`
+
+</details>

@@ -3,110 +3,34 @@
 > 委内瑞拉国民身份查询 — 通过 GET /v2/ve/cedula 按证件号核验 cédula（CCVE）持有人，适用于 KYC 与反欺诈。
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity/venezuela/
 
-Verifik 的身份核验 API 可基于政府官方数据对委内瑞拉公民进行身份核实。该接口旨在简化您的 KYC（了解您的客户）流程、防范欺诈，并轻松满足合规要求。
-
-我们专为需要快速、安全且自动化确认用户、员工或客户真实身份的企业打造此集成。
-
-## 此 API 验证哪些内容？
-
-我们的 API 直接对接官方记录，验证以下内容：
-
--   **姓名全称与证件号码**：支持委内瑞拉身份证件（CCVE）。
--   **身份匹配**：确认所提供姓名与证件号码相符。
--   **可选个人详情**：在数据可用时可包含出生日期、性别与婚姻状态。
-
-通过验证这些信息，您可以确信对接的人员真实存在并持有有效证件，从而显著降低身份冒用与欺诈风险。
-
-## API 参考
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/ve/cedula
-```
+**GET** `https://api.verifik.co/v2/ve/cedula`
 
-该接口面向**委内瑞拉本国公民**，使用 **CCVE**（*Cédula de Identidad*）证件类别返回身份数据。请将 cédula 号码作为 **`documentNumber`** 传入；API 会查询记录并返回结构化的姓名字段，适用于 **KYC**、客户开通与反欺诈核查。如需核验**外国居民**，请改用 [`GET /v2/ve/foreigner-id`](/identity/venezuela-foreigner-id)（CEVE）。
+该接口面向委内瑞拉本国公民，使用 CCVE（*Cédula de Identidad*）证件类别返回身份数据。请将 cédula 号码作为 documentNumber 传入；API 会查询记录并返回结构化的姓名字段，适用于 KYC、客户开通与反欺诈核查。如需核验外国居民，请改用 GET /v2/ve/foreigner-id（CEVE）。
 
-### 请求头（Headers）
+### Headers
 
-| 名称           | 取值                |
-| -------------- | ------------------- |
-| Accept         | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 参数（Parameters）
+### Query Parameters
 
-| 名称              | 类型    | 必填 | 描述                                                                                                |
-| ----------------- | ------- | ---- | --------------------------------------------------------------------------------------------------- |
-| `documentNumber`  | string  | 是   | 国民 cédula 号码（CCVE）。无需传 `documentType`，本接口会自动按 **CCVE** 处理。                       |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | 国民 cédula 号码（CCVE）。无需传 documentType，本接口会自动按 CCVE 处理。 Example: `10000001`. |
 
-### 请求（Request）
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ve/cedula", {
-  params: { documentNumber: "10000001" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/ve/cedula");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentNumber" => "10000001"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/ve/cedula?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/ve/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "10000001"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/ve/cedula?documentNumber=10000001"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
+```json
+{
+  "documentNumber": "10000001"
 }
 ```
 
-### 响应（Response）
+### Sample Responses
 
 #### 200
 
@@ -187,32 +111,21 @@ func main() {
 }
 ```
 
-#### 409
+Verifik 的身份核验 API 可基于政府官方数据对委内瑞拉公民进行身份核实。该接口旨在简化您的 KYC（了解您的客户）流程、防范欺诈，并轻松满足合规要求。
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber"
-}
-```
+我们专为需要快速、安全且自动化确认用户、员工或客户真实身份的企业打造此集成。
 
-#### 409 (out of service)
+## 此 API 验证哪些内容？
 
-```json
-{
-  "code": "Endpoint_out_of_service",
-  "message": "Endpoint_out_of_service"
-}
-```
+我们的 API 直接对接官方记录，验证以下内容：
 
-#### 500
+-   **姓名全称与证件号码**：支持委内瑞拉身份证件（CCVE）。
+-   **身份匹配**：确认所提供姓名与证件号码相符。
+-   **可选个人详情**：在数据可用时可包含出生日期、性别与婚姻状态。
 
-```json
-{
-    "code": "InternalServerError",
-    "message": "Server error."
-}
-```
+通过验证这些信息，您可以确信对接的人员真实存在并持有有效证件，从而显著降低身份冒用与欺诈风险。
+
+## API 参考
 
 ### 备注
 
@@ -250,3 +163,13 @@ func main() {
 
 Verifik 是拉丁美洲领先的身份核验、合规与反欺诈平台。
 我们的 API 自动化 KYC、KYB、AML 与生物识别验证流程，将企业与哥伦比亚、墨西哥、秘鲁、智利、乌拉圭、阿根廷、巴西、委内瑞拉及更多地区的官方数据源相连。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ve/cedula
+```
+
+- Query params: `documentNumber`

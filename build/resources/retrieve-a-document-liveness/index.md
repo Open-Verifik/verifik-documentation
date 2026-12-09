@@ -7,7 +7,10 @@
 
 **GET** `https://api.verifik.co/v2/document-liveness/{id}`
 
-Retrieves a single stored Document Liveness validation owned by your client (or active onboarding `AppRegistration`). If the check was created with `saveImage: true` and retained under your Data Retention policy, `imageUrl` is automatically returned as a **time-limited presigned URL**.
+Retrieves a single stored Document Liveness validation owned by your authenticated client (or active onboarding AppRegistration). If created with saveImage: true and retained under your Data Retention policy, imageUrl is automatically returned as a time-limited presigned URL.
+
+- Free read call (0 credits)
+- Tenant-scoped isolation
 
 ### Headers
 
@@ -16,98 +19,31 @@ Retrieves a single stored Document Liveness validation owned by your client (or 
 | `Content-Type` | `application/json` | Yes |
 | `Authorization` | `Bearer <token>` | Yes |
 
-### Path & Query Parameters
+### Path Parameters
 
-| Parameter | Location | Type | Required | Description |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | Path | `string` | **Yes** | 24-character hexadecimal MongoDB ObjectId of the Document Liveness record (e.g., `69001b0d3440483cbaae2d68`). Malformed IDs return `400:invalid_id`. |
-| `populates[]` | Query | `string[]` | No | Optional related objects to expand (`client`, `appRegistration`). |
+| `id` | `string` | Yes | — | 24-character hexadecimal MongoDB ObjectId of the Document Liveness record. Malformed IDs return `400:invalid_id`. Example: `69001b0d3440483cbaae2d68`. |
 
-### Request
+### Query Parameters
 
-#### cURL
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `populates[]` | `string[]` | No | — | Optional related objects to expand (`client`, `appRegistration`). Values: `client`, `appRegistration`. |
 
-```bash
-curl -X GET "https://api.verifik.co/v2/document-liveness/69001b0d3440483cbaae2d68" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN"
-```
+### Example Path Parameters
 
-#### Node.js
-
-```javascript
-const res = await fetch("https://api.verifik.co/v2/document-liveness/69001b0d3440483cbaae2d68", {
-  headers: {
-    "Content-Type": "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-
-const payload = await res.json();
-console.log(payload.data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-res = requests.get(
-    "https://api.verifik.co/v2/document-liveness/69001b0d3440483cbaae2d68",
-    headers={
-        "Content-Type": "application/json",
-        "Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}",
-    },
-    timeout=15,
-)
-print(res.json())
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init('https://api.verifik.co/v2/document-liveness/69001b0d3440483cbaae2d68');
-curl_setopt_array($ch, [
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        'Content-Type: application/json',
-        'Authorization: Bearer ' . getenv('VERIFIK_TOKEN'),
-    ],
-]);
-echo curl_exec($ch);
-curl_close($ch);
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"fmt"
-	"io"
-	"net/http"
-	"os"
-)
-
-func main() {
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/document-liveness/69001b0d3440483cbaae2d68", nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-	body, _ := io.ReadAll(resp.Body)
-	fmt.Println(string(body))
+```json
+{
+  "id": "69001b0d3440483cbaae2d68"
 }
 ```
 
-### Responses
+### Sample Responses
 
 #### 200 OK
+
+Stored Document Liveness validation with presigned imageUrl when retained.
 
 ```json
 {
@@ -143,6 +79,8 @@ func main() {
 
 #### 400 Invalid ID
 
+Malformed ObjectId parameter.
+
 ```json
 {
   "code": "BadRequest",
@@ -151,6 +89,8 @@ func main() {
 ```
 
 #### 404 Not Found
+
+Record not found or belongs to another tenant.
 
 ```json
 {
@@ -161,3 +101,15 @@ func main() {
 
 > **INFO: Tenant isolation**
 Requests are strictly scoped to the authenticated client (or flow `appRegistration`). Querying a record ID belonging to another tenant returns `404 Not Found`.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/document-liveness/{id}
+```
+
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Path params: `id` (24-hex ObjectId, required)
+- Query params: `populates[]` (`client`, `appRegistration`)

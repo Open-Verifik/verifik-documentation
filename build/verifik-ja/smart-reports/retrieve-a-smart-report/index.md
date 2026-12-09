@@ -1,124 +1,36 @@
 # Smart Report を取得する
 
 > ID 指定で単一の SmartReport を取得し、展開された template・smartBatch・client 参照と PDF ダウンロードおよび HTML URL を確認します。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/smart-reports/retrieve-a-smart-report/
-ID を指定して単一の `SmartReport` を取得します。レスポンスでは `template`、`smartBatch`、および `client` が展開（populate）され、すぐに使用できる `downloadUrl`（`/v2/smart-reports/{id}/download`）および `htmlUrl`（`/v2/smart-reports/{id}/html`）パスが付与されます。
 
-このエンドポイントは、`POST /v2/smart-reports/run` が `"async"` モードで実行された場合や 90 秒の同期期限を超過して `202 Accepted` にフォールバックした際に返されるポーリング先（`pollUrl`）でもあります。レポート ID が存在しない、または別のクライアントに属している場合、このエンドポイントは `{ "data": null }` とともに HTTP `200 OK` を返します。
+### Endpoint
 
-### エンドポイント
+**GET** `https://api.verifik.co/v2/smart-reports/{id}`
 
-```
-GET https://api.verifik.co/v2/smart-reports/{id}
-```
+このエンドポイントは、お客様自身のクライアント別 Authorization: Bearer  を使用して Smart-Agent プロキシ経由の https://ai.verifik.co/v2/smart-reports/{id} からも利用できます。共有 x402 による実行は 403 Forbidden でブロックされます。
 
-このエンドポイントは、お客様自身のクライアント別 `Authorization: Bearer ` を使用して Smart-Agent プロキシ経由の `https://ai.verifik.co/v2/smart-reports/{id}` からも利用できます。共有 x402 による実行は `403 Forbidden` でブロックされます。
+### Headers
 
-### ヘッダー
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| 名前 | 値 | 説明 |
-| --- | --- | --- |
-| `Content-Type` | `application/json` | リクエストペイロードの形式。 |
-| `Authorization` | `Bearer ` | クライアント単位の JWT（`authUser.clientId`）。 |
+### Path Parameters
 
-### パラメータ
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | POST /v2/smart-reports/run、POST /v2/smart-reports、または GET /v2/smart-reports によって返された SmartReport ObjectId。 |
 
-| 名前 | 型 | 必須 | 説明 |
-| --- | --- | --- | --- |
-| `id` | string | **はい** | `POST /v2/smart-reports/run`、`POST /v2/smart-reports`、または `GET /v2/smart-reports` によって返された `SmartReport` ObjectId。 |
+### Example Path Parameters
 
-### リクエスト
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const id = "6801a2b3c4d5e6f7a8b9c0d1";
-  const { data } = await axios.get(`https://api.verifik.co/v2/smart-reports/${id}`, {
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-    },
-  });
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$id = "6801a2b3c4d5e6f7a8b9c0d1";
-$ch = curl_init("https://api.verifik.co/v2/smart-reports/" . $id);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-report_id = "6801a2b3c4d5e6f7a8b9c0d1"
-url = f"https://api.verifik.co/v2/smart-reports/{report_id}"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-response = requests.get(url, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	id := "6801a2b3c4d5e6f7a8b9c0d1"
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/smart-reports/"+id, nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200 OK
 
@@ -187,14 +99,9 @@ curl -X GET "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1" \
 }
 ```
 
-#### 422
+ID を指定して単一の `SmartReport` を取得します。レスポンスでは `template`、`smartBatch`、および `client` が展開（populate）され、すぐに使用できる `downloadUrl`（`/v2/smart-reports/{id}/download`）および `htmlUrl`（`/v2/smart-reports/{id}/html`）パスが付与されます。
 
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+このエンドポイントは、`POST /v2/smart-reports/run` が `"async"` モードで実行された場合や 90 秒の同期期限を超過して `202 Accepted` にフォールバックした際に返されるポーリング先（`pollUrl`）でもあります。レポート ID が存在しない、または別のクライアントに属している場合、このエンドポイントは `{ "data": null }` とともに HTTP `200 OK` を返します。
 
 ### Webhook と MCP 統合
 
@@ -214,3 +121,13 @@ curl -X GET "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1" \
 - [SmartReports Webhook](/verifik-ja/resources/smart-reports-webhooks)
 - [Smart Report PDF をダウンロードする](/verifik-ja/smart-reports/download-smart-report-pdf)
 - [Smart Report HTML を取得する](/verifik-ja/smart-reports/retrieve-smart-report-html)
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-reports/{id}
+```
+
+- Path params: `id`

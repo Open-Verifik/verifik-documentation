@@ -5,123 +5,36 @@
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/rama/certificado/vigencia
-```
+**GET** `https://api.verifik.co/v2/co/rama/certificado/vigencia`
 
-The Certificate of Validity for Legal Professionals service verifies the current registration status of legal professionals in Colombia. Send **`documentType`**, **`documentNumber`**, and **`quality`** as **query** parameters. **`documentType`** must be **`CC`** (Cédula de Ciudadanía) or **`CE`** (Cédula de Extranjería). **`quality`** identifies the professional role to check (commonly **`ABG`**, **`JUEZPAZ`**, or **`LT`**—use the code expected by the source for your case). The response includes certification status, dates, resume identifier (`idHojaDeVida`), and related fields. The field **`encalidad`** is spelled as returned by the API.
+The Certificate of Validity for Legal Professionals service verifies the current registration status of legal professionals in Colombia. Send documentType, documentNumber, and quality as query parameters. documentType must be CC (Cédula de Ciudadanía) or CE (Cédula de Extranjería). quality identifies the professional role to check (com…
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name               | Type   | Required | Description                                                                 |
-| ------------------ | ------ | -------- | --------------------------------------------------------------------------- |
-| `documentType`     | string | Yes      | `CC` or `CE` only (other types are rejected).                               |
-| `documentNumber`   | string | Yes      | ID number for the professional to consult.                                  |
-| `quality`          | string | Yes      | Professional category code (e.g. `ABG`, `JUEZPAZ`, `LT`).                     |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | CC or CE only (other types are rejected). |
+| `documentNumber` | `string` | Yes | — | ID number for the professional to consult. Example: `123456789`. |
+| `quality` | `string` | Yes | — | Professional category code (e.g. ABG, JUEZPAZ, LT). |
 
-### Request
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/co/rama/certificado/vigencia',
-  params: {
-    documentType: 'CC',
-    documentNumber: '123456789',
-    quality: 'ABG'
-  },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'jwt <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789",
+  "quality": "ABG"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "JWT token"
-}
-
-conn.request("GET", "/v2/co/rama/certificado/vigencia?documentType=CC&documentNumber=123456789&quality=ABG", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/co/rama/certificado/vigencia?documentType=CC&documentNumber=123456789&quality=ABG', [
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'JWT token',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-#### Swift
-
-```swift
-import Foundation
-
-let headers = [
-  "Accept": "application/json",
-  "Authorization": "JWT token"
-]
-
-let request = NSMutableURLRequest(url: NSURL(string: "https://api.verifik.co/v2/co/rama/certificado/vigencia?documentType=CC&documentNumber=123456789&quality=ABG")! as URL,
-                                        cachePolicy: .useProtocolCachePolicy,
-                                    timeoutInterval: 10.0)
-request.httpMethod = "GET"
-request.allHTTPHeaderFields = headers
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -152,8 +65,8 @@ dataTask.resume()
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -190,3 +103,13 @@ dataTask.resume()
 
 - **`documentType`** is restricted to **`CC`** or **`CE`** at the API layer (not NIT).
 - Typical **`quality`** values include **`ABG`** (lawyer), **`JUEZPAZ`**, and **`LT`**; confirm the code required for your integration.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/rama/certificado/vigencia
+```
+
+- Query params: `documentType`, `documentNumber`, `quality`

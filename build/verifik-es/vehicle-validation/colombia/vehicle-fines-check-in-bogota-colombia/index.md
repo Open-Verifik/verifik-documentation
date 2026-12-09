@@ -1,59 +1,36 @@
 # Verificación de Multas de Vehículos
 
 > Servicio de multas de vehículos de Bogotá
-
 > Canonical docs: https://docs.verifik.co/verifik-es/vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia/
-### Service URL
 
-```
-https://api.verifik.co/v2/co/bogota/vehicle/fines
-```
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/co/bogota/vehicle/fines`
 
 Este servicio te permite verificar multas asociadas con un vehículo en Bogotá, Colombia, usando su número de placa de matrícula. La respuesta proporciona información detallada incluyendo tipo de multa, estado, número, fechas y detalles de pago.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `plate` | string | Yes | Placa a consultar, sin espacios ni puntos. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Placa a consultar, sin espacios ni puntos. Example: `ABC123`. |
 
-### Solicitud
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/bogota/vehicle/fines", {
-  params: { plate: "ABC123" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/bogota/vehicle/fines"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -87,7 +64,10 @@ print(r.json())
     ],
     "plate": "ABC123"
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "July 3, 2024 4:03 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "July 3, 2024 4:03 PM"
+  },
   "id": "Y5GS6"
 }
 ```
@@ -96,8 +76,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -115,3 +95,13 @@ print(r.json())
 - El estado de multa "vigente" indica que la multa está actualmente activa y requiere pago.
 - El campo `total` incluye el monto original de la multa más cualquier interés acumulado.
 - Usa el campo `number` para referenciar multas específicas para pago o apelaciones.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/bogota/vehicle/fines
+```
+
+- Query params: `plate`

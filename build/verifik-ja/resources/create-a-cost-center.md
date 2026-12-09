@@ -1,109 +1,40 @@
 # コストセンターを作成する
 
 > 表示名、一意のコード、ISO-2 の国でコストセンターを作成します。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/create-a-cost-center/
-### エンドポイント
+
+### Endpoint
 
 **POST** `https://api.verifik.co/v2/cost-centers`
 
 アカウントにコストセンターを作成します。管理ではクレジットを消費しません。
 
-#### ヘッダー
+### Headers
 
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-#### ボディパラメータ
+### Body Parameters
 
-#### `name`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `name` | `string` | Yes | — | 型: string 表示名。120 文字まで。 Example: `スペイン運用`. |
+| `code` | `string` | Yes | — | 型: string x-cost-center に送る値。文字、数字、.、-、_。60 文字まで。アカウントごとに一意。 Example: `SPAIN-OPS`. |
+| `country` | `string` | Yes | — | 型: string ISO-2 の国コード。例: ES。 |
 
-**型:** string
-**必須:** はい
+### Example Request Body
 
-表示名。120 文字まで。
-
-#### `code`
-
-**型:** string
-**必須:** はい
-
-`x-cost-center` に送る値。文字、数字、`.`、`-`、`_`。60 文字まで。アカウントごとに一意。
-
-#### `country`
-
-**型:** string
-**必須:** はい
-
-ISO-2 の国コード。例: `ES`。
-
-#### `active`
-
-**型:** boolean
-**必須:** いいえ
-
-既定は `true`。
-
-### リクエスト例
-
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/cost-centers" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"name":"スペイン運用","code":"SPAIN-OPS","country":"ES"}'
+```json
+{
+  "name": "スペイン運用",
+  "code": "SPAIN-OPS",
+  "country": "ES"
+}
 ```
 
-#### Node.js
-
-```javascript
-const axios = require("axios");
-
-const config = {
-  method: "post",
-  url: "https://api.verifik.co/v2/cost-centers",
-  headers: {
-    "Content-Type": "application/json",
-    "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-  },
-  data: {
-    name: "スペイン運用",
-    code: "SPAIN-OPS",
-    country: "ES"
-  }
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-response = requests.post(
-    "https://api.verifik.co/v2/cost-centers",
-    headers={
-        "Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}",
-        "Content-Type": "application/json",
-    },
-    json={"name": "スペイン運用", "code": "SPAIN-OPS", "country": "ES"},
-)
-
-print(response.json())
-```
-
-### レスポンス例
+### Sample Responses
 
 #### 200 OK
 
@@ -122,24 +53,12 @@ print(response.json())
 }
 ```
 
-`data` は新しい[コストセンターオブジェクト](/verifik-ja/resources/the-cost-center-object)です。
+プレーンテキスト Markdown リファレンス
 
-## エラーレスポンス
+### Endpoint
 
-アカウントにすでにあるコード:
-
-```json
-{
-  "message": "cost_center_code_taken",
-  "code": "Conflict"
-}
+```
+POST https://api.verifik.co/v2/cost-centers
 ```
 
-`name`、`code`、`country` のように欠けている、または無効なフィールド:
-
-```json
-{
-  "message": "\"name\" is required",
-  "code": "MissingParameter"
-}
-```
+- Body params: `name`, `code`, `country`

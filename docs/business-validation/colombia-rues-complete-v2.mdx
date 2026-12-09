@@ -3,15 +3,61 @@ id: colombia-rues-complete-v2
 title: Colombia — RUES complete lookup (v2, legacy)
 description: Complete Colombian business information from RUES by NIT via GET /v2/co/rues/complete.
 slug: /business-validation/colombia-rues-complete-v2
+hide_table_of_contents: true
 keywords:
   - v2/co/rues/complete
   - GET v2/co/rues/complete
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Colombia — RUES complete lookup (v2, legacy)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/rues/complete"
+	title="Colombia — RUES complete lookup (v2, legacy)"
+	summary="Complete Colombian business information from RUES by NIT via GET /v2/co/rues/complete."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "nit",
+			"type": "string",
+			"required": true,
+			"description": "Company tax ID (NIT), without spaces or punctuation.",
+			"example": "1121329661"
+		}
+	]}
+	sampleQuery={{"nit":"1121329661"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {},
+				"signature": {
+					"dateTime": "…",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		}
+	]}
+/>
 
 Retrieves **complete** Colombian business information from the RUES registry by **NIT** (legacy **v2** API). Includes more detail than `GET /v2/co/rues`. For new integrations, use [RUES Complete (v3)](/business-validation/rues-complete-v3).
 
@@ -23,62 +69,20 @@ Retrieves **complete** Colombian business information from the RUES registry by 
 | **Parameter** | `nit` | `nit` |
 | **Catalog pricing** | Lower | Higher because more official data is aggregated |
 
+### Notes
+
+- **Pricing:** costs more than **`GET /v2/co/rues`** due to additional RUES detail in one response.
+- **Legacy:** prefer **v3** [complete](/business-validation/rues-complete-v3) for new integrations.
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
 ### Endpoint
 
 ```
 GET https://api.verifik.co/v2/co/rues/complete
 ```
 
-### Headers
+- Query params: `nit`
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `nit` | string | Yes | Company tax ID (NIT), without spaces or punctuation. |
-
-### Notes
-
-- **Pricing:** costs more than **`GET /v2/co/rues`** due to additional RUES detail in one response.
-- **Legacy:** prefer **v3** [complete](/business-validation/rues-complete-v3) for new integrations.
-
-### Request
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/rues/complete", {
-	params: { nit: "1121329661" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {},
-	"signature": { "dateTime": "…", "message": "Certified by Verifik.co" }
-}
-```
-
-  </TabItem>
-</Tabs>
+</details>

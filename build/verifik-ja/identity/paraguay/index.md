@@ -3,6 +3,62 @@
 > Verifik の KYC API でパラグアイの個人の本人確認を行います。公式ソースに直接接続し、個人情報を数秒で検証できます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/paraguay/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/py/cic`
+
+documentNumber（CIC の文書番号）でパラグアイ国民の本人確認を行います。公式記録に基づく主要フィールドを返し、KYC や コンプライアンスに利用できます。
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | CIC の文書番号。 Example: `1234567`. |
+
+### Example Query
+
+```json
+{
+  "documentNumber": "1234567"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentNumber": "1234567",
+    "firstName": "Fernando",
+    "lastName": "Silva",
+    "fullName": "Fernando Silva"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "January 16, 2024 3:44 PM"
+  },
+  "id": "PY001"
+}
+```
+
+#### 400
+
+```json
+{
+  "message": "Invalid document number",
+  "code": "INVALID_DOCUMENT"
+}
+```
+
 Verifik の本人確認 API は、公的な政府データを利用してパラグアイ市民を認証します。KYC（Know Your Customer）プロセスの効率化、不正防止、各種規制要件への対応を簡単に実現できるよう設計されています。
 
 ユーザー、従業員、顧客の真の本人性を、迅速・安全・自動的に確認したいビジネス向けに構築しました。
@@ -17,79 +73,6 @@ Verifik の本人確認 API は、公的な政府データを利用してパラ�
 これらを検証することで、相手が実在し有効な文書を保有していることを確認でき、なりすましや不正のリスクを大幅に低減できます。
 
 ## API リファレンス
-
-### エンドポイント
-
-```
-GET https://api.verifik.co/v2/py/cic
-```
-
-**`documentNumber`**（CIC の文書番号）でパラグアイ国民の本人確認を行います。公式記録に基づく主要フィールドを返し、**KYC** や **コンプライアンス**に利用できます。
-
-### ヘッダー
-
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### パラメーター
-
-| 名前             | 型     | 必須 | 説明              |
-| ---------------- | ------ | ---- | ----------------- |
-| `documentNumber` | string | はい | CIC の文書番号。   |
-
-### リクエスト
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/py/cic", {
-  params: { documentNumber: "1234567" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/py/cic"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "1234567"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### レスポンス
-
-#### 200
-
-```json
-{
-  "data": {
-    "documentNumber": "1234567",
-    "firstName": "Fernando",
-    "lastName": "Silva",
-    "fullName": "Fernando Silva"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "PY001"
-}
-```
-
-#### 400
-
-```json
-{
-  "message": "Invalid document number",
-  "code": "INVALID_DOCUMENT"
-}
-```
 
 ### 注意事項
 
@@ -125,3 +108,13 @@ print(r.json())
 
 Verifik は、ラテンアメリカ全域における本人確認、コンプライアンス、不正防止のためのリーディングプラットフォームです。
 当社の API は KYC、KYB、AML、生体検証プロセスを自動化し、コロンビア、メキシコ、ペルー、チリ、ウルグアイ、アルゼンチン、ブラジル、パラグアイなどの公式データソースとビジネスを接続します。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/py/cic
+```
+
+- Query params: `documentNumber`

@@ -3,7 +3,7 @@
 > 카탈로그 조회를 배치로 실행합니다 — 백그라운드 Async 또는 단계 체인 Sync. ai.verifik.co 또는 async.verifik.co
 > Canonical docs: https://docs.verifik.co/verifik-ko/smart-batch/
 
-**SmartBatch**는 하나 또는 여러 카탈로그 조회를 배치로 실행합니다. 엔드포인트를 고르고, 입력 필드를 매핑하고, 배치 실행 방식을 선택합니다. Smart-Agent UI([ai.verifik.co](https://ai.verifik.co)) 또는 API([async.verifik.co](https://async.verifik.co))에서 사용할 수 있습니다.
+**SmartBatch**는 하나 또는 여러 카탈로그 조회를 배치로 실행합니다. 엔드포인트를 고르고, 입력 필드를 매핑하고, 배치 실행 방식을 선택합니다. Smart-Agent UI([ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch)) 또는 API([async.verifik.co](https://async.verifik.co))에서 사용할 수 있습니다.
 
 **배치 구성**은 재사용 가능한 레시피입니다. 이름, 국가, 단계(카탈로그 기능), 병합 전략, 실행 모드, 선택적 알림이 포함됩니다. 파일을 업로드하거나 조회를 큐에 넣을 때마다 SmartBatch는 그 레시피로 배치를 만듭니다.
 
@@ -55,7 +55,7 @@ SmartBatch는 이미 사용하는 SmartCheck 카탈로그 위에 있습니다. S
 
 ## ai.verifik.co에서 구성 만들기
 
-[https://ai.verifik.co](https://ai.verifik.co)를 열고 **Smart Batch**에서 **생성**을 선택합니다.
+[ai.verifik.co/smart-batch/create](https://ai.verifik.co/smart-batch/create)를 열고 **Smart Batch**에서 **생성**을 선택합니다.
 
 ### 1. 기본 정보
 
@@ -98,7 +98,7 @@ SmartBatch는 이미 사용하는 SmartCheck 카탈로그 위에 있습니다. S
 
 | 시작 방법 | 호스트 | 결과 |
 | --- | --- | --- |
-| Smart-Agent에서 파일 업로드 | [ai.verifik.co](https://ai.verifik.co) | N행 배치 |
+| Smart-Agent에서 파일 업로드 | [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch) | N행 배치 |
 | 카탈로그 경로에 `type=queue`로 `GET`/`POST` | [async.verifik.co](https://async.verifik.co) | `202`와 한 행 배치 |
 
 구성이 **Async**이면 두 경로 모두 같은 백그라운드 워커를 사용합니다. API A–Z는 [엔드포인트를 큐로 호출 (async)](/verifik-ko/smart-batch/async-queue)를 보세요.

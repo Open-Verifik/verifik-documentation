@@ -4,6 +4,7 @@ title: "대만 — 법인·사업자 등기 조회 (KYB)"
 description: "대만 법인 등기 조회는 공식 사업자 등록부에서 법인을 확인합니다. 법인 등록번호 또는 납세 식별자(Unified Business Number (BAN))를 `documentNumber`로 보내세요. KYB 온보딩, 공급업체 실사, 거래 상대 심사에 사용합니다."
 sidebar_label: "🇹🇼 대만 — 법인 등기"
 slug: "/business-validation/taiwan-company-lookup"
+hide_table_of_contents: true
 keywords:
   - "v2/tw/company"
   - "/v2/tw/company"
@@ -13,10 +14,117 @@ keywords:
   - "taiwan_api_company_lookup"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # 대만 — 법인·사업자 등기 조회 (KYB)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/tw/company"
+	title="대만 — 법인·사업자 등기 조회 (KYB)"
+	summary="documentNumber와 선택적 documentType으로 대만 공식 사업자 등록부를 조회합니다. 성공 응답에는 법적 상호, 등록 상태, 설립일, 납세 식별자(Unified Business Number (BAN)), 등록 주소가 포함됩니다. KYB 온보딩 또는 공급업체 실사에서 사용하세요. 아래 예시는 그 필드를 보여 줍니다. status 문구를 포함한 실제 값은 등록부에서 옵니다."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "요청 형식"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "응답 형식"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <yourtoken>",
+			"required": true,
+			"description": "고객 JWT 인증 토큰"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "공식 법인 등록번호 또는 납세 식별자(Unified Business Number (BAN)).",
+			"example": "12345678"
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "법인 문서 유형 또는 등록부 접두사. 예: BAN. 공식 번호만 보내려면 생략하세요.",
+			"example": "BAN"
+		}
+	]}
+	sampleQuery={{"documentType":"BAN","documentNumber":"12345678"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (기록 있음)",
+			"body": {
+				"data": {
+					"documentType": "BAN",
+					"documentNumber": "12345678",
+					"businessName": "Example Co., Ltd.",
+					"status": "ACTIVE",
+					"incorporationDate": "2014-03-18",
+					"taxIdentifier": "12345678",
+					"address": {
+						"line1": "1 Example Street",
+						"locality": "Taipei",
+						"postalCode": "100",
+						"country": "Taiwan"
+					}
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (매개변수 누락)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404 (없음)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (인증 필요)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (등록부 일시 중단)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official registry is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 **대만 법인 등기 조회**는 공식 사업자 등록부에서 법인을 확인합니다. 법인 등록번호 또는 납세 식별자(Unified Business Number (BAN))를 `documentNumber`로 보내세요. KYB 온보딩, 공급업체 실사, 거래 상대 심사에 사용합니다.
 
@@ -40,167 +148,6 @@ import TabItem from "@theme/TabItem";
 
 ## API 레퍼런스
 
-### 엔드포인트
-
-```http
-GET https://api.verifik.co/v2/tw/company
-```
-
-`documentNumber`와 선택적 `documentType`으로 대만 공식 사업자 등록부를 조회합니다. 성공 응답에는 법적 상호, 등록 상태, 설립일, 납세 식별자(Unified Business Number (BAN)), 등록 주소가 포함됩니다. KYB 온보딩 또는 공급업체 실사에서 사용하세요. 아래 예시는 그 필드를 보여 줍니다. `status` 문구를 포함한 실제 값은 등록부에서 옵니다.
-
-### 헤더
-
-| 이름 | 값 | 설명 |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | 요청 형식 |
-| Accept | `application/json` | 응답 형식 |
-| Authorization | `Bearer <your_token>` | 고객 JWT 인증 토큰 |
-
-### 매개변수
-
-| 이름 | 유형 | 필수 | 예시 | 설명 |
-| :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **예** | `12345678` | 공식 법인 등록번호 또는 납세 식별자(Unified Business Number (BAN)). |
-| `documentType` | string | 아니요 | `BAN` | 법인 문서 유형 또는 등록부 접두사. 예: `BAN`. 공식 번호만 보내려면 생략하세요. |
-
----
-
-### 요청
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/tw/company",
-  params: {
-    documentType: "BAN",
-    documentNumber: "12345678",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/tw/company"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "BAN",
-    "documentNumber": "12345678",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/tw/company?documentType=BAN&documentNumber=12345678" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### 응답
-
-<Tabs>
-<TabItem value="200" label="200 (기록 있음)">
-
-```json
-{
-  "data": {
-    "documentType": "BAN",
-    "documentNumber": "12345678",
-    "businessName": "Example Co., Ltd.",
-    "status": "ACTIVE",
-    "incorporationDate": "2014-03-18",
-    "taxIdentifier": "12345678",
-    "address": {
-      "line1": "1 Example Street",
-      "locality": "Taipei",
-      "postalCode": "100",
-      "country": "Taiwan"
-    }
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (매개변수 누락)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber"
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404 (없음)">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (인증 필요)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (등록부 일시 중단)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official registry is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
-
 ### 참고
 
 - **식별자 형식.** 통일번호(統一編號, BAN)는 8자리입니다. 공백 없이 숫자만 보내세요.
@@ -222,3 +169,16 @@ curl -X GET "https://api.verifik.co/v2/tw/company?documentType=BAN&documentNumbe
 | **알 수 없는 번호** | `documentNumber: "000000000"` | 등록부에 해당 번호가 없으면 404 `NotFound`. |
 
 bearer 토큰이 없거나 거부되면 401.
+
+<details>
+<summary>일반 텍스트 Markdown 레퍼런스</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/tw/company
+```
+
+- Query params: `documentNumber`, `documentType`
+
+</details>

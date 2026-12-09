@@ -3,97 +3,38 @@
 > Verify global corporate legal entities, parent relationships, and cross-border regulatory identifiers via the 20-character ISO 17442 LEI registry.
 > Canonical docs: https://docs.verifik.co/verifik-ko/business-validation/world-gleif-lei/
 
-The **Global Legal Entity Identifier (LEI) API** queries the worldwide corporate registry governed by the Global Legal Entity Identifier Foundation (GLEIF) under the international standard **ISO 17442**.
-
-Verify international financial counterparties, multinational corporations, subsidiaries, and institutional trading entities across more than 200 jurisdictions to satisfy mandatory global financial mandates including Dodd-Frank, EMIR, MiFID II, and Basel III.
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/world/lei
-```
+**GET** `https://api.verifik.co/v2/world/lei`
 
 Lookup an internationally verified entity by its 20-character ISO 17442 LEI code, local business registration number, corporate name, or jurisdiction.
 
 ### Headers
 
-| Name | Value | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <token>` | Client JWT authentication token |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Parameter | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `lei` | string | **Conditional** | 20-character alphanumeric ISO 17442 Legal Entity Identifier (e.g., `5493006MHB84DD0ZWV18`). Required if no other criteria are supplied. |
-| `companyName` | string | **Conditional** | Legal business name to search (e.g., `ALPHABET INC.`). |
-| `registrationNumber` | string | No | Local business registry or chamber of commerce number (e.g., `5786925`). |
-| `countryCode` | string | No | Two-letter ISO 3166-1 alpha-2 country code of the jurisdiction (e.g., `US`, `GB`, `DE`). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `lei` | `string` | Conditional | — | 20-character alphanumeric ISO 17442 Legal Entity Identifier (e.g., 5493006MHB84DD0ZWV18). Required if no other criteria are supplied. |
+| `companyName` | `string` | Conditional | — | Legal business name to search (e.g., ALPHABET INC.). |
+| `registrationNumber` | `string` | No | — | Local business registry or chamber of commerce number (e.g., 5786925). |
+| `countryCode` | `string` | No | — | Two-letter ISO 3166-1 alpha-2 country code of the jurisdiction (e.g., US, GB, DE). |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/world/lei",
-  params: {
-    lei: "5493006MHB84DD0ZWV18",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "lei": "5493006MHB84DD0ZWV18"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/world/lei"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>"
-}
-params = {
-    "lei": "5493006MHB84DD0ZWV18"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/world/lei?lei=5493006MHB84DD0ZWV18" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Active LEI Record)
 
@@ -154,7 +95,13 @@ curl -X GET "https://api.verifik.co/v2/world/lei?lei=5493006MHB84DD0ZWV18" \
 }
 ```
 
+The **Global Legal Entity Identifier (LEI) API** queries the worldwide corporate registry governed by the Global Legal Entity Identifier Foundation (GLEIF) under the international standard **ISO 17442**.
+
+Verify international financial counterparties, multinational corporations, subsidiaries, and institutional trading entities across more than 200 jurisdictions to satisfy mandatory global financial mandates including Dodd-Frank, EMIR, MiFID II, and Basel III.
+
 ---
+
+## API Reference
 
 ### Notes
 
@@ -174,3 +121,13 @@ Use the following test parameters in Sandbox mode to simulate each response scen
 | **Active Entity (by Company Name)** | `companyName: "ALPHABET INC."` | `200 OK` — `lei: "5493006MHB84DD0ZWV18"`, `businessName: "ALPHABET INC."` |
 | **Not Found** | `lei: "00000000000000000000"` | `404 Not Found` — `code: "NotFound"` |
 | **Missing Parameters** | Omit `lei`, `registrationNumber`, and `companyName` | `409 Conflict` — `code: "MissingParameter"` |
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/world/lei
+```
+
+- Query params: `lei`, `companyName`, `registrationNumber`, `countryCode`

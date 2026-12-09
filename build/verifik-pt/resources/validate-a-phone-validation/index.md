@@ -1,25 +1,34 @@
 # Validar uma Validação de Telefone
 
 > Verifique um OTP de telefone com phone, countryCode e otp
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/validate-a-phone-validation/
+
 ### Endpoint
 
-```
-PUT https://api.verifik.co/v2/phone-validations
-```
+**PUT** `https://api.verifik.co/v2/phone-validations`
 
-Confirma o OTP que o usuário recebeu. A Verifik busca a Validação de Telefone mais recente **enviada** (e não expirada) para esse telefone — incluindo registros **manuais / Smart Tools** e registros de fluxo de projeto.
-
-> **TIP: Combine com o envio**
-OTPs independentes são criados com [`POST /v2/phone-validations/manual`](/verifik-pt/resources/create-a-manual-phone-validation). OTPs de app registration usam [`POST /v2/phone-validations/app-registration`](/verifik-pt/resources/phone-validations/create-an-app-registration-phone-validation).
+Confirma o OTP que o usuário recebeu. A Verifik busca a Validação de Telefone mais recente enviada (e não expirada) para esse telefone — incluindo registros manuais / Smart Tools e registros de fluxo de projeto.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer {YOUR_ACCESS_TOKEN}` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer {YOURACCESSTOKEN}` | Yes |
+
+### Example Request Body
+
+```json
+{
+  "phone": "3001234567",
+  "countryCode": "+57",
+  "otp": 123456,
+  "phoneGateway": "whatsapp"
+}
+```
+
+> **TIP: Combine com o envio**
+OTPs independentes são criados com [`POST /v2/phone-validations/manual`](/verifik-pt/resources/create-a-manual-phone-validation). OTPs de app registration usam [`POST /v2/phone-validations/app-registration`](/verifik-pt/resources/phone-validations/create-an-app-registration-phone-validation).
 
 ### Parâmetros do body
 
@@ -31,91 +40,6 @@ OTPs independentes são criados com [`POST /v2/phone-validations/manual`](/verif
 | `phoneGateway` | string | No | `sms` ou `whatsapp` — restringe a busca quando ambos os canais foram usados. |
 | `project` | string | No | Filtro opcional de projeto para registros baseados em fluxo. |
 | `projectFlow` | string | No | Filtro opcional de fluxo de projeto (preferencial quando disponível). |
-
-### Exemplos de requisição
-
-#### cURL
-
-```bash
-curl -X PUT "https://api.verifik.co/v2/phone-validations" \
-  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "phone": "3001234567",
-    "countryCode": "+57",
-    "otp": 123456,
-    "phoneGateway": "whatsapp"
-  }'
-```
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.put(
-  "https://api.verifik.co/v2/phone-validations",
-  {
-    phone: "3001234567",
-    countryCode: "+57",
-    otp: 123456,
-    phoneGateway: "whatsapp",
-  },
-  {
-    headers: {
-      Authorization: "Bearer YOUR_ACCESS_TOKEN",
-      "Content-Type": "application/json",
-    },
-  }
-);
-
-console.log(data);
-```
-
-#### Python
-
-```python
-import requests
-
-response = requests.put(
-    "https://api.verifik.co/v2/phone-validations",
-    headers={
-        "Authorization": "Bearer YOUR_ACCESS_TOKEN",
-        "Content-Type": "application/json",
-    },
-    json={
-        "phone": "3001234567",
-        "countryCode": "+57",
-        "otp": 123456,
-        "phoneGateway": "whatsapp",
-    },
-)
-
-print(response.json())
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('PUT', 'https://api.verifik.co/v2/phone-validations', [
-  'headers' => [
-    'Authorization' => 'Bearer YOUR_ACCESS_TOKEN',
-    'Content-Type' => 'application/json',
-  ],
-  'json' => [
-    'phone' => '3001234567',
-    'countryCode' => '+57',
-    'otp' => 123456,
-    'phoneGateway' => 'whatsapp',
-  ],
-]);
-
-echo $response->getBody();
-```
 
 ### Resposta de sucesso
 
@@ -156,3 +80,11 @@ Hoje **não há limite de tentativas no servidor**. Códigos incorretos retornam
 
 - [Criar uma Validação de Telefone Manual](/verifik-pt/resources/create-a-manual-phone-validation)
 - [Visão geral de Validações de Telefone](/verifik-pt/resources/phone-validations)
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+PUT https://api.verifik.co/v2/phone-validations
+```

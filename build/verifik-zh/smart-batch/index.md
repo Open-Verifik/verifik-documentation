@@ -3,7 +3,7 @@
 > 以批次方式运行目录查询 — 后台 Async，或作为步骤链的 Sync。通过 ai.verifik.co 或 async.verifik.co
 > Canonical docs: https://docs.verifik.co/verifik-zh/smart-batch/
 
-**SmartBatch** 将一次或多次目录查询作为批次运行。你选择端点、映射输入字段，并决定批次如何执行。可通过 Smart-Agent UI（[ai.verifik.co](https://ai.verifik.co)）或 API（[async.verifik.co](https://async.verifik.co)）使用。
+**SmartBatch** 将一次或多次目录查询作为批次运行。你选择端点、映射输入字段，并决定批次如何执行。可通过 Smart-Agent UI（[ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch)）或 API（[async.verifik.co](https://async.verifik.co)）使用。
 
 **批处理配置**是可复用的配方：名称、国家、步骤（目录功能）、合并策略、运行模式以及可选通知。每次上传文件或将一次查询入队时，SmartBatch 都会按该配方创建批次。
 
@@ -55,7 +55,7 @@ SmartBatch 建立在你已使用的 SmartCheck 目录之上。Sync 在当前请�
 
 ## 在 ai.verifik.co 上创建配置
 
-打开 [https://ai.verifik.co](https://ai.verifik.co)，进入 **Smart Batch**，选择 **创建**。
+打开 [ai.verifik.co/smart-batch/create](https://ai.verifik.co/smart-batch/create)，进入 **Smart Batch**，选择 **创建**。
 
 ### 1. 基本信息
 
@@ -98,7 +98,7 @@ SmartBatch 建立在你已使用的 SmartCheck 目录之上。Sync 在当前请�
 
 | 如何开始 | 主机 | 结果 |
 | --- | --- | --- |
-| 在 Smart-Agent 上传文件 | [ai.verifik.co](https://ai.verifik.co) | 一个含 N 行的批次 |
+| 在 Smart-Agent 上传文件 | [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch) | 一个含 N 行的批次 |
 | 对目录路径 `GET`/`POST` 并带 `type=queue` | [async.verifik.co](https://async.verifik.co) | `202` 和一个单行批次 |
 
 当配置为 **Async** 时，两条路径使用同一个后台 worker。API A–Z 见[以队列方式调用接口 (async)](/verifik-zh/smart-batch/async-queue)。

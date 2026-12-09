@@ -1,63 +1,38 @@
 # SIMIT - 按身份证件综合查询
 
 > 按证件的 SIMIT 综合数据服务
-
 > Canonical docs: https://docs.verifik.co/verifik-zh/vehicle-validation/colombia/simit-general-query-by-document/
+
 ### Endpoint
 
-```
-https://api.verifik.co/v2/co/simit/consultar
-```
+**GET** `https://api.verifik.co/v2/co/simit/consultar`
 
 交通罚款与处罚服务可让用户获取在哥伦比亚某特定证件号下的交通罚款与处罚详情。响应中包含每条罚款的完整信息，例如违章类型、罚款金额及罚款的当前状态。
 
-### 请求头（Headers）
+### Headers
 
-| 名称 | 取值 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 参数（Parameters）
+### Query Parameters
 
-| 名称 | 类型 | 必填 | 描述 |
-| --- | --- | --- | --- |
-| `documentType` | string | 是 | 证件类型。允许取值：`CC`、`PA`、`CE`、`TI`、`RC`、`NIT`。 |
-| `documentNumber` | string | 是 | 待查询的证件号码，不含空格或圆点。 |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 证件类型。允许取值：CC、PA、CE、TI、RC、NIT。 |
+| `documentNumber` | `string` | Yes | — | 待查询的证件号码，不含空格或圆点。 Example: `123456789`. |
 
-### 请求（Request）
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/simit/consultar", {
-  params: {
-    documentType: "CC",
-    documentNumber: "123456789"
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/simit/consultar"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### 响应（Response）
+### Sample Responses
 
 #### 200
 
@@ -121,7 +96,10 @@ print(r.json())
         "totalAcuerdosPagar": 11,
         "cantAcuerdosPagar": 0
       },
-      "signature": {"message": "Certified by Verifik.co", "dateTime": "August 31, 2022 4:16 PM"}
+      "signature": {
+        "message": "Certified by Verifik.co",
+        "dateTime": "August 31, 2022 4:16 PM"
+      }
     }
   }
 }
@@ -131,8 +109,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -152,3 +130,13 @@ print(r.json())
 - "Cursos" 展示该人员所参加的交通教育课程。
 - "AcuerdosPago" 展示针对未结罚款的分期付款协议。
 - 金额以哥伦比亚比索（COP）计。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/simit/consultar
+```
+
+- Query params: `documentType`, `documentNumber`

@@ -3,105 +3,37 @@
 > Consulte a matrícula de engenharia química no CPIQ por número de documento ou de licença. Um nome sozinho é rejeitado.
 > Canonical docs: https://docs.verifik.co/verifik-pt/identity/colombia-chemical-engineering-license/
 
-A consulta de **licença CPIQ** lê o Consejo Profesional de Ingeniería Química. Envie `documentNumber` ou `licenseNumber`. O módulo não busca por nome: só `fullName` responde HTTP 409 com `MissingParameter` e a mensagem `Either documentNumber or licenseNumber must be provided`. Um acerto inclui licença, resolução, estado e sanções.
-
-## O que a chamada devolve
-
-- `licenseNumber` e `resolutionNumber`
-- `status` e `isActive`
-- `sanctionType` e `hasSanctions`
-
-## Casos de uso
-
-- Verifique um engenheiro químico por cédula ou licença CPIQ.
-- Rejeite buscas só por nome antes do conselho.
-- Leia datas de sanção quando o conselho as publica.
-
----
-
-## Referência da API
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/cpiq
-```
+**GET** `https://api.verifik.co/v2/co/cpiq`
 
-Uma correspondência inclui `fullName`, `licenseNumber`, `resolutionNumber`, `status`, `sanctionType`, `isRegistered` e `hasSanctions`. Sem linha no CPIQ é 404 `NotFound`.
+Uma correspondência inclui fullName, licenseNumber, resolutionNumber, status, sanctionType, isRegistered e hasSanctions. Sem linha no CPIQ é 404 NotFound.
 
 ### Headers
 
-| Nome | Valor | Descrição |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato da solicitação |
-| Accept | `application/json` | Formato da resposta |
-| Authorization | `Bearer <seu_token>` | JWT do cliente |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <seutoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Nome | Tipo | Obrigatório | Exemplo | Descrição |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Condicional** | `79876543` | Número de identidade. Obrigatório se omitir `licenseNumber`. Um pedido só com `fullName` responde 409. |
-| `licenseNumber` | string | **Condicional** | `PQ-10293` | Número da matrícula profissional do CPIQ. Obrigatório se omitir `documentNumber`. |
+| `documentNumber` | `string` | Conditional | — | Número de identidade. Obrigatório se omitir licenseNumber. Um pedido só com fullName responde 409. Example: `79876543`. |
+| `licenseNumber` | `string` | Conditional | — | Número da matrícula profissional do CPIQ. Obrigatório se omitir documentNumber. Example: `PQ-10293`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/cpiq",
-  params: {
-    documentNumber: "79876543",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentNumber": "79876543",
+  "licenseNumber": "PQ-10293"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/cpiq"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "79876543",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/cpiq?documentNumber=79876543" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Registro encontrado)
 
@@ -160,7 +92,23 @@ curl -X GET "https://api.verifik.co/v2/co/cpiq?documentNumber=79876543" \
 }
 ```
 
+A consulta de **licença CPIQ** lê o Consejo Profesional de Ingeniería Química. Envie `documentNumber` ou `licenseNumber`. O módulo não busca por nome: só `fullName` responde HTTP 409 com `MissingParameter` e a mensagem `Either documentNumber or licenseNumber must be provided`. Um acerto inclui licença, resolução, estado e sanções.
+
+## O que a chamada devolve
+
+- `licenseNumber` e `resolutionNumber`
+- `status` e `isActive`
+- `sanctionType` e `hasSanctions`
+
+## Casos de uso
+
+- Verifique um engenheiro químico por cédula ou licença CPIQ.
+- Rejeite buscas só por nome antes do conselho.
+- Leia datas de sanção quando o conselho as publica.
+
 ---
+
+## Referência da API
 
 ### Notas
 
@@ -182,3 +130,13 @@ curl -X GET "https://api.verifik.co/v2/co/cpiq?documentNumber=79876543" \
 | Valor desconhecido | `documentNumber: "000000000"` | 404 NotFound se o CPIQ não tiver linha. |
 
 401 when the bearer token is missing or rejected.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cpiq
+```
+
+- Query params: `documentNumber`, `licenseNumber`

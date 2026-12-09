@@ -5,99 +5,34 @@
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/pe/vehiculo/inspeccion-tecnica
-```
+**GET** `https://api.verifik.co/v2/pe/vehiculo/inspeccion-tecnica`
 
-Consulte os certificados de inspeção técnica veicular (**CITV**) registrados no Ministério de Transportes do Peru (**MTC**) para uma **`placa`**. A resposta indica se um certificado foi encontrado (`found`), se algum está vigente (`hasValidCertificate`), o certificado mais recente (`latestCertificate`) e todos os certificados devolvidos pela fonte (`certificates`).
+Consulte os certificados de inspeção técnica veicular (CITV) registrados no Ministério de Transportes do Peru (MTC) para uma placa. A resposta indica se um certificado foi encontrado (found), se algum está vigente (hasValidCertificate), o certificado mais recente (latestCertificate) e todos os certificados devolvidos pela fonte (certif…
 
-### Cabeçalhos
+### Headers
 
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parâmetros
+### Query Parameters
 
-| Nome    | Tipo   | Obrigatório | Descrição                                                                 | Exemplo  |
-| ------- | ------ | -------- | --------------------------------------------------------------------------- | -------- |
-| `plate` | string | Sim      | Placa do veículo, de 5 a 8 letras ou dígitos, sem espaços. Exemplo: `V0R660`.  | `V0R660` |
-| `force` | boolean | Não      | Opcional. Envie `true` ou `1` para ignorar o resultado armazenado e consultar o MTC novamente.  | `true` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Placa do veículo, de 5 a 8 letras ou dígitos, sem espaços. Exemplo: V0R660. |
+| `force` | `boolean` | No | — | Opcional. Envie true ou 1 para ignorar o resultado armazenado e consultar o MTC novamente. |
 
-### Requisição
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/pe/vehiculo/inspeccion-tecnica',
-  params: { plate: 'V0R660' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <seu_token>',
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "plate": "V0R660",
+  "force": "true"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <seu_token>",
-}
-conn.request("GET", "/v2/pe/vehiculo/inspeccion-tecnica?plate=V0R660", headers=headers)
-res = conn.getresponse()
-print(res.read().decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(
-  url: URL(string: "https://api.verifik.co/v2/pe/vehiculo/inspeccion-tecnica?plate=V0R660")!,
-  timeoutInterval: Double.infinity
-)
-request.httpMethod = "GET"
-request.setValue("application/json", forHTTPHeaderField: "Accept")
-request.setValue("Bearer <seu_token>", forHTTPHeaderField: "Authorization")
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else { return }
-  print(String(data: data, encoding: .utf8)!)
-}
-task.resume()
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/pe/vehiculo/inspeccion-tecnica?plate=V0R660');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setHeader('Accept', 'application/json');
-$request->setHeader('Authorization', 'Bearer <seu_token>');
-$response = $request->send();
-echo $response->getBody();
-```
-
-### Resposta
+### Sample Responses
 
 #### 200
 
@@ -170,3 +105,13 @@ echo $response->getBody();
 - Uma placa sem certificado, ou uma placa que não tenha de 5 a 8 letras ou dígitos, retorna **404**.
 - Quando a fonte do MTC está indisponível, a API retorna **409** com `Endpoint_out_of_service`.
 - No **modo sandbox**, `ABC10001` retorna um certificado vigente (`VIGENTE`) e `ABC10002` um certificado vencido (`VENCIDO`).
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pe/vehiculo/inspeccion-tecnica
+```
+
+- Query params: `plate`, `force`

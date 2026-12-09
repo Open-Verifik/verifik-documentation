@@ -3,134 +3,58 @@
 > Valide empresas espanholas com a API KYB da Verifik. Conecte-se a fontes oficiais e verifique dados empresariais em segundos.
 > Canonical docs: https://docs.verifik.co/verifik-pt/business-validation/spain/
 
-A API de verificação de empresas da Verifik permite autenticar empresas espanholas usando dados oficiais do governo. Foi projetada para automatizar seus processos de KYB (*Know Your Business*), prevenir fraudes e garantir o cumprimento de todos os requisitos regulatórios sem esforço.
-
-Construímos esta integração para empresas que precisam de uma forma rápida, segura e automatizada de confirmar a legitimidade de companhias, parceiros ou fornecedores.
-
-## O que esta API valida?
-
-Nossa API conecta-se diretamente aos registros oficiais para validar:
-
--   **Nome da empresa e identificador**: suporta identificadores empresariais espanhóis (CIF/NIF).
--   **Informações empresariais**: retorna nome da empresa e status.
--   **Correspondência da empresa**: confirma que as informações da empresa correspondem ao identificador.
-
-Ao validar esses elementos, você pode confiar que a empresa com a qual está negociando é legítima e está devidamente registrada, reduzindo significativamente os riscos de fraude e garantindo conformidade.
-
-## Referência da API
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/es/company
-```
+**GET** `https://api.verifik.co/v2/es/company`
 
-Consulta uma pessoa jurídica espanhola com **`documentType`** (`CIF` ou `NIF`) e **`documentNumber`** (identificador fiscal). Devolve campos voltados ao registro para **KYB**, **due diligence** e **compliance**.
+Consulta uma pessoa jurídica espanhola com documentType (CIF ou NIF) e documentNumber (identificador fiscal). Devolve campos voltados ao registro para KYB, due diligence e compliance.
 
-### Cabeçalhos
+### Headers
 
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parâmetros
+### Query Parameters
 
-| Nome             | Tipo    | Obrigatório | Descrição                                    |
-| ---------------- | ------- | ----------- | -------------------------------------------- |
-| `documentType`   | string  | Sim         | Tipo de documento (`CIF` ou `NIF`).          |
-| `documentNumber` | string  | Sim         | Identificador da empresa.                    |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Tipo de documento (CIF ou NIF). |
+| `documentNumber` | `string` | Yes | — | Identificador da empresa. Example: `33011826`. |
 
-### Requisição
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/es/company", {
-  params: { documentType: "CIF", documentNumber: "33011826" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/es/company");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentType" => "CIF",
-    "documentNumber" => "33011826"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/es/company?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/es/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CIF", "documentNumber": "33011826"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/es/company?documentType=CIF&documentNumber=33011826"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
+```json
+{
+  "documentType": "CIF",
+  "documentNumber": "33011826"
 }
 ```
 
-### Resposta
+### Sample Responses
 
 #### 200
 
 ```json
 {
-    "data": {
-        "address": "C/ MATEMATICO PEDRAYES, 23 33005, OVIEDO, ASTURIAS",
-        "businessName": "SERESCO SA.",
-        "cnae": "6209 Otros servicios relacionados con las tecnologías de la información y la informática",
-        "constitutionDate": "",
-        "documentNumber": "33011826",
-        "documentType": "CIF",
-        "legalForm": "SOCIEDAD ANONIMA",
-        "phone": "985235364",
-        "sic": "7379 Servicios relacionados con computación SC",
-        "socialObject": ""
-    },
-    "signature": {
-        "dateTime": "May 18, 2026 10:30 PM",
-        "message": "Certified by Verifik.co"
-    },
-    "id": "BC529"
+  "data": {
+    "address": "C/ MATEMATICO PEDRAYES, 23 33005, OVIEDO, ASTURIAS",
+    "businessName": "SERESCO SA.",
+    "cnae": "6209 Otros servicios relacionados con las tecnologías de la información y la informática",
+    "constitutionDate": "",
+    "documentNumber": "33011826",
+    "documentType": "CIF",
+    "legalForm": "SOCIEDAD ANONIMA",
+    "phone": "985235364",
+    "sic": "7379 Servicios relacionados con computación SC",
+    "socialObject": ""
+  },
+  "signature": {
+    "dateTime": "May 18, 2026 10:30 PM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "BC529"
 }
 ```
 
@@ -138,8 +62,8 @@ func main() {
 
 ```json
 {
-    "code": "MissingParameter",
-    "message": "documentType must be one of: [NIF,CIF]"
+  "code": "MissingParameter",
+  "message": "documentType must be one of: [NIF,CIF]"
 }
 ```
 
@@ -147,8 +71,8 @@ func main() {
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -165,10 +89,26 @@ func main() {
 
 ```json
 {
-    "code": "InternalServerError",
-    "message": "Server error."
+  "code": "InternalServerError",
+  "message": "Server error."
 }
 ```
+
+A API de verificação de empresas da Verifik permite autenticar empresas espanholas usando dados oficiais do governo. Foi projetada para automatizar seus processos de KYB (*Know Your Business*), prevenir fraudes e garantir o cumprimento de todos os requisitos regulatórios sem esforço.
+
+Construímos esta integração para empresas que precisam de uma forma rápida, segura e automatizada de confirmar a legitimidade de companhias, parceiros ou fornecedores.
+
+## O que esta API valida?
+
+Nossa API conecta-se diretamente aos registros oficiais para validar:
+
+-   **Nome da empresa e identificador**: suporta identificadores empresariais espanhóis (CIF/NIF).
+-   **Informações empresariais**: retorna nome da empresa e status.
+-   **Correspondência da empresa**: confirma que as informações da empresa correspondem ao identificador.
+
+Ao validar esses elementos, você pode confiar que a empresa com a qual está negociando é legítima e está devidamente registrada, reduzindo significativamente os riscos de fraude e garantindo conformidade.
+
+## Referência da API
 
 ### Observações
 
@@ -204,3 +144,13 @@ Nosso serviço é monitorado 24/7 quanto à disponibilidade e oferece controles 
 
 A Verifik é uma plataforma líder em verificação de identidade, conformidade e prevenção a fraudes em toda a América Latina e na Europa.
 Nossas APIs automatizam processos de KYC, KYB, AML e validação biométrica, conectando empresas a fontes de dados oficiais na Colômbia, México, Peru, Chile, Uruguai, Argentina, Brasil, Espanha e além.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/es/company
+```
+
+- Query params: `documentType`, `documentNumber`

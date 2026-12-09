@@ -4,7 +4,7 @@
 > Canonical docs: https://docs.verifik.co/verifik-es/services/background-check/
 
 > **INFO: Integración con SmartCheck**
-Consulta antecedentes de candidatos, proveedores y asociados comerciales en múltiples jurisdicciones directamente desde el panel de **SmartCheck** en [ai.verifik.co](https://ai.verifik.co) o automatiza consultas masivas mediante [SmartBatch](/verifik-es/smart-batch).
+Consulta antecedentes de candidatos, proveedores y asociados comerciales en múltiples jurisdicciones directamente desde el panel de **SmartCheck** en [ai.verifik.co/postman](https://ai.verifik.co/postman) o automatiza consultas masivas mediante [SmartBatch](/verifik-es/smart-batch).
 
 La suite de **Validación de Antecedentes** de Verifik permite la verificación automatizada e inmediata en fuentes oficiales de antecedentes penales, judiciales, disciplinarios, de responsabilidad fiscal y listas de control internacionales.
 

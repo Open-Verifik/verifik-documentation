@@ -4,69 +4,61 @@ title: SIMIT — Suspensiones de licencia
 description: Consulta suspensiones o cancelaciones de licencia de conducción en SIMIT por documento del titular.
 sidebar_label: SIMIT — Suspensiones
 slug: /validacion-vehiculos/colombia/suspensiones-licencia-simit
+hide_table_of_contents: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### Service URL
+# SIMIT — Suspensiones de licencia
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/simit/suspensiones"
+	title="SIMIT — Suspensiones de licencia"
+	summary="La documentación canónica de API (inventario de endpoint) está en la versión en inglés: página /vehicle-validation/colombia/simit-suspensiones. Esta página resume el contrato para audiencia hispana."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Tipo de documento del titular. Valores habituales: CC, PA, CE, TI, RC, NIT.",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Número sin espacios ni signos. Si excede la longitud permitida, la API puede responder 409.",
+			"example": "123456789"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"123456789"}}
+/>
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
 
 ```
 GET https://api.verifik.co/v2/co/simit/suspensiones
 ```
 
-La documentación canónica de API (inventario de endpoint) está en la versión en inglés: página **`/vehicle-validation/colombia/simit-suspensiones`**. Esta página resume el contrato para audiencia hispana.
+- Query params: `documentType`, `documentNumber`
 
-Servicio **SIMIT** para consultar **suspensiones o cancelaciones** de licencia de conducción (y datos asociados cuando la fuente los provee) usando **`documentType`** y **`documentNumber`**.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parámetros
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Sí | Tipo de documento del titular. Valores habituales: `CC`, `PA`, `CE`, `TI`, `RC`, `NIT`. |
-| `documentNumber` | string | Sí | Número sin espacios ni signos. Si excede la longitud permitida, la API puede responder `409`. |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/simit/suspensiones", {
-	params: { documentType: "CC", documentNumber: "123456789" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/simit/suspensiones"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-Igual estructura que la documentación en inglés (`200` / `404` / `409`). Los nombres de campos en `data` provienen de **SIMIT** y pueden variar frente al ejemplo.
+</details>

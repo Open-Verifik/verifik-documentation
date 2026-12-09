@@ -3,68 +3,38 @@
 > Vérifiez l'identité des personnes au Brésil avec l'API KYC Verifik, en vous appuyant sur des sources officielles.
 > Canonical docs: https://docs.verifik.co/verifik-fr/identity/brazil/
 
-L'API de vérification d'identité Verifik authentifie les citoyens brésiliens via le **Cadastro de Pessoas Físicas (CPF)**. Elle est conçue pour fluidifier le KYC, lutter contre la fraude et faciliter la conformité réglementaire.
-
-## Que valide cette API ?
-
-Elle interroge les registres officiels pour valider :
-
-- **Nom complet et numéro CPF** : prise en charge du *Cadastro de Pessoas Físicas* (CPF).
-- **Correspondance d'identité** : le nom fourni correspond-il au numéro CPF ?
-- **Date de naissance** : la date correspond-elle aux registres officiels ?
-
-## Référence API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/br/cedula
-```
+**GET** `https://api.verifik.co/v2/br/cedula`
 
-Confirme le **CPF** d'une personne physique brésilienne auprès de sources officielles. Fournissez le **CPF**, la **date de naissance** au format `DD/MM/YYYY` et le numéro de document avec ou sans séparateurs ; en cas de correspondance, la réponse renvoie des parties de nom normalisées et des identifiants. Conçu pour le **KYC**, la **prévention de la fraude** et l'**onboarding réglementé**.
+Confirme le CPF d'une personne physique brésilienne auprès de sources officielles. Fournissez le CPF, la date de naissance au format DD/MM/YYYY et le numéro de document avec ou sans séparateurs ; en cas de correspondance, la réponse renvoie des parties de nom normalisées et des identifiants. Conçu pour le KYC, la prévention de la fraud…
 
-### En-têtes
+### Headers
 
-| Nom           | Valeur             |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Paramètres
+### Query Parameters
 
-| Nom | Type | Requis | Description |
-| --- | ---- | ------ | ----------- |
-| `documentType` | string | **Oui** | Type de document. Valeur autorisée : `CPF`. |
-| `documentNumber` | string | **Oui** | Numéro CPF (avec ou sans séparateurs). |
-| `dateOfBirth` | string | **Oui** | Date de naissance au format `DD/MM/YYYY`. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Type de document. Valeur autorisée : CPF. |
+| `documentNumber` | `string` | Yes | — | Numéro CPF (avec ou sans séparateurs). Example: `012.345.678-01`. |
+| `dateOfBirth` | `string` | Yes | — | Date de naissance au format DD/MM/YYYY. Example: `17/02/2002`. |
 
-### Requête
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/br/cedula", {
-  params: { documentType: "CPF", documentNumber: "012.345.678-01", dateOfBirth: "17/02/2002" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "documentType": "CPF",
+  "documentNumber": "012.345.678-01",
+  "dateOfBirth": "17/02/2002"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/br/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CPF", "documentNumber": "012.345.678-01", "dateOfBirth": "17/02/2002"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Réponse
+### Sample Responses
 
 #### 200
 
@@ -120,6 +90,8 @@ print(r.json())
 }
 ```
 
+#### 409 (2)
+
 ```json
 {
   "code": "MissingParameter",
@@ -127,36 +99,28 @@ print(r.json())
 }
 ```
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing dateOfBirth\n"
-}
-```
+L'API de vérification d'identité Verifik authentifie les citoyens brésiliens via le **Cadastro de Pessoas Físicas (CPF)**. Elle est conçue pour fluidifier le KYC, lutter contre la fraude et faciliter la conformité réglementaire.
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [CPF]"
-}
-```
+## Que valide cette API ?
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "dateOfBirth format required: DD/MM/YYYY\n"
-}
-```
+Elle interroge les registres officiels pour valider :
 
-#### 404
+- **Nom complet et numéro CPF** : prise en charge du *Cadastro de Pessoas Físicas* (CPF).
+- **Correspondance d'identité** : le nom fourni correspond-il au numéro CPF ?
+- **Date de naissance** : la date correspond-elle aux registres officiels ?
 
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
+## Référence API
 
 ### Remarques
 
 - Le CPF doit être valide ; la date de naissance est obligatoire et doit correspondre.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/br/cedula
+```
+
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`

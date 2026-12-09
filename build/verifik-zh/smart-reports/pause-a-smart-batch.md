@@ -1,134 +1,36 @@
 # 暂停 Smart Batch
 
 > 暂停正在运行或排队中的 Smart Batch，同时保留已完成行的结果。
-
 > Canonical docs: https://docs.verifik.co/verifik-zh/smart-reports/pause-a-smart-batch/
-暂停正在运行的 `SmartBatch`（以及任何关联的 `FeatureRunner` 运行），且不会丢失已完成行写入的结果。worker 将停止领取剩余行，直到你恢复该批次。
 
-队列和浏览器模式批次必须处于 `"processing"` 或 `"pending"` 状态（否则返回 `400 batch_not_pausable`）。由 `FeatureRunner` 运行驱动的批次则要求运行记录处于 `"queued"` 或 `"processing"` 状态（否则返回 `400 run_not_pausable`）。暂停操作不消耗积分。
+### Endpoint
 
-### 接口
+**POST** `https://api.verifik.co/v2/smart-batches/{id}/pause`
 
-```text
-POST https://api.verifik.co/v2/smart-batches/{id}/pause
-```
+此接口也可通过 Smart-Agent 代理 https://ai.verifik.co/v2/smart-batches/{id}/pause 访问，需使用你自己的客户专属 Authorization: Bearer 。共享 x402 执行会被拒绝并返回 403 Forbidden。
 
-此接口也可通过 Smart-Agent 代理 `https://ai.verifik.co/v2/smart-batches/{id}/pause` 访问，需使用你自己的客户专属 `Authorization: Bearer `。共享 x402 执行会被拒绝并返回 `403 Forbidden`。
+### Headers
 
-### 请求头
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| 名称            | 值                     | 描述                                     |
-| --------------- | ---------------------- | ---------------------------------------- |
-| `Content-Type`  | `application/json`     | 请求载荷格式。                           |
-| `Authorization` | `Bearer ` | 客户作用域的 JWT（`authUser.clientId`）。 |
+### Path Parameters
 
-### 参数
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | 要暂停的 SmartBatch ObjectId。 |
 
-| 名称 | 类型   | 必填 | 描述 |
-| ---- | ------ | ---- | ---- |
-| `id` | string | 是   | 要暂停的 `SmartBatch` ObjectId。 |
+### Example Path Parameters
 
-### 请求示例
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-  const { data } = await axios.post(
-    `https://api.verifik.co/v2/smart-batches/${batchId}/pause`,
-    {},
-    {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches/" . $batchId . "/pause");
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, "{}");
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-batch_id = "6801a2b3c4d5e6f7a8b9c0d3"
-url = f"https://api.verifik.co/v2/smart-batches/{batch_id}/pause"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-response = requests.post(url, json={}, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	batchID := "6801a2b3c4d5e6f7a8b9c0d3"
-
-	req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/smart-batches/"+batchID+"/pause", bytes.NewReader([]byte("{}")))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/pause" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### 响应示例
+### Sample Responses
 
 #### 200 OK
 
@@ -192,23 +94,9 @@ curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/p
 }
 ```
 
-#### 409
+暂停正在运行的 `SmartBatch`（以及任何关联的 `FeatureRunner` 运行），且不会丢失已完成行写入的结果。worker 将停止领取剩余行，直到你恢复该批次。
 
-```json
-{
-  "message": "\"id\" is required",
-  "code": "MissingParameter"
-}
-```
-
-#### 422
-
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+队列和浏览器模式批次必须处于 `"processing"` 或 `"pending"` 状态（否则返回 `400 batch_not_pausable`）。由 `FeatureRunner` 运行驱动的批次则要求运行记录处于 `"queued"` 或 `"processing"` 状态（否则返回 `400 run_not_pausable`）。暂停操作不消耗积分。
 
 ### 注意事项
 
@@ -224,3 +112,13 @@ curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/p
 - [运行 Smart Report](/verifik-zh/smart-reports/run-a-smart-report)
 - [恢复 Smart Batch](/verifik-zh/smart-reports/resume-a-smart-batch)
 - [取消 Smart Batch](/verifik-zh/smart-reports/cancel-a-smart-batch)
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/smart-batches/{id}/pause
+```
+
+- Path params: `id`

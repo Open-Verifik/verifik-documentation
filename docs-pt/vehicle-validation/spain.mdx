@@ -2,121 +2,99 @@
 title: Espanha
 description: Consulte dados de registro de veículos na Espanha pela placa (matrícula) via Verifik.
 slug: /vehicle-validation/spain
+hide_table_of_contents: true
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Espanha
 
-## Referência da API
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/es/vehicle
-```
-
-Retorna informações de veículo para uma placa de registro espanhola, incluindo campos como marca, modelo, ano e tipo de veículo quando há correspondência.
-
-### Cabeçalhos
-
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parâmetros
-
-| Nome    | Tipo   | Obrigatório | Descrição                                  |
-| ------- | ------ | ----------- | ------------------------------------------ |
-| `plate` | string | Sim         | Placa a ser consultada (sem espaços).      |
-
-### Requisição
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/es/vehicle",
-  params: { plate: "5684CCD" },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <seu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-  </TabItem>
-  <TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/es/vehicle?plate=5684CCD" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <seu_token>"
-```
-
-  </TabItem>
-</Tabs>
-
-### Resposta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "plate": "5684CCD",
-    "brand": "MAKE",
-    "model": "MODEL",
-    "year": "2020",
-    "vehicleType": "SEDAN"
-  },
-  "signature": {
-    "dateTime": "April 8, 2026 11:00 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "VHCL1"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "plate format invalid."
-}
-```
-
-  </TabItem>
-</Tabs>
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/es/vehicle"
+	title="Espanha"
+	summary="Retorna informações de veículo para uma placa de registro espanhola, incluindo campos como marca, modelo, ano e tipo de veículo quando há correspondência."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "plate",
+			"type": "string",
+			"required": true,
+			"description": "Placa a ser consultada (sem espaços).",
+			"example": "5684CCD"
+		}
+	]}
+	sampleQuery={{"plate":"5684CCD"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"plate": "5684CCD",
+					"brand": "MAKE",
+					"model": "MODEL",
+					"year": "2020",
+					"vehicleType": "SEDAN"
+				},
+				"signature": {
+					"dateTime": "April 8, 2026 11:00 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "VHCL1"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "plate format invalid."
+			}
+		}
+	]}
+/>
 
 ## Casos de uso
 
 - **Seguros e subscrição**: confirmar atributos do veículo a partir da placa.
 - **Marketplaces e logística**: validar veículos de frota ou listados.
 - **Conformidade**: apoiar verificações vinculadas a veículos registrados na Espanha.
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/es/vehicle
+```
+
+- Query params: `plate`
+
+</details>

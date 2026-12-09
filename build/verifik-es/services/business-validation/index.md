@@ -4,7 +4,7 @@
 > Canonical docs: https://docs.verifik.co/verifik-es/services/business-validation/
 
 > **INFO: Integración con SmartCheck**
-Automatiza procesos de conocimiento de empresas (KYB) y auditorías corporativas desde el panel de **SmartCheck** en [ai.verifik.co](https://ai.verifik.co) o ejecuta revisiones masivas de proveedores con [SmartBatch](/verifik-es/smart-batch).
+Automatiza procesos de conocimiento de empresas (KYB) y auditorías corporativas desde el panel de **SmartCheck** en [ai.verifik.co/postman](https://ai.verifik.co/postman) o ejecuta revisiones masivas de proveedores con [SmartBatch](/verifik-es/smart-batch).
 
 Las APIs de **Validación Empresarial** de Verifik ofrecen acceso programático a registros mercantiles oficiales, bases de datos de autoridades tributarias y sistemas de supervisión societaria en América Latina, Norteamérica y Europa.
 

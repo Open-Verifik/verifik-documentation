@@ -1,175 +1,59 @@
 # Encriptar HumanID Código QR
 
 > Crear un HumanID y encapsularlo en un código QR
-
 > Canonical docs: https://docs.verifik.co/verifik-es/biometrics/humanID-encriptar-codigo-qr/
+
 ### Endpoint
 
-```
-POST https://api.verifik.co/v2/human-id/encrypt-qr-code
-```
+**POST** `https://api.verifik.co/v2/human-id/encrypt-qr-code`
 
-Crea un HumanID y lo encapsula en un código QR. HumanAuthn usa cifrado de [zelf.world](https://zelf.world). El campo de producto de Verifik es `humanIDQR`.
+Crea un HumanID y lo encapsula en un código QR. HumanAuthn usa cifrado de zelf.world. El campo de producto de Verifik es humanIDQR.
 
-### Encabezados
+### Headers
 
-| Nombre | Valor |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Body Parameters
 
-| Nombre | Tipo | Requerido | Descripción |
-| --- | --- | --- | --- |
-| `faceBase64` | string | Sí | Imagen facial codificada en Base64 |
-| `requireLiveness` | boolean | Sí | Si requiere detección de vitalidad |
-| `livenessLevel` | string | Sí | Nivel de detección de vitalidad (`REGULAR`, `SOFT`, `HARDENED`) |
-| `os` | string | Sí | Sistema operativo (`DESKTOP`, `ANDROID`, `IOS`) |
-| `identifier` | string | Sí | Identificador único (solo alfanumérico, sin espacios ni caracteres especiales) |
-| `publicData` | object | Sí | Datos públicos a almacenar con la prueba (pares clave-valor de string) |
-| `metadata` | object | Sí | Metadatos privados (pares clave-valor de string) |
-| `password` | string | No | Contraseña opcional para seguridad adicional |
-| `referenceFaceBase64` | string | No | Cara de referencia para comparación |
-| `tolerance` | string | No | Nivel de tolerancia (`REGULAR`, `SOFT`, `HARDENED`) |
-| `verifierKey` | string | No | Clave de verificador para validación adicional |
-| `storageProvider` | string | No | Guardar en IPFS o devolver sin persistencia de Verifik (`ipfs`, `none`). Por defecto `ipfs` |
-| `livenessDetectionPriorCreation` | boolean | No | Habilitar detección de vitalidad antes de la creación de la prueba |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `faceBase64` | `string` | Yes | — | Imagen facial codificada en Base64 Example: `<base64_image>`. |
+| `requireLiveness` | `boolean` | Yes | — | Si requiere detección de vitalidad Example: `false`. |
+| `livenessLevel` | `string` | Yes | — | Nivel de detección de vitalidad (REGULAR, SOFT, HARDENED) |
+| `os` | `string` | Yes | — | Sistema operativo (DESKTOP, ANDROID, IOS) |
+| `identifier` | `string` | Yes | — | Identificador único (solo alfanumérico, sin espacios ni caracteres especiales) Example: `random`. |
+| `publicData` | `object` | Yes | — | Datos públicos a almacenar con la prueba (pares clave-valor de string) |
+| `metadata` | `object` | Yes | — | Metadatos privados (pares clave-valor de string) |
+| `password` | `string` | No | — | Contraseña opcional para seguridad adicional |
+| `referenceFaceBase64` | `string` | No | — | Cara de referencia para comparación |
+| `tolerance` | `string` | No | — | Nivel de tolerancia (REGULAR, SOFT, HARDENED) |
+| `verifierKey` | `string` | No | — | Clave de verificador para validación adicional |
+| `storageProvider` | `string` | No | `ipfs` | Guardar en IPFS o devolver sin persistencia de Verifik (ipfs, none). Por defecto ipfs |
+| `livenessDetectionPriorCreation` | `boolean` | No | — | Habilitar detección de vitalidad antes de la creación de la prueba |
 
-### Solicitud
+### Example Request Body
 
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const res = await fetch("https://api.verifik.co/v2/human-id/encrypt-qr-code", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-    body: JSON.stringify({
-      faceBase64: "<base64_image>",
-      livenessLevel: "REGULAR",
-      os: "DESKTOP",
-      identifier: "random",
-      publicData: {
-        "a": "1",
-        "b": "2"
-      },
-      metadata: {
-        "c": "3"
-      },
-      requireLiveness: false
-    }),
-  });
-  console.log(await res.json());
-}
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/human-id/encrypt-qr-code");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$body = json_encode([
-    "faceBase64" => "<base64_image>",
-    "livenessLevel" => "REGULAR",
-    "os" => "DESKTOP",
-    "identifier" => "random",
-    "publicData" => [
-        "a" => "1",
-        "b" => "2"
-    ],
-    "metadata" => [
-        "c" => "3"
-    ],
-    "requireLiveness" => false
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/human-id/encrypt-qr-code"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
-}
-payload = {
-    "faceBase64": "<base64_image>",
-    "livenessLevel": "REGULAR",
-    "os": "DESKTOP",
-    "identifier": "random",
-    "publicData": {
-        "a": "1",
-        "b": "2"
-    },
-    "metadata": {
-        "c": "3"
-    },
-    "requireLiveness": False
-}
-r = requests.post(url, json=payload, headers=headers)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "bytes"
-    "encoding/json"
-    "fmt"
-    "net/http"
-    "os"
-)
-
-func main() {
-    payload := map[string]interface{}{
-        "faceBase64": "<base64_image>",
-        "livenessLevel": "REGULAR",
-        "os": "DESKTOP",
-        "identifier": "random",
-        "publicData": map[string]string{
-            "a": "1",
-            "b": "2",
-        },
-        "metadata": map[string]string{
-            "c": "3",
-        },
-        "requireLiveness": false,
-    }
-    b, _ := json.Marshal(payload)
-    req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/human-id/encrypt-qr-code", bytes.NewBuffer(b))
-    req.Header.Set("Content-Type", "application/json")
-    req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    var out map[string]interface{}
-    json.NewDecoder(resp.Body).Decode(&out)
-    fmt.Println(out)
+```json
+{
+  "faceBase64": "<base64_image>",
+  "livenessLevel": "REGULAR",
+  "os": "DESKTOP",
+  "identifier": "random",
+  "publicData": {
+    "a": "1",
+    "b": "2"
+  },
+  "metadata": {
+    "c": "3"
+  },
+  "requireLiveness": false
 }
 ```
 
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -262,3 +146,13 @@ func main() {
 - `publicData` y `metadata` deben contener solo pares clave-valor de string
 - Los códigos QR son ideales para compartir sin conexión y aplicaciones móviles
 - El código QR contiene los mismos datos de prueba encriptados que el endpoint de encriptación regular
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/human-id/encrypt-qr-code
+```
+
+- Body params: `faceBase64`, `requireLiveness`, `livenessLevel`, `os`, `identifier`, `publicData`, `metadata`, `password`, `referenceFaceBase64`, `tolerance`, `verifierKey`, `storageProvider`, `livenessDetectionPriorCreation`

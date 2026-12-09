@@ -1,130 +1,36 @@
 # Excluir um template de relatório
 
+> Exclua um template de Smart Report personalizado pertencente à sua conta de cliente
 > Canonical docs: https://docs.verifik.co/verifik-pt/smart-reports/delete-a-report-template/
-Exclua um template de Smart Report personalizado pertencente ao cliente autenticado. O documento do template excluído é retornado em `{ "data": ... }`.
-
-Em fluxos de trabalho headless e pipelines de testes automatizados, use este endpoint para limpar templates temporários ou desativar designs de relatório obsoletos. Templates `"System"` integrados não podem ser excluídos e retornam `403` (`system_template_readonly`). Excluir um template não consome créditos e não remove relatórios de `SmartBatch` gerados anteriormente.
 
 ### Endpoint
 
-```
-DELETE https://api.verifik.co/v2/smart-report-templates/{id}
-```
+**DELETE** `https://api.verifik.co/v2/smart-report-templates/{id}`
 
-O proxy do Smart-Agent (`https://ai.verifik.co`) expõe os mesmos caminhos `/v2/...` e exige o seu próprio cabeçalho `Authorization: Bearer `.
+O proxy do Smart-Agent (https://ai.verifik.co) expõe os mesmos caminhos /v2/... e exige o seu próprio cabeçalho Authorization: Bearer .
 
-### Cabeçalhos
+### Headers
 
-| Nome          | Valor                  |
-| ------------- | ---------------------- |
-| Accept        | `application/json`     |
-| Authorization | `Bearer ` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-### Parâmetros
+### Path Parameters
 
-| Nome | Tipo   | Obrigatório | Descrição                             |
-| ---- | ------ | ----------- | ------------------------------------- |
-| `id` | string | Sim         | ObjectId do template de Smart Report. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | ObjectId do template de Smart Report. |
 
-### Requisição
+### Example Path Parameters
 
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const id = "67c1f94b2d8a1c0012a4b301";
-  const res = await fetch(
-    `https://api.verifik.co/v2/smart-report-templates/${id}`,
-    {
-      method: "DELETE",
-      headers: {
-        Accept: "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(await res.json());
-}
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$id = "67c1f94b2d8a1c0012a4b301";
-$ch = curl_init("https://api.verifik.co/v2/smart-report-templates/" . $id);
-curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-echo curl_exec($ch);
-curl_close($ch);
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-template_id = "67c1f94b2d8a1c0012a4b301"
-url = f"https://api.verifik.co/v2/smart-report-templates/{template_id}"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-r = requests.delete(url, headers=headers)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	id := "67c1f94b2d8a1c0012a4b301"
-	req, _ := http.NewRequest("DELETE", "https://api.verifik.co/v2/smart-report-templates/"+id, nil)
-	req.Header.Set("Accept", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X DELETE "https://api.verifik.co/v2/smart-report-templates/67c1f94b2d8a1c0012a4b301" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### Resposta
+### Sample Responses
 
 #### 200
 
@@ -177,6 +83,10 @@ curl -X DELETE "https://api.verifik.co/v2/smart-report-templates/67c1f94b2d8a1c0
 }
 ```
 
+Exclua um template de Smart Report personalizado pertencente ao cliente autenticado. O documento do template excluído é retornado em `{ "data": ... }`.
+
+Em fluxos de trabalho headless e pipelines de testes automatizados, use este endpoint para limpar templates temporários ou desativar designs de relatório obsoletos. Templates `"System"` integrados não podem ser excluídos e retornam `403` (`system_template_readonly`). Excluir um template não consome créditos e não remove relatórios de `SmartBatch` gerados anteriormente.
+
 ### Notas
 
 - Templates `"System"` integrados não podem ser excluídos (`403` `system_template_readonly`).
@@ -191,3 +101,13 @@ curl -X DELETE "https://api.verifik.co/v2/smart-report-templates/67c1f94b2d8a1c0
 - [Listar templates de relatório](/verifik-pt/smart-reports/list-report-templates)
 - [Criar um template de relatório](/verifik-pt/smart-reports/create-a-report-template)
 - [Consultar um template de relatório](/verifik-pt/smart-reports/retrieve-a-report-template)
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/smart-report-templates/{id}
+```
+
+- Path params: `id`

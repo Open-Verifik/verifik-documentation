@@ -3,129 +3,53 @@
 > Verifik の KYB API を使用してボリビア企業を検証します。公式ソースに直接接続し、企業データを数秒で確認できます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/business-validation/bolivia/
 
-Verifik の法人検証 API は、公的な政府データを利用してボリビアの企業を認証します。KYB（Know Your Business）プロセスの効率化、不正防止、各種規制要件への対応を簡単に実現できるよう設計されています。
+### Endpoint
 
-企業、取引先、ベンダーの正当性を迅速・安全・自動的に確認したいビジネス向けに構築しました。
+**GET** `https://api.verifik.co/v2/bo/company`
 
-## この API は何を検証しますか？
+documentType（NIT）と documentNumber でボリビアの法人を照会します。登記に基づく主要フィールドを返し、KYB、取引先審査、コンプライアンスに利用できます。
 
-本 API は公式記録と直接接続し、以下を検証します。
+### Headers
 
--   **企業名と NIT 番号**: *Número de Identificación Tributaria*（NIT）に対応します。
--   **企業情報**: 企業名、ステータス、登記情報を返します。
--   **企業の一致**: 入力された企業情報が NIT 番号と一致するかを確認します。
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-これらを検証することで、取引相手の企業が正当に登記されていることを確認でき、不正リスクの大幅な低減と法令遵守を実現できます。
+### Query Parameters
 
-## API リファレンス
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | 企業識別子。 Example: `1234567`. |
+| `documentType` | `string` | Yes | — | 文書タイプ。許可される値: NIT。 |
 
-### エンドポイント
+### Example Query
 
-```
-GET https://api.verifik.co/v2/bo/company
-```
-
-**`documentType`**（`NIT`）と **`documentNumber`** でボリビアの法人を照会します。登記に基づく主要フィールドを返し、**KYB**、**取引先審査**、**コンプライアンス**に利用できます。
-
-### ヘッダー
-
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### パラメーター
-
-| 名前             | 型     | 必須 | 説明                                       |
-| ---------------- | ------ | ---- | ------------------------------------------ |
-| `documentNumber` | string | はい | 企業識別子。                               |
-| `documentType`   | string | はい | 文書タイプ。許可される値: `NIT`。            |
-
-### リクエスト
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/bo/company", {
-  params: { documentNumber: "1234567", documentType: "NIT" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/bo/company");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentNumber" => "1234567",
-    "documentType" => "NIT"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/bo/company?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/bo/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "1234567", "documentType": "NIT"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/bo/company?documentType=NIT&documentNumber=9287278014"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
+```json
+{
+  "documentNumber": "1234567",
+  "documentType": "NIT"
 }
 ```
 
-### レスポンス
+### Sample Responses
 
 #### 200
 
 ```json
 {
-    "data": {
-        "businessName": "INETYF AUTOMATIZACION",
-        "dateLastState": "",
-        "documentNumber": "5287278014",
-        "documentType": "NIT",
-        "status": "ACTIVO"
-    },
-    "signature": {
-        "dateTime": "October 10, 2025 10:47 AM",
-        "message": "Certified by Verifik.co"
-    },
-    "id": "80NJ4"
+  "data": {
+    "businessName": "INETYF AUTOMATIZACION",
+    "dateLastState": "",
+    "documentNumber": "5287278014",
+    "documentType": "NIT",
+    "status": "ACTIVO"
+  },
+  "signature": {
+    "dateTime": "October 10, 2025 10:47 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "80NJ4"
 }
 ```
 
@@ -133,8 +57,8 @@ func main() {
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -151,10 +75,26 @@ func main() {
 
 ```json
 {
-    "code": "InternalServerError",
-    "message": "Server error."
+  "code": "InternalServerError",
+  "message": "Server error."
 }
 ```
+
+Verifik の法人検証 API は、公的な政府データを利用してボリビアの企業を認証します。KYB（Know Your Business）プロセスの効率化、不正防止、各種規制要件への対応を簡単に実現できるよう設計されています。
+
+企業、取引先、ベンダーの正当性を迅速・安全・自動的に確認したいビジネス向けに構築しました。
+
+## この API は何を検証しますか？
+
+本 API は公式記録と直接接続し、以下を検証します。
+
+-   **企業名と NIT 番号**: *Número de Identificación Tributaria*（NIT）に対応します。
+-   **企業情報**: 企業名、ステータス、登記情報を返します。
+-   **企業の一致**: 入力された企業情報が NIT 番号と一致するかを確認します。
+
+これらを検証することで、取引相手の企業が正当に登記されていることを確認でき、不正リスクの大幅な低減と法令遵守を実現できます。
+
+## API リファレンス
 
 ### 注意事項
 
@@ -190,3 +130,13 @@ func main() {
 
 Verifik は、ラテンアメリカ全域における本人確認、コンプライアンス、不正防止のためのリーディングプラットフォームです。
 当社の API は KYC、KYB、AML、生体検証プロセスを自動化し、コロンビア、メキシコ、ペルー、チリ、ウルグアイ、アルゼンチン、ブラジル、ボリビアなどの公式データソースとビジネスを接続します。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/bo/company
+```
+
+- Query params: `documentNumber`, `documentType`

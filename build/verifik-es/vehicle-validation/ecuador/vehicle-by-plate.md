@@ -3,60 +3,34 @@
 > Consulta datos de registro de vehículos ecuatorianos por placa, incluidos datos de ficha técnica cuando estén disponibles mediante GET /v3/ec/vehiculo/placa.
 > Canonical docs: https://docs.verifik.co/verifik-es/vehicle-validation/ecuador/vehicle-by-plate/
 
-Este servicio devuelve información de un vehículo registrado en Ecuador a partir de la placa (**`plate`**): marca, modelo, año, tipo, VIN, número de motor, metadatos de revisión y campos de ficha técnica cuando estén disponibles.
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v3/ec/vehiculo/placa
-```
+**GET** `https://api.verifik.co/v3/ec/vehiculo/placa`
 
-Consulta un vehículo ecuatoriano por **`plate`** (sin espacios ni puntos). La respuesta puede incluir `brand`, `model`, `year`, `vin`, `engineNumber`, `vehicleClass`, `vehicleType`, `color`, `serviceType`, `revision` y `technicalSheet` (`engine`, `performance`, `dimensions`) cuando estén disponibles. Útil para **verificación**, **seguros**, **flotas** y **cumplimiento**.
+Consulta un vehículo ecuatoriano por plate (sin espacios ni puntos). La respuesta puede incluir brand, model, year, vin, engineNumber, vehicleClass, vehicleType, color, serviceType, revision y technicalSheet (engine, performance, dimensions) cuando estén disponibles. Útil para verificación, seguros, flotas y cumplimiento.
 
 ### Headers
 
-| Nombre          | Valor              |
-| ------------- | ------------------ |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre | Tipo | Requerido | Descripción | Ejemplo |
-| ---- | ---- | -------- | ----------- | ------- |
-| `plate` | string | **Sí** | Placa a consultar, sin espacios ni puntos. | `PBB3239` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Placa a consultar, sin espacios ni puntos. Example: `PBB3239`. |
 
-### Solicitud
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v3/ec/vehiculo/placa', {
-  params: { plate: 'PBB3239' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "PBB3239"
+}
 ```
 
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v3/ec/vehiculo/placa"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "PBB3239"}
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -125,7 +99,19 @@ print(response.json())
 }
 ```
 
+Este servicio devuelve información de un vehículo registrado en Ecuador a partir de la placa (**`plate`**): marca, modelo, año, tipo, VIN, número de motor, metadatos de revisión y campos de ficha técnica cuando estén disponibles.
+
 ### Notas
 
 - `technicalSheet` puede ser `null` o estar parcialmente poblado cuando no hay datos técnicos coincidentes.
 - `revision` puede ser `null` o estar parcialmente poblado según disponibilidad.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/ec/vehiculo/placa
+```
+
+- Query params: `plate`

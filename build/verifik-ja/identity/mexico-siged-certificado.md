@@ -3,67 +3,38 @@
 > folio により、公式の学業証明書登録に対してメキシコの電子学業証明書を検証します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/mexico-siged-certificado/
 
-folio により、公式の学業証明書登録に対してメキシコの電子学業証明書を検証します。任意で `fullName` または `curp` を送り、証明書がその人のものであることを確認できます。両方を送った場合は `curp` が優先されます。不一致は **409** `name_mismatch` を返します。
-
-これは証明書の記録を確認します。それだけでは本人確認にはなりません。CURP の身分記録は [メキシコ市民（CURP）](/verifik-ja/identity/mexico) を参照してください。専門免許は [専門免許](/verifik-ja/identity/mexico-cedula-profesional) を参照してください。
-
-## API reference
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/mx/siged/certificado
-```
+**GET** `https://api.verifik.co/v2/mx/siged/certificado`
 
-一致すると `folio`、`fullName`、`status`、`certificateType`、`career`、`institution`、`level`、`studyType`、`average`、`averageText`、`periodStart`、`periodEnd`、`registrationDate`、`laborTraining`、`federalEntity`、`issueDate` を返します。空のフィールドは `null` です。
+一致すると folio、fullName、status、certificateType、career、institution、level、studyType、average、averageText、periodStart、periodEnd、registrationDate、laborTraining、federalEntity、issueDate を返します。空のフィールドは null です。
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `folio` | string | 必須 | 電子証明書に印刷された folio。4〜64文字。 | `SIGED10000001` |
-| `fullName` | string | 任意 | 想定する氏名。不一致なら 409 `name_mismatch`。`curp` も送った場合は無視されます。3〜160文字。 | `Ana Lopez Ruiz` |
-| `curp` | string | 任意 | 対象者の CURP。送った場合は `fullName` より優先されます。17〜18文字。 | `LOPE900501HDFGRN01` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `folio` | `string` | Yes | — | 電子証明書に印刷された folio。4〜64文字。 Example: `SIGED10000001`. |
+| `fullName` | `string` | No | — | 想定する氏名。不一致なら 409 name_mismatch。curp も送った場合は無視されます。3〜160文字。 Example: `Ana Lopez Ruiz`. |
+| `curp` | `string` | No | — | 対象者の CURP。送った場合は fullName より優先されます。17〜18文字。 Example: `LOPE900501HDFGRN01`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/siged/certificado", {
-  params: {
-    folio: "SIGED10000001",
-    fullName: "Ana Lopez Ruiz",
-  },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "folio": "SIGED10000001",
+  "fullName": "Ana Lopez Ruiz",
+  "curp": "LOPE900501HDFGRN01"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/siged/certificado"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"folio": "SIGED10000001", "fullName": "Ana Lopez Ruiz"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-保有者を CURP で確認するには、`folio` と `curp` を送り、`fullName` は省略します。
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -132,6 +103,12 @@ print(r.json())
 }
 ```
 
+folio により、公式の学業証明書登録に対してメキシコの電子学業証明書を検証します。任意で `fullName` または `curp` を送り、証明書がその人のものであることを確認できます。両方を送った場合は `curp` が優先されます。不一致は **409** `name_mismatch` を返します。
+
+これは証明書の記録を確認します。それだけでは本人確認にはなりません。CURP の身分記録は [メキシコ市民（CURP）](/verifik-ja/identity/mexico) を参照してください。専門免許は [専門免許](/verifik-ja/identity/mexico-cedula-profesional) を参照してください。
+
+## API reference
+
 ### Notes
 
 - `folio` は必須です。`fullName` と `curp` は任意の保有者確認です。両方を送った場合は `curp` が使われ、`fullName` は無視されます。
@@ -144,3 +121,13 @@ print(r.json())
 - `folio` がない場合は **409** `MissingParameter` を返します。
 - 登録に到達できない場合、応答は **409** `Endpoint_out_of_service` です。後でもう一度試してください。
 - 関連: [メキシコ市民（CURP）](/verifik-ja/identity/mexico)、[専門免許](/verifik-ja/identity/mexico-cedula-profesional)、[医療従事者の免許](/verifik-ja/identity/mexico-health-worker)。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/siged/certificado
+```
+
+- Query params: `folio`, `fullName`, `curp`

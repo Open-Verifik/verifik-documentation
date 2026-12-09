@@ -28,12 +28,41 @@
   text-transform: uppercase;
 }
 
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  flex: 0 0 auto;
+}
+
+.playgroundLink {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.78rem;
+  border: 1px solid color-mix(in srgb, var(--ifm-color-primary) 34%, var(--ifm-border-color));
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--ifm-color-primary) 8%, var(--ifm-background-color));
+  color: var(--ifm-color-primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.playgroundLink:hover {
+  background: color-mix(in srgb, var(--ifm-color-primary) 14%, var(--ifm-background-color));
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
 .mcpLink {
   flex: 0 0 auto;
   color: var(--ifm-color-primary);
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 700;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .mcpLink:hover {

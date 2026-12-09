@@ -3,6 +3,7 @@ id: united-states
 title: "🇺🇸 United States - Vehicle Information"
 description: Temporarily unavailable — use U.S. vehicle lookup by VIN instead
 slug: /vehicle-validation/united-states
+hide_table_of_contents: true
 keywords:
   - v2/usa/vehicle
   - /v2/usa/vehicle
@@ -18,7 +19,31 @@ keywords:
   - /usa/vehicle
 ---
 
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 # 🇺🇸 United States - Vehicle Information
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/usa/vehicle"
+	title="🇺🇸 United States - Vehicle Information"
+	summary="This route previously accepted plate and state query parameters. Prefer the VIN endpoint while plate lookup remains offline."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Response format."
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "Your Verifik JWT Bearer token."
+		}
+	]}
+/>
 
 :::info Temporarily unavailable
 U.S. vehicle lookup by **license plate and state** (`GET /v2/usa/vehicle`) is temporarily disabled and is not available for new integrations.
@@ -28,10 +53,13 @@ Use **Vehicle by VIN** instead:
 - **[United States - Vehicle by VIN](/vehicle-validation/united-states/vehicle-by-vin)** — `GET /v2/usa/vehicle-by-vin`
 :::
 
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
 ### Endpoint
 
 ```
 GET https://api.verifik.co/v2/usa/vehicle
 ```
 
-This route previously accepted `plate` and `state` query parameters. Prefer the VIN endpoint while plate lookup remains offline.
+</details>

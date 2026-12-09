@@ -3,104 +3,35 @@
 > 身元番号でコロンビアの労働安全衛生免許と技術資格証を読みます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/colombia-sst-license/
 
-**SST 免許**照会はコロンビアの身元番号の労働安全免許と技術適用者資格証を読みます。`documentNumber` は必須です。一致すると種別、決議または資格証番号、発行日を列挙します。
-
-## 応答に含まれる項目
-
-- `licenseType`、決議または資格証番号、`issueDate` を持つ `licenses[]`
-- `totalLicenses`
-- `status` と `isRegistered`
-
-## 用途
-
-- 請負が現場に入る前に SST 免許を確認します。
-- 個人免許と技術資格証の両方を見ます。
-- 取引先ファイルに決議番号を保存します。
-
----
-
-## API リファレンス
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/sst/licencia
-```
+**GET** `https://api.verifik.co/v2/co/sst/licencia`
 
-応答には `fullName`、`profession`、`totalLicenses`、`licenses` があります。免許も資格証も無いと 404 `NotFound` です。
+応答には fullName、profession、totalLicenses、licenses があります。免許も資格証も無いと 404 NotFound です。
 
 ### Headers
 
-| 名前 | 値 | 説明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | リクエスト形式 |
-| Accept | `application/json` | レスポンス形式 |
-| Authorization | `Bearer <token>` | クライアント JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 名前 | 型 | 必須 | 例 | 説明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **はい** | `52111222` | SST 免許と技術資格証を読むコロンビアの身元番号。5–15文字。 |
+| `documentNumber` | `string` | Yes | — | SST 免許と技術資格証を読むコロンビアの身元番号。5–15文字。 Example: `52111222`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/sst/licencia",
-  params: {
-    documentNumber: "52111222",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentNumber": "52111222"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/sst/licencia"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "52111222",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/sst/licencia?documentNumber=52111222" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (レコードあり)
 
@@ -158,7 +89,23 @@ curl -X GET "https://api.verifik.co/v2/co/sst/licencia?documentNumber=52111222" 
 }
 ```
 
+**SST 免許**照会はコロンビアの身元番号の労働安全免許と技術適用者資格証を読みます。`documentNumber` は必須です。一致すると種別、決議または資格証番号、発行日を列挙します。
+
+## 応答に含まれる項目
+
+- `licenseType`、決議または資格証番号、`issueDate` を持つ `licenses[]`
+- `totalLicenses`
+- `status` と `isRegistered`
+
+## 用途
+
+- 請負が現場に入る前に SST 免許を確認します。
+- 個人免許と技術資格証の両方を見ます。
+- 取引先ファイルに決議番号を保存します。
+
 ---
+
+## API リファレンス
 
 ### 注意
 
@@ -180,3 +127,13 @@ curl -X GET "https://api.verifik.co/v2/co/sst/licencia?documentNumber=52111222" 
 | 不明な値 | `documentNumber: "000000000"` | どちらの情報源にも行が無いと 404 NotFound。 |
 
 401 when the bearer token is missing or rejected.
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/sst/licencia
+```
+
+- Query params: `documentNumber`

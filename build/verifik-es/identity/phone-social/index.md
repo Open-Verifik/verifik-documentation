@@ -3,85 +3,36 @@
 > Presencia en línea de un número telefónico a nivel mundial vía GET o POST /v2/look-ups/phone-social: los servicios en línea donde está registrado. Precio fijo por consulta exitosa.
 > Canonical docs: https://docs.verifik.co/verifik-es/identity/phone-social/
 
-## Referencia de API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/look-ups/phone-social
-```
+**GET** `https://api.verifik.co/v2/look-ups/phone-social`
 
-El servicio Teléfono Social devuelve los **servicios en línea** (mensajería, redes sociales, comercio y similares) en los que está registrado un número telefónico. **No** devuelve nombre del titular, género, direcciones ni detalles de línea. Envíe **`countryCode`** (código de llamada numérico) y **`phone`** (número nacional, sin prefijo de país) por **GET** (query) o **POST** (cuerpo JSON).
-
-#### Precio
-
-**Precio fijo por consulta exitosa** — el mismo precio que el componente **Presencia en línea** de [Consulta de Teléfono](/identity/phone-lookup). Use este endpoint cuando solo necesite estos datos y quiera un costo predecible por llamada. Un **404** (sin resultados) nunca se cobra.
-
-[Consulta de Teléfono](/identity/phone-lookup) (`/v2/look-ups/phone`) devuelve identidad, detalles de línea y presencia en línea juntos con **precio dinámico** (paga por cada componente devuelto). Los endpoints de un solo componente son:
-
-| Endpoint | Devuelve | Precio |
-| --- | --- | --- |
-| [`/v2/look-ups/id-enrichment`](/identity/phone-identity-enrichment) | Identidad: `name`, `gender`, `addresses` | Fijo |
-| [`/v2/look-ups/phone-basic`](/identity/phone-basic) | Detalles de línea: operador, tipo de línea, actividad, portabilidad | Fijo |
-| [`/v2/look-ups/phone-social`](/identity/phone-social) | Presencia en línea: servicios en línea registrados | Fijo |
-| [`/v2/look-ups/phone`](/identity/phone-lookup) | Todo lo anterior cuando esté disponible | Dinámico (suma de componentes devueltos) |
-
-Los precios por plan están en la página de precios de su panel.
+El servicio Teléfono Social devuelve los servicios en línea (mensajería, redes sociales, comercio y similares) en los que está registrado un número telefónico. No devuelve nombre del titular, género, direcciones ni detalles de línea. Envíe countryCode (código de llamada numérico) y phone (número nacional, sin prefijo de país) por GET (…
 
 ### Headers
 
-| Nombre         | Valor              |
-| -------------- | ------------------ |
-| Content-Type   | `application/json` |
-| Authorization  | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre          | Tipo   | Requerido | Descripción                                                                 |
-| --------------- | ------ | --------- | --------------------------------------------------------------------------- |
-| `countryCode`   | string | Sí        | Código de llamada numérico, no ISO2. Ejemplo: `57` para Colombia, `1` para Estados Unidos. |
-| `phone`         | string | Sí        | Número nacional de la línea a consultar, sin prefijo de país, espacios ni puntuación. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `countryCode` | `string` | Yes | — | Código de llamada numérico, no ISO2. Ejemplo: 57 para Colombia, 1 para Estados Unidos. |
+| `phone` | `string` | Yes | — | Número nacional de la línea a consultar, sin prefijo de país, espacios ni puntuación. Example: `3006094511`. |
 
-### Solicitud
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/look-ups/phone-social",
-  params: { countryCode: "57", phone: "3006094511" },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "countryCode": "57",
+  "phone": "3006094511"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ""
-headers = {"Authorization": "Bearer <tu_token>"}
-conn.request("GET", "/v2/look-ups/phone-social?countryCode=57&phone=3006094511", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -90,12 +41,27 @@ print(data.decode("utf-8"))
   "data": {
     "countryCode": "57",
     "internetAddresses": [
-      { "caption": null, "id": "whatsapp", "service": "whatsapp", "type": "internet" },
-      { "caption": null, "id": "amazon", "service": "amazon", "type": "internet" }
+      {
+        "caption": null,
+        "id": "whatsapp",
+        "service": "whatsapp",
+        "type": "internet"
+      },
+      {
+        "caption": null,
+        "id": "amazon",
+        "service": "amazon",
+        "type": "internet"
+      }
     ],
     "phone": "3006094511",
     "phones": [
-      { "countryCode": "CO", "dialingCode": 57, "e164Format": "+573006094511", "nationalFormat": "3006094511" }
+      {
+        "countryCode": "CO",
+        "dialingCode": 57,
+        "e164Format": "+573006094511",
+        "nationalFormat": "3006094511"
+      }
     ],
     "registeredServicesCount": 2
   },
@@ -133,6 +99,23 @@ print(data.decode("utf-8"))
 }
 ```
 
+## Referencia de API
+
+#### Precio
+
+**Precio fijo por consulta exitosa** — el mismo precio que el componente **Presencia en línea** de [Consulta de Teléfono](/identity/phone-lookup). Use este endpoint cuando solo necesite estos datos y quiera un costo predecible por llamada. Un **404** (sin resultados) nunca se cobra.
+
+[Consulta de Teléfono](/identity/phone-lookup) (`/v2/look-ups/phone`) devuelve identidad, detalles de línea y presencia en línea juntos con **precio dinámico** (paga por cada componente devuelto). Los endpoints de un solo componente son:
+
+| Endpoint | Devuelve | Precio |
+| --- | --- | --- |
+| [`/v2/look-ups/id-enrichment`](/identity/phone-identity-enrichment) | Identidad: `name`, `gender`, `addresses` | Fijo |
+| [`/v2/look-ups/phone-basic`](/identity/phone-basic) | Detalles de línea: operador, tipo de línea, actividad, portabilidad | Fijo |
+| [`/v2/look-ups/phone-social`](/identity/phone-social) | Presencia en línea: servicios en línea registrados | Fijo |
+| [`/v2/look-ups/phone`](/identity/phone-lookup) | Todo lo anterior cuando esté disponible | Dinámico (suma de componentes devueltos) |
+
+Los precios por plan están en la página de precios de su panel.
+
 ### Notas
 
 - Se admiten **GET** y **POST**. POST envía los mismos campos en el cuerpo JSON.
@@ -142,3 +125,13 @@ print(data.decode("utf-8"))
 - **Precio fijo** por consulta exitosa. Un **404** significa que no se encontró nada y **nunca se cobra**.
 - La solicitud responde en 55 segundos. Una consulta lenta devuelve **409** con `Endpoint timed out, try again later.` y no se cobra.
 - Este endpoint **no** demuestra que quien llama posee el aparato. Para verificación OTP, use [Validaciones de Teléfono](/verifik-es/resources/validaciones-telefono).
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/look-ups/phone-social
+```
+
+- Query params: `countryCode`, `phone`

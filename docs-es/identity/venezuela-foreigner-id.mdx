@@ -3,7 +3,11 @@ id: venezuela-foreigner-id
 title: 🇻🇪 Venezuela - Cédula de extranjero (CEVE)
 description: Verificación de cédula de extranjero (CEVE) en Venezuela por número de documento mediante GET /v2/ve/foreigner-id para KYC y cumplimiento.
 slug: /identidad/venezuela-foreigner-id
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,12 +23,114 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # 🇻🇪 Venezuela - Cédula de extranjero (CEVE)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ve/foreigner-id"
+	title="🇻🇪 Venezuela - Cédula de extranjero (CEVE)"
+	summary="Usa este endpoint para extranjeros con cédula CEVE. Pasa el número como documentNumber; el servicio aplica CEVE y devuelve campos de identidad estructurados. Para ciudadanos venezolanos (cédula nacional CCVE), usa GET /v2/ve/cedula."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Número de cédula CEVE. Se eliminan puntos y espacios. No envíes documentType: esta ruta siempre usa CEVE.",
+			"example": "10000001"
+		}
+	]}
+	sampleQuery={{"documentNumber":"10000001"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CEVE",
+					"documentNumber": "10000001",
+					"fullName": "MATEO VENEZUELA VERIFIK",
+					"lastName": "MATEO",
+					"firstName": "VENEZUELA VERIFIK",
+					"arrayName": [
+						"MATEO",
+						"VENEZUELA",
+						"VERIFIK"
+					]
+				},
+				"signature": {
+					"dateTime": "March 13, 2024 2:01 AM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "7VWXP"
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-1",
+			"label": "401",
+			"body": {
+				"message": "Authentication required",
+				"code": "UNAUTHORIZED"
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-2",
+			"label": "403",
+			"body": {
+				"message": "Access forbidden",
+				"code": "FORBIDDEN"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-3",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-5",
+			"label": "409 (fuera de servicio)",
+			"body": {
+				"code": "Endpoint_out_of_service",
+				"message": "Endpoint_out_of_service"
+			}
+		}
+	]}
+/>
 
 La API de Verificación de Identidad de Verifik te permite autenticar a personas extranjeras en Venezuela usando datos oficiales. Está pensada para agilizar el **KYC**, reducir fraude y apoyar el cumplimiento normativo.
 
@@ -37,194 +143,6 @@ Nuestra API se conecta con registros oficiales para validar:
 -   **Tipo de documento**: la respuesta incluye `documentType: "CEVE"` en esta ruta.
 
 ## Referencia de API
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/ve/foreigner-id
-```
-
-Usa este endpoint para **extranjeros** con cédula **CEVE**. Pasa el número como **`documentNumber`**; el servicio aplica **CEVE** y devuelve campos de identidad estructurados. Para **ciudadanos venezolanos** (cédula nacional **CCVE**), usa [`GET /v2/ve/cedula`](/verifik-es/identidad/venezuela).
-
-### Encabezados
-
-| Nombre        | Valor              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parámetros
-
-| Nombre           | Tipo    | Requerido | Descripción                                    |
-| -------------- | ------- | -------- | ---------------------------------------------- |
-| `documentNumber` | string | Sí      | Número de cédula CEVE. Se eliminan puntos y espacios. No envíes `documentType`: esta ruta siempre usa **CEVE**. |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ve/foreigner-id", {
-  params: { documentNumber: "10000001" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "Bearer <tu_token>"
-}
-
-conn.request("GET", "/v2/ve/foreigner-id?documentNumber=10000001", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/ve/foreigner-id?documentNumber=10000001', [
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'Bearer <tu_token>',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-  </TabItem>
-  <TabItem value="swift" label="Swift">
-
-```swift
-import Foundation
-
-let headers = [
-  "Accept": "application/json",
-  "Authorization": "Bearer <tu_token>"
-]
-
-let request = NSMutableURLRequest(url: NSURL(string: "https://api.verifik.co/v2/ve/foreigner-id?documentNumber=10000001")! as URL,
-                                        cachePolicy: .useProtocolCachePolicy,
-                                    timeoutInterval: 10.0)
-request.httpMethod = "GET"
-request.allHTTPHeaderFields = headers
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "documentType": "CEVE",
-    "documentNumber": "10000001",
-    "fullName": "MATEO VENEZUELA VERIFIK",
-    "lastName": "MATEO",
-    "firstName": "VENEZUELA VERIFIK",
-    "arrayName": [
-      "MATEO",
-      "VENEZUELA",
-      "VERIFIK"
-    ]
-  },
-  "signature": {
-    "dateTime": "March 13, 2024 2:01 AM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "7VWXP"
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-  </TabItem>
-  <TabItem value="403" label="403">
-
-```json
-{
-  "message": "Access forbidden",
-  "code": "FORBIDDEN"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber"
-}
-```
-
-  </TabItem>
-  <TabItem value="409-out-of-service" label="409 (fuera de servicio)">
-
-```json
-{
-  "code": "Endpoint_out_of_service",
-  "message": "Endpoint_out_of_service"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notas
 
@@ -258,3 +176,16 @@ Verifik utiliza HTTPS (TLS) y buenas prácticas de privacidad para proteger las 
 ## Sobre Verifik
 
 Verifik conecta empresas con fuentes oficiales de datos en Latinoamérica para automatizar KYC, KYB y validaciones asociadas.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ve/foreigner-id
+```
+
+- Query params: `documentNumber`
+
+</details>

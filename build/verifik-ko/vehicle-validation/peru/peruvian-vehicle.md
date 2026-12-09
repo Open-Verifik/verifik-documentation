@@ -3,60 +3,34 @@
 > GET /v3/pe/vehiculo/placa로 번호판을 통해 페루 차량 상세 정보와 가능한 경우 기술 사양서 데이터를 조회합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/vehicle-validation/peru/peruvian-vehicle/
 
-페루 차량 정보 서비스는 번호판(**`plate`**)에 대한 등록 차량 상세를 반환합니다: 제조사, 모델, 연식, 엔진·차대 식별자, 상태, 가능한 경우 소유자, 선택적 기술 사양서 필드.
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v3/pe/vehiculo/placa
-```
+**GET** `https://api.verifik.co/v3/pe/vehiculo/placa`
 
-**`plate`**(공백·점 없음)로 페루 차량을 조회합니다. 응답에는 가능한 경우 `brand`, `model`, `year`, `engineSerial`, `chasisSerial`, `vin`, `serial`, `color`, `status`, `owners`, `technicalSheet`(`engine`, `performance`, `dimensions`)가 포함될 수 있습니다. **검증**, **보험**, **차량 관리**, **컴플라이언스** 워크플로에 사용하세요.
+plate(공백·점 없음)로 페루 차량을 조회합니다. 응답에는 가능한 경우 brand, model, year, engineSerial, chasisSerial, vin, serial, color, status, owners, technicalSheet(engine, performance, dimensions)가 포함될 수 있습니다. 검증, 보험, 차량 관리, 컴플라이언스 워크플로에 사용하세요.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name    | Type   | Required | Description | Example |
-| ------- | ------ | -------- | ----------- | ------- |
-| `plate` | string | **Yes**  | 조회할 번호판(공백·점 없음). | `ABC123` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 조회할 번호판(공백·점 없음). Example: `ABC123`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v3/pe/vehiculo/placa', {
-  params: { plate: 'ABC123' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v3/pe/vehiculo/placa"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -69,7 +43,9 @@ print(response.json())
     "engineSerial": "EN000001",
     "model": "COROLLA XLI",
     "office": "LIMA",
-    "owners": ["SANDBOX OWNER"],
+    "owners": [
+      "SANDBOX OWNER"
+    ],
     "plate": "ABC10001",
     "serial": "CH000001",
     "status": "EN CIRCULACION",
@@ -116,7 +92,19 @@ print(response.json())
 }
 ```
 
+페루 차량 정보 서비스는 번호판(**`plate`**)에 대한 등록 차량 상세를 반환합니다: 제조사, 모델, 연식, 엔진·차대 식별자, 상태, 가능한 경우 소유자, 선택적 기술 사양서 필드.
+
 ### Notes
 
 - 일치하는 기술 데이터가 없을 때 `technicalSheet`는 `null`이거나 부분적으로만 채워질 수 있습니다.
 - `ABC10001`–`ABC10010`과 같은 샌드박스 번호판은 안정적인 데모 프로필을 반환합니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/pe/vehiculo/placa
+```
+
+- Query params: `plate`

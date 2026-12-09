@@ -1,224 +1,55 @@
 # Smart Batch 생성
 
 > 기존 BatchConfiguration에 연결된 입력 행으로 Smart Batch를 생성합니다.
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/smart-reports/create-a-smart-batch/
-기존 `BatchConfiguration`에 연결된 `SmartBatch`를 생성합니다. 표시용 `name`과 `rows`에 최소 하나의 입력 행을 제공하세요. 배치를 생성하면 입력 행이 `status: "draft"` 상태로 저장되며, 실행이 시작될 때까지 카탈로그 단계를 실행하거나 크레딧을 소비하지 않습니다.
 
-`rows`의 각 항목은 래핑된 객체(`{ rowIndex?, inputData }`) 또는 평면 객체(`{ rowIndex?, ...inputFields }`) 중 하나를 허용하며, 검증 계층이 이를 `{ rowIndex, inputData }`로 정규화합니다. 생성 시 `status`, `results` 또는 `errors`를 포함하지 **마세요**.
+### Endpoint
 
-### 엔드포인트
+**POST** `https://api.verifik.co/v2/smart-batches`
 
-```text
-POST https://api.verifik.co/v2/smart-batches
-```
+클라이언트별 Authorization: Bearer 를 사용하여 Smart-Agent 프록시(https://ai.verifik.co/v2/smart-batches)를 통해서도 호출할 수 있습니다. 공유 x402 실행은 403 Forbidden으로 차단됩니다.
 
-클라이언트별 `Authorization: Bearer `를 사용하여 Smart-Agent 프록시(`https://ai.verifik.co/v2/smart-batches`)를 통해서도 호출할 수 있습니다. 공유 x402 실행은 `403 Forbidden`으로 차단됩니다.
+### Headers
 
-### 헤더
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| 이름 | 값 | 설명 |
-| ---- | -- | ---- |
-| `Content-Type` | `application/json` | 요청 페이로드 형식. |
-| `Authorization` | `Bearer ` | 클라이언트 범위 JWT (`authUser.clientId`). |
+### Body Parameters
 
-### 본문
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `batchConfiguration` | `string` | Yes | — | 워크플로우 단계를 정의하는 BatchConfiguration ObjectId. Example: `6801a2b3c4d5e6f7a8b9c0d4`. |
+| `name` | `string` | Yes | — | 배치 표시 이름. 최대 150자. Example: `Colombia Onboarding — November`. |
+| `executor` | `string` | No | — | 실행 모드: "queue", "featureRunner" 또는 "browser". batchConfiguration에서 파생될 때는 "queue" 또는 "browser"로 정규화됩니다. |
+| `source` | `string` | No | — | 원본 제품 식별자: "smart_batch"(기본값) 또는 "smart_fleet". |
+| `rows` | `string` | Yes | — | 최소 1개의 행 배열(min 1). 래핑된 { rowIndex?, inputData } 또는 평면 { rowIndex?, ...inputFields } 형식을 허용합니다. 생성 시 status, results 또는 errors를 전송하지 마세요. |
 
-| 이름 | 타입 | 필수 | 설명 |
-| ---- | ---- | ---- | ---- |
-| `batchConfiguration` | string | 예 | 워크플로우 단계를 정의하는 `BatchConfiguration` ObjectId. |
-| `name` | string | 예 | 배치 표시 이름. 최대 `150`자. |
-| `executor` | string | 아니요 | 실행 모드: `"queue"`, `"featureRunner"` 또는 `"browser"`. `batchConfiguration`에서 파생될 때는 `"queue"` 또는 `"browser"`로 정규화됩니다. |
-| `source` | string | 아니요 | 원본 제품 식별자: `"smart_batch"`(기본값) 또는 `"smart_fleet"`. |
-| `rows` | object[] | 예 | 최소 `1`개의 행 배열(`min 1`). 래핑된 `{ rowIndex?, inputData }` 또는 평면 `{ rowIndex?, ...inputFields }` 형식을 허용합니다. 생성 시 `status`, `results` 또는 `errors`를 전송하지 **마세요**. |
+### Example Request Body
 
-알 수 없는 키와 허용되지 않는 행 속성(`status`, `results`, `errors`)은 Joi 검증에 의해 `409 MissingParameter`로 거부됩니다.
-
-### 요청
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const { data } = await axios.post(
-    "https://api.verifik.co/v2/smart-batches",
+```json
+{
+  "batchConfiguration": "6801a2b3c4d5e6f7a8b9c0d4",
+  "name": "Colombia Onboarding — November",
+  "source": "smart_batch",
+  "rows": [
     {
-      batchConfiguration: "6801a2b3c4d5e6f7a8b9c0d4",
-      name: "Colombia Onboarding — November",
-      source: "smart_batch",
-      rows: [
-        {
-          rowIndex: 0,
-          inputData: {
-            documentType: "CC",
-            documentNumber: "1032386359",
-          },
-        },
-        {
-          documentType: "CC",
-          documentNumber: "1007463534",
-        },
-      ],
+      "rowIndex": 0,
+      "inputData": {
+        "documentType": "CC",
+        "documentNumber": "1032386359"
+      }
     },
     {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
+      "documentType": "CC",
+      "documentNumber": "1007463534"
     }
-  );
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$payload = [
-    "batchConfiguration" => "6801a2b3c4d5e6f7a8b9c0d4",
-    "name" => "Colombia Onboarding — November",
-    "source" => "smart_batch",
-    "rows" => [
-        [
-            "rowIndex" => 0,
-            "inputData" => [
-                "documentType" => "CC",
-                "documentNumber" => "1032386359",
-            ],
-        ],
-        [
-            "documentType" => "CC",
-            "documentNumber" => "1007463534",
-        ],
-    ],
-];
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches");
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/smart-batches"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-payload = {
-    "batchConfiguration": "6801a2b3c4d5e6f7a8b9c0d4",
-    "name": "Colombia Onboarding — November",
-    "source": "smart_batch",
-    "rows": [
-        {
-            "rowIndex": 0,
-            "inputData": {
-                "documentType": "CC",
-                "documentNumber": "1032386359",
-            },
-        },
-        {
-            "documentType": "CC",
-            "documentNumber": "1007463534",
-        },
-    ],
-}
-
-response = requests.post(url, json=payload, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	body, _ := json.Marshal(map[string]interface{}{
-		"batchConfiguration": "6801a2b3c4d5e6f7a8b9c0d4",
-		"name":               "Colombia Onboarding — November",
-		"source":             "smart_batch",
-		"rows": []map[string]interface{}{
-			{
-				"rowIndex": 0,
-				"inputData": map[string]string{
-					"documentType":   "CC",
-					"documentNumber": "1032386359",
-				},
-			},
-			{
-				"documentType":   "CC",
-				"documentNumber": "1007463534",
-			},
-		},
-	})
-
-	req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/smart-batches", bytes.NewReader(body))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+  ]
 }
 ```
 
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/smart-batches" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT" \
-  -d '{
-    "batchConfiguration": "6801a2b3c4d5e6f7a8b9c0d4",
-    "name": "Colombia Onboarding — November",
-    "source": "smart_batch",
-    "rows": [
-      {
-        "rowIndex": 0,
-        "inputData": {
-          "documentType": "CC",
-          "documentNumber": "1032386359"
-        }
-      },
-      {
-        "documentType": "CC",
-        "documentNumber": "1007463534"
-      }
-    ]
-  }'
-```
-
-### 응답
+### Sample Responses
 
 #### 200 OK
 
@@ -308,6 +139,10 @@ curl -X POST "https://api.verifik.co/v2/smart-batches" \
 }
 ```
 
+기존 `BatchConfiguration`에 연결된 `SmartBatch`를 생성합니다. 표시용 `name`과 `rows`에 최소 하나의 입력 행을 제공하세요. 배치를 생성하면 입력 행이 `status: "draft"` 상태로 저장되며, 실행이 시작될 때까지 카탈로그 단계를 실행하거나 크레딧을 소비하지 않습니다.
+
+`rows`의 각 항목은 래핑된 객체(`{ rowIndex?, inputData }`) 또는 평면 객체(`{ rowIndex?, ...inputFields }`) 중 하나를 허용하며, 검증 계층이 이를 `{ rowIndex, inputData }`로 정규화합니다. 생성 시 `status`, `results` 또는 `errors`를 포함하지 **마세요**.
+
 ### 참고
 
 - 배치를 생성할 때 `rows` 내부에 `status`, `results` 또는 `errors`를 절대 전달하지 마세요. 새로 생성된 행은 항상 `pending` 상태로 시작합니다.
@@ -323,3 +158,13 @@ curl -X POST "https://api.verifik.co/v2/smart-batches" \
 - [Smart Report 실행](/verifik-ko/smart-reports/run-a-smart-report)
 - [파일에서 Smart Batch 생성](/verifik-ko/smart-reports/create-smart-batch-from-file)
 - [Smart Batch 시작](/verifik-ko/smart-reports/start-a-smart-batch)
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/smart-batches
+```
+
+- Body params: `batchConfiguration`, `name`, `executor`, `source`, `rows`

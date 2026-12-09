@@ -3,98 +3,37 @@
 > Screen a person or organization against the OHCHR Companies Linked to Settlements in the West Bank published by the Office of the United Nations High Commissioner for Human Rights.
 > Canonical docs: https://docs.verifik.co/background-check/international/ohchr-settlements/
 
-Screen a person or organization against the **OHCHR Companies Linked to Settlements in the West Bank**. The Office of the United Nations High Commissioner for Human Rights publishes this list for the United Nations.
-
-OHCHR publishes a database of business enterprises involved in specified activities linked to settlements in the Occupied Palestinian Territory. A match means the queried name appears in that database.
-
-Send `fullName`, `documentNumber`, or both. At least one of the two is required. The response sets `foundInOhchrSettlements` to `true` when the query matches a published record and to `false` when it does not. On a match, `details` includes the company name, the authority, the exclusion ground, the status, and the relevant dates. Use the result in KYC, AML/CFT, vendor onboarding, and payment screening. Review every match before you rely on it. This call does not replace the official list and it is not a legal determination.
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/ohchr-settlements
-```
+**GET** `https://api.verifik.co/v2/ohchr-settlements`
 
-A successful response returns `data.fullName`, `data.firstName` and `data.lastName` when the source record splits the name, `data.documentNumber` when you sent one, `data.foundInOhchrSettlements`, and `data.details`. On a match, `details` includes the company name, the authority, the exclusion ground, the status, and the relevant dates. The `signature` object includes `dateTime` and the message `Certified by Verifik.co`. When `foundInOhchrSettlements` is `false`, `details` is an empty object.
+A successful response returns data.fullName, data.firstName and data.lastName when the source record splits the name, data.documentNumber when you sent one, data.foundInOhchrSettlements, and data.details. On a match, details includes the company name, the authority, the exclusion ground, the status, and the relevant dates. The signatur…
 
 ### Headers
 
-| Name          | Value              | Description     |
-| ------------- | ------------------ | --------------- |
-| Content-Type  | `application/json` | Request format  |
-| Accept        | `application/json` | Response format |
-| Authorization | `Bearer <token>`   | Verifik JWT     |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Parameter        | Type   | Required    | Example                  | Description                                                                                                            |
-| ---------------- | ------ | ----------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| `fullName`       | string | Conditional | `SAMPLE DESIGNATED NAME` | Full legal name of the person, or the registered name of the organization. Required when `documentNumber` is not sent. |
-| `documentNumber` | string | Conditional | `A1234567`               | Identification number or corporate registration number, without spaces. Required when `fullName` is not sent.          |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `fullName` | `string` | Conditional | — | Full legal name of the person, or the registered name of the organization. Required when documentNumber is not sent. Example: `SAMPLE DESIGNATED NAME`. |
+| `documentNumber` | `string` | Conditional | — | Identification number or corporate registration number, without spaces. Required when fullName is not sent. Example: `A1234567`. |
 
-### Use Cases
+### Example Query
 
-- **Exclusion screening:** Check whether a company is excluded, observed, or otherwise restricted on this list.
-- **Investment and supply-chain reviews:** Use the result before a holding, mandate, or contract.
-- **Records:** Keep the certified response with the investment or vendor file.
-
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/ohchr-settlements",
-  params: {
-    fullName: "SAMPLE DESIGNATED NAME",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "fullName": "SAMPLE DESIGNATED NAME",
+  "documentNumber": "A1234567"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/ohchr-settlements"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "fullName": "SAMPLE DESIGNATED NAME",
-}
-
-response = requests.get(url, headers=headers, params=params)
-response.raise_for_status()
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/ohchr-settlements?fullName=SAMPLE%20DESIGNATED%20NAME" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-### Response
+### Sample Responses
 
 #### 200 (Match)
 
@@ -150,6 +89,20 @@ curl -X GET "https://api.verifik.co/v2/ohchr-settlements?fullName=SAMPLE%20DESIG
 }
 ```
 
+Screen a person or organization against the **OHCHR Companies Linked to Settlements in the West Bank**. The Office of the United Nations High Commissioner for Human Rights publishes this list for the United Nations.
+
+OHCHR publishes a database of business enterprises involved in specified activities linked to settlements in the Occupied Palestinian Territory. A match means the queried name appears in that database.
+
+Send `fullName`, `documentNumber`, or both. At least one of the two is required. The response sets `foundInOhchrSettlements` to `true` when the query matches a published record and to `false` when it does not. On a match, `details` includes the company name, the authority, the exclusion ground, the status, and the relevant dates. Use the result in KYC, AML/CFT, vendor onboarding, and payment screening. Review every match before you rely on it. This call does not replace the official list and it is not a legal determination.
+
+## API Reference
+
+### Use Cases
+
+- **Exclusion screening:** Check whether a company is excluded, observed, or otherwise restricted on this list.
+- **Investment and supply-chain reviews:** Use the result before a holding, mandate, or contract.
+- **Records:** Keep the certified response with the investment or vendor file.
+
 ### Notes
 
 - Send `fullName` or `documentNumber`. At least one is required. If both are missing, the API returns HTTP 409 with code `MissingParameter` and the message `Either fullName or documentNumber must be provided`.
@@ -158,3 +111,13 @@ curl -X GET "https://api.verifik.co/v2/ohchr-settlements?fullName=SAMPLE%20DESIG
 - A match is a screening result for compliance review. It is not a legal determination and it does not replace the official source.
 - Authenticate with a Bearer JWT in the `Authorization` header. Create or renew the JWT with the [authentication API](/authentication/renew-your-token-jwt).
 - The result reflects the list at the time of the call. Run a new request when you need a later result.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ohchr-settlements
+```
+
+- Query params: `fullName`, `documentNumber`

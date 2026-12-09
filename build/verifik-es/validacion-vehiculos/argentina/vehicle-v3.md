@@ -5,57 +5,32 @@
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v3/ar/vehicle
-```
+**GET** `https://api.verifik.co/v3/ar/vehicle`
 
 Utiliza este endpoint para obtener los detalles de un vehículo argentino a partir de la placa. La respuesta incluye identificadores normalizados como número de motor, chasis, marca, modelo, año, color, tipo de unidad, estado de póliza activa y campos de ficha técnica cuando estén disponibles.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre | Tipo | Requerido | Descripción |
-| ---- | ---- | -------- | ----------- |
-| `plate` | string | **Yes** | Formato Mercosur `AA-123-BB` (envíe `AA123BB`, sin espacios ni signos de puntuación). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Formato Mercosur AA-123-BB (envíe AA123BB, sin espacios ni signos de puntuación). |
 
-### Solicitud
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v3/ar/vehicle', {
-  params: { plate: 'AA123BB' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-
-console.log(data);
+```json
+{
+  "plate": "AA123BB"
+}
 ```
 
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v3/ar/vehicle"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "AA123BB"}
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -142,3 +117,13 @@ print(response.json())
 
 - `technicalSheet` puede ser `null` o estar parcialmente poblado cuando no hay datos técnicos coincidentes.
 - El servicio normaliza el formato de la placa antes de la consulta.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/ar/vehicle
+```
+
+- Query params: `plate`

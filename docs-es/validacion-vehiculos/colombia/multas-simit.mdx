@@ -4,123 +4,102 @@ title: SIMIT - Multas
 description: Servicio de comparendos y multas SIMIT
 sidebar_label: SIMIT - Multas
 slug: /validacion-vehiculos/colombia/multas-simit
+hide_table_of_contents: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### Endpoint
+# SIMIT - Multas
 
-```
-https://api.verifik.co/v2/co/simit/comparendos
-```
-
-El Servicio de Comparendos proporciona información detallada sobre comparendos asociados con un vehículo específico en Colombia. Al ingresar el número de placa de matrícula del vehículo, los usuarios pueden acceder a detalles completos sobre cada comparendo, incluyendo su estado, fecha, ubicación y el tipo de violación de tráfico.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parámetros
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Yes | Tipo de documento. Parámetros válidos: `CC`, `PA`, `CE`, `TI`, `RC`. |
-| `documentNumber` | string | Yes | Número de documento a consultar, sin espacios ni puntos. |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/simit/comparendos", {
-  params: { 
-    documentType: "CC", 
-    documentNumber: "123456789" 
-  },
-  headers: { 
-    Accept: "application/json", 
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` 
-  },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/simit/comparendos"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "comparendos": [
-      {
-        "tipovehiculo": "AUTOMOVIL",
-        "estadoComparendo": "Pendiente",
-        "fechaComparendo": "2016/02/23",
-        "fotodeteccion": false,
-        "NúmeroComparendo": "2561200100015264662173",
-        "placavehiculo": "AAA123",
-        "secretariaComparendo": "Ricaurte",
-        "total": 344730,
-        "idOrganismoTransito": "25612123",
-        "codigoInfraccion": "C35",
-        "descripcionInfraccion": "No realizar la revisión técnico-mecánica en el plazo legal establecido o cuando el vehiculo no se encuentre en adecuadas condiciones técnico-mecánicas o de emisión de gases, aun cuando porte los certificados correspondientes.",
-        "direccionComparendo": "CARRERA 9 CON CALLE 10 AGUA DE DIOS",
-        "infractorComparendo": "CAR BER",
-        "serviciovehiculo": "Particular"
-      }
-    ]
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "February 13, 2023 6:17 AM"}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType. missing documentNumber"
-}
-```
-
-  </TabItem>
-</Tabs>
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/simit/comparendos"
+	title="SIMIT - Multas"
+	summary="El Servicio de Comparendos proporciona información detallada sobre comparendos asociados con un vehículo específico en Colombia. Al ingresar el número de placa de matrícula del vehículo, los usuarios pueden acceder a detalles completos sobre cada comparendo, incluyendo su estado, fecha, ubicación y el tipo de violación de tráfico."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Tipo de documento. Parámetros válidos: CC, PA, CE, TI, RC.",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Número de documento a consultar, sin espacios ni puntos.",
+			"example": "123456789"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"123456789"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"comparendos": [
+						{
+							"tipovehiculo": "AUTOMOVIL",
+							"estadoComparendo": "Pendiente",
+							"fechaComparendo": "2016/02/23",
+							"fotodeteccion": false,
+							"NúmeroComparendo": "2561200100015264662173",
+							"placavehiculo": "AAA123",
+							"secretariaComparendo": "Ricaurte",
+							"total": 344730,
+							"idOrganismoTransito": "25612123",
+							"codigoInfraccion": "C35",
+							"descripcionInfraccion": "No realizar la revisión técnico-mecánica en el plazo legal establecido o cuando el vehiculo no se encuentre en adecuadas condiciones técnico-mecánicas o de emisión de gases, aun cuando porte los certificados correspondientes.",
+							"direccionComparendo": "CARRERA 9 CON CALLE 10 AGUA DE DIOS",
+							"infractorComparendo": "CAR BER",
+							"serviciovehiculo": "Particular"
+						}
+					]
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "February 13, 2023 6:17 AM"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentType. missing documentNumber"
+			}
+		}
+	]}
+/>
 
 ### Notas
 
@@ -129,3 +108,16 @@ print(r.json())
 - Las multas se proporcionan en Pesos Colombianos (COP).
 - El estado "Pendiente" indica que el comparendo está pendiente de pago.
 - Las violaciones por detección fotográfica se marcan con `fotodeteccion: true`.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/simit/comparendos
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

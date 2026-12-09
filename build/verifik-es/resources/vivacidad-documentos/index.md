@@ -48,25 +48,15 @@ Vivacidad de Documentos bloquea documentos falsificados o reproducidos **antes**
       Gubernamentales]
 ```
 
-- Combínalo con **[SmartScan](/verifik-es/ocr-engines/scan-gpt)** para extraer datos estructurados tras confirmar la autenticidad física.
+- Combínalo con **[SmartScan](/verifik-es/ocr-engines/scan-agent)** para extraer datos estructurados tras confirmar la autenticidad física.
 - Combínalo con **[Vivacidad Facial](/verifik-es/deteccion-vitalidad)** y **[Comparación con Vivacidad](/verifik-es/comparar-con-deteccion-vitalidad)** para validar que el titular en vivo coincide con el retrato del documento.
 - O ejecuta todo el flujo llave en mano con **[SmartEnroll](/verifik-es/smartenroll)**.
 
 ## Guías técnicas en profundidad
 
-    }
-      title="Puntuación, Calibraciones y Análisis Forense"
-      description="Entiende probabilidades 0–1, umbrales SOFT/REGULAR/HARD, decisionConfidence y el reporte opcional forensicAnalysis."
-      link="/verifik-es/resources/vivacidad-documentos/puntuacion-y-analisis-forense"
-      cta="Leer guía de puntuación"
-    />
+    - [Puntuación, Calibraciones y Análisis Forense](/verifik-es/resources/vivacidad-documentos/puntuacion-y-analisis-forense): Entiende probabilidades 0–1, umbrales SOFT/REGULAR/HARD, decisionConfidence y el reporte opcional forensicAnalysis.
 
-    }
-      title="Captura, Precios, Sandbox y Confiabilidad"
-      description="Requisitos de imagen (límite 8 MB), advertencias de calidad, precios por plan ($0.04–$0.24/pipeline), Sandbox, límite de 25s y retención."
-      link="/verifik-es/resources/vivacidad-documentos/captura-precios-y-confiabilidad"
-      cta="Leer guía operativa"
-    />
+    - [Captura, Precios, Sandbox y Confiabilidad](/verifik-es/resources/vivacidad-documentos/captura-precios-y-confiabilidad): Requisitos de imagen (límite 8 MB), advertencias de calidad, precios por plan ($0.04–$0.24/pipeline), Sandbox, límite de 25s y retención.
 
 ## Referencia de la API
 
@@ -77,47 +67,17 @@ Vivacidad de Documentos bloquea documentos falsificados o reproducidos **antes**
 | `https://api.verifik.co/v2/document-liveness` | `GET` | Lista y filtra las validaciones de tu cuenta con paginación |
 | `https://api.verifik.co/v2/document-liveness/{id}` | `DELETE` | Elimina un registro y borra automáticamente su imagen guardada en almacenamiento privado |
 
-    }
-      title="El Objeto de Vivacidad de Documento"
-      description="Referencia campo por campo de puntuaciones, probabilidades, calibraciones, advertencias, confianza y forensicAnalysis."
-      link="/verifik-es/resources/el-objeto-vivacidad-documento"
-      cta="Ver esquema"
-    />
+    - [El Objeto de Vivacidad de Documento](/verifik-es/resources/el-objeto-vivacidad-documento): Referencia campo por campo de puntuaciones, probabilidades, calibraciones, advertencias, confianza y forensicAnalysis.
 
-    }
-      title="Crear una Validación"
-      description="Ejecuta una validación en vivo o en Sandbox con ejemplos en cURL, Node.js, Python, PHP y Go más tabla completa de errores."
-      link="/verifik-es/resources/crear-una-vivacidad-documento"
-      cta="Crear validación"
-    />
+    - [Crear una Validación](/verifik-es/resources/crear-una-vivacidad-documento): Ejecuta una validación en vivo o en Sandbox con ejemplos en cURL, Node.js, Python, PHP y Go más tabla completa de errores.
 
-    }
-      title="Recuperar una Validación"
-      description="Consulta una validación individual por ID de 24 caracteres con aislamiento por cliente y URLs prefirmadas."
-      link="/verifik-es/resources/recuperar-una-vivacidad-documento"
-      cta="Recuperar validación"
-    />
+    - [Recuperar una Validación](/verifik-es/resources/recuperar-una-vivacidad-documento): Consulta una validación individual por ID de 24 caracteres con aislamiento por cliente y URLs prefirmadas.
 
-    }
-      title="Listar Validaciones"
-      description="Consulta el historial de validaciones con paginación, filtros de resultado y población opcional de relaciones."
-      link="/verifik-es/resources/listar-todas-las-vivacidades-documentos"
-      cta="Listar validaciones"
-    />
+    - [Listar Validaciones](/verifik-es/resources/listar-todas-las-vivacidades-documentos): Consulta el historial de validaciones con paginación, filtros de resultado y población opcional de relaciones.
 
-    }
-      title="Eliminar una Validación"
-      description="Elimina permanentemente un registro y purga cualquier imagen almacenada en almacenamiento privado."
-      link="/verifik-es/resources/eliminar-una-vivacidad-documento"
-      cta="Eliminar validación"
-    />
+    - [Eliminar una Validación](/verifik-es/resources/eliminar-una-vivacidad-documento): Elimina permanentemente un registro y purga cualquier imagen almacenada en almacenamiento privado.
 
-    }
-      title="Usar con Verifik MCP"
-      description="Inspecciona el esquema de document-liveness y el precio exacto de tu plan con verifik_get_feature antes de ejecutar."
-      link="/ai/mcp"
-      cta="Conectar MCP"
-    />
+    - [Usar con Verifik MCP](/ai/mcp): Inspecciona el esquema de document-liveness y el precio exacto de tu plan con verifik_get_feature antes de ejecutar.
 
 ## Ejemplo real de respuesta
 

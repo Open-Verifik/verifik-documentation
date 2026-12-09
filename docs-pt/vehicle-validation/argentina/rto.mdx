@@ -3,6 +3,7 @@ id: vehicle-validation-argentina-rto
 title: 🇦🇷 Argentina — RTO
 description: Consulte registros de inspeção RTO argentina pela placa do veículo.
 slug: /vehicle-validation/argentina/rto
+hide_table_of_contents: true
 keywords:
   - v2/ar/rto
   - /v2/ar/rto
@@ -12,131 +13,98 @@ keywords:
   - GET /v2/ar/rto
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # 🇦🇷 Argentina — RTO
 
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/ar/rto
-```
-
-Use este endpoint para consultar registros de inspeção RTO argentina pela placa. A resposta inclui resultado da inspeção, tipo de inspeção, datas de inspeção e vencimento, certificado, categoria de escalabilidade, centro de inspeção e tipo de alerta.
-
-### Cabeçalhos
-
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parâmetros
-
-| Nome | Tipo | Obrigatório | Descrição |
-| ---- | ---- | -------- | ----------- |
-| `plate` | string | **Yes** | Formato Mercosur `AA-123-BB` (envie `AA123BB`, sem espaços ou pontuação). |
-
-### Requisição
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v2/ar/rto', {
-  params: { plate: 'AA123BB' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/ar/rto"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "AA123BB"}
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Resposta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "plate": "AA123BB",
-    "totalRecords": "1",
-    "inspections": [
-      {
-        "plate": "AA123BB",
-        "result": "CONDICIONAL",
-        "inspectionType": "RTO",
-        "inspectionDate": "2026-01-15",
-        "expirationDate": "2027-01-15",
-        "certificate": "RTO-10000001",
-        "scalabilityCategory": "L",
-        "inspectionCenter": "CENT UTN",
-        "alertType": "danger"
-      }
-    ]
-  },
-  "signature": {
-    "dateTime": "July 1, 2026 10:00 AM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing plate\n"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "Server error."
-}
-```
-
-  </TabItem>
-</Tabs>
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ar/rto"
+	title="🇦🇷 Argentina — RTO"
+	summary="Use este endpoint para consultar registros de inspeção RTO argentina pela placa. A resposta inclui resultado da inspeção, tipo de inspeção, datas de inspeção e vencimento, certificado, categoria de escalabilidade, centro de inspeção e tipo de alerta."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "plate",
+			"type": "string",
+			"required": true,
+			"description": "Formato Mercosur AA-123-BB (envie AA123BB, sem espaços ou pontuação).",
+			"example": "AA123BB"
+		}
+	]}
+	sampleQuery={{"plate":"AA123BB"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"plate": "AA123BB",
+					"totalRecords": "1",
+					"inspections": [
+						{
+							"plate": "AA123BB",
+							"result": "CONDICIONAL",
+							"inspectionType": "RTO",
+							"inspectionDate": "2026-01-15",
+							"expirationDate": "2027-01-15",
+							"certificate": "RTO-10000001",
+							"scalabilityCategory": "L",
+							"inspectionCenter": "CENT UTN",
+							"alertType": "danger"
+						}
+					]
+				},
+				"signature": {
+					"dateTime": "July 1, 2026 10:00 AM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing plate\n"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-3",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 ### Campos de resposta
 
@@ -158,3 +126,16 @@ print(response.json())
 
 - Campos de data são normalizados quando a fonte retorna um valor dia/mês/ano reconhecível.
 - Registros RTO são retornados como array `inspections` para lidar com múltiplos registros por placa.
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/rto
+```
+
+- Query params: `plate`
+
+</details>

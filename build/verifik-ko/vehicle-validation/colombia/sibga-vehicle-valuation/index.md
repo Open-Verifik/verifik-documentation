@@ -3,6 +3,218 @@
 > 콜롬비아 번호판의 교통부(SIBGA) 공식 상업 평가액. RUNT 데이터를 자동으로 대응합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/sibga-vehicle-valuation/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/co/sibga/valuation`
+
+plate를 쿼리 매개변수로 보냅니다. documentType과 documentNumber는 선택이며 함께 보내야 합니다. period는 2016년부터 현재 연도까지의 과세 연도이며, 생략하면 현재 연도입니다. 응답에는 상업 평가액, 연식별 표, 대응된 SIBGA 레코드, 사람이 확인해야 할 때의 검토 표시가 포함됩니다.
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 콜롬비아 번호판, 영숫자 5–9자. Example: `CUT984`. |
+| `documentType` | `string` | No | — | 소유자 문서 유형. CC, CE, PA, NIT 중 하나. documentNumber와 함께 필수. |
+| `documentNumber` | `string` | No | — | 공백과 문장 부호 없는 소유자 문서 번호. documentType과 함께 필수. Example: `63535790`. |
+| `period` | `number` | No | — | 2016년부터 현재 연도까지의 과세 연도. 생략하면 현재 연도. Example: `2026`. |
+
+### Example Query
+
+```json
+{
+  "plate": "CUT984",
+  "documentType": "CC",
+  "documentNumber": "63535790",
+  "period": "2026"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "plate": "CUT984",
+    "period": 2026,
+    "model": 2012,
+    "valuation": {
+      "commercialValue": 12180000,
+      "currency": "COP",
+      "period": 2026,
+      "model": 2012
+    },
+    "valuesByModel": [
+      {
+        "model": 2025,
+        "commercialValue": 45200000
+      },
+      {
+        "model": 2012,
+        "commercialValue": 12180000
+      },
+      {
+        "model": 2001,
+        "commercialValue": 6100000
+      }
+    ],
+    "matched": {
+      "avalId": "63441603",
+      "vehicleType": {
+        "id": "1",
+        "name": "AUTOMOVILES"
+      },
+      "vehicleClass": {
+        "id": "1",
+        "name": "AUTOMOVIL"
+      },
+      "brand": {
+        "id": "128",
+        "name": "KIA"
+      },
+      "line": {
+        "id": "26457",
+        "name": "RIO UB EX"
+      },
+      "cylinderCapacity": "1400",
+      "score": 1
+    },
+    "confidence": {
+      "overall": "exact",
+      "line": {
+        "score": 1,
+        "tier": "exact"
+      },
+      "brand": {
+        "score": 1,
+        "tier": "exact"
+      },
+      "vehicleClass": {
+        "score": 1,
+        "tier": "exact"
+      }
+    },
+    "needsReview": false,
+    "reviewReason": null,
+    "alternatives": [],
+    "certificateUrl": "https://web.mintransporte.gov.co/Sibga/Home/GenerarCertificado?id=63441603&modelo=2012&periodo=2026",
+    "runtSource": {
+      "plate": "CUT984",
+      "marca": "KIA",
+      "linea": "RIO UB EX",
+      "modelo": "2012",
+      "cilindraje": "1396",
+      "claseVehiculo": "AUTOMOVIL",
+      "tipoServicio": "Particular"
+    },
+    "source": "SIBGA"
+  },
+  "signature": {
+    "dateTime": "October 9, 2026 5:00 PM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "ABCDE"
+}
+```
+
+#### 200 (미평가)
+
+```json
+{
+  "data": {
+    "plate": "QTO942",
+    "period": 2026,
+    "model": 2026,
+    "valuation": null,
+    "valuesByModel": [
+      {
+        "model": 2025,
+        "commercialValue": 180000000
+      }
+    ],
+    "matched": {
+      "avalId": "94222603",
+      "vehicleType": {
+        "id": "5",
+        "name": "ELECTRICOS"
+      },
+      "vehicleClass": {
+        "id": "726",
+        "name": "AUTOMOVIL"
+      },
+      "brand": {
+        "id": "223",
+        "name": "TESLA"
+      },
+      "line": {
+        "id": "47175",
+        "name": "MODEL Y"
+      },
+      "cylinderCapacity": null,
+      "score": 0.925
+    },
+    "confidence": {
+      "overall": "high",
+      "line": {
+        "score": 0.95,
+        "tier": "high"
+      },
+      "brand": {
+        "score": 1,
+        "tier": "exact"
+      },
+      "vehicleClass": {
+        "score": 0.8,
+        "tier": "high"
+      }
+    },
+    "needsReview": true,
+    "reviewReason": "model_not_valued_in_period",
+    "alternatives": [],
+    "certificateUrl": null,
+    "runtSource": {
+      "plate": "QTO942",
+      "marca": "TESLA",
+      "linea": "MODELO Y",
+      "modelo": "2026",
+      "claseVehiculo": "CAMIONETA"
+    },
+    "source": "SIBGA"
+  },
+  "signature": {
+    "dateTime": "October 9, 2026 5:00 PM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "ABCDE"
+}
+```
+
+#### 404
+
+```json
+{
+  "code": "NotFound",
+  "message": "Record_not_found"
+}
+```
+
+#### 409
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "\"plate\" is required"
+}
+```
+
 콜롬비아 차량의 **교통부(SIBGA)** 공식 상업 평가액을 반환합니다. Verifik가 번호판을 **RUNT**에서 조회하고 제조사, 라인, 차종, 연료, 배기량을 SIBGA 카탈로그에 자동으로 대응합니다. 별도의 대조표를 유지할 필요가 없습니다.
 
 번호판만 보내거나, 소유자 문서와 함께 보낼 수 있습니다. 문서가 있으면 [번호판으로 차량 조회(전체)](/verifik-ko/vehicle-validation/colombia/runt-vehicle-by-plate)와 같이 번호판과 소유자로 RUNT를 조회합니다. 문서가 없으면 [번호판만으로 차량 조회](/verifik-ko/vehicle-validation/colombia/runt-vehicle-by-plate-only)와 같은 경로를 따릅니다.
@@ -23,175 +235,6 @@
 
 ## API 참조
 
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/sibga/valuation
-```
-
-**`plate`**를 쿼리 매개변수로 보냅니다. **`documentType`**과 **`documentNumber`**는 선택이며 함께 보내야 합니다. **`period`**는 **2016**년부터 현재 연도까지의 과세 연도이며, 생략하면 현재 연도입니다. 응답에는 상업 평가액, 연식별 표, 대응된 SIBGA 레코드, 사람이 확인해야 할 때의 검토 표시가 포함됩니다.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `plate` | string | 예 | 콜롬비아 번호판, 영숫자 **5–9**자. | `CUT984` |
-| `documentType` | string | 아니요 | 소유자 문서 유형. **`CC`**, **`CE`**, **`PA`**, **`NIT`** 중 하나. `documentNumber`와 함께 필수. | `CC` |
-| `documentNumber` | string | 아니요 | 공백과 문장 부호 없는 소유자 문서 번호. `documentType`과 함께 필수. | `63535790` |
-| `period` | number | 아니요 | **2016**년부터 현재 연도까지의 과세 연도. 생략하면 현재 연도. | `2026` |
-
-### Request
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/sibga/valuation", {
-	params: {
-		plate: "CUT984",
-		documentType: "CC",
-		documentNumber: "63535790",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/sibga/valuation"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "CUT984", "documentType": "CC", "documentNumber": "63535790"}
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-### Response
-
-#### 200
-
-```json
-{
-	"data": {
-		"plate": "CUT984",
-		"period": 2026,
-		"model": 2012,
-		"valuation": { "commercialValue": 12180000, "currency": "COP", "period": 2026, "model": 2012 },
-		"valuesByModel": [
-			{ "model": 2025, "commercialValue": 45200000 },
-			{ "model": 2012, "commercialValue": 12180000 },
-			{ "model": 2001, "commercialValue": 6100000 }
-		],
-		"matched": {
-			"avalId": "63441603",
-			"vehicleType": { "id": "1", "name": "AUTOMOVILES" },
-			"vehicleClass": { "id": "1", "name": "AUTOMOVIL" },
-			"brand": { "id": "128", "name": "KIA" },
-			"line": { "id": "26457", "name": "RIO UB EX" },
-			"cylinderCapacity": "1400",
-			"score": 1
-		},
-		"confidence": {
-			"overall": "exact",
-			"line": { "score": 1, "tier": "exact" },
-			"brand": { "score": 1, "tier": "exact" },
-			"vehicleClass": { "score": 1, "tier": "exact" }
-		},
-		"needsReview": false,
-		"reviewReason": null,
-		"alternatives": [],
-		"certificateUrl": "https://web.mintransporte.gov.co/Sibga/Home/GenerarCertificado?id=63441603&modelo=2012&periodo=2026",
-		"runtSource": {
-			"plate": "CUT984",
-			"marca": "KIA",
-			"linea": "RIO UB EX",
-			"modelo": "2012",
-			"cilindraje": "1396",
-			"claseVehiculo": "AUTOMOVIL",
-			"tipoServicio": "Particular"
-		},
-		"source": "SIBGA"
-	},
-	"signature": { "dateTime": "October 9, 2026 5:00 PM", "message": "Certified by Verifik.co" },
-	"id": "ABCDE"
-}
-```
-
-#### 200 (미평가)
-
-```json
-{
-	"data": {
-		"plate": "QTO942",
-		"period": 2026,
-		"model": 2026,
-		"valuation": null,
-		"valuesByModel": [{ "model": 2025, "commercialValue": 180000000 }],
-		"matched": {
-			"avalId": "94222603",
-			"vehicleType": { "id": "5", "name": "ELECTRICOS" },
-			"vehicleClass": { "id": "726", "name": "AUTOMOVIL" },
-			"brand": { "id": "223", "name": "TESLA" },
-			"line": { "id": "47175", "name": "MODEL Y" },
-			"cylinderCapacity": null,
-			"score": 0.925
-		},
-		"confidence": {
-			"overall": "high",
-			"line": { "score": 0.95, "tier": "high" },
-			"brand": { "score": 1, "tier": "exact" },
-			"vehicleClass": { "score": 0.8, "tier": "high" }
-		},
-		"needsReview": true,
-		"reviewReason": "model_not_valued_in_period",
-		"alternatives": [],
-		"certificateUrl": null,
-		"runtSource": {
-			"plate": "QTO942",
-			"marca": "TESLA",
-			"linea": "MODELO Y",
-			"modelo": "2026",
-			"claseVehiculo": "CAMIONETA"
-		},
-		"source": "SIBGA"
-	},
-	"signature": { "dateTime": "October 9, 2026 5:00 PM", "message": "Certified by Verifik.co" },
-	"id": "ABCDE"
-}
-```
-
-#### 404
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record_not_found"
-}
-```
-
-#### 409
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "\"plate\" is required"
-}
-```
-
 ### Notes
 
 - AppFeature 코드는 **`colombia_api_vehicle_valuation_sibga`**입니다.
@@ -200,3 +243,13 @@ print(response.json())
 - 세미트레일러처럼 지원하지 않는 차종은 **404**를 반환합니다.
 - 샌드박스 번호판 **`AA123BA`–`AA123BF`**, **`AA123BH`**, **`AA123BI`**는 서로 다른 평가 차량을 반환합니다. **`AA123BG`**는 `reviewReason: model_not_valued_in_period`인 **200**을 반환합니다. **`AA123BJ`**와 **`ERR40401`**은 **404**입니다. 문서 **`90040401`**은 **404**, **`90050001`**은 **500**입니다.
 - 관련 RUNT 조회: [번호판으로 차량](/verifik-ko/vehicle-validation/colombia/runt-vehicle-by-plate), [번호판만으로 차량](/verifik-ko/vehicle-validation/colombia/runt-vehicle-by-plate-only).
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/sibga/valuation
+```
+
+- Query params: `plate`, `documentType`, `documentNumber`, `period`

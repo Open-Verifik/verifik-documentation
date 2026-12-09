@@ -3,110 +3,37 @@
 > La verificación de identidad y de empresario individual de Eslovaquia consulta a una persona o autónomo en la fuente oficial de este identificador (ICOSK). Envíe ese número en `documentNumber`. Úsela cuando el alta necesita el nombre legal, el estado de registro y los atributos de identidad que publica la fuente.
 > Canonical docs: https://docs.verifik.co/verifik-es/identity/slovakia-citizen/
 
-La **verificación de identidad y de empresario individual de Eslovaquia** consulta a una persona o autónomo en la fuente oficial de este identificador (ICOSK). Envíe ese número en `documentNumber`. Úsela cuando el alta necesita el nombre legal, el estado de registro y los atributos de identidad que publica la fuente.
+### Endpoint
 
-`documentNumber` es obligatorio. `documentType` toma por defecto `ICOSK`. Omítalo para conservar ese valor o envíe `ICOSK` de forma explícita.
+**GET** `https://api.verifik.co/v2/sk/citizen`
 
-## Qué devuelve el registro
+Consulte la fuente oficial de identidad y de autónomos de Eslovaquia con documentNumber. documentType elige la familia del identificador (ICOSK). Una respuesta correcta incluye el nombre legal, el estado de registro, el identificador enviado y los atributos oficiales de identidad que publica la fuente. Sirve para el KYC de una persona…
 
-- Nombre legal de la persona o del autónomo
-- Estado de registro
-- Identificador consultado
-- Atributos oficiales de identidad que publica la fuente
+### Headers
 
-## Casos de uso
-
-- Confirmar un autónomo o una persona registrada en Eslovaquia durante el alta.
-- Cruzar el nombre legal del expediente con el identificador oficial.
-- Guardar el estado de registro y los atributos de identidad que publica la fuente oficial.
-
----
-
-## Referencia de la API
-
-### Punto de acceso
-
-```http
-GET https://api.verifik.co/v2/sk/citizen
-```
-
-Consulte la fuente oficial de identidad y de autónomos de Eslovaquia con `documentNumber`. `documentType` elige la familia del identificador (ICOSK). Una respuesta correcta incluye el nombre legal, el estado de registro, el identificador enviado y los atributos oficiales de identidad que publica la fuente. Sirve para el KYC de una persona o un autónomo. El ejemplo muestra esos campos. Los valores en vivo salen de la fuente oficial.
-
-### Encabezados
-
-| Nombre | Valor | Descripción |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato de la solicitud |
-| Accept | `application/json` | Formato de la respuesta |
-| Authorization | `Bearer <tu_token>` | Token JWT de autenticación del cliente |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <tutoken>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre | Tipo | Requerido | Ejemplo | Descripción |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Sí** | `31333532` | Número oficial de identidad o de contribuyente de la persona o del autónomo (ICOSK). |
-| `documentType` | string | No | `ICOSK` | Identificador del tipo de documento. El valor por defecto es `ICOSK`. |
+| `documentNumber` | `string` | Yes | — | Número oficial de identidad o de contribuyente de la persona o del autónomo (ICOSK). Example: `31333532`. |
+| `documentType` | `string` | No | `es` | Identificador del tipo de documento. El valor por defecto es ICOSK. |
 
----
+### Example Query
 
-### Solicitud
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/sk/citizen",
-  params: {
-    documentType: "ICOSK",
-    documentNumber: "31333532",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "ICOSK",
+  "documentNumber": "31333532"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/sk/citizen"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>",
-}
-params = {
-    "documentType": "ICOSK",
-    "documentNumber": "31333532",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/sk/citizen?documentType=ICOSK&documentNumber=31333532" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <tu_token>"
-```
-
----
-
-### Respuesta
+### Sample Responses
 
 #### 200 (Registro encontrado)
 
@@ -166,7 +93,26 @@ curl -X GET "https://api.verifik.co/v2/sk/citizen?documentType=ICOSK&documentNum
 }
 ```
 
+La **verificación de identidad y de empresario individual de Eslovaquia** consulta a una persona o autónomo en la fuente oficial de este identificador (ICOSK). Envíe ese número en `documentNumber`. Úsela cuando el alta necesita el nombre legal, el estado de registro y los atributos de identidad que publica la fuente.
+
+`documentNumber` es obligatorio. `documentType` toma por defecto `ICOSK`. Omítalo para conservar ese valor o envíe `ICOSK` de forma explícita.
+
+## Qué devuelve el registro
+
+- Nombre legal de la persona o del autónomo
+- Estado de registro
+- Identificador consultado
+- Atributos oficiales de identidad que publica la fuente
+
+## Casos de uso
+
+- Confirmar un autónomo o una persona registrada en Eslovaquia durante el alta.
+- Cruzar el nombre legal del expediente con el identificador oficial.
+- Guardar el estado de registro y los atributos de identidad que publica la fuente oficial.
+
 ---
+
+## Referencia de la API
 
 ### Notas
 
@@ -189,3 +135,13 @@ Con la cuenta en modo sandbox, los mismos parámetros ejercitan esta ruta. La ta
 | **Número desconocido** | `documentNumber: "000000000"` | 404 `NotFound` cuando el registro no tiene ficha para ese número. |
 
 401 cuando falta el token bearer o es rechazado.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/sk/citizen
+```
+
+- Query params: `documentNumber`, `documentType`

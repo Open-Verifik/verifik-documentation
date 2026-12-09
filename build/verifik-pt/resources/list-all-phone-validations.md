@@ -1,193 +1,50 @@
 # Listar Todas as Validações de Telefone
 
 > Recupere uma lista de todas as validações de telefone com filtragem e paginação opcionais
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/list-all-phone-validations/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/phone-validations
-```
+**GET** `https://api.verifik.co/v2/phone-validations`
 
 Este serviço recupera uma lista de todas as validações de telefone com filtragem e paginação opcionais. Você pode filtrar por projeto, status, tipo e outros parâmetros para encontrar validações de telefone específicas.
 
-#### Headers
+### Headers
 
-#### `Content-Type`
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+### Query Parameters
 
-#### `Authorization`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `page` | `Number` | No | — | Número da página para paginação (padrão: 1). |
+| `limit` | `Number` | No | — | Número de registros por página (padrão: 10, máx.: 100). |
+| `project` | `String` | No | — | Filtrar por ID do projeto. |
+| `status` | `String` | No | — | Filtrar por status: new, sent, validated, failed. |
+| `type` | `String` | No | — | Filtrar por tipo: validation, login, onboarding. |
+| `countryCode` | `String` | No | — | Filtrar por código do país. Example: `+1`. |
+| `phone` | `String` | No | — | Filtrar por número de telefone. |
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+### Example Query
 
-#### Query Parameters
-
-#### `page`
-
-**Type:** Number
-**Required:** No
-
-Número da página para paginação (padrão: 1).
-
-#### `limit`
-
-**Type:** Number
-**Required:** No
-
-Número de registros por página (padrão: 10, máx.: 100).
-
-#### `project`
-
-**Type:** String
-**Required:** No
-
-Filtrar por ID do projeto.
-
-#### `status`
-
-**Type:** String
-**Required:** No
-
-Filtrar por status: `new`, `sent`, `validated`, `failed`.
-
-#### `type`
-
-**Type:** String
-**Required:** No
-
-Filtrar por tipo: `validation`, `login`, `onboarding`.
-
-#### `countryCode`
-
-**Type:** String
-**Required:** No
-
-Filtrar por código do país.
-
-#### `phone`
-
-**Type:** String
-**Required:** No
-
-Filtrar por número de telefone.
-
-#### `populates[]`
-
-**Type:** String
-**Required:** No
-
-Array opcional de dados relacionados a incluir. Opções disponíveis: `client`, `project`, `projectFlow`.
-
-### Request
-
-#### Node.js
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/phone-validations',
-  params: {
-    page: 1,
-    limit: 10,
-    status: 'validated',
-    type: 'validation',
-    countryCode: '+1',
-    'populates[]': ['client', 'project']
-  },
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-}
-
-conn.request("GET", "/v2/phone-validations?page=1&limit=10&status=validated&type=validation&countryCode=%2B1&populates[]=client&populates[]=project", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/phone-validations', [
-  'headers' => [
-    'Content-Type' => 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ],
-  'query' => [
-    'page' => 1,
-    'limit' => 10,
-    'status' => 'validated',
-    'type' => 'validation',
-    'countryCode' => '+1',
-    'populates[]' => ['client', 'project']
+```json
+{
+  "page": 1,
+  "limit": 10,
+  "status": "validated",
+  "type": "validation",
+  "countryCode": "+1",
+  "populates[]": [
+    "client",
+    "project"
   ]
-]);
-
-echo $response->getBody();
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"fmt"
-	"io"
-	"net/http"
-)
-
-func main() {
-	url := "https://api.verifik.co/v2/phone-validations?page=1&limit=10&status=validated&type=validation&countryCode=%2B1&populates[]=client&populates[]=project"
-
-	req, _ := http.NewRequest("GET", url, nil)
-	req.Header.Add("Content-Type", "application/json")
-	req.Header.Add("Authorization", "Bearer <your_token>")
-
-	client := &http.Client{}
-	res, _ := client.Do(req)
-	defer res.Body.Close()
-
-	body, _ := io.ReadAll(res.Body)
-	fmt.Println(string(body))
 }
 ```
 
-### Response
+### Sample Responses
 
 #### 200
 
@@ -243,6 +100,18 @@ func main() {
 }
 ```
 
+#### `Content-Type`
+
+**Type:** String
+**Required:** Required
+**Value:** `application/json`
+
+#### `Authorization`
+
+**Type:** String
+**Required:** Required
+**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+
 ## Recursos
 
 - **Listagem completa**: Recupera todas as validações de telefone da sua conta
@@ -253,3 +122,13 @@ func main() {
 - **Códigos de país**: Filtragem específica por código internacional do país
 - **Vários idiomas**: Suporte a JavaScript, Python, PHP e Swift
 - **Informações detalhadas**: Inclui tentativas, limites e timestamps de validação
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/phone-validations
+```
+
+- Query params: `page`, `limit`, `project`, `status`, `type`, `countryCode`, `phone`

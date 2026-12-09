@@ -1,59 +1,36 @@
 # Vehicle Fines Check
 
 > Bogotá vehicle fines service
-
 > Canonical docs: https://docs.verifik.co/vehicle-validation/colombia/bogota-vehicle-fines/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/bogota/vehicle/fines
-```
+**GET** `https://api.verifik.co/v2/co/bogota/vehicle/fines`
 
 This service allows you to check fines associated with a vehicle in Bogotá, Colombia, using its license plate number. The response provides detailed information including fine type, status, number, dates, and payment details.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `plate` | string | Yes | Plate to consult, without spaces or points. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Plate to consult, without spaces or points. Example: `ABC123`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/bogota/vehicle/fines", {
-  params: { plate: "ABC123" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/bogota/vehicle/fines"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -87,7 +64,10 @@ print(r.json())
     ],
     "plate": "ABC123"
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "July 3, 2024 4:03 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "July 3, 2024 4:03 PM"
+  },
   "id": "Y5GS6"
 }
 ```
@@ -96,8 +76,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -115,3 +95,13 @@ print(r.json())
 - Fine status "vigente" indicates the fine is currently active and requires payment.
 - The `total` field includes the original fine amount plus any accumulated interest.
 - Use the `number` field to reference specific fines for payment or appeals.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/bogota/vehicle/fines
+```
+
+- Query params: `plate`

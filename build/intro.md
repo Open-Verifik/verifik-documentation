@@ -14,86 +14,36 @@ Verifik is one verification platform for identity, businesses, vehicles, biometr
 
 Use the guided product route when you want a configured experience. Use API and MCP routes when you need to compose Verifik into your own product.
 
-    }
-      title="SmartCheck"
-      description="Search Verifik's identity, KYB, vehicle, professional, and background-check catalog. Run one source at a time, inspect the result, and test API inputs."
-      link="/smartcheck"
-      cta="Explore SmartCheck"
-    />
+    - [SmartCheck](/smartcheck): Search Verifik's identity, KYB, vehicle, professional, and background-check catalog. Run one source at a time, inspect the result, and test API inputs.
 
-    }
-      title="SmartEnroll"
-      description="Build branded KYC onboarding with document capture, OCR, document liveness, face biometrics, database validation, background checks, and reviewer workflows."
-      link="/smartenroll"
-      cta="Explore SmartEnroll"
-    />
+    - [SmartEnroll](/smartenroll): Build branded KYC onboarding with document capture, OCR, document liveness, face biometrics, database validation, background checks, and reviewer workflows.
 
-    }
-      title="SmartAccess"
-      description="Create passwordless login with email and phone OTP, passkeys, magic links, TOTP MFA, face authentication, OIDC, sessions, and signed webhooks."
-      link="/smartaccess"
-      cta="Explore SmartAccess"
-    />
+    - [SmartAccess](/smartaccess): Create passwordless login with email and phone OTP, passkeys, magic links, TOTP MFA, face authentication, OIDC, sessions, and signed webhooks.
 
-    }
-      title="SmartScan"
-      description="Capture and extract document data with OCR, prompt-based scanning, agent workflows, barcode support, and structured fields ready for verification."
-      link="/smart-scan"
-      cta="Explore SmartScan"
-    />
+    - [SmartScan](/smart-scan): Capture and extract document data with OCR, prompt-based scanning, agent workflows, barcode support, and structured fields ready for verification.
 
-    }
-      title="SmartBatch"
-      description="Run many catalog lookups from a file or API, chain dependent verification steps, process asynchronously, and monitor progress and cost per row."
-      link="/smart-batch"
-      cta="Explore SmartBatch"
-    />
+    - [SmartBatch](/smart-batch): Run many catalog lookups from a file or API, chain dependent verification steps, process asynchronously, and monitor progress and cost per row.
 
-    }
-      title="SmartReports"
-      description="Turn multi-source checks into scored HTML/PDF dossiers with reusable templates, verification scores, webhooks, email delivery, and headless APIs."
-      link="/smart-reports"
-      cta="Explore SmartReports"
-    />
+    - [SmartReports](/smart-reports): Turn multi-source checks into scored HTML/PDF dossiers with reusable templates, verification scores, webhooks, email delivery, and headless APIs.
 
 ## Anti-fraud & biometric APIs
 
-    }
-      title="Document Liveness"
-      description="Detect screen replays, printed copies, portrait substitutions, and digital edits in one API call, with configurable thresholds and optional forensic reports."
-      link="/resources/document-liveness"
-      cta="Explore Document Liveness"
-    />
+    - [Document Liveness](/resources/document-liveness): Detect screen replays, printed copies, portrait substitutions, and digital edits in one API call, with configurable thresholds and optional forensic reports.
 
-    }
-      title="Biometrics & Face Liveness"
-      description="Run iBeta Level 2 passive face liveness, 1:1 face comparison, 1:N face search, and zero-knowledge HumanAuthn proofs."
-      link="/biometrics/liveness"
-      cta="Explore Biometrics APIs"
-    />
+    - [Biometrics & Face Liveness](/biometrics): Run iBeta Level 2 passive face liveness, 1:1 face comparison, 1:N face search, and zero-knowledge HumanAuthn proofs.
 
 ## Developer surfaces
 
-    }
-      title="REST API Reference"
-      description="Explore Hosted Flows, 240+ Standalone APIs, SmartBatch & SmartReports orchestration, Management APIs, and an AI-ready integration prompt."
-      link="/api-reference/overview"
-      cta="Explore API Reference"
-    />
+    - [REST API Reference](/api-reference/overview): Explore Hosted Flows, 240+ Standalone APIs, SmartBatch & SmartReports orchestration, Management APIs, and an AI-ready integration prompt.
 
-    }
-      title="MCP and AI agents"
-      description="Give Claude, Cursor, VS Code, and other MCP clients a live, account-scoped catalog with safe schema discovery before any credit-consuming call."
-      link="/ai/mcp"
-      cta="Connect Verifik MCP"
-    />
+    - [MCP and AI agents](/ai/mcp): Give Claude, Cursor, VS Code, and other MCP clients a live, account-scoped catalog with safe schema discovery before any credit-consuming call.
 
 ## How the products fit together
 
-1. **Discover and test** an identity, company, vehicle, or background source in SmartCheck.
-2. **Capture the user journey** with SmartEnroll, SmartScan, or SmartAccess.
-3. **Automate repeated checks** with SmartBatch.
-4. **Turn results into a decision** with SmartReports, verification scores, and webhooks.
+1. **Discover and test** an identity, company, vehicle, or background source in [SmartCheck Playground](https://ai.verifik.co/postman) (or manage keys in [API Keys](https://ai.verifik.co/settings/api-key)).
+2. **Capture the user journey** with [SmartEnroll](https://ai.verifik.co/smart-enroll/projects), [SmartScan](https://ai.verifik.co/smart-enroll/smart-scan), or [SmartAccess](https://ai.verifik.co/smart-access/projects).
+3. **Automate repeated checks** with [SmartBatch](https://ai.verifik.co/smart-reports/batch).
+4. **Turn results into a decision** with [SmartReports Builder](https://ai.verifik.co/smart-reports/builder), verification scores, and [SmartMonitor Webhooks](https://ai.verifik.co/smart-monitor/webhooks).
 5. **Integrate everything** through REST, hosted flows, SDKs, or MCP.
 
 > **TIP: Choose a starting point**

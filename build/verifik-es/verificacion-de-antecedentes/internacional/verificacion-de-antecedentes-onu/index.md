@@ -3,130 +3,37 @@
 > Esta API proporciona una forma simple y eficiente de verificar si una persona o entidad aparece en la lista de sanciones de las Naciones Unidas. Al enviar información de identificación como el tipo de documento y el número de documento, los usuarios pueden determinar rápidamente si un individuo u organización está sujeto a sanciones internacionales.
 > Canonical docs: https://docs.verifik.co/verifik-es/verificacion-de-antecedentes/internacional/verificacion-de-antecedentes-onu/
 
-## Referencia de API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/onu
-```
+**GET** `https://api.verifik.co/v2/onu`
 
-Esta API proporciona una forma simple y eficiente de verificar si una persona o entidad aparece en la lista de sanciones de las Naciones Unidas. Al enviar información de identificación como el tipo de documento y el número de documento, los usuarios pueden determinar rápidamente si un individuo u organización está sujeto a sanciones internacionales.
-
-**Nota:** Las fechas (fecha de nacimiento o fecha de expedición) deben ir en formato dd/mm/yyyy.
-
-Esto es especialmente útil para asegurar el cumplimiento con regulaciones globales y realizar una debida diligencia exhaustiva en procesos KYC (Conoce a tu Cliente) y AML (Anti-Lavado de Dinero).
+Esta API proporciona una forma simple y eficiente de verificar si una persona o entidad aparece en la lista de sanciones de las Naciones Unidas. Al enviar información de identificación como el tipo de documento y el número de documento, los usuarios pueden determinar rápidamente si un individuo u organización está sujeto a sanciones in…
 
 ### Headers
 
-| Nombre        | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-> **INFO**
-Para consultar la lista completa de **Tipos de Documento** soportados y sus parámetros obligatorios específicos, visita la guía de [Tipos de Documento](/verifik-es/verificacion-antecendentes/tipos-documento).
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | No | — | Tipo de documento que deseas solicitar Example: `CC`. |
+| `documentNumber` | `string` | No | — | Número de documento a consultar, sin espacios ni puntos Example: `80251972`. |
+| `fullName` | `string` | No | — | En lugar de documentType y documentNumber, puedes pasar el nombre directamente de la persona/empresa |
 
-| Nombre           | Tipo   | Requerido | Descripción                                                                                          |
-| ---------------- | ------ | --------- | ---------------------------------------------------------------------------------------------------- |
-| `documentType`   | string | No        | Tipo de documento que deseas solicitar                                                               |
-| `documentNumber` | string | No        | Número de documento a consultar, sin espacios ni puntos                                              |
-| `fullName`       | string | No        | En lugar de documentType y documentNumber, puedes pasar el nombre directamente de la persona/empresa |
+### Example Query
 
-### Solicitud
-
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/onu",
-  params: { documentType: "CC", documentNumber: "80251972" },
-  headers: {
-    Accept: "application/json",
-    Authorization: "jwt <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "80251972"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "JWT token"
-}
-
-conn.request("GET", "/v2/onu?fullName=", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-import Foundation
-
-let headers = [
-  "Accept": "application/json",
-  "Authorization": "JWT token"
-]
-
-let request = NSMutableURLRequest(url: NSURL(string: "https://api.verifik.co/v2/onu?fullName=")! as URL,
-                                        cachePolicy: .useProtocolCachePolicy,
-                                    timeoutInterval: 10.0)
-request.httpMethod = "GET"
-request.allHTTPHeaderFields = headers
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/onu?fullName=', [
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'JWT token',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -138,7 +45,10 @@ echo $response->getBody();
     "fullName": "MATEO VERIFIK",
     "firstName": "MATEO",
     "lastName": "VERIFIK",
-    "arrayName": ["MATEO", "VERIFIK"],
+    "arrayName": [
+      "MATEO",
+      "VERIFIK"
+    ],
     "foundInONU": true
   },
   "signature": {
@@ -166,6 +76,11 @@ echo $response->getBody();
 }
 ```
 
+> **INFO**
+Para consultar la lista completa de **Tipos de Documento** soportados y sus parámetros obligatorios específicos, visita la guía de [Tipos de Documento](/verifik-es/verificacion-antecendentes/tipos-documento).
+
+## Referencia de API
+
 ### Características
 
 - **Verificación de Sanciones ONU**: Verificar si personas o entidades están listadas en las listas de sanciones de la ONU
@@ -181,3 +96,13 @@ echo $response->getBody();
 - **Cumplimiento Internacional**: Asegurar que las operaciones comerciales cumplan con las sanciones de las Naciones Unidas verificando la identidad de individuos y entidades
 - **Evaluación de Riesgos**: Reducir riesgos financieros y reputacionales identificando personas u organizaciones sancionadas antes de participar en transacciones
 - **Requisitos Regulatorios**: Esencial para industrias como banca, finanzas y seguros para cumplir con estándares regulatorios globales KYC y AML
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/onu
+```
+
+- Query params: `documentType`, `documentNumber`, `fullName`

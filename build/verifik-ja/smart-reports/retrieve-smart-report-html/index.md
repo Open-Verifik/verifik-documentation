@@ -1,165 +1,13 @@
 # Smart Report HTML を取得する
 
 > レンダリング済みのレポート HTML、バッチ行データ、および任意の検証スコアを JSON エンベロープ内で取得します。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/smart-reports/retrieve-smart-report-html/
-`SmartReport` のレンダリング済み HTML を、リンクされた `batchId`、`templateId`、`rowIndex`、任意の `verificationScore`、および対応する `row` ペイロード（`rowIndex`、`status`、`inputData`、`results`、`errors`）とともに取得します。
 
-**重要**: このエンドポイントは `Content-Type: application/json` で応答し、生の `text/html` ドキュメントではなく、`data.html` 内に HTML 文字列を返します。
+### Endpoint
 
-### エンドポイント
+**GET** `https://api.verifik.co/v2/smart-reports/{id}/html`
 
-```
-GET https://api.verifik.co/v2/smart-reports/{id}/html
-```
-
-このエンドポイントは、お客様自身のクライアント別 `Authorization: Bearer ` を使用して Smart-Agent プロキシ経由の `https://ai.verifik.co/v2/smart-reports/{id}/html` からも利用できます。共有 x402 による実行は `403 Forbidden` でブロックされます。
-
-### ヘッダー
-
-| 名前 | 値 | 説明 |
-| --- | --- | --- |
-| `Accept` | `application/json` | JSON エンベロープ形式のレスポンス。 |
-| `Authorization` | `Bearer ` | クライアント単位の JWT（`authUser.clientId`）。 |
-
-### パラメータ
-
-| 名前 | 場所 | 型 | 必須 | 説明 |
-| --- | --- | --- | --- | --- |
-| `id` | `path` | string | **はい** | `SmartReport` ObjectId。 |
-| `rowIndex` | `query` | integer | いいえ | 0 始まりの行インデックス（`>= 0`）。 |
-| `preview` | `query` | boolean | いいえ | `true` の場合はプレビューモードでレンダリングします。 |
-| `score` | `query` | boolean | いいえ | `verificationScore` を計算して `data` に含めるかどうか。 |
-| `scoreProfile` | `query` | string | いいえ | `score` が有効な場合に使用するスコアリングプロファイル識別子（最大 `64` 文字）。 |
-
-### リクエスト
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const id = "6801a2b3c4d5e6f7a8b9c0d1";
-  const { data } = await axios.get(`https://api.verifik.co/v2/smart-reports/${id}/html`, {
-    params: {
-      rowIndex: 0,
-      preview: false,
-      score: true,
-    },
-    headers: {
-      Accept: "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-    },
-  });
-
-  console.log({
-    reportId: data.data.reportId,
-    htmlLength: data.data.html.length,
-    rowStatus: data.data.row?.status,
-  });
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$id = "6801a2b3c4d5e6f7a8b9c0d1";
-$query = http_build_query([
-    "rowIndex" => 0,
-    "preview" => "false",
-    "score" => "true",
-]);
-
-$ch = curl_init("https://api.verifik.co/v2/smart-reports/" . $id . "/html?" . $query);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-report_id = "6801a2b3c4d5e6f7a8b9c0d1"
-url = f"https://api.verifik.co/v2/smart-reports/{report_id}/html"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-params = {
-    "rowIndex": 0,
-    "preview": False,
-    "score": True,
-}
-
-response = requests.get(url, params=params, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"net/url"
-	"os"
-)
-
-func main() {
-	id := "6801a2b3c4d5e6f7a8b9c0d1"
-	params := url.Values{}
-	params.Set("rowIndex", "0")
-	params.Set("preview", "false")
-	params.Set("score", "true")
-
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/smart-reports/"+id+"/html?"+params.Encode(), nil)
-	req.Header.Set("Accept", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
-}
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1/html?rowIndex=0&preview=false&score=true" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### レスポンス
-
-#### 200 OK
-
-```json
-{
-  "data": {
-    "reportId": "6801a2b3c4d5e6f7a8b9c0d1",
-    "batchId": "6801a2b3c4d5e6f7a8b9c0d3",
-    "templateId": "6801a2b3c4d5e6f7a8b9c0d2",
-    "rowIndex": 0,
-    "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\" /></head><body><h1>Verification Report</h1></body></html>",
+このエンドポイントは、お客様自身のクライアント別 Authorization: Bearer </head><body><h1>Verification Report</h1></body></html>",
     "verificationScore": {},
     "row": {
       "rowIndex": 0,
@@ -211,14 +59,9 @@ curl -X GET "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1/ht
 }
 ```
 
-#### 422
+`SmartReport` のレンダリング済み HTML を、リンクされた `batchId`、`templateId`、`rowIndex`、任意の `verificationScore`、および対応する `row` ペイロード（`rowIndex`、`status`、`inputData`、`results`、`errors`）とともに取得します。
 
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+**重要**: このエンドポイントは `Content-Type: application/json` で応答し、生の `text/html` ドキュメントではなく、`data.html` 内に HTML 文字列を返します。
 
 #### エラーコード
 
@@ -252,3 +95,14 @@ curl -X GET "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1/ht
 - [SmartReports Webhook](/verifik-ja/resources/smart-reports-webhooks)
 - [Smart Report PDF を生成する](/verifik-ja/smart-reports/generate-smart-report-pdf)
 - [Smart Report PDF をダウンロードする](/verifik-ja/smart-reports/download-smart-report-pdf)
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-reports/{id}/html
+```
+
+- Path params: `id`
+- Query params: `rowIndex`, `preview`, `score`, `scoreProfile`

@@ -3,130 +3,38 @@
 > Conduct background checks on Brazilian individuals using CPF
 > Canonical docs: https://docs.verifik.co/background-check/brazil/
 
-## API Reference
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/br/background-check
-```
+**GET** `https://api.verifik.co/v2/br/background-check`
 
-**Brazil individual background screening** using **CPF** and **date of birth**. A successful response includes identity-related fields and, when the data provider supplies it, a **base64-encoded PDF** report. Intended for **employment screening**, **due diligence**, and **compliance**; handle the PDF and metadata under your own legal and retention rules.
+Brazil individual background screening using CPF and date of birth. A successful response includes identity-related fields and, when the data provider supplies it, a base64-encoded PDF report. Intended for employment screening, due diligence, and compliance; handle the PDF and metadata under your own legal and retention rules.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-> **INFO**
-For the complete list of supported **Document Types** and their specific mandatory parameters, please visit the [Document Types](/background-check/document-types) guide.
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Document type. Allowed parameter: CPF. |
+| `documentNumber` | `string` | Yes | — | Document number of the person to consult. Example: `012.345.678-01`. |
+| `dateOfBirth` | `string` | Yes | — | Date of birth of the person to consult, valid format: dd/mm/yyyy. Example: `17/02/2002`. |
 
-| Name           | Type    | Required | Description                                    |
-| -------------- | ------- | -------- | ---------------------------------------------- |
-| `documentType` | string  | Yes      | Document type. Allowed parameter: CPF. |
-| `documentNumber` | string | Yes      | Document number of the person to consult. |
-| `dateOfBirth` | string | Yes      | Date of birth of the person to consult, valid format: dd/mm/yyyy. |
+### Example Query
 
-### Request
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/br/background-check',
-  params: {
-    documentType: 'CPF',
-    documentNumber: '012.345.678-01',
-    dateOfBirth: '17/02/2002'
-  },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CPF",
+  "documentNumber": "012.345.678-01",
+  "dateOfBirth": "17/02/2002"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "Bearer <your_token>"
-}
-
-conn.request("GET", "/v2/br/background-check?documentType=CPF&documentNumber=012.345.678-01&dateOfBirth=17/02/2002", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/br/background-check?documentType=CPF&documentNumber=012.345.678-01&dateOfBirth=17/02/2002', [
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-#### Swift
-
-```swift
-import Foundation
-
-let headers = [
-  "Accept": "application/json",
-  "Authorization": "Bearer <your_token>"
-]
-
-let request = NSMutableURLRequest(url: NSURL(string: "https://api.verifik.co/v2/br/background-check?documentType=CPF&documentNumber=012.345.678-01&dateOfBirth=17/02/2002")! as URL,
-                                        cachePolicy: .useProtocolCachePolicy,
-                                    timeoutInterval: 10.0)
-request.httpMethod = "GET"
-request.allHTTPHeaderFields = headers
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -141,7 +49,9 @@ dataTask.resume()
     "dateOfBirth": "17/02/2002",
     "certificationNumber": "123456789",
     "canIssueReports": true,
-    "associatedNames": ["João Silva Santos"],
+    "associatedNames": [
+      "João Silva Santos"
+    ],
     "pdfReport": "base64_encoded_pdf_content",
     "status": "clear"
   },
@@ -156,8 +66,8 @@ dataTask.resume()
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -179,6 +89,11 @@ dataTask.resume()
 }
 ```
 
+> **INFO**
+For the complete list of supported **Document Types** and their specific mandatory parameters, please visit the [Document Types](/background-check/document-types) guide.
+
+## API Reference
+
 ### Features
 
 -   **CPF Verification**: Verify the authenticity of Brazilian CPF documents
@@ -186,3 +101,13 @@ dataTask.resume()
 -   **Structured Response**: Organized data format for easy integration
 -   **Multiple Programming Languages**: Support for JavaScript, Python, PHP, and Swift
 -   **Error Handling**: Comprehensive error responses for various scenarios
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/br/background-check
+```
+
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`

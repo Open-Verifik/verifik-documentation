@@ -27,6 +27,8 @@ Use this skill when chaining multiple country/compliance checks into one workflo
 
 ## Reference Docs (Markdown Mirrors)
 
+- SmartReports PDF Builder: `https://ai.verifik.co/smart-reports/builder`
+- SmartBatch Runs & Configs: `https://ai.verifik.co/smart-reports/batch`
 - SmartReports Guide: `https://docs.verifik.co/smart-reports.md`
 - Run a SmartReport: `https://docs.verifik.co/smart-reports/run-a-smart-report.md`
 - Headless API Guide: `https://docs.verifik.co/smart-reports/headless-api-guide.md`

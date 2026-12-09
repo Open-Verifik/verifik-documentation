@@ -1,63 +1,38 @@
 # SISCONMP — Formations transport matières dangereuses
 
 > Historique des formations SISCONMP pour conducteurs de matières dangereuses.
-
 > Canonical docs: https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods/
-### Point d'accès
 
-```
-https://api.verifik.co/v2/co/sisconmp/trainings
-```
+### Endpoint
 
-Ce service permet de récupérer les formations enregistrées dans le SISCONMP (système de contrôle du personnel transportant des matières dangereuses) en Colombie. By providing the participant's document number and document type, you can access detailed information about their training including educational institution, training name, expedition and expiration dates, and license status.
+**GET** `https://api.verifik.co/v2/co/sisconmp/trainings`
 
-### En-têtes
+Ce service permet de récupérer les formations enregistrées dans le SISCONMP (système de contrôle du personnel transportant des matières dangereuses) en Colombie. By providing the participant's document number and document type, you can access detailed information about their training including educational institution, training name, ex…
 
-| Nom | Valeur |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+### Headers
 
-### Paramètres
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| Nom | Type | Requis | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Oui | Type de document. Valeurs autorisées: `CC`, `CE`, `PA`. |
-| `documentNumber` | string | Oui | Numéro de document du conducteur, sans espaces ni points. |
+### Query Parameters
 
-### Requête
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Type de document. Valeurs autorisées: CC, CE, PA. Values: `CC`, `CE`, `PA`. |
+| `documentNumber` | `string` | Yes | — | Numéro de document du conducteur, sans espaces ni points. Example: `123456789`. |
 
-#### Node.js
+### Example Query
 
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/sisconmp/trainings", {
-  params: {
-    documentType: "CC",
-    documentNumber: "123456789"
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/sisconmp/trainings"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Réponse
+### Sample Responses
 
 #### 200
 
@@ -87,7 +62,10 @@ print(r.json())
     "typeTraining": "CURSO BASICO",
     "typeVehicle": ""
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "July 13, 2023 4:05 PM"}
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "July 13, 2023 4:05 PM"
+  }
 }
 ```
 
@@ -95,8 +73,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -116,3 +94,13 @@ print(r.json())
 - Training certificates have specific expiration dates that must be renewed.
 - License numbers are typically the same as the document number.
 - "inactive: No" indicates the training record is currently active.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/sisconmp/trainings
+```
+
+- Query params: `documentType`, `documentNumber`

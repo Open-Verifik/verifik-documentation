@@ -4,6 +4,7 @@ title: Unión Europea — Sanciones Financieras Consolidadas (FSF)
 description: Verificación de sanciones financieras consolidadas de la Unión Europea (Base de datos FSF) gestionadas por el SEAE (EEAS) y la Comisión Europea (DG FISMA).
 sidebar_label: 🇪🇺 Unión Europea — Sanciones Financieras (FSF)
 slug: /background-check/international/eu-financial-sanctions
+hide_table_of_contents: true
 keywords:
   - v2/eu-financial-sanctions
   - /v2/eu-financial-sanctions
@@ -13,10 +14,114 @@ keywords:
   - eeas sanctions
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Unión Europea — Sanciones Financieras Consolidadas (FSF)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/eu-financial-sanctions"
+	title="Unión Europea — Sanciones Financieras Consolidadas (FSF)"
+	summary="Verificación de sanciones financieras consolidadas de la Unión Europea (Base de datos FSF) gestionadas por el SEAE (EEAS) y la Comisión Europea (DG FISMA)."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato de respuesta JSON"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "Token JWT de autenticación en Verifik"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "fullName",
+			"type": "string",
+			"required": "conditional",
+			"description": "Nombre completo de la persona o razón social de la entidad. Requerido si no se envían datos de documento.",
+			"example": "MARIA ELENA LOPEZ GARCIA"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "Número de documento de identidad o registro tributario. Requerido si no se envía fullName."
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "Tipo de documento (ej. PAS, CC, DNI, NIT). Predeterminado: CC.",
+			"default": "CC"
+		}
+	]}
+	sampleQuery={{"fullName":"MARIA ELENA LOPEZ GARCIA"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Sanción Financiera Encontrada)",
+			"body": {
+				"data": {
+					"fullName": "MARIA ELENA LOPEZ GARCIA",
+					"firstName": "MARIA",
+					"lastName": "LOPEZ GARCIA",
+					"foundInEUFinancialSanctions": true,
+					"details": {
+						"id": "NK-EU-FSF-001",
+						"name": "MARIA ELENA LOPEZ GARCIA",
+						"schema": "Person",
+						"aliases": "EU SANCTIONS ALIAS",
+						"birthDate": "1980-05-12",
+						"countries": "eu",
+						"addresses": "Rue de la Loi 175, 1048 Brussels, Belgium",
+						"identifiers": "FSF-12345",
+						"programs": "EU-GLOBAL",
+						"sanctions": "Council Regulation (EU) 2020/1998",
+						"firstSeen": "2020-12-07T00:00:00",
+						"lastSeen": "2026-10-30T00:00:00"
+					}
+				},
+				"signature": {
+					"dateTime": "2026-10-30 20:50:00",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200 (Sin Registros / Limpio)",
+			"body": {
+				"data": {
+					"fullName": "JUAN PEREZ",
+					"firstName": "JUAN",
+					"lastName": "PEREZ",
+					"foundInEUFinancialSanctions": false,
+					"details": {}
+				},
+				"signature": {
+					"dateTime": "2026-10-30 20:50:00",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409 (Faltan Parámetros)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "Either fullName or documentNumber must be provided"
+			}
+		}
+	]}
+/>
 
 La **Base de Datos de Sanciones Financieras Consolidadas de la Unión Europea (EU FSF)** es el registro oficial administrado por el **Servicio Europeo de Acción Exterior (SEAE / EEAS)** y la Dirección General de Estabilidad Financiera, Servicios Financieros y Unión de los Mercados de Capitales (**DG FISMA**).
 
@@ -32,161 +137,22 @@ Contiene a todas las personas físicas, jurídicas, entidades y organismos sujet
 
 ---
 
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/eu-financial-sanctions
-```
-
-### Headers
-
-| Nombre | Valor | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `Accept` | `application/json` | Sí | Formato de respuesta JSON |
-| `Authorization` | `Bearer <token>` | Sí | Token JWT de autenticación en Verifik |
-
-### Parameters
-
-| Parámetro | Tipo | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `fullName` | string | **Condicional** | Nombre completo de la persona o razón social de la entidad. Requerido si no se envían datos de documento. |
-| `documentNumber` | string | **Condicional** | Número de documento de identidad o registro tributario. Requerido si no se envía fullName. |
-| `documentType` | string | No | Tipo de documento (ej. `PAS`, `CC`, `DNI`, `NIT`). Predeterminado: `CC`. |
-
----
-
-### Request
-
-<Tabs>
-  <TabItem value="javascript" label="Node.js (JavaScript)">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/eu-financial-sanctions",
-  params: {
-    fullName: "MARIA ELENA LOPEZ GARCIA",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(JSON.stringify(data, null, 2));
-} catch (error) {
-  console.error("Error al consultar sanciones UE:", error.response?.data || error.message);
-}
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/eu-financial-sanctions"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>"
-}
-params = {
-    "fullName": "MARIA ELENA LOPEZ GARCIA"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-  </TabItem>
-  <TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/eu-financial-sanctions?fullName=MARIA%20ELENA%20LOPEZ%20GARCIA" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <tu_token>"
-```
-
-  </TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-  <TabItem value="200-found" label="200 (Sanción Financiera Encontrada)">
-
-```json
-{
-  "data": {
-    "fullName": "MARIA ELENA LOPEZ GARCIA",
-    "firstName": "MARIA",
-    "lastName": "LOPEZ GARCIA",
-    "foundInEUFinancialSanctions": true,
-    "details": {
-      "id": "NK-EU-FSF-001",
-      "name": "MARIA ELENA LOPEZ GARCIA",
-      "schema": "Person",
-      "aliases": "EU SANCTIONS ALIAS",
-      "birthDate": "1980-05-12",
-      "countries": "eu",
-      "addresses": "Rue de la Loi 175, 1048 Brussels, Belgium",
-      "identifiers": "FSF-12345",
-      "programs": "EU-GLOBAL",
-      "sanctions": "Council Regulation (EU) 2020/1998",
-      "firstSeen": "2020-12-07T00:00:00",
-      "lastSeen": "2026-10-30T00:00:00"
-    }
-  },
-  "signature": {
-    "dateTime": "2026-10-30 20:50:00",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="200-clean" label="200 (Sin Registros / Limpio)">
-
-```json
-{
-  "data": {
-    "fullName": "JUAN PEREZ",
-    "firstName": "JUAN",
-    "lastName": "PEREZ",
-    "foundInEUFinancialSanctions": false,
-    "details": {}
-  },
-  "signature": {
-    "dateTime": "2026-10-30 20:50:00",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409 (Faltan Parámetros)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "Either fullName or documentNumber must be provided"
-}
-```
-
-  </TabItem>
-</Tabs>
-
----
-
 ## Perfiles de Prueba Sandbox
 
 | Consulta de Sujeto | Endpoint | Resultado Esperado |
 | :--- | :--- | :--- |
 | Documento impar `10000001` | `/v2/eu-financial-sanctions` | Sanción registrada (`foundInEUFinancialSanctions: true`). |
 | Documento par `10000002` | `/v2/eu-financial-sanctions` | Registro limpio (`foundInEUFinancialSanctions: false`). |
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/eu-financial-sanctions
+```
+
+- Query params: `fullName`, `documentNumber`, `documentType`
+
+</details>

@@ -15,9 +15,9 @@ import { Card } from '@site/src/components/Card';
 <div className="docs-intro-highlight">
   <div>
     <strong>Try the catalog</strong>
-    <span>Open the Smart-Agent portal, select an endpoint, and test it with account-scoped credentials.</span>
+    <span>Open the SmartCheck API Playground, select an endpoint, and test it with account-scoped credentials.</span>
   </div>
-  <a href="https://ai.verifik.co">Open SmartCheck <span aria-hidden="true">→</span></a>
+  <a href="https://ai.verifik.co/postman" target="_blank" rel="noreferrer">Open SmartCheck <span aria-hidden="true">→</span></a>
 </div>
 
 ## One catalog, four ways to use it
@@ -27,8 +27,8 @@ import { Card } from '@site/src/components/Card';
     <Card
       eyebrow="Explore"
       title="SmartCheck"
-      description="Search, filter, test, and inspect individual verification APIs in the Smart-Agent portal."
-      link="https://ai.verifik.co"
+      description="Search, filter, test, and inspect individual verification APIs in the SmartCheck API Playground."
+      link="https://ai.verifik.co/postman"
       cta="Open SmartCheck"
     />
   </div>
@@ -78,8 +78,8 @@ import { Card } from '@site/src/components/Card';
 
 1. Choose a country and verification capability.
 2. Open the endpoint guide and review the required document type and input fields.
-3. Create or reuse a token in [Smart-Agent](https://ai.verifik.co).
-4. Run the check interactively in SmartCheck.
+3. Create or reuse a token in [Smart-Agent Settings → API Keys](https://ai.verifik.co/settings/api-key).
+4. Run the check interactively in the [SmartCheck API Playground](https://ai.verifik.co/postman) or [SmartCheck AI Chat](https://ai.verifik.co/chat).
 5. Use the documented REST route from your backend or connect MCP for agent-assisted discovery.
 6. Review the response envelope, errors, pricing metadata, and source-specific limitations before production.
 

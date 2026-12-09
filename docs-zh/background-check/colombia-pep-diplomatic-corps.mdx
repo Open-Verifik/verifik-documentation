@@ -4,6 +4,7 @@ title: "哥伦比亚 — PEP 外交使团"
 description: "筛查派驻哥伦比亚的外交使团。"
 sidebar_label: "哥伦比亚 — PEP 外交使团"
 slug: "/background-check/colombia-pep-diplomatic-corps"
+hide_table_of_contents: true
 keywords:
   - "v2/co/pep/cuerpo-diplomatico"
   - "/v2/co/pep/cuerpo-diplomatico"
@@ -13,10 +14,129 @@ keywords:
   - "colombia_api_pep_cuerpo_diplomatico"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # 哥伦比亚 — PEP 外交使团
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/pep/cuerpo-diplomatico"
+	title="哥伦比亚 — PEP 外交使团"
+	summary="命中时 isPEP 为 true，且 isDiplomat 为 true。只是不在本名录中是 HTTP 200，isPEP 为 false，matches 为空。不是 404。"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "fullName",
+			"type": "string",
+			"required": "conditional",
+			"description": "只发姓名即可。名录有这些字段时也接受 partyName、entityName 或 country。",
+			"example": "MARIA LOPEZ"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "标识 4 到 30 个字符。",
+			"example": "80123456"
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "可选：CC、NIT、CE、PAS、TI、CD。",
+			"example": "CC"
+		}
+	]}
+	sampleQuery={{"fullName":"MARIA LOPEZ","documentNumber":"80123456","documentType":"CC"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200（找到记录）",
+			"body": {
+				"data": {
+					"fullName": "MARIA LOPEZ",
+					"documentNumber": "80123456",
+					"isPEP": true,
+					"isDiplomat": true,
+					"matches": [
+						{
+							"fullName": "MARIA LOPEZ"
+						}
+					]
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409（缺少参数）",
+			"body": {
+				"code": "MissingParameter",
+				"message": "At least one search parameter (documentNumber, fullName, partyName, entityName, or country) must be provided."
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-2",
+			"label": "200（未命中）",
+			"body": {
+				"data": {
+					"fullName": "CLEAN NAME",
+					"isPEP": false,
+					"isDiplomat": false,
+					"matches": []
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401（未授权）",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500（数据源不可用）",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official source is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 筛查派驻哥伦比亚的外交使团。
 
@@ -36,171 +156,6 @@ import TabItem from "@theme/TabItem";
 ---
 
 ## API 参考
-
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/co/pep/cuerpo-diplomatico
-```
-
-命中时 `isPEP` 为 true，且 `isDiplomat` 为 true。只是不在本名录中是 HTTP 200，`isPEP` 为 false，`matches` 为空。不是 404。
-
-### Headers
-
-| 名称 | 值 | 说明 |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | 请求格式 |
-| Accept | `application/json` | 响应格式 |
-| Authorization | `Bearer <token>` | 客户端 JWT |
-
-### Parameters
-
-| 名称 | 类型 | 必填 | 示例 | 说明 |
-| :--- | :--- | :--- | :--- | :--- |
-| `fullName` | string | **条件必填** | `MARIA LOPEZ` | 只发姓名即可。名录有这些字段时也接受 `partyName`、`entityName` 或 `country`。 |
-| `documentNumber` | string | **条件必填** | `80123456` | 标识 4 到 30 个字符。 |
-| `documentType` | string | 否 | `CC` | 可选：`CC`、`NIT`、`CE`、`PAS`、`TI`、`CD`。 |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/pep/cuerpo-diplomatico",
-  params: {
-    fullName: "MARIA LOPEZ",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/pep/cuerpo-diplomatico"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "fullName": "MARIA LOPEZ",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/pep/cuerpo-diplomatico?fullName=MARIA%20LOPEZ" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200（找到记录）">
-
-```json
-{
-  "data": {
-    "fullName": "MARIA LOPEZ",
-    "documentNumber": "80123456",
-    "isPEP": true,
-    "isDiplomat": true,
-    "matches": [
-      {
-        "fullName": "MARIA LOPEZ"
-      }
-    ]
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409（缺少参数）">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "At least one search parameter (documentNumber, fullName, partyName, entityName, or country) must be provided."
-}
-```
-
-</TabItem>
-<TabItem value="200-miss" label="200（未命中）">
-
-```json
-{
-  "data": {
-    "fullName": "CLEAN NAME",
-    "isPEP": false,
-    "isDiplomat": false,
-    "matches": []
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401（未授权）">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500（数据源不可用）">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official source is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### 说明
 
@@ -222,3 +177,16 @@ curl -X GET "https://api.verifik.co/v2/co/pep/cuerpo-diplomatico?fullName=MARIA%
 | 未知的值 | `fullName: "CLEAN NAME"` | isPEP 为 false 的 200。单纯未命中不是 404。 |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/pep/cuerpo-diplomatico
+```
+
+- Query params: `fullName`, `documentNumber`, `documentType`
+
+</details>

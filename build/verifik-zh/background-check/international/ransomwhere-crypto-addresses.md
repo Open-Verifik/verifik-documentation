@@ -3,107 +3,41 @@
 > 用地址对照 ransomwhe.re 的勒索软件地址名单。把地址放在 fullName。
 > Canonical docs: https://docs.verifik.co/verifik-zh/background-check/international/ransomwhere-crypto-addresses/
 
-用地址对照 ransomwhe.re 的勒索软件地址名单。把地址放在 fullName。
-
-## 调用返回的内容
-
-- `foundInCryptoRansomwhere`
-- 命中时的 `details`
-- `fullName`
-
-## 使用场景
-
-- 付款或准入前筛查。
-- 把 false 标志当作干净的 200。
-- 发送名称，或证件类型加号码。
-
----
-
-## API 参考
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/crypto/ransomwhere
-```
+**GET** `https://api.verifik.co/v2/crypto/ransomwhere`
 
-命中时 `foundInCryptoRansomwhere` 为 true 并填写 `details`。不在名单上是 HTTP 200，`foundInCryptoRansomwhere` 为 false，`details` 为空。
+命中时 foundInCryptoRansomwhere 为 true 并填写 details。不在名单上是 HTTP 200，foundInCryptoRansomwhere 为 false，details 为空。
 
 ### Headers
 
-| 名称 | 值 | 说明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | 请求格式 |
-| Accept | `application/json` | 响应格式 |
-| Authorization | `Bearer <token>` | 客户端 JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 名称 | 类型 | 必填 | 示例 | 说明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | string | **条件必填** | `SAMPLE NAME` | 名称。钱包名单则放地址。只发它即可。 |
-| `documentType` | string | **条件必填** | `CPF` | 省略 `fullName` 时必须与 `documentNumber` 一起发送。无姓名的 CPF 还需要 `dateOfBirth`。 |
-| `documentNumber` | string | **条件必填** | `12345678901` | 省略 `fullName` 时与 `documentType` 一起发送的至少 5 个字符的标识。 |
-| `dateOfBirth` | string | **条件必填** | `1990-01-15` | 省略 `fullName` 且为 CPF、CI、CCPA、DUI 或 CCUY 时必填。 |
+| `fullName` | `string` | Conditional | — | 名称。钱包名单则放地址。只发它即可。 Example: `SAMPLE NAME`. |
+| `documentType` | `string` | Conditional | — | 省略 fullName 时必须与 documentNumber 一起发送。无姓名的 CPF 还需要 dateOfBirth。 |
+| `documentNumber` | `string` | Conditional | — | 省略 fullName 时与 documentType 一起发送的至少 5 个字符的标识。 Example: `12345678901`. |
+| `dateOfBirth` | `string` | Conditional | — | 省略 fullName 且为 CPF、CI、CCPA、DUI 或 CCUY 时必填。 Example: `1990-01-15`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/crypto/ransomwhere",
-  params: {
-    fullName: "bc1qexampleaddress000000000000000000000",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "fullName": "bc1qexampleaddress000000000000000000000",
+  "documentType": "CPF",
+  "documentNumber": "12345678901",
+  "dateOfBirth": "1990-01-15"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/crypto/ransomwhere"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "fullName": "bc1qexampleaddress000000000000000000000",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/crypto/ransomwhere?fullName=bc1qexampleaddress000000000000000000000" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200（找到记录）
 
@@ -166,7 +100,23 @@ curl -X GET "https://api.verifik.co/v2/crypto/ransomwhere?fullName=bc1qexamplead
 }
 ```
 
+用地址对照 ransomwhe.re 的勒索软件地址名单。把地址放在 fullName。
+
+## 调用返回的内容
+
+- `foundInCryptoRansomwhere`
+- 命中时的 `details`
+- `fullName`
+
+## 使用场景
+
+- 付款或准入前筛查。
+- 把 false 标志当作干净的 200。
+- 发送名称，或证件类型加号码。
+
 ---
+
+## API 参考
 
 ### 说明
 
@@ -188,3 +138,13 @@ curl -X GET "https://api.verifik.co/v2/crypto/ransomwhere?fullName=bc1qexamplead
 | 未知的值 | `fullName: "CLEAN SAMPLE"` | 只是不在名单上时 foundInCryptoRansomwhere 为 false 的 200。 |
 
 401 when the bearer token is missing or rejected.
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/crypto/ransomwhere
+```
+
+- Query params: `fullName`, `documentType`, `documentNumber`, `dateOfBirth`

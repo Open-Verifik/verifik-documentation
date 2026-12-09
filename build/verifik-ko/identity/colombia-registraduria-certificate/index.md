@@ -1,81 +1,60 @@
 # 🇨🇴 콜롬비아 — 선거청 신분증 유효성 증명서(CC)
 
 > CC 번호·발급일로 Registraduría 공식 유효성 증명서(PDF)를 조회합니다.
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/identity/colombia-registraduria-certificate/
-### 엔드포인트
 
-```
-GET https://api.verifik.co/v2/co/registraduria/certificado
-```
+### Endpoint
 
-**CC(시민권 신분증)** 전용입니다. 프로덕션은 **`documentType=CC`**, **`documentNumber`**, 발급일 **`date`**(`DD/MM/YYYY`)를 요구합니다. 동일 필드로 **`POST`** JSON 도 지원합니다.
+**GET** `https://api.verifik.co/v2/co/registraduria/certificado`
 
-### 헤더(Headers)
+CC(시민권 신분증) 전용입니다. 프로덕션은 documentType=CC, documentNumber, 발급일 date(DD/MM/YYYY)를 요구합니다. 동일 필드로 POST JSON 도 지원합니다.
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+### Headers
 
-### 매개변수(Parameters)
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentType` | string | yes | **`CC`** 여야 합니다. |
-| `documentNumber` | string | yes | 공백·구두점 없는 CC 번호. |
-| `date` | string | yes | 문서 **발급일** **`DD/MM/YYYY`**. |
+### Query Parameters
 
-### 요청(Request)
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | CC 여야 합니다. |
+| `documentNumber` | `string` | Yes | — | 공백·구두점 없는 CC 번호. Example: `123456789`. |
+| `date` | `string` | Yes | — | 문서 발급일 DD/MM/YYYY. Example: `10/10/2020`. |
 
-#### Node.js
+### Example Query
 
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/registraduria/certificado", {
-	params: { documentType: "CC", documentNumber: "123456789", date: "10/10/2020" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789",
+  "date": "10/10/2020"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/registraduria/certificado"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789", "date": "10/10/2020"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### 응답(Response)
+### Sample Responses
 
 #### 200
 
 ```json
 {
-	"data": {
-		"codigoVerificacion": "ABC123XYZ",
-		"novedad": "VIGENTE",
-		"pdfBase64": "JVBERi0xLjQK...",
-		"documento": {
-			"cedula": "123456789",
-			"fechaExpedicion": "10/10/2020",
-			"lugarExpedicion": "BOGOTA D.C.",
-			"nombre": "JUAN PEREZ"
-		}
-	},
-	"signature": {
-		"dateTime": "August 23, 2022 11:42 AM",
-		"message": "Certified by Verifik.co"
-	}
+  "data": {
+    "codigoVerificacion": "ABC123XYZ",
+    "novedad": "VIGENTE",
+    "pdfBase64": "JVBERi0xLjQK...",
+    "documento": {
+      "cedula": "123456789",
+      "fechaExpedicion": "10/10/2020",
+      "lugarExpedicion": "BOGOTA D.C.",
+      "nombre": "JUAN PEREZ"
+    }
+  },
+  "signature": {
+    "dateTime": "August 23, 2022 11:42 AM",
+    "message": "Certified by Verifik.co"
+  }
 }
 ```
 
@@ -83,8 +62,8 @@ print(r.json())
 
 ```json
 {
-	"code": "NotFound",
-	"message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -92,8 +71,8 @@ print(r.json())
 
 ```json
 {
-	"code": "MissingParameter",
-	"message": "date format required: DD/MM/YYYY\n"
+  "code": "MissingParameter",
+  "message": "date format required: DD/MM/YYYY\n"
 }
 ```
 
@@ -102,3 +81,13 @@ print(r.json())
 - **`date`** 는 **발급일**입니다 (생년월일 아님).
 - **`GET`** / **`POST`** 동일 처리.
 - **pdfBase64** 등은 민감정보입니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/registraduria/certificado
+```
+
+- Query params: `documentType`, `documentNumber`, `date`

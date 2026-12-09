@@ -3,7 +3,11 @@ id: paraguay
 title: 巴拉圭公民
 description: 使用 Verifik 的 KYC API 核验巴拉圭个人身份。直接对接官方数据源，在数秒内完成个人数据核验。
 slug: /identity/paraguay
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,12 +23,72 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # 巴拉圭身份核验
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/py/cic"
+	title="巴拉圭公民"
+	summary="使用 documentNumber（CIC 证件号码）核验巴拉圭公民身份。返回基于官方记录的关键字段，可用于 KYC 与 合规。"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "CIC 证件号码。",
+			"example": "1234567"
+		}
+	]}
+	sampleQuery={{"documentNumber":"1234567"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentNumber": "1234567",
+					"firstName": "Fernando",
+					"lastName": "Silva",
+					"fullName": "Fernando Silva"
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "January 16, 2024 3:44 PM"
+				},
+				"id": "PY001"
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-1",
+			"label": "400",
+			"body": {
+				"message": "Invalid document number",
+				"code": "INVALID_DOCUMENT"
+			}
+		}
+	]}
+/>
 
 Verifik 的身份核验 API 可基于政府官方数据对巴拉圭公民进行身份核实。该接口旨在简化您的 KYC（了解您的客户）流程、防范欺诈，并轻松满足合规要求。
 
@@ -40,89 +104,6 @@ Verifik 的身份核验 API 可基于政府官方数据对巴拉圭公民进行�
 通过验证这些信息，您可以确信对接的人员真实存在并持有有效证件，从而显著降低身份冒用与欺诈风险。
 
 ## API 参考
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/py/cic
-```
-
-使用 **`documentNumber`**（CIC 证件号码）核验巴拉圭公民身份。返回基于官方记录的关键字段，可用于 **KYC** 与 **合规**。
-
-### 请求头（Headers）
-
-| 名称           | 取值                |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
-
-### 参数（Parameters）
-
-| 名称              | 类型    | 必填 | 描述              |
-| ----------------- | ------- | ---- | ----------------- |
-| `documentNumber`  | string  | 是   | CIC 证件号码。    |
-
-### 请求（Request）
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/py/cic", {
-  params: { documentNumber: "1234567" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/py/cic"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "1234567"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### 响应（Response）
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "documentNumber": "1234567",
-    "firstName": "Fernando",
-    "lastName": "Silva",
-    "fullName": "Fernando Silva"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "PY001"
-}
-```
-
-  </TabItem>
-  <TabItem value="400" label="400">
-
-```json
-{
-  "message": "Invalid document number",
-  "code": "INVALID_DOCUMENT"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### 备注
 
@@ -158,3 +139,16 @@ print(r.json())
 
 Verifik 是拉丁美洲领先的身份核验、合规与反欺诈平台。
 我们的 API 自动化 KYC、KYB、AML 与生物识别验证流程，将企业与哥伦比亚、墨西哥、秘鲁、智利、乌拉圭、阿根廷、巴西、巴拉圭及更多地区的官方数据源相连。
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/py/cic
+```
+
+- Query params: `documentNumber`
+
+</details>

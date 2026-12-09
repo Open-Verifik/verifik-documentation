@@ -3,72 +3,38 @@
 > Validate the identity of individuals in Brazil with Verifik's KYC API. Connect with official sources and verify personal data in seconds.
 > Canonical docs: https://docs.verifik.co/identity/brazil/
 
-Verifik's Identity Verification API helps you authenticate Brazilian citizens using the Cadastro de Pessoas Físicas (CPF). It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
-
-We built this integration for businesses that need a fast, secure, and automated way to confirm the true identity of users, employees, or customers.
-
-## What does this API validate?
-
-Our API connects directly with official records to validate:
-
--   **Full Name & CPF Number**: Supports *Cadastro de Pessoas Físicas* (CPF).
--   **Identity Match**: Confirms that the name provided matches the CPF number.
--   **Date of Birth Verification**: Validates the date of birth matches the official records.
-
-By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
-
-## API Reference
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/br/cedula
-```
+**GET** `https://api.verifik.co/v2/br/cedula`
 
-Confirms a Brazilian natural person’s **CPF** against official sources. Provide **CPF**, **date of birth** in `DD/MM/YYYY`, and the document number with or without separators; when the data matches, the response returns normalized name parts and identifiers. Built for **KYC**, **fraud prevention**, and **regulated onboarding**.
+Confirms a Brazilian natural person’s CPF against official sources. Provide CPF, date of birth in DD/MM/YYYY, and the document number with or without separators; when the data matches, the response returns normalized name parts and identifiers. Built for KYC, fraud prevention, and regulated onboarding.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name           | Type    | Required | Description                                    |
-| -------------- | ------- | -------- | ---------------------------------------------- |
-| `documentType` | string  | Yes      | Document type. Allowed value: `CPF`. |
-| `documentNumber` | string | Yes      | CPF number (with or without separators). |
-| `dateOfBirth` | string | Yes      | Date of birth in `DD/MM/YYYY` format. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Document type. Allowed value: CPF. Values: `CPF`. |
+| `documentNumber` | `string` | Yes | — | CPF number (with or without separators). Example: `012.345.678-01`. |
+| `dateOfBirth` | `string` | Yes | — | Date of birth in DD/MM/YYYY format. Example: `17/02/2002`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/br/cedula", {
-  params: { documentType: "CPF", documentNumber: "012.345.678-01", dateOfBirth: "17/02/2002" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "documentType": "CPF",
+  "documentNumber": "012.345.678-01",
+  "dateOfBirth": "17/02/2002"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/br/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CPF", "documentNumber": "012.345.678-01", "dateOfBirth": "17/02/2002"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -124,6 +90,8 @@ print(r.json())
 }
 ```
 
+#### 409 (2)
+
 ```json
 {
   "code": "MissingParameter",
@@ -131,35 +99,21 @@ print(r.json())
 }
 ```
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing dateOfBirth\n"
-}
-```
+Verifik's Identity Verification API helps you authenticate Brazilian citizens using the Cadastro de Pessoas Físicas (CPF). It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [CPF]"
-}
-```
+We built this integration for businesses that need a fast, secure, and automated way to confirm the true identity of users, employees, or customers.
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "dateOfBirth format required: DD/MM/YYYY\n"
-}
-```
+## What does this API validate?
 
-#### 404
+Our API connects directly with official records to validate:
 
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
+-   **Full Name & CPF Number**: Supports *Cadastro de Pessoas Físicas* (CPF).
+-   **Identity Match**: Confirms that the name provided matches the CPF number.
+-   **Date of Birth Verification**: Validates the date of birth matches the official records.
+
+By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
+
+## API Reference
 
 ### Notes
 
@@ -195,3 +149,13 @@ Our service is monitored 24/7 for availability and offers role-based access cont
 
 Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
 Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, and beyond.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/br/cedula
+```
+
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`

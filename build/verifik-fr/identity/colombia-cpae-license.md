@@ -3,106 +3,36 @@
 > Consulte la carte professionnelle d'administration des entreprises au CPAE par numéro d'identité.
 > Canonical docs: https://docs.verifik.co/verifik-fr/identity/colombia-cpae-license/
 
-La consultation de **licence CPAE** lit le Consejo Profesional de Administración de Empresas. `documentNumber` est obligatoire. `documentType` facultatif accepte `CC`, `CE`, `TI`, `PEP` ou `PPT`. Un résultat renvoie le nom, la profession et si la carte est enregistrée et active.
-
-## Ce que l'appel renvoie
-
-- `fullName` et `profession`
-- `entity` — CPAE
-- `status`, `isRegistered` et `isActive`
-
-## Cas d'usage
-
-- Contrôlez la carte d'administration à l'embauche.
-- Confirmez que la carte est encore active.
-- Conservez le libellé de profession du CPAE dans le dossier KYC.
-
----
-
-## Référence de l'API
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/cpae
-```
+**GET** `https://api.verifik.co/v2/co/cpae`
 
-La réponse contient `fullName`, `profession`, `entity`, `status`, `isRegistered` et `isActive`. Un numéro inconnu est un 404 `NotFound`.
+La réponse contient fullName, profession, entity, status, isRegistered et isActive. Un numéro inconnu est un 404 NotFound.
 
 ### Headers
 
-| Nom | Valeur | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Format de la requête |
-| Accept | `application/json` | Format de la réponse |
-| Authorization | `Bearer <votre_token>` | JWT client |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <votretoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Nom | Type | Requis | Exemple | Description |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Oui** | `80123456` | Numéro d'identité colombien, 5 à 15 caractères. `documentType` peut valoir `CC`, `CE`, `TI`, `PEP` ou `PPT`. |
+| `documentNumber` | `string` | Yes | — | Numéro d'identité colombien, 5 à 15 caractères. documentType peut valoir CC, CE, TI, PEP ou PPT. Example: `80123456`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/cpae",
-  params: {
-    documentType: "CC",
-    documentNumber: "52987654",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "52987654"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/cpae"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "CC",
-    "documentNumber": "52987654",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/cpae?documentType=CC&documentNumber=52987654" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Enregistrement trouvé)
 
@@ -161,7 +91,23 @@ curl -X GET "https://api.verifik.co/v2/co/cpae?documentType=CC&documentNumber=52
 }
 ```
 
+La consultation de **licence CPAE** lit le Consejo Profesional de Administración de Empresas. `documentNumber` est obligatoire. `documentType` facultatif accepte `CC`, `CE`, `TI`, `PEP` ou `PPT`. Un résultat renvoie le nom, la profession et si la carte est enregistrée et active.
+
+## Ce que l'appel renvoie
+
+- `fullName` et `profession`
+- `entity` — CPAE
+- `status`, `isRegistered` et `isActive`
+
+## Cas d'usage
+
+- Contrôlez la carte d'administration à l'embauche.
+- Confirmez que la carte est encore active.
+- Conservez le libellé de profession du CPAE dans le dossier KYC.
+
 ---
+
+## Référence de l'API
 
 ### Notes
 
@@ -183,3 +129,13 @@ curl -X GET "https://api.verifik.co/v2/co/cpae?documentType=CC&documentNumber=52
 | Valeur inconnue | `documentNumber: "000000000"` | 404 NotFound si le CPAE n'a pas de carte. |
 
 401 when the bearer token is missing or rejected.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cpae
+```
+
+- Query params: `documentNumber`

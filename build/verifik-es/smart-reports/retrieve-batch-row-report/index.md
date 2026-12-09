@@ -1,159 +1,54 @@
 # Recuperar reporte de fila de Smart Batch
 
 > Recupera un modelo de reporte de fila compuesto integrado (colombia_vehicle) con Verification Score opcional para una fila de lote.
-
 > Canonical docs: https://docs.verifik.co/verifik-es/smart-reports/retrieve-batch-row-report/
-Compone el modelo estructurado de reporte de fila para una sola fila (`rowIndex`) de un `SmartBatch`. Este endpoint ejecuta el compositor de reportes integrado de Verifik (`colombia_vehicle`) sobre las salidas de pasos almacenadas de la fila y adjunta opcionalmente un `verificationScore` cuando se pasa `score` o `scoreProfile`.
-
-Si la `BatchConfiguration` del lote no coincide con un compositor integrado, este endpoint devuelve `409 Conflict` (`no_report_composer_for_configuration`). Para plantillas de reporte personalizadas arbitrarias, usa en su lugar `POST /v2/smart-reports/run`, `GET /v2/smart-reports/{id}/html` o `/generate`. Consultar este endpoint no consume créditos.
 
 ### Endpoint
 
-```text
-GET https://api.verifik.co/v2/smart-batches/{id}/rows/{rowIndex}/report
-```
+**GET** `https://api.verifik.co/v2/smart-batches/{id}/rows/{rowIndex}/report`
 
-Este endpoint también es accesible a través del proxy de Smart-Agent en `https://ai.verifik.co/v2/smart-batches/{id}/rows/{rowIndex}/report` usando tu propio encabezado `Authorization: Bearer ` por cliente. La ejecución compartida x402 está bloqueada con `403 Forbidden`.
+Este endpoint también es accesible a través del proxy de Smart-Agent en https://ai.verifik.co/v2/smart-batches/{id}/rows/{rowIndex}/report usando tu propio encabezado Authorization: Bearer  por cliente. La ejecución compartida x402 está bloqueada con 403 Forbidden.
 
-### Encabezados
+### Headers
 
-| Nombre          | Valor                  | Descripción                                         |
-| --------------- | ---------------------- | --------------------------------------------------- |
-| `Content-Type`  | `application/json`     | Formato de carga útil de la solicitud.              |
-| `Authorization` | `Bearer ` | JWT delimitado al cliente (`authUser.clientId`).    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-### Parámetros de ruta
+### Path Parameters
 
-| Nombre     | Tipo   | Requerido | Descripción                                    |
-| ---------- | ------ | --------- | ---------------------------------------------- |
-| `id`       | string | Sí        | ObjectId de `SmartBatch`.                      |
-| `rowIndex` | number | Sí        | Índice en base `0` de la fila dentro del lote. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | ObjectId de SmartBatch. |
+| `rowIndex` | `number` | Yes | — | Índice en base 0 de la fila dentro del lote. |
 
-### Parámetros de consulta
+### Query Parameters
 
-| Nombre         | Tipo               | Requerido | Descripción |
-| -------------- | ------------------ | --------- | ----------- |
-| `score`        | boolean o string   | No        | Pasa `true` o `"1"` para calcular e incluir `verificationScore` en la respuesta. |
-| `scoreProfile` | string             | No        | Identificador del perfil de puntuación. Proporcionar `scoreProfile` también habilita `score`. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `score` | `boolean o string` | No | — | Pasa true o "1" para calcular e incluir verificationScore en la respuesta. |
+| `scoreProfile` | `string` | No | — | Identificador del perfil de puntuación. Proporcionar scoreProfile también habilita score. Example: `fleet_standard`. |
 
-### Solicitud
+### Example Path Parameters
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-  const rowIndex = 0;
-
-  const { data } = await axios.get(
-    `https://api.verifik.co/v2/smart-batches/${batchId}/rows/${rowIndex}/report`,
-    {
-      params: {
-        score: true,
-        scoreProfile: "fleet_standard",
-      },
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-$rowIndex = 0;
-$query = http_build_query([
-    "score" => "true",
-    "scoreProfile" => "fleet_standard",
-]);
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches/" . $batchId . "/rows/" . $rowIndex . "/report?" . $query);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-batch_id = "6801a2b3c4d5e6f7a8b9c0d3"
-row_index = 0
-url = f"https://api.verifik.co/v2/smart-batches/{batch_id}/rows/{row_index}/report"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-params = {
-    "score": "true",
-    "scoreProfile": "fleet_standard",
-}
-
-response = requests.get(url, params=params, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"net/url"
-	"os"
-)
-
-func main() {
-	batchID := "6801a2b3c4d5e6f7a8b9c0d3"
-	rowIndex := "0"
-	params := url.Values{}
-	params.Set("score", "true")
-	params.Set("scoreProfile", "fleet_standard")
-
-	endpoint := fmt.Sprintf("https://api.verifik.co/v2/smart-batches/%s/rows/%s/report?%s", batchID, rowIndex, params.Encode())
-	req, _ := http.NewRequest("GET", endpoint, nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456",
+  "rowIndex": "rowIndex_123456"
 }
 ```
 
-#### cURL
+### Example Query
 
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/rows/0/report?score=true&scoreProfile=fleet_standard" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
+```json
+{
+  "score": true,
+  "scoreProfile": "fleet_standard"
+}
 ```
 
-### Respuesta
+### Sample Responses
 
 #### 200 OK
 
@@ -252,32 +147,9 @@ curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/ro
 }
 ```
 
-#### 409 (Sin compositor)
+Compone el modelo estructurado de reporte de fila para una sola fila (`rowIndex`) de un `SmartBatch`. Este endpoint ejecuta el compositor de reportes integrado de Verifik (`colombia_vehicle`) sobre las salidas de pasos almacenadas de la fila y adjunta opcionalmente un `verificationScore` cuando se pasa `score` o `scoreProfile`.
 
-```json
-{
-  "message": "no_report_composer_for_configuration",
-  "code": "Conflict"
-}
-```
-
-#### 409 (MissingParameter)
-
-```json
-{
-  "message": "\"rowIndex\" must be a number",
-  "code": "MissingParameter"
-}
-```
-
-#### 422
-
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+Si la `BatchConfiguration` del lote no coincide con un compositor integrado, este endpoint devuelve `409 Conflict` (`no_report_composer_for_configuration`). Para plantillas de reporte personalizadas arbitrarias, usa en su lugar `POST /v2/smart-reports/run`, `GET /v2/smart-reports/{id}/html` o `/generate`. Consultar este endpoint no consume créditos.
 
 ### Notas
 
@@ -293,3 +165,14 @@ curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/ro
 - [Ejecutar un Smart Report](/verifik-es/smart-reports/run-a-smart-report)
 - [Recuperar un Smart Batch](/verifik-es/smart-reports/retrieve-a-smart-batch)
 - [Generar PDF de Smart Report](/verifik-es/smart-reports/generate-smart-report-pdf)
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-batches/{id}/rows/{rowIndex}/report
+```
+
+- Path params: `id`, `rowIndex`
+- Query params: `score`, `scoreProfile`

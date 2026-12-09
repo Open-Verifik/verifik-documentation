@@ -4,6 +4,7 @@ title: "Israel — Business & Corporate Registry Lookup (KYB)"
 description: "The Israel Business & Corporate Registry Lookup verifies a legal entity against the official business registry. Send the corporate registration or tax identifier (Company Number / HP) as `documentNumber`. Use it for KYB onboarding, vendor due diligence, and supplier screening."
 sidebar_label: "🇮🇱 Israel — Company Registry"
 slug: "/business-validation/israel-company-lookup"
+hide_table_of_contents: true
 keywords:
   - "v2/il/company"
   - "/v2/il/company"
@@ -13,10 +14,117 @@ keywords:
   - "israel_api_company_lookup"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Israel — Business & Corporate Registry Lookup (KYB)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/il/company"
+	title="Israel — Business & Corporate Registry Lookup (KYB)"
+	summary="Query the official business registry of Israel with documentNumber and an optional documentType. A successful payload includes the legal business name, registration status, incorporation date, the tax identifier (Company Number / HP), and the registered address. Run it in a KYB onboarding or vendor due-diligence workflow. The sample be…"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Request payload format"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Response format"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <yourtoken>",
+			"required": true,
+			"description": "Client JWT authentication token"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Official corporate registration number or tax ID (Company Number / HP).",
+			"example": "520000472"
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "Corporate document type or registry prefix. Accepted examples: HP. Omit it to send only the official number.",
+			"example": "HP"
+		}
+	]}
+	sampleQuery={{"documentType":"HP","documentNumber":"520000472"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Record found)",
+			"body": {
+				"data": {
+					"documentType": "HP",
+					"documentNumber": "520000472",
+					"businessName": "Example Ltd",
+					"status": "ACTIVE",
+					"incorporationDate": "2014-03-18",
+					"taxIdentifier": "520000472",
+					"address": {
+						"line1": "1 Example Street",
+						"locality": "Tel Aviv",
+						"postalCode": "6100001",
+						"country": "Israel"
+					}
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (Missing parameter)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404 (Not found)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (Unauthorized)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (Registry unavailable)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official registry is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 The **Israel Business & Corporate Registry Lookup** verifies a legal entity against the official business registry. Send the corporate registration or tax identifier (Company Number / HP) as `documentNumber`. Use it for KYB onboarding, vendor due diligence, and supplier screening.
 
@@ -40,167 +148,6 @@ The **Israel Business & Corporate Registry Lookup** verifies a legal entity agai
 
 ## API Reference
 
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/il/company
-```
-
-Query the official business registry of Israel with `documentNumber` and an optional `documentType`. A successful payload includes the legal business name, registration status, incorporation date, the tax identifier (Company Number / HP), and the registered address. Run it in a KYB onboarding or vendor due-diligence workflow. The sample below shows those fields. Live values, including the wording of `status`, come from the registry.
-
-### Headers
-
-| Name | Value | Description |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <your_token>` | Client JWT authentication token |
-
-### Parameters
-
-| Name | Type | Required | Example | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Yes** | `520000472` | Official corporate registration number or tax ID (Company Number / HP). |
-| `documentType` | string | No | `HP` | Corporate document type or registry prefix. Accepted examples: `HP`. Omit it to send only the official number. |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/il/company",
-  params: {
-    documentType: "HP",
-    documentNumber: "520000472",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/il/company"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "HP",
-    "documentNumber": "520000472",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/il/company?documentType=HP&documentNumber=520000472" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (Record found)">
-
-```json
-{
-  "data": {
-    "documentType": "HP",
-    "documentNumber": "520000472",
-    "businessName": "Example Ltd",
-    "status": "ACTIVE",
-    "incorporationDate": "2014-03-18",
-    "taxIdentifier": "520000472",
-    "address": {
-      "line1": "1 Example Street",
-      "locality": "Tel Aviv",
-      "postalCode": "6100001",
-      "country": "Israel"
-    }
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Missing parameter)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber"
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404 (Not found)">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (Unauthorized)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (Registry unavailable)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official registry is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
-
 ### Notes
 
 - **Identifier format.** The Israeli company number (ח.פ. / HP) is 9 digits. Send digits only, without spaces.
@@ -222,3 +169,16 @@ With the account in sandbox mode, the same parameters exercise this route. The t
 | **Unknown number** | `documentNumber: "000000000"` | 404 `NotFound` when the registry has no record for that number. |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/il/company
+```
+
+- Query params: `documentNumber`, `documentType`
+
+</details>

@@ -3,127 +3,37 @@
 > DEA background check service
 > Canonical docs: https://docs.verifik.co/background-check/international/dea-background-check/
 
-## API Reference
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/dea
-```
+**GET** `https://api.verifik.co/v2/dea`
 
-Screen individuals or entities against the U.S. Drug Enforcement Administration (DEA) watchlist using `documentType` and `documentNumber`, or `fullName`. The API returns whether a match was found and, when applicable, a URL to the official DEA record.
-
-**Note:** Dates (date of birth or expedition date) must be in `dd/mm/yyyy` format.
+Screen individuals or entities against the U.S. Drug Enforcement Administration (DEA) watchlist using documentType and documentNumber, or fullName. The API returns whether a match was found and, when applicable, a URL to the official DEA record.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-> **INFO**
-For the complete list of supported **Document Types** and their specific mandatory parameters, please visit the [Document Types](/background-check/document-types) guide.
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | No | — | The document type that you want to request. Example: `CC`. |
+| `documentNumber` | `string` | No | — | Document number to consult, without spaces or points. Example: `80251972`. |
+| `fullName` | `string` | No | — | Instead of documentType and documentNumber, you can pass the name directly of the person/business. |
 
-| Name             | Type   | Required | Description                                                                                       |
-| ---------------- | ------ | -------- | ------------------------------------------------------------------------------------------------- |
-| `documentType`   | string | No       | The document type that you want to request.                                                       |
-| `documentNumber` | string | No       | Document number to consult, without spaces or points.                                             |
-| `fullName`       | string | No       | Instead of documentType and documentNumber, you can pass the name directly of the person/business. |
+### Example Query
 
-### Use Cases
-
-- **Regulatory compliance:** Screen for DEA-related flags under U.S. federal rules.
-- **Fraud prevention:** Identify risk tied to controlled-substance enforcement records.
-- **KYC and AML:** Support healthcare, pharma, logistics, and finance programs.
-
-### Request
-
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/dea",
-  params: { documentType: "CC", documentNumber: "80251972" },
-  headers: {
-    Accept: "application/json",
-    Authorization: "jwt <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "80251972"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/dea?fullName=", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/dea?fullName=")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/dea?fullName=');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-$request->setBody('');
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -135,7 +45,10 @@ catch(HTTP_Request2_Exception $e) {
     "fullName": "MATEO VERIFIK",
     "firstName": "MATEO",
     "lastName": "VERIFIK",
-    "arrayName": ["MATEO", "VERIFIK"],
+    "arrayName": [
+      "MATEO",
+      "VERIFIK"
+    ],
     "foundInDEA": true,
     "urlDEA": "https://www.dea.gov/fugitives/ismael-zambada-garcia"
   },
@@ -164,6 +77,27 @@ catch(HTTP_Request2_Exception $e) {
 }
 ```
 
+> **INFO**
+For the complete list of supported **Document Types** and their specific mandatory parameters, please visit the [Document Types](/background-check/document-types) guide.
+
+## API Reference
+
+### Use Cases
+
+- **Regulatory compliance:** Screen for DEA-related flags under U.S. federal rules.
+- **Fraud prevention:** Identify risk tied to controlled-substance enforcement records.
+- **KYC and AML:** Support healthcare, pharma, logistics, and finance programs.
+
 ### Notes
 
 - Returns `foundInDEA` and optional `urlDEA` when a public DEA reference exists.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/dea
+```
+
+- Query params: `documentType`, `documentNumber`, `fullName`

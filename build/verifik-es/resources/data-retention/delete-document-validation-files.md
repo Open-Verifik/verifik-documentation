@@ -1,61 +1,36 @@
 # Eliminar Archivos de Documento
 
 > Borra las imágenes almacenadas de una validación de documento conservando sus resultados
-
 > Canonical docs: https://docs.verifik.co/verifik-es/resources/data-retention/delete-document-validation-files/
+
 ### Endpoint
 
-```http
-DELETE https://api.verifik.co/v2/document-validations/{id}/files
-```
+**DELETE** `https://api.verifik.co/v2/document-validations/{id}/files`
 
 Elimina permanentemente los archivos de imagen (frente y reverso) de una validación de documento. Los metadatos de verificación, el estado y los puntajes se conservan para facturación y reportes.
 
 ### Headers
 
-| Nombre | Valor |
-| :--- | :--- |
-| `Content-Type` | `application/json` |
-| `Authorization` | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros de ruta
+### Path Parameters
 
-| Nombre | Tipo | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `id` | `string` | Sí | Identificador único del registro de validación de documento |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Identificador único del registro de validación de documento |
 
-### Solicitud
+### Example Path Parameters
 
-#### Node.js
-
-```javascript
-const docId = "6add0c680b29eb28766c82ce";
-const res = await fetch(`https://api.verifik.co/v2/document-validations/${docId}/files`, {
-  method: "DELETE",
-  headers: {
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    "Content-Type": "application/json",
-  },
-});
-console.log(await res.json());
-```
-
-#### Python
-
-```python
-import os, requests
-
-doc_id = "6add0c680b29eb28766c82ce"
-url = f"https://api.verifik.co/v2/document-validations/{doc_id}/files"
-headers = {
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}",
-    "Content-Type": "application/json",
+```json
+{
+  "id": "id_123456"
 }
-
-print(requests.delete(url, headers=headers).json())
 ```
 
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -95,3 +70,13 @@ print(requests.delete(url, headers=headers).json())
   "code": "NotFound"
 }
 ```
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/document-validations/{id}/files
+```
+
+- Path params: `id`

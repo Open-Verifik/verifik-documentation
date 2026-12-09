@@ -3,131 +3,36 @@
 > DNI v3 API로 페루 국민의 신원을 검증합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/identity/peru/
 
-Verifik의 신원 확인 API는 국가 신분증(DNI, *Documento Nacional de Identidad*)을 사용해 페루 국민의 신원을 인증할 수 있도록 합니다. KYC(Know Your Customer) 절차를 자동화하고, 사기를 예방하며, 규제 요구사항을 손쉽게 충족할 수 있도록 설계되었습니다.
+### Endpoint
 
-사용자, 직원, 고객의 진짜 신원을 빠르고 안전하게 자동으로 확인해야 하는 비즈니스를 위해 만들어졌습니다.
+**GET** `https://api.verifik.co/v3/pe/cedula`
 
-## 이 API는 무엇을 검증합니까?
+페루 DNI(v3) 표준 본인 확인입니다. RENIEC와 연동해 문서 번호를 검증하고 핵심 신원 정보를 반환합니다. documentType=DNI와 8자리 documentNumber를 사용합니다. 주소 필드는 department(도 또는 지역), province(주), district(구), homeDistrict(district와 동일)입니다. area는 반환되지 않습니다.
 
-당사의 API는 공식 기록과 직접 연결되어 다음을 검증합니다.
+### Headers
 
--   **전체 성명 및 DNI**: *Documento Nacional de Identidad*(DNI)를 지원합니다.
--   **개인 상세 정보**: 출생일, 성별, 시민 상태, 주소(`department`, `province`, `district`, `homeDistrict`)를 반환합니다.
--   **신원 일치 여부**: 제공된 이름이 DNI 번호와 일치하는지 확인합니다.
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-이러한 항목을 검증함으로써 거래 상대가 실존하며 유효한 문서를 보유하고 있음을 확신할 수 있고, 신원 도용 및 사기 위험을 크게 낮출 수 있습니다.
+### Query Parameters
 
-## API 레퍼런스
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 문서 종류. 허용 값: DNI. |
+| `documentNumber` | `string` | Yes | — | 조회할 대상자의 문서 번호. Example: `1234567`. |
 
-### 엔드포인트
+### Example Query
 
-```
-https://api.verifik.co/v3/pe/cedula
-```
-
-페루 **DNI(v3)** 표준 본인 확인입니다. RENIEC와 연동해 **문서 번호**를 검증하고 핵심 신원 정보를 반환합니다. `documentType=DNI`와 8자리 `documentNumber`를 사용합니다. 주소 필드는 `department`(도 또는 지역), `province`(주), `district`(구), `homeDistrict`(`district`와 동일)입니다. `area`는 반환되지 않습니다.
-
-### 헤더(Headers)
-
-| 이름           | 값                  |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
-
-### 매개변수(Parameters)
-
-| 이름             | 형식    | 필수 | 설명                                 |
-| ---------------- | ------- | ---- | ------------------------------------ |
-| `documentType`   | string  | 예   | 문서 종류. 허용 값: `DNI`.           |
-| `documentNumber` | string  | 예   | 조회할 대상자의 문서 번호.           |
-
-### 요청(Request)
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v3/pe/cedula',
-  params: {
-    documentType: 'DNI',
-    documentNumber: '1234567'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "DNI",
+  "documentNumber": "1234567"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v3/pe/cedula?documentType=DNI&documentNumber=1234567", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v3/pe/cedula?documentType=DNI&documentNumber=1234567');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v3/pe/cedula?documentType=DNI&documentNumber=1234567")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-### 응답(Response)
+### Sample Responses
 
 #### 200
 
@@ -190,6 +95,22 @@ task.resume()
 }
 ```
 
+Verifik의 신원 확인 API는 국가 신분증(DNI, *Documento Nacional de Identidad*)을 사용해 페루 국민의 신원을 인증할 수 있도록 합니다. KYC(Know Your Customer) 절차를 자동화하고, 사기를 예방하며, 규제 요구사항을 손쉽게 충족할 수 있도록 설계되었습니다.
+
+사용자, 직원, 고객의 진짜 신원을 빠르고 안전하게 자동으로 확인해야 하는 비즈니스를 위해 만들어졌습니다.
+
+## 이 API는 무엇을 검증합니까?
+
+당사의 API는 공식 기록과 직접 연결되어 다음을 검증합니다.
+
+-   **전체 성명 및 DNI**: *Documento Nacional de Identidad*(DNI)를 지원합니다.
+-   **개인 상세 정보**: 출생일, 성별, 시민 상태, 주소(`department`, `province`, `district`, `homeDistrict`)를 반환합니다.
+-   **신원 일치 여부**: 제공된 이름이 DNI 번호와 일치하는지 확인합니다.
+
+이러한 항목을 검증함으로써 거래 상대가 실존하며 유효한 문서를 보유하고 있음을 확신할 수 있고, 신원 도용 및 사기 위험을 크게 낮출 수 있습니다.
+
+## API 레퍼런스
+
 ### 응답 필드
 
 | 필드 | 일반적인 값 | 설명 |
@@ -232,3 +153,13 @@ Verifik은 데이터 안전을 최우선으로 합니다. 고급 암호화(HTTPS
 
 Verifik은 라틴아메리카 전역에서 신원 확인, 컴플라이언스, 사기 예방을 제공하는 선도적인 플랫폼입니다.
 저희 API는 KYC, KYB, AML, 생체 인증 절차를 자동화하며, 콜롬비아, 멕시코, 페루, 칠레, 우루과이, 아르헨티나 및 그 외 지역의 공식 데이터 소스와 비즈니스를 연결합니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/pe/cedula
+```
+
+- Query params: `documentType`, `documentNumber`

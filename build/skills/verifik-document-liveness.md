@@ -34,6 +34,17 @@ Headers:
 
 **Important:** At least one `validate*` boolean must be `true`, or the API returns `409 Conflict`.
 
+## Document Liveness CRUD (Immutable Forensic Records)
+
+Document Liveness records are immutable audit proofs (no `PUT` endpoint in backend):
+
+| Operation | Method & Path | Doc Mirror |
+| :--- | :--- | :--- |
+| Create Validation | `POST /v2/document-liveness` | `https://docs.verifik.co/resources/create-a-document-liveness.md` |
+| Retrieve Validation | `GET /v2/document-liveness/{id}` | `https://docs.verifik.co/resources/retrieve-a-document-liveness.md` |
+| List All Validations | `GET /v2/document-liveness` | `https://docs.verifik.co/resources/list-all-document-liveness.md` |
+| Delete Validation | `DELETE /v2/document-liveness/{id}` | `https://docs.verifik.co/resources/delete-a-document-liveness.md` |
+
 ## Billing & Reliability Guarantees
 
 - Billed per enabled pipeline. `includeForensicReport: true` is **$0.00 extra**.
@@ -42,5 +53,7 @@ Headers:
 
 ## Reference Docs (Markdown Mirrors)
 
-- Document Liveness Endpoint: `https://docs.verifik.co/resources/create-a-document-liveness.md`
+- Biometrics, HumanID, Document Liveness & OCR Hub: `https://docs.verifik.co/biometrics.md`
 - Document Liveness Overview: `https://docs.verifik.co/resources/document-liveness.md`
+- Document Liveness Endpoint: `https://docs.verifik.co/resources/create-a-document-liveness.md`
+- Scoring & Forensics: `https://docs.verifik.co/resources/document-liveness/scoring-and-forensics.md`

@@ -3,106 +3,36 @@
 > 신원 번호로 CPAE 경영학 전문 자격증을 조회합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/identity/colombia-cpae-license/
 
-**CPAE 면허** 조회는 Consejo Profesional de Administración de Empresas를 읽습니다. `documentNumber`는 필수입니다. 선택 `documentType`은 `CC`, `CE`, `TI`, `PEP`, `PPT`를 받습니다. 일치하면 이름, 직업, 등록 및 활성 여부를 반환합니다.
-
-## 응답에 포함되는 값
-
-- `fullName`과 `profession`
-- `entity` — CPAE
-- `status`, `isRegistered`, `isActive`
-
-## 사용 사례
-
-- 채용 때 경영학 자격증을 확인합니다.
-- 자격증이 아직 활성인지 확인합니다.
-- KYC 파일에 CPAE 직업 문구를 보관합니다.
-
----
-
-## API 레퍼런스
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/cpae
-```
+**GET** `https://api.verifik.co/v2/co/cpae`
 
-응답에는 `fullName`, `profession`, `entity`, `status`, `isRegistered`, `isActive`가 있습니다. 알 수 없는 번호는 404 `NotFound`입니다.
+응답에는 fullName, profession, entity, status, isRegistered, isActive가 있습니다. 알 수 없는 번호는 404 NotFound입니다.
 
 ### Headers
 
-| 이름 | 값 | 설명 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | 요청 형식 |
-| Accept | `application/json` | 응답 형식 |
-| Authorization | `Bearer <token>` | 클라이언트 JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 이름 | 유형 | 필수 | 예시 | 설명 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **예** | `80123456` | 콜롬비아 신원 번호. 5자에서 15자. `documentType`은 `CC`, `CE`, `TI`, `PEP`, `PPT`일 수 있습니다. |
+| `documentNumber` | `string` | Yes | — | 콜롬비아 신원 번호. 5자에서 15자. documentType은 CC, CE, TI, PEP, PPT일 수 있습니다. Example: `80123456`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/cpae",
-  params: {
-    documentType: "CC",
-    documentNumber: "52987654",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "52987654"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/cpae"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "CC",
-    "documentNumber": "52987654",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/cpae?documentType=CC&documentNumber=52987654" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (레코드 있음)
 
@@ -161,7 +91,23 @@ curl -X GET "https://api.verifik.co/v2/co/cpae?documentType=CC&documentNumber=52
 }
 ```
 
+**CPAE 면허** 조회는 Consejo Profesional de Administración de Empresas를 읽습니다. `documentNumber`는 필수입니다. 선택 `documentType`은 `CC`, `CE`, `TI`, `PEP`, `PPT`를 받습니다. 일치하면 이름, 직업, 등록 및 활성 여부를 반환합니다.
+
+## 응답에 포함되는 값
+
+- `fullName`과 `profession`
+- `entity` — CPAE
+- `status`, `isRegistered`, `isActive`
+
+## 사용 사례
+
+- 채용 때 경영학 자격증을 확인합니다.
+- 자격증이 아직 활성인지 확인합니다.
+- KYC 파일에 CPAE 직업 문구를 보관합니다.
+
 ---
+
+## API 레퍼런스
 
 ### 참고
 
@@ -183,3 +129,13 @@ curl -X GET "https://api.verifik.co/v2/co/cpae?documentType=CC&documentNumber=52
 | 알 수 없는 값 | `documentNumber: "000000000"` | CPAE에 자격증이 없으면 404 NotFound. |
 
 401 when the bearer token is missing or rejected.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cpae
+```
+
+- Query params: `documentNumber`

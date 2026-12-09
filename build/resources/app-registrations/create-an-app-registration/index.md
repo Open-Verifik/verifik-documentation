@@ -9,6 +9,10 @@
 
 Create an App Registration instance that initiates user onboarding, KYC validation, and authentication for a specific Project and Project Flow. Returns a 120-minute scoped JWT token to link document, email, phone, and biometric validations.
 
+- Hosted SmartEnroll Entry Point
+- Session token TTL: 120 minutes
+- Zero duplicate session creation
+
 ### Headers
 
 | Name | Value | Required |
@@ -20,12 +24,12 @@ Create an App Registration instance that initiates user onboarding, KYC validati
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `project` | `string` | Yes | — | The unique ID of the project associated with this registration. |
-| `projectFlow` | `string` | Yes | — | The unique ID of the project flow that defines the registration and validation process. |
-| `email` | `string` | Conditional | — | The email address for the user to be registered. Either `email` or `phone` is required. |
-| `phone` | `string` | Conditional | — | The phone number for the user to be registered (digits only, no spaces). Either `email` or `phone` is required. |
+| `project` | `string` | Yes | — | The unique ID of the project associated with this registration. Example: `507f1f77bcf86cd799439011`. |
+| `projectFlow` | `string` | Yes | — | The unique ID of the project flow that defines the registration and validation process. Example: `507f1f77bcf86cd799439015`. |
+| `email` | `string` | Conditional | — | The email address for the user to be registered. Either `email` or `phone` is required. Example: `user@example.com`. |
+| `phone` | `string` | Conditional | — | The phone number for the user to be registered (digits only, no spaces). Either `email` or `phone` is required. Example: `1234567890`. |
 | `countryCode` | `string` | Conditional | — | The country code associated with the phone number. Required if `phone` is provided. Format: `+123` (1–3 digits). |
-| `fullName` | `string` | No | — | The full name of the person being registered. |
+| `fullName` | `string` | No | — | The full name of the person being registered. Example: `John Doe`. |
 | `firstName` | `string` | No | — | The first name of the person being registered. |
 | `lastName` | `string` | No | — | The last name of the person being registered. |
 | `language` | `string` | No | `en` | Locale for OTP and related emails during registration (for example `en`, `es`). The hosted SmartEnroll SDK sends the enrollee's active UI language. This is **not** controlled by which language tab you last edited in the project-flow email template editor. Values: `en`, `es`, `fr`, `pt`. |
@@ -100,6 +104,18 @@ Email domain blocked by project flow policy.
 {
   "message": "email domain not allowed",
   "code": "PreconditionFailed",
+  "status": 409
+}
+```
+
+#### 409 Country Code
+
+Phone provided without required countryCode.
+
+```json
+{
+  "message": "missing countryCode",
+  "code": "MissingParameter",
   "status": 409
 }
 ```

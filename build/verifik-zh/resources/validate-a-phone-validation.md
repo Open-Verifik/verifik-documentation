@@ -1,25 +1,34 @@
 # 验证手机验证
 
 > 使用 phone、countryCode 和 otp 验证手机 OTP
-
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/validate-a-phone-validation/
-### 端点
 
-```
-PUT https://api.verifik.co/v2/phone-validations
-```
+### Endpoint
 
-确认用户收到的 OTP。Verifik 会查找该手机号最新的 **已发送**（且未过期）手机验证记录 — 包括 **手动 / Smart Tools** 记录与项目流程记录。
+**PUT** `https://api.verifik.co/v2/phone-validations`
+
+确认用户收到的 OTP。Verifik 会查找该手机号最新的 已发送（且未过期）手机验证记录 — 包括 手动 / Smart Tools 记录与项目流程记录。
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer {YOURACCESSTOKEN}` | Yes |
+
+### Example Request Body
+
+```json
+{
+  "phone": "3001234567",
+  "countryCode": "+57",
+  "otp": 123456,
+  "phoneGateway": "whatsapp"
+}
+```
 
 > **TIP: 与发送配对**
 独立 OTP 通过 [`POST /v2/phone-validations/manual`](/verifik-zh/resources/create-a-manual-phone-validation) 创建。App Registration OTP 使用 [`POST /v2/phone-validations/app-registration`](/verifik-zh/resources/phone-validations/create-an-app-registration-phone-validation)。
-
-### 请求头
-
-| 名称 | 值 |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer {YOUR_ACCESS_TOKEN}` |
 
 ### Body 参数
 
@@ -31,91 +40,6 @@ PUT https://api.verifik.co/v2/phone-validations
 | `phoneGateway` | string | 否 | `sms` 或 `whatsapp` — 在两个渠道都使用过时用于缩小查找范围。 |
 | `project` | string | 否 | 基于流程记录的可选项目筛选。 |
 | `projectFlow` | string | 否 | 可选的项目流程筛选（可用时优先）。 |
-
-### 请求示例
-
-#### cURL
-
-```bash
-curl -X PUT "https://api.verifik.co/v2/phone-validations" \
-  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "phone": "3001234567",
-    "countryCode": "+57",
-    "otp": 123456,
-    "phoneGateway": "whatsapp"
-  }'
-```
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.put(
-  "https://api.verifik.co/v2/phone-validations",
-  {
-    phone: "3001234567",
-    countryCode: "+57",
-    otp: 123456,
-    phoneGateway: "whatsapp",
-  },
-  {
-    headers: {
-      Authorization: "Bearer YOUR_ACCESS_TOKEN",
-      "Content-Type": "application/json",
-    },
-  }
-);
-
-console.log(data);
-```
-
-#### Python
-
-```python
-import requests
-
-response = requests.put(
-    "https://api.verifik.co/v2/phone-validations",
-    headers={
-        "Authorization": "Bearer YOUR_ACCESS_TOKEN",
-        "Content-Type": "application/json",
-    },
-    json={
-        "phone": "3001234567",
-        "countryCode": "+57",
-        "otp": 123456,
-        "phoneGateway": "whatsapp",
-    },
-)
-
-print(response.json())
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('PUT', 'https://api.verifik.co/v2/phone-validations', [
-  'headers' => [
-    'Authorization' => 'Bearer YOUR_ACCESS_TOKEN',
-    'Content-Type' => 'application/json',
-  ],
-  'json' => [
-    'phone' => '3001234567',
-    'countryCode' => '+57',
-    'otp' => 123456,
-    'phoneGateway' => 'whatsapp',
-  ],
-]);
-
-echo $response->getBody();
-```
 
 ### 成功响应
 
@@ -156,3 +80,11 @@ echo $response->getBody();
 
 - [创建手动手机验证](/verifik-zh/resources/create-a-manual-phone-validation)
 - [手机验证概述](/verifik-zh/resources/phone-validations)
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+PUT https://api.verifik.co/v2/phone-validations
+```

@@ -3,73 +3,34 @@
 > Obtén valores e información de vehículos Fasecolda por código con la API de Verifik. Accede a datos completos de vehículos para Colombia.
 > Canonical docs: https://docs.verifik.co/verifik-es/validacion-vehiculos/colombia/vehiculo-por-codigo-fasecolda/
 
-La API de Valores de Vehículos por Código Fasecolda de Verifik te ayuda a obtener información completa de vehículos usando códigos Fasecolda. Está diseñada para agilizar tus procesos de verificación de vehículos, proporcionar valoraciones precisas y asegurar que tengas datos completos del vehículo.
-
-Creamos esta integración para empresas que necesitan una forma rápida, segura y automatizada de acceder a información y valores de vehículos usando códigos Fasecolda.
-
-## ¿Qué valida esta API?
-
-Nuestra API se conecta directamente con registros oficiales de Fasecolda para validar:
-
--   **Información de Vehículo por Código**: Soporta códigos Fasecolda para identificar vehículos y sus características.
--   **Datos Completos del Vehículo**: Retorna clase de vehículo, marca, modelo, año, valor estimado, capacidad de carga, tipo de combustible y otros atributos clave.
--   **Valores de Vehículos**: Proporciona valores históricos para diferentes años de modelo y condiciones.
-
-Al verificar estos detalles, puedes acceder a información completa del vehículo y valoraciones precisas, ayudando significativamente con transacciones y evaluaciones de vehículos.
-
-## Referencia de API
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/fasecolda/values-by-code
-```
+**GET** `https://api.verifik.co/v2/co/fasecolda/values-by-code`
 
-Obtén **valores comerciales y atributos técnicos** del vehículo en Fasecolda usando el parámetro de consulta **`codeFasecolda`** (código de catálogo).
+Obtén valores comerciales y atributos técnicos del vehículo en Fasecolda usando el parámetro de consulta codeFasecolda (código de catálogo).
 
-### Encabezados
+### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `codeFasecolda` | string | Yes | Código Fasecolda que identifica la configuración del vehículo. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `codeFasecolda` | `string` | Yes | — | Código Fasecolda que identifica la configuración del vehículo. Example: `08032036`. |
 
-### Solicitud
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/fasecolda/values-by-code", {
-  params: { codeFasecolda: "08032036" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "codeFasecolda": "08032036"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/fasecolda/values-by-code"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"codeFasecolda": "08032036"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -141,7 +102,10 @@ print(r.json())
     ],
     "weight": "1108"
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "October 12, 2023 7:38 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "October 12, 2023 7:38 PM"
+  },
   "id": "mhlt7"
 }
 ```
@@ -150,8 +114,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -163,6 +127,22 @@ print(r.json())
   "message": "missing codeFasecolda"
 }
 ```
+
+La API de Valores de Vehículos por Código Fasecolda de Verifik te ayuda a obtener información completa de vehículos usando códigos Fasecolda. Está diseñada para agilizar tus procesos de verificación de vehículos, proporcionar valoraciones precisas y asegurar que tengas datos completos del vehículo.
+
+Creamos esta integración para empresas que necesitan una forma rápida, segura y automatizada de acceder a información y valores de vehículos usando códigos Fasecolda.
+
+## ¿Qué valida esta API?
+
+Nuestra API se conecta directamente con registros oficiales de Fasecolda para validar:
+
+-   **Información de Vehículo por Código**: Soporta códigos Fasecolda para identificar vehículos y sus características.
+-   **Datos Completos del Vehículo**: Retorna clase de vehículo, marca, modelo, año, valor estimado, capacidad de carga, tipo de combustible y otros atributos clave.
+-   **Valores de Vehículos**: Proporciona valores históricos para diferentes años de modelo y condiciones.
+
+Al verificar estos detalles, puedes acceder a información completa del vehículo y valoraciones precisas, ayudando significativamente con transacciones y evaluaciones de vehículos.
+
+## Referencia de API
 
 ### Notas
 
@@ -206,3 +186,13 @@ Nuestro servicio está monitoreado 24/7 para disponibilidad y ofrece controles d
 
 Verifik es una plataforma líder en verificación de identidad, cumplimiento y prevención de fraude en América Latina.
 Nuestras APIs automatizan procesos de KYC, KYB, AML, validación de vehículos y validación biométrica, conectando empresas con fuentes oficiales de datos en Colombia, México, Perú, Chile, Uruguay, Argentina, Brasil y más allá.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/fasecolda/values-by-code
+```
+
+- Query params: `codeFasecolda`

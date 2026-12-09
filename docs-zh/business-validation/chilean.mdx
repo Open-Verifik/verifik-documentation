@@ -3,7 +3,11 @@ id: chilean
 title: 🇨🇱 智利 — 企业核验
 description: "通过 RUT 查询智利企业：从官方登记数据获取法定名称、行业类别、经营活动以及获许可的服务范围，适用于 KYB 与供应商尽职调查。"
 slug: /business-validation/chilean
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,222 +23,131 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # 🇨🇱 智利 — 企业核验
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/cl/company"
+	title="🇨🇱 智利 — 企业核验"
+	summary="通过 RUT 查询智利企业：从官方登记数据获取法定名称、行业类别、经营活动以及获许可的服务范围，适用于 KYB 与供应商尽职调查。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "证件类型。允许取值：RUT。",
+			"example": "RUT"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "待查询企业的 RUT，请按官方文档要求附带圆点与连字符。",
+			"example": "33516727409"
+		}
+	]}
+	sampleQuery={{"documentType":"RUT","documentNumber":"212957739"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"activities": "Contribuyente presenta Inicio de Actividades: SI",
+					"currentEconomicActivities": [
+						{
+							"activity": "ELABORACION DE PRODUCTOS DE PANADERIA Y PASTELERIA",
+							"code": "107100",
+							"category": "Primera",
+							"affectIVA": "Si",
+							"date": "05-09-2014"
+						},
+						{
+							"activity": "VENTA AL POR MENOR DE ALIMENTOS EN COMERCIOS ESPECIALIZADOS (ALMACENES",
+							"code": "472101",
+							"category": "Primera",
+							"affectIVA": "Si",
+							"date": "05-09-2014"
+						}
+					],
+					"documentNumber": "76409396",
+					"documentType": "RUT",
+					"fullRUT": "76409396-8",
+					"name": "PANADERIA R&M SPA",
+					"stampedDocuments": [],
+					"startDate": "05-09-2014"
+				},
+				"signature": {
+					"dateTime": "September 4, 2023 3:07 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "azbnj"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "No existe contribuyente asociado a la CUIT ingresada"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentType\n. missing documentNumber\n"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 (2)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of: [RUT]"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409 - 校验失败",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of: [RUT]"
+			}
+		}
+	]}
+/>
 
 Verifik 的企业核验 API 可基于政府官方数据对智利企业进行身份核实。该接口旨在简化您的 KYB（了解您的企业）流程、防范欺诈，并轻松满足合规要求。
 
 我们专为需要快速、安全且自动化确认企业、合作伙伴或供应商合法性的组织打造此集成。
 
 本服务允许您通过提交证件类型与号码来获取智利企业的相关信息。响应将包含企业名称、行业类别与子类别以及经营活动信息，并提供该企业获许可的服务清单。
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/cl/company
-```
-
-通过 RUT 查询智利企业：从官方登记数据获取法定名称、行业类别、经营活动以及获许可的服务范围，适用于 KYB 与供应商尽职调查。
-
-### 请求头（Headers）
-
-| 名称           | 取值                |
-| -------------- | ------------------- |
-| Accept         | `application/json`  |
-| Authorization  | `Bearer <token>`    |
-
-### 参数（Parameters）
-
-| 名称              | 类型    | 必填   | 描述                                                                                              | 示例           |
-| ----------------- | ------- | ------ | ------------------------------------------------------------------------------------------------- | -------------- |
-| `documentType`    | string  | **是** | 证件类型。允许取值：RUT。                                                                          | `RUT`          |
-| `documentNumber`  | string  | **是** | 待查询企业的 RUT，请按官方文档要求附带圆点与连字符。                                                | `33516727409`  |
-
-### 请求（Request）
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/cl/company',
-  params: {
-    documentType: 'RUT',
-    documentNumber: '212957739'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-}
-conn.request("GET", "/v2/cl/company?documentType=RUT&documentNumber=212957739", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/cl/company?documentType=RUT&documentNumber=212957739');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setHeader('Accept', 'application/json');
-$request->setHeader('Authorization', 'Bearer <your_token>');
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
-```
-
-  </TabItem>
-  <TabItem value="swift" label="Swift">
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/cl/company?documentType=RUT&documentNumber=212957739")!,
-                         timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-request.setValue("application/json", forHTTPHeaderField: "Accept")
-request.setValue("Bearer <your_token>", forHTTPHeaderField: "Authorization")
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in 
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-  </TabItem>
-</Tabs>
-
-### 响应（Response）
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "activities": "Contribuyente presenta Inicio de Actividades: SI",
-    "currentEconomicActivities": [
-      {
-        "activity": "ELABORACION DE PRODUCTOS DE PANADERIA Y PASTELERIA",
-        "code": "107100",
-        "category": "Primera",
-        "affectIVA": "Si",
-        "date": "05-09-2014"
-      },
-      {
-        "activity": "VENTA AL POR MENOR DE ALIMENTOS EN COMERCIOS ESPECIALIZADOS (ALMACENES",
-        "code": "472101",
-        "category": "Primera",
-        "affectIVA": "Si",
-        "date": "05-09-2014"
-      }
-    ],
-    "documentNumber": "76409396",
-    "documentType": "RUT",
-    "fullRUT": "76409396-8",
-    "name": "PANADERIA R&M SPA",
-    "stampedDocuments": [],
-    "startDate": "05-09-2014"
-  },
-  "signature": {
-    "dateTime": "September 4, 2023 3:07 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "azbnj"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "No existe contribuyente asociado a la CUIT ingresada"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n. missing documentNumber\n"
-}
-```
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [RUT]"
-}
-```
-
-  </TabItem>
-  <TabItem value="409-validation" label="409 - 校验失败">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [RUT]"
-}
-```
-
-  </TabItem>
-</Tabs>
-
----
 
 ## 此 API 验证哪些内容？
 
@@ -275,3 +188,16 @@ task.resume()
 
 Verifik 是拉丁美洲领先的身份核验、合规与反欺诈平台。
 我们的 API 自动化 KYC、KYB、AML 与生物识别验证流程，将企业与哥伦比亚、墨西哥、秘鲁、智利、乌拉圭、阿根廷、巴西及更多地区的官方数据源相连。
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/company
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

@@ -3,115 +3,34 @@
 > ナンバープレートを用いてボリビアの車両に関する情報を取得する車両検証サービス。
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/bolivia/
 
-本サービスは、ナンバープレートを用いてボリビア国内に登録された車両の詳細情報を取得します。保険ポリシー番号、ブランド、クラス（例: 業務用オートバイ）、登録地、サービス種別（例: 自家用）、モデルなどを返します。
+### Endpoint
 
-### エンドポイント
+**GET** `https://api.verifik.co/v2/bo/vehicle`
 
-```
-GET https://api.verifik.co/v2/bo/vehicle
-```
+ナンバープレート（plate）でボリビアの車両を照会します。車両詳細・登録情報などを返し、車両検証や コンプライアンスに利用できます。
 
-ナンバープレート（**`plate`**）でボリビアの車両を照会します。車両詳細・登録情報などを返し、**車両検証**や **コンプライアンス**に利用できます。
+### Headers
 
-### ヘッダー
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+### Query Parameters
 
-### パラメーター
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 照会するナンバープレート。 Example: `ABC1234`. |
 
-| 名前 | 型 | 必須 | 説明 | 例 |
-| ---- | ---- | ---- | ---- | ---- |
-| `plate` | string | **はい** | 照会するナンバープレート。 | `ABC1234` |
+### Example Query
 
-### リクエスト
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/bo/vehicle',
-  params: {
-    plate: 'ABC1234'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "plate": "ABC1234"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/bo/vehicle?plate=ABC1234", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/bo/vehicle?plate=ABC1234');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/bo/vehicle?plate=ABC1234")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200
 
@@ -138,8 +57,8 @@ task.resume()
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -161,6 +80,8 @@ task.resume()
 }
 ```
 
+本サービスは、ナンバープレートを用いてボリビア国内に登録された車両の詳細情報を取得します。保険ポリシー番号、ブランド、クラス（例: 業務用オートバイ）、登録地、サービス種別（例: 自家用）、モデルなどを返します。
+
 ## 機能
 
 - **車両情報の取得**: ボリビアの車両登記から詳細情報を取得します。
@@ -173,3 +94,13 @@ task.resume()
 - **複数言語のサンプル**: JavaScript、Python、PHP、Swift の例を提供します。
 - **リアルタイムデータ**: 最新の車両情報にアクセスします。
 - **エラーハンドリング**: 各種シナリオ向けのエラーレスポンスを返します。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/bo/vehicle
+```
+
+- Query params: `plate`

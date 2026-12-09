@@ -3,6 +3,7 @@ id: retrieve-smart-report-html
 title: Smart Report HTML を取得する
 description: レンダリング済みのレポート HTML、バッチ行データ、および任意の検証スコアを JSON エンベロープ内で取得します。
 slug: /smart-reports/retrieve-smart-report-html
+hide_table_of_contents: true
 keywords:
   - 'v2/smart-reports/{id}/html'
   - '/v2/smart-reports/{id}/html'
@@ -23,242 +24,146 @@ keywords:
   - api smart-reports html
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Smart Report HTML を取得する
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/smart-reports/{id}/html"
+	title="Smart Report HTML を取得する"
+	summary="このエンドポイントは、お客様自身のクライアント別 Authorization: Bearer <VERIFIK_JWT> を使用して Smart-Agent プロキシ経由の https://ai.verifik.co/v2/smart-reports/{id}/html からも利用できます。共有 x402 による実行は 403 Forbidden でブロックされます。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "JSON エンベロープ形式のレスポンス。"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <VERIFIKJWT>",
+			"required": true,
+			"description": "クライアント単位の JWT（authUser.clientId）。"
+		}
+	]}
+	pathParams={[
+		{
+			"name": "id",
+			"type": "string",
+			"required": true,
+			"description": "SmartReport ObjectId。"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "rowIndex",
+			"type": "integer",
+			"required": false,
+			"description": "0 始まりの行インデックス（>= 0）。",
+			"example": "0"
+		},
+		{
+			"name": "preview",
+			"type": "boolean",
+			"required": false,
+			"description": "true の場合はプレビューモードでレンダリングします。",
+			"example": "false"
+		},
+		{
+			"name": "score",
+			"type": "boolean",
+			"required": false,
+			"description": "verificationScore を計算して data に含めるかどうか。",
+			"example": "true"
+		},
+		{
+			"name": "scoreProfile",
+			"type": "string",
+			"required": false,
+			"description": "score が有効な場合に使用するスコアリングプロファイル識別子（最大 64 文字）。"
+		}
+	]}
+	sampleParams={{"id":"id_123456"}}
+	sampleQuery={{"rowIndex":0,"preview":false,"score":true}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 OK",
+			"body": {
+				"data": {
+					"reportId": "6801a2b3c4d5e6f7a8b9c0d1",
+					"batchId": "6801a2b3c4d5e6f7a8b9c0d3",
+					"templateId": "6801a2b3c4d5e6f7a8b9c0d2",
+					"rowIndex": 0,
+					"html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\" /></head><body><h1>Verification Report</h1></body></html>",
+					"verificationScore": {},
+					"row": {
+						"rowIndex": 0,
+						"status": "completed",
+						"inputData": {
+							"documentType": "CC",
+							"documentNumber": "1032386359"
+						},
+						"results": {},
+						"errors": []
+					}
+				}
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-1",
+			"label": "401",
+			"body": {
+				"message": "Unauthorized",
+				"code": "Unauthorized"
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-2",
+			"label": "403",
+			"body": {
+				"message": "Shared x402 execution is forbidden on this endpoint",
+				"code": "Forbidden"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-3",
+			"label": "404",
+			"body": {
+				"message": "template_not_found",
+				"code": "NotFound"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409",
+			"body": {
+				"message": "unknown_score_profile",
+				"code": "unknown_score_profile"
+			}
+		},
+		{
+			"status": 422,
+			"id": "422-5",
+			"label": "422",
+			"body": {
+				"message": "UnprocessableEntity",
+				"code": "UnprocessableEntity"
+			}
+		}
+	]}
+/>
 
 `SmartReport` のレンダリング済み HTML を、リンクされた `batchId`、`templateId`、`rowIndex`、任意の `verificationScore`、および対応する `row` ペイロード（`rowIndex`、`status`、`inputData`、`results`、`errors`）とともに取得します。
 
 **重要**: このエンドポイントは `Content-Type: application/json` で応答し、生の `text/html` ドキュメントではなく、`data.html` 内に HTML 文字列を返します。
-
-### エンドポイント
-
-```
-GET https://api.verifik.co/v2/smart-reports/{id}/html
-```
-
-このエンドポイントは、お客様自身のクライアント別 `Authorization: Bearer <VERIFIK_JWT>` を使用して Smart-Agent プロキシ経由の `https://ai.verifik.co/v2/smart-reports/{id}/html` からも利用できます。共有 x402 による実行は `403 Forbidden` でブロックされます。
-
-### ヘッダー
-
-| 名前 | 値 | 説明 |
-| --- | --- | --- |
-| `Accept` | `application/json` | JSON エンベロープ形式のレスポンス。 |
-| `Authorization` | `Bearer <VERIFIK_JWT>` | クライアント単位の JWT（`authUser.clientId`）。 |
-
-### パラメータ
-
-| 名前 | 場所 | 型 | 必須 | 説明 |
-| --- | --- | --- | --- | --- |
-| `id` | `path` | string | **はい** | `SmartReport` ObjectId。 |
-| `rowIndex` | `query` | integer | いいえ | 0 始まりの行インデックス（`>= 0`）。 |
-| `preview` | `query` | boolean | いいえ | `true` の場合はプレビューモードでレンダリングします。 |
-| `score` | `query` | boolean | いいえ | `verificationScore` を計算して `data` に含めるかどうか。 |
-| `scoreProfile` | `query` | string | いいえ | `score` が有効な場合に使用するスコアリングプロファイル識別子（最大 `64` 文字）。 |
-
-### リクエスト
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const id = "6801a2b3c4d5e6f7a8b9c0d1";
-  const { data } = await axios.get(`https://api.verifik.co/v2/smart-reports/${id}/html`, {
-    params: {
-      rowIndex: 0,
-      preview: false,
-      score: true,
-    },
-    headers: {
-      Accept: "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-    },
-  });
-
-  console.log({
-    reportId: data.data.reportId,
-    htmlLength: data.data.html.length,
-    rowStatus: data.data.row?.status,
-  });
-};
-
-run();
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$id = "6801a2b3c4d5e6f7a8b9c0d1";
-$query = http_build_query([
-    "rowIndex" => 0,
-    "preview" => "false",
-    "score" => "true",
-]);
-
-$ch = curl_init("https://api.verifik.co/v2/smart-reports/" . $id . "/html?" . $query);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os
-import requests
-
-report_id = "6801a2b3c4d5e6f7a8b9c0d1"
-url = f"https://api.verifik.co/v2/smart-reports/{report_id}/html"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-params = {
-    "rowIndex": 0,
-    "preview": False,
-    "score": True,
-}
-
-response = requests.get(url, params=params, headers=headers)
-print(response.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"net/url"
-	"os"
-)
-
-func main() {
-	id := "6801a2b3c4d5e6f7a8b9c0d1"
-	params := url.Values{}
-	params.Set("rowIndex", "0")
-	params.Set("preview", "false")
-	params.Set("score", "true")
-
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/smart-reports/"+id+"/html?"+params.Encode(), nil)
-	req.Header.Set("Accept", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
-}
-```
-
-  </TabItem>
-  <TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1/html?rowIndex=0&preview=false&score=true" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-  </TabItem>
-</Tabs>
-
-### レスポンス
-
-<Tabs>
-  <TabItem value="200" label="200 OK">
-
-```json
-{
-  "data": {
-    "reportId": "6801a2b3c4d5e6f7a8b9c0d1",
-    "batchId": "6801a2b3c4d5e6f7a8b9c0d3",
-    "templateId": "6801a2b3c4d5e6f7a8b9c0d2",
-    "rowIndex": 0,
-    "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\" /></head><body><h1>Verification Report</h1></body></html>",
-    "verificationScore": {},
-    "row": {
-      "rowIndex": 0,
-      "status": "completed",
-      "inputData": {
-        "documentType": "CC",
-        "documentNumber": "1032386359"
-      },
-      "results": {},
-      "errors": []
-    }
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Unauthorized",
-  "code": "Unauthorized"
-}
-```
-
-  </TabItem>
-  <TabItem value="403" label="403">
-
-```json
-{
-  "message": "Shared x402 execution is forbidden on this endpoint",
-  "code": "Forbidden"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "message": "template_not_found",
-  "code": "NotFound"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "message": "unknown_score_profile",
-  "code": "unknown_score_profile"
-}
-```
-
-  </TabItem>
-  <TabItem value="422" label="422">
-
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 #### エラーコード
 
@@ -292,3 +197,17 @@ curl -X GET "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1/ht
 - [SmartReports Webhook](/verifik-ja/resources/smart-reports-webhooks)
 - [Smart Report PDF を生成する](/verifik-ja/smart-reports/generate-smart-report-pdf)
 - [Smart Report PDF をダウンロードする](/verifik-ja/smart-reports/download-smart-report-pdf)
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-reports/{id}/html
+```
+
+- Path params: `id`
+- Query params: `rowIndex`, `preview`, `score`, `scoreProfile`
+
+</details>

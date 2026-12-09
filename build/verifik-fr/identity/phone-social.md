@@ -3,85 +3,36 @@
 > Online presence for a phone number worldwide via GET or POST /v2/look-ups/phone-social: the online services the number is registered with. Fixed price per successful lookup.
 > Canonical docs: https://docs.verifik.co/verifik-fr/identity/phone-social/
 
-## API Reference
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/look-ups/phone-social
-```
+**GET** `https://api.verifik.co/v2/look-ups/phone-social`
 
-The Phone Social service returns the **online services** (messaging, social, commerce and similar) a worldwide phone number is registered with. It does **not** return the owner name, gender, addresses or line details. Send **`countryCode`** (numeric calling code) and **`phone`** (national number, no country prefix) via **GET** (query) or **POST** (JSON body).
-
-#### Pricing
-
-**Fixed price per successful lookup** — the same price as the **Online presence** component of [Phone Lookup](/identity/phone-lookup). Use this endpoint when you only need this data and want a predictable cost per call. A **404** (nothing found) is never charged.
-
-[Phone Lookup](/identity/phone-lookup) (`/v2/look-ups/phone`) returns identity, line details and online presence together with **dynamic pricing** (you pay for each component returned). The single-component endpoints are:
-
-| Endpoint | Returns | Price |
-| --- | --- | --- |
-| [`/v2/look-ups/id-enrichment`](/identity/phone-identity-enrichment) | Owner identity: `name`, `gender`, `addresses` | Fixed |
-| [`/v2/look-ups/phone-basic`](/identity/phone-basic) | Line details: carrier, line type, activity, porting | Fixed |
-| [`/v2/look-ups/phone-social`](/identity/phone-social) | Online presence: registered online services | Fixed |
-| [`/v2/look-ups/phone`](/identity/phone-lookup) | All of the above when available | Dynamic (sum of components returned) |
-
-Per-plan prices are listed on your dashboard pricing page.
+The Phone Social service returns the online services (messaging, social, commerce and similar) a worldwide phone number is registered with. It does not return the owner name, gender, addresses or line details. Send countryCode (numeric calling code) and phone (national number, no country prefix) via GET (query) or POST (JSON body).
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name           | Type   | Required | Description                                                                 |
-| -------------- | ------ | -------- | --------------------------------------------------------------------------- |
-| `countryCode`  | string | Yes      | Numeric calling code, not ISO2. Example: `57` for Colombia, `1` for the United States. |
-| `phone`        | string | Yes      | National number of the line to look up, without the country prefix, spaces, or punctuation. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `countryCode` | `string` | Yes | — | Numeric calling code, not ISO2. Example: 57 for Colombia, 1 for the United States. |
+| `phone` | `string` | Yes | — | National number of the line to look up, without the country prefix, spaces, or punctuation. Example: `3006094511`. |
 
-### Request
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/look-ups/phone-social",
-  params: { countryCode: "57", phone: "3006094511" },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "countryCode": "57",
+  "phone": "3006094511"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ""
-headers = {"Authorization": "Bearer <your_token>"}
-conn.request("GET", "/v2/look-ups/phone-social?countryCode=57&phone=3006094511", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -90,12 +41,27 @@ print(data.decode("utf-8"))
   "data": {
     "countryCode": "57",
     "internetAddresses": [
-      { "caption": null, "id": "whatsapp", "service": "whatsapp", "type": "internet" },
-      { "caption": null, "id": "amazon", "service": "amazon", "type": "internet" }
+      {
+        "caption": null,
+        "id": "whatsapp",
+        "service": "whatsapp",
+        "type": "internet"
+      },
+      {
+        "caption": null,
+        "id": "amazon",
+        "service": "amazon",
+        "type": "internet"
+      }
     ],
     "phone": "3006094511",
     "phones": [
-      { "countryCode": "CO", "dialingCode": 57, "e164Format": "+573006094511", "nationalFormat": "3006094511" }
+      {
+        "countryCode": "CO",
+        "dialingCode": 57,
+        "e164Format": "+573006094511",
+        "nationalFormat": "3006094511"
+      }
     ],
     "registeredServicesCount": 2
   },
@@ -133,6 +99,23 @@ print(data.decode("utf-8"))
 }
 ```
 
+## API Reference
+
+#### Pricing
+
+**Fixed price per successful lookup** — the same price as the **Online presence** component of [Phone Lookup](/identity/phone-lookup). Use this endpoint when you only need this data and want a predictable cost per call. A **404** (nothing found) is never charged.
+
+[Phone Lookup](/identity/phone-lookup) (`/v2/look-ups/phone`) returns identity, line details and online presence together with **dynamic pricing** (you pay for each component returned). The single-component endpoints are:
+
+| Endpoint | Returns | Price |
+| --- | --- | --- |
+| [`/v2/look-ups/id-enrichment`](/identity/phone-identity-enrichment) | Owner identity: `name`, `gender`, `addresses` | Fixed |
+| [`/v2/look-ups/phone-basic`](/identity/phone-basic) | Line details: carrier, line type, activity, porting | Fixed |
+| [`/v2/look-ups/phone-social`](/identity/phone-social) | Online presence: registered online services | Fixed |
+| [`/v2/look-ups/phone`](/identity/phone-lookup) | All of the above when available | Dynamic (sum of components returned) |
+
+Per-plan prices are listed on your dashboard pricing page.
+
 ### Notes
 
 - **GET** and **POST** are both supported. POST accepts the same fields in a JSON body.
@@ -142,3 +125,13 @@ print(data.decode("utf-8"))
 - **Fixed price** per successful lookup. A **404** means nothing was found and is **never charged**.
 - The request answers within 55 seconds. A slow lookup returns **409** with `Endpoint timed out, try again later.` and is not charged.
 - This endpoint does **not** prove the caller owns the handset. For OTP verification, use [Phone Validations](/resources/phone-validations).
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/look-ups/phone-social
+```
+
+- Query params: `countryCode`, `phone`

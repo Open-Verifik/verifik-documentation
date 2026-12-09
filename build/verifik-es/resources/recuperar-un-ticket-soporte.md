@@ -1,56 +1,36 @@
 # Recuperar un Ticket de Soporte
 
 > Recupera un ticket de soporte específico usando su identificador único
-
 > Canonical docs: https://docs.verifik.co/verifik-es/resources/recuperar-un-ticket-soporte/
+
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/support-tickets/{id}`
 
 Este endpoint te permite recuperar un ticket de soporte específico por su identificador único, incluyendo todos sus hilos y archivos adjuntos.
 
-#### encabezados
+### Headers
 
-| Nombre        | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-#### parámetros de ruta
+### Path Parameters
 
-#### `id`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Unique id path parameter. |
 
-**Tipo:** string
-**Requerido:** Sí
+### Example Path Parameters
 
-Identificador único del ticket de soporte a recuperar.
-
-### Ejemplo de Solicitud
-
-#### Node.js
-
-```javascript
-const axios = require("axios");
-
-const config = {
-  method: "get",
-  url: "https://api.verifik.co/v2/support-tickets/support_ticket_123456789",
-  headers: {
-    "Content-Type": "application/json",
-    "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-  }
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
+```json
+{
+  "id": "support_ticket_123456789"
+}
 ```
 
-### Ejemplo de Respuesta
+### Sample Responses
 
 #### 200 OK
 
@@ -88,7 +68,11 @@ axios.request(config)
         "type": "text/plain"
       }
     ],
-    "tags": ["api", "autenticación", "biométrica"],
+    "tags": [
+      "api",
+      "autenticación",
+      "biométrica"
+    ],
     "resolution": null,
     "createdAt": "2024-01-15T10:30:00Z",
     "updatedAt": "2024-01-15T11:00:00Z",
@@ -97,11 +81,12 @@ axios.request(config)
 }
 ```
 
-## Respuestas de Error
+Referencia Markdown en texto plano
 
-```json
-{
-  "error": "Ticket de soporte no encontrado",
-  "message": "SUPPORT_TICKET_NOT_FOUND"
-}
+### Endpoint
+
 ```
+GET https://api.verifik.co/v2/support-tickets/{id}
+```
+
+- Path params: `id`

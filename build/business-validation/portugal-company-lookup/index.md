@@ -3,111 +3,37 @@
 > The Portugal Business & Corporate Registry Lookup verifies a legal entity against the official business registry. Send the corporate registration or tax identifier (NIF / NIPC) as `documentNumber`. Use it for KYB onboarding, vendor due diligence, and supplier screening.
 > Canonical docs: https://docs.verifik.co/business-validation/portugal-company-lookup/
 
-The **Portugal Business & Corporate Registry Lookup** verifies a legal entity against the official business registry. Send the corporate registration or tax identifier (NIF / NIPC) as `documentNumber`. Use it for KYB onboarding, vendor due diligence, and supplier screening.
-
-`documentNumber` is required. `documentType` is optional. When you send it, use the identifier family (for example `NIPC`) so the registry can tell multi-number countries apart.
-
-## What the registry returns
-
-- Legal business name
-- Registration status
-- Incorporation date
-- Tax or registration identifier
-- Registered address
-
-## Use cases
-
-- Onboard a vendor or counterparty in Portugal before the first payment.
-- Confirm the legal name and registration status printed on a contract or invoice.
-- Collect the incorporation date, tax identifier, and registered address for a KYB file.
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/pt/company
-```
+**GET** `https://api.verifik.co/v2/pt/company`
 
-Query the official business registry of Portugal with `documentNumber` and an optional `documentType`. A successful payload includes the legal business name, registration status, incorporation date, the tax identifier (NIF / NIPC), and the registered address. Run it in a KYB onboarding or vendor due-diligence workflow. The sample below shows those fields. Live values, including the wording of `status`, come from the registry.
+Query the official business registry of Portugal with documentNumber and an optional documentType. A successful payload includes the legal business name, registration status, incorporation date, the tax identifier (NIF / NIPC), and the registered address. Run it in a KYB onboarding or vendor due-diligence workflow. The sample below sho…
 
 ### Headers
 
-| Name | Value | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <your_token>` | Client JWT authentication token |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <yourtoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Example | Description |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Yes** | `500100144` | Official corporate registration number or tax ID (NIF / NIPC). |
-| `documentType` | string | No | `NIPC` | Corporate document type or registry prefix. Accepted examples: `NIF`, `NIPC`. Omit it to send only the official number. |
+| `documentNumber` | `string` | Yes | — | Official corporate registration number or tax ID (NIF / NIPC). Example: `500100144`. |
+| `documentType` | `string` | No | — | Corporate document type or registry prefix. Accepted examples: NIF, NIPC. Omit it to send only the official number. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/pt/company",
-  params: {
-    documentType: "NIPC",
-    documentNumber: "500100144",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "NIPC",
+  "documentNumber": "500100144"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/pt/company"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "NIPC",
-    "documentNumber": "500100144",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/pt/company?documentType=NIPC&documentNumber=500100144" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Record found)
 
@@ -170,7 +96,27 @@ curl -X GET "https://api.verifik.co/v2/pt/company?documentType=NIPC&documentNumb
 }
 ```
 
+The **Portugal Business & Corporate Registry Lookup** verifies a legal entity against the official business registry. Send the corporate registration or tax identifier (NIF / NIPC) as `documentNumber`. Use it for KYB onboarding, vendor due diligence, and supplier screening.
+
+`documentNumber` is required. `documentType` is optional. When you send it, use the identifier family (for example `NIPC`) so the registry can tell multi-number countries apart.
+
+## What the registry returns
+
+- Legal business name
+- Registration status
+- Incorporation date
+- Tax or registration identifier
+- Registered address
+
+## Use cases
+
+- Onboard a vendor or counterparty in Portugal before the first payment.
+- Confirm the legal name and registration status printed on a contract or invoice.
+- Collect the incorporation date, tax identifier, and registered address for a KYB file.
+
 ---
+
+## API Reference
 
 ### Notes
 
@@ -193,3 +139,13 @@ With the account in sandbox mode, the same parameters exercise this route. The t
 | **Unknown number** | `documentNumber: "000000000"` | 404 `NotFound` when the registry has no record for that number. |
 
 401 when the bearer token is missing or rejected.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pt/company
+```
+
+- Query params: `documentNumber`, `documentType`

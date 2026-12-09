@@ -3,6 +3,7 @@ id: uruguay
 title: Uruguayan Citizen
 description: Validate the identity of individuals in Uruguay with Verifik's KYC API. Connect with official sources and verify personal data in seconds.
 slug: /identity/uruguay
+hide_table_of_contents: true
 keywords:
   - v2/uy/cedula
   - /v2/uy/cedula
@@ -18,6 +19,9 @@ keywords:
   - /uy/cedula
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -32,12 +36,153 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Identity Verification in Uruguay
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/uy/cedula"
+	title="Uruguayan Citizen"
+	summary="Verify Uruguayan identification by documentType=CCUY, documentNumber, and dateOfBirth."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Allowed: CCUY.",
+			"enum": [
+				"CCUY"
+			],
+			"example": "CCUY"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Document number.",
+			"example": "123456789"
+		},
+		{
+			"name": "dateOfBirth",
+			"type": "string",
+			"required": true,
+			"description": "DD/MM/YYYY.",
+			"example": "20/02/1978"
+		}
+	]}
+	sampleQuery={{"documentType":"CCUY","documentNumber":"123456789","dateOfBirth":"20/02/1978"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CCUY",
+					"documentNumber": "123456789",
+					"firstName": "Ana",
+					"lastName": "García",
+					"fullName": "Ana García"
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "January 16, 2024 3:44 PM"
+				},
+				"id": "UY001"
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-1",
+			"label": "401",
+			"body": {
+				"message": "Authentication required",
+				"code": "UNAUTHORIZED"
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-2",
+			"label": "403",
+			"body": {
+				"message": "Access forbidden",
+				"code": "FORBIDDEN"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-3",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing dateOfBirth"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-5",
+			"label": "409 (2)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentType\n"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-6",
+			"label": "409 (3)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber\n"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-7",
+			"label": "409 (4)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of: [CCUY]"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-8",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 Verifik's Identity Verification API helps you authenticate Uruguayan citizens using official government data. It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
 
@@ -54,197 +199,6 @@ Our API connects directly with official records to validate:
 By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
 
 ## API Reference
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/uy/cedula
-```
-
-Verify Uruguayan identification by `documentType=CCUY`, `documentNumber`, and `dateOfBirth`.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Yes | Allowed: `CCUY`. |
-| `documentNumber` | string | Yes | Document number. |
-| `dateOfBirth` | string | Yes | `DD/MM/YYYY`. |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/uy/cedula", {
-  params: { documentType: "CCUY", documentNumber: "123456789", dateOfBirth: "20/02/1978" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/uy/cedula");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentType" => "CCUY",
-    "documentNumber" => "123456789",
-    "dateOfBirth" => "20/02/1978"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/uy/cedula?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/uy/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CCUY", "documentNumber": "123456789", "dateOfBirth": "20/02/1978"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/uy/cedula?documentType=CCUY&documentNumber=123456789&dateOfBirth=20/02/1978"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "documentType": "CCUY",
-    "documentNumber": "123456789",
-    "firstName": "Ana",
-    "lastName": "García",
-    "fullName": "Ana García"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "UY001"
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-  </TabItem>
-  <TabItem value="403" label="403">
-
-```json
-{
-  "message": "Access forbidden",
-  "code": "FORBIDDEN"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing dateOfBirth"
-}
-```
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n"
-}
-```
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [CCUY]"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-    "code": "InternalServerError",
-    "message": "Server error."
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notes
 
@@ -280,3 +234,16 @@ Our service is monitored 24/7 for availability and offers role-based access cont
 
 Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
 Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, and beyond.
+
+<details>
+<summary>일반 텍스트 Markdown 레퍼런스</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/uy/cedula
+```
+
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`
+
+</details>

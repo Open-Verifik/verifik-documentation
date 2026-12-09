@@ -3,6 +3,7 @@ id: colombian-citizen-by-name
 title: コロンビア — 氏名による市民検索（SCCRC）
 description: GET /v2/co/cedula/by-name（Registraduría SCCRC）で氏名・性別・生年月日によりコロンビアの出生民事登記記録を逆引きします。
 slug: /identity-validation/colombia/colombian-citizen-by-name
+hide_table_of_contents: true
 keywords:
   - v2/co/cedula/by-name
   - /v2/co/cedula/by-name
@@ -18,6 +19,9 @@ keywords:
   - registraduria sccrc by name
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -32,12 +36,134 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # コロンビア — 氏名による市民検索（SCCRC）
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/cedula/by-name"
+	title="コロンビア — 氏名による市民検索（SCCRC）"
+	summary="氏名で出生登記の候補を探すときにこのエンドポイントを使用します。同じ連携は JSON ボディの POST でも利用できます。GET は下記の クエリパラメーター を使用します。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "primerNombre",
+			"type": "string",
+			"required": true,
+			"description": "第一名（名前）",
+			"example": "MARIA"
+		},
+		{
+			"name": "primerApellido",
+			"type": "string",
+			"required": true,
+			"description": "第一姓",
+			"example": "LOPEZ"
+		},
+		{
+			"name": "sexo",
+			"type": "string",
+			"required": true,
+			"description": "登記上の性別。許可値: MASCULINO, FEMENINO（M / F も可）",
+			"example": "FEMENINO"
+		},
+		{
+			"name": "fecha",
+			"type": "string",
+			"required": true,
+			"description": "生年月日 DD/MM/YYYY",
+			"example": "15/03/1990"
+		},
+		{
+			"name": "segundoNombre",
+			"type": "string",
+			"required": false,
+			"description": "第二名",
+			"example": "ELENA"
+		},
+		{
+			"name": "segundoApellido",
+			"type": "string",
+			"required": false,
+			"description": "第二姓",
+			"example": "GARCIA"
+		}
+	]}
+	sampleQuery={{"primerNombre":"MARIA","primerApellido":"LOPEZ","sexo":"FEMENINO","fecha":"15/03/1990","segundoNombre":"ELENA","segundoApellido":"GARCIA"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"matches": [
+						{
+							"documentType": "CC",
+							"documentNumber": "10000001",
+							"firstName": "MARIA ELENA",
+							"lastName": "LOPEZ GARCIA",
+							"fullName": "MARIA ELENA LOPEZ GARCIA",
+							"arrayName": [
+								"MARIA",
+								"ELENA",
+								"LOPEZ",
+								"GARCIA"
+							],
+							"sexo": "FEMENINO",
+							"serial": "0031010001",
+							"oficina": "NOTARIA UNICA - BOGOTA D.C.",
+							"expeditionPlace": "NOTARIA UNICA - BOGOTA D.C.",
+							"fecha": "15/03/1990",
+							"dateOfBirth": "15/03/1990",
+							"recordType": "REGISTRO CIVIL DE NACIMIENTO"
+						}
+					],
+					"recordType": "REGISTRO CIVIL DE NACIMIENTO"
+				},
+				"signature": {
+					"dateTime": "July 20, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing primerNombre"
+			}
+		}
+	]}
+/>
 
 **Registraduría Nacional del Estado Civil** の出生民事登記簿（**SCCRC**）を **氏名**、**性別**、**生年月日** で検索します。[書類によるコロンビア市民検索](/identity-validation/colombia/colombian-citizen) とは異なり、このエンドポイントは **逆引き** であり、**複数件** が返る場合があります。
 
@@ -52,135 +178,6 @@ NUIP/CC は不明だが本人属性は把握している場合、または書類
 - **`oficina`** / **`expeditionPlace`**, **`fecha`** / **`dateOfBirth`** — Detalle 補完が可能な場合
 - **`recordType`** — `REGISTRO CIVIL DE NACIMIENTO`
 - **署名付き** Verifik レスポンスラッパー
-
-## API リファレンス
-
-### エンドポイント
-
-```
-GET https://api.verifik.co/v2/co/cedula/by-name
-```
-
-**氏名で出生登記の候補を探す**ときにこのエンドポイントを使用します。同じ連携は JSON ボディの **`POST`** でも利用できます。**`GET`** は下記の **クエリパラメーター** を使用します。
-
-### ヘッダー（Headers）
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### パラメーター（Parameters）
-
-| name | type | required | description | Examples |
-| --- | --- | --- | --- | --- |
-| `primerNombre` | string | yes | 第一名（名前） | `MARIA` |
-| `primerApellido` | string | yes | 第一姓 | `LOPEZ` |
-| `sexo` | string | yes | 登記上の性別。許可値: `MASCULINO`, `FEMENINO`（`M` / `F` も可） | `FEMENINO` |
-| `fecha` | string | yes | 生年月日 **`DD/MM/YYYY`** | `15/03/1990` |
-| `segundoNombre` | string | no | 第二名 | `ELENA` |
-| `segundoApellido` | string | no | 第二姓 | `GARCIA` |
-
-### リクエスト（Request）
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/cedula/by-name", {
-	params: {
-		primerNombre: "MARIA",
-		primerApellido: "LOPEZ",
-		sexo: "FEMENINO",
-		fecha: "15/03/1990",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/cedula/by-name"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {
-	"primerNombre": "MARIA",
-	"primerApellido": "LOPEZ",
-	"sexo": "FEMENINO",
-	"fecha": "15/03/1990",
-}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### レスポンス（Response）
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"matches": [
-			{
-				"documentType": "CC",
-				"documentNumber": "10000001",
-				"firstName": "MARIA ELENA",
-				"lastName": "LOPEZ GARCIA",
-				"fullName": "MARIA ELENA LOPEZ GARCIA",
-				"arrayName": ["MARIA", "ELENA", "LOPEZ", "GARCIA"],
-				"sexo": "FEMENINO",
-				"serial": "0031010001",
-				"oficina": "NOTARIA UNICA - BOGOTA D.C.",
-				"expeditionPlace": "NOTARIA UNICA - BOGOTA D.C.",
-				"fecha": "15/03/1990",
-				"dateOfBirth": "15/03/1990",
-				"recordType": "REGISTRO CIVIL DE NACIMIENTO"
-			}
-		],
-		"recordType": "REGISTRO CIVIL DE NACIMIENTO"
-	},
-	"signature": {
-		"dateTime": "July 20, 2026 12:00 PM",
-		"message": "Certified by Verifik.co"
-	}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "missing primerNombre"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ## 機能
 
@@ -202,3 +199,16 @@ print(r.json())
 - **サンドボックス:** 氏名クエリは文書番号 **`10000001`–`10000010`** の固定プロファイルにマッピングされます。例の既定値: `MARIA` / `LOPEZ` / `FEMENINO` / `15/03/1990`。
 - ソースの一時的な可用性の問題は **409**（`Endpoint_out_of_service`）として現れることがあります。
 - 関連: [書類によるコロンビア市民検索](/identity-validation/colombia/colombian-citizen)、[シリアルによる民事登記検索](/verifik-ja/identity/colombia-registraduria-serial)、[婚姻民事登記](/verifik-ja/identity/colombia-registraduria-matrimonio)。
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cedula/by-name
+```
+
+- Query params: `primerNombre`, `primerApellido`, `sexo`, `fecha`, `segundoNombre`, `segundoApellido`
+
+</details>

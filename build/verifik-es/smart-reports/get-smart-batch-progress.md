@@ -1,127 +1,36 @@
 # Obtener progreso de Smart Batch
 
 > Consulta contadores ligeros de filas, modo de ejecución y métricas de ejecución y gasto de créditos de FeatureRunner para un Smart Batch.
-
 > Canonical docs: https://docs.verifik.co/verifik-es/smart-reports/get-smart-batch-progress/
-Obtén un resumen ligero de progreso para un `SmartBatch` sin transferir todo el arreglo `rows`. La respuesta incluye contadores de filas (`totalRows`, `completedRows`, `failedRows`, `partialRows`, `pendingRows`), marcas de tiempo de ejecución, `creditsSpent` y —cuando está respaldado por una ejecución de `FeatureRunner`— los detalles anidados de `run` y el libro mayor de gasto (`spend`).
-
-Las ejecuciones de `FeatureRunner` del lado del servidor también emiten un evento webhook `smart_batch_batch_completed` (incluyendo `runId` y `creditsSpent`) al finalizar cuando está configurado `batchConfiguration.notification.webhookUrl`. Consultar este endpoint no consume créditos.
 
 ### Endpoint
 
-```text
-GET https://api.verifik.co/v2/smart-batches/{id}/progress
-```
+**GET** `https://api.verifik.co/v2/smart-batches/{id}/progress`
 
-Este endpoint también es accesible a través del proxy de Smart-Agent en `https://ai.verifik.co/v2/smart-batches/{id}/progress` usando tu propio encabezado `Authorization: Bearer ` por cliente. La ejecución compartida x402 está bloqueada con `403 Forbidden`.
+Este endpoint también es accesible a través del proxy de Smart-Agent en https://ai.verifik.co/v2/smart-batches/{id}/progress usando tu propio encabezado Authorization: Bearer  por cliente. La ejecución compartida x402 está bloqueada con 403 Forbidden.
 
-### Encabezados
+### Headers
 
-| Nombre          | Valor                  | Descripción                                         |
-| --------------- | ---------------------- | --------------------------------------------------- |
-| `Content-Type`  | `application/json`     | Formato de carga útil de la solicitud.              |
-| `Authorization` | `Bearer ` | JWT delimitado al cliente (`authUser.clientId`).    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-### Parámetros
+### Path Parameters
 
-| Nombre | Tipo   | Requerido | Descripción                             |
-| ------ | ------ | --------- | --------------------------------------- |
-| `id`   | string | Sí        | ObjectId de `SmartBatch` a consultar.   |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | ObjectId de SmartBatch a consultar. |
 
-### Solicitud
+### Example Path Parameters
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-  const { data } = await axios.get(`https://api.verifik.co/v2/smart-batches/${batchId}/progress`, {
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-    },
-  });
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches/" . $batchId . "/progress");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-batch_id = "6801a2b3c4d5e6f7a8b9c0d3"
-url = f"https://api.verifik.co/v2/smart-batches/{batch_id}/progress"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-response = requests.get(url, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	batchID := "6801a2b3c4d5e6f7a8b9c0d3"
-
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/smart-batches/"+batchID+"/progress", nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/progress" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200 OK (Con FeatureRunner)
 
@@ -205,23 +114,9 @@ curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/pr
 }
 ```
 
-#### 409
+Obtén un resumen ligero de progreso para un `SmartBatch` sin transferir todo el arreglo `rows`. La respuesta incluye contadores de filas (`totalRows`, `completedRows`, `failedRows`, `partialRows`, `pendingRows`), marcas de tiempo de ejecución, `creditsSpent` y —cuando está respaldado por una ejecución de `FeatureRunner`— los detalles anidados de `run` y el libro mayor de gasto (`spend`).
 
-```json
-{
-  "message": "\"id\" is required",
-  "code": "MissingParameter"
-}
-```
-
-#### 422
-
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+Las ejecuciones de `FeatureRunner` del lado del servidor también emiten un evento webhook `smart_batch_batch_completed` (incluyendo `runId` y `creditsSpent`) al finalizar cuando está configurado `batchConfiguration.notification.webhookUrl`. Consultar este endpoint no consume créditos.
 
 ### Notas
 
@@ -237,3 +132,13 @@ curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/pr
 - [Ejecutar un Smart Report](/verifik-es/smart-reports/run-a-smart-report)
 - [Recuperar un Smart Batch](/verifik-es/smart-reports/retrieve-a-smart-batch)
 - [Pausar un Smart Batch](/verifik-es/smart-reports/pause-a-smart-batch)
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-batches/{id}/progress
+```
+
+- Path params: `id`

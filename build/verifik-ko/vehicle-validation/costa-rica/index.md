@@ -3,106 +3,34 @@
 > GET /v2/cr/vehicle에 plate를 전달해 코스타리카 차량을 번호판으로 조회합니다. 가용 시 소유자, 사양, 위반 기록, 소유 이력을 반환합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/vehicle-validation/costa-rica/
 
-본 서비스는 **번호판**을 사용해 코스타리카에 등록된 차량의 상세 정보를 반환합니다. 일반적으로 현재 소유자, 차량 사양(배기량, 재정 평가액, 중량, 정원, 출력, 구동 방식), **위반** 이력, 출처가 노출하는 경우 **이전 소유자** 정보가 포함됩니다.
+### Endpoint
 
-차량 운영 점검, 보험, 컴플라이언스 워크플로우에 활용할 수 있습니다.
+**GET** `https://api.verifik.co/v2/cr/vehicle`
 
-## API 레퍼런스
+plate 쿼리 매개변수(공백이나 구두점 없음)와 함께 GET 요청을 전송합니다. 정상 응답에는 구조화된 차량 데이터, 소유자 필드, 그리고 가용 시 이력 배열이 포함됩니다.
 
-### 엔드포인트
+### Headers
 
-```
-https://api.verifik.co/v2/cr/vehicle
-```
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-**`plate`** 쿼리 매개변수(공백이나 구두점 없음)와 함께 GET 요청을 전송합니다. 정상 응답에는 구조화된 차량 데이터, 소유자 필드, 그리고 가용 시 이력 배열이 포함됩니다.
+### Query Parameters
 
-### 헤더(Headers)
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 조회할 번호판. 공백이나 점 없이 입력합니다. Example: `AA123BA`. |
 
-| 이름           | 값                  |
-| -------------- | ------------------- |
-| Accept         | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+### Example Query
 
-### 매개변수(Parameters)
-
-| 이름     | 형식    | 필수 | 설명                                              | 예시      |
-| -------- | ------- | ---- | ------------------------------------------------- | --------- |
-| `plate`  | string  | **예** | 조회할 번호판. 공백이나 점 없이 입력합니다.    | `AA123BA`  |
-
-### 요청(Request)
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/cr/vehicle", {
-  params: { plate: "AA123BA" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/cr/vehicle?plate=AA123BA", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/cr/vehicle?plate=AA123BA');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
+```json
+{
+  "plate": "AA123BA"
 }
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
 ```
 
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/cr/vehicle?plate=AA123BA")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-### 응답(Response)
+### Sample Responses
 
 #### 200
 
@@ -145,8 +73,8 @@ task.resume()
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -158,6 +86,10 @@ task.resume()
   "message": "missing plate\n"
 }
 ```
+
+본 서비스는 **번호판**을 사용해 코스타리카에 등록된 차량의 상세 정보를 반환합니다. 일반적으로 현재 소유자, 차량 사양(배기량, 재정 평가액, 중량, 정원, 출력, 구동 방식), **위반** 이력, 출처가 노출하는 경우 **이전 소유자** 정보가 포함됩니다.
+
+차량 운영 점검, 보험, 컴플라이언스 워크플로우에 활용할 수 있습니다.
 
 ## 주요 기능
 
@@ -173,3 +105,13 @@ task.resume()
 - **실시간 데이터**: 최신의 차량 정보를 조회할 수 있습니다.
 - **종합 오류 처리**: 다양한 시나리오에 대한 상세한 오류 응답을 제공합니다.
 - **코스타리카 등기소 연동**: 공식 코스타리카 차량 데이터베이스에 직접 접근합니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cr/vehicle
+```
+
+- Query params: `plate`

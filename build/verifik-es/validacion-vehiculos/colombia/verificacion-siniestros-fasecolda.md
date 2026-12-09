@@ -3,73 +3,34 @@
 > Servicio de verificación de historial de reclamos de seguros Fasecolda. Consulta el historial de siniestros de vehículos en Colombia con la API de Verifik.
 > Canonical docs: https://docs.verifik.co/verifik-es/validacion-vehiculos/colombia/verificacion-siniestros-fasecolda/
 
-La API de Verificación de Siniestros Fasecolda de Verifik te ayuda a verificar el historial de reclamos de seguros de vehículos en Colombia usando datos oficiales de Fasecolda. Está diseñada para agilizar tus procesos de verificación de vehículos, evaluar riesgos y asegurar que tengas información completa sobre el historial de seguros de un vehículo.
-
-Creamos esta integración para empresas que necesitan una forma rápida, segura y automatizada de verificar reclamos de seguros e historial de accidentes de vehículos.
-
-## ¿Qué valida esta API?
-
-Nuestra API se conecta directamente con registros oficiales de Fasecolda para validar:
-
--   **Placa de Matrícula del Vehículo**: Soporta placas de vehículos colombianos.
--   **Historial de Reclamos de Seguros**: Retorna información completa sobre reclamos de seguros registrados asociados con el vehículo.
--   **Detalles de Reclamos**: Proporciona ID de reclamo, fecha de accidente y tipo de protección para cada reclamo.
-
-Al verificar estos detalles, puedes evaluar el historial de seguros de un vehículo y riesgos potenciales, ayudando significativamente con la valoración de vehículos y evaluación de riesgos.
-
-## Referencia de API
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/fasecolda/sinister
-```
+**GET** `https://api.verifik.co/v2/co/fasecolda/sinister`
 
-Consulta el historial de accidentes y **reclamos** (seguros) en Fasecolda usando la **placa** del vehículo como **parámetro de consulta** (`?plate=`).
+Consulta el historial de accidentes y reclamos (seguros) en Fasecolda usando la placa del vehículo como parámetro de consulta (?plate=).
 
-### Encabezados
+### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `plate` | string | Yes | Placa del vehículo a consultar, sin espacios ni puntos. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Placa del vehículo a consultar, sin espacios ni puntos. Example: `ABC123`. |
 
-### Solicitud
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/fasecolda/sinister", {
-  params: { plate: "ABC123" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/fasecolda/sinister"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -95,7 +56,10 @@ print(r.json())
       }
     ]
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "February 9, 2024 7:43 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "February 9, 2024 7:43 PM"
+  },
   "id": "PFDB2"
 }
 ```
@@ -104,8 +68,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -117,6 +81,22 @@ print(r.json())
   "message": "missing plate"
 }
 ```
+
+La API de Verificación de Siniestros Fasecolda de Verifik te ayuda a verificar el historial de reclamos de seguros de vehículos en Colombia usando datos oficiales de Fasecolda. Está diseñada para agilizar tus procesos de verificación de vehículos, evaluar riesgos y asegurar que tengas información completa sobre el historial de seguros de un vehículo.
+
+Creamos esta integración para empresas que necesitan una forma rápida, segura y automatizada de verificar reclamos de seguros e historial de accidentes de vehículos.
+
+## ¿Qué valida esta API?
+
+Nuestra API se conecta directamente con registros oficiales de Fasecolda para validar:
+
+-   **Placa de Matrícula del Vehículo**: Soporta placas de vehículos colombianos.
+-   **Historial de Reclamos de Seguros**: Retorna información completa sobre reclamos de seguros registrados asociados con el vehículo.
+-   **Detalles de Reclamos**: Proporciona ID de reclamo, fecha de accidente y tipo de protección para cada reclamo.
+
+Al verificar estos detalles, puedes evaluar el historial de seguros de un vehículo y riesgos potenciales, ayudando significativamente con la valoración de vehículos y evaluación de riesgos.
+
+## Referencia de API
 
 ### Notas
 
@@ -159,3 +139,13 @@ Nuestro servicio está monitoreado 24/7 para disponibilidad y ofrece controles d
 
 Verifik es una plataforma líder en verificación de identidad, cumplimiento y prevención de fraude en América Latina.
 Nuestras APIs automatizan procesos de KYC, KYB, AML, validación de vehículos y validación biométrica, conectando empresas con fuentes oficiales de datos en Colombia, México, Perú, Chile, Uruguay, Argentina, Brasil y más allá.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/fasecolda/sinister
+```
+
+- Query params: `plate`

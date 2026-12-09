@@ -5,98 +5,32 @@
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v3/pe/vehiculo/placa
-```
+**GET** `https://api.verifik.co/v3/pe/vehiculo/placa`
 
-The Peruvian Vehicle Information v3 service returns registered vehicle details for a license plate (**`plate`**): make, model, year, engine and chassis identifiers, status, owners when available, and structured `technicalSheet` data (`engine`, `performance`, and vehicle `dimensions` such as length, width, height, wheelbase, curb weight, fuel tank capacity, doors, and seats).
+The Peruvian Vehicle Information v3 service returns registered vehicle details for a license plate (plate): make, model, year, engine and chassis identifiers, status, owners when available, and structured technicalSheet data (engine, performance, and vehicle dimensions such as length, width, height, wheelbase, curb weight, fuel tank ca…
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name    | Type   | Required | Description                                                | Example  |
-| ------- | ------ | -------- | ---------------------------------------------------------- | -------- |
-| `plate` | string | Yes      | Vehicle license plate to query, without spaces or periods. | `ABC123` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Vehicle license plate to query, without spaces or periods. Example: `ABC123`. |
 
-### Request
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v3/pe/vehiculo/placa',
-  params: { plate: 'ABC123' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <your_token>',
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "plate": "ABC123"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-conn.request("GET", "/v3/pe/vehiculo/placa?plate=ABC123", headers=headers)
-res = conn.getresponse()
-print(res.read().decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(
-  url: URL(string: "https://api.verifik.co/v3/pe/vehiculo/placa?plate=ABC123")!,
-  timeoutInterval: Double.infinity
-)
-request.httpMethod = "GET"
-request.setValue("application/json", forHTTPHeaderField: "Accept")
-request.setValue("Bearer <your_token>", forHTTPHeaderField: "Authorization")
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else { return }
-  print(String(data: data, encoding: .utf8)!)
-}
-task.resume()
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v3/pe/vehiculo/placa?plate=ABC123');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setHeader('Accept', 'application/json');
-$request->setHeader('Authorization', 'Bearer <your_token>');
-$response = $request->send();
-echo $response->getBody();
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -109,7 +43,9 @@ echo $response->getBody();
     "engineSerial": "EN000001",
     "model": "COROLLA XLI",
     "office": "LIMA",
-    "owners": ["SANDBOX OWNER"],
+    "owners": [
+      "SANDBOX OWNER"
+    ],
     "plate": "ABC10001",
     "serial": "CH000001",
     "status": "EN CIRCULACION",
@@ -166,3 +102,13 @@ echo $response->getBody();
 
 - `technicalSheet` (including `dimensions` fields such as `length`, `width`, `height`, `wheelbase`, `curbWeight`, `fuelTank`, `doors`, and `occupants`) may be `null` or partially populated when matching technical specifications are unavailable for the vehicle model/year.
 - In **sandbox mode**, plates `ABC10001`–`ABC10010` return stable fixture vehicle profiles.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/pe/vehiculo/placa
+```
+
+- Query params: `plate`

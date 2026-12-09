@@ -4,6 +4,7 @@ title: "ラトビア — 法人登記照会 (KYB)"
 description: "ラトビアの法人登記照会は、公式の事業者登記で法人を確認します。法人登録番号または納税識別子（Registration Number）を `documentNumber` として送ってください。KYB の受付、仕入先の調査、取引先の審査に使います。"
 sidebar_label: "🇱🇻 ラトビア — 法人登記"
 slug: "/business-validation/latvia-company-lookup"
+hide_table_of_contents: true
 keywords:
   - "v2/lv/company"
   - "/v2/lv/company"
@@ -13,10 +14,117 @@ keywords:
   - "latvia_api_company_lookup"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # ラトビア — 法人登記照会 (KYB)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/lv/company"
+	title="ラトビア — 法人登記照会 (KYB)"
+	summary="documentNumber と任意の documentType で ラトビア の公式事業者登記を照会します。成功時のペイロードには法的商号、登記状態、設立日、納税識別子（Registration Number）、登記上の住所が含まれます。KYB の受付または仕入先調査で使ってください。下の例はこれらの項目です。status の文言を含む実際の値は登記から返ります。"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "リクエスト形式"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "レスポンス形式"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <yourtoken>",
+			"required": true,
+			"description": "クライアント JWT 認証トークン"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "公式の法人登録番号または納税識別子（Registration Number）。",
+			"example": "40003032949"
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "法人書類の種類または登記の接頭辞。例: REG。公式番号だけを送る場合は省略します。",
+			"example": "REG"
+		}
+	]}
+	sampleQuery={{"documentType":"REG","documentNumber":"40003032949"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (記録あり)",
+			"body": {
+				"data": {
+					"documentType": "REG",
+					"documentNumber": "40003032949",
+					"businessName": "Example SIA",
+					"status": "ACTIVE",
+					"incorporationDate": "2014-03-18",
+					"taxIdentifier": "40003032949",
+					"address": {
+						"line1": "1 Example Street",
+						"locality": "Riga",
+						"postalCode": "LV-1050",
+						"country": "Latvia"
+					}
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (パラメータ不足)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404 (該当なし)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (未認証)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (レジストリ一時停止)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official registry is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 **ラトビアの法人登記照会**は、公式の事業者登記で法人を確認します。法人登録番号または納税識別子（Registration Number）を `documentNumber` として送ってください。KYB の受付、仕入先の調査、取引先の審査に使います。
 
@@ -40,167 +148,6 @@ import TabItem from "@theme/TabItem";
 
 ## API リファレンス
 
-### エンドポイント
-
-```http
-GET https://api.verifik.co/v2/lv/company
-```
-
-`documentNumber` と任意の `documentType` で ラトビア の公式事業者登記を照会します。成功時のペイロードには法的商号、登記状態、設立日、納税識別子（Registration Number）、登記上の住所が含まれます。KYB の受付または仕入先調査で使ってください。下の例はこれらの項目です。`status` の文言を含む実際の値は登記から返ります。
-
-### ヘッダー
-
-| 名前 | 値 | 説明 |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | リクエスト形式 |
-| Accept | `application/json` | レスポンス形式 |
-| Authorization | `Bearer <your_token>` | クライアント JWT 認証トークン |
-
-### パラメータ
-
-| 名前 | 型 | 必須 | 例 | 説明 |
-| :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **はい** | `40003032949` | 公式の法人登録番号または納税識別子（Registration Number）。 |
-| `documentType` | string | いいえ | `REG` | 法人書類の種類または登記の接頭辞。例: `REG`。公式番号だけを送る場合は省略します。 |
-
----
-
-### リクエスト
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/lv/company",
-  params: {
-    documentType: "REG",
-    documentNumber: "40003032949",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/lv/company"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "REG",
-    "documentNumber": "40003032949",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/lv/company?documentType=REG&documentNumber=40003032949" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### レスポンス
-
-<Tabs>
-<TabItem value="200" label="200 (記録あり)">
-
-```json
-{
-  "data": {
-    "documentType": "REG",
-    "documentNumber": "40003032949",
-    "businessName": "Example SIA",
-    "status": "ACTIVE",
-    "incorporationDate": "2014-03-18",
-    "taxIdentifier": "40003032949",
-    "address": {
-      "line1": "1 Example Street",
-      "locality": "Riga",
-      "postalCode": "LV-1050",
-      "country": "Latvia"
-    }
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (パラメータ不足)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber"
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404 (該当なし)">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (未認証)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (レジストリ一時停止)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official registry is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
-
 ### 備考
 
 - **識別子の形式.** 登録番号は 11 桁です。空白を入れず数字だけを送ってください。
@@ -222,3 +169,16 @@ curl -X GET "https://api.verifik.co/v2/lv/company?documentType=REG&documentNumbe
 | **不明な番号** | `documentNumber: "000000000"` | 登記にその番号の記録がない場合は 404 `NotFound`。 |
 
 bearer トークンがない、または拒否された場合は 401。
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/lv/company
+```
+
+- Query params: `documentNumber`, `documentType`
+
+</details>

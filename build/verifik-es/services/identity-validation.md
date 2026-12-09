@@ -4,7 +4,7 @@
 > Canonical docs: https://docs.verifik.co/verifik-es/services/identity-validation/
 
 > **INFO: Integración con SmartCheck**
-La validación de identidad es un pilar fundamental de **SmartCheck**, la plataforma unificada de verificación de Verifik. Puedes probar los endpoints de identidad interactivamente en la consola de SmartCheck en [ai.verifik.co](https://ai.verifik.co) o automatizar validaciones masivas mediante [SmartBatch](/verifik-es/smart-batch).
+La validación de identidad es un pilar fundamental de **SmartCheck**, la plataforma unificada de verificación de Verifik. Puedes probar los endpoints de identidad interactivamente en la consola de SmartCheck en [ai.verifik.co/postman](https://ai.verifik.co/postman) o automatizar validaciones masivas mediante [SmartBatch](/verifik-es/smart-batch).
 
 Verifik proporciona APIs en tiempo real de **Validación de Identidad** para verificar credenciales personales, documentos oficiales de identificación y datos biométricos en más de 20 países de América Latina, Norteamérica y Europa.
 
@@ -175,7 +175,7 @@ print("Resultado de la validación:", data)
 ## Procesamiento Masivo con SmartBatch
 
 Para procesar miles de identidades en lotes:
-1. Accede a **SmartBatch** en [ai.verifik.co/smart-batch](https://ai.verifik.co/smart-batch).
+1. Accede a **SmartBatch** en [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch).
 2. Crea o selecciona una configuración de lote apuntando al servicio de validación de identidad.
 3. Carga un archivo CSV o Excel mapeando las columnas requeridas (`documentNumber`, `documentType`).
 4. Ejecuta de forma síncrona o asíncrona recibiendo alertas mediante webhook al finalizar.

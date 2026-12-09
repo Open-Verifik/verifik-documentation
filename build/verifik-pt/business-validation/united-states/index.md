@@ -3,66 +3,34 @@
 > Consulta de empresas nos EUA via SEC EDGAR. GET /v2/usa/company com o parâmetro business.
 > Canonical docs: https://docs.verifik.co/verifik-pt/business-validation/united-states/
 
-A API de verificação de empresas da Verifik permite **consultar empresas dos Estados Unidos** usando dados públicos do **SEC EDGAR**. É adequada para **KYB** (*Know Your Business*), diligência de fornecedores e conformidade regulatória.
-
-## O que esta API valida?
-
-A API consulta registros oficiais para retornar informações como:
-
--   **Nome empresarial e identificadores**: busca por nome completo ou parcial da empresa.
--   **Dados cadastrais**: nome, CIK, EIN, endereços, tipo de entidade, bolsas de valores, tickers, códigos SIC, entre outros campos disponíveis na fonte.
--   **Correspondência**: ajuda a confirmar se os dados conferem com o registro público da empresa.
-
-## Referência da API
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/usa/company
-```
+**GET** `https://api.verifik.co/v2/usa/company`
 
-Consulte uma empresa dos EUA pelo **nome comercial**. Nome no catálogo: **United States - United States Business Verification**. Envie o parâmetro de consulta obrigatório **`business`** em um **GET**. Preço de lista **$0,30** por chamada. Planos podem reduzir o preço por chamada.
+Consulte uma empresa dos EUA pelo nome comercial. Nome no catálogo: United States - United States Business Verification. Envie o parâmetro de consulta obrigatório business em um GET. Preço de lista $0,30 por chamada. Planos podem reduzir o preço por chamada.
 
-### Cabeçalhos
+### Headers
 
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parâmetros
+### Query Parameters
 
-| Nome | Tipo | Obrigatório | Descrição |
-| ---- | ---- | ----------- | --------- |
-| `business` | string | Sim | Nome da empresa (completo ou parcial). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `business` | `string` | Yes | — | Nome da empresa (completo ou parcial). Example: `APPLE INC`. |
 
-### Requisição
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/usa/company", {
-  params: { business: "APPLE INC" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "business": "APPLE INC"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/usa/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"business": "APPLE INC"}
-r = requests.get(url, params=params, headers=headers)
-print(r.json())
-```
-
-### Resposta
+### Sample Responses
 
 #### 200
 
@@ -147,8 +115,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -170,6 +138,28 @@ print(r.json())
 }
 ```
 
+A API de verificação de empresas da Verifik permite **consultar empresas dos Estados Unidos** usando dados públicos do **SEC EDGAR**. É adequada para **KYB** (*Know Your Business*), diligência de fornecedores e conformidade regulatória.
+
+## O que esta API valida?
+
+A API consulta registros oficiais para retornar informações como:
+
+-   **Nome empresarial e identificadores**: busca por nome completo ou parcial da empresa.
+-   **Dados cadastrais**: nome, CIK, EIN, endereços, tipo de entidade, bolsas de valores, tickers, códigos SIC, entre outros campos disponíveis na fonte.
+-   **Correspondência**: ajuda a confirmar se os dados conferem com o registro público da empresa.
+
+## Referência da API
+
 ### Notas
 
 - Nomes mais específicos tendem a melhorar a qualidade do match; nomes parciais são aceitos, mas podem retornar vários resultados.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/usa/company
+```
+
+- Query params: `business`

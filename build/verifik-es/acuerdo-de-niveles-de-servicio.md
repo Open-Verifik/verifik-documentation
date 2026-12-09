@@ -13,7 +13,7 @@ Este ANS describe los canales de soporte, los objetivos de atención y los compr
 
 ## 1. Canales y horarios de atención
 
-El cliente abrirá los incidentes y dará seguimiento a ellos mediante tiquetes de soporte en el [Panel de Cliente](https://ai.verifik.co/). Ese panel es el canal oficial de atención.
+El cliente abrirá los incidentes y dará seguimiento a ellos mediante tiquetes de soporte en el [Panel de Cliente](https://ai.verifik.co/support). Ese panel es el canal oficial de atención.
 
 Si el cliente no puede acceder al Panel de Cliente, podrá escribir a [support@mg.verifik.co](mailto:support@mg.verifik.co) como contacto secundario.
 

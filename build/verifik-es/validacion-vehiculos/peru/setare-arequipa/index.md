@@ -5,98 +5,32 @@
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/pe/vehiculo/setare-arequipa
-```
+**GET** `https://api.verifik.co/v2/pe/vehiculo/setare-arequipa`
 
-Valida si un vehículo cuenta con permiso de operación **SETARE** para servicio de taxi en Arequipa, Perú a partir de su número de placa (**`plate`**). Retorna el indicador booleano de vigencia (`hasActivePermit`), el permiso más reciente (`latestPermit`) y el listado completo de autorizaciones registradas (`permits`) en registros municipales oficiales.
+Valida si un vehículo cuenta con permiso de operación SETARE para servicio de taxi en Arequipa, Perú a partir de su número de placa (plate). Retorna el indicador booleano de vigencia (hasActivePermit), el permiso más reciente (latestPermit) y el listado completo de autorizaciones registradas (permits) en registros municipales oficiales.
 
-### Encabezados
+### Headers
 
-| Nombre        | Valor              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre  | Tipo   | Requerido | Descripción                                                                   | Ejemplo  |
-| ------- | ------ | --------- | ----------------------------------------------------------------------------- | -------- |
-| `plate` | string | Sí        | Número de placa a consultar (6 caracteres alfanuméricos, ej. `V3D236`).      | `V3D236` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Número de placa a consultar (6 caracteres alfanuméricos, ej. V3D236). |
 
-### Solicitud
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/pe/vehiculo/setare-arequipa',
-  params: { plate: 'V3D236' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <tu_token>',
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "plate": "V3D236"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>",
-}
-conn.request("GET", "/v2/pe/vehiculo/setare-arequipa?plate=V3D236", headers=headers)
-res = conn.getresponse()
-print(res.read().decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(
-  url: URL(string: "https://api.verifik.co/v2/pe/vehiculo/setare-arequipa?plate=V3D236")!,
-  timeoutInterval: Double.infinity
-)
-request.httpMethod = "GET"
-request.setValue("application/json", forHTTPHeaderField: "Accept")
-request.setValue("Bearer <tu_token>", forHTTPHeaderField: "Authorization")
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else { return }
-  print(String(data: data, encoding: .utf8)!)
-}
-task.resume()
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/pe/vehiculo/setare-arequipa?plate=V3D236');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setHeader('Accept', 'application/json');
-$request->setHeader('Authorization', 'Bearer <tu_token>');
-$response = $request->send();
-echo $response->getBody();
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -158,3 +92,13 @@ echo $response->getBody();
 - Envía `plate` sin espacios ni guiones (6 caracteres alfanuméricos).
 - `hasActivePermit` es `true` cuando al menos un permiso registrado tiene estado activo (`Vigente`, `Activo` o `Habilitado`).
 - En **modo sandbox**, `ABC10001` devuelve un permiso `Definitivo` activo (`Vigente`) y `ABC10002` devuelve un permiso `Transitorio` vencido (`Vencido`).
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pe/vehiculo/setare-arequipa
+```
+
+- Query params: `plate`

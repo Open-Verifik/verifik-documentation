@@ -3,6 +3,100 @@
 > 아르헨티나 DNI 소지자의 생년월일, 성별, 생존 상태 등 추가 필드를 검증합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/identity/argentina-extra/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/ar/cedula/extra`
+
+아르헨티나 DNI 소지자의 생년월일, 성별, 생존 상태 등 추가 필드를 검증합니다.
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 문서 유형. 허용 값: DNIAR. |
+| `documentNumber` | `string` | Yes | — | 조회할 DNI 번호(공백 없음). Example: `44768756`. |
+
+### Example Query
+
+```json
+{
+  "documentType": "DNIAR",
+  "documentNumber": "44768756"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentType": "DNIAR",
+    "documentNumber": "44768756",
+    "firstName": "MARIA LOURDES",
+    "lastName": "ARCE",
+    "fullName": "MARIA LOURDES ARCE",
+    "arrayName": [
+      "MARIA",
+      "LOURDES",
+      "ARCE"
+    ],
+    "gender": "F",
+    "dateOfBirth": "2003-03-25",
+    "isAlive": true
+  },
+  "signature": {
+    "dateTime": "April 15, 2026 5:43 PM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "B7T6Y"
+}
+```
+
+#### 404
+
+```json
+{
+  "code": "NotFound",
+  "message": "Record not found."
+}
+```
+
+#### 409
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "missing documentType\n. missing documentNumber\n"
+}
+```
+
+#### 409 (Invalid Type)
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "documentType must be one of: [DNIAR]"
+}
+```
+
+#### 401
+
+```json
+{
+  "message": "Authentication required",
+  "code": "UNAUTHORIZED"
+}
+```
+
 Verifik 신원 확인 API는 공식 정부 데이터로 아르헨티나 국민을 인증합니다. 이 엔드포인트는 표준 cédula 응답을 넘어 **생년월일**, **성별**, 구조화된 이름 토큰, **생존 상태**(`isAlive`)를 반환합니다.
 
 ## 이 API는 무엇을 검증합니까?
@@ -16,201 +110,6 @@ Verifik 신원 확인 API는 공식 정부 데이터로 아르헨티나 국민�
 이를 검증하면 상대방이 실존하며 유효한 문서를 보유하고 있음을 확신할 수 있어 신원 도용 및 사기 위험을 크게 낮출 수 있습니다.
 
 ## API 레퍼런스
-
-### 엔드포인트
-
-```
-https://api.verifik.co/v2/ar/cedula/extra
-```
-
-### 헤더
-
-| 이름          | 값                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### 매개변수
-
-| 이름             | 형식   | 필수 | 설명                                                                 |
-| ---------------- | ------ | -------- | --------------------------------------------------------------------------- |
-| `documentType`   | string | 예      | 문서 유형. 허용 값: `DNIAR`.                                      |
-| `documentNumber` | string | 예      | 조회할 DNI 번호(공백 없음).                                        |
-
-### 요청
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/ar/cedula/extra',
-  params: { documentType: 'DNIAR', documentNumber: '44768756' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <token>',
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "Bearer <token>"
-}
-
-conn.request(
-    "GET",
-    "/v2/ar/cedula/extra?documentType=DNIAR&documentNumber=44768756",
-    headers=headers
-)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/ar/cedula/extra', [
-  'query' => [
-    'documentType' => 'DNIAR',
-    'documentNumber' => '44768756',
-  ],
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'Bearer <token>',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-#### Swift
-
-```swift
-import Foundation
-
-let headers = [
-  "Accept": "application/json",
-  "Authorization": "Bearer <token>"
-]
-
-let request = NSMutableURLRequest(
-  url: NSURL(string: "https://api.verifik.co/v2/ar/cedula/extra?documentType=DNIAR&documentNumber=44768756")! as URL,
-  cachePolicy: .useProtocolCachePolicy,
-  timeoutInterval: 10.0
-)
-request.httpMethod = "GET"
-request.allHTTPHeaderFields = headers
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
-```
-
-### 응답
-
-#### 200
-
-```json
-{
-    "data": {
-        "documentType": "DNIAR",
-        "documentNumber": "44768756",
-        "firstName": "MARIA LOURDES",
-        "lastName": "ARCE",
-        "fullName": "MARIA LOURDES ARCE",
-        "arrayName": [
-            "MARIA",
-            "LOURDES",
-            "ARCE"
-        ],
-        "gender": "F",
-        "dateOfBirth": "2003-03-25",
-        "isAlive": true
-    },
-    "signature": {
-        "dateTime": "April 15, 2026 5:43 PM",
-        "message": "Certified by Verifik.co"
-    },
-    "id": "B7T6Y"
-}
-```
-
-#### 404
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-#### 409
-
-```json
-{
-    "code": "MissingParameter",
-    "message": "missing documentType\n. missing documentNumber\n"
-}
-```
-
-#### 409 (Invalid Type)
-
-```json
-{
-    "code": "MissingParameter",
-    "message": "documentType must be one of: [DNIAR]"
-}
-```
-
-#### 401
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-#### 500
-
-```json
-{
-    "code": "InternalServerError",
-    "message": "Server error."
-}
-```
 
 ### 참고
 
@@ -249,3 +148,13 @@ dataTask.resume()
 
 Verifik은 라틴 아메리카 전역의 신원 확인, 컴플라이언스, 사기 방지 선도 플랫폼입니다.
 당사 API는 KYC, KYB, AML, 생체 인증을 자동화하여 공식 데이터 소스와 기업을 연결합니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/cedula/extra
+```
+
+- Query params: `documentType`, `documentNumber`

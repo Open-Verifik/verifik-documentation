@@ -1,59 +1,36 @@
 # Fasecolda — 保険請求・事故履歴
 
 > Fasecolda 公式データでコロンビア車両の保険事故・請求履歴を照会します。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/sinister-verification-fasecolda/
-### エンドポイント
 
-```
-GET https://api.verifik.co/v2/co/fasecolda/sinister
-```
+### Endpoint
 
-Fasecolda のデータで、車両の事故・保険金請求（**sinister**）履歴を取得します。コロンビアのナンバー **`plate`** を **クエリ**（`?plate=`）で渡します。
+**GET** `https://api.verifik.co/v2/co/fasecolda/sinister`
 
-### ヘッダー
+Fasecolda のデータで、車両の事故・保険金請求（sinister）履歴を取得します。コロンビアのナンバー plate を クエリ（?plate=）で渡します。
 
-| 名前 | 値 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+### Headers
 
-### パラメーター
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| 名前 | 型 | 必須 | 説明 |
-| --- | --- | --- | --- |
-| `plate` | string | はい | 照会するプレート。スペースやピリオドを含めないでください。 |
+### Query Parameters
 
-### リクエスト
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 照会するプレート。スペースやピリオドを含めないでください。 Example: `ABC123`. |
 
-#### Node.js
+### Example Query
 
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/fasecolda/sinister", {
-  params: { plate: "ABC123" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/fasecolda/sinister"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200
 
@@ -79,7 +56,10 @@ print(r.json())
       }
     ]
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "February 9, 2024 7:43 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "February 9, 2024 7:43 PM"
+  },
   "id": "PFDB2"
 }
 ```
@@ -88,8 +68,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -107,3 +87,13 @@ print(r.json())
 - エンドポイント名の **sinister** はコロンビアの保険用語で保険事故・請求を指します。
 - **Pérdida Menor Cuantía** は小額損失など軽微な区分の例です。
 - 各レコードには請求 ID・事故日・保護区分などが含まれます。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/fasecolda/sinister
+```
+
+- Query params: `plate`

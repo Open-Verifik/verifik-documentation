@@ -3,99 +3,36 @@
 > Verificación de exclusiones de profesionales y proveedores de salud ante la Oficina del Inspector General de los Estados Unidos (HHS OIG LEIE).
 > Canonical docs: https://docs.verifik.co/verifik-es/background-check/international/health-exclusions/
 
-La **Lista de Personas y Entidades Excluidas (LEIE)** es administrada por la **Oficina del Inspector General del Departamento de Salud y Servicios Humanos de los Estados Unidos (HHS OIG)** en virtud de las Secciones 1128 y 1156 de la Ley de Seguridad Social.
-
-Los profesionales de la salud, clínicas, farmacias y entidades de facturación médica incluidas en la lista LEIE tienen prohibida su participación y cobro en programas federales de salud (Medicare, Medicaid y TRICARE). Contratar a personas o entidades inhabilitadas acarrea sanciones monetarias civiles automáticas (CMP).
-
----
-
-## Casos de Uso
-
-- **Acreditación de Profesionales de la Salud:** Monitoreo periódico y validación previa a la contratación de médicos, enfermeros y personal asistencial.
-- **Debida Diligencia de Proveedores Médicos:** Comprobación de farmacéuticas, distribuidores de insumos y entidades de facturación antes de procesar reembolsos de salud.
-- **Prevención de Sanciones Civiles Federales (CMP):** Blindaje contra multas millonarias por contratación de entidades excluidas de programas federales de salud.
-
----
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/health-exclusions
-```
+**GET** `https://api.verifik.co/v2/health-exclusions`
+
+Verificación de exclusiones de profesionales y proveedores de salud ante la Oficina del Inspector General de los Estados Unidos (HHS OIG LEIE).
 
 ### Headers
 
-| Nombre | Valor | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `Accept` | `application/json` | Sí | Formato de respuesta JSON |
-| `Authorization` | `Bearer <token>` | Sí | Token JWT de autenticación en Verifik |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Parámetro | Tipo | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `fullName` | string | **Condicional** | Nombre completo del profesional o razón social de la entidad médica. Requerido si no se envían datos de documento. |
-| `documentNumber` | string | **Condicional** | Identificador NPI (National Provider Identifier), tax ID o cédula. Requerido si no se envía fullName. |
-| `documentType` | string | No | Tipo de documento (ej. `NPI`, `EIN`, `PAS`, `CC`). Predeterminado: `CC`. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `fullName` | `string` | Conditional | — | Nombre completo del profesional o razón social de la entidad médica. Requerido si no se envían datos de documento. Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | Identificador NPI (National Provider Identifier), tax ID o cédula. Requerido si no se envía fullName. |
+| `documentType` | `string` | No | `CC` | Tipo de documento (ej. NPI, EIN, PAS, CC). Predeterminado: CC. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js (JavaScript)
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/health-exclusions",
-  params: {
-    fullName: "MARIA ELENA LOPEZ GARCIA",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(JSON.stringify(data, null, 2));
-} catch (error) {
-  console.error("Error al consultar exclusiones de salud:", error.response?.data || error.message);
+```json
+{
+  "fullName": "MARIA ELENA LOPEZ GARCIA"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/health-exclusions"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>"
-}
-params = {
-    "fullName": "MARIA ELENA LOPEZ GARCIA"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/health-exclusions?fullName=MARIA%20ELENA%20LOPEZ%20GARCIA" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <tu_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Exclusión Registrada)
 
@@ -153,6 +90,18 @@ curl -X GET "https://api.verifik.co/v2/health-exclusions?fullName=MARIA%20ELENA%
 }
 ```
 
+La **Lista de Personas y Entidades Excluidas (LEIE)** es administrada por la **Oficina del Inspector General del Departamento de Salud y Servicios Humanos de los Estados Unidos (HHS OIG)** en virtud de las Secciones 1128 y 1156 de la Ley de Seguridad Social.
+
+Los profesionales de la salud, clínicas, farmacias y entidades de facturación médica incluidas en la lista LEIE tienen prohibida su participación y cobro en programas federales de salud (Medicare, Medicaid y TRICARE). Contratar a personas o entidades inhabilitadas acarrea sanciones monetarias civiles automáticas (CMP).
+
+---
+
+## Casos de Uso
+
+- **Acreditación de Profesionales de la Salud:** Monitoreo periódico y validación previa a la contratación de médicos, enfermeros y personal asistencial.
+- **Debida Diligencia de Proveedores Médicos:** Comprobación de farmacéuticas, distribuidores de insumos y entidades de facturación antes de procesar reembolsos de salud.
+- **Prevención de Sanciones Civiles Federales (CMP):** Blindaje contra multas millonarias por contratación de entidades excluidas de programas federales de salud.
+
 ---
 
 ## Perfiles de Prueba Sandbox
@@ -161,3 +110,13 @@ curl -X GET "https://api.verifik.co/v2/health-exclusions?fullName=MARIA%20ELENA%
 | :--- | :--- | :--- |
 | Documento impar `10000001` | `/v2/health-exclusions` | Exclusión encontrada (`foundInHealthExclusions: true`). |
 | Documento par `10000002` | `/v2/health-exclusions` | Registro limpio (`foundInHealthExclusions: false`). |
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/health-exclusions
+```
+
+- Query params: `fullName`, `documentNumber`, `documentType`

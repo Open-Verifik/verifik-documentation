@@ -3,61 +3,36 @@
 > Service de données complètes SIMIT
 > Canonical docs: https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/simit-consultation/
 
-Le service Consultation SIMIT donne accès à des informations complètes sur les infractions routières des véhicules et des conducteurs en Colombie.
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/co/simit/consultar
-```
+**GET** `https://api.verifik.co/v2/co/simit/consultar`
 
-### En-têtes (Headers)
+Service de données complètes SIMIT
 
-| Nom | Valeur |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+### Headers
 
-### Paramètres
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| Nom | Type | Requis | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | **Oui** | Type de document. Valeurs autorisées : `CC`, `PA`, `CE`, `TI`, `RC`, `NIT`. |
-| `documentNumber` | string | **Oui** | Numéro de document à interroger, sans espaces ni points. |
+### Query Parameters
 
-### Requête (Request)
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Type de document. Valeurs autorisées : CC, PA, CE, TI, RC, NIT. |
+| `documentNumber` | `string` | Yes | — | Numéro de document à interroger, sans espaces ni points. Example: `123456789`. |
 
-#### Node.js
+### Example Query
 
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/simit/consultar", {
-  params: {
-    documentType: "CC",
-    documentNumber: "123456789"
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/simit/consultar"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Réponse (Response)
+### Sample Responses
 
 #### 200
 
@@ -121,7 +96,10 @@ print(r.json())
         "totalAcuerdosPagar": 11,
         "cantAcuerdosPagar": 0
       },
-      "signature": {"message": "Certified by Verifik.co", "dateTime": "August 31, 2022 4:16 PM"}
+      "signature": {
+        "message": "Certified by Verifik.co",
+        "dateTime": "August 31, 2022 4:16 PM"
+      }
     }
   }
 }
@@ -131,8 +109,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -145,6 +123,8 @@ print(r.json())
 }
 ```
 
+Le service Consultation SIMIT donne accès à des informations complètes sur les infractions routières des véhicules et des conducteurs en Colombie.
+
 ### Notes
 
 - Ce service complet fournit l'ensemble des données SIMIT pour une personne : amendes, cours et accords de paiement.
@@ -152,3 +132,13 @@ print(r.json())
 - « Cursos » liste les cours de sécurité routière suivis.
 - « AcuerdosPago » affiche les accords de paiement pour les amendes en cours.
 - Les montants sont exprimés en pesos colombiens (COP).
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/simit/consultar
+```
+
+- Query params: `documentType`, `documentNumber`

@@ -3,6 +3,7 @@ id: ocr-engines-scan-prompt-update-a-scan-prompt-template
 title: Update a Scan Prompt Template
 description: Update an existing scan prompt template
 slug: /ocr-engines/scan-prompt/update-a-scan-prompt-template
+hide_table_of_contents: true
 keywords:
   - 'v2/ocr/scan-prompt/template/:id'
   - '/v2/ocr/scan-prompt/template/:id'
@@ -12,8 +13,8 @@ keywords:
   - 'api ocr scan-prompt template :id'
   - 'api.verifik.co/v2/ocr/scan-prompt/template/:id'
   - 'https://api.verifik.co/v2/ocr/scan-prompt/template/:id'
-  - 'GET v2/ocr/scan-prompt/template/:id'
-  - 'GET /v2/ocr/scan-prompt/template/:id'
+  - 'PUT v2/ocr/scan-prompt/template/:id'
+  - 'PUT /v2/ocr/scan-prompt/template/:id'
   - 'ocr/scan-prompt/template/:id'
   - '/ocr/scan-prompt/template/:id'
   - 'scan-prompt/template/:id'
@@ -22,156 +23,88 @@ keywords:
   - '/template/:id'
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Update a Scan Prompt Template
 
-Update an existing scan prompt template. Clients can only update their own templates, while super admins can update any template.
-
-### Endpoint
-
-```
-PUT https://api.verifik.co/v2/ocr/scan-prompt/template/:id
-```
-
-### Headers
-
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Path Parameters
-
-| Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
-| `id` | string | Yes | The unique identifier of the template to update |
-
-### Request Body
-
-| Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
-| `name` | string | No | Template name |
-| `description` | string | No | Template description |
-| `prompt` | string | No | The prompt text (minimum 50 characters) |
-| `documentTypes` | array | No | Array of document types this template applies to |
-| `fields` | array | No | Array of fields to extract |
-| `format` | string | No | Output format (e.g., "json") |
-| `requiresBackSide` | boolean | No | Whether the template requires a back side image |
-| `active` | boolean | No | Whether the template is active |
-
-### Request
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'PUT',
-  url: 'https://api.verifik.co/v2/ocr/scan-prompt/template/template_id_123',
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-  },
-  data: {
-    name: 'Updated CC Template',
-    description: 'Updated description',
-    prompt: 'From the provided image, extract the following fields: {{fields}} in {{format}} format.',
-    documentTypes: ['CC'],
-    fields: ['firstName', 'lastName', 'documentNumber'],
-    format: 'json',
-    requiresBackSide: false,
-    active: true
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/ocr/scan-prompt/template/template_id_123"
-headers = {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-}
-payload = {
-    'name': 'Updated CC Template',
-    'description': 'Updated description',
-    'prompt': 'From the provided image, extract the following fields: {{fields}} in {{format}} format.',
-    'documentTypes': ['CC'],
-    'fields': ['firstName', 'lastName', 'documentNumber'],
-    'format': 'json',
-    'requiresBackSide': False,
-    'active': True
-}
-
-response = requests.put(url, json=payload, headers=headers)
-print(response.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "_id": "template_id_123",
-    "name": "Updated CC Template",
-    "description": "Updated description",
-    "documentTypes": ["CC"],
-    "fields": ["firstName", "lastName", "documentNumber"],
-    "prompt": "From the provided image, extract the following fields: {{fields}} in {{format}} format.",
-    "format": "json",
-    "requiresBackSide": false,
-    "system": false,
-    "client": "client_id_789",
-    "active": true,
-    "version": 1,
-    "updatedAt": "2024-01-15T10:30:00Z"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="403" label="403">
-
-```json
-{
-  "code": "FORBIDDEN",
-  "message": "Clients cannot update system templates"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NOT_FOUND",
-  "message": "Template not found"
-}
-```
-
-  </TabItem>
-</Tabs>
+<ApiEndpointWorkbench
+	method="PUT"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ocr/scan-prompt/template/{id}"
+	title="Update a Scan Prompt Template"
+	summary="Update an existing scan prompt template. Clients can update their own custom templates; system templates are protected."
+	badges={[
+		{ label: "Client-owned Templates Only", tone: "info" },
+		{ label: "System Templates Protected", tone: "warning" },
+	]}
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "Request body encoding." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+	]}
+	pathParams={[
+		{ name: "id", type: "string", required: true, example: "template_id_123", description: "The unique ObjectId of the template to update." },
+	]}
+	bodyParams={[
+		{ name: "name", type: "string", required: false, example: "Updated CC Template", description: "Template name." },
+		{ name: "description", type: "string", required: false, example: "Updated description", description: "Template description." },
+		{ name: "prompt", type: "string", required: false, description: "The prompt text (minimum `50` characters)." },
+		{ name: "documentTypes", type: "string[]", required: false, description: "Array of document types this template applies to." },
+		{ name: "fields", type: "string[]", required: false, description: "Array of fields to extract." },
+		{ name: "format", type: "string", required: false, example: "json", description: "Output format (e.g. `json`)." },
+		{ name: "requiresBackSide", type: "boolean", required: false, description: "Whether the template requires a back side image." },
+		{ name: "active", type: "boolean", required: false, description: "Whether the template is active." },
+	]}
+	sampleParams={{ id: "template_id_123" }}
+	sampleBody={{
+		name: "Updated CC Template",
+		description: "Updated description",
+		prompt: "From the provided image, extract the following fields: {{fields}} in {{format}} format.",
+		documentTypes: ["CC"],
+		fields: ["firstName", "lastName", "documentNumber"],
+		format: "json",
+		requiresBackSide: false,
+		active: true,
+	}}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Updated Scan Prompt template.",
+			body: {
+				data: {
+					_id: "template_id_123",
+					name: "Updated CC Template",
+					description: "Updated description",
+					documentTypes: ["CC"],
+					fields: ["firstName", "lastName", "documentNumber"],
+					prompt: "From the provided image, extract the following fields: {{fields}} in {{format}} format.",
+					format: "json",
+					requiresBackSide: false,
+					system: false,
+					client: "client_id_789",
+					active: true,
+					version: 1,
+					updatedAt: "2024-01-15T10:30:00Z",
+				},
+			},
+		},
+		{
+			status: 403,
+			id: "403",
+			label: "403 Forbidden",
+			description: "Attempted to modify a system template.",
+			body: { code: "FORBIDDEN", message: "Clients cannot update system templates" },
+		},
+		{
+			status: 404,
+			id: "404",
+			label: "404 Not Found",
+			description: "Template ID not found.",
+			body: { code: "NOT_FOUND", message: "Template not found" },
+		},
+	]}
+/>
 
 ## Features
 
@@ -179,3 +112,17 @@ print(response.json())
 - **Access Control**: Clients can only update their own templates
 - **System Template Protection**: Clients cannot update system templates
 - **Flexible Updates**: Update any template property as needed
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+PUT https://api.verifik.co/v2/ocr/scan-prompt/template/{id}
+```
+
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Path params: `id` (required). Body params: `name`, `description`, `prompt`, `documentTypes`, `fields`, `format`, `requiresBackSide`, `active`.
+
+</details>

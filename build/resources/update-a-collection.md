@@ -1,136 +1,61 @@
 # Update a Collection
 
 > Update an existing face recognition collection by its unique id. You can change the name, description, project, and optionally sync which people belong to the collection.
-
 > Canonical docs: https://docs.verifik.co/resources/update-a-collection/
+
 ### Endpoint
 
-```
-PUT https://api.verifik.co/v2/face-recognition/collections/{id}
-```
+**PUT** `https://api.verifik.co/v2/face-recognition/collections/{id}`
 
-Updates a collection you own. The `{id}` path parameter is the collection’s unique `_id` (the same identifier used when [retrieving a collection](/resources/retrieve-a-collection)).
+Update a face recognition collection you own by its unique _id. Supports renaming, updating descriptions or project links, and reconciling collection membership via the optional people array.
 
-When you include `people` in the body, the server reconciles membership: people not listed may be removed from the collection, and new ids may be added, subject to server rules.
+- Syncs with Face Engine
+- Optional people reconciliation
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Params
+### Path Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `id` | string (path) | Yes | Unique identifier of the collection to update (`_id` in responses) |
-| `name` | string | Yes | Display name for the collection |
-| `description` | string | No | Optional description |
-| `project` | string | No | Optional project id to associate with the collection |
-| `people` | array | No | Optional list of person objects with `_id` or `id`; when sent, membership is reconciled |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Unique identifier of the collection to update (`_id` in responses). Example: `65b9592267cc4f096dbe743d`. |
 
-### Request
+### Body Parameters
 
-#### Node.js
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `name` | `string` | Yes | — | Display name for the collection (required on every update request). Example: `Updated name`. |
+| `description` | `string` | No | — | Optional description. Example: `Updated description`. |
+| `project` | `string` | No | — | Optional project ObjectId to associate with the collection. |
+| `people` | `object[]` | No | — | Optional list of person objects with `_id` or `id`; when sent, collection membership is reconciled. |
 
-```javascript
-const fetch = require("node-fetch");
+### Example Path Parameters
 
-const collectionId = "65b9592267cc4f096dbe743d";
-
-async function run() {
-  const res = await fetch(
-    `https://api.verifik.co/v2/face-recognition/collections/${collectionId}`,
-    {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-      },
-      body: JSON.stringify({
-        name: "Updated name",
-        description: "Updated description",
-      }),
-    }
-  );
-  console.log(await res.json());
-}
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$collectionId = "65b9592267cc4f096dbe743d";
-$ch = curl_init("https://api.verifik.co/v2/face-recognition/collections/" . $collectionId);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "PUT");
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
-    "name" => "Updated name",
-    "description" => "Updated description"
-]));
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-collection_id = "65b9592267cc4f096dbe743d"
-url = f"https://api.verifik.co/v2/face-recognition/collections/{collection_id}"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
-}
-payload = {"name": "Updated name", "description": "Updated description"}
-r = requests.put(url, json=payload, headers=headers)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "bytes"
-    "encoding/json"
-    "fmt"
-    "net/http"
-    "os"
-)
-
-func main() {
-    collectionId := "65b9592267cc4f096dbe743d"
-    url := fmt.Sprintf("https://api.verifik.co/v2/face-recognition/collections/%s", collectionId)
-    payload, _ := json.Marshal(map[string]string{
-        "name":        "Updated name",
-        "description": "Updated description",
-    })
-    req, _ := http.NewRequest("PUT", url, bytes.NewReader(payload))
-    req.Header.Set("Content-Type", "application/json")
-    req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    var out map[string]interface{}
-    json.NewDecoder(resp.Body).Decode(&out)
-    fmt.Println(out)
+```json
+{
+  "id": "65b9592267cc4f096dbe743d"
 }
 ```
 
-### Response
+### Example Request Body
 
-#### 200
+```json
+{
+  "name": "Updated name",
+  "description": "Updated description"
+}
+```
+
+### Sample Responses
+
+#### 200 OK
+
+Updated collection object.
 
 ```json
 {
@@ -148,25 +73,16 @@ func main() {
 }
 ```
 
-#### 401/403
+#### 401 / 403
 
 ```json
 {
-    "message": "Access forbidden",
-    "code": "Forbidden"
+  "message": "Access forbidden",
+  "code": "Forbidden"
 }
 ```
 
-#### 409
-
-```json
-{
-  "message": "Validation message from server",
-  "code": "MissingParameter"
-}
-```
-
-#### 404
+#### 404 Not Found
 
 ```json
 {
@@ -175,16 +91,28 @@ func main() {
 }
 ```
 
-#### 400
+#### 409 MissingParameter
 
 ```json
 {
-  "error": "Invalid request"
+  "message": "Validation message from server",
+  "code": "MissingParameter"
 }
 ```
 
-### Notes
+## Notes
 
 - **`name`**: Required on every update request body.
-- **`people`**: When provided, the API may add or remove persons relative to the current collection membership.
-- **Face recognition sync**: The server also syncs collection metadata with Verifik’s face recognition service when name or description change.
+- **`people`**: When provided, the API reconciles collection membership against the listed person IDs.
+- **Face recognition sync**: The server also syncs collection metadata with Verifik's face recognition service when name or description change.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+PUT https://api.verifik.co/v2/face-recognition/collections/{id}
+```
+
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Path params: `id` (required). Body: `name` (required), `description`, `project`, `people`.

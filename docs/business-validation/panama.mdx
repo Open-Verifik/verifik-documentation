@@ -3,6 +3,7 @@ id: panama
 title: Panamanian Business Verification
 description: 'Look up Panamanian companies by RUC—legal name, status, representatives, and registry fields from official sources for KYB and due diligence.'
 slug: /business-validation/panama
+hide_table_of_contents: true
 keywords:
   - v2/pa/company
   - /v2/pa/company
@@ -18,6 +19,9 @@ keywords:
   - /pa/company
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -32,12 +36,166 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Business Verification in Panama
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/pa/company"
+	title="Panamanian Business Verification"
+	summary="Query Panama’s RUC (*Registro Único de Contribuyente*) registry. Send documentType (RUC), the company documentNumber, and the dv (verification digit). Typical uses include KYB, vendor onboarding, and compliance reviews when you need legal name, status, representatives, and key commercial fields in one HTTPS response."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Document type. Allowed value: RUC.",
+			"enum": [
+				"RUC"
+			],
+			"example": "RUC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Company identifier.",
+			"example": "155703400-2-2021"
+		},
+		{
+			"name": "dv",
+			"type": "string",
+			"required": true,
+			"description": "Verification digit.",
+			"example": "39"
+		}
+	]}
+	sampleQuery={{"documentType":"RUC","documentNumber":"155703400-2-2021","dv":"39"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"address": "PROVINCIA PANAMÁ",
+					"businessName": "MATA ENTERPRISES, S.A.",
+					"capital": "1,000.00",
+					"currencyType": "Dólares americanos",
+					"currentStatus": "DISUELTO",
+					"documentNumber": "155703400-2-2021",
+					"documentType": "RUC",
+					"dv": "39",
+					"folioOrFincaOrFicha": "(MERCANTIL) Folio Nº 126965 (S)",
+					"idFolio": "1183912",
+					"organizationType": "SOCIEDAD ANONIMA",
+					"recordType": "Mercantil",
+					"registrationDate": "13/03/1984",
+					"representatives": {
+						"director": "ABDIEL NU#EZ",
+						"president": "JOSE ALBERTO RUIZ",
+						"representative": "EL PRESIDENTE, EN SU AUSENCIA EL TESORERO O EL SECRETARIO.",
+						"residentAgent": "JURGEN MOSSACK",
+						"secretary": "LETICIA MONTOYA",
+						"subscriber": "DIVA ARGELIS PATINO DE DONADO",
+						"secretarioAsistente": "ABDIEL NU#EZ",
+						"tesoreroAsistente": "CORNELIO MCKAY",
+						"treasurer": "FRANCIS PEREZ",
+						"vicePresident": "ABDIEL NU#EZ"
+					},
+					"status": "",
+					"validity": "PERPETUA"
+				},
+				"signature": {
+					"dateTime": "October 10, 2025 5:25 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "1SPK4"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of: [RUC]"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 (2)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber\n"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409 (3)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentType\n"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-5",
+			"label": "409 (4)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing dv\n"
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-6",
+			"label": "401",
+			"body": {
+				"message": "Authentication required",
+				"code": "UNAUTHORIZED"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-7",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 Verifik's Business Verification API helps you authenticate Panamanian companies using official government data. It's designed to streamline your KYB (Know Your Business) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
 
@@ -55,209 +213,6 @@ Our API connects directly with official records to validate:
 By verifying these details, you can be confident that the company you're dealing with is legitimate and properly registered, significantly lowering the risk of fraud and ensuring compliance.
 
 ## API Reference
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/pa/company
-```
-
-Query Panama’s **RUC** (*Registro Único de Contribuyente*) registry. Send **`documentType`** (`RUC`), the company **`documentNumber`**, and the **`dv`** (verification digit). Typical uses include **KYB**, vendor onboarding, and compliance reviews when you need legal name, status, representatives, and key commercial fields in one HTTPS response.
-
-### Headers
-
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parameters
-
-| Name           | Type    | Required | Description                                    |
-| -------------- | ------- | -------- | ---------------------------------------------- |
-| `documentType` | string  | Yes      | Document type. Allowed value: `RUC`. |
-| `documentNumber` | string | Yes      | Company identifier. |
-| `dv` | string | Yes      | Verification digit. |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/pa/company", {
-  params: { documentType: "RUC", documentNumber: "155703400-2-2021", dv: "39" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/pa/company");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentType" => "RUC",
-    "documentNumber" => "155703400-2-2021",
-    "dv" => "39"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/pa/company?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/pa/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "RUC", "documentNumber": "155703400-2-2021", "dv": "39"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/pa/company?documentType=RUC&documentNumber=155703400-2-2021&dv=39"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "address": "PROVINCIA PANAMÁ",
-    "businessName": "MATA ENTERPRISES, S.A.",
-    "capital": "1,000.00",
-    "currencyType": "Dólares americanos",
-    "currentStatus": "DISUELTO",
-    "documentNumber": "155703400-2-2021",
-    "documentType": "RUC",
-    "dv": "39",
-    "folioOrFincaOrFicha": "(MERCANTIL) Folio Nº 126965 (S)",
-    "idFolio": "1183912",
-    "organizationType": "SOCIEDAD ANONIMA",
-    "recordType": "Mercantil",
-    "registrationDate": "13/03/1984",
-    "representatives": {
-      "director": "ABDIEL NU#EZ",
-      "president": "JOSE ALBERTO RUIZ",
-      "representative": "EL PRESIDENTE, EN SU AUSENCIA EL TESORERO O EL SECRETARIO.",
-      "residentAgent": "JURGEN MOSSACK",
-      "secretary": "LETICIA MONTOYA",
-      "subscriber": "DIVA ARGELIS PATINO DE DONADO",
-      "secretarioAsistente": "ABDIEL NU#EZ",
-      "tesoreroAsistente": "CORNELIO MCKAY",
-      "treasurer": "FRANCIS PEREZ",
-      "vicePresident": "ABDIEL NU#EZ"
-    },
-    "status": "",
-    "validity": "PERPETUA"
-  },
-  "signature": {
-    "dateTime": "October 10, 2025 5:25 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "1SPK4"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [RUC]"
-}
-```
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n"
-}
-```
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing dv\n"
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-    "code": "InternalServerError",
-    "message": "Server error."
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notes
 
@@ -294,3 +249,15 @@ Our service is monitored 24/7 for availability and offers role-based access cont
 Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
 Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, Panama, and beyond.
 
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pa/company
+```
+
+- Query params: `documentType`, `documentNumber`, `dv`
+
+</details>

@@ -3,106 +3,39 @@
 > 读取合作社或个人的 Supersolidaria 处分。单纯未命中是 HTTP 200，且 isSanctioned 为 false。
 > Canonical docs: https://docs.verifik.co/verifik-zh/business-validation/colombia-solidarity-sanctions/
 
-**互助处分**查询读取 Supersolidaria 的受处分公告。发送号码或名称。仅当存在处分时 `isSanctioned` 为 true。单纯未命中是 HTTP 200，`isSanctioned` 为 false，`sanctionsCount` 为 0，状态为 `SIN SANCIONES REGISTRADAS`。本接口不对这种未命中返回 404。
-
-## 调用返回的内容
-
-- `isSanctioned` 与 `sanctionsCount`
-- `status`
-- `matches`
-
-## 使用场景
-
-- 放款前筛查合作社。
-- 把干净的互助检查存为 200。
-- 按 NIT 或受处分名称检索。
-
----
-
-## API 参考
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/supersolidaria/sanciones
-```
+**GET** `https://api.verifik.co/v2/co/supersolidaria/sanciones`
 
-命中含 `sanctionsCount` 和 `matches`。单纯未命中是 HTTP 200，且 `isSanctioned` 为 false。
+命中含 sanctionsCount 和 matches。单纯未命中是 HTTP 200，且 isSanctioned 为 false。
 
 ### Headers
 
-| 名称 | 值 | 说明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | 请求格式 |
-| Accept | `application/json` | 响应格式 |
-| Authorization | `Bearer <token>` | 客户端 JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 名称 | 类型 | 必填 | 示例 | 说明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **条件必填** | `900123456` | NIT 或号码。别名 `nit`。 |
-| `businessName` | string | **条件必填** | `EJEMPLO SAS` | 名称。别名 `companyName` 与 `fullName`。 |
-| `documentType` | string | 否 | `NIT` | 可选：`NIT`、`CC`、`CE`、`PAS`、`TI`。 |
+| `documentNumber` | `string` | Conditional | — | NIT 或号码。别名 nit。 Example: `900123456`. |
+| `businessName` | `string` | Conditional | — | 名称。别名 companyName 与 fullName。 Example: `EJEMPLO SAS`. |
+| `documentType` | `string` | No | — | 可选：NIT、CC、CE、PAS、TI。 |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/supersolidaria/sanciones",
-  params: {
-    documentNumber: "900555111",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentNumber": "900555111",
+  "businessName": "EJEMPLO SAS",
+  "documentType": "NIT"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/supersolidaria/sanciones"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "900555111",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/supersolidaria/sanciones?documentNumber=900555111" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200（找到记录）
 
@@ -167,7 +100,23 @@ curl -X GET "https://api.verifik.co/v2/co/supersolidaria/sanciones?documentNumbe
 }
 ```
 
+**互助处分**查询读取 Supersolidaria 的受处分公告。发送号码或名称。仅当存在处分时 `isSanctioned` 为 true。单纯未命中是 HTTP 200，`isSanctioned` 为 false，`sanctionsCount` 为 0，状态为 `SIN SANCIONES REGISTRADAS`。本接口不对这种未命中返回 404。
+
+## 调用返回的内容
+
+- `isSanctioned` 与 `sanctionsCount`
+- `status`
+- `matches`
+
+## 使用场景
+
+- 放款前筛查合作社。
+- 把干净的互助检查存为 200。
+- 按 NIT 或受处分名称检索。
+
 ---
+
+## API 参考
 
 ### 说明
 
@@ -189,3 +138,13 @@ curl -X GET "https://api.verifik.co/v2/co/supersolidaria/sanciones?documentNumbe
 | 未知的值 | `documentNumber: "800000111"` | isSanctioned 为 false 的 200。单纯未命中不是 404。 |
 
 401 when the bearer token is missing or rejected.
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/supersolidaria/sanciones
+```
+
+- Query params: `documentNumber`, `businessName`, `documentType`

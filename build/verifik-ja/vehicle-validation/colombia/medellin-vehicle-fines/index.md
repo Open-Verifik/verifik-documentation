@@ -1,61 +1,36 @@
 # 🇨🇴 メデジン - 交通反則
 
 > GET /v2/co/medellin/vehicle/fines でメデジン登録車両の地方交通反則と comparendo を照会します。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/medellin-vehicle-fines/
-### エンドポイント
 
-```
-https://api.verifik.co/v2/co/medellin/vehicle/fines
-```
+### Endpoint
 
-**コロンビア・メデジン**のナンバーに対する**地方交通反則と comparendo**を返します。違反行、金額、違反者情報（利用可能な場合）を含みます。**市政コンプライアンス**、**フリート管理**、メデジン mobility 記録に限定した**デューデリジェンス**に利用できます。
+**GET** `https://api.verifik.co/v2/co/medellin/vehicle/fines`
 
-主なフィールド: **`plate`**、**`informacionComparendo`**、**`valorTotalAdeudado`** および関連配列。
+コロンビア・メデジンのナンバーに対する地方交通反則と comparendoを返します。違反行、金額、違反者情報（利用可能な場合）を含みます。市政コンプライアンス、フリート管理、メデジン mobility 記録に限定したデューデリジェンスに利用できます。
 
-### ヘッダー
+### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### パラメーター
+### Query Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `plate` | string | Yes | ナンバー（5–8 文字）。スペースやピリオドなし。 |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | ナンバー（5–8 文字）。スペースやピリオドなし。 Example: `ABC10001`. |
 
-### リクエスト
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/medellin/vehicle/fines", {
-  params: { plate: "ABC10001" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC10001"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/medellin/vehicle/fines"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC10001"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200
 
@@ -107,3 +82,13 @@ print(r.json())
 - **Sandbox:** ナンバー **`ABC10001`**–**`ABC10010`** は固定フィクスチャ; **`ERR404`** → **404**。
 - **メデジンのみ**対象; 全国 SIMIT は [SIMIT - 反則](/vehicle-validation/colombia/simit-fines) を参照。
 - 市政ポータルの**可用性**は変動する場合があり、障害時は **5xx** エラーになることがあります。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/medellin/vehicle/fines
+```
+
+- Query params: `plate`

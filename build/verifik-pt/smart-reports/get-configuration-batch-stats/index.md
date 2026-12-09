@@ -1,127 +1,36 @@
 # Obter estatísticas de lotes da configuração
 
 > Obtenha contagens agregadas de lotes, totais de conclusão de linhas e detalhamento por status para uma BatchConfiguration.
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/smart-reports/get-configuration-batch-stats/
-Obtenha estatísticas agregadas de execução entre todos os registros `SmartBatch` pertencentes a uma `BatchConfiguration` específica na conta de cliente autenticada. A resposta retorna contagens de lotes, totais de conclusão de linhas e um detalhamento por status entre `"draft"`, `"pending"`, `"processing"`, `"completed"`, `"failed"` e `"cancelled"`.
-
-Ler as estatísticas da configuração não executa verificações e não consome créditos.
 
 ### Endpoint
 
-```text
-GET https://api.verifik.co/v2/smart-batches/stats/{configId}
-```
+**GET** `https://api.verifik.co/v2/smart-batches/stats/{configId}`
 
-Este endpoint também é acessível pelo proxy do Smart-Agent em `https://ai.verifik.co/v2/smart-batches/stats/{configId}` usando seu próprio `Authorization: Bearer ` por cliente. A execução compartilhada via x402 é bloqueada com `403 Forbidden`.
+Este endpoint também é acessível pelo proxy do Smart-Agent em https://ai.verifik.co/v2/smart-batches/stats/{configId} usando seu próprio Authorization: Bearer  por cliente. A execução compartilhada via x402 é bloqueada com 403 Forbidden.
 
-### Cabeçalhos
+### Headers
 
-| Nome            | Valor                  | Descrição                                      |
-| --------------- | ---------------------- | ---------------------------------------------- |
-| `Content-Type`  | `application/json`     | Formato do payload da requisição.              |
-| `Authorization` | `Bearer ` | JWT com escopo de cliente (`authUser.clientId`). |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-### Parâmetros
+### Path Parameters
 
-| Nome       | Tipo   | Obrigatório | Descrição |
-| ---------- | ------ | ----------- | --------- |
-| `configId` | string | Sim         | ObjectId da `BatchConfiguration` para a qual agregar as estatísticas de lotes. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `configId` | `string` | Yes | — | ObjectId da BatchConfiguration para a qual agregar as estatísticas de lotes. |
 
-### Requisição
+### Example Path Parameters
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const configId = "6801a2b3c4d5e6f7a8b9c0d4";
-
-  const { data } = await axios.get(`https://api.verifik.co/v2/smart-batches/stats/${configId}`, {
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-    },
-  });
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$configId = "6801a2b3c4d5e6f7a8b9c0d4";
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches/stats/" . $configId);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-config_id = "6801a2b3c4d5e6f7a8b9c0d4"
-url = f"https://api.verifik.co/v2/smart-batches/stats/{config_id}"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-response = requests.get(url, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	configID := "6801a2b3c4d5e6f7a8b9c0d4"
-
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/smart-batches/stats/"+configID, nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "configId": "configId_123456"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-batches/stats/6801a2b3c4d5e6f7a8b9c0d4" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### Resposta
+### Sample Responses
 
 #### 200 OK
 
@@ -182,6 +91,10 @@ curl -X GET "https://api.verifik.co/v2/smart-batches/stats/6801a2b3c4d5e6f7a8b9c
 }
 ```
 
+Obtenha estatísticas agregadas de execução entre todos os registros `SmartBatch` pertencentes a uma `BatchConfiguration` específica na conta de cliente autenticada. A resposta retorna contagens de lotes, totais de conclusão de linhas e um detalhamento por status entre `"draft"`, `"pending"`, `"processing"`, `"completed"`, `"failed"` e `"cancelled"`.
+
+Ler as estatísticas da configuração não executa verificações e não consome créditos.
+
 ### Notas
 
 - As estatísticas são restritas ao cliente autenticado (`clientId` no seu JWT).
@@ -196,3 +109,13 @@ curl -X GET "https://api.verifik.co/v2/smart-batches/stats/6801a2b3c4d5e6f7a8b9c
 - [Executar um Smart Report](/verifik-pt/smart-reports/run-a-smart-report)
 - [Listar Smart Batches](/verifik-pt/smart-reports/list-smart-batches)
 - [Obter progresso do Smart Batch](/verifik-pt/smart-reports/get-smart-batch-progress)
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-batches/stats/{configId}
+```
+
+- Path params: `configId`

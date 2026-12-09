@@ -1,182 +1,48 @@
 # Smart Report を作成する
 
 > PDF 生成やメール配信の前に、既存のテンプレートと SmartBatch に紐付いたドラフト状態の SmartReport を作成します。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/smart-reports/create-a-smart-report/
-既存の `template` と `smartBatch` に紐付いたドラフトの `SmartReport` レコード（`status: "draft"`）を作成します。完了済みまたは進行中の `SmartBatch` がすでにあり、レポート作成、PDF 生成、HTML 取得、メール配信を別々のステップとして管理したい場合にこのエンドポイントを使用します。
 
-ドラフトレコードの作成は `{ data }` に新しい `SmartReport` を含めて HTTP **`200 OK`** を返します。これ自体では検証ステップの実行や PDF のレンダリングは行われません。続けて [Smart Report PDF を生成する](/verifik-ja/smart-reports/generate-smart-report-pdf) または [Smart Report をメールで送信する](/verifik-ja/smart-reports/send-smart-report-email) を実行してください。1 回のリクエストで検証ステップを実行してレポートを生成したい場合は、[Smart Report を実行する](/verifik-ja/smart-reports/run-a-smart-report) を使用してください。
+### Endpoint
 
-### エンドポイント
+**POST** `https://api.verifik.co/v2/smart-reports`
 
-```
-POST https://api.verifik.co/v2/smart-reports
-```
+このエンドポイントは、お客様自身のクライアント別 Authorization: Bearer  を使用して Smart-Agent プロキシ経由の https://ai.verifik.co/v2/smart-reports からも利用できます。共有 x402 による実行は 403 Forbidden でブロックされます。
 
-このエンドポイントは、お客様自身のクライアント別 `Authorization: Bearer ` を使用して Smart-Agent プロキシ経由の `https://ai.verifik.co/v2/smart-reports` からも利用できます。共有 x402 による実行は `403 Forbidden` でブロックされます。
+### Headers
 
-### ヘッダー
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| 名前 | 値 | 説明 |
-| --- | --- | --- |
-| `Content-Type` | `application/json` | リクエストペイロードの形式。 |
-| `Authorization` | `Bearer ` | クライアント単位の JWT（`authUser.clientId`）。 |
+### Body Parameters
 
-### ボディ
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `template` | `string` | Yes | — | このレポートをレンダリングする際に使用するテンプレートの ObjectId。 Example: `6801a2b3c4d5e6f7a8b9c0d2`. |
+| `smartBatch` | `string` | Yes | — | 検証行の結果を提供する SmartBatch の ObjectId。 Example: `6801a2b3c4d5e6f7a8b9c0d3`. |
+| `name` | `string` | No | — | レポートの表示名。最大 150 文字。 Example: `Applicant 42 Draft Report`. |
+| `externalRefId` | `string` | No | — | 呼び出し元の相関識別子。最大 200 文字。 Example: `applicant-42`. |
+| `webhookUrl` | `string` | No | — | レポート単位の http または https Webhook 上書き URL。最大 2048 文字。 Example: `https://webhooks.example.com/verifik`. |
+| `rowIndex` | `integer` | No | — | リンクされた SmartBatch からの 0 始まりの行インデックス（>= 0）。 |
+| `createdByChannel` | `string` | No | — | 発生元チャネル: "portal"、"api"、"mcp"、"x402"、または "webhook"。デフォルトは "portal"。 |
 
-| 名前 | 型 | 必須 | 説明 |
-| --- | --- | --- | --- |
-| `template` | string | **はい** | このレポートをレンダリングする際に使用するテンプレートの ObjectId。 |
-| `smartBatch` | string | **はい** | 検証行の結果を提供する `SmartBatch` の ObjectId。 |
-| `name` | string | いいえ | レポートの表示名。最大 `150` 文字。 |
-| `externalRefId` | string | いいえ | 呼び出し元の相関識別子。最大 `200` 文字。 |
-| `webhookUrl` | string | いいえ | レポート単位の `http` または `https` Webhook 上書き URL。最大 `2048` 文字。 |
-| `rowIndex` | integer | いいえ | リンクされた `SmartBatch` からの 0 始まりの行インデックス（`>= 0`）。 |
-| `createdByChannel` | string | いいえ | 発生元チャネル: `"portal"`、`"api"`、`"mcp"`、`"x402"`、または `"webhook"`。デフォルトは `"portal"`。 |
+### Example Request Body
 
-#### ステップバイステップのワークフローとヘッドレス実行の比較
-
-- ワークフロー側ですでに `SmartBatch` を実行済み（例: SmartBatch UI やキュー API 経由）であり、最初にドラフト `SmartReport`（`status: "draft"`）を作成してから、[Smart Report HTML を取得する](/verifik-ja/smart-reports/retrieve-smart-report-html) で HTML をプレビューし、[Smart Report PDF を生成する](/verifik-ja/smart-reports/generate-smart-report-pdf) で PDF をレンダリングし、[Smart Report をメールで送信する](/verifik-ja/smart-reports/send-smart-report-email) で配信したい場合に `POST /v2/smart-reports` を使用します。
-- このルートでは `createdByChannel` のデフォルトが `"portal"` になっているため、チャネル帰属を追跡する API 統合では `createdByChannel: "api"` を指定してください。
-
-### リクエスト
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const { data } = await axios.post(
-    "https://api.verifik.co/v2/smart-reports",
-    {
-      template: "6801a2b3c4d5e6f7a8b9c0d2",
-      smartBatch: "6801a2b3c4d5e6f7a8b9c0d3",
-      name: "Applicant 42 Draft Report",
-      externalRefId: "applicant-42",
-      webhookUrl: "https://webhooks.example.com/verifik",
-      rowIndex: 0,
-      createdByChannel: "api",
-    },
-    {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/smart-reports");
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
-    "template" => "6801a2b3c4d5e6f7a8b9c0d2",
-    "smartBatch" => "6801a2b3c4d5e6f7a8b9c0d3",
-    "name" => "Applicant 42 Draft Report",
-    "externalRefId" => "applicant-42",
-    "webhookUrl" => "https://webhooks.example.com/verifik",
-    "rowIndex" => 0,
-    "createdByChannel" => "api",
-]));
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/smart-reports"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-payload = {
-    "template": "6801a2b3c4d5e6f7a8b9c0d2",
-    "smartBatch": "6801a2b3c4d5e6f7a8b9c0d3",
-    "name": "Applicant 42 Draft Report",
-    "externalRefId": "applicant-42",
-    "webhookUrl": "https://webhooks.example.com/verifik",
-    "rowIndex": 0,
-    "createdByChannel": "api",
-}
-
-response = requests.post(url, json=payload, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	body, _ := json.Marshal(map[string]interface{}{
-		"template":         "6801a2b3c4d5e6f7a8b9c0d2",
-		"smartBatch":       "6801a2b3c4d5e6f7a8b9c0d3",
-		"name":             "Applicant 42 Draft Report",
-		"externalRefId":    "applicant-42",
-		"webhookUrl":       "https://webhooks.example.com/verifik",
-		"rowIndex":         0,
-		"createdByChannel": "api",
-	})
-
-	req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/smart-reports", bytes.NewReader(body))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "template": "6801a2b3c4d5e6f7a8b9c0d2",
+  "smartBatch": "6801a2b3c4d5e6f7a8b9c0d3",
+  "name": "Applicant 42 Draft Report",
+  "externalRefId": "applicant-42",
+  "webhookUrl": "https://webhooks.example.com/verifik",
+  "rowIndex": 0,
+  "createdByChannel": "api"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/smart-reports" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT" \
-  -d '{
-    "template": "6801a2b3c4d5e6f7a8b9c0d2",
-    "smartBatch": "6801a2b3c4d5e6f7a8b9c0d3",
-    "name": "Applicant 42 Draft Report",
-    "externalRefId": "applicant-42",
-    "webhookUrl": "https://webhooks.example.com/verifik",
-    "rowIndex": 0,
-    "createdByChannel": "api"
-  }'
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200 OK
 
@@ -234,6 +100,15 @@ curl -X POST "https://api.verifik.co/v2/smart-reports" \
 }
 ```
 
+既存の `template` と `smartBatch` に紐付いたドラフトの `SmartReport` レコード（`status: "draft"`）を作成します。完了済みまたは進行中の `SmartBatch` がすでにあり、レポート作成、PDF 生成、HTML 取得、メール配信を別々のステップとして管理したい場合にこのエンドポイントを使用します。
+
+ドラフトレコードの作成は `{ data }` に新しい `SmartReport` を含めて HTTP **`200 OK`** を返します。これ自体では検証ステップの実行や PDF のレンダリングは行われません。続けて [Smart Report PDF を生成する](/verifik-ja/smart-reports/generate-smart-report-pdf) または [Smart Report をメールで送信する](/verifik-ja/smart-reports/send-smart-report-email) を実行してください。1 回のリクエストで検証ステップを実行してレポートを生成したい場合は、[Smart Report を実行する](/verifik-ja/smart-reports/run-a-smart-report) を使用してください。
+
+#### ステップバイステップのワークフローとヘッドレス実行の比較
+
+- ワークフロー側ですでに `SmartBatch` を実行済み（例: SmartBatch UI やキュー API 経由）であり、最初にドラフト `SmartReport`（`status: "draft"`）を作成してから、[Smart Report HTML を取得する](/verifik-ja/smart-reports/retrieve-smart-report-html) で HTML をプレビューし、[Smart Report PDF を生成する](/verifik-ja/smart-reports/generate-smart-report-pdf) で PDF をレンダリングし、[Smart Report をメールで送信する](/verifik-ja/smart-reports/send-smart-report-email) で配信したい場合に `POST /v2/smart-reports` を使用します。
+- このルートでは `createdByChannel` のデフォルトが `"portal"` になっているため、チャネル帰属を追跡する API 統合では `createdByChannel: "api"` を指定してください。
+
 ### Webhook と MCP 統合
 
 - **Webhook**: ドラフトの `SmartReport` に `webhookUrl` と `externalRefId` を保存しておくと、後続の生成呼び出し（`smart_batch_report_generated`、`smart_batch_report_generation_failed`）およびメール配信呼び出し（`smart_batch_report_sent`、`smart_batch_report_delivery_failed`）でレポート単位のコールバック先と相関識別子が引き継がれます。詳細は [SmartReports Webhook](/verifik-ja/resources/smart-reports-webhooks) を参照してください。
@@ -252,3 +127,13 @@ curl -X POST "https://api.verifik.co/v2/smart-reports" \
 - [SmartReports Webhook](/verifik-ja/resources/smart-reports-webhooks)
 - [Smart Report を実行する](/verifik-ja/smart-reports/run-a-smart-report)
 - [Smart Report PDF を生成する](/verifik-ja/smart-reports/generate-smart-report-pdf)
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/smart-reports
+```
+
+- Body params: `template`, `smartBatch`, `name`, `externalRefId`, `webhookUrl`, `rowIndex`, `createdByChannel`

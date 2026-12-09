@@ -9,7 +9,7 @@ import { Layers, Zap, RefreshCw, Bell, FileSpreadsheet, Globe } from 'lucide-rea
 
 # SmartBatch
 
-**SmartBatch** は、1件または複数のカタログ照会をバッチとして実行します。エンドポイントを選び、入力フィールドをマッピングし、バッチの実行方法を決めます。Smart-Agent UI（[ai.verifik.co](https://ai.verifik.co)）または API（[async.verifik.co](https://async.verifik.co)）から利用します。
+**SmartBatch** は、1件または複数のカタログ照会をバッチとして実行します。エンドポイントを選び、入力フィールドをマッピングし、バッチの実行方法を決めます。Smart-Agent UI（[ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch)）または API（[async.verifik.co](https://async.verifik.co)）から利用します。
 
 **バッチ設定**は再利用可能なレシピです。名前、国、ステップ（カタログ機能）、マージ戦略、実行モード、任意の通知が含まれます。ファイルをアップロードするか照会をキューに入れるたびに、SmartBatch はそのレシピからバッチを作成します。
 
@@ -104,7 +104,7 @@ SmartBatch は、すでに使っている SmartCheck カタログの上にあり
 
 ## ai.verifik.co で設定を作成する
 
-[https://ai.verifik.co](https://ai.verifik.co) を開き、**Smart Batch** で **作成** を選びます。
+[ai.verifik.co/smart-batch/create](https://ai.verifik.co/smart-batch/create) を開き、**Smart Batch** で **作成** を選びます。
 
 ### 1. 基本情報
 
@@ -147,7 +147,7 @@ SmartBatch は、すでに使っている SmartCheck カタログの上にあり
 
 | 開始方法 | ホスト | 結果 |
 | --- | --- | --- |
-| Smart-Agent でファイルをアップロード | [ai.verifik.co](https://ai.verifik.co) | N 行のバッチ |
+| Smart-Agent でファイルをアップロード | [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch) | N 行のバッチ |
 | カタログパスに `type=queue` で `GET`/`POST` | [async.verifik.co](https://async.verifik.co) | `202` と1行バッチ |
 
 設定が **Async** のとき、両方の経路は同じバックグラウンドワーカーを使います。API の A–Z は [エンドポイントをキューとして呼び出す (async)](/verifik-ja/smart-batch/async-queue) を見てください。

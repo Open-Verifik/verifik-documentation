@@ -3,121 +3,39 @@
 > 엘살바도르의 공식 정치적 노출자 명부에서 Documento Único de Identidad (DUI) 또는 성명을 조회합니다. FATF 권고 12와 국내 AML 기준을 따르며 5년 조회 기간을 포함합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/background-check/el-salvador-politically-exposed-persons/
 
-**엘살바도르**에서 **Documento Único de Identidad (DUI)**(`documentNumber`) 또는 **법적 성명**(`fullName`)으로 공식 정치적 노출자(PEP) 명부를 조회합니다. **FATF 권고 12**와 아래 국내 AML 체계를 따르며, 공직 종료 후 **5년 조회 기간**을 유지합니다.
+### Endpoint
 
-- **근거:** Instructivo de la Unidad de Investigación Financiera (UIF) de la FGR sobre PEP
-- **당국:** Unidad de Investigación Financiera (UIF) / Corte Suprema de Justicia (Sección de Probidad)
-- **기본 출처:** Asamblea Legislativa de la República de El Salvador / Portal de Transparencia / OpenSanctions PEP (SV) (`https://www.asamblea.gob.sv`)
+**GET** `https://api.verifik.co/v2/sv/politically-exposed-persons`
 
-- 국내 PEP의 고객 온보딩과 강화된 고객 확인.
-- 임기 시작, 변경, 종료 시점의 정기 재조회.
-- 국가 문서 번호가 아직 없을 때의 성명 검색.
+성공 응답에는 country, jurisdiction, documentType, documentNumber, fullName, isPEP, isActivePep, isFormerPep, totalMatches, matchCount, categories, includeFormer, lookbackYears(5), matches, checkedSources, regulation, dateTime이 있습니다. 각 일치는 position, entity, category, categoryDescription, status(ACTIVE 또는 FORMER_PEP), source, sourceUrl을 포함합니다…
 
----
+### Headers
 
-## API 레퍼런스
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <yourtoken>` | Yes |
 
-### 엔드포인트
+### Query Parameters
 
-```http
-GET https://api.verifik.co/v2/sv/politically-exposed-persons
-```
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Conditional | — | Documento Único de Identidad (DUI). 3자에서 40자. fullName을 생략하면 필수입니다. 별칭: id, dni, cedula. 예: SV-01894512-3. |
+| `fullName` | `string` | Conditional | — | 법적 성명, 3자에서 160자. documentNumber를 생략하면 필수입니다. 별칭: name. 예: NAYIB ARMANDO BUKELE ORTEZ. |
+| `documentType` | `string` | No | — | 문서 유형, 2자에서 20자. 기본값은 DUI이며 응답에 그대로 돌아옵니다. |
+| `includeFormer` | `boolean` | No | — | 5년 조회 기간 안에 임기가 끝난 공직자를 포함합니다. 기본값은 true입니다. false를 보내면 ACTIVE 역할만 남습니다. 이전 공직만 있으면 isPEP는 false이고 matches는 빈 배열입니다. |
 
-성공 응답에는 `country`, `jurisdiction`, `documentType`, `documentNumber`, `fullName`, `isPEP`, `isActivePep`, `isFormerPep`, `totalMatches`, `matchCount`, `categories`, `includeFormer`, `lookbackYears`(5), `matches`, `checkedSources`, `regulation`, `dateTime`이 있습니다. 각 일치는 `position`, `entity`, `category`, `categoryDescription`, `status`(`ACTIVE` 또는 `FORMER_PEP`), `source`, `sourceUrl`을 포함합니다. 루트의 판정 필드는 `isPEP`이고, 각 일치는 `isPep`를 사용합니다. PEP가 아닌 경우에도 HTTP 200이며 `isPEP`는 false, `totalMatches`는 0입니다.
+### Example Query
 
-### 헤더
-
-| 이름 | 값 |
-| :--- | :--- |
-| `Accept` | `application/json` |
-| `Authorization` | `Bearer <your_token>` |
-
-### 매개변수
-
-| 이름 | 유형 | 필수 | 설명 |
-| :--- | :--- | :--- | :--- |
-| `documentNumber` | string | 조건부 | Documento Único de Identidad (DUI). 3자에서 40자. `fullName`을 생략하면 필수입니다. 별칭: `id`, `dni`, `cedula`. 예: `SV-01894512-3`. |
-| `fullName` | string | 조건부 | 법적 성명, 3자에서 160자. `documentNumber`를 생략하면 필수입니다. 별칭: `name`. 예: `NAYIB ARMANDO BUKELE ORTEZ`. |
-| `documentType` | string | 아니오 | 문서 유형, 2자에서 20자. 기본값은 `DUI`이며 응답에 그대로 돌아옵니다. |
-| `includeFormer` | boolean | 아니오 | 5년 조회 기간 안에 임기가 끝난 공직자를 포함합니다. 기본값은 `true`입니다. `false`를 보내면 `ACTIVE` 역할만 남습니다. 이전 공직만 있으면 `isPEP`는 false이고 `matches`는 빈 배열입니다. |
-
----
-
-## PEP 분류
-
-각 일치는 직함에서 다음 분류 중 하나로 나뉩니다.
-
-| 분류 | 설명 |
-| :--- | :--- |
-| `HEAD_OF_STATE_OR_GOVERNMENT` | 국가 원수, 정부 수반 또는 내각 고위 당국 |
-| `SENIOR_EXECUTIVE` | 행정부 고위 공직자 또는 각료 |
-| `LEGISLATIVE` | 국회 또는 입법부 구성원 |
-| `JUDICIAL_OR_OVERSIGHT` | 고위 사법, 헌법 또는 최고 감사 기관 |
-| `DIPLOMATIC_MILITARY_OR_CENTRAL_BANK` | 고위 외교, 군 또는 중앙은행 공직자 |
-| `PUBLIC_OFFICIAL_PEP` | FATF 권고 12에 따른 정치적 노출자 |
-
----
-
-### 요청
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/sv/politically-exposed-persons",
-  params: {
-    documentType: "DUI",
-    documentNumber: "SV-01894512-3",
-    includeFormer: true,
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "DUI",
+  "documentNumber": "SV-01894512-3",
+  "includeFormer": true
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/sv/politically-exposed-persons"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "DUI",
-    "documentNumber": "SV-01894512-3",
-    "includeFormer": "true",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/sv/politically-exposed-persons?documentType=DUI&documentNumber=SV-01894512-3&includeFormer=true" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### 응답
+### Sample Responses
 
 #### 200 (PEP 일치)
 
@@ -244,6 +162,31 @@ curl -X GET "https://api.verifik.co/v2/sv/politically-exposed-persons?documentTy
 }
 ```
 
+**엘살바도르**에서 **Documento Único de Identidad (DUI)**(`documentNumber`) 또는 **법적 성명**(`fullName`)으로 공식 정치적 노출자(PEP) 명부를 조회합니다. **FATF 권고 12**와 아래 국내 AML 체계를 따르며, 공직 종료 후 **5년 조회 기간**을 유지합니다.
+
+- **근거:** Instructivo de la Unidad de Investigación Financiera (UIF) de la FGR sobre PEP
+- **당국:** Unidad de Investigación Financiera (UIF) / Corte Suprema de Justicia (Sección de Probidad)
+- **기본 출처:** Asamblea Legislativa de la República de El Salvador / Portal de Transparencia / OpenSanctions PEP (SV) (`https://www.asamblea.gob.sv`)
+
+- 국내 PEP의 고객 온보딩과 강화된 고객 확인.
+- 임기 시작, 변경, 종료 시점의 정기 재조회.
+- 국가 문서 번호가 아직 없을 때의 성명 검색.
+
+---
+
+## PEP 분류
+
+각 일치는 직함에서 다음 분류 중 하나로 나뉩니다.
+
+| 분류 | 설명 |
+| :--- | :--- |
+| `HEAD_OF_STATE_OR_GOVERNMENT` | 국가 원수, 정부 수반 또는 내각 고위 당국 |
+| `SENIOR_EXECUTIVE` | 행정부 고위 공직자 또는 각료 |
+| `LEGISLATIVE` | 국회 또는 입법부 구성원 |
+| `JUDICIAL_OR_OVERSIGHT` | 고위 사법, 헌법 또는 최고 감사 기관 |
+| `DIPLOMATIC_MILITARY_OR_CENTRAL_BANK` | 고위 외교, 군 또는 중앙은행 공직자 |
+| `PUBLIC_OFFICIAL_PEP` | FATF 권고 12에 따른 정치적 노출자 |
+
 ---
 
 ## 샌드박스 조회
@@ -269,3 +212,13 @@ curl -X GET "https://api.verifik.co/v2/sv/politically-exposed-persons?documentTy
 - 샌드박스 현직 일치: 문서 `SV-01894512-3` 또는 이름 `NAYIB ARMANDO BUKELE ORTEZ`, 그리고 문서 `10000001`. 이전 공직: 문서 `10000002` 또는 `PEP FORMER`, `EX MINISTRO`, `FORMER MINISTER`가 들어간 이름. 비일치: 문서 `55555555`와 이름 `JUAN CARLOS CIUDADANO NO PEP`. `99999404`가 들어간 문서 번호 또는 `NOTFOUND`가 들어간 이름은 샌드박스에서 404입니다. 운영 환경의 미일치는 404가 아니라 `isPEP` false인 HTTP 200입니다.
 - 이 경로는 엘살바도르(`SV`)만 조회합니다. 국경 간 검색은 [글로벌 PEP](/verifik-ko/background-check/world-politically-exposed-persons)를 사용합니다.
 - `checkedSources`는 이 관할에서 조회한 레지스트리 키입니다. `regulation.framework`와 `regulation.authority`는 결과와 함께 반환되는 AML 근거입니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/sv/politically-exposed-persons
+```
+
+- Query params: `documentNumber`, `fullName`, `documentType`, `includeFormer`

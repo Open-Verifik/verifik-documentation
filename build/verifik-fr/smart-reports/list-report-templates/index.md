@@ -1,158 +1,48 @@
 # Lister les modèles de rapport
 
+> Listez les modèles Smart Report disponibles sur votre compte client, y compris vos modèles personnalisés et les modèles système de démarrage intégrés.
 > Canonical docs: https://docs.verifik.co/verifik-fr/smart-reports/list-report-templates/
-Listez les modèles Smart Report disponibles pour le client authentifié. Par défaut, ce point de terminaison renvoie à la fois vos modèles personnalisés appartenant au client et les modèles intégrés `"System"` de Verifik afin que vous puissiez découvrir les ID de modèles réutilisables (`_id`), inspecter les configurations de mise en page et de thème, et sélectionner un modèle avant de déclencher des exécutions `SmartBatch` ou des rendus d'exemple.
 
-Dans les pipelines de vérification headless et les workflows d'agents IA, appelez ce point de terminaison en premier pour localiser un modèle existant lié à une `batchConfiguration`, filtrer les modèles intégrés `"System"` par `country`, `category` ou `tier`, ou vérifier si un modèle personnalisé est actif avant de le cloner ou de le mettre à jour. Le listage des modèles ne génère pas de PDF et ne consomme pas de crédits.
+### Endpoint
 
-### Point de terminaison
+**GET** `https://api.verifik.co/v2/smart-report-templates`
 
-```
-GET https://api.verifik.co/v2/smart-report-templates
-```
+Le proxy Smart-Agent (https://ai.verifik.co) expose les mêmes chemins /v2/... et exige votre propre en-tête Authorization: Bearer .
 
-Le proxy Smart-Agent (`https://ai.verifik.co`) expose les mêmes chemins `/v2/...` et exige votre propre en-tête `Authorization: Bearer `.
+### Headers
 
-### En-têtes
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| Nom           | Valeur                 |
-| ------------- | ---------------------- |
-| Accept        | `application/json`     |
-| Authorization | `Bearer ` |
+### Query Parameters
 
-### Paramètres
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `batchConfiguration` | `string` | No | — | Filtrer les modèles liés à un ObjectId de configuration SmartBatch spécifique. |
+| `type` | `string` | No | — | Filtrer par origine : "client" ou "System". Lorsqu'il est omis, renvoie vos modèles client ainsi que les modèles "System" intégrés. |
+| `country` | `string` | No | — | Filtre par pays. Converti automatiquement en majuscules côté serveur (par exemple CO, MX ou COLOMBIA). |
+| `category` | `string` | No | — | Filtre par catégorie de domaine : "citizen", "company" ou "vehicle". |
+| `tier` | `string` | No | — | Filtre par niveau de modèle : "essential" ou "comprehensive". |
+| `isActive` | `boolean` | No | — | Filtrer par état actif (true ou false). |
+| `search` | `string` | No | — | Recherche par expression régulière insensible à la casse sur name et systemKey. Si search est envoyé sans type, la recherche porte sur vos modèles et sur les modèles "System". |
+| `page` | `integer` | No | — | Numéro de page (indexé à 1). page et limit doivent tous deux être fournis ensemble pour activer la pagination dans ce module. |
+| `limit` | `integer` | No | — | Taille de page. Doit être fourni conjointement avec page pour paginer les résultats. Example: `20`. |
+| `sort` | `string` | No | — | Spécification de tri. Vaut type: 1, createdAt: -1 par défaut (tri par type de modèle puis du plus récent au plus ancien). |
 
-Tous les paramètres de requête sont facultatifs.
+### Example Query
 
-| Nom                  | Type    | Requis | Description                                                                                                                                      |
-| -------------------- | ------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `batchConfiguration` | string  | Non    | Filtrer les modèles liés à un ObjectId de configuration `SmartBatch` spécifique.                                                                 |
-| `type`               | string  | Non    | Filtrer par origine : `"client"` ou `"System"`. Lorsqu'il est omis, renvoie vos modèles client ainsi que les modèles `"System"` intégrés.       |
-| `country`            | string  | Non    | Filtre par pays. Converti automatiquement en majuscules côté serveur (par exemple `CO`, `MX` ou `COLOMBIA`).                                     |
-| `category`           | string  | Non    | Filtre par catégorie de domaine : `"citizen"`, `"company"` ou `"vehicle"`.                                                                       |
-| `tier`               | string  | Non    | Filtre par niveau de modèle : `"essential"` ou `"comprehensive"`.                                                                                |
-| `isActive`           | boolean | Non    | Filtrer par état actif (`true` ou `false`).                                                                                                      |
-| `search`             | string  | Non    | Recherche par expression régulière insensible à la casse sur `name` et `systemKey`. Si `search` est envoyé sans `type`, la recherche porte sur vos modèles et sur les modèles `"System"`. |
-| `page`               | integer | Non    | Numéro de page (indexé à 1). `page` et `limit` doivent tous deux être fournis ensemble pour activer la pagination dans ce module.                |
-| `limit`              | integer | Non    | Taille de page. Doit être fourni conjointement avec `page` pour paginer les résultats.                                                           |
-| `sort`               | string  | Non    | Spécification de tri. Vaut `type: 1, createdAt: -1` par défaut (tri par type de modèle puis du plus récent au plus ancien).                       |
-
-### Requête
-
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const params = new URLSearchParams({
-    category: "citizen",
-    isActive: "true",
-    page: "1",
-    limit: "20",
-  });
-
-  const res = await fetch(
-    `https://api.verifik.co/v2/smart-report-templates?${params.toString()}`,
-    {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(await res.json());
-}
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$query = http_build_query([
-    "category" => "citizen",
-    "isActive" => "true",
-    "page" => 1,
-    "limit" => 20,
-]);
-
-$ch = curl_init("https://api.verifik.co/v2/smart-report-templates?" . $query);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/smart-report-templates"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-params = {
-    "category": "citizen",
-    "isActive": "true",
-    "page": 1,
-    "limit": 20,
-}
-
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	url := "https://api.verifik.co/v2/smart-report-templates?category=citizen&isActive=true&page=1&limit=20"
-	req, _ := http.NewRequest("GET", url, nil)
-	req.Header.Set("Accept", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "category": "citizen",
+  "isActive": "true",
+  "page": 1,
+  "limit": 20
 }
 ```
 
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-report-templates?category=citizen&isActive=true&page=1&limit=20" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### Réponse
+### Sample Responses
 
 #### 200
 
@@ -209,6 +99,10 @@ curl -X GET "https://api.verifik.co/v2/smart-report-templates?category=citizen&i
 }
 ```
 
+Listez les modèles Smart Report disponibles pour le client authentifié. Par défaut, ce point de terminaison renvoie à la fois vos modèles personnalisés appartenant au client et les modèles intégrés `"System"` de Verifik afin que vous puissiez découvrir les ID de modèles réutilisables (`_id`), inspecter les configurations de mise en page et de thème, et sélectionner un modèle avant de déclencher des exécutions `SmartBatch` ou des rendus d'exemple.
+
+Dans les pipelines de vérification headless et les workflows d'agents IA, appelez ce point de terminaison en premier pour localiser un modèle existant lié à une `batchConfiguration`, filtrer les modèles intégrés `"System"` par `country`, `category` ou `tier`, ou vérifier si un modèle personnalisé est actif avant de le cloner ou de le mettre à jour. Le listage des modèles ne génère pas de PDF et ne consomme pas de crédits.
+
 ### Notes
 
 - `page` et `limit` doivent tous deux être fournis ensemble pour paginer les résultats. Envoyer un seul paramètre sans l'autre ne déclenche pas la pagination.
@@ -224,3 +118,13 @@ curl -X GET "https://api.verifik.co/v2/smart-report-templates?category=citizen&i
 - [Créer un modèle de rapport](/verifik-fr/smart-reports/create-a-report-template)
 - [Récupérer un modèle de rapport](/verifik-fr/smart-reports/retrieve-a-report-template)
 - [Lister les thèmes de démarrage](/verifik-fr/smart-reports/list-theme-starters)
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-report-templates
+```
+
+- Query params: `batchConfiguration`, `type`, `country`, `category`, `tier`, `isActive`, `search`, `page`, `limit`, `sort`

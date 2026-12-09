@@ -3,113 +3,39 @@
 > Envie por POST um código SMS de uso único. A rota fixa phoneGateway em sms.
 > Canonical docs: https://docs.verifik.co/verifik-pt/communication/sms/
 
-**Mensageria SMS** é **POST** `https://api.verifik.co/v2/communication/sms`, não GET. O corpo exige `phone` e `countryCode` (um indicativo que começa com `+`). A rota fixa `phoneGateway` em `sms`, então não envie esse campo. `title` opcional tem de 1 a 15 caracteres e `language` escolhe o texto. Tokens do dono da conta podem chamá-la. Um usuário staff precisa da permissão de execução do Smart Tools.
-
-## O que a chamada devolve
-
-- `phone` e `countryCode`
-- `phoneGateway` em `sms`
-- `status`
-
-## Casos de uso
-
-- Envie um código de acesso por SMS.
-- Use um número nacional mais o indicativo.
-- Deixe a rota escolher o gateway SMS.
-
----
-
-## Referência da API
-
 ### Endpoint
 
-```http
-POST https://api.verifik.co/v2/communication/sms
-```
+**POST** `https://api.verifik.co/v2/communication/sms`
 
-Um envio bem-sucedido devolve `phoneGateway` `sms` e estado `sent`. A cobrança ocorre quando o OTP é entregue.
+Um envio bem-sucedido devolve phoneGateway sms e estado sent. A cobrança ocorre quando o OTP é entregue.
 
 ### Headers
 
-| Nome | Valor | Descrição |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato da solicitação |
-| Accept | `application/json` | Formato da resposta |
-| Authorization | `Bearer <seu_token>` | JWT do cliente |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <seutoken>` | Yes |
 
-### Parameters
+### Body Parameters
 
-| Nome | Tipo | Obrigatório | Exemplo | Descrição |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `phone` | string | **Sim** | `3001234567` | Só o número nacional. Não inclua o indicativo. |
-| `countryCode` | string | **Sim** | `+57` | Indicativo que começa com `+`. |
-| `title` | string | Não | `ACME` | Nome de remetente opcional, de 1 a 15 caracteres. |
-| `language` | string | Não | `es` | Idioma opcional do modelo. |
+| `phone` | `string` | Yes | — | Só o número nacional. Não inclua o indicativo. Example: `3001234567`. |
+| `countryCode` | `string` | Yes | — | Indicativo que começa com +. Example: `+57`. |
+| `title` | `string` | No | — | Nome de remetente opcional, de 1 a 15 caracteres. Example: `ACME`. |
+| `language` | `string` | No | — | Idioma opcional do modelo. Example: `es`. |
 
----
+### Example Request Body
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "POST",
-  url: "https://api.verifik.co/v2/communication/sms",
-  headers: {
-    "Content-Type": "application/json",
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-  data: {
-    "phone": "3001234567",
-    "countryCode": "+57"
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "phone": "3001234567",
+  "countryCode": "+57"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/communication/sms"
-headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-payload = {
-    "phone": "3001234567",
-    "countryCode": "+57",
-}
-
-response = requests.post(url, headers=headers, json=payload)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/communication/sms" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>" \
-  -d '{"phone":"3001234567","countryCode":"+57"}'
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Registro encontrado)
 
@@ -164,7 +90,23 @@ curl -X POST "https://api.verifik.co/v2/communication/sms" \
 }
 ```
 
+**Mensageria SMS** é **POST** `https://api.verifik.co/v2/communication/sms`, não GET. O corpo exige `phone` e `countryCode` (um indicativo que começa com `+`). A rota fixa `phoneGateway` em `sms`, então não envie esse campo. `title` opcional tem de 1 a 15 caracteres e `language` escolhe o texto. Tokens do dono da conta podem chamá-la. Um usuário staff precisa da permissão de execução do Smart Tools.
+
+## O que a chamada devolve
+
+- `phone` e `countryCode`
+- `phoneGateway` em `sms`
+- `status`
+
+## Casos de uso
+
+- Envie um código de acesso por SMS.
+- Use um número nacional mais o indicativo.
+- Deixe a rota escolher o gateway SMS.
+
 ---
+
+## Referência da API
 
 ### Notas
 
@@ -186,3 +128,13 @@ curl -X POST "https://api.verifik.co/v2/communication/sms" \
 | Valor desconhecido | `countryCode: "57"` | 409 se countryCode não começar com +. |
 
 401 when the bearer token is missing or rejected.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/communication/sms
+```
+
+- Body params: `phone`, `countryCode`, `title`, `language`

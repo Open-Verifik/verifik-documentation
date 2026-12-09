@@ -1,0 +1,92 @@
+---
+id: crear-una-validacion-documento
+title: Crear una Validación de Documento
+description: Crea un nuevo registro independiente de Validación de Documento mediante POST /v2/document-validations.
+slug: /resources/crear-una-validacion-documento
+hide_table_of_contents: true
+keywords:
+  - POST /v2/document-validations
+  - v2/document-validations
+  - crear validacion de documento
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Crear una Validación de Documento
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/document-validations"
+	title="Crear una Validación de Documento"
+	summary="Crea un nuevo registro de Validación de Documento directamente bajo tu cliente autenticado con documentType, documentNumber, URL de imagen y metadatos opcionales de webhook o redirección. Para sesiones hospedadas de SmartEnroll, usa POST /v2/document-validations/app-registration."
+	badges={[
+		{ label: "Creación directa servidor a servidor", tone: "info" },
+		{ label: "Soporte de Webhook y Redirección", tone: "success" },
+	]}
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "Codificación del cuerpo de la solicitud." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "JWT del cliente con permiso `smartEnrollScan:create` o `smartBusinessProjects:create`." },
+	]}
+	bodyParams={[
+		{ name: "documentType", type: "string", required: true, example: "CC", description: "Código del tipo de documento (por ejemplo `CC`, `DNI`, `INE`, `PA`)." },
+		{ name: "documentNumber", type: "string", required: false, example: "1234567890", description: "Número de documento asociado al registro de validación." },
+		{ name: "type", type: "string", required: false, default: "validation", enum: ["validation", "login", "signup", "ocr", "demo"], example: "validation", description: "Tipo de flujo de validación." },
+		{ name: "url", type: "string", required: false, example: "https://storage.verifik.co/docs/front.jpg", description: "URL HTTPS opcional de la imagen del documento." },
+		{ name: "redirectUrl", type: "string", required: false, example: "https://example.com/kyc/complete", description: "URL de redirección opcional al finalizar la validación." },
+		{ name: "webhookUrl", type: "string", required: false, example: "https://example.com/webhooks/verifik", description: "URL de webhook opcional para notificaciones." },
+		{ name: "requires2FA", type: "boolean", required: false, default: false, description: "Indica si se requiere autenticación de dos factores." },
+	]}
+	sampleBody={{
+		documentType: "CC",
+		documentNumber: "1234567890",
+		type: "validation",
+		redirectUrl: "https://example.com/kyc/complete",
+		webhookUrl: "https://example.com/webhooks/verifik",
+		requires2FA: false,
+	}}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Registro de Validación de Documento recién creado.",
+			body: {
+				data: {
+					_id: "67a2b3c4d5e6f7a8b9c0d1e2",
+					client: "68f18d25aafc7dbd2a0bd416",
+					documentType: "CC",
+					documentNumber: "1234567890",
+					type: "validation",
+					status: "ASSESSING",
+					requires2FA: false,
+					redirectUrl: "https://example.com/kyc/complete",
+					webhookUrl: "https://example.com/webhooks/verifik",
+					createdAt: "2026-12-09T14:00:00.000Z",
+					updatedAt: "2026-12-09T14:00:00.000Z",
+				},
+			},
+		},
+		{ status: 401, id: "401", label: "401 Unauthorized", body: { code: "UNAUTHORIZED", message: "Authentication required" } },
+		{ status: 409, id: "409", label: "409 MissingParameter", body: { code: "MissingParameter", message: "Missing required fields" } },
+	]}
+/>
+
+## Endpoints relacionados
+
+- Para el escaneo de documentos en Registros de Aplicación de SmartEnroll (OCR Base64 anverso/reverso + validación de código de barras colombiano), consulta [Crear una Validación de Documento para Registro de Aplicación](/verifik-es/resources/registros-aplicacion/crear-una-validacion-documento-registro-aplicacion/).
+- Para ejecutar validación oficial de nombres sobre una validación existente, consulta [Crear una Validación de Nombre](/verifik-es/resources/crear-una-validacion-nombre/).
+
+<details>
+<summary>Referencia rápida del endpoint</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/document-validations
+```
+
+- Encabezados: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Parámetros del cuerpo: `documentType`, `documentNumber`, `type` (`validation` | `login` | `signup` | `ocr` | `demo`), `url`, `redirectUrl`, `webhookUrl`, `requires2FA`.
+
+</details>

@@ -3,7 +3,7 @@
 > Automated multi-source verification reports with Verification Scores, themed PDF rendering, headless REST API, and Streamable HTTP MCP tools.
 > Canonical docs: https://docs.verifik.co/smart-reports/
 
-**SmartReports** turns multi-step Verifik catalog verifications (`SmartCheck` + `SmartBatch`) into structured HTML and PDF dossiers with automated **Verification Scores**, email delivery, and real-time webhooks. You can design and inspect reports in the **Smart-Agent** portal, trigger end-to-end runs from your backend over the **Headless REST API**, or connect autonomous assistants via the **Model Context Protocol (MCP)**.
+**SmartReports** turns multi-step Verifik catalog verifications (`SmartCheck` + `SmartBatch`) into structured HTML and PDF dossiers with automated **Verification Scores**, email delivery, and real-time webhooks. You can design and inspect reports in the [SmartReports Builder](https://ai.verifik.co/smart-reports/builder), trigger end-to-end runs from your backend over the **Headless REST API**, or connect autonomous assistants via the **Model Context Protocol (MCP)**.
 
 > **INFO: Tenant isolation and per-client authentication**
 Every SmartReports, Template, Configuration, Preset, and Batch endpoint requires your own **per-client Verifik Bearer JWT** (`Authorization: Bearer `). Shared x402 service-account execution is strictly blocked (`403 Forbidden`), and credits are billed directly against your Verifik account balance per executed catalog step.
@@ -43,7 +43,7 @@ flowchart LR
 
 | Surface | Entry Point | Best For |
 | --- | --- | --- |
-| **Smart-Agent Portal** | `https://ai.verifik.co` | Interactive template builder, preset gallery, batch monitoring, report viewer, and the built-in **Developer & AI Agent Kit** (`API & AI Agent` / `API / MCP`). |
+| **Smart-Agent Portal** | [Builder](https://ai.verifik.co/smart-reports/builder) · [Templates](https://ai.verifik.co/smart-reports/templates) · [Batches](https://ai.verifik.co/smart-reports/batch) | Interactive template builder, preset gallery, batch monitoring, report viewer, and the built-in **Developer & AI Agent Kit** (`API & AI Agent` / `API / MCP`). |
 | **Headless REST API** | `https://api.verifik.co/v2/...` `https://ai.verifik.co/v2/...` | Backend services, automated KYC/KYB/fleet pipelines, webhook-driven PDF generation, and high-volume file batches without any browser UI. |
 | **Streamable HTTP MCP Server** | `https://ai.verifik.co/mcp` `https://ai.verifik.co/api/mcp` | Autonomous AI agents (Claude Desktop, Cursor, Windsurf, ChatGPT Agents, and custom JSON-RPC 2.0 MCP clients) calling the 10 `smart_report_*` tools directly. |
 

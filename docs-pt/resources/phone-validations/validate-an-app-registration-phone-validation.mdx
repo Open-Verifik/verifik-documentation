@@ -3,6 +3,7 @@ id: resources-phone-validations-validate-an-app-registration-phone-validation
 title: Validar uma Validação de Telefone de App Registration
 description: Valide um OTP enviado ao número de telefone de um usuário durante o processo de app registration
 slug: /resources/phone-validations/validate-an-app-registration-phone-validation
+hide_table_of_contents: true
 keywords:
   - v2/phone-validations
   - /v2/phone-validations
@@ -18,215 +19,143 @@ keywords:
   - /phone-validations
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### Endpoint
+# Validar uma Validação de Telefone de App Registration
 
-```
-PUT https://api.verifik.co/v2/phone-validations
-```
-
-Este endpoint valida uma senha de uso único (OTP) enviada ao número de telefone de um usuário durante o processo de app registration (onboarding). Ele garante que o OTP informado pelo usuário está correto e atualiza o status de verificação de acordo. Esta rota é projetada especificamente para usuários que estão no meio de um fluxo de app registration.
+<ApiEndpointWorkbench
+	method="PUT"
+	baseUrl="https://api.verifik.co"
+	path="/v2/phone-validations"
+	title="Validar uma Validação de Telefone de App Registration"
+	summary="Este endpoint valida uma senha de uso único (OTP) enviada ao número de telefone de um usuário durante o processo de app registration (onboarding). Ele garante que o OTP informado pelo usuário está correto e atualiza o status de verificação de acordo. Esta rota é projetada especificamente para usuários que estão no meio de um fluxo de a…"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	bodyParams={[
+		{
+			"name": "phone",
+			"type": "string",
+			"required": true,
+			"description": "O número de telefone usado para criar a validação de telefone. Espaços serão removidos automaticamente durante o processamento",
+			"example": "62647737"
+		},
+		{
+			"name": "countryCode",
+			"type": "string",
+			"required": true,
+			"description": "O código do país do número de telefone no formato +XXX (ex.: +507 para o Panamá, +1 para os Estados Unidos). Deve corresponder ao formato + seguido de 1 a 3 dígitos",
+			"example": "+507"
+		},
+		{
+			"name": "otp",
+			"type": "number",
+			"required": true,
+			"description": "A senha de uso único (OTP) que foi enviada ao número de telefone do usuário",
+			"example": "123456"
+		},
+		{
+			"name": "project",
+			"type": "string",
+			"required": false,
+			"description": "O identificador único do projeto. Opcional, ajuda a restringir a validação"
+		},
+		{
+			"name": "projectFlow",
+			"type": "string",
+			"required": false,
+			"description": "O identificador único do fluxo de projeto. Opcional, ajuda a restringir a validação"
+		},
+		{
+			"name": "phoneGateway",
+			"type": "string",
+			"required": false,
+			"description": "O método de entrega usado: sms, whatsapp ou none"
+		}
+	]}
+	sampleBody={{
+		"phone": "62647737",
+		"countryCode": "+507",
+		"otp": 123456
+	}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"_id": "674de8df21c72be3cc42b8a7",
+					"status": "validated",
+					"countryCode": "+507",
+					"phone": "62647737",
+					"type": "onboarding",
+					"showFaceLivenessRecommendation": false
+				}
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-1",
+			"label": "403",
+			"body": {
+				"code": "otp_does_not_match",
+				"message": "403:otp_does_not_match"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404",
+			"body": {
+				"code": "phone_validation_not_found",
+				"message": "404:phone_validation_not_found"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing phone\n. missing countryCode\n. missing otp"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409 (Invalid Country Code Format)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "Invalid countryCode format. CountryCode should be in the format + followed by 1 to 3 digits."
+			}
+		},
+		{
+			"status": 412,
+			"id": "412-5",
+			"label": "412",
+			"body": {
+				"code": "phoneValidation_has_expired",
+				"message": "412:phoneValidation_has_expired"
+			}
+		}
+	]}
+/>
 
 :::warning
 O token JWT que você deve usar ao validar `App Registration Phone Validations` é fornecido na criação do `App Registration`. Você deve usar o token retornado ao criar um [App Registration](https://docs.verifik.co/resources/app-registrations/create-an-app-registration) para autenticar esta requisição.
 :::
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Params
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `phone` | string | Yes | O número de telefone usado para criar a validação de telefone. Espaços serão removidos automaticamente durante o processamento |
-| `countryCode` | string | Yes | O código do país do número de telefone no formato `+XXX` (ex.: `+507` para o Panamá, `+1` para os Estados Unidos). Deve corresponder ao formato `+` seguido de 1 a 3 dígitos |
-| `otp` | number | Yes | A senha de uso único (OTP) que foi enviada ao número de telefone do usuário |
-| `project` | string | No | O identificador único do projeto. Opcional, ajuda a restringir a validação |
-| `projectFlow` | string | No | O identificador único do fluxo de projeto. Opcional, ajuda a restringir a validação |
-| `phoneGateway` | string | No | O método de entrega usado: `sms`, `whatsapp` ou `none` |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const res = await fetch("https://api.verifik.co/v2/phone-validations", {
-    method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-    body: JSON.stringify({
-      phone: "62647737",
-      countryCode: "+507",
-      otp: 123456
-    }),
-  });
-  console.log(await res.json());
-}
-
-run();
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/phone-validations");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$body = json_encode([
-    "phone" => "62647737",
-    "countryCode" => "+507",
-    "otp" => 123456
-]);
-curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "PUT");
-curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/phone-validations"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
-}
-payload = {
-    "phone": "62647737",
-    "countryCode": "+507",
-    "otp": 123456
-}
-r = requests.put(url, json=payload, headers=headers)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "bytes"
-    "encoding/json"
-    "fmt"
-    "net/http"
-    "os"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/phone-validations"
-    payload := map[string]interface{}{
-        "phone": "62647737",
-        "countryCode": "+507",
-        "otp": 123456,
-    }
-    b, _ := json.Marshal(payload)
-    req, _ := http.NewRequest("PUT", url, bytes.NewBuffer(b))
-    req.Header.Set("Content-Type", "application/json")
-    req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    var out map[string]interface{}
-    json.NewDecoder(resp.Body).Decode(&out)
-    fmt.Println(out)
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-    "data": {
-        "_id": "674de8df21c72be3cc42b8a7",
-        "status": "validated",
-        "countryCode": "+507",
-        "phone": "62647737",
-        "type": "onboarding",
-        "showFaceLivenessRecommendation": false
-    }
-}
-```
-
-  </TabItem>
-  <TabItem value="403" label="403">
-
-```json
-{
-    "code": "otp_does_not_match",
-    "message": "403:otp_does_not_match"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "code": "phone_validation_not_found",
-    "message": "404:phone_validation_not_found"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-    "code": "MissingParameter",
-    "message": "missing phone\n. missing countryCode\n. missing otp"
-}
-```
-
-  </TabItem>
-  <TabItem value="409-countrycode" label="409 (Invalid Country Code Format)">
-
-```json
-{
-    "code": "MissingParameter",
-    "message": "Invalid countryCode format. CountryCode should be in the format + followed by 1 to 3 digits."
-}
-```
-
-  </TabItem>
-  <TabItem value="412" label="412">
-
-```json
-{
-    "code": "phoneValidation_has_expired",
-    "message": "412:phoneValidation_has_expired"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Observações
 
@@ -238,3 +167,16 @@ func main() {
 - **Vinculação ao App Registration**: Quando validada por este endpoint, a validação de telefone é vinculada automaticamente ao registro de app registration do usuário.
 - **Formatação do número de telefone**: Espaços nos números de telefone são removidos automaticamente durante o processamento.
 - **Formato do Country Code**: O código do país deve estar no formato `+XXX`, em que X são dígitos (máximo de 1 a 3 dígitos).
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+PUT https://api.verifik.co/v2/phone-validations
+```
+
+- Body params: `phone`, `countryCode`, `otp`, `project`, `projectFlow`, `phoneGateway`
+
+</details>

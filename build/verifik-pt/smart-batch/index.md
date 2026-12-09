@@ -3,7 +3,7 @@
 > Execute consultas do catálogo em lote — Async em segundo plano ou Sync como cadeia de etapas — em ai.verifik.co ou async.verifik.co
 > Canonical docs: https://docs.verifik.co/verifik-pt/smart-batch/
 
-**SmartBatch** executa uma ou muitas consultas do catálogo como um lote. Você escolhe os endpoints, mapeia os campos de entrada e decide como o lote deve rodar. Use pela UI do Smart-Agent em [ai.verifik.co](https://ai.verifik.co) ou pela API em [async.verifik.co](https://async.verifik.co).
+**SmartBatch** executa uma ou muitas consultas do catálogo como um lote. Você escolhe os endpoints, mapeia os campos de entrada e decide como o lote deve rodar. Use pela UI do Smart-Agent em [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch) ou pela API em [async.verifik.co](https://async.verifik.co).
 
 Uma **configuração em lote** é a receita reutilizável: nome, país, etapas (features do catálogo), estratégia de fusão, modo de execução e notificações opcionais. Sempre que você envia um arquivo ou enfileira uma consulta, o SmartBatch cria um lote a partir dessa receita.
 
@@ -55,7 +55,7 @@ Em `async.verifik.co`, omita `type` ou envie `type=sync` para esperar o resultad
 
 ## Criar uma configuração em ai.verifik.co
 
-Abra [https://ai.verifik.co](https://ai.verifik.co), vá em **Smart Batch** e escolha **Criar**.
+Abra [ai.verifik.co/smart-batch/create](https://ai.verifik.co/smart-batch/create), vá em **Smart Batch** e escolha **Criar**.
 
 ### 1. Informações básicas
 
@@ -98,7 +98,7 @@ As configurações em lote vinculadas também aparecem na lista e no detalhe de 
 
 | Como você começa | Host | Resultado |
 | --- | --- | --- |
-| Enviar um arquivo no Smart-Agent | [ai.verifik.co](https://ai.verifik.co) | Um lote com N linhas |
+| Enviar um arquivo no Smart-Agent | [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch) | Um lote com N linhas |
 | `GET`/`POST` no path do catálogo com `type=queue` | [async.verifik.co](https://async.verifik.co) | `202` e um lote de uma linha |
 
 Quando a configuração é **Async**, os dois caminhos usam o mesmo worker em segundo plano. Veja [Chamar endpoints como fila (async)](/verifik-pt/smart-batch/async-queue) para a API de A a Z.

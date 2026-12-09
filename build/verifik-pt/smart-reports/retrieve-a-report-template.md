@@ -1,130 +1,36 @@
 # Consultar um template de relatório
 
+> Consulte um único template de Smart Report por ID, incluindo suas seções, configuração de tema e dados de exemplo
 > Canonical docs: https://docs.verifik.co/verifik-pt/smart-reports/retrieve-a-report-template/
-Consulte um único template de Smart Report pelo seu ObjectId (`{id}`). Isso retorna a especificação completa do template, incluindo `sections`, `reportTheme`, `sampleData`, configurações de layout de página e referências populadas de `batchConfiguration` e `client`.
-
-Em fluxos de trabalho headless e de IA, use este endpoint para carregar o array `sections` atual antes de chamar [Gerar layout do template](/verifik-pt/smart-reports/generate-template-layout) no modo `append` ou `edit`, buscar o `sampleData` armazenado para [Pré-visualizar HTML do template](/verifik-pt/smart-reports/preview-template-html) ou inspecionar um template antes de executar uma atualização `PUT`. Por segurança e eficiência no tamanho do payload, `security.password` e `thumbnail.image` são removidos da seleção neste endpoint.
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/smart-report-templates/{id}
-```
+**GET** `https://api.verifik.co/v2/smart-report-templates/{id}`
 
-O proxy do Smart-Agent (`https://ai.verifik.co`) expõe os mesmos caminhos `/v2/...` e exige o seu próprio cabeçalho `Authorization: Bearer `.
+O proxy do Smart-Agent (https://ai.verifik.co) expõe os mesmos caminhos /v2/... e exige o seu próprio cabeçalho Authorization: Bearer .
 
-### Cabeçalhos
+### Headers
 
-| Nome          | Valor                  |
-| ------------- | ---------------------- |
-| Accept        | `application/json`     |
-| Authorization | `Bearer ` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-### Parâmetros
+### Path Parameters
 
-| Nome | Tipo   | Obrigatório | Descrição                             |
-| ---- | ------ | ----------- | ------------------------------------- |
-| `id` | string | Sim         | ObjectId do template de Smart Report. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | ObjectId do template de Smart Report. |
 
-### Requisição
+### Example Path Parameters
 
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const id = "67c1f94b2d8a1c0012a4b301";
-  const res = await fetch(
-    `https://api.verifik.co/v2/smart-report-templates/${id}`,
-    {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(await res.json());
-}
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$id = "67c1f94b2d8a1c0012a4b301";
-$ch = curl_init("https://api.verifik.co/v2/smart-report-templates/" . $id);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-template_id = "67c1f94b2d8a1c0012a4b301"
-url = f"https://api.verifik.co/v2/smart-report-templates/{template_id}"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-r = requests.get(url, headers=headers)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	id := "67c1f94b2d8a1c0012a4b301"
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/smart-report-templates/"+id, nil)
-	req.Header.Set("Accept", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-report-templates/67c1f94b2d8a1c0012a4b301" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### Resposta
+### Sample Responses
 
 #### 200
 
@@ -204,6 +110,10 @@ curl -X GET "https://api.verifik.co/v2/smart-report-templates/67c1f94b2d8a1c0012
 }
 ```
 
+Consulte um único template de Smart Report pelo seu ObjectId (`{id}`). Isso retorna a especificação completa do template, incluindo `sections`, `reportTheme`, `sampleData`, configurações de layout de página e referências populadas de `batchConfiguration` e `client`.
+
+Em fluxos de trabalho headless e de IA, use este endpoint para carregar o array `sections` atual antes de chamar [Gerar layout do template](/verifik-pt/smart-reports/generate-template-layout) no modo `append` ou `edit`, buscar o `sampleData` armazenado para [Pré-visualizar HTML do template](/verifik-pt/smart-reports/preview-template-html) ou inspecionar um template antes de executar uma atualização `PUT`. Por segurança e eficiência no tamanho do payload, `security.password` e `thumbnail.image` são removidos da seleção neste endpoint.
+
 ### Notas
 
 - Quando o template não existe ou pertence a outro cliente, este endpoint retorna HTTP `200` com `{ "data": null }` em vez de `404`.
@@ -219,3 +129,13 @@ curl -X GET "https://api.verifik.co/v2/smart-report-templates/67c1f94b2d8a1c0012
 - [Atualizar um template de relatório](/verifik-pt/smart-reports/update-a-report-template)
 - [Excluir um template de relatório](/verifik-pt/smart-reports/delete-a-report-template)
 - [Baixar amostra do template](/verifik-pt/smart-reports/download-template-sample)
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-report-templates/{id}
+```
+
+- Path params: `id`

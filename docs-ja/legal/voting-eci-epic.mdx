@@ -3,6 +3,7 @@ id: voting-eci-epic
 title: インド EPIC（Voter ID）— 投票所・投票場所 | Verifik
 description: インド EPIC（Voter ID）の議会区・部・投票所の詳細を、ECI 指向ソースと Verifik API で取得します。
 slug: /legal/voting-eci-epic
+hide_table_of_contents: true
 keywords:
   - India
   - EPIC
@@ -28,6 +29,10 @@ keywords:
   - /epic/votacion
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import SearchKeywords from '@site/src/components/SearchKeywords';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -42,13 +47,114 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-import SearchKeywords from '@site/src/components/SearchKeywords';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # インド — EPIC（Voter ID）投票・投票所情報
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/in/epic/votacion"
+	title="インド EPIC（Voter ID）— 投票所・投票場所 | Verifik"
+	summary="documentNumber に EPIC を指定して GET を送信します。レスポンスは 投票場所 データ向けです（GET /v2/in/epic の氏名のみプロファイルではありません）。"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "EPIC のみ。",
+			"example": "EPIC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "EPIC / Voter ID。ちょうど 10 文字（発行どおりの英数字）である必要があります。",
+			"example": "IHM2796746"
+		}
+	]}
+	sampleQuery={{"documentType":"EPIC","documentNumber":"IHM2796746"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentNumber": "IHM2796746",
+					"sectionNo": 1,
+					"partNumber": "142",
+					"partName": "Prafullakanan Deshapriya Bidyamandir (Balak)",
+					"partNameLocal": "প্রফুল্লকানন দেশপ্রিয় বিদ্যামন্দির (বালক)",
+					"partSerialNumber": 124,
+					"assemblyName": "Rajarhat  Gopalpur",
+					"assemblyNameLocal": "রাজারহাট গোপালপুর",
+					"acNumber": 117,
+					"districtName": "NORTH 24 PARGANAS",
+					"districtNameLocal": "উত্তর 24 পরগণা",
+					"stateName": "West Bengal",
+					"stateNameLocal": "पश्चिम बंगाल",
+					"parliamentName": "Dum dum",
+					"parliamentNameLocal": null,
+					"parliamentNo": "16",
+					"buildingName": "Prafullakanan Deshapriya Bidyamandir (Balak)",
+					"buildingNameLocal": "প্রফুল্লকানন দেশপ্রিয় বিদ্যামন্দির (বালক)",
+					"buildingAddress": "Krishnapur",
+					"buildingAddressLocal": "কৃষ্ণপুর",
+					"roomDetails": "- ROOM-2"
+				},
+				"signature": {
+					"dateTime": "March 25, 2026 10:54 AM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "0JXEN"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber\n"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-3",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 このエンドポイントは、有効な **10 文字 EPIC**（*Elector's Photo Identity Card*）に基づき、有権者が **どこで投票するよう割り当てられているか** — 議会区、地区、部（part）、建物名および関連する場所フィールド — を返します。物流・サポート・コンプライアンスで **投票所コンテキスト** が必要な場合、[氏名照会 API](/verifik-ja/legal/epic-eci) を補完します。
 
@@ -62,130 +168,6 @@ API は指定 EPIC の選挙 **場所・割当** データを返します。例:
 - **EPIC 一致**: `documentNumber` に完全で有効な **10 文字** EPIC を使用する必要があります。
 
 ## API リファレンス
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/in/epic/votacion
-```
-
-`documentNumber` に EPIC を指定して **GET** を送信します。レスポンスは **投票場所** データ向けです（`GET /v2/in/epic` の氏名のみプロファイルではありません）。
-
-### Headers
-
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parameters
-
-| 名前             | 型     | 必須     | 説明                                                                            | 例          |
-| ---------------- | ------ | -------- | ------------------------------------------------------------------------------- | ----------- |
-| `documentType` | string | **はい** | **`EPIC`** のみ。 | `EPIC` |
-| `documentNumber` | string | **はい** | EPIC / Voter ID。**ちょうど 10 文字**（発行どおりの英数字）である必要があります。 | `IHM2796746` |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/in/epic/votacion", {
-  params: { documentType: "EPIC", documentNumber: "IHM2796746" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/in/epic/votacion"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "EPIC", "documentNumber": "IHM2796746"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "documentNumber": "IHM2796746",
-    "sectionNo": 1,
-    "partNumber": "142",
-    "partName": "Prafullakanan Deshapriya Bidyamandir (Balak)",
-    "partNameLocal": "প্রফুল্লকানন দেশপ্রিয় বিদ্যামন্দির (বালক)",
-    "partSerialNumber": 124,
-    "assemblyName": "Rajarhat  Gopalpur",
-    "assemblyNameLocal": "রাজারহাট গোপালপুর",
-    "acNumber": 117,
-    "districtName": "NORTH 24 PARGANAS",
-    "districtNameLocal": "উত্তর 24 পরগণা",
-    "stateName": "West Bengal",
-    "stateNameLocal": "पश्चिम बंगाल",
-    "parliamentName": "Dum dum",
-    "parliamentNameLocal": null,
-    "parliamentNo": "16",
-    "buildingName": "Prafullakanan Deshapriya Bidyamandir (Balak)",
-    "buildingNameLocal": "প্রফুল্লকানন দেশপ্রিয় বিদ্যামন্দির (বালক)",
-    "buildingAddress": "Krishnapur",
-    "buildingAddressLocal": "কৃষ্ণপুর",
-    "roomDetails": "- ROOM-2"
-  },
-  "signature": {
-    "dateTime": "March 25, 2026 10:54 AM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "0JXEN"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "Server error."
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notes
 
@@ -224,3 +206,16 @@ Verifik は単一のセキュリティモデルの背後でグローバルな身
   apiPaths={['v2/in/epic/votacion']}
   extra={['polling booth lookup', 'AC mapping', 'voting center', '投票所', '選挙区']}
 />
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/in/epic/votacion
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

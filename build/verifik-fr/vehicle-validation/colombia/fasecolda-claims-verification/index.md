@@ -1,59 +1,36 @@
 # Fasecolda — Sinistres (assurance)
 
 > Historique de sinistres et réclamations véhicule via Fasecolda en Colombie.
-
 > Canonical docs: https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/fasecolda-claims-verification/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/fasecolda/sinister
-```
+**GET** `https://api.verifik.co/v2/co/fasecolda/sinister`
 
-Interroge l’historique d’accidents et de sinistres d’assurance (**sinister**) auprès de Fasecolda. Transmettez la **plaque** colombienne en paramètre **`plate`**.
+Interroge l’historique d’accidents et de sinistres d’assurance (sinister) auprès de Fasecolda. Transmettez la plaque colombienne en paramètre plate.
 
-### En-têtes (Headers)
+### Headers
 
-| Nom | Valeur |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Paramètres
+### Query Parameters
 
-| Nom | Type | Requis | Description |
-| --- | --- | --- | --- |
-| `plate` | string | **Oui** | Plaque du véhicule, sans espaces ni points. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Plaque du véhicule, sans espaces ni points. Example: `ABC123`. |
 
-### Requête (Request)
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/fasecolda/sinister", {
-  params: { plate: "ABC123" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/fasecolda/sinister"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Réponse (Response)
+### Sample Responses
 
 #### 200
 
@@ -79,7 +56,10 @@ print(r.json())
       }
     ]
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "February 9, 2024 7:43 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "February 9, 2024 7:43 PM"
+  },
   "id": "PFDB2"
 }
 ```
@@ -88,8 +68,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -107,3 +87,13 @@ print(r.json())
 - **Sinister** renvoie ici aux sinistres / dossiers d’assurance au sens colombien.
 - **Pérdida Menor Cuantía** correspond à une perte de faible montant.
 - Chaque ligne peut contenir un identifiant, la date d’accident et le type de protection.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/fasecolda/sinister
+```
+
+- Query params: `plate`

@@ -13,7 +13,7 @@ Le présent accord décrit les canaux de support, les objectifs de prise en char
 
 ## 1. Canaux et horaires de support
 
-Le client ouvre les incidents et en assure le suivi au moyen de tickets de support dans le [panneau client](https://ai.verifik.co/). Ce panneau est le canal officiel de support.
+Le client ouvre les incidents et en assure le suivi au moyen de tickets de support dans le [panneau client](https://ai.verifik.co/support). Ce panneau est le canal officiel de support.
 
 Si le client ne peut pas accéder au panneau client, il peut écrire à [support@mg.verifik.co](mailto:support@mg.verifik.co) à titre de contact secondaire.
 

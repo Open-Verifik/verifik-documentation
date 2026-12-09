@@ -1,50 +1,58 @@
 # 비용 센터 만들기
 
 > 표시 이름, 고유 코드, ISO-2 국가로 비용 센터를 만듭니다.
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/create-a-cost-center/
-### 엔드포인트
+
+### Endpoint
 
 **POST** `https://api.verifik.co/v2/cost-centers`
 
 계정에 비용 센터를 만듭니다. 비용 센터를 관리해도 크레딧은 차감되지 않습니다.
 
-#### 헤더
+### Headers
 
-| 이름          | 값                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-#### 본문 매개변수
+### Body Parameters
 
-#### `name`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `name` | `string` | Yes | — | 타입: string 표시 이름. 최대 120자. Example: `<name>`. |
+| `code` | `string` | Yes | — | 타입: string x-cost-center에 보낼 값. 문자, 숫자, ., -, _. 최대 60자. 계정당 고유. Example: `<code>`. |
+| `country` | `string` | Yes | — | 타입: string ISO-2 국가 코드. 예: ES. Example: `<country>`. |
 
-**타입:** string
-**필수:** 예
+### Example Request Body
 
-표시 이름. 최대 120자.
+```json
+{
+  "name": "<name>",
+  "code": "<code>",
+  "country": "<country>"
+}
+```
 
-#### `code`
+### Sample Responses
 
-**타입:** string
-**필수:** 예
+#### 200
 
-`x-cost-center`에 보낼 값. 문자, 숫자, `.`, `-`, `_`. 최대 60자. 계정당 고유.
+```json
+{
+  "message": "cost_center_code_taken",
+  "code": "Conflict"
+}
+```
 
-#### `country`
+#### 409
 
-**타입:** string
-**필수:** 예
-
-ISO-2 국가 코드. 예: `ES`.
-
-#### `active`
-
-**타입:** boolean
-**필수:** 아니요
-
-기본값 `true`.
+```json
+{
+  "message": "\"name\" is required",
+  "code": "MissingParameter"
+}
+```
 
 ### 요청 예시
 
@@ -124,22 +132,12 @@ print(response.json())
 
 `data`는 새 [비용 센터 객체](/verifik-ko/resources/the-cost-center-object)입니다.
 
-## 오류 응답
+일반 텍스트 Markdown 레퍼런스
 
-계정에 이미 있는 코드:
+### Endpoint
 
-```json
-{
-  "message": "cost_center_code_taken",
-  "code": "Conflict"
-}
+```
+POST https://api.verifik.co/v2/cost-centers
 ```
 
-`name`, `code`, `country`처럼 빠지거나 잘못된 필드:
-
-```json
-{
-  "message": "\"name\" is required",
-  "code": "MissingParameter"
-}
-```
+- Body params: `name`, `code`, `country`

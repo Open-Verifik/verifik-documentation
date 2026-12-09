@@ -1,65 +1,40 @@
 # Bogotá — Taxe véhicule
 
 > Consultez les obligations fiscales d’un véhicule immatriculé à Bogotá (Colombie) via document et plaque.
-
 > Canonical docs: https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/bogota-taxes/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/bogota/vehicle/tax
-```
+**GET** `https://api.verifik.co/v2/co/bogota/vehicle/tax`
 
-Donne les obligations fiscales d’un véhicule immatriculé à Bogotá. Indiquez le type et le numéro du document du propriétaire (`documentType`, `documentNumber`) et la **plaque** (`plate`) en **paramètres de requête**. La réponse inclut le détail du véhicule et le statut des obligations par exercice.
+Donne les obligations fiscales d’un véhicule immatriculé à Bogotá. Indiquez le type et le numéro du document du propriétaire (documentType, documentNumber) et la plaque (plate) en paramètres de requête. La réponse inclut le détail du véhicule et le statut des obligations par exercice.
 
-### En-têtes (Headers)
+### Headers
 
-| Nom | Valeur |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Paramètres
+### Query Parameters
 
-| Nom | Type | Requis | Description |
-| --- | --- | --- | --- |
-| `plate` | string | **Oui** | Plaque d’immatriculation, sans espaces ni points. |
-| `documentNumber` | string | **Oui** | Numéro de document, sans espaces ni points. |
-| `documentType` | string | **Oui** | Type de document autorisé : `CC` ou `NIT`. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Plaque d’immatriculation, sans espaces ni points. Example: `ABC123`. |
+| `documentNumber` | `string` | Yes | — | Numéro de document, sans espaces ni points. Example: `123456789`. |
+| `documentType` | `string` | Yes | — | Type de document autorisé : CC ou NIT. |
 
-### Requête (Request)
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/bogota/vehicle/tax", {
-  params: {
-    plate: "ABC123",
-    documentType: "CC",
-    documentNumber: "123456789"
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123",
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/bogota/vehicle/tax"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123", "documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Réponse (Response)
+### Sample Responses
 
 #### 200
 
@@ -87,7 +62,10 @@ print(r.json())
     },
     "plate": "ABC123"
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "July 3, 2024 3:59 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "July 3, 2024 3:59 PM"
+  },
   "id": "5P20N"
 }
 ```
@@ -96,8 +74,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -114,3 +92,13 @@ print(r.json())
 
 - **`CC`** = carte d’identité colombienne ; **`NIT`** = numéro d’identification fiscale (entreprise ou particulier assujetti).
 - Si **`obligationStatus`** vaut **Moroso**, des impôts restent dus.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/bogota/vehicle/tax
+```
+
+- Query params: `plate`, `documentNumber`, `documentType`

@@ -3,129 +3,36 @@
 > API para consultar antecedentes policiales en Colombia (Policía Nacional) — asuntos pendientes con las autoridades judiciales vía GET o POST /v2/co/policia/consultar.
 > Canonical docs: https://docs.verifik.co/verifik-es/verificacion-antecedentes/verificacion-antecedentes-colombia-policia/
 
-Consulta el producto en [API KYC Colombia](https://verifik.co/api-kyc-colombia/).
-
-## Referencia de API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/co/policia/consultar
-```
+**GET** `https://api.verifik.co/v2/co/policia/consultar`
 
-El servicio de Verificación de Antecedentes Policiales de Colombia permite verificar si una persona tiene asuntos pendientes con las autoridades judiciales colombianas, de conformidad con el Artículo 248 de la Constitución. Envíe **`documentType`** y **`documentNumber`** por **GET** (query) o **POST** (cuerpo JSON). Un `data` exitoso incluye `documentType`, `documentNumber`, `firstName`, `lastName`, `fullName`, `arrayName` y `details`. Es ideal para contratación, onboarding y debida diligencia.
+El servicio de Verificación de Antecedentes Policiales de Colombia permite verificar si una persona tiene asuntos pendientes con las autoridades judiciales colombianas, de conformidad con el Artículo 248 de la Constitución. Envíe documentType y documentNumber por GET (query) o POST (cuerpo JSON). Un data exitoso incluye documentType, d…
 
 ### Headers
 
-| Nombre         | Valor              |
-| -------------- | ------------------ |
-| Content-Type   | `application/json` |
-| Authorization  | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-> **INFO**
-Para consultar la lista completa de **Tipos de Documento** soportados y sus parámetros obligatorios específicos, visita la guía de [Tipos de Documento](/verifik-es/verificacion-antecendentes/tipos-documento).
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Tipo de documento. Valores válidos: CC, CE, PPT, PA, DP. DP es Documento Diplomático. PPT se acepta; el portal de la Policía lo trata como un pasaporte. |
+| `documentNumber` | `string` | Yes | — | Número de documento de la persona a consultar, sin espacios ni puntos. Example: `1032386359`. |
 
-| Nombre             | Tipo   | Requerido | Descripción                                                                 |
-| ------------------ | ------ | --------- | --------------------------------------------------------------------------- |
-| `documentType`     | string | Sí        | Tipo de documento. Valores válidos: **CC**, **CE**, **PPT**, **PA**, **DP**. **DP** es Documento Diplomático. **PPT** se acepta; el portal de la Policía lo trata como un pasaporte. |
-| `documentNumber`   | string | Sí        | Número de documento de la persona a consultar, sin espacios ni puntos.       |
+### Example Query
 
-Este endpoint **no** recibe el parámetro `date` (a diferencia de [RNMC](/verifik-es/verificacion-antecendentes/verificacion-antecendentes-colombia-cumplimiento-policial)).
-
-### Request
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/co/policia/consultar',
-  params: {documentType: 'CC', documentNumber: '1032386359'},
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "1032386359"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "Bearer token"
-}
-
-conn.request("GET", "/v2/co/policia/consultar?documentType=CC&documentNumber=1032386359", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-import Foundation
-
-let headers = [
-  "Accept": "application/json",
-  "Authorization": "Bearer token"
-]
-
-let request = NSMutableURLRequest(url: NSURL(string: "https://api.verifik.co/v2/co/policia/consultar?documentType=CC&documentNumber=1032386359")! as URL,
-                                        cachePolicy: .useProtocolCachePolicy,
-                                    timeoutInterval: 10.0)
-request.httpMethod = "GET"
-request.allHTTPHeaderFields = headers
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/co/policia/consultar?documentType=CC&documentNumber=1032386359', [
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'Bearer token',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -137,7 +44,12 @@ echo $response->getBody();
     "firstName": "LILIA MANUELA",
     "lastName": "LESPORT FERNANDEZ",
     "fullName": "LILIA MANUELA LESPORT FERNANDEZ",
-    "arrayName": ["LILIA", "MANUELA", "LESPORT", "FERNANDEZ"],
+    "arrayName": [
+      "LILIA",
+      "MANUELA",
+      "LESPORT",
+      "FERNANDEZ"
+    ],
     "details": "NO TIENE ASUNTOS PENDIENTES CON LAS AUTORIDADES JUDICIALES de conformidad con lo establecido en el artículo 248 de la Constitución Política de Colombia."
   },
   "signature": {
@@ -152,8 +64,8 @@ echo $response->getBody();
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -184,6 +96,13 @@ echo $response->getBody();
 }
 ```
 
+> **INFO**
+Para consultar la lista completa de **Tipos de Documento** soportados y sus parámetros obligatorios específicos, visita la guía de [Tipos de Documento](/verifik-es/verificacion-antecendentes/tipos-documento).
+
+Consulta el producto en [API KYC Colombia](https://verifik.co/api-kyc-colombia/).
+
+## Referencia de API
+
 ### Notas
 
 - Se admiten **GET** y **POST**. POST envía los mismos campos en el cuerpo JSON.
@@ -195,3 +114,13 @@ echo $response->getBody();
 - Esta ruta no exige `date` de expedición (RNMC sí).
 - Fallos temporales del origen o del captcha devuelven **409** con `Endpoint_out_of_service` o `captcha_failed`.
 - Para medidas correctivas pendientes, use [Colombia - Cumplimiento Policial](/verifik-es/verificacion-antecendentes/verificacion-antecendentes-colombia-cumplimiento-policial) (`GET /v2/co/policia/rnmc`).
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/policia/consultar
+```
+
+- Query params: `documentType`, `documentNumber`

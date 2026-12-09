@@ -3,63 +3,72 @@ id: update-a-document-validation
 title: Update a Document Validation
 description: Update an existing document validation record
 slug: /resources/update-a-document-validation
+hide_table_of_contents: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### Endpoint
+# Update a Document Validation
 
-**PUT** `https://api.verifik.co/v2/document-validations/{id}`
-
-Method for updating an existing Document Validation. To make the service work, the `_id` parameter is required, which is generated when a Document Validation is created correctly.
+<ApiEndpointWorkbench
+	method="PUT"
+	baseUrl="https://api.verifik.co"
+	path="/v2/document-validations/{id}"
+	title="Update a Document Validation"
+	summary="Method for updating an existing Document Validation. To make the service work, the _id parameter is required, which is generated when a Document Validation is created correctly."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Request payload format."
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "Your Verifik JWT Bearer token."
+		}
+	]}
+	pathParams={[
+		{
+			"name": "id",
+			"type": "string",
+			"required": true,
+			"description": "Unique id path parameter."
+		}
+	]}
+	bodyParams={[
+		{
+			"name": "status",
+			"type": "string",
+			"required": false,
+			"description": "Update the validation status"
+		},
+		{
+			"name": "documentData",
+			"type": "object",
+			"required": false,
+			"description": "Update document data fields"
+		}
+	]}
+	sampleParams={{"id":"id_123456"}}
+	responses={[
+		{
+			"status": 400,
+			"id": "400-0",
+			"label": "Error",
+			"body": {
+				"error": "Method not allowed",
+				"message": "method_not_set"
+			}
+		}
+	]}
+/>
 
 :::warning
 The Document Validation update functionality is currently not implemented in the system. This endpoint will return a "method_not_set" error if called.
 :::
-
-### Headers
-
-#### Content-Type
-Type: String  
-Required: Yes
-
-`application/json`
-
-#### Authorization
-Type: String  
-Required: Yes
-
-`Bearer {YOUR_ACCESS_TOKEN}`
-
-### Path Parameters
-
-#### `id`
-Type: string  
-Required: Yes
-
-The unique identifier of the document validation to update.
-
-### Body Parameters
-
-#### `status`
-Type: string  
-Required: No
-
-Update the validation status
-
-#### `documentData`
-Type: object  
-Required: No
-
-Update document data fields
-
-#### `riskScore`
-
-**Type:** number  
-**Required:** No
-
-Update risk assessment score
 
 ### Important Notes
 
@@ -68,21 +77,6 @@ Update risk assessment score
   * Create a new Document Validation record
   * Use the name validation endpoint (`PUT /document-validations/{id}/validate`) for specific validation updates
   * Contact support for manual updates if required
-
-### Response Example
-
-<Tabs groupId="status">
-<TabItem value="error" label="Error">
-
-```json
-{
-  "error": "Method not allowed",
-  "message": "method_not_set"
-}
-```
-
-</TabItem>
-</Tabs>
 
 ### Important Notes
 
@@ -95,3 +89,17 @@ Update risk assessment score
 - **Multiple Languages**: Support for JavaScript, Python, PHP, and Swift
 - **Error Handling**: Appropriate error response for unimplemented method
 - **Complete Documentation**: Detailed information about limitations and alternatives
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+PUT https://api.verifik.co/v2/document-validations/{id}
+```
+
+- Path params: `id`
+- Body params: `status`, `documentData`
+
+</details>

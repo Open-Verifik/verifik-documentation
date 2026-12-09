@@ -1,0 +1,75 @@
+---
+id: delete-a-person
+title: Delete a Person
+description: Delete a person record from the facial recognition system
+slug: /resources/persons/delete-a-person
+hide_table_of_contents: true
+keywords:
+  - 'v2/face-recognition/persons/{id}'
+  - 'DELETE /v2/face-recognition/persons/{id}'
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Delete a Person
+
+<ApiEndpointWorkbench
+	method="DELETE"
+	baseUrl="https://api.verifik.co"
+	path="/v2/face-recognition/persons/{id}"
+	title="Delete a Person"
+	summary="Permanently delete a person and their enrolled face encodings from the facial recognition index, or pass optional query param collection to detach from one collection only."
+	badges={[
+		{ label: "Permanent biometric purge", tone: "warning" },
+		{ label: "MCP: face_recognition_persons_delete", tone: "info" },
+	]}
+	mcpTool="face_recognition_persons_delete"
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "Request format." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+	]}
+	pathParams={[
+		{ name: "id", type: "string", required: true, example: "person_123456789", description: "Person MongoDB `_id`." },
+	]}
+	queryParams={[
+		{ name: "collection", type: "string", required: false, description: "Optional collection ID to detach the person from that single collection rather than deleting the full record when other collections remain." },
+	]}
+	sampleParams={{ id: "person_123456789" }}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Deleted person confirmation.",
+			body: {
+				id: "PD5M1",
+				data: { _id: "person_123456789" },
+				signature: { message: "Certified by Verifik.co", dateTime: "December 9, 2026 3:00 PM" },
+			},
+		},
+		{ status: 404, id: "404", label: "404 Not Found", body: { error: "Person not found", message: "PERSON_NOT_FOUND" } },
+		{ status: 401, id: "401", label: "401 Unauthorized", body: { message: "Authentication required", code: "UNAUTHORIZED" } },
+	]}
+	aiNotes={[
+		"Destructive operation: requires explicit human confirmation (and confirm: true when using MCP tool face_recognition_persons_delete).",
+	]}
+/>
+
+## Notes
+
+- **Permanent deletion**: when the full person is removed, face encodings and related enrollment data are permanently deleted.
+- **`collection` query**: use when you only need to detach membership from one collection.
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/face-recognition/persons/{id}
+```
+
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Path params: `id` (required). Optional query: `collection`.
+
+</details>

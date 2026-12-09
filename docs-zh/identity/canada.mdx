@@ -3,7 +3,13 @@ id: canada
 title: 加拿大驾驶证核验
 description: 使用 Verifik 的 KYC API 核验加拿大驾驶证。直接对接官方数据源，在数秒内完成驾驶证数据核验。
 slug: /identity/canada
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,12 +25,43 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # 加拿大驾驶证核验
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ca/ontario/driver-license"
+	title="加拿大驾驶证核验"
+	summary="安大略驾驶证服务可帮助您快速获取加拿大安大略省签发的驾驶证关键信息。提交证件号后，可获取驾驶证状态及关联的核验编号等信息。"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "待查询的驾驶证号；所有数据须严格按照该证件原文录入。",
+			"example": "S123456789123456"
+		}
+	]}
+	sampleQuery={{"documentNumber":"S123456789123456"}}
+/>
 
 Verifik 的驾驶证核验 API 可基于政府官方数据对加拿大驾驶证进行身份核实。该接口旨在简化您的 KYC（了解您的客户）流程、防范欺诈，并轻松满足合规要求。
 
@@ -48,122 +85,6 @@ Verifik 的驾驶证核验 API 可基于政府官方数据对加拿大驾驶证�
 | **安大略（Ontario）** | `/v2/ca/ontario/driver-license` | 通过证件号核验安大略省驾驶证 |
 
 ## 安大略（Ontario）驾驶证
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/ca/ontario/driver-license
-```
-
-安大略驾驶证服务可帮助您快速获取加拿大安大略省签发的驾驶证关键信息。提交证件号后，可获取驾驶证状态及关联的核验编号等信息。
-
-借助该服务，您可以高效核验安大略省驾驶证的真实性。无论是用于身份识别或合规目的核实驾驶证有效性，本服务均可提供准确且最新的证件信息。
-
-### 请求头（Headers）
-
-| 名称           | 取值                |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
-
-### 参数（Parameters）
-
-| 名称              | 类型    | 必填   | 描述                                                            | 示例                  |
-| ----------------- | ------- | ------ | --------------------------------------------------------------- | --------------------- |
-| `documentNumber`  | string  | **是** | 待查询的驾驶证号；所有数据须严格按照该证件原文录入。              | `S123456789123456`    |
-
-### 请求（Request）
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/ca/ontario/driver-license',
-  params: {
-    documentNumber: 'S123456789123456'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/ca/ontario/driver-license?documentNumber=S123456789123456"
-
-payload = {}
-headers = {}
-
-response = requests.request("GET", url, headers=headers, data=payload)
-
-print(response.text)
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/ca/ontario/driver-license?documentNumber=S123456789123456');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
-```
-
-  </TabItem>
-  <TabItem value="swift" label="Swift">
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/ca/ontario/driver-license?documentNumber=S123456789123456")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in 
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-  </TabItem>
-</Tabs>
 
 ## 响应示例（Response Examples）
 
@@ -236,3 +157,16 @@ task.resume()
 
 Verifik 是覆盖拉丁美洲与北美的领先身份核验、合规与反欺诈平台。
 我们的 API 自动化 KYC、KYB、AML 与生物识别验证流程，将企业与哥伦比亚、墨西哥、秘鲁、智利、乌拉圭、阿根廷、巴西、加拿大及更多地区的官方数据源相连。
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ca/ontario/driver-license
+```
+
+- Query params: `documentNumber`
+
+</details>

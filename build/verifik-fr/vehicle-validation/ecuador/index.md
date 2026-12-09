@@ -3,117 +3,34 @@
 > Service de validation de véhicules équatoriens pour récupérer les amendes et informations d'immatriculation par plaque.
 > Canonical docs: https://docs.verifik.co/verifik-fr/vehicle-validation/ecuador/
 
-Le service d'amendes par plaque en Équateur permet de récupérer les informations sur les amendes associées à un véhicule. Vous accédez aux détails d'immatriculation (plaque, classe, modèle), au statut actuel, au type de service, à la date d'expiration d'immatriculation et aux amendes en cours liées à la plaque.
+### Endpoint
 
-Ce service est utile pour rester informé des amendes et garantir la conformité au code de la route équatorien.
+**GET** `https://api.verifik.co/v2/ec/vehiculo/placa/multas`
 
-### Point d'accès
+Recherchez un véhicule équatorien par plate. Renvoie les détails d'immatriculation et les amendes en cours pour la conformité, la flotte et les contrôles de risque.
 
-```
-GET https://api.verifik.co/v2/ec/vehiculo/placa/multas
-```
+### Headers
 
-Recherchez un véhicule équatorien par **`plate`**. Renvoie les détails d'immatriculation et les **amendes en cours** pour la **conformité**, la **flotte** et les contrôles de **risque**.
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### En-têtes
+### Query Parameters
 
-| Nom | Valeur |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Plaque à consulter, sans espaces ni points. Example: `ABC1234`. |
 
-### Paramètres
+### Example Query
 
-| Nom | Type | Requis | Description | Exemple |
-| --- | --- | --- | --- | --- |
-| `plate` | string | **Oui** | Plaque à consulter, sans espaces ni points. | `ABC1234` |
-
-### Requête
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/ec/vehiculo/placa/multas',
-  params: {
-    plate: 'ABC1234'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "plate": "ABC1234"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/ec/vehiculo/placa/multas?plate=ABC1234", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/ec/vehiculo/placa/multas?plate=ABC1234');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/ec/vehiculo/placa/multas?plate=ABC1234")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-### Réponse
+### Sample Responses
 
 #### 200
 
@@ -177,8 +94,8 @@ task.resume()
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -190,6 +107,10 @@ task.resume()
   "message": "missing plate\n"
 }
 ```
+
+Le service d'amendes par plaque en Équateur permet de récupérer les informations sur les amendes associées à un véhicule. Vous accédez aux détails d'immatriculation (plaque, classe, modèle), au statut actuel, au type de service, à la date d'expiration d'immatriculation et aux amendes en cours liées à la plaque.
+
+Ce service est utile pour rester informé des amendes et garantir la conformité au code de la route équatorien.
 
 ## Fonctionnalités
 
@@ -204,3 +125,13 @@ task.resume()
 - **Langages multiples** : JavaScript, Python, PHP et Swift
 - **Données en temps réel** : informations à jour
 - **Intégration registre équatorien** : accès direct à la base officielle des amendes
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ec/vehiculo/placa/multas
+```
+
+- Query params: `plate`

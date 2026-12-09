@@ -1,0 +1,104 @@
+---
+id: actualizar-una-validacion-biometrica
+title: Actualizar una Validación Biométrica
+description: Actualiza el estado, metadatos, colección asignada o configuración de redirección/webhook de una Validación Biométrica existente mediante PUT /v2/biometric-validations/{id}.
+slug: /resources/actualizar-una-validacion-biometrica
+hide_table_of_contents: true
+keywords:
+  - PUT /v2/biometric-validations/{id}
+  - actualizar validacion biometrica
+  - v2/biometric-validations
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Actualizar una Validación Biométrica
+
+<ApiEndpointWorkbench
+	method="PUT"
+	baseUrl="https://api.verifik.co"
+	path="/v2/biometric-validations/{id}"
+	title="Actualizar una Validación Biométrica"
+	summary="Actualiza campos mutables en un registro de Validación Biométrica existente — incluyendo status, type, redirectUrl, webhookUrl, assignedCollection, livenessScore o metadatos de fallo. Se debe enviar al menos un campo en el cuerpo JSON."
+	badges={[
+		{ label: "Actualización por cliente", tone: "info" },
+		{ label: "Requiere >= 1 campo en body", tone: "warning" },
+	]}
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "Codificación del cuerpo de la solicitud." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "JWT del cliente con permiso `smartEnrollBiometrics:update` o `smartEnrollRecords:update`." },
+	]}
+	pathParams={[
+		{ name: "id", type: "string", required: true, example: "674de8df21c72be3cc42b8a7", description: "ObjectId hexadecimal de 24 caracteres de la Validación Biométrica a actualizar." },
+	]}
+	bodyParams={[
+		{ name: "status", type: "string", required: false, enum: ["failed", "validated", "sent", "new", "expired"], example: "validated", description: "Estado actualizado del ciclo de vida de la validación." },
+		{ name: "type", type: "string", required: false, enum: ["validation", "login", "onboarding", "oneTimeLink"], description: "Categoría del flujo de validación." },
+		{ name: "redirectUrl", type: "string", required: false, example: "https://example.com/onboarding/done", description: "URL de redirección actualizada." },
+		{ name: "webhookUrl", type: "string", required: false, example: "https://example.com/webhooks/biometric", description: "URL de webhook actualizada." },
+		{ name: "url", type: "string", required: false, description: "URL de la imagen facial almacenada." },
+		{ name: "requires2FA", type: "boolean", required: false, description: "Activa o desactiva el requisito de autenticación de dos factores." },
+		{ name: "assignedCollection", type: "string", required: false, description: "ObjectId de la colección asignada a este registro biométrico." },
+		{ name: "collectionCode", type: "string", required: false, description: "Código de la colección." },
+		{ name: "livenessScore", type: "number", required: false, description: "Puntaje numérico de vitalidad." },
+		{ name: "failedReason", type: "string", required: false, description: "Explicación legible del fallo cuando `status` es `failed`." },
+		{ name: "location", type: "string", required: false, description: "Ubicación geográfica opcional." },
+		{ name: "response", type: "object", required: false, description: "Objeto opcional con la respuesta cruda del proveedor." },
+	]}
+	sampleParams={{ id: "674de8df21c72be3cc42b8a7" }}
+	sampleBody={{
+		status: "validated",
+		redirectUrl: "https://example.com/onboarding/done",
+		webhookUrl: "https://example.com/webhooks/biometric",
+	}}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Registro de Validación Biométrica actualizado.",
+			body: {
+				data: {
+					_id: "674de8df21c72be3cc42b8a7",
+					client: "68f18d25aafc7dbd2a0bd416",
+					project: "507f1f77bcf86cd799439011",
+					projectFlow: "507f1f77bcf86cd799439015",
+					status: "validated",
+					type: "onboarding",
+					redirectUrl: "https://example.com/onboarding/done",
+					webhookUrl: "https://example.com/webhooks/biometric",
+					updatedAt: "2026-12-09T14:20:00.000Z",
+				},
+			},
+		},
+		{
+			status: 409,
+			id: "409-empty",
+			label: "409 MissingParameter",
+			description: "Cuerpo vacío o valor enum no válido.",
+			body: { code: "MissingParameter", message: "No parameters provided to update" },
+		},
+		{
+			status: 404,
+			id: "404",
+			label: "404 Not Found",
+			description: "Validación Biométrica no encontrada para este cliente.",
+			body: { code: "NotFound", message: "biometric_validation_not_found" },
+		},
+	]}
+/>
+
+<details>
+<summary>Referencia rápida del endpoint</summary>
+
+### Endpoint
+
+```
+PUT https://api.verifik.co/v2/biometric-validations/{id}
+```
+
+- Encabezados: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Parámetros de ruta: `id` (requerido).
+- Parámetros del cuerpo (al menos uno): `status` (`failed` | `validated` | `sent` | `new` | `expired`), `type`, `redirectUrl`, `webhookUrl`, `url`, `requires2FA`, `assignedCollection`, `collectionCode`, `livenessScore`, `failedReason`, `location`, `response`.
+
+</details>

@@ -3,7 +3,11 @@ id: chile
 title: 智利公民
 description: "核验智利国民身份证（RUN/RUT）：通过对接民事登记官方数据源核实姓名与身份字段，适用于 KYC、客户开通与反欺诈场景。"
 slug: /identity/chile
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,12 +23,80 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # 智利身份核验
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/cl/cedula"
+	title="智利公民"
+	summary="核验智利国民身份证（RUN/RUT）：通过对接民事登记官方数据源核实姓名与身份字段，适用于 KYC、客户开通与反欺诈场景。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "允许取值：RUN。",
+			"example": "RUN"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "RUN 数值，不含空格或分隔符。",
+			"example": "212957739"
+		}
+	]}
+	sampleQuery={{"documentType":"RUN","documentNumber":"212957739"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "RUN",
+					"documentNumber": "212957739",
+					"firstName": "Carlos",
+					"lastName": "Rodríguez",
+					"fullName": "Carlos Rodríguez"
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "January 16, 2024 3:44 PM"
+				},
+				"id": "CL001"
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-1",
+			"label": "400",
+			"body": {
+				"message": "Invalid RUN number",
+				"code": "INVALID_RUN"
+			}
+		}
+	]}
+/>
 
 Verifik 的身份核验 API 可使用智利的国民唯一编号（RUN）对智利公民进行身份核实。该接口旨在简化您的 KYC（了解您的客户）流程、防范欺诈，并轻松满足合规要求。
 
@@ -40,91 +112,6 @@ Verifik 的身份核验 API 可使用智利的国民唯一编号（RUN）对智�
 通过验证这些信息，您可以确信对接的人员真实存在并持有有效证件，从而显著降低身份冒用与欺诈风险。
 
 ## API 参考
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/cl/cedula
-```
-
-核验智利国民身份证（RUN/RUT）：通过对接民事登记官方数据源核实姓名与身份字段，适用于 KYC、客户开通与反欺诈场景。
-
-### 请求头（Headers）
-
-| 名称 | 取值 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### 参数（Parameters）
-
-| 名称 | 类型 | 必填 | 描述 |
-| --- | --- | --- | --- |
-| `documentType` | string | 是 | 允许取值：`RUN`。 |
-| `documentNumber` | string | 是 | RUN 数值，不含空格或分隔符。 |
-
-### 请求（Request）
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/cl/cedula", {
-  params: { documentType: "RUN", documentNumber: "212957739" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/cl/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "RUN", "documentNumber": "212957739"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### 响应（Response）
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "documentType": "RUN",
-    "documentNumber": "212957739",
-    "firstName": "Carlos",
-    "lastName": "Rodríguez",
-    "fullName": "Carlos Rodríguez"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "CL001"
-}
-```
-
-  </TabItem>
-  <TabItem value="400" label="400">
-
-```json
-{
-  "message": "Invalid RUN number",
-  "code": "INVALID_RUN"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### 备注
 
@@ -160,3 +147,16 @@ print(r.json())
 
 Verifik 是拉丁美洲领先的身份核验、合规与反欺诈平台。
 我们的 API 自动化 KYC、KYB、AML 与生物识别验证流程，将企业与哥伦比亚、墨西哥、秘鲁、智利、乌拉圭、阿根廷及更多地区的官方数据源相连。
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/cedula
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

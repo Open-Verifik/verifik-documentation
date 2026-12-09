@@ -4,6 +4,7 @@ title: "コスタリカ — 交通違反"
 description: "3–6文字のコスタリカのナンバーで COSEVI の交通反則を読みます。"
 sidebar_label: "🇨🇷 コスタリカ — 交通違反"
 slug: "/vehicle-validation/costa-rica/traffic-infractions"
+hide_table_of_contents: true
 keywords:
   - "v2/cr/traffic-infractions"
   - "/v2/cr/traffic-infractions"
@@ -13,10 +14,109 @@ keywords:
   - "costa_rica_api_traffic_infractions"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # コスタリカ — 交通違反
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/cr/traffic-infractions"
+	title="コスタリカ — 交通違反"
+	summary="一致には plate、totalRecords、および系列、番号、日付、状態、機関、金額を持つ infractions があります。"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "リクエスト形式"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "レスポンス形式"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "クライアント JWT"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "plate",
+			"type": "string",
+			"required": true,
+			"description": "ナンバー。3–6文字、空白なし。無い、または長さが違うとコード 409:invalid_params です。",
+			"example": "123456"
+		}
+	]}
+	sampleQuery={{"plate":"123456"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (レコードあり)",
+			"body": {
+				"data": {
+					"plate": "123456",
+					"totalRecords": "1",
+					"infractions": [
+						{
+							"series": "1996",
+							"number": "12052",
+							"plate": "123456",
+							"status": "CANCELADA",
+							"totalAmount": "2000.00"
+						}
+					]
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (パラメータ不足)",
+			"body": {
+				"code": "409:invalid_params",
+				"message": "\"plate\" length must be at least 3 characters long"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404 (該当なし)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (未認証)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (情報源が利用不可)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official source is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 **コスタリカの交通違反**照会は 1 枚のナンバーの COSEVI 反則を読みます。`plate` は必須で 3–6 文字です。検証失敗は `MissingParameter` ではなくコード `409:invalid_params` の HTTP 409 です。反則の無いナンバーは 404 `NotFound` です。
 
@@ -34,163 +134,6 @@ import TabItem from "@theme/TabItem";
 ---
 
 ## API リファレンス
-
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/cr/traffic-infractions
-```
-
-一致には `plate`、`totalRecords`、および系列、番号、日付、状態、機関、金額を持つ `infractions` があります。
-
-### Headers
-
-| 名前 | 値 | 説明 |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | リクエスト形式 |
-| Accept | `application/json` | レスポンス形式 |
-| Authorization | `Bearer <token>` | クライアント JWT |
-
-### Parameters
-
-| 名前 | 型 | 必須 | 例 | 説明 |
-| :--- | :--- | :--- | :--- | :--- |
-| `plate` | string | **はい** | `123456` | ナンバー。3–6文字、空白なし。無い、または長さが違うとコード `409:invalid_params` です。 |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/cr/traffic-infractions",
-  params: {
-    plate: "123456",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/cr/traffic-infractions"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "plate": "123456",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/cr/traffic-infractions?plate=123456" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (レコードあり)">
-
-```json
-{
-  "data": {
-    "plate": "123456",
-    "totalRecords": "1",
-    "infractions": [
-      {
-        "series": "1996",
-        "number": "12052",
-        "plate": "123456",
-        "status": "CANCELADA",
-        "totalAmount": "2000.00"
-      }
-    ]
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (パラメータ不足)">
-
-```json
-{
-  "code": "409:invalid_params",
-  "message": "\"plate\" length must be at least 3 characters long"
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404 (該当なし)">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (未認証)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (情報源が利用不可)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official source is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### 注意
 
@@ -212,3 +155,16 @@ curl -X GET "https://api.verifik.co/v2/cr/traffic-infractions?plate=123456" \
 | 不明な値 | `plate: "ABC"` | COSEVI に反則が無いと 404 NotFound。 |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cr/traffic-infractions
+```
+
+- Query params: `plate`
+
+</details>

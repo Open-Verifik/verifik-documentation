@@ -3,100 +3,34 @@
 > Consulta por placa en Brasil: atributos tipo registro (marca, modelo, años, chasis/VIN, códigos FIPE si aplica) para flotas, seguros, garantías y marketplaces.
 > Canonical docs: https://docs.verifik.co/verifik-es/validacion-vehiculos/brazil/
 
-## Consulta de información vehicular
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/br/vehicle
-```
+**GET** `https://api.verifik.co/v2/br/vehicle`
 
-Con una **placa** brasileña, **Verifik** devuelve en una sola petición datos estructurados del vehículo para relacionar un activo físico con atributos verificados y normalizados. Está orientada a **altas de flota y movilidad**, **cotización y siniestros de seguros**, **garantías y crédito con colateral**, y **revisiones en marketplaces o concesionarios** cuando la placa es el identificador principal.
+Con una placa brasileña, Verifik devuelve en una sola petición datos estructurados del vehículo para relacionar un activo físico con atributos verificados y normalizados. Está orientada a altas de flota y movilidad, cotización y siniestros de seguros, garantías y crédito con colateral, y revisiones en marketplaces o concesionarios cuan…
 
-La API de Verifik devuelve un **registro normalizado del vehículo** para esa placa, con **placa**, **marca**, **modelo**, **año modelo** y **año de fabricación**, **chasis (VIN)**, **motor**, **color**, **tipo de carrocería**, **combustible**, **transmisión**, **puertas**, **fabricante o planta**, **códigos FIPE** cuando corresponden a ese vehículo, e **indicadores de irregularidades o restricciones** cuando existen para ese registro. Sirve para comprobar que la unidad coincide con la línea oficial antes de continuar.
+### Headers
 
-### Encabezados
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| Nombre        | Valor              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+### Query Parameters
 
-### Parámetros
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Placa a consultar (letras y números; se normaliza el uso de mayúsculas). Ejemplo: PZY7H82. |
 
-| Nombre | Tipo | Requerido | Descripción |
-| ------ | ---- | --------- | ----------- |
-| `plate` | string | **Sí** | Placa a consultar (letras y números; se normaliza el uso de mayúsculas). Ejemplo: `PZY7H82`. |
+### Example Query
 
-### Solicitud
-
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/br/vehicle",
-  params: { plate: "PZY7H82" },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "plate": "PZY7H82"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>",
-}
-conn.request("GET", "/v2/br/vehicle?plate=PZY7H82", "", headers)
-res = conn.getresponse()
-print(res.read().decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-$client = new \GuzzleHttp\Client();
-$response = $client->request('GET', 'https://api.verifik.co/v2/br/vehicle', [
-  'query' => ['plate' => 'PZY7H82'],
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'Bearer <tu_token>',
-  ],
-]);
-echo $response->getBody();
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/br/vehicle?plate=PZY7H82")!)
-request.httpMethod = "GET"
-request.setValue("application/json", forHTTPHeaderField: "Accept")
-request.setValue("Bearer <tu_token>", forHTTPHeaderField: "Authorization")
-let task = URLSession.shared.dataTask(with: request) { data, _, _ in
-  print(String(data: data ?? Data(), encoding: .utf8) ?? "")
-}
-task.resume()
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -159,6 +93,8 @@ task.resume()
 }
 ```
 
+## Consulta de información vehicular
+
 ### Campos de respuesta
 
 | Campo | Tipo | Descripción |
@@ -193,3 +129,13 @@ task.resume()
 - **`fipeCodes`** puede ser un arreglo vacío cuando no hay coincidencia FIPE.
 - Los proveedores de respaldo pueden devolver una cobertura de campos ligeramente diferente cuando la fuente primaria no encuentra datos.
 - Algunas cuentas habilitan una **ficha técnica ampliada por placa**; usa la URL indicada en tu catálogo de AppFeature cuando corresponda.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/br/vehicle
+```
+
+- Query params: `plate`

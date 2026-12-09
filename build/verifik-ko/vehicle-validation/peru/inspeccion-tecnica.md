@@ -3,101 +3,36 @@
 > GET /v2/pe/vehiculo/inspeccion-tecnica 로 페루 교통부(MTC) 차량 기술검사 증명서(CITV)를 번호판으로 조회합니다. 인증 업체, 증명서 번호, 유효 기간, 결과, 상태를 반환합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/vehicle-validation/peru/inspeccion-tecnica/
 
-### 엔드포인트
+### Endpoint
 
-```
-GET https://api.verifik.co/v2/pe/vehiculo/inspeccion-tecnica
-```
+**GET** `https://api.verifik.co/v2/pe/vehiculo/inspeccion-tecnica`
 
-페루 교통부(**MTC**)에 등록된 차량 기술검사 증명서(**CITV**)를 번호판 **`plate`** 로 조회합니다. 증명서 존재 여부(`found`), 유효한 증명서 여부(`hasValidCertificate`), 가장 최근 증명서(`latestCertificate`), 소스가 반환한 모든 증명서(`certificates`)를 포함합니다.
+페루 교통부(MTC)에 등록된 차량 기술검사 증명서(CITV)를 번호판 plate 로 조회합니다. 증명서 존재 여부(found), 유효한 증명서 여부(hasValidCertificate), 가장 최근 증명서(latestCertificate), 소스가 반환한 모든 증명서(certificates)를 포함합니다.
 
-### 헤더
+### Headers
 
-| 이름          | 값              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 매개변수
+### Query Parameters
 
-| 이름    | 유형   | 필수 | 설명                                                                 | 예시  |
-| ------- | ------ | -------- | --------------------------------------------------------------------------- | -------- |
-| `plate` | string | 예      | 차량 번호판. 5~8자의 영문 또는 숫자, 공백 없음. 예: `V0R660`.  | `V0R660` |
-| `force` | boolean | 아니요      | 선택. `true` 또는 `1`을 보내면 저장된 결과를 건너뛰고 MTC를 다시 조회합니다.  | `true` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 차량 번호판. 5~8자의 영문 또는 숫자, 공백 없음. 예: V0R660. |
+| `force` | `boolean` | No | — | 선택. true 또는 1을 보내면 저장된 결과를 건너뛰고 MTC를 다시 조회합니다. |
 
-### 요청
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/pe/vehiculo/inspeccion-tecnica',
-  params: { plate: 'V0R660' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <토큰>',
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "plate": "V0R660",
+  "force": "true"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <토큰>",
-}
-conn.request("GET", "/v2/pe/vehiculo/inspeccion-tecnica?plate=V0R660", headers=headers)
-res = conn.getresponse()
-print(res.read().decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(
-  url: URL(string: "https://api.verifik.co/v2/pe/vehiculo/inspeccion-tecnica?plate=V0R660")!,
-  timeoutInterval: Double.infinity
-)
-request.httpMethod = "GET"
-request.setValue("application/json", forHTTPHeaderField: "Accept")
-request.setValue("Bearer <토큰>", forHTTPHeaderField: "Authorization")
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else { return }
-  print(String(data: data, encoding: .utf8)!)
-}
-task.resume()
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/pe/vehiculo/inspeccion-tecnica?plate=V0R660');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setHeader('Accept', 'application/json');
-$request->setHeader('Authorization', 'Bearer <토큰>');
-$response = $request->send();
-echo $response->getBody();
-```
-
-### 응답
+### Sample Responses
 
 #### 200
 
@@ -170,3 +105,13 @@ echo $response->getBody();
 - 증명서가 없는 번호판이거나 5~8자의 영숫자가 아니면 **404**를 반환합니다.
 - MTC 소스를 사용할 수 없으면 **409**와 `Endpoint_out_of_service`를 반환합니다.
 - **샌드박스**에서 `ABC10001`은 유효(`VIGENTE`) 증명서, `ABC10002`는 만료(`VENCIDO`) 증명서를 반환합니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pe/vehiculo/inspeccion-tecnica
+```
+
+- Query params: `plate`, `force`

@@ -40,7 +40,7 @@ const VERIFIK_API_PROMPT = `Integrate Verifik APIs into my backend for server-to
   - POST /v2/face-recognition/search — JSON: { images: [base64], min_score, search_mode, collection_id, max_results }
 - SmartScan OCR:
   - POST /v3/ocr/scan-studio — JSON: { image, documentType }
-  - POST /v2/ocr/scan-gpt — JSON: { image, backImage, documentType, template }
+  - POST /v2/ocr/scan-agent — JSON: { image, backImage, documentType, template }
   - POST /v2/ocr/scan-prompt — JSON: prompt-based legal document extraction
 - Communication:
   - POST /v2/communication/email — JSON: { project, validationMethod: "verificationCode"|"manual", email, type }
@@ -104,7 +104,7 @@ const VERIFIK_MCP_PROMPT = `Connect this application to Verifik through Verifik 
 - Public API Catalog MCP (Streamable HTTP): https://mcp.verifik.co/mcp
   Header: Authorization: Bearer <VERIFIK_API_TOKEN>
 - Local stdio MCP package: npx -y @verifik/mcp
-  Env: VERIFIK_API_TOKEN (create in https://ai.verifik.co -> Settings -> API Tokens) and VERIFIK_API_BASE=https://api.verifik.co
+  Env: VERIFIK_API_TOKEN (create at https://ai.verifik.co/settings/api-key) and VERIFIK_API_BASE=https://api.verifik.co
 - SmartReports MCP (SmartReports workflows only): https://ai.verifik.co/mcp
 - Never print, log, commit, or expose VERIFIK_API_TOKEN or VERIFIK_API_KEY in browser code.
 

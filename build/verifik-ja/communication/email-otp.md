@@ -3,116 +3,41 @@
 > メールのワンタイムコードを POST します。実際の経路は POST /v2/communication/email です。
 > Canonical docs: https://docs.verifik.co/verifik-ja/communication/email-otp/
 
-**メール OTP** はワンタイムコードを送ります。実際のメソッドは GET ではなく **POST** `https://api.verifik.co/v2/communication/email` です。本文には `project`、`validationMethod`（`manual` または `verificationCode`）、`email`、`type`（`validation`、`login`、`onboarding`、`oneTimeLink`）が必要です。任意項目は `expiresAt`、`redirectUrl`、`webhookUrl`、`identityUrl`、`requires2FA`、`ipAddress`、`language` です。
-
-## 応答に含まれる項目
-
-- `email` と `status`
-- `type` と `validationMethod`
-
-## 用途
-
-- メールボックスへログインコードを送ります。
-- メールで続く受付を始めます。
-- 配信状態のウェブフックを付けます。
-
----
-
-## API リファレンス
-
 ### Endpoint
 
-```http
-POST https://api.verifik.co/v2/communication/email
-```
+**POST** `https://api.verifik.co/v2/communication/email`
 
-成功した送信は状態 `sent` のメール検証を返します。プロジェクトがすでに使うメール検証エンドポイントでコードを確認します。
+成功した送信は状態 sent のメール検証を返します。プロジェクトがすでに使うメール検証エンドポイントでコードを確認します。
 
 ### Headers
 
-| 名前 | 値 | 説明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | リクエスト形式 |
-| Accept | `application/json` | レスポンス形式 |
-| Authorization | `Bearer <token>` | クライアント JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Body Parameters
 
-| 名前 | 型 | 必須 | 例 | 説明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `project` | string | **はい** | `project_id` | メール OTP を所有するプロジェクト id。 |
-| `validationMethod` | string | **はい** | `verificationCode` | `manual` または `verificationCode`。 |
-| `email` | string | **はい** | `person@example.com` | コードを受け取るメールボックス。不正なアドレスは 409 です。 |
-| `type` | string | **はい** | `validation` | `validation`、`login`、`onboarding`、`oneTimeLink`。 |
+| `project` | `string` | Yes | — | メール OTP を所有するプロジェクト id。 Example: `project_id`. |
+| `validationMethod` | `string` | Yes | — | manual または verificationCode。 |
+| `email` | `string` | Yes | — | コードを受け取るメールボックス。不正なアドレスは 409 です。 Example: `person@example.com`. |
+| `type` | `string` | Yes | — | validation、login、onboarding、oneTimeLink。 |
 
----
+### Example Request Body
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "POST",
-  url: "https://api.verifik.co/v2/communication/email",
-  headers: {
-    "Content-Type": "application/json",
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-  data: {
-    "project": "project_id",
-    "validationMethod": "verificationCode",
-    "email": "person@example.com",
-    "type": "validation"
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "project": "project_id",
+  "validationMethod": "verificationCode",
+  "email": "person@example.com",
+  "type": "validation"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/communication/email"
-headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-payload = {
-    "project": "project_id",
-    "validationMethod": "verificationCode",
-    "email": "person@example.com",
-    "type": "validation",
-}
-
-response = requests.post(url, headers=headers, json=payload)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/communication/email" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>" \
-  -d '{"project":"project_id","validationMethod":"verificationCode","email":"person@example.com","type":"validation"}'
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (レコードあり)
 
@@ -167,7 +92,22 @@ curl -X POST "https://api.verifik.co/v2/communication/email" \
 }
 ```
 
+**メール OTP** はワンタイムコードを送ります。実際のメソッドは GET ではなく **POST** `https://api.verifik.co/v2/communication/email` です。本文には `project`、`validationMethod`（`manual` または `verificationCode`）、`email`、`type`（`validation`、`login`、`onboarding`、`oneTimeLink`）が必要です。任意項目は `expiresAt`、`redirectUrl`、`webhookUrl`、`identityUrl`、`requires2FA`、`ipAddress`、`language` です。
+
+## 応答に含まれる項目
+
+- `email` と `status`
+- `type` と `validationMethod`
+
+## 用途
+
+- メールボックスへログインコードを送ります。
+- メールで続く受付を始めます。
+- 配信状態のウェブフックを付けます。
+
 ---
+
+## API リファレンス
 
 ### 注意
 
@@ -189,3 +129,13 @@ curl -X POST "https://api.verifik.co/v2/communication/email" \
 | 不明な値 | `email: "not-an-email"` | メール形式が不正だと 409。 |
 
 401 when the bearer token is missing or rejected.
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/communication/email
+```
+
+- Body params: `project`, `validationMethod`, `email`, `type`

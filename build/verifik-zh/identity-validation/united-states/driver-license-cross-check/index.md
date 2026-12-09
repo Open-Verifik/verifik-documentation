@@ -3,121 +3,46 @@
 > Authenticate US driver licenses by cross-checking decoded AAMVA PDF417 barcode data against front card OCR or user-declared identity attributes.
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity-validation/united-states/driver-license-cross-check/
 
-The **United States Driver License Cross-Check API** combats physical document fraud and synthetic identity fabrication by mathematically correlating data from the physical front of an ID with the encoded AAMVA PDF417 2D barcode on the reverse side.
-
-In identity fraud schemes, bad actors frequently alter visual front-side text or photos while leaving the reverse barcode untouched, or fabricate mismatched barcodes. This service performs subfield-by-subfield matching across license number, full name, date of birth, issuing jurisdiction, and expiration date, producing deterministic field match scores, discrepancy alerts, and an overall authenticity verdict.
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-POST https://api.verifik.co/v2/usa/driver-license/cross-check
-```
+**POST** `https://api.verifik.co/v2/usa/driver-license/cross-check`
 
 Cross-examine user-supplied or front-OCR identity fields against the cryptographic and structured payload of the rear AAMVA barcode.
 
 ### Headers
 
-| Name | Value | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <token>` | Client JWT authentication token |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Body Parameters
 
-| Parameter | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `licenseNumber` | string | **Yes** | License or document number printed on front of card (e.g., `D1234567`). |
-| `firstName` | string | **Yes** | Subject first name (e.g., `JOHN`). |
-| `lastName` | string | **Yes** | Subject last name or surname (e.g., `DOE`). |
-| `backImage` | string | **Conditional** | Base64-encoded image or public HTTPS URL of rear barcode. Required if `rawBarcode` is omitted. |
-| `rawBarcode` | string | **Conditional** | Raw ANSI/AAMVA PDF417 barcode text payload. Required if `backImage` is omitted. |
-| `dateOfBirth` | string | No | Date of birth in `YYYY-MM-DD` format (e.g., `1990-01-15`). |
-| `state` | string | No | Expected two-letter US state abbreviation (e.g., `CA`). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `licenseNumber` | `string` | Yes | — | License or document number printed on front of card (e.g., D1234567). |
+| `firstName` | `string` | Yes | — | Subject first name (e.g., JOHN). |
+| `lastName` | `string` | Yes | — | Subject last name or surname (e.g., DOE). |
+| `backImage` | `string` | Conditional | — | Base64-encoded image or public HTTPS URL of rear barcode. Required if rawBarcode is omitted. Example: `https://cdn.example.com/id-back-california.jpg`. |
+| `rawBarcode` | `string` | Conditional | — | Raw ANSI/AAMVA PDF417 barcode text payload. Required if backImage is omitted. |
+| `dateOfBirth` | `string` | No | — | Date of birth in YYYY-MM-DD format (e.g., 1990-01-15). |
+| `state` | `string` | No | — | Expected two-letter US state abbreviation (e.g., CA). |
 
----
+### Example Request Body
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "POST",
-  url: "https://api.verifik.co/v2/usa/driver-license/cross-check",
-  data: {
-    licenseNumber: "D1234567",
-    firstName: "JOHN",
-    lastName: "DOE",
-    dateOfBirth: "1990-01-15",
-    state: "CA",
-    backImage: "https://cdn.example.com/id-back-california.jpg",
-  },
-  headers: {
-    "Content-Type": "application/json",
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "licenseNumber": "D1234567",
+  "firstName": "JOHN",
+  "lastName": "DOE",
+  "dateOfBirth": "1990-01-15",
+  "state": "CA",
+  "backImage": "https://cdn.example.com/id-back-california.jpg"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/usa/driver-license/cross-check"
-headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>"
-}
-payload = {
-    "licenseNumber": "D1234567",
-    "firstName": "JOHN",
-    "lastName": "DOE",
-    "dateOfBirth": "1990-01-15",
-    "state": "CA",
-    "rawBarcode": "@\n\u001e\rANSI 636014080002DL00410278ZA..."
-}
-
-response = requests.post(url, headers=headers, json=payload)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/usa/driver-license/cross-check" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>" \
-  -d '{
-    "licenseNumber": "D1234567",
-    "firstName": "JOHN",
-    "lastName": "DOE",
-    "dateOfBirth": "1990-01-15",
-    "state": "CA",
-    "backImage": "https://cdn.example.com/id-back-california.jpg"
-  }'
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Verified Match / Confirmed)
 
@@ -126,13 +51,13 @@ curl -X POST "https://api.verifik.co/v2/usa/driver-license/cross-check" \
   "data": {
     "verdict": "confirmed",
     "isAuthentic": true,
-    "matchScore": 1.0,
+    "matchScore": 1,
     "fieldScores": {
-      "licenseNumber": 1.0,
-      "firstName": 1.0,
-      "lastName": 1.0,
-      "dateOfBirth": 1.0,
-      "state": 1.0
+      "licenseNumber": 1,
+      "firstName": 1,
+      "lastName": 1,
+      "dateOfBirth": 1,
+      "state": 1
     },
     "discrepancies": [],
     "barcodeData": {
@@ -163,11 +88,11 @@ curl -X POST "https://api.verifik.co/v2/usa/driver-license/cross-check" \
     "isAuthentic": false,
     "matchScore": 0.65,
     "fieldScores": {
-      "licenseNumber": 1.0,
+      "licenseNumber": 1,
       "firstName": 0.3,
-      "lastName": 1.0,
-      "dateOfBirth": 0.0,
-      "state": 1.0
+      "lastName": 1,
+      "dateOfBirth": 0,
+      "state": 1
     },
     "discrepancies": [
       {
@@ -220,7 +145,13 @@ curl -X POST "https://api.verifik.co/v2/usa/driver-license/cross-check" \
 }
 ```
 
+The **United States Driver License Cross-Check API** combats physical document fraud and synthetic identity fabrication by mathematically correlating data from the physical front of an ID with the encoded AAMVA PDF417 2D barcode on the reverse side.
+
+In identity fraud schemes, bad actors frequently alter visual front-side text or photos while leaving the reverse barcode untouched, or fabricate mismatched barcodes. This service performs subfield-by-subfield matching across license number, full name, date of birth, issuing jurisdiction, and expiration date, producing deterministic field match scores, discrepancy alerts, and an overall authenticity verdict.
+
 ---
+
+## API Reference
 
 ### Notes
 
@@ -240,3 +171,13 @@ Use the following test parameters in Sandbox mode to simulate each response scen
 | **Tampered / Counterfeit Mismatch** | `licenseNumber: "TAMPERED999"`, `firstName: "JOHN"`, `lastName: "DOE"`, `state: "CA"` | `200 OK` — `verdict: "mismatch"`, `isAuthentic: false`, `discrepancies: ["licenseNumber"]` |
 | **Unreadable Barcode** | `licenseNumber: "UNREADABLE"` | `404 Not Found` — `code: "NotFound"`, `message: "unreadable_barcode"` |
 | **Missing Parameters** | Omit required front/barcode fields | `409 Conflict` — `code: "MissingParameter"` |
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/usa/driver-license/cross-check
+```
+
+- Body params: `licenseNumber`, `firstName`, `lastName`, `backImage`, `rawBarcode`, `dateOfBirth`, `state`

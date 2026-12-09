@@ -3,106 +3,39 @@
 > 市民証、免許、または氏名で JTIA の工学・建築・技術免許を確認します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/panama-jtia-license/
 
-**JTIA 免許**照会は技術者、建築家、技能者の適格を読みます。`documentNumber`（または `cedula`）、`licenseNumber`（または `idoneidad`）、`fullName` のいずれかを送ります。正規化できない市民証は 409 です。評議会に行が無いと 404 `NotFound` です。
-
-## 応答に含まれる項目
-
-- 正規化された市民証
-- `licenseNumber` と `fullName`
-- `status`
-
-## 用途
-
-- 建築許可の前に技術者を確認します。
-- 免許番号が無ければ市民証で検索します。
-- 契約しか無ければ氏名で検索します。
-
----
-
-## API リファレンス
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/pa/professional/jtia
-```
+**GET** `https://api.verifik.co/v2/pa/professional/jtia`
 
 一致には正規化された市民証、氏名、免許、状態があります。
 
 ### Headers
 
-| 名前 | 値 | 説明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | リクエスト形式 |
-| Accept | `application/json` | レスポンス形式 |
-| Authorization | `Bearer <token>` | クライアント JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 名前 | 型 | 必須 | 例 | 説明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **条件付き** | `8-224-2444` | パナマの市民証。`cedula` でも受けます。API が正規化します（例: `8-224-2444`）。 |
-| `licenseNumber` | string | **条件付き** | `JTIA-100` | 適格または免許。別名 `idoneidad`。 |
-| `fullName` | string | **条件付き** | `ANA RUIZ` | 氏名 3–160文字。これだけで足ります。 |
+| `documentNumber` | `string` | Conditional | — | パナマの市民証。cedula でも受けます。API が正規化します（例: 8-224-2444）。 |
+| `licenseNumber` | `string` | Conditional | — | 適格または免許。別名 idoneidad。 Example: `JTIA-100`. |
+| `fullName` | `string` | Conditional | — | 氏名 3–160文字。これだけで足ります。 Example: `ANA RUIZ`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/pa/professional/jtia",
-  params: {
-    documentNumber: "8-224-2444",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentNumber": "8-224-2444",
+  "licenseNumber": "JTIA-100",
+  "fullName": "ANA RUIZ"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/pa/professional/jtia"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "8-224-2444",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/pa/professional/jtia?documentNumber=8-224-2444" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (レコードあり)
 
@@ -157,7 +90,23 @@ curl -X GET "https://api.verifik.co/v2/pa/professional/jtia?documentNumber=8-224
 }
 ```
 
+**JTIA 免許**照会は技術者、建築家、技能者の適格を読みます。`documentNumber`（または `cedula`）、`licenseNumber`（または `idoneidad`）、`fullName` のいずれかを送ります。正規化できない市民証は 409 です。評議会に行が無いと 404 `NotFound` です。
+
+## 応答に含まれる項目
+
+- 正規化された市民証
+- `licenseNumber` と `fullName`
+- `status`
+
+## 用途
+
+- 建築許可の前に技術者を確認します。
+- 免許番号が無ければ市民証で検索します。
+- 契約しか無ければ氏名で検索します。
+
 ---
+
+## API リファレンス
 
 ### 注意
 
@@ -179,3 +128,13 @@ curl -X GET "https://api.verifik.co/v2/pa/professional/jtia?documentNumber=8-224
 | 不明な値 | `documentNumber: "1-1-1"` | 市民証を正規化できなければ 409、JTIA に行が無ければ 404。 |
 
 401 when the bearer token is missing or rejected.
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pa/professional/jtia
+```
+
+- Query params: `documentNumber`, `licenseNumber`, `fullName`

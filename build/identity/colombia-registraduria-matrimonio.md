@@ -3,6 +3,96 @@
 > Search Colombian marriage civil registry records by document, name, or serial via GET /v2/co/registraduria/matrimonio (Registraduría SCCRC).
 > Canonical docs: https://docs.verifik.co/identity/colombia-registraduria-matrimonio/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/co/registraduria/matrimonio`
+
+Use this endpoint for marriage registry lookups. The same integration is available as POST with a JSON body. GET uses query parameters as shown below.
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Conditional | — | NUIP/CC; requires sexo Example: `10000001`. |
+| `sexo` | `string` | Conditional | — | Required for document or name search (MASCULINO / FEMENINO) |
+| `serial` | `string` | Conditional | — | Marriage registry serial Example: `0042012345`. |
+| `primerNombre` | `string` | Conditional | — | First given name (name mode) Example: `JUAN`. |
+| `primerApellido` | `string` | Conditional | — | First surname (name mode) Example: `PEREZ`. |
+| `fecha` | `string` | Conditional | — | Marriage date DD/MM/YYYY (name mode) Example: `20/06/2015`. |
+| `segundoNombre` | `string` | No | — | Second given name Example: `CARLOS`. |
+| `segundoApellido` | `string` | No | — | Second surname Example: `GOMEZ`. |
+
+### Example Query
+
+```json
+{
+  "documentNumber": "10000001",
+  "sexo": "MASCULINO",
+  "serial": "0042012345",
+  "primerNombre": "JUAN",
+  "primerApellido": "PEREZ",
+  "fecha": "20/06/2015",
+  "segundoNombre": "CARLOS",
+  "segundoApellido": "GOMEZ"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentType": "CC",
+    "documentNumber": "10000001",
+    "firstName": "JUAN CARLOS",
+    "lastName": "PEREZ GOMEZ",
+    "fullName": "JUAN CARLOS PEREZ GOMEZ",
+    "arrayName": [
+      "JUAN",
+      "CARLOS",
+      "PEREZ",
+      "GOMEZ"
+    ],
+    "sexo": "MASCULINO",
+    "serial": "0042012345",
+    "oficina": "NOTARIA UNICA - BOGOTA D.C.",
+    "fecha": "20/06/2015",
+    "recordType": "REGISTRO CIVIL DE MATRIMONIO"
+  },
+  "signature": {
+    "dateTime": "July 20, 2026 12:00 PM",
+    "message": "Certified by Verifik.co"
+  }
+}
+```
+
+#### 404
+
+```json
+{
+  "code": "NotFound",
+  "message": "Record not found."
+}
+```
+
+#### 409
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "Provide serial, or documentNumber+sexo, or name fields with sexo and fecha"
+}
+```
+
 Query the **marriage civil registry** (*registro civil de matrimonio*) from **Registraduría Nacional del Estado Civil** (**SCCRC**).
 
 Provide **one** search mode:
@@ -18,112 +108,6 @@ Provide **one** search mode:
 - **`oficina`** / **`expeditionPlace`**, **`fecha`** when available
 - **`recordType`** — `REGISTRO CIVIL DE MATRIMONIO`
 - A **signed** Verifik response wrapper
-
-## API reference
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/registraduria/matrimonio
-```
-
-Use this endpoint for **marriage registry** lookups. The same integration is available as **`POST`** with a JSON body. **`GET`** uses **query parameters** as shown below.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| name | type | required | description | Examples |
-| --- | --- | --- | --- | --- |
-| `documentNumber` | string | conditional | NUIP/CC; requires **`sexo`** | `10000001` |
-| `sexo` | string | conditional | Required for document or name search (`MASCULINO` / `FEMENINO`) | `MASCULINO` |
-| `serial` | string | conditional | Marriage registry serial | `0042012345` |
-| `primerNombre` | string | conditional | First given name (name mode) | `JUAN` |
-| `primerApellido` | string | conditional | First surname (name mode) | `PEREZ` |
-| `fecha` | string | conditional | Marriage date **`DD/MM/YYYY`** (name mode) | `20/06/2015` |
-| `segundoNombre` | string | no | Second given name | `CARLOS` |
-| `segundoApellido` | string | no | Second surname | `GOMEZ` |
-
-### Request
-
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/registraduria/matrimonio", {
-	params: {
-		documentNumber: "10000001",
-		sexo: "MASCULINO",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/registraduria/matrimonio"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "10000001", "sexo": "MASCULINO"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Response
-
-#### 200
-
-```json
-{
-	"data": {
-		"documentType": "CC",
-		"documentNumber": "10000001",
-		"firstName": "JUAN CARLOS",
-		"lastName": "PEREZ GOMEZ",
-		"fullName": "JUAN CARLOS PEREZ GOMEZ",
-		"arrayName": ["JUAN", "CARLOS", "PEREZ", "GOMEZ"],
-		"sexo": "MASCULINO",
-		"serial": "0042012345",
-		"oficina": "NOTARIA UNICA - BOGOTA D.C.",
-		"fecha": "20/06/2015",
-		"recordType": "REGISTRO CIVIL DE MATRIMONIO"
-	},
-	"signature": {
-		"dateTime": "July 20, 2026 12:00 PM",
-		"message": "Certified by Verifik.co"
-	}
-}
-```
-
-#### 404
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-#### 409
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "Provide serial, or documentNumber+sexo, or name fields with sexo and fecha"
-}
-```
 
 ## Features
 
@@ -143,3 +127,13 @@ print(r.json())
 - **Sandbox:** document numbers **`10000001`–`10000010`**; name mode follows the same sandbox profiles as [by-name](/identity-validation/colombia/colombian-citizen-by-name).
 - Temporary source availability issues may surface as **409** (`Endpoint_out_of_service`).
 - Related: [Citizen by document](/identity-validation/colombia/colombian-citizen), [Citizen by name](/identity-validation/colombia/colombian-citizen-by-name), [Civil registry by serial](/identity/colombia-registraduria-serial), [Registraduría certificate](/identity/colombia-registraduria-certificate).
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/registraduria/matrimonio
+```
+
+- Query params: `documentNumber`, `sexo`, `serial`, `primerNombre`, `primerApellido`, `fecha`, `segundoNombre`, `segundoApellido`

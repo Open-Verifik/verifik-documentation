@@ -1,224 +1,55 @@
 # Smart Batch を作成する
 
 > 既存のバッチ設定に紐づく入力行を持つ Smart Batch を作成します。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/smart-reports/create-a-smart-batch/
-既存の `BatchConfiguration` にリンクされた `SmartBatch` を作成します。表示用の `name` と、`rows` に少なくとも 1 行の入力行を指定します。バッチを作成すると入力行が `status: "draft"` で永続化され、実行が開始されるまでカタログステップの実行やクレジット消費は行われません。
 
-`rows` の各エントリは、ラップされたオブジェクト（`{ rowIndex?, inputData }`）またはフラットなオブジェクト（`{ rowIndex?, ...inputFields }`）のいずれかを受け付け、バリデーション層が `{ rowIndex, inputData }` に正規化します。作成時には `status`、`results`、`errors` を**含めないでください**。
+### Endpoint
 
-### エンドポイント
+**POST** `https://api.verifik.co/v2/smart-batches`
 
-```text
-POST https://api.verifik.co/v2/smart-batches
-```
+このエンドポイントは、クライアント単位の Authorization: Bearer  を使用することで Smart-Agent プロキシ（https://ai.verifik.co/v2/smart-batches）経由でもアクセスできます。共有 x402 実行は 403 Forbidden でブロックされます。
 
-このエンドポイントは、クライアント単位の `Authorization: Bearer ` を使用することで Smart-Agent プロキシ（`https://ai.verifik.co/v2/smart-batches`）経由でもアクセスできます。共有 x402 実行は `403 Forbidden` でブロックされます。
+### Headers
 
-### ヘッダー
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| 名前 | 値 | 説明 |
-| --------------- | ---------------------- | ---------------------------------------- |
-| `Content-Type` | `application/json` | リクエストペイロード形式。 |
-| `Authorization` | `Bearer ` | クライアントスコープの JWT（`authUser.clientId`）。 |
+### Body Parameters
 
-### リクエストボディ
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `batchConfiguration` | `string` | Yes | — | ワークフローステップを定義する BatchConfiguration の ObjectId。 Example: `6801a2b3c4d5e6f7a8b9c0d4`. |
+| `name` | `string` | Yes | — | バッチの表示名。最大 150 文字。 Example: `Colombia Onboarding — November`. |
+| `executor` | `string` | No | — | 実行モード: "queue"、"featureRunner"、または "browser"。batchConfiguration から導出される場合は "queue" または "browser" に正規化されます。 |
+| `source` | `string` | No | — | 呼び出し元プロダクト識別子: "smart_batch"（既定）または "smart_fleet"。 |
+| `rows` | `object[]` | Yes | — | 少なくとも 1 行を含む配列（min 1）。ラップ形式 { rowIndex?, inputData } またはフラット形式 { rowIndex?, ...inputFields } を受け付けます。作成時に status、results、errors を送信しないでください。 |
 
-| 名前 | 型 | 必須 | 説明 |
-| -------------------- | -------- | ---- | ----------- |
-| `batchConfiguration` | string | はい | ワークフローステップを定義する `BatchConfiguration` の ObjectId。 |
-| `name` | string | はい | バッチの表示名。最大 `150` 文字。 |
-| `executor` | string | いいえ | 実行モード: `"queue"`、`"featureRunner"`、または `"browser"`。`batchConfiguration` から導出される場合は `"queue"` または `"browser"` に正規化されます。 |
-| `source` | string | いいえ | 呼び出し元プロダクト識別子: `"smart_batch"`（既定）または `"smart_fleet"`。 |
-| `rows` | object[] | はい | 少なくとも `1` 行を含む配列（`min 1`）。ラップ形式 `{ rowIndex?, inputData }` またはフラット形式 `{ rowIndex?, ...inputFields }` を受け付けます。作成時に `status`、`results`、`errors` を送信**しないでください**。 |
+### Example Request Body
 
-不明なキーや許可されていない行プロパティ（`status`、`results`、`errors`）は Joi バリデーションにより `409 MissingParameter` で拒否されます。
-
-### リクエスト
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const { data } = await axios.post(
-    "https://api.verifik.co/v2/smart-batches",
+```json
+{
+  "batchConfiguration": "6801a2b3c4d5e6f7a8b9c0d4",
+  "name": "Colombia Onboarding — November",
+  "source": "smart_batch",
+  "rows": [
     {
-      batchConfiguration: "6801a2b3c4d5e6f7a8b9c0d4",
-      name: "Colombia Onboarding — November",
-      source: "smart_batch",
-      rows: [
-        {
-          rowIndex: 0,
-          inputData: {
-            documentType: "CC",
-            documentNumber: "1032386359",
-          },
-        },
-        {
-          documentType: "CC",
-          documentNumber: "1007463534",
-        },
-      ],
+      "rowIndex": 0,
+      "inputData": {
+        "documentType": "CC",
+        "documentNumber": "1032386359"
+      }
     },
     {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
+      "documentType": "CC",
+      "documentNumber": "1007463534"
     }
-  );
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$payload = [
-    "batchConfiguration" => "6801a2b3c4d5e6f7a8b9c0d4",
-    "name" => "Colombia Onboarding — November",
-    "source" => "smart_batch",
-    "rows" => [
-        [
-            "rowIndex" => 0,
-            "inputData" => [
-                "documentType" => "CC",
-                "documentNumber" => "1032386359",
-            ],
-        ],
-        [
-            "documentType" => "CC",
-            "documentNumber" => "1007463534",
-        ],
-    ],
-];
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches");
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/smart-batches"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-payload = {
-    "batchConfiguration": "6801a2b3c4d5e6f7a8b9c0d4",
-    "name": "Colombia Onboarding — November",
-    "source": "smart_batch",
-    "rows": [
-        {
-            "rowIndex": 0,
-            "inputData": {
-                "documentType": "CC",
-                "documentNumber": "1032386359",
-            },
-        },
-        {
-            "documentType": "CC",
-            "documentNumber": "1007463534",
-        },
-    ],
-}
-
-response = requests.post(url, json=payload, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	body, _ := json.Marshal(map[string]interface{}{
-		"batchConfiguration": "6801a2b3c4d5e6f7a8b9c0d4",
-		"name":               "Colombia Onboarding — November",
-		"source":             "smart_batch",
-		"rows": []map[string]interface{}{
-			{
-				"rowIndex": 0,
-				"inputData": map[string]string{
-					"documentType":   "CC",
-					"documentNumber": "1032386359",
-				},
-			},
-			{
-				"documentType":   "CC",
-				"documentNumber": "1007463534",
-			},
-		},
-	})
-
-	req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/smart-batches", bytes.NewReader(body))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+  ]
 }
 ```
 
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/smart-batches" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT" \
-  -d '{
-    "batchConfiguration": "6801a2b3c4d5e6f7a8b9c0d4",
-    "name": "Colombia Onboarding — November",
-    "source": "smart_batch",
-    "rows": [
-      {
-        "rowIndex": 0,
-        "inputData": {
-          "documentType": "CC",
-          "documentNumber": "1032386359"
-        }
-      },
-      {
-        "documentType": "CC",
-        "documentNumber": "1007463534"
-      }
-    ]
-  }'
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200 OK
 
@@ -308,6 +139,10 @@ curl -X POST "https://api.verifik.co/v2/smart-batches" \
 }
 ```
 
+既存の `BatchConfiguration` にリンクされた `SmartBatch` を作成します。表示用の `name` と、`rows` に少なくとも 1 行の入力行を指定します。バッチを作成すると入力行が `status: "draft"` で永続化され、実行が開始されるまでカタログステップの実行やクレジット消費は行われません。
+
+`rows` の各エントリは、ラップされたオブジェクト（`{ rowIndex?, inputData }`）またはフラットなオブジェクト（`{ rowIndex?, ...inputFields }`）のいずれかを受け付け、バリデーション層が `{ rowIndex, inputData }` に正規化します。作成時には `status`、`results`、`errors` を**含めないでください**。
+
 ### 補足
 
 - バッチ作成時に `rows` 内に `status`、`results`、`errors` を絶対に渡さないでください。新しく作成された行は常に `pending` ステータスで開始します。
@@ -323,3 +158,13 @@ curl -X POST "https://api.verifik.co/v2/smart-batches" \
 - [Smart Report を実行する](/verifik-ja/smart-reports/run-a-smart-report)
 - [ファイルから Smart Batch を作成する](/verifik-ja/smart-reports/create-smart-batch-from-file)
 - [Smart Batch を開始する](/verifik-ja/smart-reports/start-a-smart-batch)
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/smart-batches
+```
+
+- Body params: `batchConfiguration`, `name`, `executor`, `source`, `rows`

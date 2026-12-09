@@ -3,72 +3,36 @@
 > GET 또는 POST /v2/look-ups/phone 으로 전 세계 전화번호를 조회합니다. 목록에 있는 소유자 이름과 관련 프로필 필드를 반환합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/identity/phone-lookup/
 
-## API 레퍼런스
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/look-ups/phone
-```
+**GET** `https://api.verifik.co/v2/look-ups/phone`
 
-전화번호 조회 서비스는 전 세계 휴대폰 또는 유선 번호를 **목록상 소유자 이름** 및 관련 프로필 필드와 매칭합니다. **`countryCode`**(숫자 국가번호)와 **`phone`**(국가 접두사 없는 국내 번호)를 **GET**(쿼리) 또는 **POST**(JSON 본문)으로 보냅니다. 성공 시 `data`에는 `name`, `phone`, `countryCode`가 포함되며 `score`, `gender`, `about`, `jobTitle`, `companyName`, `phones`, `addresses`, `internetAddresses`, `imId`, `access`, `enhanced`가 올 수 있습니다. 온보딩, 사기 탐지, 연락처 확인에 사용하세요. OTP로 단말기 소유를 증명하는 용도가 아닙니다.
+전화번호 조회 서비스는 전 세계 휴대폰 또는 유선 번호를 목록상 소유자 이름 및 관련 프로필 필드와 매칭합니다. countryCode(숫자 국가번호)와 phone(국가 접두사 없는 국내 번호)를 GET(쿼리) 또는 POST(JSON 본문)으로 보냅니다. 성공 시 data에는 name, phone, countryCode가 포함되며 score, gender, about, jobTitle, companyName, phones, addresses, internetAddresses, imId, access, enhanced가 올 수 있습니다. 온보딩, 사기 탐지, 연락처 확인에 사용하세요. OTP로 단말기…
 
-SMS 또는 WhatsApp 일회용 코드를 보내려면 [전화번호 검증](/verifik-ko/resources/phone-validations)을 참고하세요.
+### Headers
 
-### 헤더(Headers)
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| 이름           | 값                  |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+### Query Parameters
 
-### 매개변수(Parameters)
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `countryCode` | `string` | Yes | — | 숫자 국가번호이며 ISO2가 아닙니다. 예: 콜롬비아 57, 미국 1. |
+| `phone` | `string` | Yes | — | 조회할 회선의 국내 번호. 국가 접두사, 공백, 문장 부호 없이 입력합니다. Example: `3006094511`. |
 
-| 이름            | 형식    | 필수 | 설명                                                                       |
-| --------------- | ------- | ---- | -------------------------------------------------------------------------- |
-| `countryCode`   | string  | 예   | 숫자 국가번호이며 ISO2가 아닙니다. 예: 콜롬비아 `57`, 미국 `1`. |
-| `phone`         | string  | 예   | 조회할 회선의 국내 번호. 국가 접두사, 공백, 문장 부호 없이 입력합니다. |
+### Example Query
 
-### 요청(Request)
-
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/look-ups/phone",
-  params: { countryCode: "57", phone: "3006094511" },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "countryCode": "57",
+  "phone": "3006094511"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ""
-headers = {}
-conn.request("GET", "/v2/look-ups/phone?countryCode=57&phone=3006094511", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-### 응답(Response)
+### Sample Responses
 
 #### 200
 
@@ -124,6 +88,8 @@ print(data.decode("utf-8"))
 }
 ```
 
+## API 레퍼런스
+
 ### 참고 (Notes)
 
 - **GET**과 **POST**를 모두 지원합니다. POST는 동일한 필드를 JSON 본문으로 보냅니다.
@@ -133,3 +99,13 @@ print(data.decode("utf-8"))
 - 이 경로에는 샌드박스 픽스처가 없습니다. 조회는 라이브 소스를 호출합니다. 일시 장애는 **409**와 `Endpoint out of service.`를 반환합니다.
 - **404**는 목록이 없거나 국가번호를 알 수 없음을 뜻합니다. 유료 클라이언트는 404에 **과금되지 않습니다**.
 - 이 엔드포인트는 호출자가 단말기를 소유했음을 **증명하지 않습니다**. OTP 검증은 [전화번호 검증](/verifik-ko/resources/phone-validations)을 사용하세요.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/look-ups/phone
+```
+
+- Query params: `countryCode`, `phone`

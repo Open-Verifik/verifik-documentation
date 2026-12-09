@@ -3,7 +3,11 @@ id: vehicle-validation-colombia-runt-vehicle-records-by-plate-number-simplified
 title: RUNT — Véhicule simplifié par plaque
 description: Consultation RUNT allégée des informations essentielles du véhicule par plaque.
 slug: /vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -14,12 +18,181 @@ export const structuredData = {
 	keywords: "RUNT Colombia, simplified vehicle query, license plate API, vehicle validation",
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Validation véhicule simplifiée par plaque au RUNT
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/runt/vehicle-by-plate-simplified"
+	title="RUNT — Véhicule simplifié par plaque"
+	summary="Consultation RUNT allégée des informations essentielles du véhicule par plaque."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Type de document. Valeurs autorisées: CC, CE, PA, NIT.",
+			"enum": [
+				"CC",
+				"CE",
+				"PA",
+				"NIT"
+			],
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Numéro de document du propriétaire du véhicule, sans espaces ni points.",
+			"example": "123456789"
+		},
+		{
+			"name": "plate",
+			"type": "string",
+			"required": true,
+			"description": "Plaque du véhicule à consulter.",
+			"example": "ABC123"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"123456789","plate":"ABC123"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentNumber": "31527228",
+					"documentType": "CC",
+					"plate": "WHH662",
+					"vehicle": {
+						"capacidadCarga": "0 KILO",
+						"cilindraje": "4500",
+						"clasificacion": "AUTOMOVIL",
+						"color": "BLANCO VERDE",
+						"diasMatriculado": "6686",
+						"esRegrabadoChasis": "NO",
+						"esRegrabadoMotor": "NO",
+						"esRegrabadoSerie": "SI",
+						"esRegrabadoVin": "NO",
+						"homologaciones": [],
+						"idTipoServicio": "2",
+						"linea": "T 45",
+						"marca": "MAZDA",
+						"modelo": "1999",
+						"mostrarSolicitudes": "SI",
+						"noChasis": "T45LB00445",
+						"noPlaca": "WHH662",
+						"numRegraSerie": "T45LB9900385RG",
+						"organismoTransito": "STRIA DE TTOyTTE MEDELLIN",
+						"pasajerosSentados": "30",
+						"pesoBruto": null,
+						"prendas": "NO",
+						"puertas": "2",
+						"repotenciado": "NO",
+						"seguridadEstado": "NO",
+						"tarjetaServicio": "SI",
+						"tieneLTImportacion": true,
+						"tipoCarroceria": "CERRADA",
+						"tipoCombustible": "DIESEL",
+						"tipoServicio": "Público",
+						"toneladas": "0.00",
+						"validacionDIAN": "Exitoso",
+						"vehiculoEnsenanza": "NO",
+						"verValidaDIAN": false
+					}
+				},
+				"signature": {
+					"dateTime": "October 10, 2025 8:10 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "GVMFW"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentType. missing documentNumber. missing plate"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 (2)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of: [CC, CE, PA, NIT]"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409 (3)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber\n"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-5",
+			"label": "409 (4)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentType\n"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-6",
+			"label": "409 (5)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing plate\n"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-7",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 Verifik's Simplified Vehicle Validation API allows you to retrieve essential vehicle information from the Registro Único Nacional de Tránsito (RUNT) using the license plate and owner's document number.
 
@@ -39,182 +212,6 @@ When a query is made, the API returns key vehicle details, including:
 This data is sufficient for basic identity verification and inventory management.
 
 ## Référence API
-
-### Point d'accès
-
-```
-https://api.verifik.co/v2/co/runt/vehicle-by-plate-simplified
-```
-
-### En-têtes
-
-| Nom            | Valeur              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Paramètres
-
-| Nom              | Type   | Requis | Description                                                             |
-| ---------------- | ------ | -------- | ----------------------------------------------------------------------- |
-| `documentType`   | string | Oui      | Type de document. Valeurs autorisées: `CC`, `CE`, `PA`, `NIT`.               |
-| `documentNumber` | string | Oui      | Numéro de document du propriétaire du véhicule, sans espaces ni points. |
-| `plate`          | string | Oui      | Plaque du véhicule à consulter.                                               |
-
-### Requête
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/runt/vehicle-by-plate-simplified", {
-	params: {
-		documentType: "CC",
-		documentNumber: "123456789",
-		plate: "ABC123",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/runt/vehicle-by-plate-simplified"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789", "plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Réponse
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"documentNumber": "31527228",
-		"documentType": "CC",
-		"plate": "WHH662",
-		"vehicle": {
-			"capacidadCarga": "0 KILO",
-			"cilindraje": "4500",
-			"clasificacion": "AUTOMOVIL",
-			"color": "BLANCO VERDE",
-			"diasMatriculado": "6686",
-			"esRegrabadoChasis": "NO",
-			"esRegrabadoMotor": "NO",
-			"esRegrabadoSerie": "SI",
-			"esRegrabadoVin": "NO",
-			"homologaciones": [],
-			"idTipoServicio": "2",
-			"linea": "T 45",
-			"marca": "MAZDA",
-			"modelo": "1999",
-			"mostrarSolicitudes": "SI",
-			"noChasis": "T45LB00445",
-			"noPlaca": "WHH662",
-			"numRegraSerie": "T45LB9900385RG",
-			"organismoTransito": "STRIA DE TTOyTTE MEDELLIN",
-			"pasajerosSentados": "30",
-			"pesoBruto": null,
-			"prendas": "NO",
-			"puertas": "2",
-			"repotenciado": "NO",
-			"seguridadEstado": "NO",
-			"tarjetaServicio": "SI",
-			"tieneLTImportacion": true,
-			"tipoCarroceria": "CERRADA",
-			"tipoCombustible": "DIESEL",
-			"tipoServicio": "Público",
-			"toneladas": "0.00",
-			"validacionDIAN": "Exitoso",
-			"vehiculoEnsenanza": "NO",
-			"verValidaDIAN": false
-		}
-	},
-	"signature": {
-		"dateTime": "October 10, 2025 8:10 PM",
-		"message": "Certified by Verifik.co"
-	},
-	"id": "GVMFW"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "missing documentType. missing documentNumber. missing plate"
-}
-```
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "documentType must be one of: [CC, CE, PA, NIT]"
-}
-```
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "missing documentNumber\n"
-}
-```
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "missing documentType\n"
-}
-```
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "missing plate\n"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-	"code": "InternalServerError",
-	"message": "Server error."
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notes
 
@@ -255,3 +252,16 @@ The API connects directly to official sources such as RUNT, ensuring:
 ## À propos de Verifik
 
 Verifik is an identity verification and compliance platform that connects companies with official data sources across Latin America.
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/runt/vehicle-by-plate-simplified
+```
+
+- Query params: `documentType`, `documentNumber`, `plate`
+
+</details>

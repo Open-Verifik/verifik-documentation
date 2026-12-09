@@ -1,22 +1,74 @@
 # 🇨🇴 Colômbia — PPT (proteção temporária)
 
 > Consulte o Permiso de Protección Temporal (PPT) na Migración Colombia.
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/identity/colombia-ppt/
+
 ### Endpoint
 
+**GET** `https://api.verifik.co/v2/co/foreigner-id/ppt`
+
+documentNumber e expeditionDate (DD/MM/YYYY). POST com o mesmo JSON.
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | Número PPT, somente dígitos. Geralmente até 7 dígitos (alguns sistemas preenchem até 15). Exemplo: 2081381. Example: `123456789`. |
+| `expeditionDate` | `string` | Yes | — | Data de expedição DD/MM/AAAA (ex. 07/03/2022). Deve coincidir com o documento. |
+
+### Example Query
+
+```json
+{
+  "documentNumber": "123456789",
+  "expeditionDate": "07/03/2022"
+}
 ```
-GET https://api.verifik.co/v2/co/foreigner-id/ppt
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentType": "PPT",
+    "documentNumber": "2081381",
+    "status": "VIGENTE",
+    "fullName": "JUAN MIGUEL CAMERO MORALES"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "May 13, 2025 11:52 PM"
+  },
+  "id": "JD24J"
+}
 ```
 
-**`documentNumber`** e **`expeditionDate`** (`DD/MM/YYYY`). **`POST`** com o mesmo JSON.
+#### 404
 
-### Cabeçalhos
+```json
+{
+  "code": "NotFound",
+  "message": "Record not found."
+}
+```
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+#### 409
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "expeditionDate must be a valid date in DD/MM/YYYY format"
+}
+```
 
 ### Requisitos do documento
 
@@ -31,82 +83,18 @@ GET https://api.verifik.co/v2/co/foreigner-id/ppt
 
 Comparação completa: [Guia de documentos de identidade](/verifik-pt/identity-validation/colombia/colombia-identity-documents-guide).
 
-### Parâmetros
-
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentNumber` | string | yes | Número PPT, **somente dígitos**. Geralmente **até 7 dígitos** (alguns sistemas preenchem até 15). Exemplo: `2081381`. |
-| `expeditionDate` | string | yes | Data de expedição **`DD/MM/AAAA`** (ex. `07/03/2022`). Deve coincidir com o documento. |
-
-### Requisição
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/foreigner-id/ppt", {
-	params: { documentNumber: "123456789", expeditionDate: "07/03/2022" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/foreigner-id/ppt"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "123456789", "expeditionDate": "07/03/2022"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Resposta
-
-#### 200
-
-```json
-{
-	"data": {
-		"documentType": "PPT",
-		"documentNumber": "2081381",
-		"status": "VIGENTE",
-		"fullName": "JUAN MIGUEL CAMERO MORALES"
-	},
-	"signature": {
-		"message": "Certified by Verifik.co",
-		"dateTime": "May 13, 2025 11:52 PM"
-	},
-	"id": "JD24J"
-}
-```
-
-#### 404
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-#### 409
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "expeditionDate must be a valid date in DD/MM/YYYY format"
-}
-```
-
 ### Notas
 
 - Data em **`DD/MM/YYYY`**.
 - **`GET`** e **`POST`** equivalentes.
 - Falhas no portal podem gerar **404** / **500**.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/foreigner-id/ppt
+```
+
+- Query params: `documentNumber`, `expeditionDate`

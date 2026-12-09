@@ -12,7 +12,7 @@ Cette page est le guide de A à Z pour appeler les endpoints en file depuis votr
 Utilisez `type=queue` lorsque vous ne voulez pas que votre client HTTP attende une consultation lente :
 
 - Vous traiterez le résultat plus tard avec un webhook ou un e-mail.
-- Vous ouvrirez le lot sur [ai.verifik.co](https://ai.verifik.co) et suivrez le tableau de bord.
+- Vous ouvrirez le lot sur [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch) et suivrez le tableau de bord.
 - Vous ferez un poll `GET /v2/smart-batches/:id` sur [api.verifik.co](https://api.verifik.co).
 
 Utilisez sync (omettez `type`, ou envoyez `type=sync`) lorsque vous avez besoin du payload d'identité sur la même réponse.
@@ -223,7 +223,7 @@ Sur les endpoints POST, envoyez `type` dans le JSON avec le reste des champs. Ne
 | Champ | Signification |
 | --- | --- |
 | `status` | Toujours `queued` après un enqueue réussi |
-| `batchId` | Id du Smart Batch. Ouvrez-le sur [ai.verifik.co](https://ai.verifik.co) ou faites un poll Node |
+| `batchId` | Id du Smart Batch. Ouvrez-le sur [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch) ou faites un poll Node |
 | `rowIndex` | Ligne dans ce lot (les appels API d'une ligne utilisent `0`) |
 | `attemptCount` | Tentatives déjà enregistrées (`0` à l'enqueue) |
 
@@ -250,13 +250,13 @@ Les crédits sont débités sur l'appel worker, pas sur le `202`.
 
 ### Webhook ou e-mail
 
-Définissez **URL du webhook** et **E-mails à la fin** sur la configuration de lot dans [ai.verifik.co](https://ai.verifik.co) (assistant Créer → Examiner et créer, ou modifiez la config). Ce ne sont pas des paramètres de requête.
+Définissez **URL du webhook** et **E-mails à la fin** sur la configuration de lot dans [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch) (assistant Créer → Examiner et créer, ou modifiez la config). Ce ne sont pas des paramètres de requête.
 
 La liste et le détail des webhooks dans Smart Monitor indiquent quelles configurations de lot sont liées.
 
 ### Tableau de bord Smart-Agent
 
-Ouvrez [https://ai.verifik.co](https://ai.verifik.co), allez au lot (`batchId` du `202`) et suivez le statut, les tentatives, le coût par ligne et le webhook lié.
+Ouvrez [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch), allez au lot (`batchId` du `202`) et suivez le statut, les tentatives, le coût par ligne et le webhook lié.
 
 Vous pouvez aussi créer d'abord la configuration (Mode d'exécution **Async**), puis enfiler depuis l'API pour que les lignes atterrissent sur cette recette.
 

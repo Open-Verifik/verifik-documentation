@@ -3,104 +3,35 @@
 > Read an Ecuadorian vehicle by plate on GET /v3/ec/vehiculo/placa, including identification, revision, and technicalSheet.
 > Canonical docs: https://docs.verifik.co/vehicle-validation/ecuador/vehicle-by-plate-v3/
 
-The **Ecuador vehicle v3** lookup is `GET /v3/ec/vehiculo/placa`. `plate` is required. The body includes identification fields (`vin`, `brand`, `model`, `year`, `color`, and related plate data), a `revision` object with inspection dates, and a `technicalSheet` with engine, performance, and dimensions.
-
-## What the call returns
-
-- Identification: `vin`, `brand`, `model`, `year`, `color`
-- `revision` with inspections
-- `technicalSheet.engine`, `performance`, and `dimensions`
-
-## Use cases
-
-- Confirm a vehicle before insurance.
-- Read the last inspection year.
-- Store the VIN with the plate.
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v3/ec/vehiculo/placa
-```
+**GET** `https://api.verifik.co/v3/ec/vehiculo/placa`
 
-Expect `plate`, identification fields, `revision`, and `technicalSheet`. An unknown plate is 404 `NotFound`.
+Expect plate, identification fields, revision, and technicalSheet. An unknown plate is 404 NotFound.
 
 ### Headers
 
-| Name | Value | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <your_token>` | Client JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <yourtoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Example | Description |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `plate` | string | **Yes** | `ABC1234` | Ecuadorian license plate. Required. |
+| `plate` | `string` | Yes | — | Ecuadorian license plate. Required. Example: `ABC1234`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v3/ec/vehiculo/placa",
-  params: {
-    plate: "ABC1234",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "plate": "ABC1234"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v3/ec/vehiculo/placa"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "plate": "ABC1234",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v3/ec/vehiculo/placa?plate=ABC1234" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Record found)
 
@@ -166,7 +97,23 @@ curl -X GET "https://api.verifik.co/v3/ec/vehiculo/placa?plate=ABC1234" \
 }
 ```
 
+The **Ecuador vehicle v3** lookup is `GET /v3/ec/vehiculo/placa`. `plate` is required. The body includes identification fields (`vin`, `brand`, `model`, `year`, `color`, and related plate data), a `revision` object with inspection dates, and a `technicalSheet` with engine, performance, and dimensions.
+
+## What the call returns
+
+- Identification: `vin`, `brand`, `model`, `year`, `color`
+- `revision` with inspections
+- `technicalSheet.engine`, `performance`, and `dimensions`
+
+## Use cases
+
+- Confirm a vehicle before insurance.
+- Read the last inspection year.
+- Store the VIN with the plate.
+
 ---
+
+## API Reference
 
 ### Notes
 
@@ -188,3 +135,13 @@ curl -X GET "https://api.verifik.co/v3/ec/vehiculo/placa?plate=ABC1234" \
 | Unknown value | `plate: "ZZZ0000"` | 404 NotFound when the plate is unknown. |
 
 401 when the bearer token is missing or rejected.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/ec/vehiculo/placa
+```
+
+- Query params: `plate`

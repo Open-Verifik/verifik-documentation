@@ -3,6 +3,7 @@ id: identity-validation-colombia-colombian-politically-exposed-persons
 title: Colombia — Politically exposed persons (PEP) lookup
 description: AML PEP screening for Colombian natural persons (CC) and businesses (NIT) via GET /v2/co/politically-exposed-persons.
 slug: /identity-validation/colombia/colombian-politically-exposed-persons
+hide_table_of_contents: true
 keywords:
   - v2/co/politically-exposed-persons
   - /v2/co/politically-exposed-persons
@@ -18,10 +19,95 @@ keywords:
   - /co/politically-exposed-persons
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Colombia — Politically exposed persons (PEP) lookup
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/politically-exposed-persons"
+	title="Colombia — Politically exposed persons (PEP) lookup"
+	summary="Send documentType and documentNumber as query parameters. This route is exposed as GET only."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "CC (natural person) or NIT (company).",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Document or NIT number without spaces or punctuation.",
+			"example": "123456789"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"123456789"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentNumber": "123456789",
+					"documentType": "CC",
+					"detail": [
+						{
+							"declarant": "Juan Pérez",
+							"entity": "Ministerio de Hacienda",
+							"positionContractor": "Ministro",
+							"publicationType": "Declaración de Bienes",
+							"declaration": "12345",
+							"publicationDate": "15/03/2023",
+							"declarationStatus": "Activa"
+						}
+					]
+				},
+				"signature": {
+					"dateTime": "August 22, 2023 8:02 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "PEP001"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of: [CC, NIT]"
+			}
+		}
+	]}
+/>
 
 This endpoint performs **AML / compliance** screening: it checks whether a **Colombian natural person** or **business** appears in **politically exposed persons (PEP)** sources used by Verifik, including declaration-related detail when returned by the integration.
 
@@ -32,117 +118,6 @@ This is **not** the immigration **PEP** (*Permiso Especial de Permanencia*). For
 - Whether the subject has **PEP-related records** in the integrated dataset
 - **`detail`** entries (e.g. declarant, entity, position, publication type, dates, status) when the source provides them
 - **Signed** responses; results may be **cached** server-side for repeat lookups
-
-## API reference
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/politically-exposed-persons
-```
-
-Send **`documentType`** and **`documentNumber`** as **query** parameters. This route is exposed as **GET** only.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentType` | string | yes | **`CC`** (natural person) or **`NIT`** (company). |
-| `documentNumber` | string | yes | Document or NIT number without spaces or punctuation. |
-
-### Request
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/politically-exposed-persons", {
-	params: { documentType: "CC", documentNumber: "123456789" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/politically-exposed-persons"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"documentNumber": "123456789",
-		"documentType": "CC",
-		"detail": [
-			{
-				"declarant": "Juan Pérez",
-				"entity": "Ministerio de Hacienda",
-				"positionContractor": "Ministro",
-				"publicationType": "Declaración de Bienes",
-				"declaration": "12345",
-				"publicationDate": "15/03/2023",
-				"declarationStatus": "Activa"
-			}
-		]
-	},
-	"signature": {
-		"dateTime": "August 22, 2023 8:02 PM",
-		"message": "Certified by Verifik.co"
-	},
-	"id": "PEP001"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "documentType must be one of: [CC, NIT]"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ## Features
 
@@ -160,3 +135,16 @@ print(r.json())
 - **`documentType`** must be exactly **`CC`** or **`NIT`** (validated by the API).
 - A **404** often means no PEP record was found for that query (or upstream data is unavailable).
 - Naming collision: **PEP** here means **politically exposed person** (AML), not the immigration permit documented under [Colombia — PEP (Special Stay Permit)](/identity/colombia-pep-id).
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/politically-exposed-persons
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

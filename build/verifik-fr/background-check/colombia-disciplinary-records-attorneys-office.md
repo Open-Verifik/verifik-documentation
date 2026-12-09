@@ -3,117 +3,36 @@
 > Consultation des antécédents disciplinaires auprès de la Procuraduría générale de la Nation.
 > Canonical docs: https://docs.verifik.co/verifik-fr/background-check/colombia-disciplinary-records-attorneys-office/
 
-## Référence de l'API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/co/procuraduria/antecedentes
-```
+**GET** `https://api.verifik.co/v2/co/procuraduria/antecedentes`
 
-Ce service permet de consulter les antécédents disciplinaires des personnes en Colombie auprès de la Procuraduría General de la Nación (parquet général). En fournissant le type et le numéro de document, vous pouvez récupérer le nom de la personne ainsi que l'éventuelle existence d'antécédents disciplinaires. La réponse inclut le détail des sanctions, des instances, des délits et des inéligibilités associées au dossier.
+Ce service permet de consulter les antécédents disciplinaires des personnes en Colombie auprès de la Procuraduría General de la Nación (parquet général). En fournissant le type et le numéro de document, vous pouvez récupérer le nom de la personne ainsi que l'éventuelle existence d'antécédents disciplinaires. La réponse inclut le détail…
 
-### En-têtes (Headers)
+### Headers
 
-| Nom            | Valeur              |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Paramètres
+### Query Parameters
 
-> **INFO**
-Pour la liste complète des **types de documents** pris en charge ainsi que de leurs paramètres obligatoires spécifiques, consultez le guide [Types de documents](/background-check/document-types).
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Type de document. Valeurs autorisées : CC, PEP, CE. |
+| `documentNumber` | `string` | Yes | — | Numéro de document de la personne à interroger, sans espaces ni points. Example: `123456789`. |
 
-| Nom              | Type   | Requis  | Description                                                                  |
-| ---------------- | ------ | ------- | ---------------------------------------------------------------------------- |
-| `documentType`   | string | **Oui** | Type de document. Valeurs autorisées : CC, PEP, CE.                          |
-| `documentNumber` | string | **Oui** | Numéro de document de la personne à interroger, sans espaces ni points.      |
+### Example Query
 
-### Requête (Request)
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/co/procuraduria/antecedentes',
-  params: {documentType: 'CC', documentNumber: '123456789'},
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <votre_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/co/procuraduria/antecedentes?documentType=CC&documentNumber=", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/co/procuraduria/antecedentes?documentType=CC&documentNumber=")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/co/procuraduria/antecedentes?documentType=CC&documentNumber=');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-```
-
-### Réponse (Response)
+### Sample Responses
 
 #### 200 (Avec antécédents)
 
@@ -205,8 +124,8 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -214,8 +133,8 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-"code": "MissingParameter",
-"message": "missing documentType\n. missing documentNumber\n"
+  "code": "MissingParameter",
+  "message": "missing documentType\n. missing documentNumber\n"
 }
 ```
 
@@ -223,7 +142,20 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-"code": "Conflict",
-"message": "Server_Not_Response_From_Procuraduria"
+  "code": "Conflict",
+  "message": "Server_Not_Response_From_Procuraduria"
 }
 ```
+
+> **INFO**
+Pour la liste complète des **types de documents** pris en charge ainsi que de leurs paramètres obligatoires spécifiques, consultez le guide [Types de documents](/background-check/document-types).
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/procuraduria/antecedentes
+```
+
+- Query params: `documentType`, `documentNumber`

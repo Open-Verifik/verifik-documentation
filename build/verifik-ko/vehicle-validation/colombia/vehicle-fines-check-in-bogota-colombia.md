@@ -1,59 +1,36 @@
 # 🇨🇴 보고타 — 차량 과태료 조회
 
 > 보고타 등록 차량 번호판으로 교통 과태료 및 위반을 조회합니다.
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia/
-### 엔드포인트
 
-```
-GET https://api.verifik.co/v2/co/bogota/vehicle/fines
-```
+### Endpoint
 
-콜롬비아 보고타에 등록된 차량의 번호판(`plate`)으로 과태료·통고를 조회합니다. 응답에는 유형, 상태, 번호, 날짜, 납부 관련 정보가 포함됩니다.
+**GET** `https://api.verifik.co/v2/co/bogota/vehicle/fines`
 
-### 헤더(Headers)
+콜롬비아 보고타에 등록된 차량의 번호판(plate)으로 과태료·통고를 조회합니다. 응답에는 유형, 상태, 번호, 날짜, 납부 관련 정보가 포함됩니다.
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+### Headers
 
-### 매개변수(Parameters)
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `plate` | string | yes | 조회할 번호판. 공백·마침표 없이 입력합니다. |
+### Query Parameters
 
-### 요청(Request)
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 조회할 번호판. 공백·마침표 없이 입력합니다. Example: `ABC123`. |
 
-#### Node.js
+### Example Query
 
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/bogota/vehicle/fines", {
-  params: { plate: "ABC123" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/bogota/vehicle/fines"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### 응답(Response)
+### Sample Responses
 
 #### 200
 
@@ -87,7 +64,10 @@ print(r.json())
     ],
     "plate": "ABC123"
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "July 3, 2024 4:03 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "July 3, 2024 4:03 PM"
+  },
   "id": "Y5GS6"
 }
 ```
@@ -96,8 +76,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -115,3 +95,13 @@ print(r.json())
 - **vigente** 상태는 과태료가 유효하며 납부가 필요함을 나타냅니다.
 - **`total`** 에는 원금 외 누적 이자가 포함될 수 있습니다.
 - 납부·이의 신청 시 특정 과태료는 **`number`** 로 지칭합니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/bogota/vehicle/fines
+```
+
+- Query params: `plate`

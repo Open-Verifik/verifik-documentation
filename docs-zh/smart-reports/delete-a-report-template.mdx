@@ -3,6 +3,7 @@ id: delete-a-report-template
 title: 删除报告模板
 description: 删除属于你客户账户的自定义 Smart Report 模板
 slug: /smart-reports/delete-a-report-template
+hide_table_of_contents: true
 keywords:
   - 'v2/smart-report-templates/{id}'
   - '/v2/smart-report-templates/{id}'
@@ -23,200 +24,97 @@ keywords:
   - 'GET /v2/smart-report-templates/{id}'
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# 删除报告模板
+
+<ApiEndpointWorkbench
+	method="DELETE"
+	baseUrl="https://api.verifik.co"
+	path="/v2/smart-report-templates/{id}"
+	title="删除报告模板"
+	summary="Smart-Agent 代理（https://ai.verifik.co）暴露了完全相同的 /v2/... 路径，并同样要求携带你自己的 Authorization: Bearer <VERIFIK_JWT> 请求头。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <VERIFIKJWT>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	pathParams={[
+		{
+			"name": "id",
+			"type": "string",
+			"required": true,
+			"description": "Smart Report 模板 ObjectId。"
+		}
+	]}
+	sampleParams={{"id":"id_123456"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"_id": "67c1f94b2d8a1c0012a4b301",
+					"client": "507f1f77bcf86cd799439013",
+					"name": "Colombia Driver Onboarding Report v2",
+					"country": "CO",
+					"category": "citizen",
+					"isActive": true
+				}
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-1",
+			"label": "401",
+			"body": {
+				"message": "Unauthorized",
+				"code": "Unauthorized"
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-2",
+			"label": "403",
+			"body": {
+				"message": "system_template_readonly",
+				"code": "Forbidden"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-3",
+			"label": "404",
+			"body": {
+				"message": "not_found",
+				"code": "NotFound"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409",
+			"body": {
+				"message": "\"id\" must be a valid ObjectId",
+				"code": "MissingParameter"
+			}
+		}
+	]}
+/>
 
 删除归属于已认证客户的自定义 Smart Report 模板。被删除的模板文档会在 `{ "data": ... }` 中返回。
 
 在无头工作流与自动化测试流水线中，可使用此端点清理临时模板或下线已弃用的报告设计。内置的 `"System"` 模板不可删除，将返回 `403`（`system_template_readonly`）。删除模板不会消耗积分，也不会移除此前已生成的 `SmartBatch` 报告。
-
-### 端点
-
-```
-DELETE https://api.verifik.co/v2/smart-report-templates/{id}
-```
-
-Smart-Agent 代理（`https://ai.verifik.co`）暴露了完全相同的 `/v2/...` 路径，并同样要求携带你自己的 `Authorization: Bearer <VERIFIK_JWT>` 请求头。
-
-### 请求头
-
-| 名称 | 值 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <VERIFIK_JWT>` |
-
-### 参数
-
-| 名称 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| `id` | string | 是 | Smart Report 模板 ObjectId。 |
-
-### 请求示例
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const id = "67c1f94b2d8a1c0012a4b301";
-  const res = await fetch(
-    `https://api.verifik.co/v2/smart-report-templates/${id}`,
-    {
-      method: "DELETE",
-      headers: {
-        Accept: "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(await res.json());
-}
-
-run();
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$id = "67c1f94b2d8a1c0012a4b301";
-$ch = curl_init("https://api.verifik.co/v2/smart-report-templates/" . $id);
-curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-echo curl_exec($ch);
-curl_close($ch);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os
-import requests
-
-template_id = "67c1f94b2d8a1c0012a4b301"
-url = f"https://api.verifik.co/v2/smart-report-templates/{template_id}"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-r = requests.delete(url, headers=headers)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	id := "67c1f94b2d8a1c0012a4b301"
-	req, _ := http.NewRequest("DELETE", "https://api.verifik.co/v2/smart-report-templates/"+id, nil)
-	req.Header.Set("Accept", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
-}
-```
-
-  </TabItem>
-  <TabItem value="curl" label="cURL">
-
-```bash
-curl -X DELETE "https://api.verifik.co/v2/smart-report-templates/67c1f94b2d8a1c0012a4b301" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-  </TabItem>
-</Tabs>
-
-### 响应示例
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "_id": "67c1f94b2d8a1c0012a4b301",
-    "client": "507f1f77bcf86cd799439013",
-    "name": "Colombia Driver Onboarding Report v2",
-    "country": "CO",
-    "category": "citizen",
-    "isActive": true
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Unauthorized",
-  "code": "Unauthorized"
-}
-```
-
-  </TabItem>
-  <TabItem value="403" label="403">
-
-```json
-{
-  "message": "system_template_readonly",
-  "code": "Forbidden"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "message": "not_found",
-  "code": "NotFound"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "message": "\"id\" must be a valid ObjectId",
-  "code": "MissingParameter"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### 注意事项
 
@@ -232,3 +130,16 @@ curl -X DELETE "https://api.verifik.co/v2/smart-report-templates/67c1f94b2d8a1c0
 - [列出报告模板](/verifik-zh/smart-reports/list-report-templates)
 - [创建报告模板](/verifik-zh/smart-reports/create-a-report-template)
 - [获取报告模板](/verifik-zh/smart-reports/retrieve-a-report-template)
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/smart-report-templates/{id}
+```
+
+- Path params: `id`
+
+</details>

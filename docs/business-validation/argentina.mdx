@@ -3,6 +3,7 @@ id: argentina
 title: Argentine Business Verification
 description: Validate Argentine companies with Verifik's KYB API. Connect with official sources and verify business data in seconds.
 slug: /business-validation/argentina
+hide_table_of_contents: true
 keywords:
   - v2/ar/company
   - /v2/ar/company
@@ -18,6 +19,9 @@ keywords:
   - /ar/company
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -32,12 +36,114 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Business Verification in Argentina
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ar/company"
+	title="Argentine Business Verification"
+	summary="Look up an Argentine company using documentType CUIT and documentNumber. Returns registration fields to support KYB, vendor screening, and compliance."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Document type. Allowed value: CUIT.",
+			"enum": [
+				"CUIT"
+			],
+			"example": "CUIT"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "11-digit CUIT without separators.",
+			"example": "33516727409"
+		}
+	]}
+	sampleQuery={{"documentType":"CUIT","documentNumber":"33516727409"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"businessName": "MERCADOLIBRE S.R.L.",
+					"contractDate": "15-07-1999",
+					"documentNumber": "30703088534",
+					"documentType": "CUIT",
+					"economicActivities": {
+						"mainActivity": [
+							{
+								"code": "620900 (F-883)",
+								"description": "SERVICIOS DE INFORMÁTICA N.C.P.",
+								"startDate": "04/2015"
+							}
+						],
+						"secondaryActivity": [
+							{
+								"code": "731009 (F-883)",
+								"description": "SERVICIOS DE PUBLICIDAD N.C.P.",
+								"startDate": "12/2014"
+							},
+							{
+								"code": "649999 (F-883)",
+								"description": "SERVICIOS DE FINANCIACIÓN Y ACTIVIDADES FINANCIERAS N.C.P.",
+								"startDate": "12/2014"
+							},
+							{
+								"code": "829900 (F-883)",
+								"description": "SERVICIOS EMPRESARIALES N.C.P.",
+								"startDate": "12/2014"
+							},
+							{
+								"code": "523090 (F-883)",
+								"description": "SERVICIOS DE GESTIÓN Y LOGÍSTICA PARA EL TRANSPORTE DE MERCADERÍAS N.C.P.",
+								"startDate": "08/2017"
+							}
+						]
+					},
+					"legalForm": "S.R.L."
+				},
+				"signature": {
+					"dateTime": "October 10, 2025 10:26 AM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "AXR7A"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		}
+	]}
+/>
 
 Verifik's Business Verification API helps you authenticate Argentine companies using official government data. It's designed to streamline your KYB (Know Your Business) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
 
@@ -55,125 +161,6 @@ Our API connects directly with official records to validate:
 By verifying these details, you can be confident that the company you're dealing with is legitimate and properly registered, significantly lowering the risk of fraud and ensuring compliance.
 
 ## API Reference
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/ar/company
-```
-
-Look up an Argentine company using **`documentType`** `CUIT` and **`documentNumber`**. Returns registration fields to support **KYB**, **vendor screening**, and **compliance**.
-
-### Headers
-
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parameters
-
-| Name           | Type    | Required | Description                                    |
-| -------------- | ------- | -------- | ---------------------------------------------- |
-| `documentType` | string  | Yes      | Document type. Allowed value: `CUIT`. |
-| `documentNumber` | string | Yes      | 11-digit CUIT without separators. |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ar/company", {
-  params: { documentType: "CUIT", documentNumber: "33516727409" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/ar/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CUIT", "documentNumber": "33516727409"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-    "data": {
-        "businessName": "MERCADOLIBRE S.R.L.",
-        "contractDate": "15-07-1999",
-        "documentNumber": "30703088534",
-        "documentType": "CUIT",
-        "economicActivities": {
-            "mainActivity": [
-                {
-                    "code": "620900 (F-883)",
-                    "description": "SERVICIOS DE INFORMÁTICA N.C.P.",
-                    "startDate": "04/2015"
-                }
-            ],
-            "secondaryActivity": [
-                {
-                    "code": "731009 (F-883)",
-                    "description": "SERVICIOS DE PUBLICIDAD N.C.P.",
-                    "startDate": "12/2014"
-                },
-                {
-                    "code": "649999 (F-883)",
-                    "description": "SERVICIOS DE FINANCIACIÓN Y ACTIVIDADES FINANCIERAS N.C.P.",
-                    "startDate": "12/2014"
-                },
-                {
-                    "code": "829900 (F-883)",
-                    "description": "SERVICIOS EMPRESARIALES N.C.P.",
-                    "startDate": "12/2014"
-                },
-                {
-                    "code": "523090 (F-883)",
-                    "description": "SERVICIOS DE GESTIÓN Y LOGÍSTICA PARA EL TRANSPORTE DE MERCADERÍAS N.C.P.",
-                    "startDate": "08/2017"
-                }
-            ]
-        },
-        "legalForm": "S.R.L."
-    },
-    "signature": {
-        "dateTime": "October 10, 2025 10:26 AM",
-        "message": "Certified by Verifik.co"
-    },
-    "id": "AXR7A"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notes
 
@@ -210,3 +197,15 @@ Our service is monitored 24/7 for availability and offers role-based access cont
 Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
 Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, and beyond.
 
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/company
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

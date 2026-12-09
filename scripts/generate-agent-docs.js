@@ -289,6 +289,8 @@ function indexDocTree(treeDir, basePath = "", sidebarIds = new Set()) {
 	return { byId, byRoute };
 }
 
+const SHARED_VM_CONTEXT = vm.createContext(Object.create(null));
+
 function extractBalancedExpr(source, startIdx) {
 	let depth = 0;
 	let inSingle = false;
@@ -321,65 +323,223 @@ function extractBalancedExpr(source, startIdx) {
 		if (ch === "{") depth += 1;
 		else if (ch === "}") {
 			depth -= 1;
-			if (depth === 0) return source.slice(startIdx + 1, i);
+			if (depth === 0) return { expr: source.slice(startIdx + 1, i), endIdx: i };
 		}
 	}
 	return null;
 }
 
-function evalJsxPropValue(attrs, propName) {
-	const strMatch = attrs.match(new RegExp(`\\b${propName}\\s*=\\s*"([^"]*)"`));
-	if (strMatch) return strMatch[1];
-	const exprMatch = new RegExp(`\\b${propName}\\s*=\\s*\\{`).exec(attrs);
-	if (!exprMatch) return undefined;
-	const braceStart = exprMatch.index + exprMatch[0].length - 1;
-	const expr = extractBalancedExpr(attrs, braceStart);
-	if (!expr) return undefined;
-	try {
-		return vm.runInNewContext(`(${expr})`, Object.create(null), { timeout: 250 });
-	} catch {
-		return undefined;
+/**
+ * Replaces self-closing JSX tags like `<ApiEndpointWorkbench ... />` using a
+ * balanced brace/string scanner so `/>` inside strings or JSON payloads never
+ * truncates the match prematurely.
+ */
+function replaceSelfClosingJsxTag(source, tagName, replacer) {
+	const openToken = `<${tagName}`;
+	let out = "";
+	let cursor = 0;
+
+	while (cursor < source.length) {
+		const start = source.indexOf(openToken, cursor);
+		if (start === -1) {
+			out += source.slice(cursor);
+			break;
+		}
+		const afterName = source[start + openToken.length];
+		if (afterName && /[A-Za-z0-9_$-]/.test(afterName)) {
+			out += source.slice(cursor, start + openToken.length);
+			cursor = start + openToken.length;
+			continue;
+		}
+
+		out += source.slice(cursor, start);
+
+		let i = start + openToken.length;
+		let braceDepth = 0;
+		let inSingle = false;
+		let inDouble = false;
+		let inTemplate = false;
+		let escaped = false;
+		let end = -1;
+
+		for (; i < source.length; i += 1) {
+			const ch = source[i];
+			if (escaped) {
+				escaped = false;
+				continue;
+			}
+			if (ch === "\\" && (inSingle || inDouble || inTemplate)) {
+				escaped = true;
+				continue;
+			}
+			if (!inDouble && !inTemplate && ch === "'") {
+				inSingle = !inSingle;
+				continue;
+			}
+			if (!inSingle && !inTemplate && ch === '"') {
+				inDouble = !inDouble;
+				continue;
+			}
+			if (!inSingle && !inDouble && ch === "`") {
+				inTemplate = !inTemplate;
+				continue;
+			}
+			if (inSingle || inDouble || inTemplate) continue;
+			if (ch === "{") {
+				braceDepth += 1;
+				continue;
+			}
+			if (ch === "}") {
+				if (braceDepth > 0) braceDepth -= 1;
+				continue;
+			}
+			if (braceDepth === 0 && ch === "/" && source[i + 1] === ">") {
+				end = i + 2;
+				break;
+			}
+		}
+
+		if (end === -1) {
+			// Malformed/unclosed tag — leave untouched and advance
+			out += openToken;
+			cursor = start + openToken.length;
+			continue;
+		}
+
+		const attrs = source.slice(start + openToken.length, end - 2);
+		out += replacer(attrs);
+		cursor = end;
 	}
+
+	return out;
+}
+
+function evalJsxPropValue(attrs, propName) {
+	// Match top-level propName="...", propName='...', or propName={...}
+	const propRe = new RegExp(`(?:^|[\\s\\n])${propName}\\s*=\\s*`, "g");
+	let match;
+	while ((match = propRe.exec(attrs)) !== null) {
+		const valStart = match.index + match[0].length;
+		const quote = attrs[valStart];
+		if (quote === '"' || quote === "'") {
+			let i = valStart + 1;
+			let escaped = false;
+			for (; i < attrs.length; i += 1) {
+				if (escaped) {
+					escaped = false;
+					continue;
+				}
+				if (attrs[i] === "\\") {
+					escaped = true;
+					continue;
+				}
+				if (attrs[i] === quote) {
+					return attrs.slice(valStart + 1, i);
+				}
+			}
+		} else if (quote === "{") {
+			const balanced = extractBalancedExpr(attrs, valStart);
+			if (!balanced) continue;
+			const trimmed = balanced.expr.trim();
+			if (!trimmed) return undefined;
+			// Fast-path pure JSON literals before falling back to VM eval
+			if (trimmed[0] === '"' || trimmed[0] === "[" || trimmed[0] === "{" || trimmed === "true" || trimmed === "false" || trimmed === "null" || /^-?\d/.test(trimmed)) {
+				try {
+					return JSON.parse(trimmed);
+				} catch {
+					// Fall through to VM eval for JS object literals (unquoted keys, trailing commas, template literals)
+				}
+			}
+			try {
+				return vm.runInContext(`(${trimmed})`, SHARED_VM_CONTEXT, { timeout: 250 });
+			} catch {
+				return undefined;
+			}
+		}
+	}
+	return undefined;
+}
+
+function flattenParams(params, prefix = "", out = []) {
+	if (!Array.isArray(params)) return out;
+	for (const p of params) {
+		if (!p || !p.name) continue;
+		const fullName = prefix ? `${prefix}.${p.name}` : p.name;
+		out.push({ ...p, name: fullName });
+		if (Array.isArray(p.children) && p.children.length) {
+			flattenParams(p.children, fullName, out);
+		}
+	}
+	return out;
 }
 
 function renderParamsTable(title, params) {
-	if (!Array.isArray(params) || !params.length) return [];
+	const flat = flattenParams(params);
+	if (!flat.length) return [];
 	const out = [
 		`### ${title}`,
 		"",
 		"| Parameter | Type | Required | Default | Description |",
 		"| :--- | :--- | :--- | :--- | :--- |",
 	];
-	for (const p of params) {
-		if (!p || !p.name) continue;
+	for (const p of flat) {
 		const req = p.required === true ? "Yes" : p.required === "conditional" ? "Conditional" : "No";
-		const def = p.default !== undefined ? `\`${String(p.default)}\`` : "—";
+		const def = p.default !== undefined && p.default !== "" ? `\`${String(p.default)}\`` : "—";
 		const enumStr = Array.isArray(p.enum) && p.enum.length ? ` Values: ${p.enum.map((v) => `\`${v}\``).join(", ")}.` : "";
-		const desc = `${String(p.description || "").replace(/\s+/g, " ").replace(/\|/g, "\\|")}${enumStr}`.trim();
+		const exampleStr =
+			p.example !== undefined && p.example !== "" && !String(p.description || "").includes(String(p.example))
+				? ` Example: \`${String(p.example)}\`.`
+				: "";
+		const desc = `${String(p.description || "").replace(/\s+/g, " ").replace(/\|/g, "\\|")}${enumStr}${exampleStr}`.trim();
 		out.push(`| \`${p.name}\` | \`${p.type || "string"}\` | ${req} | ${def} | ${desc} |`);
 	}
 	out.push("");
 	return out;
 }
 
-function renderWorkbenchMarkdown(attrs) {
+function resolveWorkbenchEndpoint(attrs) {
 	const method = (evalJsxPropValue(attrs, "method") || "").toUpperCase();
+	const urlProp = evalJsxPropValue(attrs, "url");
 	const apiPath = evalJsxPropValue(attrs, "path") || evalJsxPropValue(attrs, "endpoint") || "";
 	const baseUrl = evalJsxPropValue(attrs, "baseUrl") || "https://api.verifik.co";
+
+	let fullUrl = "";
+	if (typeof urlProp === "string" && urlProp.trim()) {
+		fullUrl = urlProp.trim().startsWith("http")
+			? urlProp.trim()
+			: `${baseUrl.replace(/\/+$/, "")}/${urlProp.trim().replace(/^\/+/, "")}`;
+	} else if (typeof apiPath === "string" && apiPath.trim()) {
+		fullUrl = apiPath.trim().startsWith("http")
+			? apiPath.trim()
+			: `${baseUrl.replace(/\/+$/, "")}/${apiPath.trim().replace(/^\/+/, "")}`;
+	}
+	return { method, fullUrl };
+}
+
+function renderWorkbenchMarkdown(attrs) {
+	const { method, fullUrl } = resolveWorkbenchEndpoint(attrs);
 	const summary = evalJsxPropValue(attrs, "summary");
+	const badges = evalJsxPropValue(attrs, "badges");
 	const headers = evalJsxPropValue(attrs, "headers");
 	const pathParams = evalJsxPropValue(attrs, "pathParams");
 	const queryParams = evalJsxPropValue(attrs, "queryParams");
 	const bodyParams = evalJsxPropValue(attrs, "bodyParams");
 	const paramFootnote = evalJsxPropValue(attrs, "paramFootnote");
+	const sampleParams = evalJsxPropValue(attrs, "sampleParams");
 	const sampleQuery = evalJsxPropValue(attrs, "sampleQuery");
 	const sampleBody = evalJsxPropValue(attrs, "sampleBody");
 	const responses = evalJsxPropValue(attrs, "responses");
 
-	if (!method || !apiPath) return "";
-	const fullUrl = apiPath.startsWith("http") ? apiPath : `${baseUrl}${apiPath.startsWith("/") ? apiPath : `/${apiPath}`}`;
+	if (!method || !fullUrl) return "";
 	const lines = ["", "### Endpoint", "", `**${method}** \`${fullUrl}\``, ""];
 	if (summary) lines.push(summary, "");
+
+	if (Array.isArray(badges) && badges.length) {
+		const badgeLabels = badges
+			.map((b) => (typeof b === "string" ? b : b?.label))
+			.filter(Boolean);
+		if (badgeLabels.length) lines.push(badgeLabels.map((l) => `- ${l}`).join("\n"), "");
+	}
 
 	if (Array.isArray(headers) && headers.length) {
 		lines.push("### Headers", "", "| Name | Value | Required |", "| :--- | :--- | :--- |");
@@ -395,20 +555,25 @@ function renderWorkbenchMarkdown(attrs) {
 	lines.push(...renderParamsTable("Body Parameters", bodyParams));
 	if (paramFootnote) lines.push(paramFootnote, "");
 
-	if (sampleQuery && typeof sampleQuery === "object") {
+	if (sampleParams && typeof sampleParams === "object" && Object.keys(sampleParams).length) {
+		lines.push("### Example Path Parameters", "", "```json", JSON.stringify(sampleParams, null, 2), "```", "");
+	}
+	if (sampleQuery && typeof sampleQuery === "object" && Object.keys(sampleQuery).length) {
 		lines.push("### Example Query", "", "```json", JSON.stringify(sampleQuery, null, 2), "```", "");
 	}
-	if (sampleBody && typeof sampleBody === "object") {
+	if (sampleBody && typeof sampleBody === "object" && Object.keys(sampleBody).length) {
 		lines.push("### Example Request Body", "", "```json", JSON.stringify(sampleBody, null, 2), "```", "");
 	}
 
 	if (Array.isArray(responses) && responses.length) {
 		lines.push("### Sample Responses", "");
-		for (const resp of responses.slice(0, 3)) {
+		for (const resp of responses.slice(0, 5)) {
 			if (!resp || resp.body === undefined) continue;
 			lines.push(`#### ${resp.label || resp.status}`, "");
 			if (resp.description) lines.push(resp.description, "");
-			lines.push("```json", JSON.stringify(resp.body, null, 2), "```", "");
+			const formattedBody =
+				typeof resp.body === "string" ? resp.body : JSON.stringify(resp.body, null, 2);
+			lines.push("```json", formattedBody, "```", "");
 		}
 	}
 
@@ -416,7 +581,7 @@ function renderWorkbenchMarkdown(attrs) {
 }
 
 /**
- * Strips MDX imports/exports, JSON-LD scripts, and JSX component boilerplate
+ * Strips MDX imports/exports, JSON-LD scripts, <Head> wrappers, and JSX component boilerplate
  * while preserving fenced code blocks, headings, endpoint URLs, tables, and prose.
  */
 function stripJsxSegment(segment) {
@@ -429,6 +594,9 @@ function stripJsxSegment(segment) {
 	out = out.replace(/^[ \t]*export\s+(?:const|let|var)\s+[A-Za-z0-9_$]+\s*=\s*\{[\s\S]*?\n\};?[ \t]*$/gm, "");
 	out = out.replace(/^[ \t]*export\s+(?:default|const|let|var|function)\b[^\n]*$/gm, "");
 
+	// Remove <Head>...</Head> blocks (used to wrap JSON-LD scripts safely in React 19)
+	out = out.replace(/<Head\b[^>]*>[\s\S]*?<\/Head>/g, "");
+
 	// Remove JSON-LD <script .../> and <script>...</script>
 	out = out.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
 	out = out.replace(/<script\b[^>]*\/>/gi, "");
@@ -436,14 +604,19 @@ function stripJsxSegment(segment) {
 	// Remove HTML comments
 	out = out.replace(/<!--[\s\S]*?-->/g, "");
 
-	// Convert <ApiEndpointWorkbench ... /> into full Markdown endpoint docs (method, URL, headers, params, samples)
-	out = out.replace(/<ApiEndpointWorkbench\b([\s\S]*?)\/>/g, (_match, attrs) => renderWorkbenchMarkdown(attrs));
+	// Convert <ApiEndpointWorkbench ... /> into full Markdown endpoint docs using balanced JSX scanning
+	const hadWorkbench = out.includes("<ApiEndpointWorkbench");
+	if (hadWorkbench) {
+		out = replaceSelfClosingJsxTag(out, "ApiEndpointWorkbench", renderWorkbenchMarkdown);
+		// Remove hidden/collapsed duplicate endpoint-reference <details> blocks when workbench already emitted Endpoint
+		out = out.replace(/<details\b[^>]*>\s*<summary[^>]*>[^<]*(?:Endpoint|endpoint|Punto final|Punto de acceso|Point de terminaison|Point d'accès|Ponto de acesso|エンドポイント|엔드포인트|端点)[^<]*<\/summary>[\s\S]*?<\/details>/gi, "");
+	}
 
 	// Convert <Card ... /> into clean markdown list items
-	out = out.replace(/<Card\b([\s\S]*?)\/>/g, (_match, attrs) => {
-		const title = (attrs.match(/\btitle\s*=\s*["']([^"']+)["']/) || [])[1];
-		const desc = (attrs.match(/\bdescription\s*=\s*["']([^"']+)["']/) || [])[1];
-		const link = (attrs.match(/\blink\s*=\s*["']([^"']+)["']/) || [])[1];
+	out = replaceSelfClosingJsxTag(out, "Card", (attrs) => {
+		const title = evalJsxPropValue(attrs, "title");
+		const desc = evalJsxPropValue(attrs, "description");
+		const link = evalJsxPropValue(attrs, "link");
 		if (!title) return "";
 		const target = link ? `[${title}](${link})` : `**${title}**`;
 		return desc ? `- ${target}: ${desc}` : `- ${target}`;
@@ -454,7 +627,7 @@ function stripJsxSegment(segment) {
 	out = out.replace(/<\/?TabItem\b[^>]*>/g, "");
 	out = out.replace(/<\/?Tabs\b[^>]*>/g, "");
 
-	// Strip self-closing custom JSX components (PascalCase)
+	// Strip remaining self-closing custom JSX components (PascalCase) safely
 	out = out.replace(/<[A-Z][A-Za-z0-9_]*\b[\s\S]*?\/>/g, "");
 	// Strip opening/closing custom JSX component tags while keeping inner markdown text
 	out = out.replace(/<\/?[A-Z][A-Za-z0-9_]*\b[^>]*>/g, "");
@@ -543,8 +716,9 @@ function detectHttpMethod(rawContent, endpointPath) {
 	const ep = String(endpointPath || "").toLowerCase();
 	const snippet = rawContent.slice(0, 6000);
 
-	// 1. Explicit "**POST** `https://api.verifik.co/..." or "POST https://api.verifik.co/..."
+	// 1. Explicit ApiEndpointWorkbench method="..." or "**POST** `https://api.verifik.co/..."
 	const explicit =
+		snippet.match(/<ApiEndpointWorkbench\b[\s\S]{0,400}?\bmethod\s*=\s*["'](GET|POST|PUT|PATCH|DELETE)["']/i) ||
 		snippet.match(/\*\*(GET|POST|PUT|PATCH|DELETE)\*\*\s+`?https?:\/\/api\.verifik\.co/i) ||
 		snippet.match(/###\s+Endpoint[\s\S]{0,200}?\b(GET|POST|PUT|PATCH|DELETE)\s+https?:\/\//i) ||
 		snippet.match(/\bmethod\s*:\s*["'](GET|POST|PUT|PATCH|DELETE)["']/i) ||
@@ -630,7 +804,7 @@ function generateLlmsTxt(enIndex, sidebar, coverage) {
 		`- [Compact API Endpoint Index (llms-api.txt)](${SITE}/llms-api.txt): Pipe-delimited machine-readable cheat-sheet (\`METHOD | PATH | TITLE | COUNTRY | MD_URL\`) across all documented REST endpoints.`,
 		`- [Root Agent Skill (skill.md)](${SITE}/skill.md): Canonical onboarding skill for Claude Code, Cursor, Codex, Antigravity, and autonomous agents (includes MCP free-discovery safety rules and modular skill links).`,
 		`- [OpenAPI 3.1 Specification (openapi.json)](${SITE}/openapi.json): Valid OpenAPI 3.1.0 spec for Verifik's flagship REST endpoints with \`BearerAuth\` security scheme and server URLs.`,
-		`- **Raw Markdown Mirrors**: Every documentation page is mirrored as clean raw Markdown by appending \`.md\` to its route (for example \`${SITE}/intro.md\`, \`${SITE}/api-reference/overview.md\`, \`${SITE}/identity/colombia.md\`, \`${SITE}/resources/create-a-document-liveness.md\`).`,
+		`- **Raw Markdown Mirrors**: Every documentation page is mirrored as clean raw Markdown by appending \`.md\` to its route (for example \`${SITE}/intro.md\`, \`${SITE}/biometrics.md\`, \`${SITE}/api-reference/overview.md\`, \`${SITE}/identity/colombia.md\`, \`${SITE}/resources/create-a-document-liveness.md\`).`,
 		"",
 		"## Modular Domain Skills",
 		"",
@@ -651,8 +825,10 @@ function generateLlmsTxt(enIndex, sidebar, coverage) {
 		`- Search and test ${countryCount} country verification sources: [SmartCheck Coverage](${SITE}/smartcheck.md)`,
 		`- Launch hosted KYC onboarding: [SmartEnroll](${SITE}/smartenroll.md) and [SmartEnroll API Companion](${SITE}/smartenroll/api-companion.md)`,
 		`- Implement passwordless login, OIDC, passkeys, TOTP MFA, or step-up auth: [SmartAccess](${SITE}/smartaccess.md) and [Step-Up Auth](${SITE}/access/step-up-authentication.md)`,
+		`- Explore the 3-layer anti-fraud stack (HumanID & Face Biometrics -> Document Liveness -> OCR / SmartScan + full CRUD): [Biometrics, HumanID, Document Liveness & OCR Hub](${SITE}/biometrics.md)`,
 		`- Detect document screen replays, printouts, swapped portraits, or digital edits: [Document Liveness](${SITE}/resources/create-a-document-liveness.md)`,
-		`- Run iBeta Level 2 face liveness, 1:1 compare, 1:N search, or ZK HumanAuthn proofs: [Face Liveness](${SITE}/biometrics/liveness.md)`,
+		`- Run iBeta Level 2 face liveness, 1:1 compare, 1:N search, or ZK HumanID proofs: [Face Liveness](${SITE}/biometrics/liveness.md)`,
+		`- Extract structured ID & legal document fields with SmartScan OCR: [Scan Studio](${SITE}/ocr-engines/scan-studio.md), [Scan Agent](${SITE}/ocr-engines/scan-agent.md), and [Scan Prompt](${SITE}/ocr-engines/scan-prompt.md)`,
 		`- Run async queues or chained multi-source PDF reports: [SmartBatch](${SITE}/smart-batch.md) and [SmartReports](${SITE}/smart-reports.md)`,
 		`- Look up any raw API path by URL: [Endpoint URL -> Doc Index](${SITE}/reference/endpoint-doc-index.md)`,
 		"",
@@ -730,12 +906,15 @@ function generateLlmsFullTxt(enIndex, coverage) {
 		"smartenroll/smartenroll-api-companion.md",
 		"smartaccess/smartaccess.md",
 		"access/step-up-authentication.md",
+		"biometrics/overview.mdx",
 		"resources/document-liveness/create-a-document-liveness.mdx",
 		"biometrics/liveness.mdx",
 		"biometrics/compare.mdx",
 		"biometrics/compare-with-liveness.mdx",
 		"smart-scan/smart-scan.md",
 		"ocr-engines/scan-studio.mdx",
+		"ocr-engines/scan-agent.mdx",
+		"ocr-engines/scan-prompt.mdx",
 		"smart-batch/smart-batch.md",
 		"smart-batch/async-queue.md",
 		"smart-reports/smart-reports.mdx",
@@ -843,6 +1022,7 @@ function generateLlmsApiTxt(enIndex, coverage) {
 			const raw = fs.readFileSync(primaryAbs, "utf8");
 			const meta = parseFrontmatter(raw);
 			const apiPath = item.endpointUrl.startsWith("/") ? item.endpointUrl : `/${item.endpointUrl}`;
+			if (apiPath === "/v2/ocr/scan-gpt") continue; // Deduplicated: canonical endpoint is POST /v2/ocr/scan-agent
 			const method = detectHttpMethod(raw, apiPath);
 			const title = (chosenDoc?.title || meta.title || path.basename(item.primaryPath)).replace(/\|/g, "/").trim();
 			const country = detectCountryLabel(apiPath, chosenDoc?.relPath || item.primaryPath);
@@ -854,7 +1034,7 @@ function generateLlmsApiTxt(enIndex, coverage) {
 				route = normalizeRouteSlug(parsed.pathname);
 			}
 
-			const key = `${method} ${apiPath}`;
+			const key = `${method} ${(apiPath.replace(/\/+$/, "") || "/").toLowerCase()}`;
 			if (seenPaths.has(key)) continue;
 			seenPaths.add(key);
 
@@ -868,9 +1048,110 @@ function generateLlmsApiTxt(enIndex, coverage) {
 		}
 	}
 
-	// Ensure flagship endpoints that may not use fenced ### Endpoint blocks are always included
+	// Also scan all canonical English docs for <ApiEndpointWorkbench ... /> so llms-api.txt never drops migrated endpoints
+	const sortedDocs = [...enIndex.byId.values()].sort((a, b) => Number(b.inSidebar) - Number(a.inSidebar));
+	for (const doc of sortedDocs) {
+		if (doc.unlisted) continue;
+		const raw = fs.readFileSync(doc.absPath, "utf8");
+		if (!raw.includes("<ApiEndpointWorkbench")) continue;
+		let extracted = null;
+		replaceSelfClosingJsxTag(raw, "ApiEndpointWorkbench", (attrs) => {
+			if (!extracted) {
+				const ep = resolveWorkbenchEndpoint(attrs);
+				if (ep.method && ep.fullUrl) extracted = ep;
+			}
+			return "";
+		});
+		if (!extracted) continue;
+		let apiPath = extracted.fullUrl;
+		try {
+			apiPath = new URL(extracted.fullUrl).pathname;
+		} catch {
+			apiPath = extracted.fullUrl.replace(/^https?:\/\/[^/]+/, "");
+		}
+		apiPath = apiPath.startsWith("/") ? apiPath : `/${apiPath}`;
+		if (apiPath === "/v2/ocr/scan-gpt") continue;
+
+		let route = doc.route;
+		const overrideUrl = canonicalOverrides[`${route}/`];
+		if (overrideUrl) {
+			const parsed = new URL(overrideUrl);
+			route = normalizeRouteSlug(parsed.pathname);
+		}
+
+		const key = `${extracted.method} ${(apiPath.replace(/\/+$/, "") || "/").toLowerCase()}`;
+		if (seenPaths.has(key)) continue;
+		seenPaths.add(key);
+
+		rows.push({
+			method: extracted.method,
+			apiPath,
+			title: String(doc.title || doc.id).replace(/\|/g, "/").trim(),
+			country: detectCountryLabel(apiPath, doc.relPath),
+			mdUrl: routeToMdUrl(route),
+		});
+	}
+
+	// Ensure flagship & Wave 2 CRUD endpoints are always included with exact HTTP methods
 	const flagshipFallbacks = [
+		// Layer 1A: HumanID & Face Biometrics
+		{ method: "POST", apiPath: "/v2/human-id/encrypt", title: "HumanID — Encrypt Zero-Knowledge Face Proof", country: "Global", route: "/biometrics/humanID-encrypt" },
+		{ method: "POST", apiPath: "/v2/human-id/encrypt-qr-code", title: "HumanID — Encrypt QR Code Proof", country: "Global", route: "/biometrics/humanID-encrypt-qr-code" },
+		{ method: "POST", apiPath: "/v2/human-id/decrypt", title: "HumanID — Decrypt Zero-Knowledge Face Proof", country: "Global", route: "/biometrics/humanID-decrypt" },
+		{ method: "POST", apiPath: "/v2/human-id/preview", title: "HumanID — Preview Zero-Knowledge Face Proof", country: "Global", route: "/biometrics/humanID-preview" },
+		{ method: "POST", apiPath: "/v2/face-recognition/liveness", title: "Face Liveness Detection (iBeta Level 2)", country: "Global", route: "/biometrics/liveness" },
+		{ method: "POST", apiPath: "/v2/face-recognition/liveness-score", title: "Face Liveness Score", country: "Global", route: "/biometrics/liveness-score" },
+		{ method: "POST", apiPath: "/v2/face-recognition/compare", title: "1:1 Face Compare", country: "Global", route: "/biometrics/compare" },
+		{ method: "POST", apiPath: "/v2/face-recognition/compare-live", title: "Compare Live Face", country: "Global", route: "/biometrics/compare-live" },
+		{ method: "POST", apiPath: "/v2/face-recognition/compare-with-liveness", title: "Compare with Liveness", country: "Global", route: "/biometrics/compare-with-liveness" },
+		{ method: "POST", apiPath: "/v2/face-recognition/search", title: "1:N Face Search", country: "Global", route: "/biometrics/search" },
+		{ method: "POST", apiPath: "/v2/face-recognition/search-live-face", title: "Search Live Face", country: "Global", route: "/biometrics/search-live-face" },
+		{ method: "POST", apiPath: "/v2/face-recognition/search-active-user", title: "Search Active User", country: "Global", route: "/biometrics/search-active-user" },
+		{ method: "POST", apiPath: "/v2/face-recognition/search/crops", title: "Search Face Crops", country: "Global", route: "/biometrics/search-crops" },
+		{ method: "POST", apiPath: "/v2/face-recognition/verify", title: "Verify Face", country: "Global", route: "/biometrics/verify-face" },
+		{ method: "POST", apiPath: "/v2/face-recognition/face-validation", title: "Face Validation", country: "Global", route: "/biometrics/face-validation" },
+		// Layer 1B: Persons CRUD
+		{ method: "POST", apiPath: "/v2/face-recognition/persons", title: "Create a Person", country: "Global", route: "/resources/create-a-person" },
+		{ method: "POST", apiPath: "/v2/face-recognition/persons/search-live-face", title: "Create a Person with Liveness", country: "Global", route: "/resources/create-a-person-with-liveness" },
+		{ method: "GET", apiPath: "/v2/face-recognition/persons", title: "List All Persons", country: "Global", route: "/resources/list-all-persons" },
+		{ method: "GET", apiPath: "/v2/face-recognition/persons/lookup", title: "Lookup a Person", country: "Global", route: "/resources/lookup-a-person" },
+		{ method: "GET", apiPath: "/v2/face-recognition/persons/{id}", title: "Retrieve a Person", country: "Global", route: "/resources/retrieve-a-person" },
+		{ method: "PUT", apiPath: "/v2/face-recognition/persons/{id}", title: "Update a Person", country: "Global", route: "/resources/persons/update-a-person" },
+		{ method: "DELETE", apiPath: "/v2/face-recognition/persons/{id}", title: "Delete a Person", country: "Global", route: "/resources/persons/delete-a-person" },
+		// Layer 1C: Collections CRUD
+		{ method: "POST", apiPath: "/v2/face-recognition/collections", title: "Create a Collection", country: "Global", route: "/resources/create-a-collection" },
+		{ method: "GET", apiPath: "/v2/face-recognition/collections", title: "List All Collections", country: "Global", route: "/resources/list-all-collections" },
+		{ method: "GET", apiPath: "/v2/face-recognition/collections/{id}", title: "Retrieve a Collection", country: "Global", route: "/resources/retrieve-a-collection" },
+		{ method: "PUT", apiPath: "/v2/face-recognition/collections/{id}", title: "Update a Collection", country: "Global", route: "/resources/update-a-collection" },
+		{ method: "DELETE", apiPath: "/v2/face-recognition/collections/{id}", title: "Delete a Collection", country: "Global", route: "/resources/delete-a-collection" },
+		// Layer 1D: Biometric Validations CRUD
+		{ method: "POST", apiPath: "/v2/biometric-validations", title: "Create a Biometric Validation", country: "Global", route: "/resources/create-a-biometric-validation" },
+		{ method: "GET", apiPath: "/v2/biometric-validations", title: "List All Biometric Validations", country: "Global", route: "/resources/list-all-biometric-validations" },
+		{ method: "GET", apiPath: "/v2/biometric-validations/{id}", title: "Retrieve a Biometric Validation", country: "Global", route: "/resources/retrieve-a-biometric-validation" },
+		{ method: "PUT", apiPath: "/v2/biometric-validations/{id}", title: "Update a Biometric Validation", country: "Global", route: "/resources/update-a-biometric-validation" },
+		{ method: "DELETE", apiPath: "/v2/biometric-validations/{id}", title: "Delete a Biometric Validation", country: "Global", route: "/resources/delete-a-biometric-validation" },
+		// Layer 2: Document Liveness CRUD (immutable records: POST, GET, GET ALL, DELETE)
 		{ method: "POST", apiPath: "/v2/document-liveness", title: "Create a Document Liveness Validation", country: "Global", route: "/resources/create-a-document-liveness" },
+		{ method: "GET", apiPath: "/v2/document-liveness", title: "List All Document Liveness Validations", country: "Global", route: "/resources/list-all-document-liveness" },
+		{ method: "GET", apiPath: "/v2/document-liveness/{id}", title: "Retrieve a Document Liveness Validation", country: "Global", route: "/resources/retrieve-a-document-liveness" },
+		{ method: "DELETE", apiPath: "/v2/document-liveness/{id}", title: "Delete a Document Liveness Validation", country: "Global", route: "/resources/delete-a-document-liveness" },
+		// Layer 3A: Document Scanning & OCR (SmartScan)
+		{ method: "POST", apiPath: "/v3/ocr/scan-studio", title: "Scan Studio (Structured Document OCR)", country: "Global", route: "/ocr-engines/scan-studio" },
+		{ method: "POST", apiPath: "/v2/ocr/scan-agent", title: "Scan Agent (AI Document Extraction)", country: "Global", route: "/ocr-engines/scan-agent" },
+		{ method: "POST", apiPath: "/v2/ocr/scan-prompt", title: "Scan Prompt (Prompt-Based Extraction)", country: "Global", route: "/ocr-engines/scan-prompt" },
+		{ method: "POST", apiPath: "/v2/ocr/scan-prompt/template", title: "Create a Scan Prompt Template", country: "Global", route: "/ocr-engines/scan-prompt/create-a-scan-prompt-template" },
+		{ method: "GET", apiPath: "/v2/ocr/scan-prompt/templates", title: "List Scan Prompt Templates", country: "Global", route: "/ocr-engines/scan-prompt/list-of-scan-prompt-templates" },
+		{ method: "PUT", apiPath: "/v2/ocr/scan-prompt/template/{id}", title: "Update a Scan Prompt Template", country: "Global", route: "/ocr-engines/scan-prompt/update-a-scan-prompt-template" },
+		{ method: "DELETE", apiPath: "/v2/ocr/scan-prompt/template/{id}", title: "Delete a Scan Prompt Template", country: "Global", route: "/ocr-engines/scan-prompt/delete-a-scan-prompt-template" },
+		// Layer 3B: Document Validations CRUD
+		{ method: "POST", apiPath: "/v2/document-validations", title: "Create a Document Validation", country: "Global", route: "/resources/create-a-document-validation" },
+		{ method: "POST", apiPath: "/v2/document-validations/app-registration", title: "Create an App Registration Document Validation", country: "Global", route: "/resources/document-validations/create-an-app-registration-document-validation" },
+		{ method: "GET", apiPath: "/v2/document-validations", title: "List All Document Validations", country: "Global", route: "/resources/list-all-document-validations" },
+		{ method: "GET", apiPath: "/v2/document-validations/{id}", title: "Retrieve a Document Validation", country: "Global", route: "/resources/retrieve-a-document-validation" },
+		{ method: "PUT", apiPath: "/v2/document-validations/{id}", title: "Update a Document Validation", country: "Global", route: "/resources/update-a-document-validation" },
+		{ method: "PUT", apiPath: "/v2/document-validations/{id}/validate", title: "Validate a Document Validation", country: "Global", route: "/resources/create-a-name-validation" },
+		{ method: "DELETE", apiPath: "/v2/document-validations/{id}", title: "Delete a Document Validation", country: "Global", route: "/resources/delete-a-document-validation" },
+		// Platform & Account
 		{ method: "POST", apiPath: "/v3/auth/step-up", title: "Create Action-Bound Step-Up Challenge", country: "Global", route: "/access/step-up-authentication" },
 		{ method: "POST", apiPath: "/v3/auth/step-up/verify", title: "Verify Step-Up Proof Token", country: "Global", route: "/access/step-up-authentication" },
 		{ method: "GET", apiPath: "/v2/clients/me", title: "Retrieve Account Information", country: "Global", route: "/clients/account-information" },
@@ -880,7 +1161,7 @@ function generateLlmsApiTxt(enIndex, coverage) {
 	];
 
 	for (const fb of flagshipFallbacks) {
-		const key = `${fb.method} ${fb.apiPath}`;
+		const key = `${fb.method} ${(fb.apiPath.replace(/\/+$/, "") || "/").toLowerCase()}`;
 		if (seenPaths.has(key)) continue;
 		seenPaths.add(key);
 		rows.push({
@@ -936,6 +1217,8 @@ Every successful verification response returns a signed envelope (\`{ id, data, 
    - **Hosted MCP (recommended — Claude Code, Cursor, VS Code, Windsurf)**: Streamable HTTP at \`https://mcp.verifik.co/mcp\` with \`Authorization: Bearer <VERIFIK_API_TOKEN>\`.
    - **Local stdio MCP**: \`npx -y @verifik/mcp\` with \`VERIFIK_API_TOKEN\` and \`VERIFIK_API_BASE=https://api.verifik.co\`.
    - **SmartReports MCP** (SmartReports workflows only): \`https://ai.verifik.co/mcp\`.
+   - Create tokens in Smart-Agent API Tokens: \`https://ai.verifik.co/settings/api-key\`
+   - Test catalog checks interactively: \`https://ai.verifik.co/postman\` (Playground) · \`https://ai.verifik.co/chat\` (SmartCheck AI Chat)
    - Guide & interactive config generator: \`${SITE}/ai/mcp.md\`
 
 ## 2. Base URLs & Surfaces
@@ -955,18 +1238,22 @@ Every successful verification response returns a signed envelope (\`{ id, data, 
 - **Fetch scores & results**: \`GET /v2/app-registrations/{id}?populates[]=compareFaceVerification,documentValidation,informationValidation\`.
 - **Action-bound Step-Up Auth (AAL2)**: \`POST /v3/auth/step-up\` -> user completes Passkey/TOTP -> verify ES256 JWKS proof via \`POST /v3/auth/step-up/verify\` or offline at \`https://api.verifik.co/.well-known/jwks.json\`.
 
-### Document Liveness (Anti-Spoofing)
-- **Endpoint**: \`POST /v2/document-liveness\`
-- **Pipelines** (at least one \`true\` required): \`validateScreenReplay\`, \`validatePrintedCopy\`, \`validatePortraitSubstitution\`, \`validateDigitalManipulation\`.
-- **Calibrations**: \`SOFT\` (>=0.35), \`REGULAR\` (>=0.50, default), \`HARD\` (>=0.70) per pipeline.
-- **AI Forensic Report**: \`includeForensicReport: true\` is **$0.00 extra cost** (latency ~1s -> ~6s). Zero charge on \`4xx\`, \`503\`, timeouts, or disconnects.
+### 3-Layer Anti-Fraud Stack (HumanID & Biometrics -> Document Liveness -> OCR / SmartScan)
+Read the unified overview hub at \`${SITE}/biometrics.md\`:
 
-### Biometrics (iBeta Level 2) & SmartScan OCR
-- **Face Liveness**: \`POST /v2/face-recognition/liveness\` (\`image\`, \`os\`: \`DESKTOP\`|\`IOS\`|\`ANDROID\`, \`liveness_min_score\`)
-- **1:1 Face Compare**: \`POST /v2/face-recognition/compare\` (\`probe\`, \`gallery\`, \`search_mode\`: \`FAST\`|\`ACCURATE\`)
-- **Compare + Liveness**: \`POST /v2/face-recognition/compare-with-liveness\`
-- **1:N Face Search**: \`POST /v2/face-recognition/search\` (\`images\`, \`collection_id\`, \`min_score\`)
-- **SmartScan OCR**: \`POST /v3/ocr/scan-studio\`, \`POST /v2/ocr/scan-gpt\`, \`POST /v2/ocr/scan-prompt\`
+1. **Layer 1 — HumanID & Face Biometrics**:
+   - **HumanID (ZK Face Proofs)**: \`POST /v2/human-id/encrypt\`, \`POST /v2/human-id/encrypt-qr-code\`, \`POST /v2/human-id/decrypt\`, \`POST /v2/human-id/preview\`
+   - **Face Recognition (iBeta Level 2)**: \`POST /v2/face-recognition/liveness\`, \`POST /v2/face-recognition/liveness-score\`, \`POST /v2/face-recognition/compare\`, \`POST /v2/face-recognition/compare-live\`, \`POST /v2/face-recognition/compare-with-liveness\`, \`POST /v2/face-recognition/search\`, \`POST /v2/face-recognition/search-live-face\`, \`POST /v2/face-recognition/search-active-user\`, \`POST /v2/face-recognition/search/crops\`, \`POST /v2/face-recognition/verify\`, \`POST /v2/face-recognition/face-validation\`
+   - **Persons CRUD**: \`POST /v2/face-recognition/persons\`, \`POST /v2/face-recognition/persons/search-live-face\`, \`GET /v2/face-recognition/persons\`, \`GET /v2/face-recognition/persons/lookup\`, \`GET /v2/face-recognition/persons/{id}\`, \`PUT /v2/face-recognition/persons/{id}\`, \`DELETE /v2/face-recognition/persons/{id}\`
+   - **Collections CRUD**: \`POST /v2/face-recognition/collections\`, \`GET /v2/face-recognition/collections\`, \`GET /v2/face-recognition/collections/{id}\`, \`PUT /v2/face-recognition/collections/{id}\`, \`DELETE /v2/face-recognition/collections/{id}\`
+   - **Biometric Validations CRUD**: \`POST /v2/biometric-validations\`, \`GET /v2/biometric-validations\`, \`GET /v2/biometric-validations/{id}\`, \`PUT /v2/biometric-validations/{id}\`, \`DELETE /v2/biometric-validations/{id}\`
+2. **Layer 2 — Document Liveness (Anti-Spoofing)**:
+   - **Create**: \`POST /v2/document-liveness\` — pipelines (at least one \`true\` required): \`validateScreenReplay\`, \`validatePrintedCopy\`, \`validatePortraitSubstitution\`, \`validateDigitalManipulation\`; calibrations \`SOFT\` (>=0.35) / \`REGULAR\` (>=0.50) / \`HARD\` (>=0.70); \`includeForensicReport: true\` is **$0.00 extra cost** (~1s -> ~6s); zero charge on \`4xx\`, \`503\`, timeouts, or disconnects.
+   - **CRUD (immutable forensic records — no \`PUT\`)**: \`GET /v2/document-liveness\`, \`GET /v2/document-liveness/{id}\`, \`DELETE /v2/document-liveness/{id}\`.
+3. **Layer 3 — Document Scanning & OCR (SmartScan)**:
+   - **OCR Engines**: \`POST /v3/ocr/scan-studio\`, \`POST /v2/ocr/scan-agent\` (canonical Scan Agent; legacy \`/v2/ocr/scan-gpt\` alias), \`POST /v2/ocr/scan-prompt\`
+   - **Scan Prompt Templates CRUD**: \`POST /v2/ocr/scan-prompt/template\`, \`GET /v2/ocr/scan-prompt/templates\`, \`PUT /v2/ocr/scan-prompt/template/{id}\`, \`DELETE /v2/ocr/scan-prompt/template/{id}\`
+   - **Document Validations CRUD**: \`POST /v2/document-validations\`, \`POST /v2/document-validations/app-registration\`, \`GET /v2/document-validations\`, \`GET /v2/document-validations/{id}\`, \`PUT /v2/document-validations/{id}\`, \`PUT /v2/document-validations/{id}/validate\`, \`DELETE /v2/document-validations/{id}\`
 
 ### SmartBatch & SmartReports
 - **Inspect presets (free)**: \`GET /v2/smart-batch-presets\` (returns schema + \`estimatedCreditsPerRow\`)
@@ -1049,11 +1336,14 @@ Use this skill when building user onboarding with document capture, OCR, Documen
 
 ## Reference Docs (Markdown Mirrors)
 
+- SmartEnroll Projects Console: \`https://ai.verifik.co/smart-enroll/projects\`
+- Webhooks Console: \`https://ai.verifik.co/smart-monitor/webhooks\`
+- Data Retention Settings: \`https://ai.verifik.co/settings/data-retention\`
 - SmartEnroll Guide: \`${SITE}/smartenroll.md\`
 - SmartEnroll API Companion: \`${SITE}/smartenroll/api-companion.md\`
 - Create App Registration: \`${SITE}/resources/app-registrations/create-an-app-registration.md\`
 - Resend Link: \`${SITE}/resources/app-registrations/resend-an-app-registration-link.md\`
-- SmartEnroll Webhooks: \`${SITE}/resources/webhooks/smart-enroll-kyc-webhooks.md\`
+- SmartEnroll Webhooks: \`${SITE}/resources/smart-enroll-kyc-webhooks.md\`
 - Data Retention Overview: \`${SITE}/resources/data-retention/data-retention-overview.md\`
 `,
 
@@ -1130,6 +1420,17 @@ Headers:
 
 **Important:** At least one \`validate*\` boolean must be \`true\`, or the API returns \`409 Conflict\`.
 
+## Document Liveness CRUD (Immutable Forensic Records)
+
+Document Liveness records are immutable audit proofs (no \`PUT\` endpoint in backend):
+
+| Operation | Method & Path | Doc Mirror |
+| :--- | :--- | :--- |
+| Create Validation | \`POST /v2/document-liveness\` | \`${SITE}/resources/create-a-document-liveness.md\` |
+| Retrieve Validation | \`GET /v2/document-liveness/{id}\` | \`${SITE}/resources/retrieve-a-document-liveness.md\` |
+| List All Validations | \`GET /v2/document-liveness\` | \`${SITE}/resources/list-all-document-liveness.md\` |
+| Delete Validation | \`DELETE /v2/document-liveness/{id}\` | \`${SITE}/resources/delete-a-document-liveness.md\` |
+
 ## Billing & Reliability Guarantees
 
 - Billed per enabled pipeline. \`includeForensicReport: true\` is **$0.00 extra**.
@@ -1138,45 +1439,106 @@ Headers:
 
 ## Reference Docs (Markdown Mirrors)
 
-- Document Liveness Endpoint: \`${SITE}/resources/create-a-document-liveness.md\`
+- Biometrics, HumanID, Document Liveness & OCR Hub: \`${SITE}/biometrics.md\`
 - Document Liveness Overview: \`${SITE}/resources/document-liveness.md\`
+- Document Liveness Endpoint: \`${SITE}/resources/create-a-document-liveness.md\`
+- Scoring & Forensics: \`${SITE}/resources/document-liveness/scoring-and-forensics.md\`
 `,
 
 		"verifik-biometrics-liveness.md": `---
 name: verifik-biometrics-liveness
-description: Implement iBeta Level 2 passive face liveness, 1:1 face comparison, combined compare-with-liveness, 1:N face search, and ZK HumanAuthn proofs.
-docs: ${SITE}/biometrics/liveness.md
+description: Master Verifik's 3-layer anti-fraud stack — HumanID ZK face proofs & iBeta Level 2 Face Biometrics (with Persons, Collections & Biometric Validations CRUD), Document Liveness CRUD, and SmartScan OCR & Document Validations CRUD.
+docs: ${SITE}/biometrics.md
 ---
 
-# Verifik Biometrics & Face Recognition Skill
+# Verifik Biometrics, HumanID, Document Liveness & OCR Skill
 
-Use this skill when verifying live human presence, matching selfies against ID document portraits, deduplicating users with 1:N search, or issuing privacy-preserving ZK proofs.
+Use this skill when building Verifik's full 3-layer identity anti-fraud pipeline (**HumanID & Face Biometrics → Document Liveness → Document Scanning & OCR**) or managing Persons, Collections, Biometric Validations, Document Liveness records, and Document Validations.
 
-## Primary Endpoints (\`https://api.verifik.co\`)
+Hub Overview: \`${SITE}/biometrics.md\`
 
-| Capability | Endpoint | Key Body Fields |
+## Layer 1 — HumanID & Face Biometrics (\`https://api.verifik.co\`)
+
+### HumanID (Zero-Knowledge Face Proofs)
+| Operation | Method & Path | Doc Mirror |
 | :--- | :--- | :--- |
-| Passive Face Liveness (iBeta Level 2) | \`POST /v2/face-recognition/liveness\` | \`image\` (base64 or \`https://\`), \`os\` (\`DESKTOP\` \\| \`IOS\` \\| \`ANDROID\`), \`liveness_min_score\` (e.g. \`0.65\`) |
-| 1:1 Face Compare | \`POST /v2/face-recognition/compare\` | \`probe\` (\`string[]\`), \`gallery\` (\`string[]\`), \`search_mode\` (\`FAST\` \\| \`ACCURATE\`), \`compare_min_score\` (e.g. \`0.85\`) |
-| Combined Compare + Liveness | \`POST /v2/face-recognition/compare-with-liveness\` | \`probe\` (\`string\`), \`gallery\` (\`string[]\`), \`search_mode\`, \`liveness_min_score\`, \`compare_min_score\` |
+| Encrypt ZK Face Proof | \`POST /v2/human-id/encrypt\` | \`${SITE}/biometrics/humanID-encrypt.md\` |
+| Encrypt QR Code Proof | \`POST /v2/human-id/encrypt-qr-code\` | \`${SITE}/biometrics/humanID-encrypt-qr-code.md\` |
+| Decrypt ZK Face Proof | \`POST /v2/human-id/decrypt\` | \`${SITE}/biometrics/humanID-decrypt.md\` |
+| Preview ZK Face Proof | \`POST /v2/human-id/preview\` | \`${SITE}/biometrics/humanID-preview.md\` |
+
+### Face Recognition (iBeta Level 2)
+| Capability | Method & Path | Key Body Fields |
+| :--- | :--- | :--- |
+| Passive Face Liveness | \`POST /v2/face-recognition/liveness\` | \`image\` (base64 or \`https://\`), \`os\` (\`DESKTOP\` \\| \`IOS\` \\| \`ANDROID\`), \`liveness_min_score\` |
+| Liveness Score | \`POST /v2/face-recognition/liveness-score\` | \`image\`, \`os\` |
+| 1:1 Face Compare | \`POST /v2/face-recognition/compare\` | \`probe\` (\`string[]\`), \`gallery\` (\`string[]\`), \`search_mode\` (\`FAST\` \\| \`ACCURATE\`), \`compare_min_score\` |
+| Compare Live | \`POST /v2/face-recognition/compare-live\` | \`probe\`, \`gallery\`, \`os\` |
+| Combined Compare + Liveness | \`POST /v2/face-recognition/compare-with-liveness\` | \`probe\`, \`gallery\` (\`string[]\`), \`search_mode\`, \`liveness_min_score\`, \`compare_min_score\` |
 | 1:N Face Search | \`POST /v2/face-recognition/search\` | \`images\` (\`string[]\`), \`collection_id\`, \`min_score\`, \`search_mode\`, \`max_results\` |
-| Create Collection | \`POST /v2/face-recognition/collections\` | \`name\`, \`description\` |
-| Create Person | \`POST /v2/face-recognition/persons\` | \`name\`, \`images\`, \`collection_id\` |
-| Delete Person (Destructive) | \`DELETE /v2/face-recognition/persons/{id}\` | Requires \`confirm: true\` in MCP and explicit user confirmation |
+| Search Live Face | \`POST /v2/face-recognition/search-live-face\` | \`image\`, \`os\`, \`collection_id\`, \`liveness_min_score\`, \`min_score\` |
+| Search Active User | \`POST /v2/face-recognition/search-active-user\` | \`image\`, \`collection_id\` |
+| Search Face Crops | \`POST /v2/face-recognition/search/crops\` | \`image\`, \`collection_id\` |
+| Verify Face | \`POST /v2/face-recognition/verify\` | \`image\`, \`person_id\` |
+| Face Validation | \`POST /v2/face-recognition/face-validation\` | \`image\` |
+
+### Persons CRUD (\`/v2/face-recognition/persons\`)
+- \`POST /v2/face-recognition/persons\` — Create a Person (\`${SITE}/resources/create-a-person.md\`)
+- \`POST /v2/face-recognition/persons/search-live-face\` — Create a Person with Liveness (\`${SITE}/resources/create-a-person-with-liveness.md\`)
+- \`GET /v2/face-recognition/persons\` — List All Persons (\`${SITE}/resources/list-all-persons.md\`)
+- \`GET /v2/face-recognition/persons/lookup\` — Lookup a Person (\`${SITE}/resources/lookup-a-person.md\`)
+- \`GET /v2/face-recognition/persons/{id}\` — Retrieve a Person (\`${SITE}/resources/retrieve-a-person.md\`)
+- \`PUT /v2/face-recognition/persons/{id}\` — Update a Person (\`${SITE}/resources/persons/update-a-person.md\`)
+- \`DELETE /v2/face-recognition/persons/{id}\` — Delete a Person (destructive; requires \`confirm: true\` in MCP) (\`${SITE}/resources/persons/delete-a-person.md\`)
+
+### Collections CRUD (\`/v2/face-recognition/collections\`)
+- \`POST /v2/face-recognition/collections\` — Create a Collection (\`${SITE}/resources/create-a-collection.md\`)
+- \`GET /v2/face-recognition/collections\` — List All Collections (\`${SITE}/resources/list-all-collections.md\`)
+- \`GET /v2/face-recognition/collections/{id}\` — Retrieve a Collection (\`${SITE}/resources/retrieve-a-collection.md\`)
+- \`PUT /v2/face-recognition/collections/{id}\` — Update a Collection (\`${SITE}/resources/update-a-collection.md\`)
+- \`DELETE /v2/face-recognition/collections/{id}\` — Delete a Collection (\`${SITE}/resources/delete-a-collection.md\`)
+
+### Biometric Validations CRUD (\`/v2/biometric-validations\`)
+- \`POST /v2/biometric-validations\` — Create (\`${SITE}/resources/create-a-biometric-validation.md\`)
+- \`GET /v2/biometric-validations\` — List All (\`${SITE}/resources/list-all-biometric-validations.md\`)
+- \`GET /v2/biometric-validations/{id}\` — Retrieve (\`${SITE}/resources/retrieve-a-biometric-validation.md\`)
+- \`PUT /v2/biometric-validations/{id}\` — Update (\`${SITE}/resources/update-a-biometric-validation.md\`)
+- \`DELETE /v2/biometric-validations/{id}\` — Delete (\`${SITE}/resources/delete-a-biometric-validation.md\`)
+
+## Layer 2 — Document Liveness CRUD (\`/v2/document-liveness\`)
+
+Immutable forensic anti-spoofing records (\`POST\`, \`GET\`, \`GET ALL\`, \`DELETE\` — no \`PUT\`):
+- \`POST /v2/document-liveness\` — Create validation (\`validateScreenReplay\`, \`validatePrintedCopy\`, \`validatePortraitSubstitution\`, \`validateDigitalManipulation\`, \`includeForensicReport\`)
+- \`GET /v2/document-liveness\` — List All validations
+- \`GET /v2/document-liveness/{id}\` — Retrieve validation
+- \`DELETE /v2/document-liveness/{id}\` — Delete validation
+
+## Layer 3 — Document Scanning & OCR (SmartScan)
+
+### OCR Engines & Prompt Templates CRUD
+- \`POST /v3/ocr/scan-studio\` — Structured ID & document OCR (\`${SITE}/ocr-engines/scan-studio.md\`)
+- \`POST /v2/ocr/scan-agent\` — Canonical Scan Agent AI document extraction (\`${SITE}/ocr-engines/scan-agent.md\`)
+- \`POST /v2/ocr/scan-prompt\` — Prompt-based extraction (\`${SITE}/ocr-engines/scan-prompt.md\`)
+- \`POST /v2/ocr/scan-prompt/template\` — Create template (\`${SITE}/ocr-engines/scan-prompt/create-a-scan-prompt-template.md\`)
+- \`GET /v2/ocr/scan-prompt/templates\` — List templates (\`${SITE}/ocr-engines/scan-prompt/list-of-scan-prompt-templates.md\`)
+- \`PUT /v2/ocr/scan-prompt/template/{id}\` — Update template (\`${SITE}/ocr-engines/scan-prompt/update-a-scan-prompt-template.md\`)
+- \`DELETE /v2/ocr/scan-prompt/template/{id}\` — Delete template (\`${SITE}/ocr-engines/scan-prompt/delete-a-scan-prompt-template.md\`)
+
+### Document Validations CRUD (\`/v2/document-validations\`)
+- \`POST /v2/document-validations\` — Create (\`${SITE}/resources/create-a-document-validation.md\`)
+- \`POST /v2/document-validations/app-registration\` — Create for App Registration (\`${SITE}/resources/document-validations/create-an-app-registration-document-validation.md\`)
+- \`GET /v2/document-validations\` — List All (\`${SITE}/resources/list-all-document-validations.md\`)
+- \`GET /v2/document-validations/{id}\` — Retrieve (\`${SITE}/resources/retrieve-a-document-validation.md\`)
+- \`PUT /v2/document-validations/{id}\` — Update (\`${SITE}/resources/update-a-document-validation.md\`)
+- \`PUT /v2/document-validations/{id}/validate\` — Validate document/name (\`${SITE}/resources/create-a-name-validation.md\`)
+- \`DELETE /v2/document-validations/{id}\` — Delete (\`${SITE}/resources/delete-a-document-validation.md\`)
 
 ## Best Practices
 
-1. Prefer \`POST /v2/face-recognition/compare-with-liveness\` in KYC flows so selfie liveness and ID portrait matching happen atomically in one call.
-2. Image URLs must be \`https://\` (no \`http://\` or private/localhost IPs). Prefer Base64 from your backend if images live in private buckets.
-3. Never log Base64 face images or biometric templates.
-4. For privacy-preserving proof-of-humanity without storing biometrics, inspect ZK **HumanAuthn**: \`${SITE}/biometrics/humanauthn.md\`.
-
-## Reference Docs (Markdown Mirrors)
-
-- Face Liveness: \`${SITE}/biometrics/liveness.md\`
-- 1:1 Compare: \`${SITE}/biometrics/compare.md\`
-- Compare with Liveness: \`${SITE}/biometrics/compare-with-liveness.md\`
-- 1:N Search: \`${SITE}/biometrics/search.md\`
+1. Run **OCR (\`POST /v3/ocr/scan-studio\`) + Document Liveness (\`POST /v2/document-liveness\`)** before calling national registries so spoofed IDs are rejected immediately.
+2. Prefer \`POST /v2/face-recognition/compare-with-liveness\` in KYC flows so selfie liveness and ID portrait matching happen atomically in one call.
+3. Image URLs must be \`https://\` (no \`http://\` or private/localhost IPs). Never log Base64 face/document images or biometric templates.
+4. For privacy-preserving proof-of-humanity without storing raw biometrics, use **HumanID** (\`${SITE}/biometrics/humanauthn.md\`).
 `,
 
 		"verifik-smartaccess-auth.md": `---
@@ -1211,6 +1573,7 @@ Use this skill when adding passwordless authentication, OIDC SSO, or cryptograph
 
 ## Reference Docs (Markdown Mirrors)
 
+- SmartAccess Projects Console: \`https://ai.verifik.co/smart-access/projects\`
 - SmartAccess Overview: \`${SITE}/smartaccess.md\`
 - Step-Up Authentication API: \`${SITE}/access/step-up-authentication.md\`
 - OIDC & JWKS: \`${SITE}/access/oidc-and-jwks.md\`
@@ -1246,6 +1609,8 @@ Use this skill when chaining multiple country/compliance checks into one workflo
 
 ## Reference Docs (Markdown Mirrors)
 
+- SmartReports PDF Builder: \`https://ai.verifik.co/smart-reports/builder\`
+- SmartBatch Runs & Configs: \`https://ai.verifik.co/smart-reports/batch\`
 - SmartReports Guide: \`${SITE}/smart-reports.md\`
 - Run a SmartReport: \`${SITE}/smart-reports/run-a-smart-report.md\`
 - Headless API Guide: \`${SITE}/smart-reports/headless-api-guide.md\`
@@ -1296,6 +1661,8 @@ Use this skill when connecting an AI coding assistant or autonomous agent to Ver
 
 ## Reference Docs (Markdown Mirrors)
 
+- Create an API Token: \`https://ai.verifik.co/settings/api-key\`
+- SmartCheck API Playground: \`https://ai.verifik.co/postman\`
 - AI & MCP Guide + Interactive Config Builder: \`${SITE}/ai/mcp.md\`
 - Agent Skills Hub: \`${SITE}/ai/skills.md\`
 `,
@@ -1353,9 +1720,14 @@ function generateOpenApiSpec(coverage) {
 		security: [{ BearerAuth: [] }],
 		tags: [
 			{ name: "SmartEnroll", description: "Hosted KYC App Registrations and resumable enrollment links" },
-			{ name: "Document Liveness", description: "Real-time document presentation attack detection & AI forensic analysis" },
-			{ name: "Biometrics", description: "iBeta Level 2 passive face liveness, 1:1 compare, and 1:N search" },
-			{ name: "SmartScan OCR", description: "Structured ID and document OCR extraction" },
+			{ name: "HumanID", description: "Zero-Knowledge HumanID / HumanAuthn encrypted face proofs" },
+			{ name: "Biometrics", description: "iBeta Level 2 passive face liveness, 1:1 compare, 1:N search, and face verification" },
+			{ name: "Persons", description: "Full CRUD & lookup for biometric face recognition Persons" },
+			{ name: "Collections", description: "Full CRUD for 1:N biometric face recognition Collections" },
+			{ name: "Biometric Validations", description: "Full CRUD for persisted Biometric Validation records" },
+			{ name: "Document Liveness", description: "Immutable anti-spoofing validations & AI forensic reports (POST, GET, GET ALL, DELETE)" },
+			{ name: "SmartScan OCR", description: "Scan Studio, Scan Agent, Scan Prompt, and Scan Prompt Templates CRUD" },
+			{ name: "Document Validations", description: "Full CRUD & validation actions for Document Validation records" },
 			{ name: "SmartReports", description: "Chained multi-source compliance dossiers and presets" },
 			{ name: "SmartAccess", description: "Action-bound AAL2 Step-Up Authentication and ES256 JWKS verification" },
 			{ name: "Identity", description: "Official national citizen identity verification registries" },
@@ -1495,6 +1867,154 @@ function generateOpenApiSpec(coverage) {
 						...standardErrors,
 					},
 				},
+				get: {
+					tags: ["Document Liveness"],
+					operationId: "listDocumentLiveness",
+					summary: "List all Document Liveness validations",
+					parameters: [
+						{ name: "page", in: "query", schema: { type: "integer", minimum: 1 } },
+						{ name: "perPage", in: "query", schema: { type: "integer", minimum: 1, maximum: 100 } },
+						{ name: "isLive", in: "query", schema: { type: "boolean" } },
+					],
+					responses: {
+						"200": { description: "Paginated Document Liveness validations", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/document-liveness/{id}": {
+				get: {
+					tags: ["Document Liveness"],
+					operationId: "retrieveDocumentLiveness",
+					summary: "Retrieve a Document Liveness validation by ID",
+					parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" }, description: "24-hex Document Liveness ID" }],
+					responses: {
+						"200": { description: "Document Liveness forensic record", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+				delete: {
+					tags: ["Document Liveness"],
+					operationId: "deleteDocumentLiveness",
+					summary: "Delete a Document Liveness validation record",
+					parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+					responses: {
+						"200": { description: "Document Liveness record deleted", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/human-id/encrypt": {
+				post: {
+					tags: ["HumanID"],
+					operationId: "humanIdEncrypt",
+					summary: "Encrypt a Zero-Knowledge HumanID face proof",
+					parameters: [costCenterParam],
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["faceBase64"],
+									properties: {
+										faceBase64: { type: "string", description: "Base64 face image" },
+										publicData: { type: "object", additionalProperties: true },
+										metadata: { type: "object", additionalProperties: true },
+										password: { type: "string" },
+										livenessLevel: { type: "string", enum: ["REGULAR", "STRICT"] },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "Encrypted ZK proof payload", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/human-id/encrypt-qr-code": {
+				post: {
+					tags: ["HumanID"],
+					operationId: "humanIdEncryptQrCode",
+					summary: "Encrypt a Zero-Knowledge HumanID proof into a scannable QR code",
+					parameters: [costCenterParam],
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["faceBase64"],
+									properties: {
+										faceBase64: { type: "string" },
+										publicData: { type: "object", additionalProperties: true },
+										metadata: { type: "object", additionalProperties: true },
+										password: { type: "string" },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "Encrypted ZK proof and QR code image", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/human-id/decrypt": {
+				post: {
+					tags: ["HumanID"],
+					operationId: "humanIdDecrypt",
+					summary: "Decrypt and verify a Zero-Knowledge HumanID face proof",
+					parameters: [costCenterParam],
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["faceBase64", "zelfProof"],
+									properties: {
+										faceBase64: { type: "string" },
+										zelfProof: { type: "string", description: "Encrypted ZK proof string" },
+										password: { type: "string" },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "Decrypted metadata and face match verdict", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/human-id/preview": {
+				post: {
+					tags: ["HumanID"],
+					operationId: "humanIdPreview",
+					summary: "Preview public fields of an encrypted HumanID proof without decrypting biometrics",
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["zelfProof"],
+									properties: {
+										zelfProof: { type: "string" },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "Public proof metadata preview", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
 			},
 			"/v2/face-recognition/liveness": {
 				post: {
@@ -1614,6 +2134,517 @@ function generateOpenApiSpec(coverage) {
 					},
 				},
 			},
+			"/v2/face-recognition/liveness-score": {
+				post: {
+					tags: ["Biometrics"],
+					operationId: "faceLivenessScore",
+					summary: "Compute raw passive face liveness probability score",
+					parameters: [costCenterParam],
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["image", "os"],
+									properties: {
+										image: { type: "string" },
+										os: { type: "string", enum: ["DESKTOP", "IOS", "ANDROID"] },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "Raw liveness probability score", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/face-recognition/compare-live": {
+				post: {
+					tags: ["Biometrics"],
+					operationId: "faceCompareLive",
+					summary: "Compare live selfie against reference face image",
+					parameters: [costCenterParam],
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["probe", "gallery"],
+									properties: {
+										probe: { type: "string" },
+										gallery: { type: "array", items: { type: "string" } },
+										os: { type: "string", enum: ["DESKTOP", "IOS", "ANDROID"] },
+										search_mode: { type: "string", enum: ["FAST", "ACCURATE"], default: "FAST" },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "Live comparison verdict", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/face-recognition/search-live-face": {
+				post: {
+					tags: ["Biometrics"],
+					operationId: "faceSearchLiveFace",
+					summary: "1:N live face search with passive liveness check",
+					parameters: [costCenterParam],
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["image", "os"],
+									properties: {
+										image: { type: "string" },
+										os: { type: "string", enum: ["DESKTOP", "IOS", "ANDROID"] },
+										collection_id: { type: "string" },
+										liveness_min_score: { type: "number", default: 0.65 },
+										min_score: { type: "number", default: 0.85 },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "Liveness check and matched candidates", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/face-recognition/search-active-user": {
+				post: {
+					tags: ["Biometrics"],
+					operationId: "faceSearchActiveUser",
+					summary: "Search for an active enrolled user by face",
+					parameters: [costCenterParam],
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["image"],
+									properties: {
+										image: { type: "string" },
+										collection_id: { type: "string" },
+										min_score: { type: "number", default: 0.85 },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "Matched active user", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/face-recognition/search/crops": {
+				post: {
+					tags: ["Biometrics"],
+					operationId: "faceSearchCrops",
+					summary: "Search faces and return detected face bounding-box crops",
+					parameters: [costCenterParam],
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["image"],
+									properties: {
+										image: { type: "string" },
+										collection_id: { type: "string" },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "Detected face crops and match candidates", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/face-recognition/verify": {
+				post: {
+					tags: ["Biometrics"],
+					operationId: "faceVerifyPerson",
+					summary: "Verify a face image against a specific enrolled Person ID",
+					parameters: [costCenterParam],
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["image", "person_id"],
+									properties: {
+										image: { type: "string" },
+										person_id: { type: "string" },
+										min_score: { type: "number", default: 0.85 },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "1:1 verification result against enrolled person", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/face-recognition/face-validation": {
+				post: {
+					tags: ["Biometrics"],
+					operationId: "faceQualityValidation",
+					summary: "Validate face presence, quality, and framing",
+					parameters: [costCenterParam],
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["image"],
+									properties: {
+										image: { type: "string" },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "Face detection and quality attributes", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/face-recognition/persons": {
+				post: {
+					tags: ["Persons"],
+					operationId: "createPerson",
+					summary: "Create a biometric Person",
+					parameters: [costCenterParam],
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["name", "images"],
+									properties: {
+										name: { type: "string" },
+										images: { type: "array", items: { type: "string" } },
+										collections: { type: "array", items: { type: "string" } },
+										gender: { type: "string" },
+										date_of_birth: { type: "string" },
+										nationality: { type: "string" },
+										notes: { type: "string" },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "Person created", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+				get: {
+					tags: ["Persons"],
+					operationId: "listPersons",
+					summary: "List all biometric Persons",
+					parameters: [
+						{ name: "page", in: "query", schema: { type: "integer", minimum: 1 } },
+						{ name: "perPage", in: "query", schema: { type: "integer", minimum: 1, maximum: 100 } },
+						{ name: "collection_id", in: "query", schema: { type: "string" } },
+					],
+					responses: {
+						"200": { description: "List of enrolled Persons", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/face-recognition/persons/search-live-face": {
+				post: {
+					tags: ["Persons"],
+					operationId: "createPersonWithLiveness",
+					summary: "Create a Person after verifying passive face liveness and deduplicating",
+					parameters: [costCenterParam],
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["image", "os"],
+									properties: {
+										name: { type: "string" },
+										image: { type: "string" },
+										os: { type: "string", enum: ["DESKTOP", "IOS", "ANDROID"] },
+										collection_id: { type: "string" },
+										liveness_min_score: { type: "number", default: 0.65 },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "Live person enrolled or matched", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/face-recognition/persons/lookup": {
+				get: {
+					tags: ["Persons"],
+					operationId: "lookupPerson",
+					summary: "Lookup a biometric Person by identifier or name",
+					parameters: [
+						{ name: "id", in: "query", schema: { type: "string" } },
+						{ name: "name", in: "query", schema: { type: "string" } },
+					],
+					responses: {
+						"200": { description: "Matched Person record", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/face-recognition/persons/{id}": {
+				get: {
+					tags: ["Persons"],
+					operationId: "retrievePerson",
+					summary: "Retrieve a biometric Person by ID",
+					parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+					responses: {
+						"200": { description: "Person record", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+				put: {
+					tags: ["Persons"],
+					operationId: "updatePerson",
+					summary: "Update a biometric Person",
+					parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									properties: {
+										name: { type: "string" },
+										images: { type: "array", items: { type: "string" } },
+										collections: { type: "array", items: { type: "string" } },
+										notes: { type: "string" },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "Person updated", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+				delete: {
+					tags: ["Persons"],
+					operationId: "deletePerson",
+					summary: "Delete a biometric Person (destructive)",
+					parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+					responses: {
+						"200": { description: "Person deleted", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/face-recognition/collections": {
+				post: {
+					tags: ["Collections"],
+					operationId: "createCollection",
+					summary: "Create a biometric face Collection",
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["name"],
+									properties: {
+										name: { type: "string" },
+										description: { type: "string" },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "Collection created", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+				get: {
+					tags: ["Collections"],
+					operationId: "listCollections",
+					summary: "List all biometric face Collections",
+					parameters: [
+						{ name: "page", in: "query", schema: { type: "integer", minimum: 1 } },
+						{ name: "perPage", in: "query", schema: { type: "integer", minimum: 1, maximum: 100 } },
+					],
+					responses: {
+						"200": { description: "List of Collections", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/face-recognition/collections/{id}": {
+				get: {
+					tags: ["Collections"],
+					operationId: "retrieveCollection",
+					summary: "Retrieve a biometric Collection by ID",
+					parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+					responses: {
+						"200": { description: "Collection record", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+				put: {
+					tags: ["Collections"],
+					operationId: "updateCollection",
+					summary: "Update a biometric Collection",
+					parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									properties: {
+										name: { type: "string" },
+										description: { type: "string" },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "Collection updated", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+				delete: {
+					tags: ["Collections"],
+					operationId: "deleteCollection",
+					summary: "Delete a biometric Collection",
+					parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+					responses: {
+						"200": { description: "Collection deleted", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/biometric-validations": {
+				post: {
+					tags: ["Biometric Validations"],
+					operationId: "createBiometricValidation",
+					summary: "Create a Biometric Validation record",
+					parameters: [costCenterParam],
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["image"],
+									properties: {
+										image: { type: "string" },
+										project: { type: "string" },
+										projectFlow: { type: "string" },
+										type: { type: "string", enum: ["onboarding", "login", "validation"] },
+										livenessMinScore: { type: "number" },
+										searchMinScore: { type: "number" },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "Biometric Validation created", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+				get: {
+					tags: ["Biometric Validations"],
+					operationId: "listBiometricValidations",
+					summary: "List all Biometric Validations",
+					parameters: [
+						{ name: "page", in: "query", schema: { type: "integer", minimum: 1 } },
+						{ name: "perPage", in: "query", schema: { type: "integer", minimum: 1, maximum: 100 } },
+						{ name: "status", in: "query", schema: { type: "string" } },
+					],
+					responses: {
+						"200": { description: "Paginated Biometric Validations", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/biometric-validations/{id}": {
+				get: {
+					tags: ["Biometric Validations"],
+					operationId: "retrieveBiometricValidation",
+					summary: "Retrieve a Biometric Validation by ID",
+					parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+					responses: {
+						"200": { description: "Biometric Validation record", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+				put: {
+					tags: ["Biometric Validations"],
+					operationId: "updateBiometricValidation",
+					summary: "Update a Biometric Validation",
+					parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									properties: {
+										status: { type: "string" },
+										livenessScore: { type: "number" },
+										metadata: { type: "object", additionalProperties: true },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "Biometric Validation updated", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+				delete: {
+					tags: ["Biometric Validations"],
+					operationId: "deleteBiometricValidation",
+					summary: "Delete a Biometric Validation",
+					parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+					responses: {
+						"200": { description: "Biometric Validation deleted", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
 			"/v3/ocr/scan-studio": {
 				post: {
 					tags: ["SmartScan OCR"],
@@ -1638,6 +2669,291 @@ function generateOpenApiSpec(coverage) {
 					},
 					responses: {
 						"200": { description: "Extracted structured fields and confidence scores", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/ocr/scan-agent": {
+				post: {
+					tags: ["SmartScan OCR"],
+					operationId: "scanAgentOcr",
+					summary: "Scan Agent — AI Document Extraction (canonical endpoint; legacy /v2/ocr/scan-gpt alias)",
+					parameters: [costCenterParam],
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["image"],
+									properties: {
+										image: { type: "string", description: "Front document image (Base64 or HTTPS URL)" },
+										backImage: { type: "string", description: "Optional back document image" },
+										documentType: { type: "string" },
+										template: { type: "string" },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "Structured AI OCR extraction output", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/ocr/scan-prompt": {
+				post: {
+					tags: ["SmartScan OCR"],
+					operationId: "scanPromptOcr",
+					summary: "Scan Prompt — Custom Prompt-Based Document Extraction",
+					parameters: [costCenterParam],
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["image"],
+									properties: {
+										image: { type: "string" },
+										prompt: { type: "string", description: "Extraction instructions or schema" },
+										templateId: { type: "string", description: "Optional saved Scan Prompt Template ID" },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "Prompt-driven extracted JSON payload", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/ocr/scan-prompt/template": {
+				post: {
+					tags: ["SmartScan OCR"],
+					operationId: "createScanPromptTemplate",
+					summary: "Create a Scan Prompt Template",
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["name", "prompt"],
+									properties: {
+										name: { type: "string" },
+										description: { type: "string" },
+										prompt: { type: "string" },
+										schema: { type: "object", additionalProperties: true },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "Scan Prompt Template created", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/ocr/scan-prompt/templates": {
+				get: {
+					tags: ["SmartScan OCR"],
+					operationId: "listScanPromptTemplates",
+					summary: "List all Scan Prompt Templates",
+					responses: {
+						"200": { description: "Saved Scan Prompt Templates", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/ocr/scan-prompt/template/{id}": {
+				put: {
+					tags: ["SmartScan OCR"],
+					operationId: "updateScanPromptTemplate",
+					summary: "Update a Scan Prompt Template",
+					parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									properties: {
+										name: { type: "string" },
+										description: { type: "string" },
+										prompt: { type: "string" },
+										schema: { type: "object", additionalProperties: true },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "Scan Prompt Template updated", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+				delete: {
+					tags: ["SmartScan OCR"],
+					operationId: "deleteScanPromptTemplate",
+					summary: "Delete a Scan Prompt Template",
+					parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+					responses: {
+						"200": { description: "Scan Prompt Template deleted", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/document-validations": {
+				post: {
+					tags: ["Document Validations"],
+					operationId: "createDocumentValidation",
+					summary: "Create a Document Validation record",
+					parameters: [costCenterParam],
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["documentType"],
+									properties: {
+										project: { type: "string" },
+										projectFlow: { type: "string" },
+										documentType: { type: "string", example: "CC" },
+										documentNumber: { type: "string" },
+										frontImage: { type: "string" },
+										backImage: { type: "string" },
+										inputMethod: { type: "string", enum: ["SCAN_STUDIO", "SCAN_PROMPT", "MANUAL"] },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "Document Validation created", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+				get: {
+					tags: ["Document Validations"],
+					operationId: "listDocumentValidations",
+					summary: "List all Document Validations",
+					parameters: [
+						{ name: "page", in: "query", schema: { type: "integer", minimum: 1 } },
+						{ name: "perPage", in: "query", schema: { type: "integer", minimum: 1, maximum: 100 } },
+						{ name: "status", in: "query", schema: { type: "string" } },
+					],
+					responses: {
+						"200": { description: "Paginated Document Validations", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/document-validations/app-registration": {
+				post: {
+					tags: ["Document Validations"],
+					operationId: "createAppRegistrationDocumentValidation",
+					summary: "Create a Document Validation linked to a SmartEnroll App Registration",
+					parameters: [costCenterParam],
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["appRegistration", "documentType"],
+									properties: {
+										appRegistration: { type: "string" },
+										documentType: { type: "string" },
+										frontImage: { type: "string" },
+										backImage: { type: "string" },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "App Registration Document Validation created", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/document-validations/{id}": {
+				get: {
+					tags: ["Document Validations"],
+					operationId: "retrieveDocumentValidation",
+					summary: "Retrieve a Document Validation by ID",
+					parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+					responses: {
+						"200": { description: "Document Validation record", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+				put: {
+					tags: ["Document Validations"],
+					operationId: "updateDocumentValidation",
+					summary: "Update a Document Validation",
+					parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									properties: {
+										status: { type: "string" },
+										documentNumber: { type: "string" },
+										firstName: { type: "string" },
+										lastName: { type: "string" },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "Document Validation updated", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+				delete: {
+					tags: ["Document Validations"],
+					operationId: "deleteDocumentValidation",
+					summary: "Delete a Document Validation",
+					parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+					responses: {
+						"200": { description: "Document Validation deleted", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v2/document-validations/{id}/validate": {
+				put: {
+					tags: ["Document Validations"],
+					operationId: "validateDocumentValidation",
+					summary: "Validate extracted document identity/name fields against government registry",
+					parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									properties: {
+										documentType: { type: "string" },
+										documentNumber: { type: "string" },
+										firstName: { type: "string" },
+										lastName: { type: "string" },
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"200": { description: "Document name & registry validation result", content: { "application/json": { schema: signedEnvelopeRef } } },
 						...standardErrors,
 					},
 				},
@@ -2006,7 +3322,7 @@ function generateOpenApiSpec(coverage) {
 					type: "http",
 					scheme: "bearer",
 					bearerFormat: "JWT",
-					description: "Server-side Verifik Bearer token from Smart-Agent (https://ai.verifik.co -> Settings -> API Tokens).",
+					description: "Server-side Verifik Bearer token from Smart-Agent API Tokens (https://ai.verifik.co/settings/api-key).",
 				},
 			},
 			parameters: {

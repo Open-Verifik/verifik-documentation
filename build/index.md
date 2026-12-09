@@ -8,7 +8,7 @@
 - [Compact API Endpoint Index (llms-api.txt)](https://docs.verifik.co/llms-api.txt): Pipe-delimited machine-readable cheat-sheet (`METHOD | PATH | TITLE | COUNTRY | MD_URL`) across all documented REST endpoints.
 - [Root Agent Skill (skill.md)](https://docs.verifik.co/skill.md): Canonical onboarding skill for Claude Code, Cursor, Codex, Antigravity, and autonomous agents (includes MCP free-discovery safety rules and modular skill links).
 - [OpenAPI 3.1 Specification (openapi.json)](https://docs.verifik.co/openapi.json): Valid OpenAPI 3.1.0 spec for Verifik's flagship REST endpoints with `BearerAuth` security scheme and server URLs.
-- **Raw Markdown Mirrors**: Every documentation page is mirrored as clean raw Markdown by appending `.md` to its route (for example `https://docs.verifik.co/intro.md`, `https://docs.verifik.co/api-reference/overview.md`, `https://docs.verifik.co/identity/colombia.md`, `https://docs.verifik.co/resources/create-a-document-liveness.md`).
+- **Raw Markdown Mirrors**: Every documentation page is mirrored as clean raw Markdown by appending `.md` to its route (for example `https://docs.verifik.co/intro.md`, `https://docs.verifik.co/biometrics.md`, `https://docs.verifik.co/api-reference/overview.md`, `https://docs.verifik.co/identity/colombia.md`, `https://docs.verifik.co/resources/create-a-document-liveness.md`).
 
 ## Modular Domain Skills
 
@@ -35,8 +35,10 @@
 - Search and test 51 country verification sources: [SmartCheck Coverage](https://docs.verifik.co/smartcheck.md)
 - Launch hosted KYC onboarding: [SmartEnroll](https://docs.verifik.co/smartenroll.md) and [SmartEnroll API Companion](https://docs.verifik.co/smartenroll/api-companion.md)
 - Implement passwordless login, OIDC, passkeys, TOTP MFA, or step-up auth: [SmartAccess](https://docs.verifik.co/smartaccess.md) and [Step-Up Auth](https://docs.verifik.co/access/step-up-authentication.md)
+- Explore the 3-layer anti-fraud stack (HumanID & Face Biometrics -> Document Liveness -> OCR / SmartScan + full CRUD): [Biometrics, HumanID, Document Liveness & OCR Hub](https://docs.verifik.co/biometrics.md)
 - Detect document screen replays, printouts, swapped portraits, or digital edits: [Document Liveness](https://docs.verifik.co/resources/create-a-document-liveness.md)
-- Run iBeta Level 2 face liveness, 1:1 compare, 1:N search, or ZK HumanAuthn proofs: [Face Liveness](https://docs.verifik.co/biometrics/liveness.md)
+- Run iBeta Level 2 face liveness, 1:1 compare, 1:N search, or ZK HumanID proofs: [Face Liveness](https://docs.verifik.co/biometrics/liveness.md)
+- Extract structured ID & legal document fields with SmartScan OCR: [Scan Studio](https://docs.verifik.co/ocr-engines/scan-studio.md), [Scan Agent](https://docs.verifik.co/ocr-engines/scan-agent.md), and [Scan Prompt](https://docs.verifik.co/ocr-engines/scan-prompt.md)
 - Run async queues or chained multi-source PDF reports: [SmartBatch](https://docs.verifik.co/smart-batch.md) and [SmartReports](https://docs.verifik.co/smart-reports.md)
 - Look up any raw API path by URL: [Endpoint URL -> Doc Index](https://docs.verifik.co/reference/endpoint-doc-index.md)
 
@@ -152,36 +154,50 @@
 - [SmartEnroll: Self Hosted](https://docs.verifik.co/smart-enroll-self-hosted.md): Programmatic access to SmartEnroll functionality for custom KYC and onboarding flows
 - [Smart Scan](https://docs.verifik.co/smart-scan.md): OCR technology for document scanning and text extraction
 
-### Biometrics APIs
+### Biometrics & Liveness
 
-- [Face Image Requirements](https://docs.verifik.co/biometrics/face-image-requirements.md): Capture quality rules, score thresholds and rejection reasons shared by the liveness and face search endpoints
-- [Liveness Detection](https://docs.verifik.co/biometrics/liveness.md): Detect if a face is live or from a static image/video
-- [Liveness Score](https://docs.verifik.co/biometrics/liveness-score.md): Liveness score for a single face image (stable public API)
-- [Face Comparison](https://docs.verifik.co/biometrics/compare.md): 1:1 face comparison to verify identity
-- [Face Comparison (Live)](https://docs.verifik.co/biometrics/compare-live.md): 1:1 comparison with live probe and liveness threshold
-- [Compare with Liveness (Sequential)](https://docs.verifik.co/biometrics/compare-with-liveness.md): 1:1 comparison plus liveness detection with thresholds
-- [Face Search (1:N)](https://docs.verifik.co/biometrics/search.md): Search for a face in a collection (1:N identification)
-- [Face Search 1:N (Live)](https://docs.verifik.co/biometrics/search-live-face.md): 1:N search with liveness on probe image
-- [Face Search 1:N (Active User)](https://docs.verifik.co/biometrics/search-active-user.md): 1:N search variant without liveness, for active sessions
-- [Face Search 1:N (Crops)](https://docs.verifik.co/biometrics/search-crops.md): 1:N search optimized for small face crops (e.g. max ~120×120)
-- [Face Detection](https://docs.verifik.co/biometrics/face-validation.md): Detect faces with POST /v2/face-recognition/face-validation. image is required. Defaults are min_score 0.5 and search_mode FAST.
+- [Biometrics & Liveness](https://docs.verifik.co/biometrics.md): End-to-end identity anti-fraud stack combining Zero-Knowledge HumanID, iBeta Level 2 Face Biometrics, Document Liveness anti-spoofing, and SmartScan OCR with full CRUD APIs.
 - [HumanAuthn Overview](https://docs.verifik.co/biometrics/humanauthn.md): Introduction to HumanAuthn - a revolutionary authentication primitive combining Biometrics + Cryptography + Randomness
 - [HumanAuthn vs UR Codes](https://docs.verifik.co/biometrics/humanauthn-vs-ur-codes.md): Comparison between HumanAuthn and UR Codes - a new generation of privacy-preserving identity
 - [Encrypt HumanID](https://docs.verifik.co/biometrics/humanID-encrypt.md): Create a HumanID (verifiable credential) by encrypting metadata and storing it in IPFS
 - [Encrypt HumanID QR Code](https://docs.verifik.co/biometrics/humanID-encrypt-qr-code.md): Create a HumanID and encapsulate it in a QR code
 - [Decrypt HumanID](https://docs.verifik.co/biometrics/humanID-decrypt.md): Verify a HumanID by comparing it against a new facial image
 - [Preview HumanID](https://docs.verifik.co/biometrics/humanID-preview.md): Examine a HumanID to view its metadata and configuration without performing biometric verification
-
-### Document scanning
-
-- [Scan Studio](https://docs.verifik.co/ocr-engines/scan-studio.md): The Scan Studio offers a seamless and efficient solution for extracting critical information from scanned documents through state-of-the-art Optical Character Recognition (OCR) technology. Powered by advanced OCR technology, the Scan Studio accurately extracts and interprets data from a wide variety of scanned documents, delivering the extracted information as structured OCR text accompanied by corresponding labels for easy integration and use.
-- [Scan Prompt](https://docs.verifik.co/ocr-engines/scan-prompt.md): OCR API with prompt-based text extraction for legal documents
-- [Scan Agent (SmartScan)](https://docs.verifik.co/ocr-engines/scan-agent.md): SmartScan OCR agent endpoint (POST /v2/ocr/scan-agent) with optional Colombian cédula PDF417 barcode validation on document extractions.
-- [Scan Agent](https://docs.verifik.co/ocr-engines/scan-gpt.md): Extract document fields with Scan Agent at POST /v2/ocr/scan-gpt. image is required. validationMethod on the record is SCAN_AGENT.
-
-### Document Liveness
-
-- [Document Liveness](https://docs.verifik.co/resources/document-liveness.md): Real-time document presentation attack detection (PAD) and tampering analysis. Detect screen replays, printed copies, portrait substitutions, and digital edits in a single API call.
+- [Face Image Requirements](https://docs.verifik.co/biometrics/face-image-requirements.md): Capture quality rules, score thresholds and rejection reasons shared by the liveness and face search endpoints
+- [Liveness Detection](https://docs.verifik.co/biometrics/liveness.md): Detect if a face is live or from a static image/video
+- [Liveness Score](https://docs.verifik.co/biometrics/liveness-score.md): Liveness score for a single face image (stable public API)
+- [Face Comparison](https://docs.verifik.co/biometrics/compare.md): 1:1 face comparison to verify identity
+- [Face Comparison (Live)](https://docs.verifik.co/biometrics/compare-live.md): 1:1 comparison with live probe and liveness threshold
+- [Compare with Liveness (Sequential)](https://docs.verifik.co/biometrics/compare-with-liveness.md): 1:1 comparison plus liveness detection with thresholds
+- [Verify Face (1:1 vs enrolled person)](https://docs.verifik.co/biometrics/verify-face.md): Match probe face images against a specific enrolled person by ID
+- [Face Search (1:N)](https://docs.verifik.co/biometrics/search.md): Search for a face in a collection (1:N identification)
+- [Face Search 1:N (Live)](https://docs.verifik.co/biometrics/search-live-face.md): 1:N search with liveness on probe image
+- [Face Search 1:N (Active User)](https://docs.verifik.co/biometrics/search-active-user.md): 1:N search variant without liveness, for active sessions
+- [Face Search 1:N (Crops)](https://docs.verifik.co/biometrics/search-crops.md): 1:N search optimized for small face crops (e.g. max ~120×120)
+- [Face Detection](https://docs.verifik.co/biometrics/face-validation.md): Detect faces with POST /v2/face-recognition/face-validation. image is required. Defaults are min_score 0.5 and search_mode FAST.
+- [Persons (CRUD)](https://docs.verifik.co/resources/persons.md): Manage person records and biometric data in your verification system
+- [The Person Object](https://docs.verifik.co/resources/the-person-object.md): The Person object represents individuals in the facial recognition system
+- [Create a Person](https://docs.verifik.co/resources/create-a-person.md): Create a new person in the facial recognition system
+- [Create a Person with Liveness](https://docs.verifik.co/resources/create-a-person-with-liveness.md): Enroll a person with liveness verification, face search for duplicates, and optional merge into an existing match.
+- [Retrieve a Person](https://docs.verifik.co/resources/retrieve-a-person.md): Retrieve a specific person record using its unique identifier
+- [List All Persons](https://docs.verifik.co/resources/list-all-persons.md): Retrieve a list of all persons in the facial recognition system
+- [Lookup a Person by Name](https://docs.verifik.co/resources/lookup-a-person.md): Find person records by name and optional date of birth (Mongo metadata, not 1:N face search)
+- [Update a Person](https://docs.verifik.co/resources/persons/update-a-person.md): Update an existing person record in the facial recognition system
+- [Delete a Person](https://docs.verifik.co/resources/persons/delete-a-person.md): Delete a person record from the facial recognition system
+- [The Collection Object](https://docs.verifik.co/resources/the-collection-object.md): A Collection is the place where all the faces generated using Verifik's Life Detection services will be stored. The majority of services require a Collection for their operation, making it crucial to understand how to generate a Collection and manipulate it at the API level.
+- [Create a Collection](https://docs.verifik.co/resources/create-a-collection.md): Create a new collection for storing faces generated using Verifik's Life Detection services. Collections are required for the majority of biometric services.
+- [Retrieve a Collection](https://docs.verifik.co/resources/retrieve-a-collection.md): Fetch a collection generated using its specific _id, not to be confused with the code parameter.
+- [List All Collections](https://docs.verifik.co/resources/list-all-collections.md): Fetch all collections generated by a specific client. The only parameter required is to send the access token.
+- [Update a Collection](https://docs.verifik.co/resources/update-a-collection.md): Update an existing face recognition collection by its unique id. You can change the name, description, project, and optionally sync which people belong to the collection.
+- [Delete a Collection](https://docs.verifik.co/resources/delete-a-collection.md): Permanently delete a face recognition collection by its unique id. Removes the collection record and detaches it from related projects and persons.
+- [Biometric Validations (CRUD)](https://docs.verifik.co/resources/biometric-validations.md): Core verification system that processes and validates user biometric data
+- [The Biometric Validation Object](https://docs.verifik.co/resources/the-biometric-validation-object.md): The Biometric Validation object represents the process of verifying user identities through biometric data
+- [Create a Biometric Validation](https://docs.verifik.co/resources/create-a-biometric-validation.md): Create a new biometric validation request via POST /v2/biometric-validations.
+- [Retrieve a Biometric Validation](https://docs.verifik.co/resources/retrieve-a-biometric-validation.md): Retrieve a specific biometric validation record using its unique identifier
+- [List All Biometric Validations](https://docs.verifik.co/resources/list-all-biometric-validations.md): Retrieve a list of biometric validation records based on specified filters and parameters
+- [Update a Biometric Validation](https://docs.verifik.co/resources/update-a-biometric-validation.md): Update status, metadata, collection assignment, or redirect/webhook configuration on an existing Biometric Validation via PUT /v2/biometric-validations/{id}.
+- [Delete a Biometric Validation](https://docs.verifik.co/resources/delete-a-biometric-validation.md): Permanently delete a Biometric Validation record and unlink its associated App Registration and Person via DELETE /v2/biometric-validations/{id}.
+- [Document Liveness (CRUD)](https://docs.verifik.co/resources/document-liveness.md): Real-time document presentation attack detection (PAD) and tampering analysis. Detect screen replays, printed copies, portrait substitutions, and digital edits in a single API call.
 - [Scoring, Calibrations & Forensic Analysis](https://docs.verifik.co/resources/document-liveness/scoring-and-forensics.md): Deep dive into Document Liveness probabilities, SOFT/REGULAR/HARD thresholds, aggregatedScore, decisionConfidence, and opt-in AI forensicAnalysis reports.
 - [Capture Guidelines, Pricing, Sandbox & Reliability](https://docs.verifik.co/resources/document-liveness/capture-pricing-and-reliability.md): Image input rules, capture UX best practices, advisory quality warnings, per-plan pricing, Sandbox Mode testing, 25s fail-fast guarantees, and data retention for Document Liveness.
 - [The Document Liveness Object](https://docs.verifik.co/resources/the-document-liveness-object.md): Complete field-by-field schema of the Document Liveness object returned by Verifik's Document Liveness API.
@@ -189,6 +205,22 @@
 - [Retrieve a Document Liveness Validation](https://docs.verifik.co/resources/retrieve-a-document-liveness.md): Retrieve a single stored Document Liveness validation by ID with tenant scoping and time-limited presigned image URLs.
 - [List All Document Liveness Validations](https://docs.verifik.co/resources/list-all-document-liveness.md): Retrieve a paginated, tenant-scoped list of Document Liveness validations with optional filtering and relationship population.
 - [Delete a Document Liveness Validation](https://docs.verifik.co/resources/delete-a-document-liveness.md): Permanently delete a stored Document Liveness validation record and purge its associated document image from private object storage.
+- [Scan Studio](https://docs.verifik.co/ocr-engines/scan-studio.md): The Scan Studio offers a seamless and efficient solution for extracting critical information from scanned documents through state-of-the-art Optical Character Recognition (OCR) technology. Powered by advanced OCR technology, the Scan Studio accurately extracts and interprets data from a wide variety of scanned documents, delivering the extracted information as structured OCR text accompanied by corresponding labels for easy integration and use.
+- [Scan Agent](https://docs.verifik.co/ocr-engines/scan-agent.md): SmartScan OCR agent endpoint (POST /v2/ocr/scan-agent) for structured multi-side document extraction with optional Colombian cédula PDF417 barcode validation.
+- [Scan Prompt](https://docs.verifik.co/ocr-engines/scan-prompt.md): OCR API with prompt-based text extraction for legal documents
+- [Create a Scan Prompt Template](https://docs.verifik.co/ocr-engines/scan-prompt/create-a-scan-prompt-template.md): Create a custom Scan Prompt OCR extraction template with custom fields, document types, and prompt instructions via POST /v2/ocr/scan-prompt/template.
+- [List of Scan Prompt Templates](https://docs.verifik.co/ocr-engines/scan-prompt/list-of-scan-prompt-templates.md): Retrieve a list of available scan prompt templates
+- [Update a Scan Prompt Template](https://docs.verifik.co/ocr-engines/scan-prompt/update-a-scan-prompt-template.md): Update an existing scan prompt template
+- [Delete a Scan Prompt Template](https://docs.verifik.co/ocr-engines/scan-prompt/delete-a-scan-prompt-template.md): Delete a scan prompt template
+- [Document Validations (CRUD)](https://docs.verifik.co/resources/document-validations.md): Core verification system that processes and validates user identity documents
+- [The Document Validation Object](https://docs.verifik.co/resources/the-document-validation-object.md): The Document Validation object represents the process of verifying documents within your Verifik projects
+- [Create a Document Validation](https://docs.verifik.co/resources/create-a-document-validation.md): Create a new standalone Document Validation record via POST /v2/document-validations.
+- [Create an App Registration Document Validation](https://docs.verifik.co/resources/document-validations/create-an-app-registration-document-validation.md): Create a document validation for an app registration to verify identity documents
+- [Retrieve a Document Validation](https://docs.verifik.co/resources/retrieve-a-document-validation.md): Retrieve a specific document validation record using its unique identifier
+- [List All Document Validations](https://docs.verifik.co/resources/list-all-document-validations.md): Retrieve a list of all document validations with optional filtering and pagination
+- [Update a Document Validation](https://docs.verifik.co/resources/update-a-document-validation.md): Update an existing document validation record via PUT /v2/document-validations/{id}.
+- [Create a Name Validation](https://docs.verifik.co/resources/create-a-name-validation.md): Perform name validation by comparing names extracted from documents with official government records
+- [Delete a Document Validation](https://docs.verifik.co/resources/delete-a-document-validation.md): Permanently remove a specific document validation record
 
 ### Communication
 
@@ -653,38 +685,16 @@
 - [Validate an App Registration Email Validation](https://docs.verifik.co/resources/app-registrations/validate-an-app-registration-email-validation.md): Validate an OTP sent to a user's email address during the app registration process
 - [Validate an App Registration Phone Validation](https://docs.verifik.co/resources/app-registrations/validate-an-app-registration-phone-validation.md): Validate an OTP sent to a user's phone number during the app registration process
 - [Sync App Registration Status](https://docs.verifik.co/resources/app-registrations/sync-app-registration-status.md): Update the status and step of an app registration process
-- [Biometric Validations](https://docs.verifik.co/resources/biometric-validations.md): Core verification system that processes and validates user biometric data
-- [The Biometric Validation Object](https://docs.verifik.co/resources/the-biometric-validation-object.md): The Biometric Validation object represents the process of verifying user identities through biometric data
-- [Create a Biometric Validation](https://docs.verifik.co/resources/create-a-biometric-validation.md): Create a new biometric validation request
-- [Retrieve a Biometric Validation](https://docs.verifik.co/resources/retrieve-a-biometric-validation.md): Retrieve a specific biometric validation record using its unique identifier
-- [List All Biometric Validations](https://docs.verifik.co/resources/list-all-biometric-validations.md): Retrieve a list of biometric validation records based on specified filters and parameters
-- [The Collection Object](https://docs.verifik.co/resources/the-collection-object.md): A Collection is the place where all the faces generated using Verifik's Life Detection services will be stored. The majority of services require a Collection for their operation, making it crucial to understand how to generate a Collection and manipulate it at the API level.
-- [Create a Collection](https://docs.verifik.co/resources/create-a-collection.md): Create a new collection for storing faces generated using Verifik's Life Detection services. Collections are required for the majority of biometric services.
-- [List All Collections](https://docs.verifik.co/resources/list-all-collections.md): Fetch all collections generated by a specific client. The only parameter required is to send the access token. With this, Verifik will identify the collections generated by this user.
-- [Retrieve a Collection](https://docs.verifik.co/resources/retrieve-a-collection.md): Fetch a collection generated using its specific _id, not to be confused with the code parameter.
 - [Credits](https://docs.verifik.co/resources/credits.md): Credits serve as the universal currency for accessing and consuming Verifik's suite of services
 - [The Credit Object](https://docs.verifik.co/resources/credits/the-credit-object.md): The Credit object represents credit transactions and balances within your Verifik account
 - [List All Credit Records](https://docs.verifik.co/resources/list-all-credit-records.md): Retrieve a list of all credit records with optional filtering and pagination
 - [Retrieve a Credit Record](https://docs.verifik.co/resources/credits/retrieve-a-credit-record.md): Retrieve a specific credit record using its unique identifier
-- [Document Validations](https://docs.verifik.co/resources/document-validations.md): Core verification system that processes and validates user identity documents
-- [The Document Validation Object](https://docs.verifik.co/resources/the-document-validation-object.md): The Document Validation object represents the process of verifying documents within your Verifik projects
-- [Create a Name Validation](https://docs.verifik.co/resources/create-a-name-validation.md): Perform name validation by comparing names extracted from documents with official government records
-- [Retrieve a Document Validation](https://docs.verifik.co/resources/retrieve-a-document-validation.md): Retrieve a specific document validation record using its unique identifier
-- [List All Document Validations](https://docs.verifik.co/resources/list-all-document-validations.md): Retrieve a list of all document validations with optional filtering and pagination
-- [Update a Document Validation](https://docs.verifik.co/resources/update-a-document-validation.md): Update an existing document validation record
-- [Delete a Document Validation](https://docs.verifik.co/resources/delete-a-document-validation.md): Permanently remove a specific document validation record
 - [Email Validations](https://docs.verifik.co/resources/email-validations.md): Core verification system that processes and validates user email addresses
 - [The Email Validation Object](https://docs.verifik.co/resources/the-email-validation-object.md): The Email Validation object represents the process of verifying email addresses within your Verifik projects
 - [Create an Email Validation](https://docs.verifik.co/resources/create-an-email-validation.md): Create a new email validation request
 - [Retrieve an Email Validation](https://docs.verifik.co/resources/retrieve-an-email-validation.md): Retrieve a specific email validation record using its unique identifier
 - [List All Email Validations](https://docs.verifik.co/resources/list-all-email-validations.md): Retrieve a list of all email validations with optional filtering and pagination
 - [Validate an Email Validation](https://docs.verifik.co/resources/validate-an-email-validation.md): Validate an email validation by providing the verification code
-- [Persons](https://docs.verifik.co/resources/persons.md): Manage person records and biometric data in your verification system
-- [The Person Object](https://docs.verifik.co/resources/the-person-object.md): The Person object represents individuals in the facial recognition system
-- [Create a Person](https://docs.verifik.co/resources/create-a-person.md): Create a new person in the facial recognition system
-- [Lookup a Person by Name](https://docs.verifik.co/resources/lookup-a-person.md): Find person records by name and optional date of birth (Mongo metadata, not 1:N face search)
-- [Retrieve a Person](https://docs.verifik.co/resources/retrieve-a-person.md): Retrieve a specific person record using its unique identifier
-- [List All Persons](https://docs.verifik.co/resources/list-all-persons.md): Retrieve a list of all persons in the facial recognition system
 - [Phone Validations](https://docs.verifik.co/resources/phone-validations.md): Send and verify phone OTPs via SMS or WhatsApp — standalone or inside a project flow
 - [The Phone Validation Object](https://docs.verifik.co/resources/the-phone-validation-object.md): The Phone Validation object represents the process of verifying phone numbers within your Verifik projects
 - [Create a Manual Phone Validation](https://docs.verifik.co/resources/create-a-manual-phone-validation.md): Send a standalone SMS or WhatsApp OTP without a project (Smart Tools / API)

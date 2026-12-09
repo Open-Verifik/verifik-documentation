@@ -1,27 +1,35 @@
 # Crear una Validación de Teléfono manual
 
 > Envía un OTP independiente por SMS o WhatsApp sin proyecto (Smart Tools / API)
-
 > Canonical docs: https://docs.verifik.co/verifik-es/resources/crear-una-validacion-telefono-manual/
+
 ### Endpoint
 
-```
-POST https://api.verifik.co/v2/phone-validations/manual
-```
+**POST** `https://api.verifik.co/v2/phone-validations/manual`
 
-Crea una Phone Validation **independiente** y envía un OTP por SMS o WhatsApp. No se requiere `project` ni `projectFlow`. Es el mismo endpoint que usa **Smart Tools → Mensajes de WhatsApp / SMS**.
-
-Tras un envío exitoso, continúa con [Validar una Validación de Teléfono](./validar-una-validacion-telefono.mdx).
-
-> **INFO: Facturación**
-Los créditos se verifican **antes** de enviar el mensaje, según el precio del país. Solo se cobran cuando el OTP se entrega (`sent: true`).
+Crea una Phone Validation independiente y envía un OTP por SMS o WhatsApp. No se requiere project ni projectFlow. Es el mismo endpoint que usa Smart Tools → Mensajes de WhatsApp / SMS.
 
 ### Headers
 
-| Nombre | Valor |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer {YOUR_ACCESS_TOKEN}` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer {YOURACCESSTOKEN}` | Yes |
+
+### Example Request Body
+
+```json
+{
+  "phone": "3001234567",
+  "countryCode": "+57",
+  "phoneGateway": "whatsapp",
+  "title": "Company ABC",
+  "language": "es"
+}
+```
+
+> **INFO: Facturación**
+Los créditos se verifican **antes** de enviar el mensaje, según el precio del país. Solo se cobran cuando el OTP se entrega (`sent: true`).
 
 ### Parámetros del body
 
@@ -54,48 +62,6 @@ Los créditos se verifican **antes** de enviar el mensaje, según el precio del 
 }
 ```
 
-### Ejemplos de solicitud
-
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/phone-validations/manual" \
-  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "phone": "3001234567",
-    "countryCode": "+57",
-    "phoneGateway": "whatsapp",
-    "title": "Company ABC",
-    "language": "es"
-  }'
-```
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.post(
-  "https://api.verifik.co/v2/phone-validations/manual",
-  {
-    phone: "3001234567",
-    countryCode: "+57",
-    phoneGateway: "whatsapp",
-    title: "Company ABC",
-    language: "es",
-  },
-  {
-    headers: {
-      Authorization: "Bearer YOUR_ACCESS_TOKEN",
-      "Content-Type": "application/json",
-    },
-  }
-);
-
-console.log(data);
-```
-
 ### Vigencia del OTP y reenvío
 
 | Regla | Valor por defecto | Notas |
@@ -120,3 +86,11 @@ Muestra el destino como **`countryCode` + `phone` nacional** (ej. `+57 300123456
 ### Siguiente paso
 
 Verifica el código con [`PUT /v2/phone-validations`](./validar-una-validacion-telefono.mdx).
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/phone-validations/manual
+```

@@ -3,9 +3,34 @@ id: united-states
 title: 🇺🇸 アメリカ合衆国 — 車両情報（ナンバー・州）
 description: 一時的に利用不可 — VIN による米国車両照会を利用してください
 slug: /vehicle-validation/united-states
+hide_table_of_contents: true
 ---
 
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 # 🇺🇸 アメリカ合衆国 — 車両情報
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/usa/vehicle"
+	title="🇺🇸 アメリカ合衆国 — 車両情報（ナンバー・州）"
+	summary="このルートは以前、クエリパラメータ plate と state を受け付けていました。プレート照会がオフラインの間は VIN エンドポイントを優先してください。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Response format."
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "Your Verifik JWT Bearer token."
+		}
+	]}
+/>
 
 :::info 一時的に利用不可
 米国車両の **ナンバープレートと州** による照会（`GET /v2/usa/vehicle`）は一時的に無効化されており、新規連携では利用できません。
@@ -15,10 +40,13 @@ slug: /vehicle-validation/united-states
 - **[アメリカ合衆国 — 車両（VIN）](/verifik-ja/vehicle-validation/united-states/vehicle-by-vin)** — `GET /v2/usa/vehicle-by-vin`
 :::
 
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
 ### Endpoint
 
 ```
 GET https://api.verifik.co/v2/usa/vehicle
 ```
 
-このルートは以前、クエリパラメータ `plate` と `state` を受け付けていました。プレート照会がオフラインの間は VIN エンドポイントを優先してください。
+</details>

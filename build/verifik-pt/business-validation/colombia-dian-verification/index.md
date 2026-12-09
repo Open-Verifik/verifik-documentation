@@ -3,76 +3,36 @@
 > Valide o status DIAN de empresas colombianas com a API KYB da Verifik. Conecte-se a fontes oficiais e verifique dados fiscais em segundos.
 > Canonical docs: https://docs.verifik.co/verifik-pt/business-validation/colombia-dian-verification/
 
-A API de Verificação DIAN da Verifik ajuda a autenticar o status fiscal de empresas colombianas usando dados governamentais oficiais. Foi projetada para automatizar seus processos KYB (*Know Your Business*), prevenir fraudes e garantir o cumprimento de todos os requisitos regulatórios sem esforço.
+### Endpoint
 
-Construímos esta integração para empresas que precisam de uma forma rápida, segura e automatizada de confirmar o status fiscal e a legitimidade de empresas, parceiros ou fornecedores colombianos.
+**GET** `https://api.verifik.co/v2/co/company/dian`
 
-## O que esta API valida?
+Mesmo caminho no app: GET https://verifik.app/v2/co/company/dian.
 
-Nossa API conecta-se diretamente aos registros oficiais da DIAN (*Dirección de Impuestos y Aduanas Nacionales*) para validar:
+### Headers
 
--   **Razão social e NIT**: suporta o *Número de Identificación Tributaria* (NIT).
--   **Status fiscal**: retorna o status de registro da empresa na DIAN.
--   **Correspondência da empresa**: confirma que as informações correspondem ao NIT e valida responsabilidades fiscais ativas.
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-Ao validar esses elementos, você pode confiar que a empresa com quem está negociando é legítima, está corretamente registrada na autoridade fiscal e possui obrigações fiscais ativas, reduzindo significativamente o risco de fraude e garantindo conformidade.
+### Query Parameters
 
-## Referência da API
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Deve ser NIT. |
+| `documentNumber` | `string` | Yes | — | NIT. Espaços são removidos no servidor; você pode incluir ou omitir o dígito verificador. Comprimento mínimo 5 caracteres (validação da API). Example: `901708460`. |
 
-### Ponto de acesso
+### Example Query
 
-```
-GET https://api.verifik.co/v2/co/company/dian
-```
-
-Mesmo caminho no app: `GET https://verifik.app/v2/co/company/dian`.
-
-### Cabeçalhos
-
-| Nome | Valor |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parâmetros
-
-| Nome | Tipo | Obrigatório | Descrição |
-| --- | --- | --- | --- |
-| `documentType` | string | Sim | Deve ser **`NIT`**. |
-| `documentNumber` | string | Sim | NIT. Espaços são removidos no servidor; você pode incluir ou omitir o dígito verificador. Comprimento mínimo **5** caracteres (validação da API). |
-
-### Requisição
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/company/dian", {
-  params: { documentType: "NIT", documentNumber: "901708460" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "documentType": "NIT",
+  "documentNumber": "901708460"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/company/dian"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "NIT", "documentNumber": "901708460"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Resposta
-
-A API pode retornar dois tipos de respostas bem-sucedidas (200):
-
-1. **Resposta de empresa**: informações padrão da empresa
-2. **Resposta de pessoa natural**: quando o NIT pertence a uma « persona natural » registrada na DIAN, a resposta inclui campos de nome adicionais divididos pelas funções internas da Verifik.
+### Sample Responses
 
 #### 200 - Empresa
 
@@ -124,10 +84,9 @@ A API pode retornar dois tipos de respostas bem-sucedidas (200):
 #### 404
 
 ```json
-
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -139,27 +98,31 @@ A API pode retornar dois tipos de respostas bem-sucedidas (200):
   "message": "documentType must be one of: [NIT]"
 }
 ```
+
+#### 409 (2)
+
 ```json
 {
   "code": "MissingParameter",
   "message": "missing documentNumber\n"
 }
 ```
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n"
-}
-```
 
-#### 500
+A API de Verificação DIAN da Verifik ajuda a autenticar o status fiscal de empresas colombianas usando dados governamentais oficiais. Foi projetada para automatizar seus processos KYB (*Know Your Business*), prevenir fraudes e garantir o cumprimento de todos os requisitos regulatórios sem esforço.
 
-```json
-{
-  "code": "InternalServerError",
-  "message": "Server error."
-}
-```
+Construímos esta integração para empresas que precisam de uma forma rápida, segura e automatizada de confirmar o status fiscal e a legitimidade de empresas, parceiros ou fornecedores colombianos.
+
+## O que esta API valida?
+
+Nossa API conecta-se diretamente aos registros oficiais da DIAN (*Dirección de Impuestos y Aduanas Nacionales*) para validar:
+
+-   **Razão social e NIT**: suporta o *Número de Identificación Tributaria* (NIT).
+-   **Status fiscal**: retorna o status de registro da empresa na DIAN.
+-   **Correspondência da empresa**: confirma que as informações correspondem ao NIT e valida responsabilidades fiscais ativas.
+
+Ao validar esses elementos, você pode confiar que a empresa com quem está negociando é legítima, está corretamente registrada na autoridade fiscal e possui obrigações fiscais ativas, reduzindo significativamente o risco de fraude e garantindo conformidade.
+
+## Referência da API
 
 ### Notas
 
@@ -197,3 +160,13 @@ Nosso serviço é monitorado 24/7 quanto à disponibilidade e oferece controles 
 
 A Verifik é uma plataforma líder em verificação de identidade, conformidade e prevenção a fraudes na América Latina.
 Nossas APIs automatizam processos KYC, KYB, AML e validação biométrica, conectando empresas a fontes oficiais na Colômbia, México, Peru, Chile, Uruguai, Argentina, Brasil e além.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/company/dian
+```
+
+- Query params: `documentType`, `documentNumber`

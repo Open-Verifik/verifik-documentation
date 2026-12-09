@@ -3,7 +3,11 @@ id: spain
 title: 🇪🇸 スペイン — 企業（CIF/NIF）
 description: Verifik の KYB API を使用してスペイン企業を検証します。公式ソースに直接接続し、企業データを数秒で確認できます。
 slug: /business-validation/spain
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,12 +23,112 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # スペインの法人検証
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/es/company"
+	title="🇪🇸 スペイン — 企業（CIF/NIF）"
+	summary="documentType（CIF または NIF）と documentNumber（企業税務識別子）でスペイン法人を照会します。登記に基づく主要フィールドを返し、KYB、取引先審査、コンプライアンスに利用できます。"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "書類種別（CIF または NIF）。",
+			"example": "CIF"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "企業識別子。",
+			"example": "33011826"
+		}
+	]}
+	sampleQuery={{"documentType":"CIF","documentNumber":"33011826"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"address": "C/ MATEMATICO PEDRAYES, 23 33005, OVIEDO, ASTURIAS",
+					"businessName": "SERESCO SA.",
+					"cnae": "6209 Otros servicios relacionados con las tecnologías de la información y la informática",
+					"constitutionDate": "",
+					"documentNumber": "33011826",
+					"documentType": "CIF",
+					"legalForm": "SOCIEDAD ANONIMA",
+					"phone": "985235364",
+					"sic": "7379 Servicios relacionados con computación SC",
+					"socialObject": ""
+				},
+				"signature": {
+					"dateTime": "May 18, 2026 10:30 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "BC529"
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-1",
+			"label": "400",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of: [NIF,CIF]"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401",
+			"body": {
+				"message": "Authentication required",
+				"code": "UNAUTHORIZED"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 Verifik の法人検証 API は、公的な政府データを利用してスペインの企業を認証します。KYB（Know Your Business）プロセスの効率化、不正防止、各種規制要件への対応を簡単に実現できるよう設計されています。
 
@@ -41,172 +145,6 @@ Verifik の法人検証 API は、公的な政府データを利用してスペ�
 これらを検証することで、取引相手の企業が正当に登記されていることを確認でき、不正リスクの大幅な低減と法令遵守を実現できます。
 
 ## API リファレンス
-
-### エンドポイント
-
-```
-GET https://api.verifik.co/v2/es/company
-```
-
-**`documentType`**（`CIF` または `NIF`）と **`documentNumber`**（企業税務識別子）でスペイン法人を照会します。登記に基づく主要フィールドを返し、**KYB**、**取引先審査**、**コンプライアンス**に利用できます。
-
-### ヘッダー
-
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### パラメーター
-
-| 名前             | 型     | 必須 | 説明                              |
-| ---------------- | ------ | ---- | --------------------------------- |
-| `documentType`   | string | はい | 書類種別（`CIF` または `NIF`）。  |
-| `documentNumber` | string | はい | 企業識別子。                      |
-
-### リクエスト
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/es/company", {
-  params: { documentType: "CIF", documentNumber: "33011826" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/es/company");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentType" => "CIF",
-    "documentNumber" => "33011826"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/es/company?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/es/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CIF", "documentNumber": "33011826"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/es/company?documentType=CIF&documentNumber=33011826"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### レスポンス
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-    "data": {
-        "address": "C/ MATEMATICO PEDRAYES, 23 33005, OVIEDO, ASTURIAS",
-        "businessName": "SERESCO SA.",
-        "cnae": "6209 Otros servicios relacionados con las tecnologías de la información y la informática",
-        "constitutionDate": "",
-        "documentNumber": "33011826",
-        "documentType": "CIF",
-        "legalForm": "SOCIEDAD ANONIMA",
-        "phone": "985235364",
-        "sic": "7379 Servicios relacionados con computación SC",
-        "socialObject": ""
-    },
-    "signature": {
-        "dateTime": "May 18, 2026 10:30 PM",
-        "message": "Certified by Verifik.co"
-    },
-    "id": "BC529"
-}
-```
-
-  </TabItem>
-  <TabItem value="400" label="400">
-
-```json
-{
-    "code": "MissingParameter",
-    "message": "documentType must be one of: [NIF,CIF]"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-    "code": "InternalServerError",
-    "message": "Server error."
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### メモ
 
@@ -242,3 +180,16 @@ func main() {
 
 Verifik は、ラテンアメリカおよびヨーロッパ全域における本人確認、コンプライアンス、不正防止のためのリーディングプラットフォームです。
 当社の API は KYC、KYB、AML、生体検証プロセスを自動化し、コロンビア、メキシコ、ペルー、チリ、ウルグアイ、アルゼンチン、ブラジル、スペインなどの公式データソースとビジネスを接続します。
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/es/company
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

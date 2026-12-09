@@ -1,134 +1,36 @@
 # Cancelar un Smart Batch
 
 > Cancela un Smart Batch no terminal y cualquier ejecución activa, marcando su estado como cancelled con completedAt.
-
 > Canonical docs: https://docs.verifik.co/verifik-es/smart-reports/cancel-a-smart-batch/
-Cancela un `SmartBatch` (y cualquier ejecución adjunta de `FeatureRunner`). El lote pasa a `status: "cancelled"` y establece `completedAt`.
-
-Los lotes que ya están en un estado terminal (`"completed"`, `"failed"` o `"cancelled"`) no pueden cancelarse y devuelven `400 BadRequest` (`batch_already_terminal`).
 
 ### Endpoint
 
-```text
-POST https://api.verifik.co/v2/smart-batches/{id}/cancel
-```
+**POST** `https://api.verifik.co/v2/smart-batches/{id}/cancel`
 
-Este endpoint también es accesible a través del proxy de Smart-Agent en `https://ai.verifik.co/v2/smart-batches/{id}/cancel` usando tu propio encabezado `Authorization: Bearer ` por cliente. La ejecución compartida x402 está bloqueada con `403 Forbidden`.
+Este endpoint también es accesible a través del proxy de Smart-Agent en https://ai.verifik.co/v2/smart-batches/{id}/cancel usando tu propio encabezado Authorization: Bearer  por cliente. La ejecución compartida x402 está bloqueada con 403 Forbidden.
 
-### Encabezados
+### Headers
 
-| Nombre          | Valor                  | Descripción                                         |
-| --------------- | ---------------------- | --------------------------------------------------- |
-| `Content-Type`  | `application/json`     | Formato de carga útil de la solicitud.              |
-| `Authorization` | `Bearer ` | JWT delimitado al cliente (`authUser.clientId`).    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-### Parámetros
+### Path Parameters
 
-| Nombre | Tipo   | Requerido | Descripción                            |
-| ------ | ------ | --------- | -------------------------------------- |
-| `id`   | string | Sí        | ObjectId de `SmartBatch` a cancelar.   |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | ObjectId de SmartBatch a cancelar. |
 
-### Solicitud
+### Example Path Parameters
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-  const { data } = await axios.post(
-    `https://api.verifik.co/v2/smart-batches/${batchId}/cancel`,
-    {},
-    {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches/" . $batchId . "/cancel");
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, "{}");
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-batch_id = "6801a2b3c4d5e6f7a8b9c0d3"
-url = f"https://api.verifik.co/v2/smart-batches/{batch_id}/cancel"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-response = requests.post(url, json={}, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	batchID := "6801a2b3c4d5e6f7a8b9c0d3"
-
-	req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/smart-batches/"+batchID+"/cancel", bytes.NewReader([]byte("{}")))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/cancel" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200 OK
 
@@ -193,23 +95,9 @@ curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/c
 }
 ```
 
-#### 409
+Cancela un `SmartBatch` (y cualquier ejecución adjunta de `FeatureRunner`). El lote pasa a `status: "cancelled"` y establece `completedAt`.
 
-```json
-{
-  "message": "\"id\" is required",
-  "code": "MissingParameter"
-}
-```
-
-#### 422
-
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+Los lotes que ya están en un estado terminal (`"completed"`, `"failed"` o `"cancelled"`) no pueden cancelarse y devuelven `400 BadRequest` (`batch_already_terminal`).
 
 ### Notas
 
@@ -224,3 +112,13 @@ curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/c
 - [Ejecutar un Smart Report](/verifik-es/smart-reports/run-a-smart-report)
 - [Pausar un Smart Batch](/verifik-es/smart-reports/pause-a-smart-batch)
 - [Iniciar un Smart Batch](/verifik-es/smart-reports/start-a-smart-batch)
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/smart-batches/{id}/cancel
+```
+
+- Path params: `id`

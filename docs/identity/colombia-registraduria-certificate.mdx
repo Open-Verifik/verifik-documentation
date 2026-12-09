@@ -3,6 +3,7 @@ id: colombia-registraduria-certificate
 title: Colombia — Registraduría ID validity certificate (CC)
 description: Obtain the official Registraduría certificate of validity for a Colombian cédula (CC) using document number and issue date via GET /v2/co/registraduria/certificado.
 slug: /identity/colombia-registraduria-certificate
+hide_table_of_contents: true
 keywords:
   - v2/co/registraduria/certificado
   - /v2/co/registraduria/certificado
@@ -20,6 +21,9 @@ keywords:
   - /registraduria/certificado
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -34,12 +38,99 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Colombia — Registraduría ID validity certificate (CC)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/registraduria/certificado"
+	title="Colombia — Registraduría ID validity certificate (CC)"
+	summary="The same integration is available as POST with a JSON body containing the same fields. GET uses query parameters as shown below."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Must be CC.",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "CC number without spaces or punctuation.",
+			"example": "123456789"
+		},
+		{
+			"name": "date",
+			"type": "string",
+			"required": true,
+			"description": "Issue date of the document in DD/MM/YYYY.",
+			"example": "10/10/2020"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"123456789","date":"10/10/2020"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"codigoVerificacion": "ABC123XYZ",
+					"novedad": "VIGENTE",
+					"pdfBase64": "JVBERi0xLjQK...",
+					"documento": {
+						"cedula": "123456789",
+						"fechaExpedicion": "10/10/2020",
+						"lugarExpedicion": "BOGOTA D.C.",
+						"nombre": "JUAN PEREZ"
+					}
+				},
+				"signature": {
+					"dateTime": "August 23, 2022 11:42 AM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "date format required: DD/MM/YYYY\n"
+			}
+		}
+	]}
+/>
 
 See the product page: [Colombia KYC API](https://verifik.co/en/colombia-kyc-api/).
 
@@ -53,117 +144,6 @@ The underlying flow targets **CC** holders. Production requires **`documentType=
 - **Structured document** fields (e.g. number, issue date, issue place, name) when parsing succeeds
 - **Verification code** and **PDF** (**pdfBase64**) for audit and downstream use
 - A **signed** Verifik response wrapper
-
-## API reference
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/registraduria/certificado
-```
-
-The same integration is available as **`POST`** with a JSON body containing the same fields. **`GET`** uses **query parameters** as shown below.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentType` | string | yes | Must be **`CC`**. |
-| `documentNumber` | string | yes | CC number without spaces or punctuation. |
-| `date` | string | yes | **Issue date** of the document in **`DD/MM/YYYY`**. |
-
-### Request
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/registraduria/certificado", {
-	params: {
-		documentType: "CC",
-		documentNumber: "123456789",
-		date: "10/10/2020",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/registraduria/certificado"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789", "date": "10/10/2020"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"codigoVerificacion": "ABC123XYZ",
-		"novedad": "VIGENTE",
-		"pdfBase64": "JVBERi0xLjQK...",
-		"documento": {
-			"cedula": "123456789",
-			"fechaExpedicion": "10/10/2020",
-			"lugarExpedicion": "BOGOTA D.C.",
-			"nombre": "JUAN PEREZ"
-		}
-	},
-	"signature": {
-		"dateTime": "August 23, 2022 11:42 AM",
-		"message": "Certified by Verifik.co"
-	}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "date format required: DD/MM/YYYY\n"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ## Features
 
@@ -183,3 +163,16 @@ print(r.json())
 - Temporary source availability issues may surface as **409** with codes such as **`Endpoint_out_of_service`**.
 - **`GET`** and **`POST`** share the same handler; use **`POST`** if you prefer a JSON body.
 - Treat **pdfBase64** and personal fields as **sensitive**; comply with Colombian privacy rules and your contracts.
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/registraduria/certificado
+```
+
+- Query params: `documentType`, `documentNumber`, `date`
+
+</details>

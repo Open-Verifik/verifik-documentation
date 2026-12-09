@@ -12,7 +12,7 @@
 HTTP 클라이언트가 느린 조회를 기다리지 않게 하려면 `type=queue`를 사용합니다.
 
 - 웹훅이나 이메일로 나중에 결과를 처리합니다.
-- [ai.verifik.co](https://ai.verifik.co)에서 배치를 열고 대시보드를 봅니다.
+- [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch)에서 배치를 열고 대시보드를 봅니다.
 - [api.verifik.co](https://api.verifik.co)에서 `GET /v2/smart-batches/:id`를 폴링합니다.
 
 같은 응답에서 신원 페이로드가 필요하면 sync를 사용합니다(`type` 생략 또는 `type=sync`).
@@ -223,7 +223,7 @@ POST 엔드포인트에서는 나머지 필드와 함께 JSON 본문에 `type`�
 | 필드 | 의미 |
 | --- | --- |
 | `status` | 성공적인 enqueue에서 항상 `queued` |
-| `batchId` | Smart Batch id. [ai.verifik.co](https://ai.verifik.co)에서 열거나 Node를 폴링 |
+| `batchId` | Smart Batch id. [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch)에서 열거나 Node를 폴링 |
 | `rowIndex` | 해당 배치의 행(한 행 API 호출은 `0`) |
 | `attemptCount` | 이미 기록된 시도 수(enqueue 시 `0`) |
 
@@ -250,13 +250,13 @@ Queue keys:
 
 ### 웹훅 또는 이메일
 
-[ai.verifik.co](https://ai.verifik.co)의 배치 구성에서 **웹훅 URL**과 **완료 시 이메일**을 설정합니다(생성 마법사 → 검토 및 생성, 또는 구성 편집). 쿼리 파라미터가 아닙니다.
+[ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch)의 배치 구성에서 **웹훅 URL**과 **완료 시 이메일**을 설정합니다(생성 마법사 → 검토 및 생성, 또는 구성 편집). 쿼리 파라미터가 아닙니다.
 
 Smart Monitor의 웹훅 목록과 상세에는 연결된 배치 구성이 표시됩니다.
 
 ### Smart-Agent 대시보드
 
-[https://ai.verifik.co](https://ai.verifik.co)를 열고 `202`의 `batchId`로 이동한 뒤 상태, 시도, 행당 비용, 연결된 웹훅을 확인합니다.
+[ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch)를 열고 `202`의 `batchId`로 이동한 뒤 상태, 시도, 행당 비용, 연결된 웹훅을 확인합니다.
 
 먼저 구성(실행 모드 **Async**)을 만든 다음 API에서 큐에 넣어 행이 그 레시피에 들어가게 할 수도 있습니다.
 

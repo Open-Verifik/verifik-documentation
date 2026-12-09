@@ -3,59 +3,36 @@
 > Ejemplo de escaneo de tarjeta de propiedad usando Scan Studio
 > Canonical docs: https://docs.verifik.co/verifik-es/scan-docs-apis/scan-studio/example-tarjeta-de-propiedad/
 
-Este ejemplo muestra cómo escanear una tarjeta de propiedad usando Scan Studio.
-
 ### Endpoint
 
-```
-POST https://api.verifik.co/v3/ocr/scan-studio
-```
+**POST** `https://api.verifik.co/v3/ocr/scan-studio`
+
+Ejemplo de escaneo de tarjeta de propiedad usando Scan Studio
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Body Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `image` | string | Sí | Imagen en formato Base64 o URL |
-| `documentType` | string | Sí | Tipo de documento (para tarjeta de propiedad, consulta tipos soportados) |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `image` | `string` | Yes | — | Imagen en formato Base64 o URL Example: `<base64-image>`. |
+| `documentType` | `string` | Yes | — | Tipo de documento (para tarjeta de propiedad, consulta tipos soportados) Example: `CC`. |
 
-### Solicitud
+### Example Request Body
 
-#### Node.js
-
-```javascript
-const axios = require('axios');
-let data = JSON.stringify({
+```json
+{
   "image": "<base64-image>",
   "documentType": "CC"
-});
-
-let config = {
-  method: 'post',
-  url: 'https://api.verifik.co/v3/ocr/scan-studio',
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <token>'
-  },
-  data : data
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
+}
 ```
 
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -74,7 +51,19 @@ axios.request(config)
 }
 ```
 
+Este ejemplo muestra cómo escanear una tarjeta de propiedad usando Scan Studio.
+
 ## Recursos
 
 - [Scan Studio - Documentación Completa](/verifik-es/ocr-engines/escaneo-estudio)
 - [Documentos Permitidos](/verifik-es/apis-de-escaneo-de-documnetos/scan-studio/documentos-permitidos)
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v3/ocr/scan-studio
+```
+
+- Body params: `image`, `documentType`

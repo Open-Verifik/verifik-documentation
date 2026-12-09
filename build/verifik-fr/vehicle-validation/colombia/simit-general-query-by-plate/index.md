@@ -1,59 +1,36 @@
 # SIMIT - Requête générale par plaque
 
 > Service de données complètes SIMIT par plaque
-
 > Canonical docs: https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/simit-general-query-by-plate/
+
 ### Endpoint
 
-```
-https://api.verifik.co/v2/co/simit/consultar/placa
-```
+**GET** `https://api.verifik.co/v2/co/simit/consultar/placa`
 
 Ce service permet d'obtenir des informations détaillées sur les amendes et contraventions associées à un numéro de plaque d'immatriculation en Colombie. La réponse comprend des détails complets sur chaque contravention : type d'infraction, montant de l'amende et statut courant.
 
-### En-têtes (Headers)
+### Headers
 
-| Nom | Valeur |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Paramètres
+### Query Parameters
 
-| Nom | Type | Requis | Description |
-| --- | --- | --- | --- |
-| `plate` | string | **Oui** | Plaque d'immatriculation à interroger, sans espaces ni points. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Plaque d'immatriculation à interroger, sans espaces ni points. Example: `ABC123`. |
 
-### Requête (Request)
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/simit/consultar/placa", {
-  params: { plate: "ABC123" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/simit/consultar/placa"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Réponse (Response)
+### Sample Responses
 
 #### 200
 
@@ -117,7 +94,10 @@ print(r.json())
         "totalAcuerdosPagar": 11,
         "cantAcuerdosPagar": 0
       },
-      "signature": {"message": "Certified by Verifik.co", "dateTime": "August 31, 2022 4:16 PM"}
+      "signature": {
+        "message": "Certified by Verifik.co",
+        "dateTime": "August 31, 2022 4:16 PM"
+      }
     }
   }
 }
@@ -127,8 +107,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -148,3 +128,13 @@ print(r.json())
 - « Cursos » liste les cours de sécurité routière liés aux infractions du véhicule.
 - « AcuerdosPago » affiche les accords de paiement pour les amendes en cours.
 - Les montants sont exprimés en pesos colombiens (COP).
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/simit/consultar/placa
+```
+
+- Query params: `plate`

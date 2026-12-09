@@ -9,6 +9,10 @@
 
 Execute a complete verification and report pipeline in a single request: resolves a preset (systemKey) or BatchConfiguration (batchConfigurationId), validates inputs, runs every verification step in FeatureRunner, creates both SmartBatch and SmartReport, optionally computes verificationScore, renders PDF/HTML, emails recipients, and dispatches webhooks.
 
+- Sync (<= 5 rows, 90s cap) & Auto-Async (202)
+- Per-client JWT required (no shared x402)
+- MCP Tool: smart_report_run
+
 ### Headers
 
 | Name | Value | Required |
@@ -20,12 +24,16 @@ Execute a complete verification and report pipeline in a single request: resolve
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `systemKey` | `string` | Conditional | — | Preset identifier. Trimmed, max `120` characters, pattern `/^[a-z0-9][a-z0-9._-]{1,118}$/i`. At least one of `systemKey` or `batchConfigurationId` is required. |
+| `systemKey` | `string` | Conditional | — | Preset identifier. Trimmed, max `120` characters, pattern `/^[a-z0-9][a-z0-9._-]{1,118}$/i`. At least one of `systemKey` or `batchConfigurationId` is required. Example: `example-preset`. |
 | `batchConfigurationId` | `string` | Conditional | — | Existing `BatchConfiguration` ObjectId. At least one of `systemKey` or `batchConfigurationId` is required. |
 | `templateId` | `string` | No | — | Report template ObjectId. Overrides the preferred template on the configuration or preset. |
-| `name` | `string` | No | — | Custom display name for the generated report and batch. Max `150` characters. |
+| `name` | `string` | No | — | Custom display name for the generated report and batch. Max `150` characters. Example: `Background Check - Applicant 42`. |
 | `inputs` | `object | object[]` | Conditional | — | Single input object or array of input objects (`min 1`, `max 500`). At least one of `inputs` or `rows` is required; `inputs` takes precedence if both are sent. |
+| `inputs.documentType` | `string` | No | — | Document type required by the target preset or batch configuration schema. Example: `CC`. |
+| `inputs.documentNumber` | `string` | No | — | Document number required by the target preset or batch configuration schema. Example: `1032386359`. |
 | `rows` | `object[]` | Conditional | — | Array of `1` to `500` row entries, formatted either as flat objects (`{ ... }`) or structured row objects (`{ rowIndex, inputData }`). At least one of `inputs` or `rows` is required. |
+| `rows.rowIndex` | `integer` | No | — | Zero-based index identifying this row in the batch. |
+| `rows.inputData` | `object` | Yes | — | Key-value map matching the preset or batch configuration input schema. |
 | `mode` | `string` | No | `sync` | Defaults to `"sync"` when row count is `<= 5`, and `"async"` when row count is `> 5`. Passing `mode: "sync"` with `> 5` rows returns `409 Conflict` (`sync_row_limit_exceeded`). Values: `sync`, `async`. |
 | `generatePdf` | `boolean` | No | `true` | Whether to render a PDF during the run. Note: if `emailTo` is provided, a PDF is rendered even when `generatePdf` is `false`. |
 | `includePdfBase64` | `boolean` | No | `false` | Whether to include the base64-encoded PDF in `data.pdf.buffer`. |
@@ -36,8 +44,8 @@ Execute a complete verification and report pipeline in a single request: resolve
 | `emailTo` | `string[]` | No | — | Array of valid recipient email addresses (max `20`) to deliver the report to. |
 | `emailSubject` | `string` | No | — | Custom email subject line. Max `250` characters. |
 | `emailLanguage` | `string` | No | `es` | Email template language (`"en"` or `"es"`). Values: `en`, `es`. |
-| `webhookUrl` | `string` | No | — | Per-report `http` or `https` webhook override URL. Max `2048` characters. |
-| `externalRefId` | `string` | No | — | Caller-supplied correlation ID (max `200` characters), echoed in the report and webhook payloads. |
+| `webhookUrl` | `string` | No | — | Per-report `http` or `https` webhook override URL. Max `2048` characters. Example: `https://webhooks.example.com/verifik`. |
+| `externalRefId` | `string` | No | — | Caller-supplied correlation ID (max `200` characters), echoed in the report and webhook payloads. Example: `applicant-42`. |
 | `createdByChannel` | `string` | No | `api` | Origin channel tag recorded on the SmartReport. Values: `portal`, `api`, `mcp`, `x402`, `webhook`. |
 
 Also reachable via the Smart-Agent proxy at `https://ai.verifik.co/v2/smart-reports/run` with a per-client `Authorization: Bearer ` header. Shared x402 execution returns `403 Forbidden`.
@@ -175,6 +183,28 @@ Missing or invalid JWT in Authorization header.
 {
   "message": "Unauthorized",
   "code": "Unauthorized"
+}
+```
+
+#### 403
+
+Shared x402 execution is forbidden on this endpoint.
+
+```json
+{
+  "message": "Shared x402 execution is forbidden on this endpoint",
+  "code": "Forbidden"
+}
+```
+
+#### 404
+
+Preset, batch configuration, or template not found.
+
+```json
+{
+  "message": "preset_not_found",
+  "code": "preset_not_found"
 }
 ```
 

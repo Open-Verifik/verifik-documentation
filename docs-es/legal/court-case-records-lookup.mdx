@@ -3,14 +3,72 @@ id: court-case-records-lookup
 title: Consulta de Expedientes Judiciales
 description: Retrieve details of legal processes by case number in Colombia
 slug: /legal/court-case-records-lookup
+hide_table_of_contents: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Consulta de Expedientes Judiciales
 
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/legal-process/{caseNumber}"
+	title="Consulta de Expedientes Judiciales"
+	summary="Retrieve details of legal processes by case number in Colombia"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	pathParams={[
+		{
+			"name": "caseNumber",
+			"type": "string",
+			"required": true,
+			"description": "Case number to look up.",
+			"example": "123456789"
+		}
+	]}
+	sampleParams={{"caseNumber":"123456789"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"caseNumber": "123456789",
+					"status": "active",
+					"details": {}
+				},
+				"signature": {
+					"dateTime": "January 16, 2024 3:44 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		}
+	]}
+/>
+
 This service allows you to retrieve details of legal processes by case number in Colombia.
+
+## Related Resources
+
+- [Recuperar Detalles de Proceso Legal por Número](/verifik-es/legal/recuperar-detalles-proceso-legal-por-numero)
+- [Procesos Legales Colombianos](/verifik-es/legal/procesos-judiciales-colombianos)
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
 
 ### Endpoint
 
@@ -18,70 +76,6 @@ This service allows you to retrieve details of legal processes by case number in
 GET https://api.verifik.co/v2/co/legal-process/{caseNumber}
 ```
 
-### Headers
+- Path params: `caseNumber`
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parameters
-
-| Name | Type | Required | Description | Example |
-| ---- | ---- | -------- | ----------- | ------- |
-| `caseNumber` | string | **Yes** | Case number to look up. | `123456789` |
-
-### Request
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/co/legal-process/123456789',
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "caseNumber": "123456789",
-    "status": "active",
-    "details": {}
-  },
-  "signature": {
-    "dateTime": "January 16, 2024 3:44 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-</Tabs>
-
-## Related Resources
-
-- [Recuperar Detalles de Proceso Legal por Número](/verifik-es/legal/recuperar-detalles-proceso-legal-por-numero)
-- [Procesos Legales Colombianos](/verifik-es/legal/procesos-judiciales-colombianos)
+</details>

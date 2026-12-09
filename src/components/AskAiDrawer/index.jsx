@@ -469,6 +469,7 @@ function scoreAndSynthesize(query, index) {
 		summary =
 			"Connect Cursor, Claude Code, VS Code, or Codex to Verifik using either the Hosted Streamable HTTP MCP server (https://mcp.verifik.co/mcp) or local stdio (npx -y @verifik/mcp) with your Bearer token.";
 		bullets = [
+			"Create a Bearer token in Smart-Agent → Settings → API Tokens (https://ai.verifik.co/settings/api-key).",
 			"Hosted MCP URL: https://mcp.verifik.co/mcp (Authorization: Bearer <VERIFIK_TOKEN>).",
 			"Local stdio package: npx -y @verifik/mcp with VERIFIK_TOKEN (and optional VERIFIK_MCP_READ_ONLY=true or VERIFIK_MCP_COUNTRY=Colombia).",
 			"Free safe discovery: agents call verifik_list_catalog and verifik_get_feature (0 credits) before executing any paid registry lookup.",
@@ -1156,6 +1157,14 @@ export default function AskAiDrawer({ open = false, onClose, onOpen }) {
 							>
 								MCP
 							</Link>
+							<a
+								href="https://ai.verifik.co/settings/api-key"
+								target="_blank"
+								rel="noopener noreferrer"
+								className={styles.footerLink}
+							>
+								API Keys
+							</a>
 						</span>
 					</div>
 				</footer>

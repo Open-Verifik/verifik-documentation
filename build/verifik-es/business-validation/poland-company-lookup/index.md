@@ -3,111 +3,37 @@
 > La consulta de registro mercantil de Polonia verifica una persona jurídica contra el registro oficial de empresas. Envíe el número de registro o el identificador fiscal (NIP / REGON / KRS) en `documentNumber`. Sirve para el alta KYB, la debida diligencia de proveedores y el cribado de contrapartes.
 > Canonical docs: https://docs.verifik.co/verifik-es/business-validation/poland-company-lookup/
 
-La **consulta de registro mercantil de Polonia** verifica una persona jurídica contra el registro oficial de empresas. Envíe el número de registro o el identificador fiscal (NIP / REGON / KRS) en `documentNumber`. Sirve para el alta KYB, la debida diligencia de proveedores y el cribado de contrapartes.
+### Endpoint
 
-`documentNumber` es obligatorio. `documentType` es opcional. Si lo envía, use la familia del identificador (por ejemplo `NIP`) para distinguir países con varios números.
+**GET** `https://api.verifik.co/v2/pl/company`
 
-## Qué devuelve el registro
+Consulte el registro oficial de empresas de Polonia con documentNumber y un documentType opcional. Una respuesta correcta incluye la razón social, el estado de registro, la fecha de constitución, el identificador fiscal (NIP / REGON / KRS) y el domicilio registrado. Úsela en un alta KYB o en la debida diligencia de un proveedor. El eje…
 
-- Razón social
-- Estado de registro
-- Fecha de constitución
-- Identificador fiscal o de registro
-- Domicilio registrado
+### Headers
 
-## Casos de uso
-
-- Dar de alta un proveedor o una contraparte en Polonia antes del primer pago.
-- Confirmar la razón social y el estado de registro que figuran en un contrato o una factura.
-- Reunir la fecha de constitución, el identificador fiscal y el domicilio para un expediente KYB.
-
----
-
-## Referencia de la API
-
-### Punto de acceso
-
-```http
-GET https://api.verifik.co/v2/pl/company
-```
-
-Consulte el registro oficial de empresas de Polonia con `documentNumber` y un `documentType` opcional. Una respuesta correcta incluye la razón social, el estado de registro, la fecha de constitución, el identificador fiscal (NIP / REGON / KRS) y el domicilio registrado. Úsela en un alta KYB o en la debida diligencia de un proveedor. El ejemplo muestra esos campos. Los valores en vivo, incluido el texto de `status`, salen del registro.
-
-### Encabezados
-
-| Nombre | Valor | Descripción |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato de la solicitud |
-| Accept | `application/json` | Formato de la respuesta |
-| Authorization | `Bearer <tu_token>` | Token JWT de autenticación del cliente |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <tutoken>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre | Tipo | Requerido | Ejemplo | Descripción |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Sí** | `5252344078` | Número oficial de registro mercantil o identificador fiscal (NIP / REGON / KRS). |
-| `documentType` | string | No | `NIP` | Tipo de documento societario o prefijo de registro. Ejemplos aceptados: `NIP`, `REGON`, `KRS`. Omítalo para enviar solo el número oficial. |
+| `documentNumber` | `string` | Yes | — | Número oficial de registro mercantil o identificador fiscal (NIP / REGON / KRS). Example: `5252344078`. |
+| `documentType` | `string` | No | — | Tipo de documento societario o prefijo de registro. Ejemplos aceptados: NIP, REGON, KRS. Omítalo para enviar solo el número oficial. |
 
----
+### Example Query
 
-### Solicitud
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/pl/company",
-  params: {
-    documentType: "NIP",
-    documentNumber: "5252344078",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "NIP",
+  "documentNumber": "5252344078"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/pl/company"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>",
-}
-params = {
-    "documentType": "NIP",
-    "documentNumber": "5252344078",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/pl/company?documentType=NIP&documentNumber=5252344078" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <tu_token>"
-```
-
----
-
-### Respuesta
+### Sample Responses
 
 #### 200 (Registro encontrado)
 
@@ -170,7 +96,27 @@ curl -X GET "https://api.verifik.co/v2/pl/company?documentType=NIP&documentNumbe
 }
 ```
 
+La **consulta de registro mercantil de Polonia** verifica una persona jurídica contra el registro oficial de empresas. Envíe el número de registro o el identificador fiscal (NIP / REGON / KRS) en `documentNumber`. Sirve para el alta KYB, la debida diligencia de proveedores y el cribado de contrapartes.
+
+`documentNumber` es obligatorio. `documentType` es opcional. Si lo envía, use la familia del identificador (por ejemplo `NIP`) para distinguir países con varios números.
+
+## Qué devuelve el registro
+
+- Razón social
+- Estado de registro
+- Fecha de constitución
+- Identificador fiscal o de registro
+- Domicilio registrado
+
+## Casos de uso
+
+- Dar de alta un proveedor o una contraparte en Polonia antes del primer pago.
+- Confirmar la razón social y el estado de registro que figuran en un contrato o una factura.
+- Reunir la fecha de constitución, el identificador fiscal y el domicilio para un expediente KYB.
+
 ---
+
+## Referencia de la API
 
 ### Notas
 
@@ -193,3 +139,13 @@ Con la cuenta en modo sandbox, los mismos parámetros ejercitan esta ruta. La ta
 | **Número desconocido** | `documentNumber: "000000000"` | 404 `NotFound` cuando el registro no tiene ficha para ese número. |
 
 401 cuando falta el token bearer o es rechazado.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pl/company
+```
+
+- Query params: `documentNumber`, `documentType`

@@ -2,16 +2,103 @@
 title: Honduras - Voting Location
 description: Query official Honduran electoral registry (Donde Me Toca Votar) by DNIHN. Returns polling place, JRV, voting eligibility, and residence details.
 slug: /identity/honduras/votacion
+hide_table_of_contents: true
 keywords:
   - v2/hn/votacion
   - GET /v2/hn/votacion
   - api.verifik.co/v2/hn/votacion
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Honduras - Voting Location
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/hn/votacion"
+	title="Honduras - Voting Location"
+	summary="Query the national electoral consultation registry with documentType DNIHN and a 13-digit documentNumber. Typical successful responses include polling place, JRV (table), department, municipality, and voting eligibility for KYC, electoral verification, and compliance workflows."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Response format"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer \\<token\\>",
+			"required": true,
+			"description": "Your Verifik JWT"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "String",
+			"required": true,
+			"description": "Document type. Allowed value: DNIHN.",
+			"enum": [
+				"DNIHN"
+			],
+			"example": "DNIHN"
+		},
+		{
+			"name": "documentNumber",
+			"type": "String",
+			"required": true,
+			"description": "Honduran identity document number (13 digits).",
+			"example": "0501199705651"
+		}
+	]}
+	sampleQuery={{"documentType":"DNIHN","documentNumber":"0501199705651"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "DNIHN",
+					"documentNumber": "0501199705651",
+					"fullName": "CHRISTOPHER ALEXANDER RUBIO ROMERO",
+					"gender": "MASCULINO",
+					"department": "ESPAÑA",
+					"municipality": "MADRID",
+					"electoralSector": "MADRID",
+					"pollingPlace": "CONSULADO DE MADRID EN ESPAÑA",
+					"pollingTable": "12",
+					"lineNumber": "42",
+					"enabled": true,
+					"fullAddress": "CONSULADO DE MADRID EN ESPAÑA, MADRID, ESPAÑA, Honduras"
+				},
+				"signature": {
+					"dateTime": "July 9, 2026 5:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber\n"
+			}
+		}
+	]}
+/>
 
 Verifik queries the **Donde Me Toca Votar** electoral consultation registry using **DNIHN** (13-digit identity number). Use this endpoint for **electoral verification**, **voter onboarding**, and **compliance** workflows where Honduran electoral data is permitted.
 
@@ -28,112 +115,6 @@ Returns electoral location details when the source provides them:
 - **Optional fields** — `latitude`, `longitude` when included by the source
 - **Signed** Verifik response
 
-### Endpoint
-
-```
-GET v2/hn/votacion
-```
-
-Query the national electoral consultation registry with **`documentType`** `DNIHN` and a **13-digit** **`documentNumber`**. Typical successful responses include polling place, JRV (table), department, municipality, and voting eligibility for **KYC**, **electoral verification**, and **compliance** workflows.
-
-### Headers
-
-| Header | Value | Description |
-| --- | --- | --- |
-| Accept | application/json | Response format |
-| Authorization | Bearer \<token\> | Your Verifik JWT |
-
-### Parameters
-
-| Field | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| documentType | String | Yes | Document type. Allowed value: `DNIHN`. | `DNIHN` |
-| documentNumber | String | Yes | Honduran identity document number (**13** digits). | `0501199705651` |
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="JavaScript">
-
-```javascript
-const { data } = await axios.get("https://api.verifik.co/v2/hn/votacion", {
-  params: {
-    documentType: "DNIHN",
-    documentNumber: "0501199705651",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-url = "https://api.verifik.co/v2/hn/votacion"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "DNIHN", "documentNumber": "0501199705651"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-</TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "documentType": "DNIHN",
-    "documentNumber": "0501199705651",
-    "fullName": "CHRISTOPHER ALEXANDER RUBIO ROMERO",
-    "gender": "MASCULINO",
-    "department": "ESPAÑA",
-    "municipality": "MADRID",
-    "electoralSector": "MADRID",
-    "pollingPlace": "CONSULADO DE MADRID EN ESPAÑA",
-    "pollingTable": "12",
-    "lineNumber": "42",
-    "enabled": true,
-    "fullAddress": "CONSULADO DE MADRID EN ESPAÑA, MADRID, ESPAÑA, Honduras"
-  },
-  "signature": {
-    "dateTime": "July 9, 2026 5:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
-
-</TabItem>
-</Tabs>
-
 ### Notes
 
 - **`documentType`** must be **`DNIHN`**; **`documentNumber`** must be exactly **13** numeric digits.
@@ -142,3 +123,16 @@ print(r.json())
 - **Source rate limits:** if the electoral registry throttles requests, Verifik may return **409** with `Endpoint_out_of_service` (temporary; retry later).
 - Treat responses as **sensitive personal data**; comply with applicable privacy laws.
 - See also: [Honduran Citizen identity lookup](/identity/honduras).
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/hn/votacion
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

@@ -19,7 +19,7 @@ Esta página es la guía de la A a la Z para llamar endpoints como cola desde tu
 Usa `type=queue` cuando no quieras que tu cliente HTTP espere una consulta lenta:
 
 - Manejarás el resultado después con un webhook o un correo.
-- Abrirás el lote en [ai.verifik.co](https://ai.verifik.co) y vigilarás el dashboard.
+- Abrirás el lote en [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch) y vigilarás el dashboard.
 - Harás poll a `GET /v2/smart-batches/:id` en [api.verifik.co](https://api.verifik.co).
 
 Usa sync (omite `type`, o envía `type=sync`) cuando necesites el payload de identidad en la misma respuesta.
@@ -248,7 +248,7 @@ En endpoints POST, envía `type` en el JSON junto con el resto de los campos. No
 | Campo | Significado |
 | --- | --- |
 | `status` | Siempre `queued` en un enqueue exitoso |
-| `batchId` | Id del Smart Batch. Ábrelo en [ai.verifik.co](https://ai.verifik.co) o haz poll a Node |
+| `batchId` | Id del Smart Batch. Ábrelo en [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch) o haz poll a Node |
 | `rowIndex` | Fila en ese lote (las llamadas API de una fila usan `0`) |
 | `attemptCount` | Intentos ya registrados (`0` al encolar) |
 
@@ -275,13 +275,13 @@ Los créditos se cobran en la llamada del worker, no en el `202`.
 
 ### Webhook o correo
 
-Configura **URL del webhook** y **Correos al completar** en la configuración de lote en [ai.verifik.co](https://ai.verifik.co) (asistente Crear → Revisar y crear, o edita la config). No son parámetros de consulta.
+Configura **URL del webhook** y **Correos al completar** en la configuración de lote en [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch) (asistente Crear → Revisar y crear, o edita la config). No son parámetros de consulta.
 
 La lista y el detalle de webhooks en Smart Monitor muestran qué configuraciones de lote están vinculadas.
 
 ### Dashboard de Smart-Agent
 
-Abre [https://ai.verifik.co](https://ai.verifik.co), ve al lote (`batchId` del `202`) y vigila el estado, los intentos, el costo por fila y el webhook vinculado.
+Abre [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch), ve al lote (`batchId` del `202`) y vigila el estado, los intentos, el costo por fila y el webhook vinculado.
 
 También puedes crear primero la configuración (Modo de ejecución **Async**) y luego encolar desde la API para que las filas caigan en esa receta.
 

@@ -3,104 +3,37 @@
 > 파나마 변호사 적격 번호를 확인합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/identity/panama-lawyer-idoneidad/
 
-**변호사 적격** 조회는 번호로 파나마 변호사 증서를 읽습니다. `idoneidad` 또는 별칭 `licenseNumber`를 1–10자리로 보냅니다. 선택 `issueDate`는 `DD-MM-YYYY`입니다. 번호가 없으면 409 `MissingParameter`입니다.
-
-## 응답에 포함되는 값
-
-- 적격 번호와 이름
-- `status`
-
-## 사용 사례
-
-- 서면 제출 전에 변호사를 확인합니다.
-- 발급일이 있으면 맞춥니다.
-- 숫자가 아닌 적격 번호를 거부합니다.
-
----
-
-## API 레퍼런스
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/pa/lawyer/idoneidad
-```
+**GET** `https://api.verifik.co/v2/pa/lawyer/idoneidad`
 
-일치에는 이름, 적격 번호, 상태가 있습니다. 알 수 없는 번호는 404 `NotFound`입니다.
+일치에는 이름, 적격 번호, 상태가 있습니다. 알 수 없는 번호는 404 NotFound입니다.
 
 ### Headers
 
-| 이름 | 값 | 설명 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | 요청 형식 |
-| Accept | `application/json` | 응답 형식 |
-| Authorization | `Bearer <token>` | 클라이언트 JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 이름 | 유형 | 필수 | 예시 | 설명 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `idoneidad` | string | **조건부** | `12345` | 변호사 적격 번호. 1–10자리. 별칭 `licenseNumber`. 둘 중 하나는 필수입니다. |
-| `issueDate` | string | 아니오 | `01-02-2010` | 선택 발급일 `DD-MM-YYYY`. |
+| `idoneidad` | `string` | Conditional | — | 변호사 적격 번호. 1–10자리. 별칭 licenseNumber. 둘 중 하나는 필수입니다. Example: `12345`. |
+| `issueDate` | `string` | No | — | 선택 발급일 DD-MM-YYYY. Example: `01-02-2010`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/pa/lawyer/idoneidad",
-  params: {
-    idoneidad: "12345",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "idoneidad": "12345",
+  "issueDate": "01-02-2010"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/pa/lawyer/idoneidad"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "idoneidad": "12345",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/pa/lawyer/idoneidad?idoneidad=12345" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (레코드 있음)
 
@@ -155,7 +88,22 @@ curl -X GET "https://api.verifik.co/v2/pa/lawyer/idoneidad?idoneidad=12345" \
 }
 ```
 
+**변호사 적격** 조회는 번호로 파나마 변호사 증서를 읽습니다. `idoneidad` 또는 별칭 `licenseNumber`를 1–10자리로 보냅니다. 선택 `issueDate`는 `DD-MM-YYYY`입니다. 번호가 없으면 409 `MissingParameter`입니다.
+
+## 응답에 포함되는 값
+
+- 적격 번호와 이름
+- `status`
+
+## 사용 사례
+
+- 서면 제출 전에 변호사를 확인합니다.
+- 발급일이 있으면 맞춥니다.
+- 숫자가 아닌 적격 번호를 거부합니다.
+
 ---
+
+## API 레퍼런스
 
 ### 참고
 
@@ -177,3 +125,13 @@ curl -X GET "https://api.verifik.co/v2/pa/lawyer/idoneidad?idoneidad=12345" \
 | 알 수 없는 값 | `idoneidad: "999999"` | 번호를 모르면 404 NotFound. |
 
 401 when the bearer token is missing or rejected.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pa/lawyer/idoneidad
+```
+
+- Query params: `idoneidad`, `issueDate`

@@ -3,7 +3,11 @@ id: ecuador-identity-validation
 title: Ciudadano Ecuatoriano
 description: Valida la identidad de personas en Ecuador con la API KYC de Verifik. Conecta con fuentes oficiales y verifica datos personales en segundos.
 slug: /identity-validation/ecuador
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,12 +23,80 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Verificación de identidad en Ecuador
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ec/cedula"
+	title="Ciudadano Ecuatoriano"
+	summary="Consulta la identidad de un ciudadano ecuatoriano con documentType CCEC y documentNumber. Devuelve campos basados en registros oficiales para KYC y cumplimiento."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Tipo de documento. Valor permitido: CCEC.",
+			"example": "CCEC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Número de documento sin espacios ni puntos.",
+			"example": "0102260098"
+		}
+	]}
+	sampleQuery={{"documentType":"CCEC","documentNumber":"0102260098"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CCEC",
+					"documentNumber": "123456789",
+					"firstName": "Luis",
+					"lastName": "Vega",
+					"fullName": "Luis Vega"
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "January 16, 2024 3:44 PM"
+				},
+				"id": "EC001"
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-1",
+			"label": "400",
+			"body": {
+				"message": "Invalid document number",
+				"code": "INVALID_DOCUMENT"
+			}
+		}
+	]}
+/>
 
 La API de Verificación de Identidad de Verifik te ayuda a autenticar ciudadanos ecuatorianos usando datos oficiales del gobierno. Está diseñada para agilizar tus procesos de KYC (Conozca a su Cliente), prevenir fraudes y asegurar el cumplimiento normativo sin complicaciones.
 
@@ -40,91 +112,6 @@ Nuestra API se conecta directamente con registros oficiales para validar:
 Al verificar estos detalles, puedes tener la certeza de que la persona con la que tratas es real y posee un documento válido, reduciendo significativamente el riesgo de suplantación y fraude.
 
 ## Referencia de API
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/ec/cedula
-```
-
-Consulta la identidad de un ciudadano ecuatoriano con **`documentType`** `CCEC` y **`documentNumber`**. Devuelve campos basados en registros oficiales para **KYC** y **cumplimiento**.
-
-### Encabezados
-
-| Nombre | Valor |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parámetros
-
-| Nombre | Tipo | Requerido | Descripción |
-| --- | --- | --- | --- |
-| `documentType` | string | Sí | Tipo de documento. Valor permitido: `CCEC`. |
-| `documentNumber` | string | Sí | Número de documento sin espacios ni puntos. |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ec/cedula", {
-  params: { documentType: "CCEC", documentNumber: "0102260098" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/ec/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CCEC", "documentNumber": "0102260098"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "documentType": "CCEC",
-    "documentNumber": "123456789",
-    "firstName": "Luis",
-    "lastName": "Vega",
-    "fullName": "Luis Vega"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "EC001"
-}
-```
-
-  </TabItem>
-  <TabItem value="400" label="400">
-
-```json
-{
-  "message": "Invalid document number",
-  "code": "INVALID_DOCUMENT"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notas
 
@@ -160,3 +147,16 @@ Nuestro servicio está monitoreado 24/7 para disponibilidad y ofrece controles d
 
 Verifik es una plataforma líder en verificación de identidad, cumplimiento y prevención de fraude en América Latina.
 Nuestras APIs automatizan procesos de KYC, KYB, AML y validación biométrica, conectando empresas con fuentes oficiales de datos en Colombia, México, Perú, Chile, Uruguay, Argentina, Brasil, Ecuador y más allá.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ec/cedula
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

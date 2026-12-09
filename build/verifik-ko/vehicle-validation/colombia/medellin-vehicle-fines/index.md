@@ -1,61 +1,36 @@
 # 🇨🇴 메델린 - 교통 벌금
 
 > GET /v2/co/medellin/vehicle/fines로 메델린 등록 차량의 지역 교통 벌금 및 고지서를 조회합니다.
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/medellin-vehicle-fines/
-### 엔드포인트
 
-```
-https://api.verifik.co/v2/co/medellin/vehicle/fines
-```
+### Endpoint
 
-**콜롬비아 메델린** 번호판에 대한 **지역 교통 벌금 및 comparendo**를 반환합니다. 위반 내역, 금액, 위반자 정보(가능한 경우)를 포함합니다. **시정 준수**, **차량 관리**, 메델린 mobility 기록에 한정된 **실사**에 사용하세요.
+**GET** `https://api.verifik.co/v2/co/medellin/vehicle/fines`
 
-주요 필드: **`plate`**, **`informacionComparendo`**, **`valorTotalAdeudado`** 및 관련 배열.
+콜롬비아 메델린 번호판에 대한 지역 교통 벌금 및 comparendo를 반환합니다. 위반 내역, 금액, 위반자 정보(가능한 경우)를 포함합니다. 시정 준수, 차량 관리, 메델린 mobility 기록에 한정된 실사에 사용하세요.
 
-### 헤더
+### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 매개변수
+### Query Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `plate` | string | Yes | 번호판(5–8자). 공백이나 점 없이. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 번호판(5–8자). 공백이나 점 없이. Example: `ABC10001`. |
 
-### 요청
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/medellin/vehicle/fines", {
-  params: { plate: "ABC10001" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC10001"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/medellin/vehicle/fines"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC10001"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### 응답
+### Sample Responses
 
 #### 200
 
@@ -107,3 +82,13 @@ print(r.json())
 - **Sandbox:** 번호판 **`ABC10001`**–**`ABC10010`**은 고정 fixture; **`ERR404`** → **404**.
 - **메델린만** 해당; 전국 SIMIT는 [SIMIT - 벌금](/vehicle-validation/colombia/simit-fines) 참조.
 - 시청 포털 **가용성**은 변동될 수 있으며, 장애 시 **5xx** 오류가 발생할 수 있습니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/medellin/vehicle/fines
+```
+
+- Query params: `plate`

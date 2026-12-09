@@ -1,165 +1,13 @@
 # Smart Report HTML 조회
 
 > JSON 엔벨로프 형식으로 렌더링된 리포트 HTML, 배치 행 데이터 및 선택적 검증 점수를 조회합니다.
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/smart-reports/retrieve-smart-report-html/
-`SmartReport`의 렌더링된 HTML을 연결된 `batchId`, `templateId`, `rowIndex`, 선택적 `verificationScore` 및 해당하는 `row` 페이로드(`rowIndex`, `status`, `inputData`, `results`, `errors`)와 함께 조회합니다.
 
-**중요**: 이 엔드포인트는 원시 `text/html` 문서가 **아니라** `Content-Type: application/json`으로 응답하며 `data.html` 안에 HTML 문자열을 반환합니다.
+### Endpoint
 
-### 엔드포인트
+**GET** `https://api.verifik.co/v2/smart-reports/{id}/html`
 
-```
-GET https://api.verifik.co/v2/smart-reports/{id}/html
-```
-
-이 엔드포인트는 본인의 클라이언트별 `Authorization: Bearer `를 사용하여 Smart-Agent 프록시(`https://ai.verifik.co/v2/smart-reports/{id}/html`)를 통해서도 호출할 수 있습니다. 공유 x402 실행은 `403 Forbidden`으로 차단됩니다.
-
-### 헤더
-
-| 이름            | 값                     | 설명                                     |
-| --------------- | ---------------------- | ---------------------------------------- |
-| `Accept`        | `application/json`     | JSON 엔벨로프 응답 형식.                 |
-| `Authorization` | `Bearer ` | 클라이언트 범위 JWT (`authUser.clientId`). |
-
-### 매개변수
-
-| 이름           | 위치  | 타입    | 필수   | 설명 |
-| -------------- | ----- | ------- | ------ | ---- |
-| `id`           | path  | string  | **예** | `SmartReport` ObjectId. |
-| `rowIndex`     | query | integer | 아니요 | 0부터 시작하는 행 인덱스(`>= 0`). |
-| `preview`      | query | boolean | 아니요 | `true`일 때 미리보기 모드로 렌더링합니다. |
-| `score`        | query | boolean | 아니요 | `verificationScore`를 계산하여 `data`에 포함할지 여부. |
-| `scoreProfile` | query | string  | 아니요 | `score`가 활성화되었을 때 사용할 점수 프로필 식별자(최대 `64`자). |
-
-### 요청
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const id = "6801a2b3c4d5e6f7a8b9c0d1";
-  const { data } = await axios.get(`https://api.verifik.co/v2/smart-reports/${id}/html`, {
-    params: {
-      rowIndex: 0,
-      preview: false,
-      score: true,
-    },
-    headers: {
-      Accept: "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-    },
-  });
-
-  console.log({
-    reportId: data.data.reportId,
-    htmlLength: data.data.html.length,
-    rowStatus: data.data.row?.status,
-  });
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$id = "6801a2b3c4d5e6f7a8b9c0d1";
-$query = http_build_query([
-    "rowIndex" => 0,
-    "preview" => "false",
-    "score" => "true",
-]);
-
-$ch = curl_init("https://api.verifik.co/v2/smart-reports/" . $id . "/html?" . $query);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-report_id = "6801a2b3c4d5e6f7a8b9c0d1"
-url = f"https://api.verifik.co/v2/smart-reports/{report_id}/html"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-params = {
-    "rowIndex": 0,
-    "preview": False,
-    "score": True,
-}
-
-response = requests.get(url, params=params, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"net/url"
-	"os"
-)
-
-func main() {
-	id := "6801a2b3c4d5e6f7a8b9c0d1"
-	params := url.Values{}
-	params.Set("rowIndex", "0")
-	params.Set("preview", "false")
-	params.Set("score", "true")
-
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/smart-reports/"+id+"/html?"+params.Encode(), nil)
-	req.Header.Set("Accept", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
-}
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1/html?rowIndex=0&preview=false&score=true" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### 응답
-
-#### 200 OK
-
-```json
-{
-  "data": {
-    "reportId": "6801a2b3c4d5e6f7a8b9c0d1",
-    "batchId": "6801a2b3c4d5e6f7a8b9c0d3",
-    "templateId": "6801a2b3c4d5e6f7a8b9c0d2",
-    "rowIndex": 0,
-    "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\" /></head><body><h1>Verification Report</h1></body></html>",
+이 엔드포인트는 본인의 클라이언트별 Authorization: Bearer </head><body><h1>Verification Report</h1></body></html>",
     "verificationScore": {},
     "row": {
       "rowIndex": 0,
@@ -211,14 +59,9 @@ curl -X GET "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1/ht
 }
 ```
 
-#### 422
+`SmartReport`의 렌더링된 HTML을 연결된 `batchId`, `templateId`, `rowIndex`, 선택적 `verificationScore` 및 해당하는 `row` 페이로드(`rowIndex`, `status`, `inputData`, `results`, `errors`)와 함께 조회합니다.
 
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+**중요**: 이 엔드포인트는 원시 `text/html` 문서가 **아니라** `Content-Type: application/json`으로 응답하며 `data.html` 안에 HTML 문자열을 반환합니다.
 
 #### 오류 코드
 
@@ -252,3 +95,14 @@ curl -X GET "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1/ht
 - [SmartReports 웹훅](/verifik-ko/resources/smart-reports-webhooks)
 - [Smart Report PDF 생성](/verifik-ko/smart-reports/generate-smart-report-pdf)
 - [Smart Report PDF 다운로드](/verifik-ko/smart-reports/download-smart-report-pdf)
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-reports/{id}/html
+```
+
+- Path params: `id`
+- Query params: `rowIndex`, `preview`, `score`, `scoreProfile`

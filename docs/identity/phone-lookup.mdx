@@ -4,6 +4,7 @@ title: Global - Phone Lookup
 description: Look up a phone number worldwide via GET or POST /v2/look-ups/phone. Returns the listed owner name and related profile fields when available. Dynamic pricing — you pay for each data component returned.
 sidebar_label: 🌐 Global - Phone Lookup
 slug: /identity/phone-lookup
+hide_table_of_contents: true
 keywords:
   - v2/look-ups/phone
   - /v2/look-ups/phone
@@ -22,22 +23,112 @@ keywords:
   - phone lookup dynamic pricing
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Global - Phone Lookup
 
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/look-ups/phone"
+	title="Global - Phone Lookup"
+	summary="The Phone Lookup service resolves a worldwide mobile or landline number to the listed owner name and related profile fields when there is a match. Send countryCode (numeric calling code) and phone (national number, no country prefix) via GET (query) or POST (JSON body). A successful data object includes name, phone, countryCode, and ma…"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "countryCode",
+			"type": "string",
+			"required": true,
+			"description": "Numeric calling code, not ISO2. Example: 57 for Colombia, 1 for the United States.",
+			"example": "57"
+		},
+		{
+			"name": "phone",
+			"type": "string",
+			"required": true,
+			"description": "National number of the line to look up, without the country prefix, spaces, or punctuation.",
+			"example": "3006094511"
+		},
+		{
+			"name": "includeCost",
+			"type": "boolean",
+			"required": false,
+			"description": "true adds creditsCharged and the billing.components breakdown to the response."
+		}
+	]}
+	sampleQuery={{"countryCode":"57","phone":"3006094511"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"about": "",
+					"access": "",
+					"addresses": [],
+					"companyName": {},
+					"countryCode": "57",
+					"enhanced": "",
+					"gender": "",
+					"imId": "",
+					"internetAddresses": [],
+					"jobTitle": "",
+					"name": "JANE DOE",
+					"phone": "3006094511",
+					"phones": [],
+					"score": 0.9
+				},
+				"signature": {
+					"dateTime": "March 13, 2024 10:48 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409 (Missing Parameters)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "countryCode|phone is missing"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 (Upstream Unavailable)",
+			"body": {
+				"code": "Conflict",
+				"message": "Endpoint out of service."
+			}
+		}
+	]}
+/>
+
 ## API Reference
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/look-ups/phone
-```
-
-The Phone Lookup service resolves a worldwide mobile or landline number to the **listed owner name** and related profile fields when there is a match. Send **`countryCode`** (numeric calling code) and **`phone`** (national number, no country prefix) via **GET** (query) or **POST** (JSON body). A successful `data` object includes `name`, `phone`, `countryCode`, and may include `score`, `gender`, `about`, `jobTitle`, `companyName`, `phones`, `addresses`, `internetAddresses`, `imId`, `access`, and `enhanced`. Use it for onboarding, fraud screening, and contact verification — not for OTP ownership proof.
-
-To send an SMS or WhatsApp one-time code instead, see [Phone Validations](/resources/phone-validations).
 
 #### Dynamic pricing
 
@@ -74,128 +165,6 @@ Cached answers are billed the same way, for the components the cached answer con
 
 Per-plan prices for every component are listed on your dashboard pricing page. Send `includeCost=true` to get the charge in the response: `billing.components` lists each component charged and its credits, and `creditsCharged` is the total.
 
-### Headers
-
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parameters
-
-| Name           | Type   | Required | Description                                                                 |
-| -------------- | ------ | -------- | --------------------------------------------------------------------------- |
-| `countryCode`  | string | Yes      | Numeric calling code, not ISO2. Example: `57` for Colombia, `1` for the United States. |
-| `phone`        | string | Yes      | National number of the line to look up, without the country prefix, spaces, or punctuation. |
-| `includeCost`  | boolean | No      | `true` adds `creditsCharged` and the `billing.components` breakdown to the response. |
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/look-ups/phone",
-  params: { countryCode: "57", phone: "3006094511" },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ""
-headers = {"Authorization": "Bearer <your_token>"}
-conn.request("GET", "/v2/look-ups/phone?countryCode=57&phone=3006094511", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-</TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "about": "",
-    "access": "",
-    "addresses": [],
-    "companyName": {},
-    "countryCode": "57",
-    "enhanced": "",
-    "gender": "",
-    "imId": "",
-    "internetAddresses": [],
-    "jobTitle": "",
-    "name": "JANE DOE",
-    "phone": "3006094511",
-    "phones": [],
-    "score": 0.9
-  },
-  "signature": {
-    "dateTime": "March 13, 2024 10:48 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="409-1" label="409 (Missing Parameters)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "countryCode|phone is missing"
-}
-```
-
-</TabItem>
-<TabItem value="409-2" label="409 (Upstream Unavailable)">
-
-```json
-{
-  "code": "Conflict",
-  "message": "Endpoint out of service."
-}
-```
-
-</TabItem>
-</Tabs>
-
 ### Notes
 
 - **GET** and **POST** are both supported. POST accepts the same fields in a JSON body.
@@ -207,3 +176,16 @@ print(data.decode("utf-8"))
 - The request answers within 55 seconds. A slow lookup returns **409** with `Endpoint timed out, try again later.` and is not charged.
 - There are no sandbox fixtures for this route. Temporary outages return **409** with `Endpoint out of service.`
 - This endpoint does **not** prove the caller owns the handset. For OTP verification, use [Phone Validations](/resources/phone-validations).
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/look-ups/phone
+```
+
+- Query params: `countryCode`, `phone`, `includeCost`
+
+</details>

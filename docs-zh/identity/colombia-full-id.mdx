@@ -4,125 +4,121 @@ title: 🇨🇴 哥伦比亚 — 国民身份证（扩展信息）
 description: 使用 CC 号码与签发日期查询扩展字段。
 sidebar_label: 🇨🇴 国民身份证（扩展）
 slug: /identity/colombia-full-id
+hide_table_of_contents: true
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### 端点
+# 🇨🇴 哥伦比亚 — 国民身份证（扩展信息）
 
-```
-GET https://api.verifik.co/v2/co/cedula/extra
-```
-
-**`documentType`**=`CC`、**`documentNumber`**、签发日 **`date`**（`DD/MM/YYYY`）。也可用 **`POST`** JSON。
-
-### 标头
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### 参数
-
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentType` | string | yes | 仅 **`CC`**。 |
-| `documentNumber` | string | yes | 无空格号码。 |
-| `date` | string | yes | 证件 **签发日期** **`DD/MM/YYYY`**。 |
-
-### 请求
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/cedula/extra", {
-	params: { documentType: "CC", documentNumber: "123456789", date: "10/10/2020" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/cedula/extra"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789", "date": "10/10/2020"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### 响应
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"documentType": "CC",
-		"documentNumber": "123456789",
-		"fullName": "MATEO VERIFIK",
-		"gender": "HOMBRE",
-		"isAlive": true
-	},
-	"signature": {
-		"message": "Certified by Verifik.co",
-		"dateTime": "August 23, 2022 11:42 AM"
-	}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404 (未找到)">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-当官方登记系统（RNEC）确认证件不存在或签发日期与证件号不匹配时返回（经过双重确认）。
-
-  </TabItem>
-  <TabItem value="409" label="409 (上游不可用 / 参数错误)">
-
-```json
-{
-	"code": "Conflict",
-	"message": "Endpoint_out_of_service"
-}
-```
-
-当官方政府注册中心（RNEC / SIMO）发生网络波动、维护或超时时返回。**不扣除额度**。
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "date format required: DD/MM/YYYY\n"
-}
-```
-
-  </TabItem>
-</Tabs>
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/cedula/extra"
+	title="🇨🇴 哥伦比亚 — 国民身份证（扩展信息）"
+	summary="documentType=CC、documentNumber、签发日 date（DD/MM/YYYY）。也可用 POST JSON。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "仅 CC。",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "无空格号码。",
+			"example": "123456789"
+		},
+		{
+			"name": "date",
+			"type": "string",
+			"required": true,
+			"description": "证件 签发日期 DD/MM/YYYY。",
+			"example": "10/10/2020"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"123456789","date":"10/10/2020"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CC",
+					"documentNumber": "123456789",
+					"fullName": "MATEO VERIFIK",
+					"gender": "HOMBRE",
+					"isAlive": true
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "August 23, 2022 11:42 AM"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404 (未找到)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409 (上游不可用 / 参数错误)",
+			"body": {
+				"code": "Conflict",
+				"message": "Endpoint_out_of_service"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 (上游不可用 / 参数错误) (2)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "date format required: DD/MM/YYYY\n"
+			}
+		}
+	]}
+/>
 
 ### 备注
 
 - **`date`** 为 **签发日期**，非出生日期。
 - **404 与 409 语义区别**：404 仅用于已确认的不存在记录。当官方登记处宕机或超时时，API 会返回 **409 `Endpoint_out_of_service`** 且不计费。
 - 可能包含敏感个人信息。
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cedula/extra
+```
+
+- Query params: `documentType`, `documentNumber`, `date`
+
+</details>

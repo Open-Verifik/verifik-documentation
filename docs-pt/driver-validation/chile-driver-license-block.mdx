@@ -3,6 +3,7 @@ id: chile-driver-license-block
 title: "🇨🇱 Chile — Registro de Bloqueio de Carteira de Motorista"
 description: "Consulte o registro nacional de bloqueio de carteira de motorista do Registro Civil chileno por RUN: verifique se a CNH está bloqueada, nome do titular e detalhes do bloqueio para conformidade de frota e KYC."
 slug: /driver-validation/chile-driver-license-block
+hide_table_of_contents: true
 keywords:
   - v2/cl/driver-license/block
   - /v2/cl/driver-license/block
@@ -18,6 +19,9 @@ keywords:
   - /cl/driver-license/block
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -32,217 +36,127 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # 🇨🇱 Chile — Registro de Bloqueio de Carteira de Motorista
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/cl/driver-license/block"
+	title="🇨🇱 Chile — Registro de Bloqueio de Carteira de Motorista"
+	summary="Consulte o registro nacional de bloqueio de carteira de motorista do Registro Civil chileno por RUN: verifique se a CNH está bloqueada, nome do titular e detalhes do bloqueio para conformidade de frota e KYC."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "RUN chileno com dígito verificador (DV). Pontos e traços opcionais (18.347.440-5 ou 18347440-5). O dígito verificador deve ser válido.",
+			"example": "18347440-5"
+		},
+		{
+			"name": "force",
+			"type": "boolean",
+			"required": false,
+			"description": "Booleano opcional ou 1/true para ignorar o cache do servidor e consultar a fonte oficial.",
+			"example": "false"
+		}
+	]}
+	sampleQuery={{"documentNumber":"18347440-5","force":"false"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Sem bloqueio)",
+			"body": {
+				"data": {
+					"documentNumber": "18347440-5",
+					"fullName": "MACÍAS IBARRA LEONARDO ANTONIO",
+					"hasBlock": false,
+					"blockStatusText": "NO SE REGISTRA BLOQUEO para los datos ingresados"
+				},
+				"signature": {
+					"dateTime": "October 27, 2026 10:07 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "B752U"
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200 (Bloqueada)",
+			"body": {
+				"data": {
+					"documentNumber": "10000001-6",
+					"fullName": "GONZÁLEZ PÉREZ JUAN CARLOS",
+					"licenseNumber": "10000001",
+					"hasBlock": true,
+					"blockStatusText": "REGISTRA BLOQUEO",
+					"block": {
+						"date": "15/03/2024",
+						"type": "JUDICIAL",
+						"reason": "ORDEN JUDICIAL JUZGADO POLICIA LOCAL",
+						"status": "REGISTRA BLOQUEO",
+						"code": "1"
+					}
+				},
+				"signature": {
+					"dateTime": "October 27, 2026 10:07 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "A1B2C"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404 (Não encontrado)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 (Dígito verificador inválido)",
+			"body": {
+				"code": "invalid_check_digit",
+				"message": "documentNumber has a check digit (DV) that does not match the RUN/RUT. Send the number with the correct check digit, or without it."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409 (Dígito verificador ausente)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentNumber must be a Chilean RUN with a valid check digit, e.g. 12345678-5"
+			}
+		}
+	]}
+/>
 
 Consulte o registro nacional de bloqueio de carteira de motorista do **Servicio de Registro Civil e Identificación** por RUN.
 
 Diferente dos portais municipais que cobrem apenas uma comuna, este endpoint oferece **cobertura nacional** sobre bloqueios e suspensões de habilitação determinadas por tribunais ou autoridades civis em todo o Chile.
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/cl/driver-license/block
-```
-
-### Cabeçalhos
-
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parâmetros
-
-| Nome | Tipo | Obrigatório | Descrição | Exemplo |
-| --- | ---- | ----------- | --------- | ------- |
-| `documentNumber` | string | **Sim** | RUN chileno com dígito verificador (DV). Pontos e traços opcionais (`18.347.440-5` ou `18347440-5`). O dígito verificador deve ser válido. | `18347440-5` |
-| `force` | boolean | Não | Booleano opcional ou `1`/`true` para ignorar o cache do servidor e consultar a fonte oficial. | `false` |
-
-### Requisição
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/cl/driver-license/block',
-  params: {
-    documentNumber: '18347440-5'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response?.data || error.message);
-}
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/cl/driver-license/block"
-params = {"documentNumber": "18347440-5"}
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <token>"
-}
-
-response = requests.get(url, params=params, headers=headers)
-print(response.json())
-```
-
-  </TabItem>
-  <TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/cl/driver-license/block?documentNumber=18347440-5" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <token>"
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$curl = curl_init();
-
-curl_setopt_array($curl, array(
-  CURLOPT_URL => "https://api.verifik.co/v2/cl/driver-license/block?documentNumber=18347440-5",
-  CURLOPT_RETURNTRANSFER => true,
-  CURLOPT_HTTPHEADER => array(
-    "Accept: application/json",
-    "Authorization: Bearer <token>"
-  ),
-));
-
-$response = curl_exec($curl);
-curl_close($curl);
-echo $response;
-?>
-```
-
-  </TabItem>
-  <TabItem value="swift" label="Swift">
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/cl/driver-license/block?documentNumber=18347440-5")!)
-request.httpMethod = "GET"
-request.setValue("application/json", forHTTPHeaderField: "Accept")
-request.setValue("Bearer <token>", forHTTPHeaderField: "Authorization")
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  if let data = data {
-    print(String(data: data, encoding: .utf8)!)
-  }
-}
-task.resume()
-```
-
-  </TabItem>
-</Tabs>
-
-### Resposta
-
-<Tabs>
-  <TabItem value="200-noblock" label="200 (Sem bloqueio)">
-
-```json
-{
-  "data": {
-    "documentNumber": "18347440-5",
-    "fullName": "MACÍAS IBARRA LEONARDO ANTONIO",
-    "hasBlock": false,
-    "blockStatusText": "NO SE REGISTRA BLOQUEO para los datos ingresados"
-  },
-  "signature": {
-    "dateTime": "October 27, 2026 10:07 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "B752U"
-}
-```
-
-  </TabItem>
-  <TabItem value="200-blocked" label="200 (Bloqueada)">
-
-```json
-{
-  "data": {
-    "documentNumber": "10000001-6",
-    "fullName": "GONZÁLEZ PÉREZ JUAN CARLOS",
-    "licenseNumber": "10000001",
-    "hasBlock": true,
-    "blockStatusText": "REGISTRA BLOQUEO",
-    "block": {
-      "date": "15/03/2024",
-      "type": "JUDICIAL",
-      "reason": "ORDEN JUDICIAL JUZGADO POLICIA LOCAL",
-      "status": "REGISTRA BLOQUEO",
-      "code": "1"
-    }
-  },
-  "signature": {
-    "dateTime": "October 27, 2026 10:07 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "A1B2C"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404 (Não encontrado)">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-Um código **404** significa que o RUN consultado não possui registro de carteira de motorista na base do Registro Civil.
-
-  </TabItem>
-  <TabItem value="409-check-digit" label="409 (Dígito verificador inválido)">
-
-```json
-{
-  "code": "invalid_check_digit",
-  "message": "documentNumber has a check digit (DV) that does not match the RUN/RUT. Send the number with the correct check digit, or without it."
-}
-```
-
-Quando um dígito verificador informado falha na validação Módulo 11, a API retorna `409` sem cobrança de créditos.
-
-  </TabItem>
-  <TabItem value="409-missing" label="409 (Dígito verificador ausente)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentNumber must be a Chilean RUN with a valid check digit, e.g. 12345678-5"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ## Recursos
 
@@ -251,3 +165,16 @@ Quando um dígito verificador informado falha na validação Módulo 11, a API r
 - **Verificação do titular**: Retorna o nome completo registrado na habilitação.
 - **Metadados de bloqueio**: Data do processo judicial, tipo e motivo da restrição.
 - **Proteção por dígito verificador**: Validação prévia por Módulo 11 evitando consultas incorretas sem descontar créditos.
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/driver-license/block
+```
+
+- Query params: `documentNumber`, `force`
+
+</details>

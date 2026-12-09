@@ -3,6 +3,7 @@ id: delete-a-report-template
 title: レポートテンプレートを削除する
 description: クライアントアカウントが所有するカスタム Smart Report テンプレートを削除します
 slug: /smart-reports/delete-a-report-template
+hide_table_of_contents: true
 keywords:
   - 'v2/smart-report-templates/{id}'
   - '/v2/smart-report-templates/{id}'
@@ -23,200 +24,97 @@ keywords:
   - 'GET /v2/smart-report-templates/{id}'
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# レポートテンプレートを削除する
+
+<ApiEndpointWorkbench
+	method="DELETE"
+	baseUrl="https://api.verifik.co"
+	path="/v2/smart-report-templates/{id}"
+	title="レポートテンプレートを削除する"
+	summary="Smart-Agent プロキシ（https://ai.verifik.co）も同じ /v2/... パスを公開しており、お客様自身の Authorization: Bearer <VERIFIK_JWT> ヘッダーが必要です。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <VERIFIKJWT>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	pathParams={[
+		{
+			"name": "id",
+			"type": "string",
+			"required": true,
+			"description": "Smart Report テンプレートの ObjectId。"
+		}
+	]}
+	sampleParams={{"id":"id_123456"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"_id": "67c1f94b2d8a1c0012a4b301",
+					"client": "507f1f77bcf86cd799439013",
+					"name": "Colombia Driver Onboarding Report v2",
+					"country": "CO",
+					"category": "citizen",
+					"isActive": true
+				}
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-1",
+			"label": "401",
+			"body": {
+				"message": "Unauthorized",
+				"code": "Unauthorized"
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-2",
+			"label": "403",
+			"body": {
+				"message": "system_template_readonly",
+				"code": "Forbidden"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-3",
+			"label": "404",
+			"body": {
+				"message": "not_found",
+				"code": "NotFound"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409",
+			"body": {
+				"message": "\"id\" must be a valid ObjectId",
+				"code": "MissingParameter"
+			}
+		}
+	]}
+/>
 
 認証済みクライアントが所有するカスタム Smart Report テンプレートを削除します。削除されたテンプレートドキュメントは `{ "data": ... }` 内に返されます。
 
 ヘッドレスワークフローや自動テストパイプラインでは、一時テンプレートのクリーンアップや廃止されたレポートデザインの削除にこのエンドポイントを使用します。組み込みの `"System"` テンプレートは削除できず、`403`（`system_template_readonly`）を返します。テンプレートを削除してもクレジットは消費されず、過去に生成された `SmartBatch` レポートも削除されません。
-
-### エンドポイント
-
-```
-DELETE https://api.verifik.co/v2/smart-report-templates/{id}
-```
-
-Smart-Agent プロキシ（`https://ai.verifik.co`）も同じ `/v2/...` パスを公開しており、お客様自身の `Authorization: Bearer <VERIFIK_JWT>` ヘッダーが必要です。
-
-### ヘッダー
-
-| 名前 | 値 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <VERIFIK_JWT>` |
-
-### パラメータ
-
-| 名前 | 型 | 必須 | 説明 |
-| --- | --- | --- | --- |
-| `id` | string | **はい** | Smart Report テンプレートの ObjectId。 |
-
-### リクエスト
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const id = "67c1f94b2d8a1c0012a4b301";
-  const res = await fetch(
-    `https://api.verifik.co/v2/smart-report-templates/${id}`,
-    {
-      method: "DELETE",
-      headers: {
-        Accept: "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(await res.json());
-}
-
-run();
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$id = "67c1f94b2d8a1c0012a4b301";
-$ch = curl_init("https://api.verifik.co/v2/smart-report-templates/" . $id);
-curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-echo curl_exec($ch);
-curl_close($ch);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os
-import requests
-
-template_id = "67c1f94b2d8a1c0012a4b301"
-url = f"https://api.verifik.co/v2/smart-report-templates/{template_id}"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-r = requests.delete(url, headers=headers)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	id := "67c1f94b2d8a1c0012a4b301"
-	req, _ := http.NewRequest("DELETE", "https://api.verifik.co/v2/smart-report-templates/"+id, nil)
-	req.Header.Set("Accept", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
-}
-```
-
-  </TabItem>
-  <TabItem value="curl" label="cURL">
-
-```bash
-curl -X DELETE "https://api.verifik.co/v2/smart-report-templates/67c1f94b2d8a1c0012a4b301" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-  </TabItem>
-</Tabs>
-
-### レスポンス
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "_id": "67c1f94b2d8a1c0012a4b301",
-    "client": "507f1f77bcf86cd799439013",
-    "name": "Colombia Driver Onboarding Report v2",
-    "country": "CO",
-    "category": "citizen",
-    "isActive": true
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Unauthorized",
-  "code": "Unauthorized"
-}
-```
-
-  </TabItem>
-  <TabItem value="403" label="403">
-
-```json
-{
-  "message": "system_template_readonly",
-  "code": "Forbidden"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "message": "not_found",
-  "code": "NotFound"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "message": "\"id\" must be a valid ObjectId",
-  "code": "MissingParameter"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### 注記
 
@@ -232,3 +130,16 @@ curl -X DELETE "https://api.verifik.co/v2/smart-report-templates/67c1f94b2d8a1c0
 - [レポートテンプレート一覧を取得する](/verifik-ja/smart-reports/list-report-templates)
 - [レポートテンプレートを作成する](/verifik-ja/smart-reports/create-a-report-template)
 - [レポートテンプレートを取得する](/verifik-ja/smart-reports/retrieve-a-report-template)
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/smart-report-templates/{id}
+```
+
+- Path params: `id`
+
+</details>

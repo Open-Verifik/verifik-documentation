@@ -3,104 +3,35 @@
 > Lit un véhicule équatorien par plaque sur GET /v3/ec/vehiculo/placa, avec identification, revision et technicalSheet.
 > Canonical docs: https://docs.verifik.co/verifik-fr/vehicle-validation/ecuador/vehicle-by-plate-v3/
 
-La consultation **véhicule v3 d'Équateur** est `GET /v3/ec/vehiculo/placa`. `plate` est obligatoire. Le corps contient les champs d'identification (`vin`, `brand`, `model`, `year`, `color` et données de plaque), un objet `revision` avec les dates d'inspection et un `technicalSheet` avec moteur, performances et dimensions.
-
-## Ce que l'appel renvoie
-
-- Identification : `vin`, `brand`, `model`, `year`, `color`
-- `revision` avec inspections
-- `technicalSheet.engine`, `performance` et `dimensions`
-
-## Cas d'usage
-
-- Confirmez un véhicule avant l'assurance.
-- Lisez la dernière année d'inspection.
-- Conservez le VIN avec la plaque.
-
----
-
-## Référence de l'API
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v3/ec/vehiculo/placa
-```
+**GET** `https://api.verifik.co/v3/ec/vehiculo/placa`
 
-Attendez `plate`, les champs d'identification, `revision` et `technicalSheet`. Une plaque inconnue est un 404 `NotFound`.
+Attendez plate, les champs d'identification, revision et technicalSheet. Une plaque inconnue est un 404 NotFound.
 
 ### Headers
 
-| Nom | Valeur | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Format de la requête |
-| Accept | `application/json` | Format de la réponse |
-| Authorization | `Bearer <votre_token>` | JWT client |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <votretoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Nom | Type | Requis | Exemple | Description |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `plate` | string | **Oui** | `ABC1234` | Plaque équatorienne. Obligatoire. |
+| `plate` | `string` | Yes | — | Plaque équatorienne. Obligatoire. Example: `ABC1234`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v3/ec/vehiculo/placa",
-  params: {
-    plate: "ABC1234",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "plate": "ABC1234"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v3/ec/vehiculo/placa"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "plate": "ABC1234",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v3/ec/vehiculo/placa?plate=ABC1234" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Enregistrement trouvé)
 
@@ -166,7 +97,23 @@ curl -X GET "https://api.verifik.co/v3/ec/vehiculo/placa?plate=ABC1234" \
 }
 ```
 
+La consultation **véhicule v3 d'Équateur** est `GET /v3/ec/vehiculo/placa`. `plate` est obligatoire. Le corps contient les champs d'identification (`vin`, `brand`, `model`, `year`, `color` et données de plaque), un objet `revision` avec les dates d'inspection et un `technicalSheet` avec moteur, performances et dimensions.
+
+## Ce que l'appel renvoie
+
+- Identification : `vin`, `brand`, `model`, `year`, `color`
+- `revision` avec inspections
+- `technicalSheet.engine`, `performance` et `dimensions`
+
+## Cas d'usage
+
+- Confirmez un véhicule avant l'assurance.
+- Lisez la dernière année d'inspection.
+- Conservez le VIN avec la plaque.
+
 ---
+
+## Référence de l'API
 
 ### Notes
 
@@ -188,3 +135,13 @@ curl -X GET "https://api.verifik.co/v3/ec/vehiculo/placa?plate=ABC1234" \
 | Valeur inconnue | `plate: "ZZZ0000"` | 404 NotFound si la plaque est inconnue. |
 
 401 when the bearer token is missing or rejected.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/ec/vehiculo/placa
+```
+
+- Query params: `plate`

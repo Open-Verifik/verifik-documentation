@@ -4,15 +4,123 @@ title: "🇨🇱 Chile — SOAP veicular (por placa)"
 description: "Consulte o SOAP veicular chileno apenas pela placa. Retorna objetos aninhados soap e vehicle com status, seguradora, titular e vigência."
 slug: /vehicle-validation/chile/vehicle-soap-plate
 sidebar_label: "🇨🇱 Chile — SOAP veicular (por placa)"
+hide_table_of_contents: true
 keywords:
   - v2/cl/vehicle-soap-plate
   - GET v2/cl/vehicle-soap-plate
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # 🇨🇱 Chile — SOAP veicular (por placa)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/cl/vehicle-soap-plate"
+	title="🇨🇱 Chile — SOAP veicular (por placa)"
+	summary="Consulte por placa (plate) apenas. Campos típicos em soap: status, insuranceCompany, ownerName, validFrom, validTo; em vehicle: brand, model, year."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "plate",
+			"type": "string",
+			"required": true,
+			"description": "Placa chilena (Patente), 4–6 caracteres alfanuméricos.",
+			"example": "HTRT86"
+		}
+	]}
+	sampleQuery={{"plate":"HTRT86"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 SOAP encontrado",
+			"body": {
+				"data": {
+					"plate": "HTRT86",
+					"message": "",
+					"soap": {
+						"status": "CERTIFICADO VALIDO",
+						"policyNumber": "94596506",
+						"insuranceCompany": "MUTUAL DE SEGUROS DE CHILE",
+						"validFrom": "01/04/2026",
+						"validTo": "31/03/2027",
+						"folioNumber": "FOL789",
+						"ownerName": "JUAN PEREZ LOPEZ",
+						"ownerRut": "12.345.678-9",
+						"premium": "$50.000"
+					},
+					"vehicle": {
+						"brand": "MITSUBISHI",
+						"model": "L200 KATANA 2.4",
+						"year": "2016",
+						"type": "CAMIONETA",
+						"engineNumber": "ENG123456"
+					}
+				},
+				"signature": {
+					"dateTime": "July 7, 2026 11:00 AM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200 Sem SOAP ativo",
+			"body": {
+				"data": {
+					"plate": "CSXZ27",
+					"message": "No_active_SOAP_certificate_found_for_this_plate",
+					"soap": {},
+					"vehicle": {
+						"brand": "MAHINDRA",
+						"model": "PIK UP",
+						"year": "2011",
+						"type": "",
+						"engineNumber": ""
+					}
+				},
+				"signature": {
+					"dateTime": "July 7, 2026 11:00 AM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Vehicle_not_found_for_this_plate"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing plate\n"
+			}
+		}
+	]}
+/>
 
 Consulte o **SOAP** veicular (*Seguro Obligatorio de Accidentes Personales*) no Chile usando **somente a placa**. O serviço consulta Boostr, enriquece com AACH quando há número de apólice e retorna atributos do veículo via Carvuk quando o SOAP está ausente.
 
@@ -26,140 +134,6 @@ Payload **aninhado** quando a fonte responde:
 
 Use para **conformidade de seguros**, **onboarding de frotas** e **sinistros** quando só a placa é conhecida.
 
-### Endpoint
-
-```
-GET v2/cl/vehicle-soap-plate
-```
-
-Consulte por **placa** (`plate`) apenas. Campos típicos em **`soap`**: **status**, **insuranceCompany**, **ownerName**, **validFrom**, **validTo**; em **`vehicle`**: **brand**, **model**, **year**.
-
-### Cabeçalhos
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parâmetros
-
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `plate` | string | **Yes** | Placa chilena (Patente), 4–6 caracteres alfanuméricos. | `HTRT86` |
-
-### Requisição
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-const { data } = await axios.get("https://api.verifik.co/v2/cl/vehicle-soap-plate", {
-  params: { plate: "HTRT86" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-url = "https://api.verifik.co/v2/cl/vehicle-soap-plate"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "HTRT86"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Resposta
-
-<Tabs>
-  <TabItem value="200-soap" label="200 SOAP encontrado">
-
-```json
-{
-  "data": {
-    "plate": "HTRT86",
-    "message": "",
-    "soap": {
-      "status": "CERTIFICADO VALIDO",
-      "policyNumber": "94596506",
-      "insuranceCompany": "MUTUAL DE SEGUROS DE CHILE",
-      "validFrom": "01/04/2026",
-      "validTo": "31/03/2027",
-      "folioNumber": "FOL789",
-      "ownerName": "JUAN PEREZ LOPEZ",
-      "ownerRut": "12.345.678-9",
-      "premium": "$50.000"
-    },
-    "vehicle": {
-      "brand": "MITSUBISHI",
-      "model": "L200 KATANA 2.4",
-      "year": "2016",
-      "type": "CAMIONETA",
-      "engineNumber": "ENG123456"
-    }
-  },
-  "signature": {
-    "dateTime": "July 7, 2026 11:00 AM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="200-no-soap" label="200 Sem SOAP ativo">
-
-```json
-{
-  "data": {
-    "plate": "CSXZ27",
-    "message": "No_active_SOAP_certificate_found_for_this_plate",
-    "soap": {},
-    "vehicle": {
-      "brand": "MAHINDRA",
-      "model": "PIK UP",
-      "year": "2011",
-      "type": "",
-      "engineNumber": ""
-    }
-  },
-  "signature": {
-    "dateTime": "July 7, 2026 11:00 AM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Vehicle_not_found_for_this_plate"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing plate\n"
-}
-```
-
-  </TabItem>
-</Tabs>
-
 ### Notas
 
 - **Sem SOAP ativo** retorna **HTTP 200** com **`soap` vazio** e **`message: No_active_SOAP_certificate_found_for_this_plate`** — não é 404.
@@ -167,3 +141,16 @@ print(r.json())
 - **Modo sandbox:** **`BBCC12`**–**`BBCC21`** e **`HTRT86`** retornam perfis aninhados estáveis; **`ERR404`** retorna **404**.
 - Para placa + apólice, veja [SOAP veicular (placa + apólice)](/verifik-pt/vehicle-validation/chile/vehicle-soap).
 - A **disponibilidade** do registro depende do ambiente; indisponibilidade pode retornar **409** (timeout).
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/vehicle-soap-plate
+```
+
+- Query params: `plate`
+
+</details>

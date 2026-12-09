@@ -3,123 +3,36 @@
 > 使用 Verifik 的 KYC API 对秘鲁公民进行扩展身份核验，获取 DNI（国民身份证）的详细信息。直接对接官方数据源，在数秒内完成身份验证。
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity/peru-full-id/
 
-Verifik 的身份核验 API 可使用秘鲁公民的 DNI（*Documento Nacional de Identidad*）号码进行扩展身份验证。该 API 旨在简化您的 KYC（了解您的客户）流程、防范欺诈，并轻松满足合规要求。
+### Endpoint
 
-我们专为需要快速、安全且自动化获取扩展个人信息（包括姓名全称、婚姻状态、出生日期、地址明细（大区、省和区）及相关身份字段）的企业打造此集成。
+**GET** `https://api.verifik.co/v3/pe/cedula/extra`
 
-**为安全访问该信息，必须传入 Authorization 头。**
+返回秘鲁公民的 RENIEC DNI 扩展数据：姓名全称、婚姻状态、出生日期、地址（大区、省和区）及相关身份字段。请传入 documentType=DNI 和 8 位 documentNumber。
 
-## 此 API 验证哪些内容？
+### Headers
 
-我们的 API 直接对接秘鲁官方记录，验证以下内容：
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
--   **姓名全称与 DNI 号码**：支持 *Documento Nacional de Identidad*（DNI）证件。
--   **身份匹配**：确认所提供姓名与 DNI 号码相符。
--   **扩展个人信息**：返回婚姻状态、出生日期、性别、地址、大区、省和区。
--   **姓名组成部分**：返回 `firstName`、`lastName`、`paternalLastName`、`maternalLastName` 和 `arrayName`。
--   **证件信息**：返回证件类型和号码。
+### Query Parameters
 
-部分字段始终出现在响应中，但当前返回字符串 `not_available`（不会被省略）：`photo`、`expeditionDate`、`expirationDate`、`ubigeoReniec` 和 `verificationDigit`。此端点当前不提供照片。
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 证件类型。允许值：DNI。 |
+| `documentNumber` | `string` | Yes | — | 8 位 DNI 号码（不含空格）。 Example: `44868598`. |
 
-通过验证这些信息，您可以确信对接的人员真实存在并持有有效证件，从而显著降低身份冒用与欺诈风险。
+### Example Query
 
-### 端点
-
-```
-GET https://api.verifik.co/v3/pe/cedula/extra
-```
-
-返回秘鲁公民的 **RENIEC DNI 扩展数据**：姓名全称、婚姻状态、出生日期、地址（大区、省和区）及相关身份字段。请传入 `documentType=DNI` 和 8 位 `documentNumber`。
-
-`photo`、`expeditionDate`、`expirationDate`、`ubigeoReniec` 和 `verificationDigit` 包含在响应结构中，但当前返回 `not_available`。
-
-地址字段遵循大区、省、区的官方层级。`department` 是大区或地区（例如 `ANCASH` 或 `LA LIBERTAD`）。`province` 是省（例如 `HUAYLAS` 或 `TRUJILLO`）。`district` 是区（例如 `CARAZ`）。在此端点上，`homeDistrict` 与 `district` 相同。不返回 `area`。
-
-### 请求头（Headers）
-
-| 名称           | 取值                |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
-
-### 参数（Parameters）
-
-| 名称 | 类型 | 必填 | 描述 | 示例 |
-| ---- | ---- | ---- | ---- | ---- |
-| `documentType` | string | **是** | 证件类型。允许值：`DNI`。 | `DNI` |
-| `documentNumber` | string | **是** | 8 位 DNI 号码（不含空格）。 | `44868598` |
-
-### 请求示例（Request）
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v3/pe/cedula/extra',
-  params: {
-    documentType: 'DNI',
-    documentNumber: '44868598'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <您的_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "DNI",
+  "documentNumber": "44868598"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v3/pe/cedula/extra?documentType=DNI&documentNumber=44868598"
-
-payload = {}
-headers = {
-  'Authorization': 'Bearer <token>'
-}
-
-response = requests.request("GET", url, headers=headers, data=payload)
-
-print(response.text)
-```
-
-#### Ruby
-
-```ruby
-require "uri"
-require "net/http"
-
-url = URI("https://api.verifik.co/v3/pe/cedula/extra?documentType=DNI&documentNumber=44868598")
-
-https = Net::HTTP.new(url.host, url.port)
-https.use_ssl = true
-
-request = Net::HTTP::Get.new(url)
-request["Authorization"] = "Bearer <token>"
-
-response = https.request(request)
-puts response.read_body
-```
-
-#### cURL
-
-```bash
-curl --location --request GET 'https://api.verifik.co/v3/pe/cedula/extra?documentType=DNI&documentNumber=44868598' \
---header 'Authorization: Bearer <token>'
-```
-
-### 响应（Response）
+### Sample Responses
 
 #### 200
 
@@ -165,8 +78,8 @@ curl --location --request GET 'https://api.verifik.co/v3/pe/cedula/extra?documen
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -187,6 +100,26 @@ curl --location --request GET 'https://api.verifik.co/v3/pe/cedula/extra?documen
   "message": "documentType must be one of: [DNI]"
 }
 ```
+
+Verifik 的身份核验 API 可使用秘鲁公民的 DNI（*Documento Nacional de Identidad*）号码进行扩展身份验证。该 API 旨在简化您的 KYC（了解您的客户）流程、防范欺诈，并轻松满足合规要求。
+
+我们专为需要快速、安全且自动化获取扩展个人信息（包括姓名全称、婚姻状态、出生日期、地址明细（大区、省和区）及相关身份字段）的企业打造此集成。
+
+**为安全访问该信息，必须传入 Authorization 头。**
+
+## 此 API 验证哪些内容？
+
+我们的 API 直接对接秘鲁官方记录，验证以下内容：
+
+-   **姓名全称与 DNI 号码**：支持 *Documento Nacional de Identidad*（DNI）证件。
+-   **身份匹配**：确认所提供姓名与 DNI 号码相符。
+-   **扩展个人信息**：返回婚姻状态、出生日期、性别、地址、大区、省和区。
+-   **姓名组成部分**：返回 `firstName`、`lastName`、`paternalLastName`、`maternalLastName` 和 `arrayName`。
+-   **证件信息**：返回证件类型和号码。
+
+部分字段始终出现在响应中，但当前返回字符串 `not_available`（不会被省略）：`photo`、`expeditionDate`、`expirationDate`、`ubigeoReniec` 和 `verificationDigit`。此端点当前不提供照片。
+
+通过验证这些信息，您可以确信对接的人员真实存在并持有有效证件，从而显著降低身份冒用与欺诈风险。
 
 ### 响应字段
 
@@ -230,3 +163,13 @@ curl --location --request GET 'https://api.verifik.co/v3/pe/cedula/extra?documen
 
 Verifik 是拉丁美洲领先的身份核验、合规与反欺诈平台。
 我们的 API 自动化 KYC、KYB、AML 与生物识别验证流程，将企业与哥伦比亚、墨西哥、秘鲁、智利、乌拉圭、阿根廷、巴西及更多地区的官方数据源相连。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/pe/cedula/extra
+```
+
+- Query params: `documentType`, `documentNumber`

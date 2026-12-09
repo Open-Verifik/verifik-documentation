@@ -3,79 +3,39 @@
 > Valida la identidad de personas en España con la API KYC de Verifik. Conecta con fuentes oficiales y verifica datos personales en segundos.
 > Canonical docs: https://docs.verifik.co/verifik-es/validaciones-de-identidad/ciudadano-espanol/
 
-La API de Verificación de Identidad de Verifik te ayuda a autenticar ciudadanos y residentes españoles usando datos oficiales del gobierno. Está diseñada para agilizar tus procesos de KYC (Conozca a su Cliente), prevenir fraudes y asegurar el cumplimiento normativo sin complicaciones.
-
-Creamos esta integración para empresas que necesitan una forma rápida, segura y automatizada de confirmar la verdadera identidad de usuarios, empleados o clientes.
-
-## ¿Qué valida esta API?
-
-Nuestra API se conecta directamente con registros oficiales para validar:
-
--   **Nombre Completo y Número de Documento**: Soporta *Documento Nacional de Identidad* (DNI) y *Número de Identidad de Extranjero* (NIE).
--   **Coincidencia de Identidad**: Verifica que el nombre proporcionado coincida con el número de documento.
--   **Verificación de Fecha de Vencimiento**: Valida la fecha de vencimiento del documento.
-
-Al verificar estos detalles, puedes tener la certeza de que la persona con la que tratas es real y posee un documento válido, reduciendo significativamente el riesgo de suplantación y fraude.
-
-## Referencia de API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/es/cedula
-```
+**GET** `https://api.verifik.co/v2/es/cedula`
 
-### Encabezados
+Valida la identidad de personas en España con la API KYC de Verifik. Conecta con fuentes oficiales y verifica datos personales en segundos.
 
-| Nombre | Valor |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+### Headers
 
-### Parámetros
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| Nombre | Tipo | Requerido | Descripción |
-| --- | --- | --- | --- |
-| `documentType` | string | Sí | Tipo de documento. Valores permitidos: `DNIES`, `NIE`. |
-| `documentNumber` | string | Sí | Número de documento sin espacios. |
-| `expirationDate` | string | Condicional | Fecha de validez en formato `DD/MM/YYYY`. Obligatoria para `DNIES` y para `NIE` que no empiezan por `X`, `Y` o `Z` (p. ej. NIE con `M`). No se acepta como único dato de contraste para NIE que empiezan por `X`, `Y` o `Z`. |
-| `supportNumber` | string | Condicional | Obligatorio para `NIE` que empiezan por `X`, `Y` o `Z`. Formatos admitidos: `C` + 8 dígitos (certificado de registro de ciudadano de la UE) o `E` + 8 dígitos (tarjeta TIE). Si `C` o `E` van seguidos de 1 a 7 dígitos, se rellenan con ceros tras la letra; se ignoran espacios y guiones. |
+### Query Parameters
 
-### Solicitud
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Tipo de documento. Valores permitidos: DNIES, NIE. Values: `DNIES`, `NIE`. |
+| `documentNumber` | `string` | Yes | — | Número de documento sin espacios. Example: `123456789`. |
+| `expirationDate` | `string` | Conditional | — | Fecha de validez en formato DD/MM/YYYY. Obligatoria para DNIES y para NIE que no empiezan por X, Y o Z (p. ej. NIE con M). No se acepta como único dato de contraste para NIE que empiezan por X, Y o Z. Example: `17/07/2024`. |
+| `supportNumber` | `string` | Conditional | — | Obligatorio para NIE que empiezan por X, Y o Z. Formatos admitidos: C + 8 dígitos (certificado de registro de ciudadano de la UE) o E + 8 dígitos (tarjeta TIE). Si C o E van seguidos de 1 a 7 dígitos, se rellenan con ceros tras la letra; se ignoran espacios y guiones. |
 
-#### Node.js
+### Example Query
 
-```javascript
-import axios from "axios";
-
-// DNIES o NIE que no empieza por X, Y o Z (requiere expirationDate)
-const { data } = await axios.get("https://api.verifik.co/v2/es/cedula", {
-  params: { documentType: "DNIES", documentNumber: "123456789", expirationDate: "17/07/2024" },
-  headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-
-// NIE que empieza por X, Y o Z (requiere supportNumber: C + 8 dígitos o E + 8 dígitos)
-// params: { documentType: "NIE", documentNumber: "X1234567L", supportNumber: "E25758657" }
+```json
+{
+  "documentType": "DNIES",
+  "documentNumber": "123456789",
+  "expirationDate": "17/07/2024"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/es/cedula"
-headers = {"Content-Type": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-# DNIES o NIE que no empieza por X, Y o Z (requiere expirationDate)
-params = {"documentType": "DNIES", "documentNumber": "123456789", "expirationDate": "17/07/2024"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-
-# NIE que empieza por X, Y o Z (requiere supportNumber: C + 8 dígitos o E + 8 dígitos)
-# params = {"documentType": "NIE", "documentNumber": "X1234567L", "supportNumber": "E25758657"}
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -85,9 +45,15 @@ print(r.json())
     "documentType": "DNIES",
     "documentNumber": "123456789",
     "fullName": "Juan Pérez",
-    "names": ["Juan", "Pérez"]
+    "names": [
+      "Juan",
+      "Pérez"
+    ]
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "January 16, 2024 3:44 PM"
+  },
   "id": "ES001"
 }
 ```
@@ -128,40 +94,21 @@ print(r.json())
 }
 ```
 
-```json
-{
-  "code": "InvalidParameter",
-  "message": "supportNumber must be C or E followed by 8 digits (C + 8 digits for the EU registration certificate, E + 8 digits for the TIE)."
-}
-```
+La API de Verificación de Identidad de Verifik te ayuda a autenticar ciudadanos y residentes españoles usando datos oficiales del gobierno. Está diseñada para agilizar tus procesos de KYC (Conozca a su Cliente), prevenir fraudes y asegurar el cumplimiento normativo sin complicaciones.
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "expirationDate is required for DNIES"
-}
-```
+Creamos esta integración para empresas que necesitan una forma rápida, segura y automatizada de confirmar la verdadera identidad de usuarios, empleados o clientes.
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n"
-}
-```
+## ¿Qué valida esta API?
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
+Nuestra API se conecta directamente con registros oficiales para validar:
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [DNIES, NIE]"
-}
-```
+-   **Nombre Completo y Número de Documento**: Soporta *Documento Nacional de Identidad* (DNI) y *Número de Identidad de Extranjero* (NIE).
+-   **Coincidencia de Identidad**: Verifica que el nombre proporcionado coincida con el número de documento.
+-   **Verificación de Fecha de Vencimiento**: Valida la fecha de vencimiento del documento.
+
+Al verificar estos detalles, puedes tener la certeza de que la persona con la que tratas es real y posee un documento válido, reduciendo significativamente el riesgo de suplantación y fraude.
+
+## Referencia de API
 
 ### Notas
 
@@ -198,3 +145,13 @@ Nuestro servicio está monitoreado 24/7 para disponibilidad y ofrece controles d
 
 Verifik es una plataforma líder en verificación de identidad, cumplimiento y prevención de fraude en América Latina y Europa.
 Nuestras APIs automatizan procesos de KYC, KYB, AML y validación biométrica, conectando empresas con fuentes oficiales de datos en Colombia, México, Perú, Chile, Uruguay, Argentina, Brasil, España y más allá.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/es/cedula
+```
+
+- Query params: `documentType`, `documentNumber`, `expirationDate`, `supportNumber`

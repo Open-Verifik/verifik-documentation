@@ -9,6 +9,10 @@
 
 Evaluates a single identity document image across any combination of Screen Replay, Printed Copy, Portrait Substitution, and Digital Manipulation pipelines, with independent SOFT / REGULAR / HARD thresholds and an optional structured AI forensicAnalysis report.
 
+- Zero charge on 4xx / 503 / timeout
+- Forensic report $0.00 extra
+- Charged per enabled pipeline ($0.24 list → $0.04 enterprise)
+
 ### Headers
 
 | Name | Value | Required |
@@ -20,7 +24,7 @@ Evaluates a single identity document image across any combination of Screen Repl
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `image` | `string` | Yes | — | Document photo as raw Base64, `data:image/...;base64,...` data URI, or allowlisted Verifik HTTPS URL (`cdn.verifik.co`, `storage.verifik.co`, Verifik Spaces). Max **8 MB** (`JPEG`, `PNG`, `WebP`, `HEIC`). |
+| `image` | `string` | Yes | — | Document photo as raw Base64, `data:image/...;base64,...` data URI, or allowlisted Verifik HTTPS URL (`cdn.verifik.co`, `storage.verifik.co`, Verifik Spaces). Max **8 MB** (`JPEG`, `PNG`, `WebP`, `HEIC`). Example: `<base64-or-allowlisted-https-url>`. |
 | `validateScreenReplay` | `boolean` | Conditional | `false` | Detect photographs of screens, monitors, tablets, or smartphones. |
 | `validatePrintedCopy` | `boolean` | Conditional | `false` | Detect photocopies and printed reproductions. |
 | `validatePortraitSubstitution` | `boolean` | Conditional | `false` | Detect physically pasted or digitally swapped portraits. |
@@ -176,6 +180,17 @@ Validation or payload size error (never billed).
 {
   "code": "PayloadTooLarge",
   "message": "IMAGE_TOO_LARGE"
+}
+```
+
+#### 503 Unavailable
+
+Transient upstream unavailability or 25s deadline exceeded (never billed).
+
+```json
+{
+  "code": "ServiceUnavailable",
+  "message": "document_liveness_unavailable"
 }
 ```
 

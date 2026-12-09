@@ -1,59 +1,36 @@
 # SIMIT — ナンバープレートによる一般照会
 
 > ナンバープレート別の SIMIT 包括的データ照会サービス。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/simit-general-query-by-plate/
-### エンドポイント
 
-```
-https://api.verifik.co/v2/co/simit/consultar/placa
-```
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/co/simit/consultar/placa`
 
 本サービスを使用すると、コロンビアの特定のナンバープレートに紐づく交通罰金および違反の詳細情報を取得できます。レスポンスには、各違反の種別、罰金額、現在のステータスなどの包括的な詳細が含まれます。
 
-### ヘッダー
+### Headers
 
-| 名前 | 値 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### パラメーター
+### Query Parameters
 
-| 名前 | 型 | 必須 | 説明 |
-| --- | --- | --- | --- |
-| `plate` | string | はい | 照会するナンバープレート。スペースやドットを含めずに入力してください。                       |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 照会するナンバープレート。スペースやドットを含めずに入力してください。 Example: `ABC123`. |
 
-### リクエスト
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/simit/consultar/placa", {
-  params: { plate: "ABC123" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/simit/consultar/placa"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200
 
@@ -117,7 +94,10 @@ print(r.json())
         "totalAcuerdosPagar": 11,
         "cantAcuerdosPagar": 0
       },
-      "signature": {"message": "Certified by Verifik.co", "dateTime": "August 31, 2022 4:16 PM"}
+      "signature": {
+        "message": "Certified by Verifik.co",
+        "dateTime": "August 31, 2022 4:16 PM"
+      }
     }
   }
 }
@@ -127,8 +107,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -148,3 +128,13 @@ print(r.json())
 - "Cursos" は、車両の違反に関連する交通教育講習を示します。
 - "AcuerdosPago" は、未払いの罰金に対する分割払い合意を表示します。
 - 金額はコロンビアペソ（COP）で表示されます。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/simit/consultar/placa
+```
+
+- Query params: `plate`

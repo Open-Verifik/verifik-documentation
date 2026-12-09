@@ -1,77 +1,55 @@
 # 🇨🇴 Colômbia — SIGEP por documento
 
 > Consulte o diretório SIGEP com CC ou NIT (servidores e contratados).
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/legal/sigep-public-servant-by-number/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/sigep/number
-```
+**GET** `https://api.verifik.co/v2/co/sigep/number`
 
-Use **`documentType`** e **`documentNumber`**. Para busca só por **nome completo**, use [SIGEP por nome](/verifik-pt/legal/sigep-public-servant-by-name).
+Use documentType e documentNumber. Para busca só por nome completo, use SIGEP por nome.
 
-### Cabeçalhos
+### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parâmetros
+### Query Parameters
 
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentType` | string | yes | **`CC`** ou **`NIT`** (validação da API). |
-| `documentNumber` | string | yes | Sem espaços ou pontuação. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | CC ou NIT (validação da API). |
+| `documentNumber` | `string` | Yes | — | Sem espaços ou pontuação. Example: `34503110`. |
 
-### Requisição
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/sigep/number", {
-	params: { documentType: "CC", documentNumber: "34503110" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "34503110"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/sigep/number"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "34503110"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Resposta
+### Sample Responses
 
 #### 200
 
 ```json
 {
-	"data": {
-		"fullName": "FRANCIA ELENA MARQUEZ MINA",
-		"documentType": "CC",
-		"documentNumber": "34503110",
-		"records": [],
-		"legend": ""
-	},
-	"signature": {
-		"message": "Certified by Verifik.co",
-		"dateTime": "October 27, 2025 8:49 AM"
-	},
-	"id": "VMH0I"
+  "data": {
+    "fullName": "FRANCIA ELENA MARQUEZ MINA",
+    "documentType": "CC",
+    "documentNumber": "34503110",
+    "records": [],
+    "legend": ""
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "October 27, 2025 8:49 AM"
+  },
+  "id": "VMH0I"
 }
 ```
 
@@ -79,8 +57,8 @@ print(r.json())
 
 ```json
 {
-	"code": "NotFound",
-	"message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -88,8 +66,8 @@ print(r.json())
 
 ```json
 {
-	"code": "MissingParameter",
-	"message": "documentType must be one of: [CC,NIT]"
+  "code": "MissingParameter",
+  "message": "documentType must be one of: [CC,NIT]"
 }
 ```
 
@@ -97,3 +75,13 @@ print(r.json())
 
 - **`documentType`** deve ser **`CC`** ou **`NIT`**.
 - **200** com **`records`** vazio é possível.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/sigep/number
+```
+
+- Query params: `documentType`, `documentNumber`

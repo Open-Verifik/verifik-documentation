@@ -3,91 +3,63 @@
 > GET /v2/co/copnia/matricula로 COPNIA 전문 면허를 등록 번호(matrícula)로 조회합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/legal/colombia-copnia-license/
 
-Verifik는 단일 **`licenseNumber`**(matrícula)로 **COPNIA**(*Consejo Profesional Nacional de Ingeniería*)를 조회합니다. 이미 등록 번호가 있고 소지자와 상태가 필요할 때 사용하세요.
-
-## 이 API가 반환하는 내용
-
-- **신원** 필드: `documentType`, `documentNumber`, `firstName`, `lastName`, `fullName`, `arrayName`
-- 평탄화된 면허 필드: **`licenseNumber`**, **`licenseStatus`**, **`licenseType`**, **`profession`**, **`resolutionDate`**, **`resolutionNumber`**
-- **서명된** Verifik 응답 (`licenses[]` 배열 없음)
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/copnia/matricula
-```
+**GET** `https://api.verifik.co/v2/co/copnia/matricula`
 
-**`licenseNumber`**를 **쿼리**로 보내세요. 핸들러는 인물과 여섯 개 면허 필드를 같은 객체에 반환합니다. 전형적인 값은 `091132-0839078 CNDC`(6–40자)입니다.
+licenseNumber를 쿼리로 보내세요. 핸들러는 인물과 여섯 개 면허 필드를 같은 객체에 반환합니다. 전형적인 값은 091132-0839078 CNDC(6–40자)입니다.
 
-### 헤더
+### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 매개변수
+### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `licenseNumber` | string | 예 | COPNIA 등록 번호(matrícula), **6–40**자. 공백 허용. | `091132-0839078 CNDC` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `licenseNumber` | `string` | Yes | — | COPNIA 등록 번호(matrícula), 6–40자. 공백 허용. Example: `091132-0839078 CNDC`. |
 
-### 요청
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/copnia/matricula", {
-	params: {
-		licenseNumber: "091132-0839078 CNDC",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
+```json
+{
+  "licenseNumber": "091132-0839078 CNDC"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/copnia/matricula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"licenseNumber": "091132-0839078 CNDC"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### 응답
+### Sample Responses
 
 #### 200
 
 ```json
 {
-	"data": {
-		"arrayName": ["HENRY", "ANDRES", "CASTANEDA", "ACOSTA"],
-		"documentNumber": "80176161",
-		"documentType": "CC",
-		"firstName": "HENRY ANDRES",
-		"fullName": "HENRY ANDRES CASTANEDA ACOSTA",
-		"lastName": "CASTANEDA ACOSTA",
-		"licenseNumber": "091132-0839078 CNDC",
-		"licenseStatus": "VIGENTE",
-		"licenseType": "MATRICULA PROFESIONAL",
-		"profession": "INGENIERIA DE SOFTWARE",
-		"resolutionDate": "2026-07-27",
-		"resolutionNumber": "RN2026NALA032094"
-	},
-	"signature": {
-		"dateTime": "September 15, 2026 9:00 PM",
-		"message": "Certified by Verifik.co"
-	},
-	"id": "ABCDE"
+  "data": {
+    "arrayName": [
+      "HENRY",
+      "ANDRES",
+      "CASTANEDA",
+      "ACOSTA"
+    ],
+    "documentNumber": "80176161",
+    "documentType": "CC",
+    "firstName": "HENRY ANDRES",
+    "fullName": "HENRY ANDRES CASTANEDA ACOSTA",
+    "lastName": "CASTANEDA ACOSTA",
+    "licenseNumber": "091132-0839078 CNDC",
+    "licenseStatus": "VIGENTE",
+    "licenseType": "MATRICULA PROFESIONAL",
+    "profession": "INGENIERIA DE SOFTWARE",
+    "resolutionDate": "2026-07-27",
+    "resolutionNumber": "RN2026NALA032094"
+  },
+  "signature": {
+    "dateTime": "September 15, 2026 9:00 PM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "ABCDE"
 }
 ```
 
@@ -95,8 +67,8 @@ print(r.json())
 
 ```json
 {
-	"code": "NotFound",
-	"message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -104,10 +76,18 @@ print(r.json())
 
 ```json
 {
-	"code": "MissingParameter",
-	"message": "licenseNumber length must be at least 6 characters long"
+  "code": "MissingParameter",
+  "message": "licenseNumber length must be at least 6 characters long"
 }
 ```
+
+Verifik는 단일 **`licenseNumber`**(matrícula)로 **COPNIA**(*Consejo Profesional Nacional de Ingeniería*)를 조회합니다. 이미 등록 번호가 있고 소지자와 상태가 필요할 때 사용하세요.
+
+## 이 API가 반환하는 내용
+
+- **신원** 필드: `documentType`, `documentNumber`, `firstName`, `lastName`, `fullName`, `arrayName`
+- 평탄화된 면허 필드: **`licenseNumber`**, **`licenseStatus`**, **`licenseType`**, **`profession`**, **`resolutionDate`**, **`resolutionNumber`**
+- **서명된** Verifik 응답 (`licenses[]` 배열 없음)
 
 ## 기능
 
@@ -128,3 +108,13 @@ print(r.json())
 - 정규화 후 빈 문자열이면 **`409`** (`invalid_license_number`)를 반환합니다.
 - 소스 또는 세션 실패는 `timeout_data_source`와 함께 **`409`**를 반환할 수 있습니다.
 - 응답은 **민감한 개인정보**로 취급하세요.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/copnia/matricula
+```
+
+- Query params: `licenseNumber`

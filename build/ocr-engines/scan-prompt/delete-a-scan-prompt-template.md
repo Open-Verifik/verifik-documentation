@@ -3,69 +3,41 @@
 > Delete a scan prompt template
 > Canonical docs: https://docs.verifik.co/ocr-engines/scan-prompt/delete-a-scan-prompt-template/
 
-Delete a scan prompt template. Clients can only delete their own templates, while super admins can delete any template.
-
 ### Endpoint
 
-```
-DELETE https://api.verifik.co/v2/ocr/scan-prompt/template/:id
-```
+**DELETE** `https://api.verifik.co/v2/ocr/scan-prompt/template/{id}`
+
+Permanently delete a client-owned scan prompt template. System templates cannot be deleted by client tokens.
+
+- Permanent Deletion
+- System Templates Protected
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
 ### Path Parameters
 
-| Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
-| `id` | string | Yes | The unique identifier of the template to delete |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | The unique ObjectId of the template to delete. Example: `template_id_123`. |
 
-### Request
+### Example Path Parameters
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'DELETE',
-  url: 'https://api.verifik.co/v2/ocr/scan-prompt/template/template_id_123',
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "id": "template_id_123"
 }
 ```
 
-#### Python
+### Sample Responses
 
-```python
-import requests
+#### 200 OK
 
-url = "https://api.verifik.co/v2/ocr/scan-prompt/template/template_id_123"
-headers = {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-}
-
-response = requests.delete(url, headers=headers)
-print(response.json())
-```
-
-### Response
-
-#### 200
+Deleted template confirmation.
 
 ```json
 {
@@ -77,7 +49,9 @@ print(response.json())
 }
 ```
 
-#### 403
+#### 403 Forbidden
+
+Attempted to delete a system template.
 
 ```json
 {
@@ -86,7 +60,9 @@ print(response.json())
 }
 ```
 
-#### 404
+#### 404 Not Found
+
+Template not found.
 
 ```json
 {
@@ -101,3 +77,14 @@ print(response.json())
 - **Access Control**: Clients can only delete their own templates
 - **System Template Protection**: Clients cannot delete system templates
 - **Safe Deletion**: Verify template ownership before deletion
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/ocr/scan-prompt/template/{id}
+```
+
+- Headers: `Accept: application/json`, `Authorization: Bearer <token>`
+- Path params: `id` (required).

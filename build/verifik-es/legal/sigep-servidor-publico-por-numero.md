@@ -5,86 +5,69 @@
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/sigep/number
-```
+**GET** `https://api.verifik.co/v2/co/sigep/number`
 
-El directorio **SIGEP** se consulta con **`documentType`** y **`documentNumber`**. Para búsqueda solo por **nombre completo**, use [SIGEP por nombre](/verifik-es/legal/sigep-servidor-publico-por-nombre).
+El directorio SIGEP se consulta con documentType y documentNumber. Para búsqueda solo por nombre completo, use SIGEP por nombre.
 
-### Encabezados
+### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentType` | string | sí | **`CC`** o **`NIT`** (validación de API). |
-| `documentNumber` | string | sí | Número sin espacios ni puntuación. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | CC o NIT (validación de API). |
+| `documentNumber` | `string` | Yes | — | Número sin espacios ni puntuación. Example: `34503110`. |
 
-### Solicitud
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/sigep/number", {
-	params: { documentType: "CC", documentNumber: "34503110" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "34503110"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/sigep/number"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "34503110"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
 ```json
 {
-	"data": {
-		"arrayName": ["FRANCIA", "ELENA", "MARQUEZ", "MINA"],
-		"documentNumber": "34503110",
-		"documentType": "CC",
-		"firstName": "FRANCIA ELENA",
-		"fullName": "FRANCIA ELENA MARQUEZ MINA",
-		"lastName": "MARQUEZ MINA",
-		"legend": "",
-		"records": [
-			{
-				"name": "FRANCIA ELENA MARQUEZ MINA",
-				"linkProfile": "https://www.funcionpublica.gov.co/dafpIndexerBHV/hvSigep/detallarHV/S4588442-0018-4",
-				"position": "Servidor Público",
-				"entity": "DEPARTAMENTO ADMINISTRATIVO DE LA PRESIDENCIA DE LA REPUBLICA",
-				"email": "juliethrincon@presidencia.gov.co",
-				"phone": "3822800",
-				"location": "BOGOTÁ. D.C. - BOGOTÁ. D.C."
-			}
-		]
-	},
-	"signature": {
-		"dateTime": "October 27, 2025 8:49 AM",
-		"message": "Certified by Verifik.co"
-	},
-	"id": "VMH0I"
+  "data": {
+    "arrayName": [
+      "FRANCIA",
+      "ELENA",
+      "MARQUEZ",
+      "MINA"
+    ],
+    "documentNumber": "34503110",
+    "documentType": "CC",
+    "firstName": "FRANCIA ELENA",
+    "fullName": "FRANCIA ELENA MARQUEZ MINA",
+    "lastName": "MARQUEZ MINA",
+    "legend": "",
+    "records": [
+      {
+        "name": "FRANCIA ELENA MARQUEZ MINA",
+        "linkProfile": "https://www.funcionpublica.gov.co/dafpIndexerBHV/hvSigep/detallarHV/S4588442-0018-4",
+        "position": "Servidor Público",
+        "entity": "DEPARTAMENTO ADMINISTRATIVO DE LA PRESIDENCIA DE LA REPUBLICA",
+        "email": "juliethrincon@presidencia.gov.co",
+        "phone": "3822800",
+        "location": "BOGOTÁ. D.C. - BOGOTÁ. D.C."
+      }
+    ]
+  },
+  "signature": {
+    "dateTime": "October 27, 2025 8:49 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "VMH0I"
 }
 ```
 
@@ -92,8 +75,8 @@ print(r.json())
 
 ```json
 {
-	"code": "NotFound",
-	"message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -101,8 +84,8 @@ print(r.json())
 
 ```json
 {
-	"code": "MissingParameter",
-	"message": "documentType must be one of: [CC,NIT]"
+  "code": "MissingParameter",
+  "message": "documentType must be one of: [CC,NIT]"
 }
 ```
 
@@ -121,3 +104,13 @@ print(r.json())
 
 - **`documentType`** debe ser **`CC`** o **`NIT`** (algunas interfaces muestran más opciones; la API solo acepta estas).
 - Puede haber **200** con **`records`** vacío y **`legend`** explicativo.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/sigep/number
+```
+
+- Query params: `documentType`, `documentNumber`

@@ -3,110 +3,37 @@
 > POST /v2/face-recognition/face-validation로 얼굴을 검출합니다. image는 필수입니다. 기본값은 min_score 0.5와 search_mode FAST입니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/biometrics/face-validation/
 
-**얼굴 검출**은 검출 엔진의 별칭인 `POST /v2/face-recognition/face-validation`입니다. `image`는 필수입니다. 생략하면 이 경로가 `min_score`를 `0.5`로, `search_mode`를 `FAST`로 넣습니다. 실제 페이로드는 `face_count`, `faces`(`score`와 `bbox`), `imageDimensions`, `engine`입니다.
-
-## 응답에 포함되는 값
-
-- `face_count`
-- `faces[].score`와 `faces[].bbox`
-- `imageDimensions`와 `engine`
-
-## 사용 사례
-
-- 라이브니스 전에 얼굴 수를 셉니다.
-- 주 얼굴의 상자를 읽습니다.
-- 이미지만 있으면 기본 점수와 모드를 씁니다.
-
----
-
-## API 레퍼런스
-
 ### Endpoint
 
-```http
-POST https://api.verifik.co/v2/face-recognition/face-validation
-```
+**POST** `https://api.verifik.co/v2/face-recognition/face-validation`
 
-먼저 `face_count`를 읽습니다. `faces`의 각 항목에는 `score`와 `bbox`가 있습니다. `imageDimensions`는 디코드된 너비와 높이입니다. `engine`은 검출기 이름입니다.
+먼저 face_count를 읽습니다. faces의 각 항목에는 score와 bbox가 있습니다. imageDimensions는 디코드된 너비와 높이입니다. engine은 검출기 이름입니다.
 
 ### Headers
 
-| 이름 | 값 | 설명 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | 요청 형식 |
-| Accept | `application/json` | 응답 형식 |
-| Authorization | `Bearer <token>` | 클라이언트 JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Body Parameters
 
-| 이름 | 유형 | 필수 | 예시 | 설명 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `image` | string | **예** | `data:image/jpeg;base64,AAAA` | base64 또는 data URI 얼굴 이미지. 필수. |
-| `min_score` | number | 아니오 | `0.5` | 선택. 이 경로는 기본값 `0.5`를 넣습니다. |
-| `search_mode` | string | 아니오 | `FAST` | 선택. 이 경로는 기본값 `FAST`를 넣습니다. 다른 값은 `ACCURATE`입니다. |
+| `image` | `string` | Yes | — | base64 또는 data URI 얼굴 이미지. 필수. Example: `data:image/jpeg;base64,AAAA`. |
+| `minscore` | `number` | No | `0.5` | 선택. 이 경로는 기본값 0.5를 넣습니다. |
+| `searchmode` | `string` | No | `FAST` | 선택. 이 경로는 기본값 FAST를 넣습니다. 다른 값은 ACCURATE입니다. |
 
----
+### Example Request Body
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "POST",
-  url: "https://api.verifik.co/v2/face-recognition/face-validation",
-  headers: {
-    "Content-Type": "application/json",
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-  data: {
-    "image": "data:image/jpeg;base64,AAAA"
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "image": "data:image/jpeg;base64,AAAA"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/face-recognition/face-validation"
-headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-payload = {
-    "image": "data:image/jpeg;base64,AAAA",
-}
-
-response = requests.post(url, headers=headers, json=payload)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/face-recognition/face-validation" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>" \
-  -d '{"image":"data:image/jpeg;base64,AAAA"}'
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (레코드 있음)
 
@@ -174,7 +101,23 @@ curl -X POST "https://api.verifik.co/v2/face-recognition/face-validation" \
 }
 ```
 
+**얼굴 검출**은 검출 엔진의 별칭인 `POST /v2/face-recognition/face-validation`입니다. `image`는 필수입니다. 생략하면 이 경로가 `min_score`를 `0.5`로, `search_mode`를 `FAST`로 넣습니다. 실제 페이로드는 `face_count`, `faces`(`score`와 `bbox`), `imageDimensions`, `engine`입니다.
+
+## 응답에 포함되는 값
+
+- `face_count`
+- `faces[].score`와 `faces[].bbox`
+- `imageDimensions`와 `engine`
+
+## 사용 사례
+
+- 라이브니스 전에 얼굴 수를 셉니다.
+- 주 얼굴의 상자를 읽습니다.
+- 이미지만 있으면 기본 점수와 모드를 씁니다.
+
 ---
+
+## API 레퍼런스
 
 ### 참고
 
@@ -196,3 +139,13 @@ curl -X POST "https://api.verifik.co/v2/face-recognition/face-validation" \
 | 알 수 없는 값 | `min_score: 0.8`, `search_mode: "ACCURATE"` | 보낸 점수와 모드로 200. |
 
 401 when the bearer token is missing or rejected.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/face-recognition/face-validation
+```
+
+- Body params: `image`, `minscore`, `searchmode`

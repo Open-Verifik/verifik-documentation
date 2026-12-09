@@ -3,6 +3,7 @@ id: business-validation-world-gleif-lei
 title: Global — Legal Entity Identifier (GLEIF LEI)
 description: Verify global corporate legal entities, parent relationships, and cross-border regulatory identifiers via the 20-character ISO 17442 LEI registry.
 slug: /business-validation/world-gleif-lei
+hide_table_of_contents: true
 keywords:
   - v2/world/lei
   - /v2/world/lei
@@ -14,10 +15,126 @@ keywords:
   - global corporate lei lookup
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Global — Legal Entity Identifier (GLEIF LEI)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/world/lei"
+	title="Global — Legal Entity Identifier (GLEIF LEI)"
+	summary="Lookup an internationally verified entity by its 20-character ISO 17442 LEI code, local business registration number, corporate name, or jurisdiction."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Request payload format"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Response format"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "Client JWT authentication token"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "lei",
+			"type": "string",
+			"required": "conditional",
+			"description": "20-character alphanumeric ISO 17442 Legal Entity Identifier (e.g., 5493006MHB84DD0ZWV18). Required if no other criteria are supplied.",
+			"example": "5493006MHB84DD0ZWV18"
+		},
+		{
+			"name": "companyName",
+			"type": "string",
+			"required": "conditional",
+			"description": "Legal business name to search (e.g., ALPHABET INC.)."
+		},
+		{
+			"name": "registrationNumber",
+			"type": "string",
+			"required": false,
+			"description": "Local business registry or chamber of commerce number (e.g., 5786925)."
+		},
+		{
+			"name": "countryCode",
+			"type": "string",
+			"required": false,
+			"description": "Two-letter ISO 3166-1 alpha-2 country code of the jurisdiction (e.g., US, GB, DE)."
+		}
+	]}
+	sampleQuery={{"lei":"5493006MHB84DD0ZWV18"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Active LEI Record)",
+			"body": {
+				"data": {
+					"lei": "5493006MHB84DD0ZWV18",
+					"businessName": "ALPHABET INC.",
+					"status": "ACTIVE",
+					"jurisdiction": "US-DE",
+					"registrationNumber": "5786925",
+					"legalAddress": {
+						"addressLine1": "1600 Amphitheatre Parkway",
+						"city": "Mountain View",
+						"region": "CA",
+						"postalCode": "94043",
+						"country": "US"
+					},
+					"headquartersAddress": {
+						"addressLine1": "1600 Amphitheatre Parkway",
+						"city": "Mountain View",
+						"region": "CA",
+						"postalCode": "94043",
+						"country": "US"
+					}
+				},
+				"signature": {
+					"dateTime": "October 31, 2026 12:00 AM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-1",
+			"label": "400 (Bad Request)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "At least one search parameter (lei, companyName, or registrationNumber) must be supplied."
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404 (Not Found)",
+			"body": {
+				"code": "NotFound",
+				"message": "No entity found matching the specified LEI identifier."
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-3",
+			"label": "500 (Internal Server Error)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official global corporate registry is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 The **Global Legal Entity Identifier (LEI) API** queries the worldwide corporate registry governed by the Global Legal Entity Identifier Foundation (GLEIF) under the international standard **ISO 17442**.
 
@@ -26,164 +143,6 @@ Verify international financial counterparties, multinational corporations, subsi
 ---
 
 ## API Reference
-
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/world/lei
-```
-
-Lookup an internationally verified entity by its 20-character ISO 17442 LEI code, local business registration number, corporate name, or jurisdiction.
-
-### Headers
-
-| Name | Value | Description |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <token>` | Client JWT authentication token |
-
-### Parameters
-
-| Parameter | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `lei` | string | **Conditional** | 20-character alphanumeric ISO 17442 Legal Entity Identifier (e.g., `5493006MHB84DD0ZWV18`). Required if no other criteria are supplied. |
-| `companyName` | string | **Conditional** | Legal business name to search (e.g., `ALPHABET INC.`). |
-| `registrationNumber` | string | No | Local business registry or chamber of commerce number (e.g., `5786925`). |
-| `countryCode` | string | No | Two-letter ISO 3166-1 alpha-2 country code of the jurisdiction (e.g., `US`, `GB`, `DE`). |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/world/lei",
-  params: {
-    lei: "5493006MHB84DD0ZWV18",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/world/lei"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>"
-}
-params = {
-    "lei": "5493006MHB84DD0ZWV18"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/world/lei?lei=5493006MHB84DD0ZWV18" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (Active LEI Record)">
-
-```json
-{
-  "data": {
-    "lei": "5493006MHB84DD0ZWV18",
-    "businessName": "ALPHABET INC.",
-    "status": "ACTIVE",
-    "jurisdiction": "US-DE",
-    "registrationNumber": "5786925",
-    "legalAddress": {
-      "addressLine1": "1600 Amphitheatre Parkway",
-      "city": "Mountain View",
-      "region": "CA",
-      "postalCode": "94043",
-      "country": "US"
-    },
-    "headquartersAddress": {
-      "addressLine1": "1600 Amphitheatre Parkway",
-      "city": "Mountain View",
-      "region": "CA",
-      "postalCode": "94043",
-      "country": "US"
-    }
-  },
-  "signature": {
-    "dateTime": "October 31, 2026 12:00 AM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="400" label="400 (Bad Request)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "At least one search parameter (lei, companyName, or registrationNumber) must be supplied."
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404 (Not Found)">
-
-```json
-{
-  "code": "NotFound",
-  "message": "No entity found matching the specified LEI identifier."
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (Internal Server Error)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official global corporate registry is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### Notes
 
@@ -203,3 +162,16 @@ Use the following test parameters in Sandbox mode to simulate each response scen
 | **Active Entity (by Company Name)** | `companyName: "ALPHABET INC."` | `200 OK` — `lei: "5493006MHB84DD0ZWV18"`, `businessName: "ALPHABET INC."` |
 | **Not Found** | `lei: "00000000000000000000"` | `404 Not Found` — `code: "NotFound"` |
 | **Missing Parameters** | Omit `lei`, `registrationNumber`, and `companyName` | `409 Conflict` — `code: "MissingParameter"` |
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/world/lei
+```
+
+- Query params: `lei`, `companyName`, `registrationNumber`, `countryCode`
+
+</details>

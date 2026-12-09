@@ -2,10 +2,111 @@
 id: canada
 title: Verificación Empresarial Canadiense
 description: Servicio de validación empresarial canadiense
+hide_table_of_contents: true
 ---
- 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Verificación Empresarial Canadiense
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ca/company"
+	title="Verificación Empresarial Canadiense"
+	summary="Consulta registros empresariales provinciales en Canadá con business (nombre de la empresa) y province (código de provincia de dos letras). Suele devolver número de empresa, estado, identificadores de registro y domicilio cuando hay coincidencia. Apto para KYB, debida diligencia y cumplimiento."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "business",
+			"type": "string",
+			"required": true,
+			"description": "Nombre de la empresa.",
+			"example": "BAI HENG PACKAGING SUPPLIES INC"
+		},
+		{
+			"name": "province",
+			"type": "string",
+			"required": true,
+			"description": "Código de provincia canadiense.",
+			"example": "ON"
+		}
+	]}
+	sampleQuery={{"business":"BAI HENG PACKAGING SUPPLIES INC","province":"ON"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"business": "BAI HENG PACKAGING SUPPLIES INC",
+					"businessNumber": "783439201",
+					"businessType": "ONTARIO BUSINESS CORP.",
+					"compayName": "BAI HENG PACKAGING SUPPLIES INC.",
+					"province": "ON",
+					"regOfficeCity": "Richmond Hill",
+					"regOfficeProvince": "Ontario",
+					"registryId": "2859292",
+					"status": "Active",
+					"statusDate": "2021-08-10"
+				},
+				"signature": {
+					"dateTime": "October 10, 2025 4:19 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "1J9CJ"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-2",
+			"label": "401",
+			"body": {
+				"message": "Authentication required",
+				"code": "UNAUTHORIZED"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-3",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
+
+### Notas
+
+- Contacta al soporte para campos completos del dataset.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
 
 ### Endpoint
 
@@ -13,156 +114,6 @@ import TabItem from '@theme/TabItem';
 GET https://api.verifik.co/v2/ca/company
 ```
 
-Consulta registros empresariales **provinciales** en Canadá con **`business`** (nombre de la empresa) y **`province`** (código de provincia de dos letras). Suele devolver número de empresa, estado, identificadores de registro y domicilio cuando hay coincidencia. Apto para **KYB**, **debida diligencia** y **cumplimiento**.
+- Query params: `business`, `province`
 
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parámetros
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `business` | string | Yes | Nombre de la empresa. |
-| `province` | string | Yes | Código de provincia canadiense. |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ca/company", {
-  params: { business: "BAI HENG PACKAGING SUPPLIES INC", province: "ON" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/ca/company");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "business" => "BAI HENG PACKAGING SUPPLIES INC",
-    "province" => "ON"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/ca/company?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/ca/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"business": "BAI HENG PACKAGING SUPPLIES INC", "province": "ON"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/ca/company?business=BAI%20HENG%20PACKAGING%20SUPPLIES%20INC&province=ON"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-    "data": {
-        "business": "BAI HENG PACKAGING SUPPLIES INC",
-        "businessNumber": "783439201",
-        "businessType": "ONTARIO BUSINESS CORP.",
-        "compayName": "BAI HENG PACKAGING SUPPLIES INC.",
-        "province": "ON",
-        "regOfficeCity": "Richmond Hill",
-        "regOfficeProvince": "Ontario",
-        "registryId": "2859292",
-        "status": "Active",
-        "statusDate": "2021-08-10"
-    },
-    "signature": {
-        "dateTime": "October 10, 2025 4:19 PM",
-        "message": "Certified by Verifik.co"
-    },
-    "id": "1J9CJ"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-    "code": "InternalServerError",
-    "message": "Server error."
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Notas
-
-- Contacta al soporte para campos completos del dataset.
+</details>

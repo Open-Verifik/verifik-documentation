@@ -3,6 +3,7 @@ id: colombia-procuraduria
 title: 哥伦比亚 — 通过 Procuraduría 查询公民
 description: 通过 GET/POST /v2/co/procuraduria 验证哥伦比亚证件并提取姓名（仅 Procuraduría，不含纪律记录）。
 slug: /identity/colombia-procuraduria
+hide_table_of_contents: true
 keywords:
   - v2/co/procuraduria
   - /v2/co/procuraduria
@@ -18,6 +19,9 @@ keywords:
   - cedula extranjeria
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -32,12 +36,94 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # 哥伦比亚 — 通过 Procuraduría 查询公民
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/procuraduria"
+	title="哥伦比亚 — 通过 Procuraduría 查询公民"
+	summary="当您只需从 Procuraduría 提取姓名，或需要 /cedula 其他来源未覆盖的证件类型时，使用此端点。同一集成也支持带 JSON 正文的 POST。GET 使用查询参数。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "CC、CE、PPT、NIT、PEP 之一",
+			"example": "CE"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "证件号码，仅数字",
+			"example": "688925"
+		}
+	]}
+	sampleQuery={{"documentType":"CE","documentNumber":"688925"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CE",
+					"documentNumber": "688925",
+					"firstName": "JUAN SEBASTIAN",
+					"lastName": "RAIGOSA GALLEGO",
+					"fullName": "JUAN SEBASTIAN RAIGOSA GALLEGO",
+					"arrayName": [
+						"JUAN",
+						"SEBASTIAN",
+						"RAIGOSA",
+						"GALLEGO"
+					]
+				},
+				"signature": {
+					"dateTime": "August 25, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of: [CC,CE,PPT,NIT,PEP]"
+			}
+		}
+	]}
+/>
 
 验证哥伦比亚证件号码，并从 **Procuraduría General de la Nación** 提取**姓名**。该官方来源支持 *Cédula de ciudadanía*（**CC**）、*Cédula de extranjería*（**CE**）、*Permiso Especial de Permanencia*（**PEP**）、*NIT* 和 *Permiso por Protección Temporal*（**PPT**）。
 
@@ -48,114 +134,6 @@ import TabItem from '@theme/TabItem';
 - **`documentNumber`**、**`documentType`**
 - **`firstName`**、**`lastName`**、**`fullName`**、**`arrayName`**
 - **已签名**的 Verifik 响应
-
-## API 参考
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/procuraduria
-```
-
-当您只需从 Procuraduría **提取姓名**，或需要 `/cedula` 其他来源未覆盖的证件类型时，使用此端点。同一集成也支持带 JSON 正文的 **`POST`**。**`GET`** 使用**查询参数**。
-
-典型字段：`documentType`、`documentNumber`、`firstName`、`lastName`、`fullName`、`arrayName`。若要合并多个政府来源，请使用 `/v2/co/cedula`。若需要纪律历史，请使用 `/v2/co/procuraduria/antecedentes`。
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| name | type | required | description | Examples |
-| --- | --- | --- | --- | --- |
-| `documentType` | string | yes | **`CC`**、**`CE`**、**`PPT`**、**`NIT`**、**`PEP`** 之一 | `CE` |
-| `documentNumber` | string | yes | 证件号码，仅数字 | `688925` |
-
-### Request
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/procuraduria", {
-	params: {
-		documentType: "CE",
-		documentNumber: "688925",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/procuraduria"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CE", "documentNumber": "688925"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"documentType": "CE",
-		"documentNumber": "688925",
-		"firstName": "JUAN SEBASTIAN",
-		"lastName": "RAIGOSA GALLEGO",
-		"fullName": "JUAN SEBASTIAN RAIGOSA GALLEGO",
-		"arrayName": ["JUAN", "SEBASTIAN", "RAIGOSA", "GALLEGO"]
-	},
-	"signature": {
-		"dateTime": "August 25, 2026 12:00 PM",
-		"message": "Certified by Verifik.co"
-	}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "documentType must be one of: [CC,CE,PPT,NIT,PEP]"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ## 功能
 
@@ -177,3 +155,16 @@ print(r.json())
 - `/v2/co/cedula` 仍会为相同证件类型将 Procuraduría 与其他来源合并。
 - 沙箱保留证件号 `90040401` 返回 **404**。
 - 相关：[按证件查询公民](/verifik-zh/identity-validation/colombia/colombian-citizen)。
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/procuraduria
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

@@ -3,14 +3,107 @@ id: argentina-certificate-verify
 title: Argentina - Certificado de antecedentes criminais
 description: "Verifique um certificado DNREC de antecedentes criminais argentino com o código de solicitação (Solicitud) e código de segurança (Cod. Segur.) do PDF via GET /v2/ar/dnrec/antecedentes. Retorna dados de identidade e a declaração de antecedentes extraída do certificado oficial."
 slug: /background-check/argentina-certificate-verify
+hide_table_of_contents: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Certificado de antecedentes criminais (Argentina)
 
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ar/dnrec/antecedentes"
+	title="Argentina - Certificado de antecedentes criminais"
+	summary="Verifica um certificado DNREC de antecedentes criminais argentino usando o código de solicitação (Solicitud) e o código de segurança (Cod. Segur.) impressos no PDF oficial."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "requestCode",
+			"type": "string",
+			"required": true,
+			"description": "Código de solicitação (Solicitud). Ex.: 02118499487.",
+			"example": "02118499487"
+		},
+		{
+			"name": "securityCode",
+			"type": "string",
+			"required": true,
+			"description": "Código de segurança (Cod. Segur.). Ex.: 371488F861.",
+			"example": "371488F861"
+		}
+	]}
+	sampleQuery={{"requestCode":"02118499487","securityCode":"371488F861"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"urlPDF": "https://www.dnrec.jus.gov.ar/ConsultaCAP/Certificado.aspx?solic=02118499487&segur=371488F861",
+					"pdfBase64": "JVBERi0xLjMKJeLjz9MKMSAwIG9iago8PC9UeXBlL0NhdGFsb2cv...",
+					"requestCode": "02118499487",
+					"securityCode": "371488F861",
+					"details": {
+						"name": "MARIA ELENA LOPEZ",
+						"dni": "27123456",
+						"dateOfBirth": "15/03/1985",
+						"nationality": "ARGENTINA",
+						"procedureCode": "DNREC01",
+						"issueDate": "10 de junio de 2024",
+						"criminalRecordStatement": "No registra antecedentes penales a informar por esta Reparticion"
+					}
+				},
+				"signature": {
+					"dateTime": "June 23, 2026 10:00 AM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing requestCode\n. missing securityCode\n"
+			}
+		}
+	]}
+/>
+
 ## Referência da API
+
+### Notas
+
+- Ambos os parâmetros são obrigatórios; caso contrário, **409** `MissingParameter`.
+- Em **modo sandbox**: `requestCode=02118499487`, `securityCode=371488F861`; `requestCode=90040401` → **404**.
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
 
 ### Endpoint
 
@@ -18,109 +111,6 @@ import TabItem from '@theme/TabItem';
 GET https://api.verifik.co/v2/ar/dnrec/antecedentes
 ```
 
-Verifica um certificado **DNREC** de antecedentes criminais argentino usando o **código de solicitação** (`Solicitud`) e o **código de segurança** (`Cod. Segur.`) impressos no PDF oficial.
+- Query params: `requestCode`, `securityCode`
 
-### Cabeçalhos (Headers)
-
-| Nome           | Valor              |
-| -------------- | ------------------ |
-| Accept         | `application/json` |
-| Authorization  | `Bearer <token>`   |
-
-### Parâmetros
-
-| Nome            | Tipo   | Obrigatório | Descrição                                              |
-| --------------- | ------ | ----------- | ------------------------------------------------------ |
-| `requestCode`   | string | **Sim**     | Código de solicitação (`Solicitud`). Ex.: `02118499487`. |
-| `securityCode`  | string | **Sim**     | Código de segurança (`Cod. Segur.`). Ex.: `371488F861`.   |
-
-### Requisição (Request)
-
-<Tabs>
-<TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/ar/dnrec/antecedentes',
-  params: { requestCode: '02118499487', securityCode: '371488F861' },
-  headers: { Accept: 'application/json', Authorization: 'Bearer <seu_token>' },
-};
-
-const { data } = await axios.request(options);
-console.log(data);
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {"Accept": "application/json", "Authorization": "Bearer <seu_token>"}
-conn.request("GET", "/v2/ar/dnrec/antecedentes?requestCode=02118499487&securityCode=371488F861", headers=headers)
-print(conn.getresponse().read().decode("utf-8"))
-```
-
-</TabItem>
-</Tabs>
-
-### Resposta (Response)
-
-<Tabs>
-<TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "urlPDF": "https://www.dnrec.jus.gov.ar/ConsultaCAP/Certificado.aspx?solic=02118499487&segur=371488F861",
-    "pdfBase64": "JVBERi0xLjMKJeLjz9MKMSAwIG9iago8PC9UeXBlL0NhdGFsb2cv...",
-    "requestCode": "02118499487",
-    "securityCode": "371488F861",
-    "details": {
-      "name": "MARIA ELENA LOPEZ",
-      "dni": "27123456",
-      "dateOfBirth": "15/03/1985",
-      "nationality": "ARGENTINA",
-      "procedureCode": "DNREC01",
-      "issueDate": "10 de junio de 2024",
-      "criminalRecordStatement": "No registra antecedentes penales a informar por esta Reparticion"
-    }
-  },
-  "signature": {
-    "dateTime": "June 23, 2026 10:00 AM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing requestCode\n. missing securityCode\n"
-}
-```
-
-</TabItem>
-</Tabs>
-
-### Notas
-
-- Ambos os parâmetros são obrigatórios; caso contrário, **409** `MissingParameter`.
-- Em **modo sandbox**: `requestCode=02118499487`, `securityCode=371488F861`; `requestCode=90040401` → **404**.
+</details>

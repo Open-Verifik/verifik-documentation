@@ -3,7 +3,11 @@ id: vehicle-validation-colombia-colombian-vehicle-information-service
 title: RUNT — Véhicule par plaque
 description: Validez les véhicules en Colombie par plaque d'immatriculation via le RUNT avec l'API Verifik.
 slug: /vehicle-validation/colombia/colombian-vehicle-information-service
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -15,12 +19,151 @@ export const structuredData = {
 	keywords: "RUNT Colombia, vehicle validation, license plate query, vehicle API, Colombia RUNT",
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Validation véhicule par plaque au RUNT
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/runt/vehicle-by-plate"
+	title="RUNT — Véhicule par plaque"
+	summary="Validez les véhicules en Colombie par plaque d'immatriculation via le RUNT avec l'API Verifik."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Type de document. Valeurs autorisées: CC, CE, PA, NIT.",
+			"enum": [
+				"CC",
+				"CE",
+				"PA",
+				"NIT"
+			],
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Numéro de document du propriétaire du véhicule, sans espaces ni points.",
+			"example": "123456789"
+		},
+		{
+			"name": "plate",
+			"type": "string",
+			"required": true,
+			"description": "Plaque du véhicule à consulter.",
+			"example": "ABC123"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"123456789","plate":"ABC123"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"informacionGeneral": {
+						"noLicenciaTransito": "10021312347",
+						"estadoDelVehiculo": "ACTIVO",
+						"tipoServicio": "Particular",
+						"claseVehiculo": "CAMIONETA",
+						"marca": "MAZDA",
+						"linea": "CX-30",
+						"modelo": "2021",
+						"color": "MACHINE GRAY",
+						"noMotor": "PY402912330",
+						"noChasis": "3MVDM2WLAML234946",
+						"noVin": "3MVDM2WLAML234946",
+						"cilidraje": "2488",
+						"tipoCarroceria": "WAGON",
+						"fechaMatricula": "17/10/2020",
+						"tieneGravamenes": "NO",
+						"organismoTransito": "SECRETARIA DISTRITAL DE MOVILIDAD DE BOGOTA",
+						"prendas": "NO",
+						"clasificacion": "AUTOMOVIL",
+						"tipoCombustible": "GASOLINA",
+						"noPlaca": "ABC123",
+						"puertas": "5"
+					},
+					"datosTecnicos": {
+						"pesoBrutoVehicular": "1939",
+						"noEjes": "2",
+						"pasajerosSentados": "5"
+					},
+					"soat": [
+						{
+							"noPoliza": "355100023467200",
+							"fechaExpedicion": "03/10/2023",
+							"fechaVigencia": "17/10/2023",
+							"fechaVencimiento": "16/10/2024",
+							"entidadExpideSoat": "SEGUROS COMERCIALES BOLIVAR S.A",
+							"estado": "VIGENTE",
+							"tipoTarifa": "221"
+						}
+					],
+					"polizasResponsabilidadCivil": [],
+					"tecnoMecanica": [
+						{
+							"vigente": "NO APLICA"
+						}
+					],
+					"solicitudes": [
+						{
+							"noSolicitud": "124539870",
+							"fechaSolicitud": "17/10/2020",
+							"estado": "AUTORIZADA",
+							"tramitesRealizados": "Tramite matricula inicial",
+							"entidad": "SECRETARIA DISTRITAL DE MOVILIDAD DE BOGOTA"
+						}
+					]
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "March 14, 2024 2:23 PM"
+				},
+				"id": "DWTV2"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentType. missing documentNumber. missing plate"
+			}
+		}
+	]}
+/>
 
 Verifik's Vehicle Validation API allows you to query official information registered in Colombia's Registro Único Nacional de Tránsito (RUNT) using the vehicle's license plate number as the main identifier.
 
@@ -41,156 +184,6 @@ When a license plate query is made, the API returns updated data directly from R
 This data enables verification of the existence, legality, and operational status of the queried vehicle.
 
 ## Référence API
-
-### Point d'accès
-
-```
-https://api.verifik.co/v2/co/runt/vehicle-by-plate
-```
-
-### En-têtes
-
-| Nom            | Valeur              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Paramètres
-
-| Nom              | Type   | Requis | Description                                                             |
-| ---------------- | ------ | -------- | ----------------------------------------------------------------------- |
-| `documentType`   | string | Oui      | Type de document. Valeurs autorisées: `CC`, `CE`, `PA`, `NIT`.                   |
-| `documentNumber` | string | Oui      | Numéro de document du propriétaire du véhicule, sans espaces ni points. |
-| `plate`          | string | Oui      | Plaque du véhicule à consulter.                                               |
-
-### Requête
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/runt/vehicle-by-plate", {
-	params: {
-		documentType: "CC",
-		documentNumber: "123456789",
-		plate: "ABC123",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/runt/vehicle-by-plate"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789", "plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Réponse
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"informacionGeneral": {
-			"noLicenciaTransito": "10021312347",
-			"estadoDelVehiculo": "ACTIVO",
-			"tipoServicio": "Particular",
-			"claseVehiculo": "CAMIONETA",
-			"marca": "MAZDA",
-			"linea": "CX-30",
-			"modelo": "2021",
-			"color": "MACHINE GRAY",
-			"noMotor": "PY402912330",
-			"noChasis": "3MVDM2WLAML234946",
-			"noVin": "3MVDM2WLAML234946",
-			"cilidraje": "2488",
-			"tipoCarroceria": "WAGON",
-			"fechaMatricula": "17/10/2020",
-			"tieneGravamenes": "NO",
-			"organismoTransito": "SECRETARIA DISTRITAL DE MOVILIDAD DE BOGOTA",
-			"prendas": "NO",
-			"clasificacion": "AUTOMOVIL",
-			"tipoCombustible": "GASOLINA",
-			"noPlaca": "ABC123",
-			"puertas": "5"
-		},
-		"datosTecnicos": {
-			"pesoBrutoVehicular": "1939",
-			"noEjes": "2",
-			"pasajerosSentados": "5"
-		},
-		"soat": [
-			{
-				"noPoliza": "355100023467200",
-				"fechaExpedicion": "03/10/2023",
-				"fechaVigencia": "17/10/2023",
-				"fechaVencimiento": "16/10/2024",
-				"entidadExpideSoat": "SEGUROS COMERCIALES BOLIVAR S.A",
-				"estado": "VIGENTE",
-				"tipoTarifa": "221"
-			}
-		],
-		"polizasResponsabilidadCivil": [],
-		"tecnoMecanica": [
-			{
-				"vigente": "NO APLICA"
-			}
-		],
-		"solicitudes": [
-			{
-				"noSolicitud": "124539870",
-				"fechaSolicitud": "17/10/2020",
-				"estado": "AUTORIZADA",
-				"tramitesRealizados": "Tramite matricula inicial",
-				"entidad": "SECRETARIA DISTRITAL DE MOVILIDAD DE BOGOTA"
-			}
-		]
-	},
-	"signature": { "message": "Certified by Verifik.co", "dateTime": "March 14, 2024 2:23 PM" },
-	"id": "DWTV2"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "missing documentType. missing documentNumber. missing plate"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notes
 
@@ -235,3 +228,16 @@ Verifik continuously monitors source availability and updates its service to ens
 
 Verifik is an identity verification and compliance platform that connects companies with official data sources across Latin America.
 Its API solutions automate KYC, KYB, AML, and vehicle validation processes — reducing fraud risk and strengthening digital trust.
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/runt/vehicle-by-plate
+```
+
+- Query params: `documentType`, `documentNumber`, `plate`
+
+</details>

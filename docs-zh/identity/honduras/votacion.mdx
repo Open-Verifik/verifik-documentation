@@ -2,16 +2,100 @@
 title: Honduras - 投票地点
 description: 通过 DNIHN 查询洪都拉斯官方选举登记（Donde Me Toca Votar）。返回投票站、JRV、投票资格和居住信息。
 slug: /identity/honduras/votacion
+hide_table_of_contents: true
 keywords:
   - v2/hn/votacion
   - GET /v2/hn/votacion
   - api.verifik.co/v2/hn/votacion
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Honduras - 投票地点
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/hn/votacion"
+	title="Honduras - 投票地点"
+	summary="使用 documentType DNIHN 和 13 位 documentNumber 查询国家登记。成功响应包含 KYC、选举验证 和 合规 流程所需的投票站、JRV（桌号）、省、市及投票资格。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "响应格式"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer \\<token\\>",
+			"required": true,
+			"description": "您的 Verifik JWT"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "String",
+			"required": true,
+			"description": "证件类型。允许值：DNIHN。",
+			"example": "DNIHN"
+		},
+		{
+			"name": "documentNumber",
+			"type": "String",
+			"required": true,
+			"description": "洪都拉斯身份证号（13 位）。",
+			"example": "0501199705651"
+		}
+	]}
+	sampleQuery={{"documentType":"DNIHN","documentNumber":"0501199705651"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "DNIHN",
+					"documentNumber": "0501199705651",
+					"fullName": "CHRISTOPHER ALEXANDER RUBIO ROMERO",
+					"gender": "MASCULINO",
+					"department": "ESPAÑA",
+					"municipality": "MADRID",
+					"electoralSector": "MADRID",
+					"pollingPlace": "CONSULADO DE MADRID EN ESPAÑA",
+					"pollingTable": "12",
+					"lineNumber": "42",
+					"enabled": true,
+					"fullAddress": "CONSULADO DE MADRID EN ESPAÑA, MADRID, ESPAÑA, Honduras"
+				},
+				"signature": {
+					"dateTime": "July 9, 2026 5:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber\n"
+			}
+		}
+	]}
+/>
 
 Verifik 通过 **DNIHN**（**13 位**身份证号）查询 **Donde Me Toca Votar** 国家选举咨询登记。在允许使用洪都拉斯选举数据的 **选举验证**、**选民入驻** 和 **合规** 流程中使用此端点。
 
@@ -28,112 +112,6 @@ Verifik 通过 **DNIHN**（**13 位**身份证号）查询 **Donde Me Toca Votar
 - **可选字段** — 数据源包含时的 `latitude`、`longitude`
 - Verifik **签名** 响应
 
-### Endpoint
-
-```
-GET v2/hn/votacion
-```
-
-使用 **`documentType`** `DNIHN` 和 **13 位** **`documentNumber`** 查询国家登记。成功响应包含 **KYC**、**选举验证** 和 **合规** 流程所需的投票站、JRV（桌号）、省、市及投票资格。
-
-### Headers
-
-| Header | Value | Description |
-| --- | --- | --- |
-| Accept | application/json | 响应格式 |
-| Authorization | Bearer \<token\> | 您的 Verifik JWT |
-
-### Parameters
-
-| Field | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| documentType | String | Yes | 证件类型。允许值：`DNIHN`。 | `DNIHN` |
-| documentNumber | String | Yes | 洪都拉斯身份证号（**13** 位）。 | `0501199705651` |
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="JavaScript">
-
-```javascript
-const { data } = await axios.get("https://api.verifik.co/v2/hn/votacion", {
-  params: {
-    documentType: "DNIHN",
-    documentNumber: "0501199705651",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-url = "https://api.verifik.co/v2/hn/votacion"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "DNIHN", "documentNumber": "0501199705651"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-</TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "documentType": "DNIHN",
-    "documentNumber": "0501199705651",
-    "fullName": "CHRISTOPHER ALEXANDER RUBIO ROMERO",
-    "gender": "MASCULINO",
-    "department": "ESPAÑA",
-    "municipality": "MADRID",
-    "electoralSector": "MADRID",
-    "pollingPlace": "CONSULADO DE MADRID EN ESPAÑA",
-    "pollingTable": "12",
-    "lineNumber": "42",
-    "enabled": true,
-    "fullAddress": "CONSULADO DE MADRID EN ESPAÑA, MADRID, ESPAÑA, Honduras"
-  },
-  "signature": {
-    "dateTime": "July 9, 2026 5:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
-
-</TabItem>
-</Tabs>
-
 ### Notes
 
 - **`documentType`** 必须为 **`DNIHN`**；**`documentNumber`** 必须为 **13** 位数字。
@@ -142,3 +120,16 @@ print(r.json())
 - **来源限流：** 若选举登记处限制请求，Verifik 可能返回 **409** `Endpoint_out_of_service`（临时；请稍后重试）。
 - 将响应视为 **敏感个人数据**；遵守适用的隐私法律。
 - 另见：[洪都拉斯公民身份查询](/identity/honduras).
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/hn/votacion
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

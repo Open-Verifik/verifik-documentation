@@ -3,72 +3,34 @@
 > Get Fasecolda vehicle values and information by license plate with Verifik's API. Access comprehensive vehicle data for Colombia.
 > Canonical docs: https://docs.verifik.co/vehicle-validation/colombia-fasecolda-values-by-plate/
 
-Verifik's Fasecolda Vehicle Values by Plate API retrieves official commercial valuations and technical specifications for vehicles registered in Colombia using only a license plate. To maximize coverage across passenger cars, SUVs, pickups, heavy vehicles, and motorcycles, this endpoint combines **two complementary official vehicle data sources**:
-
-1. **Primary Resolution (Direct Plate-to-Code Index)**: When the license plate is directly linked to a Fasecolda valuation code in the primary index, Verifik returns the exact catalog entry immediately.
-2. **Secondary Resolution (Cross-Source Specification Matching)**: When a vehicle (such as most motorcycles or newly registered vehicles) is not directly indexed by plate in the valuation registry, Verifik automatically retrieves the vehicle's verified technical specifications (`brand`, `line`, `cylinderCapacity`, `year`, and `vehicleClass`) from a secondary official vehicle registry and cross-matches them against the Fasecolda valuation catalog.
-
-Whenever a response is resolved through cross-source specification matching, the payload includes full provenance and scoring metadata (`matchSource`, `matchConfidence`, `matchNote`, `matchDetails`, and `runtVehicle`) so your underwriting or appraisal workflow knows exactly how the valuation code was matched and why any score points were deducted.
-
-## What does this API validate?
-
-- **Vehicle Information by Plate**: Supports Colombian automobile, SUV, pickup, commercial, and motorcycle license plates (`ABC123`, `ABC12D`, `ABC12`). Input plates are automatically normalized (uppercased, with spaces, hyphens, and periods removed).
-- **Comprehensive Technical & Valuation Data**: Returns Fasecolda `code` / `homoloCode`, `marke` (brand), `line1`, `line2`, `line3`, `class`, `category`, `cylinderCapacity`, `fuel`, `transmission`, `bcpp` (base commercial price), and `valueModel` (historical values by model year).
-- **Dual-Source Transparency & Confidence Breakdown**: Provides a weighted confidence score (`0.60` to `1.00`) and a transparent point-by-point explanation (`matchDetails.penalties`) whenever cross-source specification matching is used.
-
-## API Reference
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/fasecolda/values-by-plate
-```
+**GET** `https://api.verifik.co/v2/co/fasecolda/values-by-plate`
 
-The Fasecolda Vehicle Value Inquiry service returns official valuation and technical attributes (`code`, `marke`, `line1`, `line2`, `line3`, `class`, `cylinderCapacity`, `bcpp`, `valueModel`) for Colombian vehicles. When resolved via cross-source specification matching, it also returns `matchSource`, `matchConfidence`, `matchNote`, `matchDetails`, and `runtVehicle`. Pass the license **`plate`** as a **query** parameter.
+The Fasecolda Vehicle Value Inquiry service returns official valuation and technical attributes (code, marke, line1, line2, line3, class, cylinderCapacity, bcpp, valueModel) for Colombian vehicles. When resolved via cross-source specification matching, it also returns matchSource, matchConfidence, matchNote, matchDetails, and runtVehic…
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `plate` | string | Yes | Colombian vehicle or motorcycle license plate. Spaces, hyphens, and periods are stripped automatically. | `ABC123` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Colombian vehicle or motorcycle license plate. Spaces, hyphens, and periods are stripped automatically. Example: `ABC123`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/fasecolda/values-by-plate", {
-  params: { plate: "ABC123" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/fasecolda/values-by-plate"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200 (Direct Match)
 
@@ -294,6 +256,21 @@ print(r.json())
 }
 ```
 
+Verifik's Fasecolda Vehicle Values by Plate API retrieves official commercial valuations and technical specifications for vehicles registered in Colombia using only a license plate. To maximize coverage across passenger cars, SUVs, pickups, heavy vehicles, and motorcycles, this endpoint combines **two complementary official vehicle data sources**:
+
+1. **Primary Resolution (Direct Plate-to-Code Index)**: When the license plate is directly linked to a Fasecolda valuation code in the primary index, Verifik returns the exact catalog entry immediately.
+2. **Secondary Resolution (Cross-Source Specification Matching)**: When a vehicle (such as most motorcycles or newly registered vehicles) is not directly indexed by plate in the valuation registry, Verifik automatically retrieves the vehicle's verified technical specifications (`brand`, `line`, `cylinderCapacity`, `year`, and `vehicleClass`) from a secondary official vehicle registry and cross-matches them against the Fasecolda valuation catalog.
+
+Whenever a response is resolved through cross-source specification matching, the payload includes full provenance and scoring metadata (`matchSource`, `matchConfidence`, `matchNote`, `matchDetails`, and `runtVehicle`) so your underwriting or appraisal workflow knows exactly how the valuation code was matched and why any score points were deducted.
+
+## What does this API validate?
+
+- **Vehicle Information by Plate**: Supports Colombian automobile, SUV, pickup, commercial, and motorcycle license plates (`ABC123`, `ABC12D`, `ABC12`). Input plates are automatically normalized (uppercased, with spaces, hyphens, and periods removed).
+- **Comprehensive Technical & Valuation Data**: Returns Fasecolda `code` / `homoloCode`, `marke` (brand), `line1`, `line2`, `line3`, `class`, `category`, `cylinderCapacity`, `fuel`, `transmission`, `bcpp` (base commercial price), and `valueModel` (historical values by model year).
+- **Dual-Source Transparency & Confidence Breakdown**: Provides a weighted confidence score (`0.60` to `1.00`) and a transparent point-by-point explanation (`matchDetails.penalties`) whenever cross-source specification matching is used.
+
+## API Reference
+
 ### Notes
 
 - **Dual-Source Coverage (Cars & Motorcycles)**: When a license plate is directly indexed in the primary valuation registry, the response returns the exact Fasecolda record (`matchSource` is omitted). When the plate is not directly indexed—which is common for motorcycles and certain light vehicles—Verifik verifies the vehicle's technical specifications from an official secondary vehicle registry and matches them against the Fasecolda valuation catalog (`matchSource: "runt_fallback"`).
@@ -315,3 +292,13 @@ The sections below are general product documentation (not part of the API contra
 - **Motorcycle & Vehicle Valuation**: Obtain reliable commercial valuations for both passenger vehicles and motorcycles using only the license plate.
 - **Insurance Underwriting & Quoting**: Automate policy quoting with complete transparency into whether a valuation code came from a direct plate index or a verified specification cross-match.
 - **Collateral & Fleet Appraisal**: Evaluate used vehicle portfolios and verify technical specifications (`cylinderCapacity`, `class`, `fuel`, `transmission`) in a single request.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/fasecolda/values-by-plate
+```
+
+- Query params: `plate`

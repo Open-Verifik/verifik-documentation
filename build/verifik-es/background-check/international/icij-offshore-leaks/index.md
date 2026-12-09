@@ -3,103 +3,34 @@
 > Consulta de más de 810,000 entidades, intermediarios, directores y beneficiarios vinculados a paraísos fiscales en las investigaciones globales del ICIJ (Panama Papers, Pandora Papers, Paradise Papers y Bahamas Leaks).
 > Canonical docs: https://docs.verifik.co/verifik-es/background-check/international/icij-offshore-leaks/
 
-El endpoint de **Offshore Leaks (ICIJ)** conecta con la base de datos pública global coordinada por el **Consorcio Internacional de Periodistas de Investigación (ICIJ)**, la cual abarca más de 810,000 entidades corporativas, fideicomisos, fundaciones de interés privado, intermediarios financieros y accionistas incorporados en más de 50 jurisdicciones de secreto financiero y baja o nula tributación.
-
-Esta base de datos integra las mayores filtraciones documentales financieras de la historia moderna:
-- **Panama Papers** (Mossack Fonseca)
-- **Pandora Papers** (14 firmas proveedoras de servicios corporativos)
-- **Paradise Papers** (Appleby y Asiaciti Trust)
-- **Bahamas Leaks** y **Offshore Leaks** original.
-
----
-
-## Casos de Uso
-
-- **Detección de Estructuras Corporativas Opacas y UBO:** Identificación de accionistas ocultos, testaferros y directores nominales en sociedades extraterritoriales.
-- **Debida Diligencia Fiscal y Tributaria:** Mitigación de riesgos de evasión fiscal, transferencias artificiales de precios y ocultamiento patrimonial.
-- **Monitoreo de Reputación y Cumplimiento:** Identificación de clientes o ejecutivos expuestos en investigaciones periodísticas de alto impacto mediático y judicial.
-
----
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/offshore-leaks
-```
+**GET** `https://api.verifik.co/v2/offshore-leaks`
+
+Consulta de más de 810,000 entidades, intermediarios, directores y beneficiarios vinculados a paraísos fiscales en las investigaciones globales del ICIJ (Panama Papers, Pandora Papers, Paradise Papers y Bahamas Leaks).
 
 ### Headers
 
-| Nombre | Valor | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `Accept` | `application/json` | Sí | Formato de respuesta JSON |
-| `Authorization` | `Bearer <token>` | Sí | Token JWT de autenticación en Verifik |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Parámetro | Tipo | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `fullName` | string | **Sí** | Nombre completo de la persona natural, firma intermediaria o sociedad offshore a verificar (ej. `"Mossack Fonseca & Co"` o `"Vladimir Putin"`). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `fullName` | `string` | Yes | — | Nombre completo de la persona natural, firma intermediaria o sociedad offshore a verificar (ej. "Mossack Fonseca & Co" o "Vladimir Putin"). |
 
----
+### Example Query
 
-### Request
-
-#### Node.js (JavaScript)
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/offshore-leaks",
-  params: {
-    fullName: "Mossack Fonseca & Co",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(JSON.stringify(data, null, 2));
-} catch (error) {
-  console.error("Error al consultar Offshore Leaks:", error.response?.data || error.message);
+```json
+{
+  "fullName": "Mossack Fonseca & Co"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/offshore-leaks"
-
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>"
-}
-
-params = {
-    "fullName": "Mossack Fonseca & Co"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/offshore-leaks?fullName=Mossack%20Fonseca%20%26%20Co" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <tu_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Coincidencia en Filtraciones Offshore)
 
@@ -109,7 +40,11 @@ curl -X GET "https://api.verifik.co/v2/offshore-leaks?fullName=Mossack%20Fonseca
     "fullName": "MOSSACK FONSECA & CO",
     "firstName": "MOSSACK",
     "lastName": "FONSECA & CO",
-    "arrayName": ["MOSSACK", "FONSECA", "CO"],
+    "arrayName": [
+      "MOSSACK",
+      "FONSECA",
+      "CO"
+    ],
     "foundInOffshoreLeaks": true,
     "details": {
       "id": "11000001",
@@ -146,7 +81,10 @@ curl -X GET "https://api.verifik.co/v2/offshore-leaks?fullName=Mossack%20Fonseca
     "fullName": "MATEO VERIFIK",
     "firstName": "MATEO",
     "lastName": "VERIFIK",
-    "arrayName": ["MATEO", "VERIFIK"],
+    "arrayName": [
+      "MATEO",
+      "VERIFIK"
+    ],
     "foundInOffshoreLeaks": false,
     "details": {}
   },
@@ -168,6 +106,22 @@ curl -X GET "https://api.verifik.co/v2/offshore-leaks?fullName=Mossack%20Fonseca
 }
 ```
 
+El endpoint de **Offshore Leaks (ICIJ)** conecta con la base de datos pública global coordinada por el **Consorcio Internacional de Periodistas de Investigación (ICIJ)**, la cual abarca más de 810,000 entidades corporativas, fideicomisos, fundaciones de interés privado, intermediarios financieros y accionistas incorporados en más de 50 jurisdicciones de secreto financiero y baja o nula tributación.
+
+Esta base de datos integra las mayores filtraciones documentales financieras de la historia moderna:
+- **Panama Papers** (Mossack Fonseca)
+- **Pandora Papers** (14 firmas proveedoras de servicios corporativos)
+- **Paradise Papers** (Appleby y Asiaciti Trust)
+- **Bahamas Leaks** y **Offshore Leaks** original.
+
+---
+
+## Casos de Uso
+
+- **Detección de Estructuras Corporativas Opacas y UBO:** Identificación de accionistas ocultos, testaferros y directores nominales en sociedades extraterritoriales.
+- **Debida Diligencia Fiscal y Tributaria:** Mitigación de riesgos de evasión fiscal, transferencias artificiales de precios y ocultamiento patrimonial.
+- **Monitoreo de Reputación y Cumplimiento:** Identificación de clientes o ejecutivos expuestos en investigaciones periodísticas de alto impacto mediático y judicial.
+
 ---
 
 ## Perfiles de Prueba Sandbox
@@ -178,3 +132,13 @@ En ambiente Sandbox (`sandbox.verifik.co` o modo sandbox activo), puedes utiliza
 | :--- | :--- |
 | `"Mossack Fonseca & Co"` | Retorna coincidencia en la base de datos de intermediarios offshore (`foundInOffshoreLeaks: true`). |
 | `"Mateo Verifik"` | Retorna sin coincidencias en registros o filtraciones offshore (`foundInOffshoreLeaks: false`). |
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/offshore-leaks
+```
+
+- Query params: `fullName`

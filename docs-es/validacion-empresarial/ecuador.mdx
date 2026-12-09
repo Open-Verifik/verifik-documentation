@@ -3,6 +3,7 @@ id: ecuador
 title: Verificación Empresarial Ecuatoriana
 description: Valida empresas ecuatorianas con la API KYB de Verifik. Conecta con fuentes oficiales y verifica datos empresariales completos en segundos.
 slug: /validacion-empresarial/ecuador
+hide_table_of_contents: true
 keywords:
   - v3/ec/company
   - /v3/ec/company
@@ -10,6 +11,9 @@ keywords:
   - api.verifik.co/v3/ec/company
   - RUCEC
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -25,12 +29,138 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Verificación Empresarial en Ecuador
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v3/ec/company"
+	title="Verificación Empresarial Ecuatoriana"
+	summary="Consulta una empresa ecuatoriana con documentType RUCEC y documentNumber (13 dígitos, sin separadores). Devuelve campos de registro—incluida actividad económica, régimen y representantes legales—para KYB, evaluación de proveedores y cumplimiento."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Tipo de documento. Valor permitido: RUCEC.",
+			"example": "RUCEC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "RUCEC de 13 dígitos sin espacios ni puntos.",
+			"example": "1793197955001"
+		}
+	]}
+	sampleQuery={{"documentType":"RUCEC","documentNumber":"1793197955001"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"accountingRequired": "SI",
+					"businessName": "PANADERÍA Y PASTELERIA 227 S.A.S.",
+					"cancellationSuspensionReason": null,
+					"category": null,
+					"contributorDates": {
+						"startOfActivities": "2022-07-19 00:00:00.0",
+						"cessation": "",
+						"restartOfActivities": "",
+						"lastUpdate": "2023-08-09 08:34:14.0"
+					},
+					"documentNumber": "1793197955001",
+					"documentType": "RUCEC",
+					"ghostTaxpayer": "NO",
+					"legalRepresentatives": [
+						{
+							"identification": "1708262132",
+							"name": "LIZARZABURU CASTILLO PABLO ANDRES"
+						}
+					],
+					"mainEconomicActivity": "ACTIVIDADES DE PREPARACIÓN Y SERVICIO DE BEBIDAS PARA SU CONSUMO INMEDIATO EN: CAFÉS, TIENDAS DE JUGOS DE FRUTA, VENDEDORES AMBULANTES DE BEBIDAS, ETCÉTERA.",
+					"nonexistentTransactions": "NO",
+					"regime": "GENERAL",
+					"ruc": "1793197955001",
+					"specialTaxpayer": "NO",
+					"status": "ACTIVO",
+					"taxpayerType": "SOCIEDAD",
+					"withholdingAgent": "SI"
+				},
+				"signature": {
+					"dateTime": "July 17, 2026 6:15 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "CMPY1"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of: [RUCEC]"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 (2)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber\n"
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-4",
+			"label": "401",
+			"body": {
+				"message": "Authentication required",
+				"code": "UNAUTHORIZED"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-5",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 La API de Validación Empresarial de Verifik autentica empresas ecuatorianas con datos oficiales del gobierno. Está diseñada para agilizar procesos KYB (Know Your Business), prevenir fraude y cumplir requisitos regulatorios.
 
@@ -47,196 +177,6 @@ Nuestra API se conecta directamente con registros oficiales para validar:
 Al verificar estos datos reduces el riesgo de fraude y apoyas flujos de cumplimiento.
 
 ## Referencia de la API
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v3/ec/company
-```
-
-Consulta una empresa ecuatoriana con **`documentType`** `RUCEC` y **`documentNumber`** (13 dígitos, sin separadores). Devuelve campos de registro—incluida actividad económica, régimen y representantes legales—para **KYB**, **evaluación de proveedores** y **cumplimiento**.
-
-### Headers
-
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parámetros
-
-| Name             | Type   | Required | Description                                      | Example         |
-| ---------------- | ------ | -------- | ------------------------------------------------ | --------------- |
-| `documentType`   | string | Yes      | Tipo de documento. Valor permitido: `RUCEC`.     | `RUCEC`         |
-| `documentNumber` | string | Yes      | RUCEC de 13 dígitos sin espacios ni puntos.      | `1793197955001` |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v3/ec/company", {
-  params: { documentType: "RUCEC", documentNumber: "1793197955001" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v3/ec/company");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentType" => "RUCEC",
-    "documentNumber" => "1793197955001"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v3/ec/company?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v3/ec/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "RUCEC", "documentNumber": "1793197955001"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v3/ec/company?documentType=RUCEC&documentNumber=1793197955001"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "accountingRequired": "SI",
-    "businessName": "PANADERÍA Y PASTELERIA 227 S.A.S.",
-    "cancellationSuspensionReason": null,
-    "category": null,
-    "contributorDates": {
-      "startOfActivities": "2022-07-19 00:00:00.0",
-      "cessation": "",
-      "restartOfActivities": "",
-      "lastUpdate": "2023-08-09 08:34:14.0"
-    },
-    "documentNumber": "1793197955001",
-    "documentType": "RUCEC",
-    "ghostTaxpayer": "NO",
-    "legalRepresentatives": [
-      {
-        "identification": "1708262132",
-        "name": "LIZARZABURU CASTILLO PABLO ANDRES"
-      }
-    ],
-    "mainEconomicActivity": "ACTIVIDADES DE PREPARACIÓN Y SERVICIO DE BEBIDAS PARA SU CONSUMO INMEDIATO EN: CAFÉS, TIENDAS DE JUGOS DE FRUTA, VENDEDORES AMBULANTES DE BEBIDAS, ETCÉTERA.",
-    "nonexistentTransactions": "NO",
-    "regime": "GENERAL",
-    "ruc": "1793197955001",
-    "specialTaxpayer": "NO",
-    "status": "ACTIVO",
-    "taxpayerType": "SOCIEDAD",
-    "withholdingAgent": "SI"
-  },
-  "signature": {
-    "dateTime": "July 17, 2026 6:15 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "CMPY1"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [RUCEC]"
-}
-```
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "Server error."
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notas
 
@@ -275,3 +215,16 @@ El servicio se monitorea 24/7 y ofrece controles de acceso basados en roles.
 
 Verifik es una plataforma líder en verificación de identidad, cumplimiento y prevención de fraude en Latinoamérica.
 Nuestras APIs automatizan KYC, KYB, AML y biometría, conectando negocios con fuentes oficiales en Colombia, México, Perú, Chile, Ecuador, Argentina, Brasil y más.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/ec/company
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

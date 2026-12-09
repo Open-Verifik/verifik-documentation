@@ -3,25 +3,82 @@ id: crear-una-persona-con-deteccion-de-vida
 title: Crear una Persona con Detección de Vida
 description: Inscribe una persona con verificación de vida, búsqueda facial de duplicados y alta o actualización según coincidencias.
 slug: /resources/personas/crear-una-persona-con-deteccion-de-vida
+hide_table_of_contents: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### Endpoint
+# Crear una Persona con Detección de Vida
 
-```
-POST https://api.verifik.co/v2/face-recognition/persons/search-live-face
-```
-
-Crea o actualiza una persona después de comprobar **liveness** en la(s) imagen(es) enviadas, ejecutar una **búsqueda por similitud** (`min_score`, `search_mode`) y la deduplicación asociada al **`collection_id`**. En producción, si ya existe un duplicado en esa colección, la API puede responder `409:duplicated_person`.
-
-### Encabezados
-
-| Nombre | Valor |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/face-recognition/persons/search-live-face"
+	title="Crear una Persona con Detección de Vida"
+	summary="Crea o actualiza una persona después de comprobar liveness en la(s) imagen(es) enviadas, ejecutar una búsqueda por similitud (min_score, search_mode) y la deduplicación asociada al collection_id. En producción, si ya existe un duplicado en esa colección, la API puede responder 409:duplicated_person."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"_id": "65175da13e81e4fabc12345",
+					"name": "Jane Doe",
+					"gender": "F",
+					"date_of_birth": "1990-01-15T00:00:00.000Z",
+					"collections": [
+						"65b9592267cc4f096dbe743d"
+					],
+					"deleted": false,
+					"createdAt": "2024-01-30T20:16:34.841Z",
+					"updatedAt": "2024-01-30T20:16:34.841Z"
+				},
+				"signature": "…"
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-1",
+			"label": "401/403",
+			"body": {
+				"message": "Access forbidden",
+				"code": "Forbidden"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"message": "409:duplicated_person",
+				"code": "ERROR"
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-3",
+			"label": "400",
+			"body": {
+				"error": "Invalid request"
+			}
+		}
+	]}
+/>
 
 ### Parámetros (cuerpo JSON)
 
@@ -37,197 +94,20 @@ Crea o actualiza una persona después de comprobar **liveness** en la(s) imagen(
 | `min_score` | number | Sí | Puntuación mínima para la búsqueda interna, entre **0.5** y **1** |
 | `search_mode` | string | Sí | `FAST` o `ACCURATE` |
 
-### Solicitud
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-const fetch = require("node-fetch");
-
-const collectionId = "65b9592267cc4f096dbe743d";
-
-async function run() {
-  const res = await fetch(
-    "https://api.verifik.co/v2/face-recognition/persons/search-live-face",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-      },
-      body: JSON.stringify({
-        name: "Jane Doe",
-        gender: "F",
-        date_of_birth: "1990-01-15",
-        nationality: "CO",
-        collection_id: collectionId,
-        liveness_min_score: 0.65,
-        min_score: 0.8,
-        search_mode: "FAST",
-        images: ["<base64>", "<base64>"],
-      }),
-    }
-  );
-  console.log(await res.json());
-}
-
-run();
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$collectionId = "65b9592267cc4f096dbe743d";
-$ch = curl_init("https://api.verifik.co/v2/face-recognition/persons/search-live-face");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
-    "name" => "Jane Doe",
-    "gender" => "F",
-    "date_of_birth" => "1990-01-15",
-    "nationality" => "CO",
-    "collection_id" => $collectionId,
-    "liveness_min_score" => 0.65,
-    "min_score" => 0.8,
-    "search_mode" => "FAST",
-    "images" => ["<base64>", "<base64>"],
-]));
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-collection_id = "65b9592267cc4f096dbe743d"
-url = "https://api.verifik.co/v2/face-recognition/persons/search-live-face"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}",
-}
-payload = {
-    "name": "Jane Doe",
-    "gender": "F",
-    "date_of_birth": "1990-01-15",
-    "nationality": "CO",
-    "collection_id": collection_id,
-    "liveness_min_score": 0.65,
-    "min_score": 0.8,
-    "search_mode": "FAST",
-    "images": ["<base64>", "<base64>"],
-}
-r = requests.post(url, json=payload, headers=headers)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "bytes"
-    "encoding/json"
-    "fmt"
-    "net/http"
-    "os"
-)
-
-func main() {
-    collectionId := "65b9592267cc4f096dbe743d"
-    payload, _ := json.Marshal(map[string]interface{}{
-        "name":                 "Jane Doe",
-        "gender":               "F",
-        "date_of_birth":        "1990-01-15",
-        "nationality":          "CO",
-        "collection_id":        collectionId,
-        "liveness_min_score":   0.65,
-        "min_score":            0.8,
-        "search_mode":          "FAST",
-        "images":               []string{"<base64>", "<base64>"},
-    })
-    req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/face-recognition/persons/search-live-face", bytes.NewReader(payload))
-    req.Header.Set("Content-Type", "application/json")
-    req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    var out map[string]interface{}
-    json.NewDecoder(resp.Body).Decode(&out)
-    fmt.Println(out)
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "_id": "65175da13e81e4fabc12345",
-    "name": "Jane Doe",
-    "gender": "F",
-    "date_of_birth": "1990-01-15T00:00:00.000Z",
-    "collections": ["65b9592267cc4f096dbe743d"],
-    "deleted": false,
-    "createdAt": "2024-01-30T20:16:34.841Z",
-    "updatedAt": "2024-01-30T20:16:34.841Z"
-  },
-  "signature": "…"
-}
-```
-
-  </TabItem>
-  <TabItem value="401-403" label="401/403">
-
-```json
-{
-  "message": "Access forbidden",
-  "code": "Forbidden"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "message": "409:duplicated_person",
-  "code": "ERROR"
-}
-```
-
-  </TabItem>
-  <TabItem value="400" label="400">
-
-```json
-{
-  "error": "Invalid request"
-}
-```
-
-  </TabItem>
-</Tabs>
-
 ### Notas
 
 - **No** uses `POST .../persons/liveness`: la ruta correcta es **`search-live-face`** bajo **`persons`**.
 - **`collection_id`**: un solo `_id` de colección (este flujo **no** acepta un arreglo `collections` en el cuerpo).
 - **Fallo de liveness**: puede devolverse `409` con mensaje que contiene `liveness_failed`.
 - **Firma**: las respuestas correctas pueden incluir `signature` según la configuración del middleware.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/face-recognition/persons/search-live-face
+```
+
+</details>

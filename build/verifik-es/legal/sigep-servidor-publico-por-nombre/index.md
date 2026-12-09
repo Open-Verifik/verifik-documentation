@@ -5,80 +5,57 @@
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/sigep/name
-```
+**GET** `https://api.verifik.co/v2/co/sigep/name`
 
-Consulte el directorio **SIGEP** con el parámetro **`fullName`**. Si dispone de **tipo y número de documento**, use [SIGEP por documento](/verifik-es/legal/sigep-servidor-publico-por-numero).
+Consulte el directorio SIGEP con el parámetro fullName. Si dispone de tipo y número de documento, use SIGEP por documento.
 
-### Encabezados
+### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `fullName` | string | sí | Nombre completo a buscar. Codifique espacios en clientes HTTP manuales. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `fullName` | `string` | Yes | — | Nombre completo a buscar. Codifique espacios en clientes HTTP manuales. Example: `FRANCIA ELENA MARQUEZ MINA`. |
 
-### Solicitud
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/sigep/name", {
-	params: { fullName: "FRANCIA ELENA MARQUEZ MINA" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
+```json
+{
+  "fullName": "FRANCIA ELENA MARQUEZ MINA"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/sigep/name"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"fullName": "FRANCIA ELENA MARQUEZ MINA"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
 ```json
 {
-	"data": {
-		"fullName": "FRANCIA ELENA MARQUEZ MINA",
-		"legend": "",
-		"records": [
-			{
-				"name": "FRANCIA ELENA MARQUEZ MINA",
-				"linkProfile": "https://www.funcionpublica.gov.co/dafpIndexerBHV/hvSigep/detallarHV/S4588442-0018-4",
-				"position": "Servidor Público",
-				"entity": "DEPARTAMENTO ADMINISTRATIVO DE LA PRESIDENCIA DE LA REPUBLICA",
-				"email": "juliethrincon@presidencia.gov.co",
-				"phone": "3822800",
-				"location": "BOGOTÁ. D.C. - BOGOTÁ. D.C."
-			}
-		]
-	},
-	"signature": {
-		"dateTime": "October 27, 2025 8:46 AM",
-		"message": "Certified by Verifik.co"
-	},
-	"id": "4ROH0"
+  "data": {
+    "fullName": "FRANCIA ELENA MARQUEZ MINA",
+    "legend": "",
+    "records": [
+      {
+        "name": "FRANCIA ELENA MARQUEZ MINA",
+        "linkProfile": "https://www.funcionpublica.gov.co/dafpIndexerBHV/hvSigep/detallarHV/S4588442-0018-4",
+        "position": "Servidor Público",
+        "entity": "DEPARTAMENTO ADMINISTRATIVO DE LA PRESIDENCIA DE LA REPUBLICA",
+        "email": "juliethrincon@presidencia.gov.co",
+        "phone": "3822800",
+        "location": "BOGOTÁ. D.C. - BOGOTÁ. D.C."
+      }
+    ]
+  },
+  "signature": {
+    "dateTime": "October 27, 2025 8:46 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "4ROH0"
 }
 ```
 
@@ -86,8 +63,8 @@ print(r.json())
 
 ```json
 {
-	"code": "NotFound",
-	"message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -95,8 +72,8 @@ print(r.json())
 
 ```json
 {
-	"code": "MissingParameter",
-	"message": "missing fullName\n"
+  "code": "MissingParameter",
+  "message": "missing fullName\n"
 }
 ```
 
@@ -115,3 +92,13 @@ print(r.json())
 - **`fullName`** es obligatorio; si falta, suele devolverse **409**.
 - Puede haber **200** con **`records`** vacío y **`legend`**.
 - Si el servicio de SIGEP no responde, puede devolverse **409** `Endpoint_out_of_service`.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/sigep/name
+```
+
+- Query params: `fullName`

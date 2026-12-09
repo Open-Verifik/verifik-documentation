@@ -3,6 +3,65 @@
 > Verifik KYC API로 에콰도르 개인의 신원을 검증합니다. 공식 출처와 직접 연결되어 수 초 내에 개인 데이터를 확인합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/identity/ecuador/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/ec/cedula`
+
+documentType(CCEC)과 documentNumber로 에콰도르 국민의 신원을 확인합니다. 공식 기록에 기반한 주요 필드를 반환하여 KYC 및 컴플라이언스에 활용할 수 있습니다.
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 문서 종류. 허용 값: CCEC. |
+| `documentNumber` | `string` | Yes | — | 공백이나 마침표 없이 입력한 문서 번호. Example: `0102260098`. |
+
+### Example Query
+
+```json
+{
+  "documentType": "CCEC",
+  "documentNumber": "0102260098"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentType": "CCEC",
+    "documentNumber": "123456789",
+    "firstName": "Luis",
+    "lastName": "Vega",
+    "fullName": "Luis Vega"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "January 16, 2024 3:44 PM"
+  },
+  "id": "EC001"
+}
+```
+
+#### 400
+
+```json
+{
+  "message": "Invalid document number",
+  "code": "INVALID_DOCUMENT"
+}
+```
+
 Verifik의 신원 확인 API는 공식 정부 데이터를 이용해 에콰도르 시민을 인증합니다. KYC(Know Your Customer) 절차를 자동화하고, 사기를 예방하며, 규제 요구사항을 손쉽게 충족할 수 있도록 설계되었습니다.
 
 사용자, 직원, 고객의 진짜 신원을 빠르고 안전하게 자동으로 확인해야 하는 비즈니스를 위해 만들어졌습니다.
@@ -17,81 +76,6 @@ Verifik의 신원 확인 API는 공식 정부 데이터를 이용해 에콰도�
 이러한 항목을 검증함으로써 신원 도용 및 사기 위험을 크게 낮출 수 있습니다.
 
 ## API 레퍼런스
-
-### 엔드포인트
-
-```
-GET https://api.verifik.co/v2/ec/cedula
-```
-
-**`documentType`**(`CCEC`)과 **`documentNumber`**로 에콰도르 국민의 신원을 확인합니다. 공식 기록에 기반한 주요 필드를 반환하여 **KYC** 및 **컴플라이언스**에 활용할 수 있습니다.
-
-### 헤더
-
-| 이름           | 값                  |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
-
-### 매개변수
-
-| 이름             | 형식   | 필수 | 설명                                      |
-| ---------------- | ------ | ---- | ----------------------------------------- |
-| `documentType`   | string | 예   | 문서 종류. 허용 값: `CCEC`.               |
-| `documentNumber` | string | 예   | 공백이나 마침표 없이 입력한 문서 번호.    |
-
-### 요청
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ec/cedula", {
-  params: { documentType: "CCEC", documentNumber: "0102260098" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/ec/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CCEC", "documentNumber": "0102260098"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### 응답
-
-#### 200
-
-```json
-{
-  "data": {
-    "documentType": "CCEC",
-    "documentNumber": "123456789",
-    "firstName": "Luis",
-    "lastName": "Vega",
-    "fullName": "Luis Vega"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "EC001"
-}
-```
-
-#### 400
-
-```json
-{
-  "message": "Invalid document number",
-  "code": "INVALID_DOCUMENT"
-}
-```
 
 ### 참고
 
@@ -123,3 +107,13 @@ HTTPS/TLS를 통한 통신 보호와 엄격한 개인정보 관리를 중시합�
 ## Verifik 소개
 
 Verifik는 라틴아메리카 전역에서 신원 확인, 컴플라이언스, 사기 방지를 위한 플랫폼입니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ec/cedula
+```
+
+- Query params: `documentType`, `documentNumber`

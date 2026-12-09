@@ -1,238 +1,36 @@
 # Crear una Persona
 
 > Crea una nueva persona en el sistema de reconocimiento facial
-
 > Canonical docs: https://docs.verifik.co/verifik-es/resources/crear-una-persona/
+
 ### Endpoint
 
-```
-https://api.verifik.co/v2/face-recognition/persons
-```
+**POST** `https://api.verifik.co/v2/face-recognition/persons`
 
 La API de Crear Persona te permite crear una nueva persona dentro del sistema de reconocimiento facial. Puedes asociar una persona con su nombre, imágenes, género, fecha de nacimiento, nacionalidad, colecciones y notas adicionales.
 
-#### Encabezados
+### Headers
 
-#### `Content-Type`
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-**Tipo:** String
-**Requerido:** Requerido
-**Valor:** `application/json`
+### Body Parameters
 
-#### `Authorization`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `name` | `String` | No | — | Requerido: Sí Nombre completo de la persona. Example: `John Doe`. |
+| `images` | `Array de String` | No | — | Requerido: Sí 1–3 imágenes en Base64 (sin prefijo data:). Enviar más de una pose (frente + un poco de perfil + otra luz) hace el enrolamiento más robusto. |
+| `gender` | `String` | No | — | Requerido: No Género de la persona (M o F). |
+| `dateofbirth` | `String (ISO8601)` | No | — | Requerido: No Fecha de nacimiento de la persona. |
+| `nationality` | `String` | No | — | Requerido: No Nacionalidad de la persona. Example: `US`. |
+| `collections` | `Array de String` | No | — | Requerido: No Array de IDs de colección relacionados con esta persona. |
 
-**Tipo:** String
-**Requerido:** Requerido
-**Valor:** `Bearer <token>`
-
-#### Parámetros
-
-#### `name`
-
-**Tipo:** String
-**Requerido:** Sí
-
-Nombre completo de la persona.
-
-#### `images`
-
-**Tipo:** Array de String
-**Requerido:** Sí
-
-1–3 imágenes en Base64 (sin prefijo `data:`). Enviar más de una pose (frente + un poco de perfil + otra luz) hace el enrolamiento más robusto.
-
-#### `gender`
-
-**Tipo:** String
-**Requerido:** No
-
-Género de la persona (`M` o `F`).
-
-#### `date_of_birth`
-
-**Tipo:** String (ISO8601)
-**Requerido:** No
-
-Fecha de nacimiento de la persona.
-
-#### `nationality`
-
-**Tipo:** String
-**Requerido:** No
-
-Nacionalidad de la persona.
-
-#### `collections`
-
-**Tipo:** Array de String
-**Requerido:** No
-
-Array de IDs de colección relacionados con esta persona.
-
-#### `notes`
-
-**Tipo:** String
-**Requerido:** No
-
-Notas adicionales sobre la persona.
-
-### Solicitud
-
-#### Node.js
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'POST',
-  url: 'https://api.verifik.co/v2/face-recognition/persons',
-  data: {
-    name: "John Doe",
-    images: [
-      "base64_encoded_image_1",
-      "base64_encoded_image_2"
-    ],
-    gender: "M",
-    date_of_birth: "1990-01-15",
-    "nationality": "US",
-    "collections": ["collection_123456789"],
-    "notes": "Cliente VIP"
-  },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'jwt <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-#### Python
-
-```python
-import http.client
-import json
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-payload = json.dumps({
-  "name": "John Doe",
-  "images": [
-    "base64_encoded_image_1",
-    "base64_encoded_image_2"
-  ],
-  "gender": "M",
-  "date_of_birth": "1990-01-15",
-  "nationality": "US",
-  "collections": ["collection_123456789"],
-  "notes": "Cliente VIP"
-})
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "JWT token",
-    'Content-Type': 'application/json'
-}
-
-conn.request("POST", "/v2/face-recognition/persons", payload, headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('POST', 'https://api.verifik.co/v2/face-recognition/persons', [
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'JWT token',
-    'Content-Type' => 'application/json',
-  ],
-  'json' => [
-    'name' => 'John Doe',
-    'images' => [
-      'base64_encoded_image_1',
-      'base64_encoded_image_2'
-    ],
-    'gender' => 'M',
-    'date_of_birth' => '1990-01-15',
-    'nationality' => 'US',
-    'collections' => ['collection_123456789'],
-    'notes' => 'Cliente VIP'
-  ]
-]);
-
-echo $response->getBody();
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"io"
-	"net/http"
-)
-
-func main() {
-	url := "https://api.verifik.co/v2/face-recognition/persons"
-
-	payload := map[string]interface{}{
-		"name":          "John Doe",
-		"images":        []string{"base64_encoded_image_1", "base64_encoded_image_2"},
-		"gender":        "M",
-		"date_of_birth": "1990-01-15",
-		"nationality":   "US",
-		"collections":   []string{"collection_123456789"},
-		"notes":         "Cliente VIP",
-	}
-
-	jsonData, _ := json.Marshal(payload)
-
-	req, _ := http.NewRequest("POST", url, bytes.NewBuffer(jsonData))
-	req.Header.Add("Accept", "application/json")
-	req.Header.Add("Authorization", "JWT token")
-	req.Header.Add("Content-Type", "application/json")
-
-	client := &http.Client{}
-	res, _ := client.Do(req)
-	defer res.Body.Close()
-
-	body, _ := io.ReadAll(res.Body)
-	fmt.Println(string(body))
-}
-```
-
-### Ejemplo de Respuesta
-
-#### 200 OK
+### Example Request Body
 
 ```json
-import Foundation
-
-let headers = [
-  "Accept": "application/json",
-  "Authorization": "JWT token",
-  "Content-Type": "application/json"
-]
-
-let parameters = [
+{
   "name": "John Doe",
   "images": [
     "base64_encoded_image_1",
@@ -241,33 +39,14 @@ let parameters = [
   "gender": "M",
   "date_of_birth": "1990-01-15",
   "nationality": "US",
-  "collections": ["collection_123456789"],
+  "collections": [
+    "collection_123456789"
+  ],
   "notes": "Cliente VIP"
-] as [String : Any]
-
-let postData = try? JSONSerialization.data(withJSONObject: parameters, options: [])
-
-let request = NSMutableURLRequest(url: NSURL(string: "https://api.verifik.co/v2/face-recognition/persons")! as URL,
-                                        cachePolicy: .useProtocolCachePolicy,
-                                    timeoutInterval: 10.0)
-request.httpMethod = "POST"
-request.allHTTPHeaderFields = headers
-request.httpBody = postData
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
+}
 ```
 
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -288,7 +67,9 @@ dataTask.resume()
       "base64_encoded_image_1",
       "base64_encoded_image_2"
     ],
-    "collections": ["collection_123456789"],
+    "collections": [
+      "collection_123456789"
+    ],
     "notes": "Cliente VIP",
     "client": "client_123456789",
     "status": "active",
@@ -303,8 +84,6 @@ dataTask.resume()
 ```
 
 #### 412
-
-El nombre y la fecha de nacimiento ya están enrolados en la colección solicitada. `data` es la persona existente para que puedas actualizar o verificar 1:1 en lugar de adivinar con una búsqueda 1:N.
 
 ```json
 {
@@ -332,8 +111,6 @@ El nombre y la fecha de nacimiento ya están enrolados en la colección solicita
 }
 ```
 
-`thumbnails` son los recortes de la cara ya enrolada, para que puedas mostrar esa persona junto a la foto que acabas de intentar enrolar. También puedes encontrar el mismo registro con [Buscar una Persona por Nombre](/resources/lookup-a-person). Payloads de imagen muy cortos aún pueden devolver `412` con `"message": "only_images_in_base64"`.
-
 #### 400
 
 ```json
@@ -352,6 +129,18 @@ El nombre y la fecha de nacimiento ya están enrolados en la colección solicita
 }
 ```
 
+#### `Content-Type`
+
+**Tipo:** String
+**Requerido:** Requerido
+**Valor:** `application/json`
+
+#### `Authorization`
+
+**Tipo:** String
+**Requerido:** Requerido
+**Valor:** `Bearer <token>`
+
 ## Características
 
 -   **Creación de Persona**: Crea nuevos individuos en el sistema de reconocimiento facial
@@ -361,3 +150,13 @@ El nombre y la fecha de nacimiento ya están enrolados en la colección solicita
 -   **Respuesta Estructurada**: Formato de datos organizado para fácil integración
 -   **Múltiples Lenguajes de Programación**: Soporte para JavaScript, Python, PHP y Swift
 -   **Manejo de Errores**: Respuestas de error completas para varios escenarios
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/face-recognition/persons
+```
+
+- Body params: `name`, `images`, `gender`, `dateofbirth`, `nationality`, `collections`

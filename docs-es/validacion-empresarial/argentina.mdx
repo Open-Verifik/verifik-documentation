@@ -3,6 +3,7 @@ id: argentina
 title: Verificación Empresarial Argentina
 description: Valida empresas argentinas con la API KYB de Verifik. Conecta con fuentes oficiales y verifica datos empresariales en segundos.
 slug: /validacion-empresarial/argentina
+hide_table_of_contents: true
 keywords:
   - v2/ar/company
   - /v2/ar/company
@@ -10,6 +11,9 @@ keywords:
   - GET v2/ar/company
   - ar/company
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -25,12 +29,111 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Verificación empresarial en Argentina
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ar/company"
+	title="Verificación Empresarial Argentina"
+	summary="Consulta una empresa argentina con documentType CUIT y documentNumber. Devuelve campos de registro para KYB, evaluación de proveedores y cumplimiento."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Permitido: CUIT.",
+			"example": "CUIT"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "CUIT de 11 dígitos sin separadores.",
+			"example": "33516727409"
+		}
+	]}
+	sampleQuery={{"documentType":"CUIT","documentNumber":"33516727409"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"businessName": "MERCADOLIBRE S.R.L.",
+					"contractDate": "15-07-1999",
+					"documentNumber": "30703088534",
+					"documentType": "CUIT",
+					"economicActivities": {
+						"mainActivity": [
+							{
+								"code": "620900 (F-883)",
+								"description": "SERVICIOS DE INFORMÁTICA N.C.P.",
+								"startDate": "04/2015"
+							}
+						],
+						"secondaryActivity": [
+							{
+								"code": "731009 (F-883)",
+								"description": "SERVICIOS DE PUBLICIDAD N.C.P.",
+								"startDate": "12/2014"
+							},
+							{
+								"code": "649999 (F-883)",
+								"description": "SERVICIOS DE FINANCIACIÓN Y ACTIVIDADES FINANCIERAS N.C.P.",
+								"startDate": "12/2014"
+							},
+							{
+								"code": "829900 (F-883)",
+								"description": "SERVICIOS EMPRESARIALES N.C.P.",
+								"startDate": "12/2014"
+							},
+							{
+								"code": "523090 (F-883)",
+								"description": "SERVICIOS DE GESTIÓN Y LOGÍSTICA PARA EL TRANSPORTE DE MERCADERÍAS N.C.P.",
+								"startDate": "08/2017"
+							}
+						]
+					},
+					"legalForm": "S.R.L."
+				},
+				"signature": {
+					"dateTime": "October 10, 2025 10:26 AM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "AXR7A"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		}
+	]}
+/>
 
 La API de Verificación Empresarial de Verifik te ayuda a autenticar empresas argentinas usando datos oficiales del gobierno. Está diseñada para agilizar tus procesos de KYB (Conozca a su Empresa), prevenir fraudes y asegurar el cumplimiento normativo sin complicaciones.
 
@@ -49,125 +152,19 @@ Al verificar estos detalles, puedes tener la certeza de que la empresa con la qu
 
 ## Referencia de API
 
+### Notas
+
+- `documentNumber` debe ser de 11 dígitos sin guiones.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
 ### Endpoint
 
 ```
 GET https://api.verifik.co/v2/ar/company
 ```
 
-Consulta una empresa argentina con **`documentType`** `CUIT` y **`documentNumber`**. Devuelve campos de registro para **KYB**, **evaluación de proveedores** y **cumplimiento**.
+- Query params: `documentType`, `documentNumber`
 
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parámetros
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Yes | Permitido: `CUIT`. |
-| `documentNumber` | string | Yes | CUIT de 11 dígitos sin separadores. |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ar/company", {
-  params: { documentType: "CUIT", documentNumber: "33516727409" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/ar/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CUIT", "documentNumber": "33516727409"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-    "data": {
-        "businessName": "MERCADOLIBRE S.R.L.",
-        "contractDate": "15-07-1999",
-        "documentNumber": "30703088534",
-        "documentType": "CUIT",
-        "economicActivities": {
-            "mainActivity": [
-                {
-                    "code": "620900 (F-883)",
-                    "description": "SERVICIOS DE INFORMÁTICA N.C.P.",
-                    "startDate": "04/2015"
-                }
-            ],
-            "secondaryActivity": [
-                {
-                    "code": "731009 (F-883)",
-                    "description": "SERVICIOS DE PUBLICIDAD N.C.P.",
-                    "startDate": "12/2014"
-                },
-                {
-                    "code": "649999 (F-883)",
-                    "description": "SERVICIOS DE FINANCIACIÓN Y ACTIVIDADES FINANCIERAS N.C.P.",
-                    "startDate": "12/2014"
-                },
-                {
-                    "code": "829900 (F-883)",
-                    "description": "SERVICIOS EMPRESARIALES N.C.P.",
-                    "startDate": "12/2014"
-                },
-                {
-                    "code": "523090 (F-883)",
-                    "description": "SERVICIOS DE GESTIÓN Y LOGÍSTICA PARA EL TRANSPORTE DE MERCADERÍAS N.C.P.",
-                    "startDate": "08/2017"
-                }
-            ]
-        },
-        "legalForm": "S.R.L."
-    },
-    "signature": {
-        "dateTime": "October 10, 2025 10:26 AM",
-        "message": "Certified by Verifik.co"
-    },
-    "id": "AXR7A"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Notas
-
-- `documentNumber` debe ser de 11 dígitos sin guiones.
+</details>

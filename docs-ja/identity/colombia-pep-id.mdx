@@ -4,25 +4,89 @@ title: 🇨🇴 コロンビア — PEP（特別滞在許可）
 description: Migración Colombia の PEP（Permiso Especial de Permanencia）を照会します。
 sidebar_label: 🇨🇴 PEP（特別滞在）
 slug: /identity/colombia-pep-id
+hide_table_of_contents: true
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### エンドポイント
+# 🇨🇴 コロンビア — PEP（特別滞在許可）
 
-```
-GET https://api.verifik.co/v2/co/foreigner-id/pep
-```
-
-**`documentNumber`** と発行日 **`expeditionDate`**（`DD/MM/YYYY`）で照会します。同じフィールドの **`POST`** JSON にも対応します。
-
-### ヘッダー(Headers)
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/foreigner-id/pep"
+	title="🇨🇴 コロンビア — PEP（特別滞在許可）"
+	summary="documentNumber と発行日 expeditionDate（DD/MM/YYYY）で照会します。同じフィールドの POST JSON にも対応します。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "PEP 番号、数字のみ。15 桁（コロンビア固定）。例：123456789012345。",
+			"example": "123456789"
+		},
+		{
+			"name": "expeditionDate",
+			"type": "string",
+			"required": true,
+			"description": "発行日 DD/MM/YYYY（例：10/10/2024）。書類と一致させる。",
+			"example": "10/10/2024"
+		}
+	]}
+	sampleQuery={{"documentNumber":"123456789","expeditionDate":"10/10/2024"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "PEP",
+					"documentNumber": "123456789012345",
+					"status": "VIGENTE",
+					"fullName": "MATEO VERIFIK"
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "August 22, 2023 8:02 PM"
+				},
+				"id": "tnlkb"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "expeditionDate must be a valid date in DD/MM/YYYY format"
+			}
+		}
+	]}
+/>
 
 ### 書類要件
 
@@ -35,93 +99,21 @@ GET https://api.verifik.co/v2/co/foreigner-id/pep
 
 一覧比較：[身分証明書ガイド](/verifik-ja/identity-validation/colombia/colombia-identity-documents-guide)。
 
-### パラメータ(Parameters)
-
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentNumber` | string | yes | PEP 番号、**数字のみ**。**15 桁**（コロンビア固定）。例：`123456789012345`。 |
-| `expeditionDate` | string | yes | 発行日 **`DD/MM/YYYY`**（例：`10/10/2024`）。書類と一致させる。 |
-
-### リクエスト(Request)
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/foreigner-id/pep", {
-	params: { documentNumber: "123456789", expeditionDate: "10/10/2024" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/foreigner-id/pep"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "123456789", "expeditionDate": "10/10/2024"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### レスポンス(Response)
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"documentType": "PEP",
-		"documentNumber": "123456789012345",
-		"status": "VIGENTE",
-		"fullName": "MATEO VERIFIK"
-	},
-	"signature": {
-		"message": "Certified by Verifik.co",
-		"dateTime": "August 22, 2023 8:02 PM"
-	},
-	"id": "tnlkb"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "expeditionDate must be a valid date in DD/MM/YYYY format"
-}
-```
-
-  </TabItem>
-</Tabs>
-
 ### 備考(Notes)
 
 - 日付は **`DD/MM/YYYY`** 形式です。
 - **`GET`** / **`POST`** は同じ処理です。
 - 上流の都合で **404** / **500** になる場合があります。
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/foreigner-id/pep
+```
+
+- Query params: `documentNumber`, `expeditionDate`
+
+</details>

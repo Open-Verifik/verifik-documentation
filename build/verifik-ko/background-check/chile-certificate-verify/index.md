@@ -3,56 +3,36 @@
 > GET /v2/cl/registro-civil/certificado를 통해 folio와 검증 코드(Código Verificador)로 칠레 Registro Civil(SRCEI) 증명서를 확인합니다. PDF 메타데이터와 유죄 판결 등록 세부 정보를 반환합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/background-check/chile-certificate-verify/
 
-## API 참조
+### Endpoint
 
-### 엔드포인트
+**GET** `https://api.verifik.co/v2/cl/registro-civil/certificado`
 
-```
-GET https://api.verifik.co/v2/cl/registro-civil/certificado
-```
+folio와 검증 코드(Código Verificador)를 사용하여 Registro Civil (SRCEI) 증명서를 확인합니다.
 
-**folio**와 **검증 코드**(`Código Verificador`)를 사용하여 **Registro Civil (SRCEI)** 증명서를 확인합니다.
+### Headers
 
-### 헤더 (Headers)
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| 이름           | 값                 |
-| -------------- | ------------------ |
-| Accept         | `application/json` |
-| Authorization  | `Bearer <token>`   |
+### Query Parameters
 
-### 매개변수
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `folio` | `string` | Yes | — | 증명서 folio(10–15자). 예: 50070080804. |
+| `verificationCode` | `string` | Yes | — | 검증 코드. 예: 2aacbb9a636a. |
 
-| 이름                | 형식   | 필수   | 설명                                           |
-| ------------------- | ------ | ------ | ---------------------------------------------- |
-| `folio`             | string | **예** | 증명서 folio(10–15자). 예: `50070080804`.       |
-| `verificationCode`  | string | **예** | 검증 코드. 예: `2aacbb9a636a`.                  |
+### Example Query
 
-### 요청 (Request)
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v2/cl/registro-civil/certificado', {
-  params: { folio: '50070080804', verificationCode: '2aacbb9a636a' },
-  headers: { Accept: 'application/json', Authorization: 'Bearer <토큰>' },
-});
-console.log(data);
+```json
+{
+  "folio": "50070080804",
+  "verificationCode": "2aacbb9a636a"
+}
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {"Accept": "application/json", "Authorization": "Bearer <토큰>"}
-conn.request("GET", "/v2/cl/registro-civil/certificado?folio=50070080804&verificationCode=2aacbb9a636a", headers=headers)
-print(conn.getresponse().read().decode("utf-8"))
-```
-
-### 응답 (Response)
+### Sample Responses
 
 #### 200
 
@@ -102,7 +82,19 @@ print(conn.getresponse().read().decode("utf-8"))
 }
 ```
 
+## API 참조
+
 ### 참고
 
 - `folio`: **10~15**자.
 - **샌드박스 모드**: `folio=50070080804`, `verificationCode=2aacbb9a636a`; `folio=9004040100001` → **404**.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/registro-civil/certificado
+```
+
+- Query params: `folio`, `verificationCode`

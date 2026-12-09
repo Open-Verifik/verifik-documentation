@@ -1,0 +1,85 @@
+---
+id: eliminar-una-validacion-biometrica
+title: Eliminar una Validación Biométrica
+description: Elimina permanentemente un registro de Validación Biométrica y desvincula su Registro de Aplicación y Persona asociados mediante DELETE /v2/biometric-validations/{id}.
+slug: /resources/eliminar-una-validacion-biometrica
+hide_table_of_contents: true
+keywords:
+  - DELETE /v2/biometric-validations/{id}
+  - eliminar validacion biometrica
+  - v2/biometric-validations
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Eliminar una Validación Biométrica
+
+<ApiEndpointWorkbench
+	method="DELETE"
+	baseUrl="https://api.verifik.co"
+	path="/v2/biometric-validations/{id}"
+	title="Eliminar una Validación Biométrica"
+	summary="Elimina permanentemente la Validación Biométrica asociada a un Registro de Aplicación y desvincula limpiamente las referencias biometricValidation y person para permitir un nuevo enrolamiento o purga de datos."
+	badges={[
+		{ label: "Eliminación irreversible", tone: "warning" },
+		{ label: "Desvincula AppRegistration y Person", tone: "info" },
+	]}
+	headers={[
+		{ name: "Accept", value: "application/json", required: true, description: "Formato de respuesta." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Token del flujo de Registro de Aplicación (claim `appRegistrationId`) o JWT de cliente autorizado con permiso de eliminación." },
+	]}
+	pathParams={[
+		{ name: "id", type: "string", required: true, example: "674de8df21c72be3cc42b8a7", description: "ObjectId hexadecimal de 24 caracteres del Registro de Aplicación / Validación Biométrica a eliminar." },
+	]}
+	sampleParams={{ id: "674de8df21c72be3cc42b8a7" }}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Validación Biométrica eliminada y desvinculada del Registro de Aplicación.",
+			body: {
+				data: {
+					deleted: true,
+					_id: "674de8df21c72be3cc42b8a7",
+				},
+			},
+		},
+		{
+			status: 403,
+			id: "403",
+			label: "403 Forbidden",
+			description: "El token carece del claim `appRegistrationId` o del permiso de eliminación.",
+			body: { code: "Forbidden", message: "access_denied" },
+		},
+		{
+			status: 404,
+			id: "404",
+			label: "404 Not Found",
+			description: "Registro de Aplicación o Validación Biométrica no encontrados.",
+			body: { code: "NotFound", message: "appRegistration_not_found" },
+		},
+	]}
+	aiNotes={[
+		"Operación destructiva: solicita confirmación explícita del usuario antes de ejecutarla.",
+		"Los tokens de flujo activos deben incluir el claim appRegistrationId y apuntar a un AppRegistration en estado STARTED u ONGOING.",
+	]}
+/>
+
+:::warning Acción permanente
+Eliminar una Validación Biométrica borra de forma irreversible el registro biométrico y limpia el enlace `biometricValidation` en el `AppRegistration` asociado.
+:::
+
+<details>
+<summary>Referencia rápida del endpoint</summary>
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/biometric-validations/{id}
+```
+
+- Encabezados: `Accept: application/json`, `Authorization: Bearer <token>`
+- Parámetros de ruta: `id` (requerido).
+
+</details>

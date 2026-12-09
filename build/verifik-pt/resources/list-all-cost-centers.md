@@ -1,50 +1,61 @@
 # Listar centros de custo
 
 > Liste os centros de custo da conta, com filtros de estado, país e página.
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/list-all-cost-centers/
+
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/cost-centers`
 
 Devolve os centros de custo da sua conta, ordenados por país e depois por nome.
 
-#### cabeçalhos
+### Headers
 
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-#### parâmetros de consulta
+### Query Parameters
 
-#### `active`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `active` | `boolean` | No | — | true devolve só os ativos. false devolve os inativos. Omita para devolver ambos. |
+| `country` | `string` | No | — | Código de país ISO-2, por exemplo ES. |
+| `page` | `number` | No | — | Número da página, a partir de 1. |
 
-**Tipo:** boolean
-**Obrigatório:** Não
+### Example Query
 
-`true` devolve só os ativos. `false` devolve os inativos. Omita para devolver ambos.
+```json
+{
+  "country": "ES"
+}
+```
 
-#### `country`
+### Sample Responses
 
-**Tipo:** string
-**Obrigatório:** Não
+#### 200 OK
 
-Código de país ISO-2, por exemplo `ES`.
-
-#### `page`
-
-**Tipo:** number
-**Obrigatório:** Não
-
-Número da página, a partir de 1.
-
-#### `limit`
-
-**Tipo:** number
-**Obrigatório:** Não
-
-Itens por página. 50 por padrão, no máximo 100.
+```json
+{
+  "data": [
+    {
+      "_id": "6acfbdda92451bac5d0a7ebe",
+      "client": "69c2b824295cd7d276e478ad",
+      "name": "Operação Espanha",
+      "code": "SPAIN-OPS",
+      "country": "ES",
+      "active": true,
+      "createdAt": "2026-10-14T17:37:30.469Z",
+      "updatedAt": "2026-10-14T17:37:30.469Z"
+    }
+  ],
+  "total": 1,
+  "page": 1,
+  "pages": 1,
+  "limit": 50
+}
+```
 
 ### Exemplo de solicitação
 
@@ -99,40 +110,12 @@ response = requests.get(
 print(response.json())
 ```
 
-### Exemplo de resposta
+Referência Markdown em texto simples
 
-#### 200 OK
+### Endpoint
 
-```json
-{
-  "data": [
-    {
-      "_id": "6acfbdda92451bac5d0a7ebe",
-      "client": "69c2b824295cd7d276e478ad",
-      "name": "Operação Espanha",
-      "code": "SPAIN-OPS",
-      "country": "ES",
-      "active": true,
-      "createdAt": "2026-10-14T17:37:30.469Z",
-      "updatedAt": "2026-10-14T17:37:30.469Z"
-    }
-  ],
-  "total": 1,
-  "page": 1,
-  "pages": 1,
-  "limit": 50
-}
+```
+GET https://api.verifik.co/v2/cost-centers
 ```
 
-Cada item de `data` é um [objeto centro de custo](/verifik-pt/resources/the-cost-center-object).
-
-## Respostas de erro
-
-Uma consulta inválida, por exemplo `limit` acima de 100 ou um `country` que não tem duas letras:
-
-```json
-{
-  "message": "\"limit\" must be less than or equal to 100",
-  "code": "MissingParameter"
-}
-```
+- Query params: `active`, `country`, `page`

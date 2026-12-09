@@ -18,44 +18,21 @@ Select **Printed Photocopy** (`0.421`) or **Swapped Portrait** (`0.612`) above a
 
 Explore end-to-end architecture blueprints and hosted product flows across onboarding, authentication, and automated compliance reporting.
 
-    }
-      title="SmartEnroll"
-      description="Combine email/phone OTP, ID OCR, Document Liveness, iBeta Level 2 Face PAD, and official registry checks in a branded hosted flow with signed webhooks."
-      link="/smartenroll/"
-      cta="Explore SmartEnroll"
-    />
+    - [SmartEnroll](/smartenroll/): Combine email/phone OTP, ID OCR, Document Liveness, iBeta Level 2 Face PAD, and official registry checks in a branded hosted flow with signed webhooks.
 
-    }
-      title="SmartAccess"
-      description="Drop in FIDO2/WebAuthn Passkeys, OAuth 2.0 / OIDC with ES256 JWKS, TOTP MFA, biometric step-up, and zero-knowledge HumanID login."
-      link="/smartaccess/"
-      cta="Explore SmartAccess"
-    />
+    - [SmartAccess](/smartaccess/): Drop in FIDO2/WebAuthn Passkeys, OAuth 2.0 / OIDC with ES256 JWKS, TOTP MFA, biometric step-up, and zero-knowledge HumanID login.
 
-    }
-      title="SmartReports"
-      description="Execute multi-step verification presets, compute risk scores, render Puppeteer PDF dossiers, and email recipients in a single POST /v2/smart-reports/run call."
-      link="/smart-reports/run-a-smart-report/"
-      cta="Inspect SmartReports API"
-    />
+    - [SmartReports](/smart-reports/run-a-smart-report/): Execute multi-step verification presets, compute risk scores, render Puppeteer PDF dossiers, and email recipients in a single POST /v2/smart-reports/run call.
 
 ### Live Testing in Smart-Agent & MCP
 
 Want to run live requests against official government registries or let your AI coding agent inspect real schemas?
 
-    }
-      title="Smart-Agent Portal"
-      description="Sign in to ai.verifik.co to test individual SmartCheck endpoints, inspect billing credits, configure SmartEnroll flows, and mint scoped JWT tokens."
-      link="https://ai.verifik.co"
-      cta="Open Smart-Agent"
-    />
+    - [SmartCheck API Playground](https://ai.verifik.co/postman): Test individual SmartCheck endpoints live, inspect real registry payloads, and mint scoped JWT tokens in Smart-Agent.
 
-    }
-      title="Verifik MCP Server"
-      description="Connect Cursor, Claude Code, or VS Code to https://mcp.verifik.co/mcp and inspect live endpoint schemas and credit costs with zero spend."
-      link="/ai/mcp/"
-      cta="Connect Verifik MCP"
-    />
+    - [Biometrics & HumanID Demos](https://ai.verifik.co/smart-enroll/demos): Run live browser camera tests for iBeta Level 2 face liveness, 1:1 face comparison, 1:N search, and zero-knowledge HumanID proofs.
+
+    - [Verifik MCP Server](/ai/mcp/): Connect Cursor, Claude Code, or VS Code to https://mcp.verifik.co/mcp and inspect live endpoint schemas and credit costs with zero spend.
 
 ---
 

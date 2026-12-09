@@ -7,10 +7,7 @@
 
 **POST** `https://api.verifik.co/v2/document-liveness`
 
-Evaluates a single identity document image across any combination of **Screen Replay**, **Printed Copy**, **Portrait Substitution**, and **Digital Manipulation** pipelines, with independent `SOFT` / `REGULAR` / `HARD` thresholds and an optional structured AI `forensicAnalysis` report.
-
-- **Billing**: Charged per enabled pipeline (`$0.24` list, scaling down to `$0.04` on SmartEnterprise). `includeForensicReport: true` is included at `$0.00` extra cost. See [Pricing & Reliability](/resources/document-liveness/capture-pricing-and-reliability).
-- **Zero charge on failure**: Validation errors (`4xx`), `503` service unavailability, timeouts (25s ceiling), and client disconnects are never saved or billed.
+Evaluates a single identity document image across any combination of Screen Replay, Printed Copy, Portrait Substitution, and Digital Manipulation pipelines, with independent SOFT / REGULAR / HARD thresholds and an optional structured AI forensicAnalysis report.
 
 ### Headers
 
@@ -21,213 +18,42 @@ Evaluates a single identity document image across any combination of **Screen Re
 
 ### Body Parameters
 
-| Parameter | Type | Default | Required | Description |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `image` | `string` | — | **Yes** | Document photo as raw Base64, `data:image/...;base64,...` data URI, or allowlisted Verifik HTTPS URL (`cdn.verifik.co`, `storage.verifik.co`, Verifik Spaces). Max **`8 MB`** (`JPEG`, `PNG`, `WebP`, `HEIC`). |
-| `validateScreenReplay` | `boolean` | `false` | Conditional* | Detect photographs of screens, monitors, tablets, or smartphones. |
-| `validatePrintedCopy` | `boolean` | `false` | Conditional* | Detect photocopies and printed reproductions. |
-| `validatePortraitSubstitution` | `boolean` | `false` | Conditional* | Detect physically pasted or digitally swapped portraits. |
-| `validateDigitalManipulation` | `boolean` | `false` | Conditional* | Detect edited text fields, cloned backgrounds, and synthetic templates. |
-| `screenReplayCalibration` | `"SOFT" \| "REGULAR" \| "HARD"` | `"REGULAR"` | No | Threshold for Screen Replay (`SOFT >= 0.35`, `REGULAR >= 0.50`, `HARD >= 0.70`). Legacy alias `sreenReplayCalibration` is also accepted. |
-| `printedCopyCalibration` | `"SOFT" \| "REGULAR" \| "HARD"` | `"REGULAR"` | No | Threshold for Printed Copy (`0.35` / `0.50` / `0.70`). |
-| `portraitSubstitutionCalibration` | `"SOFT" \| "REGULAR" \| "HARD"` | `"REGULAR"` | No | Threshold for Portrait Substitution (`0.35` / `0.50` / `0.70`). |
-| `digitalManipulationCalibration` | `"SOFT" \| "REGULAR" \| "HARD"` | `"REGULAR"` | No | Threshold for Digital Manipulation (`0.35` / `0.50` / `0.70`). |
-| `ignoreDocumentCroppedValidation` | `boolean` | `false` | No | Suppress advisory `DOCUMENT_CROPPED` warnings. |
-| `ignoreColourLessValidation` | `boolean` | `false` | No | Suppress advisory `COLORLESS_DOCUMENT` warnings. |
-| `includeForensicReport` | `boolean` | `false` | No | Include a structured `forensicAnalysis` report (`summary`, `suspiciousRegions`, `visualIndicators`, `recommendation`) at no extra fee. Increases typical latency from `~1s` to `~6s`. |
-| `saveImage` | `boolean` | `false` | No | Persist the submitted image in private storage (uploaded only on success, governed by Data Retention policy). |
-| `documentValidationId` | `string` | — | No | Optional 24-hex `DocumentValidation` ID (owned by your tenant) to link this liveness check to. |
+| `image` | `string` | Yes | — | Document photo as raw Base64, data:image/...;base64,... data URI, or allowlisted Verifik HTTPS URL (cdn.verifik.co, storage.verifik.co, Verifik Spaces). Max 8 MB (JPEG, PNG, WebP, HEIC). Example: `<base64-or-allowlisted-https-url>`. |
+| `validateScreenReplay` | `boolean` | Conditional | `false` | Detect photographs of screens, monitors, tablets, or smartphones. Example: `true`. |
+| `validatePrintedCopy` | `boolean` | Conditional | `false` | Detect photocopies and printed reproductions. Example: `true`. |
+| `validatePortraitSubstitution` | `boolean` | Conditional | `false` | Detect physically pasted or digitally swapped portraits. Example: `true`. |
+| `validateDigitalManipulation` | `boolean` | Conditional | `false` | Detect edited text fields, cloned backgrounds, and synthetic templates. Example: `true`. |
+| `screenReplayCalibration` | `"SOFT" | "REGULAR" | "HARD"` | No | `REGULAR` | Threshold for Screen Replay (SOFT >= 0.35, REGULAR >= 0.50, HARD >= 0.70). Legacy alias sreenReplayCalibration is also accepted. |
+| `printedCopyCalibration` | `"SOFT" | "REGULAR" | "HARD"` | No | `REGULAR` | Threshold for Printed Copy (0.35 / 0.50 / 0.70). Example: `REGULAR`. |
+| `portraitSubstitutionCalibration` | `"SOFT" | "REGULAR" | "HARD"` | No | `REGULAR` | Threshold for Portrait Substitution (0.35 / 0.50 / 0.70). Example: `HARD`. |
+| `digitalManipulationCalibration` | `"SOFT" | "REGULAR" | "HARD"` | No | `REGULAR` | Threshold for Digital Manipulation (0.35 / 0.50 / 0.70). Example: `HARD`. |
+| `ignoreDocumentCroppedValidation` | `boolean` | No | `false` | Suppress advisory DOCUMENT_CROPPED warnings. |
+| `ignoreColourLessValidation` | `boolean` | No | `false` | Suppress advisory COLORLESS_DOCUMENT warnings. |
+| `includeForensicReport` | `boolean` | No | `false` | Include a structured forensicAnalysis report (summary, suspiciousRegions, visualIndicators, recommendation) at no extra fee. Increases typical latency from ~1s to ~6s. Example: `true`. |
+| `saveImage` | `boolean` | No | `false` | Persist the submitted image in private storage (uploaded only on success, governed by Data Retention policy). Example: `false`. |
+| `documentValidationId` | `string` | No | — | Optional 24-hex DocumentValidation ID (owned by your tenant) to link this liveness check to. |
 
-*\*At least one of the four `validate*` parameters must be `true`, otherwise the API returns `409 Conflict`.*
+### Example Request Body
 
-### Request
-
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/document-liveness" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN" \
-  -d '{
-    "image": "<base64-or-allowlisted-https-url>",
-    "validateScreenReplay": true,
-    "validatePrintedCopy": true,
-    "validatePortraitSubstitution": true,
-    "validateDigitalManipulation": true,
-    "screenReplayCalibration": "REGULAR",
-    "printedCopyCalibration": "REGULAR",
-    "portraitSubstitutionCalibration": "HARD",
-    "digitalManipulationCalibration": "HARD",
-    "includeForensicReport": true,
-    "saveImage": false
-  }'
-```
-
-#### Node.js
-
-```javascript
-const fs = require("fs");
-
-async function checkDocumentLiveness(imagePath) {
-  const imageBase64 = fs.readFileSync(imagePath).toString("base64");
-
-  const res = await fetch("https://api.verifik.co/v2/document-liveness", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-    body: JSON.stringify({
-      image: imageBase64,
-      validateScreenReplay: true,
-      validatePrintedCopy: true,
-      validatePortraitSubstitution: true,
-      validateDigitalManipulation: true,
-      screenReplayCalibration: "REGULAR",
-      printedCopyCalibration: "REGULAR",
-      portraitSubstitutionCalibration: "HARD",
-      digitalManipulationCalibration: "HARD",
-      includeForensicReport: true,
-      saveImage: false,
-    }),
-    signal: AbortSignal.timeout(30_000),
-  });
-
-  if (!res.ok) {
-    const err = await res.json();
-    throw new Error(`HTTP ${res.status}: ${err.code} - ${err.message}`);
-  }
-
-  return res.json();
-}
-
-checkDocumentLiveness("./id-front.jpg").then(console.log).catch(console.error);
-```
-
-#### Python
-
-```python
-import base64
-import os
-import requests
-
-with open("id-front.jpg", "rb") as f:
-    image_b64 = base64.b64encode(f.read()).decode("utf-8")
-
-response = requests.post(
-    "https://api.verifik.co/v2/document-liveness",
-    headers={
-        "Content-Type": "application/json",
-        "Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}",
-    },
-    json={
-        "image": image_b64,
-        "validateScreenReplay": True,
-        "validatePrintedCopy": True,
-        "validatePortraitSubstitution": True,
-        "validateDigitalManipulation": True,
-        "screenReplayCalibration": "REGULAR",
-        "printedCopyCalibration": "REGULAR",
-        "portraitSubstitutionCalibration": "HARD",
-        "digitalManipulationCalibration": "HARD",
-        "includeForensicReport": True,
-        "saveImage": False,
-    },
-    timeout=30,
-)
-response.raise_for_status()
-print(response.json())
-```
-
-#### PHP
-
-```php
-<?php
-$imageBase64 = base64_encode(file_get_contents('id-front.jpg'));
-
-$ch = curl_init('https://api.verifik.co/v2/document-liveness');
-curl_setopt_array($ch, [
-    CURLOPT_POST => true,
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_TIMEOUT => 30,
-    CURLOPT_HTTPHEADER => [
-        'Content-Type: application/json',
-        'Authorization: Bearer ' . getenv('VERIFIK_TOKEN'),
-    ],
-    CURLOPT_POSTFIELDS => json_encode([
-        'image' => $imageBase64,
-        'validateScreenReplay' => true,
-        'validatePrintedCopy' => true,
-        'validatePortraitSubstitution' => true,
-        'validateDigitalManipulation' => true,
-        'screenReplayCalibration' => 'REGULAR',
-        'printedCopyCalibration' => 'REGULAR',
-        'portraitSubstitutionCalibration' => 'HARD',
-        'digitalManipulationCalibration' => 'HARD',
-        'includeForensicReport' => true,
-        'saveImage' => false,
-    ]),
-]);
-
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/base64"
-	"encoding/json"
-	"fmt"
-	"io"
-	"net/http"
-	"os"
-	"time"
-)
-
-func main() {
-	imgBytes, err := os.ReadFile("id-front.jpg")
-	if err != nil {
-		panic(err)
-	}
-
-	payload := map[string]any{
-		"image":                           base64.StdEncoding.EncodeToString(imgBytes),
-		"validateScreenReplay":            true,
-		"validatePrintedCopy":             true,
-		"validatePortraitSubstitution":    true,
-		"validateDigitalManipulation":     true,
-		"screenReplayCalibration":         "REGULAR",
-		"printedCopyCalibration":          "REGULAR",
-		"portraitSubstitutionCalibration": "HARD",
-		"digitalManipulationCalibration":  "HARD",
-		"includeForensicReport":           true,
-		"saveImage":                       false,
-	}
-
-	body, _ := json.Marshal(payload)
-	req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/document-liveness", bytes.NewReader(body))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
-
-	client := &http.Client{Timeout: 30 * time.Second}
-	resp, err := client.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	out, _ := io.ReadAll(resp.Body)
-	fmt.Println(string(out))
+```json
+{
+  "image": "<base64-or-allowlisted-https-url>",
+  "validateScreenReplay": true,
+  "validatePrintedCopy": true,
+  "validatePortraitSubstitution": true,
+  "validateDigitalManipulation": true,
+  "screenReplayCalibration": "REGULAR",
+  "printedCopyCalibration": "REGULAR",
+  "portraitSubstitutionCalibration": "HARD",
+  "digitalManipulationCalibration": "HARD",
+  "includeForensicReport": true,
+  "saveImage": false
 }
 ```
 
-### Responses
+### Sample Responses
 
 #### 200 OK (Live)
 
@@ -365,3 +191,13 @@ func main() {
 | `413` | `PayloadTooLarge` | `IMAGE_TOO_LARGE` | Decoded image exceeds the `8 MB` limit. Resize/compress before sending. | No |
 | `422` | `UnprocessableEntity` | `document_liveness_input_blocked` | Submitted image could not be processed due to safety/content restrictions. | No |
 | `503` | `ServiceUnavailable` | `document_liveness_unavailable` | Transient upstream error or 25s deadline exceeded. Safe to retry with backoff. | No |
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/document-liveness
+```
+
+- Body params: `image`, `validateScreenReplay`, `validatePrintedCopy`, `validatePortraitSubstitution`, `validateDigitalManipulation`, `screenReplayCalibration`, `printedCopyCalibration`, `portraitSubstitutionCalibration`, `digitalManipulationCalibration`, `ignoreDocumentCroppedValidation`, `ignoreColourLessValidation`, `includeForensicReport`, `saveImage`, `documentValidationId`

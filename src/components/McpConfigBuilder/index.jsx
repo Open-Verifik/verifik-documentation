@@ -191,7 +191,7 @@ export function McpConfigBuilder() {
 					{
 						type: "promptString",
 						id: "verifikToken",
-						description: "Verifik API Token (ai.verifik.co -> Settings -> API Tokens)",
+						description: "Verifik API Token (https://ai.verifik.co/settings/api-key)",
 						password: true,
 					},
 				],

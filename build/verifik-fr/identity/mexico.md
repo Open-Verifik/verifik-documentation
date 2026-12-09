@@ -3,6 +3,68 @@
 > Valider l'identité au Mexique avec le CURP via l'API KYC Verifik.
 > Canonical docs: https://docs.verifik.co/verifik-fr/identity/mexico/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/mx/curp`
+
+Cet endpoint vérifie le CURP (*Clave Única de Registro de Población*) d'un citoyen mexicain auprès des registres officiels. Transmettez documentType et documentNumber sur une requête GET ; une réponse réussie confirme l'enregistrement et retourne les champs de nom et de biographie validés lorsque le CURP est reconnu.
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Valeur autorisée : CURP. |
+| `documentNumber` | `string` | Yes | — | Valeur du CURP à valider. Example: `ABCD890513ABCDEF09`. |
+
+### Example Query
+
+```json
+{
+  "documentNumber": "ABCD890513ABCDEF09",
+  "documentType": "CURP"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentType": "CURP",
+    "documentNumber": "ABCD890513ABCDEF09",
+    "firstName": "Juan",
+    "lastName": "Pérez",
+    "fullName": "Juan Pérez",
+    "dateOfBirth": "1989-05-13",
+    "nationality": "Mexican"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "January 16, 2024 3:44 PM"
+  },
+  "id": "MX001"
+}
+```
+
+#### 409
+
+```json
+{
+  "code": "InvalidCurp",
+  "message": "CURP check digit is invalid. The last character should be 0.",
+  "documentation": "https://docs.verifik.co/identity/mexico#curp-format"
+}
+```
+
 L'API de vérification d'identité de Verifik vous permet d'authentifier les citoyens mexicains à partir du Code unique de registre de population (CURP). Elle est conçue pour fluidifier vos processus KYC (Know Your Customer), prévenir la fraude et vous assurer de respecter sans effort toutes les exigences réglementaires.
 
 Nous avons construit cette intégration pour les entreprises qui ont besoin d'un moyen rapide, sécurisé et automatisé de confirmer la véritable identité de leurs utilisateurs, employés ou clients.
@@ -18,54 +80,6 @@ Notre API se connecte directement aux registres officiels pour valider :
 En vérifiant ces éléments, vous pouvez avoir la certitude que la personne avec qui vous traitez existe et possède un document valide, ce qui réduit considérablement les risques d'usurpation d'identité et de fraude.
 
 ## Référence de l'API
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/mx/curp
-```
-
-Cet endpoint vérifie le **CURP** (*Clave Única de Registro de Población*) d'un citoyen mexicain auprès des registres officiels. Transmettez `documentType` et `documentNumber` sur une requête GET ; une réponse réussie confirme l'enregistrement et retourne les champs de nom et de biographie validés lorsque le CURP est reconnu.
-
-### En-têtes (Headers)
-
-| Nom | Valeur |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Paramètres
-
-| Nom | Type | Requis | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | **Oui** | Valeur autorisée : `CURP`. |
-| `documentNumber` | string | **Oui** | Valeur du CURP à valider. |
-
-### Requête (Request)
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/curp", {
-  params: { documentNumber: "ABCD890513ABCDEF09", documentType: "CURP" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/curp"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "ABCD890513ABCDEF09", "documentType": "CURP"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
 
 ### Format du CURP {#curp-format}
 
@@ -84,36 +98,6 @@ Un CURP compte 18 caractères. Verifik contrôle la structure et le chiffre de c
 Le chiffre est calculé sur les 17 premiers caractères avec le dictionnaire RENAPO `0123456789ABCDEFGHIJKLMNÑOPQRSTUVWXYZ`. La valeur de chaque caractère est multipliée par `18` jusqu'à `2`, et le chiffre vaut `(10 - (somme % 10)) % 10`.
 
 Un CURP qui échoue sur la longueur, la structure, la date, le sexe, l'état, l'homoclave de siècle ou le chiffre de contrôle est rejeté en HTTP 409. Le message du chiffre indique le caractère attendu. `documentation` pointe toujours vers la page en anglais :
-
-```json
-{
-  "code": "InvalidCurp",
-  "message": "CURP check digit is invalid. The last character should be 0.",
-  "documentation": "https://docs.verifik.co/identity/mexico#curp-format"
-}
-```
-
-### Réponse (Response)
-
-#### 200
-
-```json
-{
-  "data": {
-    "documentType": "CURP",
-    "documentNumber": "ABCD890513ABCDEF09",
-    "firstName": "Juan",
-    "lastName": "Pérez",
-    "fullName": "Juan Pérez",
-    "dateOfBirth": "1989-05-13",
-    "nationality": "Mexican"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "MX001"
-}
-```
-
-#### 409
 
 ```json
 {
@@ -157,3 +141,13 @@ Notre service est surveillé 24h/24 et 7j/7 et offre des contrôles d'accès bas
 
 Verifik est une plateforme leader pour la vérification d'identité, la conformité et la prévention de la fraude en Amérique latine.
 Nos API automatisent les processus KYC, KYB, AML et de validation biométrique, en connectant les entreprises à des sources de données officielles en Colombie, au Mexique, au Pérou, au Chili, en Uruguay, en Argentine et au-delà.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/curp
+```
+
+- Query params: `documentType`, `documentNumber`

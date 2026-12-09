@@ -4,16 +4,77 @@ title: 🇨🇱 Chili — Transport public
 description: Registre RNT transport public au Chili via GET /v2/cl/transport-vehicle.
 slug: /vehicle-validation/chile/transport-vehicle
 sidebar_label: 🇨🇱 Chili — Transport public
+hide_table_of_contents: true
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # 🇨🇱 Chili — Transport public
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/cl/transport-vehicle"
+	title="🇨🇱 Chili — Transport public"
+	summary="Registre RNT transport public au Chili via GET /v2/cl/transport-vehicle."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "plate",
+			"type": "string",
+			"required": true,
+			"description": "Chilean license plate.",
+			"example": "BBCC12"
+		}
+	]}
+	sampleQuery={{"plate":"BBCC12"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {},
+				"signature": {
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		}
+	]}
+/>
 
 Le service de validation des véhicules de transport public au Chili permet de consulter le registre **RNT** et d'obtenir les détails de l'opérateur, du service et du véhicule pour les plaques de bus et de transport public.
 
 ## Recherche transport public
+
+### Remarques
+
+- Sandbox: plates `BBCC12`–`BBCC21`; `ERR404` → 404.
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
 
 ### Endpoint
 
@@ -21,62 +82,6 @@ Le service de validation des véhicules de transport public au Chili permet de c
 GET https://api.verifik.co/v2/cl/transport-vehicle
 ```
 
-### En-têtes
+- Query params: `plate`
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Paramètres
-
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `plate` | string | yes | Chilean license plate. |
-
-### Requête
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/cl/transport-vehicle", {
-	params: { plate: "BBCC12" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-</Tabs>
-
-### Réponse
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {},
-	"signature": { "message": "Certified by Verifik.co" }
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{ "code": "NotFound", "message": "Record not found." }
-```
-
-  </TabItem>
-</Tabs>
-
-### Remarques
-
-- Sandbox: plates `BBCC12`–`BBCC21`; `ERR404` → 404.
+</details>

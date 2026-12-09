@@ -3,176 +3,76 @@ id: eliminar-una-validacion-documento
 title: Eliminar una Validación de Documento
 description: Elimina de forma permanente un registro específico de validación de documento
 slug: /resources/eliminar-una-validacion-documento
+hide_table_of_contents: true
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### Endpoint
+# Eliminar una Validación de Documento
 
-**DELETE** `https://api.verifik.co/v2/document-validations/{id}`
-
-Con este servicio puedes eliminar de forma permanente un registro específico de Validación de Documento de tu cuenta de Verifik. Esta acción no se puede deshacer y eliminará por completo los datos de la validación del documento.
-
-### Encabezados
-
-#### Content-Type
-
-Tipo: String  
-Requerido: Sí
-
-`application/json`
-
-#### Authorization
-
-Tipo: String  
-Requerido: Sí
-
-`Bearer {YOUR_ACCESS_TOKEN}`
-
-### Parámetros de Ruta
-
-#### `id`
-
-Tipo: string  
-Requerido: Sí
-
-El identificador único de la Validación de Documento que deseas eliminar.
-
-### Solicitud
-
-<Tabs groupId="language">
-<TabItem value="nodejs" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const options = {
-    method: "DELETE",
-    url: "https://api.verifik.co/v2/document-validations/document_validation_123456789",
-    headers: {
-        "Content-Type": "application/json",
-        Authorization: "Bearer <your_token>",
-    },
-};
-
-try {
-    const { data } = await axios.request(options);
-    console.log(data);
-} catch (error) {
-    console.error(error);
-}
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-}
-
-conn.request("DELETE", "/v2/document-validations/document_validation_123456789", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('DELETE', 'https://api.verifik.co/v2/document-validations/document_validation_123456789', [
-  'headers' => [
-    'Content-Type' => 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ]
-]);
-
-echo $response->getBody();
-```
-
-</TabItem>
-<TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-  "fmt"
-  "net/http"
-  "io/ioutil"
-)
-
-func main() {
-  url := "https://api.verifik.co/v2/document-validations/document_validation_123456789"
-
-  req, _ := http.NewRequest("DELETE", url, nil)
-
-  req.Header.Add("Content-Type", "application/json")
-  req.Header.Add("Authorization", "Bearer <your_token>")
-
-  res, _ := http.DefaultClient.Do(req)
-
-  defer res.Body.Close()
-  body, _ := ioutil.ReadAll(res.Body)
-
-  fmt.Println(string(body))
-}
-```
-
-</TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs groupId="status">
-<TabItem value="200" label="200">
-
-```json
-{
-    "success": true,
-    "message": "Document validation deleted successfully",
-    "signature": {
-        "dateTime": "April 11, 2023 12:25 PM",
-        "message": "Certified by Verifik.co"
-    }
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "error": "Document validation not found",
-    "message": "DOCUMENT_VALIDATION_NOT_FOUND"
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-    "error": "Unauthorized",
-    "message": "UNAUTHORIZED"
-}
-```
-
-</TabItem>
-</Tabs>
+<ApiEndpointWorkbench
+	method="DELETE"
+	baseUrl="https://api.verifik.co"
+	path="/v2/document-validations/{id}"
+	title="Eliminar una Validación de Documento"
+	summary="Con este servicio puedes eliminar de forma permanente un registro específico de Validación de Documento de tu cuenta de Verifik. Esta acción no se puede deshacer y eliminará por completo los datos de la validación del documento."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Response format."
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "Your Verifik JWT Bearer token."
+		}
+	]}
+	pathParams={[
+		{
+			"name": "id",
+			"type": "string",
+			"required": true,
+			"description": "Unique id path parameter."
+		}
+	]}
+	sampleParams={{"id":"document_validation_123456789"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"success": true,
+				"message": "Document validation deleted successfully",
+				"signature": {
+					"dateTime": "April 11, 2023 12:25 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"error": "Document validation not found",
+				"message": "DOCUMENT_VALIDATION_NOT_FOUND"
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-2",
+			"label": "401",
+			"body": {
+				"error": "Unauthorized",
+				"message": "UNAUTHORIZED"
+			}
+		}
+	]}
+/>
 
 ### Notas Importantes
 
@@ -189,3 +89,16 @@ func main() {
 -   **Múltiples lenguajes**: Soporte para JavaScript, Python, PHP y Go
 -   **Seguridad**: Requiere autenticación con token de acceso
 -   **Advertencias**: Notas importantes sobre la naturaleza permanente de la eliminación
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/document-validations/{id}
+```
+
+- Path params: `id`
+
+</details>

@@ -3,107 +3,39 @@
 > Screen public officials in the Colombian government structure.
 > Canonical docs: https://docs.verifik.co/background-check/colombia-pep-government-structure/
 
-Screen public officials in the Colombian government structure.
-
-## What the call returns
-
-- `isPEP`
-- `matches`
-- `fullName` and `documentNumber`
-- `matches` — empty on a clean miss
-
-## Use cases
-
-- Screen a Colombian PEP directory before you onboard.
-- Keep a not-listed person as HTTP 200.
-- Search by name or by document number.
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/pep/estructura-gobierno
-```
+**GET** `https://api.verifik.co/v2/co/pep/estructura-gobierno`
 
-A hit sets `isPEP` true. A person who is simply not in this directory is HTTP 200 with `isPEP` false and an empty `matches` array. That clean miss is not 404.
+A hit sets isPEP true. A person who is simply not in this directory is HTTP 200 with isPEP false and an empty matches array. That clean miss is not 404.
 
 ### Headers
 
-| Name | Value | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <your_token>` | Client JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <yourtoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Example | Description |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | string | **Conditional** | `MARIA LOPEZ` | Person name. Enough on its own. Alias searches also accept `partyName`, `entityName`, or `country` where that directory has them. |
-| `documentNumber` | string | **Conditional** | `80123456` | Identifier, 4 to 30 characters. Enough on its own. |
-| `documentType` | string | No | `CC` | Optional: `CC`, `NIT`, `CE`, `PAS`, `TI`, `CD`. |
+| `fullName` | `string` | Conditional | — | Person name. Enough on its own. Alias searches also accept partyName, entityName, or country where that directory has them. Example: `MARIA LOPEZ`. |
+| `documentNumber` | `string` | Conditional | — | Identifier, 4 to 30 characters. Enough on its own. Example: `80123456`. |
+| `documentType` | `string` | No | — | Optional: CC, NIT, CE, PAS, TI, CD. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/pep/estructura-gobierno",
-  params: {
-    fullName: "MARIA LOPEZ",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "fullName": "MARIA LOPEZ",
+  "documentNumber": "80123456",
+  "documentType": "CC"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/pep/estructura-gobierno"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "fullName": "MARIA LOPEZ",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/pep/estructura-gobierno?fullName=MARIA%20LOPEZ" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Record found)
 
@@ -169,7 +101,24 @@ curl -X GET "https://api.verifik.co/v2/co/pep/estructura-gobierno?fullName=MARIA
 }
 ```
 
+Screen public officials in the Colombian government structure.
+
+## What the call returns
+
+- `isPEP`
+- `matches`
+- `fullName` and `documentNumber`
+- `matches` — empty on a clean miss
+
+## Use cases
+
+- Screen a Colombian PEP directory before you onboard.
+- Keep a not-listed person as HTTP 200.
+- Search by name or by document number.
+
 ---
+
+## API Reference
 
 ### Notes
 
@@ -191,3 +140,13 @@ curl -X GET "https://api.verifik.co/v2/co/pep/estructura-gobierno?fullName=MARIA
 | Unknown value | `fullName: "CLEAN NAME"` | 200 with isPEP false. A clean miss is not 404. |
 
 401 when the bearer token is missing or rejected.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/pep/estructura-gobierno
+```
+
+- Query params: `fullName`, `documentNumber`, `documentType`

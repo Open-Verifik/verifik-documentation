@@ -3,91 +3,63 @@
 > 通过 GET /v2/co/copnia/matricula 按注册号（matrícula）查询单条 COPNIA 专业执照。
 > Canonical docs: https://docs.verifik.co/verifik-zh/legal/colombia-copnia-license/
 
-Verifik 使用单个 **`licenseNumber`**（matrícula）查询 **COPNIA**（*Consejo Profesional Nacional de Ingeniería*）。已有注册号、需要持有人和状态时使用。
-
-## 本 API 返回的内容
-
-- **身份** 字段：`documentType`、`documentNumber`、`firstName`、`lastName`、`fullName`、`arrayName`
-- 展平的执照字段：**`licenseNumber`**、**`licenseStatus`**、**`licenseType`**、**`profession`**、**`resolutionDate`**、**`resolutionNumber`**
-- **已签名** 的 Verifik 响应（无 `licenses[]` 数组）
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/copnia/matricula
-```
+**GET** `https://api.verifik.co/v2/co/copnia/matricula`
 
-以 **查询参数** 发送 **`licenseNumber`**。处理程序在同一对象中返回人员和六个执照字段。典型值形如 `091132-0839078 CNDC`（6–40 个字符）。
+以 查询参数 发送 licenseNumber。处理程序在同一对象中返回人员和六个执照字段。典型值形如 091132-0839078 CNDC（6–40 个字符）。
 
-### 请求头
+### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 参数
+### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `licenseNumber` | string | 是 | COPNIA 注册号（matrícula），**6–40** 个字符。允许空格。 | `091132-0839078 CNDC` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `licenseNumber` | `string` | Yes | — | COPNIA 注册号（matrícula），6–40 个字符。允许空格。 Example: `091132-0839078 CNDC`. |
 
-### 请求
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/copnia/matricula", {
-	params: {
-		licenseNumber: "091132-0839078 CNDC",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
+```json
+{
+  "licenseNumber": "091132-0839078 CNDC"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/copnia/matricula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"licenseNumber": "091132-0839078 CNDC"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### 响应
+### Sample Responses
 
 #### 200
 
 ```json
 {
-	"data": {
-		"arrayName": ["HENRY", "ANDRES", "CASTANEDA", "ACOSTA"],
-		"documentNumber": "80176161",
-		"documentType": "CC",
-		"firstName": "HENRY ANDRES",
-		"fullName": "HENRY ANDRES CASTANEDA ACOSTA",
-		"lastName": "CASTANEDA ACOSTA",
-		"licenseNumber": "091132-0839078 CNDC",
-		"licenseStatus": "VIGENTE",
-		"licenseType": "MATRICULA PROFESIONAL",
-		"profession": "INGENIERIA DE SOFTWARE",
-		"resolutionDate": "2026-07-27",
-		"resolutionNumber": "RN2026NALA032094"
-	},
-	"signature": {
-		"dateTime": "September 15, 2026 9:00 PM",
-		"message": "Certified by Verifik.co"
-	},
-	"id": "ABCDE"
+  "data": {
+    "arrayName": [
+      "HENRY",
+      "ANDRES",
+      "CASTANEDA",
+      "ACOSTA"
+    ],
+    "documentNumber": "80176161",
+    "documentType": "CC",
+    "firstName": "HENRY ANDRES",
+    "fullName": "HENRY ANDRES CASTANEDA ACOSTA",
+    "lastName": "CASTANEDA ACOSTA",
+    "licenseNumber": "091132-0839078 CNDC",
+    "licenseStatus": "VIGENTE",
+    "licenseType": "MATRICULA PROFESIONAL",
+    "profession": "INGENIERIA DE SOFTWARE",
+    "resolutionDate": "2026-07-27",
+    "resolutionNumber": "RN2026NALA032094"
+  },
+  "signature": {
+    "dateTime": "September 15, 2026 9:00 PM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "ABCDE"
 }
 ```
 
@@ -95,8 +67,8 @@ print(r.json())
 
 ```json
 {
-	"code": "NotFound",
-	"message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -104,10 +76,18 @@ print(r.json())
 
 ```json
 {
-	"code": "MissingParameter",
-	"message": "licenseNumber length must be at least 6 characters long"
+  "code": "MissingParameter",
+  "message": "licenseNumber length must be at least 6 characters long"
 }
 ```
+
+Verifik 使用单个 **`licenseNumber`**（matrícula）查询 **COPNIA**（*Consejo Profesional Nacional de Ingeniería*）。已有注册号、需要持有人和状态时使用。
+
+## 本 API 返回的内容
+
+- **身份** 字段：`documentType`、`documentNumber`、`firstName`、`lastName`、`fullName`、`arrayName`
+- 展平的执照字段：**`licenseNumber`**、**`licenseStatus`**、**`licenseType`**、**`profession`**、**`resolutionDate`**、**`resolutionNumber`**
+- **已签名** 的 Verifik 响应（无 `licenses[]` 数组）
 
 ## 功能
 
@@ -128,3 +108,13 @@ print(r.json())
 - 规范化后为空字符串时返回 **`409`**（`invalid_license_number`）。
 - 来源或会话失败可能返回带 `timeout_data_source` 的 **`409`**。
 - 请将响应视为 **敏感个人数据**。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/copnia/matricula
+```
+
+- Query params: `licenseNumber`

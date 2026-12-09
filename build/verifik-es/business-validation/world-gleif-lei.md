@@ -3,100 +3,37 @@
 > Consulta el registro global de Identificadores de Entidad Jurídica (LEI ISO 17442) para verificar entidades corporativas internacionales, estructura matriz y datos legales.
 > Canonical docs: https://docs.verifik.co/verifik-es/business-validation/world-gleif-lei/
 
-La API de **Identificador de Entidad Jurídica Global (LEI)** de Verifik permite consultar el directorio maestro internacional de entidades legales estandarizado bajo la norma **ISO 17442**, gestionado a través del registro mercantil oficial y la Fundación Global del Identificador de Entidad Jurídica (GLEIF).
-
-El código LEI de 20 caracteres es el estándar dorado en los mercados financieros globales y la regulación bancaria para identificar de manera inequívoca a contrapartes corporativas, fondos de inversión, subsidiarias y entidades matrices controladoras a nivel mundial.
-
----
-
-## Casos de Uso
-
-- **Cumplimiento Regulatorio Financiero (MiFID II, EMIR, Dodd-Frank):** Validación del código LEI obligatorio en transacciones bursátiles y financieras internacionales.
-- **Mapeo de Estructuras Corporativas y UBO:** Identificación de las relaciones de propiedad entre entidades matrices directas y últimas (*Ultimate Parent*).
-- **Homologación de Proveedores Multinacionales:** Resolución de contrapartes internacionales con una clave unificada que trasciende los formatos locales de registro.
-
----
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/world/lei
-```
+**GET** `https://api.verifik.co/v2/world/lei`
+
+Consulta el registro global de Identificadores de Entidad Jurídica (LEI ISO 17442) para verificar entidades corporativas internacionales, estructura matriz y datos legales.
 
 ### Headers
 
-| Nombre | Valor | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `Accept` | `application/json` | Sí | Formato de respuesta JSON |
-| `Authorization` | `Bearer <token>` | Sí | Token JWT de autenticación en Verifik |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Parámetro | Tipo | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `lei` | string | **Condicional** | Código alfanumérico LEI de 20 caracteres según norma ISO 17442 (ej. `5493006MHB84DD0ZWV18`). Requerido si no se envía `companyName` ni `registrationNumber`. |
-| `companyName` | string | **Condicional** | Razón social o denominación legal de la entidad internacional (ej. `ALPHABET INC.`). |
-| `registrationNumber` | string | **Condicional** | Número de registro mercantil oficial local de la entidad en su país de origen. |
-| `countryCode` | string | No | Código de país ISO de 2 letras (ej. `US`, `GB`, `DE`) para filtrar y acotar búsquedas por nombre. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `lei` | `string` | Conditional | — | Código alfanumérico LEI de 20 caracteres según norma ISO 17442 (ej. 5493006MHB84DD0ZWV18). Requerido si no se envía companyName ni registrationNumber. |
+| `companyName` | `string` | Conditional | — | Razón social o denominación legal de la entidad internacional (ej. ALPHABET INC.). |
+| `registrationNumber` | `string` | Conditional | — | Número de registro mercantil oficial local de la entidad en su país de origen. |
+| `countryCode` | `string` | No | — | Código de país ISO de 2 letras (ej. US, GB, DE) para filtrar y acotar búsquedas por nombre. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js (JavaScript)
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/world/lei",
-  params: {
-    lei: "5493006MHB84DD0ZWV18",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(JSON.stringify(data, null, 2));
-} catch (error) {
-  console.error("Error al consultar LEI global:", error.response?.data || error.message);
+```json
+{
+  "lei": "5493006MHB84DD0ZWV18"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/world/lei"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>"
-}
-params = {
-    "lei": "5493006MHB84DD0ZWV18"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/world/lei?lei=5493006MHB84DD0ZWV18" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <tu_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Entidad LEI Encontrada)
 
@@ -156,6 +93,18 @@ curl -X GET "https://api.verifik.co/v2/world/lei?lei=5493006MHB84DD0ZWV18" \
 }
 ```
 
+La API de **Identificador de Entidad Jurídica Global (LEI)** de Verifik permite consultar el directorio maestro internacional de entidades legales estandarizado bajo la norma **ISO 17442**, gestionado a través del registro mercantil oficial y la Fundación Global del Identificador de Entidad Jurídica (GLEIF).
+
+El código LEI de 20 caracteres es el estándar dorado en los mercados financieros globales y la regulación bancaria para identificar de manera inequívoca a contrapartes corporativas, fondos de inversión, subsidiarias y entidades matrices controladoras a nivel mundial.
+
+---
+
+## Casos de Uso
+
+- **Cumplimiento Regulatorio Financiero (MiFID II, EMIR, Dodd-Frank):** Validación del código LEI obligatorio en transacciones bursátiles y financieras internacionales.
+- **Mapeo de Estructuras Corporativas y UBO:** Identificación de las relaciones de propiedad entre entidades matrices directas y últimas (*Ultimate Parent*).
+- **Homologación de Proveedores Multinacionales:** Resolución de contrapartes internacionales con una clave unificada que trasciende los formatos locales de registro.
+
 ---
 
 ## Perfiles de Prueba Sandbox
@@ -178,3 +127,13 @@ Utilice los siguientes parámetros de prueba en modo Sandbox para simular cada e
 | **Entidad Activa (por Nombre)** | `companyName: "ALPHABET INC."` | `200 OK` — `lei: "5493006MHB84DD0ZWV18"`, `businessName: "ALPHABET INC."` |
 | **No Encontrado** | `lei: "00000000000000000000"` | `404 Not Found` — `code: "NotFound"` |
 | **Parámetros Faltantes** | Omitir `lei`, `registrationNumber` y `companyName` | `409 Conflict` — `code: "MissingParameter"` |
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/world/lei
+```
+
+- Query params: `lei`, `companyName`, `registrationNumber`, `countryCode`

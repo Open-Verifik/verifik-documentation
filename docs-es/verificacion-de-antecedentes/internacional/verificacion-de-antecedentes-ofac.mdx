@@ -3,35 +3,68 @@ id: verificacion-antecedentes-ofac-correcto
 title: Verificación de Antecedentes OFAC
 description: El servicio de verificación de antecedentes de OFAC proporciona una forma simple de verificar si una persona o entidad aparece en la Lista de Nacionales Especialmente Designados (SDN) y Personas Bloqueadas de la Oficina de Control de Activos Extranjeros del Departamento del Tesoro de Estados Unidos. Al usar este servicio, puede verificar si el individuo o entidad está sujeto a sanciones o restricciones aplicadas por OFAC.
 slug: /verificacion-de-antecedentes/internacional/verificacion-de-antecedentes-ofac
+hide_table_of_contents: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Verificación de Antecedentes OFAC
 
-### Endpoint
-
-```
-https://api.verifik.co/v2/ofac
-```
-
-El servicio de verificación de antecedentes de OFAC proporciona una forma simple de verificar si una persona o entidad aparece en la Lista de Nacionales Especialmente Designados (SDN) y Personas Bloqueadas de la Oficina de Control de Activos Extranjeros del Departamento del Tesoro de Estados Unidos. Al usar este servicio, puede verificar si el individuo o entidad está sujeto a sanciones o restricciones aplicadas por OFAC.
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ofac"
+	title="Verificación de Antecedentes OFAC"
+	summary="El servicio de verificación de antecedentes de OFAC proporciona una forma simple de verificar si una persona o entidad aparece en la Lista de Nacionales Especialmente Designados (SDN) y Personas Bloqueadas de la Oficina de Control de Activos Extranjeros del Departamento del Tesoro de Estados Unidos. Al usar este servicio, puede verific…"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"80251972"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CC",
+					"documentNumber": "80927603",
+					"fullName": "MATEO ANDRES VERIFIK",
+					"firstName": "MATEO ANDRES",
+					"lastName": "VERIFIK",
+					"arrayName": [
+						"MATEO",
+						"ANDRES",
+						"VERIFIK"
+					],
+					"foundInOFAC": false,
+					"details": {}
+				},
+				"signature": {
+					"dateTime": "June 27, 2025 4:33 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		}
+	]}
+/>
 
 ### Casos de Uso
 
 - **Cumplimiento de Sanciones:** Esencial para instituciones financieras, exportadores y corporaciones multinacionales para asegurar que no están tratando con individuos o entidades sancionadas.
 - **Mitigación de Riesgos:** Ayuda a las empresas a evitar penalizaciones asegurando el cumplimiento con las regulaciones comerciales de Estados Unidos e internacionales.
 - **KYC y AML:** Una herramienta crítica para los procesos de Conoce a tu Cliente (KYC) y Anti-Lavado de Dinero (AML) en industrias como banca, seguros y bienes raíces.
-
-### Headers
-
-| Nombre         | Valor              |
-| -------------- | ------------------ |
-| Content-Type   | `application/json` |
-| Authorization  | `Bearer <token>`   |
-
-### Parámetros
 
 #### Consulta por Documento
 
@@ -46,62 +79,13 @@ El servicio de verificación de antecedentes de OFAC proporciona una forma simpl
 | ------------ | ------ | --------- | --------------------------------------------------------------------------- |
 | `fullName`   | string | No        | En lugar de documentType y documentNumber, puede pasar el nombre directamente de la persona/empresa. |
 
-### Solicitud
+<details>
+<summary>Referencia Markdown en texto plano</summary>
 
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
+### Endpoint
 
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/ofac',
-  params: {documentType: 'CC', documentNumber: '80251972'},
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'jwt <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
+```
+GET https://api.verifik.co/v2/ofac
 ```
 
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "documentType": "CC",
-    "documentNumber": "80927603",
-    "fullName": "MATEO ANDRES VERIFIK",
-    "firstName": "MATEO ANDRES",
-    "lastName": "VERIFIK",
-    "arrayName": [
-      "MATEO",
-      "ANDRES",
-      "VERIFIK"
-    ],
-    "foundInOFAC": false,
-    "details": {}
-  },
-  "signature": {
-    "dateTime": "June 27, 2025 4:33 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-</Tabs>
+</details>

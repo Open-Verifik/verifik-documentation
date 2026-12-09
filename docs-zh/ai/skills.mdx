@@ -1,0 +1,129 @@
+---
+id: skills
+title: "代理技能与机器可读文档"
+description: "通过 docs.verifik.co/skill.md、模块化领域技能、llms.txt、原始 .md 镜像与 OpenAPI 3.1，让 Claude Code、Cursor、Codex 与 Antigravity 立即掌握 Verifik API 与 MCP 安全规则。"
+slug: /ai/skills
+sidebar_label: "代理技能"
+---
+
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+import { Card } from "@site/src/components/Card";
+import { ApiIntegrationPrompt } from "@site/src/components/ApiIntegrationPrompt";
+import {
+  ShieldCheck,
+  Building2,
+  FileScan,
+  ScanFace,
+  KeyRound,
+  FileChartColumn,
+  PlugZap,
+} from "lucide-react";
+
+# 代理技能与机器可读文档
+
+Verifik 提供完整的 **代理原生文档层（Agent-Native Docs）**，帮助编码代理（Claude Code、Cursor、Codex、VS Code Copilot、Windsurf、Perplexity、Antigravity）快速发现接口、检查精确 Schema、遵守计费与隐私规则并一次生成生产级代码。
+
+## 标准根技能 (`skill.md`)
+
+```text
+https://docs.verifik.co/skill.md
+```
+
+### 一行式代理引导提示词
+
+<ApiIntegrationPrompt
+  locale="zh-CN"
+  title="Verifik Agent Onboarding Prompt"
+  badge="skill.md"
+  endpointPrompt={`Read https://docs.verifik.co/skill.md first, then use https://docs.verifik.co/llms-api.txt or Verifik MCP (https://mcp.verifik.co/mcp) with verifik_list_catalog and verifik_get_feature (both free) to discover the exact schema and credit cost before writing or executing any Verifik integration code. Never invent test keys (no vk_test_) and ask for explicit human approval (AWAITING_HUMAN) before any credit-consuming API call.`}
+/>
+
+## 模块化领域技能
+
+<div className="row">
+  <div className="col col--6">
+    <Card eyebrow="KYC · SmartEnroll" icon={<ShieldCheck />} title="verifik-kyc-smartenroll.md" description="App Registrations, resumable continuation links, webhooks, and GDPR/Habeas Data erasure." link="pathname:///skills/verifik-kyc-smartenroll.md" cta="Open skill (.md)" />
+  </div>
+  <div className="col col--6">
+    <Card eyebrow="KYB · Business" icon={<Building2 />} title="verifik-kyb-business.md" description="Colombia RUES v3, Mexico SAT/RFC, Brazil CNPJ, Peru SUNAT, Chile SII, UK Companies House, EU VIES, and OFAC." link="pathname:///skills/verifik-kyb-business.md" cta="Open skill (.md)" />
+  </div>
+</div>
+
+<div className="row">
+  <div className="col col--6">
+    <Card eyebrow="Anti-Spoofing" icon={<FileScan />} title="verifik-document-liveness.md" description="Screen Replay, Printed Copy, Portrait Substitution, Digital Manipulation, SOFT/REGULAR/HARD calibrations, and $0.00 AI forensic reports." link="pathname:///skills/verifik-document-liveness.md" cta="Open skill (.md)" />
+  </div>
+  <div className="col col--6">
+    <Card eyebrow="iBeta Level 2" icon={<ScanFace />} title="verifik-biometrics-liveness.md" description="Passive face liveness, 1:1 compare, compare-with-liveness, 1:N face search, collections, persons, and ZK HumanID." link="pathname:///skills/verifik-biometrics-liveness.md" cta="Open skill (.md)" />
+  </div>
+</div>
+
+<div className="row">
+  <div className="col col--6">
+    <Card eyebrow="Auth · AAL2" icon={<KeyRound />} title="verifik-smartaccess-auth.md" description="Passwordless OTP, Passkeys, Magic Links, TOTP MFA, OIDC/JWKS, and action-bound Step-Up Authentication." link="pathname:///skills/verifik-smartaccess-auth.md" cta="Open skill (.md)" />
+  </div>
+  <div className="col col--6">
+    <Card eyebrow="Orchestration · PDF" icon={<FileChartColumn />} title="verifik-smartreports-batch.md" description="Chained SmartBatch presets, async.verifik.co queue gateway, and scored HTML/PDF SmartReports." link="pathname:///skills/verifik-smartreports-batch.md" cta="Open skill (.md)" />
+  </div>
+</div>
+
+<div className="row">
+  <div className="col col--6">
+    <Card eyebrow="Model Context Protocol" icon={<PlugZap />} title="verifik-mcp.md" description="Hosted Streamable HTTP vs local stdio setup, read-only & country filters, and free-discovery safety rules." link="pathname:///skills/verifik-mcp.md" cta="Open skill (.md)" />
+  </div>
+</div>
+
+## 在代理中安装技能
+
+<Tabs>
+  <TabItem value="claude-code" label="Claude Code" default>
+
+```bash
+mkdir -p .claude/skills/verifik
+curl -fsSL https://docs.verifik.co/skill.md -o .claude/skills/verifik/SKILL.md
+```
+
+  </TabItem>
+  <TabItem value="cursor" label="Cursor">
+
+```bash
+mkdir -p .cursor/rules
+curl -fsSL https://docs.verifik.co/skill.md -o .cursor/rules/verifik.mdc
+```
+
+  </TabItem>
+  <TabItem value="codex" label="Codex">
+
+```bash
+mkdir -p .agents/skills/verifik
+curl -fsSL https://docs.verifik.co/skill.md -o .agents/skills/verifik/SKILL.md
+```
+
+  </TabItem>
+  <TabItem value="antigravity" label="Antigravity">
+
+```bash
+mkdir -p ~/.agents/skills/verifik
+curl -fsSL https://docs.verifik.co/skill.md -o ~/.agents/skills/verifik/SKILL.md
+```
+
+  </TabItem>
+</Tabs>
+
+## 机器可读文档端点
+
+| Artifact | URL |
+| :--- | :--- |
+| **Root Agent Skill** | [`https://docs.verifik.co/skill.md`](pathname:///skill.md) |
+| **Documentation Index** | [`https://docs.verifik.co/llms.txt`](pathname:///llms.txt) |
+| **Complete Core Bundle** | [`https://docs.verifik.co/llms-full.txt`](pathname:///llms-full.txt) |
+| **Compact Endpoint Index** | [`https://docs.verifik.co/llms-api.txt`](pathname:///llms-api.txt) |
+| **OpenAPI 3.1.0 Spec** | [`https://docs.verifik.co/openapi.json`](pathname:///openapi.json) |
+
+## 下一步
+
+- [Smart-Agent API Tokens](https://ai.verifik.co/settings/api-key)
+- [AI & MCP](/verifik-zh/ai/mcp/)
+- [API Reference](/verifik-zh/api-reference/overview/)
+- [SmartCheck](/verifik-zh/smartcheck/)

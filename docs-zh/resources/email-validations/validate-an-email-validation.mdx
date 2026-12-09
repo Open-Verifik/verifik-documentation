@@ -3,6 +3,7 @@ id: validate-an-email-validation
 title: Validate an Email Validation
 slug: /resources/validate-an-email-validation
 description: Validate an email validation by providing the verification code
+hide_table_of_contents: true
 keywords:
   - 'v2/email-validations/{id}/validate'
   - '/v2/email-validations/{id}/validate'
@@ -21,18 +22,104 @@ keywords:
   - /email-validations/validate
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### Endpoint
+# Validate an Email Validation
 
-```
-POST https://api.verifik.co/v2/email-validations/{id}/validate
-```
-
-This service validates an email validation by providing the verification code. The system will check the code against the stored verification code and update the validation status accordingly.
-
-#### Headers
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/email-validations/{id}/validate"
+	title="Validate an Email Validation"
+	summary="This service validates an email validation by providing the verification code. The system will check the code against the stored verification code and update the validation status accordingly."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Request payload format."
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "Your Verifik JWT Bearer token."
+		}
+	]}
+	pathParams={[
+		{
+			"name": "id",
+			"type": "string",
+			"required": true,
+			"description": "Unique id path parameter."
+		}
+	]}
+	sampleParams={{"id":"email_validation_123456789"}}
+	sampleBody={{
+		"verificationCode": "123456"
+	}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"success": true,
+				"data": {
+					"_id": "email_validation_123456789",
+					"client": "client_123456789",
+					"project": "project_123456789",
+					"projectFlow": "flow_123456789",
+					"status": "validated",
+					"email": "user@example.com",
+					"type": "validation",
+					"validationMethod": "verificationCode",
+					"verificationCode": "123456",
+					"expiresAt": "2024-01-15T11:30:00Z",
+					"attempts": 1,
+					"maxAttempts": 3,
+					"createdAt": "2024-01-15T10:30:00Z",
+					"updatedAt": "2024-01-15T10:32:00Z",
+					"validatedAt": "2024-01-15T10:32:00Z"
+				},
+				"signature": {
+					"dateTime": "April 11, 2023 12:25 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-1",
+			"label": "400",
+			"body": {
+				"success": false,
+				"error": "Invalid verification code",
+				"code": "INVALID_CODE"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"success": false,
+				"error": "Verification code expired",
+				"code": "CODE_EXPIRED"
+			}
+		},
+		{
+			"status": 410,
+			"id": "410-3",
+			"label": "410",
+			"body": {
+				"success": false,
+				"error": "Maximum attempts exceeded",
+				"code": "MAX_ATTEMPTS_EXCEEDED"
+			}
+		}
+	]}
+/>
 
 #### `Content-Type`
 
@@ -46,206 +133,6 @@ This service validates an email validation by providing the verification code. T
 **Required:** Required  
 **Value:** `Bearer {YOUR_ACCESS_TOKEN}`
 
-#### Path Parameters
-
-#### `id`
-
-**Type:** String  
-**Required:** Yes
-
-The unique identifier of the email validation record you want to validate.
-
-#### Body Parameters
-
-#### `verificationCode`
-
-**Type:** String  
-**Required:** Yes
-
-The verification code received via email.
-
-### Request
-
-<Tabs groupId="language">
-  <TabItem value="nodejs" label="Node.js">
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'POST',
-  url: 'https://api.verifik.co/v2/email-validations/email_validation_123456789/validate',
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-  },
-  data: {
-    verificationCode: '123456'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import http.client
-import json
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-payload = json.dumps({
-  "verificationCode": "123456"
-})
-
-headers = {
-  'Content-Type': 'application/json',
-  'Authorization': 'Bearer <your_token>'
-}
-
-conn.request("POST", "/v2/email-validations/email_validation_123456789/validate", payload, headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('POST', 'https://api.verifik.co/v2/email-validations/email_validation_123456789/validate', [
-  'headers' => [
-    'Content-Type': 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ],
-  'json' => [
-    'verificationCode' => '123456'
-  ]
-]);
-
-echo $response->getBody();
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"io"
-	"net/http"
-)
-
-func main() {
-	url := "https://api.verifik.co/v2/email-validations/email_validation_123456789/validate"
-
-	payload := map[string]interface{}{
-		"verificationCode": "123456",
-	}
-
-	jsonData, _ := json.Marshal(payload)
-
-	req, _ := http.NewRequest("POST", url, bytes.NewBuffer(jsonData))
-	req.Header.Add("Content-Type", "application/json")
-	req.Header.Add("Authorization", "Bearer <your_token>")
-
-	client := &http.Client{}
-	res, _ := client.Do(req)
-	defer res.Body.Close()
-
-	body, _ := io.ReadAll(res.Body)
-	fmt.Println(string(body))
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs groupId="status">
-  <TabItem value="200" label="200">
-
-```json
-{
-  "success": true,
-  "data": {
-    "_id": "email_validation_123456789",
-    "client": "client_123456789",
-    "project": "project_123456789",
-    "projectFlow": "flow_123456789",
-    "status": "validated",
-    "email": "user@example.com",
-    "type": "validation",
-    "validationMethod": "verificationCode",
-    "verificationCode": "123456",
-    "expiresAt": "2024-01-15T11:30:00Z",
-    "attempts": 1,
-    "maxAttempts": 3,
-    "createdAt": "2024-01-15T10:30:00Z",
-    "updatedAt": "2024-01-15T10:32:00Z",
-    "validatedAt": "2024-01-15T10:32:00Z"
-  },
-  "signature": {
-    "dateTime": "April 11, 2023 12:25 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="400" label="400">
-
-```json
-{
-  "success": false,
-  "error": "Invalid verification code",
-  "code": "INVALID_CODE"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "success": false,
-  "error": "Verification code expired",
-  "code": "CODE_EXPIRED"
-}
-```
-
-  </TabItem>
-  <TabItem value="410" label="410">
-
-```json
-{
-  "success": false,
-  "error": "Maximum attempts exceeded",
-  "code": "MAX_ATTEMPTS_EXCEEDED"
-}
-```
-
-  </TabItem>
-</Tabs>
-
 ### Characteristics
 
 - **Code Validation**: Validates 6-digit OTP codes sent via email
@@ -255,3 +142,16 @@ func main() {
 - **Timestamps**: Records when validation was completed
 - **Multiple Languages**: Support for JavaScript, Python, PHP and Swift
 - **Error Handling**: Detailed error responses for different scenarios
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/email-validations/{id}/validate
+```
+
+- Path params: `id`
+
+</details>

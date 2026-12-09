@@ -3,7 +3,11 @@ id: panama
 title: 巴拿马公民
 description: 核验巴拿马 CCPA 国民身份证数据（证件与姓名），适用于 KYC 与反欺诈。
 slug: /identity/panama
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,12 +23,107 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # 巴拿马身份核验
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/pa/cedula"
+	title="巴拿马公民"
+	summary="核验巴拿马 CCPA（*Cédula de Identidad Personal*）数据。请传入 documentType（CCPA）和归一化后的 documentNumber；响应将确认身份记录的一致性，适用于 KYC、客户开通与反欺诈控制。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "证件类型。允许取值：CCPA。",
+			"example": "CCPA"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "经归一化后的完整巴拿马 cédula（详见下方 documentNumber 接受的格式）。",
+			"example": "8-1251-1829"
+		}
+	]}
+	sampleQuery={{"documentType":"CCPA","documentNumber":"8-1251-1829"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CCPA",
+					"documentNumber": "8-1251-1829",
+					"firstName": "Roberto",
+					"lastName": "Martínez",
+					"fullName": "Roberto Martínez"
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "January 16, 2024 3:44 PM"
+				},
+				"id": "PA001"
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-1",
+			"label": "400",
+			"body": {
+				"message": "Invalid document number",
+				"code": "INVALID_DOCUMENT"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber"
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401",
+			"body": {
+				"message": "Authentication required",
+				"code": "UNAUTHORIZED"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 Verifik 的身份核验 API 可对巴拿马公民进行身份核实。该接口旨在简化您的 KYC（了解您的客户）流程、防范欺诈，并轻松满足合规要求。
 
@@ -40,28 +139,6 @@ Verifik 的身份核验 API 可对巴拿马公民进行身份核实。该接口�
 通过验证这些信息，您可以确信对接的人员真实存在并持有有效证件，从而显著降低身份冒用与欺诈风险。
 
 ## API 参考
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/pa/cedula
-```
-
-核验巴拿马 **CCPA**（*Cédula de Identidad Personal*）数据。请传入 **`documentType`**（`CCPA`）和归一化后的 **`documentNumber`**；响应将确认身份记录的一致性，适用于 **KYC**、客户开通与反欺诈控制。
-
-### 请求头（Headers）
-
-| 名称           | 取值                |
-| -------------- | ------------------- |
-| Accept         | `application/json`  |
-| Authorization  | `Bearer <token>`    |
-
-### 参数（Parameters）
-
-| 名称              | 类型    | 必填 | 描述                                                                                              |
-| ----------------- | ------- | ---- | ------------------------------------------------------------------------------------------------- |
-| `documentType`    | string  | 是   | 证件类型。允许取值：`CCPA`。                                                                       |
-| `documentNumber`  | string  | 是   | 经归一化后的完整巴拿马 cédula（详见下方 **[`documentNumber` 接受的格式](#documentnumber-接受的格式)**）。 |
 
 ### `documentNumber` 接受的格式
 
@@ -88,142 +165,6 @@ API 接受**完整**的 cédula 字符串。服务端将进行**归一化**处�
 **校验错误：** 如果 `documentNumber` 在归一化后并非完整有效的 cédula，API 将返回 **409** 并提示格式错误（例如 `Format incorrect: documentNumber`）。
 
 格式规则与开源校验器 [cedula-panama](https://github.com/merlos/cedula-panama)（MIT 协议）保持一致。
-
-### 请求（Request）
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/pa/cedula", {
-  params: { documentType: "CCPA", documentNumber: "8-1251-1829" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/pa/cedula");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentType" => "CCPA",
-    "documentNumber" => "8-1251-1829"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/pa/cedula?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/pa/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CCPA", "documentNumber": "8-1251-1829"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/pa/cedula?documentType=CCPA&documentNumber=8-1251-1829"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
-}
-```
-
-  </TabItem>
- </Tabs>
-
-### 响应（Response）
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "documentType": "CCPA",
-    "documentNumber": "8-1251-1829",
-    "firstName": "Roberto",
-    "lastName": "Martínez",
-    "fullName": "Roberto Martínez"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "PA001"
-}
-```
-
-  </TabItem>
-  <TabItem value="400" label="400">
-
-```json
-{
-  "message": "Invalid document number",
-  "code": "INVALID_DOCUMENT"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber"
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-    "code": "InternalServerError",
-    "message": "Server error."
-}
-```
-
-  </TabItem>
- </Tabs>
 
 ### 备注
 
@@ -259,3 +200,16 @@ func main() {
 
 Verifik 是拉丁美洲领先的身份核验、合规与反欺诈平台。
 我们的 API 自动化 KYC、KYB、AML 与生物识别验证流程，为企业提供哥伦比亚、墨西哥、秘鲁、智利、乌拉圭、阿根廷、巴西、巴拿马及更多地区的身份核验能力。
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pa/cedula
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

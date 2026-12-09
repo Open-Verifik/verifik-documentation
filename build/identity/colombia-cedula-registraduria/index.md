@@ -3,6 +3,86 @@
 > Look up a Colombian birth civil registry record by document number via GET /v2/co/cedula/registraduria (Registraduría SCCRC only).
 > Canonical docs: https://docs.verifik.co/identity/colombia-cedula-registraduria/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/co/cedula/registraduria`
+
+Use this endpoint when you need a document-only SCCRC lookup. The same integration is available as POST with a JSON body. GET uses query parameters as shown below.
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Must be CC |
+| `documentNumber` | `string` | Yes | — | Colombian cédula number Example: `1032386359`. |
+
+### Example Query
+
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "1032386359"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentType": "CC",
+    "documentNumber": "1032386359",
+    "firstName": "LILIA MANUELA",
+    "lastName": "LESPORT FERNANDEZ",
+    "fullName": "LILIA MANUELA LESPORT FERNANDEZ",
+    "arrayName": [
+      "LILIA",
+      "MANUELA",
+      "LESPORT",
+      "FERNANDEZ"
+    ],
+    "sexo": "FEMENINO",
+    "serial": "0043721066",
+    "oficina": "NOTARIA 1 VILLANUEVA - LA GUAJIRA",
+    "expeditionPlace": "NOTARIA 1 VILLANUEVA - LA GUAJIRA",
+    "fecha": "29 DE DICIEMBRE DE 2009",
+    "dateOfBirth": "29 DE DICIEMBRE DE 2009",
+    "recordType": "REGISTRO CIVIL DE NACIMIENTO"
+  },
+  "signature": {
+    "dateTime": "July 22, 2026 12:00 PM",
+    "message": "Certified by Verifik.co"
+  }
+}
+```
+
+#### 404
+
+```json
+{
+  "code": "NotFound",
+  "message": "Record not found."
+}
+```
+
+#### 409
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "missing documentNumber"
+}
+```
+
 Look up a **birth civil registry** record (*registro civil de nacimiento*) from **Registraduría Nacional del Estado Civil** (**SCCRC**) using a Colombian **cédula (CC)** document number.
 
 Unlike [citizen by document](/identity-validation/colombia/colombian-citizen) (`/v2/co/cedula`), this endpoint hits **Registraduría only** — it does **not** try Procuraduría or DIAN. Use it to isolate SCCRC document-mode behavior.
@@ -15,108 +95,6 @@ Unlike [citizen by document](/identity-validation/colombia/colombian-citizen) (`
 - **`oficina`** / **`expeditionPlace`**, **`fecha`** / **`dateOfBirth`** when available
 - **`recordType`** — `REGISTRO CIVIL DE NACIMIENTO`
 - A **signed** Verifik response wrapper
-
-## API reference
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/cedula/registraduria
-```
-
-Use this endpoint when you need a **document-only SCCRC** lookup. The same integration is available as **`POST`** with a JSON body. **`GET`** uses **query parameters** as shown below.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| name | type | required | description | Examples |
-| --- | --- | --- | --- | --- |
-| `documentType` | string | yes | Must be **`CC`** | `CC` |
-| `documentNumber` | string | yes | Colombian cédula number | `1032386359` |
-
-### Request
-
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/cedula/registraduria", {
-	params: {
-		documentType: "CC",
-		documentNumber: "1032386359",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/cedula/registraduria"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "1032386359"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Response
-
-#### 200
-
-```json
-{
-	"data": {
-		"documentType": "CC",
-		"documentNumber": "1032386359",
-		"firstName": "LILIA MANUELA",
-		"lastName": "LESPORT FERNANDEZ",
-		"fullName": "LILIA MANUELA LESPORT FERNANDEZ",
-		"arrayName": ["LILIA", "MANUELA", "LESPORT", "FERNANDEZ"],
-		"sexo": "FEMENINO",
-		"serial": "0043721066",
-		"oficina": "NOTARIA 1 VILLANUEVA - LA GUAJIRA",
-		"expeditionPlace": "NOTARIA 1 VILLANUEVA - LA GUAJIRA",
-		"fecha": "29 DE DICIEMBRE DE 2009",
-		"dateOfBirth": "29 DE DICIEMBRE DE 2009",
-		"recordType": "REGISTRO CIVIL DE NACIMIENTO"
-	},
-	"signature": {
-		"dateTime": "July 22, 2026 12:00 PM",
-		"message": "Certified by Verifik.co"
-	}
-}
-```
-
-#### 404
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-#### 409
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "missing documentNumber"
-}
-```
 
 ## Features
 
@@ -137,3 +115,13 @@ print(r.json())
 - SCCRC document search may return **404** even when [by-name](/identity-validation/colombia/colombian-citizen-by-name) finds the same person — upstream recall differs by search mode.
 - Temporary source availability issues may surface as **409** (`Endpoint_out_of_service`).
 - Related: [Citizen by document](/identity-validation/colombia/colombian-citizen), [Citizen by name](/identity-validation/colombia/colombian-citizen-by-name), [Civil registry by serial](/identity/colombia-registraduria-serial).
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cedula/registraduria
+```
+
+- Query params: `documentType`, `documentNumber`

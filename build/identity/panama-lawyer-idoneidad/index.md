@@ -3,104 +3,37 @@
 > Verify a Panamanian lawyer idoneidad number.
 > Canonical docs: https://docs.verifik.co/identity/panama-lawyer-idoneidad/
 
-The **lawyer idoneidad** lookup reads the Panamanian bar certificate by number. Send `idoneidad` or the alias `licenseNumber` as 1 to 10 digits. Optional `issueDate` uses `DD-MM-YYYY`. A missing number is 409 `MissingParameter`.
-
-## What the call returns
-
-- Idoneidad number and name
-- `status`
-
-## Use cases
-
-- Confirm a lawyer before a filing.
-- Match the issue date when you have it.
-- Reject a non-numeric idoneidad.
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/pa/lawyer/idoneidad
-```
+**GET** `https://api.verifik.co/v2/pa/lawyer/idoneidad`
 
-A hit includes the lawyer name, idoneidad number, and status. An unknown number is 404 `NotFound`.
+A hit includes the lawyer name, idoneidad number, and status. An unknown number is 404 NotFound.
 
 ### Headers
 
-| Name | Value | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <your_token>` | Client JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <yourtoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Example | Description |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `idoneidad` | string | **Conditional** | `12345` | Lawyer idoneidad number, 1 to 10 digits. Alias: `licenseNumber`. One of the two is required. |
-| `issueDate` | string | No | `01-02-2010` | Optional issue date in `DD-MM-YYYY`. |
+| `idoneidad` | `string` | Conditional | — | Lawyer idoneidad number, 1 to 10 digits. Alias: licenseNumber. One of the two is required. Example: `12345`. |
+| `issueDate` | `string` | No | — | Optional issue date in DD-MM-YYYY. Example: `01-02-2010`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/pa/lawyer/idoneidad",
-  params: {
-    idoneidad: "12345",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "idoneidad": "12345",
+  "issueDate": "01-02-2010"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/pa/lawyer/idoneidad"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "idoneidad": "12345",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/pa/lawyer/idoneidad?idoneidad=12345" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Record found)
 
@@ -155,7 +88,22 @@ curl -X GET "https://api.verifik.co/v2/pa/lawyer/idoneidad?idoneidad=12345" \
 }
 ```
 
+The **lawyer idoneidad** lookup reads the Panamanian bar certificate by number. Send `idoneidad` or the alias `licenseNumber` as 1 to 10 digits. Optional `issueDate` uses `DD-MM-YYYY`. A missing number is 409 `MissingParameter`.
+
+## What the call returns
+
+- Idoneidad number and name
+- `status`
+
+## Use cases
+
+- Confirm a lawyer before a filing.
+- Match the issue date when you have it.
+- Reject a non-numeric idoneidad.
+
 ---
+
+## API Reference
 
 ### Notes
 
@@ -177,3 +125,13 @@ curl -X GET "https://api.verifik.co/v2/pa/lawyer/idoneidad?idoneidad=12345" \
 | Unknown value | `idoneidad: "999999"` | 404 NotFound when the number is unknown. |
 
 401 when the bearer token is missing or rejected.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pa/lawyer/idoneidad
+```
+
+- Query params: `idoneidad`, `issueDate`

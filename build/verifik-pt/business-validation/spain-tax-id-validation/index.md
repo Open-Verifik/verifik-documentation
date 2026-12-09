@@ -3,97 +3,37 @@
 > Validate Spanish fiscal identification codes (NIF, NIE, CIF) with cryptographic checksum validation, entity type breakdown, and VIES registration status.
 > Canonical docs: https://docs.verifik.co/verifik-pt/business-validation/spain-tax-id-validation/
 
-The **Spain Tax ID Validation API** authenticates Spanish fiscal identification codes, verifying natural citizens (*NIF*), foreign residents (*NIE*), and corporate entities (*CIF*).
-
-The service evaluates official check-digit algorithms (modulo 23 control letters for personal NIF/NIE and modulo 11 checksums for corporate CIFs), classifies the legal structure and province of incorporation, and cross-references registration in the European VIES database.
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/es/tax-id/validate
-```
+**GET** `https://api.verifik.co/v2/es/tax-id/validate`
 
 Validate a Spanish tax identifier against official cryptographic control formulas and the official tax authority database.
 
 ### Headers
 
-| Name | Value | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <token>` | Client JWT authentication token |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Parameter | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Yes** | Spanish fiscal identifier to validate (e.g., `A28015865`, `12345678Z`, `Y1234567X`). |
-| `documentType` | string | No | Explicit document classification (`NIF`, `NIE`, or `CIF`). If omitted, the service infers type automatically from syntax. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | Spanish fiscal identifier to validate (e.g., A28015865, 12345678Z, Y1234567X). |
+| `documentType` | `string` | No | — | Explicit document classification (NIF, NIE, or CIF). If omitted, the service infers type automatically from syntax. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/es/tax-id/validate",
-  params: {
-    documentNumber: "A28015865",
-    documentType: "CIF",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentNumber": "A28015865",
+  "documentType": "CIF"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/es/tax-id/validate"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>"
-}
-params = {
-    "documentNumber": "A28015865",
-    "documentType": "CIF"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/es/tax-id/validate?documentNumber=A28015865&documentType=CIF" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Valid Corporate CIF)
 
@@ -155,7 +95,13 @@ curl -X GET "https://api.verifik.co/v2/es/tax-id/validate?documentNumber=A280158
 }
 ```
 
+The **Spain Tax ID Validation API** authenticates Spanish fiscal identification codes, verifying natural citizens (*NIF*), foreign residents (*NIE*), and corporate entities (*CIF*).
+
+The service evaluates official check-digit algorithms (modulo 23 control letters for personal NIF/NIE and modulo 11 checksums for corporate CIFs), classifies the legal structure and province of incorporation, and cross-references registration in the European VIES database.
+
 ---
+
+## API Reference
 
 ### Notes
 
@@ -176,3 +122,13 @@ Use the following test parameters in Sandbox mode to simulate each response scen
 | **Invalid Check Digit** | `documentNumber: "A28015860"` | `200 OK` — `valid: false`, `expectedCheckCharacter: "5"` |
 | **Not Found** | `documentNumber: "999999999"` | `404 Not Found` — `code: "NotFound"` |
 | **Missing Parameters** | Omit `documentNumber` | `409 Conflict` — `code: "MissingParameter"` |
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/es/tax-id/validate
+```
+
+- Query params: `documentNumber`, `documentType`

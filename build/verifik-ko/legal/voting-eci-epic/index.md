@@ -3,68 +3,36 @@
 > 인도 EPIC(Voter ID)에 대한 의회구, 섹션, 투표소 세부 정보를 ECI 기반 출처와 Verifik API로 조회합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/legal/voting-eci-epic/
 
-이 엔드포인트는 유효한 **10자 EPIC**(*Elector's Photo Identity Card*)를 기준으로 유권자가 **어디에 배정되어 투표하는지** — 의회구, 지구, 섹션(part), 건물명 및 관련 위치 필드 — 를 반환합니다. 물류·지원·컴플라이언스를 위해 **투표소 맥락**이 필요할 때 [이름 조회 API](/verifik-ko/legal/epic-eci)를 보완합니다.
-
-## 이 API는 무엇을 검증하나요?
-
-API는 주어진 EPIC에 대한 선거 **위치 및 배정** 데이터를 반환합니다. 예:
-
-- **선거구 및 섹션**: 의회구(AC) 식별자, 섹션 번호·이름, 해당 시 일련번호.
-- **지리**: 출처가 노출하는 경우 지구, 주, 의회 연관 정보.
-- **투표소**: EPIC에 대해 반환된 건물명, 주소, 방/부스 세부 정보.
-- **EPIC 일치**: `documentNumber`에 완전한 유효 **10자** EPIC를 사용해야 합니다.
-
-## API 레퍼런스
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/in/epic/votacion
-```
+**GET** `https://api.verifik.co/v2/in/epic/votacion`
 
-`documentNumber`에 EPIC를 넣어 **GET** 요청을 보냅니다. 응답은 **투표 위치** 데이터에 맞춰져 있으며(`GET /v2/in/epic`의 이름 전용 프로필이 아님).
+documentNumber에 EPIC를 넣어 GET 요청을 보냅니다. 응답은 투표 위치 데이터에 맞춰져 있으며(GET /v2/in/epic의 이름 전용 프로필이 아님).
 
 ### Headers
 
-| 이름          | 값                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 이름             | 타입   | 필수     | 설명                                                                          | 예시        |
-| ---------------- | ------ | -------- | ----------------------------------------------------------------------------- | ----------- |
-| `documentType` | string | **예**   | **`EPIC`** 이어야 합니다. | `EPIC` |
-| `documentNumber` | string | **예**   | EPIC / Voter ID. **정확히 10자**(영숫자, 발급 형식)여야 합니다.            | `IHM2796746` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | EPIC 이어야 합니다. |
+| `documentNumber` | `string` | Yes | — | EPIC / Voter ID. 정확히 10자(영숫자, 발급 형식)여야 합니다. Example: `IHM2796746`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/in/epic/votacion", {
-  params: { documentType: "EPIC", documentNumber: "IHM2796746" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "documentType": "EPIC",
+  "documentNumber": "IHM2796746"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/in/epic/votacion"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "EPIC", "documentNumber": "IHM2796746"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -128,6 +96,19 @@ print(r.json())
 }
 ```
 
+이 엔드포인트는 유효한 **10자 EPIC**(*Elector's Photo Identity Card*)를 기준으로 유권자가 **어디에 배정되어 투표하는지** — 의회구, 지구, 섹션(part), 건물명 및 관련 위치 필드 — 를 반환합니다. 물류·지원·컴플라이언스를 위해 **투표소 맥락**이 필요할 때 [이름 조회 API](/verifik-ko/legal/epic-eci)를 보완합니다.
+
+## 이 API는 무엇을 검증하나요?
+
+API는 주어진 EPIC에 대한 선거 **위치 및 배정** 데이터를 반환합니다. 예:
+
+- **선거구 및 섹션**: 의회구(AC) 식별자, 섹션 번호·이름, 해당 시 일련번호.
+- **지리**: 출처가 노출하는 경우 지구, 주, 의회 연관 정보.
+- **투표소**: EPIC에 대해 반환된 건물명, 주소, 방/부스 세부 정보.
+- **EPIC 일치**: `documentNumber`에 완전한 유효 **10자** EPIC를 사용해야 합니다.
+
+## API 레퍼런스
+
 ### Notes
 
 - `documentNumber`는 **정확히 10자**여야 합니다. 잘못된 길이/형식은 `409`를 반환할 수 있습니다.
@@ -158,3 +139,13 @@ Verifik는 ECI 지향 선거 데이터를 정규화하여 단일 API 계약을 �
 ## Verifik 소개
 
 Verifik는 하나의 보안 모델 뒤에서 글로벌 신원·차량·등록부 서비스 접근을 통합하므로, 기존 Verifik 엔드포인트와 함께 인도 선거 확인을 추가할 수 있습니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/in/epic/votacion
+```
+
+- Query params: `documentType`, `documentNumber`

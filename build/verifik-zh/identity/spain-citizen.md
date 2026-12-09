@@ -3,81 +3,39 @@
 > 使用 Verifik 的 KYC API 核验西班牙个人身份。直接对接官方数据源，在数秒内完成个人数据核验。
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity/spain-citizen/
 
-Verifik 的身份核验 API 可基于政府官方数据对西班牙公民与居民进行身份核实。该接口旨在简化您的 KYC（了解您的客户）流程、防范欺诈，并轻松满足合规要求。
-
-我们专为需要快速、安全且自动化确认用户、员工或客户真实身份的企业打造此集成。
-
-## 此 API 验证哪些内容？
-
-我们的 API 直接对接官方记录，验证以下内容：
-
--   **姓名全称与证件号码**：支持 *Documento Nacional de Identidad*（DNI）与 *Número de Identidad de Extranjero*（NIE）。
--   **身份匹配**：确认所提供姓名与证件号码相符。
--   **到期日期核验**：核验证件到期日期。
-
-通过验证这些信息，您可以确信对接的人员真实存在并持有有效证件，从而显著降低身份冒用与欺诈风险。
-
-## API 参考
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/es/cedula
-```
+**GET** `https://api.verifik.co/v2/es/cedula`
 
-在官方来源核验西班牙自然人身份：需提供 **`documentType`**（`DNIES` 或 `NIE`）、无空格的 **`documentNumber`**，以及用于 `DNIES` 和不以 `X`、`Y`、`Z` 开头的 `NIE`（如 `M` 开头 NIE）的有效日期 **`expirationDate`**（`DD/MM/YYYY`）。以 `X`、`Y` 或 `Z` 开头的 `NIE` 必须提供 **`supportNumber`**（欧盟登记证明为 `C` + 8 位数字，TIE 为 `E` + 8 位数字）。适用于 **KYC**、**反欺诈**与**受监管入驻**。
+在官方来源核验西班牙自然人身份：需提供 documentType（DNIES 或 NIE）、无空格的 documentNumber，以及用于 DNIES 和不以 X、Y、Z 开头的 NIE（如 M 开头 NIE）的有效日期 expirationDate（DD/MM/YYYY）。以 X、Y 或 Z 开头的 NIE 必须提供 supportNumber（欧盟登记证明为 C + 8 位数字，TIE 为 E + 8 位数字）。适用于 KYC、反欺诈与受监管入驻。
 
-### 请求头（Headers）
+### Headers
 
-| 名称           | 取值                |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 参数（Parameters）
+### Query Parameters
 
-| 名称              | 类型    | 必填 | 描述                                          |
-| ----------------- | ------- | ---- | --------------------------------------------- |
-| `documentType`    | string  | 是   | 证件类型。允许取值：`DNIES`、`NIE`。           |
-| `documentNumber`  | string  | 是   | 证件号码，不含空格。                            |
-| `expirationDate`  | string  | 条件必填 | 有效日期，格式为 `DD/MM/YYYY`。`DNIES` 以及不以 `X`、`Y`、`Z` 开头的 `NIE`（如 `M` 开头 NIE）必填。以 `X`、`Y`、`Z` 开头的 `NIE` 不能仅凭此日期验证。 |
-| `supportNumber`   | string  | 条件必填 | 以 `X`、`Y`、`Z` 开头的 `NIE` 必填。支持格式：`C` + 8 位数字（欧盟登记证明）或 `E` + 8 位数字（居留卡 TIE）。`C` 或 `E` 后有 1–7 位数字时会在字母后补零，空格与连字符会被忽略。 |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 证件类型。允许取值：DNIES、NIE。 |
+| `documentNumber` | `string` | Yes | — | 证件号码，不含空格。 Example: `123456789`. |
+| `expirationDate` | `string` | Conditional | — | 有效日期，格式为 DD/MM/YYYY。DNIES 以及不以 X、Y、Z 开头的 NIE（如 M 开头 NIE）必填。以 X、Y、Z 开头的 NIE 不能仅凭此日期验证。 Example: `17/07/2024`. |
+| `supportNumber` | `string` | Conditional | — | 以 X、Y、Z 开头的 NIE 必填。支持格式：C + 8 位数字（欧盟登记证明）或 E + 8 位数字（居留卡 TIE）。C 或 E 后有 1–7 位数字时会在字母后补零，空格与连字符会被忽略。 |
 
-### 请求（Request）
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-// DNIES 或不以 X/Y/Z 开头的 NIE（需提供 expirationDate）
-const { data } = await axios.get("https://api.verifik.co/v2/es/cedula", {
-  params: { documentType: "DNIES", documentNumber: "123456789", expirationDate: "17/07/2024" },
-  headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-
-// 以 X/Y/Z 开头的 NIE（需提供 supportNumber：C + 8 位数字 或 E + 8 位数字）
-// params: { documentType: "NIE", documentNumber: "X1234567L", supportNumber: "E25758657" }
+```json
+{
+  "documentType": "DNIES",
+  "documentNumber": "123456789",
+  "expirationDate": "17/07/2024"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/es/cedula"
-headers = {"Content-Type": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-# DNIES 或不以 X/Y/Z 开头的 NIE（需提供 expirationDate）
-params = {"documentType": "DNIES", "documentNumber": "123456789", "expirationDate": "17/07/2024"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-
-# 以 X/Y/Z 开头的 NIE（需提供 supportNumber：C + 8 位数字 或 E + 8 位数字）
-# params = {"documentType": "NIE", "documentNumber": "X1234567L", "supportNumber": "E25758657"}
-```
-
-### 响应（Response）
+### Sample Responses
 
 #### 200
 
@@ -87,9 +45,15 @@ print(r.json())
     "documentType": "DNIES",
     "documentNumber": "123456789",
     "fullName": "Juan Pérez",
-    "names": ["Juan", "Pérez"]
+    "names": [
+      "Juan",
+      "Pérez"
+    ]
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "January 16, 2024 3:44 PM"
+  },
   "id": "ES001"
 }
 ```
@@ -130,40 +94,21 @@ print(r.json())
 }
 ```
 
-```json
-{
-  "code": "InvalidParameter",
-  "message": "supportNumber must be C or E followed by 8 digits (C + 8 digits for the EU registration certificate, E + 8 digits for the TIE)."
-}
-```
+Verifik 的身份核验 API 可基于政府官方数据对西班牙公民与居民进行身份核实。该接口旨在简化您的 KYC（了解您的客户）流程、防范欺诈，并轻松满足合规要求。
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "expirationDate is required for DNIES"
-}
-```
+我们专为需要快速、安全且自动化确认用户、员工或客户真实身份的企业打造此集成。
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n"
-}
-```
+## 此 API 验证哪些内容？
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
+我们的 API 直接对接官方记录，验证以下内容：
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [DNIES, NIE]"
-}
-```
+-   **姓名全称与证件号码**：支持 *Documento Nacional de Identidad*（DNI）与 *Número de Identidad de Extranjero*（NIE）。
+-   **身份匹配**：确认所提供姓名与证件号码相符。
+-   **到期日期核验**：核验证件到期日期。
+
+通过验证这些信息，您可以确信对接的人员真实存在并持有有效证件，从而显著降低身份冒用与欺诈风险。
+
+## API 参考
 
 ### 备注
 
@@ -200,3 +145,13 @@ print(r.json())
 
 Verifik 是覆盖拉丁美洲与欧洲的领先身份核验、合规与反欺诈平台。
 我们的 API 自动化 KYC、KYB、AML 与生物识别验证流程，将企业与哥伦比亚、墨西哥、秘鲁、智利、乌拉圭、阿根廷、巴西、西班牙及更多地区的官方数据源相连。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/es/cedula
+```
+
+- Query params: `documentType`, `documentNumber`, `expirationDate`, `supportNumber`

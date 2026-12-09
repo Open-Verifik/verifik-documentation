@@ -1,129 +1,36 @@
 # Listar temas iniciales
 
 > Recupera plantillas iniciales integradas con tema visual de Smart Report listas para previsualizar o clonar en plantillas personalizadas
-
 > Canonical docs: https://docs.verifik.co/verifik-es/smart-reports/list-theme-starters/
-Recupera las plantillas iniciales integradas con tema visual de Verifik, filtradas opcionalmente por `theme`. Cada plantilla inicial incluye `sections`, `reportTheme`, `sampleData`, propiedades de diseño de página y colores preconfigurados para que puedas lanzar diseños de reporte listos para producción sin armar árboles de secciones desde cero.
-
-En flujos de onboarding headless y agentes de IA, llama a este endpoint para elegir un punto de partida visual curado, previsualízalo de inmediato mediante [Previsualizar HTML de plantilla](/verifik-es/smart-reports/preview-template-html), personaliza colores de marca o logotipos y guarda tu propia plantilla editable mediante [Crear una plantilla de reporte](/verifik-es/smart-reports/create-a-report-template).
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/smart-report-templates/theme-starters
-```
+**GET** `https://api.verifik.co/v2/smart-report-templates/theme-starters`
 
-El proxy de Smart-Agent (`https://ai.verifik.co`) expone las mismas rutas `/v2/...` y requiere tu propio encabezado `Authorization: Bearer `.
+El proxy de Smart-Agent (https://ai.verifik.co) expone las mismas rutas /v2/... y requiere tu propio encabezado Authorization: Bearer .
 
-### Encabezados
+### Headers
 
-| Nombre        | Valor                  |
-| ------------- | ---------------------- |
-| Accept        | `application/json`     |
-| Authorization | `Bearer ` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre  | Tipo   | Requerido | Descripción                                                                                                                                                     |
-| ------- | ------ | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `theme` | string | No        | Filtro de tema opcional: `"premium_dark"`, `"light_cards"`, `"editorial"`, `"dashboard"` o `"smart_enroll_v2"` (alias de `"light_cards"`; se recomienda usar el identificador canónico `"light_cards"`). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `theme` | `string` | No | — | Filtro de tema opcional: "premium_dark", "light_cards", "editorial", "dashboard" o "smart_enroll_v2" (alias de "light_cards"; se recomienda usar el identificador canónico "light_cards"). |
 
-### Solicitud
+### Example Query
 
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const res = await fetch(
-    "https://api.verifik.co/v2/smart-report-templates/theme-starters?theme=light_cards",
-    {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(await res.json());
-}
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/smart-report-templates/theme-starters?theme=light_cards");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/smart-report-templates/theme-starters"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-r = requests.get(url, headers=headers, params={"theme": "light_cards"})
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	url := "https://api.verifik.co/v2/smart-report-templates/theme-starters?theme=light_cards"
-	req, _ := http.NewRequest("GET", url, nil)
-	req.Header.Set("Accept", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "theme": "light_cards"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-report-templates/theme-starters?theme=light_cards" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -195,6 +102,10 @@ curl -X GET "https://api.verifik.co/v2/smart-report-templates/theme-starters?the
 }
 ```
 
+Recupera las plantillas iniciales integradas con tema visual de Verifik, filtradas opcionalmente por `theme`. Cada plantilla inicial incluye `sections`, `reportTheme`, `sampleData`, propiedades de diseño de página y colores preconfigurados para que puedas lanzar diseños de reporte listos para producción sin armar árboles de secciones desde cero.
+
+En flujos de onboarding headless y agentes de IA, llama a este endpoint para elegir un punto de partida visual curado, previsualízalo de inmediato mediante [Previsualizar HTML de plantilla](/verifik-es/smart-reports/preview-template-html), personaliza colores de marca o logotipos y guarda tu propia plantilla editable mediante [Crear una plantilla de reporte](/verifik-es/smart-reports/create-a-report-template).
+
 ### Notas
 
 - `"smart_enroll_v2"` se acepta como alias de `"light_cards"`, aunque se recomienda filtrar por el ID de tema canónico `"light_cards"`.
@@ -210,3 +121,13 @@ curl -X GET "https://api.verifik.co/v2/smart-report-templates/theme-starters?the
 - [Crear una plantilla de reporte](/verifik-es/smart-reports/create-a-report-template)
 - [Previsualizar HTML de plantilla](/verifik-es/smart-reports/preview-template-html)
 - [Listar perfiles de puntaje](/verifik-es/smart-reports/list-score-profiles)
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-report-templates/theme-starters
+```
+
+- Query params: `theme`

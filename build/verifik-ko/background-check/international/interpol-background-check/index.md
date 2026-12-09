@@ -3,133 +3,37 @@
 > 본 API 엔드포인트는 개인 또는 법인의 형사 배경을 조회할 수 있도록 합니다. 정상 응답을 받으려면 문서 종류와 문서 번호를 제공해야 하며, 응답에는 자연인 및 법인의 문서 종류, 문서 번호, 이름, 성, 전체 성명 및 이름 구성 요소 등이 포함됩니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/background-check/international/interpol-background-check/
 
-## API 레퍼런스
+### Endpoint
 
-### 엔드포인트
+**GET** `https://api.verifik.co/v2/interpol`
 
-```
-https://api.verifik.co/v2/interpol
-```
+본 엔드포인트는 자연인 또는 법인에 대한 인터폴 연계 형사 배경 정보를 documentType과 documentNumber, 또는 fullName만으로 조회합니다. 정상 응답에는 신원 필드가 포함되며, 기록이 존재할 경우 매치 상세 정보가 함께 반환됩니다. 본 서비스는 안전하고 권한 있는 법 집행 및 보안 용도로 사용되도록 설계되었습니다.
 
-본 엔드포인트는 자연인 또는 법인에 대한 인터폴 연계 형사 배경 정보를 `documentType`과 `documentNumber`, 또는 `fullName`만으로 조회합니다. 정상 응답에는 신원 필드가 포함되며, 기록이 존재할 경우 매치 상세 정보가 함께 반환됩니다. 본 서비스는 안전하고 권한 있는 법 집행 및 보안 용도로 사용되도록 설계되었습니다.
+### Headers
 
-**참고:** 날짜(출생일 또는 발급일)는 `dd/mm/yyyy` 형식이어야 합니다.
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 헤더(Headers)
+### Query Parameters
 
-| 이름           | 값                  |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | No | — | 조회할 문서 종류 Example: `CC`. |
+| `documentNumber` | `string` | No | — | 조회할 문서 번호. 공백이나 점 없이 입력합니다. Example: `80251972`. |
+| `fullName` | `string` | No | — | documentType과 documentNumber 대신 개인 또는 법인의 이름을 직접 전달할 수 있습니다. |
 
-### 매개변수(Parameters)
+### Example Query
 
-> **INFO**
-지원되는 **문서 종류**의 전체 목록과 각 종류별 필수 매개변수는 [Document Types](/background-check/document-types) 가이드를 참고해 주세요.
-
-| 이름             | 형식    | 필수 | 설명                                                                                                       |
-| ---------------- | ------- | ---- | ---------------------------------------------------------------------------------------------------------- |
-| `documentType`   | string  | 아니오 | 조회할 문서 종류                                                                                           |
-| `documentNumber` | string  | 아니오 | 조회할 문서 번호. 공백이나 점 없이 입력합니다.                                                              |
-| `fullName`       | string  | 아니오 | documentType과 documentNumber 대신 개인 또는 법인의 이름을 직접 전달할 수 있습니다.                          |
-
-### 활용 사례
-
-- **형사 배경 검증:** 채용, 보안 등급 부여 또는 법적 컴플라이언스(국제 기록 포함)에 활용합니다.
-- **법 집행:** 권한 있는 기관이 인터폴 데이터를 기반으로 검증을 수행합니다.
-
-### 요청(Request)
-
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/interpol",
-  params: { documentType: "CC", documentNumber: "80251972" },
-  headers: {
-    Accept: "application/json",
-    Authorization: "jwt <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "80251972"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "JWT token"
-}
-
-conn.request("GET", "/v2/interpol?fullName=IVAN%20LUCIANO%20MARQUEZ%20MARIN%20ARANGO", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-import Foundation
-
-let headers = [
-  "Accept": "application/json",
-  "Authorization": "JWT token"
-]
-
-let request = NSMutableURLRequest(url: NSURL(string: "https://api.verifik.co/v2/interpol?fullName=IVAN%20LUCIANO%20MARQUEZ%20MARIN%20ARANGO")! as URL,
-                                        cachePolicy: .useProtocolCachePolicy,
-                                    timeoutInterval: 10.0)
-request.httpMethod = "GET"
-request.allHTTPHeaderFields = headers
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/interpol?fullName=IVAN LUCIANO MARQUEZ MARIN ARANGO', [
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'JWT token',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-### 응답(Response)
+### Sample Responses
 
 #### 200 (발견)
 
@@ -141,7 +45,13 @@ echo $response->getBody();
     "firstName": "IVAN LUCIANO MARQUEZ",
     "lastName": "MARIN ARANGO",
     "fullName": "IVAN LUCIANO MARQUEZ MARIN ARANGO",
-    "arrayName": ["IVAN", "LUCIANO", "MARQUEZ", "MARIN", "ARANGO"],
+    "arrayName": [
+      "IVAN",
+      "LUCIANO",
+      "MARQUEZ",
+      "MARIN",
+      "ARANGO"
+    ],
     "foundInInterpol": true,
     "details": {
       "totalCards": "2",
@@ -154,7 +64,9 @@ echo $response->getBody();
             }
           ],
           "weight": "0",
-          "languagesSpokenIds": ["SPA"],
+          "languagesSpokenIds": [
+            "SPA"
+          ],
           "height": "1.75",
           "sexId": "M",
           "countryOfBirthId": "CO",
@@ -184,7 +96,10 @@ echo $response->getBody();
     "firstName": "MATEO",
     "lastName": "VERIFIK",
     "fullName": "MATEO VERIFIK",
-    "arrayName": ["MATEO", "VERIFIK"],
+    "arrayName": [
+      "MATEO",
+      "VERIFIK"
+    ],
     "foundInInterpol": false,
     "details": {}
   },
@@ -214,6 +129,16 @@ echo $response->getBody();
 }
 ```
 
+> **INFO**
+지원되는 **문서 종류**의 전체 목록과 각 종류별 필수 매개변수는 [Document Types](/background-check/document-types) 가이드를 참고해 주세요.
+
+## API 레퍼런스
+
+### 활용 사례
+
+- **형사 배경 검증:** 채용, 보안 등급 부여 또는 법적 컴플라이언스(국제 기록 포함)에 활용합니다.
+- **법 집행:** 권한 있는 기관이 인터폴 데이터를 기반으로 검증을 수행합니다.
+
 ### 비고
 
 - 본 서비스는 인터폴 데이터베이스에 접근하며, 권한 있는 법 집행 및 보안 기관 전용으로 제공됩니다. 무단 사용은 엄격히 금지됩니다.
@@ -221,3 +146,13 @@ echo $response->getBody();
 - 중요한 의사결정에 활용할 경우 인터폴 공식 채널 또는 현지 당국을 통해 정보를 추가로 검증하시기 바랍니다.
 - **형사 배경 조회**: 인터폴 연계 기록을 대상으로 합니다.
 - **구조화된 응답**: 통합에 적합한 형식으로 데이터를 반환하며, 위에서 JavaScript, Python, PHP, Swift 예제를 제공합니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/interpol
+```
+
+- Query params: `documentType`, `documentNumber`, `fullName`

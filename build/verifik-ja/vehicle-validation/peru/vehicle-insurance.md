@@ -3,110 +3,34 @@
 > 本サービスは、ペルーにおける車両の保険ステータスに関する情報を提供します。保険会社名、契約開始日・終了日、車両のナンバープレート、契約番号、用途種別、車両クラス、契約ステータスなどの詳細を返します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/peru/vehicle-insurance/
 
-### エンドポイント
+### Endpoint
 
-```
-https://api.verifik.co/v2/pe/vehiculo/soat
-```
+**GET** `https://api.verifik.co/v2/pe/vehiculo/soat`
 
 本サービスは、ペルーにおける車両の保険ステータスに関する情報を提供します。保険会社名、契約開始日・終了日、車両のナンバープレート、契約番号、用途種別、車両クラス、契約ステータスなどの詳細を返します。
 
-## ヘッダー
+### Headers
 
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-## パラメーター
+### Query Parameters
 
-| 名前      | 型     | 必須 | 説明                                                                       |
-| --------- | ------ | ---- | -------------------------------------------------------------------------- |
-| `plate`   | string | はい | 照会するナンバープレート。スペースやドットを含めずに入力してください。     |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 照会するナンバープレート。スペースやドットを含めずに入力してください。 Example: `ABC123`. |
 
-## リクエスト
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/pe/vehiculo/soat',
-  params: {plate: 'ABC123'},
-    headers: {
-    Accept: 'application/json',
-    Authorization: 'jwt <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "plate": "ABC123"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/pe/vehiculo/soat?plate=", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/pe/vehiculo/soat?plate=")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/pe/vehiculo/soat?plate=');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-```
-
-## レスポンス
+### Sample Responses
 
 #### 200
 
@@ -141,8 +65,8 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -150,8 +74,8 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-"code": "MissingParameter",
-"message": "missing plate\n"
+  "code": "MissingParameter",
+  "message": "missing plate\n"
 }
 ```
 
@@ -174,3 +98,13 @@ catch(HTTP_Request2_Exception $e) {
 - ✅ SBS 保険会社コード
 - ✅ 警察管理日
 - ✅ Verifik.co による認証済みレスポンス
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pe/vehiculo/soat
+```
+
+- Query params: `plate`

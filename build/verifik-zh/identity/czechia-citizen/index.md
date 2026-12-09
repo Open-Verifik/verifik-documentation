@@ -3,110 +3,37 @@
 > 捷克公民身份与个体经营者核验按该标识（ICOCZ）的官方来源核验个人或个体经营者。请将该号码作为 `documentNumber` 发送。当开户需要法定姓名、登记状态以及来源公布的身份属性时使用。
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity/czechia-citizen/
 
-**捷克公民身份与个体经营者核验**按该标识（ICOCZ）的官方来源核验个人或个体经营者。请将该号码作为 `documentNumber` 发送。当开户需要法定姓名、登记状态以及来源公布的身份属性时使用。
+### Endpoint
 
-`documentNumber` 为必填。`documentType` 默认为 `ICOCZ`。省略即使用该默认值，也可以显式发送 `ICOCZ`。
+**GET** `https://api.verifik.co/v2/cz/citizen`
 
-## 登记机关返回的内容
+使用 documentNumber 查询捷克的官方身份与个体经营者来源。documentType 选择标识种类（ICOCZ）。成功响应包含法定姓名、登记状态、所发送的标识，以及来源公布的官方身份属性。用于个人或个体经营者的 KYC 开户。下方示例展示这些字段。实际值来自官方来源。
 
-- 个人或个体经营者的法定姓名
-- 登记状态
-- 所查询的标识
-- 来源公布的官方身份属性
+### Headers
 
-## 使用场景
-
-- 在开户时确认捷克的个体经营者或已登记个人。
-- 将档案中的法定姓名与官方标识核对。
-- 保存登记状态以及官方来源公布的身份属性。
-
----
-
-## API 参考
-
-### 端点
-
-```http
-GET https://api.verifik.co/v2/cz/citizen
-```
-
-使用 `documentNumber` 查询捷克的官方身份与个体经营者来源。`documentType` 选择标识种类（ICOCZ）。成功响应包含法定姓名、登记状态、所发送的标识，以及来源公布的官方身份属性。用于个人或个体经营者的 KYC 开户。下方示例展示这些字段。实际值来自官方来源。
-
-### 请求头
-
-| 名称 | 值 | 说明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | 请求格式 |
-| Accept | `application/json` | 响应格式 |
-| Authorization | `Bearer <your_token>` | 客户端 JWT 认证令牌 |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <yourtoken>` | Yes |
 
-### 参数
+### Query Parameters
 
-| 名称 | 类型 | 必填 | 示例 | 说明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **是** | `27082440` | 个人或个体经营者的官方身份或纳税人号码（ICOCZ）。 |
-| `documentType` | string | 否 | `ICOCZ` | 证件类型标识。默认值为 `ICOCZ`。 |
+| `documentNumber` | `string` | Yes | — | 个人或个体经营者的官方身份或纳税人号码（ICOCZ）。 Example: `27082440`. |
+| `documentType` | `string` | No | — | 证件类型标识。默认值为 ICOCZ。 |
 
----
+### Example Query
 
-### 请求
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/cz/citizen",
-  params: {
-    documentType: "ICOCZ",
-    documentNumber: "27082440",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "ICOCZ",
+  "documentNumber": "27082440"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/cz/citizen"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "ICOCZ",
-    "documentNumber": "27082440",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/cz/citizen?documentType=ICOCZ&documentNumber=27082440" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### 响应
+### Sample Responses
 
 #### 200 (查有记录)
 
@@ -166,7 +93,26 @@ curl -X GET "https://api.verifik.co/v2/cz/citizen?documentType=ICOCZ&documentNum
 }
 ```
 
+**捷克公民身份与个体经营者核验**按该标识（ICOCZ）的官方来源核验个人或个体经营者。请将该号码作为 `documentNumber` 发送。当开户需要法定姓名、登记状态以及来源公布的身份属性时使用。
+
+`documentNumber` 为必填。`documentType` 默认为 `ICOCZ`。省略即使用该默认值，也可以显式发送 `ICOCZ`。
+
+## 登记机关返回的内容
+
+- 个人或个体经营者的法定姓名
+- 登记状态
+- 所查询的标识
+- 来源公布的官方身份属性
+
+## 使用场景
+
+- 在开户时确认捷克的个体经营者或已登记个人。
+- 将档案中的法定姓名与官方标识核对。
+- 保存登记状态以及官方来源公布的身份属性。
+
 ---
+
+## API 参考
 
 ### 备注
 
@@ -189,3 +135,13 @@ curl -X GET "https://api.verifik.co/v2/cz/citizen?documentType=ICOCZ&documentNum
 | **未知号码** | `documentNumber: "000000000"` | 登记机关没有该号码的记录时返回 404 `NotFound`。 |
 
 缺少或拒绝 bearer 令牌时返回 401。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cz/citizen
+```
+
+- Query params: `documentNumber`, `documentType`

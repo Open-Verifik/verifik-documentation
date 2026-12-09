@@ -3,6 +3,65 @@
 > Vérifiez le RUN/RUT chilien : nom et identité auprès du registre civil officiel pour KYC et conformité.
 > Canonical docs: https://docs.verifik.co/verifik-fr/identity/chile/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/cl/cedula`
+
+Vérifiez la pièce d'identité nationale chilienne (RUN/RUT) : confirmez le nom et les champs d'identité contre les sources officielles du registre civil pour le KYC, l'onboarding et la prévention de la fraude.
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Valeur autorisée : RUN. |
+| `documentNumber` | `string` | Yes | — | Valeur du RUN sans espaces ni séparateurs. Example: `212957739`. |
+
+### Example Query
+
+```json
+{
+  "documentType": "RUN",
+  "documentNumber": "212957739"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentType": "RUN",
+    "documentNumber": "212957739",
+    "firstName": "Carlos",
+    "lastName": "Rodríguez",
+    "fullName": "Carlos Rodríguez"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "January 16, 2024 3:44 PM"
+  },
+  "id": "CL001"
+}
+```
+
+#### 400
+
+```json
+{
+  "message": "Invalid RUN number",
+  "code": "INVALID_RUN"
+}
+```
+
 L'API de vérification d'identité de Verifik vous permet d'authentifier les citoyens chiliens à partir du Rôle Unique National (RUN). Elle est conçue pour fluidifier vos processus KYC (Know Your Customer), prévenir la fraude et vous assurer de respecter sans effort toutes les exigences réglementaires.
 
 Nous avons construit cette intégration pour les entreprises qui ont besoin d'un moyen rapide, sécurisé et automatisé de confirmer la véritable identité de leurs utilisateurs, employés ou clients.
@@ -17,81 +76,6 @@ Notre API se connecte directement aux registres officiels pour valider :
 En vérifiant ces éléments, vous pouvez avoir la certitude que la personne avec qui vous traitez existe et possède un document valide, ce qui réduit considérablement les risques d'usurpation d'identité et de fraude.
 
 ## Référence de l'API
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/cl/cedula
-```
-
-Vérifiez la pièce d'identité nationale chilienne (RUN/RUT) : confirmez le nom et les champs d'identité contre les sources officielles du registre civil pour le KYC, l'onboarding et la prévention de la fraude.
-
-### En-têtes (Headers)
-
-| Nom | Valeur |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Paramètres
-
-| Nom | Type | Requis | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | **Oui** | Valeur autorisée : `RUN`. |
-| `documentNumber` | string | **Oui** | Valeur du RUN sans espaces ni séparateurs. |
-
-### Requête (Request)
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/cl/cedula", {
-  params: { documentType: "RUN", documentNumber: "212957739" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/cl/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "RUN", "documentNumber": "212957739"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Réponse (Response)
-
-#### 200
-
-```json
-{
-  "data": {
-    "documentType": "RUN",
-    "documentNumber": "212957739",
-    "firstName": "Carlos",
-    "lastName": "Rodríguez",
-    "fullName": "Carlos Rodríguez"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "CL001"
-}
-```
-
-#### 400
-
-```json
-{
-  "message": "Invalid RUN number",
-  "code": "INVALID_RUN"
-}
-```
 
 ### Notes
 
@@ -127,3 +111,13 @@ Notre service est surveillé 24h/24 et 7j/7 et offre des contrôles d'accès bas
 
 Verifik est une plateforme leader pour la vérification d'identité, la conformité et la prévention de la fraude en Amérique latine.
 Nos API automatisent les processus KYC, KYB, AML et de validation biométrique, en connectant les entreprises à des sources de données officielles en Colombie, au Mexique, au Pérou, au Chili, en Uruguay, en Argentine et au-delà.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/cedula
+```
+
+- Query params: `documentType`, `documentNumber`

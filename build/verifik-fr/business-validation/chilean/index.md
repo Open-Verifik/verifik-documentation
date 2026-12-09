@@ -3,129 +3,36 @@
 > Consultation d'entreprise par RUT : raison sociale, activités et données officielles pour KYB.
 > Canonical docs: https://docs.verifik.co/verifik-fr/business-validation/chilean/
 
-L'API de vérification d'entreprise de Verifik vous permet d'authentifier les sociétés chiliennes à partir des données officielles du gouvernement. Elle est conçue pour fluidifier vos processus KYB (Know Your Business), prévenir la fraude et vous assurer de respecter sans effort toutes les exigences réglementaires.
-
-Nous avons construit cette intégration pour les entreprises qui ont besoin d'un moyen rapide, sécurisé et automatisé de confirmer la légitimité de sociétés, partenaires ou fournisseurs.
-
-Ce service vous permet d'obtenir les informations d'une société au Chili en fournissant son type et son numéro de document. La réponse retourne le nom de la société, sa catégorie d'activité, sa sous-catégorie et son activité, ainsi que la liste des services pour lesquels elle est habilitée à opérer.
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/cl/company
-```
+**GET** `https://api.verifik.co/v2/cl/company`
 
 Recherchez les sociétés chiliennes par RUT : raison sociale, catégorie d'activité, secteur et lignes de service autorisées à partir des données officielles, pour le KYB et la diligence fournisseurs.
 
-### En-têtes (Headers)
+### Headers
 
-| Nom            | Valeur              |
-| -------------- | ------------------- |
-| Accept         | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Paramètres
+### Query Parameters
 
-| Nom              | Type   | Requis  | Description                                                                                                                                | Exemple        |
-| ---------------- | ------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------- |
-| `documentType`   | string | **Oui** | Type de document. Valeur autorisée : RUT.                                                                                                  | `RUT`          |
-| `documentNumber` | string | **Oui** | RUT de la société à interroger ; saisissez ce paramètre avec les points et tirets tels qu'établis par la documentation officielle.         | `33516727409`  |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Type de document. Valeur autorisée : RUT. |
+| `documentNumber` | `string` | Yes | — | RUT de la société à interroger ; saisissez ce paramètre avec les points et tirets tels qu'établis par la documentation officielle. Example: `33516727409`. |
 
-### Requête (Request)
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/cl/company',
-  params: {
-    documentType: 'RUT',
-    documentNumber: '212957739'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <votre_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "RUT",
+  "documentNumber": "212957739"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <votre_token>'
-}
-conn.request("GET", "/v2/cl/company?documentType=RUT&documentNumber=212957739", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/cl/company?documentType=RUT&documentNumber=212957739');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setHeader('Accept', 'application/json');
-$request->setHeader('Authorization', 'Bearer <votre_token>');
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/cl/company?documentType=RUT&documentNumber=212957739")!,
-                         timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-request.setValue("application/json", forHTTPHeaderField: "Accept")
-request.setValue("Bearer <votre_token>", forHTTPHeaderField: "Authorization")
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-### Réponse (Response)
+### Sample Responses
 
 #### 200
 
@@ -181,6 +88,9 @@ task.resume()
   "message": "missing documentType\n. missing documentNumber\n"
 }
 ```
+
+#### 409 (2)
+
 ```json
 {
   "code": "MissingParameter",
@@ -197,7 +107,11 @@ task.resume()
 }
 ```
 
----
+L'API de vérification d'entreprise de Verifik vous permet d'authentifier les sociétés chiliennes à partir des données officielles du gouvernement. Elle est conçue pour fluidifier vos processus KYB (Know Your Business), prévenir la fraude et vous assurer de respecter sans effort toutes les exigences réglementaires.
+
+Nous avons construit cette intégration pour les entreprises qui ont besoin d'un moyen rapide, sécurisé et automatisé de confirmer la légitimité de sociétés, partenaires ou fournisseurs.
+
+Ce service vous permet d'obtenir les informations d'une société au Chili en fournissant son type et son numéro de document. La réponse retourne le nom de la société, sa catégorie d'activité, sa sous-catégorie et son activité, ainsi que la liste des services pour lesquels elle est habilitée à opérer.
 
 ## Que valide cette API ?
 
@@ -238,3 +152,13 @@ Notre service est surveillé 24h/24 et 7j/7 et offre des contrôles d'accès bas
 
 Verifik est une plateforme leader pour la vérification d'identité, la conformité et la prévention de la fraude en Amérique latine.
 Nos API automatisent les processus KYC, KYB, AML et de validation biométrique, en connectant les entreprises à des sources de données officielles en Colombie, au Mexique, au Pérou, au Chili, en Uruguay, en Argentine, au Brésil et au-delà.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/company
+```
+
+- Query params: `documentType`, `documentNumber`

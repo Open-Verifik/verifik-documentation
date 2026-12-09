@@ -5,5 +5,11 @@
 
 SmartCheck 是 Verifik 的验证目录。搜索官方数据源、查看必填字段，并通过门户、REST API、SmartBatch、SmartReports 或 MCP 使用相同服务。
 
-> **TIP: 目录自动同步**
-该矩阵会在文档构建时根据导航结构重新生成，新记录的端点会自动显示。
+    **体验验证目录**
+    打开 SmartCheck API 调试台，选择接口并使用你的账户凭据即时测试。
+
+  [打开 SmartCheck →](https://ai.verifik.co/postman)
+
+    - [SmartCheck](https://ai.verifik.co/postman): 打开 SmartCheck API 调试台，选择接口并使用你的账户凭据即时测试。
+
+    - [API Reference](/verifik-zh/api-reference/overview/): 240+ Standalone APIs, SmartEnroll, SmartAccess, SmartBatch & SmartReports.

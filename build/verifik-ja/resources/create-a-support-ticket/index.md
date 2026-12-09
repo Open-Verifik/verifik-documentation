@@ -1,106 +1,56 @@
 # Create a Support Ticket
 
 > Create a new support ticket for customer support
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/create-a-support-ticket/
+
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/support-tickets`
 
 This endpoint allows you to create a new support ticket for customer support and issue tracking.
 
-#### headers
+### Headers
 
-| Name          | Value                        |
-| ------------- | ---------------------------- |
-| Content-Type  | `application/json`           |
-| Authorization | `Bearer {YOUR_ACCESS_TOKEN}` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer {YOURACCESSTOKEN}` | Yes |
 
-#### body parameters
+### Body Parameters
 
-#### `title`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `title` | `string` | Yes | — | The title or subject of the support ticket. Example: `API Integration Issue`. |
+| `description` | `string` | Yes | — | Detailed description of the issue or request. |
+| `priority` | `string` | Yes | — | Priority level: low, medium, high, urgent |
+| `category` | `string` | Yes | — | Category: technical, billing, account, feature_request, general |
+| `tags` | `array of string` | No | — | Array of tags for categorizing the ticket. |
 
-**Type:** string
-**Required:** Yes
+### Example Request Body
 
-The title or subject of the support ticket.
-
-#### `description`
-
-**Type:** string
-**Required:** Yes
-
-Detailed description of the issue or request.
-
-#### `priority`
-
-**Type:** string
-**Required:** Yes
-
-Priority level: `low`, `medium`, `high`, `urgent`
-
-#### `category`
-
-**Type:** string
-**Required:** Yes
-
-Category: `technical`, `billing`, `account`, `feature_request`, `general`
-
-#### `tags`
-
-**Type:** array of string
-**Required:** No
-
-Array of tags for categorizing the ticket.
-
-#### `attachments`
-
-**Type:** array of object
-**Required:** No
-
-Array of file attachments.
-
-### Request Example
-
-#### Node.js
-
-```javascript
-const axios = require("axios");
-
-const config = {
-  method: "post",
-  url: "https://api.verifik.co/v2/support-tickets",
-  headers: {
-    "Content-Type": "application/json",
-    "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-  },
-  data: {
-    title: "API Integration Issue",
-    description: "Having trouble integrating the biometric validation API. Getting 401 errors when trying to authenticate.",
-    priority: "high",
-    category: "technical",
-    tags: ["api", "authentication", "biometric"],
-    attachments: [
-      {
-        filename: "error_logs.txt",
-        url: "https://storage.verifik.co/attachments/error_logs.txt",
-        size: 1024,
-        type: "text/plain"
-      }
-    ]
-  }
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
+```json
+{
+  "title": "API Integration Issue",
+  "description": "Having trouble integrating the biometric validation API. Getting 401 errors when trying to authenticate.",
+  "priority": "high",
+  "category": "technical",
+  "tags": [
+    "api",
+    "authentication",
+    "biometric"
+  ],
+  "attachments": [
+    {
+      "filename": "error_logs.txt",
+      "url": "https://storage.verifik.co/attachments/error_logs.txt",
+      "size": 1024,
+      "type": "text/plain"
+    }
+  ]
+}
 ```
 
-### Response Example
+### Sample Responses
 
 #### 200 OK
 
@@ -132,7 +82,11 @@ axios.request(config)
         "type": "text/plain"
       }
     ],
-    "tags": ["api", "authentication", "biometric"],
+    "tags": [
+      "api",
+      "authentication",
+      "biometric"
+    ],
     "resolution": null,
     "createdAt": "2024-01-15T10:30:00Z",
     "updatedAt": "2024-01-15T10:30:00Z",
@@ -150,9 +104,21 @@ axios.request(config)
 }
 ```
 
+#### Error (2)
+
 ```json
 {
   "error": "Invalid priority level",
   "message": "INVALID_PRIORITY"
 }
 ```
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/support-tickets
+```
+
+- Body params: `title`, `description`, `priority`, `category`, `tags`

@@ -4,6 +4,7 @@ title: "Colombia — Sanciones del sector solidario"
 description: "Lee sanciones de Supersolidaria para una cooperativa o persona. Una ausencia limpia es HTTP 200 con isSanctioned en false."
 sidebar_label: "🇨🇴 Colombia — Sanciones solidarias"
 slug: "/business-validation/colombia-solidarity-sanctions"
+hide_table_of_contents: true
 keywords:
   - "v2/co/supersolidaria/sanciones"
   - "/v2/co/supersolidaria/sanciones"
@@ -13,10 +14,126 @@ keywords:
   - "colombia_api_supersolidaria_sanciones"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Colombia — Sanciones del sector solidario
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/supersolidaria/sanciones"
+	title="Colombia — Sanciones del sector solidario"
+	summary="Un acierto incluye sanctionsCount y matches. Una ausencia limpia es HTTP 200 con isSanctioned en false."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato de la solicitud"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato de la respuesta"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <tutoken>",
+			"required": true,
+			"description": "JWT del cliente"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "NIT o número. Alias nit.",
+			"example": "900123456"
+		},
+		{
+			"name": "businessName",
+			"type": "string",
+			"required": "conditional",
+			"description": "Nombre. Alias companyName y fullName.",
+			"example": "EJEMPLO SAS"
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "Opcional: NIT, CC, CE, PAS, TI.",
+			"example": "NIT"
+		}
+	]}
+	sampleQuery={{"documentNumber":"900555111","businessName":"EJEMPLO SAS","documentType":"NIT"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Registro encontrado)",
+			"body": {
+				"data": {
+					"documentNumber": "900555111",
+					"businessName": "COOPERATIVA EJEMPLO",
+					"isSanctioned": true,
+					"status": "SANCIONADO",
+					"sanctionsCount": 1
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (Parámetro faltante)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "Either documentNumber/nit or businessName/fullName must be provided."
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-2",
+			"label": "200 (Sin coincidencia)",
+			"body": {
+				"data": {
+					"documentNumber": "800000111",
+					"isSanctioned": false,
+					"status": "SIN SANCIONES REGISTRADAS",
+					"sanctionsCount": 0,
+					"matches": []
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (No autorizado)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (Fuente no disponible)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official source is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 La consulta de **sanciones solidarias** lee el boletín de sancionados de Supersolidaria. Envíe un número o un nombre. `isSanctioned` es true solo si hay una sanción. Una ausencia limpia es HTTP 200 con `isSanctioned` en false, `sanctionsCount` 0 y estado `SIN SANCIONES REGISTRADAS`. Esta ruta no responde 404 por esa ausencia.
 
@@ -35,168 +152,6 @@ La consulta de **sanciones solidarias** lee el boletín de sancionados de Supers
 ---
 
 ## Referencia de la API
-
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/co/supersolidaria/sanciones
-```
-
-Un acierto incluye `sanctionsCount` y `matches`. Una ausencia limpia es HTTP 200 con `isSanctioned` en false.
-
-### Headers
-
-| Nombre | Valor | Descripción |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato de la solicitud |
-| Accept | `application/json` | Formato de la respuesta |
-| Authorization | `Bearer <tu_token>` | JWT del cliente |
-
-### Parameters
-
-| Nombre | Tipo | Requerido | Ejemplo | Descripción |
-| :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Condicional** | `900123456` | NIT o número. Alias `nit`. |
-| `businessName` | string | **Condicional** | `EJEMPLO SAS` | Nombre. Alias `companyName` y `fullName`. |
-| `documentType` | string | No | `NIT` | Opcional: `NIT`, `CC`, `CE`, `PAS`, `TI`. |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/supersolidaria/sanciones",
-  params: {
-    documentNumber: "900555111",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/supersolidaria/sanciones"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "900555111",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/supersolidaria/sanciones?documentNumber=900555111" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (Registro encontrado)">
-
-```json
-{
-  "data": {
-    "documentNumber": "900555111",
-    "businessName": "COOPERATIVA EJEMPLO",
-    "isSanctioned": true,
-    "status": "SANCIONADO",
-    "sanctionsCount": 1
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Parámetro faltante)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "Either documentNumber/nit or businessName/fullName must be provided."
-}
-```
-
-</TabItem>
-<TabItem value="200-miss" label="200 (Sin coincidencia)">
-
-```json
-{
-  "data": {
-    "documentNumber": "800000111",
-    "isSanctioned": false,
-    "status": "SIN SANCIONES REGISTRADAS",
-    "sanctionsCount": 0,
-    "matches": []
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (No autorizado)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (Fuente no disponible)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official source is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### Notas
 
@@ -218,3 +173,16 @@ curl -X GET "https://api.verifik.co/v2/co/supersolidaria/sanciones?documentNumbe
 | Valor desconocido | `documentNumber: "800000111"` | 200 con isSanctioned en false. La ausencia limpia no es 404. |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/supersolidaria/sanciones
+```
+
+- Query params: `documentNumber`, `businessName`, `documentType`
+
+</details>

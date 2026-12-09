@@ -3,6 +3,7 @@ id: create-a-manual-phone-validation
 title: Créer une Phone Validation manuelle
 slug: /resources/create-a-manual-phone-validation
 description: Envoyez un OTP SMS ou WhatsApp autonome sans projet (Smart Tools / API)
+hide_table_of_contents: true
 keywords:
   - v2/phone-validations/manual
   - /v2/phone-validations/manual
@@ -16,42 +17,97 @@ keywords:
   - smart tools sms
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### Endpoint
+# Créer une Phone Validation manuelle
 
-```
-POST https://api.verifik.co/v2/phone-validations/manual
-```
-
-Crée une Phone Validation **autonome** et envoie un OTP par SMS ou WhatsApp. Aucun `project` ni `projectFlow` n'est requis. C'est le même endpoint utilisé par **Smart Tools → WhatsApp / SMS Messages**.
-
-Après un envoi réussi, continuez avec [Valider une Phone Validation](/verifik-fr/resources/validate-a-phone-validation).
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/phone-validations/manual"
+	title="Créer une Phone Validation manuelle"
+	summary="Crée une Phone Validation autonome et envoie un OTP par SMS ou WhatsApp. Aucun project ni projectFlow n'est requis. C'est le même endpoint utilisé par Smart Tools → WhatsApp / SMS Messages."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer {YOURACCESSTOKEN}",
+			"required": true,
+			"description": ""
+		}
+	]}
+	bodyParams={[
+		{
+			"name": "phone",
+			"type": "string",
+			"required": true,
+			"description": "Numéro national uniquement (les espaces sont supprimés). N'incluez pas l'indicatif ici.",
+			"example": "3001234567"
+		},
+		{
+			"name": "countryCode",
+			"type": "string",
+			"required": true,
+			"description": "Indicatif commençant par + (ex. +57). Envoyez-le toujours ; affichez-le à l'utilisateur avec le téléphone (ex. +57 3001234567).",
+			"example": "+57"
+		},
+		{
+			"name": "phoneGateway",
+			"type": "string",
+			"required": true,
+			"description": "sms ou whatsapp.",
+			"example": "whatsapp"
+		},
+		{
+			"name": "title",
+			"type": "string",
+			"required": false,
+			"description": "Nom de l'entreprise / de l'expéditeur dans le modèle (1–15 caractères). Par défaut, le nom de votre client. Utilisé par WhatsApp flow2 et le texte SMS.",
+			"example": "Company ABC"
+		},
+		{
+			"name": "language",
+			"type": "string",
+			"required": false,
+			"description": "Langue du modèle (en, es, …). Sélectionne flow2_en / flow2_es lorsque whatsappTemplate est flow2.",
+			"example": "en"
+		},
+		{
+			"name": "whatsappTemplate",
+			"type": "string",
+			"required": false,
+			"description": "WhatsApp uniquement. authentication (défaut) ou flow2. Ignoré pour SMS."
+		},
+		{
+			"name": "force",
+			"type": "boolean",
+			"required": false,
+			"description": "Lorsque true, contourne le délai de renvoi d'environ 2 minutes pour le même téléphone + passerelle. À utiliser pour une action explicite « Renvoyer »."
+		},
+		{
+			"name": "ipAddress",
+			"type": "string",
+			"required": false,
+			"description": "IP client optionnelle pour l'audit."
+		}
+	]}
+	sampleBody={{
+		"phone": "3001234567",
+		"countryCode": "+57",
+		"phoneGateway": "whatsapp",
+		"title": "Company ABC",
+		"language": "en"
+	}}
+/>
 
 :::info Facturation
 Les crédits sont vérifiés **avant** l'envoi du message, selon les tarifs SMS/WhatsApp par pays. Vous n'êtes facturé que lorsque l'OTP est effectivement délivré (`sent: true`).
 :::
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer {YOUR_ACCESS_TOKEN}` |
-
-### Body parameters
-
-| Parameter | Type | Required | Description |
-| --- | --- | --- | --- |
-| `phone` | string | Yes | Numéro national uniquement (les espaces sont supprimés). N'incluez pas l'indicatif ici. |
-| `countryCode` | string | Yes | Indicatif commençant par `+` (ex. `+57`). Envoyez-le toujours ; affichez-le à l'utilisateur avec le téléphone (ex. `+57 3001234567`). |
-| `phoneGateway` | string | Yes | `sms` ou `whatsapp`. |
-| `title` | string | No | Nom de l'entreprise / de l'expéditeur dans le modèle (1–15 caractères). Par défaut, le nom de votre client. Utilisé par WhatsApp `flow2` et le texte SMS. |
-| `language` | string | No | Langue du modèle (`en`, `es`, …). Sélectionne `flow2_en` / `flow2_es` lorsque `whatsappTemplate` est `flow2`. |
-| `whatsappTemplate` | string | No | WhatsApp uniquement. `authentication` (**défaut**) ou `flow2`. Ignoré pour SMS. |
-| `force` | boolean | No | Lorsque `true`, contourne le délai de renvoi d'environ 2 minutes pour le même téléphone + passerelle. À utiliser pour une action explicite « Renvoyer ». |
-| `ipAddress` | string | No | IP client optionnelle pour l'audit. |
 
 ### Modèles WhatsApp
 
@@ -70,102 +126,6 @@ Les crédits sont vérifiés **avant** l'envoi du message, selon les tarifs SMS/
   "whatsappTemplate": "flow2"
 }
 ```
-
-### Exemples de requête
-
-<Tabs groupId="language">
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X POST "https://api.verifik.co/v2/phone-validations/manual" \
-  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "phone": "3001234567",
-    "countryCode": "+57",
-    "phoneGateway": "whatsapp",
-    "title": "Company ABC",
-    "language": "en"
-  }'
-```
-
-</TabItem>
-<TabItem value="nodejs" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.post(
-  "https://api.verifik.co/v2/phone-validations/manual",
-  {
-    phone: "3001234567",
-    countryCode: "+57",
-    phoneGateway: "whatsapp",
-    title: "Company ABC",
-    language: "en",
-  },
-  {
-    headers: {
-      Authorization: "Bearer YOUR_ACCESS_TOKEN",
-      "Content-Type": "application/json",
-    },
-  }
-);
-
-console.log(data);
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-response = requests.post(
-    "https://api.verifik.co/v2/phone-validations/manual",
-    headers={
-        "Authorization": "Bearer YOUR_ACCESS_TOKEN",
-        "Content-Type": "application/json",
-    },
-    json={
-        "phone": "3001234567",
-        "countryCode": "+57",
-        "phoneGateway": "whatsapp",
-        "title": "Company ABC",
-        "language": "en",
-    },
-)
-
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="php" label="PHP">
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('POST', 'https://api.verifik.co/v2/phone-validations/manual', [
-  'headers' => [
-    'Authorization' => 'Bearer YOUR_ACCESS_TOKEN',
-    'Content-Type' => 'application/json',
-  ],
-  'json' => [
-    'phone' => '3001234567',
-    'countryCode' => '+57',
-    'phoneGateway' => 'whatsapp',
-    'title' => 'Company ABC',
-    'language' => 'en',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-</TabItem>
-</Tabs>
 
 ### Réponse de succès
 
@@ -218,3 +178,16 @@ Affichez la destination comme **`countryCode` + `phone` national** (ex. `+57 300
 ### Étape suivante
 
 Vérifiez le code avec [`PUT /v2/phone-validations`](/verifik-fr/resources/validate-a-phone-validation).
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/phone-validations/manual
+```
+
+- Body params: `phone`, `countryCode`, `phoneGateway`, `title`, `language`, `whatsappTemplate`, `force`, `ipAddress`
+
+</details>

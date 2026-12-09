@@ -1,85 +1,58 @@
 # RUNT — Veículo por VIN
 
 > Consulta histórico e dados técnicos do veículo no RUNT Colômbia usando o VIN.
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/runt-vehicle-by-vin/
-## O que a API retorna?
-
-- Seguradora e tipo de apólices (Responsabilidade Civil Contratual ou Extracontratual, não compreensiva / todo risco).
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/runt/vehicle-by-vin
-```
+**GET** `https://api.verifik.co/v2/co/runt/vehicle-by-vin`
 
-Envie o **`vin`** na **query** para obter o **histórico ampliado e o relatório técnico** do veículo no **RUNT** colombiano. Útil quando não há placa ou para conferir identidade do veículo em vistorias.
+Envie o vin na query para obter o histórico ampliado e o relatório técnico do veículo no RUNT colombiano. Útil quando não há placa ou para conferir identidade do veículo em vistorias.
 
-### Cabeçalhos
+### Headers
 
-| Nome | Valor |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parâmetros
+### Query Parameters
 
-| Nome | Tipo | Obrigatório | Descrição |
-| --- | --- | --- | --- |
-| `vin` | string | Sim | VIN de **17 caracteres** (sem espaços; conforme cadastro no RUNT). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `vin` | `string` | Yes | — | VIN de 17 caracteres (sem espaços; conforme cadastro no RUNT). Example: `JTEBH9FJ7DK091425`. |
 
-### Requisição
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/runt/vehicle-by-vin", {
-	params: { vin: "JTEBH9FJ7DK091425" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
+```json
+{
+  "vin": "JTEBH9FJ7DK091425"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/runt/vehicle-by-vin"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"vin": "JTEBH9FJ7DK091425"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Resposta
+### Sample Responses
 
 #### 200
 
 ```json
 {
-	"data": {
-		"informacionGeneral": {
-			"estadoDelVehiculo": "ACTIVO",
-			"marca": "TOYOTA",
-			"linea": "PRADO",
-			"modelo": "2013",
-			"noVin": "JTEBH9FJ7DK091425",
-			"noPlaca": "NET603",
-			"organismoTransito": "SECRETARIA DISTRITAL DE MOVILIDAD DE BOGOTA"
-		},
-		"vin": "JTEBH9FJ7DK091425"
-	},
-	"signature": {
-		"message": "Certified by Verifik.co",
-		"dateTime": "October 10, 2025 8:12 PM"
-	},
-	"id": "BJ24Z"
+  "data": {
+    "informacionGeneral": {
+      "estadoDelVehiculo": "ACTIVO",
+      "marca": "TOYOTA",
+      "linea": "PRADO",
+      "modelo": "2013",
+      "noVin": "JTEBH9FJ7DK091425",
+      "noPlaca": "NET603",
+      "organismoTransito": "SECRETARIA DISTRITAL DE MOVILIDAD DE BOGOTA"
+    },
+    "vin": "JTEBH9FJ7DK091425"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "October 10, 2025 8:12 PM"
+  },
+  "id": "BJ24Z"
 }
 ```
 
@@ -87,8 +60,8 @@ print(r.json())
 
 ```json
 {
-	"code": "NotFound",
-	"message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -96,13 +69,27 @@ print(r.json())
 
 ```json
 {
-	"code": "MissingParameter",
-	"message": "missing vin"
+  "code": "MissingParameter",
+  "message": "missing vin"
 }
 ```
+
+## O que a API retorna?
+
+- Seguradora e tipo de apólices (Responsabilidade Civil Contratual ou Extracontratual, não compreensiva / todo risco).
 
 ### Observações
 
 - O **VIN** é o identificador alfanumérico de **17 caracteres** do veículo.
 - A resposta pode incluir blocos como informações gerais, SOAT e histórico de inspeção, conforme retorno do **RUNT**.
 - **`ACTIVO`** indica veículo com registro válido (exemplo).
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/runt/vehicle-by-vin
+```
+
+- Query params: `vin`

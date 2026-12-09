@@ -3,7 +3,11 @@ id: panama
 title: 🇵🇦 파나마 국민(CCPA)
 description: 파나마 CCPA 신분증 데이터(문서와 이름)를 검증하여 KYC 및 사기 방지에 활용합니다.
 slug: /identity/panama
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,12 +23,107 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # 파나마 신원 검증
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/pa/cedula"
+	title="🇵🇦 파나마 국민(CCPA)"
+	summary="파나마 CCPA(*Cédula de Identidad Personal*) 데이터를 검증합니다. documentType(CCPA)와 정규화된 documentNumber를 전달하면, KYC, 고객 온보딩, 사기 통제에 활용할 수 있도록 신원 기록의 일치 여부를 응답으로 확인합니다."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "문서 종류. 허용 값: CCPA.",
+			"example": "CCPA"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "정규화 후 완전한 파나마 cédula. 아래 허용되는 documentNumber 형식 참고.",
+			"example": "8-1251-1829"
+		}
+	]}
+	sampleQuery={{"documentType":"CCPA","documentNumber":"8-1251-1829"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CCPA",
+					"documentNumber": "8-1251-1829",
+					"firstName": "Roberto",
+					"lastName": "Martínez",
+					"fullName": "Roberto Martínez"
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "January 16, 2024 3:44 PM"
+				},
+				"id": "PA001"
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-1",
+			"label": "400",
+			"body": {
+				"message": "Invalid document number",
+				"code": "INVALID_DOCUMENT"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber"
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401",
+			"body": {
+				"message": "Authentication required",
+				"code": "UNAUTHORIZED"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 Verifik의 신원 확인 API는 파나마 국민의 신원을 인증할 수 있도록 합니다. KYC(Know Your Customer) 절차를 자동화하고, 사기를 예방하며, 규제 요구사항을 손쉽게 충족할 수 있도록 설계되었습니다.
 
@@ -40,28 +139,6 @@ Verifik의 신원 확인 API는 파나마 국민의 신원을 인증할 수 있�
 이러한 항목을 검증함으로써 거래 상대가 실존하며 유효한 문서를 보유하고 있음을 확신할 수 있고, 신원 도용 및 사기 위험을 크게 낮출 수 있습니다.
 
 ## API 레퍼런스
-
-### 엔드포인트
-
-```
-https://api.verifik.co/v2/pa/cedula
-```
-
-파나마 **CCPA**(*Cédula de Identidad Personal*) 데이터를 검증합니다. **`documentType`**(`CCPA`)와 정규화된 **`documentNumber`**를 전달하면, **KYC**, 고객 온보딩, 사기 통제에 활용할 수 있도록 신원 기록의 일치 여부를 응답으로 확인합니다.
-
-### 헤더(Headers)
-
-| 이름           | 값                  |
-| -------------- | ------------------- |
-| Accept         | `application/json`  |
-| Authorization  | `Bearer <token>`    |
-
-### 매개변수(Parameters)
-
-| 이름             | 형식    | 필수 | 설명                                                                                              |
-| ---------------- | ------- | ---- | ------------------------------------------------------------------------------------------------- |
-| `documentType`   | string  | 예   | 문서 종류. 허용 값: `CCPA`.                                                                       |
-| `documentNumber` | string  | 예   | 정규화 후 완전한 파나마 cédula. 아래 **[허용되는 `documentNumber` 형식](#accepted-documentnumber-formats)** 참고. |
 
 ### 허용되는 `documentNumber` 형식 \{#accepted-documentnumber-formats\}
 
@@ -88,142 +165,6 @@ https://api.verifik.co/v2/pa/cedula
 **검증 오류:** `documentNumber`가 정규화 후에도 완전한 유효 cédula가 아닐 경우, API는 형식 오류를 나타내는 메시지(예: `Format incorrect: documentNumber`)와 함께 **409**를 반환합니다.
 
 형식 규칙은 [cedula-panama](https://github.com/merlos/cedula-panama) 검증기(MIT 라이선스)와 일치합니다.
-
-### 요청(Request)
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/pa/cedula", {
-  params: { documentType: "CCPA", documentNumber: "8-1251-1829" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/pa/cedula");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentType" => "CCPA",
-    "documentNumber" => "8-1251-1829"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/pa/cedula?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/pa/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CCPA", "documentNumber": "8-1251-1829"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/pa/cedula?documentType=CCPA&documentNumber=8-1251-1829"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
-}
-```
-
-  </TabItem>
- </Tabs>
-
-### 응답(Response)
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "documentType": "CCPA",
-    "documentNumber": "8-1251-1829",
-    "firstName": "Roberto",
-    "lastName": "Martínez",
-    "fullName": "Roberto Martínez"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "PA001"
-}
-```
-
-  </TabItem>
-  <TabItem value="400" label="400">
-
-```json
-{
-  "message": "Invalid document number",
-  "code": "INVALID_DOCUMENT"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber"
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-    "code": "InternalServerError",
-    "message": "Server error."
-}
-```
-
-  </TabItem>
- </Tabs>
 
 ### 비고
 
@@ -259,3 +200,16 @@ Verifik은 데이터 안전을 최우선으로 합니다. 고급 암호화(HTTPS
 
 Verifik은 라틴아메리카 전역에서 신원 확인, 컴플라이언스, 사기 예방을 제공하는 선도적인 플랫폼입니다.
 저희 API는 KYC, KYB, AML, 생체 인증 절차를 자동화하며, 콜롬비아, 멕시코, 페루, 칠레, 우루과이, 아르헨티나, 브라질, 파나마 및 그 외 지역의 신원 확인 커버리지와 비즈니스를 연결합니다.
+
+<details>
+<summary>일반 텍스트 Markdown 레퍼런스</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pa/cedula
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

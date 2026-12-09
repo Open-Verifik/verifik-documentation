@@ -3,107 +3,37 @@
 > documentType CCEC와 10자리 에콰도르 시민증의 CNE 투표소를 읽습니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/identity/ecuador/votacion/
 
-**에콰도르 투표 장소** 조회는 CNE 명부를 읽습니다. `documentType`은 `CCEC`이고 `documentNumber`는 주 코드가 01–24 또는 30이며 검증 숫자가 맞는 10자리 시민증이어야 합니다. 응답에는 이름과 주, 칸톤, 교구, 준타(`pollingTable`)가 있습니다.
-
-## 응답에 포함되는 값
-
-- `province`, `canton`, `parish`
-- `pollingTable` — 준타
-- `fullName`
-
-## 사용 사례
-
-- 유권자에게 투표소를 보여 줍니다.
-- 검증 숫자가 틀린 시민증을 거부합니다.
-- 신원 파일과 함께 준타를 보관합니다.
-
----
-
-## API 레퍼런스
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/ec/votacion
-```
+**GET** `https://api.verifik.co/v2/ec/votacion`
 
-필드에는 `fullName`, `province`, `canton`, `parish`, `pollingTable`이 있습니다. 알 수 없는 시민증은 404 `NotFound`입니다. 검증 숫자가 틀리면 409 `InvalidDocumentNumber`입니다.
+필드에는 fullName, province, canton, parish, pollingTable이 있습니다. 알 수 없는 시민증은 404 NotFound입니다. 검증 숫자가 틀리면 409 InvalidDocumentNumber입니다.
 
 ### Headers
 
-| 이름 | 값 | 설명 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | 요청 형식 |
-| Accept | `application/json` | 응답 형식 |
-| Authorization | `Bearer <token>` | 클라이언트 JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 이름 | 유형 | 필수 | 예시 | 설명 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | string | **예** | `CCEC` | `CCEC`여야 합니다. |
-| `documentNumber` | string | **예** | `1700000019` | 검증 숫자를 포함한 10자리 에콰도르 시민증. 주 코드는 01–24 또는 30. 잘못된 번호는 409 `InvalidDocumentNumber`입니다. |
+| `documentType` | `string` | Yes | — | CCEC여야 합니다. |
+| `documentNumber` | `string` | Yes | — | 검증 숫자를 포함한 10자리 에콰도르 시민증. 주 코드는 01–24 또는 30. 잘못된 번호는 409 InvalidDocumentNumber입니다. Example: `1700000019`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/ec/votacion",
-  params: {
-    documentType: "CCEC",
-    documentNumber: "1700000019",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "CCEC",
+  "documentNumber": "1700000019"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/ec/votacion"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "CCEC",
-    "documentNumber": "1700000019",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/ec/votacion?documentType=CCEC&documentNumber=1700000019" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (레코드 있음)
 
@@ -161,7 +91,23 @@ curl -X GET "https://api.verifik.co/v2/ec/votacion?documentType=CCEC&documentNum
 }
 ```
 
+**에콰도르 투표 장소** 조회는 CNE 명부를 읽습니다. `documentType`은 `CCEC`이고 `documentNumber`는 주 코드가 01–24 또는 30이며 검증 숫자가 맞는 10자리 시민증이어야 합니다. 응답에는 이름과 주, 칸톤, 교구, 준타(`pollingTable`)가 있습니다.
+
+## 응답에 포함되는 값
+
+- `province`, `canton`, `parish`
+- `pollingTable` — 준타
+- `fullName`
+
+## 사용 사례
+
+- 유권자에게 투표소를 보여 줍니다.
+- 검증 숫자가 틀린 시민증을 거부합니다.
+- 신원 파일과 함께 준타를 보관합니다.
+
 ---
+
+## API 레퍼런스
 
 ### 참고
 
@@ -183,3 +129,13 @@ curl -X GET "https://api.verifik.co/v2/ec/votacion?documentType=CCEC&documentNum
 | 알 수 없는 값 | `documentNumber: "1700000092"` | 명부에 행이 없으면 404 NotFound. |
 
 401 when the bearer token is missing or rejected.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ec/votacion
+```
+
+- Query params: `documentType`, `documentNumber`

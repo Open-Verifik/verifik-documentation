@@ -5,102 +5,24 @@
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/rama/proceso
-```
+**GET** `https://api.verifik.co/v2/co/rama/proceso`
 
-Agregue **`processNumber`** como **último segmento de ruta** (por ejemplo `GET …/rama/proceso/11001400301220098008000`). Suele ser el **`llaveProceso`** devuelto por [Procesos legales colombianos](/verifik-es/legal/procesos-judiciales-colombianos). La respuesta incluye metadatos del proceso, sujetos (`subjects`) y actuaciones (`actions`).
+Agregue processNumber como último segmento de ruta (por ejemplo GET …/rama/proceso/11001400301220098008000). Suele ser el llaveProceso devuelto por Procesos legales colombianos. La respuesta incluye metadatos del proceso, sujetos (subjects) y actuaciones (actions).
 
-### Encabezados
+### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `processNumber` | string | sí | Parámetro de ruta: id del proceso judicial (mín. 7 caracteres, sin espacios). Suele copiarse de `llaveProceso` en el listado. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `processNumber` | `string` | Yes | — | Parámetro de ruta: id del proceso judicial (mín. 7 caracteres, sin espacios). Suele copiarse de llaveProceso en el listado. |
 
-### Solicitud
-
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const processNumber = "18738473";
-
-const { data } = await axios.get(
-	`https://api.verifik.co/v2/co/rama/proceso/${processNumber}`,
-	{
-		headers: {
-			Accept: "application/json",
-			Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-		},
-	},
-);
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-process_number = "18738473"
-url = f"https://api.verifik.co/v2/co/rama/proceso/{process_number}"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}",
-}
-r = requests.get(url, headers=headers)
-print(r.json())
-```
-
-#### PHP
-
-```php
-<?php
-
-$processNumber = '123456789';
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request(
-  'GET',
-  "https://api.verifik.co/v2/co/rama/proceso/{$processNumber}",
-  [
-    'headers' => [
-      'Accept' => 'application/json',
-      'Authorization' => 'Bearer ' . getenv('VERIFIK_TOKEN'),
-    ],
-  ],
-);
-
-echo $response->getBody();
-```
-
-#### Swift
-
-```swift
-import Foundation
-
-let processNumber = "123456789"
-let url = URL(string: "https://api.verifik.co/v2/co/rama/proceso/\(processNumber)")!
-var request = URLRequest(url: url)
-request.httpMethod = "GET"
-request.setValue("application/json", forHTTPHeaderField: "Accept")
-request.setValue("Bearer \(ProcessInfo.processInfo.environment["VERIFIK_TOKEN"] ?? "")", forHTTPHeaderField: "Authorization")
-
-let task = URLSession.shared.dataTask(with: request) { data, _, _ in
-  if let data = data { print(String(data: data, encoding: .utf8) ?? "") }
-}
-task.resume()
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -193,3 +115,13 @@ task.resume()
 
 - **`processNumber`** va en la **ruta**, no en query (en exploradores puede mostrarse como campo `processNumber`).
 - **409** suele indicar `processNumber` ausente o inválido (por ejemplo, menos de 7 caracteres).
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/rama/proceso
+```
+
+- Query params: `processNumber`

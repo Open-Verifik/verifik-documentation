@@ -3,114 +3,38 @@
 > Validate the identity of individuals in Guatemala with Verifik's KYC API. Connect with official sources and verify personal data in seconds.
 > Canonical docs: https://docs.verifik.co/verifik-ko/identity/guatemala/
 
-Verifik's Identity Verification API helps you authenticate Guatemalan citizens using official government data. It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
-
-We built this integration for businesses that need a fast, secure, and automated way to confirm the true identity of users, employees, or customers.
-
-## What does this API validate?
-
-Our API connects directly with official records to validate:
-
--   **Full Name & CUI Number**: Supports *Cédula de Vecindad* or *Documento Personal de Identificación* (CUI).
--   **Identity Match**: Confirms that the name provided matches the CUI number.
--   **Date of Birth Verification**: Validates that the date of birth matches official SAT records.
-
-By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
-
-Verify a Guatemalan citizen using **`documentType`** `CUI`, **`documentNumber`**, and **`dateOfBirth`** (`DD/MM/YYYY`). Returns identity fields to support **KYC** and **compliance**.
-
-## API Reference
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/gt/cedula
-```
+**GET** `https://api.verifik.co/v2/gt/cedula`
+
+Validate the identity of individuals in Guatemala with Verifik's KYC API. Connect with official sources and verify personal data in seconds.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name           | Type    | Required | Description                                    |
-| -------------- | ------- | -------- | ---------------------------------------------- |
-| `documentType` | string  | Yes      | Document type. Allowed value: `CUI`. |
-| `documentNumber` | string | Yes      | Document number. |
-| `dateOfBirth`  | string  | Yes      | Date of birth (`DD/MM/YYYY`). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Document type. Allowed value: CUI. Values: `CUI`. |
+| `documentNumber` | `string` | Yes | — | Document number. Example: `2222624190903`. |
+| `dateOfBirth` | `string` | Yes | — | Date of birth (DD/MM/YYYY). Example: `12/03/1984`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/gt/cedula", {
-  params: { documentType: "CUI", documentNumber: "2222624190903", dateOfBirth: "12/03/1984" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/gt/cedula");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentType" => "CUI",
-    "documentNumber" => "2222624190903",
-    "dateOfBirth" => "12/03/1984"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/gt/cedula?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/gt/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CUI", "documentNumber": "2222624190903", "dateOfBirth": "12/03/1984"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/gt/cedula?documentType=CUI&documentNumber=2222624190903&dateOfBirth=12/03/1984"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
+```json
+{
+  "documentType": "CUI",
+  "documentNumber": "2222624190903",
+  "dateOfBirth": "12/03/1984"
 }
 ```
 
-### Response
+### Sample Responses
 
 #### 200
 
@@ -159,10 +83,28 @@ func main() {
 
 ```json
 {
-    "code": "InternalServerError",
-    "message": "Server error."
+  "code": "InternalServerError",
+  "message": "Server error."
 }
 ```
+
+Verifik's Identity Verification API helps you authenticate Guatemalan citizens using official government data. It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
+
+We built this integration for businesses that need a fast, secure, and automated way to confirm the true identity of users, employees, or customers.
+
+## What does this API validate?
+
+Our API connects directly with official records to validate:
+
+-   **Full Name & CUI Number**: Supports *Cédula de Vecindad* or *Documento Personal de Identificación* (CUI).
+-   **Identity Match**: Confirms that the name provided matches the CUI number.
+-   **Date of Birth Verification**: Validates that the date of birth matches official SAT records.
+
+By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
+
+Verify a Guatemalan citizen using **`documentType`** `CUI`, **`documentNumber`**, and **`dateOfBirth`** (`DD/MM/YYYY`). Returns identity fields to support **KYC** and **compliance**.
+
+## API Reference
 
 ### Notes
 
@@ -199,3 +141,13 @@ Our service is monitored 24/7 for availability and offers role-based access cont
 
 Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
 Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, Guatemala, and beyond.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/gt/cedula
+```
+
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`

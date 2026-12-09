@@ -1,188 +1,55 @@
 # Actualizar un Webhook
 
 > Actualiza una configuración de webhook existente
-
 > Canonical docs: https://docs.verifik.co/verifik-es/resources/actualizar-un-webhook/
+
 ### Endpoint
 
-```
-PUT https://api.verifik.co/v2/webhooks/{id}
-```
+**PUT** `https://api.verifik.co/v2/webhooks/{id}`
 
 Método para actualizar un webhook existente. Para que el servicio funcione, se requiere el parámetro _id, que se genera cuando un webhook se crea correctamente.
 
-### Encabezados
+### Headers
 
-| Nombre        | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros de Ruta
+### Path Parameters
 
-#### `id`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Unique id path parameter. |
 
-**Tipo:** string
-**Requerido:** Sí
+### Body Parameters
 
-El identificador único del webhook a actualizar.
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `name` | `string` | No | — | Requerido: No El nuevo nombre que quieres que tenga este webhook. Example: `Updated webhook name`. |
+| `url` | `string` | No | — | Requerido: No Puedes actualizar la URL a donde quieres recibir las llamadas POST. Example: `https://sandbox.verifik.co/v2/webhooks/logs`. |
+| `description` | `string` | No | — | Requerido: No La nueva descripción que quieres que tenga este webhook. Example: `Updated description`. |
+| `link` | `array` | No | — | Requerido: No Arreglo de projectFlows que quieres vincular a este webhook. |
 
-### Parámetros de Cuerpo
+### Example Path Parameters
 
-#### `name`
-
-**Tipo:** string
-**Requerido:** No
-
-El nuevo nombre que quieres que tenga este webhook.
-
-#### `url`
-
-**Tipo:** string
-**Requerido:** No
-
-Puedes actualizar la URL a donde quieres recibir las llamadas POST.
-
-#### `description`
-
-**Tipo:** string
-**Requerido:** No
-
-La nueva descripción que quieres que tenga este webhook.
-
-#### `link`
-
-**Tipo:** array
-**Requerido:** No
-
-Arreglo de projectFlows que quieres **vincular** a este webhook.
-
-#### `unlink`
-
-**Tipo:** array
-**Requerido:** No
-
-Arreglo de projectFlows que quieres **desvincular** de este webhook.
-
-### Ejemplo de Solicitud
-
-#### Node.js
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'PUT',
-  url: 'https://api.verifik.co/v2/webhooks/66de320d6a5c6ef0e02d4223',
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-  },
-  data: {
-    url: 'https://sandbox.verifik.co/v2/webhooks/logs',
-    name: 'Updated webhook name',
-    description: 'Updated description'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "id": "66de320d6a5c6ef0e02d4223"
 }
 ```
 
-#### Python
+### Example Request Body
 
-```python
-import http.client
-import json
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-payload = json.dumps({
+```json
+{
   "url": "https://sandbox.verifik.co/v2/webhooks/logs",
   "name": "Updated webhook name",
   "description": "Updated description"
-})
-
-headers = {
-  'Content-Type': 'application/json',
-  'Authorization': 'Bearer <your_token>'
-}
-
-conn.request("PUT", "/v2/webhooks/66de320d6a5c6ef0e02d4223", payload, headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('PUT', 'https://api.verifik.co/v2/webhooks/66de320d6a5c6ef0e02d4223', [
-  'headers' => [
-    'Content-Type': 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ],
-  'json' => [
-    'url' => 'https://sandbox.verifik.co/v2/webhooks/logs',
-    'name' => 'Updated webhook name',
-    'description' => 'Updated description'
-  ]
-]);
-
-echo $response->getBody();
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"io"
-	"net/http"
-)
-
-func main() {
-	url := "https://api.verifik.co/v2/webhooks/66de320d6a5c6ef0e02d4223"
-
-	payload := map[string]interface{}{
-		"url":         "https://sandbox.verifik.co/v2/webhooks/logs",
-		"name":        "Updated webhook name",
-		"description": "Updated description",
-	}
-
-	jsonData, _ := json.Marshal(payload)
-
-	req, _ := http.NewRequest("PUT", url, bytes.NewBuffer(jsonData))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer <your_token>")
-
-	client := &http.Client{}
-	resp, err := client.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	body, _ := io.ReadAll(resp.Body)
-	fmt.Println(string(body))
 }
 ```
 
-### Ejemplo de Respuesta
+### Sample Responses
 
 #### 200 OK
 
@@ -223,3 +90,14 @@ func main() {
 - **Actualizaciones parciales**: Solo envía los campos que quieres cambiar
 - **Múltiples lenguajes de programación**: Soporte para JavaScript, Python, PHP y Go
 - **Manejo de errores**: Respuestas 404 apropiadas para webhooks no existentes
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+PUT https://api.verifik.co/v2/webhooks/{id}
+```
+
+- Path params: `id`
+- Body params: `name`, `url`, `description`, `link`

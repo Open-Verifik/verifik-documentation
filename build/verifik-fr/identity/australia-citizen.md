@@ -3,110 +3,37 @@
 > La vérification d'identité et d'entreprise individuelle de Australie interroge une personne ou un entrepreneur individuel dans la source officielle de cet identifiant (ABN). Envoyez ce numéro dans `documentNumber`. Utilisez-la quand l'entrée en relation a besoin du nom légal, du statut d'enregistrement et des attributs d'identité publiés par la source.
 > Canonical docs: https://docs.verifik.co/verifik-fr/identity/australia-citizen/
 
-La **vérification d'identité et d'entreprise individuelle de Australie** interroge une personne ou un entrepreneur individuel dans la source officielle de cet identifiant (ABN). Envoyez ce numéro dans `documentNumber`. Utilisez-la quand l'entrée en relation a besoin du nom légal, du statut d'enregistrement et des attributs d'identité publiés par la source.
+### Endpoint
 
-`documentNumber` est obligatoire. `documentType` vaut `ABN` par défaut. Omettez-le pour garder cette valeur, ou envoyez `ABN` explicitement.
+**GET** `https://api.verifik.co/v2/au/citizen`
 
-## Ce que renvoie le registre
+Interrogez la source officielle d'identité et d'entreprise individuelle de Australie avec documentNumber. documentType choisit la famille d'identifiant (ABN). Une réponse réussie contient le nom légal, le statut d'enregistrement, l'identifiant envoyé et les attributs d'identité officiels publiés par la source. Elle sert au KYC d'une pe…
 
-- Nom légal de la personne ou de l'entreprise individuelle
-- Statut d'enregistrement
-- Identifiant interrogé
-- Attributs d'identité officiels publiés par la source
+### Headers
 
-## Cas d'usage
-
-- Confirmer un entrepreneur individuel ou une personne inscrite en Australie lors de l'entrée en relation.
-- Rapprocher le nom légal du dossier et l'identifiant officiel.
-- Conserver le statut d'enregistrement et les attributs d'identité publiés par la source officielle.
-
----
-
-## Référence de l'API
-
-### Point d'accès
-
-```http
-GET https://api.verifik.co/v2/au/citizen
-```
-
-Interrogez la source officielle d'identité et d'entreprise individuelle de Australie avec `documentNumber`. `documentType` choisit la famille d'identifiant (ABN). Une réponse réussie contient le nom légal, le statut d'enregistrement, l'identifiant envoyé et les attributs d'identité officiels publiés par la source. Elle sert au KYC d'une personne ou d'une entreprise individuelle. L'exemple montre ces champs. Les valeurs réelles viennent de la source officielle.
-
-### En-têtes
-
-| Nom | Valeur | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Format de la requête |
-| Accept | `application/json` | Format de la réponse |
-| Authorization | `Bearer <votre_token>` | Jeton JWT d'authentification du client |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <votretoken>` | Yes |
 
-### Paramètres
+### Query Parameters
 
-| Nom | Type | Requis | Exemple | Description |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Oui** | `51824753556` | Numéro officiel d'identité ou de contribuable de la personne ou de l'entreprise individuelle (ABN). |
-| `documentType` | string | Non | `ABN` | Identifiant du type de document. La valeur par défaut est `ABN`. |
+| `documentNumber` | `string` | Yes | — | Numéro officiel d'identité ou de contribuable de la personne ou de l'entreprise individuelle (ABN). Example: `51824753556`. |
+| `documentType` | `string` | No | `est` | Identifiant du type de document. La valeur par défaut est ABN. |
 
----
+### Example Query
 
-### Requête
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/au/citizen",
-  params: {
-    documentType: "ABN",
-    documentNumber: "51824753556",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <votre_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "ABN",
+  "documentNumber": "51824753556"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/au/citizen"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <votre_token>",
-}
-params = {
-    "documentType": "ABN",
-    "documentNumber": "51824753556",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/au/citizen?documentType=ABN&documentNumber=51824753556" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <votre_token>"
-```
-
----
-
-### Réponse
+### Sample Responses
 
 #### 200 (Fiche trouvée)
 
@@ -166,7 +93,26 @@ curl -X GET "https://api.verifik.co/v2/au/citizen?documentType=ABN&documentNumbe
 }
 ```
 
+La **vérification d'identité et d'entreprise individuelle de Australie** interroge une personne ou un entrepreneur individuel dans la source officielle de cet identifiant (ABN). Envoyez ce numéro dans `documentNumber`. Utilisez-la quand l'entrée en relation a besoin du nom légal, du statut d'enregistrement et des attributs d'identité publiés par la source.
+
+`documentNumber` est obligatoire. `documentType` vaut `ABN` par défaut. Omettez-le pour garder cette valeur, ou envoyez `ABN` explicitement.
+
+## Ce que renvoie le registre
+
+- Nom légal de la personne ou de l'entreprise individuelle
+- Statut d'enregistrement
+- Identifiant interrogé
+- Attributs d'identité officiels publiés par la source
+
+## Cas d'usage
+
+- Confirmer un entrepreneur individuel ou une personne inscrite en Australie lors de l'entrée en relation.
+- Rapprocher le nom légal du dossier et l'identifiant officiel.
+- Conserver le statut d'enregistrement et les attributs d'identité publiés par la source officielle.
+
 ---
+
+## Référence de l'API
 
 ### Remarques
 
@@ -189,3 +135,13 @@ Avec le compte en mode sandbox, les mêmes paramètres exercent cette route. Le 
 | **Numéro inconnu** | `documentNumber: "000000000"` | 404 `NotFound` lorsque le registre n'a pas de fiche pour ce numéro. |
 
 401 lorsque le jeton bearer est absent ou refusé.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/au/citizen
+```
+
+- Query params: `documentNumber`, `documentType`

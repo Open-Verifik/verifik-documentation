@@ -3,6 +3,7 @@ id: mexico-health-worker
 title: メキシコ — 医療従事者の免許
 description: 対象者がメキシコの保健関連の専門免許を保有していることを確認します。非保健の免許のみの場合は 404 を返します。
 slug: /identity/mexico-health-worker
+hide_table_of_contents: true
 keywords:
   - v2/mx/health-worker
   - /v2/mx/health-worker
@@ -20,10 +21,135 @@ keywords:
   - mexico health license
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # メキシコ — 医療従事者の免許
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/mx/health-worker"
+	title="メキシコ — 医療従事者の免許"
+	summary="一致すると、一般の免許エンドポイントと同じ身分フィールドに加え、isHealthWorker: true と nonHealthCount（除外した非保健免許の件数）を返します。cedulas には保健の免許だけが入ります。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "CURP または CEDULA（大文字小文字を区別しません）。保健分野の採用では CURP が推奨されます。",
+			"example": "CURP"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": false,
+			"description": "17〜18文字の CURP または免許番号。",
+			"example": "LOPE900501HDFGRN01"
+		},
+		{
+			"name": "firstName",
+			"type": "string",
+			"required": false,
+			"description": "名。2〜80文字。",
+			"example": "ANA"
+		},
+		{
+			"name": "lastName",
+			"type": "string",
+			"required": false,
+			"description": "二つの姓。父姓を先に。2〜80文字。",
+			"example": "LOPEZ RUIZ"
+		}
+	]}
+	sampleQuery={{"documentType":"CURP","documentNumber":"LOPE900501HDFGRN01","firstName":"ANA","lastName":"LOPEZ RUIZ"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"ambiguous": false,
+					"arrayName": [
+						"ANA",
+						"LOPEZ",
+						"RUIZ"
+					],
+					"cedulas": [
+						{
+							"curp": "LOPE900501HDFGRN01",
+							"firstName": "ANA",
+							"fullName": "ANA LOPEZ RUIZ",
+							"gender": "MUJER",
+							"institution": "UNIVERSIDAD NACIONAL AUTONOMA DE MEXICO",
+							"lastName": "LOPEZ RUIZ",
+							"licenseNumber": "10050101",
+							"licenseType": "C1",
+							"profession": "LICENCIATURA COMO MEDICO CIRUJANO",
+							"registrationYear": 2019,
+							"title": "LICENCIATURA COMO MEDICO CIRUJANO"
+						}
+					],
+					"curp": "LOPE900501HDFGRN01",
+					"documentNumber": "LOPE900501HDFGRN01",
+					"documentType": "CURP",
+					"firstName": "ANA",
+					"fullName": "ANA LOPEZ RUIZ",
+					"lastName": "LOPEZ RUIZ",
+					"matchMethod": "curp",
+					"matchNote": null,
+					"isHealthWorker": true,
+					"nonHealthCount": 1
+				},
+				"signature": {
+					"dateTime": "October 20, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType and documentNumber, or firstName and lastName, are required"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 (unavailable)",
+			"body": {
+				"code": "Conflict",
+				"message": "Endpoint_out_of_service"
+			}
+		}
+	]}
+/>
 
 公式の専門免許登録で、対象者が保健関連の専門免許を少なくとも1件保有していることを確認します。[専門免許](/verifik-ja/identity/mexico-cedula-profesional)と同じ照会方式が適用されます。CURP、免許番号、または氏名です。非保健の免許は結果から除かれます。
 
@@ -33,32 +159,6 @@ import TabItem from '@theme/TabItem';
 
 ## API reference
 
-### Endpoint
-
-```
-https://api.verifik.co/v2/mx/health-worker
-```
-
-一致すると、一般の免許エンドポイントと同じ身分フィールドに加え、`isHealthWorker: true` と `nonHealthCount`（除外した非保健免許の件数）を返します。`cedulas` には保健の免許だけが入ります。
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-`documentType` と `documentNumber`、または `firstName` と `lastName` を送信します。二つの方式を混ぜないでください。
-
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `documentType` | string | 書類モード | `CURP` または `CEDULA`（大文字小文字を区別しません）。保健分野の採用では CURP が推奨されます。 | `CURP` |
-| `documentNumber` | string | `documentType` と併用 | 17〜18文字の CURP または免許番号。 | `LOPE900501HDFGRN01` |
-| `firstName` | string | 氏名モード | 名。2〜80文字。 | `ANA` |
-| `lastName` | string | 氏名モード | 二つの姓。父姓を先に。2〜80文字。 | `LOPEZ RUIZ` |
-
 ### How matching works
 
 照会は一般の免許エンドポイントと同じで、その後に保健フィルタが適用されます。
@@ -67,116 +167,6 @@ https://api.verifik.co/v2/mx/health-worker
 - **CEDULA** は免許番号の完全一致です。非保健の免許は **404** を返します。
 - **氏名** は完全な氏名の一致です。一致した免許に保健の称号が一つもなければ、応答は **404** です。
 - `nonHealthCount` は見つかったあと除外された免許の件数です。このエンドポイントが 200 を返すとき、`isHealthWorker` は常に `true` です。
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/health-worker", {
-  params: {
-    documentType: "CURP",
-    documentNumber: "LOPE900501HDFGRN01",
-  },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/health-worker"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CURP", "documentNumber": "LOPE900501HDFGRN01"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "ambiguous": false,
-    "arrayName": ["ANA", "LOPEZ", "RUIZ"],
-    "cedulas": [
-      {
-        "curp": "LOPE900501HDFGRN01",
-        "firstName": "ANA",
-        "fullName": "ANA LOPEZ RUIZ",
-        "gender": "MUJER",
-        "institution": "UNIVERSIDAD NACIONAL AUTONOMA DE MEXICO",
-        "lastName": "LOPEZ RUIZ",
-        "licenseNumber": "10050101",
-        "licenseType": "C1",
-        "profession": "LICENCIATURA COMO MEDICO CIRUJANO",
-        "registrationYear": 2019,
-        "title": "LICENCIATURA COMO MEDICO CIRUJANO"
-      }
-    ],
-    "curp": "LOPE900501HDFGRN01",
-    "documentNumber": "LOPE900501HDFGRN01",
-    "documentType": "CURP",
-    "firstName": "ANA",
-    "fullName": "ANA LOPEZ RUIZ",
-    "lastName": "LOPEZ RUIZ",
-    "matchMethod": "curp",
-    "matchNote": null,
-    "isHealthWorker": true,
-    "nonHealthCount": 1
-  },
-  "signature": {
-    "dateTime": "October 20, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType and documentNumber, or firstName and lastName, are required"
-}
-```
-
-  </TabItem>
-  <TabItem value="409-down" label="409 (unavailable)">
-
-```json
-{
-  "code": "Conflict",
-  "message": "Endpoint_out_of_service"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notes
 
@@ -190,3 +180,16 @@ print(r.json())
 - 17文字未満または18文字を超える CURP、あるいは無効な `documentType` は **409** `MissingParameter` を返します。
 - 登録に到達できない場合、応答は **409** `Endpoint_out_of_service` です。後でもう一度試してください。
 - 関連: [専門免許](/verifik-ja/identity/mexico-cedula-profesional)、[メキシコ市民（CURP）](/verifik-ja/identity/mexico)、[INE 検証](/verifik-ja/identity/mexico-ine)。
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/health-worker
+```
+
+- Query params: `documentType`, `documentNumber`, `firstName`, `lastName`
+
+</details>

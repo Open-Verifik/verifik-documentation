@@ -3,71 +3,36 @@
 > Validate Mexican companies with Verifik's KYB API. Connect with official sources and verify business data in seconds.
 > Canonical docs: https://docs.verifik.co/business-validation/mexico/
 
-Verifik's Business Verification API helps you authenticate Mexican companies using official government data. It's designed to streamline your KYB (Know Your Business) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
-
-We built this integration for businesses that need a fast, secure, and automated way to confirm the legitimacy of companies, partners, or vendors.
-
-## What does this API validate?
-
-Our API connects directly with official records to validate:
-
--   **Company Name & FME Number**: Supports *Folio Mercantil Electrónico* (FME).
--   **Business Information**: Returns company name, city, and registration details.
--   **Company Match**: Confirms that the company information matches the FME number.
-
-By verifying these details, you can be confident that the company you're dealing with is legitimate and properly registered, significantly lowering the risk of fraud and ensuring compliance.
-
-## API Reference
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/mx/company
-```
+**GET** `https://api.verifik.co/v2/mx/company`
 
-Catalog name: **Mexico - Mexican Business Verification** (`mexico_api_company`). This endpoint looks up a Mexican legal entity by its **FME** (*Folio Mercantil Electrónico*) identifier. `documentType` must be **`FME`** (not `RFC`). Send `documentType=FME` and `documentNumber` on **GET** to retrieve official registration details such as legal business name and city. List price **$0.30** per call. Subscribed plans can be lower.
+Catalog name: Mexico - Mexican Business Verification (mexico_api_company). This endpoint looks up a Mexican legal entity by its FME (*Folio Mercantil Electrónico*) identifier. documentType must be FME (not RFC). Send documentType=FME and documentNumber on GET to retrieve official registration details such as legal business name and cit…
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name           | Type    | Required | Description                                    |
-| -------------- | ------- | -------- | ---------------------------------------------- |
-| `documentType` | string  | Yes      | Document type. Allowed value: `FME`. |
-| `documentNumber` | string | Yes      | FME identifier (e.g., `N-2021007002`). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Document type. Allowed value: FME. Values: `FME`. |
+| `documentNumber` | `string` | Yes | — | FME identifier (e.g., N-2021007002). |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/company", {
-  params: { documentType: "FME", documentNumber: "N-2021007002" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "documentType": "FME",
+  "documentNumber": "N-2021007002"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "FME", "documentNumber": "N-2021007002"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -122,8 +87,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -135,12 +100,18 @@ print(r.json())
   "message": "documentType must be one of: [FME]"
 }
 ```
+
+#### 409 (2)
+
 ```json
 {
   "code": "MissingParameter",
   "message": "missing documentNumber\n"
 }
 ```
+
+#### 409 (3)
+
 ```json
 {
   "code": "MissingParameter",
@@ -148,14 +119,21 @@ print(r.json())
 }
 ```
 
-#### 500
+Verifik's Business Verification API helps you authenticate Mexican companies using official government data. It's designed to streamline your KYB (Know Your Business) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
 
-```json
-{
-  "code": "InternalServerError",
-  "message": "Server error."
-}
-```
+We built this integration for businesses that need a fast, secure, and automated way to confirm the legitimacy of companies, partners, or vendors.
+
+## What does this API validate?
+
+Our API connects directly with official records to validate:
+
+-   **Company Name & FME Number**: Supports *Folio Mercantil Electrónico* (FME).
+-   **Business Information**: Returns company name, city, and registration details.
+-   **Company Match**: Confirms that the company information matches the FME number.
+
+By verifying these details, you can be confident that the company you're dealing with is legitimate and properly registered, significantly lowering the risk of fraud and ensuring compliance.
+
+## API Reference
 
 ### Notes
 
@@ -191,3 +169,13 @@ Our service is monitored 24/7 for availability and offers role-based access cont
 
 Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
 Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, and beyond.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/company
+```
+
+- Query params: `documentType`, `documentNumber`

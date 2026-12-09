@@ -147,7 +147,7 @@ Verifik REST API는 **네 가지 방식**으로 통합할 수 있습니다. **�
 | :--- | :--- | :--- |
 | **문서 진위 (Document Liveness)** | [`POST /v2/document-liveness`](/verifik-ko/resources/create-a-document-liveness) | 화면 재촬영, 인쇄 사본, 사진 교체, 디지털 위변조 탐지 및 AI 포렌식 리포트 |
 | **얼굴 생체 인증** | [`POST /v2/face-recognition/liveness`](/verifik-ko/biometrics/liveness)<br />[`POST /v2/face-recognition/compare`](/verifik-ko/biometrics/compare)<br />[`POST /v2/face-recognition/compare-with-liveness`](/verifik-ko/biometrics/compare-with-liveness)<br />[`POST /v2/face-recognition/search`](/verifik-ko/biometrics/search) | iBeta Level 2 라이브니스, 1:1 비교, 1:N 얼굴 검색, ZK [HumanAuthn](/verifik-ko/biometrics/humanauthn) |
-| **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/verifik-ko/ocr-engines/scan-studio)<br />[`POST /v2/ocr/scan-gpt`](/verifik-ko/ocr-engines/scan-gpt)<br />[`POST /v2/ocr/scan-prompt`](/verifik-ko/ocr-engines/scan-prompt) | 구조화된 문서 추출, 양면 신분증 스캔 및 프롬프트 기반 추출 |
+| **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/verifik-ko/ocr-engines/scan-studio)<br />[`POST /v2/ocr/scan-agent`](/verifik-ko/ocr-engines/scan-agent)<br />[`POST /v2/ocr/scan-prompt`](/verifik-ko/ocr-engines/scan-prompt) | 구조화된 문서 추출, 양면 신분증 스캔 및 프롬프트 기반 추출 |
 | **OTP 메시징** | [`POST /v2/communication/email`](/verifik-ko/communication/email-otp)<br />[`POST /v2/communication/sms`](/verifik-ko/communication/sms)<br />[`POST /v2/communication/whatsapp`](/verifik-ko/communication/whatsapp) | 이메일, SMS, WhatsApp 일회용 인증 코드 발송 |
 
 ### 국가별 및 전문 검증 카탈로그 (240개 이상)

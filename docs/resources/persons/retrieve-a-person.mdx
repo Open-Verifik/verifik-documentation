@@ -3,26 +3,70 @@ id: retrieve-a-person
 title: Retrieve a Person
 description: Retrieve a specific person record using its unique identifier
 slug: /resources/retrieve-a-person
+hide_table_of_contents: true
 keywords:
   - 'v2/face-recognition/persons/{id}'
-  - '/v2/face-recognition/persons/{id}'
-  - v2/face-recognition/persons
-  - /v2/face-recognition/persons
-  - v2 face-recognition persons
-  - 'v2 face-recognition persons {id}'
-  - api/face-recognition/persons
-  - /api/face-recognition/persons
-  - api face-recognition persons
-  - 'api.verifik.co/v2/face-recognition/persons/{id}'
-  - 'https://api.verifik.co/v2/face-recognition/persons/{id}'
-  - 'GET v2/face-recognition/persons/{id}'
   - 'GET /v2/face-recognition/persons/{id}'
-  - face-recognition/persons
-  - /face-recognition/persons
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Retrieve a Person
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/face-recognition/persons/{id}"
+	title="Retrieve a Person"
+	summary="Fetch a single enrolled person record by MongoDB _id, including collections, notes, status, and enrollment metadata."
+	badges={[
+		{ label: "Free read call (0 credits)", tone: "success" },
+		{ label: "Tenant-scoped", tone: "info" },
+	]}
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "Request format." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+	]}
+	pathParams={[
+		{ name: "id", type: "string", required: true, example: "person_123456789", description: "Person MongoDB `_id`." },
+	]}
+	sampleParams={{ id: "person_123456789" }}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Enrolled person object.",
+			body: {
+				id: "PR2K9",
+				data: {
+					_id: "person_123456789",
+					name: "John Doe",
+					gender: "M",
+					date_of_birth: { year: 1990, month: 1, day: 15 },
+					nationality: "US",
+					collections: ["collection_123456789"],
+					notes: "VIP customer",
+					client: "client_123456789",
+					status: "active",
+					createdAt: "2024-01-15T10:30:00.000Z",
+					updatedAt: "2024-01-15T10:30:00.000Z",
+				},
+				signature: { message: "Certified by Verifik.co", dateTime: "December 9, 2026 3:00 PM" },
+			},
+		},
+		{ status: 404, id: "404", label: "404 Not Found", body: { error: "Person not found", message: "PERSON_NOT_FOUND" } },
+		{ status: 401, id: "401", label: "401 Unauthorized", body: { message: "Authentication required", code: "UNAUTHORIZED" } },
+	]}
+/>
+
+## Notes
+
+- `{id}` is the person's `_id` returned from create, lookup, or list endpoints.
+- See [The Person Object](/resources/the-person-object) for all fields.
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
 
 ### Endpoint
 
@@ -30,190 +74,7 @@ import TabItem from '@theme/TabItem';
 GET https://api.verifik.co/v2/face-recognition/persons/{id}
 ```
 
-Returns one person by MongoDB `_id` (the `{id}` path segment).
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Path params: `id` (required).
 
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Params
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `id` | string | Yes | Person ID in the URL path (`/persons/{id}`). |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const id = "person_123456789";
-  const res = await fetch(`https://api.verifik.co/v2/face-recognition/persons/${id}`, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-  });
-  console.log(await res.json());
-}
-
-run();
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$id = "person_123456789";
-$ch = curl_init("https://api.verifik.co/v2/face-recognition/persons/" . rawurlencode($id));
-curl_setopt($ch, CURLOPT_HTTPGET, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-person_id = "person_123456789"
-url = f"https://api.verifik.co/v2/face-recognition/persons/{person_id}"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}",
-}
-r = requests.get(url, headers=headers)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "fmt"
-    "io"
-    "net/http"
-    "os"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/face-recognition/persons/person_123456789"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Content-Type", "application/json")
-    req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    body, _ := io.ReadAll(resp.Body)
-    fmt.Println(string(body))
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "id": "…",
-  "data": {
-    "_id": "person_123456789",
-    "name": "John Doe",
-    "gender": "M",
-    "date_of_birth": { "year": 1990, "month": 1, "day": 15 },
-    "nationality": "US",
-    "images": ["<base64>", "<base64>"],
-    "collections": ["collection_123456789"],
-    "notes": "VIP customer",
-    "client": "client_123456789",
-    "status": "active",
-    "faceEncodings": ["…", "…"],
-    "createdAt": "2024-01-15T10:30:00.000Z",
-    "updatedAt": "2024-01-15T10:30:00.000Z"
-  },
-  "signature": {
-    "message": "Certified by Verifik.co",
-    "dateTime": "…"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="401-403" label="401/403">
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-or
-
-```json
-{
-  "message": "token_expired",
-  "code": "FORBIDDEN"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "error": "Person not found",
-  "message": "PERSON_NOT_FOUND"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "message": "Validation message or missing parameter",
-  "code": "MissingParameter"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-  "message": "internal_error",
-  "code": "ERROR"
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Notes
-
-- `{id}` is the person’s `_id` returned from create or list endpoints.
-- Successful payloads follow [The Person Object](/resources/the-person-object); `faceEncodings` and other fields depend on enrollment and API version.
-- **404** indicates no person exists for that ID (or it is outside your client scope).
+</details>

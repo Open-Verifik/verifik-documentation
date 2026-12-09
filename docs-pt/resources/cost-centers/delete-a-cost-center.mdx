@@ -3,26 +3,67 @@ id: delete-a-cost-center
 title: Desativar um centro de custo
 description: Desative um centro de custo para que ele não seja atribuído a novas solicitações. O histórico de uso é mantido.
 slug: /resources/delete-a-cost-center
+hide_table_of_contents: true
 keywords:
   - v2/cost-centers
   - DELETE /v2/cost-centers
 ---
 
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-### Endpoint
+# Desativar um centro de custo
 
-**DELETE** `https://api.verifik.co/v2/cost-centers/{id}`
-
-Desativa um centro de custo. O registro não é apagado: `active` passa a `false` e o histórico de uso continua ligado a ele. Novas solicitações não podem mais usar este centro.
-
-#### cabeçalhos
-
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+<ApiEndpointWorkbench
+	method="DELETE"
+	baseUrl="https://api.verifik.co"
+	path="/v2/cost-centers/{id}"
+	title="Desativar um centro de custo"
+	summary="Desativa um centro de custo. O registro não é apagado: active passa a false e o histórico de uso continua ligado a ele. Novas solicitações não podem mais usar este centro."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	pathParams={[
+		{
+			"name": "id",
+			"type": "string",
+			"required": true,
+			"description": "Unique id path parameter."
+		}
+	]}
+	sampleParams={{"id":"id_123456"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 OK",
+			"body": {
+				"data": {
+					"_id": "6acfbdda92451bac5d0a7ebe",
+					"client": "69c2b824295cd7d276e478ad",
+					"name": "Operação Espanha",
+					"code": "SPAIN-OPS",
+					"country": "ES",
+					"active": false,
+					"createdAt": "2026-10-14T17:37:30.469Z",
+					"updatedAt": "2026-10-14T18:05:44.010Z"
+				}
+			}
+		}
+	]}
+/>
 
 #### parâmetros de rota
 
@@ -85,36 +126,15 @@ print(response.json())
 </TabItem>
 </Tabs>
 
-### Exemplo de resposta
+<details>
+<summary>Referência Markdown em texto simples</summary>
 
-<Tabs groupId="status">
-<TabItem value="200" label="200 OK">
+### Endpoint
 
-```json
-{
-  "data": {
-    "_id": "6acfbdda92451bac5d0a7ebe",
-    "client": "69c2b824295cd7d276e478ad",
-    "name": "Operação Espanha",
-    "code": "SPAIN-OPS",
-    "country": "ES",
-    "active": false,
-    "createdAt": "2026-10-14T17:37:30.469Z",
-    "updatedAt": "2026-10-14T18:05:44.010Z"
-  }
-}
+```
+DELETE https://api.verifik.co/v2/cost-centers/{id}
 ```
 
-</TabItem>
-</Tabs>
+- Path params: `id`
 
-Envie `active: true` em [Atualizar um centro de custo](/verifik-pt/resources/update-a-cost-center) para reativá-lo.
-
-## Respostas de erro
-
-```json
-{
-  "message": "cost_center_not_found",
-  "code": "NotFound"
-}
-```
+</details>

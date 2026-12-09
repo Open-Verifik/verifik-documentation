@@ -5,52 +5,34 @@
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/pe/driver-license
-```
+**GET** `https://api.verifik.co/v2/pe/driver-license`
 
-按 **DNI** 查询秘鲁 **驾驶证**（类别、状态、有效期、限制等）。
+按 DNI 查询秘鲁 驾驶证（类别、状态、有效期、限制等）。
 
-### 请求头（Headers）
+### Headers
 
-| 名称           | 取值               |
-| -------------- | ------------------ |
-| Accept         | `application/json` |
-| Authorization  | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 参数（Parameters）
+### Query Parameters
 
-| 名称              | 类型   | 必填   | 描述                         | 示例       |
-| ----------------- | ------ | ------ | ---------------------------- | ---------- |
-| `documentType`    | string | **是** | 证件类型。取值：`DNI`。      | `DNI`      |
-| `documentNumber`  | string | **是** | DNI 号码（6–8 位数字）。     | `10000001` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 证件类型。取值：DNI。 |
+| `documentNumber` | `string` | Yes | — | DNI 号码（6–8 位数字）。 Example: `10000001`. |
 
-### 请求（Request）
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v2/pe/driver-license', {
-  params: { documentType: 'DNI', documentNumber: '10000001' },
-  headers: { Accept: 'application/json', Authorization: 'Bearer <您的令牌>' },
-});
-console.log(data);
+```json
+{
+  "documentType": "DNI",
+  "documentNumber": "10000001"
+}
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {"Accept": "application/json", "Authorization": "Bearer <您的令牌>"}
-conn.request("GET", "/v2/pe/driver-license?documentType=DNI&documentNumber=10000001", headers=headers)
-print(conn.getresponse().read().decode("utf-8"))
-```
-
-### 响应（Response）
+### Sample Responses
 
 #### 200
 
@@ -81,7 +63,11 @@ print(conn.getresponse().read().decode("utf-8"))
         "status": "Vigente"
       }
     ],
-    "regulatoryCourses": [{ "hours": 6 }],
+    "regulatoryCourses": [
+      {
+        "hours": 6
+      }
+    ],
     "tickets": [],
     "sanctions": null
   },
@@ -115,3 +101,13 @@ print(conn.getresponse().read().decode("utf-8"))
 - 仅支持 `documentType=DNI`。
 - 若 `hasProcedureInProgressA` 或 `hasProcedureInProgressB` 表示存在正在办理的驾照手续，则 `hasProcedureInProgress` 为 `true`。
 - **沙盒模式**：`documentNumber` **10000001**–**10000010**；`90040401` → **404**。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pe/driver-license
+```
+
+- Query params: `documentType`, `documentNumber`

@@ -3,127 +3,36 @@
 > El servicio de Contratos Públicos permite a los usuarios recuperar una lista de contratos públicos asociados con una persona o empresa proporcionando su número de documento y tipo de documento. La respuesta incluye detalles valiosos sobre cada contrato, como información del contratista, valores del contrato, entidades involucradas, duración del contrato y más.
 > Canonical docs: https://docs.verifik.co/verifik-es/verificacion-antecendentes/verificacion-antecendentes-colombia-contratos-publicos/
 
-## Referencia de API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/co/contracts
-```
+**GET** `https://api.verifik.co/v2/co/contracts`
 
-El servicio de Contratos Públicos permite a los usuarios recuperar una lista de contratos públicos asociados con una persona o empresa proporcionando su número de documento y tipo de documento. La respuesta incluye detalles valiosos sobre cada contrato, como información del contratista, valores del contrato, entidades involucradas, duración del contrato y más.
-
-Este servicio promueve la transparencia y facilita el monitoreo de contratos públicos con el estado en Colombia.
+El servicio de Contratos Públicos permite a los usuarios recuperar una lista de contratos públicos asociados con una persona o empresa proporcionando su número de documento y tipo de documento. La respuesta incluye detalles valiosos sobre cada contrato, como información del contratista, valores del contrato, entidades involucradas, dur…
 
 ### Headers
 
-| Nombre         | Valor              |
-| -------------- | ------------------ |
-| Content-Type   | `application/json` |
-| Authorization  | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-> **INFO**
-Para consultar la lista completa de **Tipos de Documento** soportados y sus parámetros obligatorios específicos, visita la guía de [Tipos de Documento](/verifik-es/verificacion-antecendentes/tipos-documento).
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Tipo de Documento. Parámetros permitidos: CC, NIT. |
+| `documentNumber` | `string` | Yes | — | Número de Documento a solicitar Example: `123456789`. |
 
-| Nombre             | Tipo   | Requerido | Descripción                                                                 |
-| ------------------ | ------ | --------- | --------------------------------------------------------------------------- |
-| `documentType`     | string | Sí        | Tipo de Documento. Parámetros permitidos: CC, NIT.                         |
-| `documentNumber`   | string | Sí        | Número de Documento a solicitar                                              |
+### Example Query
 
-### Request
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/co/contracts',
-  params: {documentType: 'CC', documentNumber: '123456789'},
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'jwt <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "JWT token"
-}
-
-conn.request("GET", "/v2/co/contracts?documentType=CC&documentNumber=63535790", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-import Foundation
-
-let headers = [
-  "Accept": "application/json",
-  "Authorization": "JWT token"
-]
-
-let request = NSMutableURLRequest(url: NSURL(string: "https://api.verifik.co/v2/co/contracts?documentType=CC&documentNumber=63535790")! as URL,
-                                        cachePolicy: .useProtocolCachePolicy,
-                                    timeoutInterval: 10.0)
-request.httpMethod = "GET"
-request.allHTTPHeaderFields = headers
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/co/contracts?documentType=CC&documentNumber=63535790', [
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'JWT token',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -167,8 +76,8 @@ echo $response->getBody();
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -190,6 +99,11 @@ echo $response->getBody();
 }
 ```
 
+> **INFO**
+Para consultar la lista completa de **Tipos de Documento** soportados y sus parámetros obligatorios específicos, visita la guía de [Tipos de Documento](/verifik-es/verificacion-antecendentes/tipos-documento).
+
+## Referencia de API
+
 ### Features
 
 -   **Public Contracts Verification**: Query public contracts associated with persons or companies
@@ -198,3 +112,13 @@ echo $response->getBody();
 -   **Structured Response**: Organized data format for easy integration
 -   **Multiple Programming Languages**: Support for JavaScript, Python, PHP and Swift
 -   **Error Handling**: Comprehensive error responses for various scenarios
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/contracts
+```
+
+- Query params: `documentType`, `documentNumber`

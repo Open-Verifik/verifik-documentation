@@ -3,6 +3,7 @@ id: us-state-terrorists
 title: US State Department Terrorist Designations
 description: Screen against U.S. State Department Foreign Terrorist Organizations (FTO), Terrorist Exclusion List (TEL), and Executive Order 13224 designations.
 slug: /background-check/international/us-state-terrorists
+hide_table_of_contents: true
 keywords:
   - v2/us-terrorists
   - /v2/us-terrorists
@@ -13,10 +14,121 @@ keywords:
   - lista terroristas usa
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # U.S. State Department Terrorist Designations
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/us-terrorists"
+	title="US State Department Terrorist Designations"
+	summary="Screen against U.S. State Department Foreign Terrorist Organizations (FTO), Terrorist Exclusion List (TEL), and Executive Order 13224 designations."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "fullName",
+			"type": "string",
+			"required": "conditional",
+			"description": "Complete entity name, group title, or individual operative name (e.g. AL-QA'IDA).",
+			"example": "AL-QAIDA"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "Passport or national registration number."
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "Document type (e.g., PAS, CC)."
+		}
+	]}
+	sampleQuery={{"fullName":"AL-QAIDA"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Designation Detected)",
+			"body": {
+				"data": {
+					"fullName": "AL-QA'IDA",
+					"foundInUSTerrorists": true,
+					"totalMatches": 1,
+					"details": {
+						"name": "Al-Qa'ida",
+						"type": "Organization",
+						"designationTypes": [
+							"Foreign Terrorist Organization (FTO)",
+							"Specially Designated Global Terrorist (SDGT)",
+							"Terrorist Exclusion List (TEL)"
+						],
+						"aliases": [
+							"The Base",
+							"Islamic Army",
+							"Qa'idat al-Jihad",
+							"AQ"
+						],
+						"legalBasis": "INA Section 219 / E.O. 13224",
+						"designationDate": "1999-10-08",
+						"remarks": "Designated for transnational terrorist acts and extremist militancy."
+					}
+				},
+				"signature": {
+					"dateTime": "2026-10-30 20:55:00",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200 (Clean / Not Designated)",
+			"body": {
+				"data": {
+					"fullName": "GLOBAL TRADING LLC",
+					"foundInUSTerrorists": false,
+					"totalMatches": 0,
+					"details": {}
+				},
+				"signature": {
+					"dateTime": "2026-10-30 20:55:00",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409 (Missing Parameters)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "Either fullName or documentNumber must be provided"
+			}
+		}
+	]}
+/>
 
 The **U.S. Department of State**, in coordination with the Department of Justice and the Department of the Treasury, designates individuals, groups, and charities involved in global terrorism under statutory authorities:
 
@@ -28,167 +140,11 @@ The **U.S. Department of State**, in coordination with the Department of Justice
 
 ## API Reference
 
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/us-terrorists
-```
-
-### Headers
-
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parameters
-
-| Parameter | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `fullName` | string | **Conditional** | Complete entity name, group title, or individual operative name (e.g. `AL-QA'IDA`). |
-| `documentNumber` | string | **Conditional** | Passport or national registration number. |
-| `documentType` | string | No | Document type (e.g., `PAS`, `CC`). |
-
 ### Use Cases
 
 - **Statutory CFT Compliance:** Satisfy federal counter-terrorism financing mandates and avoid severe criminal liabilities under 18 U.S.C. § 2339B.
 - **Cross-Border Payments & Remittances:** Block illicit money flows to designated terrorist networks, front organizations, and illicit charities.
 - **Defense, Aerospace & Shipping:** Ensure logistics and shipping charters do not lease cargo capacity to designated organizations.
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/us-terrorists",
-  params: {
-    fullName: "AL-QAIDA",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import http.client
-import urllib.parse
-import json
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-params = urllib.parse.urlencode({"fullName": "AL-QAIDA"})
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>"
-}
-
-conn.request("GET", f"/v2/us-terrorists?{params}", headers=headers)
-res = conn.getresponse()
-data = res.read()
-
-print(json.loads(data.decode("utf-8")))
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/us-terrorists?fullName=AL-QAIDA" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200-found" label="200 (Designation Detected)">
-
-```json
-{
-  "data": {
-    "fullName": "AL-QA'IDA",
-    "foundInUSTerrorists": true,
-    "totalMatches": 1,
-    "details": {
-      "name": "Al-Qa'ida",
-      "type": "Organization",
-      "designationTypes": [
-        "Foreign Terrorist Organization (FTO)",
-        "Specially Designated Global Terrorist (SDGT)",
-        "Terrorist Exclusion List (TEL)"
-      ],
-      "aliases": [
-        "The Base",
-        "Islamic Army",
-        "Qa'idat al-Jihad",
-        "AQ"
-      ],
-      "legalBasis": "INA Section 219 / E.O. 13224",
-      "designationDate": "1999-10-08",
-      "remarks": "Designated for transnational terrorist acts and extremist militancy."
-    }
-  },
-  "signature": {
-    "dateTime": "2026-10-30 20:55:00",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="200-clean" label="200 (Clean / Not Designated)">
-
-```json
-{
-  "data": {
-    "fullName": "GLOBAL TRADING LLC",
-    "foundInUSTerrorists": false,
-    "totalMatches": 0,
-    "details": {}
-  },
-  "signature": {
-    "dateTime": "2026-10-30 20:55:00",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Missing Parameters)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "Either fullName or documentNumber must be provided"
-}
-```
-
-</TabItem>
-</Tabs>
 
 ---
 
@@ -198,3 +154,16 @@ curl -X GET "https://api.verifik.co/v2/us-terrorists?fullName=AL-QAIDA" \
 | :--- | :--- |
 | `AL-QAIDA` | Terrorist organization match (`foundInUSTerrorists: true`, FTO / SDGT). |
 | `GLOBAL TRADING LLC` | Clean record (`foundInUSTerrorists: false`). |
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/us-terrorists
+```
+
+- Query params: `fullName`, `documentNumber`, `documentType`
+
+</details>

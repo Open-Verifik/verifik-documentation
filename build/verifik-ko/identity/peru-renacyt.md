@@ -3,109 +3,42 @@
 > 페루 대학 학위와 CONCYTEC RENACYT 연구자 등록을 확인합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/identity/peru-renacyt/
 
-**RENACYT** 조회는 SUNEDU 학위와 CONCYTEC 연구자 등록을 읽습니다. `documentNumber`(별칭 `dni`), `codigoRegistro`, `orcid`, `fullName` 중 하나 이상을 보냅니다. 문서 번호를 보내면 `documentType` 기본값은 `DNI`입니다.
-
-## 응답에 포함되는 값
-
-- 학위와 연구자 필드
-- 있으면 `codigoRegistro`와 `orcid`
-- `fullName`과 `documentNumber`
-
-## 사용 사례
-
-- 지원금 전에 연구자를 확인합니다.
-- ORCID를 DNI와 맞춥니다.
-- 채용 파일용 RENACYT 코드를 읽습니다.
-
----
-
-## API 레퍼런스
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/pe/education/renacyt
-```
+**GET** `https://api.verifik.co/v2/pe/education/renacyt`
 
-일치에는 학위, RENACYT 코드, ORCID가 있을 수 있습니다. 행이 없으면 404 `NotFound`입니다.
+일치에는 학위, RENACYT 코드, ORCID가 있을 수 있습니다. 행이 없으면 404 NotFound입니다.
 
 ### Headers
 
-| 이름 | 값 | 설명 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | 요청 형식 |
-| Accept | `application/json` | 응답 형식 |
-| Authorization | `Bearer <token>` | 클라이언트 JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 이름 | 유형 | 필수 | 예시 | 설명 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **조건부** | `12345678` | DNI 또는 다른 번호. 별칭 `dni`. 기본 `documentType`은 `DNI`. `CE`, `PASAPORTE`, `PTP`도 됩니다. |
-| `codigoRegistro` | string | **조건부** | `REN-100` | RENACYT 등록 코드. 이것만으로 충분합니다. |
-| `orcid` | string | **조건부** | `0000-0002-1825-0097` | ORCID 10–30자. 이것만으로 충분합니다. |
-| `fullName` | string | **조건부** | `LUCIA QUISPE` | 연구자 이름. 이것만으로 충분합니다. |
+| `documentNumber` | `string` | Conditional | — | DNI 또는 다른 번호. 별칭 dni. 기본 documentType은 DNI. CE, PASAPORTE, PTP도 됩니다. Example: `12345678`. |
+| `codigoRegistro` | `string` | Conditional | — | RENACYT 등록 코드. 이것만으로 충분합니다. Example: `REN-100`. |
+| `orcid` | `string` | Conditional | — | ORCID 10–30자. 이것만으로 충분합니다. Example: `0000-0002-1825-0097`. |
+| `fullName` | `string` | Conditional | — | 연구자 이름. 이것만으로 충분합니다. Example: `LUCIA QUISPE`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/pe/education/renacyt",
-  params: {
-    documentType: "DNI",
-    documentNumber: "12345678",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "DNI",
+  "documentNumber": "12345678",
+  "codigoRegistro": "REN-100",
+  "orcid": "0000-0002-1825-0097",
+  "fullName": "LUCIA QUISPE"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/pe/education/renacyt"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "DNI",
-    "documentNumber": "12345678",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/pe/education/renacyt?documentType=DNI&documentNumber=12345678" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (레코드 있음)
 
@@ -161,7 +94,23 @@ curl -X GET "https://api.verifik.co/v2/pe/education/renacyt?documentType=DNI&doc
 }
 ```
 
+**RENACYT** 조회는 SUNEDU 학위와 CONCYTEC 연구자 등록을 읽습니다. `documentNumber`(별칭 `dni`), `codigoRegistro`, `orcid`, `fullName` 중 하나 이상을 보냅니다. 문서 번호를 보내면 `documentType` 기본값은 `DNI`입니다.
+
+## 응답에 포함되는 값
+
+- 학위와 연구자 필드
+- 있으면 `codigoRegistro`와 `orcid`
+- `fullName`과 `documentNumber`
+
+## 사용 사례
+
+- 지원금 전에 연구자를 확인합니다.
+- ORCID를 DNI와 맞춥니다.
+- 채용 파일용 RENACYT 코드를 읽습니다.
+
 ---
+
+## API 레퍼런스
 
 ### 참고
 
@@ -183,3 +132,13 @@ curl -X GET "https://api.verifik.co/v2/pe/education/renacyt?documentType=DNI&doc
 | 알 수 없는 값 | `documentNumber: "00000000"` | SUNEDU와 RENACYT 모두 행이 없으면 404 NotFound. |
 
 401 when the bearer token is missing or rejected.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pe/education/renacyt
+```
+
+- Query params: `documentNumber`, `codigoRegistro`, `orcid`, `fullName`

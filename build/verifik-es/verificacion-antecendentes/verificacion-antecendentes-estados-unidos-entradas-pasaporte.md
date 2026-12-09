@@ -3,86 +3,42 @@
 > Consulta de historial de viajes relacionado con pasaporte e ingresos/salidas a Estados Unidos
 > Canonical docs: https://docs.verifik.co/verifik-es/verificacion-antecendentes/verificacion-antecendentes-estados-unidos-entradas-pasaporte/
 
-Utiliza este endpoint para solicitar **historial de viajes a EE. UU.** vinculado al pasaporte (entradas y salidas) en flujos de cumplimiento y screening. Proporciona los datos del viajero y del pasaporte como parámetros de consulta.
-
-## Referencia de API
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/passport/us/entries
-```
+**GET** `https://api.verifik.co/v2/passport/us/entries`
 
-Envía `firstName`, `lastName`, `dateOfBirth`, `passportNumber` y `passportCountry` como parámetros de consulta. El formato de fecha debe seguir el contrato de tu integración (por ejemplo `YYYY-MM-DD` o `dd/mm/yyyy`).
+Envía firstName, lastName, dateOfBirth, passportNumber y passportCountry como parámetros de consulta. El formato de fecha debe seguir el contrato de tu integración (por ejemplo YYYY-MM-DD o dd/mm/yyyy).
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
-| `firstName` | string | **Sí** | Nombre del viajero según el pasaporte. |
-| `lastName` | string | **Sí** | Apellido del viajero según el pasaporte. |
-| `dateOfBirth` | string | **Sí** | Fecha de nacimiento (formato según contrato del proyecto). |
-| `passportNumber` | string | **Sí** | Número de pasaporte. |
-| `passportCountry` | string | **Sí** | País emisor del pasaporte (código ISO o nombre, según integración). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `firstName` | `string` | Yes | — | Nombre del viajero según el pasaporte. Example: `JUAN`. |
+| `lastName` | `string` | Yes | — | Apellido del viajero según el pasaporte. Example: `PÉREZ`. |
+| `dateOfBirth` | `string` | Yes | — | Fecha de nacimiento (formato según contrato del proyecto). Example: `1990-01-15`. |
+| `passportNumber` | `string` | Yes | — | Número de pasaporte. Example: `P12345678`. |
+| `passportCountry` | `string` | Yes | — | País emisor del pasaporte (código ISO o nombre, según integración). Example: `CO`. |
 
-### Solicitud
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/passport/us/entries",
-  params: {
-    firstName: "JUAN",
-    lastName: "PÉREZ",
-    dateOfBirth: "1990-01-15",
-    passportNumber: "P12345678",
-    passportCountry: "CO",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "firstName": "JUAN",
+  "lastName": "PÉREZ",
+  "dateOfBirth": "1990-01-15",
+  "passportNumber": "P12345678",
+  "passportCountry": "CO"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-import urllib.parse
-
-params = urllib.parse.urlencode({
-    "firstName": "JUAN",
-    "lastName": "PÉREZ",
-    "dateOfBirth": "1990-01-15",
-    "passportNumber": "P12345678",
-    "passportCountry": "CO",
-})
-conn = http.client.HTTPSConnection("api.verifik.co")
-conn.request("GET", f"/v2/passport/us/entries?{params}", "", {})
-res = conn.getresponse()
-print(res.read().decode("utf-8"))
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -97,7 +53,21 @@ print(res.read().decode("utf-8"))
 }
 ```
 
+Utiliza este endpoint para solicitar **historial de viajes a EE. UU.** vinculado al pasaporte (entradas y salidas) en flujos de cumplimiento y screening. Proporciona los datos del viajero y del pasaporte como parámetros de consulta.
+
+## Referencia de API
+
 ### Notas
 
 - La **disponibilidad** de este producto puede estar restringida; confirma con tu equipo de cuenta antes de producción.
 - Los **formatos de campo** (especialmente `dateOfBirth`) deben seguir el contrato de tu integración Verifik.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/passport/us/entries
+```
+
+- Query params: `firstName`, `lastName`, `dateOfBirth`, `passportNumber`, `passportCountry`

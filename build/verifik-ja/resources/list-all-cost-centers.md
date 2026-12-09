@@ -1,105 +1,41 @@
 # コストセンターを一覧する
 
 > アカウントのコストセンターを一覧します。有効状態、国、ページで絞り込めます。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/list-all-cost-centers/
-### エンドポイント
+
+### Endpoint
 
 **GET** `https://api.verifik.co/v2/cost-centers`
 
 アカウントのコストセンターを返します。国、次に名前の順です。
 
-#### ヘッダー
+### Headers
 
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-#### クエリパラメータ
+### Query Parameters
 
-#### `active`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `active` | `string` | No | — | 型: boolean true は有効のみ、false は無効のみです。省略すると両方を返します。 |
+| `country` | `string` | No | — | 型: string ISO-2 の国コード。例: ES。 |
+| `page` | `string` | No | — | 型: number ページ番号。1 から。 |
 
-**型:** boolean
-**必須:** いいえ
+### Example Query
 
-`true` は有効のみ、`false` は無効のみです。省略すると両方を返します。
-
-#### `country`
-
-**型:** string
-**必須:** いいえ
-
-ISO-2 の国コード。例: `ES`。
-
-#### `page`
-
-**型:** number
-**必須:** いいえ
-
-ページ番号。1 から。
-
-#### `limit`
-
-**型:** number
-**必須:** いいえ
-
-1 ページの件数。既定 50、最大 100。
-
-### リクエスト例
-
-#### cURL
-
-```bash
-curl "https://api.verifik.co/v2/cost-centers?active=true&country=ES&page=1&limit=50" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```json
+{
+  "active": true,
+  "country": "ES",
+  "page": 1,
+  "limit": 50
+}
 ```
 
-#### Node.js
-
-```javascript
-const axios = require("axios");
-
-const config = {
-  method: "get",
-  url: "https://api.verifik.co/v2/cost-centers",
-  headers: {
-    "Content-Type": "application/json",
-    "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-  },
-  params: {
-    active: true,
-    country: "ES",
-    page: 1,
-    limit: 50
-  }
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-response = requests.get(
-    "https://api.verifik.co/v2/cost-centers",
-    headers={"Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}"},
-    params={"active": "true", "country": "ES", "page": 1, "limit": 50},
-)
-
-print(response.json())
-```
-
-### レスポンス例
+### Sample Responses
 
 #### 200 OK
 
@@ -124,15 +60,12 @@ print(response.json())
 }
 ```
 
-`data` の各要素は[コストセンターオブジェクト](/verifik-ja/resources/the-cost-center-object)です。
+プレーンテキスト Markdown リファレンス
 
-## エラーレスポンス
+### Endpoint
 
-無効なクエリです。たとえば `limit` が 100 を超える、または `country` が 2 文字でない場合です。
-
-```json
-{
-  "message": "\"limit\" must be less than or equal to 100",
-  "code": "MissingParameter"
-}
 ```
+GET https://api.verifik.co/v2/cost-centers
+```
+
+- Query params: `active`, `country`, `page`

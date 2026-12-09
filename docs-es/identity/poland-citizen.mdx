@@ -4,6 +4,7 @@ title: "Polonia — Consulta y Validación de Identidad Ciudadana (KYC)"
 description: "La verificación de identidad y de empresario individual de Polonia consulta a una persona o autónomo en la fuente oficial de este identificador (NIP). Envíe ese número en `documentNumber`. Úsela cuando el alta necesita el nombre legal, el estado de registro y los atributos de identidad que publica la fuente."
 sidebar_label: "🇵🇱 Polonia — Ciudadano y autónomo"
 slug: "/identity/poland-citizen"
+hide_table_of_contents: true
 keywords:
   - "v2/pl/citizen"
   - "/v2/pl/citizen"
@@ -13,10 +14,115 @@ keywords:
   - "poland_api_identity_lookup"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Polonia — Consulta y Validación de Identidad Ciudadana (KYC)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/pl/citizen"
+	title="Polonia — Consulta y Validación de Identidad Ciudadana (KYC)"
+	summary="Consulte la fuente oficial de identidad y de autónomos de Polonia con documentNumber. documentType elige la familia del identificador (NIP). Una respuesta correcta incluye el nombre legal, el estado de registro, el identificador enviado y los atributos oficiales de identidad que publica la fuente. Sirve para el KYC de una persona o un…"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato de la solicitud"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato de la respuesta"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <tutoken>",
+			"required": true,
+			"description": "Token JWT de autenticación del cliente"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Número oficial de identidad o de contribuyente de la persona o del autónomo (NIP).",
+			"example": "5252344078"
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "Identificador del tipo de documento. El valor por defecto es NIP.",
+			"default": "es",
+			"example": "NIP"
+		}
+	]}
+	sampleQuery={{"documentType":"NIP","documentNumber":"5252344078"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Registro encontrado)",
+			"body": {
+				"data": {
+					"documentType": "NIP",
+					"documentNumber": "5252344078",
+					"fullName": "Alex Example",
+					"registrationStatus": "ACTIVE",
+					"attributes": {
+						"locality": "Warsaw",
+						"postalCode": "00-001",
+						"country": "Poland"
+					}
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (Parámetro faltante)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404 (No encontrado)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (No autorizado)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (Registro no disponible)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official registry is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 La **verificación de identidad y de empresario individual de Polonia** consulta a una persona o autónomo en la fuente oficial de este identificador (NIP). Envíe ese número en `documentNumber`. Úsela cuando el alta necesita el nombre legal, el estado de registro y los atributos de identidad que publica la fuente.
 
@@ -39,164 +145,6 @@ La **verificación de identidad y de empresario individual de Polonia** consulta
 
 ## Referencia de la API
 
-### Punto de acceso
-
-```http
-GET https://api.verifik.co/v2/pl/citizen
-```
-
-Consulte la fuente oficial de identidad y de autónomos de Polonia con `documentNumber`. `documentType` elige la familia del identificador (NIP). Una respuesta correcta incluye el nombre legal, el estado de registro, el identificador enviado y los atributos oficiales de identidad que publica la fuente. Sirve para el KYC de una persona o un autónomo. El ejemplo muestra esos campos. Los valores en vivo salen de la fuente oficial.
-
-### Encabezados
-
-| Nombre | Valor | Descripción |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato de la solicitud |
-| Accept | `application/json` | Formato de la respuesta |
-| Authorization | `Bearer <tu_token>` | Token JWT de autenticación del cliente |
-
-### Parámetros
-
-| Nombre | Tipo | Requerido | Ejemplo | Descripción |
-| :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Sí** | `5252344078` | Número oficial de identidad o de contribuyente de la persona o del autónomo (NIP). |
-| `documentType` | string | No | `NIP` | Identificador del tipo de documento. El valor por defecto es `NIP`. |
-
----
-
-### Solicitud
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/pl/citizen",
-  params: {
-    documentType: "NIP",
-    documentNumber: "5252344078",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/pl/citizen"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>",
-}
-params = {
-    "documentType": "NIP",
-    "documentNumber": "5252344078",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/pl/citizen?documentType=NIP&documentNumber=5252344078" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <tu_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Respuesta
-
-<Tabs>
-<TabItem value="200" label="200 (Registro encontrado)">
-
-```json
-{
-  "data": {
-    "documentType": "NIP",
-    "documentNumber": "5252344078",
-    "fullName": "Alex Example",
-    "registrationStatus": "ACTIVE",
-    "attributes": {
-      "locality": "Warsaw",
-      "postalCode": "00-001",
-      "country": "Poland"
-    }
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Parámetro faltante)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber"
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404 (No encontrado)">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (No autorizado)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (Registro no disponible)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official registry is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
-
 ### Notas
 
 - **Formato del identificador.** En esta ruta el identificador es el NIP de 10 dígitos. documentType toma por defecto NIP. Envíe solo dígitos, sin espacios ni guiones.
@@ -218,3 +166,16 @@ Con la cuenta en modo sandbox, los mismos parámetros ejercitan esta ruta. La ta
 | **Número desconocido** | `documentNumber: "000000000"` | 404 `NotFound` cuando el registro no tiene ficha para ese número. |
 
 401 cuando falta el token bearer o es rechazado.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pl/citizen
+```
+
+- Query params: `documentNumber`, `documentType`
+
+</details>

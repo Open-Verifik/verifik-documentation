@@ -1,63 +1,38 @@
 # SIMIT - Résolutions
 
 > Service de résolutions d'infractions routières SIMIT
-
 > Canonical docs: https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/simit-resolutions/
+
 ### Endpoint
 
-```
-https://api.verifik.co/v2/co/simit/resoluciones
-```
+**GET** `https://api.verifik.co/v2/co/simit/resoluciones`
 
 Le service Résolutions SIMIT donne accès aux informations détaillées sur les résolutions d'infractions routières d'une personne ou d'une entreprise en Colombie. Il retourne le nom du contrevenant, le statut de la résolution, sa date et le montant dû.
 
-### En-têtes (Headers)
+### Headers
 
-| Nom | Valeur |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Paramètres
+### Query Parameters
 
-| Nom | Type | Requis | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | **Oui** | Type de document. Valeurs autorisées : `CC`, `PA`, `CE`, `TI`, `RC`. |
-| `documentNumber` | string | **Oui** | Numéro de document à interroger, sans espaces ni points. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Type de document. Valeurs autorisées : CC, PA, CE, TI, RC. |
+| `documentNumber` | `string` | Yes | — | Numéro de document à interroger, sans espaces ni points. Example: `123456789`. |
 
-### Requête (Request)
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/simit/resoluciones", {
-  params: {
-    documentType: "CC",
-    documentNumber: "123456789"
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/simit/resoluciones"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Réponse (Response)
+### Sample Responses
 
 #### 200
 
@@ -77,7 +52,10 @@ print(r.json())
       }
     ]
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "March 3, 2022 4:09 PM"}
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "March 3, 2022 4:09 PM"
+  }
 }
 ```
 
@@ -85,8 +63,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -105,3 +83,13 @@ print(r.json())
 - Le statut « Pendiente de pago » indique que la résolution est en attente de paiement.
 - Les numéros de résolution servent à suivre les décisions administratives.
 - Les montants sont exprimés en pesos colombiens (COP).
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/simit/resoluciones
+```
+
+- Query params: `documentType`, `documentNumber`

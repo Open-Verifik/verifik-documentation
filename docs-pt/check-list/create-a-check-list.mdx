@@ -3,6 +3,7 @@ id: create-a-check-list
 title: Criar uma checklist
 description: Crie uma Check List com um nome, países e serviços opcionais
 slug: /check-list/create-a-check-list
+hide_table_of_contents: true
 keywords:
   - v2/check-lists
   - /v2/check-lists
@@ -18,214 +19,136 @@ keywords:
   - /check-lists
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Criar uma checklist
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/check-lists"
+	title="Criar uma checklist"
+	summary="Cria uma lista do cliente do JWT. O objeto data da resposta inclui _id — guarde-o para as chamadas GET, PUT e DELETE posteriores. O status padrão é draft."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	bodyParams={[
+		{
+			"name": "name",
+			"type": "string",
+			"required": true,
+			"description": "Nome visível. Recortado, 1–150 caracteres.",
+			"example": "KYC Colombia"
+		},
+		{
+			"name": "countries",
+			"type": "string[]",
+			"required": false,
+			"description": "Nomes dos países onde você opera (por exemplo Colombia). Duplicados são removidos. Padrão []."
+		},
+		{
+			"name": "domains",
+			"type": "string[]",
+			"required": false,
+			"description": "Abas opcionais: people, vehicles, businesses. Padrão []."
+		},
+		{
+			"name": "featureCodes",
+			"type": "string[]",
+			"required": false,
+			"description": "Valores code de AppFeature a guardar na lista. Padrão []."
+		},
+		{
+			"name": "status",
+			"type": "string",
+			"required": false,
+			"description": "draft (padrão) ou active. Só rótulo de organização — as duas funcionam igual.",
+			"example": "draft"
+		}
+	]}
+	sampleBody={{
+		"name": "KYC Colombia",
+		"countries": [
+			"Colombia"
+		],
+		"domains": [],
+		"featureCodes": [],
+		"status": "draft"
+	}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"_id": "6aa224c87034a338385c28c0",
+					"client": "507f1f77bcf86cd799439013",
+					"name": "KYC Colombia",
+					"countries": [
+						"Colombia"
+					],
+					"domains": [],
+					"featureCodes": [],
+					"status": "draft",
+					"createdAt": "2026-09-10T03:32:00.000Z",
+					"updatedAt": "2026-09-10T03:32:00.000Z"
+				}
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-1",
+			"label": "403",
+			"body": {
+				"message": "Client context required",
+				"code": "Forbidden"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"message": "\"name\" is required",
+				"code": "ValidationError"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 invalid feature",
+			"body": {
+				"message": "check_list_invalid_feature",
+				"code": "check_list_invalid_feature"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409 country mismatch",
+			"body": {
+				"message": "check_list_feature_country_mismatch",
+				"code": "check_list_feature_country_mismatch"
+			}
+		}
+	]}
+/>
 
 Crie uma Check List no cliente autenticado. `name` é obrigatório. Países, domínios e códigos de feature são opcionais na criação — você pode adicionar serviços depois com [Atualizar uma checklist](/verifik-pt/check-list/update-a-check-list).
 
 Guardar a lista não executa consultas e não gasta créditos. No Smart-Agent, criar leva você de volta ao painel; esta API devolve o documento novo de imediato.
-
-### Endpoint
-
-```
-POST https://api.verifik.co/v2/check-lists
-```
-
-Cria uma lista do cliente do JWT. O objeto `data` da resposta inclui `_id` — guarde-o para as chamadas GET, PUT e DELETE posteriores. O `status` padrão é `draft`.
-
-### Headers
-
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-O token deve ser um **JWT de cliente**. Um token sem `clientId` devolve `403`.
-
-### Body
-
-| Name           | Type     | Required | Description                                                                 |
-| -------------- | -------- | -------- | --------------------------------------------------------------------------- |
-| `name`         | string   | Yes      | Nome visível. Recortado, 1–150 caracteres.                                  |
-| `countries`    | string[] | No       | Nomes dos países onde você opera (por exemplo `Colombia`). Duplicados são removidos. Padrão `[]`. |
-| `domains`      | string[] | No       | Abas opcionais: `people`, `vehicles`, `businesses`. Padrão `[]`.            |
-| `featureCodes` | string[] | No       | Valores `code` de AppFeature a guardar na lista. Padrão `[]`.               |
-| `status`       | string   | No       | `draft` (padrão) ou `active`. Só rótulo de organização — as duas funcionam igual. |
-
-`featureCodes` desconhecidos falham. Um serviço cujo país não coincide com `countries` falha, salvo se o serviço for mundial ou `countries` estiver vazio.
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-    const res = await fetch("https://api.verifik.co/v2/check-lists", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-        },
-        body: JSON.stringify({
-            name: "KYC Colombia",
-            countries: ["Colombia"],
-            domains: [],
-            featureCodes: [],
-            status: "draft",
-        }),
-    });
-    console.log(await res.json());
-}
-
-run();
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/check-lists");
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
-    "name" => "KYC Colombia",
-    "countries" => ["Colombia"],
-    "domains" => [],
-    "featureCodes" => [],
-    "status" => "draft"
-]));
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-echo curl_exec($ch);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/check-lists"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
-}
-payload = {
-    "name": "KYC Colombia",
-    "countries": ["Colombia"],
-    "domains": [],
-    "featureCodes": [],
-    "status": "draft",
-}
-r = requests.post(url, json=payload, headers=headers)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "bytes"
-    "encoding/json"
-    "fmt"
-    "net/http"
-    "os"
-)
-
-func main() {
-    body, _ := json.Marshal(map[string]interface{}{
-        "name":         "KYC Colombia",
-        "countries":    []string{"Colombia"},
-        "domains":      []string{},
-        "featureCodes": []string{},
-        "status":       "draft",
-    })
-    req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/check-lists", bytes.NewReader(body))
-    req.Header.Set("Content-Type", "application/json")
-    req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    var out map[string]interface{}
-    json.NewDecoder(resp.Body).Decode(&out)
-    fmt.Println(out)
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-    "data": {
-        "_id": "6aa224c87034a338385c28c0",
-        "client": "507f1f77bcf86cd799439013",
-        "name": "KYC Colombia",
-        "countries": ["Colombia"],
-        "domains": [],
-        "featureCodes": [],
-        "status": "draft",
-        "createdAt": "2026-09-10T03:32:00.000Z",
-        "updatedAt": "2026-09-10T03:32:00.000Z"
-    }
-}
-```
-
-  </TabItem>
-  <TabItem value="403" label="403">
-
-```json
-{
-    "message": "Client context required",
-    "code": "Forbidden"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-    "message": "\"name\" is required",
-    "code": "ValidationError"
-}
-```
-
-  </TabItem>
-  <TabItem value="409-feature" label="409 invalid feature">
-
-```json
-{
-    "message": "check_list_invalid_feature",
-    "code": "check_list_invalid_feature"
-}
-```
-
-  </TabItem>
-  <TabItem value="409-country" label="409 country mismatch">
-
-```json
-{
-    "message": "check_list_feature_country_mismatch",
-    "code": "check_list_feature_country_mismatch"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notes
 
@@ -235,3 +158,16 @@ func main() {
 - Valores de `domains` desconhecidos falham na validação. Valores permitidos: `people`, `vehicles`, `businesses`.
 - Criar uma lista não gasta créditos. Executar um serviço guardado é uma chamada normal ao catálogo.
 - Não existe um endpoint para executar a checklist. Veja [Check List](/verifik-pt/check-list) e [SmartBatch](/verifik-pt/smart-batch).
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/check-lists
+```
+
+- Body params: `name`, `countries`, `domains`, `featureCodes`, `status`
+
+</details>

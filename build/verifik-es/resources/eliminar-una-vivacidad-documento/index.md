@@ -7,66 +7,30 @@
 
 **DELETE** `https://api.verifik.co/v2/document-liveness/{id}`
 
-Elimina permanentemente un registro de Vivacidad de Documento perteneciente a tu cliente autenticado. Si el registro se creó con `saveImage: true`, Verifik también borra automáticamente el archivo de imagen guardado en almacenamiento privado.
+Elimina permanentemente un registro de Vivacidad de Documento perteneciente a tu cliente autenticado. Si el registro se creó con saveImage: true, Verifik también borra automáticamente el archivo de imagen guardado en almacenamiento privado.
 
-> **WARNING: Acción permanente**
-La eliminación es irreversible y borra de inmediato tanto el registro en base de datos como la imagen asociada.
+### Headers
 
-### Cabeceras
-
-| Nombre | Valor | Requerido |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| `Content-Type` | `application/json` | Sí |
-| `Authorization` | `Bearer <token>` | Sí |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros de Ruta
+### Path Parameters
 
-| Parámetro | Tipo | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `id` | `string` | **Sí** | ObjectId hexadecimal de 24 caracteres del registro a eliminar. Un ID mal formado devuelve `400:invalid_id`. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | ObjectId hexadecimal de 24 caracteres del registro a eliminar. Un ID mal formado devuelve 400:invalid_id. |
 
-### Solicitud
+### Example Path Parameters
 
-#### cURL
-
-```bash
-curl -X DELETE "https://api.verifik.co/v2/document-liveness/69001b0d3440483cbaae2d68" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```json
+{
+  "id": "69001b0d3440483cbaae2d68"
+}
 ```
 
-#### Node.js
-
-```javascript
-const res = await fetch("https://api.verifik.co/v2/document-liveness/69001b0d3440483cbaae2d68", {
-  method: "DELETE",
-  headers: {
-    "Content-Type": "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-
-const payload = await res.json();
-console.log("Eliminado:", payload.data._id);
-```
-
-#### Python
-
-```python
-import os, requests
-
-res = requests.delete(
-    "https://api.verifik.co/v2/document-liveness/69001b0d3440483cbaae2d68",
-    headers={
-        "Content-Type": "application/json",
-        "Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}",
-    },
-    timeout=15,
-)
-print(res.json())
-```
-
-### Respuestas
+### Sample Responses
 
 #### 200 OK
 
@@ -110,3 +74,16 @@ print(res.json())
   "message": "The endpoint does not contain the data requested"
 }
 ```
+
+> **WARNING: Acción permanente**
+La eliminación es irreversible y borra de inmediato tanto el registro en base de datos como la imagen asociada.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/document-liveness/{id}
+```
+
+- Path params: `id`

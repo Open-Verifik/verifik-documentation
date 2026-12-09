@@ -3,6 +3,7 @@ id: validate-a-phone-validation
 title: 電話番号認証を検証
 slug: /resources/validate-a-phone-validation
 description: phone、countryCode、otp で電話 OTP を確認する
+hide_table_of_contents: true
 keywords:
   - v2/phone-validations
   - /v2/phone-validations
@@ -14,130 +15,83 @@ keywords:
   - otp verify phone
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### Endpoint
+# 電話番号認証を検証
 
-```
-PUT https://api.verifik.co/v2/phone-validations
-```
-
-ユーザーが受け取った OTP を確認します。Verifik は、その電話番号に対する最新の **sent**（かつ未期限切れ）の Phone Validation を検索します。これには **手動 / Smart Tools** のレコードとプロジェクトフローのレコードが含まれます。
+<ApiEndpointWorkbench
+	method="PUT"
+	baseUrl="https://api.verifik.co"
+	path="/v2/phone-validations"
+	title="電話番号認証を検証"
+	summary="ユーザーが受け取った OTP を確認します。Verifik は、その電話番号に対する最新の sent（かつ未期限切れ）の Phone Validation を検索します。これには 手動 / Smart Tools のレコードとプロジェクトフローのレコードが含まれます。"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer {YOURACCESSTOKEN}",
+			"required": true,
+			"description": ""
+		}
+	]}
+	bodyParams={[
+		{
+			"name": "phone",
+			"type": "string",
+			"required": true,
+			"description": "OTP 送信時と同じ国内番号。",
+			"example": "3001234567"
+		},
+		{
+			"name": "countryCode",
+			"type": "string",
+			"required": true,
+			"description": "+ で始まるダイヤルコード。",
+			"example": "+57"
+		},
+		{
+			"name": "otp",
+			"type": "number",
+			"required": true,
+			"description": "ユーザーが受け取った数字コード。",
+			"example": "123456"
+		},
+		{
+			"name": "phoneGateway",
+			"type": "string",
+			"required": false,
+			"description": "sms または whatsapp — 両チャネルが使われた場合に検索を絞り込みます。",
+			"example": "whatsapp"
+		},
+		{
+			"name": "project",
+			"type": "string",
+			"required": false,
+			"description": "フローベースのレコード用の任意のプロジェクトフィルタ。"
+		},
+		{
+			"name": "projectFlow",
+			"type": "string",
+			"required": false,
+			"description": "任意のプロジェクトフローフィルタ（利用可能な場合は推奨）。"
+		}
+	]}
+	sampleBody={{
+		"phone": "3001234567",
+		"countryCode": "+57",
+		"otp": 123456,
+		"phoneGateway": "whatsapp"
+	}}
+/>
 
 :::tip 送信とセットで使用
 スタンドアロン OTP は [`POST /v2/phone-validations/manual`](/verifik-ja/resources/create-a-manual-phone-validation) で作成します。App Registration OTP は [`POST /v2/phone-validations/app-registration`](/verifik-ja/resources/phone-validations/create-an-app-registration-phone-validation) を使用します。
 :::
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer {YOUR_ACCESS_TOKEN}` |
-
-### Body parameters
-
-| Parameter | Type | Required | Description |
-| --- | --- | --- | --- |
-| `phone` | string | Yes | OTP 送信時と同じ国内番号。 |
-| `countryCode` | string | Yes | `+` で始まるダイヤルコード。 |
-| `otp` | number | Yes | ユーザーが受け取った数字コード。 |
-| `phoneGateway` | string | No | `sms` または `whatsapp` — 両チャネルが使われた場合に検索を絞り込みます。 |
-| `project` | string | No | フローベースのレコード用の任意のプロジェクトフィルタ。 |
-| `projectFlow` | string | No | 任意のプロジェクトフローフィルタ（利用可能な場合は推奨）。 |
-
-### Request examples
-
-<Tabs groupId="language">
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X PUT "https://api.verifik.co/v2/phone-validations" \
-  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "phone": "3001234567",
-    "countryCode": "+57",
-    "otp": 123456,
-    "phoneGateway": "whatsapp"
-  }'
-```
-
-</TabItem>
-<TabItem value="nodejs" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.put(
-  "https://api.verifik.co/v2/phone-validations",
-  {
-    phone: "3001234567",
-    countryCode: "+57",
-    otp: 123456,
-    phoneGateway: "whatsapp",
-  },
-  {
-    headers: {
-      Authorization: "Bearer YOUR_ACCESS_TOKEN",
-      "Content-Type": "application/json",
-    },
-  }
-);
-
-console.log(data);
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-response = requests.put(
-    "https://api.verifik.co/v2/phone-validations",
-    headers={
-        "Authorization": "Bearer YOUR_ACCESS_TOKEN",
-        "Content-Type": "application/json",
-    },
-    json={
-        "phone": "3001234567",
-        "countryCode": "+57",
-        "otp": 123456,
-        "phoneGateway": "whatsapp",
-    },
-)
-
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="php" label="PHP">
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('PUT', 'https://api.verifik.co/v2/phone-validations', [
-  'headers' => [
-    'Authorization' => 'Bearer YOUR_ACCESS_TOKEN',
-    'Content-Type' => 'application/json',
-  ],
-  'json' => [
-    'phone' => '3001234567',
-    'countryCode' => '+57',
-    'otp' => 123456,
-    'phoneGateway' => 'whatsapp',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-</TabItem>
-</Tabs>
 
 ### Success response
 
@@ -177,4 +131,17 @@ echo $response->getBody();
 ### Related
 
 - [手動の電話番号認証を作成](/verifik-ja/resources/create-a-manual-phone-validation)  
-- [電話番号認証の概要](/verifik-ja/resources/phone-validations)  
+- [電話番号認証の概要](/verifik-ja/resources/phone-validations)
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+PUT https://api.verifik.co/v2/phone-validations
+```
+
+- Body params: `phone`, `countryCode`, `otp`, `phoneGateway`, `project`, `projectFlow`
+
+</details>

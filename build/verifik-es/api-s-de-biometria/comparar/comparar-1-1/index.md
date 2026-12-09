@@ -5,55 +5,42 @@
 
 ### Endpoint
 
-```
-POST https://api.verifik.co/v2/face-recognition/compare
-```
+**POST** `https://api.verifik.co/v2/face-recognition/compare`
 
-Compara una imagen de prueba contra una o más imágenes de galería y retorna un puntaje de similitud. Usa `search_mode` para balancear velocidad y precisión.
+Compara una imagen de prueba contra una o más imágenes de galería y retorna un puntaje de similitud. Usa search_mode para balancear velocidad y precisión.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Body Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `probe` | string[] | Sí | Array con al menos una cadena de imagen base64. |
-| `gallery` | string[] | Sí | Array de cadenas de imagen base64 para comparar. |
-| `search_mode` | string | Sí | Uno de `FAST` o `ACCURATE`. |
-| `cropFace` | boolean | No | Si es compatible, intenta recortar caras antes de la comparación. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `probe` | `string[]` | Yes | — | Array con al menos una cadena de imagen base64. |
+| `gallery` | `string[]` | Yes | — | Array de cadenas de imagen base64 para comparar. |
+| `searchmode` | `string` | Yes | — | Uno de FAST o ACCURATE. |
+| `cropFace` | `boolean` | No | — | Si es compatible, intenta recortar caras antes de la comparación. |
 
-### Solicitud
+### Example Request Body
 
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const res = await fetch("https://api.verifik.co/v2/face-recognition/compare", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-    body: JSON.stringify({
-      probe: ["<base64>"],
-      gallery: ["<base64>", "<base64>"],
-      search_mode: "ACCURATE"
-    }),
-  });
-  console.log(await res.json());
+```json
+{
+  "probe": [
+    "<base64>"
+  ],
+  "gallery": [
+    "<base64>",
+    "<base64>"
+  ],
+  "search_mode": "ACCURATE"
 }
-
-run();
 ```
 
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -74,3 +61,13 @@ run();
 
 - `probe` y `gallery` deben ser cadenas base64; las imágenes más cortas que ~100 caracteres son rechazadas con `412:only_images_in_base64`.
 - `search_mode` debe ser `FAST` o `ACCURATE` (requerido por validación).
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/face-recognition/compare
+```
+
+- Body params: `probe`, `gallery`, `searchmode`, `cropFace`

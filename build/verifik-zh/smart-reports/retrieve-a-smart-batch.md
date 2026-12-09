@@ -1,147 +1,55 @@
 # 查询 Smart Batch
 
 > 根据 ID 查询 Smart Batch，合并存储的行结果并修复未完成的行。
-
 > Canonical docs: https://docs.verifik.co/verifik-zh/smart-reports/retrieve-a-smart-batch/
-根据 ID 为已认证客户获取单个 `SmartBatch` 文档。在返回载荷之前，服务器会将外部存储的 `smartbatchrows` 输出合并到 `rows[].results` 中，并执行 `healIncompleteRows()`，以重新打开已标记为 `completed` 但缺少已启用配置步骤输出的行。
 
-如果该批次不存在或属于另一个客户账户，接口将返回 `200` 及 `{ "data": null }`。读取批次不会执行核验，也不会消耗积分。
+### Endpoint
 
-### 接口
+**GET** `https://api.verifik.co/v2/smart-batches/{id}`
 
-```text
-GET https://api.verifik.co/v2/smart-batches/{id}
-```
+此接口也可通过 Smart-Agent 代理 https://ai.verifik.co/v2/smart-batches/{id} 访问，需使用你自己的客户专属 Authorization: Bearer 。共享 x402 执行会被拒绝并返回 403 Forbidden。
 
-此接口也可通过 Smart-Agent 代理 `https://ai.verifik.co/v2/smart-batches/{id}` 访问，需使用你自己的客户专属 `Authorization: Bearer `。共享 x402 执行会被拒绝并返回 `403 Forbidden`。
+### Headers
 
-### 请求头
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| 名称            | 值                     | 描述                                     |
-| --------------- | ---------------------- | ---------------------------------------- |
-| `Content-Type`  | `application/json`     | 请求载荷格式。                           |
-| `Authorization` | `Bearer ` | 客户作用域的 JWT（`authUser.clientId`）。 |
+### Path Parameters
 
-### 路径参数
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | SmartBatch ObjectId。 |
 
-| 名称 | 类型   | 必填 | 描述 |
-| ---- | ------ | ---- | ---- |
-| `id` | string | 是   | `SmartBatch` ObjectId。 |
+### Query Parameters
 
-### 查询参数
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `select` | `string` | No | — | 字段投影表达式（例如 "-rows" 表示排除行载荷）。 |
+| `columns` | `string` | No | — | 要在返回文档中包含的字段子集。 |
+| `populates[]` | `string[]` | No | — | 要填充的关联文档："batchConfiguration" 和/或 "client"。 |
 
-| 名称          | 类型     | 必填 | 描述 |
-| ------------- | -------- | ---- | ---- |
-| `select`      | string   | 否   | 字段投影表达式（例如 `"-rows"` 表示排除行载荷）。 |
-| `columns`     | string   | 否   | 要在返回文档中包含的字段子集。 |
-| `populates[]` | string[] | 否   | 要填充的关联文档：`"batchConfiguration"` 和/或 `"client"`。 |
+### Example Path Parameters
 
-### 请求示例
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-  const { data } = await axios.get(`https://api.verifik.co/v2/smart-batches/${batchId}`, {
-    params: {
-      "populates[]": ["batchConfiguration", "client"],
-    },
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-    },
-  });
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-$query = "populates%5B%5D=batchConfiguration&populates%5B%5D=client";
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches/" . $batchId . "?" . $query);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-batch_id = "6801a2b3c4d5e6f7a8b9c0d3"
-url = f"https://api.verifik.co/v2/smart-batches/{batch_id}"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-params = [
-    ("populates[]", "batchConfiguration"),
-    ("populates[]", "client"),
-]
-
-response = requests.get(url, params=params, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"net/url"
-	"os"
-)
-
-func main() {
-	batchID := "6801a2b3c4d5e6f7a8b9c0d3"
-	params := url.Values{}
-	params.Add("populates[]", "batchConfiguration")
-	params.Add("populates[]", "client")
-
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/smart-batches/"+batchID+"?"+params.Encode(), nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
+### Example Query
 
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3?populates%5B%5D=batchConfiguration&populates%5B%5D=client" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
+```json
+{
+  "populates[]": [
+    "batchConfiguration",
+    "client"
+  ]
+}
 ```
 
-### 响应示例
+### Sample Responses
 
 #### 200 OK
 
@@ -229,14 +137,9 @@ curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3?po
 }
 ```
 
-#### 422
+根据 ID 为已认证客户获取单个 `SmartBatch` 文档。在返回载荷之前，服务器会将外部存储的 `smartbatchrows` 输出合并到 `rows[].results` 中，并执行 `healIncompleteRows()`，以重新打开已标记为 `completed` 但缺少已启用配置步骤输出的行。
 
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+如果该批次不存在或属于另一个客户账户，接口将返回 `200` 及 `{ "data": null }`。读取批次不会执行核验，也不会消耗积分。
 
 ### 注意事项
 
@@ -252,3 +155,14 @@ curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3?po
 - [运行 Smart Report](/verifik-zh/smart-reports/run-a-smart-report)
 - [获取 Smart Batch 进度](/verifik-zh/smart-reports/get-smart-batch-progress)
 - [更新 Smart Batch](/verifik-zh/smart-reports/update-a-smart-batch)
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-batches/{id}
+```
+
+- Path params: `id`
+- Query params: `select`, `columns`, `populates[]`

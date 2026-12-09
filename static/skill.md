@@ -27,6 +27,8 @@ Every successful verification response returns a signed envelope (`{ id, data, s
    - **Hosted MCP (recommended — Claude Code, Cursor, VS Code, Windsurf)**: Streamable HTTP at `https://mcp.verifik.co/mcp` with `Authorization: Bearer <VERIFIK_API_TOKEN>`.
    - **Local stdio MCP**: `npx -y @verifik/mcp` with `VERIFIK_API_TOKEN` and `VERIFIK_API_BASE=https://api.verifik.co`.
    - **SmartReports MCP** (SmartReports workflows only): `https://ai.verifik.co/mcp`.
+   - Create tokens in Smart-Agent API Tokens: `https://ai.verifik.co/settings/api-key`
+   - Test catalog checks interactively: `https://ai.verifik.co/postman` (Playground) · `https://ai.verifik.co/chat` (SmartCheck AI Chat)
    - Guide & interactive config generator: `https://docs.verifik.co/ai/mcp.md`
 
 ## 2. Base URLs & Surfaces
@@ -46,18 +48,22 @@ Every successful verification response returns a signed envelope (`{ id, data, s
 - **Fetch scores & results**: `GET /v2/app-registrations/{id}?populates[]=compareFaceVerification,documentValidation,informationValidation`.
 - **Action-bound Step-Up Auth (AAL2)**: `POST /v3/auth/step-up` -> user completes Passkey/TOTP -> verify ES256 JWKS proof via `POST /v3/auth/step-up/verify` or offline at `https://api.verifik.co/.well-known/jwks.json`.
 
-### Document Liveness (Anti-Spoofing)
-- **Endpoint**: `POST /v2/document-liveness`
-- **Pipelines** (at least one `true` required): `validateScreenReplay`, `validatePrintedCopy`, `validatePortraitSubstitution`, `validateDigitalManipulation`.
-- **Calibrations**: `SOFT` (>=0.35), `REGULAR` (>=0.50, default), `HARD` (>=0.70) per pipeline.
-- **AI Forensic Report**: `includeForensicReport: true` is **$0.00 extra cost** (latency ~1s -> ~6s). Zero charge on `4xx`, `503`, timeouts, or disconnects.
+### 3-Layer Anti-Fraud Stack (HumanID & Biometrics -> Document Liveness -> OCR / SmartScan)
+Read the unified overview hub at `https://docs.verifik.co/biometrics.md`:
 
-### Biometrics (iBeta Level 2) & SmartScan OCR
-- **Face Liveness**: `POST /v2/face-recognition/liveness` (`image`, `os`: `DESKTOP`|`IOS`|`ANDROID`, `liveness_min_score`)
-- **1:1 Face Compare**: `POST /v2/face-recognition/compare` (`probe`, `gallery`, `search_mode`: `FAST`|`ACCURATE`)
-- **Compare + Liveness**: `POST /v2/face-recognition/compare-with-liveness`
-- **1:N Face Search**: `POST /v2/face-recognition/search` (`images`, `collection_id`, `min_score`)
-- **SmartScan OCR**: `POST /v3/ocr/scan-studio`, `POST /v2/ocr/scan-gpt`, `POST /v2/ocr/scan-prompt`
+1. **Layer 1 — HumanID & Face Biometrics**:
+   - **HumanID (ZK Face Proofs)**: `POST /v2/human-id/encrypt`, `POST /v2/human-id/encrypt-qr-code`, `POST /v2/human-id/decrypt`, `POST /v2/human-id/preview`
+   - **Face Recognition (iBeta Level 2)**: `POST /v2/face-recognition/liveness`, `POST /v2/face-recognition/liveness-score`, `POST /v2/face-recognition/compare`, `POST /v2/face-recognition/compare-live`, `POST /v2/face-recognition/compare-with-liveness`, `POST /v2/face-recognition/search`, `POST /v2/face-recognition/search-live-face`, `POST /v2/face-recognition/search-active-user`, `POST /v2/face-recognition/search/crops`, `POST /v2/face-recognition/verify`, `POST /v2/face-recognition/face-validation`
+   - **Persons CRUD**: `POST /v2/face-recognition/persons`, `POST /v2/face-recognition/persons/search-live-face`, `GET /v2/face-recognition/persons`, `GET /v2/face-recognition/persons/lookup`, `GET /v2/face-recognition/persons/{id}`, `PUT /v2/face-recognition/persons/{id}`, `DELETE /v2/face-recognition/persons/{id}`
+   - **Collections CRUD**: `POST /v2/face-recognition/collections`, `GET /v2/face-recognition/collections`, `GET /v2/face-recognition/collections/{id}`, `PUT /v2/face-recognition/collections/{id}`, `DELETE /v2/face-recognition/collections/{id}`
+   - **Biometric Validations CRUD**: `POST /v2/biometric-validations`, `GET /v2/biometric-validations`, `GET /v2/biometric-validations/{id}`, `PUT /v2/biometric-validations/{id}`, `DELETE /v2/biometric-validations/{id}`
+2. **Layer 2 — Document Liveness (Anti-Spoofing)**:
+   - **Create**: `POST /v2/document-liveness` — pipelines (at least one `true` required): `validateScreenReplay`, `validatePrintedCopy`, `validatePortraitSubstitution`, `validateDigitalManipulation`; calibrations `SOFT` (>=0.35) / `REGULAR` (>=0.50) / `HARD` (>=0.70); `includeForensicReport: true` is **$0.00 extra cost** (~1s -> ~6s); zero charge on `4xx`, `503`, timeouts, or disconnects.
+   - **CRUD (immutable forensic records — no `PUT`)**: `GET /v2/document-liveness`, `GET /v2/document-liveness/{id}`, `DELETE /v2/document-liveness/{id}`.
+3. **Layer 3 — Document Scanning & OCR (SmartScan)**:
+   - **OCR Engines**: `POST /v3/ocr/scan-studio`, `POST /v2/ocr/scan-agent` (canonical Scan Agent; legacy `/v2/ocr/scan-gpt` alias), `POST /v2/ocr/scan-prompt`
+   - **Scan Prompt Templates CRUD**: `POST /v2/ocr/scan-prompt/template`, `GET /v2/ocr/scan-prompt/templates`, `PUT /v2/ocr/scan-prompt/template/{id}`, `DELETE /v2/ocr/scan-prompt/template/{id}`
+   - **Document Validations CRUD**: `POST /v2/document-validations`, `POST /v2/document-validations/app-registration`, `GET /v2/document-validations`, `GET /v2/document-validations/{id}`, `PUT /v2/document-validations/{id}`, `PUT /v2/document-validations/{id}/validate`, `DELETE /v2/document-validations/{id}`
 
 ### SmartBatch & SmartReports
 - **Inspect presets (free)**: `GET /v2/smart-batch-presets` (returns schema + `estimatedCreditsPerRow`)

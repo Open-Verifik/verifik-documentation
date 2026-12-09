@@ -1,93 +1,48 @@
 # Crear un Flujo de Proyecto
 
+> Crea un nuevo flujo de proyecto con configuración personalizada
 > Canonical docs: https://docs.verifik.co/verifik-es/resources/project-flows/create-a-project-flow/
+
 ### Endpoint
 
-```
-POST https://api.verifik.co/v3/project-flows
-```
+**POST** `https://api.verifik.co/v3/project-flows`
 
 Crea un nuevo flujo de proyecto con configuración personalizada.
 
-### Encabezados
+### Headers
 
-| Nombre | Valor |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros de Cuerpo
+### Body Parameters
 
-| Nombre | Tipo | Requerido | Descripción |
-| --- | --- | --- | --- |
-| `project` | string | Sí | ID del proyecto padre |
-| `type` | string | Sí | Tipo de flujo: `onboarding` o `login` |
-| `name` | string | Sí | Nombre del flujo |
-| `description` | string | No | Descripción opcional |
-| `signUpForm` | object | No | Configuración de formulario de registro |
-| `documents` | object | No | Configuración de documentos y métodos de verificación |
-| `liveness` | object | No | Configuración de vitalidad y búsqueda |
-| `steps` | object | No | Pasos habilitados y su obligatoriedad |
-| `integrations` | object | No | URLs de integración y webhooks |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `project` | `string` | Yes | — | ID del proyecto padre Example: `<project>`. |
+| `type` | `string` | Yes | — | Tipo de flujo: onboarding o login Example: `<type>`. |
+| `name` | `string` | Yes | — | Nombre del flujo Example: `<name>`. |
+| `description` | `string` | No | — | Descripción opcional |
+| `signUpForm` | `object` | No | — | Configuración de formulario de registro |
+| `documents` | `object` | No | — | Configuración de documentos y métodos de verificación |
+| `liveness` | `object` | No | — | Configuración de vitalidad y búsqueda |
+| `steps` | `object` | No | — | Pasos habilitados y su obligatoriedad |
+| `integrations` | `object` | No | — | URLs de integración y webhooks |
 
-### Ejemplo de Solicitud
+### Example Request Body
 
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const res = await fetch("https://api.verifik.co/v3/project-flows", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-    body: JSON.stringify({
-      project: "64a1b2c3d4e5f6789012345",
-      type: "onboarding",
-      name: "Onboarding Estándar",
-      description: "Flujo con documentos y vitalidad",
-      signUpForm: { fullName: true, email: true, phone: true },
-      documents: { attemptLimit: 5, verificationMethods: ["SCAN_PROMPT"] },
-      liveness: { attemptLimit: 3, minScore: 0.7 },
-      steps: { document: "mandatory", liveness: "mandatory" },
-      integrations: { webhook: "64a1b2c3...", redirectUrl: "https://example.com/success" }
-    }),
-  });
-  console.log(await res.json());
+```json
+{
+  "project": "<project>",
+  "type": "<type>",
+  "name": "<name>"
 }
-
-run();
 ```
 
-#### Python
+### Sample Responses
 
-```python
-import os, requests
-
-url = "https://api.verifik.co/v3/project-flows"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
-}
-payload = {
-    "project": "64a1b2c3d4e5f6789012345",
-    "type": "onboarding",
-    "name": "Onboarding Estándar",
-    "description": "Flujo con documentos y vitalidad",
-    "signUpForm": {"fullName": True, "email": True, "phone": True},
-    "documents": {"attemptLimit": 5, "verificationMethods": ["SCAN_PROMPT"]},
-    "liveness": {"attemptLimit": 3, "minScore": 0.7},
-    "steps": {"document": "mandatory", "liveness": "mandatory"},
-    "integrations": {"webhook": "64a1b2c3...", "redirectUrl": "https://example.com/success"}
-}
-r = requests.post(url, json=payload, headers=headers)
-print(r.json())
-```
-
-### Ejemplo de Respuesta
+#### 200
 
 ```json
 {
@@ -104,3 +59,13 @@ print(r.json())
   }
 }
 ```
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v3/project-flows
+```
+
+- Body params: `project`, `type`, `name`, `description`, `signUpForm`, `documents`, `liveness`, `steps`, `integrations`

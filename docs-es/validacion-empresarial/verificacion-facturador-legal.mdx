@@ -3,10 +3,125 @@ id: colombia-verificacion-facturador-legal
 title: Colombia — Facturador electrónico DIAN (NIT)
 description: Consulta el registro de facturación electrónica / facturador ante DIAN por NIT mediante GET /v2/co/company/dian/invoicer.
 slug: /business-validation/colombia-legal-invoicer-verification
+hide_table_of_contents: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Colombia — Facturador electrónico DIAN (NIT)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/company/dian/invoicer"
+	title="Colombia — Facturador electrónico DIAN (NIT)"
+	summary="Misma ruta en el host de la aplicación: GET https://verifik.app/v2/co/company/dian/invoicer."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Debe ser NIT.",
+			"example": "NIT"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "NIT; el servidor elimina espacios; longitud mínima 5 caracteres (validación de API).",
+			"example": "901708460"
+		}
+	]}
+	sampleQuery={{"documentType":"NIT","documentNumber":"901708460"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentNumber": "901708460",
+					"documentType": "NIT",
+					"email": "info@sayshannon.com",
+					"nit": "901708460"
+				},
+				"signature": {
+					"dateTime": "October 10, 2025 5:11 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "JS4GP"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of: [NIT]"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 (2)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber\n"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409 (3)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentType\n"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-5",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
+
+### Notas
+
+- Solo **`GET`** con parámetros en query (sin cuerpo). Usa **`Accept`** para respuestas JSON.
+- Devuelve datos del **facturador / facturación electrónica** (p. ej. **correo** cuando DIAN lo expone). **404** si no hay **email** en la respuesta de DIAN para ese NIT.
+- Para **obligaciones y estado** del contribuyente en general, usa **[Verificación DIAN](./verificacion-dian.mdx)**.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
 
 ### Endpoint
 
@@ -14,124 +129,6 @@ import TabItem from '@theme/TabItem';
 GET https://api.verifik.co/v2/co/company/dian/invoicer
 ```
 
-Misma ruta en el host de la aplicación: `GET https://verifik.app/v2/co/company/dian/invoicer`.
+- Query params: `documentType`, `documentNumber`
 
-Comprueba el registro como **facturador electrónico** ante **DIAN** (*facturación electrónica*). Para el estado general del contribuyente, usa **[Verificación DIAN](./verificacion-dian.mdx)** (`GET /v2/co/company/dian`).
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parámetros
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Sí | Debe ser **`NIT`**. |
-| `documentNumber` | string | Sí | NIT; el servidor elimina espacios; **longitud mínima 5** caracteres (validación de API). |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/company/dian/invoicer", {
-  params: { documentType: "NIT", documentNumber: "901708460" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/company/dian/invoicer"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "NIT", "documentNumber": "901708460"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "documentNumber": "901708460",
-    "documentType": "NIT",
-    "email": "info@sayshannon.com",
-    "nit": "901708460"
-  },
-  "signature": {
-    "dateTime": "October 10, 2025 5:11 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "JS4GP"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [NIT]"
-}
-```
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "Server error."
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Notas
-
-- Solo **`GET`** con parámetros en query (sin cuerpo). Usa **`Accept`** para respuestas JSON.
-- Devuelve datos del **facturador / facturación electrónica** (p. ej. **correo** cuando DIAN lo expone). **404** si no hay **email** en la respuesta de DIAN para ese NIT.
-- Para **obligaciones y estado** del contribuyente en general, usa **[Verificación DIAN](./verificacion-dian.mdx)**.
+</details>

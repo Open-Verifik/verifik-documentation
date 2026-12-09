@@ -3,118 +3,36 @@
 > 페루 외국인 거주자의 신분증을 검증하기 위한 외국인 신분증 검증 서비스입니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/identity/peru-foreigner-id/
 
-페루 신원 검증 서비스는 외국인 신분증 번호로 페루에 거주하는 개인의 신원을 확인할 수 있도록 합니다. 응답에는 대상자의 전체 성명과 함께 이민 상태, 국적, 거주 만료일, 외국인 신분증 상세 정보 등이 포함되며, 응답의 진위를 인증하는 서명도 함께 제공됩니다.
+### Endpoint
 
-본 서비스는 페루 외국인 거주자를 검증하고 이민 상태와 문서 유효성을 확인할 때 유용합니다.
+**GET** `https://api.verifik.co/v2/pe/foreigner-id/ce`
 
-### 엔드포인트
+페루 외국인 거주자의 신분증을 검증하기 위한 외국인 신분증 검증 서비스입니다.
 
-```
-GET https://api.verifik.co/v2/pe/foreigner-id/ce
-```
+### Headers
 
-### 헤더(Headers)
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| 이름           | 값                  |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+### Query Parameters
 
-### 매개변수(Parameters)
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | 조회할 대상자의 문서 번호. Example: `005015372`. |
+| `dateOfBirth` | `string` | Yes | — | 문서 명의자의 출생일. Example: `16/08/1993`. |
 
-| 이름             | 형식    | 필수 | 설명                                | 예시           |
-| ---------------- | ------- | ---- | ----------------------------------- | -------------- |
-| `documentNumber` | string  | **예** | 조회할 대상자의 문서 번호.        | `005015372`    |
-| `dateOfBirth`    | string  | **예** | 문서 명의자의 출생일.             | `16/08/1993`   |
+### Example Query
 
-### 요청(Request)
-
-#### JavaScript
-
-```javascript
-const axios = require('axios');
-
-let config = {
-  method: 'get',
-  maxBodyLength: Infinity,
-  url: 'https://api.verifik.co/v2/pe/foreigner-id/ce',
-  params: {
-    documentNumber: '005015372',
-    dateOfBirth: '16/08/1993'
-  },
-  headers: {
-    'Authorization': 'Bearer <token>'
-  }
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
-```
-
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/pe/foreigner-id/ce?documentNumber=005015372&dateOfBirth=16/08/1993", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/pe/foreigner-id/ce?documentNumber=005015372&dateOfBirth=16/08/1993');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
+```json
+{
+  "documentNumber": "005015372",
+  "dateOfBirth": "16/08/1993"
 }
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
 ```
 
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/pe/foreigner-id/ce?documentNumber=005015372&dateOfBirth=16/08/1993")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-### 응답(Response)
+### Sample Responses
 
 #### 200
 
@@ -150,8 +68,8 @@ task.resume()
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -173,6 +91,10 @@ task.resume()
 }
 ```
 
+페루 신원 검증 서비스는 외국인 신분증 번호로 페루에 거주하는 개인의 신원을 확인할 수 있도록 합니다. 응답에는 대상자의 전체 성명과 함께 이민 상태, 국적, 거주 만료일, 외국인 신분증 상세 정보 등이 포함되며, 응답의 진위를 인증하는 서명도 함께 제공됩니다.
+
+본 서비스는 페루 외국인 거주자를 검증하고 이민 상태와 문서 유효성을 확인할 때 유용합니다.
+
 ## 주요 기능
 
 - **외국인 신분증 검증**: 페루의 외국인 신분증을 검증합니다.
@@ -189,3 +111,13 @@ task.resume()
 - **페루 이민청 연동**: 공식 페루 이민 데이터베이스에 직접 접근합니다.
 - **외국인 문서 관리**: 외국인 신분증의 전체 라이프사이클을 추적합니다.
 - **거주 컴플라이언스**: 거주 상태와 만료일을 모니터링합니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pe/foreigner-id/ce
+```
+
+- Query params: `documentNumber`, `dateOfBirth`

@@ -1,108 +1,97 @@
 # Crear una Validación de Teléfono
 
 > Crea una nueva solicitud de validación de teléfono
-
 > Canonical docs: https://docs.verifik.co/verifik-es/recursos/validaciones-de-telefono/crear-validacion-de-telefono/
+
 ### Endpoint
 
-```
-POST https://api.verifik.co/v2/phone-validations
-```
+**POST** `https://api.verifik.co/v2/phone-validations`
 
 Una Validación de Teléfono es una instancia dentro del sistema de Verifik que permite procesar y validar números telefónicos durante los procesos de autenticación y registro. Este proceso asegura la autenticidad de los números de teléfono de los usuarios y proporciona verificación segura mediante métodos de entrega por SMS o WhatsApp.
 
-### Encabezados
+### Headers
 
-#### `Content-Type`
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-**Tipo:** String
-**Requerido:** Sí
-**Valor:** `application/json`
+### Body Parameters
 
-#### `Authorization`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `project` | `String` | No | — | Requerido: Sí El identificador único del proyecto donde se utilizará esta validación de teléfono. Example: `project_123456789`. |
+| `validationMethod` | `String` | No | — | Requerido: Sí El método de validación, establecido en verificationCode o manual. |
+| `phone` | `String` | No | — | Requerido: Sí El número de teléfono que será validado (los espacios se eliminarán automáticamente). Example: `1234567890`. |
+| `countryCode` | `String` | No | — | Requerido: Sí El código de país del número telefónico en formato +XXX (por ejemplo, +507 para Panamá). |
+| `type` | `String` | No | — | Requerido: Sí Tipo de validación: validation, login, onboarding o oneTimeLink. |
+| `expiresAt` | `String` | No | — | Requerido: No Fecha de expiración opcional para el código de validación. Example: `2024-01-15T11:30:00Z`. |
+| `redirectUrl` | `String` | No | — | Requerido: No URL opcional para redirigir después de la validación. Example: `https://example.com/success`. |
+| `webhookUrl` | `String` | No | — | Requerido: No URL opcional de webhook para notificaciones de validación. Example: `https://example.com/webhook`. |
+| `identityUrl` | `String` | No | — | Requerido: No URL opcional de verificación de identidad. |
+| `requires2FA` | `Boolean` | No | — | Requerido: No Indicador opcional que señala si se requiere autenticación de dos factores. Example: `false`. |
 
-**Tipo:** String
-**Requerido:** Sí
-**Valor:** `Bearer {YOUR_ACCESS_TOKEN}`
+### Example Request Body
 
-### Parámetros del Cuerpo
+```json
+{
+  "project": "project_123456789",
+  "validationMethod": "verificationCode",
+  "phone": "1234567890",
+  "countryCode": "+1",
+  "type": "validation",
+  "expiresAt": "2024-01-15T11:30:00Z",
+  "redirectUrl": "https://example.com/success",
+  "webhookUrl": "https://example.com/webhook",
+  "requires2FA": false,
+  "ipAddress": "192.168.1.1"
+}
+```
 
-#### `project`
+### Sample Responses
 
-**Tipo:** String
-**Requerido:** Sí
+#### 200 OK
 
-El identificador único del proyecto donde se utilizará esta validación de teléfono.
+```json
+{
+  "success": true,
+  "data": {
+    "_id": "phone_validation_123456789",
+    "client": "client_123456789",
+    "project": "project_123456789",
+    "projectFlow": "flow_123456789",
+    "status": "sent",
+    "countryCode": "+1",
+    "phone": "1234567890",
+    "type": "validation",
+    "validationMethod": "verificationCode",
+    "verificationCode": "123456",
+    "expiresAt": "2024-01-15T11:30:00Z",
+    "redirectUrl": "https://example.com/success",
+    "webhookUrl": "https://example.com/webhook",
+    "requires2FA": false,
+    "ipAddress": "192.168.1.1",
+    "attempts": 0,
+    "maxAttempts": 3,
+    "createdAt": "2024-01-15T10:30:00Z",
+    "updatedAt": "2024-01-15T10:30:00Z"
+  },
+  "signature": {
+    "dateTime": "April 11, 2023 12:25 PM",
+    "message": "Certified by Verifik.co"
+  }
+}
+```
 
-#### `validationMethod`
+#### Error
 
-**Tipo:** String
-**Requerido:** Sí
-
-El método de validación, establecido en `verificationCode` o `manual`.
-
-#### `phone`
-
-**Tipo:** String
-**Requerido:** Sí
-
-El número de teléfono que será validado (los espacios se eliminarán automáticamente).
-
-#### `countryCode`
-
-**Tipo:** String
-**Requerido:** Sí
-
-El código de país del número telefónico en formato `+XXX` (por ejemplo, `+507` para Panamá).
-
-#### `type`
-
-**Tipo:** String
-**Requerido:** Sí
-
-Tipo de validación: `validation`, `login`, `onboarding` o `oneTimeLink`.
-
-#### `expiresAt`
-
-**Tipo:** String
-**Requerido:** No
-
-Fecha de expiración opcional para el código de validación.
-
-#### `redirectUrl`
-
-**Tipo:** String
-**Requerido:** No
-
-URL opcional para redirigir después de la validación.
-
-#### `webhookUrl`
-
-**Tipo:** String
-**Requerido:** No
-
-URL opcional de webhook para notificaciones de validación.
-
-#### `identityUrl`
-
-**Tipo:** String
-**Requerido:** No
-
-URL opcional de verificación de identidad.
-
-#### `requires2FA`
-
-**Tipo:** Boolean
-**Requerido:** No
-
-Indicador opcional que señala si se requiere autenticación de dos factores.
-
-#### `ipAddress`
-
-**Tipo:** String
-**Requerido:** No
-
-Dirección IP opcional del usuario.
+```json
+{
+  "success": false,
+  "error": "Invalid phone number",
+  "code": "INVALID_PHONE"
+}
+```
 
 ### Valores de `validationMethod`
 
@@ -119,90 +108,17 @@ Dirección IP opcional del usuario.
 | `login`      | Verificación de teléfono durante el inicio de sesión.                                                                            |
 | `onboarding` | Verificación de teléfono durante el registro de usuario. Para onboarding, debes usar create-an-app-registration-phone-validation |
 
-### Ejemplo de Solicitud
-
-#### Node.js
-
-```javascript
-const axios = require("axios");
-
-const config = {
-    method: "post",
-    url: "https://api.verifik.co/v2/phone-validations",
-    headers: {
-        "Content-Type": "application/json",
-        Authorization: "Bearer YOUR_ACCESS_TOKEN",
-    },
-    data: {
-        project: "project_123456789",
-        validationMethod: "verificationCode",
-        phone: "1234567890",
-        countryCode: "+1",
-        type: "validation",
-        expiresAt: "2024-01-15T11:30:00Z",
-        redirectUrl: "https://example.com/success",
-        webhookUrl: "https://example.com/webhook",
-        requires2FA: false,
-        ipAddress: "192.168.1.1",
-    },
-};
-
-axios
-    .request(config)
-    .then((response) => {
-        console.log(JSON.stringify(response.data));
-    })
-    .catch((error) => {
-        console.log(error);
-    });
-```
-
-### Ejemplo de Respuesta
-
-#### 200 OK
-
-```json
-{
-    "success": true,
-    "data": {
-        "_id": "phone_validation_123456789",
-        "client": "client_123456789",
-        "project": "project_123456789",
-        "projectFlow": "flow_123456789",
-        "status": "sent",
-        "countryCode": "+1",
-        "phone": "1234567890",
-        "type": "validation",
-        "validationMethod": "verificationCode",
-        "verificationCode": "123456",
-        "expiresAt": "2024-01-15T11:30:00Z",
-        "redirectUrl": "https://example.com/success",
-        "webhookUrl": "https://example.com/webhook",
-        "requires2FA": false,
-        "ipAddress": "192.168.1.1",
-        "attempts": 0,
-        "maxAttempts": 3,
-        "createdAt": "2024-01-15T10:30:00Z",
-        "updatedAt": "2024-01-15T10:30:00Z"
-    },
-    "signature": {
-        "dateTime": "April 11, 2023 12:25 PM",
-        "message": "Certified by Verifik.co"
-    }
-}
-```
-
-#### Error
-
-```json
-{
-    "success": false,
-    "error": "Invalid phone number",
-    "code": "INVALID_PHONE"
-}
-```
-
 ### Características
 
 -   **Múltiples lenguajes**: Soporte para JavaScript, Python, PHP y Swift
 -   **Manejo de errores**: Respuestas de error detalladas para distintos escenarios
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/phone-validations
+```
+
+- Body params: `project`, `validationMethod`, `phone`, `countryCode`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`

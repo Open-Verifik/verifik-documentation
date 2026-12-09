@@ -3,6 +3,7 @@ id: business-validation-colombia-rues-v3
 title: 🇨🇴 Colômbia — Consulta RUES empresa (v3)
 description: "Consulte o registro RUES colombiano por NIT e categoria via GET /v3/co/rues."
 slug: /business-validation/colombia-rues-v3
+hide_table_of_contents: true
 keywords:
   - v3/co/rues
   - /v3/co/rues
@@ -18,6 +19,11 @@ keywords:
   - /co/rues
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -32,12 +38,96 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # 🇨🇴 Colômbia — Consulta RUES empresa (v3)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v3/co/rues"
+	title="🇨🇴 Colômbia — Consulta RUES empresa (v3)"
+	summary="GET apenas com parâmetros de consulta nesta rota. Para o extrato completo, use GET /v3/co/rues-complete (mesmos parâmetros)."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Deve ser NIT."
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Dígitos do NIT (pontuação removida no servidor)."
+		},
+		{
+			"name": "category",
+			"type": "string",
+			"required": true,
+			"description": "Linha RUES obrigatória. Uma de RM, PROP, RUNEOL, RNT, ESAL, RESAL, JUEGOS, EXTRANJERAS."
+		}
+	]}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"businessName": "EXAMPLE SAS",
+					"documentNumber": "800096561",
+					"documentType": "NIT",
+					"fullNit": "800096561-7",
+					"location": "…",
+					"organizationType": "…",
+					"status": "ACTIVA",
+					"category": "RM",
+					"registration": "…",
+					"chamberCode": "…"
+				},
+				"signature": {
+					"dateTime": "January 16, 2024 3:44 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be [NIT]"
+			}
+		}
+	]}
+/>
 
 A Verifik consulta o **RUES** (*Registro Único Empresarial y Social*) de uma entidade jurídica colombiana usando **`NIT`**, uma **categoria de registro** e retorna um **registro básico normalizado** para essa categoria (registro mercantil, proponente RUP, turismo, entidades sem fins lucrativos, etc.). Esta é a integração **leve** **`/v3/co/rues`**; use **`/v3/co/rues-complete`** quando precisar do **dossiê completo** (representantes, atividades econômicas, estabelecimentos e mais).
 
@@ -60,31 +150,6 @@ Consulte [RUES empresa completa (v3)](/verifik-pt/business-validation/rues-compl
 - Uma resposta Verifik **assinada**
 
 ## Referência da API
-
-### Ponto de acesso
-
-```
-GET https://api.verifik.co/v3/co/rues
-```
-
-**GET** apenas com **parâmetros de consulta** nesta rota. Para o extrato **completo**, use **`GET /v3/co/rues-complete`** (mesmos parâmetros).
-
-Consulta: **`documentType`** (somente **`NIT`**), **`documentNumber`**, **`category`** obrigatória.
-
-### Cabeçalhos
-
-| Nome | Valor |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parâmetros
-
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentType` | string | yes | Deve ser **`NIT`**. |
-| `documentNumber` | string | yes | Dígitos do NIT (pontuação removida no servidor). |
-| `category` | string | sim | Linha RUES obrigatória. Uma de **`RM`**, **`PROP`**, **`RUNEOL`**, **`RNT`**, **`ESAL`**, **`RESAL`**, **`JUEGOS`**, **`EXTRANJERAS`**. |
 
 ### Solicitação
 
@@ -124,55 +189,6 @@ print(r.json())
   </TabItem>
 </Tabs>
 
-### Resposta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"businessName": "EXAMPLE SAS",
-		"documentNumber": "800096561",
-		"documentType": "NIT",
-		"fullNit": "800096561-7",
-		"location": "…",
-		"organizationType": "…",
-		"status": "ACTIVA",
-		"category": "RM",
-		"registration": "…",
-		"chamberCode": "…"
-	},
-	"signature": {
-		"dateTime": "January 16, 2024 3:44 PM",
-		"message": "Certified by Verifik.co"
-	}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "documentType must be [NIT]"
-}
-```
-
-  </TabItem>
-</Tabs>
-
 ## Recursos
 
 - Validação **somente NIT** na camada da API
@@ -191,3 +207,16 @@ print(r.json())
 - Alguns códigos de categoria aceitos pela validação podem seguir um **caminho legado** no módulo; se os resultados parecerem inesperados, confirme a categoria com o suporte ou tente **`RM`** / **`rues-complete`**.
 - **`/v2/co/rues`** existe para integrações antigas; prefira **v3** para novos projetos.
 - Disponibilidade do RUES e comportamento de captcha/limitação podem produzir erros **404** / **409** / **5xx** conforme o estado upstream.
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/co/rues
+```
+
+- Query params: `documentType`, `documentNumber`, `category`
+
+</details>

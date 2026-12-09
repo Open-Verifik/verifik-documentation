@@ -1,128 +1,43 @@
 # Delete a Document Validation
 
 > Permanently remove a specific document validation record
-
 > Canonical docs: https://docs.verifik.co/resources/delete-a-document-validation/
+
 ### Endpoint
 
 **DELETE** `https://api.verifik.co/v2/document-validations/{id}`
 
-With this service, you can permanently remove a specific Document Validation record from your Verifik account. This action cannot be undone and will completely remove the document validation data.
+Permanently delete a specific Document Validation record from your Verifik account. To purge only the stored document images while keeping audit metadata, use DELETE /v2/document-validations/{id}/files.
+
+- Permanent irreversible delete
+- Tenant-scoped
 
 ### Headers
 
-#### Content-Type
-Type: String
-Required: Yes
-
-`application/json`
-
-#### Authorization
-Type: String
-Required: Yes
-
-`Bearer {YOUR_ACCESS_TOKEN}`
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
 ### Path Parameters
 
-#### `id`
-Type: string
-Required: Yes
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Unique ObjectId of the Document Validation to permanently remove. Example: `document_validation_123456789`. |
 
-The unique identifier of the Document Validation you want to delete
+### Example Path Parameters
 
-### Request
-
-#### Node.js
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'DELETE',
-  url: 'https://api.verifik.co/v2/document-validations/document_validation_123456789',
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "id": "document_validation_123456789"
 }
 ```
 
-#### Python
+### Sample Responses
 
-```python
-import http.client
+#### 200 OK
 
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-}
-
-conn.request("DELETE", "/v2/document-validations/document_validation_123456789", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('DELETE', 'https://api.verifik.co/v2/document-validations/document_validation_123456789', [
-  'headers' => [
-    'Content-Type' => 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ]
-]);
-
-echo $response->getBody();
-```
-
-#### Go
-
-```go
-package main
-
-import (
-  "fmt"
-  "net/http"
-  "io/ioutil"
-)
-
-func main() {
-  url := "https://api.verifik.co/v2/document-validations/document_validation_123456789"
-
-  req, _ := http.NewRequest("DELETE", url, nil)
-
-  req.Header.Add("Content-Type", "application/json")
-  req.Header.Add("Authorization", "Bearer <your_token>")
-
-  res, _ := http.DefaultClient.Do(req)
-
-  defer res.Body.Close()
-  body, _ := ioutil.ReadAll(res.Body)
-
-  fmt.Println(string(body))
-}
-```
-
-### Response
-
-#### 200
+Document validation deleted.
 
 ```json
 {
@@ -135,7 +50,7 @@ func main() {
 }
 ```
 
-#### 404
+#### 404 Not Found
 
 ```json
 {
@@ -144,7 +59,7 @@ func main() {
 }
 ```
 
-#### 401
+#### 401 Unauthorized
 
 ```json
 {
@@ -153,25 +68,16 @@ func main() {
 }
 ```
 
-### Important Notes
+> **WARNING: Permanent Deletion**
+This action cannot be undone and may affect related App Registrations or project flow records. Consider exporting audit data before deleting.
 
-* **Permanent Deletion**: This action cannot be undone. All document validation data will be permanently removed.
-* **Associated Data**: Deleting a document validation may affect related app registrations or project flows.
-* **Backup**: Consider backing up important data before deletion.
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/document-validations/{id}
 ```
 
-### Important Notes
-
-* **Permanent Deletion**: This action cannot be undone. All document validation data will be permanently removed.
-* **Associated Data**: Deleting a document validation may affect related app registrations or project flows.
-* **Backup**: Consider backing up important data before deletion.
-
-### Features
-
-- **Permanent Deletion**: Completely removes the document validation record
-- **ID Identification**: Uses unique ID to identify the validation to delete
-- **Success Confirmation**: Confirmation response when deletion is successful
-- **Error Handling**: Error responses for not found and unauthorized cases
-- **Multiple Languages**: Support for JavaScript, Python, PHP, and Swift
-- **Security**: Requires authentication with access token
-- **Warnings**: Important notes about the permanent nature of deletion
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Path params: `id` (required).

@@ -3,6 +3,68 @@
 > Verifik の KYC API でボリビアの個人の本人確認を行います。公式ソースに直接接続し、個人情報を数秒で検証できます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/bolivia/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/bo/cedula`
+
+documentType（CI）、documentNumber、dateOfBirth（DD/MM/YYYY）でボリビア国民の本人確認を行います。公式記録に基づく主要フィールドを返し、KYC や コンプライアンスに利用できます。
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 文書タイプ。許可される値: CI。 |
+| `documentNumber` | `string` | Yes | — | CI の文書番号。 Example: `123456789`. |
+| `dateOfBirth` | `string` | Yes | — | 生年月日。形式: DD/MM/YYYY。 Example: `15/03/1990`. |
+
+### Example Query
+
+```json
+{
+  "documentType": "CI",
+  "documentNumber": "123456789",
+  "dateOfBirth": "15/03/1990"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentType": "CI",
+    "documentNumber": "123456789",
+    "firstName": "María",
+    "lastName": "González",
+    "fullName": "María González",
+    "dateOfBirth": "1990-03-15"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "January 16, 2024 3:44 PM"
+  },
+  "id": "BO001"
+}
+```
+
+#### 400
+
+```json
+{
+  "message": "Invalid document number",
+  "code": "INVALID_DOCUMENT"
+}
+```
+
 Verifik の本人確認 API は、公的な政府データを利用してボリビア市民を認証します。KYC（Know Your Customer）プロセスの効率化、不正防止、各種規制要件への対応を簡単に実現できるよう設計されています。
 
 ユーザー、従業員、顧客の真の本人性を、迅速・安全・自動的に確認したいビジネス向けに構築しました。
@@ -18,83 +80,6 @@ Verifik の本人確認 API は、公的な政府データを利用してボリ�
 これらを検証することで、相手が実在し有効な文書を保有していることを確認でき、なりすましや不正のリスクを大幅に低減できます。
 
 ## API リファレンス
-
-### エンドポイント
-
-```
-GET https://api.verifik.co/v2/bo/cedula
-```
-
-**`documentType`**（`CI`）、**`documentNumber`**、**`dateOfBirth`**（`DD/MM/YYYY`）でボリビア国民の本人確認を行います。公式記録に基づく主要フィールドを返し、**KYC** や **コンプライアンス**に利用できます。
-
-### ヘッダー
-
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### パラメーター
-
-| 名前             | 型     | 必須 | 説明                                       |
-| ---------------- | ------ | ---- | ------------------------------------------ |
-| `documentType`   | string | はい | 文書タイプ。許可される値: `CI`。            |
-| `documentNumber` | string | はい | CI の文書番号。                           |
-| `dateOfBirth`    | string | はい | 生年月日。形式: `DD/MM/YYYY`。            |
-
-### リクエスト
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/bo/cedula", {
-  params: { documentType: "CI", documentNumber: "123456789", dateOfBirth: "15/03/1990" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/bo/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CI", "documentNumber": "123456789", "dateOfBirth": "15/03/1990"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### レスポンス
-
-#### 200
-
-```json
-{
-  "data": {
-    "documentType": "CI",
-    "documentNumber": "123456789",
-    "firstName": "María",
-    "lastName": "González",
-    "fullName": "María González",
-    "dateOfBirth": "1990-03-15"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "BO001"
-}
-```
-
-#### 400
-
-```json
-{
-  "message": "Invalid document number",
-  "code": "INVALID_DOCUMENT"
-}
-```
 
 ### 注意事項
 
@@ -130,3 +115,13 @@ print(r.json())
 
 Verifik は、ラテンアメリカ全域における本人確認、コンプライアンス、不正防止のためのリーディングプラットフォームです。
 当社の API は KYC、KYB、AML、生体検証プロセスを自動化し、コロンビア、メキシコ、ペルー、チリ、ウルグアイ、アルゼンチン、ブラジル、ボリビアなどの公式データソースとビジネスを接続します。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/bo/cedula
+```
+
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`

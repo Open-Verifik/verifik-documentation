@@ -3,107 +3,39 @@
 > Filtrez les candidats électoraux qui sont des personnes politiquement exposées en Colombie.
 > Canonical docs: https://docs.verifik.co/verifik-fr/background-check/colombia-pep-electoral-candidates/
 
-Filtrez les candidats électoraux qui sont des personnes politiquement exposées en Colombie.
-
-## Ce que l'appel renvoie
-
-- `isPEP`
-- `isCandidate`
-- `fullName` et `documentNumber`
-- `matches` vide en cas d'absence nette
-
-## Cas d'usage
-
-- Filtrez un annuaire PEP de Colombie avant l'entrée en relation.
-- Conservez une personne non listée comme HTTP 200.
-- Cherchez par nom ou par numéro.
-
----
-
-## Référence de l'API
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/pep/candidatos
-```
+**GET** `https://api.verifik.co/v2/co/pep/candidatos`
 
-Une correspondance met `isPEP` à true et `isCandidate` à true. Une personne simplement absente de cet annuaire est un HTTP 200 avec `isPEP` à false et `matches` vide. Ce n'est pas un 404.
+Une correspondance met isPEP à true et isCandidate à true. Une personne simplement absente de cet annuaire est un HTTP 200 avec isPEP à false et matches vide. Ce n'est pas un 404.
 
 ### Headers
 
-| Nom | Valeur | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Format de la requête |
-| Accept | `application/json` | Format de la réponse |
-| Authorization | `Bearer <votre_token>` | JWT client |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <votretoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Nom | Type | Requis | Exemple | Description |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | string | **Conditionnel** | `MARIA LOPEZ` | Nom. Il suffit seul. `partyName`, `entityName` ou `country` sont aussi acceptés quand l'annuaire les a. |
-| `documentNumber` | string | **Conditionnel** | `80123456` | Identifiant de 4 à 30 caractères. |
-| `documentType` | string | Non | `CC` | Facultatif : `CC`, `NIT`, `CE`, `PAS`, `TI`, `CD`. |
+| `fullName` | `string` | Conditional | — | Nom. Il suffit seul. partyName, entityName ou country sont aussi acceptés quand l'annuaire les a. Example: `MARIA LOPEZ`. |
+| `documentNumber` | `string` | Conditional | — | Identifiant de 4 à 30 caractères. Example: `80123456`. |
+| `documentType` | `string` | No | — | Facultatif : CC, NIT, CE, PAS, TI, CD. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/pep/candidatos",
-  params: {
-    fullName: "MARIA LOPEZ",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "fullName": "MARIA LOPEZ",
+  "documentNumber": "80123456",
+  "documentType": "CC"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/pep/candidatos"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "fullName": "MARIA LOPEZ",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/pep/candidatos?fullName=MARIA%20LOPEZ" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Enregistrement trouvé)
 
@@ -171,7 +103,24 @@ curl -X GET "https://api.verifik.co/v2/co/pep/candidatos?fullName=MARIA%20LOPEZ"
 }
 ```
 
+Filtrez les candidats électoraux qui sont des personnes politiquement exposées en Colombie.
+
+## Ce que l'appel renvoie
+
+- `isPEP`
+- `isCandidate`
+- `fullName` et `documentNumber`
+- `matches` vide en cas d'absence nette
+
+## Cas d'usage
+
+- Filtrez un annuaire PEP de Colombie avant l'entrée en relation.
+- Conservez une personne non listée comme HTTP 200.
+- Cherchez par nom ou par numéro.
+
 ---
+
+## Référence de l'API
 
 ### Notes
 
@@ -193,3 +142,13 @@ curl -X GET "https://api.verifik.co/v2/co/pep/candidatos?fullName=MARIA%20LOPEZ"
 | Valeur inconnue | `fullName: "CLEAN NAME"` | 200 avec isPEP à false. L'absence nette n'est pas un 404. |
 
 401 when the bearer token is missing or rejected.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/pep/candidatos
+```
+
+- Query params: `fullName`, `documentNumber`, `documentType`

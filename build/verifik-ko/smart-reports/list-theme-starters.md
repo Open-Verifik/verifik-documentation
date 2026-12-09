@@ -1,129 +1,36 @@
 # 테마 스타터 목록 조회
 
 > 미리보기하거나 사용자 지정 템플릿으로 복제할 수 있는 기본 제공 테마 적용 Smart Report 스타터 템플릿을 조회합니다
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/smart-reports/list-theme-starters/
-Verifik의 기본 제공 테마 적용 스타터 템플릿을 조회하며, 선택적으로 `theme`별 필터링을 지원합니다. 각 스타터에는 사전 구성된 `sections`, `reportTheme`, `sampleData`, 페이지 레이아웃 속성 및 색상이 포함되어 있어 섹션 트리를 처음부터 조립하지 않고도 프로덕션 수준의 리포트 디자인을 빠르게 시작할 수 있습니다.
 
-헤드리스 온보딩 흐름 및 AI 에이전트에서는 이 엔드포인트를 호출해 엄선된 시각적 시작점을 선택하고, [템플릿 HTML 미리보기](/verifik-ko/smart-reports/preview-template-html)로 즉시 미리보기를 확인한 뒤, 브랜드 색상이나 로고를 사용자 지정하여 [리포트 템플릿 생성](/verifik-ko/smart-reports/create-a-report-template)을 통해 편집 가능한 자체 템플릿으로 저장할 수 있습니다.
+### Endpoint
 
-### 엔드포인트
+**GET** `https://api.verifik.co/v2/smart-report-templates/theme-starters`
 
-```
-GET https://api.verifik.co/v2/smart-report-templates/theme-starters
-```
+Smart-Agent 프록시(https://ai.verifik.co)도 동일한 /v2/... 경로를 제공하며 본인의 Authorization: Bearer  헤더가 필요합니다.
 
-Smart-Agent 프록시(`https://ai.verifik.co`)도 동일한 `/v2/...` 경로를 제공하며 본인의 `Authorization: Bearer ` 헤더가 필요합니다.
+### Headers
 
-### 헤더
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| 이름          | 값                     |
-| ------------- | ---------------------- |
-| Accept        | `application/json`     |
-| Authorization | `Bearer ` |
+### Query Parameters
 
-### 매개변수
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `theme` | `string` | No | — | 선택적 테마 필터: "premium_dark", "light_cards", "editorial", "dashboard" 또는 "smart_enroll_v2"("light_cards"의 별칭이며, 표준 값인 "light_cards" 사용이 권장됩니다). |
 
-| 이름    | 타입   | 필수   | 설명 |
-| ------- | ------ | ------ | ---- |
-| `theme` | string | 아니요 | 선택적 테마 필터: `"premium_dark"`, `"light_cards"`, `"editorial"`, `"dashboard"` 또는 `"smart_enroll_v2"`(`"light_cards"`의 별칭이며, 표준 값인 `"light_cards"` 사용이 권장됩니다). |
+### Example Query
 
-### 요청
-
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const res = await fetch(
-    "https://api.verifik.co/v2/smart-report-templates/theme-starters?theme=light_cards",
-    {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(await res.json());
-}
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/smart-report-templates/theme-starters?theme=light_cards");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/smart-report-templates/theme-starters"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-r = requests.get(url, headers=headers, params={"theme": "light_cards"})
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	url := "https://api.verifik.co/v2/smart-report-templates/theme-starters?theme=light_cards"
-	req, _ := http.NewRequest("GET", url, nil)
-	req.Header.Set("Accept", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "theme": "light_cards"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-report-templates/theme-starters?theme=light_cards" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### 응답
+### Sample Responses
 
 #### 200
 
@@ -195,6 +102,10 @@ curl -X GET "https://api.verifik.co/v2/smart-report-templates/theme-starters?the
 }
 ```
 
+Verifik의 기본 제공 테마 적용 스타터 템플릿을 조회하며, 선택적으로 `theme`별 필터링을 지원합니다. 각 스타터에는 사전 구성된 `sections`, `reportTheme`, `sampleData`, 페이지 레이아웃 속성 및 색상이 포함되어 있어 섹션 트리를 처음부터 조립하지 않고도 프로덕션 수준의 리포트 디자인을 빠르게 시작할 수 있습니다.
+
+헤드리스 온보딩 흐름 및 AI 에이전트에서는 이 엔드포인트를 호출해 엄선된 시각적 시작점을 선택하고, [템플릿 HTML 미리보기](/verifik-ko/smart-reports/preview-template-html)로 즉시 미리보기를 확인한 뒤, 브랜드 색상이나 로고를 사용자 지정하여 [리포트 템플릿 생성](/verifik-ko/smart-reports/create-a-report-template)을 통해 편집 가능한 자체 템플릿으로 저장할 수 있습니다.
+
 ### 참고 사항
 
 - `"smart_enroll_v2"`는 `"light_cards"`의 별칭으로 허용되지만, 표준 테마 ID인 `"light_cards"`로 필터링하는 것이 권장됩니다.
@@ -210,3 +121,13 @@ curl -X GET "https://api.verifik.co/v2/smart-report-templates/theme-starters?the
 - [리포트 템플릿 생성](/verifik-ko/smart-reports/create-a-report-template)
 - [템플릿 HTML 미리보기](/verifik-ko/smart-reports/preview-template-html)
 - [점수 프로필 목록 조회](/verifik-ko/smart-reports/list-score-profiles)
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-report-templates/theme-starters
+```
+
+- Query params: `theme`

@@ -43,7 +43,7 @@ flowchart LR
 
 | Superfície | Ponto de entrada | Ideal para |
 | --- | --- | --- |
-| **Portal Smart-Agent** | `https://ai.verifik.co` | Construtor interativo de templates, galeria de presets, monitoramento de lotes, visualizador de relatórios e o **Developer & AI Agent Kit** integrado (`API & AI Agent` / `API / MCP`). |
+| **Portal Smart-Agent** | [ai.verifik.co/smart-reports/builder](https://ai.verifik.co/smart-reports/builder) | Construtor interativo de templates, galeria de presets, monitoramento de lotes, visualizador de relatórios e o **Developer & AI Agent Kit** integrado (`API & AI Agent` / `API / MCP`). |
 | **API REST Headless** | `https://api.verifik.co/v2/...` `https://ai.verifik.co/v2/...` | Serviços de backend, pipelines automatizados de KYC/KYB/frota, geração de PDF orientada a webhooks e lotes de arquivos em alto volume sem nenhuma interface de navegador. |
 | **Servidor MCP Streamable HTTP** | `https://ai.verifik.co/mcp` `https://ai.verifik.co/api/mcp` | Agentes de IA autônomos (Claude Desktop, Cursor, Windsurf, ChatGPT Agents e clientes MCP JSON-RPC 2.0 personalizados) chamando diretamente as 10 ferramentas `smart_report_*`. |
 

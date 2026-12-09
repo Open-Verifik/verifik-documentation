@@ -3,12 +3,51 @@ id: verificacion-antecendentes-colombia-cumplimiento-policial-premium
 title: Colombia - RNMC de la Policía premium
 description: Consulta RNMC solo para CC. Envías el número de documento y Verifik resuelve la fecha de expedición. Cuesta 1.20 créditos.
 slug: /verificacion-antecendentes/verificacion-antecendentes-colombia-cumplimiento-policial-premium
+hide_table_of_contents: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # RNMC de la Policía premium
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/policia/rnmc/premium"
+	title="Colombia - RNMC de la Policía premium"
+	summary="Consulta RNMC solo para CC. Envías el número de documento y Verifik resuelve la fecha de expedición. Cuesta 1.20 créditos."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Debe ser CC.",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Número de cédula, sin espacios ni puntos.",
+			"example": "123456789"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"123456789"}}
+/>
 
 El mismo resultado de medidas correctivas que [Cumplimiento policial](/verifik-es/verificacion-antecendentes/verificacion-antecendentes-colombia-cumplimiento-policial). Envías el número de la cédula de ciudadanía. Verifik resuelve la fecha de expedición. No envías `date`.
 
@@ -24,58 +63,15 @@ El mismo resultado de medidas correctivas que [Cumplimiento policial](/verifik-e
 
 Usa la consulta estándar cuando ya tienes la fecha de expedición, o cuando el documento es `CE`, `PPT` o `PA`. Usa premium cuando solo tienes el número de `CC` y quieres que Verifik resuelva la fecha. Premium cuesta más porque esa resolución va incluida.
 
-## Referencia de API
+<details>
+<summary>Referencia Markdown en texto plano</summary>
 
 ### Endpoint
 
 ```
-https://api.verifik.co/v2/co/policia/rnmc/premium
+GET https://api.verifik.co/v2/co/policia/rnmc/premium
 ```
 
-### Headers
+- Query params: `documentType`, `documentNumber`
 
-| Nombre        | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parámetros
-
-| Nombre           | Tipo   | Requerido | Descripción                                              |
-| ---------------- | ------ | --------- | -------------------------------------------------------- |
-| `documentType`   | string | Sí        | Debe ser `CC`.                                           |
-| `documentNumber` | string | Sí        | Número de cédula, sin espacios ni puntos.                |
-
-No envíes `date`. Si ya tienes la fecha de expedición, llama el [endpoint RNMC estándar](/verifik-es/verificacion-antecendentes/verificacion-antecendentes-colombia-cumplimiento-policial).
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/co/policia/rnmc/premium',
-  params: {
-    documentType: 'CC',
-    documentNumber: '123456789',
-  },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <tu_token>',
-  },
-};
-
-const { data } = await axios.request(options);
-console.log(data);
-```
-
-</TabItem>
-</Tabs>
-
-### Respuesta
-
-El objeto `data` usa los mismos campos que la consulta RNMC estándar: `documentType`, `documentNumber`, `fullName`, `firstName`, `lastName`, `arrayName`, `date`, `legend`, `records` y `correctiveMeasures`. `date` es la fecha de expedición usada en la consulta, en formato `DD/MM/YYYY`.
+</details>

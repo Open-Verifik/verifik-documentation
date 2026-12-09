@@ -1,169 +1,47 @@
 # 从文件创建 Smart Batch
 
 > 解析并校验 CSV、XLSX 或 JSONL 输入文件以创建 Smart Batch，支持费用估算与可选自动启动。
-
 > Canonical docs: https://docs.verifik.co/verifik-zh/smart-reports/create-smart-batch-from-file/
-将 CSV、XLSX 或 JSONL 载荷导入为一个新的 `SmartBatch`。服务器会解码原始文本或 base64 数据 URL，强制执行 `MAX_ROWS`（默认为 `20000`）限制，将列标题和驼峰命名（camelCase）别名解析匹配到你的 `BatchConfiguration` 步骤依赖项，并计算积分费用估算。
 
-通过校验的行会以 `pending` 状态保存在批次上，而格式错误的行会在 `rejectedRows` 中返回。传入 `autoStart: true` 可验证账户的端点权限并立即开始处理；否则不会执行任何核验，也不会消耗积分。
+### Endpoint
 
-### 接口
+**POST** `https://api.verifik.co/v2/smart-batches/from-file`
 
-```text
-POST https://api.verifik.co/v2/smart-batches/from-file
-```
+此接口也可通过 Smart-Agent 代理 https://ai.verifik.co/v2/smart-batches/from-file 访问，需使用你自己的客户专属 Authorization: Bearer 。共享 x402 执行会被拒绝并返回 403 Forbidden。
 
-此接口也可通过 Smart-Agent 代理 `https://ai.verifik.co/v2/smart-batches/from-file` 访问，需使用你自己的客户专属 `Authorization: Bearer `。共享 x402 执行会被拒绝并返回 `403 Forbidden`。
+### Headers
 
-### 请求头
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| 名称            | 值                     | 描述                                     |
-| --------------- | ---------------------- | ---------------------------------------- |
-| `Content-Type`  | `application/json`     | 请求载荷格式。                           |
-| `Authorization` | `Bearer ` | 客户作用域的 JWT（`authUser.clientId`）。 |
+### Body Parameters
 
-### 请求体
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `batchConfiguration` | `string` | Yes | — | 已认证客户拥有的 BatchConfiguration ObjectId。 Example: `6801a2b3c4d5e6f7a8b9c0d4`. |
+| `name` | `string` | Yes | — | 批次显示名称。最多 150 个字符。 Example: `November CSV Import`. |
+| `content` | `string` | Yes | — | 原始 CSV/JSONL 文本或 base64 数据 URL（data:<mime>;base64,<payload>）。 Example: `Document Type,Document Number
+CC,1032386359
+CC,1007463534
+`. |
+| `format` | `string` | No | — | 输入格式："csv"、"xlsx" 或 "jsonl"。默认为 batchConfiguration.inputFormat 或 "csv"。 |
+| `autoStart` | `boolean` | No | — | 设为 true 时，在导入后立即启动创建的批次。 Example: `false`. |
 
-| 名称                 | 类型    | 必填 | 描述 |
-| -------------------- | ------- | ---- | ---- |
-| `batchConfiguration` | string  | 是   | 已认证客户拥有的 `BatchConfiguration` ObjectId。 |
-| `name`               | string  | 是   | 批次显示名称。最多 `150` 个字符。 |
-| `content`            | string  | 是   | 原始 CSV/JSONL 文本或 base64 数据 URL（`data:<mime>;base64,<payload>`）。 |
-| `format`             | string  | 否   | 输入格式：`"csv"`、`"xlsx"` 或 `"jsonl"`。默认为 `batchConfiguration.inputFormat` 或 `"csv"`。 |
-| `autoStart`          | boolean | 否   | 设为 `true` 时，在导入后立即启动创建的批次。 |
+### Example Request Body
 
-未知请求体键将被 Joi 校验拒绝，并返回 `409 MissingParameter`。
-
-### 请求示例
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const { data } = await axios.post(
-    "https://api.verifik.co/v2/smart-batches/from-file",
-    {
-      batchConfiguration: "6801a2b3c4d5e6f7a8b9c0d4",
-      name: "November CSV Import",
-      format: "csv",
-      content: "Document Type,Document Number\nCC,1032386359\nCC,1007463534\n",
-      autoStart: false,
-    },
-    {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$payload = [
-    "batchConfiguration" => "6801a2b3c4d5e6f7a8b9c0d4",
-    "name" => "November CSV Import",
-    "format" => "csv",
-    "content" => "Document Type,Document Number\nCC,1032386359\nCC,1007463534\n",
-    "autoStart" => false,
-];
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches/from-file");
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/smart-batches/from-file"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-payload = {
-    "batchConfiguration": "6801a2b3c4d5e6f7a8b9c0d4",
-    "name": "November CSV Import",
-    "format": "csv",
-    "content": "Document Type,Document Number\nCC,1032386359\nCC,1007463534\n",
-    "autoStart": False,
-}
-
-response = requests.post(url, json=payload, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	body, _ := json.Marshal(map[string]interface{}{
-		"batchConfiguration": "6801a2b3c4d5e6f7a8b9c0d4",
-		"name":               "November CSV Import",
-		"format":             "csv",
-		"content":            "Document Type,Document Number\nCC,1032386359\nCC,1007463534\n",
-		"autoStart":          false,
-	})
-
-	req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/smart-batches/from-file", bytes.NewReader(body))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "batchConfiguration": "6801a2b3c4d5e6f7a8b9c0d4",
+  "name": "November CSV Import",
+  "format": "csv",
+  "content": "Document Type,Document Number\nCC,1032386359\nCC,1007463534\n",
+  "autoStart": false
 }
 ```
 
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/smart-batches/from-file" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT" \
-  -d '{
-    "batchConfiguration": "6801a2b3c4d5e6f7a8b9c0d4",
-    "name": "November CSV Import",
-    "format": "csv",
-    "content": "Document Type,Document Number\nCC,1032386359\nCC,1007463534\n",
-    "autoStart": false
-  }'
-```
-
-### 响应示例
+### Sample Responses
 
 #### 200 OK
 
@@ -275,32 +153,9 @@ curl -X POST "https://api.verifik.co/v2/smart-batches/from-file" \
 }
 ```
 
-#### 409（MissingParameter）
+将 CSV、XLSX 或 JSONL 载荷导入为一个新的 `SmartBatch`。服务器会解码原始文本或 base64 数据 URL，强制执行 `MAX_ROWS`（默认为 `20000`）限制，将列标题和驼峰命名（camelCase）别名解析匹配到你的 `BatchConfiguration` 步骤依赖项，并计算积分费用估算。
 
-```json
-{
-  "message": "\"content\" is required",
-  "code": "MissingParameter"
-}
-```
-
-#### 422
-
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
-
-#### 500（阈值 / 格式错误）
-
-```json
-{
-  "message": "409:batch_file_exceeds_max_rows:20000",
-  "code": "InternalServerError"
-}
-```
+通过校验的行会以 `pending` 状态保存在批次上，而格式错误的行会在 `rejectedRows` 中返回。传入 `autoStart: true` 可验证账户的端点权限并立即开始处理；否则不会执行任何核验，也不会消耗积分。
 
 ### 注意事项
 
@@ -317,3 +172,13 @@ curl -X POST "https://api.verifik.co/v2/smart-batches/from-file" \
 - [运行 Smart Report](/verifik-zh/smart-reports/run-a-smart-report)
 - [创建 Smart Batch](/verifik-zh/smart-reports/create-a-smart-batch)
 - [启动 Smart Batch](/verifik-zh/smart-reports/start-a-smart-batch)
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/smart-batches/from-file
+```
+
+- Body params: `batchConfiguration`, `name`, `content`, `format`, `autoStart`

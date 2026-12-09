@@ -4,6 +4,7 @@ title: Colombia ID Verification API (cédula / Registraduría)
 description: Verify a Colombian cédula against Registraduría records with the Verifik ID verification API.
 custom_edit_url: null
 slug: /identity/colombia
+hide_table_of_contents: true
 keywords:
   - v2/co/cedula
   - /v2/co/cedula
@@ -18,6 +19,9 @@ keywords:
   - co/cedula
   - /co/cedula
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -64,13 +68,114 @@ export const faqData = {
 	],
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+	<script type="application/ld+json">{JSON.stringify(faqData)}</script>
+</Head>
 
 # Colombia ID Verification API (cédula / Registraduría)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/cedula"
+	title="Colombia ID Verification API (cédula / Registraduría)"
+	summary="Same path: GET https://verifik.app/v2/co/cedula. POST with the same fields is also supported."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "CC or PPT only (not NIT).",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "5–10 characters (API validation). Without spaces or periods.",
+			"example": "123456789"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"123456789"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"arrayName": [
+						"JULIO",
+						"CESAR",
+						"CABANA",
+						"CONTRERAS"
+					],
+					"documentNumber": "1121329662",
+					"documentType": "CC",
+					"firstName": "JULIO CESAR",
+					"fullName": "JULIO CESAR CABANA CONTRERAS",
+					"lastName": "CABANA CONTRERAS"
+				},
+				"signature": {
+					"dateTime": "October 8, 2025 8:21 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "I70IL"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentType\n"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 - Invalid documentType",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of: [CC,PPT]"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409 - Missing documentNumber",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber\n"
+			}
+		}
+	]}
+/>
 
 See the product page: [Colombia KYC API](https://verifik.co/en/colombia-kyc-api/).
 
@@ -90,143 +195,6 @@ Our API connects directly with official records to validate:
 By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
 
 ## API Reference
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/cedula
-```
-
-Same path: `GET https://verifik.app/v2/co/cedula`. **`POST`** with the same fields is also supported.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Yes | **`CC`** or **`PPT`** only (not `NIT`). |
-| `documentNumber` | string | Yes | **5–10** characters (API validation). Without spaces or periods. |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/cedula",
-  params: { documentType: "CC", documentNumber: "123456789" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-};
-
-const { data } = await axios.request(options);
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/cedula"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
-}
-params = {
-    "documentType": "CC",
-    "documentNumber": "123456789"
-}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "arrayName": [
-      "JULIO",
-      "CESAR",
-      "CABANA",
-      "CONTRERAS"
-    ],
-    "documentNumber": "1121329662",
-    "documentType": "CC",
-    "firstName": "JULIO CESAR",
-    "fullName": "JULIO CESAR CABANA CONTRERAS",
-    "lastName": "CABANA CONTRERAS"
-  },
-  "signature": {
-    "dateTime": "October 8, 2025 8:21 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "I70IL"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n"
-}
-```
-
-  </TabItem>
-  <TabItem value="409b" label="409 - Invalid documentType">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [CC,PPT]"
-}
-```
-
-  </TabItem>
-  <TabItem value="409c" label="409 - Missing documentNumber">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notes
 
@@ -295,4 +263,17 @@ Explore other verification services in the Colombian ecosystem:
   <div>
     Yes, our API connects directly to official government sources to provide <strong>real-time</strong> and up-to-date information, ensuring you always have the latest status of an identity.
   </div>
+</details>
+
+<details>
+<summary>일반 텍스트 Markdown 레퍼런스</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cedula
+```
+
+- Query params: `documentType`, `documentNumber`
+
 </details>

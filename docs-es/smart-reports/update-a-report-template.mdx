@@ -3,6 +3,7 @@ id: update-a-report-template
 title: Actualizar una plantilla de reporte
 description: 'Actualiza los metadatos, secciones, configuración de tema o ajustes de PDF de una plantilla personalizada de Smart Report'
 slug: /smart-reports/update-a-report-template
+hide_table_of_contents: true
 keywords:
   - 'v2/smart-report-templates/{id}'
   - '/v2/smart-report-templates/{id}'
@@ -23,353 +24,359 @@ keywords:
   - 'GET /v2/smart-report-templates/{id}'
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Actualizar una plantilla de reporte
+
+<ApiEndpointWorkbench
+	method="PUT"
+	baseUrl="https://api.verifik.co"
+	path="/v2/smart-report-templates/{id}"
+	title="Actualizar una plantilla de reporte"
+	summary="El proxy de Smart-Agent (https://ai.verifik.co) expone las mismas rutas /v2/... y requiere tu propio encabezado Authorization: Bearer <VERIFIK_JWT>."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <VERIFIKJWT>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	pathParams={[
+		{
+			"name": "id",
+			"type": "string",
+			"required": true,
+			"description": "ObjectId de plantilla de Smart Report."
+		}
+	]}
+	bodyParams={[
+		{
+			"name": "name",
+			"type": "string",
+			"required": false,
+			"description": "Nombre visible actualizado de la plantilla. Máximo 150 caracteres.",
+			"example": "Colombia Driver Onboarding Report v2"
+		},
+		{
+			"name": "description",
+			"type": "string",
+			"required": false,
+			"description": "Descripción actualizada de la plantilla. Máximo 500 caracteres."
+		},
+		{
+			"name": "batchConfiguration",
+			"type": "string",
+			"required": false,
+			"description": "ObjectId de una configuración de SmartBatch asociada."
+		},
+		{
+			"name": "country",
+			"type": "string",
+			"required": false,
+			"description": "Identificador o etiqueta del país. Máximo 60 caracteres."
+		},
+		{
+			"name": "category",
+			"type": "string",
+			"required": false,
+			"description": "Dominio de verificación: \"citizen\", \"company\" o \"vehicle\"."
+		},
+		{
+			"name": "isActive",
+			"type": "boolean",
+			"required": false,
+			"description": "Activa o desactiva la plantilla.",
+			"example": "true"
+		},
+		{
+			"name": "logo",
+			"type": "string",
+			"required": false,
+			"description": "URL del logotipo de marca o URI de datos en base64."
+		},
+		{
+			"name": "primaryColor",
+			"type": "string",
+			"required": false,
+			"description": "Color hexadecimal principal de acento de marca.",
+			"example": "#0F766E"
+		},
+		{
+			"name": "identityColor",
+			"type": "string",
+			"required": false,
+			"description": "Color hexadecimal secundario/de identidad."
+		},
+		{
+			"name": "pageBackgroundColor",
+			"type": "string",
+			"required": false,
+			"description": "Color hexadecimal de fondo de página."
+		},
+		{
+			"name": "header",
+			"type": "object",
+			"required": false,
+			"description": "Configuración personalizada de diseño y contenido del encabezado."
+		},
+		{
+			"name": "footer",
+			"type": "object",
+			"required": false,
+			"description": "Configuración personalizada de diseño y contenido del pie de página."
+		},
+		{
+			"name": "legend",
+			"type": "string",
+			"required": false,
+			"description": "Texto de leyenda o aviso de cumplimiento al pie. Máximo 2000 caracteres."
+		},
+		{
+			"name": "legendPosition",
+			"type": "string",
+			"required": false,
+			"description": "Alineación de la leyenda: \"left\", \"center\" o \"right\"."
+		},
+		{
+			"name": "termsAndConditions",
+			"type": "string",
+			"required": false,
+			"description": "Texto legal de términos y condiciones. Máximo 4000 caracteres."
+		},
+		{
+			"name": "termsPosition",
+			"type": "string",
+			"required": false,
+			"description": "Alineación de términos: \"left\", \"center\" o \"right\"."
+		},
+		{
+			"name": "sections",
+			"type": "object[]",
+			"required": false,
+			"description": "Arreglo de objetos ReportSection (id, type, order, dataPath, label, staticContent, columns, columnsPerRow, keyOverrides, valueRules, chartKind, style, condition, frame, etc.)."
+		},
+		{
+			"name": "pageSize",
+			"type": "string",
+			"required": false,
+			"description": "Tamaño de papel PDF: \"A4\", \"Letter\" o \"Legal\"."
+		},
+		{
+			"name": "layoutVersion",
+			"type": "integer",
+			"required": false,
+			"description": "Versión del renderizador de diseño: 1 o 2."
+		},
+		{
+			"name": "orientation",
+			"type": "string",
+			"required": false,
+			"description": "Orientación de página: \"portrait\" o \"landscape\"."
+		},
+		{
+			"name": "margins",
+			"type": "object",
+			"required": false,
+			"description": "Objeto de márgenes { \"top\": 40, \"right\": 40, \"bottom\": 40, \"left\": 40 }."
+		},
+		{
+			"name": "pdfEngine",
+			"type": "string",
+			"required": false,
+			"description": "Motor de renderizado PDF: \"puppeteer\" o \"pdfkit\"."
+		},
+		{
+			"name": "showPageNumbers",
+			"type": "boolean",
+			"required": false,
+			"description": "Mostrar números de página en los PDFs renderizados."
+		},
+		{
+			"name": "pageNumberPosition",
+			"type": "string",
+			"required": false,
+			"description": "Posición de número de página: \"top-left\", \"top-center\", \"top-right\", \"bottom-left\", \"bottom-center\" o \"bottom-right\"."
+		},
+		{
+			"name": "pageNumberDivider",
+			"type": "boolean / string",
+			"required": false,
+			"description": "Configuración del separador de número de página."
+		},
+		{
+			"name": "watermark",
+			"type": "object",
+			"required": false,
+			"description": "Ajustes de superposición de marca de agua."
+		},
+		{
+			"name": "security",
+			"type": "object",
+			"required": false,
+			"description": "Ajustes de protección de PDF { \"enabled\": true, \"password\": \"...\" }. Pasar \"******\" u omitir password conserva la contraseña cifrada existente."
+		},
+		{
+			"name": "signature",
+			"type": "object",
+			"required": false,
+			"description": "Configuración del bloque de firma."
+		},
+		{
+			"name": "logoSettings",
+			"type": "object",
+			"required": false,
+			"description": "Configuración de tamaño y ubicación del logotipo."
+		},
+		{
+			"name": "sheetImages",
+			"type": "object[]",
+			"required": false,
+			"description": "Recursos de imagen incrustados en la plantilla. Máximo 12 elementos."
+		},
+		{
+			"name": "customFonts",
+			"type": "object[]",
+			"required": false,
+			"description": "Declaraciones de fuentes personalizadas (Google Fonts, URL externa o archivo subido). Máximo 6 elementos."
+		},
+		{
+			"name": "headerLogos",
+			"type": "object[]",
+			"required": false,
+			"description": "Logotipos adicionales mostrados en el encabezado. Máximo 16 elementos."
+		},
+		{
+			"name": "bodyTopPadding",
+			"type": "number",
+			"required": false,
+			"description": "Relleno superior aplicado al cuerpo del documento, de 0 a 600."
+		},
+		{
+			"name": "sampleData",
+			"type": "object",
+			"required": false,
+			"description": "Payload de verificación de muestra almacenado en la plantilla para vistas previas y descargas de muestra."
+		},
+		{
+			"name": "endpointDesign",
+			"type": "object",
+			"required": false,
+			"description": "Metadatos de presentación específicos de endpoint."
+		},
+		{
+			"name": "reportTheme",
+			"type": "string / object",
+			"required": false,
+			"description": "ID de preset de tema (\"premium_dark\", \"light_cards\", \"editorial\", \"dashboard\") u objeto (id, scoreScale, scoreEnabled, scoreProfile, locale, density, eyebrow, coverTitle, headlines, legalNote, showVerifiedBadge, showWeights, showDeductions, showFields, showHowItWorks, blocks, tokens)."
+		}
+	]}
+	sampleParams={{"id":"id_123456"}}
+	sampleBody={{
+		"name": "Colombia Driver Onboarding Report v2",
+		"primaryColor": "#0F766E",
+		"isActive": true,
+		"security": {
+			"enabled": true,
+			"password": "******"
+		},
+		"reportTheme": {
+			"id": "light_cards",
+			"scoreEnabled": true,
+			"scoreProfile": "cabify_driver",
+			"scoreScale": "percent",
+			"density": "compact"
+		}
+	}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"_id": "67c1f94b2d8a1c0012a4b301",
+					"client": "507f1f77bcf86cd799439013",
+					"name": "Colombia Driver Onboarding Report v2",
+					"primaryColor": "#0F766E",
+					"isActive": true,
+					"security": {
+						"enabled": true
+					},
+					"reportTheme": {
+						"id": "light_cards",
+						"scoreEnabled": true,
+						"scoreProfile": "cabify_driver",
+						"scoreScale": "percent",
+						"density": "compact"
+					},
+					"updatedAt": "2026-09-10T04:10:00.000Z"
+				}
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-1",
+			"label": "401",
+			"body": {
+				"message": "Unauthorized",
+				"code": "Unauthorized"
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-2",
+			"label": "403",
+			"body": {
+				"message": "system_template_readonly",
+				"code": "Forbidden"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-3",
+			"label": "404",
+			"body": {
+				"message": "not_found",
+				"code": "NotFound"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409",
+			"body": {
+				"message": "\"pageSize\" must be one of [A4, Letter, Legal]",
+				"code": "MissingParameter"
+			}
+		},
+		{
+			"status": 422,
+			"id": "422-5",
+			"label": "422",
+			"body": {
+				"message": "Validation failed",
+				"code": "UnprocessableEntity"
+			}
+		}
+	]}
+/>
 
 Actualiza una plantilla personalizada de Smart Report perteneciente a tu cuenta cliente. Envía cualquier subconjunto de metadatos actualizables, `sections` de diseño, `reportTheme`, `sampleData` u opciones de renderizado PDF; los campos omitidos en el payload conservan sus valores existentes.
 
 En pipelines headless y de IA, usa este endpoint para iterar sobre diseños generados por [Generar diseño de plantilla](/verifik-es/smart-reports/generate-template-layout), actualizar recursos de marca (`logo`, `primaryColor`, `customFonts`), actualizar vinculaciones con `SmartBatch` o alternar `isActive`. Las plantillas `"System"` integradas son de solo lectura y devuelven `403` (`system_template_readonly`) si intentas modificarlas.
-
-### Endpoint
-
-```
-PUT https://api.verifik.co/v2/smart-report-templates/{id}
-```
-
-El proxy de Smart-Agent (`https://ai.verifik.co`) expone las mismas rutas `/v2/...` y requiere tu propio encabezado `Authorization: Bearer <VERIFIK_JWT>`.
-
-### Encabezados
-
-| Nombre        | Valor                  |
-| ------------- | ---------------------- |
-| Content-Type  | `application/json`     |
-| Accept        | `application/json`     |
-| Authorization | `Bearer <VERIFIK_JWT>` |
-
-### Parámetros
-
-| Nombre | Tipo   | Requerido | Descripción                            |
-| ------ | ------ | --------- | -------------------------------------- |
-| `id`   | string | Sí        | ObjectId de plantilla de Smart Report. |
-
-### Cuerpo
-
-Todos los campos del cuerpo son opcionales al actualizar.
-
-| Nombre                | Tipo             | Requerido | Descripción                                                                                                                                      |
-| --------------------- | ---------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `name`                | string           | No        | Nombre visible actualizado de la plantilla. Máximo `150` caracteres.                                                                             |
-| `description`         | string           | No        | Descripción actualizada de la plantilla. Máximo `500` caracteres.                                                                                |
-| `batchConfiguration`  | string           | No        | ObjectId de una configuración de `SmartBatch` asociada.                                                                                          |
-| `country`             | string           | No        | Identificador o etiqueta del país. Máximo `60` caracteres.                                                                                       |
-| `category`            | string           | No        | Dominio de verificación: `"citizen"`, `"company"` o `"vehicle"`.                                                                                 |
-| `isActive`            | boolean          | No        | Activa o desactiva la plantilla.                                                                                                                 |
-| `logo`                | string           | No        | URL del logotipo de marca o URI de datos en base64.                                                                                              |
-| `primaryColor`        | string           | No        | Color hexadecimal principal de acento de marca.                                                                                                  |
-| `identityColor`       | string           | No        | Color hexadecimal secundario/de identidad.                                                                                                       |
-| `pageBackgroundColor` | string           | No        | Color hexadecimal de fondo de página.                                                                                                            |
-| `header`              | object           | No        | Configuración personalizada de diseño y contenido del encabezado.                                                                                |
-| `footer`              | object           | No        | Configuración personalizada de diseño y contenido del pie de página.                                                                             |
-| `legend`              | string           | No        | Texto de leyenda o aviso de cumplimiento al pie. Máximo `2000` caracteres.                                                                       |
-| `legendPosition`      | string           | No        | Alineación de la leyenda: `"left"`, `"center"` o `"right"`.                                                                                      |
-| `termsAndConditions`  | string           | No        | Texto legal de términos y condiciones. Máximo `4000` caracteres.                                                                                 |
-| `termsPosition`       | string           | No        | Alineación de términos: `"left"`, `"center"` o `"right"`.                                                                                        |
-| `sections`            | object[]         | No        | Arreglo de objetos `ReportSection` (`id`, `type`, `order`, `dataPath`, `label`, `staticContent`, `columns`, `columnsPerRow`, `keyOverrides`, `valueRules`, `chartKind`, `style`, `condition`, `frame`, etc.). |
-| `pageSize`            | string           | No        | Tamaño de papel PDF: `"A4"`, `"Letter"` o `"Legal"`.                                                                                             |
-| `layoutVersion`       | integer          | No        | Versión del renderizador de diseño: `1` o `2`.                                                                                                   |
-| `orientation`         | string           | No        | Orientación de página: `"portrait"` o `"landscape"`.                                                                                             |
-| `margins`             | object           | No        | Objeto de márgenes `{ "top": 40, "right": 40, "bottom": 40, "left": 40 }`.                                                                       |
-| `pdfEngine`           | string           | No        | Motor de renderizado PDF: `"puppeteer"` o `"pdfkit"`.                                                                                            |
-| `showPageNumbers`     | boolean          | No        | Mostrar números de página en los PDFs renderizados.                                                                                              |
-| `pageNumberPosition`  | string           | No        | Posición de número de página: `"top-left"`, `"top-center"`, `"top-right"`, `"bottom-left"`, `"bottom-center"` o `"bottom-right"`.                |
-| `pageNumberDivider`   | boolean / string | No        | Configuración del separador de número de página.                                                                                                 |
-| `watermark`           | object           | No        | Ajustes de superposición de marca de agua.                                                                                                       |
-| `security`            | object           | No        | Ajustes de protección de PDF `{ "enabled": true, "password": "..." }`. Pasar `"******"` u omitir `password` conserva la contraseña cifrada existente. |
-| `signature`           | object           | No        | Configuración del bloque de firma.                                                                                                               |
-| `logoSettings`        | object           | No        | Configuración de tamaño y ubicación del logotipo.                                                                                                |
-| `sheetImages`         | object[]         | No        | Recursos de imagen incrustados en la plantilla. Máximo `12` elementos.                                                                           |
-| `customFonts`         | object[]         | No        | Declaraciones de fuentes personalizadas (Google Fonts, URL externa o archivo subido). Máximo `6` elementos.                                      |
-| `headerLogos`         | object[]         | No        | Logotipos adicionales mostrados en el encabezado. Máximo `16` elementos.                                                                         |
-| `bodyTopPadding`      | number           | No        | Relleno superior aplicado al cuerpo del documento, de `0` a `600`.                                                                               |
-| `sampleData`          | object           | No        | Payload de verificación de muestra almacenado en la plantilla para vistas previas y descargas de muestra.                                       |
-| `endpointDesign`      | object           | No        | Metadatos de presentación específicos de endpoint.                                                                                               |
-| `reportTheme`         | string / object  | No        | ID de preset de tema (`"premium_dark"`, `"light_cards"`, `"editorial"`, `"dashboard"`) u objeto (`id`, `scoreScale`, `scoreEnabled`, `scoreProfile`, `locale`, `density`, `eyebrow`, `coverTitle`, `headlines`, `legalNote`, `showVerifiedBadge`, `showWeights`, `showDeductions`, `showFields`, `showHowItWorks`, `blocks`, `tokens`). |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const id = "67c1f94b2d8a1c0012a4b301";
-  const res = await fetch(
-    `https://api.verifik.co/v2/smart-report-templates/${id}`,
-    {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-      body: JSON.stringify({
-        name: "Colombia Driver Onboarding Report v2",
-        primaryColor: "#0F766E",
-        isActive: true,
-        security: {
-          enabled: true,
-          password: "******",
-        },
-        reportTheme: {
-          id: "light_cards",
-          scoreEnabled: true,
-          scoreProfile: "cabify_driver",
-          scoreScale: "percent",
-          density: "compact",
-        },
-      }),
-    }
-  );
-
-  console.log(await res.json());
-}
-
-run();
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$id = "67c1f94b2d8a1c0012a4b301";
-$payload = [
-    "name" => "Colombia Driver Onboarding Report v2",
-    "primaryColor" => "#0F766E",
-    "isActive" => true,
-    "security" => [
-        "enabled" => true,
-        "password" => "******",
-    ],
-    "reportTheme" => [
-        "id" => "light_cards",
-        "scoreEnabled" => true,
-        "scoreProfile" => "cabify_driver",
-        "scoreScale" => "percent",
-        "density" => "compact",
-    ],
-];
-
-$ch = curl_init("https://api.verifik.co/v2/smart-report-templates/" . $id);
-curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "PUT");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-echo curl_exec($ch);
-curl_close($ch);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os
-import requests
-
-template_id = "67c1f94b2d8a1c0012a4b301"
-url = f"https://api.verifik.co/v2/smart-report-templates/{template_id}"
-headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-payload = {
-    "name": "Colombia Driver Onboarding Report v2",
-    "primaryColor": "#0F766E",
-    "isActive": True,
-    "security": {
-        "enabled": True,
-        "password": "******",
-    },
-    "reportTheme": {
-        "id": "light_cards",
-        "scoreEnabled": True,
-        "scoreProfile": "cabify_driver",
-        "scoreScale": "percent",
-        "density": "compact",
-    },
-}
-
-r = requests.put(url, json=payload, headers=headers)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	id := "67c1f94b2d8a1c0012a4b301"
-	body, _ := json.Marshal(map[string]interface{}{
-		"name":         "Colombia Driver Onboarding Report v2",
-		"primaryColor": "#0F766E",
-		"isActive":     true,
-		"security": map[string]interface{}{
-			"enabled":  true,
-			"password": "******",
-		},
-		"reportTheme": map[string]interface{}{
-			"id":           "light_cards",
-			"scoreEnabled": true,
-			"scoreProfile": "cabify_driver",
-			"scoreScale":   "percent",
-			"density":      "compact",
-		},
-	})
-
-	req, _ := http.NewRequest("PUT", "https://api.verifik.co/v2/smart-report-templates/"+id, bytes.NewReader(body))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Accept", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
-}
-```
-
-  </TabItem>
-  <TabItem value="curl" label="cURL">
-
-```bash
-curl -X PUT "https://api.verifik.co/v2/smart-report-templates/67c1f94b2d8a1c0012a4b301" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT" \
-  -d '{
-    "name": "Colombia Driver Onboarding Report v2",
-    "primaryColor": "#0F766E",
-    "isActive": true,
-    "security": {
-      "enabled": true,
-      "password": "******"
-    },
-    "reportTheme": {
-      "id": "light_cards",
-      "scoreEnabled": true,
-      "scoreProfile": "cabify_driver",
-      "scoreScale": "percent",
-      "density": "compact"
-    }
-  }'
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "_id": "67c1f94b2d8a1c0012a4b301",
-    "client": "507f1f77bcf86cd799439013",
-    "name": "Colombia Driver Onboarding Report v2",
-    "primaryColor": "#0F766E",
-    "isActive": true,
-    "security": {
-      "enabled": true
-    },
-    "reportTheme": {
-      "id": "light_cards",
-      "scoreEnabled": true,
-      "scoreProfile": "cabify_driver",
-      "scoreScale": "percent",
-      "density": "compact"
-    },
-    "updatedAt": "2026-09-10T04:10:00.000Z"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Unauthorized",
-  "code": "Unauthorized"
-}
-```
-
-  </TabItem>
-  <TabItem value="403" label="403">
-
-```json
-{
-  "message": "system_template_readonly",
-  "code": "Forbidden"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "message": "not_found",
-  "code": "NotFound"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "message": "\"pageSize\" must be one of [A4, Letter, Legal]",
-  "code": "MissingParameter"
-}
-```
-
-  </TabItem>
-  <TabItem value="422" label="422">
-
-```json
-{
-  "message": "Validation failed",
-  "code": "UnprocessableEntity"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notas
 
@@ -387,3 +394,17 @@ curl -X PUT "https://api.verifik.co/v2/smart-report-templates/67c1f94b2d8a1c0012
 - [Generar diseño de plantilla](/verifik-es/smart-reports/generate-template-layout)
 - [Previsualizar HTML de plantilla](/verifik-es/smart-reports/preview-template-html)
 - [Eliminar una plantilla de reporte](/verifik-es/smart-reports/delete-a-report-template)
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+PUT https://api.verifik.co/v2/smart-report-templates/{id}
+```
+
+- Path params: `id`
+- Body params: `name`, `description`, `batchConfiguration`, `country`, `category`, `isActive`, `logo`, `primaryColor`, `identityColor`, `pageBackgroundColor`, `header`, `footer`, `legend`, `legendPosition`, `termsAndConditions`, `termsPosition`, `sections`, `pageSize`, `layoutVersion`, `orientation`, `margins`, `pdfEngine`, `showPageNumbers`, `pageNumberPosition`, `pageNumberDivider`, `watermark`, `security`, `signature`, `logoSettings`, `sheetImages`, `customFonts`, `headerLogos`, `bodyTopPadding`, `sampleData`, `endpointDesign`, `reportTheme`
+
+</details>

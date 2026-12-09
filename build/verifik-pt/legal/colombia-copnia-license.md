@@ -3,91 +3,63 @@
 > Consulte uma matrícula profissional do COPNIA pelo número de registro via GET /v2/co/copnia/matricula.
 > Canonical docs: https://docs.verifik.co/verifik-pt/legal/colombia-copnia-license/
 
-A Verifik consulta o **COPNIA** (*Consejo Profesional Nacional de Ingeniería*) com um único **`licenseNumber`** (matrícula). Use quando você já tem o número de registro e precisa do titular e do status.
-
-## O que a API retorna
-
-- Campos de **identidade**: `documentType`, `documentNumber`, `firstName`, `lastName`, `fullName`, `arrayName`
-- Campos da licença no mesmo objeto: **`licenseNumber`**, **`licenseStatus`**, **`licenseType`**, **`profession`**, **`resolutionDate`**, **`resolutionNumber`**
-- Resposta Verifik **assinada** (sem array `licenses[]`)
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/copnia/matricula
-```
+**GET** `https://api.verifik.co/v2/co/copnia/matricula`
 
-Envie **`licenseNumber`** como **query**. O handler devolve a pessoa e os seis campos da licença no mesmo objeto. Um valor típico é `091132-0839078 CNDC` (6–40 caracteres).
+Envie licenseNumber como query. O handler devolve a pessoa e os seis campos da licença no mesmo objeto. Um valor típico é 091132-0839078 CNDC (6–40 caracteres).
 
-### Cabeçalhos
+### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parâmetros
+### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `licenseNumber` | string | Sim | Número de matrícula COPNIA, **6–40** caracteres. Espaços são permitidos. | `091132-0839078 CNDC` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `licenseNumber` | `string` | Yes | — | Número de matrícula COPNIA, 6–40 caracteres. Espaços são permitidos. Example: `091132-0839078 CNDC`. |
 
-### Requisição
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/copnia/matricula", {
-	params: {
-		licenseNumber: "091132-0839078 CNDC",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
+```json
+{
+  "licenseNumber": "091132-0839078 CNDC"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/copnia/matricula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"licenseNumber": "091132-0839078 CNDC"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Resposta
+### Sample Responses
 
 #### 200
 
 ```json
 {
-	"data": {
-		"arrayName": ["HENRY", "ANDRES", "CASTANEDA", "ACOSTA"],
-		"documentNumber": "80176161",
-		"documentType": "CC",
-		"firstName": "HENRY ANDRES",
-		"fullName": "HENRY ANDRES CASTANEDA ACOSTA",
-		"lastName": "CASTANEDA ACOSTA",
-		"licenseNumber": "091132-0839078 CNDC",
-		"licenseStatus": "VIGENTE",
-		"licenseType": "MATRICULA PROFESIONAL",
-		"profession": "INGENIERIA DE SOFTWARE",
-		"resolutionDate": "2026-07-27",
-		"resolutionNumber": "RN2026NALA032094"
-	},
-	"signature": {
-		"dateTime": "September 15, 2026 9:00 PM",
-		"message": "Certified by Verifik.co"
-	},
-	"id": "ABCDE"
+  "data": {
+    "arrayName": [
+      "HENRY",
+      "ANDRES",
+      "CASTANEDA",
+      "ACOSTA"
+    ],
+    "documentNumber": "80176161",
+    "documentType": "CC",
+    "firstName": "HENRY ANDRES",
+    "fullName": "HENRY ANDRES CASTANEDA ACOSTA",
+    "lastName": "CASTANEDA ACOSTA",
+    "licenseNumber": "091132-0839078 CNDC",
+    "licenseStatus": "VIGENTE",
+    "licenseType": "MATRICULA PROFESIONAL",
+    "profession": "INGENIERIA DE SOFTWARE",
+    "resolutionDate": "2026-07-27",
+    "resolutionNumber": "RN2026NALA032094"
+  },
+  "signature": {
+    "dateTime": "September 15, 2026 9:00 PM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "ABCDE"
 }
 ```
 
@@ -95,8 +67,8 @@ print(r.json())
 
 ```json
 {
-	"code": "NotFound",
-	"message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -104,10 +76,18 @@ print(r.json())
 
 ```json
 {
-	"code": "MissingParameter",
-	"message": "licenseNumber length must be at least 6 characters long"
+  "code": "MissingParameter",
+  "message": "licenseNumber length must be at least 6 characters long"
 }
 ```
+
+A Verifik consulta o **COPNIA** (*Consejo Profesional Nacional de Ingeniería*) com um único **`licenseNumber`** (matrícula). Use quando você já tem o número de registro e precisa do titular e do status.
+
+## O que a API retorna
+
+- Campos de **identidade**: `documentType`, `documentNumber`, `firstName`, `lastName`, `fullName`, `arrayName`
+- Campos da licença no mesmo objeto: **`licenseNumber`**, **`licenseStatus`**, **`licenseType`**, **`profession`**, **`resolutionDate`**, **`resolutionNumber`**
+- Resposta Verifik **assinada** (sem array `licenses[]`)
 
 ## Recursos
 
@@ -128,3 +108,13 @@ print(r.json())
 - Valor que normaliza para vazio retorna **`409`** (`invalid_license_number`).
 - Falha de sessão ou da fonte pode devolver **`409`** com `timeout_data_source`.
 - Trate a resposta como **dado pessoal sensível**.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/copnia/matricula
+```
+
+- Query params: `licenseNumber`

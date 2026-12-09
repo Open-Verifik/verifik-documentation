@@ -3,97 +3,38 @@
 > Query official automotive safety recalls, safety campaigns, and defect investigations across US vehicles by VIN or Make/Model/Year.
 > Canonical docs: https://docs.verifik.co/verifik-fr/vehicle-validation/united-states/vehicle-safety-recalls/
 
-The **United States Vehicle Safety Recalls API** queries official federal vehicle safety records to retrieve active safety campaigns, uncompleted defect remedies, and manufacturer recalls affecting motor vehicles operating on American roads.
-
-Whether checking an individual car by its unique 17-character Vehicle Identification Number (VIN) or screening an entire commercial fleet by manufacturer Make, Model, and Model Year, this endpoint provides defect summaries, risk consequences, remedy actions, and campaign identification numbers directly from the official vehicle safety authority.
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/usa/vehicle/recalls
-```
+**GET** `https://api.verifik.co/v2/usa/vehicle/recalls`
 
 Lookup open automotive safety recalls and defect campaigns by VIN or vehicle make/model/year combination.
 
 ### Headers
 
-| Name | Value | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <token>` | Client JWT authentication token |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Parameter | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `vin` | string | **Conditional** | 17-character standardized Vehicle Identification Number (e.g., `5YJSA1E26MF123456`). Required if `make`, `model`, and `modelYear` are not provided. |
-| `make` | string | **Conditional** | Vehicle manufacturer make (e.g., `TESLA`, `FORD`, `TOYOTA`). Required if `vin` is not provided. |
-| `model` | string | **Conditional** | Vehicle model name (e.g., `MODEL S`, `F-150`, `CAMRY`). Required if `vin` is not provided. |
-| `modelYear` | string | **Conditional** | 4-digit manufacturing model year (e.g., `2021`). Required if `vin` is not provided. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `vin` | `string` | Conditional | — | 17-character standardized Vehicle Identification Number (e.g., 5YJSA1E26MF123456). Required if make, model, and modelYear are not provided. |
+| `make` | `string` | Conditional | — | Vehicle manufacturer make (e.g., TESLA, FORD, TOYOTA). Required if vin is not provided. |
+| `model` | `string` | Conditional | — | Vehicle model name (e.g., MODEL S, F-150, CAMRY). Required if vin is not provided. |
+| `modelYear` | `string` | Conditional | — | 4-digit manufacturing model year (e.g., 2021). Required if vin is not provided. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/usa/vehicle/recalls",
-  params: {
-    vin: "5YJSA1E26MF123456",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "vin": "5YJSA1E26MF123456"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/usa/vehicle/recalls"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>"
-}
-params = {
-    "vin": "5YJSA1E26MF123456"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/usa/vehicle/recalls?vin=5YJSA1E26MF123456" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Active Recalls Found)
 
@@ -170,7 +111,13 @@ curl -X GET "https://api.verifik.co/v2/usa/vehicle/recalls?vin=5YJSA1E26MF123456
 }
 ```
 
+The **United States Vehicle Safety Recalls API** queries official federal vehicle safety records to retrieve active safety campaigns, uncompleted defect remedies, and manufacturer recalls affecting motor vehicles operating on American roads.
+
+Whether checking an individual car by its unique 17-character Vehicle Identification Number (VIN) or screening an entire commercial fleet by manufacturer Make, Model, and Model Year, this endpoint provides defect summaries, risk consequences, remedy actions, and campaign identification numbers directly from the official vehicle safety authority.
+
 ---
+
+## API Reference
 
 ### Notes
 
@@ -190,3 +137,13 @@ Use the following test parameters in Sandbox mode to simulate each response scen
 | **Vehicle with Recalls (by Make/Model/Year)** | `make: "TESLA"`, `model: "MODEL S"`, `modelYear: "2021"` | `200 OK` — `recallsCount: 2`, `hasRecalls: true`, full recall campaign details |
 | **VIN Not Found** | `vin: "00000000000000000"` | `404 Not Found` — `code: "NotFound"` |
 | **Missing Parameters** | Omit `vin` and `make`/`model`/`modelYear` | `409 Conflict` — `code: "MissingParameter"` |
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/usa/vehicle/recalls
+```
+
+- Query params: `vin`, `make`, `model`, `modelYear`

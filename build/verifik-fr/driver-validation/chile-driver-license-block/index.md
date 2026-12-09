@@ -3,119 +3,36 @@
 > Interrogez le registre national des blocages de permis de conduire du Registro Civil chilien par RUN : vérifiez si un permis est bloqué, le nom du titulaire et les détails du blocage pour la conformité flotte et KYC.
 > Canonical docs: https://docs.verifik.co/verifik-fr/driver-validation/chile-driver-license-block/
 
-Interrogez le registre national des blocages de permis de conduire du **Servicio de Registro Civil e Identificación** par RUN.
+### Endpoint
 
-Contrairement aux portails municipaux qui ne couvrent qu'une seule commune, ce point de terminaison offre une **couverture nationale** des blocages et suspensions de permis de conduire ordonnés par les tribunaux ou les autorités civiles au Chili.
+**GET** `https://api.verifik.co/v2/cl/driver-license/block`
 
-### Point d'accès
+Interrogez le registre national des blocages de permis de conduire du Registro Civil chilien par RUN : vérifiez si un permis est bloqué, le nom du titulaire et les détails du blocage pour la conformité flotte et KYC.
 
-```
-GET https://api.verifik.co/v2/cl/driver-license/block
-```
+### Headers
 
-### En-têtes (Headers)
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| Nom           | Valeur             |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+### Query Parameters
 
-### Paramètres
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | RUN chilien avec chiffre de contrôle (DV). Points et tirets facultatifs (18.347.440-5 ou 18347440-5). Le chiffre de contrôle doit être valide. |
+| `force` | `boolean` | No | — | Booléen optionnel ou 1/true pour contourner le cache serveur et interroger directement le Registro Civil. Example: `false`. |
 
-| Nom | Type | Requis | Description | Exemple |
-| --- | ---- | ------ | ----------- | ------- |
-| `documentNumber` | string | **Oui** | RUN chilien avec chiffre de contrôle (DV). Points et tirets facultatifs (`18.347.440-5` ou `18347440-5`). Le chiffre de contrôle doit être valide. | `18347440-5` |
-| `force` | boolean | Non | Booléen optionnel ou `1`/`true` pour contourner le cache serveur et interroger directement le Registro Civil. | `false` |
+### Example Query
 
-### Requête (Request)
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/cl/driver-license/block',
-  params: {
-    documentNumber: '18347440-5'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response?.data || error.message);
+```json
+{
+  "documentNumber": "18347440-5",
+  "force": "false"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/cl/driver-license/block"
-params = {"documentNumber": "18347440-5"}
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <token>"
-}
-
-response = requests.get(url, params=params, headers=headers)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/cl/driver-license/block?documentNumber=18347440-5" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <token>"
-```
-
-#### PHP
-
-```php
-<?php
-$curl = curl_init();
-
-curl_setopt_array($curl, array(
-  CURLOPT_URL => "https://api.verifik.co/v2/cl/driver-license/block?documentNumber=18347440-5",
-  CURLOPT_RETURNTRANSFER => true,
-  CURLOPT_HTTPHEADER => array(
-    "Accept: application/json",
-    "Authorization: Bearer <token>"
-  ),
-));
-
-$response = curl_exec($curl);
-curl_close($curl);
-echo $response;
-?>
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/cl/driver-license/block?documentNumber=18347440-5")!)
-request.httpMethod = "GET"
-request.setValue("application/json", forHTTPHeaderField: "Accept")
-request.setValue("Bearer <token>", forHTTPHeaderField: "Authorization")
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  if let data = data {
-    print(String(data: data, encoding: .utf8)!)
-  }
-}
-task.resume()
-```
-
-### Réponse (Response)
+### Sample Responses
 
 #### 200 (Aucun blocage)
 
@@ -170,8 +87,6 @@ task.resume()
 }
 ```
 
-Une réponse **404** signifie que le RUN interrogé n'a aucun dossier de permis de conduire dans le registre.
-
 #### 409 (Chiffre de contrôle invalide)
 
 ```json
@@ -180,8 +95,6 @@ Une réponse **404** signifie que le RUN interrogé n'a aucun dossier de permis 
   "message": "documentNumber has a check digit (DV) that does not match the RUN/RUT. Send the number with the correct check digit, or without it."
 }
 ```
-
-Lorsqu'un chiffre de contrôle fourni échoue à la validation Modulo 11, l'API renvoie une erreur `409` non facturée sans interroger le registre externe.
 
 #### 409 (Chiffre de contrôle manquant)
 
@@ -192,6 +105,10 @@ Lorsqu'un chiffre de contrôle fourni échoue à la validation Modulo 11, l'API 
 }
 ```
 
+Interrogez le registre national des blocages de permis de conduire du **Servicio de Registro Civil e Identificación** par RUN.
+
+Contrairement aux portails municipaux qui ne couvrent qu'une seule commune, ce point de terminaison offre une **couverture nationale** des blocages et suspensions de permis de conduire ordonnés par les tribunaux ou les autorités civiles au Chili.
+
 ## Fonctionnalités
 
 - **Registre National** : Données officielles du Registro Civil e Identificación du Chili.
@@ -199,3 +116,13 @@ Lorsqu'un chiffre de contrôle fourni échoue à la validation Modulo 11, l'API 
 - **Vérification du titulaire** : Renvoie le nom légal complet enregistré avec la licence.
 - **Métadonnées de blocage** : Date de l'ordonnance judiciaire, type et motif de la restriction.
 - **Protection par chiffre de contrôle** : Validation automatique par modulo 11 protégeant les crédits contre les erreurs de frappe.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/driver-license/block
+```
+
+- Query params: `documentNumber`, `force`

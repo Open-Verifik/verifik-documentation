@@ -3,86 +3,79 @@ id: vehicle-validation-mexico-alt
 title: Mexique
 description: Vérifier les informations véhicule au Mexique par plaque d'immatriculation
 slug: /vehicle-validation/mexico
+hide_table_of_contents: true
 ---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Mexique
 
-### Endpoint
-
-```
-https://api.verifik.co/v2/mx/vehiculo/placa
-```
-
-Le service Informations véhicule fournit des informations détaillées sur un véhicule au Mexique à partir de son numéro de plaque d'immatriculation. Ce service retourne notamment la marque, le modèle, l'année, le VIN et d'autres détails associés. Transmettez la plaque via le paramètre `plate` sur une requête GET ; les réponses contiennent des champs orientés enregistrement lorsqu'une correspondance est trouvée.
-
-### En-têtes (Headers)
-
-| Nom            | Valeur              |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
-
-### Paramètres
-
-| Nom    | Type   | Requis  | Description                           | Exemple   |
-| ------ | ------ | ------- | ------------------------------------- | --------- |
-| plate  | string | **Oui** | Plaque d'immatriculation à interroger.| `ABC1234` |
-
-### Requête (Request)
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/mx/vehiculo/placa',
-  params: {plate: 'ABC1234'},
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <votre_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-### Réponse (Response)
-
-```json
-{
-  "success": true,
-  "data": {
-    "plate": "ABC1234",
-    "make": "Nissan",
-    "model": "Sentra",
-    "year": "2021",
-    "engine": "2.0L",
-    "transmission": "CVT",
-    "fuelType": "Gasoline",
-    "vin": "1N4AL3AP8JC123456",
-    "registrationDate": "10/08/2021",
-    "status": "active",
-    "owner": "Carlos Rodríguez",
-    "state": "Jalisco",
-    "city": "Guadalajara"
-  }
-}
-```
-
-### Réponses d'erreur
-
-```json
-{
-  "success": false,
-  "error": "Vehicle not found",
-  "code": "VEHICLE_NOT_FOUND"
-}
-```
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/mx/vehiculo/placa"
+	title="Mexique"
+	summary="Le service Informations véhicule fournit des informations détaillées sur un véhicule au Mexique à partir de son numéro de plaque d'immatriculation. Ce service retourne notamment la marque, le modèle, l'année, le VIN et d'autres détails associés. Transmettez la plaque via le paramètre plate sur une requête GET ; les réponses contiennent…"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "plate",
+			"type": "string",
+			"required": true,
+			"description": "Plaque d'immatriculation à interroger.",
+			"example": "ABC1234"
+		}
+	]}
+	sampleQuery={{"plate":"ABC1234"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"success": true,
+				"data": {
+					"plate": "ABC1234",
+					"make": "Nissan",
+					"model": "Sentra",
+					"year": "2021",
+					"engine": "2.0L",
+					"transmission": "CVT",
+					"fuelType": "Gasoline",
+					"vin": "1N4AL3AP8JC123456",
+					"registrationDate": "10/08/2021",
+					"status": "active",
+					"owner": "Carlos Rodríguez",
+					"state": "Jalisco",
+					"city": "Guadalajara"
+				}
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-1",
+			"label": "400",
+			"body": {
+				"success": false,
+				"error": "Vehicle not found",
+				"code": "VEHICLE_NOT_FOUND"
+			}
+		}
+	]}
+/>
 
 ## Cas d'usage
 
@@ -91,3 +84,16 @@ try {
 - **Gestion de flotte** : suivez les informations des véhicules de l'entreprise.
 - **Forces de l'ordre** : vérifiez l'immatriculation et la propriété d'un véhicule.
 - **Diligence raisonnable** : confirmez les informations d'un véhicule pour des transactions.
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/vehiculo/placa
+```
+
+- Query params: `plate`
+
+</details>

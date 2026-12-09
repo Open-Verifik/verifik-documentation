@@ -8,28 +8,15 @@
 
 Verifik の REST API は **4 つの方法** で統合できます。**ホスト型フロー**で KYC・認証 UI を実行し、**単体 API** で書類・顔写真・本人・企業・車両・制裁リストを 1 回のサーバー間呼び出しで検証し、**SmartBatch & SmartReports** で複数照会を連結してスコア付き PDF レポートを生成し、**管理 API** でプロジェクト・Webhook・コストセンター・クレジット・GDPR 消去を自動化できます。
 
-すべて共通の Bearer トークン（`Authorization: Bearer
+すべて共通の Bearer トークン（`Authorization: Bearer `）と統一レスポンス形式を使用します。
 
-    }
-      title="単体 API"
-      description="240 以上の国別公式照会に加え、Document Liveness、iBeta Level 2 生体認証、SmartScan OCR を直接呼び出します。"
-      link="#standalone-apis"
-      cta="単体 API を見る"
-    />
+    - [ホスト型フロー (SmartEnroll & SmartAccess)](#hosted-flows): AppRegistration またはログインフローを作成し、ホスト UI へ誘導してスコアと Webhook を取得します。
 
-    }
-      title="SmartBatch & SmartReports"
-      description="カタログ手順を連結し、async.verifik.co キューとスコア付き HTML/PDF レポートを実行します。"
-      link="#orchestration-and-dossiers"
-      cta="バッチとレポートを見る"
-    />
+    - [単体 API](#standalone-apis): 240 以上の国別公式照会に加え、Document Liveness、iBeta Level 2 生体認証、SmartScan OCR を直接呼び出します。
 
-    }
-      title="管理・課金・プライバシー"
-      description="プロジェクト、フロー、Webhook、コストセンター、利用量・クレジット、データ保持と削除を API 管理します。"
-      link="#management-billing-and-privacy"
-      cta="管理 API を見る"
-    />
+    - [SmartBatch & SmartReports](#orchestration-and-dossiers): カタログ手順を連結し、async.verifik.co キューとスコア付き HTML/PDF レポートを実行します。
+
+    - [管理・課金・プライバシー](#management-billing-and-privacy): プロジェクト、フロー、Webhook、コストセンター、利用量・クレジット、データ保持と削除を API 管理します。
 
 ---
 
@@ -92,7 +79,7 @@ Verifik の REST API は **4 つの方法** で統合できます。**ホスト�
 | :--- | :--- | :--- |
 | **Document Liveness** | [`POST /v2/document-liveness`](/verifik-ja/resources/create-a-document-liveness) | 画面リプレイ、印刷コピー、顔写真差し替え、デジタル改ざん検知とフォレンジックレポート |
 | **顔生体認証** | [`POST /v2/face-recognition/liveness`](/verifik-ja/biometrics/liveness) [`POST /v2/face-recognition/compare`](/verifik-ja/biometrics/compare) [`POST /v2/face-recognition/compare-with-liveness`](/verifik-ja/biometrics/compare-with-liveness) [`POST /v2/face-recognition/search`](/verifik-ja/biometrics/search) | iBeta Level 2 ライブネス、1:1 照合、1:N 検索、ZK [HumanAuthn](/verifik-ja/biometrics/humanauthn) |
-| **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/verifik-ja/ocr-engines/scan-studio) [`POST /v2/ocr/scan-gpt`](/verifik-ja/ocr-engines/scan-gpt) [`POST /v2/ocr/scan-prompt`](/verifik-ja/ocr-engines/scan-prompt) | 構造化フィールド抽出、両面書類スキャン、プロンプト抽出 |
+| **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/verifik-ja/ocr-engines/scan-studio) [`POST /v2/ocr/scan-agent`](/verifik-ja/ocr-engines/scan-agent) [`POST /v2/ocr/scan-prompt`](/verifik-ja/ocr-engines/scan-prompt) | 構造化フィールド抽出、両面書類スキャン、プロンプト抽出 |
 | **OTP 通信** | [`POST /v2/communication/email`](/verifik-ja/communication/email-otp) [`POST /v2/communication/sms`](/verifik-ja/communication/sms) [`POST /v2/communication/whatsapp`](/verifik-ja/communication/whatsapp) | メール・SMS・WhatsApp でのワンタイムコード送信 |
 
 ### 国別・専門検証カタログ（240 以上）
@@ -151,30 +138,10 @@ Verifik の REST API は **4 つの方法** で統合できます。**ホスト�
 
 ## はじめに
 
-    }
-      title="認証とトークン"
-      description="メール/SMS ログインで Bearer JWT を取得するか、Smart-Agent で API キーを作成します。"
-      link="/verifik-ja/authentication/api-key-access-via-email"
-      cta="トークンを取得"
-    />
+    - [認証とトークン](/verifik-ja/authentication/api-key-access-via-email): メール/SMS ログインで Bearer JWT を取得するか、Smart-Agent で API キーを作成します。
 
-    }
-      title="SmartCheck カタログ"
-      description="51 か国・240 以上の本人確認・KYB・車両・制裁エンドポイントを検索できます。"
-      link="/verifik-ja/smartcheck"
-      cta="SmartCheck を見る"
-    />
+    - [SmartCheck カタログ](/verifik-ja/smartcheck): 51 か国・240 以上の本人確認・KYB・車両・制裁エンドポイントを検索できます。
 
-    }
-      title="Webhook 設定"
-      description="SmartEnroll・SmartBatch・SmartAccess の HMAC 署名イベントを受信します。"
-      link="/verifik-ja/resources/webhooks"
-      cta="Webhook を設定"
-    />
+    - [Webhook 設定](/verifik-ja/resources/webhooks): SmartEnroll・SmartBatch・SmartAccess の HMAC 署名イベントを受信します。
 
-    }
-      title="AI と MCP を接続"
-      description="Cursor、Claude、VS Code から MCP 経由で安全にスキーマと消費を確認します。"
-      link="/verifik-ja/ai/mcp"
-      cta="MCP を接続"
-    />
+    - [AI と MCP を接続](/verifik-ja/ai/mcp): Cursor、Claude、VS Code から MCP 経由で安全にスキーマと消費を確認します。

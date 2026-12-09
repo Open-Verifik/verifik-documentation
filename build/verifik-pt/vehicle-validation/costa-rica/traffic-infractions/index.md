@@ -3,103 +3,35 @@
 > Lê multas COSEVI por uma placa da Costa Rica de 3 a 6 caracteres.
 > Canonical docs: https://docs.verifik.co/verifik-pt/vehicle-validation/costa-rica/traffic-infractions/
 
-A consulta de **infrações de trânsito da Costa Rica** lê multas COSEVI de uma placa. `plate` é obrigatória e deve ter de 3 a 6 caracteres. Uma falha de validação responde HTTP 409 com o código `409:invalid_params`, não `MissingParameter`. Uma placa sem multas é 404 `NotFound`.
-
-## O que a chamada devolve
-
-- `plate` e `totalRecords`
-- `infractions[]` com estado e valores
-
-## Casos de uso
-
-- Revise multas antes de registrar um veículo.
-- Rejeite uma placa que não tenha de 3 a 6 caracteres.
-- Leia o valor total de cada multa.
-
----
-
-## Referência da API
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/cr/traffic-infractions
-```
+**GET** `https://api.verifik.co/v2/cr/traffic-infractions`
 
-Um acerto inclui `plate`, `totalRecords` e `infractions` com série, número, data, estado, autoridade e valores.
+Um acerto inclui plate, totalRecords e infractions com série, número, data, estado, autoridade e valores.
 
 ### Headers
 
-| Nome | Valor | Descrição |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato da solicitação |
-| Accept | `application/json` | Formato da resposta |
-| Authorization | `Bearer <seu_token>` | JWT do cliente |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <seutoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Nome | Tipo | Obrigatório | Exemplo | Descrição |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `plate` | string | **Sim** | `123456` | Placa, de 3 a 6 caracteres, sem espaços. Uma placa ausente ou com tamanho errado responde com o código `409:invalid_params`. |
+| `plate` | `string` | Yes | — | Placa, de 3 a 6 caracteres, sem espaços. Uma placa ausente ou com tamanho errado responde com o código 409:invalid_params. Example: `123456`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/cr/traffic-infractions",
-  params: {
-    plate: "123456",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "plate": "123456"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/cr/traffic-infractions"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "plate": "123456",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/cr/traffic-infractions?plate=123456" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Registro encontrado)
 
@@ -161,7 +93,22 @@ curl -X GET "https://api.verifik.co/v2/cr/traffic-infractions?plate=123456" \
 }
 ```
 
+A consulta de **infrações de trânsito da Costa Rica** lê multas COSEVI de uma placa. `plate` é obrigatória e deve ter de 3 a 6 caracteres. Uma falha de validação responde HTTP 409 com o código `409:invalid_params`, não `MissingParameter`. Uma placa sem multas é 404 `NotFound`.
+
+## O que a chamada devolve
+
+- `plate` e `totalRecords`
+- `infractions[]` com estado e valores
+
+## Casos de uso
+
+- Revise multas antes de registrar um veículo.
+- Rejeite uma placa que não tenha de 3 a 6 caracteres.
+- Leia o valor total de cada multa.
+
 ---
+
+## Referência da API
 
 ### Notas
 
@@ -183,3 +130,13 @@ curl -X GET "https://api.verifik.co/v2/cr/traffic-infractions?plate=123456" \
 | Valor desconhecido | `plate: "ABC"` | 404 NotFound se o COSEVI não tiver multa. |
 
 401 when the bearer token is missing or rejected.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cr/traffic-infractions
+```
+
+- Query params: `plate`

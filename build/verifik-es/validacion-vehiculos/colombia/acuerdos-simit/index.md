@@ -1,63 +1,38 @@
 # SIMIT - Acuerdos
 
 > Servicio de acuerdos de pago SIMIT para violaciones de tráfico
-
 > Canonical docs: https://docs.verifik.co/verifik-es/validacion-vehiculos/colombia/acuerdos-simit/
+
 ### Endpoint
 
-```
-https://api.verifik.co/v2/co/simit/acuerdos
-```
+**GET** `https://api.verifik.co/v2/co/simit/acuerdos`
 
-El Servicio de Acuerdos SIMIT proporciona un método eficiente para recuperar acuerdos de pago relacionados con violaciones de tráfico en el sistema SIMIT de Colombia. Al consultar el servicio con detalles relevantes, los usuarios pueden obtener información completa sobre acuerdos de pago incluyendo detalles del infractor, números de resolución y montos adeudados.
+El Servicio de Acuerdos SIMIT proporciona un método eficiente para recuperar acuerdos de pago relacionados con violaciones de tráfico en el sistema SIMIT de Colombia. Al consultar el servicio con detalles relevantes, los usuarios pueden obtener información completa sobre acuerdos de pago incluyendo detalles del infractor, números de re…
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Yes | Tipo de documento. Parámetros válidos: `CC`, `PA`, `CE`, `TI`, `RC`. |
-| `documentNumber` | string | Yes | Número de documento a consultar, sin espacios ni puntos. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Tipo de documento. Parámetros válidos: CC, PA, CE, TI, RC. |
+| `documentNumber` | `string` | Yes | — | Número de documento a consultar, sin espacios ni puntos. Example: `123456789`. |
 
-### Solicitud
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/simit/acuerdos", {
-  params: {
-    documentType: "CC",
-    documentNumber: "123456789"
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/simit/acuerdos"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -78,7 +53,10 @@ print(r.json())
       }
     ]
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "March 3, 2022 12:11 PM"}
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "March 3, 2022 12:11 PM"
+  }
 }
 ```
 
@@ -86,8 +64,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -107,3 +85,13 @@ print(r.json())
 - `permitePago: "N"` significa que el pago no está actualmente permitido.
 - Los montos se proporcionan en Pesos Colombianos (COP).
 - Los números de resolución se usan para rastrear acuerdos específicos.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/simit/acuerdos
+```
+
+- Query params: `documentType`, `documentNumber`

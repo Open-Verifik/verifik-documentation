@@ -1,147 +1,53 @@
 # Face Search (1:N)
 
 > Search for a face in a collection (1:N identification)
-
 > Canonical docs: https://docs.verifik.co/biometrics/search/
+
 ### Endpoint
 
-```
-https://api.verifik.co/v2/face-recognition/search
-```
+**POST** `https://api.verifik.co/v2/face-recognition/search`
 
-Searches one or more images against a face collection and returns potential matches ranked by similarity.
+Search one or more probe face images against an enrolled collection (1:N) and return matching persons ranked by descending similarity score above min_score.
+
+- 1:N Deduplication & Identification
+- Up to 100 Ranked Matches
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Params
+### Body Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `images` | string[] | Yes | Array of base64 images (max suggested: 3) of the same person. |
-| `collection_id` | string | No | Restrict search to this collection. |
-| `max_results` | number | No | Maximum results to return. Default `10`, up to `100`. |
-| `min_score` | number | Yes | Match threshold (0.2–1.0). No default — the request fails with `409 MissingParameter` if omitted. |
-| `search_mode` | string | Yes | One of `FAST` or `ACCURATE`. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `images` | `string[]` | Yes | — | Array of 1–3 base64 face images of the same person. |
+| `min_score` | `number` | Yes | — | Match threshold (`0.2`–`1.0`). Required — omitted returns `409 MissingParameter`. Example: `0.7`. |
+| `search_mode` | `string` | Yes | — | Search engine mode (`FAST` or `ACCURATE`). Values: `FAST`, `ACCURATE`. |
+| `collection_id` | `string` | No | — | Optional collection UUID `code` to scope the search. Example: `<collection_uuid_code>`. |
+| `max_results` | `number` | No | `10` | Maximum number of ranked matches to return (up to `100`). |
 
-### Image requirements
+### Example Request Body
 
-Results are ranked by descending similarity score, and only entries above `min_score` are returned. Recall depends on the quality of the probe image: a face that is small, cropped, heavily rotated or occluded will match poorly even against a good enrolment.
-
-See [Face Image Requirements](/biometrics/face-image-requirements) for the capture rules and threshold reference shared by the search, liveness and comparison endpoints.
-
-### Request
-
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const res = await fetch("https://api.verifik.co/v2/face-recognition/search", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-    body: JSON.stringify({
-      images: ["<base64>"],
-      collection_id: "<collection_id>",
-      min_score: 0.7,
-      search_mode: "FAST",
-      max_results: 10
-    }),
-  });
-  console.log(await res.json());
-}
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/face-recognition/search");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$body = json_encode([
-    "images" => ["<base64>"],
-    "collection_id" => "<collection_id>",
-    "min_score" => 0.7,
-    "search_mode" => "ACCURATE",
-    "max_results" => 10
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/face-recognition/search"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
-}
-payload = {
-    "images": ["<base64>"],
-    "collection_id": "<collection_id>",
-    "min_score": 0.7,
-    "search_mode": "FAST",
-    "max_results": 10
-}
-r = requests.post(url, json=payload, headers=headers)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "bytes"
-    "encoding/json"
-    "fmt"
-    "net/http"
-    "os"
-)
-
-func main() {
-    payload := map[string]interface{}{
-        "images": []string{"<base64>"},
-        "collection_id": "<collection_id>",
-        "min_score": 0.7,
-        "search_mode": "ACCURATE",
-        "max_results": 10,
-    }
-    b, _ := json.Marshal(payload)
-    req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/face-recognition/search", bytes.NewBuffer(b))
-    req.Header.Set("Content-Type", "application/json")
-    req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    var out map[string]interface{}
-    json.NewDecoder(resp.Body).Decode(&out)
-    fmt.Println(out)
+```json
+{
+  "images": [
+    "<base64>"
+  ],
+  "collection_id": "<collection_uuid_code>",
+  "min_score": 0.7,
+  "search_mode": "FAST",
+  "max_results": 10
 }
 ```
 
-### Response
+### Sample Responses
 
-#### 200
+#### 200 OK
+
+Ranked array of matching enrolled persons above min_score.
 
 ```json
 {
@@ -151,7 +57,12 @@ func main() {
       "id": "person_id",
       "name": "John Doe",
       "score": 0.93,
-      "thumbnails": [{ "id": "thumb_id", "thumbnail": "<base64>" }]
+      "thumbnails": [
+        {
+          "id": "thumb_id",
+          "thumbnail": "<base64>"
+        }
+      ]
     }
   ],
   "signature": {
@@ -161,25 +72,7 @@ func main() {
 }
 ```
 
-#### 401
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-#### 403
-
-```json
-{
-  "message": "token_expired",
-  "code": "FORBIDDEN"
-}
-```
-
-#### 409
+#### 409 MissingParameter
 
 ```json
 {
@@ -188,16 +81,28 @@ func main() {
 }
 ```
 
-#### 500
+#### 401 Unauthorized
 
 ```json
 {
-  "message": "internal_error",
-  "code": "ERROR"
+  "message": "Authentication required",
+  "code": "UNAUTHORIZED"
 }
 ```
 
-### Notes
+## Notes
 
-- Provide 1–3 images of the same person in `images` for better recall.
-- Use `ACCURATE` for higher precision at the cost of latency; use `FAST` for speed.
+- Provide 1–3 images of the same person in `images` for higher recall.
+- Use `collections[].code` (36-character UUID) as `collection_id`.
+- See [Face Image Requirements](/biometrics/face-image-requirements).
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/face-recognition/search
+```
+
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Required body: `images`, `min_score` (`0.2`–`1.0`), `search_mode` (`FAST` | `ACCURATE`). Optional: `collection_id`, `max_results`.

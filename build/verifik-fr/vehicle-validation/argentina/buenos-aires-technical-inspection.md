@@ -3,59 +3,34 @@
 > Consultez l'historique de contrôle technique à Buenos Aires par plaque argentine.
 > Canonical docs: https://docs.verifik.co/verifik-fr/vehicle-validation/argentina/buenos-aires-technical-inspection/
 
-### Point d'accès
+### Endpoint
 
-```
-GET https://api.verifik.co/v2/ar/buenos-aires/technical-inspection
-```
+**GET** `https://api.verifik.co/v2/ar/buenos-aires/technical-inspection`
 
 Utilisez ce point d'accès pour consulter l'historique de contrôle technique à Buenos Aires par plaque. La réponse renvoie des enregistrements avec identifiants de vérification, dates de vérification et d'expiration, type de résultat, numéro de vignette, commentaires, marque et modèle du véhicule, et nom du centre de contrôle.
 
-### En-têtes
+### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Paramètres
+### Query Parameters
 
-| Nom | Type | Requis | Description |
-| ---- | ---- | -------- | ----------- |
-| `plate` | string | **Yes** | Format Mercosur `AA-123-BB` (envoyez `AA123BB`, sans espaces ni ponctuation). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Format Mercosur AA-123-BB (envoyez AA123BB, sans espaces ni ponctuation). |
 
-### Requête
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v2/ar/buenos-aires/technical-inspection', {
-  params: { plate: 'AA123BB' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-
-console.log(data);
+```json
+{
+  "plate": "AA123BB"
+}
 ```
 
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/ar/buenos-aires/technical-inspection"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "AA123BB"}
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-### Réponse
+### Sample Responses
 
 #### 200
 
@@ -133,3 +108,13 @@ print(response.json())
 
 - Ce point d'accès est limité aux contrôles techniques de Buenos Aires.
 - Les champs de date sont normalisés lorsque la source renvoie une valeur jour/mois/année reconnaissable.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/buenos-aires/technical-inspection
+```
+
+- Query params: `plate`

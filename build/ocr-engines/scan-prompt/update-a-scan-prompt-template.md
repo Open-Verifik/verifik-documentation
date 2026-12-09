@@ -3,102 +3,75 @@
 > Update an existing scan prompt template
 > Canonical docs: https://docs.verifik.co/ocr-engines/scan-prompt/update-a-scan-prompt-template/
 
-Update an existing scan prompt template. Clients can only update their own templates, while super admins can update any template.
-
 ### Endpoint
 
-```
-PUT https://api.verifik.co/v2/ocr/scan-prompt/template/:id
-```
+**PUT** `https://api.verifik.co/v2/ocr/scan-prompt/template/{id}`
+
+Update an existing scan prompt template. Clients can update their own custom templates; system templates are protected.
+
+- Client-owned Templates Only
+- System Templates Protected
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
 ### Path Parameters
 
-| Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
-| `id` | string | Yes | The unique identifier of the template to update |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | The unique ObjectId of the template to update. Example: `template_id_123`. |
 
-### Request Body
+### Body Parameters
 
-| Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
-| `name` | string | No | Template name |
-| `description` | string | No | Template description |
-| `prompt` | string | No | The prompt text (minimum 50 characters) |
-| `documentTypes` | array | No | Array of document types this template applies to |
-| `fields` | array | No | Array of fields to extract |
-| `format` | string | No | Output format (e.g., "json") |
-| `requiresBackSide` | boolean | No | Whether the template requires a back side image |
-| `active` | boolean | No | Whether the template is active |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `name` | `string` | No | — | Template name. Example: `Updated CC Template`. |
+| `description` | `string` | No | — | Template description. Example: `Updated description`. |
+| `prompt` | `string` | No | — | The prompt text (minimum `50` characters). |
+| `documentTypes` | `string[]` | No | — | Array of document types this template applies to. |
+| `fields` | `string[]` | No | — | Array of fields to extract. |
+| `format` | `string` | No | — | Output format (e.g. `json`). |
+| `requiresBackSide` | `boolean` | No | — | Whether the template requires a back side image. |
+| `active` | `boolean` | No | — | Whether the template is active. |
 
-### Request
+### Example Path Parameters
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'PUT',
-  url: 'https://api.verifik.co/v2/ocr/scan-prompt/template/template_id_123',
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-  },
-  data: {
-    name: 'Updated CC Template',
-    description: 'Updated description',
-    prompt: 'From the provided image, extract the following fields: {{fields}} in {{format}} format.',
-    documentTypes: ['CC'],
-    fields: ['firstName', 'lastName', 'documentNumber'],
-    format: 'json',
-    requiresBackSide: false,
-    active: true
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "id": "template_id_123"
 }
 ```
 
-#### Python
+### Example Request Body
 
-```python
-import requests
-
-url = "https://api.verifik.co/v2/ocr/scan-prompt/template/template_id_123"
-headers = {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
+```json
+{
+  "name": "Updated CC Template",
+  "description": "Updated description",
+  "prompt": "From the provided image, extract the following fields: {{fields}} in {{format}} format.",
+  "documentTypes": [
+    "CC"
+  ],
+  "fields": [
+    "firstName",
+    "lastName",
+    "documentNumber"
+  ],
+  "format": "json",
+  "requiresBackSide": false,
+  "active": true
 }
-payload = {
-    'name': 'Updated CC Template',
-    'description': 'Updated description',
-    'prompt': 'From the provided image, extract the following fields: {{fields}} in {{format}} format.',
-    'documentTypes': ['CC'],
-    'fields': ['firstName', 'lastName', 'documentNumber'],
-    'format': 'json',
-    'requiresBackSide': False,
-    'active': True
-}
-
-response = requests.put(url, json=payload, headers=headers)
-print(response.json())
 ```
 
-### Response
+### Sample Responses
 
-#### 200
+#### 200 OK
+
+Updated Scan Prompt template.
 
 ```json
 {
@@ -106,8 +79,14 @@ print(response.json())
     "_id": "template_id_123",
     "name": "Updated CC Template",
     "description": "Updated description",
-    "documentTypes": ["CC"],
-    "fields": ["firstName", "lastName", "documentNumber"],
+    "documentTypes": [
+      "CC"
+    ],
+    "fields": [
+      "firstName",
+      "lastName",
+      "documentNumber"
+    ],
     "prompt": "From the provided image, extract the following fields: {{fields}} in {{format}} format.",
     "format": "json",
     "requiresBackSide": false,
@@ -120,7 +99,9 @@ print(response.json())
 }
 ```
 
-#### 403
+#### 403 Forbidden
+
+Attempted to modify a system template.
 
 ```json
 {
@@ -129,7 +110,9 @@ print(response.json())
 }
 ```
 
-#### 404
+#### 404 Not Found
+
+Template ID not found.
 
 ```json
 {
@@ -144,3 +127,14 @@ print(response.json())
 - **Access Control**: Clients can only update their own templates
 - **System Template Protection**: Clients cannot update system templates
 - **Flexible Updates**: Update any template property as needed
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+PUT https://api.verifik.co/v2/ocr/scan-prompt/template/{id}
+```
+
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Path params: `id` (required). Body params: `name`, `description`, `prompt`, `documentTypes`, `fields`, `format`, `requiresBackSide`, `active`.

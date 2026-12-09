@@ -3,103 +3,36 @@
 > Consulta el registro nacional de bloqueo de licencias de conducir del Registro Civil de Chile por RUN: verifica si existe bloqueo o suspensión, nombre del titular y detalles legales.
 > Canonical docs: https://docs.verifik.co/verifik-es/validaciones-conductores/chile-licencia-bloqueo/
 
-Consulta el registro nacional de bloqueo de licencias de conducir del **Servicio de Registro Civil e Identificación** de Chile mediante el RUN del conductor.
-
-A diferencia de las consultas municipales que solo abarcan una comuna específica, este servicio ofrece **cobertura nacional** sobre suspensiones o bloqueos de licencias ordenados por juzgados de policía local o autoridades judiciales en todo Chile.
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/cl/driver-license/block
-```
+**GET** `https://api.verifik.co/v2/cl/driver-license/block`
+
+Consulta el registro nacional de bloqueo de licencias de conducir del Registro Civil de Chile por RUN: verifica si existe bloqueo o suspensión, nombre del titular y detalles legales.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| ---- | ---- | -------- | ----------- | ------- |
-| `documentNumber` | string | **Sí** | RUN chileno con dígito verificador (DV). Puntos y guión son opcionales (`18.347.440-5` o `18347440-5`). El dígito verificador debe ser válido. | `18347440-5` |
-| `force` | boolean | No | Opcional booleano o `1`/`true` para omitir la caché y consultar en tiempo real al Registro Civil. | `false` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | RUN chileno con dígito verificador (DV). Puntos y guión son opcionales (18.347.440-5 o 18347440-5). El dígito verificador debe ser válido. |
+| `force` | `boolean` | No | — | Opcional booleano o 1/true para omitir la caché y consultar en tiempo real al Registro Civil. Example: `false`. |
 
-### Solicitud
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/cl/driver-license/block',
-  params: {
-    documentNumber: '18347440-5'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response?.data || error.message);
+```json
+{
+  "documentNumber": "18347440-5",
+  "force": "false"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/cl/driver-license/block"
-params = {"documentNumber": "18347440-5"}
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>"
-}
-
-response = requests.get(url, params=params, headers=headers)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/cl/driver-license/block?documentNumber=18347440-5" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <tu_token>"
-```
-
-#### PHP
-
-```php
-<?php
-$curl = curl_init();
-
-curl_setopt_array($curl, array(
-  CURLOPT_URL => "https://api.verifik.co/v2/cl/driver-license/block?documentNumber=18347440-5",
-  CURLOPT_RETURNTRANSFER => true,
-  CURLOPT_HTTPHEADER => array(
-    "Accept: application/json",
-    "Authorization: Bearer <tu_token>"
-  ),
-));
-
-$response = curl_exec($curl);
-curl_close($curl);
-echo $response;
-?>
-```
-
-### Respuestas
+### Sample Responses
 
 #### 200 (Sin bloqueo)
 
@@ -154,8 +87,6 @@ echo $response;
 }
 ```
 
-Indica que el RUN consultado no posee registro de licencia en la base del Registro Civil.
-
 #### 409 (Dígito verificador inválido)
 
 ```json
@@ -174,6 +105,10 @@ Indica que el RUN consultado no posee registro de licencia en la base del Regist
 }
 ```
 
+Consulta el registro nacional de bloqueo de licencias de conducir del **Servicio de Registro Civil e Identificación** de Chile mediante el RUN del conductor.
+
+A diferencia de las consultas municipales que solo abarcan una comuna específica, este servicio ofrece **cobertura nacional** sobre suspensiones o bloqueos de licencias ordenados por juzgados de policía local o autoridades judiciales en todo Chile.
+
 ## Características
 
 - **Registro Nacional Oficial**: Fuente directa del Registro Civil e Identificación de Chile.
@@ -181,3 +116,13 @@ Indica que el RUN consultado no posee registro de licencia en la base del Regist
 - **Identificación del Titular**: Devuelve el nombre legal asociado a la credencial de conductor.
 - **Metadatos de la Medida**: Detalla fecha de la orden, tipo y motivo judicial cuando existe restricción.
 - **Validación Automática de Módulo 11**: Evita llamadas innecesarias y consumo de créditos si el dígito verificador es incorrecto.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/driver-license/block
+```
+
+- Query params: `documentNumber`, `force`

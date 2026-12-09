@@ -1,211 +1,61 @@
 # Ajouter des lignes à un Smart Batch
 
 > Ajouter de nouvelles lignes d'entrée à un Smart Batch existant avec des valeurs rowIndex séquentielles attribuées par le serveur.
-
 > Canonical docs: https://docs.verifik.co/verifik-fr/smart-reports/append-smart-batch-rows/
-Ajoutez de nouvelles lignes d'entrée à un `SmartBatch` existant sans écraser les lignes existantes ni les résultats enregistrés. Les lignes encapsulées (`{ rowIndex?, inputData }`) comme les lignes plates (`{ rowIndex?, ...inputFields }`) sont acceptées, et le serveur attribue des index de ligne séquentiels à partir de `maxExisting + 1`.
 
-L'ajout de lignes est interdit pendant que le lot est en `"processing"` (`400 batch_append_not_allowed_while_processing`). Si le lot était précédemment au statut `"completed"` ou `"failed"`, l'ajout de lignes réinitialise `status` à `"pending"` et efface `completedAt` afin que les nouvelles lignes puissent être exécutées.
+### Endpoint
 
-### Point de terminaison
+**POST** `https://api.verifik.co/v2/smart-batches/{id}/rows/append`
 
-```text
-POST https://api.verifik.co/v2/smart-batches/{id}/rows/append
+Ce point de terminaison est également accessible via le proxy Smart-Agent à l'adresse https://ai.verifik.co/v2/smart-batches/{id}/rows/append avec votre propre en-tête Authorization: Bearer . L'exécution partagée x402 est bloquée avec 403 Forbidden.
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
+
+### Path Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | ObjectId SmartBatch auquel ajouter des lignes. |
+
+### Body Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `rows` | `object[]` | Yes | — | Tableau non vide (min 1) de lignes d'entrée encapsulées ({ rowIndex?, inputData }) ou plates ({ rowIndex?, ...inputFields }). Le serveur attribue séquentiellement rowIndex = maxExisting + 1. |
+
+### Example Path Parameters
+
+```json
+{
+  "id": "id_123456"
+}
 ```
 
-Ce point de terminaison est également accessible via le proxy Smart-Agent à l'adresse `https://ai.verifik.co/v2/smart-batches/{id}/rows/append` avec votre propre en-tête `Authorization: Bearer `. L'exécution partagée x402 est bloquée avec `403 Forbidden`.
+### Example Request Body
 
-### En-têtes
-
-| Nom             | Valeur                 | Description                               |
-| --------------- | ---------------------- | ----------------------------------------- |
-| `Content-Type`  | `application/json`     | Format de la charge utile de la requête.  |
-| `Authorization` | `Bearer ` | JWT lié au client (`authUser.clientId`).  |
-
-### Paramètres
-
-| Nom  | Type   | Requis | Description |
-| ---- | ------ | ------ | ----------- |
-| `id` | string | Oui    | ObjectId `SmartBatch` auquel ajouter des lignes. |
-
-### Corps de la requête
-
-| Nom    | Type     | Requis | Description |
-| ------ | -------- | ------ | ----------- |
-| `rows` | object[] | Oui    | Tableau non vide (`min 1`) de lignes d'entrée encapsulées (`{ rowIndex?, inputData }`) ou plates (`{ rowIndex?, ...inputFields }`). Le serveur attribue séquentiellement `rowIndex = maxExisting + 1`. |
-
-Les clés de corps inconnues ou les tableaux `rows` vides sont rejetés par la validation Joi avec `409 MissingParameter`.
-
-### Requête
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-  const { data } = await axios.post(
-    `https://api.verifik.co/v2/smart-batches/${batchId}/rows/append`,
+```json
+{
+  "rows": [
     {
-      rows: [
-        {
-          inputData: {
-            documentType: "CC",
-            documentNumber: "1020304050",
-          },
-        },
-        {
-          documentType: "CC",
-          documentNumber: "1098765432",
-        },
-      ],
+      "inputData": {
+        "documentType": "CC",
+        "documentNumber": "1020304050"
+      }
     },
     {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
+      "documentType": "CC",
+      "documentNumber": "1098765432"
     }
-  );
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-$payload = [
-    "rows" => [
-        [
-            "inputData" => [
-                "documentType" => "CC",
-                "documentNumber" => "1020304050",
-            ],
-        ],
-        [
-            "documentType" => "CC",
-            "documentNumber" => "1098765432",
-        ],
-    ],
-];
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches/" . $batchId . "/rows/append");
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-batch_id = "6801a2b3c4d5e6f7a8b9c0d3"
-url = f"https://api.verifik.co/v2/smart-batches/{batch_id}/rows/append"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-payload = {
-    "rows": [
-        {
-            "inputData": {
-                "documentType": "CC",
-                "documentNumber": "1020304050",
-            }
-        },
-        {
-            "documentType": "CC",
-            "documentNumber": "1098765432",
-        },
-    ]
-}
-
-response = requests.post(url, json=payload, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	batchID := "6801a2b3c4d5e6f7a8b9c0d3"
-	body, _ := json.Marshal(map[string]interface{}{
-		"rows": []map[string]interface{}{
-			{
-				"inputData": map[string]string{
-					"documentType":   "CC",
-					"documentNumber": "1020304050",
-				},
-			},
-			{
-				"documentType":   "CC",
-				"documentNumber": "1098765432",
-			},
-		},
-	})
-
-	req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/smart-batches/"+batchID+"/rows/append", bytes.NewReader(body))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+  ]
 }
 ```
 
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/rows/append" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT" \
-  -d '{
-    "rows": [
-      {
-        "inputData": {
-          "documentType": "CC",
-          "documentNumber": "1020304050"
-        }
-      },
-      {
-        "documentType": "CC",
-        "documentNumber": "1098765432"
-      }
-    ]
-  }'
-```
-
-### Réponse
+### Sample Responses
 
 #### 200 OK
 
@@ -303,23 +153,9 @@ curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/r
 }
 ```
 
-#### 409
+Ajoutez de nouvelles lignes d'entrée à un `SmartBatch` existant sans écraser les lignes existantes ni les résultats enregistrés. Les lignes encapsulées (`{ rowIndex?, inputData }`) comme les lignes plates (`{ rowIndex?, ...inputFields }`) sont acceptées, et le serveur attribue des index de ligne séquentiels à partir de `maxExisting + 1`.
 
-```json
-{
-  "message": "\"rows\" must contain at least 1 items",
-  "code": "MissingParameter"
-}
-```
-
-#### 422
-
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+L'ajout de lignes est interdit pendant que le lot est en `"processing"` (`400 batch_append_not_allowed_while_processing`). Si le lot était précédemment au statut `"completed"` ou `"failed"`, l'ajout de lignes réinitialise `status` à `"pending"` et efface `completedAt` afin que les nouvelles lignes puissent être exécutées.
 
 ### Notes
 
@@ -335,3 +171,14 @@ curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/r
 - [Exécuter un Smart Report](/verifik-fr/smart-reports/run-a-smart-report)
 - [Démarrer un Smart Batch](/verifik-fr/smart-reports/start-a-smart-batch)
 - [Mettre à jour un Smart Batch](/verifik-fr/smart-reports/update-a-smart-batch)
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/smart-batches/{id}/rows/append
+```
+
+- Path params: `id`
+- Body params: `rows`

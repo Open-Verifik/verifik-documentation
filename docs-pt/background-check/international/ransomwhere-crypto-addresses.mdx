@@ -4,6 +4,7 @@ title: "Lista — Endereços de ransomware ransomwhe.re"
 description: "Filtre um endereço na lista de endereços de ransomware da ransomwhe.re. Ponha o endereço em fullName."
 sidebar_label: "Lista — Endereços de ransomware ransomwhe.re"
 slug: "/background-check/international/ransomwhere-crypto-addresses"
+hide_table_of_contents: true
 keywords:
   - "v2/crypto/ransomwhere"
   - "/v2/crypto/ransomwhere"
@@ -13,10 +14,131 @@ keywords:
   - "world_api_crypto_ransomwhere"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Lista — Endereços de ransomware ransomwhe.re
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/crypto/ransomwhere"
+	title="Lista — Endereços de ransomware ransomwhe.re"
+	summary="Uma correspondência põe foundInCryptoRansomwhere em true e preenche details. Quem não está na lista é HTTP 200 com foundInCryptoRansomwhere false e details vazio."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato da solicitação"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato da resposta"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <seutoken>",
+			"required": true,
+			"description": "JWT do cliente"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "fullName",
+			"type": "string",
+			"required": "conditional",
+			"description": "Nome ou, numa lista de carteiras, o endereço. Basta sozinho.",
+			"example": "SAMPLE NAME"
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": "conditional",
+			"description": "Obrigatório com documentNumber se omitir fullName. Um CPF sem nome também exige dateOfBirth.",
+			"example": "CPF"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "Identificador de pelo menos 5 caracteres, com documentType, se omitir fullName.",
+			"example": "12345678901"
+		},
+		{
+			"name": "dateOfBirth",
+			"type": "string",
+			"required": "conditional",
+			"description": "Obrigatória para CPF, CI, CCPA, DUI ou CCUY se omitir fullName.",
+			"example": "1990-01-15"
+		}
+	]}
+	sampleQuery={{"fullName":"bc1qexampleaddress000000000000000000000","documentType":"CPF","documentNumber":"12345678901","dateOfBirth":"1990-01-15"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Registro encontrado)",
+			"body": {
+				"data": {
+					"fullName": "bc1qexampleaddress000000000000000000000",
+					"foundInCryptoRansomwhere": true,
+					"details": {
+						"listName": "Watchlist — ransomwhe.re ransomware addresses"
+					}
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (Parâmetro ausente)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing fullName or documentType|documentNumber"
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-2",
+			"label": "200 (Sem correspondência)",
+			"body": {
+				"data": {
+					"fullName": "CLEAN SAMPLE",
+					"foundInCryptoRansomwhere": false,
+					"details": {}
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (Não autorizado)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (Fonte indisponível)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official source is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 Filtre um endereço na lista de endereços de ransomware da ransomwhe.re. Ponha o endereço em fullName.
 
@@ -35,167 +157,6 @@ Filtre um endereço na lista de endereços de ransomware da ransomwhe.re. Ponha 
 ---
 
 ## Referência da API
-
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/crypto/ransomwhere
-```
-
-Uma correspondência põe `foundInCryptoRansomwhere` em true e preenche `details`. Quem não está na lista é HTTP 200 com `foundInCryptoRansomwhere` false e `details` vazio.
-
-### Headers
-
-| Nome | Valor | Descrição |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato da solicitação |
-| Accept | `application/json` | Formato da resposta |
-| Authorization | `Bearer <seu_token>` | JWT do cliente |
-
-### Parameters
-
-| Nome | Tipo | Obrigatório | Exemplo | Descrição |
-| :--- | :--- | :--- | :--- | :--- |
-| `fullName` | string | **Condicional** | `SAMPLE NAME` | Nome ou, numa lista de carteiras, o endereço. Basta sozinho. |
-| `documentType` | string | **Condicional** | `CPF` | Obrigatório com `documentNumber` se omitir `fullName`. Um CPF sem nome também exige `dateOfBirth`. |
-| `documentNumber` | string | **Condicional** | `12345678901` | Identificador de pelo menos 5 caracteres, com `documentType`, se omitir `fullName`. |
-| `dateOfBirth` | string | **Condicional** | `1990-01-15` | Obrigatória para CPF, CI, CCPA, DUI ou CCUY se omitir `fullName`. |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/crypto/ransomwhere",
-  params: {
-    fullName: "bc1qexampleaddress000000000000000000000",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/crypto/ransomwhere"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "fullName": "bc1qexampleaddress000000000000000000000",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/crypto/ransomwhere?fullName=bc1qexampleaddress000000000000000000000" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (Registro encontrado)">
-
-```json
-{
-  "data": {
-    "fullName": "bc1qexampleaddress000000000000000000000",
-    "foundInCryptoRansomwhere": true,
-    "details": {
-      "listName": "Watchlist — ransomwhe.re ransomware addresses"
-    }
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Parâmetro ausente)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing fullName or documentType|documentNumber"
-}
-```
-
-</TabItem>
-<TabItem value="200-miss" label="200 (Sem correspondência)">
-
-```json
-{
-  "data": {
-    "fullName": "CLEAN SAMPLE",
-    "foundInCryptoRansomwhere": false,
-    "details": {}
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (Não autorizado)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (Fonte indisponível)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official source is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### Notas
 
@@ -217,3 +178,16 @@ curl -X GET "https://api.verifik.co/v2/crypto/ransomwhere?fullName=bc1qexamplead
 | Valor desconhecido | `fullName: "CLEAN SAMPLE"` | 200 com foundInCryptoRansomwhere false se o sujeito simplesmente não estiver. |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/crypto/ransomwhere
+```
+
+- Query params: `fullName`, `documentType`, `documentNumber`, `dateOfBirth`
+
+</details>

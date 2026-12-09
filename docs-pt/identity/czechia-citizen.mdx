@@ -4,6 +4,7 @@ title: "Chéquia — Verificação de identidade e empresário individual (KYC)"
 description: "A verificação de identidade e de empresário individual de Chéquia consulta uma pessoa ou empresário individual na fonte oficial deste identificador (ICOCZ). Envie esse número em `documentNumber`. Use quando o onboarding precisa do nome legal, do status de registro e dos atributos de identidade que a fonte publica."
 sidebar_label: "🇨🇿 Chéquia — Cidadão e empresário individual"
 slug: "/identity/czechia-citizen"
+hide_table_of_contents: true
 keywords:
   - "v2/cz/citizen"
   - "/v2/cz/citizen"
@@ -13,10 +14,114 @@ keywords:
   - "czechia_api_identity_lookup"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Chéquia — Verificação de identidade e empresário individual (KYC)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/cz/citizen"
+	title="Chéquia — Verificação de identidade e empresário individual (KYC)"
+	summary="Consulte a fonte oficial de identidade e de empresário individual de Chéquia com documentNumber. documentType escolhe a família do identificador (ICOCZ). Uma resposta bem-sucedida inclui o nome legal, o status de registro, o identificador enviado e os atributos oficiais de identidade que a fonte publica. Serve para o KYC de uma pessoa…"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato da requisição"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato da resposta"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <seutoken>",
+			"required": true,
+			"description": "Token JWT de autenticação do cliente"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Número oficial de identidade ou de contribuinte da pessoa ou do empresário individual (ICOCZ).",
+			"example": "27082440"
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "Identificador do tipo de documento. O padrão é ICOCZ.",
+			"example": "ICOCZ"
+		}
+	]}
+	sampleQuery={{"documentType":"ICOCZ","documentNumber":"27082440"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Registro encontrado)",
+			"body": {
+				"data": {
+					"documentType": "ICOCZ",
+					"documentNumber": "27082440",
+					"fullName": "Alex Example",
+					"registrationStatus": "ACTIVE",
+					"attributes": {
+						"locality": "Prague",
+						"postalCode": "110 00",
+						"country": "Czechia"
+					}
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (Parâmetro ausente)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404 (Não encontrado)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (Não autorizado)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (Registro indisponível)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official registry is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 A **verificação de identidade e de empresário individual de Chéquia** consulta uma pessoa ou empresário individual na fonte oficial deste identificador (ICOCZ). Envie esse número em `documentNumber`. Use quando o onboarding precisa do nome legal, do status de registro e dos atributos de identidade que a fonte publica.
 
@@ -39,164 +144,6 @@ A **verificação de identidade e de empresário individual de Chéquia** consul
 
 ## Referência da API
 
-### Ponto de acesso
-
-```http
-GET https://api.verifik.co/v2/cz/citizen
-```
-
-Consulte a fonte oficial de identidade e de empresário individual de Chéquia com `documentNumber`. `documentType` escolhe a família do identificador (ICOCZ). Uma resposta bem-sucedida inclui o nome legal, o status de registro, o identificador enviado e os atributos oficiais de identidade que a fonte publica. Serve para o KYC de uma pessoa ou empresário individual. O exemplo mostra esses campos. Os valores ao vivo vêm da fonte oficial.
-
-### Cabeçalhos
-
-| Nome | Valor | Descrição |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato da requisição |
-| Accept | `application/json` | Formato da resposta |
-| Authorization | `Bearer <seu_token>` | Token JWT de autenticação do cliente |
-
-### Parâmetros
-
-| Nome | Tipo | Obrigatório | Exemplo | Descrição |
-| :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Sim** | `27082440` | Número oficial de identidade ou de contribuinte da pessoa ou do empresário individual (ICOCZ). |
-| `documentType` | string | Não | `ICOCZ` | Identificador do tipo de documento. O padrão é `ICOCZ`. |
-
----
-
-### Requisição
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/cz/citizen",
-  params: {
-    documentType: "ICOCZ",
-    documentNumber: "27082440",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <seu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/cz/citizen"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <seu_token>",
-}
-params = {
-    "documentType": "ICOCZ",
-    "documentNumber": "27082440",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/cz/citizen?documentType=ICOCZ&documentNumber=27082440" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <seu_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Resposta
-
-<Tabs>
-<TabItem value="200" label="200 (Registro encontrado)">
-
-```json
-{
-  "data": {
-    "documentType": "ICOCZ",
-    "documentNumber": "27082440",
-    "fullName": "Alex Example",
-    "registrationStatus": "ACTIVE",
-    "attributes": {
-      "locality": "Prague",
-      "postalCode": "110 00",
-      "country": "Czechia"
-    }
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Parâmetro ausente)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber"
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404 (Não encontrado)">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (Não autorizado)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (Registro indisponível)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official registry is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
-
 ### Observações
 
 - **Formato do identificador.** O IČO tem 8 dígitos. Envie apenas dígitos, sem espaços.
@@ -218,3 +165,16 @@ Com a conta em modo sandbox, os mesmos parâmetros exercitam esta rota. A tabela
 | **Número desconhecido** | `documentNumber: "000000000"` | 404 `NotFound` quando o registro não tem ficha para esse número. |
 
 401 quando o token bearer está ausente ou é recusado.
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cz/citizen
+```
+
+- Query params: `documentNumber`, `documentType`
+
+</details>

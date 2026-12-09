@@ -3,126 +3,37 @@
 > Lista SDN e bloqueados do Tesouro dos EUA (OFAC).
 > Canonical docs: https://docs.verifik.co/verifik-pt/background-check/international/ofac-background-check/
 
-## Referência da API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/ofac
-```
+**GET** `https://api.verifik.co/v2/ofac`
 
-Verifique se uma pessoa ou entidade aparece na lista de Specially Designated Nationals (SDN) e Blocked Persons da OFAC (Office of Foreign Assets Control) do Tesouro dos EUA usando `documentType` com `documentNumber`, ou `fullName`. Use os resultados em conformidade com sanções, triagem de comércio e fluxos de KYC/AML.
+Verifique se uma pessoa ou entidade aparece na lista de Specially Designated Nationals (SDN) e Blocked Persons da OFAC (Office of Foreign Assets Control) do Tesouro dos EUA usando documentType com documentNumber, ou fullName. Use os resultados em conformidade com sanções, triagem de comércio e fluxos de KYC/AML.
 
-**Observação:** as datas (data de nascimento ou data de expedição) devem estar no formato `dd/mm/aaaa`.
+### Headers
 
-### Cabeçalhos
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+### Query Parameters
 
-### Parâmetros
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | No | — | Tipo de documento que se deseja consultar. Example: `CC`. |
+| `documentNumber` | `string` | No | — | Número do documento a ser consultado, sem espaços ou pontos. Example: `80251972`. |
+| `fullName` | `string` | No | — | Em vez de documentType e documentNumber, é possível enviar diretamente o nome da pessoa/empresa. |
 
-> **INFO**
-Para a lista completa de **tipos de documento** suportados e seus parâmetros obrigatórios específicos, consulte o guia [Tipos de documento](/background-check/document-types).
+### Example Query
 
-| Nome             | Tipo   | Obrigatório | Descrição                                                                                                  |
-| ---------------- | ------ | ----------- | ---------------------------------------------------------------------------------------------------------- |
-| `documentType`   | string | Não         | Tipo de documento que se deseja consultar.                                                                 |
-| `documentNumber` | string | Não         | Número do documento a ser consultado, sem espaços ou pontos.                                               |
-| `fullName`       | string | Não         | Em vez de documentType e documentNumber, é possível enviar diretamente o nome da pessoa/empresa.           |
-
-### Casos de uso
-
-- **Conformidade com sanções:** evitar negociações com partes bloqueadas sujeitas à execução pela OFAC.
-- **Mitigação de risco:** reduzir penalidades das normas de comércio dos EUA e internacionais.
-- **KYC e AML:** fortalecer a triagem de clientes em bancos, seguros e mercado imobiliário.
-
-### Requisição
-
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/ofac",
-  params: { documentType: "CC", documentNumber: "80251972" },
-  headers: {
-    Accept: "application/json",
-    Authorization: "jwt <seu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "80251972"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/ofac?fullName=Mateo%20Verifik", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/ofac?fullName=Mateo%20Verifik")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/ofac?fullName=Mateo Verifik');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-```
-
-### Resposta
+### Sample Responses
 
 #### 200 (Não encontrado na OFAC)
 
@@ -134,7 +45,11 @@ catch(HTTP_Request2_Exception $e) {
     "fullName": "MATEO ANDRES VERIFIK",
     "firstName": "MATEO ANDRES",
     "lastName": "VERIFIK",
-    "arrayName": ["MATEO", "ANDRES", "VERIFIK"],
+    "arrayName": [
+      "MATEO",
+      "ANDRES",
+      "VERIFIK"
+    ],
     "foundInOFAC": false,
     "details": {}
   },
@@ -156,7 +71,12 @@ catch(HTTP_Request2_Exception $e) {
     "fullName": "JUAN CARLOS VILLEGAS LOERA",
     "firstName": "JUAN CARLOS",
     "lastName": "VILLEGAS LOERA",
-    "arrayName": ["JUAN", "CARLOS", "VILLEGAS", "LOERA"],
+    "arrayName": [
+      "JUAN",
+      "CARLOS",
+      "VILLEGAS",
+      "LOERA"
+    ],
     "foundInOFAC": true,
     "details": {
       "fullLink": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=15785",
@@ -226,6 +146,27 @@ catch(HTTP_Request2_Exception $e) {
 }
 ```
 
+> **INFO**
+Para a lista completa de **tipos de documento** suportados e seus parâmetros obrigatórios específicos, consulte o guia [Tipos de documento](/background-check/document-types).
+
+## Referência da API
+
+### Casos de uso
+
+- **Conformidade com sanções:** evitar negociações com partes bloqueadas sujeitas à execução pela OFAC.
+- **Mitigação de risco:** reduzir penalidades das normas de comércio dos EUA e internacionais.
+- **KYC e AML:** fortalecer a triagem de clientes em bancos, seguros e mercado imobiliário.
+
 ### Observações
 
 - As respostas incluem `foundInOFAC` e, quando presentes, metadados de detalhes da OFAC como `fullLink` para a entrada SDN.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ofac
+```
+
+- Query params: `documentType`, `documentNumber`, `fullName`

@@ -3,179 +3,100 @@ id: delete-a-document-liveness
 title: Delete a Document Liveness Validation
 description: Permanently delete a stored Document Liveness validation record and purge its associated document image from private object storage.
 slug: /resources/delete-a-document-liveness
+hide_table_of_contents: true
 keywords:
   - DELETE /v2/document-liveness/{id}
   - delete document liveness
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Delete a Document Liveness Validation
 
-### Endpoint
-
-**DELETE** `https://api.verifik.co/v2/document-liveness/{id}`
-
-Permanently deletes a Document Liveness record owned by your authenticated client. If the validation was created with `saveImage: true`, Verifik also removes the stored document image object from private storage.
+<ApiEndpointWorkbench
+	method="DELETE"
+	baseUrl="https://api.verifik.co"
+	path="/v2/document-liveness/{id}"
+	title="Delete a Document Liveness Validation"
+	summary="Permanently deletes a Document Liveness record owned by your authenticated client. If created with saveImage: true, Verifik also removes the stored document image object from private storage."
+	badges={[
+		{ label: "Permanent irreversible purge", tone: "warning" },
+		{ label: "Removes stored image & metadata", tone: "info" },
+	]}
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "Request format." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Client JWT with delete permission." },
+	]}
+	pathParams={[
+		{
+			name: "id",
+			type: "string",
+			required: true,
+			example: "69001b0d3440483cbaae2d68",
+			description: "24-character hexadecimal MongoDB ObjectId of the Document Liveness record to delete. Malformed IDs return `400:invalid_id`.",
+		},
+	]}
+	sampleParams={{ id: "69001b0d3440483cbaae2d68" }}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Deleted Document Liveness record confirmation.",
+			body: {
+				data: {
+					_id: "69001b0d3440483cbaae2d68",
+					client: "68f18d25aafc7dbd2a0bd416",
+					imageSaved: true,
+					isLive: true,
+					aggregatedScore: 0.7764,
+					createdAt: "2026-12-08T17:30:00.000Z",
+					updatedAt: "2026-12-08T17:30:00.000Z",
+				},
+			},
+		},
+		{
+			status: 400,
+			id: "400-invalid",
+			label: "400 Invalid ID",
+			description: "Malformed ObjectId parameter.",
+			body: { code: "BadRequest", message: "invalid_id" },
+		},
+		{
+			status: 403,
+			id: "403-forbidden",
+			label: "403 Forbidden",
+			description: "Staff/token lacks delete permission.",
+			body: { code: "Forbidden", message: "forbidden" },
+		},
+		{
+			status: 404,
+			id: "404-not-found",
+			label: "404 Not Found",
+			description: "Record not found or owned by another tenant.",
+			body: { code: "NotFound", message: "The endpoint does not contain the data requested" },
+		},
+	]}
+	aiNotes={[
+		"Destructive operation: confirm explicit user intent before executing DELETE /v2/document-liveness/{id}.",
+		"Document Liveness records are immutable forensic evaluations (no PUT endpoint exists).",
+	]}
+/>
 
 :::warning Permanent action
 Deletion is irreversible and immediately removes both the validation record and any persisted image file associated with it.
 :::
 
-### Headers
+<details>
+<summary>Plaintext Markdown Reference</summary>
 
-| Name | Value | Required |
-| :--- | :--- | :--- |
-| `Content-Type` | `application/json` | Yes |
-| `Authorization` | `Bearer <token>` | Yes |
+### Endpoint
 
-### Path Parameters
-
-| Parameter | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `id` | `string` | **Yes** | 24-character hexadecimal MongoDB ObjectId of the Document Liveness record to delete. Malformed IDs return `400:invalid_id`. |
-
-### Request
-
-<Tabs>
-  <TabItem value="curl" label="cURL" default>
-
-```bash
-curl -X DELETE "https://api.verifik.co/v2/document-liveness/69001b0d3440483cbaae2d68" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+DELETE https://api.verifik.co/v2/document-liveness/{id}
 ```
 
-  </TabItem>
-  <TabItem value="nodejs" label="Node.js">
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Path params: `id` (24-hex ObjectId, required)
 
-```javascript
-const res = await fetch("https://api.verifik.co/v2/document-liveness/69001b0d3440483cbaae2d68", {
-  method: "DELETE",
-  headers: {
-    "Content-Type": "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-
-const payload = await res.json();
-console.log("Deleted:", payload.data._id);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-res = requests.delete(
-    "https://api.verifik.co/v2/document-liveness/69001b0d3440483cbaae2d68",
-    headers={
-        "Content-Type": "application/json",
-        "Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}",
-    },
-    timeout=15,
-)
-print(res.json())
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$ch = curl_init('https://api.verifik.co/v2/document-liveness/69001b0d3440483cbaae2d68');
-curl_setopt_array($ch, [
-    CURLOPT_CUSTOMREQUEST => 'DELETE',
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        'Content-Type: application/json',
-        'Authorization: Bearer ' . getenv('VERIFIK_TOKEN'),
-    ],
-]);
-echo curl_exec($ch);
-curl_close($ch);
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-	"fmt"
-	"io"
-	"net/http"
-	"os"
-)
-
-func main() {
-	req, _ := http.NewRequest("DELETE", "https://api.verifik.co/v2/document-liveness/69001b0d3440483cbaae2d68", nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-	body, _ := io.ReadAll(resp.Body)
-	fmt.Println(string(body))
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Responses
-
-<Tabs>
-  <TabItem value="200" label="200 OK" default>
-
-```json
-{
-  "data": {
-    "_id": "69001b0d3440483cbaae2d68",
-    "client": "68f18d25aafc7dbd2a0bd416",
-    "imageSaved": true,
-    "isLive": true,
-    "aggregatedScore": 0.7764,
-    "createdAt": "2026-12-08T17:30:00.000Z",
-    "updatedAt": "2026-12-08T17:30:00.000Z"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="400" label="400 Invalid ID">
-
-```json
-{
-  "code": "BadRequest",
-  "message": "invalid_id"
-}
-```
-
-  </TabItem>
-  <TabItem value="403" label="403 Forbidden">
-
-```json
-{
-  "code": "Forbidden",
-  "message": "forbidden"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404 Not Found">
-
-```json
-{
-  "code": "NotFound",
-  "message": "The endpoint does not contain the data requested"
-}
-```
-
-  </TabItem>
-</Tabs>
+</details>

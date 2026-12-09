@@ -3,6 +3,7 @@ id: vehicle-validation-colombia-simit-fines
 title: SIMIT - Fines
 description: SIMIT traffic citations and fines service
 slug: /vehicle-validation/colombia/simit-fines
+hide_table_of_contents: true
 keywords:
   - v2/co/simit/comparendos
   - /v2/co/simit/comparendos
@@ -20,121 +21,99 @@ keywords:
   - /simit/comparendos
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### Endpoint
+# SIMIT - Fines
 
-```
-https://api.verifik.co/v2/co/simit/comparendos
-```
-
-The Traffic Citations Service provides detailed information about traffic citations associated with a specific vehicle in Colombia. By inputting the vehicle's license plate number, users can access comprehensive details about each citation, including its status, date, location, and the type of traffic violation.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Yes | Document type. Valid parameters: `CC`, `PA`, `CE`, `TI`, `RC`. |
-| `documentNumber` | string | Yes | Document number to consult, without spaces or points. |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/simit/comparendos", {
-  params: { 
-    documentType: "CC", 
-    documentNumber: "123456789" 
-  },
-  headers: { 
-    Accept: "application/json", 
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` 
-  },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/simit/comparendos"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "comparendos": [
-      {
-        "tipovehiculo": "AUTOMOVIL",
-        "estadoComparendo": "Pendiente",
-        "fechaComparendo": "2016/02/23",
-        "fotodeteccion": false,
-        "NúmeroComparendo": "2561200100015264662173",
-        "placavehiculo": "AAA123",
-        "secretariaComparendo": "Ricaurte",
-        "total": 344730,
-        "idOrganismoTransito": "25612123",
-        "codigoInfraccion": "C35",
-        "descripcionInfraccion": "No realizar la revisión técnico-mecánica en el plazo legal establecido o cuando el vehiculo no se encuentre en adecuadas condiciones técnico-mecánicas o de emisión de gases, aun cuando porte los certificados correspondientes.",
-        "direccionComparendo": "CARRERA 9 CON CALLE 10 AGUA DE DIOS",
-        "infractorComparendo": "CAR BER",
-        "serviciovehiculo": "Particular"
-      }
-    ]
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "February 13, 2023 6:17 AM"}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType. missing documentNumber"
-}
-```
-
-  </TabItem>
-</Tabs>
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/simit/comparendos"
+	title="SIMIT - Fines"
+	summary="The Traffic Citations Service provides detailed information about traffic citations associated with a specific vehicle in Colombia. By inputting the vehicle's license plate number, users can access comprehensive details about each citation, including its status, date, location, and the type of traffic violation."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Document type. Valid parameters: CC, PA, CE, TI, RC.",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Document number to consult, without spaces or points.",
+			"example": "123456789"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"123456789"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"comparendos": [
+						{
+							"tipovehiculo": "AUTOMOVIL",
+							"estadoComparendo": "Pendiente",
+							"fechaComparendo": "2016/02/23",
+							"fotodeteccion": false,
+							"NúmeroComparendo": "2561200100015264662173",
+							"placavehiculo": "AAA123",
+							"secretariaComparendo": "Ricaurte",
+							"total": 344730,
+							"idOrganismoTransito": "25612123",
+							"codigoInfraccion": "C35",
+							"descripcionInfraccion": "No realizar la revisión técnico-mecánica en el plazo legal establecido o cuando el vehiculo no se encuentre en adecuadas condiciones técnico-mecánicas o de emisión de gases, aun cuando porte los certificados correspondientes.",
+							"direccionComparendo": "CARRERA 9 CON CALLE 10 AGUA DE DIOS",
+							"infractorComparendo": "CAR BER",
+							"serviciovehiculo": "Particular"
+						}
+					]
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "February 13, 2023 6:17 AM"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentType. missing documentNumber"
+			}
+		}
+	]}
+/>
 
 ### Notes
 
@@ -143,3 +122,16 @@ print(r.json())
 - Fines are provided in Colombian Pesos (COP).
 - Status "Pendiente" indicates the citation is pending payment.
 - Photo detection violations are flagged with `fotodeteccion: true`.
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/simit/comparendos
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

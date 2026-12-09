@@ -3,107 +3,39 @@
 > Criba un NIT o un nombre contra la lista DIAN de proveedores ficticios o insolventes del artículo 671 del Estatuto Tributario.
 > Canonical docs: https://docs.verifik.co/verifik-es/business-validation/colombia-fictitious-suppliers/
 
-La consulta de **proveedores ficticios o insolventes** criba el artículo 671 de la DIAN. Envíe `documentNumber` (o el alias `nit`) o `businessName` (alias `companyName` y `fullName`). Un proveedor listado pone `isFictitiousSupplier` en true e incluye la resolución. Una ausencia limpia sigue siendo HTTP 200 con `isFictitiousSupplier` en false. Esta ruta no responde 404 por una ausencia limpia.
-
-## Qué devuelve la llamada
-
-- `isFictitiousSupplier` — true solo si la DIAN lista al sujeto
-- `resolutionNumber`, `resolutionDate` y `publicationDate` en un acierto
-- `matches` — vacío si no hay lista
-- `status` — etiqueta de la lista o la frase de no listado
-
-## Casos de uso
-
-- Bloquee un proveedor que la DIAN marcó como ficticio o insolvente.
-- Registre una ausencia limpia como 200 con la bandera en false.
-- Busque por NIT o por razón social.
-
----
-
-## Referencia de la API
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/dian/proveedores-ficticios
-```
+**GET** `https://api.verifik.co/v2/co/dian/proveedores-ficticios`
 
-En un acierto, `isFictitiousSupplier` es true y `matches` trae número de resolución, fechas y dirección seccional. En una ausencia limpia, `isFictitiousSupplier` es false. Ambos resultados son HTTP 200.
+En un acierto, isFictitiousSupplier es true y matches trae número de resolución, fechas y dirección seccional. En una ausencia limpia, isFictitiousSupplier es false. Ambos resultados son HTTP 200.
 
 ### Headers
 
-| Nombre | Valor | Descripción |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato de la solicitud |
-| Accept | `application/json` | Formato de la respuesta |
-| Authorization | `Bearer <tu_token>` | JWT del cliente |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <tutoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Nombre | Tipo | Requerido | Ejemplo | Descripción |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Condicional** | `900123456` | NIT o número de persona, de 4 a 25 caracteres. Alias: `nit`. Obligatorio si no envía nombre. |
-| `businessName` | string | **Condicional** | `INDUSTRIAS EJEMPLO SAS` | Razón o nombre comercial, de 2 a 200 caracteres. Alias: `companyName` y `fullName`. Obligatorio si no envía número. |
-| `documentType` | string | No | `NIT` | Opcional. Valores: `NIT`, `CC`, `CE`, `PAS`, `TI`. |
+| `documentNumber` | `string` | Conditional | — | NIT o número de persona, de 4 a 25 caracteres. Alias: nit. Obligatorio si no envía nombre. Example: `900123456`. |
+| `businessName` | `string` | Conditional | — | Razón o nombre comercial, de 2 a 200 caracteres. Alias: companyName y fullName. Obligatorio si no envía número. Example: `INDUSTRIAS EJEMPLO SAS`. |
+| `documentType` | `string` | No | — | Opcional. Valores: NIT, CC, CE, PAS, TI. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/dian/proveedores-ficticios",
-  params: {
-    documentNumber: "900123456",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentNumber": "900123456",
+  "businessName": "INDUSTRIAS EJEMPLO SAS",
+  "documentType": "NIT"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/dian/proveedores-ficticios"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "900123456",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/dian/proveedores-ficticios?documentNumber=900123456" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Registro encontrado)
 
@@ -170,7 +102,24 @@ curl -X GET "https://api.verifik.co/v2/co/dian/proveedores-ficticios?documentNum
 }
 ```
 
+La consulta de **proveedores ficticios o insolventes** criba el artículo 671 de la DIAN. Envíe `documentNumber` (o el alias `nit`) o `businessName` (alias `companyName` y `fullName`). Un proveedor listado pone `isFictitiousSupplier` en true e incluye la resolución. Una ausencia limpia sigue siendo HTTP 200 con `isFictitiousSupplier` en false. Esta ruta no responde 404 por una ausencia limpia.
+
+## Qué devuelve la llamada
+
+- `isFictitiousSupplier` — true solo si la DIAN lista al sujeto
+- `resolutionNumber`, `resolutionDate` y `publicationDate` en un acierto
+- `matches` — vacío si no hay lista
+- `status` — etiqueta de la lista o la frase de no listado
+
+## Casos de uso
+
+- Bloquee un proveedor que la DIAN marcó como ficticio o insolvente.
+- Registre una ausencia limpia como 200 con la bandera en false.
+- Busque por NIT o por razón social.
+
 ---
+
+## Referencia de la API
 
 ### Notas
 
@@ -192,3 +141,13 @@ curl -X GET "https://api.verifik.co/v2/co/dian/proveedores-ficticios?documentNum
 | Valor desconocido | `documentNumber: "00000000"` | 200 con isFictitiousSupplier en false. Una ausencia limpia sigue siendo HTTP 200 y no es 404. |
 
 401 when the bearer token is missing or rejected.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/dian/proveedores-ficticios
+```
+
+- Query params: `documentNumber`, `businessName`, `documentType`

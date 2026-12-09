@@ -1,8 +1,8 @@
 # Delete a Document Validation
 
 > Permanently remove a specific document validation record
-
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/delete-a-document-validation/
+
 ### Endpoint
 
 **DELETE** `https://api.verifik.co/v2/document-validations/{id}`
@@ -11,116 +11,26 @@ With this service, you can permanently remove a specific Document Validation rec
 
 ### Headers
 
-#### Content-Type
-Type: String
-Required: Yes
-
-`application/json`
-
-#### Authorization
-Type: String
-Required: Yes
-
-`Bearer {YOUR_ACCESS_TOKEN}`
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
 ### Path Parameters
 
-#### `id`
-Type: string
-Required: Yes
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Unique id path parameter. |
 
-The unique identifier of the Document Validation you want to delete
+### Example Path Parameters
 
-### Request
-
-#### Node.js
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'DELETE',
-  url: 'https://api.verifik.co/v2/document-validations/document_validation_123456789',
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "id": "document_validation_123456789"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-}
-
-conn.request("DELETE", "/v2/document-validations/document_validation_123456789", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('DELETE', 'https://api.verifik.co/v2/document-validations/document_validation_123456789', [
-  'headers' => [
-    'Content-Type' => 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ]
-]);
-
-echo $response->getBody();
-```
-
-#### Go
-
-```go
-package main
-
-import (
-  "fmt"
-  "net/http"
-  "io/ioutil"
-)
-
-func main() {
-  url := "https://api.verifik.co/v2/document-validations/document_validation_123456789"
-
-  req, _ := http.NewRequest("DELETE", url, nil)
-
-  req.Header.Add("Content-Type", "application/json")
-  req.Header.Add("Authorization", "Bearer <your_token>")
-
-  res, _ := http.DefaultClient.Do(req)
-
-  defer res.Body.Close()
-  body, _ := ioutil.ReadAll(res.Body)
-
-  fmt.Println(string(body))
-}
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -175,3 +85,14 @@ func main() {
 - **Multiple Languages**: Support for JavaScript, Python, PHP, and Swift
 - **Security**: Requires authentication with access token
 - **Warnings**: Important notes about the permanent nature of deletion
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/document-validations/{id}
+```
+
+- Path params: `id`

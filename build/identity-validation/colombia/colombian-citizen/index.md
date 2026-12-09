@@ -1,27 +1,78 @@
 # Colombian Citizen
 
 > Validate the identity of individuals in Colombia with Verifik’s KYC API. Connect with official sources and verify personal data in seconds.
-
 > Canonical docs: https://docs.verifik.co/identity-validation/colombia/colombian-citizen/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/cedula
-```
+**GET** `https://api.verifik.co/v2/co/cedula`
 
-Same path on the app host: `GET https://verifik.app/v2/co/cedula`.
-
-The route also accepts **`POST`** with the same fields in the body (for clients that prefer it).
-
-> **TIP: Scan the card instead of typing the number**
-Photograph the cédula in [Smart Agent](https://ai.verifik.co). OCR reads the number, and a SmartCheck on that document type can call this `/v2/co/cedula` API with what it read. When the scan asks for `CC` or a Colombian driver's license (`DRCC`), the response includes `documentClassification`. `isMatch` is false if the photo is the other document, so a license is not treated as a cédula. See [Scan Prompt](/ocr-engines/scan-prompt).
+Same path on the app host: GET https://verifik.app/v2/co/cedula.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | One of CC, CE, PPT, NIT, PEP. See the documents guide. |
+| `documentNumber` | `string` | Yes | — | Document number, digits only (no spaces or periods). 5–10 characters (API validation). CC is commonly 8 or 10 digits; PPT is often up to 7 digits in official records. Example: 1032386359. Example: `123456789`. |
+
+### Example Query
+
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentType": "CC",
+    "documentNumber": "123456789",
+    "firstName": "Juan",
+    "lastName": "Pérez",
+    "fullName": "Juan Pérez"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "January 16, 2024 3:44 PM"
+  },
+  "id": "AB123"
+}
+```
+
+#### 404
+
+```json
+{
+  "message": "Document not found",
+  "code": "DOCUMENT_NOT_FOUND"
+}
+```
+
+#### 401
+
+```json
+{
+  "message": "Authentication required",
+  "code": "UNAUTHORIZED"
+}
+```
+
+> **TIP: Scan the card instead of typing the number**
+Photograph the cédula in [SmartScan (Smart-Agent)](https://ai.verifik.co/smart-enroll/smart-scan). OCR reads the number, and a SmartCheck on that document type can call this `/v2/co/cedula` API with what it read. When the scan asks for `CC` or a Colombian driver's license (`DRCC`), the response includes `documentClassification`. `isMatch` is false if the photo is the other document, so a license is not treated as a cédula. See [Scan Prompt](/ocr-engines/scan-prompt).
 
 ### Document requirements
 
@@ -44,13 +95,6 @@ Photograph the cédula in [Smart Agent](https://ai.verifik.co). OCR reads the nu
 - **PEP immigration status** (15-digit Migración number) → [Colombia PEP](/identity/colombia-pep-id)
 
 Full comparison: [Colombia identity documents guide](/identity-validation/colombia/colombia-identity-documents-guide).
-
-### Parameters
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Yes | One of **`CC`**, **`CE`**, **`PPT`**, **`NIT`**, **`PEP`**. See the [documents guide](/identity-validation/colombia/colombia-identity-documents-guide). |
-| `documentNumber` | string | Yes | Document number, **digits only** (no spaces or periods). **5–10** characters (API validation). CC is commonly **8** or **10** digits; PPT is often **up to 7** digits in official records. Example: `1032386359`. |
 
 ### Dynamic pricing {#dynamic-pricing}
 
@@ -90,84 +134,6 @@ Credit amounts are **illustrative**; actual values depend on your plan.
 
 - **Billing:** [Dynamic pricing](/legal/billing-policy#dynamic-pricing-billing)
 - **Direct premium route:** Contact Verifik support for the explicit premium route documentation. It always uses premium pricing.
-
-### Request
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const options = {
-	method: "GET",
-	url: "https://api.verifik.co/v2/co/cedula",
-	params: { documentType: "CC", documentNumber: "123456789" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-};
-
-const { data } = await axios.request(options);
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/cedula"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
-}
-params = {
-    "documentType": "CC",
-    "documentNumber": "123456789"
-}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Response
-
-#### 200
-
-```json
-{
-	"data": {
-		"documentType": "CC",
-		"documentNumber": "123456789",
-		"firstName": "Juan",
-		"lastName": "Pérez",
-		"fullName": "Juan Pérez"
-	},
-	"signature": {
-		"message": "Certified by Verifik.co",
-		"dateTime": "January 16, 2024 3:44 PM"
-	},
-	"id": "AB123"
-}
-```
-
-#### 404
-
-```json
-{
-	"message": "Document not found",
-	"code": "DOCUMENT_NOT_FOUND"
-}
-```
-
-#### 401
-
-```json
-{
-	"message": "Authentication required",
-	"code": "UNAUTHORIZED"
-}
-```
 
 ### Notes
 
@@ -246,3 +212,13 @@ Explore other verification services in the Colombian ecosystem:
   Is the data retrieved in real-time?
 
     Yes, our API connects directly to official government sources to provide **real-time** and up-to-date information, ensuring you always have the latest status of an identity.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cedula
+```
+
+- Query params: `documentType`, `documentNumber`

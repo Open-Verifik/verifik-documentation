@@ -5,118 +5,38 @@
 
 ### Endpoint
 
-```
-https://api.verifik.co/v2/usa/kansas/driver-license
-```
+**GET** `https://api.verifik.co/v2/usa/kansas/driver-license`
 
-El Servicio de Validación de Licencia de Manejo de Kansas permite a los desarrolladores validar programáticamente el estado, restricciones, endosos y designaciones de las licencias de manejo de Kansas. Al proporcionar un número válido de licencia de manejo de Kansas, los usuarios pueden obtener una respuesta que incluye detalles como el estado de la licencia, fecha de vencimiento, cualquier restricción o endoso, y designaciones asociadas con la licencia.
-
-Este servicio es esencial para verificar credenciales de manejo y asegurar el cumplimiento con las regulaciones estatales.
+El Servicio de Validación de Licencia de Manejo de Kansas permite a los desarrolladores validar programáticamente el estado, restricciones, endosos y designaciones de las licencias de manejo de Kansas. Al proporcionar un número válido de licencia de manejo de Kansas, los usuarios pueden obtener una respuesta que incluye detalles como e…
 
 ### Headers
 
-| Nombre        | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre           | Tipo   | Requerido | Descripción                                    | Ejemplo      |
-| ---------------- | ------ | -------- | ---------------------------------------------- | ------------ |
-| documentNumber   | String | Sí       | Número de documento de la persona a consultar. | `K12345678`  |
-| dateOfBirth      | String | Sí       | La fecha de nacimiento del titular de la licencia (formato: DD/MM/YYYY). | `29/1/1974`  |
-| firstName        | String | Sí       | Nombre del titular de la licencia.             | `MATEO`      |
-| lastName         | String | Sí       | Apellido del titular de la licencia.           | `VERIFIK`    |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `String` | Yes | — | Número de documento de la persona a consultar. Example: `K12345678`. |
+| `dateOfBirth` | `String` | Yes | — | La fecha de nacimiento del titular de la licencia (formato: DD/MM/YYYY). Example: `29/1/1974`. |
+| `firstName` | `String` | Yes | — | Nombre del titular de la licencia. Example: `MATEO`. |
+| `lastName` | `String` | Yes | — | Apellido del titular de la licencia. Example: `VERIFIK`. |
 
-### Request
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/usa/kansas/driver-license',
-  params: {
-    documentNumber: 'K12345678',
-    dateOfBirth: '29/01/1974',
-    firstName: 'MATEO',
-    lastName: 'VERIFIK'
-  },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'jwt <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentNumber": "K12345678",
+  "dateOfBirth": "29/01/1974",
+  "firstName": "MATEO",
+  "lastName": "VERIFIK"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/usa/kansas/driver-license?documentNumber=K12345678&dateOfBirth=29/01/1974&firstName=MATEO&lastName=VERIFIK", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/usa/kansas/driver-license?documentNumber=K12345678&dateOfBirth=29/01/1974&firstName=MATEO&lastName=VERIFIK")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/usa/kansas/driver-license?documentNumber=K12345678&dateOfBirth=29/01/1974&firstName=MATEO&lastName=VERIFIK');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -151,8 +71,8 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -160,8 +80,8 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-    "code": "MissingParameter",
-    "message": "missing documentNumber\n. missing dateOfBirth\n. missing firstName\n. missing lastName\n"
+  "code": "MissingParameter",
+  "message": "missing documentNumber\n. missing dateOfBirth\n. missing firstName\n. missing lastName\n"
 }
 ```
 
@@ -169,8 +89,8 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-    "code": "MissingParameter",
-    "message": "dateOfBirth format required: DD/MM/YYYY\n"
+  "code": "MissingParameter",
+  "message": "dateOfBirth format required: DD/MM/YYYY\n"
 }
 ```
 
@@ -181,3 +101,13 @@ catch(HTTP_Request2_Exception $e) {
 -   **Información Detallada de Licencia**: Obtener fecha de emisión, fecha de vencimiento y tipo de credencial
 -   **Múltiples Lenguajes de Programación**: Soporte para JavaScript, Python, Swift y PHP
 -   **Cumplimiento Estatal**: Esencial para verificar credenciales de manejo y asegurar el cumplimiento
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/usa/kansas/driver-license
+```
+
+- Query params: `documentNumber`, `dateOfBirth`, `firstName`, `lastName`

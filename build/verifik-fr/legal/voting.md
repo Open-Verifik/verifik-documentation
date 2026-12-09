@@ -3,55 +3,36 @@
 > Récupérez les informations de vote des citoyens colombiens auprès de la Registraduría Nacional del Estado Civil.
 > Canonical docs: https://docs.verifik.co/verifik-fr/legal/voting/
 
-## Informations de vote pour les citoyens colombiens
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/co/registraduria/votacion
-```
+**GET** `https://api.verifik.co/v2/co/registraduria/votacion`
 
-Le service d'informations de vote permet de récupérer les détails de vote auprès de la « Registraduría Nacional del Estado Civil » pour les citoyens colombiens. En fournissant le numéro de document du citoyen, vous pouvez accéder à des informations telles que l'adresse, le département, la municipalité, la table de vote et le bureau de vote.
+Le service d'informations de vote permet de récupérer les détails de vote auprès de la « Registraduría Nacional del Estado Civil » pour les citoyens colombiens. En fournissant le numéro de document du citoyen, vous pouvez accéder à des informations telles que l'adresse, le département, la municipalité, la table de vote et le bureau de…
 
-Ce service est utile pour vérifier l'inscription électorale et faciliter le processus de vote.
+### Headers
 
-### En-têtes (Headers)
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| Nom           | Valeur             |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+### Query Parameters
 
-### Paramètres de requête
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `String` | Yes | — | Numéro de document de la personne, sans espaces ni points. Example: `123456789`. |
 
-| Nom            | Type   | Requis ? | Description                                                         | Exemple      |
-| -------------- | ------ | -------- | ------------------------------------------------------------------- | ------------ |
-| documentNumber | String | Oui      | Numéro de document de la personne, sans espaces ni points.        | `123456789`  |
+### Example Query
 
-### Requête
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/co/registraduria/votacion',
-  params: {documentNumber: '123456789'},
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentNumber": "123456789"
 }
 ```
 
-### Réponse
+### Sample Responses
+
+#### 200
 
 ```json
 {
@@ -72,7 +53,7 @@ try {
 }
 ```
 
-### Réponses d'erreur
+#### 400
 
 ```json
 {
@@ -82,6 +63,8 @@ try {
 }
 ```
 
+## Informations de vote pour les citoyens colombiens
+
 ## Cas d'usage
 
 - **Vérification d'inscription électorale** : confirmer le statut d'inscription
@@ -89,3 +72,13 @@ try {
 - **Analyse démographique** : analyser la répartition des électeurs
 - **Suivi électoral** : suivre la participation et l'inscription
 - **Engagement civique** : soutenir les processus démocratiques et l'éducation électorale
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/registraduria/votacion
+```
+
+- Query params: `documentNumber`

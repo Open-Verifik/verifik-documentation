@@ -4,7 +4,7 @@
 > Canonical docs: https://docs.verifik.co/services/identity-validation/
 
 > **INFO: SmartCheck Integration**
-Identity validation is a core pillar of **SmartCheck**, Verifik's unified verification platform. You can test identity endpoints interactively in the SmartCheck console at [ai.verifik.co](https://ai.verifik.co) or automate bulk identity validations via [SmartBatch](/smart-batch).
+Identity validation is a core pillar of **SmartCheck**, Verifik's unified verification platform. You can test identity endpoints interactively in the SmartCheck API Playground at [ai.verifik.co/postman](https://ai.verifik.co/postman) or automate bulk identity validations via [SmartBatch](/smart-batch).
 
 Verifik provides real-time **Identity Validation** APIs that verify personal credentials, official government-issued identification documents, and biometric data across more than 20 countries in North America, Latin America, and Europe.
 
@@ -175,7 +175,7 @@ print("Identity Verification Result:", data)
 ## SmartBatch & Bulk Processing
 
 For processing thousands of identities simultaneously:
-1. Navigate to **SmartBatch** at [ai.verifik.co/smart-batch](https://ai.verifik.co/smart-batch).
+1. Navigate to **SmartBatch** at [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch).
 2. Create or select a batch configuration targeting the Identity Validation endpoint.
 3. Upload your CSV or Excel file mapping column headers (`documentNumber`, `documentType`).
 4. Execute synchronously or asynchronously with webhook completion alerts.

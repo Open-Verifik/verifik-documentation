@@ -3,6 +3,80 @@
 > NIT와 등록 구분으로 콜롬비아 RUES 기본 정보를 조회합니다. GET /v3/co/rues.
 > Canonical docs: https://docs.verifik.co/verifik-ko/business-validation/colombia-rues-v3/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v3/co/rues`
+
+본 경로는 쿼리 매개변수만 사용하는 GET입니다. 전체 추출은 GET /v3/co/rues-complete(동일 매개변수)를 사용하세요.
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 반드시 NIT. |
+| `documentNumber` | `string` | Yes | — | 세금 ID 숫자(구두점은 서버에서 제거). Example: `800096561`. |
+| `category` | `string` | Yes | — | 필수 RUES 구분. RM, PROP, RUNEOL, RNT, ESAL, RESAL, JUEGOS, EXTRANJERAS 중 하나. |
+
+### Example Query
+
+```json
+{
+  "documentType": "NIT",
+  "documentNumber": "800096561",
+  "category": "RM"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "businessName": "EXAMPLE SAS",
+    "documentNumber": "800096561",
+    "documentType": "NIT",
+    "fullNit": "800096561-7",
+    "location": "…",
+    "organizationType": "…",
+    "status": "ACTIVA",
+    "category": "RM",
+    "registration": "…",
+    "chamberCode": "…"
+  },
+  "signature": {
+    "dateTime": "January 16, 2024 3:44 PM",
+    "message": "Certified by Verifik.co"
+  }
+}
+```
+
+#### 404
+
+```json
+{
+  "code": "NotFound",
+  "message": "Record not found."
+}
+```
+
+#### 409
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "documentType must be [NIT]"
+}
+```
+
 Verifik는 **RUES**(*Registro Único Empresarial y Social*)에서 **`NIT`**와 **등록 구분(category)**에 따라 구분별 **정규화된 기본 레코드**(상업 등기, RUP 제안자, 관광, 비영리 등)를 반환합니다. 이는 **경량** **`/v3/co/rues`** 연동입니다. 대표자·경제 활동·사업장 등 **전체** 정보가 필요하면 **`/v3/co/rues-complete`**를 사용하세요.
 
 ## 어떤 엔드포인트를 사용해야 하나요?
@@ -25,107 +99,6 @@ Verifik는 **RUES**(*Registro Único Empresarial y Social*)에서 **`NIT`**와 *
 
 ## API 참고
 
-### 엔드포인트
-
-```
-GET https://api.verifik.co/v3/co/rues
-```
-
-본 경로는 **쿼리 매개변수만** 사용하는 **GET**입니다. 전체 추출은 **`GET /v3/co/rues-complete`**(동일 매개변수)를 사용하세요.
-
-쿼리: **`documentType`**(**`NIT`**만), **`documentNumber`**, 선택 **`category`**.
-
-### 헤더
-
-| 이름 | 값 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### 매개변수
-
-| 이름 | 형식 | 필수 | 설명 |
-| --- | --- | --- | --- |
-| `documentType` | string | 예 | 반드시 **`NIT`**. |
-| `documentNumber` | string | 예 | 세금 ID 숫자(구두점은 서버에서 제거). |
-| `category` | string | 예 | 필수 RUES 구분. **`RM`**, **`PROP`**, **`RUNEOL`**, **`RNT`**, **`ESAL`**, **`RESAL`**, **`JUEGOS`**, **`EXTRANJERAS`** 중 하나. |
-
-### 요청
-
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v3/co/rues", {
-	params: {
-		documentType: "NIT",
-		documentNumber: "800096561",
-		category: "RM",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v3/co/rues"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "NIT", "documentNumber": "800096561", "category": "RM"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### 응답
-
-#### 200
-
-```json
-{
-	"data": {
-		"businessName": "EXAMPLE SAS",
-		"documentNumber": "800096561",
-		"documentType": "NIT",
-		"fullNit": "800096561-7",
-		"location": "…",
-		"organizationType": "…",
-		"status": "ACTIVA",
-		"category": "RM",
-		"registration": "…",
-		"chamberCode": "…"
-	},
-	"signature": {
-		"dateTime": "January 16, 2024 3:44 PM",
-		"message": "Certified by Verifik.co"
-	}
-}
-```
-
-#### 404
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-#### 409
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "documentType must be [NIT]"
-}
-```
-
 ## 기능
 
 - API 계층에서 **NIT만** 검증
@@ -144,3 +117,13 @@ print(r.json())
 - 검증에서 허용되는 일부 구분 코드는 모듈 내부 **레거시** 경로를 따를 수 있습니다. 결과가 예상과 다르면 **`RM`** 또는 **`rues-complete`**를 시도하세요.
 - 구 연동용 **`/v2/co/rues`**도 존재합니다. 신규 개발에는 **v3**를 권장합니다.
 - RUES 가용성 및 captcha/속도 제한으로 **404** / **409** / **5xx**가 발생할 수 있습니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/co/rues
+```
+
+- Query params: `documentType`, `documentNumber`, `category`

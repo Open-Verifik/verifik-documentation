@@ -1,161 +1,49 @@
 # Smart Batch 一覧
 
 > 認証済みクライアントの Smart Batch を、フィルタリング、検索、ソート、任意のページネーション付きで一覧表示します。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/smart-reports/list-smart-batches/
-認証済みクライアントアカウントに属する `SmartBatch` レコードを一覧表示します。結果は既定で新しい順（`-createdAt`）となり、明示的に `includeRows=true` を渡さない限り `rows` 配列は除外されるため、一覧レスポンスを軽量に保てます。
 
-`total`、`limit`、`page`、`pages` メタデータを含むページネーション出力を有効にするには `page` を送信してください。ページネーションフィールドなしで一致するバッチ配列を `{ data }` として受け取る場合は `page` を省略します。バッチの一覧取得はチェックを実行せず、クレジットも消費しません。
+### Endpoint
 
-### エンドポイント
+**GET** `https://api.verifik.co/v2/smart-batches`
 
-```text
-GET https://api.verifik.co/v2/smart-batches
-```
+このエンドポイントは、クライアント単位の Authorization: Bearer  を使用することで Smart-Agent プロキシ（https://ai.verifik.co/v2/smart-batches）経由でもアクセスできます。共有 x402 実行は 403 Forbidden でブロックされます。
 
-このエンドポイントは、クライアント単位の `Authorization: Bearer ` を使用することで Smart-Agent プロキシ（`https://ai.verifik.co/v2/smart-batches`）経由でもアクセスできます。共有 x402 実行は `403 Forbidden` でブロックされます。
+### Headers
 
-### ヘッダー
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| 名前 | 値 | 説明 |
-| --------------- | ---------------------- | ---------------------------------------- |
-| `Content-Type` | `application/json` | リクエストペイロード形式。 |
-| `Authorization` | `Bearer ` | クライアントスコープの JWT（`authUser.clientId`）。 |
+### Query Parameters
 
-### パラメータ
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `batchConfiguration` | `string` | No | — | BatchConfiguration の ObjectId でバッチを絞り込みます。 |
+| `status` | `string` | No | — | バッチステータスで絞り込みます: "draft"、"pending"、"processing"、"paused"、"completed"、"failed"、または "cancelled"。 |
+| `page` | `number` | No | — | ページ番号（>= 1）。ページネーションを有効にし、レスポンスに total、limit、page、pages を追加します。 |
+| `limit` | `number` | No | — | 1 レスポンスあたりの最大件数（1〜200）。 |
+| `perPage` | `number` | No | — | page 指定時のページサイズ（1〜200）。既定値は 20。 |
+| `includeRows` | `boolean` | No | — | 返される各バッチに rows を含める場合は true を指定します。省略または false の場合、rows は除外されます。 |
+| `search` | `string` | No | — | バッチ name に対する大文字・小文字を区別しない正規表現検索。 Example: `Colombia`. |
+| `sort` | `string` | No | — | ソート対象フィールドおよび方向。既定値は "-createdAt"。 |
+| `sortBy` | `string` | No | — | sortOrder と組み合わせて使うソート対象フィールド名。 |
+| `sortOrder` | `string` | No | — | sortBy のソート方向: "asc" または "desc"。 |
 
-| 名前 | 型 | 必須 | 説明 |
-| -------------------- | ------- | ---- | ----------- |
-| `batchConfiguration` | string | いいえ | `BatchConfiguration` の ObjectId でバッチを絞り込みます。 |
-| `status` | string | いいえ | バッチステータスで絞り込みます: `"draft"`、`"pending"`、`"processing"`、`"paused"`、`"completed"`、`"failed"`、または `"cancelled"`。 |
-| `page` | number | いいえ | ページ番号（`>= 1`）。ページネーションを有効にし、レスポンスに `total`、`limit`、`page`、`pages` を追加します。 |
-| `limit` | number | いいえ | 1 レスポンスあたりの最大件数（`1`〜`200`）。 |
-| `perPage` | number | いいえ | `page` 指定時のページサイズ（`1`〜`200`）。既定値は `20`。 |
-| `includeRows` | boolean | いいえ | 返される各バッチに `rows` を含める場合は `true` を指定します。省略または `false` の場合、`rows` は除外されます。 |
-| `search` | string | いいえ | バッチ `name` に対する大文字・小文字を区別しない正規表現検索。 |
-| `sort` | string | いいえ | ソート対象フィールドおよび方向。既定値は `"-createdAt"`。 |
-| `sortBy` | string | いいえ | `sortOrder` と組み合わせて使うソート対象フィールド名。 |
-| `sortOrder` | string | いいえ | `sortBy` のソート方向: `"asc"` または `"desc"`。 |
+### Example Query
 
-不明なクエリパラメータは Joi バリデーションにより `409 MissingParameter` で拒否されます。
-
-### リクエスト
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const { data } = await axios.get("https://api.verifik.co/v2/smart-batches", {
-    params: {
-      status: "processing",
-      page: 1,
-      perPage: 20,
-      search: "Colombia",
-      sort: "-createdAt",
-    },
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-    },
-  });
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$query = http_build_query([
-    "status" => "processing",
-    "page" => 1,
-    "perPage" => 20,
-    "search" => "Colombia",
-    "sort" => "-createdAt",
-]);
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches?" . $query);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/smart-batches"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-params = {
-    "status": "processing",
-    "page": 1,
-    "perPage": 20,
-    "search": "Colombia",
-    "sort": "-createdAt",
-}
-
-response = requests.get(url, params=params, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"net/url"
-	"os"
-)
-
-func main() {
-	params := url.Values{}
-	params.Set("status", "processing")
-	params.Set("page", "1")
-	params.Set("perPage", "20")
-	params.Set("search", "Colombia")
-	params.Set("sort", "-createdAt")
-
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/smart-batches?"+params.Encode(), nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "status": "processing",
+  "page": 1,
+  "perPage": 20,
+  "search": "Colombia",
+  "sort": "-createdAt"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-batches?status=processing&page=1&perPage=20&search=Colombia&sort=-createdAt" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200 OK (ページネーションあり)
 
@@ -252,14 +140,9 @@ curl -X GET "https://api.verifik.co/v2/smart-batches?status=processing&page=1&pe
 }
 ```
 
-#### 422
+認証済みクライアントアカウントに属する `SmartBatch` レコードを一覧表示します。結果は既定で新しい順（`-createdAt`）となり、明示的に `includeRows=true` を渡さない限り `rows` 配列は除外されるため、一覧レスポンスを軽量に保てます。
 
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+`total`、`limit`、`page`、`pages` メタデータを含むページネーション出力を有効にするには `page` を送信してください。ページネーションフィールドなしで一致するバッチ配列を `{ data }` として受け取る場合は `page` を省略します。バッチの一覧取得はチェックを実行せず、クレジットも消費しません。
 
 ### 補足
 
@@ -276,3 +159,13 @@ curl -X GET "https://api.verifik.co/v2/smart-batches?status=processing&page=1&pe
 - [Smart Report を実行する](/verifik-ja/smart-reports/run-a-smart-report)
 - [Smart Batch を作成する](/verifik-ja/smart-reports/create-a-smart-batch)
 - [Smart Batch を取得する](/verifik-ja/smart-reports/retrieve-a-smart-batch)
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-batches
+```
+
+- Query params: `batchConfiguration`, `status`, `page`, `limit`, `perPage`, `includeRows`, `search`, `sort`, `sortBy`, `sortOrder`

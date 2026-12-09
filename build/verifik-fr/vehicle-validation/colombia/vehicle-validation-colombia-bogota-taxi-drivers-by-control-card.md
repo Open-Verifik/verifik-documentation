@@ -1,57 +1,36 @@
 # 🇨🇴 Bogotá - Taxi (carte de contrôle)
 
 > Consultez les informations du conducteur de taxi et de la carte d'exploitation à Bogotá à partir du numéro de carte de contrôle.
-
 > Canonical docs: https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/vehicle-validation-colombia-bogota-taxi-drivers-by-control-card/
+
 ### Endpoint
 
-```
-https://api.verifik.co/v2/co/bogota/taxi-drivers/card/{controlCardNumber}
-```
+**GET** `https://api.verifik.co/v2/co/bogota/taxi-drivers/card/{controlCardNumber}`
 
 Ce service renvoie les informations du conducteur de taxi et de la carte d'exploitation à Bogotá à partir du numéro de carte de contrôle.
 
-### En-têtes
+### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Paramètres
+### Path Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `controlCardNumber` | string | Yes | Numéro de carte de contrôle à consulter. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `controlCardNumber` | `string` | Yes | — | Numéro de carte de contrôle à consulter. |
 
-### Requête
+### Example Path Parameters
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/bogota/taxi-drivers/card/3002873", {
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "controlCardNumber": "3002873"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/bogota/taxi-drivers/card/3002873"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-r = requests.get(url, headers=headers)
-print(r.json())
-```
-
-### Réponse
+### Sample Responses
 
 #### 200
 
@@ -122,3 +101,13 @@ print(r.json())
   "message": "missing controlCardNumber\n"
 }
 ```
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/bogota/taxi-drivers/card/{controlCardNumber}
+```
+
+- Path params: `controlCardNumber`

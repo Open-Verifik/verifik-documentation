@@ -3,117 +3,34 @@
 > ナンバープレートでエクアドル車両の罰金・登録情報を照会します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/ecuador/
 
-ナンバープレートに紐づくエクアドルの車両について、登録情報（プレート、クラス、モデル等）や現状、サービス種別、登録有効期限、**未払いの罰金**などを取得します。
+### Endpoint
 
-交通法規へのコンプライアンスやフリート管理に利用できます。
+**GET** `https://api.verifik.co/v2/ec/vehiculo/placa/multas`
 
-### エンドポイント
+plate（ナンバープレート）で照会します。登録情報と未払い罰金を返し、コンプライアンス・フリート・リスク確認に利用できます。
 
-```
-GET https://api.verifik.co/v2/ec/vehiculo/placa/multas
-```
+### Headers
 
-**`plate`**（ナンバープレート）で照会します。登録情報と**未払い罰金**を返し、**コンプライアンス**・**フリート**・**リスク**確認に利用できます。
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### ヘッダー
+### Query Parameters
 
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 照会するプレート（スペースや句点なし）。 Example: `ABC1234`. |
 
-### パラメーター
+### Example Query
 
-| 名前 | 型 | 必須 | 説明 | 例 |
-| ---- | ---- | ---- | ---- | ---- |
-| `plate` | string | **はい** | 照会するプレート（スペースや句点なし）。 | `ABC1234` |
-
-### リクエスト
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/ec/vehiculo/placa/multas',
-  params: {
-    plate: 'ABC1234'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "plate": "ABC1234"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/ec/vehiculo/placa/multas?plate=ABC1234", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/ec/vehiculo/placa/multas?plate=ABC1234');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/ec/vehiculo/placa/multas?plate=ABC1234")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200
 
@@ -177,8 +94,8 @@ task.resume()
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -191,6 +108,10 @@ task.resume()
 }
 ```
 
+ナンバープレートに紐づくエクアドルの車両について、登録情報（プレート、クラス、モデル等）や現状、サービス種別、登録有効期限、**未払いの罰金**などを取得します。
+
+交通法規へのコンプライアンスやフリート管理に利用できます。
+
 ## 機能
 
 - **罰金情報**: プレートに紐づく罰金の一覧と詳細
@@ -198,3 +119,13 @@ task.resume()
 - **車両仕様**: 排気量、製造国、年式など（ソースが返す範囲）
 - **コンプライアンス**: 交通法規に基づくモニタリング
 - **多言語サンプル**: JavaScript、Python、PHP、Swift
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ec/vehiculo/placa/multas
+```
+
+- Query params: `plate`

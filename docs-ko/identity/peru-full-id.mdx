@@ -3,7 +3,11 @@ id: peru-full-id
 title: 🇵🇪 페루 — DNI(확장 정보)
 description: Verifik의 KYC API를 사용하여 페루 시민의 DNI(국가 신분증)에 대한 확장 정보를 조회합니다. 공식 RENIEC 데이터에 직접 연결되어 수 초 내에 신원을 검증합니다.
 slug: /identity/peru-full-id
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,12 +23,119 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # 🇵🇪 페루 — DNI(확장 정보)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v3/pe/cedula/extra"
+	title="🇵🇪 페루 — DNI(확장 정보)"
+	summary="페루 국민의 RENIEC DNI 확장 데이터를 반환합니다: 성명, 시민 상태, 출생일, 주소(도, 주, 구) 및 관련 신원 필드. documentType=DNI와 8자리 documentNumber를 전송합니다."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "문서 종류. 허용 값: DNI.",
+			"example": "DNI"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "8자리 DNI 번호(공백 없음).",
+			"example": "44868598"
+		}
+	]}
+	sampleQuery={{"documentType":"DNI","documentNumber":"44868598"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"address": "SAN MARTIN-SAN MARTIN-SHAPAJA",
+					"arrayName": [
+						"JORGE",
+						"EDUARDO",
+						"VARGAS",
+						"RAMIREZ"
+					],
+					"civilStatus": "SOLTERO",
+					"dateOfBirth": "03-04-1986",
+					"documentNumber": "44868598",
+					"documentType": "DNI",
+					"expeditionDate": "not_available",
+					"expirationDate": "not_available",
+					"firstName": "JORGE EDUARDO",
+					"fullName": "JORGE EDUARDO VARGAS RAMIREZ",
+					"lastName": "VARGAS RAMIREZ",
+					"maternalLastName": "RAMIREZ",
+					"paternalLastName": "VARGAS",
+					"photo": "not_available",
+					"sex": "M",
+					"ubigeoReniec": "not_available",
+					"verificationDigit": "not_available",
+					"department": "SAN MARTIN",
+					"province": "SAN MARTIN",
+					"district": "SHAPAJA",
+					"homeDistrict": "SHAPAJA"
+				},
+				"signature": {
+					"dateTime": "October 5, 2026 7:00 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "G2ZOZ"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409 - 매개변수 누락",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentType\n. missing documentNumber\n"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 - 잘못된 documentType",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of: [DNI]"
+			}
+		}
+	]}
+/>
 
 Verifik의 신원 확인 API는 페루 시민의 DNI(*Documento Nacional de Identidad*) 번호로 확장된 신원 정보를 조회할 수 있게 해 줍니다. KYC(Know Your Customer) 절차를 자동화하고, 사기를 예방하며, 규제 요구사항을 손쉽게 충족할 수 있도록 설계되었습니다.
 
@@ -45,185 +156,6 @@ Verifik의 신원 확인 API는 페루 시민의 DNI(*Documento Nacional de Iden
 일부 필드는 응답에 항상 포함되지만 현재 문자열 `not_available`을 반환합니다(생략되지 않음): `photo`, `expeditionDate`, `expirationDate`, `ubigeoReniec`, `verificationDigit`. 이 엔드포인트에서는 현재 사진을 제공하지 않습니다.
 
 이러한 항목을 검증함으로써 거래 상대가 실존하며 유효한 문서를 보유하고 있음을 확신할 수 있고, 신원 도용 및 사기 위험을 크게 낮출 수 있습니다.
-
-### 엔드포인트
-
-```
-GET https://api.verifik.co/v3/pe/cedula/extra
-```
-
-페루 국민의 **RENIEC DNI 확장 데이터**를 반환합니다: 성명, 시민 상태, 출생일, 주소(도, 주, 구) 및 관련 신원 필드. `documentType=DNI`와 8자리 `documentNumber`를 전송합니다.
-
-`photo`, `expeditionDate`, `expirationDate`, `ubigeoReniec`, `verificationDigit`는 응답 구조에 포함되지만 현재 `not_available`을 반환합니다.
-
-주소 필드는 도, 주, 구의 공식 계층을 따릅니다. `department`는 도 또는 지역입니다(예: `ANCASH`, `LA LIBERTAD`). `province`는 주입니다(예: `HUAYLAS`, `TRUJILLO`). `district`는 구입니다(예: `CARAZ`). 이 엔드포인트에서 `homeDistrict`는 `district`와 같습니다. `area`는 반환되지 않습니다.
-
-### 헤더(Headers)
-
-| 이름           | 값                  |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
-
-### 매개변수(Parameters)
-
-| 이름 | 형식 | 필수 | 설명 | 예시 |
-| ---- | ---- | ---- | ---- | ---- |
-| `documentType` | string | **예** | 문서 종류. 허용 값: `DNI`. | `DNI` |
-| `documentNumber` | string | **예** | 8자리 DNI 번호(공백 없음). | `44868598` |
-
-### 요청(Request)
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v3/pe/cedula/extra',
-  params: {
-    documentType: 'DNI',
-    documentNumber: '44868598'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v3/pe/cedula/extra?documentType=DNI&documentNumber=44868598"
-
-payload = {}
-headers = {
-  'Authorization': 'Bearer <token>'
-}
-
-response = requests.request("GET", url, headers=headers, data=payload)
-
-print(response.text)
-```
-
-  </TabItem>
-  <TabItem value="ruby" label="Ruby">
-
-```ruby
-require "uri"
-require "net/http"
-
-url = URI("https://api.verifik.co/v3/pe/cedula/extra?documentType=DNI&documentNumber=44868598")
-
-https = Net::HTTP.new(url.host, url.port)
-https.use_ssl = true
-
-request = Net::HTTP::Get.new(url)
-request["Authorization"] = "Bearer <token>"
-
-response = https.request(request)
-puts response.read_body
-```
-
-  </TabItem>
-  <TabItem value="curl" label="cURL">
-
-```bash
-curl --location --request GET 'https://api.verifik.co/v3/pe/cedula/extra?documentType=DNI&documentNumber=44868598' \
---header 'Authorization: Bearer <token>'
-```
-
-  </TabItem>
-</Tabs>
-
-### 응답(Response)
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "address": "SAN MARTIN-SAN MARTIN-SHAPAJA",
-    "arrayName": [
-      "JORGE",
-      "EDUARDO",
-      "VARGAS",
-      "RAMIREZ"
-    ],
-    "civilStatus": "SOLTERO",
-    "dateOfBirth": "03-04-1986",
-    "documentNumber": "44868598",
-    "documentType": "DNI",
-    "expeditionDate": "not_available",
-    "expirationDate": "not_available",
-    "firstName": "JORGE EDUARDO",
-    "fullName": "JORGE EDUARDO VARGAS RAMIREZ",
-    "lastName": "VARGAS RAMIREZ",
-    "maternalLastName": "RAMIREZ",
-    "paternalLastName": "VARGAS",
-    "photo": "not_available",
-    "sex": "M",
-    "ubigeoReniec": "not_available",
-    "verificationDigit": "not_available",
-    "department": "SAN MARTIN",
-    "province": "SAN MARTIN",
-    "district": "SHAPAJA",
-    "homeDistrict": "SHAPAJA"
-  },
-  "signature": {
-    "dateTime": "October 5, 2026 7:00 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "G2ZOZ"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409 - 매개변수 누락">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n. missing documentNumber\n"
-}
-```
-
-  </TabItem>
-  <TabItem value="409b" label="409 - 잘못된 documentType">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [DNI]"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### 응답 필드
 
@@ -267,3 +199,16 @@ Verifik은 데이터 안전을 최우선으로 합니다. 고급 암호화(HTTPS
 
 Verifik은 라틴아메리카 전역에서 신원 확인, 컴플라이언스, 사기 예방을 제공하는 선도적인 플랫폼입니다.
 저희 API는 KYC, KYB, AML, 생체 인증 절차를 자동화하며, 콜롬비아, 멕시코, 페루, 칠레, 우루과이, 아르헨티나, 브라질 및 그 외 지역의 공식 데이터 소스와 비즈니스를 연결합니다.
+
+<details>
+<summary>일반 텍스트 Markdown 레퍼런스</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/pe/cedula/extra
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

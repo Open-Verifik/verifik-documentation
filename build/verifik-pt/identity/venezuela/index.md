@@ -3,110 +3,34 @@
 > Consulta de identidade nacional para a Venezuela — verifique titulares de cédula (CCVE) pelo número do documento via GET /v2/ve/cedula para KYC e prevenção a fraudes.
 > Canonical docs: https://docs.verifik.co/verifik-pt/identity/venezuela/
 
-A API de verificação de identidade da Verifik permite autenticar cidadãos venezuelanos usando dados oficiais do governo. Foi projetada para automatizar seus processos de KYC (*Know Your Customer*), prevenir fraudes e garantir o cumprimento de todos os requisitos regulatórios sem esforço.
-
-Construímos esta integração para empresas que precisam de uma forma rápida, segura e automatizada de confirmar a verdadeira identidade de usuários, funcionários ou clientes.
-
-## O que esta API valida?
-
-Nossa API conecta-se diretamente aos registros oficiais para validar:
-
--   **Nome completo e número do documento**: suporta documentos de identidade venezuelanos (CCVE).
--   **Correspondência de identidade**: confirma que o nome informado corresponde ao número do documento.
--   **Detalhes pessoais opcionais**: pode incluir data de nascimento, gênero e estado civil quando disponíveis.
-
-Ao validar esses elementos, você pode confiar que a pessoa com quem está negociando é real e possui um documento válido, reduzindo significativamente os riscos de personificação e fraude.
-
-## Referência da API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/ve/cedula
-```
+**GET** `https://api.verifik.co/v2/ve/cedula`
 
-Esta rota retorna dados de identidade para **cidadãos venezuelanos** usando a classe de documento **CCVE** (*Cédula de Identidad*). Envie o número da cédula como **`documentNumber`**; a API resolve o registro e retorna campos de nome estruturados para **KYC**, onboarding e verificações de fraude. Para **residentes estrangeiros**, use [`GET /v2/ve/foreigner-id`](/identity/venezuela-foreigner-id) (CEVE).
+Esta rota retorna dados de identidade para cidadãos venezuelanos usando a classe de documento CCVE (*Cédula de Identidad*). Envie o número da cédula como documentNumber; a API resolve o registro e retorna campos de nome estruturados para KYC, onboarding e verificações de fraude. Para residentes estrangeiros, use GET /v2/ve/foreigner-id…
 
-### Cabeçalhos
+### Headers
 
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parâmetros
+### Query Parameters
 
-| Nome           | Tipo    | Obrigatório | Descrição                                    |
-| -------------- | ------- | ----------- | -------------------------------------------- |
-| `documentNumber` | string | Sim        | Número da cédula nacional (CCVE). Pontos e espaços são removidos. Não envie `documentType` — esta rota sempre usa **CCVE**. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | Número da cédula nacional (CCVE). Pontos e espaços são removidos. Não envie documentType — esta rota sempre usa CCVE. Example: `10000001`. |
 
-### Requisição
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ve/cedula", {
-  params: { documentNumber: "10000001" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/ve/cedula");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentNumber" => "10000001"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/ve/cedula?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/ve/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "10000001"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/ve/cedula?documentNumber=10000001"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
+```json
+{
+  "documentNumber": "10000001"
 }
 ```
 
-### Resposta
+### Sample Responses
 
 #### 200
 
@@ -187,32 +111,21 @@ func main() {
 }
 ```
 
-#### 409
+A API de verificação de identidade da Verifik permite autenticar cidadãos venezuelanos usando dados oficiais do governo. Foi projetada para automatizar seus processos de KYC (*Know Your Customer*), prevenir fraudes e garantir o cumprimento de todos os requisitos regulatórios sem esforço.
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber"
-}
-```
+Construímos esta integração para empresas que precisam de uma forma rápida, segura e automatizada de confirmar a verdadeira identidade de usuários, funcionários ou clientes.
 
-#### 409 (fora de serviço)
+## O que esta API valida?
 
-```json
-{
-  "code": "Endpoint_out_of_service",
-  "message": "Endpoint_out_of_service"
-}
-```
+Nossa API conecta-se diretamente aos registros oficiais para validar:
 
-#### 500
+-   **Nome completo e número do documento**: suporta documentos de identidade venezuelanos (CCVE).
+-   **Correspondência de identidade**: confirma que o nome informado corresponde ao número do documento.
+-   **Detalhes pessoais opcionais**: pode incluir data de nascimento, gênero e estado civil quando disponíveis.
 
-```json
-{
-    "code": "InternalServerError",
-    "message": "Server error."
-}
-```
+Ao validar esses elementos, você pode confiar que a pessoa com quem está negociando é real e possui um documento válido, reduzindo significativamente os riscos de personificação e fraude.
+
+## Referência da API
 
 ### Observações
 
@@ -250,3 +163,13 @@ Nosso serviço é monitorado 24/7 quanto à disponibilidade e oferece controles 
 
 A Verifik é uma plataforma líder em verificação de identidade, conformidade e prevenção a fraudes em toda a América Latina.
 Nossas APIs automatizam processos de KYC, KYB, AML e validação biométrica, conectando empresas a fontes de dados oficiais na Colômbia, México, Peru, Chile, Uruguai, Argentina, Brasil, Venezuela e além.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ve/cedula
+```
+
+- Query params: `documentNumber`

@@ -4,7 +4,7 @@
 > Canonical docs: https://docs.verifik.co/services/vehicle-validation/
 
 > **INFO: SmartCheck Integration**
-Validate vehicles, inspect fleet status, and audit driver credentials instantly using **SmartCheck** at [ai.verifik.co](https://ai.verifik.co) or automate high-volume fleet checks through [SmartBatch](/smart-batch).
+Validate vehicles, inspect fleet status, and audit driver credentials instantly using **SmartCheck** at [ai.verifik.co/postman](https://ai.verifik.co/postman) or automate high-volume fleet checks through [SmartBatch](/smart-batch).
 
 Verifik's **Vehicle Validation** APIs deliver real-time motor vehicle records, legal status verification, and technical specifications directly from official transit registries and databases across Latin America, North America, and Europe.
 

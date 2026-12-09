@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T21:13:23.398Z",
+  "generatedAt": "2026-12-09T22:38:28.424Z",
   "siteUrl": "https://docs.verifik.co",
   "clusters": {
     "background-check": {
@@ -1182,6 +1182,15 @@
       "en": "https://docs.verifik.co/services/vehicle-validation/",
       "es": "https://docs.verifik.co/verifik-es/services/vehicle-validation/"
     },
+    "sdks/index": {
+      "en": "https://docs.verifik.co/sdks/",
+      "es": "https://docs.verifik.co/verifik-es/sdks/",
+      "fr": "https://docs.verifik.co/verifik-fr/sdks/",
+      "pt": "https://docs.verifik.co/verifik-pt/sdks/",
+      "ko": "https://docs.verifik.co/verifik-ko/sdks/",
+      "ja": "https://docs.verifik.co/verifik-ja/sdks/",
+      "zh": "https://docs.verifik.co/verifik-zh/sdks/"
+    },
     "roadmap/roadmap-2026": {
       "en": "https://docs.verifik.co/roadmap/roadmap-2026/",
       "fr": "https://docs.verifik.co/verifik-fr/roadmap/roadmap-2026/",
@@ -1500,6 +1509,12 @@
       "ja": "https://docs.verifik.co/verifik-ja/resources/validate-a-phone-validation/",
       "zh": "https://docs.verifik.co/verifik-zh/resources/validate-a-phone-validation/"
     },
+    "resources/persons/create-a-person-with-liveness": {
+      "en": "https://docs.verifik.co/resources/create-a-person-with-liveness/",
+      "ko": "https://docs.verifik.co/verifik-ko/resources/create-a-person-with-liveness/",
+      "ja": "https://docs.verifik.co/verifik-ja/resources/create-a-person-with-liveness/",
+      "zh": "https://docs.verifik.co/verifik-zh/resources/create-a-person-with-liveness/"
+    },
     "resources/persons/create-a-person": {
       "en": "https://docs.verifik.co/resources/create-a-person/",
       "fr": "https://docs.verifik.co/verifik-fr/resources/create-a-person/",
@@ -1507,6 +1522,12 @@
       "ko": "https://docs.verifik.co/verifik-ko/resources/create-a-person/",
       "ja": "https://docs.verifik.co/verifik-ja/resources/create-a-person/",
       "zh": "https://docs.verifik.co/verifik-zh/resources/create-a-person/"
+    },
+    "resources/persons/delete-a-person": {
+      "en": "https://docs.verifik.co/resources/persons/delete-a-person/",
+      "ko": "https://docs.verifik.co/verifik-ko/resources/persons/delete-a-person/",
+      "ja": "https://docs.verifik.co/verifik-ja/resources/persons/delete-a-person/",
+      "zh": "https://docs.verifik.co/verifik-zh/resources/persons/delete-a-person/"
     },
     "resources/persons/list-all-persons": {
       "en": "https://docs.verifik.co/resources/list-all-persons/",
@@ -1551,7 +1572,10 @@
     },
     "resources/persons/update-a-person": {
       "en": "https://docs.verifik.co/resources/persons/update-a-person/",
-      "es": "https://docs.verifik.co/verifik-es/resources/persons/update-a-person/"
+      "es": "https://docs.verifik.co/verifik-es/resources/persons/update-a-person/",
+      "ko": "https://docs.verifik.co/verifik-ko/resources/persons/update-a-person/",
+      "ja": "https://docs.verifik.co/verifik-ja/resources/persons/update-a-person/",
+      "zh": "https://docs.verifik.co/verifik-zh/resources/persons/update-a-person/"
     },
     "resources/email-validations/create-an-email-validation": {
       "en": "https://docs.verifik.co/resources/create-an-email-validation/",
@@ -1600,6 +1624,14 @@
       "ko": "https://docs.verifik.co/verifik-ko/resources/validate-an-email-validation/",
       "ja": "https://docs.verifik.co/verifik-ja/resources/validate-an-email-validation/",
       "zh": "https://docs.verifik.co/verifik-zh/resources/validate-an-email-validation/"
+    },
+    "resources/document-validations/create-a-document-validation": {
+      "en": "https://docs.verifik.co/resources/create-a-document-validation/",
+      "fr": "https://docs.verifik.co/verifik-fr/resources/create-a-document-validation/",
+      "pt": "https://docs.verifik.co/verifik-pt/resources/create-a-document-validation/",
+      "ko": "https://docs.verifik.co/verifik-ko/resources/create-a-document-validation/",
+      "ja": "https://docs.verifik.co/verifik-ja/resources/create-a-document-validation/",
+      "zh": "https://docs.verifik.co/verifik-zh/resources/create-a-document-validation/"
     },
     "resources/document-validations/create-a-name-validation": {
       "en": "https://docs.verifik.co/resources/create-a-name-validation/",
@@ -1896,6 +1928,12 @@
       "ja": "https://docs.verifik.co/verifik-ja/resources/create-a-collection/",
       "zh": "https://docs.verifik.co/verifik-zh/resources/create-a-collection/"
     },
+    "resources/collections/delete-a-collection": {
+      "en": "https://docs.verifik.co/resources/delete-a-collection/",
+      "ko": "https://docs.verifik.co/verifik-ko/resources/delete-a-collection/",
+      "ja": "https://docs.verifik.co/verifik-ja/resources/delete-a-collection/",
+      "zh": "https://docs.verifik.co/verifik-zh/resources/delete-a-collection/"
+    },
     "resources/collections/list-all-collections": {
       "en": "https://docs.verifik.co/resources/list-all-collections/",
       "fr": "https://docs.verifik.co/verifik-fr/resources/list-all-collections/",
@@ -1920,6 +1958,12 @@
       "ja": "https://docs.verifik.co/verifik-ja/resources/the-collection-object/",
       "zh": "https://docs.verifik.co/verifik-zh/resources/the-collection-object/"
     },
+    "resources/collections/update-a-collection": {
+      "en": "https://docs.verifik.co/resources/update-a-collection/",
+      "ko": "https://docs.verifik.co/verifik-ko/resources/update-a-collection/",
+      "ja": "https://docs.verifik.co/verifik-ja/resources/update-a-collection/",
+      "zh": "https://docs.verifik.co/verifik-zh/resources/update-a-collection/"
+    },
     "resources/biometric-validations/biometric-validations": {
       "en": "https://docs.verifik.co/resources/biometric-validations/",
       "fr": "https://docs.verifik.co/verifik-fr/resources/biometric-validations/",
@@ -1935,6 +1979,14 @@
       "ko": "https://docs.verifik.co/verifik-ko/resources/create-a-biometric-validation/",
       "ja": "https://docs.verifik.co/verifik-ja/resources/create-a-biometric-validation/",
       "zh": "https://docs.verifik.co/verifik-zh/resources/create-a-biometric-validation/"
+    },
+    "resources/biometric-validations/delete-a-biometric-validation": {
+      "en": "https://docs.verifik.co/resources/delete-a-biometric-validation/",
+      "fr": "https://docs.verifik.co/verifik-fr/resources/delete-a-biometric-validation/",
+      "pt": "https://docs.verifik.co/verifik-pt/resources/delete-a-biometric-validation/",
+      "ko": "https://docs.verifik.co/verifik-ko/resources/delete-a-biometric-validation/",
+      "ja": "https://docs.verifik.co/verifik-ja/resources/delete-a-biometric-validation/",
+      "zh": "https://docs.verifik.co/verifik-zh/resources/delete-a-biometric-validation/"
     },
     "resources/biometric-validations/list-all-biometric-validations": {
       "en": "https://docs.verifik.co/resources/list-all-biometric-validations/",
@@ -1959,6 +2011,14 @@
       "ko": "https://docs.verifik.co/verifik-ko/resources/the-biometric-validation-object/",
       "ja": "https://docs.verifik.co/verifik-ja/resources/the-biometric-validation-object/",
       "zh": "https://docs.verifik.co/verifik-zh/resources/the-biometric-validation-object/"
+    },
+    "resources/biometric-validations/update-a-biometric-validation": {
+      "en": "https://docs.verifik.co/resources/update-a-biometric-validation/",
+      "fr": "https://docs.verifik.co/verifik-fr/resources/update-a-biometric-validation/",
+      "pt": "https://docs.verifik.co/verifik-pt/resources/update-a-biometric-validation/",
+      "ko": "https://docs.verifik.co/verifik-ko/resources/update-a-biometric-validation/",
+      "ja": "https://docs.verifik.co/verifik-ja/resources/update-a-biometric-validation/",
+      "zh": "https://docs.verifik.co/verifik-zh/resources/update-a-biometric-validation/"
     },
     "resources/app-registrations/app-registrations": {
       "en": "https://docs.verifik.co/resources/app-registrations/app-registrations/",
@@ -2165,15 +2225,6 @@
       "ja": "https://docs.verifik.co/verifik-ja/ocr-engines/scan-agent/",
       "zh": "https://docs.verifik.co/verifik-zh/ocr-engines/scan-agent/"
     },
-    "ocr-engines/scan-gpt": {
-      "en": "https://docs.verifik.co/ocr-engines/scan-gpt/",
-      "es": "https://docs.verifik.co/verifik-es/ocr-engines/scan-gpt/",
-      "fr": "https://docs.verifik.co/verifik-fr/ocr-engines/scan-gpt/",
-      "pt": "https://docs.verifik.co/verifik-pt/ocr-engines/scan-gpt/",
-      "ko": "https://docs.verifik.co/verifik-ko/ocr-engines/scan-gpt/",
-      "ja": "https://docs.verifik.co/verifik-ja/ocr-engines/scan-gpt/",
-      "zh": "https://docs.verifik.co/verifik-zh/ocr-engines/scan-gpt/"
-    },
     "ocr-engines/scan-prompt": {
       "en": "https://docs.verifik.co/ocr-engines/scan-prompt/",
       "es": "https://docs.verifik.co/verifik-es/escaneo-prompt/",
@@ -2191,6 +2242,32 @@
       "ko": "https://docs.verifik.co/verifik-ko/ocr-engines/scan-studio/",
       "ja": "https://docs.verifik.co/verifik-ja/ocr-engines/scan-studio/",
       "zh": "https://docs.verifik.co/verifik-zh/ocr-engines/scan-studio/"
+    },
+    "ocr-engines/scan-prompt/create-a-scan-prompt-template": {
+      "en": "https://docs.verifik.co/ocr-engines/scan-prompt/create-a-scan-prompt-template/",
+      "fr": "https://docs.verifik.co/verifik-fr/ocr-engines/scan-prompt/create-a-scan-prompt-template/",
+      "pt": "https://docs.verifik.co/verifik-pt/ocr-engines/scan-prompt/create-a-scan-prompt-template/",
+      "ko": "https://docs.verifik.co/verifik-ko/ocr-engines/scan-prompt/create-a-scan-prompt-template/",
+      "ja": "https://docs.verifik.co/verifik-ja/ocr-engines/scan-prompt/create-a-scan-prompt-template/",
+      "zh": "https://docs.verifik.co/verifik-zh/ocr-engines/scan-prompt/create-a-scan-prompt-template/"
+    },
+    "ocr-engines/scan-prompt/delete-a-scan-prompt-template": {
+      "en": "https://docs.verifik.co/ocr-engines/scan-prompt/delete-a-scan-prompt-template/",
+      "ko": "https://docs.verifik.co/verifik-ko/ocr-engines/scan-prompt/delete-a-scan-prompt-template/",
+      "ja": "https://docs.verifik.co/verifik-ja/ocr-engines/scan-prompt/delete-a-scan-prompt-template/",
+      "zh": "https://docs.verifik.co/verifik-zh/ocr-engines/scan-prompt/delete-a-scan-prompt-template/"
+    },
+    "ocr-engines/scan-prompt/list-of-scan-prompt-templates": {
+      "en": "https://docs.verifik.co/ocr-engines/scan-prompt/list-of-scan-prompt-templates/",
+      "ko": "https://docs.verifik.co/verifik-ko/ocr-engines/scan-prompt/list-of-scan-prompt-templates/",
+      "ja": "https://docs.verifik.co/verifik-ja/ocr-engines/scan-prompt/list-of-scan-prompt-templates/",
+      "zh": "https://docs.verifik.co/verifik-zh/ocr-engines/scan-prompt/list-of-scan-prompt-templates/"
+    },
+    "ocr-engines/scan-prompt/update-a-scan-prompt-template": {
+      "en": "https://docs.verifik.co/ocr-engines/scan-prompt/update-a-scan-prompt-template/",
+      "ko": "https://docs.verifik.co/verifik-ko/ocr-engines/scan-prompt/update-a-scan-prompt-template/",
+      "ja": "https://docs.verifik.co/verifik-ja/ocr-engines/scan-prompt/update-a-scan-prompt-template/",
+      "zh": "https://docs.verifik.co/verifik-zh/ocr-engines/scan-prompt/update-a-scan-prompt-template/"
     },
     "london-stock-exchange-integration/argentina": {
       "en": "https://docs.verifik.co/london-stock-exchange-integration/argentina/",
@@ -3325,6 +3402,15 @@
       "ja": "https://docs.verifik.co/verifik-ja/driver-validation/peru-driver-license/",
       "zh": "https://docs.verifik.co/verifik-zh/driver-validation/peru-driver-license/"
     },
+    "demos/index": {
+      "en": "https://docs.verifik.co/demos/",
+      "es": "https://docs.verifik.co/verifik-es/demos/",
+      "fr": "https://docs.verifik.co/verifik-fr/demos/",
+      "pt": "https://docs.verifik.co/verifik-pt/demos/",
+      "ko": "https://docs.verifik.co/verifik-ko/demos/",
+      "ja": "https://docs.verifik.co/verifik-ja/demos/",
+      "zh": "https://docs.verifik.co/verifik-zh/demos/"
+    },
     "communication/email-otp": {
       "en": "https://docs.verifik.co/communication/email-otp/",
       "es": "https://docs.verifik.co/verifik-es/communication/email-otp/",
@@ -3423,6 +3509,15 @@
       "ko": "https://docs.verifik.co/verifik-ko/check-list/update-a-check-list/",
       "ja": "https://docs.verifik.co/verifik-ja/check-list/update-a-check-list/",
       "zh": "https://docs.verifik.co/verifik-zh/check-list/update-a-check-list/"
+    },
+    "changelog/index": {
+      "en": "https://docs.verifik.co/changelog/",
+      "es": "https://docs.verifik.co/verifik-es/changelog/",
+      "fr": "https://docs.verifik.co/verifik-fr/changelog/",
+      "pt": "https://docs.verifik.co/verifik-pt/changelog/",
+      "ko": "https://docs.verifik.co/verifik-ko/changelog/",
+      "ja": "https://docs.verifik.co/verifik-ja/changelog/",
+      "zh": "https://docs.verifik.co/verifik-zh/changelog/"
     },
     "certificates/colombia-ministerio-trabajo-certificados-v3": {
       "en": "https://docs.verifik.co/certificates/colombia-ministerio-trabajo-certificados-v3/",
@@ -3963,6 +4058,15 @@
       "ja": "https://docs.verifik.co/verifik-ja/biometrics/liveness/",
       "zh": "https://docs.verifik.co/verifik-zh/biometrics/liveness/"
     },
+    "biometrics/overview": {
+      "en": "https://docs.verifik.co/biometrics/",
+      "es": "https://docs.verifik.co/verifik-es/biometrics/",
+      "fr": "https://docs.verifik.co/verifik-fr/biometrics/",
+      "pt": "https://docs.verifik.co/verifik-pt/biometrics/",
+      "ko": "https://docs.verifik.co/verifik-ko/biometrics/",
+      "ja": "https://docs.verifik.co/verifik-ja/biometrics/",
+      "zh": "https://docs.verifik.co/verifik-zh/biometrics/"
+    },
     "biometrics/search-active-user": {
       "en": "https://docs.verifik.co/biometrics/search-active-user/",
       "es": "https://docs.verifik.co/verifik-es/buscar-usuario-activo/",
@@ -3998,6 +4102,12 @@
       "ko": "https://docs.verifik.co/verifik-ko/biometrics/search/",
       "ja": "https://docs.verifik.co/verifik-ja/biometrics/search/",
       "zh": "https://docs.verifik.co/verifik-zh/biometrics/search/"
+    },
+    "biometrics/verify-face": {
+      "en": "https://docs.verifik.co/biometrics/verify-face/",
+      "ko": "https://docs.verifik.co/verifik-ko/biometrics/verify-face/",
+      "ja": "https://docs.verifik.co/verifik-ja/biometrics/verify-face/",
+      "zh": "https://docs.verifik.co/verifik-zh/biometrics/verify-face/"
     },
     "biometrics/zero-knowledge-face-proofs-decrypt": {
       "en": "https://docs.verifik.co/biometrics/humanID-decrypt/",
@@ -5709,6 +5819,15 @@
       "ja": "https://docs.verifik.co/verifik-ja/ai/mcp/",
       "zh": "https://docs.verifik.co/verifik-zh/ai/mcp/"
     },
+    "ai/skills": {
+      "en": "https://docs.verifik.co/ai/skills/",
+      "es": "https://docs.verifik.co/verifik-es/ai/skills/",
+      "fr": "https://docs.verifik.co/verifik-fr/ai/skills/",
+      "pt": "https://docs.verifik.co/verifik-pt/ai/skills/",
+      "ko": "https://docs.verifik.co/verifik-ko/ai/skills/",
+      "ja": "https://docs.verifik.co/verifik-ja/ai/skills/",
+      "zh": "https://docs.verifik.co/verifik-zh/ai/skills/"
+    },
     "access/access": {
       "en": "https://docs.verifik.co/access/",
       "es": "https://docs.verifik.co/verifik-es/acceso/",
@@ -6776,6 +6895,13 @@
     "https://docs.verifik.co/verifik-es/services/identity-validation/": "services/identity-validation",
     "https://docs.verifik.co/services/vehicle-validation/": "services/vehicle-validation",
     "https://docs.verifik.co/verifik-es/services/vehicle-validation/": "services/vehicle-validation",
+    "https://docs.verifik.co/sdks/": "sdks/index",
+    "https://docs.verifik.co/verifik-es/sdks/": "sdks/index",
+    "https://docs.verifik.co/verifik-fr/sdks/": "sdks/index",
+    "https://docs.verifik.co/verifik-pt/sdks/": "sdks/index",
+    "https://docs.verifik.co/verifik-ko/sdks/": "sdks/index",
+    "https://docs.verifik.co/verifik-ja/sdks/": "sdks/index",
+    "https://docs.verifik.co/verifik-zh/sdks/": "sdks/index",
     "https://docs.verifik.co/roadmap/roadmap-2026/": "roadmap/roadmap-2026",
     "https://docs.verifik.co/verifik-fr/roadmap/roadmap-2026/": "roadmap/roadmap-2026",
     "https://docs.verifik.co/verifik-pt/roadmap/roadmap-2026/": "roadmap/roadmap-2026",
@@ -7016,12 +7142,20 @@
     "https://docs.verifik.co/verifik-ko/resources/validate-a-phone-validation/": "resources/phone-validations/validate-a-phone-validation",
     "https://docs.verifik.co/verifik-ja/resources/validate-a-phone-validation/": "resources/phone-validations/validate-a-phone-validation",
     "https://docs.verifik.co/verifik-zh/resources/validate-a-phone-validation/": "resources/phone-validations/validate-a-phone-validation",
+    "https://docs.verifik.co/resources/create-a-person-with-liveness/": "resources/persons/create-a-person-with-liveness",
+    "https://docs.verifik.co/verifik-ko/resources/create-a-person-with-liveness/": "resources/persons/create-a-person-with-liveness",
+    "https://docs.verifik.co/verifik-ja/resources/create-a-person-with-liveness/": "resources/persons/create-a-person-with-liveness",
+    "https://docs.verifik.co/verifik-zh/resources/create-a-person-with-liveness/": "resources/persons/create-a-person-with-liveness",
     "https://docs.verifik.co/resources/create-a-person/": "resources/persons/create-a-person",
     "https://docs.verifik.co/verifik-fr/resources/create-a-person/": "resources/persons/create-a-person",
     "https://docs.verifik.co/verifik-pt/resources/create-a-person/": "resources/persons/create-a-person",
     "https://docs.verifik.co/verifik-ko/resources/create-a-person/": "resources/persons/create-a-person",
     "https://docs.verifik.co/verifik-ja/resources/create-a-person/": "resources/persons/create-a-person",
     "https://docs.verifik.co/verifik-zh/resources/create-a-person/": "resources/persons/create-a-person",
+    "https://docs.verifik.co/resources/persons/delete-a-person/": "resources/persons/delete-a-person",
+    "https://docs.verifik.co/verifik-ko/resources/persons/delete-a-person/": "resources/persons/delete-a-person",
+    "https://docs.verifik.co/verifik-ja/resources/persons/delete-a-person/": "resources/persons/delete-a-person",
+    "https://docs.verifik.co/verifik-zh/resources/persons/delete-a-person/": "resources/persons/delete-a-person",
     "https://docs.verifik.co/resources/list-all-persons/": "resources/persons/list-all-persons",
     "https://docs.verifik.co/verifik-fr/resources/list-all-persons/": "resources/persons/list-all-persons",
     "https://docs.verifik.co/verifik-pt/resources/list-all-persons/": "resources/persons/list-all-persons",
@@ -7055,6 +7189,9 @@
     "https://docs.verifik.co/verifik-zh/resources/the-person-object/": "resources/persons/the-person-object",
     "https://docs.verifik.co/resources/persons/update-a-person/": "resources/persons/update-a-person",
     "https://docs.verifik.co/verifik-es/resources/persons/update-a-person/": "resources/persons/update-a-person",
+    "https://docs.verifik.co/verifik-ko/resources/persons/update-a-person/": "resources/persons/update-a-person",
+    "https://docs.verifik.co/verifik-ja/resources/persons/update-a-person/": "resources/persons/update-a-person",
+    "https://docs.verifik.co/verifik-zh/resources/persons/update-a-person/": "resources/persons/update-a-person",
     "https://docs.verifik.co/resources/create-an-email-validation/": "resources/email-validations/create-an-email-validation",
     "https://docs.verifik.co/verifik-fr/resources/create-an-email-validation/": "resources/email-validations/create-an-email-validation",
     "https://docs.verifik.co/verifik-pt/resources/create-an-email-validation/": "resources/email-validations/create-an-email-validation",
@@ -7091,6 +7228,12 @@
     "https://docs.verifik.co/verifik-ko/resources/validate-an-email-validation/": "resources/email-validations/validate-an-email-validation",
     "https://docs.verifik.co/verifik-ja/resources/validate-an-email-validation/": "resources/email-validations/validate-an-email-validation",
     "https://docs.verifik.co/verifik-zh/resources/validate-an-email-validation/": "resources/email-validations/validate-an-email-validation",
+    "https://docs.verifik.co/resources/create-a-document-validation/": "resources/document-validations/create-a-document-validation",
+    "https://docs.verifik.co/verifik-fr/resources/create-a-document-validation/": "resources/document-validations/create-a-document-validation",
+    "https://docs.verifik.co/verifik-pt/resources/create-a-document-validation/": "resources/document-validations/create-a-document-validation",
+    "https://docs.verifik.co/verifik-ko/resources/create-a-document-validation/": "resources/document-validations/create-a-document-validation",
+    "https://docs.verifik.co/verifik-ja/resources/create-a-document-validation/": "resources/document-validations/create-a-document-validation",
+    "https://docs.verifik.co/verifik-zh/resources/create-a-document-validation/": "resources/document-validations/create-a-document-validation",
     "https://docs.verifik.co/resources/create-a-name-validation/": "resources/document-validations/create-a-name-validation",
     "https://docs.verifik.co/verifik-fr/resources/create-a-name-validation/": "resources/document-validations/create-a-name-validation",
     "https://docs.verifik.co/verifik-pt/resources/create-a-name-validation/": "resources/document-validations/create-a-name-validation",
@@ -7316,6 +7459,10 @@
     "https://docs.verifik.co/verifik-ko/resources/create-a-collection/": "resources/collections/create-a-collection",
     "https://docs.verifik.co/verifik-ja/resources/create-a-collection/": "resources/collections/create-a-collection",
     "https://docs.verifik.co/verifik-zh/resources/create-a-collection/": "resources/collections/create-a-collection",
+    "https://docs.verifik.co/resources/delete-a-collection/": "resources/collections/delete-a-collection",
+    "https://docs.verifik.co/verifik-ko/resources/delete-a-collection/": "resources/collections/delete-a-collection",
+    "https://docs.verifik.co/verifik-ja/resources/delete-a-collection/": "resources/collections/delete-a-collection",
+    "https://docs.verifik.co/verifik-zh/resources/delete-a-collection/": "resources/collections/delete-a-collection",
     "https://docs.verifik.co/resources/list-all-collections/": "resources/collections/list-all-collections",
     "https://docs.verifik.co/verifik-fr/resources/list-all-collections/": "resources/collections/list-all-collections",
     "https://docs.verifik.co/verifik-pt/resources/list-all-collections/": "resources/collections/list-all-collections",
@@ -7334,6 +7481,10 @@
     "https://docs.verifik.co/verifik-ko/resources/the-collection-object/": "resources/collections/the-collection-object",
     "https://docs.verifik.co/verifik-ja/resources/the-collection-object/": "resources/collections/the-collection-object",
     "https://docs.verifik.co/verifik-zh/resources/the-collection-object/": "resources/collections/the-collection-object",
+    "https://docs.verifik.co/resources/update-a-collection/": "resources/collections/update-a-collection",
+    "https://docs.verifik.co/verifik-ko/resources/update-a-collection/": "resources/collections/update-a-collection",
+    "https://docs.verifik.co/verifik-ja/resources/update-a-collection/": "resources/collections/update-a-collection",
+    "https://docs.verifik.co/verifik-zh/resources/update-a-collection/": "resources/collections/update-a-collection",
     "https://docs.verifik.co/resources/biometric-validations/": "resources/biometric-validations/biometric-validations",
     "https://docs.verifik.co/verifik-fr/resources/biometric-validations/": "resources/biometric-validations/biometric-validations",
     "https://docs.verifik.co/verifik-pt/resources/biometric-validations/": "resources/biometric-validations/biometric-validations",
@@ -7346,6 +7497,12 @@
     "https://docs.verifik.co/verifik-ko/resources/create-a-biometric-validation/": "resources/biometric-validations/create-a-biometric-validation",
     "https://docs.verifik.co/verifik-ja/resources/create-a-biometric-validation/": "resources/biometric-validations/create-a-biometric-validation",
     "https://docs.verifik.co/verifik-zh/resources/create-a-biometric-validation/": "resources/biometric-validations/create-a-biometric-validation",
+    "https://docs.verifik.co/resources/delete-a-biometric-validation/": "resources/biometric-validations/delete-a-biometric-validation",
+    "https://docs.verifik.co/verifik-fr/resources/delete-a-biometric-validation/": "resources/biometric-validations/delete-a-biometric-validation",
+    "https://docs.verifik.co/verifik-pt/resources/delete-a-biometric-validation/": "resources/biometric-validations/delete-a-biometric-validation",
+    "https://docs.verifik.co/verifik-ko/resources/delete-a-biometric-validation/": "resources/biometric-validations/delete-a-biometric-validation",
+    "https://docs.verifik.co/verifik-ja/resources/delete-a-biometric-validation/": "resources/biometric-validations/delete-a-biometric-validation",
+    "https://docs.verifik.co/verifik-zh/resources/delete-a-biometric-validation/": "resources/biometric-validations/delete-a-biometric-validation",
     "https://docs.verifik.co/resources/list-all-biometric-validations/": "resources/biometric-validations/list-all-biometric-validations",
     "https://docs.verifik.co/verifik-fr/resources/list-all-biometric-validations/": "resources/biometric-validations/list-all-biometric-validations",
     "https://docs.verifik.co/verifik-pt/resources/list-all-biometric-validations/": "resources/biometric-validations/list-all-biometric-validations",
@@ -7364,6 +7521,12 @@
     "https://docs.verifik.co/verifik-ko/resources/the-biometric-validation-object/": "resources/biometric-validations/the-biometric-validation-object",
     "https://docs.verifik.co/verifik-ja/resources/the-biometric-validation-object/": "resources/biometric-validations/the-biometric-validation-object",
     "https://docs.verifik.co/verifik-zh/resources/the-biometric-validation-object/": "resources/biometric-validations/the-biometric-validation-object",
+    "https://docs.verifik.co/resources/update-a-biometric-validation/": "resources/biometric-validations/update-a-biometric-validation",
+    "https://docs.verifik.co/verifik-fr/resources/update-a-biometric-validation/": "resources/biometric-validations/update-a-biometric-validation",
+    "https://docs.verifik.co/verifik-pt/resources/update-a-biometric-validation/": "resources/biometric-validations/update-a-biometric-validation",
+    "https://docs.verifik.co/verifik-ko/resources/update-a-biometric-validation/": "resources/biometric-validations/update-a-biometric-validation",
+    "https://docs.verifik.co/verifik-ja/resources/update-a-biometric-validation/": "resources/biometric-validations/update-a-biometric-validation",
+    "https://docs.verifik.co/verifik-zh/resources/update-a-biometric-validation/": "resources/biometric-validations/update-a-biometric-validation",
     "https://docs.verifik.co/resources/app-registrations/app-registrations/": "resources/app-registrations/app-registrations",
     "https://docs.verifik.co/verifik-fr/resources/app-registrations/app-registrations/": "resources/app-registrations/app-registrations",
     "https://docs.verifik.co/verifik-pt/resources/app-registrations/app-registrations/": "resources/app-registrations/app-registrations",
@@ -7519,13 +7682,6 @@
     "https://docs.verifik.co/verifik-ko/ocr-engines/scan-agent/": "ocr-engines/scan-agent",
     "https://docs.verifik.co/verifik-ja/ocr-engines/scan-agent/": "ocr-engines/scan-agent",
     "https://docs.verifik.co/verifik-zh/ocr-engines/scan-agent/": "ocr-engines/scan-agent",
-    "https://docs.verifik.co/ocr-engines/scan-gpt/": "ocr-engines/scan-gpt",
-    "https://docs.verifik.co/verifik-es/ocr-engines/scan-gpt/": "ocr-engines/scan-gpt",
-    "https://docs.verifik.co/verifik-fr/ocr-engines/scan-gpt/": "ocr-engines/scan-gpt",
-    "https://docs.verifik.co/verifik-pt/ocr-engines/scan-gpt/": "ocr-engines/scan-gpt",
-    "https://docs.verifik.co/verifik-ko/ocr-engines/scan-gpt/": "ocr-engines/scan-gpt",
-    "https://docs.verifik.co/verifik-ja/ocr-engines/scan-gpt/": "ocr-engines/scan-gpt",
-    "https://docs.verifik.co/verifik-zh/ocr-engines/scan-gpt/": "ocr-engines/scan-gpt",
     "https://docs.verifik.co/ocr-engines/scan-prompt/": "ocr-engines/scan-prompt",
     "https://docs.verifik.co/verifik-es/escaneo-prompt/": "ocr-engines/scan-prompt",
     "https://docs.verifik.co/verifik-fr/ocr-engines/scan-prompt/": "ocr-engines/scan-prompt",
@@ -7540,6 +7696,24 @@
     "https://docs.verifik.co/verifik-ko/ocr-engines/scan-studio/": "ocr-engines/scan-studio",
     "https://docs.verifik.co/verifik-ja/ocr-engines/scan-studio/": "ocr-engines/scan-studio",
     "https://docs.verifik.co/verifik-zh/ocr-engines/scan-studio/": "ocr-engines/scan-studio",
+    "https://docs.verifik.co/ocr-engines/scan-prompt/create-a-scan-prompt-template/": "ocr-engines/scan-prompt/create-a-scan-prompt-template",
+    "https://docs.verifik.co/verifik-fr/ocr-engines/scan-prompt/create-a-scan-prompt-template/": "ocr-engines/scan-prompt/create-a-scan-prompt-template",
+    "https://docs.verifik.co/verifik-pt/ocr-engines/scan-prompt/create-a-scan-prompt-template/": "ocr-engines/scan-prompt/create-a-scan-prompt-template",
+    "https://docs.verifik.co/verifik-ko/ocr-engines/scan-prompt/create-a-scan-prompt-template/": "ocr-engines/scan-prompt/create-a-scan-prompt-template",
+    "https://docs.verifik.co/verifik-ja/ocr-engines/scan-prompt/create-a-scan-prompt-template/": "ocr-engines/scan-prompt/create-a-scan-prompt-template",
+    "https://docs.verifik.co/verifik-zh/ocr-engines/scan-prompt/create-a-scan-prompt-template/": "ocr-engines/scan-prompt/create-a-scan-prompt-template",
+    "https://docs.verifik.co/ocr-engines/scan-prompt/delete-a-scan-prompt-template/": "ocr-engines/scan-prompt/delete-a-scan-prompt-template",
+    "https://docs.verifik.co/verifik-ko/ocr-engines/scan-prompt/delete-a-scan-prompt-template/": "ocr-engines/scan-prompt/delete-a-scan-prompt-template",
+    "https://docs.verifik.co/verifik-ja/ocr-engines/scan-prompt/delete-a-scan-prompt-template/": "ocr-engines/scan-prompt/delete-a-scan-prompt-template",
+    "https://docs.verifik.co/verifik-zh/ocr-engines/scan-prompt/delete-a-scan-prompt-template/": "ocr-engines/scan-prompt/delete-a-scan-prompt-template",
+    "https://docs.verifik.co/ocr-engines/scan-prompt/list-of-scan-prompt-templates/": "ocr-engines/scan-prompt/list-of-scan-prompt-templates",
+    "https://docs.verifik.co/verifik-ko/ocr-engines/scan-prompt/list-of-scan-prompt-templates/": "ocr-engines/scan-prompt/list-of-scan-prompt-templates",
+    "https://docs.verifik.co/verifik-ja/ocr-engines/scan-prompt/list-of-scan-prompt-templates/": "ocr-engines/scan-prompt/list-of-scan-prompt-templates",
+    "https://docs.verifik.co/verifik-zh/ocr-engines/scan-prompt/list-of-scan-prompt-templates/": "ocr-engines/scan-prompt/list-of-scan-prompt-templates",
+    "https://docs.verifik.co/ocr-engines/scan-prompt/update-a-scan-prompt-template/": "ocr-engines/scan-prompt/update-a-scan-prompt-template",
+    "https://docs.verifik.co/verifik-ko/ocr-engines/scan-prompt/update-a-scan-prompt-template/": "ocr-engines/scan-prompt/update-a-scan-prompt-template",
+    "https://docs.verifik.co/verifik-ja/ocr-engines/scan-prompt/update-a-scan-prompt-template/": "ocr-engines/scan-prompt/update-a-scan-prompt-template",
+    "https://docs.verifik.co/verifik-zh/ocr-engines/scan-prompt/update-a-scan-prompt-template/": "ocr-engines/scan-prompt/update-a-scan-prompt-template",
     "https://docs.verifik.co/london-stock-exchange-integration/argentina/": "london-stock-exchange-integration/argentina",
     "https://docs.verifik.co/verifik-es/london-stock-exchange-integration/argentina/": "london-stock-exchange-integration/argentina",
     "https://docs.verifik.co/london-stock-exchange-integration/bolivia/": "london-stock-exchange-integration/bolivia",
@@ -8385,6 +8559,13 @@
     "https://docs.verifik.co/verifik-ko/driver-validation/peru-driver-license/": "driver-validation/peru-driver-license",
     "https://docs.verifik.co/verifik-ja/driver-validation/peru-driver-license/": "driver-validation/peru-driver-license",
     "https://docs.verifik.co/verifik-zh/driver-validation/peru-driver-license/": "driver-validation/peru-driver-license",
+    "https://docs.verifik.co/demos/": "demos/index",
+    "https://docs.verifik.co/verifik-es/demos/": "demos/index",
+    "https://docs.verifik.co/verifik-fr/demos/": "demos/index",
+    "https://docs.verifik.co/verifik-pt/demos/": "demos/index",
+    "https://docs.verifik.co/verifik-ko/demos/": "demos/index",
+    "https://docs.verifik.co/verifik-ja/demos/": "demos/index",
+    "https://docs.verifik.co/verifik-zh/demos/": "demos/index",
     "https://docs.verifik.co/communication/email-otp/": "communication/email-otp",
     "https://docs.verifik.co/verifik-es/communication/email-otp/": "communication/email-otp",
     "https://docs.verifik.co/verifik-fr/communication/email-otp/": "communication/email-otp",
@@ -8462,6 +8643,13 @@
     "https://docs.verifik.co/verifik-ko/check-list/update-a-check-list/": "check-list/update-a-check-list",
     "https://docs.verifik.co/verifik-ja/check-list/update-a-check-list/": "check-list/update-a-check-list",
     "https://docs.verifik.co/verifik-zh/check-list/update-a-check-list/": "check-list/update-a-check-list",
+    "https://docs.verifik.co/changelog/": "changelog/index",
+    "https://docs.verifik.co/verifik-es/changelog/": "changelog/index",
+    "https://docs.verifik.co/verifik-fr/changelog/": "changelog/index",
+    "https://docs.verifik.co/verifik-pt/changelog/": "changelog/index",
+    "https://docs.verifik.co/verifik-ko/changelog/": "changelog/index",
+    "https://docs.verifik.co/verifik-ja/changelog/": "changelog/index",
+    "https://docs.verifik.co/verifik-zh/changelog/": "changelog/index",
     "https://docs.verifik.co/certificates/colombia-ministerio-trabajo-certificados-v3/": "certificates/colombia-ministerio-trabajo-certificados-v3",
     "https://docs.verifik.co/verifik-es/certificados/colombia-ministerio-trabajo-certificados-v3/": "certificates/colombia-ministerio-trabajo-certificados-v3",
     "https://docs.verifik.co/verifik-fr/certificates/colombia-ministerio-trabajo-certificados-v3/": "certificates/colombia-ministerio-trabajo-certificados-v3",
@@ -8875,6 +9063,13 @@
     "https://docs.verifik.co/verifik-ko/biometrics/liveness/": "biometrics/liveness",
     "https://docs.verifik.co/verifik-ja/biometrics/liveness/": "biometrics/liveness",
     "https://docs.verifik.co/verifik-zh/biometrics/liveness/": "biometrics/liveness",
+    "https://docs.verifik.co/biometrics/": "biometrics/overview",
+    "https://docs.verifik.co/verifik-es/biometrics/": "biometrics/overview",
+    "https://docs.verifik.co/verifik-fr/biometrics/": "biometrics/overview",
+    "https://docs.verifik.co/verifik-pt/biometrics/": "biometrics/overview",
+    "https://docs.verifik.co/verifik-ko/biometrics/": "biometrics/overview",
+    "https://docs.verifik.co/verifik-ja/biometrics/": "biometrics/overview",
+    "https://docs.verifik.co/verifik-zh/biometrics/": "biometrics/overview",
     "https://docs.verifik.co/biometrics/search-active-user/": "biometrics/search-active-user",
     "https://docs.verifik.co/verifik-es/buscar-usuario-activo/": "biometrics/search-active-user",
     "https://docs.verifik.co/verifik-fr/biometrics/search-active-user/": "biometrics/search-active-user",
@@ -8903,6 +9098,10 @@
     "https://docs.verifik.co/verifik-ko/biometrics/search/": "biometrics/search",
     "https://docs.verifik.co/verifik-ja/biometrics/search/": "biometrics/search",
     "https://docs.verifik.co/verifik-zh/biometrics/search/": "biometrics/search",
+    "https://docs.verifik.co/biometrics/verify-face/": "biometrics/verify-face",
+    "https://docs.verifik.co/verifik-ko/biometrics/verify-face/": "biometrics/verify-face",
+    "https://docs.verifik.co/verifik-ja/biometrics/verify-face/": "biometrics/verify-face",
+    "https://docs.verifik.co/verifik-zh/biometrics/verify-face/": "biometrics/verify-face",
     "https://docs.verifik.co/biometrics/humanID-decrypt/": "biometrics/zero-knowledge-face-proofs-decrypt",
     "https://docs.verifik.co/verifik-fr/biometrics/humanID-decrypt/": "biometrics/zero-knowledge-face-proofs-decrypt",
     "https://docs.verifik.co/verifik-pt/biometrics/humanID-decrypt/": "biometrics/zero-knowledge-face-proofs-decrypt",
@@ -10229,6 +10428,13 @@
     "https://docs.verifik.co/verifik-ko/ai/mcp/": "ai/mcp",
     "https://docs.verifik.co/verifik-ja/ai/mcp/": "ai/mcp",
     "https://docs.verifik.co/verifik-zh/ai/mcp/": "ai/mcp",
+    "https://docs.verifik.co/ai/skills/": "ai/skills",
+    "https://docs.verifik.co/verifik-es/ai/skills/": "ai/skills",
+    "https://docs.verifik.co/verifik-fr/ai/skills/": "ai/skills",
+    "https://docs.verifik.co/verifik-pt/ai/skills/": "ai/skills",
+    "https://docs.verifik.co/verifik-ko/ai/skills/": "ai/skills",
+    "https://docs.verifik.co/verifik-ja/ai/skills/": "ai/skills",
+    "https://docs.verifik.co/verifik-zh/ai/skills/": "ai/skills",
     "https://docs.verifik.co/access/": "access/access",
     "https://docs.verifik.co/verifik-es/acceso/": "access/access",
     "https://docs.verifik.co/verifik-fr/access/": "access/access",

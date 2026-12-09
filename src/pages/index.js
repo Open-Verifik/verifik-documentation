@@ -609,7 +609,17 @@ export default function Home() {
 								<ol className={styles.aiSteps}>
 									<li>
 										<span>1</span>
-										<div>Create an account-scoped API token in Smart-Agent.</div>
+										<div>
+											Create an account-scoped API token in{" "}
+											<a
+												href="https://ai.verifik.co/settings/api-key"
+												target="_blank"
+												rel="noreferrer"
+											>
+												Smart-Agent Settings → API Keys
+											</a>
+											.
+										</div>
 									</li>
 									<li>
 										<span>2</span>

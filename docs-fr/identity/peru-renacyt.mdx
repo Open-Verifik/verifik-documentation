@@ -4,6 +4,7 @@ title: "Pérou — Diplômes SUNEDU et RENACYT de CONCYTEC"
 description: "Vérifiez les diplômes universitaires péruviens et l'inscription des chercheurs RENACYT de CONCYTEC."
 sidebar_label: "🇵🇪 Pérou — RENACYT et diplômes"
 slug: "/identity/peru-renacyt"
+hide_table_of_contents: true
 keywords:
   - "v2/pe/education/renacyt"
   - "/v2/pe/education/renacyt"
@@ -13,10 +14,125 @@ keywords:
   - "peru_api_renacyt_education"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Pérou — Diplômes SUNEDU et RENACYT de CONCYTEC
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/pe/education/renacyt"
+	title="Pérou — Diplômes SUNEDU et RENACYT de CONCYTEC"
+	summary="Une correspondance peut contenir le diplôme, le code RENACYT et l'ORCID. Sans ligne, c'est un 404 NotFound."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Format de la requête"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Format de la réponse"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <votretoken>",
+			"required": true,
+			"description": "JWT client"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "DNI ou autre numéro. Alias : dni. documentType par défaut est DNI. Aussi CE, PASAPORTE, PTP.",
+			"default": "est",
+			"example": "12345678"
+		},
+		{
+			"name": "codigoRegistro",
+			"type": "string",
+			"required": "conditional",
+			"description": "Code de registre RENACYT. Il suffit seul.",
+			"example": "REN-100"
+		},
+		{
+			"name": "orcid",
+			"type": "string",
+			"required": "conditional",
+			"description": "ORCID, 10 à 30 caractères. Il suffit seul.",
+			"example": "0000-0002-1825-0097"
+		},
+		{
+			"name": "fullName",
+			"type": "string",
+			"required": "conditional",
+			"description": "Nom du chercheur. Il suffit seul.",
+			"example": "LUCIA QUISPE"
+		}
+	]}
+	sampleQuery={{"documentType":"DNI","documentNumber":"12345678","codigoRegistro":"REN-100","orcid":"0000-0002-1825-0097","fullName":"LUCIA QUISPE"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Enregistrement trouvé)",
+			"body": {
+				"data": {
+					"documentType": "DNI",
+					"documentNumber": "12345678",
+					"fullName": "LUCIA QUISPE",
+					"codigoRegistro": "REN-100",
+					"orcid": "0000-0002-1825-0097"
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (Paramètre manquant)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "At least one of documentNumber (or dni), codigoRegistro, orcid, or fullName must be provided."
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404 (Introuvable)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (Non autorisé)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (Source indisponible)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official source is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 La consultation **RENACYT** lit les diplômes SUNEDU et le registre des chercheurs de CONCYTEC. Envoyez au moins l'un de `documentNumber` (alias `dni`), `codigoRegistro`, `orcid` ou `fullName`. Si vous envoyez un numéro, `documentType` vaut `DNI` par défaut.
 
@@ -35,162 +151,6 @@ La consultation **RENACYT** lit les diplômes SUNEDU et le registre des chercheu
 ---
 
 ## Référence de l'API
-
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/pe/education/renacyt
-```
-
-Une correspondance peut contenir le diplôme, le code RENACYT et l'ORCID. Sans ligne, c'est un 404 `NotFound`.
-
-### Headers
-
-| Nom | Valeur | Description |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | Format de la requête |
-| Accept | `application/json` | Format de la réponse |
-| Authorization | `Bearer <votre_token>` | JWT client |
-
-### Parameters
-
-| Nom | Type | Requis | Exemple | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Conditionnel** | `12345678` | DNI ou autre numéro. Alias : `dni`. `documentType` par défaut est `DNI`. Aussi `CE`, `PASAPORTE`, `PTP`. |
-| `codigoRegistro` | string | **Conditionnel** | `REN-100` | Code de registre RENACYT. Il suffit seul. |
-| `orcid` | string | **Conditionnel** | `0000-0002-1825-0097` | ORCID, 10 à 30 caractères. Il suffit seul. |
-| `fullName` | string | **Conditionnel** | `LUCIA QUISPE` | Nom du chercheur. Il suffit seul. |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/pe/education/renacyt",
-  params: {
-    documentType: "DNI",
-    documentNumber: "12345678",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/pe/education/renacyt"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "DNI",
-    "documentNumber": "12345678",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/pe/education/renacyt?documentType=DNI&documentNumber=12345678" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (Enregistrement trouvé)">
-
-```json
-{
-  "data": {
-    "documentType": "DNI",
-    "documentNumber": "12345678",
-    "fullName": "LUCIA QUISPE",
-    "codigoRegistro": "REN-100",
-    "orcid": "0000-0002-1825-0097"
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Paramètre manquant)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "At least one of documentNumber (or dni), codigoRegistro, orcid, or fullName must be provided."
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404 (Introuvable)">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (Non autorisé)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (Source indisponible)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official source is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### Notes
 
@@ -212,3 +172,16 @@ curl -X GET "https://api.verifik.co/v2/pe/education/renacyt?documentType=DNI&doc
 | Valeur inconnue | `documentNumber: "00000000"` | 404 NotFound si ni SUNEDU ni RENACYT n'ont de ligne. |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pe/education/renacyt
+```
+
+- Query params: `documentNumber`, `codigoRegistro`, `orcid`, `fullName`
+
+</details>

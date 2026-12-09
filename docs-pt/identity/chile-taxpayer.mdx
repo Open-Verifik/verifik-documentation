@@ -3,7 +3,11 @@ id: chile-taxpayer
 title: Chile — Consulta de contribuinte (RUT)
 description: Consulta registros de contribuinte chileno por RUT — campos de nome estruturados a partir de fontes orientadas a tributação para KYB, faturamento e verificação de fornecedores.
 slug: /identity/chile-taxpayer
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -18,116 +22,113 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Chile — Consulta de contribuinte (RUT)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/cl/taxpayer"
+	title="Chile — Consulta de contribuinte (RUT)"
+	summary="Retorna campos de nome e identificadores alinhados ao uso do registro tributário — ideal para KYB, onboarding de fornecedores e validação de faturas/notas fiscais quando o RUT deve corresponder aos dados do contribuinte registrado."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Deve ser RUT.",
+			"example": "RUT"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Identificador tributário (apenas dígitos; formatação normalizada pelo serviço).",
+			"example": "263007905"
+		}
+	]}
+	sampleQuery={{"documentType":"RUT","documentNumber":"263007905"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"arrayName": [
+						"RICHARD",
+						"DANIEL",
+						"BARBERA",
+						"MARICHAL"
+					],
+					"documentNumber": "263007905",
+					"documentType": "RUT",
+					"firstName": "RICHARD DANIEL",
+					"fullName": "RICHARD DANIEL BARBERA MARICHAL",
+					"lastName": "BARBERA MARICHAL"
+				},
+				"signature": {
+					"dateTime": "April 9, 2026 3:02 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "S40CG"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentNumber maximum length exceeded.\n"
+			}
+		}
+	]}
+/>
 
 Use este endpoint quando precisar de dados de identidade **orientados ao contribuinte** para um **RUT** chileno (não o fluxo civil da cédula). Ele complementa a **[Verificação de identidade no Chile](/identity/chile)** (`v2/cl/cedula`), que é voltada à consulta **RUN/registro civil**.
 
 ## Referência da API
 
-### Endpoint
-
-```
-https://api.verifik.co/v2/cl/taxpayer
-```
-
-Retorna campos de nome e identificadores alinhados ao uso do **registro tributário** — ideal para **KYB**, **onboarding de fornecedores** e validação de **faturas/notas fiscais** quando o **RUT** deve corresponder aos dados do **contribuinte registrado**.
-
-### Cabeçalhos
-
-| Nome | Valor |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parâmetros
-
-| Nome | Tipo | Obrigatório | Descrição |
-| --- | --- | --- | --- |
-| `documentType` | string | Sim | Deve ser `RUT`. |
-| `documentNumber` | string | Sim | Identificador tributário (apenas dígitos; formatação normalizada pelo serviço). |
-
-### Requisição
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/cl/taxpayer", {
-  params: { documentType: "RUT", documentNumber: "263007905" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/cl/taxpayer"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "RUT", "documentNumber": "263007905"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Resposta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "arrayName": ["RICHARD", "DANIEL", "BARBERA", "MARICHAL"],
-    "documentNumber": "263007905",
-    "documentType": "RUT",
-    "firstName": "RICHARD DANIEL",
-    "fullName": "RICHARD DANIEL BARBERA MARICHAL",
-    "lastName": "BARBERA MARICHAL"
-  },
-  "signature": {
-    "dateTime": "April 9, 2026 3:02 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "S40CG"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentNumber maximum length exceeded.\n"
-}
-```
-
-  </TabItem>
-</Tabs>
-
 ### Observações
 
 - Prefira **`v2/cl/cedula`** para correspondência de identidade civil (RUN); use **`v2/cl/taxpayer`** quando o registro do **contribuinte RUT** for a fonte de verdade.
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/taxpayer
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

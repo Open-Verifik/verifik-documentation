@@ -3,6 +3,96 @@
 > 使用 Verifik 的 KYB API 核验阿根廷企业。直接对接官方数据源，在数秒内完成企业数据核验。
 > Canonical docs: https://docs.verifik.co/verifik-zh/business-validation/argentina/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/ar/company`
+
+使用 documentType CUIT 与 documentNumber 查询阿根廷法人。返回登记字段以支持 KYB、供应商筛查与 合规。
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 证件类型。允许值：CUIT。 |
+| `documentNumber` | `string` | Yes | — | 11 位 CUIT（不含连字符）。 Example: `33516727409`. |
+
+### Example Query
+
+```json
+{
+  "documentType": "CUIT",
+  "documentNumber": "33516727409"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "businessName": "MERCADOLIBRE S.R.L.",
+    "contractDate": "15-07-1999",
+    "documentNumber": "30703088534",
+    "documentType": "CUIT",
+    "economicActivities": {
+      "mainActivity": [
+        {
+          "code": "620900 (F-883)",
+          "description": "SERVICIOS DE INFORMÁTICA N.C.P.",
+          "startDate": "04/2015"
+        }
+      ],
+      "secondaryActivity": [
+        {
+          "code": "731009 (F-883)",
+          "description": "SERVICIOS DE PUBLICIDAD N.C.P.",
+          "startDate": "12/2014"
+        },
+        {
+          "code": "649999 (F-883)",
+          "description": "SERVICIOS DE FINANCIACIÓN Y ACTIVIDADES FINANCIERAS N.C.P.",
+          "startDate": "12/2014"
+        },
+        {
+          "code": "829900 (F-883)",
+          "description": "SERVICIOS EMPRESARIALES N.C.P.",
+          "startDate": "12/2014"
+        },
+        {
+          "code": "523090 (F-883)",
+          "description": "SERVICIOS DE GESTIÓN Y LOGÍSTICA PARA EL TRANSPORTE DE MERCADERÍAS N.C.P.",
+          "startDate": "08/2017"
+        }
+      ]
+    },
+    "legalForm": "S.R.L."
+  },
+  "signature": {
+    "dateTime": "October 10, 2025 10:26 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "AXR7A"
+}
+```
+
+#### 404
+
+```json
+{
+  "code": "NotFound",
+  "message": "Record not found."
+}
+```
+
 Verifik 的企业核验 API 可基于政府官方数据对阿根廷企业进行身份核实。该接口旨在简化您的 KYB（了解您的企业）流程、防范欺诈，并轻松满足合规要求。
 
 我们专为需要快速、安全且自动化确认企业、合作伙伴或供应商合法性的组织打造此集成。
@@ -19,115 +109,6 @@ Verifik 的企业核验 API 可基于政府官方数据对阿根廷企业进行�
 通过验证这些信息，您可以确信对接的企业真实合法且依法登记，从而显著降低欺诈风险并保障合规。
 
 ## API 参考
-
-### 端点
-
-```
-GET https://api.verifik.co/v2/ar/company
-```
-
-使用 **`documentType`** `CUIT` 与 **`documentNumber`** 查询阿根廷法人。返回登记字段以支持 **KYB**、**供应商筛查**与 **合规**。
-
-### 请求头
-
-| 名称          | 取值                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### 参数
-
-| 名称             | 类型   | 必填 | 描述                                       |
-| ---------------- | ------ | ---- | ------------------------------------------ |
-| `documentType`   | string | 是 | 证件类型。允许值：`CUIT`。            |
-| `documentNumber` | string | 是 | 11 位 CUIT（不含连字符）。               |
-
-### 请求
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ar/company", {
-  params: { documentType: "CUIT", documentNumber: "33516727409" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/ar/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CUIT", "documentNumber": "33516727409"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### 响应
-
-#### 200
-
-```json
-{
-    "data": {
-        "businessName": "MERCADOLIBRE S.R.L.",
-        "contractDate": "15-07-1999",
-        "documentNumber": "30703088534",
-        "documentType": "CUIT",
-        "economicActivities": {
-            "mainActivity": [
-                {
-                    "code": "620900 (F-883)",
-                    "description": "SERVICIOS DE INFORMÁTICA N.C.P.",
-                    "startDate": "04/2015"
-                }
-            ],
-            "secondaryActivity": [
-                {
-                    "code": "731009 (F-883)",
-                    "description": "SERVICIOS DE PUBLICIDAD N.C.P.",
-                    "startDate": "12/2014"
-                },
-                {
-                    "code": "649999 (F-883)",
-                    "description": "SERVICIOS DE FINANCIACIÓN Y ACTIVIDADES FINANCIERAS N.C.P.",
-                    "startDate": "12/2014"
-                },
-                {
-                    "code": "829900 (F-883)",
-                    "description": "SERVICIOS EMPRESARIALES N.C.P.",
-                    "startDate": "12/2014"
-                },
-                {
-                    "code": "523090 (F-883)",
-                    "description": "SERVICIOS DE GESTIÓN Y LOGÍSTICA PARA EL TRANSPORTE DE MERCADERÍAS N.C.P.",
-                    "startDate": "08/2017"
-                }
-            ]
-        },
-        "legalForm": "S.R.L."
-    },
-    "signature": {
-        "dateTime": "October 10, 2025 10:26 AM",
-        "message": "Certified by Verifik.co"
-    },
-    "id": "AXR7A"
-}
-```
-
-#### 404
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
 
 ### 说明
 
@@ -163,3 +144,13 @@ print(r.json())
 
 Verifik 是拉丁美洲领先的 identity verification、合规与反欺诈平台。
 我们的 API 自动化 KYC、KYB、AML 与生物识别验证流程，将企业与哥伦比亚、墨西哥、秘鲁、智利、乌拉圭、阿根廷等官方数据源连接。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/company
+```
+
+- Query params: `documentType`, `documentNumber`

@@ -3,131 +3,36 @@
 > Vérification d'identité au Pérou par DNI (v3/pe/cedula).
 > Canonical docs: https://docs.verifik.co/verifik-fr/identity/peru/
 
-L'API de vérification d'identité de Verifik vous permet d'authentifier les citoyens péruviens à partir du Document national d'identité (DNI). Elle est conçue pour fluidifier vos processus KYC (Know Your Customer), prévenir la fraude et vous assurer de respecter sans effort toutes les exigences réglementaires.
-
-Nous avons construit cette intégration pour les entreprises qui ont besoin d'un moyen rapide, sécurisé et automatisé de confirmer la véritable identité de leurs utilisateurs, employés ou clients.
-
-## Que valide cette API ?
-
-Notre API se connecte directement aux registres officiels pour valider :
-
--   **Nom complet et DNI** : prend en charge le *Documento Nacional de Identidad* (DNI).
--   **Données personnelles** : retourne la date de naissance, le sexe, l'état civil et l'adresse (`department`, `province`, `district` et `homeDistrict`).
--   **Correspondance d'identité** : confirme que le nom fourni correspond au numéro DNI.
-
-En vérifiant ces éléments, vous pouvez avoir la certitude que la personne avec qui vous traitez existe et possède un document valide, ce qui réduit considérablement les risques d'usurpation d'identité et de fraude.
-
-## Référence de l'API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v3/pe/cedula
-```
+**GET** `https://api.verifik.co/v3/pe/cedula`
 
-Contrôle standard du **DNI péruvien (v3)** via le RENIEC : valide le **numéro de document** et renvoie les champs d’identité principaux. Utilisez `documentType=DNI` et un `documentNumber` à 8 chiffres. Les champs d'adresse sont `department` (département ou région), `province` (province), `district` (district) et `homeDistrict` (même valeur que `district`). `area` n'est pas renvoyé.
+Contrôle standard du DNI péruvien (v3) via le RENIEC : valide le numéro de document et renvoie les champs d’identité principaux. Utilisez documentType=DNI et un documentNumber à 8 chiffres. Les champs d'adresse sont department (département ou région), province (province), district (district) et homeDistrict (même valeur que district).…
 
-### En-têtes (Headers)
+### Headers
 
-| Nom            | Valeur              |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Paramètres
+### Query Parameters
 
-| Nom              | Type   | Requis  | Description                                              |
-| ---------------- | ------ | ------- | -------------------------------------------------------- |
-| `documentType`   | string | **Oui** | Type de document. Valeur autorisée : `DNI`.              |
-| `documentNumber` | string | **Oui** | Numéro de document de la personne à interroger.          |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Type de document. Valeur autorisée : DNI. |
+| `documentNumber` | `string` | Yes | — | Numéro de document de la personne à interroger. Example: `1234567`. |
 
-### Requête (Request)
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v3/pe/cedula',
-  params: {
-    documentType: 'DNI',
-    documentNumber: '1234567'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <votre_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "DNI",
+  "documentNumber": "1234567"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v3/pe/cedula?documentType=DNI&documentNumber=1234567", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v3/pe/cedula?documentType=DNI&documentNumber=1234567');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v3/pe/cedula?documentType=DNI&documentNumber=1234567")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-### Réponse (Response)
+### Sample Responses
 
 #### 200
 
@@ -190,6 +95,22 @@ task.resume()
 }
 ```
 
+L'API de vérification d'identité de Verifik vous permet d'authentifier les citoyens péruviens à partir du Document national d'identité (DNI). Elle est conçue pour fluidifier vos processus KYC (Know Your Customer), prévenir la fraude et vous assurer de respecter sans effort toutes les exigences réglementaires.
+
+Nous avons construit cette intégration pour les entreprises qui ont besoin d'un moyen rapide, sécurisé et automatisé de confirmer la véritable identité de leurs utilisateurs, employés ou clients.
+
+## Que valide cette API ?
+
+Notre API se connecte directement aux registres officiels pour valider :
+
+-   **Nom complet et DNI** : prend en charge le *Documento Nacional de Identidad* (DNI).
+-   **Données personnelles** : retourne la date de naissance, le sexe, l'état civil et l'adresse (`department`, `province`, `district` et `homeDistrict`).
+-   **Correspondance d'identité** : confirme que le nom fourni correspond au numéro DNI.
+
+En vérifiant ces éléments, vous pouvez avoir la certitude que la personne avec qui vous traitez existe et possède un document valide, ce qui réduit considérablement les risques d'usurpation d'identité et de fraude.
+
+## Référence de l'API
+
 ### Champs de la réponse
 
 | Champ | Valeur typique | Notes |
@@ -232,3 +153,13 @@ Notre service est surveillé 24h/24 et 7j/7 et offre des contrôles d'accès bas
 
 Verifik est une plateforme leader pour la vérification d'identité, la conformité et la prévention de la fraude en Amérique latine.
 Nos API automatisent les processus KYC, KYB, AML et de validation biométrique, en connectant les entreprises à des sources de données officielles en Colombie, au Mexique, au Pérou, au Chili, en Uruguay, en Argentine et au-delà.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/pe/cedula
+```
+
+- Query params: `documentType`, `documentNumber`

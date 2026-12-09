@@ -181,7 +181,7 @@ Standalone APIs let your backend verify a document image, selfie, person, compan
 | :--- | :--- | :--- |
 | **Document Liveness** | [`POST /v2/document-liveness`](/resources/create-a-document-liveness) | Detect screen replays, printed copies, portrait substitutions, and digital tampering with optional AI forensic report |
 | **Biometrics & Face** | [`POST /v2/face-recognition/liveness`](/biometrics/liveness)<br />[`POST /v2/face-recognition/compare`](/biometrics/compare)<br />[`POST /v2/face-recognition/compare-with-liveness`](/biometrics/compare-with-liveness)<br />[`POST /v2/face-recognition/search`](/biometrics/search) | iBeta Level 2 passive liveness, 1:1 face matching, combined compare+liveness, 1:N face search, and ZK [HumanAuthn](/biometrics/humanauthn) |
-| **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/ocr-engines/scan-studio)<br />[`POST /v2/ocr/scan-gpt`](/ocr-engines/scan-gpt)<br />[`POST /v2/ocr/scan-prompt`](/ocr-engines/scan-prompt) | Structured document field extraction, multi-side ID scanning, and prompt-driven extraction |
+| **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/ocr-engines/scan-studio)<br />[`POST /v2/ocr/scan-agent`](/ocr-engines/scan-agent)<br />[`POST /v2/ocr/scan-prompt`](/ocr-engines/scan-prompt) | Structured document field extraction, multi-side ID scanning, and prompt-driven extraction |
 | **Communication OTP** | [`POST /v2/communication/email`](/communication/email-otp)<br />[`POST /v2/communication/sms`](/communication/sms)<br />[`POST /v2/communication/whatsapp`](/communication/whatsapp) | Send one-time verification codes via Email, SMS, or WhatsApp (`authentication` / `flow2`) |
 
 ### Country & Specialist Verification Catalog (240+ Sources)

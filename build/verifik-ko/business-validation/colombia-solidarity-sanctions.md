@@ -3,106 +3,39 @@
 > 협동조합이나 개인의 Supersolidaria 제재를 읽습니다. 단순 미검출은 isSanctioned가 false인 HTTP 200입니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/business-validation/colombia-solidarity-sanctions/
 
-**연대 제재** 조회는 Supersolidaria 제재 게시판을 읽습니다. 번호 또는 이름을 보냅니다. 제재가 있을 때만 `isSanctioned`가 true입니다. 단순 미검출은 HTTP 200이고 `isSanctioned`는 false, `sanctionsCount`는 0, 상태는 `SIN SANCIONES REGISTRADAS`입니다. 이 경로는 그 미검출에 404를 쓰지 않습니다.
-
-## 응답에 포함되는 값
-
-- `isSanctioned`와 `sanctionsCount`
-- `status`
-- `matches`
-
-## 사용 사례
-
-- 자금을 주기 전에 협동조합을 대조합니다.
-- 깨끗한 연대 조회를 200으로 기록합니다.
-- NIT 또는 제재된 이름으로 검색합니다.
-
----
-
-## API 레퍼런스
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/supersolidaria/sanciones
-```
+**GET** `https://api.verifik.co/v2/co/supersolidaria/sanciones`
 
-일치에는 `sanctionsCount`와 `matches`가 있습니다. 단순 미검출은 `isSanctioned`가 false인 HTTP 200입니다.
+일치에는 sanctionsCount와 matches가 있습니다. 단순 미검출은 isSanctioned가 false인 HTTP 200입니다.
 
 ### Headers
 
-| 이름 | 값 | 설명 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | 요청 형식 |
-| Accept | `application/json` | 응답 형식 |
-| Authorization | `Bearer <token>` | 클라이언트 JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 이름 | 유형 | 필수 | 예시 | 설명 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **조건부** | `900123456` | NIT 또는 번호. 별칭 `nit`. |
-| `businessName` | string | **조건부** | `EJEMPLO SAS` | 이름. 별칭 `companyName`, `fullName`. |
-| `documentType` | string | 아니오 | `NIT` | 선택: `NIT`, `CC`, `CE`, `PAS`, `TI`. |
+| `documentNumber` | `string` | Conditional | — | NIT 또는 번호. 별칭 nit. Example: `900123456`. |
+| `businessName` | `string` | Conditional | — | 이름. 별칭 companyName, fullName. Example: `EJEMPLO SAS`. |
+| `documentType` | `string` | No | — | 선택: NIT, CC, CE, PAS, TI. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/supersolidaria/sanciones",
-  params: {
-    documentNumber: "900555111",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentNumber": "900555111",
+  "businessName": "EJEMPLO SAS",
+  "documentType": "NIT"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/supersolidaria/sanciones"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "900555111",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/supersolidaria/sanciones?documentNumber=900555111" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (레코드 있음)
 
@@ -167,7 +100,23 @@ curl -X GET "https://api.verifik.co/v2/co/supersolidaria/sanciones?documentNumbe
 }
 ```
 
+**연대 제재** 조회는 Supersolidaria 제재 게시판을 읽습니다. 번호 또는 이름을 보냅니다. 제재가 있을 때만 `isSanctioned`가 true입니다. 단순 미검출은 HTTP 200이고 `isSanctioned`는 false, `sanctionsCount`는 0, 상태는 `SIN SANCIONES REGISTRADAS`입니다. 이 경로는 그 미검출에 404를 쓰지 않습니다.
+
+## 응답에 포함되는 값
+
+- `isSanctioned`와 `sanctionsCount`
+- `status`
+- `matches`
+
+## 사용 사례
+
+- 자금을 주기 전에 협동조합을 대조합니다.
+- 깨끗한 연대 조회를 200으로 기록합니다.
+- NIT 또는 제재된 이름으로 검색합니다.
+
 ---
+
+## API 레퍼런스
 
 ### 참고
 
@@ -189,3 +138,13 @@ curl -X GET "https://api.verifik.co/v2/co/supersolidaria/sanciones?documentNumbe
 | 알 수 없는 값 | `documentNumber: "800000111"` | isSanctioned가 false인 200. 단순 미검출은 404가 아닙니다. |
 
 401 when the bearer token is missing or rejected.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/supersolidaria/sanciones
+```
+
+- Query params: `documentNumber`, `businessName`, `documentType`

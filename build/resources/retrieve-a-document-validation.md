@@ -1,140 +1,60 @@
 # Retrieve a Document Validation
 
 > Retrieve a specific document validation record using its unique identifier
-
 > Canonical docs: https://docs.verifik.co/resources/retrieve-a-document-validation/
+
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/document-validations/{id}`
 
-With this service, you can bring all Document Validations that you have created or if you only want one, you can specify the ID of the document validation and the endpoint will return only the selected validation.
+Fetch a single Document Validation record by its unique ObjectId, including OCR extraction results, presigned image URLs (governed by Data Retention), validation status, and optional populated relationships.
+
+- Free read call (0 credits)
+- Supports populates[]
 
 ### Headers
 
-#### Content-Type
-Type: String
-Required: Yes
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-`application/json`
+### Path Parameters
 
-#### Authorization
-Type: String
-Required: Yes
-
-`Bearer <token>`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Unique ObjectId of the Document Validation to retrieve. Example: `document_validation_123456789`. |
 
 ### Query Parameters
 
-#### `id`
-Type: string
-Required: Yes
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `populates[]` | `string[]` | No | — | Optional related objects to expand (`appRegistration`, `projectFlow`). Values: `appRegistration`, `projectFlow`. |
 
-ID of the Document Validation that you want to bring the information.
+### Example Path Parameters
 
-#### `populates[]`
-Type: string
-Required: No
-
-Options: `appRegistration`, `projectFlow`
-
-### Request
-
-#### Node.js
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/document-validations/document_validation_123456789',
-  params: {
-    'populates[]': ['appRegistration', 'projectFlow']
-  },
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "id": "document_validation_123456789"
 }
 ```
 
-#### Python
+### Example Query
 
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-}
-
-conn.request("GET", "/v2/document-validations/document_validation_123456789?populates[]=appRegistration&populates[]=projectFlow", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/document-validations/document_validation_123456789', [
-  'headers' => [
-    'Content-Type' => 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ],
-  'query' => [
-    'populates[]' => ['appRegistration', 'projectFlow']
+```json
+{
+  "populates[]": [
+    "appRegistration",
+    "projectFlow"
   ]
-]);
-
-echo $response->getBody();
-```
-
-#### Go
-
-```go
-package main
-
-import (
-  "fmt"
-  "net/http"
-  "io/ioutil"
-)
-
-func main() {
-  url := "https://api.verifik.co/v2/document-validations/document_validation_123456789?populates[]=appRegistration&populates[]=projectFlow"
-
-  req, _ := http.NewRequest("GET", url, nil)
-
-  req.Header.Add("Content-Type", "application/json")
-  req.Header.Add("Authorization", "Bearer <your_token>")
-
-  res, _ := http.DefaultClient.Do(req)
-
-  defer res.Body.Close()
-  body, _ := ioutil.ReadAll(res.Body)
-
-  fmt.Println(string(body))
 }
 ```
 
-### Response
+### Sample Responses
 
-#### 200
+#### 200 OK
+
+Complete Document Validation record with OCR extraction and populated relations.
 
 ```json
 {
@@ -146,10 +66,9 @@ func main() {
       "email": "user@example.com",
       "status": "completed"
     },
-    "backUrl": "https://example.com/back",
+    "backUrl": "https://storage.verifik.co/back.jpg?X-Amz-Signature=...",
     "client": "client_123456789",
     "country": "US",
-    "createdAt": "2024-01-15T10:30:00Z",
     "documentData": {
       "firstName": "John",
       "lastName": "Doe",
@@ -157,11 +76,7 @@ func main() {
       "birthDate": "1999-01-15"
     },
     "documentType": "id",
-    "frontUrl": "https://example.com/front",
-    "images": {
-      "frontImage": "base64_encoded_image",
-      "backImage": "base64_encoded_image"
-    },
+    "frontUrl": "https://storage.verifik.co/front.jpg?X-Amz-Signature=...",
     "ocrResults": {
       "confidence": 0.95,
       "rawText": "US DRIVER LICENSE..."
@@ -172,12 +87,9 @@ func main() {
       "name": "Example Flow",
       "type": "onboarding"
     },
-    "status": "completed",
-    "updatedAt": "2024-01-15T10:32:00Z",
-    "validationResults": {
-      "documentAuthenticity": "passed",
-      "dataConsistency": "passed"
-    }
+    "status": "ACTIVE",
+    "createdAt": "2024-01-15T10:30:00Z",
+    "updatedAt": "2024-01-15T10:32:00Z"
   },
   "signature": {
     "dateTime": "April 11, 2023 12:25 PM",
@@ -186,7 +98,7 @@ func main() {
 }
 ```
 
-#### 404
+#### 404 Not Found
 
 ```json
 {
@@ -195,16 +107,13 @@ func main() {
 }
 ```
 
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/document-validations/{id}
 ```
 
-### Features
-
-- **Retrieval by ID**: Get a specific document validation using its unique ID
-- **Complete Information**: Includes all document validation process details
-- **Document Data**: Information extracted from the document (name, number, birth date)
-- **OCR Results**: Confidence and extracted text from optical character recognition
-- **Images**: Front and back document images in base64
-- **Related Data**: Application registration and project flow information
-- **Validation Results**: Document authenticity and data consistency
-- **Multiple Languages**: Support for JavaScript, Python, PHP, and Swift
-- **Error Handling**: Detailed error responses for different scenarios
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Path params: `id` (required). Query params: `populates[]` (`appRegistration`, `projectFlow`).

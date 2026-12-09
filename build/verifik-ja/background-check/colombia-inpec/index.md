@@ -3,132 +3,38 @@
 > コロンビア国家刑務所・矯正機関（INPEC）の管理下で身柄拘束されている人の照会を行います。
 > Canonical docs: https://docs.verifik.co/verifik-ja/background-check/colombia-inpec/
 
-## API リファレンス
+### Endpoint
 
-### エンドポイント
-
-```
-https://api.verifik.co/v2/co/inpec
-```
+**GET** `https://api.verifik.co/v2/co/inpec`
 
 INPEC（コロンビア国家刑務所・矯正機関）が管理する施設における個人の現在の収容状態を検証するサービスです。本エンドポイントは、対象者が INPEC の管理する拘禁施設に現に身柄を拘束されているかを検証し、法的状態、収容形態、収容施設、刑務システム内の固有識別番号などの詳細情報を提供します。
 
-本サービスは、司法当局、法執行機関、国家統制機関、および法的・安全保障・デューデリジェンス目的でコロンビアの刑務システム内の対象者の現状を確認する必要のある認可機関向けに設計されています。
+### Headers
 
-### ヘッダー
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+### Query Parameters
 
-### パラメーター
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 文書タイプ。許可される値: CC, CE。 |
+| `documentNumber` | `string` | Yes | — | 照会対象者の文書番号。スペースやドットを含めずに入力してください。 Example: `80086615`. |
+| `firstSurname` | `string` | Yes | — | 照会対象者の第一姓。 Example: `MURCIA`. |
 
-> **INFO**
-対応する **文書タイプ** とそれぞれの必須パラメーターの一覧については、[文書タイプ](/background-check/document-types) ガイドをご参照ください。
+### Example Query
 
-| 名前             | 型     | 必須 | 説明                                                                       |
-| ---------------- | ------ | ---- | -------------------------------------------------------------------------- |
-| `documentType`   | string | はい | 文書タイプ。許可される値: CC, CE。                                         |
-| `documentNumber` | string | はい | 照会対象者の文書番号。スペースやドットを含めずに入力してください。         |
-| `firstSurname`   | string | はい | 照会対象者の第一姓。                                                       |
-
-### リクエスト
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/co/inpec',
-  params: {
-    documentType: 'CC',
-    documentNumber: '80086615',
-    firstSurname: 'MURCIA'
-  },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "80086615",
+  "firstSurname": "MURCIA"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "Bearer <your_token>"
-}
-
-conn.request("GET", "/v2/co/inpec?documentType=CC&documentNumber=80086615&firstSurname=MURCIA", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-import Foundation
-
-let headers = [
-  "Accept": "application/json",
-  "Authorization": "Bearer <your_token>"
-]
-
-let request = NSMutableURLRequest(url: NSURL(string: "https://api.verifik.co/v2/co/inpec?documentType=CC&documentNumber=80086615&firstSurname=MURCIA")! as URL,
-                                        cachePolicy: .useProtocolCachePolicy,
-                                    timeoutInterval: 10.0)
-request.httpMethod = "GET"
-request.allHTTPHeaderFields = headers
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/co/inpec?documentType=CC&documentNumber=80086615&firstSurname=MURCIA', [
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200 - 該当あり
 
@@ -205,6 +111,11 @@ echo $response->getBody();
 }
 ```
 
+> **INFO**
+対応する **文書タイプ** とそれぞれの必須パラメーターの一覧については、[文書タイプ](/background-check/document-types) ガイドをご参照ください。
+
+## API リファレンス
+
 ### レスポンスフィールド
 
 #### Data オブジェクト
@@ -245,3 +156,13 @@ echo $response->getBody();
 - **セキュリティスクリーニング**: 雇用やセキュリティクリアランスのための情報を検証します。
 - **家族による確認**: 親族による拘禁状況の確認を可能にします。
 - **コンプライアンス確認**: 機微なポジションに関する規制遵守を確保します。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/inpec
+```
+
+- Query params: `documentType`, `documentNumber`, `firstSurname`

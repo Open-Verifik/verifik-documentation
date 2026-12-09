@@ -43,7 +43,7 @@ flowchart LR
 
 | 集成入口 | 访问地址 | 适用场景 |
 | --- | --- | --- |
-| **Smart-Agent 门户** | `https://ai.verifik.co` | 交互式模板编辑器、预设图库、批次监控、报告查看器，以及内置的 **Developer & AI Agent Kit**（`API & AI Agent` / `API / MCP`）。 |
+| **Smart-Agent 门户** | [ai.verifik.co/smart-reports/builder](https://ai.verifik.co/smart-reports/builder) | 交互式模板编辑器、预设图库、批次监控、报告查看器，以及内置的 **Developer & AI Agent Kit**（`API & AI Agent` / `API / MCP`）。 |
 | **无头 REST API** | `https://api.verifik.co/v2/...` `https://ai.verifik.co/v2/...` | 后端服务、自动化 KYC/KYB/车队流水线、基于 Webhook 驱动的 PDF 生成以及无需浏览器界面的大批量文件处理。 |
 | **Streamable HTTP MCP 服务器** | `https://ai.verifik.co/mcp` `https://ai.verifik.co/api/mcp` | 自主 AI 智能体（Claude Desktop、Cursor、Windsurf、ChatGPT Agents 及自定义 JSON-RPC 2.0 MCP 客户端）直接调用 10 个 `smart_report_*` 工具。 |
 

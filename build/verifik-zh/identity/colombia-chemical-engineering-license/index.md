@@ -3,105 +3,37 @@
 > 按证件号码或执照号查询哥伦比亚 CPIQ 化学工程执照。只发送姓名会被拒绝。
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity/colombia-chemical-engineering-license/
 
-**CPIQ 执照**查询读取 Consejo Profesional de Ingeniería Química。发送 `documentNumber` 或 `licenseNumber`。该模块不按姓名检索：只发送 `fullName` 会返回 HTTP 409，代码 `MissingParameter`，消息为 `Either documentNumber or licenseNumber must be provided`。命中包含执照、决议、状态和处分字段。
-
-## 调用返回的内容
-
-- `licenseNumber` 与 `resolutionNumber`
-- `status` 与 `isActive`
-- `sanctionType` 与 `hasSanctions`
-
-## 使用场景
-
-- 用身份证或 CPIQ 执照核验化学工程师。
-- 在到达理事会之前拒绝仅姓名的检索。
-- 读取理事会公布的处分日期。
-
----
-
-## API 参考
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/cpiq
-```
+**GET** `https://api.verifik.co/v2/co/cpiq`
 
-命中包含 `fullName`、`licenseNumber`、`resolutionNumber`、`status`、`sanctionType`、`isRegistered` 和 `hasSanctions`。CPIQ 没有记录时为 404 `NotFound`。
+命中包含 fullName、licenseNumber、resolutionNumber、status、sanctionType、isRegistered 和 hasSanctions。CPIQ 没有记录时为 404 NotFound。
 
 ### Headers
 
-| 名称 | 值 | 说明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | 请求格式 |
-| Accept | `application/json` | 响应格式 |
-| Authorization | `Bearer <token>` | 客户端 JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 名称 | 类型 | 必填 | 示例 | 说明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **条件必填** | `79876543` | 身份号码。省略 `licenseNumber` 时必填。只发送 `fullName` 会返回 409。 |
-| `licenseNumber` | string | **条件必填** | `PQ-10293` | CPIQ 专业执照号。省略 `documentNumber` 时必填。 |
+| `documentNumber` | `string` | Conditional | — | 身份号码。省略 licenseNumber 时必填。只发送 fullName 会返回 409。 Example: `79876543`. |
+| `licenseNumber` | `string` | Conditional | — | CPIQ 专业执照号。省略 documentNumber 时必填。 Example: `PQ-10293`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/cpiq",
-  params: {
-    documentNumber: "79876543",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentNumber": "79876543",
+  "licenseNumber": "PQ-10293"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/cpiq"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "79876543",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/cpiq?documentNumber=79876543" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200（找到记录）
 
@@ -160,7 +92,23 @@ curl -X GET "https://api.verifik.co/v2/co/cpiq?documentNumber=79876543" \
 }
 ```
 
+**CPIQ 执照**查询读取 Consejo Profesional de Ingeniería Química。发送 `documentNumber` 或 `licenseNumber`。该模块不按姓名检索：只发送 `fullName` 会返回 HTTP 409，代码 `MissingParameter`，消息为 `Either documentNumber or licenseNumber must be provided`。命中包含执照、决议、状态和处分字段。
+
+## 调用返回的内容
+
+- `licenseNumber` 与 `resolutionNumber`
+- `status` 与 `isActive`
+- `sanctionType` 与 `hasSanctions`
+
+## 使用场景
+
+- 用身份证或 CPIQ 执照核验化学工程师。
+- 在到达理事会之前拒绝仅姓名的检索。
+- 读取理事会公布的处分日期。
+
 ---
+
+## API 参考
 
 ### 说明
 
@@ -182,3 +130,13 @@ curl -X GET "https://api.verifik.co/v2/co/cpiq?documentNumber=79876543" \
 | 未知的值 | `documentNumber: "000000000"` | CPIQ 没有记录时为 404 NotFound。 |
 
 401 when the bearer token is missing or rejected.
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cpiq
+```
+
+- Query params: `documentNumber`, `licenseNumber`

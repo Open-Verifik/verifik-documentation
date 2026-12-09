@@ -3,7 +3,11 @@ id: costa-rica
 title: Entreprise costaricienne (NITE)
 description: Recherche KYB au Costa Rica via GET /v2/cr/company avec documentType NITE et documentNumber.
 slug: /business-validation/costa-rica
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,12 +23,123 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Vérification d'entreprise au Costa Rica
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/cr/company"
+	title="Entreprise costaricienne (NITE)"
+	summary="Utilisez cet endpoint pour confirmer les enregistrements NITE (*Número de Identificación Tributaria de Empresas*) des entités juridiques costariciennes. Transmettez documentType NITE et le documentNumber de la société ; la réponse retourne les identifiants commerciaux enregistrés et les champs associés pour le KYB et l'onboarding."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Type de document. Valeur autorisée : NITE.",
+			"example": "NITE"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Identifiant de la société.",
+			"example": "3101122876"
+		}
+	]}
+	sampleQuery={{"documentType":"NITE","documentNumber":"3101122876"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"businessName": "ENLACES CASUALES COSTA RICA SOCIEDAD ANONIMA",
+					"documentNumber": "3101122876",
+					"documentType": "NITE"
+				},
+				"signature": {
+					"dateTime": "October 10, 2025 5:18 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "U6IYC"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of: [NITE]"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 (2)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber\n"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409 (3)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentType\n"
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-5",
+			"label": "401",
+			"body": {
+				"message": "Authentication required",
+				"code": "UNAUTHORIZED"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-6",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 L'API de vérification d'entreprise de Verifik vous permet d'authentifier les sociétés costariciennes à partir des données officielles du gouvernement. Elle est conçue pour fluidifier vos processus KYB (Know Your Business), prévenir la fraude et vous assurer de respecter sans effort toutes les exigences réglementaires.
 
@@ -41,177 +156,6 @@ Notre API se connecte directement aux registres officiels pour valider :
 En vérifiant ces éléments, vous pouvez avoir la certitude que la société avec laquelle vous traitez est légitime et dûment enregistrée, ce qui réduit considérablement les risques de fraude et garantit votre conformité.
 
 ## Référence de l'API
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/cr/company
-```
-
-Utilisez cet endpoint pour confirmer les enregistrements **NITE** (*Número de Identificación Tributaria de Empresas*) des entités juridiques costariciennes. Transmettez **`documentType`** `NITE` et le **`documentNumber`** de la société ; la réponse retourne les identifiants commerciaux enregistrés et les champs associés pour le **KYB** et l'onboarding.
-
-### En-têtes (Headers)
-
-| Nom            | Valeur              |
-| -------------- | ------------------- |
-| Accept         | `application/json`  |
-| Authorization  | `Bearer <token>`    |
-
-### Paramètres
-
-| Nom              | Type   | Requis  | Description                                         |
-| ---------------- | ------ | ------- | --------------------------------------------------- |
-| `documentType`   | string | **Oui** | Type de document. Valeur autorisée : `NITE`.        |
-| `documentNumber` | string | **Oui** | Identifiant de la société.                          |
-
-### Requête (Request)
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/cr/company", {
-  params: { documentType: "NITE", documentNumber: "3101122876" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/cr/company");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentType" => "NITE",
-    "documentNumber" => "3101122876"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/cr/company?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/cr/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "NITE", "documentNumber": "3101122876"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/cr/company?documentType=NITE&documentNumber=3101122876"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Réponse (Response)
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "businessName": "ENLACES CASUALES COSTA RICA SOCIEDAD ANONIMA",
-    "documentNumber": "3101122876",
-    "documentType": "NITE"
-  },
-  "signature": {
-    "dateTime": "October 10, 2025 5:18 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "U6IYC"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [NITE]"
-}
-```
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n"
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-    "code": "InternalServerError",
-    "message": "Server error."
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notes
 
@@ -248,3 +192,15 @@ Notre service est surveillé 24h/24 et 7j/7 et offre des contrôles d'accès bas
 Verifik est une plateforme leader pour la vérification d'identité, la conformité et la prévention de la fraude en Amérique latine.
 Nos API automatisent les processus KYC, KYB, AML et de validation biométrique, en connectant les entreprises à des sources de données officielles en Colombie, au Mexique, au Pérou, au Chili, en Uruguay, en Argentine, au Brésil, au Costa Rica et au-delà.
 
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cr/company
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

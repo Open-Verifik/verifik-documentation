@@ -3,107 +3,39 @@
 > Criba funcionarios de partidos políticos de Colombia.
 > Canonical docs: https://docs.verifik.co/verifik-es/background-check/colombia-pep-political-parties/
 
-Criba funcionarios de partidos políticos de Colombia.
-
-## Qué devuelve la llamada
-
-- `isPEP`
-- `matches`
-- `fullName` y `documentNumber`
-- `matches` vacío en una ausencia limpia
-
-## Casos de uso
-
-- Criba un directorio PEP de Colombia antes del alta.
-- Guarde a quien no está listado como HTTP 200.
-- Busque por nombre o por número de documento.
-
----
-
-## Referencia de la API
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/pep/partidos-politicos
-```
+**GET** `https://api.verifik.co/v2/co/pep/partidos-politicos`
 
-Un acierto pone `isPEP` en true. Quien simplemente no está en este directorio es HTTP 200 con `isPEP` en false y `matches` vacío. Esa ausencia no es 404.
+Un acierto pone isPEP en true. Quien simplemente no está en este directorio es HTTP 200 con isPEP en false y matches vacío. Esa ausencia no es 404.
 
 ### Headers
 
-| Nombre | Valor | Descripción |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato de la solicitud |
-| Accept | `application/json` | Formato de la respuesta |
-| Authorization | `Bearer <tu_token>` | JWT del cliente |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <tutoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Nombre | Tipo | Requerido | Ejemplo | Descripción |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | string | **Condicional** | `MARIA LOPEZ` | Nombre. Basta por sí solo. También se aceptan `partyName`, `entityName` o `country` cuando el directorio los tiene. |
-| `documentNumber` | string | **Condicional** | `80123456` | Identificador de 4 a 30 caracteres. |
-| `documentType` | string | No | `CC` | Opcional: `CC`, `NIT`, `CE`, `PAS`, `TI`, `CD`. |
+| `fullName` | `string` | Conditional | — | Nombre. Basta por sí solo. También se aceptan partyName, entityName o country cuando el directorio los tiene. Example: `MARIA LOPEZ`. |
+| `documentNumber` | `string` | Conditional | — | Identificador de 4 a 30 caracteres. Example: `80123456`. |
+| `documentType` | `string` | No | — | Opcional: CC, NIT, CE, PAS, TI, CD. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/pep/partidos-politicos",
-  params: {
-    fullName: "MARIA LOPEZ",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "fullName": "MARIA LOPEZ",
+  "documentNumber": "80123456",
+  "documentType": "CC"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/pep/partidos-politicos"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "fullName": "MARIA LOPEZ",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/pep/partidos-politicos?fullName=MARIA%20LOPEZ" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Registro encontrado)
 
@@ -169,7 +101,24 @@ curl -X GET "https://api.verifik.co/v2/co/pep/partidos-politicos?fullName=MARIA%
 }
 ```
 
+Criba funcionarios de partidos políticos de Colombia.
+
+## Qué devuelve la llamada
+
+- `isPEP`
+- `matches`
+- `fullName` y `documentNumber`
+- `matches` vacío en una ausencia limpia
+
+## Casos de uso
+
+- Criba un directorio PEP de Colombia antes del alta.
+- Guarde a quien no está listado como HTTP 200.
+- Busque por nombre o por número de documento.
+
 ---
+
+## Referencia de la API
 
 ### Notas
 
@@ -191,3 +140,13 @@ curl -X GET "https://api.verifik.co/v2/co/pep/partidos-politicos?fullName=MARIA%
 | Valor desconocido | `fullName: "CLEAN NAME"` | 200 con isPEP en false. La ausencia limpia no es 404. |
 
 401 when the bearer token is missing or rejected.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/pep/partidos-politicos
+```
+
+- Query params: `fullName`, `documentNumber`, `documentType`

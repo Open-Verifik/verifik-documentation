@@ -3,102 +3,37 @@
 > Screen individuals and entities against U.S. Securities and Exchange Commission enforcement actions, trading suspensions, and the PAUSE alert list.
 > Canonical docs: https://docs.verifik.co/verifik-zh/background-check/international/sec-sanctions/
 
-The **U.S. Securities and Exchange Commission (SEC)** is the federal regulatory body responsible for protecting investors, maintaining fair, orderly, and efficient markets, and facilitating capital formation.
-
-The SEC enforcement registry tracks civil injunctive actions, administrative proceedings, trading suspensions, and the **PAUSE list** (*Public Alert: Unregistered Soliciting Entities*), which identifies entities falsely claiming to be registered or licensed in the U.S.
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/sec
-```
+**GET** `https://api.verifik.co/v2/sec`
 
-*Alias route:* `GET https://api.verifik.co/v2/sec-sanctions`
+*Alias route:* GET https://api.verifik.co/v2/sec-sanctions
 
 ### Headers
 
-| Name          | Value              | Description |
-| ------------- | ------------------ | ----------- |
-| Content-Type  | `application/json` | Request format |
-| Accept        | `application/json` | Response format |
-| Authorization | `Bearer <token>`   | Client JWT authentication token |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Parameter | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `fullName` | string | **Conditional** | Individual name (executive, broker, advisor) or registered legal entity name. Required if document parameters are not provided. |
-| `documentNumber` | string | **Conditional** | Tax identification number or corporate registration code. Required if fullName is not provided. |
-| `documentType` | string | No | Document type (e.g., `EIN`, `PAS`, `CC`). Default: `CC`. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `fullName` | `string` | Conditional | — | Individual name (executive, broker, advisor) or registered legal entity name. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | Tax identification number or corporate registration code. Required if fullName is not provided. |
+| `documentType` | `string` | No | `CC` | Document type (e.g., EIN, PAS, CC). Default: CC. |
 
-### Use Cases
+### Example Query
 
-- **Capital Markets Due Diligence:** Screen broker-dealers, investment advisors, and fund managers prior to institutional onboarding.
-- **Investor Protection:** Identify solicitations originating from unregistered entities on the SEC PAUSE list.
-- **M&A Executive Screening:** Ensure target company officers and directors have no active SEC disqualifications or penny stock bars.
-
----
-
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/sec",
-  params: {
-    fullName: "MARIA ELENA LOPEZ GARCIA",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "fullName": "MARIA ELENA LOPEZ GARCIA"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/sec"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>"
-}
-params = {
-    "fullName": "MARIA ELENA LOPEZ GARCIA"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/sec?fullName=MARIA%20ELENA%20LOPEZ%20GARCIA" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Enforcement Record Found)
 
@@ -157,6 +92,20 @@ curl -X GET "https://api.verifik.co/v2/sec?fullName=MARIA%20ELENA%20LOPEZ%20GARC
 }
 ```
 
+The **U.S. Securities and Exchange Commission (SEC)** is the federal regulatory body responsible for protecting investors, maintaining fair, orderly, and efficient markets, and facilitating capital formation.
+
+The SEC enforcement registry tracks civil injunctive actions, administrative proceedings, trading suspensions, and the **PAUSE list** (*Public Alert: Unregistered Soliciting Entities*), which identifies entities falsely claiming to be registered or licensed in the U.S.
+
+---
+
+## API Reference
+
+### Use Cases
+
+- **Capital Markets Due Diligence:** Screen broker-dealers, investment advisors, and fund managers prior to institutional onboarding.
+- **Investor Protection:** Identify solicitations originating from unregistered entities on the SEC PAUSE list.
+- **M&A Executive Screening:** Ensure target company officers and directors have no active SEC disqualifications or penny stock bars.
+
 ---
 
 ## Sandbox Probes
@@ -165,3 +114,13 @@ curl -X GET "https://api.verifik.co/v2/sec?fullName=MARIA%20ELENA%20LOPEZ%20GARC
 | :--- | :--- | :--- |
 | Odd Document `10000001` | `/v2/sec` | SEC record found (`foundInSEC: true`). |
 | Even Document `10000002` | `/v2/sec` | Clean record (`foundInSEC: false`). |
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/sec
+```
+
+- Query params: `fullName`, `documentNumber`, `documentType`

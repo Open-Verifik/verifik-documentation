@@ -4,6 +4,7 @@ title: 🌐 IP Geolocation Lookup
 description: Geolocate an IPv4 or IPv6 address via GET /v2/ip-lookup. Returns country, region, city, ISP/ASN, and coordinates.
 sidebar_label: 🌐 IP Geolocation Lookup
 slug: /identity/ip-lookup
+hide_table_of_contents: true
 keywords:
   - v2/ip-lookup
   - /v2/ip-lookup
@@ -19,119 +20,102 @@ keywords:
   - /ip-lookup
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### Endpoint
+# 🌐 IP Geolocation Lookup
 
-```
-https://api.verifik.co/v2/ip-lookup
-```
-
-The IP Geolocation Lookup service geolocates an **IPv4 or IPv6 address** and returns country, region, city, ISP/ASN, coordinates, and timezone data. Use it for **fraud screening**, **access control**, and **risk scoring** when IP context is allowed in your workflow.
-
-Typical fields include **`country`**, **`countryCode`**, **`region`**, **`regionName`**, **`city`**, **`zip`**, **`lat`**, **`lon`**, **`timezone`**, **`isp`**, **`org`**, and **`as`**.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `ip` | string | Yes | IPv4 or IPv6 address to geolocate. |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ip-lookup", {
-  params: { ip: "8.8.8.8" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/ip-lookup"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"ip": "8.8.8.8"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "country": "United States",
-    "countryCode": "US",
-    "region": "CA",
-    "regionName": "California",
-    "city": "Mountain View",
-    "zip": "94043",
-    "lat": 37.4056,
-    "lon": -122.0775,
-    "timezone": "America/Los_Angeles",
-    "isp": "Google LLC",
-    "org": "Google Public DNS",
-    "as": "AS15169 Google LLC"
-  },
-  "signature": {
-    "dateTime": "January 16, 2024 3:44 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "\"ip\" is required"
-}
-```
-
-  </TabItem>
-</Tabs>
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ip-lookup"
+	title="🌐 IP Geolocation Lookup"
+	summary="The IP Geolocation Lookup service geolocates an IPv4 or IPv6 address and returns country, region, city, ISP/ASN, coordinates, and timezone data. Use it for fraud screening, access control, and risk scoring when IP context is allowed in your workflow."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "ip",
+			"type": "string",
+			"required": true,
+			"description": "IPv4 or IPv6 address to geolocate.",
+			"example": "8.8.8.8"
+		}
+	]}
+	sampleQuery={{"ip":"8.8.8.8"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"country": "United States",
+					"countryCode": "US",
+					"region": "CA",
+					"regionName": "California",
+					"city": "Mountain View",
+					"zip": "94043",
+					"lat": 37.4056,
+					"lon": -122.0775,
+					"timezone": "America/Los_Angeles",
+					"isp": "Google LLC",
+					"org": "Google Public DNS",
+					"as": "AS15169 Google LLC"
+				},
+				"signature": {
+					"dateTime": "January 16, 2024 3:44 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "\"ip\" is required"
+			}
+		}
+	]}
+/>
 
 ### Notes
 
 - **Sandbox mode:** `8.8.8.8` returns a fixed US demo row; `192.168.100.1`–`192.168.100.10` return Colombia fixtures; `192.168.100.99` returns **404**.
 - Upstream **availability** may vary; outages can return **5xx** errors.
 - Treat results as **network / location** signals under your privacy and fraud policies.
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ip-lookup
+```
+
+- Query params: `ip`
+
+</details>

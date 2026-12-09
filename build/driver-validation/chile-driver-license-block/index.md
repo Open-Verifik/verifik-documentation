@@ -3,119 +3,36 @@
 > Query the Chile Registro Civil nationwide driver-license block register by RUN: check if a driver license is blocked, holder name, and block details for fleet and KYC compliance.
 > Canonical docs: https://docs.verifik.co/driver-validation/chile-driver-license-block/
 
-Query the **Servicio de Registro Civil e Identificación** nationwide driver-license block register by RUN.
-
-Unlike municipal portals which only cover a single commune, this endpoint provides **nationwide coverage** of driver-license blocks and suspensions ordered by courts or civil authorities across Chile.
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/cl/driver-license/block
-```
+**GET** `https://api.verifik.co/v2/cl/driver-license/block`
+
+Query the Chile Registro Civil nationwide driver-license block register by RUN: check if a driver license is blocked, holder name, and block details for fleet and KYC compliance.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| ---- | ---- | -------- | ----------- | ------- |
-| `documentNumber` | string | **Yes** | Chilean RUN with check digit (DV). Dots and dashes are optional (`18.347.440-5` or `18347440-5`). The check digit must be valid. | `18347440-5` |
-| `force` | boolean | No | Optional boolean or `1`/`true` to bypass server cache and query Registro Civil upstream. | `false` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | Chilean RUN with check digit (DV). Dots and dashes are optional (18.347.440-5 or 18347440-5). The check digit must be valid. |
+| `force` | `boolean` | No | — | Optional boolean or 1/true to bypass server cache and query Registro Civil upstream. Example: `false`. |
 
-### Request
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/cl/driver-license/block',
-  params: {
-    documentNumber: '18347440-5'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response?.data || error.message);
+```json
+{
+  "documentNumber": "18347440-5",
+  "force": "false"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/cl/driver-license/block"
-params = {"documentNumber": "18347440-5"}
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <token>"
-}
-
-response = requests.get(url, params=params, headers=headers)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/cl/driver-license/block?documentNumber=18347440-5" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <token>"
-```
-
-#### PHP
-
-```php
-<?php
-$curl = curl_init();
-
-curl_setopt_array($curl, array(
-  CURLOPT_URL => "https://api.verifik.co/v2/cl/driver-license/block?documentNumber=18347440-5",
-  CURLOPT_RETURNTRANSFER => true,
-  CURLOPT_HTTPHEADER => array(
-    "Accept: application/json",
-    "Authorization: Bearer <token>"
-  ),
-));
-
-$response = curl_exec($curl);
-curl_close($curl);
-echo $response;
-?>
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/cl/driver-license/block?documentNumber=18347440-5")!)
-request.httpMethod = "GET"
-request.setValue("application/json", forHTTPHeaderField: "Accept")
-request.setValue("Bearer <token>", forHTTPHeaderField: "Authorization")
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  if let data = data {
-    print(String(data: data, encoding: .utf8)!)
-  }
-}
-task.resume()
-```
-
-### Response
+### Sample Responses
 
 #### 200 (No Block)
 
@@ -170,8 +87,6 @@ task.resume()
 }
 ```
 
-A **404** means the queried RUN does not have any driver license record in the Registro Civil database.
-
 #### 409 (Invalid Check Digit)
 
 ```json
@@ -180,8 +95,6 @@ A **404** means the queried RUN does not have any driver license record in the R
   "message": "documentNumber has a check digit (DV) that does not match the RUN/RUT. Send the number with the correct check digit, or without it."
 }
 ```
-
-When a check digit is supplied that fails Modulo 11 validation, the API returns an uncharged `409` before calling the upstream registry.
 
 #### 409 (Missing Check Digit)
 
@@ -192,6 +105,10 @@ When a check digit is supplied that fails Modulo 11 validation, the API returns 
 }
 ```
 
+Query the **Servicio de Registro Civil e Identificación** nationwide driver-license block register by RUN.
+
+Unlike municipal portals which only cover a single commune, this endpoint provides **nationwide coverage** of driver-license blocks and suspensions ordered by courts or civil authorities across Chile.
+
 ## Features
 
 - **Nationwide Registry**: Official data from Chile's Registro Civil e Identificación.
@@ -199,3 +116,13 @@ When a check digit is supplied that fails Modulo 11 validation, the API returns 
 - **Holder Verification**: Returns the full legal name registered with the driver credential.
 - **Block Metadata**: Includes court order date, block type, and reason when an active restriction is in place.
 - **Check-Digit Protection**: Automatic Modulo-11 verification prevents upstream query waste and guards against data-entry typos without charging credits.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/driver-license/block
+```
+
+- Query params: `documentNumber`, `force`

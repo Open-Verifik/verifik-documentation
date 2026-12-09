@@ -3,112 +3,36 @@
 > Validez les sociétés équatoriennes avec l'API KYB de Verifik. Connectez-vous aux sources officielles et vérifiez les données d'entreprise en quelques secondes.
 > Canonical docs: https://docs.verifik.co/verifik-fr/business-validation/ecuador/
 
-L'API de vérification d'entreprise de Verifik vous permet d'authentifier les sociétés équatoriennes à partir des données officielles du gouvernement. Elle est conçue pour fluidifier vos processus KYB (Know Your Business), prévenir la fraude et vous assurer de respecter les exigences réglementaires.
-
-Nous avons construit cette intégration pour les entreprises qui ont besoin d'un moyen rapide, sécurisé et automatisé de confirmer la légitimité de sociétés, partenaires ou fournisseurs.
-
-## Que valide cette API ?
-
-Notre API se connecte directement aux registres officiels pour valider :
-
--   **Raison sociale et RUCEC** : prend en charge le *Registro Único de Contribuyentes del Ecuador* (RUCEC).
--   **Informations sur l'entreprise** : retourne la raison sociale, le statut, le type de contribuable, le régime, l'activité économique principale, les indicateurs de comptabilité et de retenue, les dates du contribuable et les représentants légaux.
--   **Correspondance d'entreprise** : confirme que les informations correspondent au numéro RUCEC.
-
-En vérifiant ces éléments, vous pouvez réduire les risques de fraude et soutenir vos flux de conformité.
-
-## Référence de l'API
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v3/ec/company
-```
+**GET** `https://api.verifik.co/v3/ec/company`
 
-Interrogez une société équatorienne avec **`documentType`** `RUCEC` et **`documentNumber`** (13 chiffres, sans séparateurs). Retourne des champs orientés enregistrement — notamment l'activité économique, le régime et les représentants légaux — pour soutenir le **KYB**, le **contrôle fournisseurs** et la **conformité**.
+Interrogez une société équatorienne avec documentType RUCEC et documentNumber (13 chiffres, sans séparateurs). Retourne des champs orientés enregistrement — notamment l'activité économique, le régime et les représentants légaux — pour soutenir le KYB, le contrôle fournisseurs et la conformité.
 
-### En-têtes (Headers)
+### Headers
 
-| Nom            | Valeur              |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Paramètres
+### Query Parameters
 
-| Nom              | Type   | Requis  | Description                                              | Exemple         |
-| ---------------- | ------ | ------- | -------------------------------------------------------- | --------------- |
-| `documentType`   | string | **Oui** | Type de document. Valeur autorisée : `RUCEC`.            | `RUCEC`         |
-| `documentNumber` | string | **Oui** | RUCEC à 13 chiffres, sans espaces ni points.             | `1793197955001` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Type de document. Valeur autorisée : RUCEC. |
+| `documentNumber` | `string` | Yes | — | RUCEC à 13 chiffres, sans espaces ni points. Example: `1793197955001`. |
 
-### Requête (Request)
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v3/ec/company", {
-  params: { documentType: "RUCEC", documentNumber: "1793197955001" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v3/ec/company");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentType" => "RUCEC",
-    "documentNumber" => "1793197955001"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v3/ec/company?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v3/ec/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "RUCEC", "documentNumber": "1793197955001"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v3/ec/company?documentType=RUCEC&documentNumber=1793197955001"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
+```json
+{
+  "documentType": "RUCEC",
+  "documentNumber": "1793197955001"
 }
 ```
 
-### Réponse (Response)
+### Sample Responses
 
 #### 200
 
@@ -169,6 +93,8 @@ func main() {
 }
 ```
 
+#### 409 (2)
+
 ```json
 {
   "code": "MissingParameter",
@@ -185,14 +111,21 @@ func main() {
 }
 ```
 
-#### 500
+L'API de vérification d'entreprise de Verifik vous permet d'authentifier les sociétés équatoriennes à partir des données officielles du gouvernement. Elle est conçue pour fluidifier vos processus KYB (Know Your Business), prévenir la fraude et vous assurer de respecter les exigences réglementaires.
 
-```json
-{
-  "code": "InternalServerError",
-  "message": "Server error."
-}
-```
+Nous avons construit cette intégration pour les entreprises qui ont besoin d'un moyen rapide, sécurisé et automatisé de confirmer la légitimité de sociétés, partenaires ou fournisseurs.
+
+## Que valide cette API ?
+
+Notre API se connecte directement aux registres officiels pour valider :
+
+-   **Raison sociale et RUCEC** : prend en charge le *Registro Único de Contribuyentes del Ecuador* (RUCEC).
+-   **Informations sur l'entreprise** : retourne la raison sociale, le statut, le type de contribuable, le régime, l'activité économique principale, les indicateurs de comptabilité et de retenue, les dates du contribuable et les représentants légaux.
+-   **Correspondance d'entreprise** : confirme que les informations correspondent au numéro RUCEC.
+
+En vérifiant ces éléments, vous pouvez réduire les risques de fraude et soutenir vos flux de conformité.
+
+## Référence de l'API
 
 ### Notes
 
@@ -231,3 +164,13 @@ Notre service est surveillé 24h/24 et 7j/7 et offre des contrôles d'accès bas
 
 Verifik est une plateforme leader pour la vérification d'identité, la conformité et la prévention de la fraude en Amérique latine.
 Nos API automatisent les processus KYC, KYB, AML et de validation biométrique, en connectant les entreprises à des sources de données officielles en Colombie, au Mexique, au Pérou, au Chili, en Équateur, en Argentine, au Brésil et au-delà.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/ec/company
+```
+
+- Query params: `documentType`, `documentNumber`

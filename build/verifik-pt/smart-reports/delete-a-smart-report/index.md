@@ -1,125 +1,36 @@
 # Excluir um Smart Report
 
 > Exclua um SmartReport pertencente ao cliente autenticado e receba o documento removido.
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/smart-reports/delete-a-smart-report/
-Exclua um registro `SmartReport` pertencente ao cliente autenticado. Em caso de sucesso, a API retorna o documento `SmartReport` removido dentro de `{ "data": ... }`.
-
-Se o ID do relatório estiver ausente ou pertencer a um cliente diferente, o endpoint retorna `404 Not Found` (`{ "message": "not_found", "code": "NotFound" }`). Excluir um relatório remove o documento `SmartReport` sem excluir os dados de verificação do `SmartBatch` subjacente.
 
 ### Endpoint
 
-```
-DELETE https://api.verifik.co/v2/smart-reports/{id}
-```
+**DELETE** `https://api.verifik.co/v2/smart-reports/{id}`
 
-Este endpoint também pode ser acessado pelo proxy do Smart-Agent em `https://ai.verifik.co/v2/smart-reports/{id}` usando o seu próprio cabeçalho `Authorization: Bearer ` por cliente. A execução compartilhada via x402 é bloqueada com `403 Forbidden`.
+Este endpoint também pode ser acessado pelo proxy do Smart-Agent em https://ai.verifik.co/v2/smart-reports/{id} usando o seu próprio cabeçalho Authorization: Bearer  por cliente. A execução compartilhada via x402 é bloqueada com 403 Forbidden.
 
-### Cabeçalhos
+### Headers
 
-| Nome            | Valor                  | Descrição                                        |
-| --------------- | ---------------------- | ------------------------------------------------ |
-| `Content-Type`  | `application/json`     | Formato do payload da requisição.                |
-| `Authorization` | `Bearer ` | JWT com escopo de cliente (`authUser.clientId`). |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-### Parâmetros
+### Path Parameters
 
-| Nome | Tipo   | Obrigatório | Descrição |
-| ---- | ------ | ----------- | --------- |
-| `id` | string | **Sim**     | ObjectId do `SmartReport` a excluir. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | ObjectId do SmartReport a excluir. |
 
-### Requisição
+### Example Path Parameters
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const id = "6801a2b3c4d5e6f7a8b9c0d1";
-  const { data } = await axios.delete(`https://api.verifik.co/v2/smart-reports/${id}`, {
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-    },
-  });
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$id = "6801a2b3c4d5e6f7a8b9c0d1";
-$ch = curl_init("https://api.verifik.co/v2/smart-reports/" . $id);
-curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-report_id = "6801a2b3c4d5e6f7a8b9c0d1"
-url = f"https://api.verifik.co/v2/smart-reports/{report_id}"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-response = requests.delete(url, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	id := "6801a2b3c4d5e6f7a8b9c0d1"
-	req, _ := http.NewRequest("DELETE", "https://api.verifik.co/v2/smart-reports/"+id, nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X DELETE "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### Resposta
+### Sample Responses
 
 #### 200 OK
 
@@ -176,14 +87,9 @@ curl -X DELETE "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1
 }
 ```
 
-#### 422
+Exclua um registro `SmartReport` pertencente ao cliente autenticado. Em caso de sucesso, a API retorna o documento `SmartReport` removido dentro de `{ "data": ... }`.
 
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+Se o ID do relatório estiver ausente ou pertencer a um cliente diferente, o endpoint retorna `404 Not Found` (`{ "message": "not_found", "code": "NotFound" }`). Excluir um relatório remove o documento `SmartReport` sem excluir os dados de verificação do `SmartBatch` subjacente.
 
 ### Notas
 
@@ -198,3 +104,13 @@ curl -X DELETE "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1
 - [Webhooks do SmartReports](/verifik-pt/resources/smart-reports-webhooks)
 - [Listar Smart Reports](/verifik-pt/smart-reports/list-smart-reports)
 - [Criar um Smart Report](/verifik-pt/smart-reports/create-a-smart-report)
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/smart-reports/{id}
+```
+
+- Path params: `id`

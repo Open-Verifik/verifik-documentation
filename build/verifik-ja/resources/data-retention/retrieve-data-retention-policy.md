@@ -1,67 +1,37 @@
 # Retrieve Retention Policy
 
 > Resolve the active effective data retention policy for an account or project
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/data-retention/retrieve-data-retention-policy/
+
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/data-retention/policy
-```
+**GET** `https://api.verifik.co/v2/data-retention/policy`
 
 Resolves the hierarchical data retention policy for the authenticated client, with optional project and project flow overrides.
 
 ### Headers
 
-| Name | Value |
-| :--- | :--- |
-| `Content-Type` | `application/json` |
-| `Authorization` | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
 ### Query Parameters
 
-| Name | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `projectId` | `string` | No | Optional project ID to resolve project-specific retention overrides |
-| `projectFlowId` | `string` | No | Optional project flow ID to resolve flow-specific retention overrides |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `projectId` | `string` | No | — | Optional project ID to resolve project-specific retention overrides Example: `6266193db77ccc8111730c90`. |
+| `projectFlowId` | `string` | No | — | Optional project flow ID to resolve flow-specific retention overrides |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function getPolicy() {
-  const res = await fetch("https://api.verifik.co/v2/data-retention/policy?projectId=6266193db77ccc8111730c90", {
-    method: "GET",
-    headers: {
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-      "Content-Type": "application/json",
-    },
-  });
-  console.log(await res.json());
+```json
+{
+  "projectId": "6266193db77ccc8111730c90"
 }
-
-getPolicy();
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/data-retention/policy?projectId=6266193db77ccc8111730c90"
-headers = {
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}",
-    "Content-Type": "application/json"
-}
-
-response = requests.get(url, headers=headers)
-print(response.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -101,3 +71,13 @@ print(response.json())
   "code": "Forbidden"
 }
 ```
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/data-retention/policy
+```
+
+- Query params: `projectId`, `projectFlowId`

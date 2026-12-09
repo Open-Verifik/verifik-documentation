@@ -3,6 +3,7 @@ id: pause-a-smart-batch
 title: Pause a Smart Batch
 description: Pause an active or queued Smart Batch without discarding completed row results.
 slug: /smart-reports/pause-a-smart-batch
+hide_table_of_contents: true
 keywords:
   - 'v2/smart-batches/{id}/pause'
   - '/v2/smart-batches/{id}/pause'
@@ -31,233 +32,126 @@ keywords:
   - 'GET /v2/smart-batches/{id}/pause'
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Pause a Smart Batch
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/smart-batches/{id}/pause"
+	title="Pause a Smart Batch"
+	summary="This endpoint is also reachable through the Smart-Agent proxy at https://ai.verifik.co/v2/smart-batches/{id}/pause using your own per-client Authorization: Bearer <VERIFIK_JWT>. Shared x402 execution is blocked with 403 Forbidden."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Request payload format."
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <VERIFIKJWT>",
+			"required": true,
+			"description": "Client-scoped JWT (authUser.clientId)."
+		}
+	]}
+	pathParams={[
+		{
+			"name": "id",
+			"type": "string",
+			"required": true,
+			"description": "SmartBatch ObjectId to pause."
+		}
+	]}
+	sampleParams={{"id":"id_123456"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 OK",
+			"body": {
+				"data": {
+					"_id": "6801a2b3c4d5e6f7a8b9c0d3",
+					"batchConfiguration": "6801a2b3c4d5e6f7a8b9c0d4",
+					"client": "507f1f77bcf86cd799439013",
+					"name": "Colombia Onboarding — November",
+					"status": "paused",
+					"executor": "queue",
+					"source": "smart_batch",
+					"headlessRun": false,
+					"creditsSpent": 0.4,
+					"rows": [],
+					"totalRows": 25,
+					"completedRows": 10,
+					"failedRows": 0,
+					"partialRows": 0,
+					"startedAt": "2026-11-24T20:10:00.000Z",
+					"createdAt": "2026-11-24T20:00:00.000Z",
+					"updatedAt": "2026-11-24T20:14:00.000Z"
+				}
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-1",
+			"label": "400",
+			"body": {
+				"message": "batch_not_pausable",
+				"code": "BadRequest"
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-2",
+			"label": "401",
+			"body": {
+				"message": "Unauthorized",
+				"code": "Unauthorized"
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-3",
+			"label": "403",
+			"body": {
+				"message": "Shared x402 execution is forbidden on this endpoint",
+				"code": "Forbidden"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-4",
+			"label": "404",
+			"body": {
+				"message": "batch_not_found",
+				"code": "NotFound"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-5",
+			"label": "409",
+			"body": {
+				"message": "\"id\" is required",
+				"code": "MissingParameter"
+			}
+		},
+		{
+			"status": 422,
+			"id": "422-6",
+			"label": "422",
+			"body": {
+				"message": "UnprocessableEntity",
+				"code": "UnprocessableEntity"
+			}
+		}
+	]}
+/>
 
 Pause an active `SmartBatch` (and any attached `FeatureRunner` run) without losing results already written for completed rows. Workers stop claiming remaining rows until you resume the batch.
 
 Queue and browser batches must be in `"processing"` or `"pending"` status (`400 batch_not_pausable` otherwise). Batches backed by a `FeatureRunner` run require the run to be in `"queued"` or `"processing"` status (`400 run_not_pausable` otherwise). Pausing does not spend credits.
-
-### Endpoint
-
-```text
-POST https://api.verifik.co/v2/smart-batches/{id}/pause
-```
-
-This endpoint is also reachable through the Smart-Agent proxy at `https://ai.verifik.co/v2/smart-batches/{id}/pause` using your own per-client `Authorization: Bearer <VERIFIK_JWT>`. Shared x402 execution is blocked with `403 Forbidden`.
-
-### Headers
-
-| Name            | Value                  | Description                              |
-| --------------- | ---------------------- | ---------------------------------------- |
-| `Content-Type`  | `application/json`     | Request payload format.                  |
-| `Authorization` | `Bearer <VERIFIK_JWT>` | Client-scoped JWT (`authUser.clientId`). |
-
-### Parameters
-
-| Name | Type   | Required | Description |
-| ---- | ------ | -------- | ----------- |
-| `id` | string | Yes      | `SmartBatch` ObjectId to pause. |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-  const { data } = await axios.post(
-    `https://api.verifik.co/v2/smart-batches/${batchId}/pause`,
-    {},
-    {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(data);
-};
-
-run();
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches/" . $batchId . "/pause");
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, "{}");
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os
-import requests
-
-batch_id = "6801a2b3c4d5e6f7a8b9c0d3"
-url = f"https://api.verifik.co/v2/smart-batches/{batch_id}/pause"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-response = requests.post(url, json={}, headers=headers)
-print(response.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	batchID := "6801a2b3c4d5e6f7a8b9c0d3"
-
-	req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/smart-batches/"+batchID+"/pause", bytes.NewReader([]byte("{}")))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
-}
-```
-
-  </TabItem>
-  <TabItem value="curl" label="cURL">
-
-```bash
-curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/pause" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200 OK">
-
-```json
-{
-  "data": {
-    "_id": "6801a2b3c4d5e6f7a8b9c0d3",
-    "batchConfiguration": "6801a2b3c4d5e6f7a8b9c0d4",
-    "client": "507f1f77bcf86cd799439013",
-    "name": "Colombia Onboarding — November",
-    "status": "paused",
-    "executor": "queue",
-    "source": "smart_batch",
-    "headlessRun": false,
-    "creditsSpent": 0.4,
-    "rows": [],
-    "totalRows": 25,
-    "completedRows": 10,
-    "failedRows": 0,
-    "partialRows": 0,
-    "startedAt": "2026-11-24T20:10:00.000Z",
-    "createdAt": "2026-11-24T20:00:00.000Z",
-    "updatedAt": "2026-11-24T20:14:00.000Z"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="400" label="400">
-
-```json
-{
-  "message": "batch_not_pausable",
-  "code": "BadRequest"
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Unauthorized",
-  "code": "Unauthorized"
-}
-```
-
-  </TabItem>
-  <TabItem value="403" label="403">
-
-```json
-{
-  "message": "Shared x402 execution is forbidden on this endpoint",
-  "code": "Forbidden"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "message": "batch_not_found",
-  "code": "NotFound"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "message": "\"id\" is required",
-  "code": "MissingParameter"
-}
-```
-
-  </TabItem>
-  <TabItem value="422" label="422">
-
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notes
 
@@ -273,3 +167,16 @@ curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/p
 - [Run a Smart Report](/smart-reports/run-a-smart-report)
 - [Resume a Smart Batch](/smart-reports/resume-a-smart-batch)
 - [Cancel a Smart Batch](/smart-reports/cancel-a-smart-batch)
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/smart-batches/{id}/pause
+```
+
+- Path params: `id`
+
+</details>

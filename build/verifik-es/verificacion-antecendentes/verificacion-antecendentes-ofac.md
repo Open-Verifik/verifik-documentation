@@ -3,141 +3,29 @@
 > El servicio de verificación de antecedentes de OFAC proporciona una forma simple de verificar si una persona o entidad aparece en la Lista de Nacionales Especialmente Designados (SDN) y Personas Bloqueadas de la Oficina de Control de Activos Extranjeros del Departamento del Tesoro de Estados Unidos. Al usar este servicio, puede verificar si el individuo o entidad está sujeto a sanciones o restricciones aplicadas por OFAC.
 > Canonical docs: https://docs.verifik.co/verifik-es/verificacion-antecendentes/verificacion-antecendentes-ofac/
 
-## Referencia de API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/ofac
-```
+**GET** `https://api.verifik.co/v2/ofac`
 
-El servicio de verificación de antecedentes de OFAC proporciona una forma simple de verificar si una persona o entidad aparece en la Lista de Nacionales Especialmente Designados (SDN) y Personas Bloqueadas de la Oficina de Control de Activos Extranjeros del Departamento del Tesoro de Estados Unidos. Al usar este servicio, puede verificar si el individuo o entidad está sujeto a sanciones o restricciones aplicadas por OFAC.
-
-**Nota:** Las fechas (fecha de nacimiento o fecha de expedición) deben ir en formato dd/mm/yyyy.
-
-### Casos de Uso
-
-- **Cumplimiento de Sanciones:** Esencial para instituciones financieras, exportadores y corporaciones multinacionales para asegurar que no están tratando con individuos o entidades sancionadas.
-- **Mitigación de Riesgos:** Ayuda a las empresas a evitar penalizaciones asegurando el cumplimiento con las regulaciones comerciales de Estados Unidos e internacionales.
-- **KYC y AML:** Una herramienta crítica para los procesos de Conoce a tu Cliente (KYC) y Anti-Lavado de Dinero (AML) en industrias como banca, seguros y bienes raíces.
+El servicio de verificación de antecedentes de OFAC proporciona una forma simple de verificar si una persona o entidad aparece en la Lista de Nacionales Especialmente Designados (SDN) y Personas Bloqueadas de la Oficina de Control de Activos Extranjeros del Departamento del Tesoro de Estados Unidos. Al usar este servicio, puede verific…
 
 ### Headers
 
-| Nombre        | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Example Query
 
-> **INFO**
-Para consultar la lista completa de **Tipos de Documento** soportados y sus parámetros obligatorios específicos, visita la guía de [Tipos de Documento](/verifik-es/verificacion-antecendentes/tipos-documento).
-
-#### Consulta por Documento
-
-| Nombre           | Tipo   | Requerido | Descripción                                              |
-| ---------------- | ------ | --------- | -------------------------------------------------------- |
-| `documentType`   | string | No        | El tipo de documento que desea solicitar.                |
-| `documentNumber` | string | No        | Número de documento a consultar, sin espacios ni puntos. |
-
-#### Consulta por Nombre Completo
-
-| Nombre     | Tipo   | Requerido | Descripción                                                                                          |
-| ---------- | ------ | --------- | ---------------------------------------------------------------------------------------------------- |
-| `fullName` | string | No        | En lugar de documentType y documentNumber, puede pasar el nombre directamente de la persona/empresa. |
-
-### Solicitud
-
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/ofac",
-  params: { documentType: "CC", documentNumber: "80251972" },
-  headers: {
-    Accept: "application/json",
-    Authorization: "jwt <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "80251972"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "JWT token"
-}
-
-conn.request("GET", "/v2/ofac?fullName=Mateo%20Verifik", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-import Foundation
-
-let headers = [
-  "Accept": "application/json",
-  "Authorization": "JWT token"
-]
-
-let request = NSMutableURLRequest(url: NSURL(string: "https://api.verifik.co/v2/ofac?fullName=Mateo%20Verifik")! as URL,
-                                        cachePolicy: .useProtocolCachePolicy,
-                                    timeoutInterval: 10.0)
-request.httpMethod = "GET"
-request.allHTTPHeaderFields = headers
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/ofac?fullName=Mateo Verifik', [
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'JWT token',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200 (No Encontrado en OFAC)
 
@@ -149,7 +37,11 @@ echo $response->getBody();
     "fullName": "MATEO ANDRES VERIFIK",
     "firstName": "MATEO ANDRES",
     "lastName": "VERIFIK",
-    "arrayName": ["MATEO", "ANDRES", "VERIFIK"],
+    "arrayName": [
+      "MATEO",
+      "ANDRES",
+      "VERIFIK"
+    ],
     "foundInOFAC": false,
     "details": {}
   },
@@ -170,7 +62,12 @@ echo $response->getBody();
     "fullName": "JUAN CARLOS VILLEGAS LOERA",
     "firstName": "JUAN CARLOS",
     "lastName": "VILLEGAS LOERA",
-    "arrayName": ["JUAN", "CARLOS", "VILLEGAS", "LOERA"],
+    "arrayName": [
+      "JUAN",
+      "CARLOS",
+      "VILLEGAS",
+      "LOERA"
+    ],
     "foundInOFAC": true,
     "details": {
       "fullLink": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=15785",
@@ -239,6 +136,30 @@ echo $response->getBody();
 }
 ```
 
+> **INFO**
+Para consultar la lista completa de **Tipos de Documento** soportados y sus parámetros obligatorios específicos, visita la guía de [Tipos de Documento](/verifik-es/verificacion-antecendentes/tipos-documento).
+
+## Referencia de API
+
+### Casos de Uso
+
+- **Cumplimiento de Sanciones:** Esencial para instituciones financieras, exportadores y corporaciones multinacionales para asegurar que no están tratando con individuos o entidades sancionadas.
+- **Mitigación de Riesgos:** Ayuda a las empresas a evitar penalizaciones asegurando el cumplimiento con las regulaciones comerciales de Estados Unidos e internacionales.
+- **KYC y AML:** Una herramienta crítica para los procesos de Conoce a tu Cliente (KYC) y Anti-Lavado de Dinero (AML) en industrias como banca, seguros y bienes raíces.
+
+#### Consulta por Documento
+
+| Nombre           | Tipo   | Requerido | Descripción                                              |
+| ---------------- | ------ | --------- | -------------------------------------------------------- |
+| `documentType`   | string | No        | El tipo de documento que desea solicitar.                |
+| `documentNumber` | string | No        | Número de documento a consultar, sin espacios ni puntos. |
+
+#### Consulta por Nombre Completo
+
+| Nombre     | Tipo   | Requerido | Descripción                                                                                          |
+| ---------- | ------ | --------- | ---------------------------------------------------------------------------------------------------- |
+| `fullName` | string | No        | En lugar de documentType y documentNumber, puede pasar el nombre directamente de la persona/empresa. |
+
 ### Características
 
 - **Verificación de Base de Datos OFAC**: Realizar verificaciones en tiempo real contra la Lista SDN de OFAC
@@ -249,3 +170,11 @@ echo $response->getBody();
 - **Múltiples Lenguajes de Programación**: Soporte para JavaScript, Python, PHP y Swift
 - **Manejo de Errores**: Respuestas de error comprensivas para varios escenarios
 - **Cumplimiento Regulatorio**: Esencial para cumplir con regulaciones de sanciones de Estados Unidos
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ofac
+```

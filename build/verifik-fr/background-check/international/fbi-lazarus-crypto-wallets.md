@@ -3,107 +3,41 @@
 > Filtrez une adresse de portefeuille sur la liste crypto du groupe Lazarus du FBI. Mettez l'adresse dans fullName.
 > Canonical docs: https://docs.verifik.co/verifik-fr/background-check/international/fbi-lazarus-crypto-wallets/
 
-Filtrez une adresse de portefeuille sur la liste crypto du groupe Lazarus du FBI. Mettez l'adresse dans fullName.
-
-## Ce que l'appel renvoie
-
-- `foundInCryptoFbiLazarus`
-- `details` en cas de correspondance
-- `fullName`
-
-## Cas d'usage
-
-- Filtrez avant de payer ou d'entrer en relation.
-- Traitez un indicateur false comme un 200 net.
-- Envoyez un nom, ou un type et un numéro.
-
----
-
-## Référence de l'API
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/crypto/fbi-lazarus
-```
+**GET** `https://api.verifik.co/v2/crypto/fbi-lazarus`
 
-Une correspondance met `foundInCryptoFbiLazarus` à true et remplit `details`. Un sujet absent de la liste est un HTTP 200 avec `foundInCryptoFbiLazarus` à false et `details` vide.
+Une correspondance met foundInCryptoFbiLazarus à true et remplit details. Un sujet absent de la liste est un HTTP 200 avec foundInCryptoFbiLazarus à false et details vide.
 
 ### Headers
 
-| Nom | Valeur | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Format de la requête |
-| Accept | `application/json` | Format de la réponse |
-| Authorization | `Bearer <votre_token>` | JWT client |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <votretoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Nom | Type | Requis | Exemple | Description |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | string | **Conditionnel** | `SAMPLE NAME` | Nom ou, pour une liste de portefeuilles, l'adresse. Il suffit seul. |
-| `documentType` | string | **Conditionnel** | `CPF` | Obligatoire avec `documentNumber` si `fullName` est omis. Un CPF sans nom exige aussi `dateOfBirth`. |
-| `documentNumber` | string | **Conditionnel** | `12345678901` | Identifiant d'au moins 5 caractères, avec `documentType`, si `fullName` est omis. |
-| `dateOfBirth` | string | **Conditionnel** | `1990-01-15` | Obligatoire pour CPF, CI, CCPA, DUI ou CCUY si `fullName` est omis. |
+| `fullName` | `string` | Conditional | — | Nom ou, pour une liste de portefeuilles, l'adresse. Il suffit seul. Example: `SAMPLE NAME`. |
+| `documentType` | `string` | Conditional | — | Obligatoire avec documentNumber si fullName est omis. Un CPF sans nom exige aussi dateOfBirth. |
+| `documentNumber` | `string` | Conditional | — | Identifiant d'au moins 5 caractères, avec documentType, si fullName est omis. Example: `12345678901`. |
+| `dateOfBirth` | `string` | Conditional | — | Obligatoire pour CPF, CI, CCPA, DUI ou CCUY si fullName est omis. Example: `1990-01-15`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/crypto/fbi-lazarus",
-  params: {
-    fullName: "0x1111111111111111111111111111111111111111",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "fullName": "0x1111111111111111111111111111111111111111",
+  "documentType": "CPF",
+  "documentNumber": "12345678901",
+  "dateOfBirth": "1990-01-15"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/crypto/fbi-lazarus"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "fullName": "0x1111111111111111111111111111111111111111",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/crypto/fbi-lazarus?fullName=0x1111111111111111111111111111111111111111" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Enregistrement trouvé)
 
@@ -166,7 +100,23 @@ curl -X GET "https://api.verifik.co/v2/crypto/fbi-lazarus?fullName=0x11111111111
 }
 ```
 
+Filtrez une adresse de portefeuille sur la liste crypto du groupe Lazarus du FBI. Mettez l'adresse dans fullName.
+
+## Ce que l'appel renvoie
+
+- `foundInCryptoFbiLazarus`
+- `details` en cas de correspondance
+- `fullName`
+
+## Cas d'usage
+
+- Filtrez avant de payer ou d'entrer en relation.
+- Traitez un indicateur false comme un 200 net.
+- Envoyez un nom, ou un type et un numéro.
+
 ---
+
+## Référence de l'API
 
 ### Notes
 
@@ -188,3 +138,13 @@ curl -X GET "https://api.verifik.co/v2/crypto/fbi-lazarus?fullName=0x11111111111
 | Valeur inconnue | `fullName: "CLEAN SAMPLE"` | 200 avec foundInCryptoFbiLazarus à false si le sujet n'est simplement pas listé. |
 
 401 when the bearer token is missing or rejected.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/crypto/fbi-lazarus
+```
+
+- Query params: `fullName`, `documentType`, `documentNumber`, `dateOfBirth`

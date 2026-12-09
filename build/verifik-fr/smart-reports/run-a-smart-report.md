@@ -1,238 +1,70 @@
 # Exécuter un Smart Report
 
 > Exécutez des étapes de vérification, créez un SmartBatch et un SmartReport, calculez un score facultatif, effectuez le rendu PDF/HTML, envoyez des e-mails et déclenchez des webhooks en un seul appel API headless.
-
 > Canonical docs: https://docs.verifik.co/verifik-fr/smart-reports/run-a-smart-report/
-Exécutez un pipeline complet de vérification et de génération de rapport en une seule requête. `POST /v2/smart-reports/run` est le **point de terminaison d'exécution headless tout-en-un** principal pour les rapports : il résout un préréglage (`systemKey`) ou une `BatchConfiguration` existante (`batchConfigurationId`), valide vos entrées selon le schéma d'entrée de la configuration, vérifie les droits d'accès aux fonctionnalités du compte, exécute chaque étape de vérification dans `FeatureRunner`, crée à la fois le `SmartBatch` (`headlessRun: true`) et le `SmartReport`, calcule éventuellement `verificationScore`, génère la sortie PDF/HTML, envoie des e-mails en option et déclenche les webhooks.
 
-Pour les petites exécutions (jusqu'à 5 lignes), l'exécution est synchrone par défaut (`mode: "sync"`) et renvoie `200 OK` une fois terminée dans la fenêtre synchrone de 90 secondes. Les lots plus importants ou les exécutions qui dépassent le délai synchrone de 90 secondes basculent automatiquement en exécution asynchrone et renvoient `202 Accepted` avec des URL de polling et de téléchargement.
+### Endpoint
 
-### Point de terminaison
+**POST** `https://api.verifik.co/v2/smart-reports/run`
 
-```
-POST https://api.verifik.co/v2/smart-reports/run
-```
+Ce point de terminaison est également accessible via le proxy Smart-Agent à l'adresse https://ai.verifik.co/v2/smart-reports/run en vous authentifiant avec votre propre en-tête par client Authorization: Bearer . L'exécution partagée x402 est bloquée avec 403 Forbidden.
 
-Ce point de terminaison est également accessible via le proxy Smart-Agent à l'adresse `https://ai.verifik.co/v2/smart-reports/run` en vous authentifiant avec votre propre en-tête par client `Authorization: Bearer `. L'exécution partagée x402 est bloquée avec `403 Forbidden`.
+### Headers
 
-### En-têtes
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| Nom             | Valeur                 | Description                                                |
-| --------------- | ---------------------- | ---------------------------------------------------------- |
-| `Content-Type`  | `application/json`     | Format du payload de la requête.                           |
-| `Authorization` | `Bearer ` | JWT limité au client (`authUser.clientId`).                |
+### Body Parameters
 
-Un JWT limité au client (`authUser.clientId`) est requis. Les jetons sans `clientId` renvoient `409 Conflict` (`client_context_required`). Les JWT manquants ou invalides renvoient `401 Unauthorized`.
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `systemKey` | `string` | Conditional | — | Identifiant du préréglage. Espaces rognés, max 120 caractères, motif /^[a-z0-9][a-z0-9._-]{1,118}$/i. Au moins systemKey ou batchConfigurationId est requis. Example: `example-preset`. |
+| `batchConfigurationId` | `string` | Conditional | — | ObjectId d'une BatchConfiguration existante. Au moins systemKey ou batchConfigurationId est requis. |
+| `templateId` | `string` | No | — | ObjectId d'un modèle de rapport. Remplace le modèle préféré défini sur la configuration ou le préréglage. |
+| `name` | `string` | No | — | Nom d'affichage personnalisé pour le rapport et le lot générés. Max 150 caractères. Example: `Background Check - Applicant 42`. |
+| `inputs` | `object ou object[]` | Conditional | — | Objet d'entrée unique ou tableau d'objets d'entrée (min 1, max 500). Au moins inputs ou rows est requis ; inputs est prioritaire si les deux sont envoyés. |
+| `rows` | `object[]` | Conditional | — | Tableau de 1 à 500 entrées de lignes, formatées en objets plats ({ ... }) ou structurés ({ rowIndex, inputData }). Au moins inputs ou rows est requis. |
+| `mode` | `string` | No | `lorsque` | "sync" ou "async". Vaut "sync" par défaut lorsque le nombre de lignes est <= 5, et "async" au-delà (> 5). Passer mode: "sync" avec > 5 lignes renvoie 409 Conflict (sync_row_limit_exceeded). |
+| `generatePdf` | `boolean` | No | — | Indique s'il faut générer un PDF durant l'exécution. Défaut true. Note : si emailTo est fourni, un PDF est généré même si generatePdf vaut false. |
+| `includePdfBase64` | `boolean` | No | — | Indique s'il faut inclure le PDF encodé en base64 dans data.pdf.buffer. Défaut false. |
+| `pdfEngine` | `string` | No | `le` | Moteur de rendu PDF : "puppeteer" ou "pdfkit". Utilise par défaut le réglage du modèle ou "puppeteer". |
+| `score` | `boolean` | No | — | Indique s'il faut calculer et joindre verificationScore. Example: `true`. |
+| `scoreProfile` | `string` | No | — | Identifiant du profil de notation utilisé lorsque score est activé. Max 64 caractères. |
+| `rowIndex` | `integer` | No | — | Index de ligne basé sur zéro (>= 0) utilisé pour la sortie PDF/HTML/score. Défaut 0. |
+| `emailTo` | `string[]` | No | — | Tableau d'adresses e-mail de destinataires valides (max 20) auxquelles envoyer le rapport. |
+| `emailSubject` | `string` | No | — | Objet d'e-mail personnalisé. Max 250 caractères. |
+| `emailLanguage` | `string` | No | — | Langue du modèle d'e-mail : "en" ou "es". Défaut "es". |
+| `webhookUrl` | `string` | No | — | URL de surcharge webhook http ou https spécifique au rapport. Max 2048 caractères. Example: `https://webhooks.example.com/verifik`. |
+| `externalRefId` | `string` | No | — | Identifiant de corrélation fourni par l'appelant (max 200 caractères), repris dans le rapport et les payloads webhook. Example: `applicant-42`. |
+| `createdByChannel` | `string` | No | — | Canal d'origine : "portal", "api", "mcp", "x402" ou "webhook". Défaut "api". |
 
-### Corps de la requête
+### Example Request Body
 
-| Nom                    | Type               | Requis       | Description |
-| ---------------------- | ------------------ | ------------ | ----------- |
-| `systemKey`            | string             | Conditionnel | Identifiant du préréglage. Espaces rognés, max `120` caractères, motif `/^[a-z0-9][a-z0-9._-]{1,118}$/i`. Au moins `systemKey` ou `batchConfigurationId` est requis. |
-| `batchConfigurationId` | string             | Conditionnel | ObjectId d'une `BatchConfiguration` existante. Au moins `systemKey` ou `batchConfigurationId` est requis. |
-| `templateId`           | string             | Non          | ObjectId d'un modèle de rapport. Remplace le modèle préféré défini sur la configuration ou le préréglage. |
-| `name`                 | string             | Non          | Nom d'affichage personnalisé pour le rapport et le lot générés. Max `150` caractères. |
-| `inputs`               | object ou object[] | Conditionnel | Objet d'entrée unique ou tableau d'objets d'entrée (`min 1`, `max 500`). Au moins `inputs` ou `rows` est requis ; `inputs` est prioritaire si les deux sont envoyés. |
-| `rows`                 | object[]           | Conditionnel | Tableau de `1` à `500` entrées de lignes, formatées en objets plats (`{ ... }`) ou structurés (`{ rowIndex, inputData }`). Au moins `inputs` ou `rows` est requis. |
-| `mode`                 | string             | Non          | `"sync"` ou `"async"`. Vaut `"sync"` par défaut lorsque le nombre de lignes est `<= 5`, et `"async"` au-delà (`> 5`). Passer `mode: "sync"` avec `> 5` lignes renvoie `409 Conflict` (`sync_row_limit_exceeded`). |
-| `generatePdf`          | boolean            | Non          | Indique s'il faut générer un PDF durant l'exécution. Défaut `true`. Note : si `emailTo` est fourni, un PDF est généré même si `generatePdf` vaut `false`. |
-| `includePdfBase64`     | boolean            | Non          | Indique s'il faut inclure le PDF encodé en base64 dans `data.pdf.buffer`. Défaut `false`. |
-| `pdfEngine`            | string             | Non          | Moteur de rendu PDF : `"puppeteer"` ou `"pdfkit"`. Utilise par défaut le réglage du modèle ou `"puppeteer"`. |
-| `score`                | boolean            | Non          | Indique s'il faut calculer et joindre `verificationScore`. |
-| `scoreProfile`         | string             | Non          | Identifiant du profil de notation utilisé lorsque `score` est activé. Max `64` caractères. |
-| `rowIndex`             | integer            | Non          | Index de ligne basé sur zéro (`>= 0`) utilisé pour la sortie PDF/HTML/score. Défaut `0`. |
-| `emailTo`              | string[]           | Non          | Tableau d'adresses e-mail de destinataires valides (max `20`) auxquelles envoyer le rapport. |
-| `emailSubject`         | string             | Non          | Objet d'e-mail personnalisé. Max `250` caractères. |
-| `emailLanguage`        | string             | Non          | Langue du modèle d'e-mail : `"en"` ou `"es"`. Défaut `"es"`. |
-| `webhookUrl`           | string             | Non          | URL de surcharge webhook `http` ou `https` spécifique au rapport. Max `2048` caractères. |
-| `externalRefId`        | string             | Non          | Identifiant de corrélation fourni par l'appelant (max `200` caractères), repris dans le rapport et les payloads webhook. |
-| `createdByChannel`     | string             | Non          | Canal d'origine : `"portal"`, `"api"`, `"mcp"`, `"x402"` ou `"webhook"`. Défaut `"api"`. |
-
-#### Comportement d'exécution et règles des paramètres
-
-- **Résolution de la cible (`systemKey` vs `batchConfigurationId`)** : Fournissez soit un `systemKey` de préréglage, soit un `batchConfigurationId` existant. Les identifiants ou préréglages inconnus renvoient `404 Not Found` (`batch_configuration_not_found`, `preset_not_found` ou `template_not_found`). Les configurations ou préréglages sans étapes renvoient `409 Conflict` (`preset_has_no_steps` ou `batch_configuration_has_no_steps`).
-- **Droits d'accès aux fonctionnalités du compte** : Chaque étape du préréglage ou de la configuration de lot résolue est vérifiée par rapport aux autorisations actives de votre compte client avant exécution. Les étapes non autorisées échouent avec `409 Conflict` (`endpoints_not_in_account`).
-- **Délai synchrone et repli automatique** : Les exécutions synchrones attendent jusqu'à `90000` ms (`SYNC_DEADLINE_MS = 90s`). Si la vérification ou le rendu ne se termine pas dans les 90 secondes, l'API renvoie automatiquement `202 Accepted` avec `mode: "async"` et un champ `pollUrl` afin que votre intégration puisse appeler [Récupérer un Smart Report](/verifik-fr/smart-reports/retrieve-a-smart-report) ou attendre les webhooks.
-- **L'e-mail déclenche la génération du PDF** : Définir `emailTo` garantit la génération du PDF pour la livraison même si vous passez explicitement `generatePdf: false`.
-
-### Requête
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const { data } = await axios.post(
-    "https://api.verifik.co/v2/smart-reports/run",
-    {
-      systemKey: "example-preset",
-      name: "Background Check - Applicant 42",
-      inputs: {
-        documentType: "CC",
-        documentNumber: "1032386359",
-      },
-      mode: "sync",
-      generatePdf: true,
-      includePdfBase64: false,
-      pdfEngine: "puppeteer",
-      score: true,
-      emailTo: ["compliance@example.com"],
-      emailLanguage: "en",
-      webhookUrl: "https://webhooks.example.com/verifik",
-      externalRefId: "applicant-42",
-    },
-    {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/smart-reports/run");
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
-    "systemKey" => "example-preset",
-    "name" => "Background Check - Applicant 42",
-    "inputs" => [
-        "documentType" => "CC",
-        "documentNumber" => "1032386359",
-    ],
-    "mode" => "sync",
-    "generatePdf" => true,
-    "includePdfBase64" => false,
-    "pdfEngine" => "puppeteer",
-    "score" => true,
-    "emailTo" => ["compliance@example.com"],
-    "emailLanguage" => "en",
-    "webhookUrl" => "https://webhooks.example.com/verifik",
-    "externalRefId" => "applicant-42",
-]));
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/smart-reports/run"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-payload = {
-    "systemKey": "example-preset",
-    "name": "Background Check - Applicant 42",
-    "inputs": {
-        "documentType": "CC",
-        "documentNumber": "1032386359",
-    },
-    "mode": "sync",
-    "generatePdf": True,
-    "includePdfBase64": False,
-    "pdfEngine": "puppeteer",
-    "score": True,
-    "emailTo": ["compliance@example.com"],
-    "emailLanguage": "en",
-    "webhookUrl": "https://webhooks.example.com/verifik",
-    "externalRefId": "applicant-42",
-}
-
-response = requests.post(url, json=payload, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	body, _ := json.Marshal(map[string]interface{}{
-		"systemKey": "example-preset",
-		"name":      "Background Check - Applicant 42",
-		"inputs": map[string]interface{}{
-			"documentType":   "CC",
-			"documentNumber": "1032386359",
-		},
-		"mode":             "sync",
-		"generatePdf":      true,
-		"includePdfBase64": false,
-		"pdfEngine":        "puppeteer",
-		"score":            true,
-		"emailTo":          []string{"compliance@example.com"},
-		"emailLanguage":    "en",
-		"webhookUrl":       "https://webhooks.example.com/verifik",
-		"externalRefId":    "applicant-42",
-	})
-
-	req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/smart-reports/run", bytes.NewReader(body))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "systemKey": "example-preset",
+  "name": "Background Check - Applicant 42",
+  "inputs": {
+    "documentType": "CC",
+    "documentNumber": "1032386359"
+  },
+  "mode": "sync",
+  "generatePdf": true,
+  "includePdfBase64": false,
+  "pdfEngine": "puppeteer",
+  "score": true,
+  "emailTo": [
+    "compliance@example.com"
+  ],
+  "emailLanguage": "en",
+  "webhookUrl": "https://webhooks.example.com/verifik",
+  "externalRefId": "applicant-42"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/smart-reports/run" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT" \
-  -d '{
-    "systemKey": "example-preset",
-    "name": "Background Check - Applicant 42",
-    "inputs": {
-      "documentType": "CC",
-      "documentNumber": "1032386359"
-    },
-    "mode": "sync",
-    "generatePdf": true,
-    "includePdfBase64": false,
-    "pdfEngine": "puppeteer",
-    "score": true,
-    "emailTo": ["compliance@example.com"],
-    "emailLanguage": "en",
-    "webhookUrl": "https://webhooks.example.com/verifik",
-    "externalRefId": "applicant-42"
-  }'
-```
-
-### Réponse
+### Sample Responses
 
 #### 200 OK (Synchrone)
 
@@ -285,7 +117,9 @@ curl -X POST "https://api.verifik.co/v2/smart-reports/run" \
     },
     "email": {
       "success": true,
-      "recipients": ["compliance@example.com"],
+      "recipients": [
+        "compliance@example.com"
+      ],
       "subject": "Verification Report",
       "messageId": "<message-id@example.com>"
     }
@@ -354,32 +188,16 @@ curl -X POST "https://api.verifik.co/v2/smart-reports/run" \
 }
 ```
 
-#### 409
+Exécutez un pipeline complet de vérification et de génération de rapport en une seule requête. `POST /v2/smart-reports/run` est le **point de terminaison d'exécution headless tout-en-un** principal pour les rapports : il résout un préréglage (`systemKey`) ou une `BatchConfiguration` existante (`batchConfigurationId`), valide vos entrées selon le schéma d'entrée de la configuration, vérifie les droits d'accès aux fonctionnalités du compte, exécute chaque étape de vérification dans `FeatureRunner`, crée à la fois le `SmartBatch` (`headlessRun: true`) et le `SmartReport`, calcule éventuellement `verificationScore`, génère la sortie PDF/HTML, envoie des e-mails en option et déclenche les webhooks.
 
-```json
-{
-  "message": "sync_row_limit_exceeded",
-  "code": "sync_row_limit_exceeded"
-}
-```
+Pour les petites exécutions (jusqu'à 5 lignes), l'exécution est synchrone par défaut (`mode: "sync"`) et renvoie `200 OK` une fois terminée dans la fenêtre synchrone de 90 secondes. Les lots plus importants ou les exécutions qui dépassent le délai synchrone de 90 secondes basculent automatiquement en exécution asynchrone et renvoient `202 Accepted` avec des URL de polling et de téléchargement.
 
-#### 422
+#### Comportement d'exécution et règles des paramètres
 
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
-
-#### 500
-
-```json
-{
-  "message": "InternalServerError",
-  "code": "InternalServerError"
-}
-```
+- **Résolution de la cible (`systemKey` vs `batchConfigurationId`)** : Fournissez soit un `systemKey` de préréglage, soit un `batchConfigurationId` existant. Les identifiants ou préréglages inconnus renvoient `404 Not Found` (`batch_configuration_not_found`, `preset_not_found` ou `template_not_found`). Les configurations ou préréglages sans étapes renvoient `409 Conflict` (`preset_has_no_steps` ou `batch_configuration_has_no_steps`).
+- **Droits d'accès aux fonctionnalités du compte** : Chaque étape du préréglage ou de la configuration de lot résolue est vérifiée par rapport aux autorisations actives de votre compte client avant exécution. Les étapes non autorisées échouent avec `409 Conflict` (`endpoints_not_in_account`).
+- **Délai synchrone et repli automatique** : Les exécutions synchrones attendent jusqu'à `90000` ms (`SYNC_DEADLINE_MS = 90s`). Si la vérification ou le rendu ne se termine pas dans les 90 secondes, l'API renvoie automatiquement `202 Accepted` avec `mode: "async"` et un champ `pollUrl` afin que votre intégration puisse appeler [Récupérer un Smart Report](/verifik-fr/smart-reports/retrieve-a-smart-report) ou attendre les webhooks.
+- **L'e-mail déclenche la génération du PDF** : Définir `emailTo` garantit la génération du PDF pour la livraison même si vous passez explicitement `generatePdf: false`.
 
 #### Codes d'erreur
 
@@ -423,3 +241,13 @@ curl -X POST "https://api.verifik.co/v2/smart-reports/run" \
 - [Webhooks SmartReports](/verifik-fr/resources/smart-reports-webhooks)
 - [Récupérer un Smart Report](/verifik-fr/smart-reports/retrieve-a-smart-report)
 - [Télécharger le PDF d'un Smart Report](/verifik-fr/smart-reports/download-smart-report-pdf)
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/smart-reports/run
+```
+
+- Body params: `systemKey`, `batchConfigurationId`, `templateId`, `name`, `inputs`, `rows`, `mode`, `generatePdf`, `includePdfBase64`, `pdfEngine`, `score`, `scoreProfile`, `rowIndex`, `emailTo`, `emailSubject`, `emailLanguage`, `webhookUrl`, `externalRefId`, `createdByChannel`

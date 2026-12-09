@@ -12,7 +12,7 @@
 HTTP クライアントに遅い照会を待たせたくない場合は `type=queue` を使います。
 
 - Webhook またはメールで後から結果を処理する。
-- [ai.verifik.co](https://ai.verifik.co) でバッチを開き、ダッシュボードを見る。
+- [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch) でバッチを開き、ダッシュボードを見る。
 - [api.verifik.co](https://api.verifik.co) で `GET /v2/smart-batches/:id` をポーリングする。
 
 同じ応答で身分ペイロードが必要な場合は sync を使います（`type` を省略、または `type=sync`）。
@@ -223,7 +223,7 @@ POST エンドポイントでは、残りのフィールドと一緒に JSON ボ
 | フィールド | 意味 |
 | --- | --- |
 | `status` | 成功した enqueue では常に `queued` |
-| `batchId` | Smart Batch の id。[ai.verifik.co](https://ai.verifik.co) で開くか Node をポーリング |
+| `batchId` | Smart Batch の id。[ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch) で開くか Node をポーリング |
 | `rowIndex` | そのバッチ内の行（1 行 API 呼び出しは `0`） |
 | `attemptCount` | すでに記録された試行数（enqueue 時は `0`） |
 
@@ -250,13 +250,13 @@ Queue keys:
 
 ### Webhook またはメール
 
-[ai.verifik.co](https://ai.verifik.co) のバッチ設定で **Webhook URL** と **完了時のメール** を設定します（作成ウィザード → 確認と作成、または設定の編集）。クエリパラメータではありません。
+[ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch) のバッチ設定で **Webhook URL** と **完了時のメール** を設定します（作成ウィザード → 確認と作成、または設定の編集）。クエリパラメータではありません。
 
 Smart Monitor の Webhook 一覧と詳細には、リンク済みバッチ設定が表示されます。
 
 ### Smart-Agent ダッシュボード
 
-[https://ai.verifik.co](https://ai.verifik.co) を開き、`202` の `batchId` に移動して、ステータス、試行、行あたりのコスト、リンク済み Webhook を確認します。
+[ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch) を開き、`202` の `batchId` に移動して、ステータス、試行、行あたりのコスト、リンク済み Webhook を確認します。
 
 先に設定（実行モード **Async**）を作り、その後 API からキューに入れて行をそのレシピに載せることもできます。
 

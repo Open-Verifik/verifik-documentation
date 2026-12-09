@@ -3,6 +3,7 @@ id: create-a-phone-validation
 title: Créer une Phone Validation
 slug: /resources/create-a-phone-validation
 description: Créer une nouvelle demande de validation téléphonique
+hide_table_of_contents: true
 keywords:
   - v2/phone-validations
   - /v2/phone-validations
@@ -18,8 +19,159 @@ keywords:
   - /phone-validations
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Créer une Phone Validation
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/phone-validations"
+	title="Créer une Phone Validation"
+	summary="Une Phone Validation est une instance dans le système Verifik qui vous permet de traiter et de valider des numéros de téléphone lors des processus d'authentification et d'inscription. Ce processus garantit l'authenticité des numéros de téléphone des utilisateurs et fournit une vérification sécurisée via SMS ou WhatsApp."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Request payload format."
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "Your Verifik JWT Bearer token."
+		}
+	]}
+	bodyParams={[
+		{
+			"name": "project",
+			"type": "String",
+			"required": true,
+			"description": "L'identifiant unique du projet où cette validation téléphonique sera utilisée.",
+			"example": "project_123456789"
+		},
+		{
+			"name": "validationMethod",
+			"type": "String",
+			"required": true,
+			"description": "La méthode de validation, définie sur verificationCode ou manual.",
+			"example": "verificationCode"
+		},
+		{
+			"name": "phone",
+			"type": "String",
+			"required": true,
+			"description": "Le numéro de téléphone qui sera validé (les espaces seront automatiquement supprimés).",
+			"example": "1234567890"
+		},
+		{
+			"name": "countryCode",
+			"type": "String",
+			"required": true,
+			"description": "L'indicatif du numéro de téléphone au format +XXX (ex. +507 pour le Panama).",
+			"example": "+1"
+		},
+		{
+			"name": "type",
+			"type": "String",
+			"required": true,
+			"description": "Type de validation : validation, login, onboarding, ou oneTimeLink.",
+			"example": "validation"
+		},
+		{
+			"name": "expiresAt",
+			"type": "String",
+			"required": false,
+			"description": "Date d'expiration optionnelle pour le code de validation.",
+			"example": "2024-01-15T11:30:00Z"
+		},
+		{
+			"name": "redirectUrl",
+			"type": "String",
+			"required": false,
+			"description": "URL optionnelle de redirection après validation.",
+			"example": "https://example.com/success"
+		},
+		{
+			"name": "webhookUrl",
+			"type": "String",
+			"required": false,
+			"description": "URL de webhook optionnelle pour les notifications de validation.",
+			"example": "https://example.com/webhook"
+		},
+		{
+			"name": "identityUrl",
+			"type": "String",
+			"required": false,
+			"description": "URL optionnelle de vérification d'identité."
+		},
+		{
+			"name": "requires2FA",
+			"type": "Boolean",
+			"required": false,
+			"description": "Indicateur optionnel précisant si l'authentification à deux facteurs est requise.",
+			"example": "false"
+		}
+	]}
+	sampleBody={{
+		"project": "project_123456789",
+		"validationMethod": "verificationCode",
+		"phone": "1234567890",
+		"countryCode": "+1",
+		"type": "validation",
+		"expiresAt": "2024-01-15T11:30:00Z",
+		"redirectUrl": "https://example.com/success",
+		"webhookUrl": "https://example.com/webhook",
+		"requires2FA": false,
+		"ipAddress": "192.168.1.1"
+	}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 OK",
+			"body": {
+				"success": true,
+				"data": {
+					"_id": "phone_validation_123456789",
+					"client": "client_123456789",
+					"project": "project_123456789",
+					"projectFlow": "flow_123456789",
+					"status": "sent",
+					"countryCode": "+1",
+					"phone": "1234567890",
+					"type": "validation",
+					"validationMethod": "verificationCode",
+					"verificationCode": "123456",
+					"expiresAt": "2024-01-15T11:30:00Z",
+					"redirectUrl": "https://example.com/success",
+					"webhookUrl": "https://example.com/webhook",
+					"requires2FA": false,
+					"ipAddress": "192.168.1.1",
+					"attempts": 0,
+					"maxAttempts": 3,
+					"createdAt": "2024-01-15T10:30:00Z",
+					"updatedAt": "2024-01-15T10:30:00Z"
+				},
+				"signature": {
+					"dateTime": "April 11, 2023 12:25 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-1",
+			"label": "Error",
+			"body": {
+				"success": false,
+				"error": "Invalid phone number",
+				"code": "INVALID_PHONE"
+			}
+		}
+	]}
+/>
 
 :::caution Préférez les endpoints de création dédiés
 Pour les **OTP Smart Tools / autonomes** (sans projet), utilisez  
@@ -30,16 +182,6 @@ Pour les flux **Smart Enroll / App Registration**, utilisez
 
 Commencez par la [vue d'ensemble des Phone Validations](/verifik-fr/resources/phone-validations) si vous ne savez pas quel chemin utiliser.
 :::
-
-### Endpoint
-
-```
-POST https://api.verifik.co/v2/phone-validations
-```
-
-Une Phone Validation est une instance dans le système Verifik qui vous permet de traiter et de valider des numéros de téléphone lors des processus d'authentification et d'inscription. Ce processus garantit l'authenticité des numéros de téléphone des utilisateurs et fournit une vérification sécurisée via SMS ou WhatsApp.
-
-#### Headers
 
 #### `Content-Type`
 
@@ -52,85 +194,6 @@ Une Phone Validation est une instance dans le système Verifik qui vous permet d
 **Type:** String  
 **Required:** Required  
 **Value:** `Bearer {YOUR_ACCESS_TOKEN}`
-
-#### Body Parameters
-
-#### `project`
-
-**Type:** String  
-**Required:** Yes
-
-L'identifiant unique du projet où cette validation téléphonique sera utilisée.
-
-#### `validationMethod`
-
-**Type:** String  
-**Required:** Yes
-
-La méthode de validation, définie sur `verificationCode` ou `manual`.
-
-#### `phone`
-
-**Type:** String  
-**Required:** Yes
-
-Le numéro de téléphone qui sera validé (les espaces seront automatiquement supprimés).
-
-#### `countryCode`
-
-**Type:** String  
-**Required:** Yes
-
-L'indicatif du numéro de téléphone au format `+XXX` (ex. `+507` pour le Panama).
-
-#### `type`
-
-**Type:** String  
-**Required:** Yes
-
-Type de validation : `validation`, `login`, `onboarding`, ou `oneTimeLink`.
-
-#### `expiresAt`
-
-**Type:** String  
-**Required:** No
-
-Date d'expiration optionnelle pour le code de validation.
-
-#### `redirectUrl`
-
-**Type:** String  
-**Required:** No
-
-URL optionnelle de redirection après validation.
-
-#### `webhookUrl`
-
-**Type:** String  
-**Required:** No
-
-URL de webhook optionnelle pour les notifications de validation.
-
-#### `identityUrl`
-
-**Type:** String  
-**Required:** No
-
-URL optionnelle de vérification d'identité.
-
-#### `requires2FA`
-
-**Type:** Boolean  
-**Required:** No
-
-Indicateur optionnel précisant si l'authentification à deux facteurs est requise.
-
-#### `ipAddress`
-
-**Type:** String  
-**Required:** No
-
-Adresse IP optionnelle de l'utilisateur.
 
 ### Valeurs de `validationMethod`
 
@@ -147,95 +210,15 @@ Adresse IP optionnelle de l'utilisateur.
 | `login`      | Vérification téléphonique lors de la connexion utilisateur.                                                                                                                                                                                        |
 | `onboarding` | Vérification téléphonique lors de l'inscription utilisateur. Pour l'onboarding, vous devez utiliser create-an-app-registration-phone-validation |
 
-### Exemple de requête
+<details>
+<summary>Référence Markdown en texte brut</summary>
 
-<Tabs groupId="language">
-<TabItem value="nodejs" label="Node.js">
+### Endpoint
 
-```javascript
-const axios = require("axios");
-
-const config = {
-  method: "post",
-  url: "https://api.verifik.co/v2/phone-validations",
-  headers: {
-    "Content-Type": "application/json",
-    "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-  },
-  data: {
-    project: "project_123456789",
-    validationMethod: "verificationCode",
-    phone: "1234567890",
-    countryCode: "+1",
-    type: "validation",
-    expiresAt: "2024-01-15T11:30:00Z",
-    redirectUrl: "https://example.com/success",
-    webhookUrl: "https://example.com/webhook",
-    requires2FA: false,
-    ipAddress: "192.168.1.1"
-  }
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
+```
+POST https://api.verifik.co/v2/phone-validations
 ```
 
-</TabItem>
-</Tabs>
+- Body params: `project`, `validationMethod`, `phone`, `countryCode`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`
 
-### Exemple de réponse
-
-<Tabs groupId="status">
-<TabItem value="200" label="200 OK">
-
-```json
-{
-  "success": true,
-  "data": {
-    "_id": "phone_validation_123456789",
-    "client": "client_123456789",
-    "project": "project_123456789",
-    "projectFlow": "flow_123456789",
-    "status": "sent",
-    "countryCode": "+1",
-    "phone": "1234567890",
-    "type": "validation",
-    "validationMethod": "verificationCode",
-    "verificationCode": "123456",
-    "expiresAt": "2024-01-15T11:30:00Z",
-    "redirectUrl": "https://example.com/success",
-    "webhookUrl": "https://example.com/webhook",
-    "requires2FA": false,
-    "ipAddress": "192.168.1.1",
-    "attempts": 0,
-    "maxAttempts": 3,
-    "createdAt": "2024-01-15T10:30:00Z",
-    "updatedAt": "2024-01-15T10:30:00Z"
-  },
-  "signature": {
-    "dateTime": "April 11, 2023 12:25 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="error" label="Error">
-
-```json
-{
-  "success": false,
-  "error": "Invalid phone number",
-  "code": "INVALID_PHONE"
-}
-```
-
-</TabItem>
-</Tabs>
-- **Plusieurs langages** : Prise en charge de JavaScript, Python, PHP et Swift
-- **Gestion des erreurs** : Réponses d'erreur détaillées pour différents scénarios
+</details>

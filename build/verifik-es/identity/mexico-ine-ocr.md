@@ -3,87 +3,36 @@
 > Extrae campos del INE con OCR de Verifik y valida el estatus electoral con la validación de la lista nominal del INE (solo números) en una sola petición.
 > Canonical docs: https://docs.verifik.co/verifik-es/identity/mexico-ine-ocr/
 
-Flujo en un solo request para una **INE** mexicana (*Credencial para Votar*):
-
-1. **OCR de Verifik** extrae campos del frente (y opcionalmente el reverso)
-2. Verifik arma los identificadores a partir de esa extracción
-3. **Validación de la lista nominal del INE** corre solo con los números extraídos (sin OCR de imágenes en ese paso)
-4. La respuesta incluye **`ocr`**, **`validation`** y **`validateParamsUsed`**
-
-Envía JSON con:
-
-- **`front`** (requerido) — URL pública o imagen en base64 del frente
-- **`back`** (opcional) — URL pública o base64 del reverso; muy recomendado para CIC, OCR y MRZ
-
-Para validar solo con números (sin imágenes), usa **[México — Validación INE](/identity/mexico-ine)** (`GET v2/mx/ine`). Para CURP, usa **[Ciudadano mexicano (CURP)](/identity/mexico)** (`v2/mx/curp`).
-
-## Referencia de la API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/mx/ine/ocr
-```
+**POST** `https://api.verifik.co/v2/mx/ine/ocr`
 
 Envía imágenes del frente (y opcionalmente del reverso). Verifik optimiza el tamaño, ejecuta el OCR de Verifik y luego la validación de la lista nominal del INE con los identificadores extraídos. Una validación puede tardar unos 50 segundos, así que configura el timeout del cliente en al menos 60 segundos.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Body Parameters
 
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `front` | string | Yes | Imagen del frente como URL pública o base64. | `https://example.com/ine-front.jpg` |
-| `back` | string | No | Imagen del reverso como URL pública o base64. | `https://example.com/ine-back.jpg` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `front` | `string` | Yes | — | Imagen del frente como URL pública o base64. Example: `https://example.com/ine-front.jpg`. |
+| `back` | `string` | No | — | Imagen del reverso como URL pública o base64. Example: `https://example.com/ine-back.jpg`. |
 
-### Request
+### Example Request Body
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.post(
-  "https://api.verifik.co/v2/mx/ine/ocr",
-  {
-    front: "https://example.com/ine-front.jpg",
-    back: "https://example.com/ine-back.jpg",
-  },
-  {
-    timeout: 60000,
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-  }
-);
-console.log(data);
+```json
+{
+  "front": "https://example.com/ine-front.jpg",
+  "back": "https://example.com/ine-back.jpg"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/ine/ocr"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}",
-}
-payload = {
-    "front": "https://example.com/ine-front.jpg",
-    "back": "https://example.com/ine-back.jpg",
-}
-r = requests.post(url, headers=headers, json=payload, timeout=60)
-print(r.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -155,6 +104,22 @@ print(r.json())
 }
 ```
 
+Flujo en un solo request para una **INE** mexicana (*Credencial para Votar*):
+
+1. **OCR de Verifik** extrae campos del frente (y opcionalmente el reverso)
+2. Verifik arma los identificadores a partir de esa extracción
+3. **Validación de la lista nominal del INE** corre solo con los números extraídos (sin OCR de imágenes en ese paso)
+4. La respuesta incluye **`ocr`**, **`validation`** y **`validateParamsUsed`**
+
+Envía JSON con:
+
+- **`front`** (requerido) — URL pública o imagen en base64 del frente
+- **`back`** (opcional) — URL pública o base64 del reverso; muy recomendado para CIC, OCR y MRZ
+
+Para validar solo con números (sin imágenes), usa **[México — Validación INE](/identity/mexico-ine)** (`GET v2/mx/ine`). Para CURP, usa **[Ciudadano mexicano (CURP)](/identity/mexico)** (`v2/mx/curp`).
+
+## Referencia de la API
+
 ### Notes
 
 - Se cobra **`mexico_api_ine_ocr`** una vez por el shot combinado (Verifik OCR + validación de la lista nominal del INE), y solo en una respuesta **200** correcta (incluido un veredicto electoral negativo). Las respuestas **4xx** y **5xx** no se cobran.
@@ -167,3 +132,13 @@ print(r.json())
 - Si la consulta no termina a tiempo, o el servicio no está disponible de forma temporal, la API devuelve un **409** reintentable con el mensaje `Endpoint timed out, try again later.` Reintentar más tarde es seguro y no genera un doble cobro.
 - Sandbox: cualquier `front` válido devuelve el fixture anidado; si contiene `404`, responde **404**.
 - Relacionado: [México — Validación INE](/identity/mexico-ine), [Ciudadano mexicano (CURP)](/identity/mexico).
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/mx/ine/ocr
+```
+
+- Body params: `front`, `back`

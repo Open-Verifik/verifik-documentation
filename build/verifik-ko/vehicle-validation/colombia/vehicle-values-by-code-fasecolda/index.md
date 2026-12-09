@@ -1,59 +1,36 @@
 # 🇨🇴 Fasecolda — 코드별 차량 가치
 
 > Fasecolda 코드로 차량 가치·사양 정보를 조회합니다.
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/vehicle-values-by-code-fasecolda/
-### 엔드포인트
 
-```
-GET https://api.verifik.co/v2/co/fasecolda/values-by-code
-```
+### Endpoint
 
-Fasecolda **`codeFasecolda`**(카탈로그 코드)를 **쿼리**로 보내 차량 속성과 상업 가격 정보를 조회합니다.
+**GET** `https://api.verifik.co/v2/co/fasecolda/values-by-code`
 
-### 헤더(Headers)
+Fasecolda codeFasecolda(카탈로그 코드)를 쿼리로 보내 차량 속성과 상업 가격 정보를 조회합니다.
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+### Headers
 
-### 매개변수(Parameters)
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `codeFasecolda` | string | yes | Fasecolda 차량 구성 코드. |
+### Query Parameters
 
-### 요청(Request)
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `codeFasecolda` | `string` | Yes | — | Fasecolda 차량 구성 코드. Example: `08032036`. |
 
-#### Node.js
+### Example Query
 
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/fasecolda/values-by-code", {
-  params: { codeFasecolda: "08032036" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "codeFasecolda": "08032036"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/fasecolda/values-by-code"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"codeFasecolda": "08032036"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### 응답(Response)
+### Sample Responses
 
 #### 200
 
@@ -125,7 +102,10 @@ print(r.json())
     ],
     "weight": "1108"
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "October 12, 2023 7:38 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "October 12, 2023 7:38 PM"
+  },
   "id": "mhlt7"
 }
 ```
@@ -134,8 +114,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -155,3 +135,13 @@ print(r.json())
 - 금액은 콜롬비아 페소(COP)입니다.
 - **`bcpp`** 는 기준 상업 기본 가격입니다.
 - **`estado: "USADO"`** 는 중고 가치 구분 예시입니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/fasecolda/values-by-code
+```
+
+- Query params: `codeFasecolda`

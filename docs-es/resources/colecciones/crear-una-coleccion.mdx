@@ -3,10 +3,109 @@ id: crear-una-coleccion
 title: Crear una Colección
 description: Crea una nueva colección para almacenar rostros generados utilizando los servicios de Detección de Vida de Verifik. Las colecciones son necesarias para la mayoría de los servicios biométricos.
 slug: /resources/crear-una-coleccion
+hide_table_of_contents: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Crear una Colección
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/face-recognition/collections"
+	title="Crear una Colección"
+	summary="Crea una nueva colección para almacenar rostros generados utilizando los servicios de Detección de Vida de Verifik. Las colecciones son necesarias para la mayoría de los servicios biométricos."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	bodyParams={[
+		{
+			"name": "name",
+			"type": "string",
+			"required": true,
+			"description": "Nombre visible de la colección",
+			"example": "Ejemplo de prueba"
+		},
+		{
+			"name": "description",
+			"type": "string",
+			"required": false,
+			"description": "Descripción opcional",
+			"example": "Ejemplo de cómo crear una colección"
+		}
+	]}
+	sampleBody={{
+		"name": "Ejemplo de prueba",
+		"description": "Ejemplo de cómo crear una colección"
+	}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"__v": 0,
+					"_id": "65175da13e81e4fabc12345",
+					"code": "dac2c81b-96a6-4f19-ab54-d1a72d55b64b",
+					"name": "Ejemplo de prueba",
+					"client": "65175da13e81e4fabc12345",
+					"deleted": false,
+					"createdAt": "2023-09-29T23:28:33.894Z",
+					"updatedAt": "2023-09-29T23:28:33.894Z",
+					"description": "Ejemplo de cómo crear una colección"
+				}
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-1",
+			"label": "401/403",
+			"body": {
+				"message": "Access forbidden",
+				"code": "Forbidden"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"message": "Validation message from server",
+				"code": "MissingParameter"
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-3",
+			"label": "400",
+			"body": {
+				"error": "Invalid request"
+			}
+		}
+	]}
+/>
+
+### Notas
+
+- **Autenticación**: envía un token válido; la colección queda asociada a tu cliente.
+- **Nombre**: `name` es obligatorio; `description` es opcional pero recomendable.
+- **Errores**: `409` / `MissingParameter` suele indicar cuerpo incompleto o inválido según la validación de la API.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
 
 ### Endpoint
 
@@ -14,176 +113,6 @@ import TabItem from '@theme/TabItem';
 POST https://api.verifik.co/v2/face-recognition/collections
 ```
 
-Crea una nueva colección para almacenar rostros generados utilizando los servicios de Detección de Vida de Verifik. Las colecciones son necesarias para la mayoría de los servicios biométricos.
+- Body params: `name`, `description`
 
-### Encabezados
-
-| Nombre | Valor |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parámetros
-
-| Nombre | Tipo | Requerido | Descripción |
-| --- | --- | --- | --- |
-| `name` | string | Sí | Nombre visible de la colección |
-| `description` | string | No | Descripción opcional |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const res = await fetch("https://api.verifik.co/v2/face-recognition/collections", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-    body: JSON.stringify({
-      name: "Ejemplo de prueba",
-      description: "Ejemplo de cómo crear una colección",
-    }),
-  });
-  console.log(await res.json());
-}
-
-run();
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/face-recognition/collections");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
-    "name" => "Ejemplo de prueba",
-    "description" => "Ejemplo de cómo crear una colección",
-]));
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/face-recognition/collections"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}",
-}
-payload = {
-    "name": "Ejemplo de prueba",
-    "description": "Ejemplo de cómo crear una colección",
-}
-r = requests.post(url, json=payload, headers=headers)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "bytes"
-    "encoding/json"
-    "fmt"
-    "net/http"
-    "os"
-)
-
-func main() {
-    payload, _ := json.Marshal(map[string]string{
-        "name":        "Ejemplo de prueba",
-        "description": "Ejemplo de cómo crear una colección",
-    })
-    req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/face-recognition/collections", bytes.NewReader(payload))
-    req.Header.Set("Content-Type", "application/json")
-    req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    var out map[string]interface{}
-    json.NewDecoder(resp.Body).Decode(&out)
-    fmt.Println(out)
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "__v": 0,
-    "_id": "65175da13e81e4fabc12345",
-    "code": "dac2c81b-96a6-4f19-ab54-d1a72d55b64b",
-    "name": "Ejemplo de prueba",
-    "client": "65175da13e81e4fabc12345",
-    "deleted": false,
-    "createdAt": "2023-09-29T23:28:33.894Z",
-    "updatedAt": "2023-09-29T23:28:33.894Z",
-    "description": "Ejemplo de cómo crear una colección"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="401-403" label="401/403">
-
-```json
-{
-  "message": "Access forbidden",
-  "code": "Forbidden"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "message": "Validation message from server",
-  "code": "MissingParameter"
-}
-```
-
-  </TabItem>
-  <TabItem value="400" label="400">
-
-```json
-{
-  "error": "Invalid request"
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Notas
-
-- **Autenticación**: envía un token válido; la colección queda asociada a tu cliente.
-- **Nombre**: `name` es obligatorio; `description` es opcional pero recomendable.
-- **Errores**: `409` / `MissingParameter` suele indicar cuerpo incompleto o inválido según la validación de la API.
+</details>

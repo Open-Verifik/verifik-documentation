@@ -2,16 +2,105 @@
 title: Costa Rica - Lieu de vote
 description: Consultez le registre électoral officiel Donde Votar du TSE par CCCR. Retourne le bureau de vote, la junta, la province, le canton, le district et les coordonnées cartographiques.
 slug: /identity/costa-rica/votacion
+hide_table_of_contents: true
 keywords:
   - v2/cr/votacion
   - GET /v2/cr/votacion
   - api.verifik.co/v2/cr/votacion
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Costa Rica - Lieu de vote
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/cr/votacion"
+	title="Costa Rica - Lieu de vote"
+	summary="Interrogez le registre Donde Votar du TSE avec documentType CCCR et un documentNumber de 9 à 13 chiffres. Les réponses réussies incluent le bureau de vote, la junta (table), la province, le canton et le district pour les flux KYC, vérification électorale et conformité."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Format de réponse"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer \\<token\\>",
+			"required": true,
+			"description": "Votre JWT Verifik"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "String",
+			"required": true,
+			"description": "Type de document. Valeur autorisée : CCCR.",
+			"example": "CCCR"
+		},
+		{
+			"name": "documentNumber",
+			"type": "String",
+			"required": true,
+			"description": "Cédula costaricienne (9 à 13 chiffres).",
+			"example": "401310036"
+		}
+	]}
+	sampleQuery={{"documentType":"CCCR","documentNumber":"401310036"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CCCR",
+					"documentNumber": "401310036",
+					"fullName": "MARIA ELENA LOPEZ GARCIA",
+					"firstName": "MARIA",
+					"firstLastName": "LOPEZ",
+					"secondLastName": "GARCIA",
+					"gender": "1",
+					"province": "San José",
+					"canton": "Central",
+					"district": "Carmen",
+					"pollingPlace": "Escuela República de Chile",
+					"pollingTable": "12",
+					"electoralCode": "210011",
+					"electorNumber": "325",
+					"schoolAddress": "COSTADO NORTE DE LA PLAZA DE DEPORTES",
+					"latitude": 9.9281,
+					"longitude": -84.0907
+				},
+				"signature": {
+					"dateTime": "July 13, 2026 5:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber\n"
+			}
+		}
+	]}
+/>
 
 Verifik interroge le registre électoral **Donde Votar du TSE** avec **CCCR** (cédula costaricienne, **9 à 13 chiffres**). Utilisez ce point de terminaison pour la **vérification électorale**, l'**intégration des électeurs** et la **conformité** lorsque les données électorales costariciennes sont autorisées.
 
@@ -27,117 +116,6 @@ Retourne les détails du lieu de vote lorsque la source les fournit :
 - **Champs optionnels** — `latitude`, `longitude` lorsque la source les inclut
 - Réponse **signée** par Verifik
 
-### Endpoint
-
-```
-GET v2/cr/votacion
-```
-
-Interrogez le registre Donde Votar du TSE avec **`documentType`** `CCCR` et un **`documentNumber`** de **9 à 13 chiffres**. Les réponses réussies incluent le bureau de vote, la junta (table), la province, le canton et le district pour les flux **KYC**, **vérification électorale** et **conformité**.
-
-### Headers
-
-| Header | Valeur | Description |
-| --- | --- | --- |
-| Accept | application/json | Format de réponse |
-| Authorization | Bearer \<token\> | Votre JWT Verifik |
-
-### Paramètres
-
-| Champ | Type | Requis | Description | Exemple |
-| --- | --- | --- | --- | --- |
-| documentType | String | Oui | Type de document. Valeur autorisée : `CCCR`. | `CCCR` |
-| documentNumber | String | Oui | Cédula costaricienne (**9 à 13** chiffres). | `401310036` |
-
-### Requête
-
-<Tabs>
-<TabItem value="javascript" label="JavaScript">
-
-```javascript
-const { data } = await axios.get("https://api.verifik.co/v2/cr/votacion", {
-  params: {
-    documentType: "CCCR",
-    documentNumber: "401310036",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-url = "https://api.verifik.co/v2/cr/votacion"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CCCR", "documentNumber": "401310036"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-</TabItem>
-</Tabs>
-
-### Réponse
-
-<Tabs>
-<TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "documentType": "CCCR",
-    "documentNumber": "401310036",
-    "fullName": "MARIA ELENA LOPEZ GARCIA",
-    "firstName": "MARIA",
-    "firstLastName": "LOPEZ",
-    "secondLastName": "GARCIA",
-    "gender": "1",
-    "province": "San José",
-    "canton": "Central",
-    "district": "Carmen",
-    "pollingPlace": "Escuela República de Chile",
-    "pollingTable": "12",
-    "electoralCode": "210011",
-    "electorNumber": "325",
-    "schoolAddress": "COSTADO NORTE DE LA PLAZA DE DEPORTES",
-    "latitude": 9.9281,
-    "longitude": -84.0907
-  },
-  "signature": {
-    "dateTime": "July 13, 2026 5:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
-
-</TabItem>
-</Tabs>
-
 ### Notes
 
 - **`documentType`** doit être **`CCCR`** ; **`documentNumber`** doit comporter **9 à 13** chiffres numériques.
@@ -145,3 +123,16 @@ print(r.json())
 - **Mode sandbox :** utilisez les identifiants de test **`010000001`** à **`010000010`** pour des profils stables ; **`090040401`** renvoie **404**.
 - Traitez les réponses comme des **données personnelles sensibles** ; respectez les lois sur la vie privée applicables.
 - Voir aussi : [Citoyen costaricien (CCCR)](/identity/costa-rica).
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cr/votacion
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

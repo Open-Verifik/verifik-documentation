@@ -1,59 +1,36 @@
 # ボゴタ — 車両反則金（TTA）
 
 > ボゴタ交通当局（TTA）経由の車両反則金照会サービス。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia/
-### エンドポイント
 
-```
-GET https://api.verifik.co/v2/co/bogota/vehicle/fines
-```
+### Endpoint
 
-コロンビア・ボゴタ登録の車両について、ナンバープレート（`plate`）で反則金・違反情報を照会します。レスポンスには種別、ステータス、番号、日付、支払い関連などの詳細が含まれます。
+**GET** `https://api.verifik.co/v2/co/bogota/vehicle/fines`
 
-### ヘッダー
+コロンビア・ボゴタ登録の車両について、ナンバープレート（plate）で反則金・違反情報を照会します。レスポンスには種別、ステータス、番号、日付、支払い関連などの詳細が含まれます。
 
-| 名前 | 値 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+### Headers
 
-### パラメーター
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| 名前 | 型 | 必須 | 説明 |
-| --- | --- | --- | --- |
-| `plate` | string | はい | 照会するプレート。スペースやピリオドを含めないでください。 |
+### Query Parameters
 
-### リクエスト
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 照会するプレート。スペースやピリオドを含めないでください。 Example: `ABC123`. |
 
-#### Node.js
+### Example Query
 
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/bogota/vehicle/fines", {
-  params: { plate: "ABC123" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/bogota/vehicle/fines"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200
 
@@ -87,7 +64,10 @@ print(r.json())
     ],
     "plate": "ABC123"
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "July 3, 2024 4:03 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "July 3, 2024 4:03 PM"
+  },
   "id": "Y5GS6"
 }
 ```
@@ -96,8 +76,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -115,3 +95,13 @@ print(r.json())
 - ステータス **vigente** は反則金が有効で支払いが必要であることを示します。
 - **`total`** には元の金額に加え、発生した利息が含まれる場合があります。
 - 支払いや異議申し立てでは **`number`** で各反則金を参照してください。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/bogota/vehicle/fines
+```
+
+- Query params: `plate`

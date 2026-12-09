@@ -3,126 +3,34 @@
 > Valide números de Seguro Social (SSN) emitidos nos EUA. GET /v2/usa/ssn com o parâmetro documentNumber.
 > Canonical docs: https://docs.verifik.co/verifik-pt/identity/united-states/
 
-A API de verificação de SSN da Verifik permite **autenticar números de Seguro Social** emitidos nos Estados Unidos com base em dados oficiais. É adequada para fluxos de **KYC**, **prevenção a fraudes** e exigências regulatórias em que a validade do SSN precisa ser confirmada.
-
-## O que esta API valida?
-
-A API consulta registros oficiais para retornar informações como:
-
--   **SSN**: dados associados à autenticidade do número.
--   **Estado emissor**: indicação do estado de emissão, quando disponível.
--   **Ano da primeira emissão**: primeiro ano em que o SSN foi emitido.
--   **Status de validade**: se o número é considerado válido/ativo segundo a fonte.
-
-## Referência da API
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/usa/ssn
-```
+**GET** `https://api.verifik.co/v2/usa/ssn`
 
-Valide um **SSN** dos EUA passando o número no parâmetro de consulta **`documentNumber`**, **exatamente como aparece no documento** (incluindo hífens, se aplicável).
+Valide um SSN dos EUA passando o número no parâmetro de consulta documentNumber, exatamente como aparece no documento (incluindo hífens, se aplicável).
 
-### Cabeçalhos
+### Headers
 
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parâmetros
+### Query Parameters
 
-| Nome | Tipo | Obrigatório | Descrição | Exemplo |
-| ---- | ---- | ----------- | --------- | ------- |
-| `documentNumber` | string | **Sim** | SSN a consultar, no mesmo formato do documento. | `123-45-678` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | SSN a consultar, no mesmo formato do documento. Example: `123-45-678`. |
 
-### Requisição
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/usa/ssn',
-  params: {
-    documentNumber: '123-45-678'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <seu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentNumber": "123-45-678"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/usa/ssn?documentNumber=123-45-678", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/usa/ssn?documentNumber=123-45-678');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/usa/ssn?documentNumber=123-45-678")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-### Resposta
+### Sample Responses
 
 #### 200
 
@@ -163,8 +71,8 @@ task.resume()
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -176,3 +84,24 @@ task.resume()
   "message": "missing documentNumber\n"
 }
 ```
+
+A API de verificação de SSN da Verifik permite **autenticar números de Seguro Social** emitidos nos Estados Unidos com base em dados oficiais. É adequada para fluxos de **KYC**, **prevenção a fraudes** e exigências regulatórias em que a validade do SSN precisa ser confirmada.
+
+## O que esta API valida?
+
+A API consulta registros oficiais para retornar informações como:
+
+-   **SSN**: dados associados à autenticidade do número.
+-   **Estado emissor**: indicação do estado de emissão, quando disponível.
+-   **Ano da primeira emissão**: primeiro ano em que o SSN foi emitido.
+-   **Status de validade**: se o número é considerado válido/ativo segundo a fonte.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/usa/ssn
+```
+
+- Query params: `documentNumber`

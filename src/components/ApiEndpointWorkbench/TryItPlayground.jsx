@@ -10,7 +10,7 @@ import {
 	X,
 	Zap,
 } from "lucide-react";
-import { buildRequestUrl, generateCodeSnippet } from "./SchemaTree";
+import { buildRequestUrl, generateCodeSnippet, getWorkbenchStrings } from "./SchemaTree";
 import styles from "./styles.module.css";
 
 const PLAYGROUND_LANGS = [
@@ -36,8 +36,9 @@ function getHttpPillClass(status) {
 }
 
 function buildInitialObject(params = [], sample = {}) {
-	const result = { ...(sample || {}) };
-	params.forEach((p) => {
+	const result = sample && typeof sample === "object" && !Array.isArray(sample) ? { ...sample } : {};
+	(Array.isArray(params) ? params : []).forEach((p) => {
+		if (!p || !p.name) return;
 		if (result[p.name] === undefined) {
 			if (p.example !== undefined) {
 				result[p.name] = p.example;
@@ -58,7 +59,15 @@ function safeDeepClone(obj) {
 }
 
 function buildSimulatedPayload(selectedResponse, { queryValues, bodyValues, method }) {
-	const cloned = safeDeepClone(selectedResponse?.body || { data: {}, signature: { message: "Certified by Verifik.co" } });
+	let rawBody = selectedResponse?.body;
+	if (typeof rawBody === "string") {
+		try {
+			rawBody = JSON.parse(rawBody);
+		} catch {
+			rawBody = { raw: rawBody };
+		}
+	}
+	const cloned = safeDeepClone(rawBody || { data: {}, signature: { message: "Certified by Verifik.co" } });
 	const status = Number(selectedResponse?.status || 200);
 	if (status >= 200 && status < 300 && cloned && typeof cloned === "object" && cloned.data && typeof cloned.data === "object") {
 		const source = String(method).toUpperCase() === "GET" ? queryValues : bodyValues;
@@ -99,9 +108,19 @@ export default function TryItPlayground({
 	sampleBody = null,
 	responses = [],
 	timeoutMs = null,
+	locale = "en",
+	t = null,
 }) {
+	const strings = t || getWorkbenchStrings(locale);
 	const upperMethod = String(method || "GET").toUpperCase();
-	const usesBody = upperMethod !== "GET" && upperMethod !== "HEAD";
+	const safePathParams = Array.isArray(pathParams) ? pathParams : [];
+	const safeQueryParams = Array.isArray(queryParams) ? queryParams : [];
+	const safeBodyParams = Array.isArray(bodyParams) ? bodyParams : [];
+	const safeResponses = Array.isArray(responses) ? responses : [];
+	const usesBody =
+		upperMethod !== "GET" &&
+		upperMethod !== "HEAD" &&
+		(safeBodyParams.length > 0 || (sampleBody !== null && sampleBody !== undefined));
 
 	const dialogRef = useRef(null);
 	const copyTimerRef = useRef(null);
@@ -114,14 +133,18 @@ export default function TryItPlayground({
 	// Strictly React state only — NEVER persisted to localStorage/sessionStorage
 	const [liveToken, setLiveToken] = useState("");
 
-	const [pathValues, setPathValues] = useState(() => buildInitialObject(pathParams, sampleParams));
-	const [queryValues, setQueryValues] = useState(() => buildInitialObject(queryParams, sampleQuery));
+	const [pathValues, setPathValues] = useState(() => buildInitialObject(safePathParams, sampleParams));
+	const [queryValues, setQueryValues] = useState(() => buildInitialObject(safeQueryParams, sampleQuery));
 	const [bodyValues, setBodyValues] = useState(() =>
-		usesBody ? buildInitialObject(bodyParams, sampleBody || {}) : {}
+		usesBody ? buildInitialObject(safeBodyParams, sampleBody || {}) : {}
 	);
 
 	const [rawJsonText, setRawJsonText] = useState(() =>
-		JSON.stringify(usesBody ? buildInitialObject(bodyParams, sampleBody || {}) : buildInitialObject(queryParams, sampleQuery), null, 2)
+		JSON.stringify(
+			usesBody ? buildInitialObject(safeBodyParams, sampleBody || {}) : buildInitialObject(safeQueryParams, sampleQuery),
+			null,
+			2
+		)
 	);
 	const [jsonParseError, setJsonParseError] = useState(null);
 
@@ -256,60 +279,57 @@ export default function TryItPlayground({
 					if (usesBody) setBodyValues(parsed);
 					else setQueryValues(parsed);
 				} else {
-					setJsonParseError("Root payload must be a JSON object.");
+					setJsonParseError(strings.rootJsonError);
 				}
 			} catch (err) {
-				setJsonParseError(err.message || "Invalid JSON syntax");
+				setJsonParseError(err.message || strings.invalidJsonError);
 			}
 		},
-		[usesBody]
+		[usesBody, strings.rootJsonError, strings.invalidJsonError]
 	);
 
 	const handleReset = useCallback(() => {
-		const nextPath = buildInitialObject(pathParams, sampleParams);
-		const nextQuery = buildInitialObject(queryParams, sampleQuery);
-		const nextBody = usesBody ? buildInitialObject(bodyParams, sampleBody || {}) : {};
+		const nextPath = buildInitialObject(safePathParams, sampleParams);
+		const nextQuery = buildInitialObject(safeQueryParams, sampleQuery);
+		const nextBody = usesBody ? buildInitialObject(safeBodyParams, sampleBody || {}) : {};
 		setPathValues(nextPath);
 		setQueryValues(nextQuery);
 		setBodyValues(nextBody);
 		setRawJsonText(JSON.stringify(usesBody ? nextBody : nextQuery, null, 2));
 		setJsonParseError(null);
 		setResult(null);
-	}, [pathParams, sampleParams, queryParams, sampleQuery, bodyParams, sampleBody, usesBody]);
+	}, [safePathParams, sampleParams, safeQueryParams, sampleQuery, safeBodyParams, sampleBody, usesBody]);
 
-	const handleFieldChange = useCallback(
-		(group, name, rawValue, type) => {
-			let parsedVal = rawValue;
-			if (type === "boolean") {
-				parsedVal = Boolean(rawValue);
-			} else if (type === "number" || type === "integer") {
-				parsedVal = rawValue === "" ? "" : Number(rawValue);
-			}
+	const handleFieldChange = useCallback((group, name, rawValue, type) => {
+		let parsedVal = rawValue;
+		if (type === "boolean") {
+			parsedVal = Boolean(rawValue);
+		} else if (type === "number" || type === "integer") {
+			parsedVal = rawValue === "" ? "" : Number(rawValue);
+		}
 
-			if (group === "path") {
-				setPathValues((prev) => ({ ...prev, [name]: parsedVal }));
-			} else if (group === "query") {
-				setQueryValues((prev) => {
-					const next = { ...prev, [name]: parsedVal };
-					if (parsedVal === "") delete next[name];
-					return next;
-				});
-			} else {
-				setBodyValues((prev) => {
-					const next = { ...prev, [name]: parsedVal };
-					if (parsedVal === "" && type !== "boolean") delete next[name];
-					return next;
-				});
-			}
-		},
-		[]
-	);
+		if (group === "path") {
+			setPathValues((prev) => ({ ...prev, [name]: parsedVal }));
+		} else if (group === "query") {
+			setQueryValues((prev) => {
+				const next = { ...prev, [name]: parsedVal };
+				if (parsedVal === "") delete next[name];
+				return next;
+			});
+		} else {
+			setBodyValues((prev) => {
+				const next = { ...prev, [name]: parsedVal };
+				if (parsedVal === "" && type !== "boolean") delete next[name];
+				return next;
+			});
+		}
+	}, []);
 
 	const handleRunSimulated = useCallback(() => {
 		if (jsonParseError && editorMode === "json") return;
 		setIsRunning(true);
 		const latency = 275 + Math.floor(Math.random() * 85);
-		const chosen = responses[scenarioIdx] || responses[0] || { status: 200, label: "200 OK", body: { data: {} } };
+		const chosen = safeResponses[scenarioIdx] || safeResponses[0] || { status: 200, label: "200 OK", body: { data: {} } };
 
 		if (simTimerRef.current) window.clearTimeout(simTimerRef.current);
 		simTimerRef.current = window.setTimeout(() => {
@@ -333,7 +353,7 @@ export default function TryItPlayground({
 			});
 			setIsRunning(false);
 		}, latency);
-	}, [jsonParseError, editorMode, responses, scenarioIdx, activeQuery, activeBody, upperMethod]);
+	}, [jsonParseError, editorMode, safeResponses, scenarioIdx, activeQuery, activeBody, upperMethod]);
 
 	const handleRunLive = useCallback(async () => {
 		if (!liveToken.trim()) return;
@@ -403,7 +423,8 @@ export default function TryItPlayground({
 
 	const handleExecute = execMode === "simulated" ? handleRunSimulated : handleRunLive;
 
-	const renderFormField = (param, group, values) => {
+	const renderFormField = (param, group, values, idx) => {
+		if (!param || !param.name) return null;
 		const val = values[param.name];
 		const pType = String(param.type || "string").toLowerCase();
 		const isBool = pType === "boolean";
@@ -413,11 +434,13 @@ export default function TryItPlayground({
 
 		if (isBool) {
 			return (
-				<label key={param.name} className={styles.boolToggleRow}>
+				<label key={`${group}-${param.name}-${idx}`} className={styles.boolToggleRow}>
 					<div>
 						<div className={styles.fieldLabel}>
 							<span>{param.name}</span>
-							{param.required === true && <span className={`${styles.reqPill} ${styles.reqRequired}`}>req</span>}
+							{param.required === true && (
+								<span className={`${styles.reqPill} ${styles.reqRequired}`}>{strings.requiredShort}</span>
+							)}
 						</div>
 						{param.description && (
 							<div className={styles.fieldHint}>{param.description.replace(/[*`]/g, "").slice(0, 110)}</div>
@@ -434,15 +457,17 @@ export default function TryItPlayground({
 		}
 
 		return (
-			<div key={param.name} className={styles.fieldGroup}>
+			<div key={`${group}-${param.name}-${idx}`} className={styles.fieldGroup}>
 				<div className={styles.fieldLabelRow}>
 					<label htmlFor={`wb-field-${group}-${param.name}`} className={styles.fieldLabel}>
 						<span>{param.name}</span>
 						<span className={styles.paramType}>{param.type || "string"}</span>
 					</label>
-					{param.required === true && <span className={`${styles.reqPill} ${styles.reqRequired}`}>required</span>}
+					{param.required === true && (
+						<span className={`${styles.reqPill} ${styles.reqRequired}`}>{strings.required}</span>
+					)}
 					{param.required === "conditional" && (
-						<span className={`${styles.reqPill} ${styles.reqConditional}`}>conditional</span>
+						<span className={`${styles.reqPill} ${styles.reqConditional}`}>{strings.conditional}</span>
 					)}
 				</div>
 
@@ -453,9 +478,9 @@ export default function TryItPlayground({
 						value={val ?? ""}
 						onChange={(e) => handleFieldChange(group, param.name, e.target.value, "string")}
 					>
-						{param.required !== true && <option value="">— omit —</option>}
-						{param.enum.map((opt) => (
-							<option key={String(opt)} value={String(opt)}>
+						{param.required !== true && <option value="">{strings.omitOption}</option>}
+						{param.enum.map((opt, optIdx) => (
+							<option key={`${String(opt)}-${optIdx}`} value={String(opt)}>
 								{String(opt)}
 							</option>
 						))}
@@ -490,15 +515,14 @@ export default function TryItPlayground({
 		);
 	};
 
-	const activeFormParams = usesBody ? bodyParams : queryParams;
-	const activeFormGroup = usesBody ? "body" : "query";
-	const activeFormValues = usesBody ? bodyValues : queryValues;
+	const hasAnyFormParams =
+		safePathParams.length > 0 || safeQueryParams.length > 0 || (usesBody && safeBodyParams.length > 0);
 
 	return (
 		<dialog
 			ref={dialogRef}
 			className={styles.dialog}
-			aria-label={`Try ${upperMethod} ${path}`}
+			aria-label={`${strings.tryIt} ${upperMethod} ${path}`}
 			onCancel={(e) => {
 				e.preventDefault();
 				onClose();
@@ -520,7 +544,7 @@ export default function TryItPlayground({
 						type="button"
 						className={styles.dialogCloseBtn}
 						onClick={onClose}
-						aria-label="Close Try It playground"
+						aria-label={strings.closePlayground}
 					>
 						<X size={16} aria-hidden="true" />
 					</button>
@@ -528,7 +552,7 @@ export default function TryItPlayground({
 
 				{/* Execution Mode + Send Toolbar */}
 				<div className={styles.dialogToolbar}>
-					<div className={styles.segmented} role="tablist" aria-label="Execution mode">
+					<div className={styles.segmented} role="tablist" aria-label={strings.executionModeAria}>
 						<button
 							type="button"
 							role="tab"
@@ -537,7 +561,7 @@ export default function TryItPlayground({
 							onClick={() => setExecMode("simulated")}
 						>
 							<ShieldCheck size={14} aria-hidden="true" />
-							<span>Simulated (0 credits)</span>
+							<span>{strings.simulatedMode}</span>
 						</button>
 						<button
 							type="button"
@@ -547,7 +571,7 @@ export default function TryItPlayground({
 							onClick={() => setExecMode("live")}
 						>
 							<Zap size={14} aria-hidden="true" />
-							<span>Live API</span>
+							<span>{strings.liveMode}</span>
 						</button>
 					</div>
 
@@ -556,17 +580,17 @@ export default function TryItPlayground({
 						className={styles.tryItBtn}
 						onClick={handleExecute}
 						disabled={isRunning || (execMode === "live" && !liveToken.trim()) || (editorMode === "json" && Boolean(jsonParseError))}
-						title={execMode === "live" && !liveToken.trim() ? "Enter a VERIFIK_TOKEN to send a live request" : undefined}
+						title={execMode === "live" && !liveToken.trim() ? strings.tokenRequiredTitle : undefined}
 					>
 						{isRunning ? (
 							<>
 								<span className={styles.spinner} aria-hidden="true" />
-								<span>Sending…</span>
+								<span>{strings.sending}</span>
 							</>
 						) : (
 							<>
 								<Play size={13} fill="currentColor" aria-hidden="true" />
-								<span>{execMode === "simulated" ? "Send (Simulated)" : "Send Live Request"}</span>
+								<span>{execMode === "simulated" ? strings.sendSimulated : strings.sendLive}</span>
 							</>
 						)}
 					</button>
@@ -581,15 +605,15 @@ export default function TryItPlayground({
 								className={styles.tokenInput}
 								value={liveToken}
 								onChange={(e) => setLiveToken(e.target.value)}
-								placeholder="Paste your VERIFIK_TOKEN (Bearer JWT) — never saved to storage"
+								placeholder={strings.tokenPlaceholder}
 								autoComplete="off"
 								spellCheck={false}
-								aria-label="Verifik Bearer Token"
+								aria-label={strings.tokenAria}
 							/>
 						</div>
 						<span className={styles.liveWarningText}>
 							<AlertTriangle size={14} aria-hidden="true" />
-							<span>In-memory only · Live calls to api.verifik.co may consume credits</span>
+							<span>{strings.liveApiNotice}</span>
 						</span>
 					</div>
 				)}
@@ -598,10 +622,10 @@ export default function TryItPlayground({
 				<div className={styles.dialogBody}>
 					{/* Left: Request Editor */}
 					<div className={styles.dialogLeft}>
-						{execMode === "simulated" && responses.length > 1 && (
+						{execMode === "simulated" && safeResponses.length > 1 && (
 							<div className={styles.scenarioBar}>
 								<label htmlFor="wb-sim-scenario" className={styles.scenarioLabel}>
-									Simulated outcome:
+									{strings.simulatedOutcome}:
 								</label>
 								<select
 									id="wb-sim-scenario"
@@ -609,7 +633,7 @@ export default function TryItPlayground({
 									value={scenarioIdx}
 									onChange={(e) => setScenarioIdx(Number(e.target.value))}
 								>
-									{responses.map((r, idx) => (
+									{safeResponses.map((r, idx) => (
 										<option key={r.id || `${r.status}-${idx}`} value={idx}>
 											{r.label || `HTTP ${r.status}`}
 										</option>
@@ -619,7 +643,7 @@ export default function TryItPlayground({
 						)}
 
 						<div className={styles.paneTopRow}>
-							<div className={styles.segmented} role="tablist" aria-label="Input mode">
+							<div className={styles.segmented} role="tablist" aria-label={strings.inputModeAria}>
 								<button
 									type="button"
 									role="tab"
@@ -627,7 +651,7 @@ export default function TryItPlayground({
 									className={`${styles.segmentBtn} ${editorMode === "form" ? styles.segmentBtnActive : ""}`}
 									onClick={() => handleSwitchEditor("form")}
 								>
-									Form
+									{strings.formTab}
 								</button>
 								<button
 									type="button"
@@ -636,45 +660,48 @@ export default function TryItPlayground({
 									className={`${styles.segmentBtn} ${editorMode === "json" ? styles.segmentBtnActive : ""}`}
 									onClick={() => handleSwitchEditor("json")}
 								>
-									JSON
+									{strings.jsonTab}
 								</button>
 							</div>
 							<button type="button" className={styles.resetLink} onClick={handleReset}>
 								<RotateCcw size={12} style={{ marginRight: 4, verticalAlign: "middle" }} />
-								Reset
+								{strings.reset}
 							</button>
 						</div>
 
 						{editorMode === "form" ? (
 							<div className={styles.fieldGrid}>
-								{pathParams.length > 0 && (
+								{safePathParams.length > 0 && (
 									<>
-										<h4 className={styles.paneHeading}>Path Parameters</h4>
-										{pathParams.map((p) => renderFormField(p, "path", pathValues))}
+										<h4 className={styles.paneHeading}>{strings.pathParameters}</h4>
+										{safePathParams.map((p, idx) => renderFormField(p, "path", pathValues, idx))}
 									</>
 								)}
-								{activeFormParams.length > 0 ? (
+								{safeQueryParams.length > 0 && (
 									<>
-										<h4 className={styles.paneHeading}>
-											{usesBody ? "JSON Body Fields" : "Query Parameters"}
-										</h4>
-										{activeFormParams.map((p) => renderFormField(p, activeFormGroup, activeFormValues))}
+										<h4 className={styles.paneHeading}>{strings.queryParameters}</h4>
+										{safeQueryParams.map((p, idx) => renderFormField(p, "query", queryValues, idx))}
 									</>
-								) : (
-									<p className={styles.fieldHint}>This endpoint takes no configurable request parameters.</p>
 								)}
+								{usesBody && safeBodyParams.length > 0 && (
+									<>
+										<h4 className={styles.paneHeading}>{strings.jsonBodyFields}</h4>
+										{safeBodyParams.map((p, idx) => renderFormField(p, "body", bodyValues, idx))}
+									</>
+								)}
+								{!hasAnyFormParams && <p className={styles.fieldHint}>{strings.noConfigurableParams}</p>}
 							</div>
 						) : (
 							<div>
 								<h4 className={styles.paneHeading} style={{ marginBottom: 8 }}>
-									{usesBody ? "Raw JSON Request Body" : "Query Parameters (JSON Object)"}
+									{usesBody ? strings.rawJsonBody : strings.queryParamsJson}
 								</h4>
 								<textarea
 									className={styles.jsonTextarea}
 									value={rawJsonText}
 									onChange={(e) => handleJsonEdit(e.target.value)}
 									spellCheck={false}
-									aria-label="Raw JSON payload editor"
+									aria-label={strings.rawJsonAria}
 								/>
 								{jsonParseError && <div className={styles.jsonError}>{jsonParseError}</div>}
 							</div>
@@ -703,7 +730,7 @@ export default function TryItPlayground({
 									onClick={() => handleCopy("snippet", liveSnippet)}
 								>
 									{copiedTarget === "snippet" ? <Check size={12} /> : <Copy size={12} />}
-									<span>{copiedTarget === "snippet" ? "Copied" : "Copy"}</span>
+									<span>{copiedTarget === "snippet" ? strings.copied : strings.copy}</span>
 								</button>
 							</div>
 							<pre className={styles.snippetPre}>
@@ -714,7 +741,7 @@ export default function TryItPlayground({
 						<div className={styles.responseBox}>
 							<div className={styles.responseStatusBar}>
 								<div className={styles.statusBadgeGroup}>
-									<span className={styles.codeCardTitle}>Response</span>
+									<span className={styles.codeCardTitle}>{strings.response}</span>
 									{result && (
 										<>
 											<span className={`${styles.httpPill} ${getHttpPillClass(result.status)}`}>
@@ -722,7 +749,7 @@ export default function TryItPlayground({
 											</span>
 											<span className={styles.latencyBadge}>{result.latencyMs} ms</span>
 											<span className={styles.modeTag}>
-												{result.mode === "simulated" ? "Simulated" : "Live"}
+												{result.mode === "simulated" ? strings.simulatedTag : strings.liveTag}
 											</span>
 										</>
 									)}
@@ -734,7 +761,7 @@ export default function TryItPlayground({
 											className={styles.codeCopyBtn}
 											onClick={() => setShowHeaders((prev) => !prev)}
 										>
-											<span>{showHeaders ? "Hide headers" : "Headers"}</span>
+											<span>{showHeaders ? strings.hideHeaders : strings.headers}</span>
 										</button>
 										<button
 											type="button"
@@ -742,7 +769,7 @@ export default function TryItPlayground({
 											onClick={() => handleCopy("response", JSON.stringify(result.body, null, 2))}
 										>
 											{copiedTarget === "response" ? <Check size={12} /> : <Copy size={12} />}
-											<span>{copiedTarget === "response" ? "Copied" : "Copy JSON"}</span>
+											<span>{copiedTarget === "response" ? strings.copied : strings.copyJson}</span>
 										</button>
 									</div>
 								)}
@@ -750,16 +777,16 @@ export default function TryItPlayground({
 
 							{!result ? (
 								<div className={styles.emptyResponse}>
-									Click <strong>{execMode === "simulated" ? "Send (Simulated)" : "Send Live Request"}</strong> above to inspect the verified Verifik JSON response.
+									{strings.emptyResponsePrefix}{" "}
+									<strong>{execMode === "simulated" ? strings.sendSimulated : strings.sendLive}</strong>{" "}
+									{strings.emptyResponseSuffix}
 								</div>
 							) : result.corsError ? (
 								<div className={styles.corsGuide}>
 									<p>
-										<strong>Browser CORS / Network restriction:</strong> {result.errorMessage}
+										<strong>{strings.corsTitle}</strong> {result.errorMessage}
 									</p>
-									<p>
-										Verifik APIs are designed for server-to-server execution so your Bearer token never touches a browser. Run the exact request directly from your terminal instead:
-									</p>
+									<p>{strings.corsBody}</p>
 									<button
 										type="button"
 										className={styles.codeCopyBtn}
@@ -767,7 +794,7 @@ export default function TryItPlayground({
 									>
 										<Terminal size={13} />
 										<span>
-											{copiedTarget === "cors-curl" ? "Copied cURL!" : "Copy cURL for Terminal"}
+											{copiedTarget === "cors-curl" ? strings.copiedCurl : strings.copyCurlTerminal}
 										</span>
 									</button>
 								</div>

@@ -3,134 +3,58 @@
 > Verifik의 KYB API로 스페인 기업을 검증합니다. 공식 출처와 직접 연결되어 수 초 내에 기업 데이터를 확인합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/business-validation/spain/
 
-Verifik의 기업 검증 API는 정부 공식 데이터를 활용해 스페인 기업의 진위를 확인할 수 있도록 합니다. KYB(Know Your Business) 절차를 자동화하고 사기를 방지하며 규제 요구사항을 손쉽게 충족할 수 있도록 설계되었습니다.
+### Endpoint
 
-기업, 파트너, 공급업체의 적법성을 빠르고 안전하게 자동으로 확인해야 하는 비즈니스를 위해 만들어졌습니다.
+**GET** `https://api.verifik.co/v2/es/company`
 
-## 이 API는 무엇을 검증합니까?
+documentType(CIF 또는 NIF)와 documentNumber(법인 세무 식별자)로 스페인 법인을 조회합니다. 등기 중심 필드를 반환하며 KYB, 공급업체 실사, 컴플라이언스에 활용할 수 있습니다.
 
-당사의 API는 공식 기록과 직접 연결되어 다음을 검증합니다.
+### Headers
 
--   **회사명 및 식별자**: 스페인 기업 식별자(CIF/NIF)를 지원합니다.
--   **기업 정보**: 회사명과 상태를 반환합니다.
--   **회사 일치 여부**: 입력된 기업 정보가 식별자와 일치하는지 확인합니다.
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-이러한 항목을 검증함으로써 거래 상대 기업이 실재하며 정상 등록된 기업임을 확신할 수 있고, 사기 위험을 크게 낮추는 동시에 컴플라이언스를 확보할 수 있습니다.
+### Query Parameters
 
-## API 레퍼런스
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 문서 유형 (CIF 또는 NIF). |
+| `documentNumber` | `string` | Yes | — | 회사 식별 번호. Example: `33011826`. |
 
-### 엔드포인트
+### Example Query
 
-```
-GET https://api.verifik.co/v2/es/company
-```
-
-**`documentType`**(`CIF` 또는 `NIF`)와 **`documentNumber`**(법인 세무 식별자)로 스페인 법인을 조회합니다. 등기 중심 필드를 반환하며 **KYB**, **공급업체 실사**, **컴플라이언스**에 활용할 수 있습니다.
-
-### 헤더(Headers)
-
-| 이름           | 값                  |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
-
-### 매개변수(Parameters)
-
-| 이름             | 형식    | 필수 | 설명                                    |
-| ---------------- | ------- | ---- | --------------------------------------- |
-| `documentType`   | string  | 예   | 문서 유형 (`CIF` 또는 `NIF`).           |
-| `documentNumber` | string  | 예   | 회사 식별 번호.                         |
-
-### 요청(Request)
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/es/company", {
-  params: { documentType: "CIF", documentNumber: "33011826" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/es/company");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentType" => "CIF",
-    "documentNumber" => "33011826"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/es/company?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/es/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CIF", "documentNumber": "33011826"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/es/company?documentType=CIF&documentNumber=33011826"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
+```json
+{
+  "documentType": "CIF",
+  "documentNumber": "33011826"
 }
 ```
 
-### 응답(Response)
+### Sample Responses
 
 #### 200
 
 ```json
 {
-    "data": {
-        "address": "C/ MATEMATICO PEDRAYES, 23 33005, OVIEDO, ASTURIAS",
-        "businessName": "SERESCO SA.",
-        "cnae": "6209 Otros servicios relacionados con las tecnologías de la información y la informática",
-        "constitutionDate": "",
-        "documentNumber": "33011826",
-        "documentType": "CIF",
-        "legalForm": "SOCIEDAD ANONIMA",
-        "phone": "985235364",
-        "sic": "7379 Servicios relacionados con computación SC",
-        "socialObject": ""
-    },
-    "signature": {
-        "dateTime": "May 18, 2026 10:30 PM",
-        "message": "Certified by Verifik.co"
-    },
-    "id": "BC529"
+  "data": {
+    "address": "C/ MATEMATICO PEDRAYES, 23 33005, OVIEDO, ASTURIAS",
+    "businessName": "SERESCO SA.",
+    "cnae": "6209 Otros servicios relacionados con las tecnologías de la información y la informática",
+    "constitutionDate": "",
+    "documentNumber": "33011826",
+    "documentType": "CIF",
+    "legalForm": "SOCIEDAD ANONIMA",
+    "phone": "985235364",
+    "sic": "7379 Servicios relacionados con computación SC",
+    "socialObject": ""
+  },
+  "signature": {
+    "dateTime": "May 18, 2026 10:30 PM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "BC529"
 }
 ```
 
@@ -138,8 +62,8 @@ func main() {
 
 ```json
 {
-    "code": "MissingParameter",
-    "message": "documentType must be one of: [NIF,CIF]"
+  "code": "MissingParameter",
+  "message": "documentType must be one of: [NIF,CIF]"
 }
 ```
 
@@ -147,8 +71,8 @@ func main() {
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -165,10 +89,26 @@ func main() {
 
 ```json
 {
-    "code": "InternalServerError",
-    "message": "Server error."
+  "code": "InternalServerError",
+  "message": "Server error."
 }
 ```
+
+Verifik의 기업 검증 API는 정부 공식 데이터를 활용해 스페인 기업의 진위를 확인할 수 있도록 합니다. KYB(Know Your Business) 절차를 자동화하고 사기를 방지하며 규제 요구사항을 손쉽게 충족할 수 있도록 설계되었습니다.
+
+기업, 파트너, 공급업체의 적법성을 빠르고 안전하게 자동으로 확인해야 하는 비즈니스를 위해 만들어졌습니다.
+
+## 이 API는 무엇을 검증합니까?
+
+당사의 API는 공식 기록과 직접 연결되어 다음을 검증합니다.
+
+-   **회사명 및 식별자**: 스페인 기업 식별자(CIF/NIF)를 지원합니다.
+-   **기업 정보**: 회사명과 상태를 반환합니다.
+-   **회사 일치 여부**: 입력된 기업 정보가 식별자와 일치하는지 확인합니다.
+
+이러한 항목을 검증함으로써 거래 상대 기업이 실재하며 정상 등록된 기업임을 확신할 수 있고, 사기 위험을 크게 낮추는 동시에 컴플라이언스를 확보할 수 있습니다.
+
+## API 레퍼런스
 
 ### 비고
 
@@ -204,3 +144,13 @@ Verifik은 데이터 안전을 최우선으로 합니다. 고급 암호화(HTTPS
 
 Verifik은 라틴아메리카와 유럽 전역에서 신원 확인, 컴플라이언스, 사기 예방을 제공하는 선도적인 플랫폼입니다.
 저희 API는 KYC, KYB, AML, 생체 인증 절차를 자동화하며, 콜롬비아, 멕시코, 페루, 칠레, 우루과이, 아르헨티나, 브라질, 스페인 및 그 외 지역의 공식 데이터 소스와 비즈니스를 연결합니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/es/company
+```
+
+- Query params: `documentType`, `documentNumber`

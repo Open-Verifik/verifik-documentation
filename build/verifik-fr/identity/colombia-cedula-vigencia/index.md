@@ -3,106 +3,35 @@
 > Lit la vigencia Registraduría d'une cédula colombienne : le numéro existe-t-il et le titulaire est-il enregistré comme vivant.
 > Canonical docs: https://docs.verifik.co/verifik-fr/identity/colombia-cedula-vigencia/
 
-La consultation du **statut de la cédula en Colombie** lit la vigencia de la Registraduría. Envoyez `documentNumber`. La réponse indique si le numéro existe et si le titulaire est enregistré comme vivant, avec le libellé publié par le registre. Utilisez-la lorsqu'une entrée en relation exige l'état courant de la CC avant une recherche d'identité plus large.
-
-## Ce que l'appel renvoie
-
-- `documentType` — CC
-- `documentNumber` — la cédula envoyée
-- `exists` — le registre a-t-il le numéro
-- `isAlive` — true, false ou null
-- `documentStatus` — le libellé de vigencia du registre
-
-## Cas d'usage
-
-- Confirmez qu'une CC est au registre avant d'ouvrir un compte.
-- Séparez un dossier de personne décédée d'une cédula vigente pendant le KYC.
-- Conservez le libellé de statut à côté du numéro.
-
----
-
-## Référence de l'API
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/cedula/vigencia
-```
+**GET** `https://api.verifik.co/v2/co/cedula/vigencia`
 
-Une réponse réussie contient `documentType` (CC), `documentNumber`, `exists`, `isAlive` et `documentStatus`. `exists` vaut false lorsque le registre indique que le numéro n'existe pas. `isAlive` vaut true, false ou null si la source ne tranche pas. Utilisez-la dans un dossier KYC qui a besoin de la vigencia courante.
+Une réponse réussie contient documentType (CC), documentNumber, exists, isAlive et documentStatus. exists vaut false lorsque le registre indique que le numéro n'existe pas. isAlive vaut true, false ou null si la source ne tranche pas. Utilisez-la dans un dossier KYC qui a besoin de la vigencia courante.
 
 ### Headers
 
-| Nom | Valeur | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Format de la requête |
-| Accept | `application/json` | Format de la réponse |
-| Authorization | `Bearer <votre_token>` | JWT client |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <votretoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Nom | Type | Requis | Exemple | Description |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Oui** | `1121329661` | Cédula de ciudadanía colombienne, 5 à 10 chiffres, sans espaces ni ponctuation. |
+| `documentNumber` | `string` | Yes | — | Cédula de ciudadanía colombienne, 5 à 10 chiffres, sans espaces ni ponctuation. Example: `1121329661`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/cedula/vigencia",
-  params: {
-    documentNumber: "1121329661",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentNumber": "1121329661"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/cedula/vigencia"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "1121329661",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/cedula/vigencia?documentNumber=1121329661" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Enregistrement trouvé)
 
@@ -158,7 +87,25 @@ curl -X GET "https://api.verifik.co/v2/co/cedula/vigencia?documentNumber=1121329
 }
 ```
 
+La consultation du **statut de la cédula en Colombie** lit la vigencia de la Registraduría. Envoyez `documentNumber`. La réponse indique si le numéro existe et si le titulaire est enregistré comme vivant, avec le libellé publié par le registre. Utilisez-la lorsqu'une entrée en relation exige l'état courant de la CC avant une recherche d'identité plus large.
+
+## Ce que l'appel renvoie
+
+- `documentType` — CC
+- `documentNumber` — la cédula envoyée
+- `exists` — le registre a-t-il le numéro
+- `isAlive` — true, false ou null
+- `documentStatus` — le libellé de vigencia du registre
+
+## Cas d'usage
+
+- Confirmez qu'une CC est au registre avant d'ouvrir un compte.
+- Séparez un dossier de personne décédée d'une cédula vigente pendant le KYC.
+- Conservez le libellé de statut à côté du numéro.
+
 ---
+
+## Référence de l'API
 
 ### Notes
 
@@ -180,3 +127,13 @@ curl -X GET "https://api.verifik.co/v2/co/cedula/vigencia?documentNumber=1121329
 | Valeur inconnue | `documentNumber: "0000000000"` | 404 NotFound lorsque la source n'a pas l'enregistrement. |
 
 401 when the bearer token is missing or rejected.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cedula/vigencia
+```
+
+- Query params: `documentNumber`

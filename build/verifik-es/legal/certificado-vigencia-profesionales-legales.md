@@ -5,123 +5,36 @@
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/rama/certificado/vigencia
-```
+**GET** `https://api.verifik.co/v2/co/rama/certificado/vigencia`
 
-Consulta la vigencia del certificado profesional en Colombia enviando **`documentType`**, **`documentNumber`** y **`quality`** en la **query**. Solo se aceptan **`CC`** o **`CE`**. El campo **`encalidad`** llega con la grafía devuelta por la API.
+Consulta la vigencia del certificado profesional en Colombia enviando documentType, documentNumber y quality en la query. Solo se aceptan CC o CE. El campo encalidad llega con la grafía devuelta por la API.
 
-### Encabezados
+### Headers
 
-| Nombre        | Valor              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre           | Tipo   | Requerido | Descripción                                                                 |
-| ---------------- | ------ | --------- | --------------------------------------------------------------------------- |
-| `documentType`   | string | Sí        | `CC` o `CE` solamente.                                                      |
-| `documentNumber` | string | Sí        | Número de documento del profesional a consultar.                             |
-| `quality`        | string | Sí        | Código de calidad profesional (p. ej. `ABG`, `JUEZPAZ`, `LT`).              |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | CC o CE solamente. |
+| `documentNumber` | `string` | Yes | — | Número de documento del profesional a consultar. Example: `123456789`. |
+| `quality` | `string` | Yes | — | Código de calidad profesional (p. ej. ABG, JUEZPAZ, LT). |
 
-### Solicitud
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/co/rama/certificado/vigencia',
-  params: {
-    documentType: 'CC',
-    documentNumber: '123456789',
-    quality: 'ABG'
-  },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'jwt <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789",
+  "quality": "ABG"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "JWT token"
-}
-
-conn.request("GET", "/v2/co/rama/certificado/vigencia?documentType=CC&documentNumber=123456789&quality=ABG", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/co/rama/certificado/vigencia?documentType=CC&documentNumber=123456789&quality=ABG', [
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'JWT token',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-#### Swift
-
-```swift
-import Foundation
-
-let headers = [
-  "Accept": "application/json",
-  "Authorization": "JWT token"
-]
-
-let request = NSMutableURLRequest(url: NSURL(string: "https://api.verifik.co/v2/co/rama/certificado/vigencia?documentType=CC&documentNumber=123456789&quality=ABG")! as URL,
-                                        cachePolicy: .useProtocolCachePolicy,
-                                    timeoutInterval: 10.0)
-request.httpMethod = "GET"
-request.allHTTPHeaderFields = headers
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -152,8 +65,8 @@ dataTask.resume()
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -190,3 +103,13 @@ dataTask.resume()
 
 - En la API solo son válidos **`CC`** y **`CE`** como **`documentType`** (no NIT).
 - Los valores habituales de **`quality`** incluyen **`ABG`**, **`JUEZPAZ`** y **`LT`**.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/rama/certificado/vigencia
+```
+
+- Query params: `documentType`, `documentNumber`, `quality`

@@ -3,6 +3,7 @@ id: argentina-health-worker
 title: Argentina — Health Worker & Medical Professional Verification (SISA / REFEPS)
 description: Validate Argentine physicians, dentists, psychologists, nurses, and healthcare professionals across national and provincial jurisdictions via the Federal Health Professionals Registry (REFEPS / SISA / Ministerio de Salud).
 slug: /identity/argentina-health-worker
+hide_table_of_contents: true
 keywords:
   - v2/ar/health-worker
   - /v2/ar/health-worker
@@ -15,10 +16,127 @@ keywords:
   - matricula medica argentina
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Argentina — Health Worker & Medical Professional Verification (SISA / REFEPS)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ar/health-worker"
+	title="Argentina — Health Worker & Medical Professional Verification (SISA / REFEPS)"
+	summary="*(Also available via alias https://api.verifik.co/v2/ar/cedula/medico-profesional)*"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "Argentine DNI (e.g. 20123456 or 28456789). Required if fullName is omitted.",
+			"example": "20123456"
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "Document type: DNI (default).",
+			"example": "DNI"
+		},
+		{
+			"name": "fullName",
+			"type": "string",
+			"required": "conditional",
+			"description": "Full name of the medical professional. Required if DNI is omitted."
+		},
+		{
+			"name": "matricula",
+			"type": "string",
+			"required": false,
+			"description": "Provincial or national professional license number (optional filter)."
+		},
+		{
+			"name": "force",
+			"type": "boolean",
+			"required": false,
+			"description": "Bypass recent lookup cache and trigger fresh verification."
+		}
+	]}
+	sampleQuery={{"documentNumber":"20123456","documentType":"DNI"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Success)",
+			"body": {
+				"data": {
+					"documentType": "DNI",
+					"documentNumber": "20123456",
+					"fullName": "ANDREA GOMEZ",
+					"profession": "MÉDICO",
+					"specialty": "CARDIOLOGÍA",
+					"jurisdiction": "BUENOS AIRES",
+					"licenseNumber": "142857",
+					"isHealthWorker": true,
+					"isActive": true,
+					"totalRegistrations": 1,
+					"registrations": [
+						{
+							"documentNumber": "20123456",
+							"fullName": "ANDREA GOMEZ",
+							"profession": "MÉDICO",
+							"specialty": "CARDIOLOGÍA",
+							"licenseNumber": "142857",
+							"licenseType": "PROVINCIAL",
+							"jurisdiction": "BUENOS AIRES",
+							"status": "HABILITADO",
+							"source": "SISA - Registro Federal de Profesionales de la Salud (REFEPS)"
+						}
+					],
+					"checkedSources": [
+						"SISA_REFEPS_ARGENTINA",
+						"MINISTERIO_SALUD_ARGENTINA"
+					],
+					"valid": true
+				},
+				"signature": {
+					"dateTime": "November 4, 2026 8:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404 (Not Found)",
+			"body": {
+				"code": "NotFound",
+				"message": "Health worker record not found for the provided identifier."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409 (Missing Parameter)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "Either documentNumber (DNI) or fullName is required."
+			}
+		}
+	]}
+/>
 
 Validates and verifies medical professionals and healthcare practitioners across the Argentine Republic by **DNI (`documentNumber`)** or **Full Name (`fullName`)**, with optional professional license number (**`matricula`**).
 
@@ -32,152 +150,21 @@ The service queries the official **Registro Federal de Profesionales de la Salud
 
 ## API Reference
 
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/ar/health-worker
-```
-
-*(Also available via alias `https://api.verifik.co/v2/ar/cedula/medico-profesional`)*
-
-### Headers
-
-| Name | Value |
-| :--- | :--- |
-| `Accept` | `application/json` |
-| `Authorization` | `Bearer <token>` |
-
-### Parameters
-
-| Name | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `documentNumber` | string | Conditional | Argentine DNI (e.g. `20123456` or `28456789`). Required if `fullName` is omitted. |
-| `documentType` | string | No | Document type: `DNI` (default). |
-| `fullName` | string | Conditional | Full name of the medical professional. Required if DNI is omitted. |
-| `matricula` | string | No | Provincial or national professional license number (optional filter). |
-| `force` | boolean | No | Bypass recent lookup cache and trigger fresh verification. |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/ar/health-worker",
-  params: {
-    documentNumber: "20123456",
-    documentType: "DNI"
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer YOUR_API_TOKEN"
-  }
-};
-
-const response = await axios.request(options);
-console.log(response.data);
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/ar/health-worker"
-params = {
-    "documentNumber": "20123456",
-    "documentType": "DNI"
-}
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer YOUR_API_TOKEN"
-}
-
-response = requests.get(url, params=params, headers=headers)
-print(response.json())
-```
-
-</TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (Success)">
-
-```json
-{
-  "data": {
-    "documentType": "DNI",
-    "documentNumber": "20123456",
-    "fullName": "ANDREA GOMEZ",
-    "profession": "MÉDICO",
-    "specialty": "CARDIOLOGÍA",
-    "jurisdiction": "BUENOS AIRES",
-    "licenseNumber": "142857",
-    "isHealthWorker": true,
-    "isActive": true,
-    "totalRegistrations": 1,
-    "registrations": [
-      {
-        "documentNumber": "20123456",
-        "fullName": "ANDREA GOMEZ",
-        "profession": "MÉDICO",
-        "specialty": "CARDIOLOGÍA",
-        "licenseNumber": "142857",
-        "licenseType": "PROVINCIAL",
-        "jurisdiction": "BUENOS AIRES",
-        "status": "HABILITADO",
-        "source": "SISA - Registro Federal de Profesionales de la Salud (REFEPS)"
-      }
-    ],
-    "checkedSources": [
-      "SISA_REFEPS_ARGENTINA",
-      "MINISTERIO_SALUD_ARGENTINA"
-    ],
-    "valid": true
-  },
-  "signature": {
-    "dateTime": "November 4, 2026 8:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404 (Not Found)">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Health worker record not found for the provided identifier."
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Missing Parameter)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "Either documentNumber (DNI) or fullName is required."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
-
 ### Notes
 
 - Use either `documentNumber` (DNI) or `fullName`.
 - `matricula` can be supplied alongside `documentNumber` or `fullName` to narrow down provincial registrations.
 - In sandbox mode, test DNIs include `20123456` (Médico - Cardiología) and `28456789` (Médico - Pediatría).
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/health-worker
+```
+
+- Query params: `documentNumber`, `documentType`, `fullName`, `matricula`, `force`
+
+</details>

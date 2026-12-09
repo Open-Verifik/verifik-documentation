@@ -3,119 +3,38 @@
 > Consulta la acreditación de afiliación o no afiliación al ISSSTE por CURP, incluyendo estatus laboral (activo, inactivo, no localizado), folio oficial, UUID del certificado y sello digital.
 > Canonical docs: https://docs.verifik.co/verifik-es/identity/mexico-issste/
 
-La **API de Afiliación al ISSSTE en México** de Verifik permite a empresas, departamentos de recursos humanos y plataformas de cumplimiento verificar el estatus laboral de un ciudadano en el sector público federal y descargar la constancia oficial de no afiliación directamente con su **CURP** (*Clave Única de Registro de Población*):
-
-- **Verificación de Estatus Laboral**: Determina si la persona se encuentra cotizando como trabajadora del sector público federal (*ACTIVO*), si cuenta con registros históricos pero actualmente está inactiva (*INACTIVO*), o si no figura en los registros de derechohabientes (*NO LOCALIZADO*).
-- **Metadatos Oficiales Certificados**: Extrae el folio de registro del código de barras, identificador único (UUID), fecha/hora exacta de emisión y sello digital criptográfico.
-- **Descarga de Constancia en PDF**: Genera y descarga la **Constancia de Acreditación de No Afiliación** oficial firmada digitalmente por el ISSSTE en formato Base64 cuando se solicita (`includePdf=true`).
-- **Validación Demográfica Federal**: Confirma la identidad oficial del titular ante RENAPO desglosando `firstName`, `paternalSurname`, `maternalSurname`, `dateOfBirth`, `sex` y `gender`.
-
----
-
-## ¿Qué valida esta API?
-
-- **Estatus de Afiliación (`affiliationStatus`)**: Retorna con precisión el vínculo laboral del ciudadano con el Estado mexicano:
-  - `ACTIVO`: Cotizando actualmente como servidor público.
-  - `INACTIVO`: Con historial laboral previo en el sector público federal pero actualmente dado de baja.
-  - `NO LOCALIZADO`: Sin antecedentes de afiliación en el padrón de derechohabientes.
-- **Confirmación Demográfica**: Valida la identidad del titular y retorna sus atributos normalizados: `firstName`, `lastName`, `paternalSurname`, `maternalSurname`, `dateOfBirth` (`AAAA-MM-DD`), `sex` y `gender`.
-- **Certificación Digital (`certificate`)**:
-  - `folio`: Folio oficial emitido junto al código de barras (ej. `082611565`).
-  - `uuid`: Identificador único criptográfico de la constancia.
-  - `issuedAt`: Marca de tiempo oficial de la emisión.
-  - `digitalSeal`: Sello digital que certifica la validez legal del documento.
-  - `pdfBase64`: (Opcional) El archivo PDF oficial completo codificado en Base64.
-- **Firma Criptográfica Verifik**: Cada respuesta es firmada digitalmente para garantizar la integridad y trazabilidad de la consulta.
-
----
-
-## Referencia de API
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/mx/issste/affiliation
-```
+**GET** `https://api.verifik.co/v2/mx/issste/affiliation`
 
-### Encabezados
+Consulta la acreditación de afiliación o no afiliación al ISSSTE por CURP, incluyendo estatus laboral (activo, inactivo, no localizado), folio oficial, UUID del certificado y sello digital.
 
-| Nombre | Valor | Descripción |
-| --- | --- | --- |
-| `Accept` | `application/json` | Formato de respuesta requerido. |
-| `Authorization` | `Bearer <token>` | Token JWT o API key de cliente Verifik. |
+### Headers
 
-### Parámetros
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| Nombre | Tipo | Requerido | Valor por defecto | Descripción | Ejemplo |
-| --- | --- | --- | --- | --- | --- |
-| `documentNumber` | string | **Sí** | — | **CURP** mexicana (18 caracteres). Insensible a mayúsculas/minúsculas. | `LOPE900501HDFGRN01` |
-| `documentType` | string | No | `CURP` | Tipo de documento. Valor permitido: `CURP`. | `CURP` |
-| `includePdf` | boolean | No | `false` | Indica si se debe incluir el PDF oficial firmado codificado en Base64 en `certificate.pdfBase64`. | `true` |
+### Query Parameters
 
----
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | CURP mexicana (18 caracteres). Insensible a mayúsculas/minúsculas. Values: — Example: `LOPE900501HDFGRN01`. |
+| `documentType` | `string` | No | — | Tipo de documento. Valor permitido: CURP. Values: `CURP`. |
+| `includePdf` | `boolean` | No | — | Indica si se debe incluir el PDF oficial firmado codificado en Base64 en certificate.pdfBase64. Values: false Values: `false`. Example: `true`. |
 
-### Solicitud
+### Example Query
 
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/mx/issste/affiliation?documentNumber=LOPE900501HDFGRN01&documentType=CURP" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN"
-```
-
-#### cURL (con PDF)
-
-```bash
-curl -X GET "https://api.verifik.co/v2/mx/issste/affiliation?documentNumber=LOPE900501HDFGRN01&includePdf=true" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN"
-```
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const response = await axios.get("https://api.verifik.co/v2/mx/issste/affiliation", {
-  params: {
-    documentNumber: "LOPE900501HDFGRN01",
-    documentType: "CURP",
-    includePdf: true,
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-
-console.log(response.data);
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/mx/issste/affiliation"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
+```json
+{
+  "documentNumber": "LOPE900501HDFGRN01",
+  "documentType": "CURP",
+  "includePdf": true
 }
-params = {
-    "documentNumber": "LOPE900501HDFGRN01",
-    "documentType": "CURP",
-    "includePdf": "true"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
 ```
 
----
-
-### Respuesta
+### Sample Responses
 
 #### 200 (Inactivo / No Afiliado)
 
@@ -169,7 +88,33 @@ print(response.json())
 }
 ```
 
+La **API de Afiliación al ISSSTE en México** de Verifik permite a empresas, departamentos de recursos humanos y plataformas de cumplimiento verificar el estatus laboral de un ciudadano en el sector público federal y descargar la constancia oficial de no afiliación directamente con su **CURP** (*Clave Única de Registro de Población*):
+
+- **Verificación de Estatus Laboral**: Determina si la persona se encuentra cotizando como trabajadora del sector público federal (*ACTIVO*), si cuenta con registros históricos pero actualmente está inactiva (*INACTIVO*), o si no figura en los registros de derechohabientes (*NO LOCALIZADO*).
+- **Metadatos Oficiales Certificados**: Extrae el folio de registro del código de barras, identificador único (UUID), fecha/hora exacta de emisión y sello digital criptográfico.
+- **Descarga de Constancia en PDF**: Genera y descarga la **Constancia de Acreditación de No Afiliación** oficial firmada digitalmente por el ISSSTE en formato Base64 cuando se solicita (`includePdf=true`).
+- **Validación Demográfica Federal**: Confirma la identidad oficial del titular ante RENAPO desglosando `firstName`, `paternalSurname`, `maternalSurname`, `dateOfBirth`, `sex` y `gender`.
+
 ---
+
+## ¿Qué valida esta API?
+
+- **Estatus de Afiliación (`affiliationStatus`)**: Retorna con precisión el vínculo laboral del ciudadano con el Estado mexicano:
+  - `ACTIVO`: Cotizando actualmente como servidor público.
+  - `INACTIVO`: Con historial laboral previo en el sector público federal pero actualmente dado de baja.
+  - `NO LOCALIZADO`: Sin antecedentes de afiliación en el padrón de derechohabientes.
+- **Confirmación Demográfica**: Valida la identidad del titular y retorna sus atributos normalizados: `firstName`, `lastName`, `paternalSurname`, `maternalSurname`, `dateOfBirth` (`AAAA-MM-DD`), `sex` y `gender`.
+- **Certificación Digital (`certificate`)**:
+  - `folio`: Folio oficial emitido junto al código de barras (ej. `082611565`).
+  - `uuid`: Identificador único criptográfico de la constancia.
+  - `issuedAt`: Marca de tiempo oficial de la emisión.
+  - `digitalSeal`: Sello digital que certifica la validez legal del documento.
+  - `pdfBase64`: (Opcional) El archivo PDF oficial completo codificado en Base64.
+- **Firma Criptográfica Verifik**: Cada respuesta es firmada digitalmente para garantizar la integridad y trazabilidad de la consulta.
+
+---
+
+## Referencia de API
 
 ### Notas
 
@@ -207,3 +152,13 @@ Al realizar pruebas en el **entorno Sandbox** (`mode: sandbox`), no se descuenta
 - [🇲🇽 México — CURP](/identity/mexico): Validación completa de identidad por CURP.
 - [🇲🇽 México — RFC y Cumplimiento Fiscal](/identity/mexico-rfc): Validación bidireccional de RFC y listas negras del SAT.
 - [🇲🇽 México — Cédula Profesional](/identity/mexico-cedula-profesional): Consulta de títulos y cédulas profesionales universitarias.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/issste/affiliation
+```
+
+- Query params: `documentNumber`, `documentType`, `includePdf`

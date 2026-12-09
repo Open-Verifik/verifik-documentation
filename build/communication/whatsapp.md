@@ -3,115 +3,40 @@
 > POST a WhatsApp one-time code. Optional whatsappTemplate is authentication or flow2.
 > Canonical docs: https://docs.verifik.co/communication/whatsapp/
 
-**WhatsApp messaging** is **POST** `https://api.verifik.co/v2/communication/whatsapp`, not GET. The body requires `phone` and `countryCode`. The route sets `phoneGateway` to `whatsapp`. Optional `whatsappTemplate` is `authentication` (the default) or `flow2`. With `flow2`, `language` picks `flow2_es` or `flow2_en`, and optional `title` (1 to 15 characters) is the branded section.
-
-## What the call returns
-
-- `phone` and `countryCode`
-- `phoneGateway` set to `whatsapp`
-- `status`
-
-## Use cases
-
-- Send a login code on WhatsApp.
-- Choose flow2 when you need a branded template.
-- Keep authentication as the default template.
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-POST https://api.verifik.co/v2/communication/whatsapp
-```
+**POST** `https://api.verifik.co/v2/communication/whatsapp`
 
-A successful send returns `phoneGateway` `whatsapp` and status `sent`.
+A successful send returns phoneGateway whatsapp and status sent.
 
 ### Headers
 
-| Name | Value | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <your_token>` | Client JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <yourtoken>` | Yes |
 
-### Parameters
+### Body Parameters
 
-| Name | Type | Required | Example | Description |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `phone` | string | **Yes** | `3001234567` | National number only. |
-| `countryCode` | string | **Yes** | `+57` | Dial code starting with `+`. |
-| `whatsappTemplate` | string | No | `authentication` | Optional. `authentication` (default) or `flow2`. |
-| `language` | string | No | `es` | Optional. With `flow2`, selects `flow2_es` or `flow2_en`. |
+| `phone` | `string` | Yes | — | National number only. Example: `3001234567`. |
+| `countryCode` | `string` | Yes | — | Dial code starting with +. Example: `+57`. |
+| `whatsappTemplate` | `string` | No | — | Optional. authentication (default) or flow2. |
+| `language` | `string` | No | — | Optional. With flow2, selects flow2_es or flow2_en. |
 
----
+### Example Request Body
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "POST",
-  url: "https://api.verifik.co/v2/communication/whatsapp",
-  headers: {
-    "Content-Type": "application/json",
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-  data: {
-    "phone": "3001234567",
-    "countryCode": "+57",
-    "whatsappTemplate": "authentication"
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "phone": "3001234567",
+  "countryCode": "+57",
+  "whatsappTemplate": "authentication"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/communication/whatsapp"
-headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-payload = {
-    "phone": "3001234567",
-    "countryCode": "+57",
-    "whatsappTemplate": "authentication",
-}
-
-response = requests.post(url, headers=headers, json=payload)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/communication/whatsapp" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>" \
-  -d '{"phone":"3001234567","countryCode":"+57","whatsappTemplate":"authentication"}'
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Record found)
 
@@ -166,7 +91,23 @@ curl -X POST "https://api.verifik.co/v2/communication/whatsapp" \
 }
 ```
 
+**WhatsApp messaging** is **POST** `https://api.verifik.co/v2/communication/whatsapp`, not GET. The body requires `phone` and `countryCode`. The route sets `phoneGateway` to `whatsapp`. Optional `whatsappTemplate` is `authentication` (the default) or `flow2`. With `flow2`, `language` picks `flow2_es` or `flow2_en`, and optional `title` (1 to 15 characters) is the branded section.
+
+## What the call returns
+
+- `phone` and `countryCode`
+- `phoneGateway` set to `whatsapp`
+- `status`
+
+## Use cases
+
+- Send a login code on WhatsApp.
+- Choose flow2 when you need a branded template.
+- Keep authentication as the default template.
+
 ---
+
+## API Reference
 
 ### Notes
 
@@ -188,3 +129,13 @@ curl -X POST "https://api.verifik.co/v2/communication/whatsapp" \
 | Unknown value | `whatsappTemplate: "flow2"`, `language: "es"` | 200 using the flow2 template when language is es. |
 
 401 when the bearer token is missing or rejected.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/communication/whatsapp
+```
+
+- Body params: `phone`, `countryCode`, `whatsappTemplate`, `language`

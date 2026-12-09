@@ -1,65 +1,40 @@
 # 波哥大 — 车辆税费
 
 > 通过车主证件与车牌查询哥伦比亚波哥大登记车辆的税务义务与欠税状态。
-
 > Canonical docs: https://docs.verifik.co/verifik-zh/vehicle-validation/colombia/bogota-taxes/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/bogota/vehicle/tax
-```
+**GET** `https://api.verifik.co/v2/co/bogota/vehicle/tax`
 
-查询波哥大登记车辆的税务义务信息。须通过 **查询参数** 提供车主的 **`documentType`**、**`documentNumber`** 以及车辆 **`plate`**。响应包含车辆详情及各财政年度的义务状态。
+查询波哥大登记车辆的税务义务信息。须通过 查询参数 提供车主的 documentType、documentNumber 以及车辆 plate。响应包含车辆详情及各财政年度的义务状态。
 
-### 请求头（Headers）
+### Headers
 
-| 名称 | 取值 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 参数（Parameters）
+### Query Parameters
 
-| 名称 | 类型 | 必填 | 描述 |
-| --- | --- | --- | --- |
-| `plate` | string | 是 | 待查询车牌，5–6 位，不含空格或圆点。 |
-| `documentNumber` | string | 是 | 证件号码，不含空格或圆点。 |
-| `documentType` | string | 是 | 证件类型。允许：`CC`、`NIT`。 |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 待查询车牌，5–6 位，不含空格或圆点。 Example: `ABC123`. |
+| `documentNumber` | `string` | Yes | — | 证件号码，不含空格或圆点。 Example: `123456789`. |
+| `documentType` | `string` | Yes | — | 证件类型。允许：CC、NIT。 Values: `CC`, `NIT`. |
 
-### 请求（Request）
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/bogota/vehicle/tax", {
-  params: {
-    plate: "ABC123",
-    documentType: "CC",
-    documentNumber: "123456789"
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123",
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/bogota/vehicle/tax"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123", "documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### 响应（Response）
+### Sample Responses
 
 #### 200
 
@@ -87,7 +62,10 @@ print(r.json())
     },
     "plate": "ABC123"
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "July 3, 2024 3:59 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "July 3, 2024 3:59 PM"
+  },
   "id": "5P20N"
 }
 ```
@@ -96,8 +74,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -114,3 +92,13 @@ print(r.json())
 
 - **`CC`** 表示哥伦比亚公民身份证；**`NIT`** 表示税务识别号（个人或法人）。
 - **`obligationStatus`** 为 **Moroso** 时表示尚有未缴税款。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/bogota/vehicle/tax
+```
+
+- Query params: `plate`, `documentNumber`, `documentType`

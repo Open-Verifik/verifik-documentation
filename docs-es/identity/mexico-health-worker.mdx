@@ -3,6 +3,7 @@ id: mexico-health-worker
 title: México — Licencia de profesionista de salud
 description: Confirma que una persona tiene una licencia profesional mexicana relacionada con la salud. Quien solo tiene licencias ajenas a la salud responde 404.
 slug: /identity/mexico-health-worker
+hide_table_of_contents: true
 keywords:
   - v2/mx/health-worker
   - /v2/mx/health-worker
@@ -22,10 +23,135 @@ keywords:
   - licencia de profesionista de salud
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # México — Licencia de profesionista de salud
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/mx/health-worker"
+	title="México — Licencia de profesionista de salud"
+	summary="Una coincidencia devuelve los mismos campos de identidad que el endpoint general de cédulas, más isHealthWorker: true y nonHealthCount (cuántas cédulas ajenas a la salud se apartaron). cedulas contiene solo las cédulas de salud."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "CURP o CEDULA (sin distinguir mayúsculas). Se prefiere CURP para contrataciones de salud.",
+			"example": "CURP"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": false,
+			"description": "Una CURP de 17–18 caracteres o un número de cédula.",
+			"example": "LOPE900501HDFGRN01"
+		},
+		{
+			"name": "firstName",
+			"type": "string",
+			"required": false,
+			"description": "Nombres de pila. De 2 a 80 caracteres.",
+			"example": "ANA"
+		},
+		{
+			"name": "lastName",
+			"type": "string",
+			"required": false,
+			"description": "Ambos apellidos, el paterno primero. De 2 a 80 caracteres.",
+			"example": "LOPEZ RUIZ"
+		}
+	]}
+	sampleQuery={{"documentType":"CURP","documentNumber":"LOPE900501HDFGRN01","firstName":"ANA","lastName":"LOPEZ RUIZ"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"ambiguous": false,
+					"arrayName": [
+						"ANA",
+						"LOPEZ",
+						"RUIZ"
+					],
+					"cedulas": [
+						{
+							"curp": "LOPE900501HDFGRN01",
+							"firstName": "ANA",
+							"fullName": "ANA LOPEZ RUIZ",
+							"gender": "MUJER",
+							"institution": "UNIVERSIDAD NACIONAL AUTONOMA DE MEXICO",
+							"lastName": "LOPEZ RUIZ",
+							"licenseNumber": "10050101",
+							"licenseType": "C1",
+							"profession": "LICENCIATURA COMO MEDICO CIRUJANO",
+							"registrationYear": 2019,
+							"title": "LICENCIATURA COMO MEDICO CIRUJANO"
+						}
+					],
+					"curp": "LOPE900501HDFGRN01",
+					"documentNumber": "LOPE900501HDFGRN01",
+					"documentType": "CURP",
+					"firstName": "ANA",
+					"fullName": "ANA LOPEZ RUIZ",
+					"lastName": "LOPEZ RUIZ",
+					"matchMethod": "curp",
+					"matchNote": null,
+					"isHealthWorker": true,
+					"nonHealthCount": 1
+				},
+				"signature": {
+					"dateTime": "October 20, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType and documentNumber, or firstName and lastName, are required"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 (no disponible)",
+			"body": {
+				"code": "Conflict",
+				"message": "Endpoint_out_of_service"
+			}
+		}
+	]}
+/>
 
 Confirma que una persona tiene al menos una cédula profesional relacionada con la salud en el registro oficial de profesionistas. Aplican los mismos modos de consulta que en [Cédula profesional](/identity/mexico-cedula-profesional): CURP, número de cédula o nombre. Las cédulas ajenas a la salud se eliminan del resultado.
 
@@ -35,32 +161,6 @@ Es un filtro de credencial, no una prueba de identidad. Para todas las cédulas,
 
 ## API reference
 
-### Endpoint
-
-```
-https://api.verifik.co/v2/mx/health-worker
-```
-
-Una coincidencia devuelve los mismos campos de identidad que el endpoint general de cédulas, más `isHealthWorker: true` y `nonHealthCount` (cuántas cédulas ajenas a la salud se apartaron). `cedulas` contiene solo las cédulas de salud.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-Envía `documentType` + `documentNumber`, o `firstName` + `lastName`. No mezcles los dos modos.
-
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `documentType` | string | Modo documento | `CURP` o `CEDULA` (sin distinguir mayúsculas). Se prefiere CURP para contrataciones de salud. | `CURP` |
-| `documentNumber` | string | Con `documentType` | Una CURP de 17–18 caracteres o un número de cédula. | `LOPE900501HDFGRN01` |
-| `firstName` | string | Modo nombre | Nombres de pila. De 2 a 80 caracteres. | `ANA` |
-| `lastName` | string | Modo nombre | Ambos apellidos, el paterno primero. De 2 a 80 caracteres. | `LOPEZ RUIZ` |
-
 ### How matching works
 
 La consulta es la misma que en el endpoint general de cédulas y después se aplica un filtro de salud.
@@ -69,116 +169,6 @@ La consulta es la misma que en el endpoint general de cédulas y después se apl
 - **CEDULA** es una coincidencia exacta del número de cédula. Una cédula ajena a la salud responde **404**.
 - **Nombre** es una coincidencia exacta del nombre completo. Si ninguna de las cédulas coincidentes es un título de salud, la respuesta es **404**.
 - `nonHealthCount` es el número de cédulas que se encontraron y se excluyeron. `isHealthWorker` es `true` siempre que este endpoint responde 200.
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/health-worker", {
-  params: {
-    documentType: "CURP",
-    documentNumber: "LOPE900501HDFGRN01",
-  },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/health-worker"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CURP", "documentNumber": "LOPE900501HDFGRN01"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "ambiguous": false,
-    "arrayName": ["ANA", "LOPEZ", "RUIZ"],
-    "cedulas": [
-      {
-        "curp": "LOPE900501HDFGRN01",
-        "firstName": "ANA",
-        "fullName": "ANA LOPEZ RUIZ",
-        "gender": "MUJER",
-        "institution": "UNIVERSIDAD NACIONAL AUTONOMA DE MEXICO",
-        "lastName": "LOPEZ RUIZ",
-        "licenseNumber": "10050101",
-        "licenseType": "C1",
-        "profession": "LICENCIATURA COMO MEDICO CIRUJANO",
-        "registrationYear": 2019,
-        "title": "LICENCIATURA COMO MEDICO CIRUJANO"
-      }
-    ],
-    "curp": "LOPE900501HDFGRN01",
-    "documentNumber": "LOPE900501HDFGRN01",
-    "documentType": "CURP",
-    "firstName": "ANA",
-    "fullName": "ANA LOPEZ RUIZ",
-    "lastName": "LOPEZ RUIZ",
-    "matchMethod": "curp",
-    "matchNote": null,
-    "isHealthWorker": true,
-    "nonHealthCount": 1
-  },
-  "signature": {
-    "dateTime": "October 20, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType and documentNumber, or firstName and lastName, are required"
-}
-```
-
-  </TabItem>
-  <TabItem value="409-down" label="409 (no disponible)">
-
-```json
-{
-  "code": "Conflict",
-  "message": "Endpoint_out_of_service"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notes
 
@@ -192,3 +182,16 @@ print(r.json())
 - Una CURP de menos de 17 o más de 18 caracteres, o un `documentType` no válido, responde **409** `MissingParameter`.
 - Cuando no se puede alcanzar el registro, la respuesta es **409** `Endpoint_out_of_service`. Reintenta más tarde.
 - Relacionado: [Cédula profesional](/identity/mexico-cedula-profesional), [Ciudadano mexicano (CURP)](/identity/mexico), [Validación INE](/identity/mexico-ine).
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/health-worker
+```
+
+- Query params: `documentType`, `documentNumber`, `firstName`, `lastName`
+
+</details>

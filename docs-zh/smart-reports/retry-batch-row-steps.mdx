@@ -3,6 +3,7 @@ id: retry-batch-row-steps
 title: 重试 Smart Batch 行步骤
 description: 重新运行单个 Smart Batch 行上的特定步骤序号，同时保留所有其他步骤的结果。
 slug: /smart-reports/retry-batch-row-steps
+hide_table_of_contents: true
 keywords:
   - 'v2/smart-batches/{id}/retry-steps'
   - '/v2/smart-batches/{id}/retry-steps'
@@ -31,282 +32,167 @@ keywords:
   - 'GET /v2/smart-batches/{id}/retry-steps'
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# 重试 Smart Batch 行步骤
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/smart-batches/{id}/retry-steps"
+	title="重试 Smart Batch 行步骤"
+	summary="此接口也可通过 Smart-Agent 代理 https://ai.verifik.co/v2/smart-batches/{id}/retry-steps 访问，需使用你自己的客户专属 Authorization: Bearer <VERIFIK_JWT>。共享 x402 执行会被拒绝并返回 403 Forbidden。"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "请求载荷格式。"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <VERIFIKJWT>",
+			"required": true,
+			"description": "客户作用域的 JWT（authUser.clientId）。"
+		}
+	]}
+	pathParams={[
+		{
+			"name": "id",
+			"type": "string",
+			"required": true,
+			"description": "SmartBatch ObjectId。"
+		}
+	]}
+	bodyParams={[
+		{
+			"name": "rowIndex",
+			"type": "integer",
+			"required": true,
+			"description": "要部分重试的行在批次中从 0 开始的索引（>= 0）。",
+			"example": "2"
+		},
+		{
+			"name": "sequences",
+			"type": "integer[]",
+			"required": true,
+			"description": "要在该行上清除并重新执行的步骤序号数组（>= 0，最少 1 项，最多 200 项）。"
+		}
+	]}
+	sampleParams={{"id":"id_123456"}}
+	sampleBody={{
+		"rowIndex": 2,
+		"sequences": [
+			2,
+			3
+		]
+	}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 OK",
+			"body": {
+				"data": {
+					"batch": {
+						"_id": "6801a2b3c4d5e6f7a8b9c0d3",
+						"batchConfiguration": "6801a2b3c4d5e6f7a8b9c0d4",
+						"client": "507f1f77bcf86cd799439013",
+						"name": "Colombia Onboarding — November",
+						"status": "processing",
+						"executor": "featureRunner",
+						"source": "smart_batch",
+						"headlessRun": true,
+						"creditsSpent": 0.4,
+						"totalRows": 10,
+						"completedRows": 9,
+						"failedRows": 0,
+						"partialRows": 0,
+						"createdAt": "2026-11-24T20:00:00.000Z",
+						"updatedAt": "2026-11-24T20:22:00.000Z"
+					},
+					"retried": 2
+				}
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-1",
+			"label": "400",
+			"body": {
+				"message": "retry_steps_invalid",
+				"code": "BadRequest"
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-2",
+			"label": "401",
+			"body": {
+				"message": "Unauthorized",
+				"code": "Unauthorized"
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-3",
+			"label": "403",
+			"body": {
+				"message": "Shared x402 execution is forbidden on this endpoint",
+				"code": "Forbidden"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-4",
+			"label": "404（批次不存在）",
+			"body": {
+				"message": "batch_not_found",
+				"code": "NotFound"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-5",
+			"label": "404（行不存在）",
+			"body": {
+				"message": "row_not_found",
+				"code": "NotFound"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-6",
+			"label": "409（处理中）",
+			"body": {
+				"message": "batch_is_processing",
+				"code": "Conflict"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-7",
+			"label": "409（MissingParameter）",
+			"body": {
+				"message": "\"sequences\" must contain at least 1 items",
+				"code": "MissingParameter"
+			}
+		},
+		{
+			"status": 422,
+			"id": "422-8",
+			"label": "422",
+			"body": {
+				"message": "UnprocessableEntity",
+				"code": "UnprocessableEntity"
+			}
+		}
+	]}
+/>
 
 仅清除并重新入队 `SmartBatch` 单行（`rowIndex`）上的指定 `sequences`，同时保持该行所有其他步骤的已存储输出以及所有其他行完全不变。`rowIndex` 和 `sequences` 均为必填项。
 
 如果批次、目标行、底层 `FeatureRunner` 运行记录或运行项当前正在处理中，服务器将拒绝该请求并返回 `409 Conflict`（`batch_is_processing`、`row_is_processing`、`run_is_processing`、`item_is_processing`）。
-
-### 接口
-
-```text
-POST https://api.verifik.co/v2/smart-batches/{id}/retry-steps
-```
-
-此接口也可通过 Smart-Agent 代理 `https://ai.verifik.co/v2/smart-batches/{id}/retry-steps` 访问，需使用你自己的客户专属 `Authorization: Bearer <VERIFIK_JWT>`。共享 x402 执行会被拒绝并返回 `403 Forbidden`。
-
-### 请求头
-
-| 名称            | 值                     | 描述                                     |
-| --------------- | ---------------------- | ---------------------------------------- |
-| `Content-Type`  | `application/json`     | 请求载荷格式。                           |
-| `Authorization` | `Bearer <VERIFIK_JWT>` | 客户作用域的 JWT（`authUser.clientId`）。 |
-
-### 参数
-
-| 名称 | 类型   | 必填 | 描述 |
-| ---- | ------ | ---- | ---- |
-| `id` | string | 是   | `SmartBatch` ObjectId。 |
-
-### 请求体
-
-| 名称        | 类型      | 必填 | 描述 |
-| ----------- | --------- | ---- | ---- |
-| `rowIndex`  | integer   | 是   | 要部分重试的行在批次中从 `0` 开始的索引（`>= 0`）。 |
-| `sequences` | integer[] | 是   | 要在该行上清除并重新执行的步骤序号数组（`>= 0`，最少 `1` 项，最多 `200` 项）。 |
-
-未知请求体键或缺少必填字段将被 Joi 校验拒绝，并返回 `409 MissingParameter`。
-
-### 请求示例
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-  const { data } = await axios.post(
-    `https://api.verifik.co/v2/smart-batches/${batchId}/retry-steps`,
-    {
-      rowIndex: 2,
-      sequences: [2, 3],
-    },
-    {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(data);
-};
-
-run();
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-$payload = [
-    "rowIndex" => 2,
-    "sequences" => [2, 3],
-];
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches/" . $batchId . "/retry-steps");
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os
-import requests
-
-batch_id = "6801a2b3c4d5e6f7a8b9c0d3"
-url = f"https://api.verifik.co/v2/smart-batches/{batch_id}/retry-steps"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-payload = {
-    "rowIndex": 2,
-    "sequences": [2, 3],
-}
-
-response = requests.post(url, json=payload, headers=headers)
-print(response.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	batchID := "6801a2b3c4d5e6f7a8b9c0d3"
-	body, _ := json.Marshal(map[string]interface{}{
-		"rowIndex":  2,
-		"sequences": []int{2, 3},
-	})
-
-	req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/smart-batches/"+batchID+"/retry-steps", bytes.NewReader(body))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
-}
-```
-
-  </TabItem>
-  <TabItem value="curl" label="cURL">
-
-```bash
-curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/retry-steps" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT" \
-  -d '{
-    "rowIndex": 2,
-    "sequences": [2, 3]
-  }'
-```
-
-  </TabItem>
-</Tabs>
-
-### 响应示例
-
-<Tabs>
-  <TabItem value="200" label="200 OK">
-
-```json
-{
-  "data": {
-    "batch": {
-      "_id": "6801a2b3c4d5e6f7a8b9c0d3",
-      "batchConfiguration": "6801a2b3c4d5e6f7a8b9c0d4",
-      "client": "507f1f77bcf86cd799439013",
-      "name": "Colombia Onboarding — November",
-      "status": "processing",
-      "executor": "featureRunner",
-      "source": "smart_batch",
-      "headlessRun": true,
-      "creditsSpent": 0.4,
-      "totalRows": 10,
-      "completedRows": 9,
-      "failedRows": 0,
-      "partialRows": 0,
-      "createdAt": "2026-11-24T20:00:00.000Z",
-      "updatedAt": "2026-11-24T20:22:00.000Z"
-    },
-    "retried": 2
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="400" label="400">
-
-```json
-{
-  "message": "retry_steps_invalid",
-  "code": "BadRequest"
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Unauthorized",
-  "code": "Unauthorized"
-}
-```
-
-  </TabItem>
-  <TabItem value="403" label="403">
-
-```json
-{
-  "message": "Shared x402 execution is forbidden on this endpoint",
-  "code": "Forbidden"
-}
-```
-
-  </TabItem>
-  <TabItem value="404-batch" label="404（批次不存在）">
-
-```json
-{
-  "message": "batch_not_found",
-  "code": "NotFound"
-}
-```
-
-  </TabItem>
-  <TabItem value="404-row" label="404（行不存在）">
-
-```json
-{
-  "message": "row_not_found",
-  "code": "NotFound"
-}
-```
-
-  </TabItem>
-  <TabItem value="409-processing" label="409（处理中）">
-
-```json
-{
-  "message": "batch_is_processing",
-  "code": "Conflict"
-}
-```
-
-  </TabItem>
-  <TabItem value="409-validation" label="409（MissingParameter）">
-
-```json
-{
-  "message": "\"sequences\" must contain at least 1 items",
-  "code": "MissingParameter"
-}
-```
-
-  </TabItem>
-  <TabItem value="422" label="422">
-
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### 注意事项
 
@@ -323,3 +209,17 @@ curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/r
 - [运行 Smart Report](/verifik-zh/smart-reports/run-a-smart-report)
 - [重试失败的 Smart Batch 行](/verifik-zh/smart-reports/retry-failed-batch-rows)
 - [获取 Smart Batch 进度](/verifik-zh/smart-reports/get-smart-batch-progress)
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/smart-batches/{id}/retry-steps
+```
+
+- Path params: `id`
+- Body params: `rowIndex`, `sequences`
+
+</details>

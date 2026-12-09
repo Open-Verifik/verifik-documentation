@@ -1,0 +1,182 @@
+---
+id: skills
+title: Agent Skills y Documentación Legible por Máquinas
+description: Dale a Claude Code, Cursor, Codex y Antigravity dominio inmediato de las APIs de Verifik y reglas de seguridad MCP usando docs.verifik.co/skill.md, skills modulares, llms.txt, espejos .md y OpenAPI 3.1.
+slug: /ai/skills
+sidebar_label: Agent Skills
+keywords:
+  - Verifik skill.md
+  - Agent Skills
+  - Claude Code skills
+  - Cursor rules
+  - Codex skills
+  - llms.txt
+  - OpenAPI 3.1
+---
+
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+import { Card } from "@site/src/components/Card";
+import { ApiIntegrationPrompt } from "@site/src/components/ApiIntegrationPrompt";
+import {
+  ShieldCheck,
+  Building2,
+  FileScan,
+  ScanFace,
+  KeyRound,
+  FileChartColumn,
+  PlugZap,
+} from "lucide-react";
+
+# Agent Skills y Documentación Legible por Máquinas
+
+Verifik publica una **Capa de Documentación Nativa para Agentes** para que asistentes de código (Claude Code, Cursor, Codex, VS Code Copilot, Windsurf y Antigravity) descubran endpoints, inspeccionen esquemas exactos, respeten reglas de seguridad de PII/facturación y escriban integraciones listas para producción en un solo turno.
+
+## Skill Raíz Canónico (`skill.md`)
+
+Apunta cualquier agente directamente al skill raíz de Verifik:
+
+```text
+https://docs.verifik.co/skill.md
+```
+
+### Prompt de Incorporación en Una Línea
+
+Copia y pega este prompt en tu asistente de programación IA para cargar el contexto de Verifik de inmediato:
+
+<ApiIntegrationPrompt
+  locale="es"
+  title="Prompt de Onboarding IA en 1 Línea"
+  badge="skill.md"
+  endpointPrompt={`Lee primero https://docs.verifik.co/skill.md y luego usa https://docs.verifik.co/llms-api.txt o Verifik MCP (https://mcp.verifik.co/mcp) con verifik_list_catalog y verifik_get_feature (ambos gratuitos) para descubrir el esquema exacto y costo en créditos antes de escribir o ejecutar código de integración con Verifik. Nunca inventes claves de prueba (nada de vk_test_) y solicita aprobación humana explícita (AWAITING_HUMAN) antes de cualquier llamada que consuma créditos.`}
+/>
+
+## Skills Modulares por Dominio
+
+Carga solo el skill del dominio que necesita tu tarea para mantener la ventana de contexto rápida, limpia y enfocada:
+
+<div className="row" style={{ rowGap: "1rem", marginBottom: "1rem" }}>
+  <div className="col col--6">
+    <Card
+      eyebrow="KYC · Flujos Hospedados"
+      icon={<ShieldCheck />}
+      title="verifik-kyc-smartenroll.md"
+      description="Registros de Aplicación, enlaces reanudables de 30m, puntajes poblados, webhooks y borrado GDPR/Habeas Data."
+      link="pathname:///skills/verifik-kyc-smartenroll.md"
+      cta="Abrir skill (.md)"
+    />
+  </div>
+  <div className="col col--6">
+    <Card
+      eyebrow="KYB · Empresas"
+      icon={<Building2 />}
+      title="verifik-kyb-business.md"
+      description="Colombia RUES v3, México SAT/RFC, Brasil CNPJ, Perú SUNAT, Chile SII, UK Companies House, EU VIES y listas OFAC."
+      link="pathname:///skills/verifik-kyb-business.md"
+      cta="Abrir skill (.md)"
+    />
+  </div>
+</div>
+
+<div className="row" style={{ rowGap: "1rem", marginBottom: "1rem" }}>
+  <div className="col col--6">
+    <Card
+      eyebrow="Antisuplantación"
+      icon={<FileScan />}
+      title="verifik-document-liveness.md"
+      description="Foto de pantalla, fotocopia impresa, sustitución de retrato, edición digital, calibraciones SOFT/REGULAR/HARD e informes forenses IA por $0.00."
+      link="pathname:///skills/verifik-document-liveness.md"
+      cta="Abrir skill (.md)"
+    />
+  </div>
+  <div className="col col--6">
+    <Card
+      eyebrow="iBeta Nivel 2"
+      icon={<ScanFace />}
+      title="verifik-biometrics-liveness.md"
+      description="Vitalidad facial pasiva, comparación 1:1, comparación con vitalidad, búsqueda 1:N, colecciones, HumanAuthn y OCR SmartScan."
+      link="pathname:///skills/verifik-biometrics-liveness.md"
+      cta="Abrir skill (.md)"
+    />
+  </div>
+</div>
+
+<div className="row" style={{ rowGap: "1rem", marginBottom: "1rem" }}>
+  <div className="col col--6">
+    <Card
+      eyebrow="Auth · AAL2"
+      icon={<KeyRound />}
+      title="verifik-smartaccess-auth.md"
+      description="OTP sin contraseña, Passkeys, Magic Links, TOTP MFA, OIDC/JWKS y autenticación Step-Up vinculada a acciones."
+      link="pathname:///skills/verifik-smartaccess-auth.md"
+      cta="Abrir skill (.md)"
+    />
+  </div>
+  <div className="col col--6">
+    <Card
+      eyebrow="Orquestación · PDF"
+      icon={<FileChartColumn />}
+      title="verifik-smartreports-batch.md"
+      description="Presets encadenados, SmartBatch asíncrono/síncrono, motor PDF Puppeteer, puntajes de verificación y webhooks firmados."
+      link="pathname:///skills/verifik-smartreports-batch.md"
+      cta="Abrir skill (.md)"
+    />
+  </div>
+</div>
+
+<div className="row" style={{ rowGap: "1rem", marginBottom: "1.5rem" }}>
+  <div className="col col--6">
+    <Card
+      eyebrow="Protocolo MCP"
+      icon={<PlugZap />}
+      title="verifik-mcp.md"
+      description="Configuración de MCP hospedado (HTTP) y local (@verifik/mcp), herramientas de descubrimiento gratuitas y guardrails de gasto."
+      link="pathname:///skills/verifik-mcp.md"
+      cta="Abrir skill (.md)"
+    />
+  </div>
+</div>
+
+## Artefactos Legibles por Máquinas
+
+| Artefacto | URL | Uso Ideal |
+| :--- | :--- | :--- |
+| **Skill Raíz** | <a href="/skill.md" target="_blank" rel="noreferrer">`https://docs.verifik.co/skill.md`</a> | Reglas globales, autenticación, manejo de errores y mapa de skills |
+| **Índice LLM** | <a href="/llms.txt" target="_blank" rel="noreferrer">`https://docs.verifik.co/llms.txt`</a> | Índice curado de documentación con enlaces directos a espejos `.md` |
+| **Contexto Completo** | <a href="/llms-full.txt" target="_blank" rel="noreferrer">`https://docs.verifik.co/llms-full.txt`</a> | Paquete consolidado de las guías principales en un solo archivo Markdown |
+| **Hoja de Endpoints** | <a href="/llms-api.txt" target="_blank" rel="noreferrer">`https://docs.verifik.co/llms-api.txt`</a> | Tabla compacta de más de 600 endpoints verificados con método y ruta |
+| **OpenAPI 3.1** | <a href="/openapi.json" target="_blank" rel="noreferrer">`https://docs.verifik.co/openapi.json`</a> | Especificación OpenAPI 3.1.0 para generación de clientes y pruebas |
+| **Espejos `.md` por página** | Agrega `.md` a cualquier ruta (ej. `/verifik-es/biometrics.md`) | Lee cualquier página sin ruido HTML ni JSX |
+
+## Instalación Rápida en tu IDE
+
+<Tabs>
+  <TabItem value="claude-code" label="Claude Code" default>
+
+```bash
+# 1. Conectar Verifik MCP (HTTP)
+claude mcp add --transport http verifik https://mcp.verifik.co/mcp \
+  --header "Authorization: Bearer $VERIFIK_API_TOKEN"
+
+# 2. Guardar el skill raíz para el proyecto
+mkdir -p .claude/skills/verifik
+curl -sSL https://docs.verifik.co/skill.md -o .claude/skills/verifik/SKILL.md
+```
+
+  </TabItem>
+  <TabItem value="cursor" label="Cursor">
+
+```bash
+# Guardar como regla de Cursor (.cursor/rules/verifik.mdc)
+mkdir -p .cursor/rules
+curl -sSL https://docs.verifik.co/skill.md -o .cursor/rules/verifik.mdc
+```
+
+  </TabItem>
+</Tabs>
+
+## Siguientes Pasos
+
+- Crea un token en [Smart-Agent Configuración → API Keys](https://ai.verifik.co/settings/api-key).
+- Configura tu cliente MCP en la [Guía de IA y MCP](/verifik-es/ai/mcp/).
+- Prueba endpoints en vivo en el [Playground de SmartCheck](https://ai.verifik.co/postman).

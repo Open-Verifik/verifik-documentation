@@ -1,124 +1,36 @@
 # Consultar um Smart Report
 
 > Busque um único SmartReport por ID com referências populadas de template, smartBatch e client, além das URLs de download de PDF e HTML.
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/smart-reports/retrieve-a-smart-report/
-Consulte um único `SmartReport` pelo seu ID. A resposta popula `template`, `smartBatch` e `client`, e anexa os caminhos prontos para uso `downloadUrl` (`/v2/smart-reports/{id}/download`) e `htmlUrl` (`/v2/smart-reports/{id}/html`).
-
-Este endpoint também é o destino de polling (`pollUrl`) retornado quando `POST /v2/smart-reports/run` é executado no modo `"async"` ou faz fallback para `202 Accepted` após o prazo síncrono de 90 segundos. Se o ID do relatório não existir ou pertencer a um cliente diferente, o endpoint retorna HTTP `200 OK` com `{ "data": null }`.
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/smart-reports/{id}
-```
+**GET** `https://api.verifik.co/v2/smart-reports/{id}`
 
-Este endpoint também pode ser acessado pelo proxy do Smart-Agent em `https://ai.verifik.co/v2/smart-reports/{id}` usando o seu próprio cabeçalho `Authorization: Bearer ` por cliente. A execução compartilhada via x402 é bloqueada com `403 Forbidden`.
+Este endpoint também pode ser acessado pelo proxy do Smart-Agent em https://ai.verifik.co/v2/smart-reports/{id} usando o seu próprio cabeçalho Authorization: Bearer  por cliente. A execução compartilhada via x402 é bloqueada com 403 Forbidden.
 
-### Cabeçalhos
+### Headers
 
-| Nome            | Valor                  | Descrição                                        |
-| --------------- | ---------------------- | ------------------------------------------------ |
-| `Content-Type`  | `application/json`     | Formato do payload da requisição.                |
-| `Authorization` | `Bearer ` | JWT com escopo de cliente (`authUser.clientId`). |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-### Parâmetros
+### Path Parameters
 
-| Nome | Tipo   | Obrigatório | Descrição |
-| ---- | ------ | ----------- | --------- |
-| `id` | string | **Sim**     | ObjectId do `SmartReport` retornado por `POST /v2/smart-reports/run`, `POST /v2/smart-reports` ou `GET /v2/smart-reports`. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | ObjectId do SmartReport retornado por POST /v2/smart-reports/run, POST /v2/smart-reports ou GET /v2/smart-reports. |
 
-### Requisição
+### Example Path Parameters
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const id = "6801a2b3c4d5e6f7a8b9c0d1";
-  const { data } = await axios.get(`https://api.verifik.co/v2/smart-reports/${id}`, {
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-    },
-  });
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$id = "6801a2b3c4d5e6f7a8b9c0d1";
-$ch = curl_init("https://api.verifik.co/v2/smart-reports/" . $id);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-report_id = "6801a2b3c4d5e6f7a8b9c0d1"
-url = f"https://api.verifik.co/v2/smart-reports/{report_id}"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-response = requests.get(url, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	id := "6801a2b3c4d5e6f7a8b9c0d1"
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/smart-reports/"+id, nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### Resposta
+### Sample Responses
 
 #### 200 OK
 
@@ -187,14 +99,9 @@ curl -X GET "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1" \
 }
 ```
 
-#### 422
+Consulte um único `SmartReport` pelo seu ID. A resposta popula `template`, `smartBatch` e `client`, e anexa os caminhos prontos para uso `downloadUrl` (`/v2/smart-reports/{id}/download`) e `htmlUrl` (`/v2/smart-reports/{id}/html`).
 
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+Este endpoint também é o destino de polling (`pollUrl`) retornado quando `POST /v2/smart-reports/run` é executado no modo `"async"` ou faz fallback para `202 Accepted` após o prazo síncrono de 90 segundos. Se o ID do relatório não existir ou pertencer a um cliente diferente, o endpoint retorna HTTP `200 OK` com `{ "data": null }`.
 
 ### Webhooks e integração MCP
 
@@ -214,3 +121,13 @@ curl -X GET "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1" \
 - [Webhooks do SmartReports](/verifik-pt/resources/smart-reports-webhooks)
 - [Baixar PDF do Smart Report](/verifik-pt/smart-reports/download-smart-report-pdf)
 - [Obter HTML do Smart Report](/verifik-pt/smart-reports/retrieve-smart-report-html)
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-reports/{id}
+```
+
+- Path params: `id`

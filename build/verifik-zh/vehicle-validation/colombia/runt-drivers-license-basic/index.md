@@ -1,31 +1,28 @@
 # RUNT — 驾驶证 (Basic)
 
 > 通过 /v3/co/runt/conductor 查询 RUNT 驾驶证。必须提供 primerApellido。Basic 价格。
-
 > Canonical docs: https://docs.verifik.co/verifik-zh/vehicle-validation/colombia/runt-drivers-license-basic/
-### 端点
 
-```
-GET https://api.verifik.co/v3/co/runt/conductor
-```
+### Endpoint
 
-与 [Premium v2](/vehicle-validation/colombia/runt-drivers-license)（`GET /v2/co/runt/conductor`）相同的查询，按 **Basic** 驾驶员价格计费。包括 `TI` 在内的每种证件都必须提供 `primerApellido`（至少 2 个字符）。缺少时返回 `409 MissingParameter`。此端点不查找姓氏，也不加 RUI 价格。
+**GET** `https://api.verifik.co/v3/co/runt/conductor`
 
-在 v2 传入 `primerApellido` 时，按同样的 Basic 价格计费。
+与 Premium v2（GET /v2/co/runt/conductor）相同的查询，按 Basic 驾驶员价格计费。包括 TI 在内的每种证件都必须提供 primerApellido（至少 2 个字符）。缺少时返回 409 MissingParameter。此端点不查找姓氏，也不加 RUI 价格。
 
-| | Premium `GET /v2/co/runt/conductor` | Basic `GET /v3/co/runt/conductor` |
-| --- | --- | --- |
-| 姓氏 (`primerApellido`) | 可选。仅 **`PA` 必填**。省略时由 Verifik 查找。 | 每种证件都必填（至少 2 个字符）。 |
-| 证件类型 | `CC`、`TI`、`CE`、`PA`、`PPT` | `CC`、`TI`、`CE`、`PA`、`PPT` |
-| 计费 | 省略姓氏：**Premium**。`TI` 且没有姓氏时，为驾驶员标价 + RUI 标价（`GET /v2/co/rui`）。传入姓氏：与 v3 相同的 **Basic**。 | **Basic**。不查询姓氏，也不加 RUI 价格。 |
+### Headers
 
-### 参数
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| 名称 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| `documentType` | string | 是 | **`CC`**、**`TI`**、**`CE`**、**`PA`**、**`PPT`**。**`TI`** 是 tarjeta de identidad。 |
-| `documentNumber` | string | 是 | 不含空格的号码。 |
-| `primerApellido` | string | **是** | 第一个姓氏（至少 2 个字符）。包括 `TI` 在内的每种证件都必填。 |
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | CC、TI、CE、PA、PPT。TI 是 tarjeta de identidad。 |
+| `documentNumber` | `string` | Yes | — | 不含空格的号码。 |
+| `primerApellido` | `string` | Yes | — | 第一个姓氏（至少 2 个字符）。包括 TI 在内的每种证件都必填。 |
 
 ### curl (TI)
 
@@ -65,3 +62,13 @@ curl -G "https://api.verifik.co/v3/co/runt/conductor" \
 	}
 }
 ```
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/co/runt/conductor
+```
+
+- Query params: `documentType`, `documentNumber`, `primerApellido`

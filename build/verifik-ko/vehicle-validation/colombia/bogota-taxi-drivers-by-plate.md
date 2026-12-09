@@ -1,57 +1,28 @@
 # 🇨🇴 보고타 — 택시 운전자（번호판）
 
 > 차량 번호판으로 보고타 등록 택시 운전자 및 운행카드 정보를 조회합니다.
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/bogota-taxi-drivers-by-plate/
-### 엔드포인트
 
-```
-GET https://api.verifik.co/v2/co/bogota/taxi-drivers/plate
-```
+### Endpoint
 
-보고타 등록 택시의 운전자 정보와 운행카드 내용을 반환합니다. 차량 **번호판(plate)** 은 URL 마지막 **경로 세그먼트**로 전달합니다（예: `…/plate/WMN482`）. 쿼리 문자열이 아닙니다. 5–6자이며 공백이나 마침표를 넣지 않습니다.
+**GET** `https://api.verifik.co/v2/co/bogota/taxi-drivers/plate`
 
-### 헤더(Headers)
+보고타 등록 택시의 운전자 정보와 운행카드 내용을 반환합니다. 차량 번호판(plate) 은 URL 마지막 경로 세그먼트로 전달합니다（예: …/plate/WMN482）. 쿼리 문자열이 아닙니다. 5–6자이며 공백이나 마침표를 넣지 않습니다.
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+### Headers
 
-### 매개변수(Parameters)
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `plate` | string | yes | `/plate/` 다음 경로 세그먼트. 5–6자. 공백·마침표 없음. |
+### Query Parameters
 
-### 요청(Request)
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | /plate/ 다음 경로 세그먼트. 5–6자. 공백·마침표 없음. |
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/bogota/taxi-drivers/plate/WMN482", {
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/bogota/taxi-drivers/plate/WMN482"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-r = requests.get(url, headers=headers)
-print(r.json())
-```
-
-### 응답(Response)
+### Sample Responses
 
 #### 200
 
@@ -164,3 +135,13 @@ print(r.json())
   "message": "missing plate\n"
 }
 ```
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/bogota/taxi-drivers/plate
+```
+
+- Query params: `plate`

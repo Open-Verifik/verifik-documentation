@@ -4,125 +4,121 @@ title: 🇨🇴 Colombie — CNI avec données étendues
 description: CC avec date d’émission en DD/MM/YYYY (données étendues).
 sidebar_label: 🇨🇴 CNI (étendu)
 slug: /identity/colombia-full-id
+hide_table_of_contents: true
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### Point d'accès
+# 🇨🇴 Colombie — CNI avec données étendues
 
-```
-GET https://api.verifik.co/v2/co/cedula/extra
-```
-
-**`documentType`**=`CC`, **`documentNumber`**, date d’émission **`date`** (`DD/MM/YYYY`). Même schéma en **`POST`**.
-
-### En-têtes
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Paramètres
-
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentType` | string | yes | **`CC`** uniquement. |
-| `documentNumber` | string | yes | Numéro sans espaces. |
-| `date` | string | yes | **Date d’émission** **`JJ/MM/AAAA`**. |
-
-### Requête
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/cedula/extra", {
-	params: { documentType: "CC", documentNumber: "123456789", date: "10/10/2020" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/cedula/extra"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789", "date": "10/10/2020"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Réponse
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"documentType": "CC",
-		"documentNumber": "123456789",
-		"fullName": "MATEO VERIFIK",
-		"gender": "HOMBRE",
-		"isAlive": true
-	},
-	"signature": {
-		"message": "Certified by Verifik.co",
-		"dateTime": "August 23, 2022 11:42 AM"
-	}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404 (Non trouvé)">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-Renvoyé lorsque le registre officiel confirme que le document n’existe pas ou que la date d’émission ne correspond pas (après double vérification).
-
-  </TabItem>
-  <TabItem value="409" label="409 (Indisponible / Paramètre manquant)">
-
-```json
-{
-	"code": "Conflict",
-	"message": "Endpoint_out_of_service"
-}
-```
-
-Renvoyé en cas de panne temporaire, maintenance ou délai d'attente du registre gouvernemental (RNEC / SIMO). **Aucun crédit n’est déduit**.
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "date format required: DD/MM/YYYY\n"
-}
-```
-
-  </TabItem>
-</Tabs>
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/cedula/extra"
+	title="🇨🇴 Colombie — CNI avec données étendues"
+	summary="documentType=CC, documentNumber, date d’émission date (DD/MM/YYYY). Même schéma en POST."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "CC uniquement.",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Numéro sans espaces.",
+			"example": "123456789"
+		},
+		{
+			"name": "date",
+			"type": "string",
+			"required": true,
+			"description": "Date d’émission JJ/MM/AAAA.",
+			"example": "10/10/2020"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"123456789","date":"10/10/2020"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CC",
+					"documentNumber": "123456789",
+					"fullName": "MATEO VERIFIK",
+					"gender": "HOMBRE",
+					"isAlive": true
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "August 23, 2022 11:42 AM"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404 (Non trouvé)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409 (Indisponible / Paramètre manquant)",
+			"body": {
+				"code": "Conflict",
+				"message": "Endpoint_out_of_service"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 (Indisponible / Paramètre manquant) (2)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "date format required: DD/MM/YYYY\n"
+			}
+		}
+	]}
+/>
 
 ### Remarques
 
 - **`date`** = date d’**émission**, pas de naissance.
 - **Sémantique 404 vs 409** : 404 est strictement réservé aux documents inexistants confirmés. En cas de panne de la source gouvernementale, l'API renvoie **409 `Endpoint_out_of_service`** sans facturation.
 - Données sensibles possibles.
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cedula/extra
+```
+
+- Query params: `documentType`, `documentNumber`, `date`
+
+</details>

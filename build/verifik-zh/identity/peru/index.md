@@ -3,131 +3,36 @@
 > 通过 DNI v3 API 核验秘鲁公民身份
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity/peru/
 
-Verifik 的身份核验 API 可使用国民身份证（DNI）对秘鲁公民进行身份核实。该接口旨在简化您的 KYC（了解您的客户）流程、防范欺诈，并轻松满足合规要求。
-
-我们专为需要快速、安全且自动化确认用户、员工或客户真实身份的企业打造此集成。
-
-## 此 API 验证哪些内容？
-
-我们的 API 直接对接官方记录，验证以下内容：
-
--   **姓名全称与 DNI**：支持 *Documento Nacional de Identidad*（DNI）。
--   **个人详情**：返回出生日期、性别、婚姻状态与地址（`department`、`province`、`district`、`homeDistrict`）。
--   **身份匹配**：确认所提供姓名与 DNI 号码相符。
-
-通过验证这些信息，您可以确信对接的人员真实存在并持有有效证件，从而显著降低身份冒用与欺诈风险。
-
-## API 参考
-
 ### Endpoint
 
-```
-https://api.verifik.co/v3/pe/cedula
-```
+**GET** `https://api.verifik.co/v3/pe/cedula`
 
-秘鲁 **DNI（v3）** 标准核验：对接 RENIEC，校验 **证件号码** 并返回核心身份信息。使用 `documentType=DNI` 与 8 位 `documentNumber`。地址字段为 `department`（大区或地区）、`province`（省）、`district`（区）和 `homeDistrict`（与 `district` 相同）。不返回 `area`。
+秘鲁 DNI（v3） 标准核验：对接 RENIEC，校验 证件号码 并返回核心身份信息。使用 documentType=DNI 与 8 位 documentNumber。地址字段为 department（大区或地区）、province（省）、district（区）和 homeDistrict（与 district 相同）。不返回 area。
 
-### 请求头（Headers）
+### Headers
 
-| 名称           | 取值                |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 参数（Parameters）
+### Query Parameters
 
-| 名称 | 类型 | 必填 | 描述 |
-| ---- | ---- | ---- | ---- |
-| `documentType` | string | 是 | 证件类型。允许取值：`DNI`。 |
-| `documentNumber` | string | 是 | 待查询人员的证件号码。 |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 证件类型。允许取值：DNI。 |
+| `documentNumber` | `string` | Yes | — | 待查询人员的证件号码。 Example: `1234567`. |
 
-### 请求（Request）
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v3/pe/cedula',
-  params: {
-    documentType: 'DNI',
-    documentNumber: '1234567'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "DNI",
+  "documentNumber": "1234567"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v3/pe/cedula?documentType=DNI&documentNumber=1234567", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v3/pe/cedula?documentType=DNI&documentNumber=1234567');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v3/pe/cedula?documentType=DNI&documentNumber=1234567")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-### 响应（Response）
+### Sample Responses
 
 #### 200
 
@@ -190,6 +95,22 @@ task.resume()
 }
 ```
 
+Verifik 的身份核验 API 可使用国民身份证（DNI）对秘鲁公民进行身份核实。该接口旨在简化您的 KYC（了解您的客户）流程、防范欺诈，并轻松满足合规要求。
+
+我们专为需要快速、安全且自动化确认用户、员工或客户真实身份的企业打造此集成。
+
+## 此 API 验证哪些内容？
+
+我们的 API 直接对接官方记录，验证以下内容：
+
+-   **姓名全称与 DNI**：支持 *Documento Nacional de Identidad*（DNI）。
+-   **个人详情**：返回出生日期、性别、婚姻状态与地址（`department`、`province`、`district`、`homeDistrict`）。
+-   **身份匹配**：确认所提供姓名与 DNI 号码相符。
+
+通过验证这些信息，您可以确信对接的人员真实存在并持有有效证件，从而显著降低身份冒用与欺诈风险。
+
+## API 参考
+
 ### 响应字段
 
 | 字段 | 典型值 | 说明 |
@@ -232,3 +153,13 @@ task.resume()
 
 Verifik 是拉丁美洲领先的身份核验、合规与反欺诈平台。
 我们的 API 自动化 KYC、KYB、AML 与生物识别验证流程，将企业与哥伦比亚、墨西哥、秘鲁、智利、乌拉圭、阿根廷及更多地区的官方数据源相连。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/pe/cedula
+```
+
+- Query params: `documentType`, `documentNumber`

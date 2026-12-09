@@ -3,72 +3,36 @@
 > 通过 DNIHN 查询洪都拉斯官方选举登记（Donde Me Toca Votar）。返回投票站、JRV、投票资格和居住信息。
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity/honduras/votacion/
 
-Verifik 通过 **DNIHN**（**13 位**身份证号）查询 **Donde Me Toca Votar** 国家选举咨询登记。在允许使用洪都拉斯选举数据的 **选举验证**、**选民入驻** 和 **合规** 流程中使用此端点。
-
-当数据源提供时，返回选举地点详情：
-
-- **`documentType`** — 允许值：**DNIHN**
-- **`documentNumber`** — 洪都拉斯身份证号（**13** 位）
-- **`fullName`** — 选举登记中的公民全名
-- **`gender`** — 数据源提供的性别
-- **`department`**、**`municipality`**、**`electoralSector`** — 居住地和选举区
-- **`pollingPlace`**、**`pollingTable`**（JRV）、**`lineNumber`** — 投票地点详情
-- **`enabled`** — 是否具备投票资格
-- **`fullAddress`** — 格式化的投票站地址
-- **可选字段** — 数据源包含时的 `latitude`、`longitude`
-- Verifik **签名** 响应
-
 ### Endpoint
 
-```
-GET v2/hn/votacion
-```
+**GET** `https://api.verifik.co/v2/hn/votacion`
 
-使用 **`documentType`** `DNIHN` 和 **13 位** **`documentNumber`** 查询国家登记。成功响应包含 **KYC**、**选举验证** 和 **合规** 流程所需的投票站、JRV（桌号）、省、市及投票资格。
+使用 documentType DNIHN 和 13 位 documentNumber 查询国家登记。成功响应包含 KYC、选举验证 和 合规 流程所需的投票站、JRV（桌号）、省、市及投票资格。
 
 ### Headers
 
-| Header | Value | Description |
-| --- | --- | --- |
-| Accept | application/json | 响应格式 |
-| Authorization | Bearer \<token\> | 您的 Verifik JWT |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer \<token\>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Field | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| documentType | String | Yes | 证件类型。允许值：`DNIHN`。 | `DNIHN` |
-| documentNumber | String | Yes | 洪都拉斯身份证号（**13** 位）。 | `0501199705651` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `String` | Yes | — | 证件类型。允许值：DNIHN。 |
+| `documentNumber` | `String` | Yes | — | 洪都拉斯身份证号（13 位）。 Example: `0501199705651`. |
 
-### Request
+### Example Query
 
-#### JavaScript
-
-```javascript
-const { data } = await axios.get("https://api.verifik.co/v2/hn/votacion", {
-  params: {
-    documentType: "DNIHN",
-    documentNumber: "0501199705651",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "documentType": "DNIHN",
+  "documentNumber": "0501199705651"
+}
 ```
 
-#### Python
-
-```python
-url = "https://api.verifik.co/v2/hn/votacion"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "DNIHN", "documentNumber": "0501199705651"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -113,6 +77,21 @@ print(r.json())
 }
 ```
 
+Verifik 通过 **DNIHN**（**13 位**身份证号）查询 **Donde Me Toca Votar** 国家选举咨询登记。在允许使用洪都拉斯选举数据的 **选举验证**、**选民入驻** 和 **合规** 流程中使用此端点。
+
+当数据源提供时，返回选举地点详情：
+
+- **`documentType`** — 允许值：**DNIHN**
+- **`documentNumber`** — 洪都拉斯身份证号（**13** 位）
+- **`fullName`** — 选举登记中的公民全名
+- **`gender`** — 数据源提供的性别
+- **`department`**、**`municipality`**、**`electoralSector`** — 居住地和选举区
+- **`pollingPlace`**、**`pollingTable`**（JRV）、**`lineNumber`** — 投票地点详情
+- **`enabled`** — 是否具备投票资格
+- **`fullAddress`** — 格式化的投票站地址
+- **可选字段** — 数据源包含时的 `latitude`、`longitude`
+- Verifik **签名** 响应
+
 ### Notes
 
 - **`documentType`** 必须为 **`DNIHN`**；**`documentNumber`** 必须为 **13** 位数字。
@@ -121,3 +100,13 @@ print(r.json())
 - **来源限流：** 若选举登记处限制请求，Verifik 可能返回 **409** `Endpoint_out_of_service`（临时；请稍后重试）。
 - 将响应视为 **敏感个人数据**；遵守适用的隐私法律。
 - 另见：[洪都拉斯公民身份查询](/identity/honduras).
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/hn/votacion
+```
+
+- Query params: `documentType`, `documentNumber`

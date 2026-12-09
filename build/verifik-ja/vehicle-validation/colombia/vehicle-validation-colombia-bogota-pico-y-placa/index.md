@@ -1,59 +1,36 @@
 # ボゴタ — ピコ・イ・プラカ
 
 > コロンビア・ボゴタ登録車両のピコ・イ・プラカ（交通規制）情報を照会します。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/vehicle-validation-colombia-bogota-pico-y-placa/
-### エンドポイント
 
-```
-GET https://api.verifik.co/v2/co/vehiculo/pico-y-placa
-```
+### Endpoint
 
-**ボゴタ**に登録された車両について、**ピコ・イ・プラカ**（ナンバー末尾による通行制限）の**リアルタイム**情報を取得します。照会した **`plate`** に**例外**（障がいその他の承認済み免除など）がある場合は、応答に反映される場合があります。
+**GET** `https://api.verifik.co/v2/co/vehiculo/pico-y-placa`
 
-### ヘッダー
+ボゴタに登録された車両について、ピコ・イ・プラカ（ナンバー末尾による通行制限）のリアルタイム情報を取得します。照会した plate に例外（障がいその他の承認済み免除など）がある場合は、応答に反映される場合があります。
 
-| 名前 | 値 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+### Headers
 
-### パラメーター
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| 名前 | 型 | 必須 | 説明 |
-| --- | --- | --- | --- |
-| `plate` | string | はい | 照会するナンバー（スペースなし・ボゴタ形式）。 |
+### Query Parameters
 
-### リクエスト
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 照会するナンバー（スペースなし・ボゴタ形式）。 Example: `ABC123`. |
 
-#### Node.js
+### Example Query
 
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/vehiculo/pico-y-placa", {
-  params: { plate: "ABC123" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/vehiculo/pico-y-placa"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200
 
@@ -83,7 +60,10 @@ print(r.json())
       ]
     }
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "August 23, 2022 10:55 AM"}
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "August 23, 2022 10:55 AM"
+  }
 }
 ```
 
@@ -91,8 +71,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -111,3 +91,13 @@ print(r.json())
 - 規制はナンバー**末尾数字**に基づきます。
 - **特別許可**（障がい・緊急等）がある場合は例外として返ることがあります。
 - **`ACTIVO`** は当該例外が有効であることを示す例です。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/vehiculo/pico-y-placa
+```
+
+- Query params: `plate`

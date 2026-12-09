@@ -3,112 +3,38 @@
 > Valida la identidad de personas en Uruguay con la API KYC de Verifik. Conecta con fuentes oficiales y verifica datos personales en segundos.
 > Canonical docs: https://docs.verifik.co/verifik-es/identidad/uruguay/
 
-La API de Verificación de Identidad de Verifik te ayuda a autenticar ciudadanos uruguayos usando datos oficiales del gobierno. Está diseñada para agilizar tus procesos de KYC (Conozca a su Cliente), prevenir fraudes y asegurar el cumplimiento normativo sin complicaciones.
-
-Creamos esta integración para empresas que necesitan una forma rápida, segura y automatizada de confirmar la verdadera identidad de usuarios, empleados o clientes.
-
-## ¿Qué valida esta API?
-
-Nuestra API se conecta directamente con registros oficiales para validar:
-
--   **Nombre Completo y Número CCUY**: Soporta *Cédula de Ciudadanía Uruguaya* (CCUY).
--   **Coincidencia de Identidad**: Verifica que el nombre proporcionado coincida con el número CCUY.
--   **Verificación de Fecha de Nacimiento**: Valida que la fecha de nacimiento coincida con los registros oficiales.
-
-Al verificar estos detalles, puedes tener la certeza de que la persona con la que tratas es real y posee un documento válido, reduciendo significativamente el riesgo de suplantación y fraude.
-
-## Referencia de API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/uy/cedula
-```
+**GET** `https://api.verifik.co/v2/uy/cedula`
 
-### Encabezados
+Valida la identidad de personas en Uruguay con la API KYC de Verifik. Conecta con fuentes oficiales y verifica datos personales en segundos.
 
-| Nombre          | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+### Headers
 
-### Parámetros
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| Nombre           | Tipo    | Requerido | Descripción                                    |
-| -------------- | ------- | -------- | ---------------------------------------------- |
-| `documentType` | string  | Sí      | Tipo de documento. Valor permitido: `CCUY`. |
-| `documentNumber` | string | Sí      | Número de documento. |
-| `dateOfBirth` | string | Sí      | Fecha de nacimiento en formato `DD/MM/YYYY`. |
+### Query Parameters
 
-### Solicitud
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Tipo de documento. Valor permitido: CCUY. |
+| `documentNumber` | `string` | Yes | — | Número de documento. Example: `123456789`. |
+| `dateOfBirth` | `string` | Yes | — | Fecha de nacimiento en formato DD/MM/YYYY. Example: `20/02/1978`. |
 
-#### Node.js
+### Example Query
 
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/uy/cedula", {
-  params: { documentType: "CCUY", documentNumber: "123456789", dateOfBirth: "20/02/1978" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/uy/cedula");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentType" => "CCUY",
-    "documentNumber" => "123456789",
-    "dateOfBirth" => "20/02/1978"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/uy/cedula?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/uy/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CCUY", "documentNumber": "123456789", "dateOfBirth": "20/02/1978"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/uy/cedula?documentType=CCUY&documentNumber=123456789&dateOfBirth=20/02/1978"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
+```json
+{
+  "documentType": "CCUY",
+  "documentNumber": "123456789",
+  "dateOfBirth": "20/02/1978"
 }
 ```
 
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -121,7 +47,10 @@ func main() {
     "lastName": "García",
     "fullName": "Ana García"
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "January 16, 2024 3:44 PM"
+  },
   "id": "UY001"
 }
 ```
@@ -162,35 +91,21 @@ func main() {
 }
 ```
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n"
-}
-```
+La API de Verificación de Identidad de Verifik te ayuda a autenticar ciudadanos uruguayos usando datos oficiales del gobierno. Está diseñada para agilizar tus procesos de KYC (Conozca a su Cliente), prevenir fraudes y asegurar el cumplimiento normativo sin complicaciones.
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
+Creamos esta integración para empresas que necesitan una forma rápida, segura y automatizada de confirmar la verdadera identidad de usuarios, empleados o clientes.
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [CCUY]"
-}
-```
+## ¿Qué valida esta API?
 
-#### 500
+Nuestra API se conecta directamente con registros oficiales para validar:
 
-```json
-{
-    "code": "InternalServerError",
-    "message": "Server error."
-}
-```
+-   **Nombre Completo y Número CCUY**: Soporta *Cédula de Ciudadanía Uruguaya* (CCUY).
+-   **Coincidencia de Identidad**: Verifica que el nombre proporcionado coincida con el número CCUY.
+-   **Verificación de Fecha de Nacimiento**: Valida que la fecha de nacimiento coincida con los registros oficiales.
+
+Al verificar estos detalles, puedes tener la certeza de que la persona con la que tratas es real y posee un documento válido, reduciendo significativamente el riesgo de suplantación y fraude.
+
+## Referencia de API
 
 ### Notas
 
@@ -226,3 +141,13 @@ Nuestro servicio está monitoreado 24/7 para disponibilidad y ofrece controles d
 
 Verifik es una plataforma líder en verificación de identidad, cumplimiento y prevención de fraude en América Latina.
 Nuestras APIs automatizan procesos de KYC, KYB, AML y validación biométrica, conectando empresas con fuentes oficiales de datos en Colombia, México, Perú, Chile, Uruguay, Argentina, Brasil y más allá.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/uy/cedula
+```
+
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`

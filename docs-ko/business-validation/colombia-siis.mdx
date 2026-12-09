@@ -4,6 +4,7 @@ title: "콜롬비아 — 통합 회사 정보 (SIIS)"
 description: "NIT 또는 회사명으로 Supersociedades SIIS 신고를 읽습니다. SIIS에 없으면 found가 false인 HTTP 200입니다."
 sidebar_label: "🇨🇴 콜롬비아 — SIIS"
 slug: "/business-validation/colombia-siis"
+hide_table_of_contents: true
 keywords:
   - "v2/co/supersociedades/siis"
   - "/v2/co/supersociedades/siis"
@@ -13,10 +14,125 @@ keywords:
   - "colombia_api_supersociedades_siis"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # 콜롬비아 — 통합 회사 정보 (SIIS)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/supersociedades/siis"
+	title="콜롬비아 — 통합 회사 정보 (SIIS)"
+	summary="신고에는 status, ciiu, 주소, financialSummary, filings가 있습니다. found가 false이면 SIIS에 없습니다. 둘 다 HTTP 200입니다."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "요청 형식"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "응답 형식"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "클라이언트 JWT"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "NIT 또는 번호. 별칭 nit. 이름이 없으면 필수.",
+			"example": "900123456"
+		},
+		{
+			"name": "businessName",
+			"type": "string",
+			"required": "conditional",
+			"description": "이름. 2–200자. 별칭 companyName, fullName. 번호가 없으면 필수.",
+			"example": "INDUSTRIAS EJEMPLO SAS"
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "선택: NIT, CC, CE, PAS, TI.",
+			"example": "NIT"
+		}
+	]}
+	sampleQuery={{"documentNumber":"900673447","businessName":"INDUSTRIAS EJEMPLO SAS","documentType":"NIT"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (레코드 있음)",
+			"body": {
+				"data": {
+					"documentNumber": "900673447",
+					"businessName": "EJEMPLO SAS",
+					"found": true,
+					"status": "ACTIVA",
+					"inLiquidationOrReorganization": false
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (파라미터 누락)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing parameter"
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-2",
+			"label": "200 (일치 없음)",
+			"body": {
+				"data": {
+					"documentNumber": "800000111",
+					"found": false,
+					"status": "NO REGISTRADA EN SIIS SUPERSOCIEDADES",
+					"filings": []
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (인증 실패)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (원천 사용 불가)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official source is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 **SIIS** 조회는 Supersociedades가 감독하는 회사 신고를 읽습니다. NIT 또는 회사명을 보냅니다. 신고가 있으면 `found`는 true이고, SIIS에 없으면 false입니다. 그 단순 미검출은 HTTP 200이며 상태는 `NO REGISTRADA EN SIIS SUPERSOCIEDADES`입니다. 도산 경보는 `inLiquidationOrReorganization`을 봅니다.
 
@@ -36,167 +152,6 @@ import TabItem from "@theme/TabItem";
 ---
 
 ## API 레퍼런스
-
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/co/supersociedades/siis
-```
-
-신고에는 `status`, `ciiu`, 주소, `financialSummary`, `filings`가 있습니다. `found`가 false이면 SIIS에 없습니다. 둘 다 HTTP 200입니다.
-
-### Headers
-
-| 이름 | 값 | 설명 |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | 요청 형식 |
-| Accept | `application/json` | 응답 형식 |
-| Authorization | `Bearer <token>` | 클라이언트 JWT |
-
-### Parameters
-
-| 이름 | 유형 | 필수 | 예시 | 설명 |
-| :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **조건부** | `900123456` | NIT 또는 번호. 별칭 `nit`. 이름이 없으면 필수. |
-| `businessName` | string | **조건부** | `INDUSTRIAS EJEMPLO SAS` | 이름. 2–200자. 별칭 `companyName`, `fullName`. 번호가 없으면 필수. |
-| `documentType` | string | 아니오 | `NIT` | 선택: `NIT`, `CC`, `CE`, `PAS`, `TI`. |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/supersociedades/siis",
-  params: {
-    documentNumber: "900673447",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/supersociedades/siis"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "900673447",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/supersociedades/siis?documentNumber=900673447" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (레코드 있음)">
-
-```json
-{
-  "data": {
-    "documentNumber": "900673447",
-    "businessName": "EJEMPLO SAS",
-    "found": true,
-    "status": "ACTIVA",
-    "inLiquidationOrReorganization": false
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (파라미터 누락)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing parameter"
-}
-```
-
-</TabItem>
-<TabItem value="200-miss" label="200 (일치 없음)">
-
-```json
-{
-  "data": {
-    "documentNumber": "800000111",
-    "found": false,
-    "status": "NO REGISTRADA EN SIIS SUPERSOCIEDADES",
-    "filings": []
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (인증 실패)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (원천 사용 불가)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official source is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### 참고
 
@@ -218,3 +173,16 @@ curl -X GET "https://api.verifik.co/v2/co/supersociedades/siis?documentNumber=90
 | 알 수 없는 값 | `documentNumber: "800000111"` | 단순히 없으면 200이고 found는 false. 404가 아닙니다. |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>일반 텍스트 Markdown 레퍼런스</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/supersociedades/siis
+```
+
+- Query params: `documentNumber`, `businessName`, `documentType`
+
+</details>

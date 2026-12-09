@@ -8,28 +8,15 @@ Read the full documentation map at [`/llms.txt`](https://docs.verifik.co/llms.tx
 
 Verifik's REST API can be integrated in **four ways**: **Hosted Flows** run guided KYC or authentication UIs for your end users, **Standalone APIs** check documents, faces, people, companies, vehicles, or watchlists in one server-to-server call, **SmartBatch & SmartReports** chain multi-step checks into async queues and scored PDF dossiers, and **Management APIs** configure projects, webhooks, cost centers, credits, and GDPR erasure from your backend.
 
-All four share a single client token (`Authorization: Bearer
+All four share a single client token (`Authorization: Bearer `) and return a uniform response envelope.
 
-    }
-      title="Standalone APIs"
-      description="Call 240+ direct country registries plus Document Liveness, iBeta Level 2 Biometrics, and SmartScan OCR directly."
-      link="#standalone-apis"
-      cta="Explore standalone APIs"
-    />
+    - [Hosted Flows (SmartEnroll & SmartAccess)](#hosted-flows): Create an AppRegistration or login flow, redirect or embed the guided UI, and retrieve verified scores and webhooks.
 
-    }
-      title="SmartBatch & SmartReports"
-      description="Chain catalog steps, run async queues on async.verifik.co, and render scored HTML/PDF compliance dossiers."
-      link="#orchestration-and-dossiers"
-      cta="Explore batch & reports"
-    />
+    - [Standalone APIs](#standalone-apis): Call 240+ direct country registries plus Document Liveness, iBeta Level 2 Biometrics, and SmartScan OCR directly.
 
-    }
-      title="Management, Billing & Privacy"
-      description="Configure Projects, Project Flows, Webhooks, Cost Centers, Usage/Credits, and GDPR / Habeas Data erasure."
-      link="#management-billing-and-privacy"
-      cta="Explore management APIs"
-    />
+    - [SmartBatch & SmartReports](#orchestration-and-dossiers): Chain catalog steps, run async queues on async.verifik.co, and render scored HTML/PDF compliance dossiers.
+
+    - [Management, Billing & Privacy](#management-billing-and-privacy): Configure Projects, Project Flows, Webhooks, Cost Centers, Usage/Credits, and GDPR / Habeas Data erasure.
 
 ---
 
@@ -124,7 +111,7 @@ Standalone APIs let your backend verify a document image, selfie, person, compan
 | :--- | :--- | :--- |
 | **Document Liveness** | [`POST /v2/document-liveness`](/resources/create-a-document-liveness) | Detect screen replays, printed copies, portrait substitutions, and digital tampering with optional AI forensic report |
 | **Biometrics & Face** | [`POST /v2/face-recognition/liveness`](/biometrics/liveness) [`POST /v2/face-recognition/compare`](/biometrics/compare) [`POST /v2/face-recognition/compare-with-liveness`](/biometrics/compare-with-liveness) [`POST /v2/face-recognition/search`](/biometrics/search) | iBeta Level 2 passive liveness, 1:1 face matching, combined compare+liveness, 1:N face search, and ZK [HumanAuthn](/biometrics/humanauthn) |
-| **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/ocr-engines/scan-studio) [`POST /v2/ocr/scan-gpt`](/ocr-engines/scan-gpt) [`POST /v2/ocr/scan-prompt`](/ocr-engines/scan-prompt) | Structured document field extraction, multi-side ID scanning, and prompt-driven extraction |
+| **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/ocr-engines/scan-studio) [`POST /v2/ocr/scan-agent`](/ocr-engines/scan-agent) [`POST /v2/ocr/scan-prompt`](/ocr-engines/scan-prompt) | Structured document field extraction, multi-side ID scanning, and prompt-driven extraction |
 | **Communication OTP** | [`POST /v2/communication/email`](/communication/email-otp) [`POST /v2/communication/sms`](/communication/sms) [`POST /v2/communication/whatsapp`](/communication/whatsapp) | Send one-time verification codes via Email, SMS, or WhatsApp (`authentication` / `flow2`) |
 
 ### Country & Specialist Verification Catalog (240+ Sources)
@@ -214,30 +201,10 @@ Passwordless sign-in, OIDC/JWKS, Passkeys, Magic Links, and Step-Up Authenticati
 
 ## Getting Started
 
-    }
-      title="Authentication & Tokens"
-      description="Obtain your Bearer JWT via email/phone login or create scoped API keys in Smart-Agent."
-      link="/authentication/api-key-access-via-email"
-      cta="Get your token"
-    />
+    - [Authentication & Tokens](/authentication/api-key-access-via-email): Obtain your Bearer JWT via email/phone login or create scoped API keys in Smart-Agent.
 
-    }
-      title="Browse SmartCheck Catalog"
-      description="Filter 51 countries and 240+ documented endpoints for identity, KYB, vehicles, and AML."
-      link="/smartcheck"
-      cta="Explore SmartCheck"
-    />
+    - [Browse SmartCheck Catalog](/smartcheck): Filter 51 countries and 240+ documented endpoints for identity, KYB, vehicles, and AML.
 
-    }
-      title="Configure Webhooks"
-      description="Receive HMAC-signed real-time events for SmartEnroll, SmartBatch, and SmartAccess."
-      link="/resources/webhooks"
-      cta="Set up webhooks"
-    />
+    - [Configure Webhooks](/resources/webhooks): Receive HMAC-signed real-time events for SmartEnroll, SmartBatch, and SmartAccess.
 
-    }
-      title="Connect AI & MCP"
-      description="Let Cursor, Claude, or VS Code discover schemas and credit costs safely with MCP."
-      link="/ai/mcp"
-      cta="Connect MCP"
-    />
+    - [Connect AI & MCP](/ai/mcp): Let Cursor, Claude, or VS Code discover schemas and credit costs safely with MCP.

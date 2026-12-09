@@ -3,98 +3,37 @@
 > 查询个人或组织是否列入英国内政部发布的英国被禁止的恐怖团体或组织。
 > Canonical docs: https://docs.verifik.co/verifik-zh/background-check/international/uk-proscribed-terrorists/
 
-查询个人或组织是否列入**英国被禁止的恐怖团体或组织**。英国内政部发布该名单，用于英国。
-
-内政部公布根据英国恐怖主义立法被禁止的组织。加入或支持被禁止组织构成刑事犯罪。
-
-可发送 `fullName`、`documentNumber` 或两者。至少提供其中一项。查询与已发布记录匹配时，`foundInUkProscribedTerrorists` 为 `true`，否则为 `false`。命中时 `details` 包含被指定姓名、主管机关、指定日期、来源提供时的别名以及备注。可将结果用于 KYC、反洗钱/反恐怖融资、供应商准入和付款筛查。在采信之前复核每一条命中。本次调用不替代官方名单，也不是法律认定。
-
-## API 参考
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/uk-proscribed-terrorists
-```
+**GET** `https://api.verifik.co/v2/uk-proscribed-terrorists`
 
-成功响应包含 `data.fullName`、来源记录拆分姓名时的 `data.firstName` 与 `data.lastName`、请求中附带时的 `data.documentNumber`、`data.foundInUkProscribedTerrorists` 以及 `data.details`。命中时，`details` 包含被指定姓名、主管机关、指定日期、来源提供时的别名以及备注。`signature` 对象包含 `dateTime` 以及消息 `Certified by Verifik.co`。当 `foundInUkProscribedTerrorists` 为 `false` 时，`details` 为空对象。
+成功响应包含 data.fullName、来源记录拆分姓名时的 data.firstName 与 data.lastName、请求中附带时的 data.documentNumber、data.foundInUkProscribedTerrorists 以及 data.details。命中时，details 包含被指定姓名、主管机关、指定日期、来源提供时的别名以及备注。signature 对象包含 dateTime 以及消息 Certified by Verifik.co。当 foundInUkProscribedTerrorists 为 false 时，details 为空对象。
 
 ### Headers
 
-| 名称            | 值                  | 说明          |
-| ------------- | ------------------ | ----------- |
-| Content-Type  | `application/json` | 请求格式        |
-| Accept        | `application/json` | 响应格式        |
-| Authorization | `Bearer <token>`   | Verifik JWT |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 参数               | 类型     | 是否必填 | 示例                       | 说明                                        |
-| ---------------- | ------ | ---- | ------------------------ | ----------------------------------------- |
-| `fullName`       | string | 条件必填 | `SAMPLE DESIGNATED NAME` | 个人的法定姓名或组织的注册名称。未发送 `documentNumber` 时必填。 |
-| `documentNumber` | string | 条件必填 | `A1234567`               | 不含空格的身份证件号码或机构注册号。未发送 `fullName` 时必填。     |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `fullName` | `string` | No | — | 个人的法定姓名或组织的注册名称。未发送 documentNumber 时必填。 Example: `SAMPLE DESIGNATED NAME`. |
+| `documentNumber` | `string` | No | — | 不含空格的身份证件号码或机构注册号。未发送 fullName 时必填。 Example: `A1234567`. |
 
-### 使用场景
+### Example Query
 
-- **恐怖分子指定筛查：** 对照该已公布的指定名单核查相关方。
-- **反恐怖融资控制：** 将结果用于付款筛查和恐怖融资复核。
-- **升级处理：** 在继续之前将命中提交合规复核。
-
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/uk-proscribed-terrorists",
-  params: {
-    fullName: "SAMPLE DESIGNATED NAME",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "fullName": "SAMPLE DESIGNATED NAME",
+  "documentNumber": "A1234567"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/uk-proscribed-terrorists"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <token>",
-}
-params = {
-    "fullName": "SAMPLE DESIGNATED NAME",
-}
-
-response = requests.get(url, headers=headers, params=params)
-response.raise_for_status()
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/uk-proscribed-terrorists?fullName=SAMPLE%20DESIGNATED%20NAME" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <token>"
-```
-
-### Response
+### Sample Responses
 
 #### 200（命中）
 
@@ -152,6 +91,20 @@ curl -X GET "https://api.verifik.co/v2/uk-proscribed-terrorists?fullName=SAMPLE%
 }
 ```
 
+查询个人或组织是否列入**英国被禁止的恐怖团体或组织**。英国内政部发布该名单，用于英国。
+
+内政部公布根据英国恐怖主义立法被禁止的组织。加入或支持被禁止组织构成刑事犯罪。
+
+可发送 `fullName`、`documentNumber` 或两者。至少提供其中一项。查询与已发布记录匹配时，`foundInUkProscribedTerrorists` 为 `true`，否则为 `false`。命中时 `details` 包含被指定姓名、主管机关、指定日期、来源提供时的别名以及备注。可将结果用于 KYC、反洗钱/反恐怖融资、供应商准入和付款筛查。在采信之前复核每一条命中。本次调用不替代官方名单，也不是法律认定。
+
+## API 参考
+
+### 使用场景
+
+- **恐怖分子指定筛查：** 对照该已公布的指定名单核查相关方。
+- **反恐怖融资控制：** 将结果用于付款筛查和恐怖融资复核。
+- **升级处理：** 在继续之前将命中提交合规复核。
+
 ### Notes
 
 - 请发送 `fullName` 或 `documentNumber`。至少提供一项。若两者都缺失，API 返回 HTTP 409，代码为 `MissingParameter`，消息为 `Either fullName or documentNumber must be provided`。
@@ -160,3 +113,13 @@ curl -X GET "https://api.verifik.co/v2/uk-proscribed-terrorists?fullName=SAMPLE%
 - 命中是供合规复核的筛查结果。它不是法律认定，也不替代官方来源。
 - 请在 `Authorization` 头中使用 Bearer JWT 进行认证。
 - 结果反映调用当时的名单。需要更新结果时，请重新发起请求。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/uk-proscribed-terrorists
+```
+
+- Query params: `fullName`, `documentNumber`

@@ -1,147 +1,55 @@
 # Smart Batch を取得する
 
 > 保存された行結果をマージし不完全な行を修復しながら、ID で Smart Batch を取得します。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/smart-reports/retrieve-a-smart-batch/
-認証済みクライアント向けに ID で単一の `SmartBatch` ドキュメントを取得します。ペイロードを返す前に、サーバーは外部に保存されたすべての `smartbatchrows` 出力を `rows[].results` にマージし、`healIncompleteRows()` を実行して、有効化された設定ステップが欠落している `completed` マーク済みの行を再オープンします。
 
-バッチが存在しないか別のクライアントアカウントに属している場合、エンドポイントは `200` と `{ "data": null }` を返します。バッチの読み取りはチェックを実行せず、クレジットも消費しません。
+### Endpoint
 
-### エンドポイント
+**GET** `https://api.verifik.co/v2/smart-batches/{id}`
 
-```text
-GET https://api.verifik.co/v2/smart-batches/{id}
-```
+このエンドポイントは、クライアント単位の Authorization: Bearer  を使用することで Smart-Agent プロキシ（https://ai.verifik.co/v2/smart-batches/{id}）経由でもアクセスできます。共有 x402 実行は 403 Forbidden でブロックされます。
 
-このエンドポイントは、クライアント単位の `Authorization: Bearer ` を使用することで Smart-Agent プロキシ（`https://ai.verifik.co/v2/smart-batches/{id}`）経由でもアクセスできます。共有 x402 実行は `403 Forbidden` でブロックされます。
+### Headers
 
-### ヘッダー
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| 名前 | 値 | 説明 |
-| --------------- | ---------------------- | ---------------------------------------- |
-| `Content-Type` | `application/json` | リクエストペイロード形式。 |
-| `Authorization` | `Bearer ` | クライアントスコープの JWT（`authUser.clientId`）。 |
+### Path Parameters
 
-### パスパラメータ
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | SmartBatch の ObjectId。 |
 
-| 名前 | 型 | 必須 | 説明 |
-| ---- | ------ | ---- | ----------- |
-| `id` | string | はい | `SmartBatch` の ObjectId。 |
+### Query Parameters
 
-### クエリパラメータ
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `select` | `string` | No | — | フィールド射影式（例: 行ペイロードを除外する "-rows"）。 |
+| `columns` | `string` | No | — | 返されるドキュメントに含めるフィールドのサブセット。 |
+| `populates[]` | `string[]` | No | — | 展開する関連ドキュメント: "batchConfiguration" および／または "client"。 |
 
-| 名前 | 型 | 必須 | 説明 |
-| ------------- | -------- | ---- | ----------- |
-| `select` | string | いいえ | フィールド射影式（例: 行ペイロードを除外する `"-rows"`）。 |
-| `columns` | string | いいえ | 返されるドキュメントに含めるフィールドのサブセット。 |
-| `populates[]` | string[] | いいえ | 展開する関連ドキュメント: `"batchConfiguration"` および／または `"client"`。 |
+### Example Path Parameters
 
-### リクエスト
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-  const { data } = await axios.get(`https://api.verifik.co/v2/smart-batches/${batchId}`, {
-    params: {
-      "populates[]": ["batchConfiguration", "client"],
-    },
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-    },
-  });
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-$query = "populates%5B%5D=batchConfiguration&populates%5B%5D=client";
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches/" . $batchId . "?" . $query);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-batch_id = "6801a2b3c4d5e6f7a8b9c0d3"
-url = f"https://api.verifik.co/v2/smart-batches/{batch_id}"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-params = [
-    ("populates[]", "batchConfiguration"),
-    ("populates[]", "client"),
-]
-
-response = requests.get(url, params=params, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"net/url"
-	"os"
-)
-
-func main() {
-	batchID := "6801a2b3c4d5e6f7a8b9c0d3"
-	params := url.Values{}
-	params.Add("populates[]", "batchConfiguration")
-	params.Add("populates[]", "client")
-
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/smart-batches/"+batchID+"?"+params.Encode(), nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
+### Example Query
 
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3?populates%5B%5D=batchConfiguration&populates%5B%5D=client" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
+```json
+{
+  "populates[]": [
+    "batchConfiguration",
+    "client"
+  ]
+}
 ```
 
-### レスポンス
+### Sample Responses
 
 #### 200 OK
 
@@ -229,14 +137,9 @@ curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3?po
 }
 ```
 
-#### 422
+認証済みクライアント向けに ID で単一の `SmartBatch` ドキュメントを取得します。ペイロードを返す前に、サーバーは外部に保存されたすべての `smartbatchrows` 出力を `rows[].results` にマージし、`healIncompleteRows()` を実行して、有効化された設定ステップが欠落している `completed` マーク済みの行を再オープンします。
 
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+バッチが存在しないか別のクライアントアカウントに属している場合、エンドポイントは `200` と `{ "data": null }` を返します。バッチの読み取りはチェックを実行せず、クレジットも消費しません。
 
 ### 補足
 
@@ -252,3 +155,14 @@ curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3?po
 - [Smart Report を実行する](/verifik-ja/smart-reports/run-a-smart-report)
 - [Smart Batch の進捗を取得する](/verifik-ja/smart-reports/get-smart-batch-progress)
 - [Smart Batch を更新する](/verifik-ja/smart-reports/update-a-smart-batch)
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-batches/{id}
+```
+
+- Path params: `id`
+- Query params: `select`, `columns`, `populates[]`

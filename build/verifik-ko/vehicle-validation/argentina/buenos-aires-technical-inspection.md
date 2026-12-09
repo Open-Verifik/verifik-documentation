@@ -3,59 +3,34 @@
 > 아르헨티나 번호판으로 부에노스아이레스 차량 기술 검사 이력을 조회합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/vehicle-validation/argentina/buenos-aires-technical-inspection/
 
-### 엔드포인트
+### Endpoint
 
-```
-GET https://api.verifik.co/v2/ar/buenos-aires/technical-inspection
-```
+**GET** `https://api.verifik.co/v2/ar/buenos-aires/technical-inspection`
 
 이 엔드포인트로 번호판 기준 부에노스아이레스 차량 기술 검사 이력을 조회합니다. 응답에는 검증 ID, 검증 및 만료 날짜, 결과 유형, 스티커 번호, 코멘트, 차량 브랜드 및 모델, 검사소 이름이 포함됩니다.
 
-### 헤더
+### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 매개변수
+### Query Parameters
 
-| 이름 | 유형 | 필수 | 설명 |
-| ---- | ---- | -------- | ----------- |
-| `plate` | string | **Yes** | 메르코수르 형식 `AA-123-BB` (`AA123BB`로 전송, 공백 및 구두점 없음). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 메르코수르 형식 AA-123-BB (AA123BB로 전송, 공백 및 구두점 없음). |
 
-### 요청
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v2/ar/buenos-aires/technical-inspection', {
-  params: { plate: 'AA123BB' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-
-console.log(data);
+```json
+{
+  "plate": "AA123BB"
+}
 ```
 
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/ar/buenos-aires/technical-inspection"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "AA123BB"}
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-### 응답
+### Sample Responses
 
 #### 200
 
@@ -133,3 +108,13 @@ print(response.json())
 
 - 이 엔드포인트는 부에노스아이레스 기술 검사 기록으로 제한됩니다.
 - 소스가 인식 가능한 일/월/년 값을 반환하면 날짜 필드가 정규화됩니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/buenos-aires/technical-inspection
+```
+
+- Query params: `plate`

@@ -1,59 +1,36 @@
 # 波哥大 — Pico y Placa
 
 > 查询哥伦比亚波哥大登记车辆的 Pico y Placa（尾号限行）实时信息。
-
 > Canonical docs: https://docs.verifik.co/verifik-zh/vehicle-validation/colombia/vehicle-validation-colombia-bogota-pico-y-placa/
-### 端点
 
-```
-GET https://api.verifik.co/v2/co/vehiculo/pico-y-placa
-```
+### Endpoint
 
-针对在**波哥大**登记的车辆，获取 **Pico y Placa**（按号牌**末位**限行）的**实时**信息。若 **`plate`** 存在**例外**（残障等获批情形），响应中可能包含相关信息。
+**GET** `https://api.verifik.co/v2/co/vehiculo/pico-y-placa`
 
-### 请求头
+针对在波哥大登记的车辆，获取 Pico y Placa（按号牌末位限行）的实时信息。若 plate 存在例外（残障等获批情形），响应中可能包含相关信息。
 
-| 名称 | 值 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+### Headers
 
-### 参数
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| 名称 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| `plate` | string | 是 | 待查车牌（无空格，波哥大号牌格式）。 |
+### Query Parameters
 
-### 请求
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 待查车牌（无空格，波哥大号牌格式）。 Example: `ABC123`. |
 
-#### Node.js
+### Example Query
 
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/vehiculo/pico-y-placa", {
-  params: { plate: "ABC123" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/vehiculo/pico-y-placa"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### 响应
+### Sample Responses
 
 #### 200
 
@@ -83,7 +60,10 @@ print(r.json())
       ]
     }
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "August 23, 2022 10:55 AM"}
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "August 23, 2022 10:55 AM"
+  }
 }
 ```
 
@@ -91,8 +71,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -111,3 +91,13 @@ print(r.json())
 - 限行依据号牌**末位数字**。
 - 存在**特别许可**（残障、应急等）时可能作为例外返回。
 - **`ACTIVO`** 表示例外当前有效（示例）。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/vehiculo/pico-y-placa
+```
+
+- Query params: `plate`

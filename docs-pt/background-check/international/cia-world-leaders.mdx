@@ -3,6 +3,7 @@ id: cia-world-leaders
 title: CIA World Leaders (Foreign PEP Directory)
 description: Screen foreign heads of state, cabinet ministers, and central bankers worldwide via the official Chiefs of State directory for Politically Exposed Persons (PEP) compliance.
 slug: /background-check/international/cia-world-leaders
+hide_table_of_contents: true
 keywords:
   - v2/cia-world-leaders
   - /v2/cia-world-leaders
@@ -13,10 +14,123 @@ keywords:
   - chiefs of state
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # CIA World Leaders — Chiefs of State & Cabinet Members
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/cia-world-leaders"
+	title="CIA World Leaders (Foreign PEP Directory)"
+	summary="Screen foreign heads of state, cabinet ministers, and central bankers worldwide via the official Chiefs of State directory for Politically Exposed Persons (PEP) compliance."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "fullName",
+			"type": "string",
+			"required": "conditional",
+			"description": "Full name of the subject to search (e.g., GUSTAVO PETRO).",
+			"example": "GUSTAVO PETRO"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "Document number. When provided with documentType, Verifik resolves the citizen name prior to screening."
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "Document type (e.g., CC, PAS)."
+		},
+		{
+			"name": "country",
+			"type": "string",
+			"required": false,
+			"description": "Filter by country name or ISO-2 code (e.g., Colombia, CO).",
+			"example": "Colombia"
+		}
+	]}
+	sampleQuery={{"fullName":"GUSTAVO PETRO","country":"Colombia"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (PEP Detected)",
+			"body": {
+				"data": {
+					"fullName": "GUSTAVO FRANCISCO PETRO URREGO",
+					"firstName": "GUSTAVO FRANCISCO",
+					"lastName": "PETRO URREGO",
+					"foundInWorldLeaders": true,
+					"totalMatches": 1,
+					"details": [
+						{
+							"name": "Gustavo PETRO Urrego",
+							"country": "Colombia",
+							"title": "President",
+							"department": "Office of the President",
+							"updatedAt": "2026-08-15"
+						}
+					]
+				},
+				"signature": {
+					"dateTime": "2026-10-30 20:35:00",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200 (Not Found / Clean)",
+			"body": {
+				"data": {
+					"fullName": "JOHN DOE",
+					"firstName": "JOHN",
+					"lastName": "DOE",
+					"foundInWorldLeaders": false,
+					"totalMatches": 0,
+					"details": []
+				},
+				"signature": {
+					"dateTime": "2026-10-30 20:35:00",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409 (Missing Parameter)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "Either fullName or documentNumber must be provided"
+			}
+		}
+	]}
+/>
 
 Under **FATF Recommendation 12**, financial institutions, fintechs, and regulated entities must identify foreign **Politically Exposed Persons (PEPs)**, their immediate family members, and close associates.
 
@@ -26,167 +140,11 @@ The **Central Intelligence Agency (CIA) Chiefs of State and Cabinet Members of F
 
 ## API Reference
 
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/cia-world-leaders
-```
-
-### Headers
-
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parameters
-
-| Parameter | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `fullName` | string | **Conditional** | Full name of the subject to search (e.g., `GUSTAVO PETRO`). |
-| `documentNumber` | string | **Conditional** | Document number. When provided with `documentType`, Verifik resolves the citizen name prior to screening. |
-| `documentType` | string | No | Document type (e.g., `CC`, `PAS`). |
-| `country` | string | No | Filter by country name or ISO-2 code (e.g., `Colombia`, `CO`). |
-
 ### Use Cases
 
 - **Foreign PEP Screening:** Identify high-risk government figures during customer onboarding to apply Enhanced Due Diligence (EDD) measures.
 - **Cross-Border Banking & Wealth Management:** Detect sovereign wealth managers, finance ministers, and central bank leadership in international transactions.
 - **Anti-Corruption Compliance (FCPA & UK Bribery Act):** Mitigate risk when interacting with state-owned enterprises (SOEs) and foreign government officials.
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/cia-world-leaders",
-  params: {
-    fullName: "GUSTAVO PETRO",
-    country: "Colombia",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import http.client
-import urllib.parse
-import json
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-params = urllib.parse.urlencode({
-    "fullName": "GUSTAVO PETRO",
-    "country": "Colombia"
-})
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>"
-}
-
-conn.request("GET", f"/v2/cia-world-leaders?{params}", headers=headers)
-res = conn.getresponse()
-data = res.read()
-
-print(json.loads(data.decode("utf-8")))
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/cia-world-leaders?fullName=GUSTAVO%20PETRO&country=Colombia" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200-found" label="200 (PEP Detected)">
-
-```json
-{
-  "data": {
-    "fullName": "GUSTAVO FRANCISCO PETRO URREGO",
-    "firstName": "GUSTAVO FRANCISCO",
-    "lastName": "PETRO URREGO",
-    "foundInWorldLeaders": true,
-    "totalMatches": 1,
-    "details": [
-      {
-        "name": "Gustavo PETRO Urrego",
-        "country": "Colombia",
-        "title": "President",
-        "department": "Office of the President",
-        "updatedAt": "2026-08-15"
-      }
-    ]
-  },
-  "signature": {
-    "dateTime": "2026-10-30 20:35:00",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="200-not-found" label="200 (Not Found / Clean)">
-
-```json
-{
-  "data": {
-    "fullName": "JOHN DOE",
-    "firstName": "JOHN",
-    "lastName": "DOE",
-    "foundInWorldLeaders": false,
-    "totalMatches": 0,
-    "details": []
-  },
-  "signature": {
-    "dateTime": "2026-10-30 20:35:00",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Missing Parameter)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "Either fullName or documentNumber must be provided"
-}
-```
-
-</TabItem>
-</Tabs>
 
 ---
 
@@ -196,3 +154,16 @@ curl -X GET "https://api.verifik.co/v2/cia-world-leaders?fullName=GUSTAVO%20PETR
 | :--- | :--- | :--- |
 | `GUSTAVO PETRO` | `Colombia` | Foreign PEP Match (`foundInWorldLeaders: true`, Title: "President"). |
 | `JOHN DOE` | Any | Clean record (`foundInWorldLeaders: false`). |
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cia-world-leaders
+```
+
+- Query params: `fullName`, `documentNumber`, `documentType`, `country`
+
+</details>

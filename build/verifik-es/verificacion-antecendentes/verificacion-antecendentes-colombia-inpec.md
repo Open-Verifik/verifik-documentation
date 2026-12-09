@@ -3,132 +3,38 @@
 > Consulte la población privada de la libertad a cargo del INPEC (Instituto Nacional Penitenciario y Carcelario de Colombia)
 > Canonical docs: https://docs.verifik.co/verifik-es/verificacion-antecendentes/verificacion-antecendentes-colombia-inpec/
 
-## Referencia de API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/co/inpec
-```
+**GET** `https://api.verifik.co/v2/co/inpec`
 
-El servicio de Consulta de la Población Privada de la Libertad INPEC permite verificar el estado actual de privación de libertad de personas en establecimientos administrados por el Instituto Nacional Penitenciario y Carcelario (INPEC) de Colombia. Este endpoint de API valida si una persona se encuentra actualmente privada de la libertad en cualquier centro de detención administrado por INPEC y proporciona información detallada sobre su estado legal, tipo de admisión, ubicación penitenciaria y número único de identificación dentro del sistema carcelario.
-
-Este servicio está diseñado para autoridades judiciales, organismos de seguridad del estado, organismos de control y organizaciones autorizadas que necesitan verificar el estado actual de individuos dentro del sistema penitenciario colombiano con fines legales, de seguridad o de debida diligencia.
+El servicio de Consulta de la Población Privada de la Libertad INPEC permite verificar el estado actual de privación de libertad de personas en establecimientos administrados por el Instituto Nacional Penitenciario y Carcelario (INPEC) de Colombia. Este endpoint de API valida si una persona se encuentra actualmente privada de la libert…
 
 ### Headers
 
-| Nombre         | Valor              |
-| -------------- | ------------------ |
-| Content-Type   | `application/json` |
-| Authorization  | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-> **INFO**
-Para consultar la lista completa de **Tipos de Documento** soportados y sus parámetros obligatorios específicos, visita la guía de [Tipos de Documento](/verifik-es/verificacion-antecendentes/tipos-documento).
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Tipo de documento. Parámetros válidos: CC, CE. |
+| `documentNumber` | `string` | Yes | — | Número de documento de la persona a consultar, sin espacios ni puntos. Example: `80086615`. |
+| `firstSurname` | `string` | Yes | — | Primer apellido de la persona a consultar. Example: `MURCIA`. |
 
-| Nombre           | Tipo   | Requerido | Descripción                                                                 |
-| ---------------- | ------ | --------- | --------------------------------------------------------------------------- |
-| `documentType`   | string | Sí        | Tipo de documento. Parámetros válidos: CC, CE.                             |
-| `documentNumber` | string | Sí        | Número de documento de la persona a consultar, sin espacios ni puntos.      |
-| `firstSurname`   | string | Sí        | Primer apellido de la persona a consultar.                                  |
+### Example Query
 
-### Request
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/co/inpec',
-  params: {
-    documentType: 'CC',
-    documentNumber: '80086615',
-    firstSurname: 'MURCIA'
-  },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "80086615",
+  "firstSurname": "MURCIA"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "Bearer <tu_token>"
-}
-
-conn.request("GET", "/v2/co/inpec?documentType=CC&documentNumber=80086615&firstSurname=MURCIA", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-import Foundation
-
-let headers = [
-  "Accept": "application/json",
-  "Authorization": "Bearer <tu_token>"
-]
-
-let request = NSMutableURLRequest(url: NSURL(string: "https://api.verifik.co/v2/co/inpec?documentType=CC&documentNumber=80086615&firstSurname=MURCIA")! as URL,
-                                        cachePolicy: .useProtocolCachePolicy,
-                                    timeoutInterval: 10.0)
-request.httpMethod = "GET"
-request.allHTTPHeaderFields = headers
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/co/inpec?documentType=CC&documentNumber=80086615&firstSurname=MURCIA', [
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'Bearer <tu_token>',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-### Response
+### Sample Responses
 
 #### 200 - Registro Encontrado
 
@@ -205,6 +111,11 @@ echo $response->getBody();
 }
 ```
 
+> **INFO**
+Para consultar la lista completa de **Tipos de Documento** soportados y sus parámetros obligatorios específicos, visita la guía de [Tipos de Documento](/verifik-es/verificacion-antecendentes/tipos-documento).
+
+## Referencia de API
+
 ### Campos de Respuesta
 
 #### Objeto Data
@@ -245,3 +156,13 @@ echo $response->getBody();
 - **Filtrado de Seguridad**: Validar información para contratación o autorizaciones de seguridad
 - **Verificación Familiar**: Permitir a familiares confirmar el estado de detención
 - **Verificación de Cumplimiento**: Asegurar cumplimiento regulatorio para posiciones sensibles
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/inpec
+```
+
+- Query params: `documentType`, `documentNumber`, `firstSurname`

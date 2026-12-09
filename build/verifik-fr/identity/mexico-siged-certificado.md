@@ -3,67 +3,38 @@
 > Validez un certificat d'études électronique mexicain par folio auprès du registre officiel des certificats d'études.
 > Canonical docs: https://docs.verifik.co/verifik-fr/identity/mexico-siged-certificado/
 
-Valide un certificat d'études électronique mexicain par folio auprès du registre officiel des certificats d'études. Vous pouvez aussi envoyer `fullName` ou `curp` pour confirmer que le certificat appartient à cette personne. Lorsque les deux sont envoyés, `curp` l'emporte. Une non-correspondance retourne **409** `name_mismatch`.
-
-Cette requête contrôle l'enregistrement du certificat. Elle ne constitue pas, à elle seule, une preuve d'identité. Pour l'état civil par CURP, voir [Citoyen mexicain (CURP)](/verifik-fr/identity/mexico). Pour une licence professionnelle, voir [Mexique — Licence professionnelle](/verifik-fr/identity/mexico-cedula-profesional).
-
-## API reference
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/mx/siged/certificado
-```
+**GET** `https://api.verifik.co/v2/mx/siged/certificado`
 
-Une correspondance retourne `folio`, `fullName`, `status`, `certificateType`, `career`, `institution`, `level`, `studyType`, `average`, `averageText`, `periodStart`, `periodEnd`, `registrationDate`, `laborTraining`, `federalEntity` et `issueDate`. Les champs vides valent `null`.
+Une correspondance retourne folio, fullName, status, certificateType, career, institution, level, studyType, average, averageText, periodStart, periodEnd, registrationDate, laborTraining, federalEntity et issueDate. Les champs vides valent null.
 
 ### Headers
 
-| Nom | Valeur |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Nom | Type | Requis | Description | Exemple |
-| --- | --- | --- | --- | --- |
-| `folio` | string | Oui | Folio imprimé sur le certificat électronique. 4 à 64 caractères. | `SIGED10000001` |
-| `fullName` | string | Non | Nom complet attendu. Une non-correspondance retourne 409 `name_mismatch`. Ignoré lorsque `curp` est aussi envoyé. 3 à 160 caractères. | `Ana Lopez Ruiz` |
-| `curp` | string | Non | CURP de la personne. Lorsqu'il est envoyé, il remplace `fullName`. 17 à 18 caractères. | `LOPE900501HDFGRN01` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `folio` | `string` | Yes | — | Folio imprimé sur le certificat électronique. 4 à 64 caractères. Example: `SIGED10000001`. |
+| `fullName` | `string` | No | — | Nom complet attendu. Une non-correspondance retourne 409 name_mismatch. Ignoré lorsque curp est aussi envoyé. 3 à 160 caractères. Example: `Ana Lopez Ruiz`. |
+| `curp` | `string` | No | — | CURP de la personne. Lorsqu'il est envoyé, il remplace fullName. 17 à 18 caractères. Example: `LOPE900501HDFGRN01`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/siged/certificado", {
-  params: {
-    folio: "SIGED10000001",
-    fullName: "Ana Lopez Ruiz",
-  },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "folio": "SIGED10000001",
+  "fullName": "Ana Lopez Ruiz",
+  "curp": "LOPE900501HDFGRN01"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/siged/certificado"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"folio": "SIGED10000001", "fullName": "Ana Lopez Ruiz"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-Pour contrôler le titulaire par CURP, envoyez `folio` et `curp` et omettez `fullName`.
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -132,6 +103,12 @@ Pour contrôler le titulaire par CURP, envoyez `folio` et `curp` et omettez `ful
 }
 ```
 
+Valide un certificat d'études électronique mexicain par folio auprès du registre officiel des certificats d'études. Vous pouvez aussi envoyer `fullName` ou `curp` pour confirmer que le certificat appartient à cette personne. Lorsque les deux sont envoyés, `curp` l'emporte. Une non-correspondance retourne **409** `name_mismatch`.
+
+Cette requête contrôle l'enregistrement du certificat. Elle ne constitue pas, à elle seule, une preuve d'identité. Pour l'état civil par CURP, voir [Citoyen mexicain (CURP)](/verifik-fr/identity/mexico). Pour une licence professionnelle, voir [Mexique — Licence professionnelle](/verifik-fr/identity/mexico-cedula-profesional).
+
+## API reference
+
 ### Notes
 
 - `folio` est obligatoire. `fullName` et `curp` sont des contrôles optionnels du titulaire. Lorsque les deux sont envoyés, `curp` est utilisé et `fullName` est ignoré.
@@ -144,3 +121,13 @@ Pour contrôler le titulaire par CURP, envoyez `folio` et `curp` et omettez `ful
 - Un `folio` manquant retourne **409** `MissingParameter`.
 - Lorsque le registre est injoignable, la réponse est **409** `Endpoint_out_of_service`. Réessayez plus tard.
 - Voir aussi : [Citoyen mexicain (CURP)](/verifik-fr/identity/mexico), [Mexique — Licence professionnelle](/verifik-fr/identity/mexico-cedula-profesional), [Mexique — Licence de professionnel de santé](/verifik-fr/identity/mexico-health-worker).
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/siged/certificado
+```
+
+- Query params: `folio`, `fullName`, `curp`

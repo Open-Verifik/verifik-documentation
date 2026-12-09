@@ -3,77 +3,50 @@
 > 通过 Verifik API，使用 10 位 EPIC（选民证）从印度选举委员会（ECI）相关来源检索选民姓名及相关字段。
 > Canonical docs: https://docs.verifik.co/verifik-zh/legal/epic-eci/
 
-Verifik 提供单一 REST 端点，用于查询与印度 **EPIC**（*Elector's Photo Identity Card*）关联的 **选民姓名** 信息，数据来源与 **印度选举委员会（ECI）** 对齐。适用于需要确认选民证号码返回一致登记姓名的身份核验、入驻与合规流程。
-
-## 此 API 验证什么？
-
-API 连接官方选举数据并返回：
-
-- **选民姓名结构**：名与姓（在可用时包含本地文字变体）。
-- **全名与亲属姓名**：适合以拉丁字母与本地文字显示与匹配的字段。
-- **EPIC 匹配**：确认所提供的 **10 位** EPIC（字母与数字）被识别并返回相关记录。
-
-这可减少人工核查，并使选举相关验证与底层登记册保持一致。
-
-## API 参考
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/in/epic
-```
+**GET** `https://api.verifik.co/v2/in/epic`
 
-在查询参数 `documentNumber` 中发送 EPIC，发起 **GET** 请求。成功时服务返回结构化姓名字段、可选本地文字值，以及 Verifik **signature** 块。
+在查询参数 documentNumber 中发送 EPIC，发起 GET 请求。成功时服务返回结构化姓名字段、可选本地文字值，以及 Verifik signature 块。
 
 ### Headers
 
-| 名称          | 值                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 名称             | 类型   | 必填     | 说明                                                                  | 示例        |
-| ---------------- | ------ | -------- | --------------------------------------------------------------------- | ----------- |
-| `documentType` | string | **是**   | 必须为 **`EPIC`**。 | `EPIC` |
-| `documentNumber` | string | **是**   | EPIC / 选民证。必须为 **恰好 10 个字符**（按签发的字母数字）。     | `IHM2796746` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 必须为 EPIC。 |
+| `documentNumber` | `string` | Yes | — | EPIC / 选民证。必须为 恰好 10 个字符（按签发的字母数字）。 Example: `IHM2796746`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/in/epic", {
-  params: { documentType: "EPIC", documentNumber: "IHM2796746" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "documentType": "EPIC",
+  "documentNumber": "IHM2796746"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/in/epic"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "EPIC", "documentNumber": "IHM2796746"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
 ```json
 {
   "data": {
-    "arrayName": ["SHREEYA", "JAISWAL"],
-    "arrayNameLocal": ["শ্রিয়া", "জয়সোয়াল"],
+    "arrayName": [
+      "SHREEYA",
+      "JAISWAL"
+    ],
+    "arrayNameLocal": [
+      "শ্রিয়া",
+      "জয়সোয়াল"
+    ],
     "documentNumber": "IHM2796746",
     "documentType": "EPIC",
     "firstName": "SHREEYA",
@@ -120,6 +93,20 @@ print(r.json())
 }
 ```
 
+Verifik 提供单一 REST 端点，用于查询与印度 **EPIC**（*Elector's Photo Identity Card*）关联的 **选民姓名** 信息，数据来源与 **印度选举委员会（ECI）** 对齐。适用于需要确认选民证号码返回一致登记姓名的身份核验、入驻与合规流程。
+
+## 此 API 验证什么？
+
+API 连接官方选举数据并返回：
+
+- **选民姓名结构**：名与姓（在可用时包含本地文字变体）。
+- **全名与亲属姓名**：适合以拉丁字母与本地文字显示与匹配的字段。
+- **EPIC 匹配**：确认所提供的 **10 位** EPIC（字母与数字）被识别并返回相关记录。
+
+这可减少人工核查，并使选举相关验证与底层登记册保持一致。
+
+## API 参考
+
 ### Notes
 
 - `documentNumber` 必须为 **恰好 10 个字符**；长度或格式无效可能返回 `409`。
@@ -151,3 +138,13 @@ Verifik 将请求路由至可信选举来源，使您获得与 ECI 公开查询�
 ## 关于 Verifik
 
 Verifik 在多国提供身份、合规与防欺诈 API，以单一集成模型将您的应用连接至官方与权威数据源。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/in/epic
+```
+
+- Query params: `documentType`, `documentNumber`

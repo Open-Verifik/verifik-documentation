@@ -1,134 +1,36 @@
 # Smart Batch を一時停止する
 
 > 完了済み行の結果を破棄することなく、実行中またはキュー登録済みの Smart Batch を一時停止します。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/smart-reports/pause-a-smart-batch/
-すでに完了した行に書き込まれた結果を失うことなく、アクティブな `SmartBatch`（および関連付けられたすべての `FeatureRunner` 実行）を一時停止します。ワーカーはバッチが再開されるまで残りの行の取得を停止します。
 
-キュー実行およびブラウザ実行のバッチは、`"processing"` または `"pending"` ステータスである必要があります（それ以外は `400 batch_not_pausable`）。`FeatureRunner` 実行に基づくバッチは、その実行が `"queued"` または `"processing"` ステータスである必要があります（それ以外は `400 run_not_pausable`）。一時停止してもクレジットは消費されません。
+### Endpoint
 
-### エンドポイント
+**POST** `https://api.verifik.co/v2/smart-batches/{id}/pause`
 
-```text
-POST https://api.verifik.co/v2/smart-batches/{id}/pause
-```
+このエンドポイントは、クライアント単位の Authorization: Bearer  を使用することで Smart-Agent プロキシ（https://ai.verifik.co/v2/smart-batches/{id}/pause）経由でもアクセスできます。共有 x402 実行は 403 Forbidden でブロックされます。
 
-このエンドポイントは、クライアント単位の `Authorization: Bearer ` を使用することで Smart-Agent プロキシ（`https://ai.verifik.co/v2/smart-batches/{id}/pause`）経由でもアクセスできます。共有 x402 実行は `403 Forbidden` でブロックされます。
+### Headers
 
-### ヘッダー
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| 名前 | 値 | 説明 |
-| --------------- | ---------------------- | ---------------------------------------- |
-| `Content-Type` | `application/json` | リクエストペイロード形式。 |
-| `Authorization` | `Bearer ` | クライアントスコープの JWT（`authUser.clientId`）。 |
+### Path Parameters
 
-### パラメータ
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | 一時停止する SmartBatch の ObjectId。 |
 
-| 名前 | 型 | 必須 | 説明 |
-| ---- | ------ | ---- | ----------- |
-| `id` | string | はい | 一時停止する `SmartBatch` の ObjectId。 |
+### Example Path Parameters
 
-### リクエスト
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-  const { data } = await axios.post(
-    `https://api.verifik.co/v2/smart-batches/${batchId}/pause`,
-    {},
-    {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches/" . $batchId . "/pause");
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, "{}");
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-batch_id = "6801a2b3c4d5e6f7a8b9c0d3"
-url = f"https://api.verifik.co/v2/smart-batches/{batch_id}/pause"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-response = requests.post(url, json={}, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	batchID := "6801a2b3c4d5e6f7a8b9c0d3"
-
-	req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/smart-batches/"+batchID+"/pause", bytes.NewReader([]byte("{}")))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/pause" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200 OK
 
@@ -192,23 +94,9 @@ curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/p
 }
 ```
 
-#### 409
+すでに完了した行に書き込まれた結果を失うことなく、アクティブな `SmartBatch`（および関連付けられたすべての `FeatureRunner` 実行）を一時停止します。ワーカーはバッチが再開されるまで残りの行の取得を停止します。
 
-```json
-{
-  "message": "\"id\" is required",
-  "code": "MissingParameter"
-}
-```
-
-#### 422
-
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+キュー実行およびブラウザ実行のバッチは、`"processing"` または `"pending"` ステータスである必要があります（それ以外は `400 batch_not_pausable`）。`FeatureRunner` 実行に基づくバッチは、その実行が `"queued"` または `"processing"` ステータスである必要があります（それ以外は `400 run_not_pausable`）。一時停止してもクレジットは消費されません。
 
 ### 補足
 
@@ -224,3 +112,13 @@ curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/p
 - [Smart Report を実行する](/verifik-ja/smart-reports/run-a-smart-report)
 - [Smart Batch を再開する](/verifik-ja/smart-reports/resume-a-smart-batch)
 - [Smart Batch をキャンセルする](/verifik-ja/smart-reports/cancel-a-smart-batch)
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/smart-batches/{id}/pause
+```
+
+- Path params: `id`

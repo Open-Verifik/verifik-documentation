@@ -3,86 +3,40 @@
 > Screen Argentine citizens (DNI, CUIT, CUIL) and full names against official PEP registries under UIF Resolution 35/2023, Decreto 823/2021, and the National Public Administration with 2-year post-mandate lookback.
 > Canonical docs: https://docs.verifik.co/verifik-ja/background-check/argentina-politically-exposed-persons/
 
-Screen Argentine citizens by **DNI, CUIT, or CUIL (`documentNumber`)** or **Full Legal Name (`fullName`)** against consolidated official registries of Politically Exposed Persons (PEP) for anti-money laundering and terrorism financing prevention (AML/CFT) under:
-
-- **Resolución UIF N° 35/2023** (*Nómina de Personas Expuestas Políticamente de la Unidad de Información Financiera*)
-- **Decreto N° 823/2021** (Régimen de Integridad y Transparencia de la Administración Pública Nacional)
-- Mandatory **2-year post-mandate lookback window** (*período de carencia* following cessation of public duties).
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/ar/politically-exposed-persons
-```
+**GET** `https://api.verifik.co/v2/ar/politically-exposed-persons`
+
+Screen Argentine citizens (DNI, CUIT, CUIL) and full names against official PEP registries under UIF Resolution 35/2023, Decreto 823/2021, and the National Public Administration with 2-year post-mandate lookback.
 
 ### Headers
 
-| Name | Value |
-| :--- | :--- |
-| `Accept` | `application/json` |
-| `Authorization` | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `documentNumber` | string | Conditional | Argentine DNI, CUIT, or CUIL (e.g. `12063372` or `22195694`). Required if `fullName` is omitted. |
-| `dni` | string | Conditional | Alias for `documentNumber`. |
-| `documentType` | string | No | Document type: `DNI` (default), `CUIT`, or `CUIL`. |
-| `fullName` | string | Conditional | Full legal name of the individual to screen. Required if document number is omitted. |
-| `includeFormer` | boolean | No | Include former PEPs (*ex-PEP*) within the 2-year statutory lookback window. Defaults to `true`. |
-| `force` | boolean | No | Bypass recent lookup cache and force fresh screening. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Conditional | — | Argentine DNI, CUIT, or CUIL (e.g. 12063372 or 22195694). Required if fullName is omitted. |
+| `dni` | `string` | Conditional | — | Alias for documentNumber. |
+| `documentType` | `string` | No | — | Document type: DNI (default), CUIT, or CUIL. |
+| `fullName` | `string` | Conditional | — | Full legal name of the individual to screen. Required if document number is omitted. |
+| `includeFormer` | `boolean` | No | `s` | Include former PEPs (*ex-PEP*) within the 2-year statutory lookback window. Defaults to true. |
+| `force` | `boolean` | No | — | Bypass recent lookup cache and force fresh screening. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/ar/politically-exposed-persons",
-  params: {
-    documentNumber: "12063372",
-    includeFormer: true
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer YOUR_API_TOKEN"
-  }
-};
-
-const response = await axios.request(options);
-console.log(response.data);
+```json
+{
+  "documentNumber": "12063372",
+  "includeFormer": true
+}
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/ar/politically-exposed-persons"
-params = {
-    "documentNumber": "12063372",
-    "includeFormer": "true"
-}
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer YOUR_API_TOKEN"
-}
-
-response = requests.get(url, params=params, headers=headers)
-print(response.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200 (PEP Match)
 
@@ -162,10 +116,28 @@ print(response.json())
 }
 ```
 
+Screen Argentine citizens by **DNI, CUIT, or CUIL (`documentNumber`)** or **Full Legal Name (`fullName`)** against consolidated official registries of Politically Exposed Persons (PEP) for anti-money laundering and terrorism financing prevention (AML/CFT) under:
+
+- **Resolución UIF N° 35/2023** (*Nómina de Personas Expuestas Políticamente de la Unidad de Información Financiera*)
+- **Decreto N° 823/2021** (Régimen de Integridad y Transparencia de la Administración Pública Nacional)
+- Mandatory **2-year post-mandate lookback window** (*período de carencia* following cessation of public duties).
+
 ---
+
+## API Reference
 
 ### Notes
 
 - Regulatory screening for financial institutions, fintechs, exchange houses, insurance companies, and entities supervised by UIF Argentina.
 - When `includeFormer=true`, former public officials within the 2-year statutory lookback window are returned with `isFormerPep: true` and `isPep: true`.
 - In sandbox mode, test DNIs include `12063372` (President of Argentina), `22195694` (Minister of Economy), and `35123456` (Clean / Non-PEP).
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/politically-exposed-persons
+```
+
+- Query params: `documentNumber`, `dni`, `documentType`, `fullName`, `includeFormer`, `force`

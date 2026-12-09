@@ -3,121 +3,34 @@
 > 核验加拿大安大略省驾驶证。
 > Canonical docs: https://docs.verifik.co/verifik-zh/driver-validation/ontario-driver-license/
 
-Verifik 的驾驶证核验 API 可基于政府官方数据对加拿大安大略省（Ontario）签发的驾驶证进行核实。该接口旨在简化您的 KYC（了解您的客户）流程、防范欺诈，并轻松满足合规要求。
-
-我们专为需要快速、安全且自动化确认安大略省驾驶证有效性的企业打造此集成。
-
-**为安全访问该信息，必须传入 Authorization 头。**
-
-## 此 API 验证哪些内容？
-
-我们的 API 直接对接安大略省官方驾照管理记录，验证以下内容：
-
--   **驾驶证号码**：核验在安大略省签发的驾驶证号的真实性。
--   **证件状态**：返回当前驾驶证状态（如 `Valid` 等）。
--   **核验编号**：返回与该次查询绑定的核验编号，便于审计与追溯。
-
-通过验证这些信息，您可以确信驾驶证真实有效，从而显著降低身份冒用与欺诈风险。
-
-## API 参考
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/ca/ontario/driver-license
-```
+**GET** `https://api.verifik.co/v2/ca/ontario/driver-license`
 
 安大略驾驶证服务可帮助您快速获取加拿大安大略省签发的驾驶证关键信息。提交证件号后，可获取驾驶证状态及关联的核验编号等信息。
 
-借助该服务，您可以高效核验安大略省驾驶证的真实性。无论是用于身份识别或合规目的核实驾驶证有效性，本服务均可提供准确且最新的证件信息。
+### Headers
 
-### 请求头（Headers）
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| 名称           | 取值                |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+### Query Parameters
 
-### 参数（Parameters）
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | 待查询的驾驶证号；所有数据须严格按照该证件原文录入。 Example: `S123456789123456`. |
 
-| 名称              | 类型    | 必填   | 描述                                                            | 示例                  |
-| ----------------- | ------- | ------ | --------------------------------------------------------------- | --------------------- |
-| `documentNumber`  | string  | **是** | 待查询的驾驶证号；所有数据须严格按照该证件原文录入。              | `S123456789123456`    |
+### Example Query
 
-### 请求（Request）
-
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ca/ontario/driver-license", {
-	params: { documentNumber: "S123456789123456" },
-	headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/ca/ontario/driver-license?documentNumber=S123456789123456"
-
-payload = {}
-headers = {}
-
-response = requests.request("GET", url, headers=headers, data=payload)
-
-print(response.text)
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/ca/ontario/driver-license?documentNumber=S123456789123456');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
+```json
+{
+  "documentNumber": "S123456789123456"
 }
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
 ```
 
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/ca/ontario/driver-license?documentNumber=S123456789123456")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-### 响应（Response）
+### Sample Responses
 
 #### 200
 
@@ -140,8 +53,8 @@ task.resume()
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -154,7 +67,21 @@ task.resume()
 }
 ```
 
----
+Verifik 的驾驶证核验 API 可基于政府官方数据对加拿大安大略省（Ontario）签发的驾驶证进行核实。该接口旨在简化您的 KYC（了解您的客户）流程、防范欺诈，并轻松满足合规要求。
+
+我们专为需要快速、安全且自动化确认安大略省驾驶证有效性的企业打造此集成。
+
+**为安全访问该信息，必须传入 Authorization 头。**
+
+## 此 API 验证哪些内容？
+
+我们的 API 直接对接安大略省官方驾照管理记录，验证以下内容：
+
+-   **驾驶证号码**：核验在安大略省签发的驾驶证号的真实性。
+-   **证件状态**：返回当前驾驶证状态（如 `Valid` 等）。
+-   **核验编号**：返回与该次查询绑定的核验编号，便于审计与追溯。
+
+通过验证这些信息，您可以确信驾驶证真实有效，从而显著降低身份冒用与欺诈风险。
 
 ## 常见使用场景
 
@@ -187,3 +114,13 @@ task.resume()
 
 Verifik 是覆盖拉丁美洲与北美的领先身份核验、合规与反欺诈平台。
 我们的 API 自动化 KYC、KYB、AML 与生物识别验证流程，将企业与哥伦比亚、墨西哥、秘鲁、智利、乌拉圭、阿根廷、巴西、加拿大及更多地区的官方数据源相连。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ca/ontario/driver-license
+```
+
+- Query params: `documentNumber`

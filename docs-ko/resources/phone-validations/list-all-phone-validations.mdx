@@ -3,6 +3,7 @@ id: list-all-phone-validations
 title: 모든 전화번호 검증 목록
 slug: /resources/list-all-phone-validations
 description: 선택적 필터링 및 페이지네이션으로 모든 전화번호 검증 목록을 조회합니다
+hide_table_of_contents: true
 keywords:
   - v2/phone-validations
   - /v2/phone-validations
@@ -18,18 +19,137 @@ keywords:
   - /phone-validations
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### Endpoint
+# 모든 전화번호 검증 목록
 
-```
-GET https://api.verifik.co/v2/phone-validations
-```
-
-이 서비스는 선택적 필터링 및 페이지네이션으로 모든 전화번호 검증 목록을 조회합니다. 프로젝트, 상태, 유형 및 기타 매개변수로 필터링하여 특정 전화 검증을 찾을 수 있습니다.
-
-#### Headers
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/phone-validations"
+	title="모든 전화번호 검증 목록"
+	summary="이 서비스는 선택적 필터링 및 페이지네이션으로 모든 전화번호 검증 목록을 조회합니다. 프로젝트, 상태, 유형 및 기타 매개변수로 필터링하여 특정 전화 검증을 찾을 수 있습니다."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Response format."
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "Your Verifik JWT Bearer token."
+		}
+	]}
+	queryParams={[
+		{
+			"name": "page",
+			"type": "Number",
+			"required": false,
+			"description": "페이지네이션용 페이지 번호입니다(기본값: 1).",
+			"example": "1"
+		},
+		{
+			"name": "limit",
+			"type": "Number",
+			"required": false,
+			"description": "페이지당 레코드 수입니다(기본값: 10, 최대: 100).",
+			"example": "10"
+		},
+		{
+			"name": "project",
+			"type": "String",
+			"required": false,
+			"description": "프로젝트 ID로 필터링합니다."
+		},
+		{
+			"name": "status",
+			"type": "String",
+			"required": false,
+			"description": "상태로 필터링합니다: new, sent, validated, failed.",
+			"example": "validated"
+		},
+		{
+			"name": "type",
+			"type": "String",
+			"required": false,
+			"description": "유형으로 필터링합니다: validation, login, onboarding.",
+			"example": "validation"
+		},
+		{
+			"name": "countryCode",
+			"type": "String",
+			"required": false,
+			"description": "국가 코드로 필터링합니다.",
+			"example": "+1"
+		},
+		{
+			"name": "phone",
+			"type": "String",
+			"required": false,
+			"description": "전화번호로 필터링합니다."
+		}
+	]}
+	sampleQuery={{"page":1,"limit":10,"status":"validated","type":"validation","countryCode":"+1","populates[]":["client","project"]}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"success": true,
+				"data": [
+					{
+						"_id": "phone_validation_123456789",
+						"client": {
+							"_id": "client_123456789",
+							"name": "Example Client",
+							"email": "client@example.com"
+						},
+						"project": {
+							"_id": "project_123456789",
+							"name": "Example Project",
+							"description": "Example project description"
+						},
+						"status": "validated",
+						"countryCode": "+1",
+						"phone": "1234567890",
+						"type": "validation",
+						"validationMethod": "verificationCode",
+						"expiresAt": "2024-01-15T11:30:00Z",
+						"attempts": 1,
+						"maxAttempts": 3,
+						"createdAt": "2024-01-15T10:30:00Z",
+						"updatedAt": "2024-01-15T10:32:00Z",
+						"validatedAt": "2024-01-15T10:32:00Z"
+					}
+				],
+				"pagination": {
+					"page": 1,
+					"limit": 10,
+					"total": 1,
+					"pages": 1
+				},
+				"signature": {
+					"dateTime": "April 11, 2023 12:25 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-1",
+			"label": "400",
+			"body": {
+				"success": false,
+				"error": "Invalid query parameters",
+				"code": "INVALID_PARAMETERS"
+			}
+		}
+	]}
+/>
 
 #### `Content-Type`
 
@@ -43,236 +163,6 @@ GET https://api.verifik.co/v2/phone-validations
 **Required:** Required  
 **Value:** `Bearer {YOUR_ACCESS_TOKEN}`
 
-#### Query Parameters
-
-#### `page`
-
-**Type:** Number  
-**Required:** No
-
-페이지네이션용 페이지 번호입니다(기본값: 1).
-
-#### `limit`
-
-**Type:** Number  
-**Required:** No
-
-페이지당 레코드 수입니다(기본값: 10, 최대: 100).
-
-#### `project`
-
-**Type:** String  
-**Required:** No
-
-프로젝트 ID로 필터링합니다.
-
-#### `status`
-
-**Type:** String  
-**Required:** No
-
-상태로 필터링합니다: `new`, `sent`, `validated`, `failed`.
-
-#### `type`
-
-**Type:** String  
-**Required:** No
-
-유형으로 필터링합니다: `validation`, `login`, `onboarding`.
-
-#### `countryCode`
-
-**Type:** String  
-**Required:** No
-
-국가 코드로 필터링합니다.
-
-#### `phone`
-
-**Type:** String  
-**Required:** No
-
-전화번호로 필터링합니다.
-
-#### `populates[]`
-
-**Type:** String  
-**Required:** No
-
-포함할 관련 데이터의 선택적 배열입니다. 사용 가능한 옵션: `client`, `project`, `projectFlow`.
-
-### Request
-
-<Tabs groupId="language">
-  <TabItem value="nodejs" label="Node.js">
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/phone-validations',
-  params: {
-    page: 1,
-    limit: 10,
-    status: 'validated',
-    type: 'validation',
-    countryCode: '+1',
-    'populates[]': ['client', 'project']
-  },
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-}
-
-conn.request("GET", "/v2/phone-validations?page=1&limit=10&status=validated&type=validation&countryCode=%2B1&populates[]=client&populates[]=project", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/phone-validations', [
-  'headers' => [
-    'Content-Type' => 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ],
-  'query' => [
-    'page' => 1,
-    'limit' => 10,
-    'status' => 'validated',
-    'type' => 'validation',
-    'countryCode' => '+1',
-    'populates[]' => ['client', 'project']
-  ]
-]);
-
-echo $response->getBody();
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-	"fmt"
-	"io"
-	"net/http"
-)
-
-func main() {
-	url := "https://api.verifik.co/v2/phone-validations?page=1&limit=10&status=validated&type=validation&countryCode=%2B1&populates[]=client&populates[]=project"
-
-	req, _ := http.NewRequest("GET", url, nil)
-	req.Header.Add("Content-Type", "application/json")
-	req.Header.Add("Authorization", "Bearer <your_token>")
-
-	client := &http.Client{}
-	res, _ := client.Do(req)
-	defer res.Body.Close()
-
-	body, _ := io.ReadAll(res.Body)
-	fmt.Println(string(body))
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs groupId="status">
-  <TabItem value="200" label="200">
-
-```json
-{
-  "success": true,
-  "data": [
-    {
-      "_id": "phone_validation_123456789",
-      "client": {
-        "_id": "client_123456789",
-        "name": "Example Client",
-        "email": "client@example.com"
-      },
-      "project": {
-        "_id": "project_123456789",
-        "name": "Example Project",
-        "description": "Example project description"
-      },
-      "status": "validated",
-      "countryCode": "+1",
-      "phone": "1234567890",
-      "type": "validation",
-      "validationMethod": "verificationCode",
-      "expiresAt": "2024-01-15T11:30:00Z",
-      "attempts": 1,
-      "maxAttempts": 3,
-      "createdAt": "2024-01-15T10:30:00Z",
-      "updatedAt": "2024-01-15T10:32:00Z",
-      "validatedAt": "2024-01-15T10:32:00Z"
-    }
-  ],
-  "pagination": {
-    "page": 1,
-    "limit": 10,
-    "total": 1,
-    "pages": 1
-  },
-  "signature": {
-    "dateTime": "April 11, 2023 12:25 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="400" label="400">
-
-```json
-{
-  "success": false,
-  "error": "Invalid query parameters",
-  "code": "INVALID_PARAMETERS"
-}
-```
-
-  </TabItem>
-</Tabs>
-
 ## Features
 
 - **전체 목록**: 계정의 모든 전화 검증을 조회합니다
@@ -283,3 +173,16 @@ func main() {
 - **국가 코드**: 국제 국가 코드별 특정 필터링
 - **다중 언어**: JavaScript, Python, PHP 및 Swift 지원
 - **상세 정보**: 시도 횟수, 한도 및 검증 타임스탬프 포함
+
+<details>
+<summary>일반 텍스트 Markdown 레퍼런스</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/phone-validations
+```
+
+- Query params: `page`, `limit`, `project`, `status`, `type`, `countryCode`, `phone`
+
+</details>

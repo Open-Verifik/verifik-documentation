@@ -1,65 +1,40 @@
 # Taxes in Bogotá
 
 > Bogotá vehicle tax service
-
 > Canonical docs: https://docs.verifik.co/vehicle-validation/colombia/bogota-taxes/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/bogota/vehicle/tax
-```
+**GET** `https://api.verifik.co/v2/co/bogota/vehicle/tax`
 
 This service provides information about the tax obligations for a vehicle registered in Bogotá. You need to provide the owner's document type and number, along with the vehicle's license plate. The response includes vehicle details and tax obligation status for specific fiscal years.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `plate` | string | Yes | Plate to consult, without spaces or points. |
-| `documentNumber` | string | Yes | Document number to consult, without space or points. |
-| `documentType` | string | Yes | Document type. Allowed: `CC`, `NIT`. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Plate to consult, without spaces or points. Example: `ABC123`. |
+| `documentNumber` | `string` | Yes | — | Document number to consult, without space or points. Example: `123456789`. |
+| `documentType` | `string` | Yes | — | Document type. Allowed: CC, NIT. Values: `CC`, `NIT`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/bogota/vehicle/tax", {
-  params: {
-    plate: "ABC123",
-    documentType: "CC",
-    documentNumber: "123456789"
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123",
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/bogota/vehicle/tax"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123", "documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -87,7 +62,10 @@ print(r.json())
     },
     "plate": "ABC123"
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "July 3, 2024 3:59 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "July 3, 2024 3:59 PM"
+  },
   "id": "5P20N"
 }
 ```
@@ -96,8 +74,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -114,3 +92,13 @@ print(r.json())
 
 - Use `CC` for Colombian citizenship card or `NIT` for tax identification number.
 - If `obligationStatus` is "Moroso", there are outstanding taxes that need to be paid.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/bogota/vehicle/tax
+```
+
+- Query params: `plate`, `documentNumber`, `documentType`

@@ -3,6 +3,100 @@
 > 核验阿根廷 DNI 持有人，返回出生日期、性别及生存状态等扩展字段。
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity/argentina-extra/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/ar/cedula/extra`
+
+核验阿根廷 DNI 持有人，返回出生日期、性别及生存状态等扩展字段。
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 证件类型。允许值：DNIAR。 |
+| `documentNumber` | `string` | Yes | — | 待查询 DNI 号码（不含空格）。 Example: `44768756`. |
+
+### Example Query
+
+```json
+{
+  "documentType": "DNIAR",
+  "documentNumber": "44768756"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentType": "DNIAR",
+    "documentNumber": "44768756",
+    "firstName": "MARIA LOURDES",
+    "lastName": "ARCE",
+    "fullName": "MARIA LOURDES ARCE",
+    "arrayName": [
+      "MARIA",
+      "LOURDES",
+      "ARCE"
+    ],
+    "gender": "F",
+    "dateOfBirth": "2003-03-25",
+    "isAlive": true
+  },
+  "signature": {
+    "dateTime": "April 15, 2026 5:43 PM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "B7T6Y"
+}
+```
+
+#### 404
+
+```json
+{
+  "code": "NotFound",
+  "message": "Record not found."
+}
+```
+
+#### 409
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "missing documentType\n. missing documentNumber\n"
+}
+```
+
+#### 409 (Invalid Type)
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "documentType must be one of: [DNIAR]"
+}
+```
+
+#### 401
+
+```json
+{
+  "message": "Authentication required",
+  "code": "UNAUTHORIZED"
+}
+```
+
 Verifik 身份核验 API 可使用官方政府数据认证阿根廷公民。本端点返回标准 cédula 响应之外的扩展身份字段，包括 **出生日期**、**性别**、结构化姓名片段及 **生存状态**（`isAlive`）。
 
 ## 此 API 验证哪些内容？
@@ -16,201 +110,6 @@ Verifik 身份核验 API 可使用官方政府数据认证阿根廷公民。本�
 通过验证这些信息，您可以确信对接的人员真实存在并持有有效证件，从而显著降低身份冒用与欺诈风险。
 
 ## API 参考
-
-### 端点
-
-```
-https://api.verifik.co/v2/ar/cedula/extra
-```
-
-### 请求头
-
-| 名称          | 取值              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### 参数
-
-| 名称             | 类型   | 必填 | 描述                                                                 |
-| ---------------- | ------ | -------- | --------------------------------------------------------------------------- |
-| `documentType`   | string | 是      | 证件类型。允许值：`DNIAR`。                                      |
-| `documentNumber` | string | 是      | 待查询 DNI 号码（不含空格）。                                        |
-
-### 请求
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/ar/cedula/extra',
-  params: { documentType: 'DNIAR', documentNumber: '44768756' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <token>',
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "Bearer <token>"
-}
-
-conn.request(
-    "GET",
-    "/v2/ar/cedula/extra?documentType=DNIAR&documentNumber=44768756",
-    headers=headers
-)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/ar/cedula/extra', [
-  'query' => [
-    'documentType' => 'DNIAR',
-    'documentNumber' => '44768756',
-  ],
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'Bearer <token>',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-#### Swift
-
-```swift
-import Foundation
-
-let headers = [
-  "Accept": "application/json",
-  "Authorization": "Bearer <token>"
-]
-
-let request = NSMutableURLRequest(
-  url: NSURL(string: "https://api.verifik.co/v2/ar/cedula/extra?documentType=DNIAR&documentNumber=44768756")! as URL,
-  cachePolicy: .useProtocolCachePolicy,
-  timeoutInterval: 10.0
-)
-request.httpMethod = "GET"
-request.allHTTPHeaderFields = headers
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
-```
-
-### 响应
-
-#### 200
-
-```json
-{
-    "data": {
-        "documentType": "DNIAR",
-        "documentNumber": "44768756",
-        "firstName": "MARIA LOURDES",
-        "lastName": "ARCE",
-        "fullName": "MARIA LOURDES ARCE",
-        "arrayName": [
-            "MARIA",
-            "LOURDES",
-            "ARCE"
-        ],
-        "gender": "F",
-        "dateOfBirth": "2003-03-25",
-        "isAlive": true
-    },
-    "signature": {
-        "dateTime": "April 15, 2026 5:43 PM",
-        "message": "Certified by Verifik.co"
-    },
-    "id": "B7T6Y"
-}
-```
-
-#### 404
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-#### 409
-
-```json
-{
-    "code": "MissingParameter",
-    "message": "missing documentType\n. missing documentNumber\n"
-}
-```
-
-#### 409 (Invalid Type)
-
-```json
-{
-    "code": "MissingParameter",
-    "message": "documentType must be one of: [DNIAR]"
-}
-```
-
-#### 401
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-#### 500
-
-```json
-{
-    "code": "InternalServerError",
-    "message": "Server error."
-}
-```
 
 ### 说明
 
@@ -249,3 +148,13 @@ dataTask.resume()
 
 Verifik 是拉丁美洲领先的 identity verification、合规与反欺诈平台。
 我们的 API 自动化 KYC、KYB、AML 与生物识别验证流程，将企业与哥伦比亚、墨西哥、秘鲁、智利、乌拉圭、阿根廷等官方数据源连接。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/cedula/extra
+```
+
+- Query params: `documentType`, `documentNumber`

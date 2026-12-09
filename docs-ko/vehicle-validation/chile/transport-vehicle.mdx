@@ -4,79 +4,84 @@ title: 🇨🇱 칠레 — 대중교통 차량
 description: GET /v2/cl/transport-vehicle로 칠레 대중교통 RNT를 조회합니다.
 slug: /vehicle-validation/chile/transport-vehicle
 sidebar_label: 🇨🇱 칠레 — 대중교통 차량
+hide_table_of_contents: true
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # 🇨🇱 칠레 — 대중교통 차량
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/cl/transport-vehicle"
+	title="🇨🇱 칠레 — 대중교통 차량"
+	summary="GET /v2/cl/transport-vehicle로 칠레 대중교통 RNT를 조회합니다."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "plate",
+			"type": "string",
+			"required": true,
+			"description": "Chilean license plate.",
+			"example": "BBCC12"
+		}
+	]}
+	sampleQuery={{"plate":"BBCC12"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {},
+				"signature": {
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		}
+	]}
+/>
 
 칠레 대중교통 차량 검증 서비스는 **RNT** 등록을 조회하여 버스 등 대중교통 번호판의 운영자, 서비스 및 차량 정보를 확인할 수 있습니다.
 
 ## 대중교통 차량 조회
 
-### 엔드포인트
+### 참고
+
+- Sandbox: plates `BBCC12`–`BBCC21`; `ERR404` → 404.
+
+<details>
+<summary>일반 텍스트 Markdown 레퍼런스</summary>
+
+### Endpoint
 
 ```
 GET https://api.verifik.co/v2/cl/transport-vehicle
 ```
 
-### 헤더(Headers)
+- Query params: `plate`
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### 매개변수(Parameters)
-
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `plate` | string | yes | Chilean license plate. |
-
-### 요청(Request)
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/cl/transport-vehicle", {
-	params: { plate: "BBCC12" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-</Tabs>
-
-### 응답(Response)
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {},
-	"signature": { "message": "Certified by Verifik.co" }
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{ "code": "NotFound", "message": "Record not found." }
-```
-
-  </TabItem>
-</Tabs>
-
-### 참고
-
-- Sandbox: plates `BBCC12`–`BBCC21`; `ERR404` → 404.
+</details>

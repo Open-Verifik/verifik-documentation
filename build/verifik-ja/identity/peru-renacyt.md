@@ -3,109 +3,42 @@
 > ペルーの大学学位と CONCYTEC RENACYT の研究者登録を確認します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/peru-renacyt/
 
-**RENACYT** 照会は SUNEDU の学位と CONCYTEC の研究者登録を読みます。`documentNumber`（別名 `dni`）、`codigoRegistro`、`orcid`、`fullName` の少なくとも一つを送ります。文書番号を送ると `documentType` の既定は `DNI` です。
-
-## 応答に含まれる項目
-
-- 学位と研究者の項目
-- あれば `codigoRegistro` と `orcid`
-- `fullName` と `documentNumber`
-
-## 用途
-
-- 助成の前に研究者を確認します。
-- ORCID を DNI と突き合わせます。
-- 採用ファイル用の RENACYT コードを読みます。
-
----
-
-## API リファレンス
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/pe/education/renacyt
-```
+**GET** `https://api.verifik.co/v2/pe/education/renacyt`
 
-一致には学位、RENACYT コード、ORCID があり得ます。行が無いと 404 `NotFound` です。
+一致には学位、RENACYT コード、ORCID があり得ます。行が無いと 404 NotFound です。
 
 ### Headers
 
-| 名前 | 値 | 説明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | リクエスト形式 |
-| Accept | `application/json` | レスポンス形式 |
-| Authorization | `Bearer <token>` | クライアント JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 名前 | 型 | 必須 | 例 | 説明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **条件付き** | `12345678` | DNI または他の番号。別名 `dni`。既定の `documentType` は `DNI`。`CE`、`PASAPORTE`、`PTP` も可。 |
-| `codigoRegistro` | string | **条件付き** | `REN-100` | RENACYT 登録コード。これだけで足ります。 |
-| `orcid` | string | **条件付き** | `0000-0002-1825-0097` | ORCID 10–30文字。これだけで足ります。 |
-| `fullName` | string | **条件付き** | `LUCIA QUISPE` | 研究者の氏名。これだけで足ります。 |
+| `documentNumber` | `string` | Conditional | — | DNI または他の番号。別名 dni。既定の documentType は DNI。CE、PASAPORTE、PTP も可。 Example: `12345678`. |
+| `codigoRegistro` | `string` | Conditional | — | RENACYT 登録コード。これだけで足ります。 Example: `REN-100`. |
+| `orcid` | `string` | Conditional | — | ORCID 10–30文字。これだけで足ります。 Example: `0000-0002-1825-0097`. |
+| `fullName` | `string` | Conditional | — | 研究者の氏名。これだけで足ります。 Example: `LUCIA QUISPE`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/pe/education/renacyt",
-  params: {
-    documentType: "DNI",
-    documentNumber: "12345678",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "DNI",
+  "documentNumber": "12345678",
+  "codigoRegistro": "REN-100",
+  "orcid": "0000-0002-1825-0097",
+  "fullName": "LUCIA QUISPE"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/pe/education/renacyt"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "DNI",
-    "documentNumber": "12345678",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/pe/education/renacyt?documentType=DNI&documentNumber=12345678" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (レコードあり)
 
@@ -161,7 +94,23 @@ curl -X GET "https://api.verifik.co/v2/pe/education/renacyt?documentType=DNI&doc
 }
 ```
 
+**RENACYT** 照会は SUNEDU の学位と CONCYTEC の研究者登録を読みます。`documentNumber`（別名 `dni`）、`codigoRegistro`、`orcid`、`fullName` の少なくとも一つを送ります。文書番号を送ると `documentType` の既定は `DNI` です。
+
+## 応答に含まれる項目
+
+- 学位と研究者の項目
+- あれば `codigoRegistro` と `orcid`
+- `fullName` と `documentNumber`
+
+## 用途
+
+- 助成の前に研究者を確認します。
+- ORCID を DNI と突き合わせます。
+- 採用ファイル用の RENACYT コードを読みます。
+
 ---
+
+## API リファレンス
 
 ### 注意
 
@@ -183,3 +132,13 @@ curl -X GET "https://api.verifik.co/v2/pe/education/renacyt?documentType=DNI&doc
 | 不明な値 | `documentNumber: "00000000"` | SUNEDU も RENACYT も行が無いと 404 NotFound。 |
 
 401 when the bearer token is missing or rejected.
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pe/education/renacyt
+```
+
+- Query params: `documentNumber`, `codigoRegistro`, `orcid`, `fullName`

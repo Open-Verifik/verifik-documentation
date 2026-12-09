@@ -134,7 +134,7 @@ Use the guided product route when you want a configured experience. Use API and 
       icon={<ScanFace />}
       title="Biometrics & Face Liveness"
       description="Run iBeta Level 2 passive face liveness, 1:1 face comparison, 1:N face search, and zero-knowledge HumanAuthn proofs."
-      link="/biometrics/liveness"
+      link="/biometrics"
       cta="Explore Biometrics APIs"
     />
   </div>
@@ -167,10 +167,10 @@ Use the guided product route when you want a configured experience. Use API and 
 
 ## How the products fit together
 
-1. **Discover and test** an identity, company, vehicle, or background source in SmartCheck.
-2. **Capture the user journey** with SmartEnroll, SmartScan, or SmartAccess.
-3. **Automate repeated checks** with SmartBatch.
-4. **Turn results into a decision** with SmartReports, verification scores, and webhooks.
+1. **Discover and test** an identity, company, vehicle, or background source in [SmartCheck Playground](https://ai.verifik.co/postman) (or manage keys in [API Keys](https://ai.verifik.co/settings/api-key)).
+2. **Capture the user journey** with [SmartEnroll](https://ai.verifik.co/smart-enroll/projects), [SmartScan](https://ai.verifik.co/smart-enroll/smart-scan), or [SmartAccess](https://ai.verifik.co/smart-access/projects).
+3. **Automate repeated checks** with [SmartBatch](https://ai.verifik.co/smart-reports/batch).
+4. **Turn results into a decision** with [SmartReports Builder](https://ai.verifik.co/smart-reports/builder), verification scores, and [SmartMonitor Webhooks](https://ai.verifik.co/smart-monitor/webhooks).
 5. **Integrate everything** through REST, hosted flows, SDKs, or MCP.
 
 :::tip Choose a starting point

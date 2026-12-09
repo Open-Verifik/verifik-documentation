@@ -1,189 +1,62 @@
 # Encrypt HumanID
 
 > Create a HumanID (verifiable credential) by encrypting metadata and storing it in IPFS
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/biometrics/humanID-encrypt/
+
 ### Endpoint
 
-```
-POST https://api.verifik.co/v2/human-id/encrypt
-```
+**POST** `https://api.verifik.co/v2/human-id/encrypt`
 
 Creates a HumanID (verifiable credential) by encrypting metadata of any kind and storing it in IPFS, a decentralized alternative to conventional cloud solutions (AWS, Azure, Google Cloud). Each HumanID can later be verified by the owner without storing the owner's biometric data.
 
-HumanAuthn uses encryption from [zelf.world](https://zelf.world). The Verifik product field is `humanID`.
-
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Params
+### Body Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `publicData` | object | Yes | Public data stored with the HumanID (string key-value pairs) |
-| `metadata` | object | Yes | Private metadata encrypted into the HumanID (string key-value pairs) |
-| `faceBase64` | string | Yes | Base64 encoded facial image |
-| `os` | string | Yes | Operating system (`DESKTOP`, `ANDROID`, `IOS`) |
-| `identifier` | string | Yes | Unique identifier (alphanumeric only, no spaces or special characters) |
-| `requireLiveness` | boolean | Yes | Require a live face when decrypting later |
-| `livenessDetectionPriorCreation` | boolean | No | Require a live face when creating the HumanID |
-| `tolerance` | string | No | Liveness anti-spoof strictness (`SOFT`, `REGULAR`, `HARDENED`, `REGULAR_HARD`, `REGULAR_SOFT`). Defaults to `HARDENED` when `requireLiveness` is true |
-| `password` | string | No | Optional password for additional security |
-| `referenceFaceBase64` | string | No | Optional reference face image |
-| `verifierKey` | string | No | Optional verifier key |
-| `storageProvider` | string | No | Store in IPFS or return without Verifik persistence (`ipfs`, `none`). Defaults to `ipfs` |
-| `livenessLevel` | string | No | Ignored. This proxy does not forward `livenessLevel`; use `tolerance` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `publicData` | `object` | Yes | — | Public data stored with the HumanID (string key-value pairs) |
+| `metadata` | `object` | Yes | — | Private metadata encrypted into the HumanID (string key-value pairs) |
+| `faceBase64` | `string` | Yes | — | Base64 encoded facial image Example: `<base64_image>`. |
+| `os` | `string` | Yes | — | Operating system (DESKTOP, ANDROID, IOS) |
+| `identifier` | `string` | Yes | — | Unique identifier (alphanumeric only, no spaces or special characters) Example: `randomid`. |
+| `requireLiveness` | `boolean` | Yes | — | Require a live face when decrypting later Example: `false`. |
+| `livenessDetectionPriorCreation` | `boolean` | No | — | Require a live face when creating the HumanID |
+| `tolerance` | `string` | No | `s` | Liveness anti-spoof strictness (SOFT, REGULAR, HARDENED, REGULAR_HARD, REGULAR_SOFT). Defaults to HARDENED when requireLiveness is true |
+| `password` | `string` | No | — | Optional password for additional security Example: `1234`. |
+| `referenceFaceBase64` | `string` | No | — | Optional reference face image |
+| `verifierKey` | `string` | No | — | Optional verifier key |
+| `storageProvider` | `string` | No | `s` | Store in IPFS or return without Verifik persistence (ipfs, none). Defaults to ipfs |
+| `livenessLevel` | `string` | No | — | Ignored. This proxy does not forward livenessLevel; use tolerance |
 
-### Request
+### Example Request Body
 
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const res = await fetch("https://api.verifik.co/v2/human-id/encrypt", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-    body: JSON.stringify({
-      faceBase64: "<base64_image>",
-      requireLiveness: false,
-      tolerance: "HARDENED",
-      password: "1234",
-      os: "DESKTOP",
-      identifier: "randomid",
-      publicData: {
-        "a": "1",
-        "b": "2",
-        "vida": "true"
-      },
-      metadata: {
-        "secretA": "3",
-        "secretB": "sijfoidjfijdifj"
-      }
-    }),
-  });
-  console.log(await res.json());
-}
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/human-id/encrypt");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$body = json_encode([
-    "faceBase64" => "<base64_image>",
-    "requireLiveness" => false,
-    "tolerance" => "HARDENED",
-    "password" => "1234",
-    "os" => "DESKTOP",
-    "identifier" => "randomid",
-    "publicData" => [
-        "a" => "1",
-        "b" => "2",
-        "vida" => "true"
-    ],
-    "metadata" => [
-        "secretA" => "3",
-        "secretB" => "4"
-    ]
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/human-id/encrypt"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
-}
-payload = {
-    "faceBase64": "<base64_image>",
-    "requireLiveness": False,
-    "tolerance": "HARDENED",
-    "password": "1234",
-    "os": "DESKTOP",
-    "identifier": "randomid",
-    "publicData": {
-        "a": "1",
-        "b": "2",
-        "vida": "true"
-    },
-    "metadata": {
-        "secretA": "3",
-        "secretB": "4"
-    }
-}
-r = requests.post(url, json=payload, headers=headers)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "bytes"
-    "encoding/json"
-    "fmt"
-    "net/http"
-    "os"
-)
-
-func main() {
-    payload := map[string]interface{}{
-        "faceBase64": "<base64_image>",
-        "requireLiveness": false,
-        "tolerance": "HARDENED",
-        "password": "1234",
-        "os": "DESKTOP",
-        "identifier": "randomid",
-        "publicData": map[string]string{
-            "a": "1",
-            "b": "2",
-            "vida": "true",
-        },
-        "metadata": map[string]string{
-            "secretA": "3",
-            "secretB": "4",
-        },
-    }
-    b, _ := json.Marshal(payload)
-    req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/human-id/encrypt", bytes.NewBuffer(b))
-    req.Header.Set("Content-Type", "application/json")
-    req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    var out map[string]interface{}
-    json.NewDecoder(resp.Body).Decode(&out)
-    fmt.Println(out)
+```json
+{
+  "faceBase64": "<base64_image>",
+  "requireLiveness": false,
+  "tolerance": "HARDENED",
+  "password": "1234",
+  "os": "DESKTOP",
+  "identifier": "randomid",
+  "publicData": {
+    "a": "1",
+    "b": "2",
+    "vida": "true"
+  },
+  "metadata": {
+    "secretA": "3",
+    "secretB": "sijfoidjfijdifj"
+  }
 }
 ```
 
-### Response
+### Sample Responses
 
 #### 200
 
@@ -276,3 +149,13 @@ func main() {
 - `publicData` and `metadata` must contain only string key-value pairs
 - Liveness detection can be enabled for biometric security
 - Password protection adds an extra layer and is an option that can be included in the security of the HumanID
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/human-id/encrypt
+```
+
+- Body params: `publicData`, `metadata`, `faceBase64`, `os`, `identifier`, `requireLiveness`, `livenessDetectionPriorCreation`, `tolerance`, `password`, `referenceFaceBase64`, `verifierKey`, `storageProvider`, `livenessLevel`

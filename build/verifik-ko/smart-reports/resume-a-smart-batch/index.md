@@ -1,134 +1,36 @@
 # Smart Batch 재개
 
 > 계정 기능 권한을 다시 확인한 후 일시 중지된 Smart Batch를 재개합니다.
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/smart-reports/resume-a-smart-batch/
-일시 중지된 `SmartBatch`(및 기반 `FeatureRunner` 실행)를 재개합니다. 서버는 클라이언트 계정이 구성된 모든 단계에 대한 기능 권한을 여전히 보유하고 있는지 확인하고(엔드포인트 액세스가 취소된 경우 `409 endpoints_not_in_account`), 배치가 `"paused"` 상태인지 검사한 다음 `"processing"` 상태로 다시 전환합니다.
 
-배치가 현재 `"paused"` 상태가 아니면 요청이 `400 BadRequest`로 실패합니다(`batch_not_paused`, 또는 기반 `FeatureRunner` 실행이 일시 중지 상태가 아닌 경우 `run_not_paused`).
+### Endpoint
 
-### 엔드포인트
+**POST** `https://api.verifik.co/v2/smart-batches/{id}/resume`
 
-```text
-POST https://api.verifik.co/v2/smart-batches/{id}/resume
-```
+클라이언트별 Authorization: Bearer 를 사용하여 Smart-Agent 프록시(https://ai.verifik.co/v2/smart-batches/{id}/resume)를 통해서도 호출할 수 있습니다. 공유 x402 실행은 403 Forbidden으로 차단됩니다.
 
-클라이언트별 `Authorization: Bearer `를 사용하여 Smart-Agent 프록시(`https://ai.verifik.co/v2/smart-batches/{id}/resume`)를 통해서도 호출할 수 있습니다. 공유 x402 실행은 `403 Forbidden`으로 차단됩니다.
+### Headers
 
-### 헤더
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| 이름 | 값 | 설명 |
-| ---- | -- | ---- |
-| `Content-Type` | `application/json` | 요청 페이로드 형식. |
-| `Authorization` | `Bearer ` | 클라이언트 범위 JWT (`authUser.clientId`). |
+### Path Parameters
 
-### 매개변수
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | 재개할 SmartBatch ObjectId. |
 
-| 이름 | 타입 | 필수 | 설명 |
-| ---- | ---- | ---- | ---- |
-| `id` | string | 예 | 재개할 `SmartBatch` ObjectId. |
+### Example Path Parameters
 
-### 요청
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-  const { data } = await axios.post(
-    `https://api.verifik.co/v2/smart-batches/${batchId}/resume`,
-    {},
-    {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches/" . $batchId . "/resume");
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, "{}");
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-batch_id = "6801a2b3c4d5e6f7a8b9c0d3"
-url = f"https://api.verifik.co/v2/smart-batches/{batch_id}/resume"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-response = requests.post(url, json={}, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	batchID := "6801a2b3c4d5e6f7a8b9c0d3"
-
-	req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/smart-batches/"+batchID+"/resume", bytes.NewReader([]byte("{}")))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/resume" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### 응답
+### Sample Responses
 
 #### 200 OK
 
@@ -192,32 +94,9 @@ curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/r
 }
 ```
 
-#### 409 (권한 누락)
+일시 중지된 `SmartBatch`(및 기반 `FeatureRunner` 실행)를 재개합니다. 서버는 클라이언트 계정이 구성된 모든 단계에 대한 기능 권한을 여전히 보유하고 있는지 확인하고(엔드포인트 액세스가 취소된 경우 `409 endpoints_not_in_account`), 배치가 `"paused"` 상태인지 검사한 다음 `"processing"` 상태로 다시 전환합니다.
 
-```json
-{
-  "message": "endpoints_not_in_account co-cedula",
-  "code": "Conflict"
-}
-```
-
-#### 409 (MissingParameter)
-
-```json
-{
-  "message": "\"id\" is required",
-  "code": "MissingParameter"
-}
-```
-
-#### 422
-
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+배치가 현재 `"paused"` 상태가 아니면 요청이 `400 BadRequest`로 실패합니다(`batch_not_paused`, 또는 기반 `FeatureRunner` 실행이 일시 중지 상태가 아닌 경우 `run_not_paused`).
 
 ### 참고
 
@@ -233,3 +112,13 @@ curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/r
 - [Smart Report 실행](/verifik-ko/smart-reports/run-a-smart-report)
 - [Smart Batch 일시 중지](/verifik-ko/smart-reports/pause-a-smart-batch)
 - [Smart Batch 진행률 조회](/verifik-ko/smart-reports/get-smart-batch-progress)
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/smart-batches/{id}/resume
+```
+
+- Path params: `id`

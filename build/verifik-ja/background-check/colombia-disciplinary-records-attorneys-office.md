@@ -3,117 +3,36 @@
 > コロンビア検察庁における懲戒記録（Disciplinary Records）の照会。
 > Canonical docs: https://docs.verifik.co/verifik-ja/background-check/colombia-disciplinary-records-attorneys-office/
 
-## API リファレンス
+### Endpoint
 
-### エンドポイント
-
-```
-https://api.verifik.co/v2/co/procuraduria/antecedentes
-```
+**GET** `https://api.verifik.co/v2/co/procuraduria/antecedentes`
 
 本サービスは、コロンビア検察庁（Procuraduría）における個人の懲戒記録を照会します。文書タイプと文書番号を指定することで、対象者の氏名と懲戒記録の有無を取得できます。レスポンスには、対象者に関連する処分（sanciones）、審級（instancias）、犯罪（delitos）、欠格事由（inhabilidades）の詳細が含まれます。
 
-### ヘッダー
+### Headers
 
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### パラメーター
+### Query Parameters
 
-> **INFO**
-対応する **文書タイプ** とそれぞれの必須パラメーターの一覧については、[文書タイプ](/background-check/document-types) ガイドをご参照ください。
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 文書タイプ。許可される値: CC, PEP, CE。 |
+| `documentNumber` | `string` | Yes | — | 照会対象者の文書番号。スペースやドットを含めずに入力してください。 Example: `123456789`. |
 
-| 名前             | 型     | 必須 | 説明                                                                       |
-| ---------------- | ------ | ---- | -------------------------------------------------------------------------- |
-| `documentType`   | string | はい | 文書タイプ。許可される値: CC, PEP, CE。                                    |
-| `documentNumber` | string | はい | 照会対象者の文書番号。スペースやドットを含めずに入力してください。         |
+### Example Query
 
-### リクエスト
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/co/procuraduria/antecedentes',
-  params: {documentType: 'CC', documentNumber: '123456789'},
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/co/procuraduria/antecedentes?documentType=CC&documentNumber=", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/co/procuraduria/antecedentes?documentType=CC&documentNumber=")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/co/procuraduria/antecedentes?documentType=CC&documentNumber=');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200 (記録あり)
 
@@ -205,8 +124,8 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -214,8 +133,8 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-"code": "MissingParameter",
-"message": "missing documentType\n. missing documentNumber\n"
+  "code": "MissingParameter",
+  "message": "missing documentType\n. missing documentNumber\n"
 }
 ```
 
@@ -223,7 +142,20 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-"code": "Conflict",
-"message": "Server_Not_Response_From_Procuraduria"
+  "code": "Conflict",
+  "message": "Server_Not_Response_From_Procuraduria"
 }
 ```
+
+> **INFO**
+対応する **文書タイプ** とそれぞれの必須パラメーターの一覧については、[文書タイプ](/background-check/document-types) ガイドをご参照ください。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/procuraduria/antecedentes
+```
+
+- Query params: `documentType`, `documentNumber`

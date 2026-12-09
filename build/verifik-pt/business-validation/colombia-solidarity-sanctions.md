@@ -3,106 +3,39 @@
 > Lê sanções da Supersolidaria para uma cooperativa ou pessoa. Uma ausência limpa é HTTP 200 com isSanctioned false.
 > Canonical docs: https://docs.verifik.co/verifik-pt/business-validation/colombia-solidarity-sanctions/
 
-A consulta de **sanções solidárias** lê o boletim de sancionados da Supersolidaria. Envie um número ou um nome. `isSanctioned` é true só se houver sanção. Uma ausência limpa é HTTP 200 com `isSanctioned` false, `sanctionsCount` 0 e estado `SIN SANCIONES REGISTRADAS`. Esta rota não responde 404 nessa ausência.
-
-## O que a chamada devolve
-
-- `isSanctioned` e `sanctionsCount`
-- `status`
-- `matches`
-
-## Casos de uso
-
-- Filtre uma cooperativa antes de financiá-la.
-- Registre uma checagem limpa como 200.
-- Busque por NIT ou pelo nome sancionado.
-
----
-
-## Referência da API
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/supersolidaria/sanciones
-```
+**GET** `https://api.verifik.co/v2/co/supersolidaria/sanciones`
 
-Um acerto inclui `sanctionsCount` e `matches`. Uma ausência limpa é HTTP 200 com `isSanctioned` false.
+Um acerto inclui sanctionsCount e matches. Uma ausência limpa é HTTP 200 com isSanctioned false.
 
 ### Headers
 
-| Nome | Valor | Descrição |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato da solicitação |
-| Accept | `application/json` | Formato da resposta |
-| Authorization | `Bearer <seu_token>` | JWT do cliente |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <seutoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Nome | Tipo | Obrigatório | Exemplo | Descrição |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Condicional** | `900123456` | NIT ou número. Alias `nit`. |
-| `businessName` | string | **Condicional** | `EJEMPLO SAS` | Nome. Alias `companyName` e `fullName`. |
-| `documentType` | string | Não | `NIT` | Opcional: `NIT`, `CC`, `CE`, `PAS`, `TI`. |
+| `documentNumber` | `string` | Conditional | — | NIT ou número. Alias nit. Example: `900123456`. |
+| `businessName` | `string` | Conditional | — | Nome. Alias companyName e fullName. Example: `EJEMPLO SAS`. |
+| `documentType` | `string` | No | — | Opcional: NIT, CC, CE, PAS, TI. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/supersolidaria/sanciones",
-  params: {
-    documentNumber: "900555111",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentNumber": "900555111",
+  "businessName": "EJEMPLO SAS",
+  "documentType": "NIT"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/supersolidaria/sanciones"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "900555111",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/supersolidaria/sanciones?documentNumber=900555111" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Registro encontrado)
 
@@ -167,7 +100,23 @@ curl -X GET "https://api.verifik.co/v2/co/supersolidaria/sanciones?documentNumbe
 }
 ```
 
+A consulta de **sanções solidárias** lê o boletim de sancionados da Supersolidaria. Envie um número ou um nome. `isSanctioned` é true só se houver sanção. Uma ausência limpa é HTTP 200 com `isSanctioned` false, `sanctionsCount` 0 e estado `SIN SANCIONES REGISTRADAS`. Esta rota não responde 404 nessa ausência.
+
+## O que a chamada devolve
+
+- `isSanctioned` e `sanctionsCount`
+- `status`
+- `matches`
+
+## Casos de uso
+
+- Filtre uma cooperativa antes de financiá-la.
+- Registre uma checagem limpa como 200.
+- Busque por NIT ou pelo nome sancionado.
+
 ---
+
+## Referência da API
 
 ### Notas
 
@@ -189,3 +138,13 @@ curl -X GET "https://api.verifik.co/v2/co/supersolidaria/sanciones?documentNumbe
 | Valor desconhecido | `documentNumber: "800000111"` | 200 com isSanctioned false. A ausência limpa não é 404. |
 
 401 when the bearer token is missing or rejected.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/supersolidaria/sanciones
+```
+
+- Query params: `documentNumber`, `businessName`, `documentType`

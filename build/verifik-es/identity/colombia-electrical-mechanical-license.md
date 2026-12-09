@@ -3,107 +3,39 @@
 > Verifica la matrícula profesional de ingenierías eléctrica, mecánica y afines en Colombia por cédula, número de matrícula o nombre.
 > Canonical docs: https://docs.verifik.co/verifik-es/identity/colombia-electrical-mechanical-license/
 
-La consulta de **matrícula de ingeniería eléctrica y mecánica** lee el Consejo Profesional Nacional de Ingenierías Eléctrica, Mecánica y Profesiones Afines. Envíe `documentNumber`, `licenseNumber` o `fullName`. La respuesta incluye la matrícula, la especialidad, el estado y si el consejo reporta sanciones.
-
-## Qué devuelve la llamada
-
-- `licenseNumber` y `specialty`
-- `status`, por ejemplo VIGENTE
-- `isRegistered` y `hasSanctions`
-- `registrations` si la persona tiene más de una fila
-
-## Casos de uso
-
-- Confirme un ingeniero eléctrico o mecánico antes de una obra.
-- Lea sanciones disciplinarias junto a la matrícula.
-- Cruce el nombre del contrato con la fila del consejo.
-
----
-
-## Referencia de la API
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/consejo-profesional
-```
+**GET** `https://api.verifik.co/v2/co/consejo-profesional`
 
-Una coincidencia incluye `fullName`, `licenseNumber`, `specialty`, `status`, `isRegistered` y `hasSanctions`. Si el consejo no tiene fila, la API responde 404 `NotFound`.
+Una coincidencia incluye fullName, licenseNumber, specialty, status, isRegistered y hasSanctions. Si el consejo no tiene fila, la API responde 404 NotFound.
 
 ### Headers
 
-| Nombre | Valor | Descripción |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato de la solicitud |
-| Accept | `application/json` | Formato de la respuesta |
-| Authorization | `Bearer <tu_token>` | JWT del cliente |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <tutoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Nombre | Tipo | Requerido | Ejemplo | Descripción |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Condicional** | `80123456` | Número de identidad colombiano, de 5 a 15 caracteres. `documentType` puede ser `CC`, `CE`, `TI`, `PEP` o `PPT`. |
-| `licenseNumber` | string | **Condicional** | `AN205-27910` | Matrícula profesional, por ejemplo AN205-27910. Basta por sí sola. |
-| `fullName` | string | **Condicional** | `ANA PEREZ` | Nombre o apellidos del ingeniero, de 3 a 160 caracteres. Basta por sí solo. |
+| `documentNumber` | `string` | Conditional | — | Número de identidad colombiano, de 5 a 15 caracteres. documentType puede ser CC, CE, TI, PEP o PPT. Example: `80123456`. |
+| `licenseNumber` | `string` | Conditional | — | Matrícula profesional, por ejemplo AN205-27910. Basta por sí sola. |
+| `fullName` | `string` | Conditional | — | Nombre o apellidos del ingeniero, de 3 a 160 caracteres. Basta por sí solo. Example: `ANA PEREZ`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/consejo-profesional",
-  params: {
-    documentNumber: "80123456",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentNumber": "80123456",
+  "licenseNumber": "AN205-27910",
+  "fullName": "ANA PEREZ"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/consejo-profesional"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "80123456",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/consejo-profesional?documentNumber=80123456" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Registro encontrado)
 
@@ -162,7 +94,24 @@ curl -X GET "https://api.verifik.co/v2/co/consejo-profesional?documentNumber=801
 }
 ```
 
+La consulta de **matrícula de ingeniería eléctrica y mecánica** lee el Consejo Profesional Nacional de Ingenierías Eléctrica, Mecánica y Profesiones Afines. Envíe `documentNumber`, `licenseNumber` o `fullName`. La respuesta incluye la matrícula, la especialidad, el estado y si el consejo reporta sanciones.
+
+## Qué devuelve la llamada
+
+- `licenseNumber` y `specialty`
+- `status`, por ejemplo VIGENTE
+- `isRegistered` y `hasSanctions`
+- `registrations` si la persona tiene más de una fila
+
+## Casos de uso
+
+- Confirme un ingeniero eléctrico o mecánico antes de una obra.
+- Lea sanciones disciplinarias junto a la matrícula.
+- Cruce el nombre del contrato con la fila del consejo.
+
 ---
+
+## Referencia de la API
 
 ### Notas
 
@@ -184,3 +133,13 @@ curl -X GET "https://api.verifik.co/v2/co/consejo-profesional?documentNumber=801
 | Valor desconocido | `documentNumber: "000000000"` | 404 NotFound si el consejo no tiene fila. |
 
 401 when the bearer token is missing or rejected.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/consejo-profesional
+```
+
+- Query params: `documentNumber`, `licenseNumber`, `fullName`

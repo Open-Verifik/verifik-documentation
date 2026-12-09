@@ -3,103 +3,35 @@
 > 3–6文字のコスタリカのナンバーで COSEVI の交通反則を読みます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/costa-rica/traffic-infractions/
 
-**コスタリカの交通違反**照会は 1 枚のナンバーの COSEVI 反則を読みます。`plate` は必須で 3–6 文字です。検証失敗は `MissingParameter` ではなくコード `409:invalid_params` の HTTP 409 です。反則の無いナンバーは 404 `NotFound` です。
-
-## 応答に含まれる項目
-
-- `plate` と `totalRecords`
-- 状態と金額のある `infractions[]`
-
-## 用途
-
-- 車両登録の前に反則を確認します。
-- 3–6文字でないナンバーを拒否します。
-- 各反則の合計額を読みます。
-
----
-
-## API リファレンス
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/cr/traffic-infractions
-```
+**GET** `https://api.verifik.co/v2/cr/traffic-infractions`
 
-一致には `plate`、`totalRecords`、および系列、番号、日付、状態、機関、金額を持つ `infractions` があります。
+一致には plate、totalRecords、および系列、番号、日付、状態、機関、金額を持つ infractions があります。
 
 ### Headers
 
-| 名前 | 値 | 説明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | リクエスト形式 |
-| Accept | `application/json` | レスポンス形式 |
-| Authorization | `Bearer <token>` | クライアント JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 名前 | 型 | 必須 | 例 | 説明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `plate` | string | **はい** | `123456` | ナンバー。3–6文字、空白なし。無い、または長さが違うとコード `409:invalid_params` です。 |
+| `plate` | `string` | Yes | — | ナンバー。3–6文字、空白なし。無い、または長さが違うとコード 409:invalid_params です。 Example: `123456`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/cr/traffic-infractions",
-  params: {
-    plate: "123456",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "plate": "123456"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/cr/traffic-infractions"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "plate": "123456",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/cr/traffic-infractions?plate=123456" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (レコードあり)
 
@@ -161,7 +93,22 @@ curl -X GET "https://api.verifik.co/v2/cr/traffic-infractions?plate=123456" \
 }
 ```
 
+**コスタリカの交通違反**照会は 1 枚のナンバーの COSEVI 反則を読みます。`plate` は必須で 3–6 文字です。検証失敗は `MissingParameter` ではなくコード `409:invalid_params` の HTTP 409 です。反則の無いナンバーは 404 `NotFound` です。
+
+## 応答に含まれる項目
+
+- `plate` と `totalRecords`
+- 状態と金額のある `infractions[]`
+
+## 用途
+
+- 車両登録の前に反則を確認します。
+- 3–6文字でないナンバーを拒否します。
+- 各反則の合計額を読みます。
+
 ---
+
+## API リファレンス
 
 ### 注意
 
@@ -183,3 +130,13 @@ curl -X GET "https://api.verifik.co/v2/cr/traffic-infractions?plate=123456" \
 | 不明な値 | `plate: "ABC"` | COSEVI に反則が無いと 404 NotFound。 |
 
 401 when the bearer token is missing or rejected.
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cr/traffic-infractions
+```
+
+- Query params: `plate`

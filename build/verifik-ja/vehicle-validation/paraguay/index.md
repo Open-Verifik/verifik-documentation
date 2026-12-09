@@ -3,117 +3,34 @@
 > ナンバープレートを用いてパラグアイの車両に関する包括的な情報を取得する車両検証サービス。
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/paraguay/
 
-本サービスは、ナンバープレートを用いてパラグアイの車両に関する詳細情報を提供します。レスポンスには、ブランド、シャーシ、種別、年式、車軸数、所有者氏名、サービス種別、車両の現在状況、ナンバープレートなどの詳細が含まれます。
+### Endpoint
 
-これらの情報は、車両検証、所有権確認、コンプライアンス監視などさまざまな用途に役立ちます。
+**GET** `https://api.verifik.co/v2/py/vehicle`
 
-### エンドポイント
+ナンバープレート（plate）でパラグアイの車両を照会します。車両詳細・所有者情報などを返し、車両検証や コンプライアンスに利用できます。
 
-```
-GET https://api.verifik.co/v2/py/vehicle
-```
+### Headers
 
-ナンバープレート（**`plate`**）でパラグアイの車両を照会します。車両詳細・所有者情報などを返し、**車両検証**や **コンプライアンス**に利用できます。
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### ヘッダー
+### Query Parameters
 
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 照会するナンバープレート。 Example: `ABC123`. |
 
-### パラメーター
+### Example Query
 
-| 名前 | 型 | 必須 | 説明 | 例 |
-| ---- | ---- | ---- | ---- | ---- |
-| `plate` | string | **はい** | 照会するナンバープレート。 | `ABC123` |
-
-### リクエスト
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/py/vehicle',
-  params: {
-    plate: 'ABC123'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "plate": "ABC123"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/py/vehicle?plate=ABC123", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/py/vehicle?plate=ABC123');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/py/vehicle?plate=ABC123")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200
 
@@ -142,8 +59,8 @@ task.resume()
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -155,6 +72,10 @@ task.resume()
   "message": "missing plate\n"
 }
 ```
+
+本サービスは、ナンバープレートを用いてパラグアイの車両に関する詳細情報を提供します。レスポンスには、ブランド、シャーシ、種別、年式、車軸数、所有者氏名、サービス種別、車両の現在状況、ナンバープレートなどの詳細が含まれます。
+
+これらの情報は、車両検証、所有権確認、コンプライアンス監視などさまざまな用途に役立ちます。
 
 ## 機能
 
@@ -176,3 +97,13 @@ task.resume()
 - **パラグアイ登録機関との連携**: パラグアイの公式車両データベースに直接アクセスできます。
 - **車両種別の分類**: トラック、タンカー、商用車など各種車両に対応しています。
 - **所有権確認**: 法的・商業的目的のために車両所有権を検証します。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/py/vehicle
+```
+
+- Query params: `plate`

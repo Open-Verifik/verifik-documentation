@@ -4,123 +4,115 @@ title: 🇨🇴 Colombie — Procès judiciaires
 description: Listez les procès judiciaires en Colombie par CC ou NIT (Rama Judicial).
 sidebar_label: 🇨🇴 Procès judiciaires
 slug: /legal/colombian-legal-processes
+hide_table_of_contents: true
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### Point d'accès
+# 🇨🇴 Colombie — Procès judiciaires
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/rama/procesos"
+	title="🇨🇴 Colombie — Procès judiciaires"
+	summary="Envoyez documentType (CC ou NIT) et documentNumber en query. La recherche repose sur la correspondance de noms ; la liste peut être vide."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "CC ou NIT.",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Numéro à interroger.",
+			"example": "123456789"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"123456789"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"consultedSubject": "MATEO VERIFIK",
+					"documentNumber": "123456789",
+					"documentType": "CC",
+					"list": [
+						{
+							"despacho": "JUZGADO XXX CIVIL MUNICIPAL DE BOGOTÁ ",
+							"departamento": "BOGOTÁ",
+							"fechaProceso": "2007-09-21T00:00:00",
+							"llaveProceso": "110014003XXXXXXXXX"
+						}
+					],
+					"pagination": {
+						"page": "1",
+						"pages": "2",
+						"records": "21"
+					}
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "March 3, 2022 3:55 PM"
+				},
+				"id": "ABC12"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "Erreur de validation (documentType doit être CC ou NIT)."
+			}
+		}
+	]}
+/>
+
+### Remarques
+
+- Seuls **`CC`** et **`NIT`** sont acceptés pour **`documentType`**.
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
 
 ```
 GET https://api.verifik.co/v2/co/rama/procesos
 ```
 
-Envoyez **`documentType`** (`CC` ou `NIT`) et **`documentNumber`** en **query**. La recherche repose sur la **correspondance de noms** ; la liste peut être vide.
+- Query params: `documentType`, `documentNumber`
 
-### En-têtes
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Paramètres
-
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentType` | string | yes | `CC` ou `NIT`. |
-| `documentNumber` | string | yes | Numéro à interroger. |
-
-### Requête
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/rama/procesos", {
-	params: { documentType: "CC", documentNumber: "123456789" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/rama/procesos"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Réponse
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"consultedSubject": "MATEO VERIFIK",
-		"documentNumber": "123456789",
-		"documentType": "CC",
-		"list": [
-			{
-				"despacho": "JUZGADO XXX CIVIL MUNICIPAL DE BOGOTÁ ",
-				"departamento": "BOGOTÁ",
-				"fechaProceso": "2007-09-21T00:00:00",
-				"llaveProceso": "110014003XXXXXXXXX"
-			}
-		],
-		"pagination": {
-			"page": "1",
-			"pages": "2",
-			"records": "21"
-		}
-	},
-	"signature": {
-		"message": "Certified by Verifik.co",
-		"dateTime": "March 3, 2022 3:55 PM"
-	},
-	"id": "ABC12"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "Erreur de validation (documentType doit être CC ou NIT)."
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Remarques
-
-- Seuls **`CC`** et **`NIT`** sont acceptés pour **`documentType`**.
+</details>

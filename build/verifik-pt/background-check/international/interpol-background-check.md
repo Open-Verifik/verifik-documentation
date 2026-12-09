@@ -3,133 +3,37 @@
 > Consulta antecedentes criminais ligados à Interpol usando documentType, documentNumber ou fullName.
 > Canonical docs: https://docs.verifik.co/verifik-pt/background-check/international/interpol-background-check/
 
-## Referência da API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/interpol
-```
+**GET** `https://api.verifik.co/v2/interpol`
 
-Use este endpoint para consultar informações de antecedentes criminais ligadas à Interpol para uma pessoa física ou jurídica utilizando `documentType` e `documentNumber`, ou apenas `fullName`. As respostas bem-sucedidas retornam campos de identidade e detalhes de correspondência quando há registro; o serviço destina-se a casos de uso seguros e autorizados de aplicação da lei e segurança.
+Use este endpoint para consultar informações de antecedentes criminais ligadas à Interpol para uma pessoa física ou jurídica utilizando documentType e documentNumber, ou apenas fullName. As respostas bem-sucedidas retornam campos de identidade e detalhes de correspondência quando há registro; o serviço destina-se a casos de uso seguros…
 
-**Observação:** as datas (data de nascimento ou data de expedição) devem estar no formato `dd/mm/aaaa`.
+### Headers
 
-### Cabeçalhos
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+### Query Parameters
 
-### Parâmetros
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | No | — | Tipo de documento que se deseja consultar. Example: `CC`. |
+| `documentNumber` | `string` | No | — | Número do documento a ser consultado, sem espaços ou pontos. Example: `80251972`. |
+| `fullName` | `string` | No | — | Em vez de documentType e documentNumber, é possível enviar diretamente o nome da pessoa/empresa. |
 
-> **INFO**
-Para a lista completa de **tipos de documento** suportados e seus parâmetros obrigatórios específicos, consulte o guia [Tipos de documento](/background-check/document-types).
+### Example Query
 
-| Nome             | Tipo   | Obrigatório | Descrição                                                                                                  |
-| ---------------- | ------ | ----------- | ---------------------------------------------------------------------------------------------------------- |
-| `documentType`   | string | Não         | Tipo de documento que se deseja consultar.                                                                 |
-| `documentNumber` | string | Não         | Número do documento a ser consultado, sem espaços ou pontos.                                               |
-| `fullName`       | string | Não         | Em vez de documentType e documentNumber, é possível enviar diretamente o nome da pessoa/empresa.           |
-
-### Casos de uso
-
-- **Verificação de antecedentes criminais:** contratação, autorizações de segurança ou conformidade legal, incluindo registros internacionais.
-- **Aplicação da lei:** agências autorizadas que realizam triagens com dados da Interpol.
-
-### Requisição
-
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/interpol",
-  params: { documentType: "CC", documentNumber: "80251972" },
-  headers: {
-    Accept: "application/json",
-    Authorization: "jwt <seu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "80251972"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "JWT token"
-}
-
-conn.request("GET", "/v2/interpol?fullName=IVAN%20LUCIANO%20MARQUEZ%20MARIN%20ARANGO", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-import Foundation
-
-let headers = [
-  "Accept": "application/json",
-  "Authorization": "JWT token"
-]
-
-let request = NSMutableURLRequest(url: NSURL(string: "https://api.verifik.co/v2/interpol?fullName=IVAN%20LUCIANO%20MARQUEZ%20MARIN%20ARANGO")! as URL,
-                                        cachePolicy: .useProtocolCachePolicy,
-                                    timeoutInterval: 10.0)
-request.httpMethod = "GET"
-request.allHTTPHeaderFields = headers
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/interpol?fullName=IVAN LUCIANO MARQUEZ MARIN ARANGO', [
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'JWT token',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-### Resposta
+### Sample Responses
 
 #### 200 (Encontrado)
 
@@ -141,7 +45,13 @@ echo $response->getBody();
     "firstName": "IVAN LUCIANO MARQUEZ",
     "lastName": "MARIN ARANGO",
     "fullName": "IVAN LUCIANO MARQUEZ MARIN ARANGO",
-    "arrayName": ["IVAN", "LUCIANO", "MARQUEZ", "MARIN", "ARANGO"],
+    "arrayName": [
+      "IVAN",
+      "LUCIANO",
+      "MARQUEZ",
+      "MARIN",
+      "ARANGO"
+    ],
     "foundInInterpol": true,
     "details": {
       "totalCards": "2",
@@ -154,7 +64,9 @@ echo $response->getBody();
             }
           ],
           "weight": "0",
-          "languagesSpokenIds": ["SPA"],
+          "languagesSpokenIds": [
+            "SPA"
+          ],
           "height": "1.75",
           "sexId": "M",
           "countryOfBirthId": "CO",
@@ -184,7 +96,10 @@ echo $response->getBody();
     "firstName": "MATEO",
     "lastName": "VERIFIK",
     "fullName": "MATEO VERIFIK",
-    "arrayName": ["MATEO", "VERIFIK"],
+    "arrayName": [
+      "MATEO",
+      "VERIFIK"
+    ],
     "foundInInterpol": false,
     "details": {}
   },
@@ -214,6 +129,16 @@ echo $response->getBody();
 }
 ```
 
+> **INFO**
+Para a lista completa de **tipos de documento** suportados e seus parâmetros obrigatórios específicos, consulte o guia [Tipos de documento](/background-check/document-types).
+
+## Referência da API
+
+### Casos de uso
+
+- **Verificação de antecedentes criminais:** contratação, autorizações de segurança ou conformidade legal, incluindo registros internacionais.
+- **Aplicação da lei:** agências autorizadas que realizam triagens com dados da Interpol.
+
 ### Observações
 
 - Este serviço acessa a base de dados da Interpol e destina-se exclusivamente a agências autorizadas de aplicação da lei e segurança. O uso não autorizado é estritamente proibido.
@@ -221,3 +146,13 @@ echo $response->getBody();
 - Sempre verifique as informações com canais oficiais da Interpol ou autoridades locais para decisões críticas.
 - **Pesquisa de antecedentes criminais** em registros vinculados à Interpol.
 - **Respostas estruturadas** para integração; com exemplos em JavaScript, Python, PHP e Swift acima.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/interpol
+```
+
+- Query params: `documentType`, `documentNumber`, `fullName`

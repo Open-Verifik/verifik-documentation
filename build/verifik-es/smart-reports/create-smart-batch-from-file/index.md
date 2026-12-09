@@ -1,169 +1,47 @@
 # Crear un Smart Batch desde un archivo
 
 > Procesa y valida archivos de entrada CSV, XLSX o JSONL en un Smart Batch con estimación de costos e inicio automático opcional.
-
 > Canonical docs: https://docs.verifik.co/verifik-es/smart-reports/create-smart-batch-from-file/
-Ingesta una carga útil CSV, XLSX o JSONL en un nuevo `SmartBatch`. El servidor decodifica texto sin formato o URLs de datos base64, aplica `MAX_ROWS` (`20000` por defecto), resuelve encabezados de columnas y alias en camelCase contra las dependencias de pasos de tu `BatchConfiguration`, y calcula una estimación de costo en créditos.
-
-Las filas aceptadas se guardan en el lote en estado `pending`, mientras que las filas malformadas se devuelven en `rejectedRows`. Pasa `autoStart: true` para verificar los permisos de endpoints de la cuenta y comenzar el procesamiento de inmediato; de lo contrario, no se ejecuta ninguna comprobación ni se consumen créditos.
 
 ### Endpoint
 
-```text
-POST https://api.verifik.co/v2/smart-batches/from-file
-```
+**POST** `https://api.verifik.co/v2/smart-batches/from-file`
 
-Este endpoint también es accesible a través del proxy de Smart-Agent en `https://ai.verifik.co/v2/smart-batches/from-file` usando tu propio encabezado `Authorization: Bearer ` por cliente. La ejecución compartida x402 está bloqueada con `403 Forbidden`.
+Este endpoint también es accesible a través del proxy de Smart-Agent en https://ai.verifik.co/v2/smart-batches/from-file usando tu propio encabezado Authorization: Bearer  por cliente. La ejecución compartida x402 está bloqueada con 403 Forbidden.
 
-### Encabezados
+### Headers
 
-| Nombre          | Valor                  | Descripción                                         |
-| --------------- | ---------------------- | --------------------------------------------------- |
-| `Content-Type`  | `application/json`     | Formato de carga útil de la solicitud.              |
-| `Authorization` | `Bearer ` | JWT delimitado al cliente (`authUser.clientId`).    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-### Cuerpo
+### Body Parameters
 
-| Nombre               | Tipo    | Requerido | Descripción |
-| -------------------- | ------- | --------- | ----------- |
-| `batchConfiguration` | string  | Sí        | ObjectId de `BatchConfiguration` propiedad del cliente autenticado. |
-| `name`               | string  | Sí        | Nombre visible del lote. Máximo `150` caracteres. |
-| `content`            | string  | Sí        | Texto CSV/JSONL sin formato o una URL de datos base64 (`data:<mime>;base64,<payload>`). |
-| `format`             | string  | No        | Formato de entrada: `"csv"`, `"xlsx"` o `"jsonl"`. Por defecto `batchConfiguration.inputFormat` o `"csv"`. |
-| `autoStart`          | boolean | No        | Establece `true` para iniciar el lote creado inmediatamente después de la ingesta. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `batchConfiguration` | `string` | Yes | — | ObjectId de BatchConfiguration propiedad del cliente autenticado. Example: `6801a2b3c4d5e6f7a8b9c0d4`. |
+| `name` | `string` | Yes | — | Nombre visible del lote. Máximo 150 caracteres. Example: `November CSV Import`. |
+| `content` | `string` | Yes | — | Texto CSV/JSONL sin formato o una URL de datos base64 (data:<mime>;base64,<payload>). Example: `Document Type,Document Number
+CC,1032386359
+CC,1007463534
+`. |
+| `format` | `string` | No | `batchConfiguration.inputFormat` | Formato de entrada: "csv", "xlsx" o "jsonl". Por defecto batchConfiguration.inputFormat o "csv". |
+| `autoStart` | `boolean` | No | — | Establece true para iniciar el lote creado inmediatamente después de la ingesta. Example: `false`. |
 
-Las claves desconocidas en el cuerpo son rechazadas por la validación Joi con `409 MissingParameter`.
+### Example Request Body
 
-### Solicitud
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const { data } = await axios.post(
-    "https://api.verifik.co/v2/smart-batches/from-file",
-    {
-      batchConfiguration: "6801a2b3c4d5e6f7a8b9c0d4",
-      name: "November CSV Import",
-      format: "csv",
-      content: "Document Type,Document Number\nCC,1032386359\nCC,1007463534\n",
-      autoStart: false,
-    },
-    {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$payload = [
-    "batchConfiguration" => "6801a2b3c4d5e6f7a8b9c0d4",
-    "name" => "November CSV Import",
-    "format" => "csv",
-    "content" => "Document Type,Document Number\nCC,1032386359\nCC,1007463534\n",
-    "autoStart" => false,
-];
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches/from-file");
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/smart-batches/from-file"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-payload = {
-    "batchConfiguration": "6801a2b3c4d5e6f7a8b9c0d4",
-    "name": "November CSV Import",
-    "format": "csv",
-    "content": "Document Type,Document Number\nCC,1032386359\nCC,1007463534\n",
-    "autoStart": False,
-}
-
-response = requests.post(url, json=payload, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	body, _ := json.Marshal(map[string]interface{}{
-		"batchConfiguration": "6801a2b3c4d5e6f7a8b9c0d4",
-		"name":               "November CSV Import",
-		"format":             "csv",
-		"content":            "Document Type,Document Number\nCC,1032386359\nCC,1007463534\n",
-		"autoStart":          false,
-	})
-
-	req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/smart-batches/from-file", bytes.NewReader(body))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "batchConfiguration": "6801a2b3c4d5e6f7a8b9c0d4",
+  "name": "November CSV Import",
+  "format": "csv",
+  "content": "Document Type,Document Number\nCC,1032386359\nCC,1007463534\n",
+  "autoStart": false
 }
 ```
 
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/smart-batches/from-file" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT" \
-  -d '{
-    "batchConfiguration": "6801a2b3c4d5e6f7a8b9c0d4",
-    "name": "November CSV Import",
-    "format": "csv",
-    "content": "Document Type,Document Number\nCC,1032386359\nCC,1007463534\n",
-    "autoStart": false
-  }'
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200 OK
 
@@ -275,32 +153,9 @@ curl -X POST "https://api.verifik.co/v2/smart-batches/from-file" \
 }
 ```
 
-#### 409 (MissingParameter)
+Ingesta una carga útil CSV, XLSX o JSONL en un nuevo `SmartBatch`. El servidor decodifica texto sin formato o URLs de datos base64, aplica `MAX_ROWS` (`20000` por defecto), resuelve encabezados de columnas y alias en camelCase contra las dependencias de pasos de tu `BatchConfiguration`, y calcula una estimación de costo en créditos.
 
-```json
-{
-  "message": "\"content\" is required",
-  "code": "MissingParameter"
-}
-```
-
-#### 422
-
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
-
-#### 500 (Límite / Formato)
-
-```json
-{
-  "message": "409:batch_file_exceeds_max_rows:20000",
-  "code": "InternalServerError"
-}
-```
+Las filas aceptadas se guardan en el lote en estado `pending`, mientras que las filas malformadas se devuelven en `rejectedRows`. Pasa `autoStart: true` para verificar los permisos de endpoints de la cuenta y comenzar el procesamiento de inmediato; de lo contrario, no se ejecuta ninguna comprobación ni se consumen créditos.
 
 ### Notas
 
@@ -317,3 +172,13 @@ curl -X POST "https://api.verifik.co/v2/smart-batches/from-file" \
 - [Ejecutar un Smart Report](/verifik-es/smart-reports/run-a-smart-report)
 - [Crear un Smart Batch](/verifik-es/smart-reports/create-a-smart-batch)
 - [Iniciar un Smart Batch](/verifik-es/smart-reports/start-a-smart-batch)
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/smart-batches/from-file
+```
+
+- Body params: `batchConfiguration`, `name`, `content`, `format`, `autoStart`

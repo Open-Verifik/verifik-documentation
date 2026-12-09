@@ -3,122 +3,34 @@
 > 면허 번호로 칠레 운전면허를 조회합니다. 등급, 제한, 통제 일자, RUT, 주소를 공식 자동차 등록부에서 제공하여 차량 및 인력 컴플라이언스에 활용합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/driver-validation/chile-driver-license/
 
-본 서비스는 운전면허 번호를 쿼리 매개변수로 사용하여 칠레 운전면허에 대한 상세 정보를 조회할 수 있도록 합니다. RUT(고유 납세자 번호), 주소, 면허 등급, 통제 일자 등 운전면허와 관련된 핵심 데이터를 구조화된 형식으로 제공합니다.
+### Endpoint
 
-### 엔드포인트
+**GET** `https://api.verifik.co/v2/cl/driver-license`
 
-```
-GET https://api.verifik.co/v2/cl/driver-license
-```
+칠레 운전면허를 면허 번호(쿼리 documentNumber)로 조회합니다. 등기소 가용성에 따라 일반적으로 RUT, 면허 등급, 제한 사항, 통제 일자, 자치구, 주소 필드가 반환됩니다. 운전 자격이 중요한 차량, 인력, KYC 점검에 적합합니다.
 
-칠레 운전면허를 **면허 번호**(쿼리 `documentNumber`)로 조회합니다. 등기소 가용성에 따라 일반적으로 **RUT**, **면허 등급**, **제한 사항**, **통제 일자**, **자치구**, **주소** 필드가 반환됩니다. 운전 자격이 중요한 **차량**, **인력**, **KYC** 점검에 적합합니다.
+### Headers
 
-### 헤더(Headers)
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| 이름           | 값                  |
-| -------------- | ------------------- |
-| Accept         | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+### Query Parameters
 
-### 매개변수(Parameters)
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | 조회할 면허 번호. 공백이나 점 없이 입력합니다. Example: `12345678`. |
 
-| 이름             | 형식    | 필수 | 설명                                                     | 예시        |
-| ---------------- | ------- | ---- | -------------------------------------------------------- | ----------- |
-| `documentNumber` | string  | **예** | 조회할 면허 번호. 공백이나 점 없이 입력합니다.           | `12345678`  |
+### Example Query
 
-### 요청(Request)
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/cl/driver-license',
-  params: {
-    documentNumber: '12345678'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentNumber": "12345678"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>",
-}
-conn.request("GET", "/v2/cl/driver-license?documentNumber=12345678", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/cl/driver-license?documentNumber=12345678');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setHeader('Accept', 'application/json');
-$request->setHeader('Authorization', 'Bearer <tu_token>');
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/cl/driver-license?documentNumber=12345678")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-request.setValue("application/json", forHTTPHeaderField: "Accept")
-request.setValue("Bearer <tu_token>", forHTTPHeaderField: "Authorization")
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-### 응답(Response)
+### Sample Responses
 
 #### 200
 
@@ -150,8 +62,8 @@ task.resume()
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -163,6 +75,8 @@ task.resume()
   "message": "missing documentNumber\n"
 }
 ```
+
+본 서비스는 운전면허 번호를 쿼리 매개변수로 사용하여 칠레 운전면허에 대한 상세 정보를 조회할 수 있도록 합니다. RUT(고유 납세자 번호), 주소, 면허 등급, 통제 일자 등 운전면허와 관련된 핵심 데이터를 구조화된 형식으로 제공합니다.
 
 ## 주요 기능
 
@@ -177,3 +91,13 @@ task.resume()
 - **종합 오류 처리**: 다양한 시나리오에 대한 상세한 오류 응답을 제공합니다.
 - **구조화된 응답**: 서명 검증을 포함한 잘 정리된 JSON 응답을 제공합니다.
 - **칠레 등기소 연동**: 공식 칠레 운전면허 데이터베이스에 직접 접근합니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/driver-license
+```
+
+- Query params: `documentNumber`

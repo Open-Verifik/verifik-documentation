@@ -3,6 +3,7 @@ id: generate-smart-report-pdf
 title: Smart Report PDF を生成する
 description: SmartReport から PDF をレンダリングし、任意で検証スコアを計算して生成 Webhook を発火させ、base64 出力とダウンロード URL を受け取ります。
 slug: /smart-reports/generate-smart-report-pdf
+hide_table_of_contents: true
 keywords:
   - 'v2/smart-reports/{id}/generate'
   - '/v2/smart-reports/{id}/generate'
@@ -25,278 +26,176 @@ keywords:
   - 'GET /v2/smart-reports/{id}/generate'
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Smart Report PDF を生成する
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/smart-reports/{id}/generate"
+	title="Smart Report PDF を生成する"
+	summary="このエンドポイントは（カスタム printHtml ドキュメントに対応するため）最大 64 MB の JSON ペイロードを受け付けます。お客様自身のクライアント別 Authorization: Bearer <VERIFIK_JWT> を使用して Smart-Agent プロキシ経由の https://ai.verifik.co/v2/smart-reports/{id}/generate からも利用できます。共有 x402 による実行は 403 Forbidden でブロックされます。"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "リクエストペイロードの形式（上限 64 MB）。"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <VERIFIKJWT>",
+			"required": true,
+			"description": "クライアント単位の JWT（authUser.clientId）。"
+		}
+	]}
+	pathParams={[
+		{
+			"name": "id",
+			"type": "string",
+			"required": true,
+			"description": "SmartReport ObjectId。"
+		}
+	]}
+	bodyParams={[
+		{
+			"name": "engine",
+			"type": "string",
+			"required": false,
+			"description": "PDF レンダリングエンジン: \"pdfkit\" または \"puppeteer\"。",
+			"example": "puppeteer"
+		},
+		{
+			"name": "rowIndex",
+			"type": "number",
+			"required": false,
+			"description": "リンクされた SmartBatch からの 0 始まりの行インデックス。デフォルトは行 0 です。",
+			"example": "0"
+		},
+		{
+			"name": "printHtml",
+			"type": "string",
+			"required": false,
+			"description": "<html を含むテーマなしテンプレートで使用する完全な HTML 文字列（最大 64000000 文字）。"
+		},
+		{
+			"name": "score",
+			"type": "boolean",
+			"required": false,
+			"description": "verificationScore を計算し、レポートに verificationScoreSummary を保存するかどうか。",
+			"example": "true"
+		},
+		{
+			"name": "scoreProfile",
+			"type": "string",
+			"required": false,
+			"description": "score が有効な場合に使用するスコアリングプロファイル識別子。最大 64 文字。"
+		}
+	]}
+	sampleParams={{"id":"id_123456"}}
+	sampleBody={{
+		"engine": "puppeteer",
+		"rowIndex": 0,
+		"score": true
+	}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 OK",
+			"body": {
+				"data": {
+					"_id": "6801a2b3c4d5e6f7a8b9c0d1",
+					"template": "6801a2b3c4d5e6f7a8b9c0d2",
+					"smartBatch": "6801a2b3c4d5e6f7a8b9c0d3",
+					"name": "Background Check - Applicant 42",
+					"status": "generated",
+					"pdfEngine": "puppeteer",
+					"pdfSize": 148320,
+					"generationDurationMs": 1840,
+					"generatedAt": "2026-11-24T20:00:04.000Z",
+					"verificationScoreSummary": {},
+					"rowIndex": 0,
+					"externalRefId": "applicant-42"
+				},
+				"pdf": {
+					"buffer": "JVBERi0xLjQK...",
+					"size": 148320,
+					"engine": "puppeteer",
+					"generationDurationMs": 1840,
+					"downloadUrl": "/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1/download",
+					"htmlUrl": "/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1/html"
+				},
+				"verificationScore": {}
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-1",
+			"label": "401",
+			"body": {
+				"message": "Unauthorized",
+				"code": "Unauthorized"
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-2",
+			"label": "403",
+			"body": {
+				"message": "Shared x402 execution is forbidden on this endpoint",
+				"code": "Forbidden"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-3",
+			"label": "404",
+			"body": {
+				"message": "template_not_found",
+				"code": "NotFound"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409",
+			"body": {
+				"message": "row_not_found",
+				"code": "row_not_found"
+			}
+		},
+		{
+			"status": 422,
+			"id": "422-5",
+			"label": "422",
+			"body": {
+				"message": "UnprocessableEntity",
+				"code": "UnprocessableEntity"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-6",
+			"label": "500",
+			"body": {
+				"message": "InternalServerError",
+				"code": "InternalServerError"
+			}
+		}
+	]}
+/>
 
 既存の `SmartReport` に対して `"puppeteer"` または `"pdfkit"` を使用して PDF をレンダリングし、任意で `verificationScore` を算出して、`downloadUrl` と `htmlUrl` とともに base64 エンコードされた PDF バッファを受け取ります。
 
 成功すると、このエンドポイントはレポートを `status: "generated"` にマークし、スコアリングが有効な場合は `verificationScoreSummary` を保存して、`smart_batch_report_generated` Webhook を発火させます。PDF 生成が失敗した場合、レポートは `status: "failed"` にマークされ、`smart_batch_report_generation_failed` Webhook が発火されます。
-
-### エンドポイント
-
-```
-POST https://api.verifik.co/v2/smart-reports/{id}/generate
-```
-
-このエンドポイントは（カスタム `printHtml` ドキュメントに対応するため）最大 **64 MB** の JSON ペイロードを受け付けます。お客様自身のクライアント別 `Authorization: Bearer <VERIFIK_JWT>` を使用して Smart-Agent プロキシ経由の `https://ai.verifik.co/v2/smart-reports/{id}/generate` からも利用できます。共有 x402 による実行は `403 Forbidden` でブロックされます。
-
-### ヘッダー
-
-| 名前 | 値 | 説明 |
-| --- | --- | --- |
-| `Content-Type` | `application/json` | リクエストペイロードの形式（上限 64 MB）。 |
-| `Authorization` | `Bearer <VERIFIK_JWT>` | クライアント単位の JWT（`authUser.clientId`）。 |
-
-### パラメータ
-
-| 名前 | 型 | 必須 | 説明 |
-| --- | --- | --- | --- |
-| `id` | string | **はい** | `SmartReport` ObjectId。 |
-
-### ボディ
-
-| 名前 | 型 | 必須 | 説明 |
-| --- | --- | --- | --- |
-| `engine` | string | いいえ | PDF レンダリングエンジン: `"pdfkit"` または `"puppeteer"`。 |
-| `rowIndex` | number | いいえ | リンクされた `SmartBatch` からの 0 始まりの行インデックス。デフォルトは行 `0` です。 |
-| `printHtml` | string | いいえ | `<html` を含むテーマなしテンプレートで使用する完全な HTML 文字列（最大 `64000000` 文字）。 |
-| `score` | boolean | いいえ | `verificationScore` を計算し、レポートに `verificationScoreSummary` を保存するかどうか。 |
-| `scoreProfile` | string | いいえ | `score` が有効な場合に使用するスコアリングプロファイル識別子。最大 `64` 文字。 |
 
 #### レンダリングとスコアリングの動作
 
 - **デフォルトの行選択**: `rowIndex` を省略すると、生成は行 `0` がデフォルトになります。範囲外の行をリクエストすると `409 Conflict`（`row_not_found`）が返ります。
 - **カスタム HTML（`printHtml`）**: 完全な `<html` マークアップを提供するテーマなしテンプレートを扱う場合は、`printHtml`（最大 `64000000` 文字）を渡します。
 - **検証スコアリング**: `score: true`（および任意で `scoreProfile`）を設定すると、`verificationScore` を計算してレスポンスのトップレベルに返し、`SmartReport` に `verificationScoreSummary` を保存します。不明なプロファイルは `409 Conflict`（`unknown_score_profile`）で失敗します。
-
-### リクエスト
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const id = "6801a2b3c4d5e6f7a8b9c0d1";
-  const { data } = await axios.post(
-    `https://api.verifik.co/v2/smart-reports/${id}/generate`,
-    {
-      engine: "puppeteer",
-      rowIndex: 0,
-      score: true,
-    },
-    {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log({
-    status: data.data.status,
-    pdfSize: data.pdf.size,
-    downloadUrl: data.pdf.downloadUrl,
-  });
-};
-
-run();
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$id = "6801a2b3c4d5e6f7a8b9c0d1";
-$ch = curl_init("https://api.verifik.co/v2/smart-reports/" . $id . "/generate");
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
-    "engine" => "puppeteer",
-    "rowIndex" => 0,
-    "score" => true,
-]));
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os
-import requests
-
-report_id = "6801a2b3c4d5e6f7a8b9c0d1"
-url = f"https://api.verifik.co/v2/smart-reports/{report_id}/generate"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-payload = {
-    "engine": "puppeteer",
-    "rowIndex": 0,
-    "score": True,
-}
-
-response = requests.post(url, json=payload, headers=headers)
-print(response.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	id := "6801a2b3c4d5e6f7a8b9c0d1"
-	body, _ := json.Marshal(map[string]interface{}{
-		"engine":   "puppeteer",
-		"rowIndex": 0,
-		"score":    true,
-	})
-
-	req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/smart-reports/"+id+"/generate", bytes.NewReader(body))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
-}
-```
-
-  </TabItem>
-  <TabItem value="curl" label="cURL">
-
-```bash
-curl -X POST "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1/generate" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT" \
-  -d '{
-    "engine": "puppeteer",
-    "rowIndex": 0,
-    "score": true
-  }'
-```
-
-  </TabItem>
-</Tabs>
-
-### レスポンス
-
-<Tabs>
-  <TabItem value="200" label="200 OK">
-
-```json
-{
-  "data": {
-    "_id": "6801a2b3c4d5e6f7a8b9c0d1",
-    "template": "6801a2b3c4d5e6f7a8b9c0d2",
-    "smartBatch": "6801a2b3c4d5e6f7a8b9c0d3",
-    "name": "Background Check - Applicant 42",
-    "status": "generated",
-    "pdfEngine": "puppeteer",
-    "pdfSize": 148320,
-    "generationDurationMs": 1840,
-    "generatedAt": "2026-11-24T20:00:04.000Z",
-    "verificationScoreSummary": {},
-    "rowIndex": 0,
-    "externalRefId": "applicant-42"
-  },
-  "pdf": {
-    "buffer": "JVBERi0xLjQK...",
-    "size": 148320,
-    "engine": "puppeteer",
-    "generationDurationMs": 1840,
-    "downloadUrl": "/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1/download",
-    "htmlUrl": "/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1/html"
-  },
-  "verificationScore": {}
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Unauthorized",
-  "code": "Unauthorized"
-}
-```
-
-  </TabItem>
-  <TabItem value="403" label="403">
-
-```json
-{
-  "message": "Shared x402 execution is forbidden on this endpoint",
-  "code": "Forbidden"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "message": "template_not_found",
-  "code": "NotFound"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "message": "row_not_found",
-  "code": "row_not_found"
-}
-```
-
-  </TabItem>
-  <TabItem value="422" label="422">
-
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-  "message": "InternalServerError",
-  "code": "InternalServerError"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 #### エラーコード
 
@@ -331,3 +230,17 @@ curl -X POST "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1/g
 - [SmartReports Webhook](/verifik-ja/resources/smart-reports-webhooks)
 - [Smart Report PDF をダウンロードする](/verifik-ja/smart-reports/download-smart-report-pdf)
 - [Smart Report をメールで送信する](/verifik-ja/smart-reports/send-smart-report-email)
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/smart-reports/{id}/generate
+```
+
+- Path params: `id`
+- Body params: `engine`, `rowIndex`, `printHtml`, `score`, `scoreProfile`
+
+</details>

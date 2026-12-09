@@ -3,107 +3,41 @@
 > Criba el registro del Banco Central de Brasil de personas inhabilitadas para cargos superiores.
 > Canonical docs: https://docs.verifik.co/verifik-es/background-check/international/brazil-bcb-disqualified/
 
-Criba el registro del Banco Central de Brasil de personas inhabilitadas para cargos superiores.
-
-## Qué devuelve la llamada
-
-- `foundInBrBcbDisqualified`
-- `details` en una coincidencia
-- `fullName`
-
-## Casos de uso
-
-- Criba antes de pagar o dar de alta.
-- Trate una bandera false como un 200 limpio.
-- Envíe un nombre, o tipo y número de documento.
-
----
-
-## Referencia de la API
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/br/bcb-disqualified
-```
+**GET** `https://api.verifik.co/v2/br/bcb-disqualified`
 
-Una coincidencia pone `foundInBrBcbDisqualified` en true y llena `details`. Quien no está en la lista es HTTP 200 con `foundInBrBcbDisqualified` en false y `details` vacío.
+Una coincidencia pone foundInBrBcbDisqualified en true y llena details. Quien no está en la lista es HTTP 200 con foundInBrBcbDisqualified en false y details vacío.
 
 ### Headers
 
-| Nombre | Valor | Descripción |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato de la solicitud |
-| Accept | `application/json` | Formato de la respuesta |
-| Authorization | `Bearer <tu_token>` | JWT del cliente |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <tutoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Nombre | Tipo | Requerido | Ejemplo | Descripción |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | string | **Condicional** | `SAMPLE NAME` | Nombre o, en una lista de billeteras, la dirección. Basta por sí solo. |
-| `documentType` | string | **Condicional** | `CPF` | Obligatorio con `documentNumber` si omite `fullName`. Un CPF sin nombre también exige `dateOfBirth`. |
-| `documentNumber` | string | **Condicional** | `12345678901` | Identificador de al menos 5 caracteres, con `documentType`, si omite `fullName`. |
-| `dateOfBirth` | string | **Condicional** | `1990-01-15` | Obligatoria para CPF, CI, CCPA, DUI o CCUY si omite `fullName`. |
+| `fullName` | `string` | Conditional | — | Nombre o, en una lista de billeteras, la dirección. Basta por sí solo. Example: `SAMPLE NAME`. |
+| `documentType` | `string` | Conditional | — | Obligatorio con documentNumber si omite fullName. Un CPF sin nombre también exige dateOfBirth. |
+| `documentNumber` | `string` | Conditional | — | Identificador de al menos 5 caracteres, con documentType, si omite fullName. Example: `12345678901`. |
+| `dateOfBirth` | `string` | Conditional | — | Obligatoria para CPF, CI, CCPA, DUI o CCUY si omite fullName. Example: `1990-01-15`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/br/bcb-disqualified",
-  params: {
-    fullName: "SAMPLE NAME",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "fullName": "SAMPLE NAME",
+  "documentType": "CPF",
+  "documentNumber": "12345678901",
+  "dateOfBirth": "1990-01-15"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/br/bcb-disqualified"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "fullName": "SAMPLE NAME",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/br/bcb-disqualified?fullName=SAMPLE%20NAME" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Registro encontrado)
 
@@ -166,7 +100,23 @@ curl -X GET "https://api.verifik.co/v2/br/bcb-disqualified?fullName=SAMPLE%20NAM
 }
 ```
 
+Criba el registro del Banco Central de Brasil de personas inhabilitadas para cargos superiores.
+
+## Qué devuelve la llamada
+
+- `foundInBrBcbDisqualified`
+- `details` en una coincidencia
+- `fullName`
+
+## Casos de uso
+
+- Criba antes de pagar o dar de alta.
+- Trate una bandera false como un 200 limpio.
+- Envíe un nombre, o tipo y número de documento.
+
 ---
+
+## Referencia de la API
 
 ### Notas
 
@@ -188,3 +138,13 @@ curl -X GET "https://api.verifik.co/v2/br/bcb-disqualified?fullName=SAMPLE%20NAM
 | Valor desconocido | `fullName: "CLEAN SAMPLE"` | 200 con foundInBrBcbDisqualified en false si el sujeto simplemente no está. |
 
 401 when the bearer token is missing or rejected.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/br/bcb-disqualified
+```
+
+- Query params: `fullName`, `documentType`, `documentNumber`, `dateOfBirth`

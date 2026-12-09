@@ -1,89 +1,64 @@
 # RUNT — Véhicule (enregistrement de base)
 
 > Consultez les données d’immatriculation et les caractéristiques de base du véhicule auprès du RUNT Colombie (plaque et titulaire).
-
 > Canonical docs: https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/runt-vehiculo/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/runt/vehiculo
-```
+**GET** `https://api.verifik.co/v2/co/runt/vehiculo`
 
-Retourne les informations véhicule auprès du **RUNT** pour la **plaque** et le titulaire (**`documentType`** + **`documentNumber`**). Réponse orientée **immatriculation et données de base** ; le rapport complet est sur **`/v2/co/runt/vehicle-by-plate`**. Paramètre optionnel **`audit`** (booléen en chaîne).
+Retourne les informations véhicule auprès du RUNT pour la plaque et le titulaire (documentType + documentNumber). Réponse orientée immatriculation et données de base ; le rapport complet est sur /v2/co/runt/vehicle-by-plate. Paramètre optionnel audit (booléen en chaîne).
 
-### En-têtes
+### Headers
 
-| Nom | Valeur |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Paramètres
+### Query Parameters
 
-| Nom | Type | Obligatoire | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Oui | Type de pièce du titulaire : **`CC`**, **`CE`**, **`PA`**, **`NIT`**. |
-| `documentNumber` | string | Oui | Numéro sans espaces ni ponctuation. |
-| `plate` | string | Oui | Plaque (**5–9** caractères selon validation API). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | No | — | Type de pièce du titulaire : CC, CE, PA, NIT. |
+| `documentNumber` | `string` | No | — | Numéro sans espaces ni ponctuation. Example: `123456789`. |
+| `plate` | `string` | No | — | Plaque (5–9 caractères selon validation API). Example: `ABC123`. |
 
-### Requête
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/runt/vehiculo", {
-	params: {
-		documentType: "CC",
-		documentNumber: "123456789",
-		plate: "ABC123",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789",
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/runt/vehiculo"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789", "plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Réponse
+### Sample Responses
 
 #### 200
 
 ```json
 {
-	"data": {
-		"documentNumber": "31527228",
-		"documentType": "CC",
-		"plate": "WHH662",
-		"vehicle": {
-			"marca": "MAZDA",
-			"linea": "T 45",
-			"modelo": "1999",
-			"noPlaca": "WHH662",
-			"estadoDelVehiculo": "ACTIVO",
-			"tipoServicio": "Público",
-			"organismoTransito": "STRIA DE TTOyTTE MEDELLIN"
-		}
-	},
-	"signature": {
-		"dateTime": "October 10, 2025 8:10 PM",
-		"message": "Certified by Verifik.co"
-	},
-	"id": "GVMFW"
+  "data": {
+    "documentNumber": "31527228",
+    "documentType": "CC",
+    "plate": "WHH662",
+    "vehicle": {
+      "marca": "MAZDA",
+      "linea": "T 45",
+      "modelo": "1999",
+      "noPlaca": "WHH662",
+      "estadoDelVehiculo": "ACTIVO",
+      "tipoServicio": "Público",
+      "organismoTransito": "STRIA DE TTOyTTE MEDELLIN"
+    }
+  },
+  "signature": {
+    "dateTime": "October 10, 2025 8:10 PM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "GVMFW"
 }
 ```
 
@@ -91,8 +66,8 @@ print(r.json())
 
 ```json
 {
-	"code": "NotFound",
-	"message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -100,8 +75,8 @@ print(r.json())
 
 ```json
 {
-	"code": "MissingParameter",
-	"message": "missing documentType. missing documentNumber. missing plate"
+  "code": "MissingParameter",
+  "message": "missing documentType. missing documentNumber. missing plate"
 }
 ```
 
@@ -109,3 +84,13 @@ print(r.json())
 
 - Rapport complet : **`GET /v2/co/runt/vehicle-by-plate`**.
 - Version allégée : **`GET /v2/co/runt/vehicle-by-plate-simplified`**.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/runt/vehiculo
+```
+
+- Query params: `documentType`, `documentNumber`, `plate`

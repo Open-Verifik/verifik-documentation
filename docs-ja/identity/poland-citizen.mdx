@@ -4,6 +4,7 @@ title: "ポーランド — 本人確認と個人事業主の照会 (KYC)"
 description: "ポーランドの本人確認と個人事業主の照会は、この識別子（NIP）の公式情報源で個人または個人事業主を確認します。その番号を `documentNumber` として送ってください。受付に法的氏名、登録状態、情報源が公開する本人属性が必要なときに使います。"
 sidebar_label: "🇵🇱 ポーランド — 個人・個人事業主"
 slug: "/identity/poland-citizen"
+hide_table_of_contents: true
 keywords:
   - "v2/pl/citizen"
   - "/v2/pl/citizen"
@@ -13,10 +14,114 @@ keywords:
   - "poland_api_identity_lookup"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # ポーランド — 本人確認と個人事業主の照会 (KYC)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/pl/citizen"
+	title="ポーランド — 本人確認と個人事業主の照会 (KYC)"
+	summary="documentNumber で ポーランド の公式な本人・個人事業主の情報源を照会します。documentType は識別子の種類（NIP）を選びます。成功時のペイロードには法的氏名、登録状態、送った識別子、情報源が公開する公式の本人属性が含まれます。個人または個人事業主の KYC 受付に使ってください。下の例はこれらの項目です。実際の値は公式情報源から返ります。"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "リクエスト形式"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "レスポンス形式"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <yourtoken>",
+			"required": true,
+			"description": "クライアント JWT 認証トークン"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "個人または個人事業主の公式な本人番号または納税番号（NIP）。",
+			"example": "5252344078"
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "書類種別の識別子。既定値は NIP です。",
+			"example": "NIP"
+		}
+	]}
+	sampleQuery={{"documentType":"NIP","documentNumber":"5252344078"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (記録あり)",
+			"body": {
+				"data": {
+					"documentType": "NIP",
+					"documentNumber": "5252344078",
+					"fullName": "Alex Example",
+					"registrationStatus": "ACTIVE",
+					"attributes": {
+						"locality": "Warsaw",
+						"postalCode": "00-001",
+						"country": "Poland"
+					}
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (パラメータ不足)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404 (該当なし)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (未認証)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (レジストリ一時停止)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official registry is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 **ポーランドの本人確認と個人事業主の照会**は、この識別子（NIP）の公式情報源で個人または個人事業主を確認します。その番号を `documentNumber` として送ってください。受付に法的氏名、登録状態、情報源が公開する本人属性が必要なときに使います。
 
@@ -39,164 +144,6 @@ import TabItem from "@theme/TabItem";
 
 ## API リファレンス
 
-### エンドポイント
-
-```http
-GET https://api.verifik.co/v2/pl/citizen
-```
-
-`documentNumber` で ポーランド の公式な本人・個人事業主の情報源を照会します。`documentType` は識別子の種類（NIP）を選びます。成功時のペイロードには法的氏名、登録状態、送った識別子、情報源が公開する公式の本人属性が含まれます。個人または個人事業主の KYC 受付に使ってください。下の例はこれらの項目です。実際の値は公式情報源から返ります。
-
-### ヘッダー
-
-| 名前 | 値 | 説明 |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | リクエスト形式 |
-| Accept | `application/json` | レスポンス形式 |
-| Authorization | `Bearer <your_token>` | クライアント JWT 認証トークン |
-
-### パラメータ
-
-| 名前 | 型 | 必須 | 例 | 説明 |
-| :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **はい** | `5252344078` | 個人または個人事業主の公式な本人番号または納税番号（NIP）。 |
-| `documentType` | string | いいえ | `NIP` | 書類種別の識別子。既定値は `NIP` です。 |
-
----
-
-### リクエスト
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/pl/citizen",
-  params: {
-    documentType: "NIP",
-    documentNumber: "5252344078",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/pl/citizen"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "NIP",
-    "documentNumber": "5252344078",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/pl/citizen?documentType=NIP&documentNumber=5252344078" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### レスポンス
-
-<Tabs>
-<TabItem value="200" label="200 (記録あり)">
-
-```json
-{
-  "data": {
-    "documentType": "NIP",
-    "documentNumber": "5252344078",
-    "fullName": "Alex Example",
-    "registrationStatus": "ACTIVE",
-    "attributes": {
-      "locality": "Warsaw",
-      "postalCode": "00-001",
-      "country": "Poland"
-    }
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (パラメータ不足)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber"
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404 (該当なし)">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (未認証)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (レジストリ一時停止)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official registry is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
-
 ### 備考
 
 - **識別子の形式.** このルートの識別子は 10 桁の NIP です。documentType の既定値は NIP です。空白とダッシュを除き数字だけを送ってください。
@@ -218,3 +165,16 @@ curl -X GET "https://api.verifik.co/v2/pl/citizen?documentType=NIP&documentNumbe
 | **不明な番号** | `documentNumber: "000000000"` | 登記にその番号の記録がない場合は 404 `NotFound`。 |
 
 bearer トークンがない、または拒否された場合は 401。
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pl/citizen
+```
+
+- Query params: `documentNumber`, `documentType`
+
+</details>

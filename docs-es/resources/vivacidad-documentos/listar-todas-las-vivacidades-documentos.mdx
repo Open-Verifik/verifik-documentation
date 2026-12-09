@@ -3,130 +3,130 @@ id: listar-todas-las-vivacidades-documentos
 title: Listar Todas las Validaciones de Vivacidad de Documento
 description: Recupera una lista paginada de las validaciones de Vivacidad de Documento de tu cuenta con filtros opcionales.
 slug: /resources/listar-todas-las-vivacidades-documentos
+hide_table_of_contents: true
 keywords:
   - GET /v2/document-liveness
   - listar vivacidad documentos
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Listar Todas las Validaciones de Vivacidad de Documento
 
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/document-liveness"
+	title="Listar Todas las Validaciones de Vivacidad de Documento"
+	summary="Devuelve una lista paginada de los registros de Vivacidad de Documento pertenecientes a tu cliente autenticado (o AppRegistration activo). Las imágenes guardadas con saveImage: true se devuelven automáticamente como URLs prefirmadas con vigencia limitada."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "page",
+			"type": "number",
+			"required": false,
+			"description": "Número de página a consultar.",
+			"default": 1,
+			"example": "1"
+		},
+		{
+			"name": "perPage",
+			"type": "number",
+			"required": false,
+			"description": "Registros por página.",
+			"default": 25,
+			"example": "10"
+		},
+		{
+			"name": "sort",
+			"type": "string",
+			"required": false,
+			"description": "Criterio de ordenamiento (ej., -createdAt, aggregatedScore).",
+			"default": "-createdAt"
+		},
+		{
+			"name": "whereisLive",
+			"type": "boolean",
+			"required": false,
+			"description": "Filtra por veredicto global (true o false)."
+		},
+		{
+			"name": "whereappRegistration",
+			"type": "string",
+			"required": false,
+			"description": "Filtra por ObjectId de AppRegistration."
+		},
+		{
+			"name": "populates[]",
+			"type": "string[]",
+			"required": false,
+			"description": "Relaciones opcionales a expandir (client, appRegistration)."
+		}
+	]}
+	sampleQuery={{"page":1,"perPage":10,"where_isLive":"false"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 OK",
+			"body": {
+				"data": [
+					{
+						"_id": "69001b0d3440483cbaae2d69",
+						"client": "68f18d25aafc7dbd2a0bd416",
+						"imageSaved": false,
+						"imageUrl": null,
+						"screenReplayProbability": 0.085,
+						"printedCopyProbability": 0.842,
+						"portraitSubstitutionProbability": 0.911,
+						"digitalManipulationProbability": 0.887,
+						"isLive": false,
+						"aggregatedScore": 0.085,
+						"aggregateWarnings": [],
+						"createdAt": "2026-12-08T17:31:00.000Z",
+						"updatedAt": "2026-12-08T17:31:00.000Z"
+					}
+				],
+				"total": 1,
+				"limit": 10,
+				"page": 1,
+				"pages": 1
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-1",
+			"label": "401 / 403",
+			"body": {
+				"code": "Forbidden",
+				"message": "forbidden"
+			}
+		}
+	]}
+/>
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
 ### Endpoint
 
-**GET** `https://api.verifik.co/v2/document-liveness`
-
-Devuelve una lista paginada de los registros de Vivacidad de Documento pertenecientes a tu cliente autenticado (o `AppRegistration` activo). Las imágenes guardadas con `saveImage: true` se devuelven automáticamente como URLs prefirmadas con vigencia limitada.
-
-### Cabeceras
-
-| Nombre | Valor | Requerido |
-| :--- | :--- | :--- |
-| `Content-Type` | `application/json` | Sí |
-| `Authorization` | `Bearer <token>` | Sí |
-
-### Parámetros de Consulta
-
-| Parámetro | Tipo | Predeterminado | Descripción |
-| :--- | :--- | :--- | :--- |
-| `page` | `number` | `1` | Número de página a consultar. |
-| `perPage` | `number` | `25` | Registros por página. |
-| `sort` | `string` | `-createdAt` | Criterio de ordenamiento (ej., `-createdAt`, `aggregatedScore`). |
-| `where_isLive` | `boolean` | — | Filtra por veredicto global (`true` o `false`). |
-| `where_appRegistration` | `string` | — | Filtra por ObjectId de `AppRegistration`. |
-| `populates[]` | `string[]` | — | Relaciones opcionales a expandir (`client`, `appRegistration`). |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="curl" label="cURL" default>
-
-```bash
-curl -X GET "https://api.verifik.co/v2/document-liveness?page=1&perPage=10&where_isLive=false" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+GET https://api.verifik.co/v2/document-liveness
 ```
 
-  </TabItem>
-  <TabItem value="nodejs" label="Node.js">
+- Query params: `page`, `perPage`, `sort`, `whereisLive`, `whereappRegistration`, `populates[]`
 
-```javascript
-const res = await fetch(
-  "https://api.verifik.co/v2/document-liveness?page=1&perPage=10&where_isLive=false",
-  {
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-  }
-);
-
-const { data, total, page, pages } = await res.json();
-console.log({ count: data.length, total, page, pages });
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-res = requests.get(
-    "https://api.verifik.co/v2/document-liveness",
-    params={"page": 1, "perPage": 10, "where_isLive": "false"},
-    headers={
-        "Content-Type": "application/json",
-        "Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}",
-    },
-    timeout=15,
-)
-print(res.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200 OK" default>
-
-```json
-{
-  "data": [
-    {
-      "_id": "69001b0d3440483cbaae2d69",
-      "client": "68f18d25aafc7dbd2a0bd416",
-      "imageSaved": false,
-      "imageUrl": null,
-      "screenReplayProbability": 0.085,
-      "printedCopyProbability": 0.842,
-      "portraitSubstitutionProbability": 0.911,
-      "digitalManipulationProbability": 0.887,
-      "isLive": false,
-      "aggregatedScore": 0.085,
-      "aggregateWarnings": [],
-      "createdAt": "2026-12-08T17:31:00.000Z",
-      "updatedAt": "2026-12-08T17:31:00.000Z"
-    }
-  ],
-  "total": 1,
-  "limit": 10,
-  "page": 1,
-  "pages": 1
-}
-```
-
-  </TabItem>
-  <TabItem value="401-403" label="401 / 403">
-
-```json
-{
-  "code": "Forbidden",
-  "message": "forbidden"
-}
-```
-
-  </TabItem>
-</Tabs>
+</details>

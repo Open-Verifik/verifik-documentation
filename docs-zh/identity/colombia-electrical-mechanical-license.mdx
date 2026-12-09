@@ -4,6 +4,7 @@ title: "哥伦比亚 — 电气与机械工程执照"
 description: "按身份证号、执照号或姓名核验哥伦比亚电气、机械及相关工程专业执照。"
 sidebar_label: "🇨🇴 哥伦比亚 — 电气与机械执照"
 slug: "/identity/colombia-electrical-mechanical-license"
+hide_table_of_contents: true
 keywords:
   - "v2/co/consejo-profesional"
   - "/v2/co/consejo-profesional"
@@ -13,10 +14,120 @@ keywords:
   - "colombia_api_electrical_mechanical_engineering"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # 哥伦比亚 — 电气与机械工程执照
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/consejo-profesional"
+	title="哥伦比亚 — 电气与机械工程执照"
+	summary="命中包含 fullName、licenseNumber、specialty、status、isRegistered 和 hasSanctions。理事会没有记录时返回 404 NotFound。"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "哥伦比亚身份号码，5 到 15 个字符。documentType 可以是 CC、CE、TI、PEP 或 PPT。",
+			"example": "80123456"
+		},
+		{
+			"name": "licenseNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "专业执照号，例如 AN205-27910。只发它即可。",
+			"example": "AN205-27910"
+		},
+		{
+			"name": "fullName",
+			"type": "string",
+			"required": "conditional",
+			"description": "工程师姓名或姓氏，3 到 160 个字符。只发它即可。",
+			"example": "ANA PEREZ"
+		}
+	]}
+	sampleQuery={{"documentNumber":"80123456","licenseNumber":"AN205-27910","fullName":"ANA PEREZ"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200（找到记录）",
+			"body": {
+				"data": {
+					"documentType": "CC",
+					"documentNumber": "80123456",
+					"fullName": "ANA MARIA PEREZ",
+					"licenseNumber": "AN205-27910",
+					"specialty": "INGENIERIA ELECTRICA",
+					"status": "VIGENTE",
+					"isRegistered": true,
+					"hasSanctions": false
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409（缺少参数）",
+			"body": {
+				"code": "MissingParameter",
+				"message": "At least one of documentNumber, licenseNumber, or fullName must be provided."
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404（未找到）",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401（未授权）",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500（数据源不可用）",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official source is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 **电气与机械工程执照**查询读取 Consejo Profesional Nacional de Ingenierías Eléctrica, Mecánica y Profesiones Afines。发送 `documentNumber`、`licenseNumber` 或 `fullName` 之一。响应包含执照、专业、状态以及是否有处分。
 
@@ -36,162 +147,6 @@ import TabItem from "@theme/TabItem";
 ---
 
 ## API 参考
-
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/co/consejo-profesional
-```
-
-命中包含 `fullName`、`licenseNumber`、`specialty`、`status`、`isRegistered` 和 `hasSanctions`。理事会没有记录时返回 404 `NotFound`。
-
-### Headers
-
-| 名称 | 值 | 说明 |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | 请求格式 |
-| Accept | `application/json` | 响应格式 |
-| Authorization | `Bearer <token>` | 客户端 JWT |
-
-### Parameters
-
-| 名称 | 类型 | 必填 | 示例 | 说明 |
-| :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **条件必填** | `80123456` | 哥伦比亚身份号码，5 到 15 个字符。`documentType` 可以是 `CC`、`CE`、`TI`、`PEP` 或 `PPT`。 |
-| `licenseNumber` | string | **条件必填** | `AN205-27910` | 专业执照号，例如 AN205-27910。只发它即可。 |
-| `fullName` | string | **条件必填** | `ANA PEREZ` | 工程师姓名或姓氏，3 到 160 个字符。只发它即可。 |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/consejo-profesional",
-  params: {
-    documentNumber: "80123456",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/consejo-profesional"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "80123456",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/consejo-profesional?documentNumber=80123456" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200（找到记录）">
-
-```json
-{
-  "data": {
-    "documentType": "CC",
-    "documentNumber": "80123456",
-    "fullName": "ANA MARIA PEREZ",
-    "licenseNumber": "AN205-27910",
-    "specialty": "INGENIERIA ELECTRICA",
-    "status": "VIGENTE",
-    "isRegistered": true,
-    "hasSanctions": false
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409（缺少参数）">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "At least one of documentNumber, licenseNumber, or fullName must be provided."
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404（未找到）">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401（未授权）">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500（数据源不可用）">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official source is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### 说明
 
@@ -213,3 +168,16 @@ curl -X GET "https://api.verifik.co/v2/co/consejo-profesional?documentNumber=801
 | 未知的值 | `documentNumber: "000000000"` | 理事会没有记录时为 404 NotFound。 |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/consejo-profesional
+```
+
+- Query params: `documentNumber`, `licenseNumber`, `fullName`
+
+</details>

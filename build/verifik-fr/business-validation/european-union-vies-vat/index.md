@@ -3,97 +3,37 @@
 > Validate European Union VAT identification numbers in real time against the official European VAT Information Exchange System (VIES).
 > Canonical docs: https://docs.verifik.co/verifik-fr/business-validation/european-union-vies-vat/
 
-The **European Union VIES VAT Validation API** provides real-time verification of value-added tax (VAT) identification numbers for businesses registered across all 27 European Union member states and Northern Ireland (`XI`).
-
-By querying the official European VAT Information Exchange System, this endpoint confirms whether a VAT number is legally active, verifies registered trade names, and retrieves standardized corporate addresses to support intra-Community B2B invoicing, Know Your Business (KYB) compliance, and tax fraud prevention.
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/eu/vat
-```
+**GET** `https://api.verifik.co/v2/eu/vat`
 
 Query the official European tax authority registry to confirm the validity and active registration status of an EU VAT identification number.
 
 ### Headers
 
-| Name | Value | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <token>` | Client JWT authentication token |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Parameter | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `countryCode` | string | **Yes** | Two-letter ISO member state country code (e.g., `IE`, `FR`, `ES`, `DE`, `IT`, `NL`, `XI`). |
-| `vatNumber` | string | **Yes** | VAT identification number excluding the country code prefix (e.g., `6388047V`). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `countryCode` | `string` | Yes | — | Two-letter ISO member state country code (e.g., IE, FR, ES, DE, IT, NL, XI). |
+| `vatNumber` | `string` | Yes | — | VAT identification number excluding the country code prefix (e.g., 6388047V). |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/eu/vat",
-  params: {
-    countryCode: "IE",
-    vatNumber: "6388047V",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "countryCode": "IE",
+  "vatNumber": "6388047V"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/eu/vat"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>"
-}
-params = {
-    "countryCode": "IE",
-    "vatNumber": "6388047V"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/eu/vat?countryCode=IE&vatNumber=6388047V" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Active VAT Number)
 
@@ -153,7 +93,13 @@ curl -X GET "https://api.verifik.co/v2/eu/vat?countryCode=IE&vatNumber=6388047V"
 }
 ```
 
+The **European Union VIES VAT Validation API** provides real-time verification of value-added tax (VAT) identification numbers for businesses registered across all 27 European Union member states and Northern Ireland (`XI`).
+
+By querying the official European VAT Information Exchange System, this endpoint confirms whether a VAT number is legally active, verifies registered trade names, and retrieves standardized corporate addresses to support intra-Community B2B invoicing, Know Your Business (KYB) compliance, and tax fraud prevention.
+
 ---
+
+## API Reference
 
 ### Notes
 
@@ -174,3 +120,13 @@ Use the following test parameters in Sandbox mode to simulate each response scen
 | **Active EU VAT (France)** | `countryCode: "FR"`, `vatNumber: "81775670417"` | `200 OK` — `valid: true`, `businessName: "SE LVMH MOET HENNESSY LOUIS VUITTON"`, `fullVatNumber: "FR81775670417"` |
 | **Not Found / Invalid VAT** | `countryCode: "IE"`, `vatNumber: "999999999"` | `404 Not Found` — `code: "NotFound"`, VAT record not found |
 | **Missing / Invalid Parameters** | Omit `countryCode` or `vatNumber` | `409 Conflict` — `code: "MissingParameter"` |
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/eu/vat
+```
+
+- Query params: `countryCode`, `vatNumber`

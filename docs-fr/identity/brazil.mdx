@@ -3,7 +3,11 @@ id: identity-brazil
 title: Brésil — Identité (CPF)
 description: Vérifiez l'identité des personnes au Brésil avec l'API KYC Verifik, en vous appuyant sur des sources officielles.
 slug: /identity/brazil
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,12 +23,158 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Vérification d'identité au Brésil
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/br/cedula"
+	title="Brésil — Identité (CPF)"
+	summary="Confirme le CPF d'une personne physique brésilienne auprès de sources officielles. Fournissez le CPF, la date de naissance au format DD/MM/YYYY et le numéro de document avec ou sans séparateurs ; en cas de correspondance, la réponse renvoie des parties de nom normalisées et des identifiants. Conçu pour le KYC, la prévention de la fraud…"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Type de document. Valeur autorisée : CPF.",
+			"example": "CPF"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Numéro CPF (avec ou sans séparateurs).",
+			"example": "012.345.678-01"
+		},
+		{
+			"name": "dateOfBirth",
+			"type": "string",
+			"required": true,
+			"description": "Date de naissance au format DD/MM/YYYY.",
+			"example": "17/02/2002"
+		}
+	]}
+	sampleQuery={{"documentType":"CPF","documentNumber":"012.345.678-01","dateOfBirth":"17/02/2002"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"arrayName": [
+						"RAISSA",
+						"LARA",
+						"ROCHA",
+						"ALVES",
+						"FERREIRA"
+					],
+					"dateOfBirth": "2002-02-17",
+					"documentNumber": "01916658601",
+					"documentType": "CPF",
+					"firstName": "RAISSA LARA ROCHA",
+					"fullName": "RAISSA LARA ROCHA ALVES FERREIRA",
+					"lastName": "ALVES FERREIRA"
+				},
+				"signature": {
+					"dateTime": "October 8, 2025 6:44 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "AMARG"
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-1",
+			"label": "401",
+			"body": {
+				"message": "Authentication required",
+				"code": "UNAUTHORIZED"
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-2",
+			"label": "403",
+			"body": {
+				"message": "Access forbidden",
+				"code": "FORBIDDEN"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentType\n"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409 (2)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber\n"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-5",
+			"label": "409 (3)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing dateOfBirth\n"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-6",
+			"label": "409 (4)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of: [CPF]"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-7",
+			"label": "409 (5)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "dateOfBirth format required: DD/MM/YYYY\n"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-8",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		}
+	]}
+/>
 
 L'API de vérification d'identité Verifik authentifie les citoyens brésiliens via le **Cadastro de Pessoas Físicas (CPF)**. Elle est conçue pour fluidifier le KYC, lutter contre la fraude et faciliter la conformité réglementaire.
 
@@ -38,161 +188,19 @@ Elle interroge les registres officiels pour valider :
 
 ## Référence API
 
-### Endpoint
-
-```
-https://api.verifik.co/v2/br/cedula
-```
-
-Confirme le **CPF** d'une personne physique brésilienne auprès de sources officielles. Fournissez le **CPF**, la **date de naissance** au format `DD/MM/YYYY` et le numéro de document avec ou sans séparateurs ; en cas de correspondance, la réponse renvoie des parties de nom normalisées et des identifiants. Conçu pour le **KYC**, la **prévention de la fraude** et l'**onboarding réglementé**.
-
-### En-têtes
-
-| Nom           | Valeur             |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Paramètres
-
-| Nom | Type | Requis | Description |
-| --- | ---- | ------ | ----------- |
-| `documentType` | string | **Oui** | Type de document. Valeur autorisée : `CPF`. |
-| `documentNumber` | string | **Oui** | Numéro CPF (avec ou sans séparateurs). |
-| `dateOfBirth` | string | **Oui** | Date de naissance au format `DD/MM/YYYY`. |
-
-### Requête
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/br/cedula", {
-  params: { documentType: "CPF", documentNumber: "012.345.678-01", dateOfBirth: "17/02/2002" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/br/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CPF", "documentNumber": "012.345.678-01", "dateOfBirth": "17/02/2002"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Réponse
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "arrayName": [
-      "RAISSA",
-      "LARA",
-      "ROCHA",
-      "ALVES",
-      "FERREIRA"
-    ],
-    "dateOfBirth": "2002-02-17",
-    "documentNumber": "01916658601",
-    "documentType": "CPF",
-    "firstName": "RAISSA LARA ROCHA",
-    "fullName": "RAISSA LARA ROCHA ALVES FERREIRA",
-    "lastName": "ALVES FERREIRA"
-  },
-  "signature": {
-    "dateTime": "October 8, 2025 6:44 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "AMARG"
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-  </TabItem>
-  <TabItem value="403" label="403">
-
-```json
-{
-  "message": "Access forbidden",
-  "code": "FORBIDDEN"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n"
-}
-```
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing dateOfBirth\n"
-}
-```
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [CPF]"
-}
-```
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "dateOfBirth format required: DD/MM/YYYY\n"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-  </TabItem>
-</Tabs>
-
 ### Remarques
 
 - Le CPF doit être valide ; la date de naissance est obligatoire et doit correspondre.
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/br/cedula
+```
+
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`
+
+</details>

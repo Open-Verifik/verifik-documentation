@@ -3,103 +3,35 @@
 > 3–6자의 코스타리카 번호판으로 COSEVI 교통 벌금을 읽습니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/vehicle-validation/costa-rica/traffic-infractions/
 
-**코스타리카 교통 위반** 조회는 번호판 하나의 COSEVI 벌금을 읽습니다. `plate`는 필수이며 3–6자입니다. 검증 실패는 `MissingParameter`가 아니라 코드 `409:invalid_params`의 HTTP 409입니다. 벌금이 없는 번호판은 404 `NotFound`입니다.
-
-## 응답에 포함되는 값
-
-- `plate`와 `totalRecords`
-- 상태와 금액이 있는 `infractions[]`
-
-## 사용 사례
-
-- 차량을 등록하기 전에 벌금을 확인합니다.
-- 3–6자가 아닌 번호판을 거부합니다.
-- 각 벌금의 총액을 읽습니다.
-
----
-
-## API 레퍼런스
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/cr/traffic-infractions
-```
+**GET** `https://api.verifik.co/v2/cr/traffic-infractions`
 
-일치에는 `plate`, `totalRecords`, 그리고 계열, 번호, 날짜, 상태, 기관, 금액이 있는 `infractions`가 있습니다.
+일치에는 plate, totalRecords, 그리고 계열, 번호, 날짜, 상태, 기관, 금액이 있는 infractions가 있습니다.
 
 ### Headers
 
-| 이름 | 값 | 설명 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | 요청 형식 |
-| Accept | `application/json` | 응답 형식 |
-| Authorization | `Bearer <token>` | 클라이언트 JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 이름 | 유형 | 필수 | 예시 | 설명 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `plate` | string | **예** | `123456` | 번호판. 3–6자, 공백 없음. 없거나 길이가 틀리면 코드 `409:invalid_params`입니다. |
+| `plate` | `string` | Yes | — | 번호판. 3–6자, 공백 없음. 없거나 길이가 틀리면 코드 409:invalid_params입니다. Example: `123456`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/cr/traffic-infractions",
-  params: {
-    plate: "123456",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "plate": "123456"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/cr/traffic-infractions"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "plate": "123456",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/cr/traffic-infractions?plate=123456" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (레코드 있음)
 
@@ -161,7 +93,22 @@ curl -X GET "https://api.verifik.co/v2/cr/traffic-infractions?plate=123456" \
 }
 ```
 
+**코스타리카 교통 위반** 조회는 번호판 하나의 COSEVI 벌금을 읽습니다. `plate`는 필수이며 3–6자입니다. 검증 실패는 `MissingParameter`가 아니라 코드 `409:invalid_params`의 HTTP 409입니다. 벌금이 없는 번호판은 404 `NotFound`입니다.
+
+## 응답에 포함되는 값
+
+- `plate`와 `totalRecords`
+- 상태와 금액이 있는 `infractions[]`
+
+## 사용 사례
+
+- 차량을 등록하기 전에 벌금을 확인합니다.
+- 3–6자가 아닌 번호판을 거부합니다.
+- 각 벌금의 총액을 읽습니다.
+
 ---
+
+## API 레퍼런스
 
 ### 참고
 
@@ -183,3 +130,13 @@ curl -X GET "https://api.verifik.co/v2/cr/traffic-infractions?plate=123456" \
 | 알 수 없는 값 | `plate: "ABC"` | COSEVI에 벌금이 없으면 404 NotFound. |
 
 401 when the bearer token is missing or rejected.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cr/traffic-infractions
+```
+
+- Query params: `plate`

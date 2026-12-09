@@ -13,7 +13,7 @@
 
 ## 1. 지원 채널과 운영 시간
 
-고객은 [고객 패널](https://ai.verifik.co/)의 지원 티켓으로 인시던트를 열고 그 후속 조치를 합니다. 이 패널이 공식 지원 채널입니다.
+고객은 [고객 패널](https://ai.verifik.co/support)의 지원 티켓으로 인시던트를 열고 그 후속 조치를 합니다. 이 패널이 공식 지원 채널입니다.
 
 고객이 고객 패널에 접근할 수 없는 경우, 보조 연락처로 [support@mg.verifik.co](mailto:support@mg.verifik.co)에 연락할 수 있습니다.
 

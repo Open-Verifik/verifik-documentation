@@ -3,109 +3,42 @@
 > Vérifiez les diplômes universitaires péruviens et l'inscription des chercheurs RENACYT de CONCYTEC.
 > Canonical docs: https://docs.verifik.co/verifik-fr/identity/peru-renacyt/
 
-La consultation **RENACYT** lit les diplômes SUNEDU et le registre des chercheurs de CONCYTEC. Envoyez au moins l'un de `documentNumber` (alias `dni`), `codigoRegistro`, `orcid` ou `fullName`. Si vous envoyez un numéro, `documentType` vaut `DNI` par défaut.
-
-## Ce que l'appel renvoie
-
-- Champs de diplôme et de chercheur
-- `codigoRegistro` et `orcid` s'ils existent
-- `fullName` et `documentNumber`
-
-## Cas d'usage
-
-- Confirmez un chercheur avant une bourse.
-- Rapprochez un ORCID d'un DNI.
-- Lisez le code RENACYT pour un dossier d'embauche.
-
----
-
-## Référence de l'API
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/pe/education/renacyt
-```
+**GET** `https://api.verifik.co/v2/pe/education/renacyt`
 
-Une correspondance peut contenir le diplôme, le code RENACYT et l'ORCID. Sans ligne, c'est un 404 `NotFound`.
+Une correspondance peut contenir le diplôme, le code RENACYT et l'ORCID. Sans ligne, c'est un 404 NotFound.
 
 ### Headers
 
-| Nom | Valeur | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Format de la requête |
-| Accept | `application/json` | Format de la réponse |
-| Authorization | `Bearer <votre_token>` | JWT client |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <votretoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Nom | Type | Requis | Exemple | Description |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Conditionnel** | `12345678` | DNI ou autre numéro. Alias : `dni`. `documentType` par défaut est `DNI`. Aussi `CE`, `PASAPORTE`, `PTP`. |
-| `codigoRegistro` | string | **Conditionnel** | `REN-100` | Code de registre RENACYT. Il suffit seul. |
-| `orcid` | string | **Conditionnel** | `0000-0002-1825-0097` | ORCID, 10 à 30 caractères. Il suffit seul. |
-| `fullName` | string | **Conditionnel** | `LUCIA QUISPE` | Nom du chercheur. Il suffit seul. |
+| `documentNumber` | `string` | Conditional | `est` | DNI ou autre numéro. Alias : dni. documentType par défaut est DNI. Aussi CE, PASAPORTE, PTP. Example: `12345678`. |
+| `codigoRegistro` | `string` | Conditional | — | Code de registre RENACYT. Il suffit seul. Example: `REN-100`. |
+| `orcid` | `string` | Conditional | — | ORCID, 10 à 30 caractères. Il suffit seul. Example: `0000-0002-1825-0097`. |
+| `fullName` | `string` | Conditional | — | Nom du chercheur. Il suffit seul. Example: `LUCIA QUISPE`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/pe/education/renacyt",
-  params: {
-    documentType: "DNI",
-    documentNumber: "12345678",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "DNI",
+  "documentNumber": "12345678",
+  "codigoRegistro": "REN-100",
+  "orcid": "0000-0002-1825-0097",
+  "fullName": "LUCIA QUISPE"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/pe/education/renacyt"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "DNI",
-    "documentNumber": "12345678",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/pe/education/renacyt?documentType=DNI&documentNumber=12345678" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Enregistrement trouvé)
 
@@ -161,7 +94,23 @@ curl -X GET "https://api.verifik.co/v2/pe/education/renacyt?documentType=DNI&doc
 }
 ```
 
+La consultation **RENACYT** lit les diplômes SUNEDU et le registre des chercheurs de CONCYTEC. Envoyez au moins l'un de `documentNumber` (alias `dni`), `codigoRegistro`, `orcid` ou `fullName`. Si vous envoyez un numéro, `documentType` vaut `DNI` par défaut.
+
+## Ce que l'appel renvoie
+
+- Champs de diplôme et de chercheur
+- `codigoRegistro` et `orcid` s'ils existent
+- `fullName` et `documentNumber`
+
+## Cas d'usage
+
+- Confirmez un chercheur avant une bourse.
+- Rapprochez un ORCID d'un DNI.
+- Lisez le code RENACYT pour un dossier d'embauche.
+
 ---
+
+## Référence de l'API
 
 ### Notes
 
@@ -183,3 +132,13 @@ curl -X GET "https://api.verifik.co/v2/pe/education/renacyt?documentType=DNI&doc
 | Valeur inconnue | `documentNumber: "00000000"` | 404 NotFound si ni SUNEDU ni RENACYT n'ont de ligne. |
 
 401 when the bearer token is missing or rejected.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pe/education/renacyt
+```
+
+- Query params: `documentNumber`, `codigoRegistro`, `orcid`, `fullName`

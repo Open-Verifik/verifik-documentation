@@ -3,71 +3,34 @@
 > Verifique o histórico de sinistros e reclamações de seguro veicular via Fasecolda.
 > Canonical docs: https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/sinister-verification-fasecolda/
 
-Verifik's Fasecolda Claims Verification API helps you check the insurance claim history of vehicles in Colombia using official Fasecolda data. It's designed to streamline your vehicle verification processes, assess risk, and ensure you have complete information about a vehicle's insurance history.
+### Endpoint
 
-We built this integration for businesses that need a fast, secure, and automated way to verify vehicle insurance claims and accident history.
+**GET** `https://api.verifik.co/v2/co/fasecolda/sinister`
 
-## O que esta API valida?
+Verifique o histórico de sinistros e reclamações de seguro veicular via Fasecolda.
 
-Our API connects directly with official Fasecolda records to validate:
+### Headers
 
--   **Vehicle License Plate**: Supports Colombian vehicle license plates.
--   **Insurance Claims History**: Returns comprehensive information about registered insurance claims associated with the vehicle.
--   **Claim Details**: Provides claim ID, accident date, and protection type for each claim.
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-By verifying these details, you can assess a vehicle's insurance history and potential risks, significantly helping with vehicle valuation and risk assessment.
+### Query Parameters
 
-## Referência da API
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Placa do veículo a consultar, sem espaços ou pontos. Example: `ABC123`. |
 
-### Ponto de acesso
+### Example Query
 
-```
-https://api.verifik.co/v2/co/fasecolda/sinister
-```
-
-### Cabeçalhos
-
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parâmetros
-
-| Nome           | Tipo    | Obrigatório | Descrição                                    |
-| -------------- | ------- | -------- | ---------------------------------------------- |
-| `plate` | string  | Sim      | Placa do veículo a consultar, sem espaços ou pontos. |
-
-### Requisição
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/fasecolda/sinister", {
-  params: { plate: "ABC123" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/fasecolda/sinister"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Resposta
+### Sample Responses
 
 #### 200
 
@@ -93,7 +56,10 @@ print(r.json())
       }
     ]
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "February 9, 2024 7:43 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "February 9, 2024 7:43 PM"
+  },
   "id": "PFDB2"
 }
 ```
@@ -102,8 +68,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -115,6 +81,22 @@ print(r.json())
   "message": "missing plate"
 }
 ```
+
+Verifik's Fasecolda Claims Verification API helps you check the insurance claim history of vehicles in Colombia using official Fasecolda data. It's designed to streamline your vehicle verification processes, assess risk, and ensure you have complete information about a vehicle's insurance history.
+
+We built this integration for businesses that need a fast, secure, and automated way to verify vehicle insurance claims and accident history.
+
+## O que esta API valida?
+
+Our API connects directly with official Fasecolda records to validate:
+
+-   **Vehicle License Plate**: Supports Colombian vehicle license plates.
+-   **Insurance Claims History**: Returns comprehensive information about registered insurance claims associated with the vehicle.
+-   **Claim Details**: Provides claim ID, accident date, and protection type for each claim.
+
+By verifying these details, you can assess a vehicle's insurance history and potential risks, significantly helping with vehicle valuation and risk assessment.
+
+## Referência da API
 
 ### Notas
 
@@ -157,3 +139,13 @@ Our service is monitored 24/7 for availability and offers role-based access cont
 
 Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
 Our APIs automate KYC, KYB, AML, vehicle validation, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, and beyond.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/fasecolda/sinister
+```
+
+- Query params: `plate`

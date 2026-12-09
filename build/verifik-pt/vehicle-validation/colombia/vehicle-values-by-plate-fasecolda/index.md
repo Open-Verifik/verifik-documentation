@@ -1,64 +1,36 @@
 # Fasecolda — Valores por placa
 
 > Valores comerciais e dados do veículo Fasecolda por placa com cruzamento entre fontes e detalhamento de confiança.
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/vehicle-values-by-plate-fasecolda/
-A API de Valores de Veículos por Placa Fasecolda da Verifik recupera avaliações comerciais oficiais e especificações técnicas de veículos registrados na Colômbia. Para maximizar a cobertura em automóveis, SUVs, picapes, caminhões e motocicletas, este endpoint conecta **duas fontes oficiais complementares**:
-
-1. **Resolução Primária (Índice Direto Placa-Código)**: Resolve a placa diretamente quando há um código Fasecolda associado.
-2. **Resolução Secundária (Cruzamento de Especificações Técnicas entre Fontes)**: Quando a placa não possui código direto, a Verifik consulta as especificações técnicas verificadas (`brand`, `line`, `cylinderCapacity`, `year`, `vehicleClass`) em um registro oficial secundário e as cruza com o catálogo Fasecolda (`matchSource: "runt_fallback"`), retornando `matchConfidence`, `matchNote`, `matchDetails` e `runtVehicle`.
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/fasecolda/values-by-plate
-```
+**GET** `https://api.verifik.co/v2/co/fasecolda/values-by-plate`
 
-O serviço Fasecolda de valores fornece informações detalhadas sobre veículos registrados na Colômbia: `code`, `marke`, `line1`, `line2`, `line3`, `class`, `year`, `bcpp`, `valueModel`, `cylinderCapacity`, `fuel` e `matchDetails` quando resolvido por cruzamento entre fontes.
+O serviço Fasecolda de valores fornece informações detalhadas sobre veículos registrados na Colômbia: code, marke, line1, line2, line3, class, year, bcpp, valueModel, cylinderCapacity, fuel e matchDetails quando resolvido por cruzamento entre fontes.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `plate` | string | Yes | Placa colombiana de veículo ou motocicleta. Espaços, hífens e pontos são removidos automaticamente. | `ABC123` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Placa colombiana de veículo ou motocicleta. Espaços, hífens e pontos são removidos automaticamente. Example: `ABC123`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/fasecolda/values-by-plate", {
-  params: { plate: "ABC123" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/fasecolda/values-by-plate"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200 (Correspondência Direta)
 
@@ -284,8 +256,23 @@ print(r.json())
 }
 ```
 
+A API de Valores de Veículos por Placa Fasecolda da Verifik recupera avaliações comerciais oficiais e especificações técnicas de veículos registrados na Colômbia. Para maximizar a cobertura em automóveis, SUVs, picapes, caminhões e motocicletas, este endpoint conecta **duas fontes oficiais complementares**:
+
+1. **Resolução Primária (Índice Direto Placa-Código)**: Resolve a placa diretamente quando há um código Fasecolda associado.
+2. **Resolução Secundária (Cruzamento de Especificações Técnicas entre Fontes)**: Quando a placa não possui código direto, a Verifik consulta as especificações técnicas verificadas (`brand`, `line`, `cylinderCapacity`, `year`, `vehicleClass`) em um registro oficial secundário e as cruza com o catálogo Fasecolda (`matchSource: "runt_fallback"`), retornando `matchConfidence`, `matchNote`, `matchDetails` e `runtVehicle`.
+
 ### Notes
 
 - **Cobertura de Dupla Fonte (Carros e Motos)**: Combina o índice direto por placa e o cruzamento de especificações técnicas oficiais com o catálogo Fasecolda (`matchSource: "runt_fallback"`).
 - **Fórmula de Confiança (`matchConfidence` e `matchDetails`)**: Calculada como `0.55 * textScore + 0.25 * ccScore + 0.20 * yearScore` (mínimo `0.60`), detalhando as deduções em `matchDetails.penalties`.
 - **Unidades de Avaliação**: `valueModel` contém os valores históricos por ano de modelo e `bcpp` indica o preço comercial base em Pesos Colombianos (COP).
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/fasecolda/values-by-plate
+```
+
+- Query params: `plate`

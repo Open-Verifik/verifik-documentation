@@ -3,104 +3,35 @@
 > 在 GET /v3/ec/vehiculo/placa 按车牌读取厄瓜多尔车辆，含识别字段、revision 和 technicalSheet。
 > Canonical docs: https://docs.verifik.co/verifik-zh/vehicle-validation/ecuador/vehicle-by-plate-v3/
 
-**厄瓜多尔车辆 v3** 查询是 `GET /v3/ec/vehiculo/placa`。`plate` 必填。正文包含识别字段（`vin`、`brand`、`model`、`year`、`color` 及车牌数据）、带检验日期的 `revision`，以及含发动机、性能和尺寸的 `technicalSheet`。
-
-## 调用返回的内容
-
-- 识别：`vin`、`brand`、`model`、`year`、`color`
-- 含检验的 `revision`
-- `technicalSheet.engine`、`performance` 与 `dimensions`
-
-## 使用场景
-
-- 投保前确认车辆。
-- 读取最近检验年份。
-- 把 VIN 和车牌一起保存。
-
----
-
-## API 参考
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v3/ec/vehiculo/placa
-```
+**GET** `https://api.verifik.co/v3/ec/vehiculo/placa`
 
-预期有 `plate`、识别字段、`revision` 和 `technicalSheet`。未知车牌为 404 `NotFound`。
+预期有 plate、识别字段、revision 和 technicalSheet。未知车牌为 404 NotFound。
 
 ### Headers
 
-| 名称 | 值 | 说明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | 请求格式 |
-| Accept | `application/json` | 响应格式 |
-| Authorization | `Bearer <token>` | 客户端 JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 名称 | 类型 | 必填 | 示例 | 说明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `plate` | string | **是** | `ABC1234` | 厄瓜多尔车牌。必填。 |
+| `plate` | `string` | Yes | — | 厄瓜多尔车牌。必填。 Example: `ABC1234`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v3/ec/vehiculo/placa",
-  params: {
-    plate: "ABC1234",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "plate": "ABC1234"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v3/ec/vehiculo/placa"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "plate": "ABC1234",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v3/ec/vehiculo/placa?plate=ABC1234" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200（找到记录）
 
@@ -166,7 +97,23 @@ curl -X GET "https://api.verifik.co/v3/ec/vehiculo/placa?plate=ABC1234" \
 }
 ```
 
+**厄瓜多尔车辆 v3** 查询是 `GET /v3/ec/vehiculo/placa`。`plate` 必填。正文包含识别字段（`vin`、`brand`、`model`、`year`、`color` 及车牌数据）、带检验日期的 `revision`，以及含发动机、性能和尺寸的 `technicalSheet`。
+
+## 调用返回的内容
+
+- 识别：`vin`、`brand`、`model`、`year`、`color`
+- 含检验的 `revision`
+- `technicalSheet.engine`、`performance` 与 `dimensions`
+
+## 使用场景
+
+- 投保前确认车辆。
+- 读取最近检验年份。
+- 把 VIN 和车牌一起保存。
+
 ---
+
+## API 参考
 
 ### 说明
 
@@ -188,3 +135,13 @@ curl -X GET "https://api.verifik.co/v3/ec/vehiculo/placa?plate=ABC1234" \
 | 未知的值 | `plate: "ZZZ0000"` | 车牌未知时为 404 NotFound。 |
 
 401 when the bearer token is missing or rejected.
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/ec/vehiculo/placa
+```
+
+- Query params: `plate`

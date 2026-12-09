@@ -1,63 +1,38 @@
 # SISCONMP — Formação / registos
 
 > Consulte registros de formação SISCONMP na Colômbia (transporte de carga e operadores).
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/sisconmp-trainings/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/sisconmp/trainings
-```
+**GET** `https://api.verifik.co/v2/co/sisconmp/trainings`
 
-Verifica **capacitação e registro** no **SISCONMP** (Sistema de Control y Monitoreo de Personal). Envie **`documentType`** e **`documentNumber`** na **query** (instituição, curso, emissão/validade, situação da licença).
+Verifica capacitação e registro no SISCONMP (Sistema de Control y Monitoreo de Personal). Envie documentType e documentNumber na query (instituição, curso, emissão/validade, situação da licença).
 
-### Cabeçalhos
+### Headers
 
-| Nome | Valor |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parâmetros
+### Query Parameters
 
-| Nome | Tipo | Obrigatório | Descrição |
-| --- | --- | --- | --- |
-| `documentType` | string | Sim | Tipo de documento: `CC`, `CE` ou `PA`. |
-| `documentNumber` | string | Sim | Número do participante sem espaços nem pontos. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Tipo de documento: CC, CE ou PA. |
+| `documentNumber` | `string` | Yes | — | Número do participante sem espaços nem pontos. Example: `123456789`. |
 
-### Requisição
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/sisconmp/trainings", {
-  params: {
-    documentType: "CC",
-    documentNumber: "123456789",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/sisconmp/trainings"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Resposta
+### Sample Responses
 
 #### 200
 
@@ -87,7 +62,10 @@ print(r.json())
     "typeTraining": "CURSO BASICO",
     "typeVehicle": ""
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "July 13, 2023 4:05 PM"}
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "July 13, 2023 4:05 PM"
+  }
 }
 ```
 
@@ -95,8 +73,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -115,3 +93,13 @@ print(r.json())
 - **CURSO BASICO** é um exemplo de curso básico.
 - Os certificados têm validade e podem exigir renovação.
 - **`inactive: "No"`** indica que o registro está ativo (exemplo).
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/sisconmp/trainings
+```
+
+- Query params: `documentType`, `documentNumber`

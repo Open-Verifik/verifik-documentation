@@ -3,104 +3,35 @@
 > GET /v3/ec/vehiculo/placa でナンバーからエクアドルの車両を読みます。識別、revision、technicalSheet を含みます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/ecuador/vehicle-by-plate-v3/
 
-**エクアドル車両 v3** 照会は `GET /v3/ec/vehiculo/placa` です。`plate` は必須です。本文には識別項目（`vin`、`brand`、`model`、`year`、`color` とナンバー情報）、検査日のある `revision`、エンジン・性能・寸法の `technicalSheet` があります。
-
-## 応答に含まれる項目
-
-- 識別: `vin`、`brand`、`model`、`year`、`color`
-- 検査のある `revision`
-- `technicalSheet.engine`、`performance`、`dimensions`
-
-## 用途
-
-- 保険の前に車両を確認します。
-- 最後の検査年を読みます。
-- VIN をナンバーと一緒に保存します。
-
----
-
-## API リファレンス
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v3/ec/vehiculo/placa
-```
+**GET** `https://api.verifik.co/v3/ec/vehiculo/placa`
 
-`plate`、識別項目、`revision`、`technicalSheet` を期待します。不明なナンバーは 404 `NotFound` です。
+plate、識別項目、revision、technicalSheet を期待します。不明なナンバーは 404 NotFound です。
 
 ### Headers
 
-| 名前 | 値 | 説明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | リクエスト形式 |
-| Accept | `application/json` | レスポンス形式 |
-| Authorization | `Bearer <token>` | クライアント JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 名前 | 型 | 必須 | 例 | 説明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `plate` | string | **はい** | `ABC1234` | エクアドルのナンバー。必須。 |
+| `plate` | `string` | Yes | — | エクアドルのナンバー。必須。 Example: `ABC1234`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v3/ec/vehiculo/placa",
-  params: {
-    plate: "ABC1234",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "plate": "ABC1234"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v3/ec/vehiculo/placa"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "plate": "ABC1234",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v3/ec/vehiculo/placa?plate=ABC1234" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (レコードあり)
 
@@ -166,7 +97,23 @@ curl -X GET "https://api.verifik.co/v3/ec/vehiculo/placa?plate=ABC1234" \
 }
 ```
 
+**エクアドル車両 v3** 照会は `GET /v3/ec/vehiculo/placa` です。`plate` は必須です。本文には識別項目（`vin`、`brand`、`model`、`year`、`color` とナンバー情報）、検査日のある `revision`、エンジン・性能・寸法の `technicalSheet` があります。
+
+## 応答に含まれる項目
+
+- 識別: `vin`、`brand`、`model`、`year`、`color`
+- 検査のある `revision`
+- `technicalSheet.engine`、`performance`、`dimensions`
+
+## 用途
+
+- 保険の前に車両を確認します。
+- 最後の検査年を読みます。
+- VIN をナンバーと一緒に保存します。
+
 ---
+
+## API リファレンス
 
 ### 注意
 
@@ -188,3 +135,13 @@ curl -X GET "https://api.verifik.co/v3/ec/vehiculo/placa?plate=ABC1234" \
 | 不明な値 | `plate: "ZZZ0000"` | ナンバーが不明だと 404 NotFound。 |
 
 401 when the bearer token is missing or rejected.
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/ec/vehiculo/placa
+```
+
+- Query params: `plate`

@@ -3,117 +3,36 @@
 > 哥伦比亚检察院（Procuraduría）出具的纪律处分记录核验。
 > Canonical docs: https://docs.verifik.co/verifik-zh/background-check/colombia-disciplinary-records-attorneys-office/
 
-## API 参考
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/co/procuraduria/antecedentes
-```
+**GET** `https://api.verifik.co/v2/co/procuraduria/antecedentes`
 
 本服务用于核验哥伦比亚检察院（Procuraduría）登记的纪律处分记录。提交证件类型与号码后，可获取该人员的姓名信息及是否存在纪律记录。响应中将包含与其相关的处罚（sanciones）、审级（instancias）、罪名（delitos）以及失格期限（inhabilidades）等详情。
 
-### 请求头（Headers）
+### Headers
 
-| 名称           | 取值                |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 参数（Parameters）
+### Query Parameters
 
-> **INFO**
-有关支持的**证件类型**及其专属必填参数的完整清单，请参阅 [证件类型](/background-check/document-types) 指南。
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 证件类型。允许取值：CC、PEP、CE。 |
+| `documentNumber` | `string` | Yes | — | 待查询人员的证件号码，不含空格或圆点。 Example: `123456789`. |
 
-| 名称              | 类型    | 必填 | 描述                                                       |
-| ----------------- | ------- | ---- | ---------------------------------------------------------- |
-| `documentType`    | string  | 是   | 证件类型。允许取值：CC、PEP、CE。                          |
-| `documentNumber`  | string  | 是   | 待查询人员的证件号码，不含空格或圆点。                     |
+### Example Query
 
-### 请求（Request）
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/co/procuraduria/antecedentes',
-  params: {documentType: 'CC', documentNumber: '123456789'},
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/co/procuraduria/antecedentes?documentType=CC&documentNumber=", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/co/procuraduria/antecedentes?documentType=CC&documentNumber=")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/co/procuraduria/antecedentes?documentType=CC&documentNumber=');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-```
-
-### 响应（Response）
+### Sample Responses
 
 #### 200（存在记录）
 
@@ -205,8 +124,8 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -214,8 +133,8 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-"code": "MissingParameter",
-"message": "missing documentType\n. missing documentNumber\n"
+  "code": "MissingParameter",
+  "message": "missing documentType\n. missing documentNumber\n"
 }
 ```
 
@@ -223,7 +142,20 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-"code": "Conflict",
-"message": "Server_Not_Response_From_Procuraduria"
+  "code": "Conflict",
+  "message": "Server_Not_Response_From_Procuraduria"
 }
 ```
+
+> **INFO**
+有关支持的**证件类型**及其专属必填参数的完整清单，请参阅 [证件类型](/background-check/document-types) 指南。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/procuraduria/antecedentes
+```
+
+- Query params: `documentType`, `documentNumber`

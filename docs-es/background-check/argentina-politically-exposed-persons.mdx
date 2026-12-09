@@ -3,6 +3,7 @@ id: argentina-politically-exposed-persons
 title: Argentina — Consulta de Personas Expuestas Políticamente (PEP / UIF Res. 35/2023)
 description: Consulta de Personas Expuestas Políticamente (PEP) en Argentina conforme a la Resolución UIF N° 35/2023, Decreto N° 823/2021 y registros de la Administración Pública Nacional con período de carencia de 2 años por DNI, CUIT o nombre completo.
 slug: /background-check/argentina-politically-exposed-persons
+hide_table_of_contents: true
 keywords:
   - v2/ar/politically-exposed-persons
   - /v2/ar/politically-exposed-persons
@@ -13,10 +14,153 @@ keywords:
   - aml argentina
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Argentina — Consulta de Personas Expuestas Políticamente (PEP / UIF Res. 35/2023)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ar/politically-exposed-persons"
+	title="Argentina — Consulta de Personas Expuestas Políticamente (PEP / UIF Res. 35/2023)"
+	summary="Consulta de Personas Expuestas Políticamente (PEP) en Argentina conforme a la Resolución UIF N° 35/2023, Decreto N° 823/2021 y registros de la Administración Pública Nacional con período de carencia de 2 años por DNI, CUIT o nombre completo."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "DNI, CUIT o CUIL argentino (ej. 12063372 o 22195694). Obligatorio si se omite fullName.",
+			"example": "12063372"
+		},
+		{
+			"name": "dni",
+			"type": "string",
+			"required": "conditional",
+			"description": "Sinónimo de documentNumber."
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "Tipo de documento: DNI (predeterminado), CUIT o CUIL."
+		},
+		{
+			"name": "fullName",
+			"type": "string",
+			"required": "conditional",
+			"description": "Nombre completo de la persona a consultar. Obligatorio si se omite el DNI."
+		},
+		{
+			"name": "includeFormer",
+			"type": "boolean",
+			"required": false,
+			"description": "Incluye ex-funcionarios dentro de la ventana de 2 años tras cesar en funciones. Predeterminado: true.",
+			"default": true,
+			"example": "true"
+		},
+		{
+			"name": "force",
+			"type": "boolean",
+			"required": false,
+			"description": "Omite el caché reciente y fuerza una consulta en tiempo real."
+		}
+	]}
+	sampleQuery={{"documentNumber":"12063372","includeFormer":true}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Coincidencia PEP)",
+			"body": {
+				"data": {
+					"documentType": "DNI",
+					"documentNumber": "12063372",
+					"fullName": "JAVIER GERARDO MILEI",
+					"isPep": true,
+					"isActivePep": true,
+					"isFormerPep": false,
+					"totalMatches": 1,
+					"categories": [
+						"PODER EJECUTIVO NACIONAL - PRESIDENCIA Y MINISTERIOS"
+					],
+					"matches": [
+						{
+							"fullName": "JAVIER GERARDO MILEI",
+							"documentNumber": "12063372",
+							"entity": "PRESIDENCIA DE LA NACIÓN ARGENTINA",
+							"position": "PRESIDENTE DE LA NACIÓN",
+							"category": "PODER EJECUTIVO NACIONAL - PRESIDENCIA Y MINISTERIOS",
+							"isActive": true,
+							"isFormer": false,
+							"source": "Gobierno de la República Argentina / Presidencia"
+						}
+					],
+					"regulation": {
+						"framework": "Resolución UIF N° 35/2023 / Decreto N° 823/2021",
+						"lookbackYears": 2,
+						"authority": "Unidad de Información Financiera (UIF Argentina)"
+					},
+					"valid": true
+				},
+				"signature": {
+					"dateTime": "November 4, 2026 8:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200 (Sin Coincidencias / No PEP)",
+			"body": {
+				"data": {
+					"documentType": "DNI",
+					"documentNumber": "35123456",
+					"fullName": "MARTIN FEDERICO SANCHEZ",
+					"isPep": false,
+					"isActivePep": false,
+					"isFormerPep": false,
+					"totalMatches": 0,
+					"categories": [],
+					"matches": [],
+					"regulation": {
+						"framework": "Resolución UIF N° 35/2023 / Decreto N° 823/2021",
+						"lookbackYears": 2,
+						"authority": "Unidad de Información Financiera (UIF Argentina)"
+					},
+					"valid": true
+				},
+				"signature": {
+					"dateTime": "November 4, 2026 8:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409 (Faltan Parámetros)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "Falta documentNumber (DNI/CUIT) o fullName."
+			}
+		}
+	]}
+/>
 
 Permite consultar y verificar si un ciudadano o residente argentino ostenta la condición de **Persona Expuesta Políticamente (PEP)** por **DNI, CUIT o CUIL (`documentNumber` o `dni`)** o por **Nombre Completo (`fullName`)** conforme al marco regulatorio de la Unidad de Información Financiera:
 
@@ -28,170 +172,21 @@ Permite consultar y verificar si un ciudadano o residente argentino ostenta la c
 
 ## Referencia de API
 
-### Punto de acceso
-
-```http
-GET https://api.verifik.co/v2/ar/politically-exposed-persons
-```
-
-### Encabezados
-
-| Nombre | Valor |
-| :--- | :--- |
-| `Accept` | `application/json` |
-| `Authorization` | `Bearer <token>` |
-
-### Parámetros
-
-| Nombre | Tipo | Obligatorio | Descripción |
-| :--- | :--- | :--- | :--- |
-| `documentNumber` | string | Condicional | DNI, CUIT o CUIL argentino (ej. `12063372` o `22195694`). Obligatorio si se omite `fullName`. |
-| `dni` | string | Condicional | Sinónimo de `documentNumber`. |
-| `documentType` | string | No | Tipo de documento: `DNI` (predeterminado), `CUIT` o `CUIL`. |
-| `fullName` | string | Condicional | Nombre completo de la persona a consultar. Obligatorio si se omite el DNI. |
-| `includeFormer` | boolean | No | Incluye ex-funcionarios dentro de la ventana de 2 años tras cesar en funciones. Predeterminado: `true`. |
-| `force` | boolean | No | Omite el caché reciente y fuerza una consulta en tiempo real. |
-
----
-
-### Solicitud
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/ar/politically-exposed-persons",
-  params: {
-    documentNumber: "12063372",
-    includeFormer: true
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer SU_TOKEN_AQUI"
-  }
-};
-
-const response = await axios.request(options);
-console.log(response.data);
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/ar/politically-exposed-persons"
-params = {
-    "documentNumber": "12063372",
-    "includeFormer": "true"
-}
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer SU_TOKEN_AQUI"
-}
-
-response = requests.get(url, params=params, headers=headers)
-print(response.json())
-```
-
-</TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-<TabItem value="200-pep" label="200 (Coincidencia PEP)">
-
-```json
-{
-  "data": {
-    "documentType": "DNI",
-    "documentNumber": "12063372",
-    "fullName": "JAVIER GERARDO MILEI",
-    "isPep": true,
-    "isActivePep": true,
-    "isFormerPep": false,
-    "totalMatches": 1,
-    "categories": [
-      "PODER EJECUTIVO NACIONAL - PRESIDENCIA Y MINISTERIOS"
-    ],
-    "matches": [
-      {
-        "fullName": "JAVIER GERARDO MILEI",
-        "documentNumber": "12063372",
-        "entity": "PRESIDENCIA DE LA NACIÓN ARGENTINA",
-        "position": "PRESIDENTE DE LA NACIÓN",
-        "category": "PODER EJECUTIVO NACIONAL - PRESIDENCIA Y MINISTERIOS",
-        "isActive": true,
-        "isFormer": false,
-        "source": "Gobierno de la República Argentina / Presidencia"
-      }
-    ],
-    "regulation": {
-      "framework": "Resolución UIF N° 35/2023 / Decreto N° 823/2021",
-      "lookbackYears": 2,
-      "authority": "Unidad de Información Financiera (UIF Argentina)"
-    },
-    "valid": true
-  },
-  "signature": {
-    "dateTime": "November 4, 2026 8:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="200-clean" label="200 (Sin Coincidencias / No PEP)">
-
-```json
-{
-  "data": {
-    "documentType": "DNI",
-    "documentNumber": "35123456",
-    "fullName": "MARTIN FEDERICO SANCHEZ",
-    "isPep": false,
-    "isActivePep": false,
-    "isFormerPep": false,
-    "totalMatches": 0,
-    "categories": [],
-    "matches": [],
-    "regulation": {
-      "framework": "Resolución UIF N° 35/2023 / Decreto N° 823/2021",
-      "lookbackYears": 2,
-      "authority": "Unidad de Información Financiera (UIF Argentina)"
-    },
-    "valid": true
-  },
-  "signature": {
-    "dateTime": "November 4, 2026 8:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Faltan Parámetros)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "Falta documentNumber (DNI/CUIT) o fullName."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
-
 ### Notas
 
 - Herramienta reglamentaria de debida diligencia para bancos, fintechs, compañías de seguros y sujetos obligados ante la UIF Argentina.
 - Si `includeFormer=true`, los ex-funcionarios dentro de la ventana de 2 años se retornan con `isFormerPep: true` e `isPep: true`.
 - En modo Sandbox, los identificadores de prueba incluyen `12063372` (Poder Ejecutivo Nacional), `22195694` (Ministro de Economía) y `35123456` (Sin antecedentes PEP).
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/politically-exposed-persons
+```
+
+- Query params: `documentNumber`, `dni`, `documentType`, `fullName`, `includeFormer`, `force`
+
+</details>

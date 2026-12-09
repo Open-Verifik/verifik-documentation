@@ -3,110 +3,37 @@
 > 用 POST /v2/face-recognition/face-validation 检测人脸。image 必填。默认 min_score 为 0.5，search_mode 为 FAST。
 > Canonical docs: https://docs.verifik.co/verifik-zh/biometrics/face-validation/
 
-**人脸检测**是 `POST /v2/face-recognition/face-validation`，即检测引擎的别名。`image` 必填。若省略，本路由把 `min_score` 设为 `0.5`，把 `search_mode` 设为 `FAST`。实际载荷是 `face_count`、`faces`（含 `score` 和 `bbox`）、`imageDimensions` 和 `engine`。
-
-## 调用返回的内容
-
-- `face_count`
-- `faces[].score` 与 `faces[].bbox`
-- `imageDimensions` 与 `engine`
-
-## 使用场景
-
-- 活体检测前先数人脸。
-- 读取主脸的框。
-- 只有图像时使用默认分数和模式。
-
----
-
-## API 参考
-
 ### Endpoint
 
-```http
-POST https://api.verifik.co/v2/face-recognition/face-validation
-```
+**POST** `https://api.verifik.co/v2/face-recognition/face-validation`
 
-先读 `face_count`。`faces` 的每一项都有 `score` 和 `bbox`。`imageDimensions` 是解码后的宽和高。`engine` 是检测器名称。
+先读 face_count。faces 的每一项都有 score 和 bbox。imageDimensions 是解码后的宽和高。engine 是检测器名称。
 
 ### Headers
 
-| 名称 | 值 | 说明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | 请求格式 |
-| Accept | `application/json` | 响应格式 |
-| Authorization | `Bearer <token>` | 客户端 JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Body Parameters
 
-| 名称 | 类型 | 必填 | 示例 | 说明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `image` | string | **是** | `data:image/jpeg;base64,AAAA` | base64 或 data URI 的人脸图像。必填。 |
-| `min_score` | number | 否 | `0.5` | 可选。本路由默认填 `0.5`。 |
-| `search_mode` | string | 否 | `FAST` | 可选。本路由默认填 `FAST`。另一个值是 `ACCURATE`。 |
+| `image` | `string` | Yes | — | base64 或 data URI 的人脸图像。必填。 Example: `data:image/jpeg;base64,AAAA`. |
+| `minscore` | `number` | No | — | 可选。本路由默认填 0.5。 |
+| `searchmode` | `string` | No | — | 可选。本路由默认填 FAST。另一个值是 ACCURATE。 |
 
----
+### Example Request Body
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "POST",
-  url: "https://api.verifik.co/v2/face-recognition/face-validation",
-  headers: {
-    "Content-Type": "application/json",
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-  data: {
-    "image": "data:image/jpeg;base64,AAAA"
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "image": "data:image/jpeg;base64,AAAA"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/face-recognition/face-validation"
-headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-payload = {
-    "image": "data:image/jpeg;base64,AAAA",
-}
-
-response = requests.post(url, headers=headers, json=payload)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/face-recognition/face-validation" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>" \
-  -d '{"image":"data:image/jpeg;base64,AAAA"}'
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200（找到记录）
 
@@ -174,7 +101,23 @@ curl -X POST "https://api.verifik.co/v2/face-recognition/face-validation" \
 }
 ```
 
+**人脸检测**是 `POST /v2/face-recognition/face-validation`，即检测引擎的别名。`image` 必填。若省略，本路由把 `min_score` 设为 `0.5`，把 `search_mode` 设为 `FAST`。实际载荷是 `face_count`、`faces`（含 `score` 和 `bbox`）、`imageDimensions` 和 `engine`。
+
+## 调用返回的内容
+
+- `face_count`
+- `faces[].score` 与 `faces[].bbox`
+- `imageDimensions` 与 `engine`
+
+## 使用场景
+
+- 活体检测前先数人脸。
+- 读取主脸的框。
+- 只有图像时使用默认分数和模式。
+
 ---
+
+## API 参考
 
 ### 说明
 
@@ -196,3 +139,13 @@ curl -X POST "https://api.verifik.co/v2/face-recognition/face-validation" \
 | 未知的值 | `min_score: 0.8`, `search_mode: "ACCURATE"` | 使用你发送的分数和模式返回 200。 |
 
 401 when the bearer token is missing or rejected.
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/face-recognition/face-validation
+```
+
+- Body params: `image`, `minscore`, `searchmode`

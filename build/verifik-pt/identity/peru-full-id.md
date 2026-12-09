@@ -3,123 +3,36 @@
 > Verificação de identidade estendida para cidadãos peruanos com detalhes completos do DNI usando a API KYC da Verifik. Conecte-se a fontes oficiais e verifique dados detalhados de identidade em segundos.
 > Canonical docs: https://docs.verifik.co/verifik-pt/identity/peru-full-id/
 
-A API de verificação de identidade da Verifik permite realizar verificação de identidade estendida para cidadãos peruanos usando o número do DNI (*Documento Nacional de Identidad*). Foi projetada para automatizar seus processos de KYC (Know Your Customer), prevenir fraudes e garantir o cumprimento de todos os requisitos regulatórios sem esforço.
-
-Construímos esta integração para empresas que precisam de uma forma rápida, segura e automatizada de acessar informações pessoais estendidas, incluindo nome completo, estado civil, data de nascimento, detalhamento do endereço (departamento, província e distrito) e outros campos de identidade relacionados.
-
-**O cabeçalho Authorization é obrigatório para autenticar o acesso a essas informações com segurança.**
-
-## O que esta API valida?
-
-Nossa API conecta-se diretamente aos registros oficiais peruanos para validar:
-
--   **Nome completo e número do DNI**: suporta documentos do tipo *Documento Nacional de Identidad* (DNI).
--   **Correspondência de identidade**: confirma que o nome informado corresponde ao número do DNI.
--   **Dados pessoais estendidos**: retorna estado civil, data de nascimento, sexo, endereço, departamento, província e distrito.
--   **Componentes do nome**: retorna `firstName`, `lastName`, `paternalLastName`, `maternalLastName` e `arrayName`.
--   **Informações do documento**: retorna tipo e número do documento.
-
-Alguns campos estão sempre presentes na resposta, mas atualmente retornam a string `not_available` (não são omitidos): `photo`, `expeditionDate`, `expirationDate`, `ubigeoReniec` e `verificationDigit`. A foto não é oferecida atualmente neste endpoint.
-
-Ao validar esses elementos, você pode confiar que a pessoa com quem está negociando é real e possui um documento válido, reduzindo significativamente os riscos de personificação e fraude.
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v3/pe/cedula/extra
-```
+**GET** `https://api.verifik.co/v3/pe/cedula/extra`
 
-Retorna **dados DNI RENIEC estendidos** para cidadãos peruanos: nome completo, estado civil, data de nascimento, endereço (departamento, província e distrito) e outros campos de identidade relacionados. Envie `documentType=DNI` e o `documentNumber` de 8 dígitos.
+Retorna dados DNI RENIEC estendidos para cidadãos peruanos: nome completo, estado civil, data de nascimento, endereço (departamento, província e distrito) e outros campos de identidade relacionados. Envie documentType=DNI e o documentNumber de 8 dígitos.
 
-`photo`, `expeditionDate`, `expirationDate`, `ubigeoReniec` e `verificationDigit` estão incluídos na estrutura da resposta, mas atualmente retornam `not_available`.
+### Headers
 
-Os campos de endereço seguem a hierarquia oficial: departamento, província e distrito. `department` é o departamento ou a região (por exemplo `ANCASH` ou `LA LIBERTAD`). `province` é a província (por exemplo `HUAYLAS` ou `TRUJILLO`). `district` é o distrito (por exemplo `CARAZ`). Neste endpoint, `homeDistrict` tem o mesmo valor de `district`. `area` não é retornado.
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Cabeçalhos (Headers)
+### Query Parameters
 
-| Nome           | Valor               |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Tipo de documento. Valor permitido: DNI. |
+| `documentNumber` | `string` | Yes | — | Número de DNI de 8 dígitos (sem espaços). Example: `44868598`. |
 
-### Parâmetros
+### Example Query
 
-| Nome | Tipo | Obrigatório | Descrição | Exemplo |
-| ---- | ---- | ----------- | --------- | ------- |
-| `documentType` | string | **Sim** | Tipo de documento. Valor permitido: `DNI`. | `DNI` |
-| `documentNumber` | string | **Sim** | Número de DNI de 8 dígitos (sem espaços). | `44868598` |
-
-### Requisição (Request)
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v3/pe/cedula/extra',
-  params: {
-    documentType: 'DNI',
-    documentNumber: '44868598'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <seu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "DNI",
+  "documentNumber": "44868598"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v3/pe/cedula/extra?documentType=DNI&documentNumber=44868598"
-
-payload = {}
-headers = {
-  'Authorization': 'Bearer <token>'
-}
-
-response = requests.request("GET", url, headers=headers, data=payload)
-
-print(response.text)
-```
-
-#### Ruby
-
-```ruby
-require "uri"
-require "net/http"
-
-url = URI("https://api.verifik.co/v3/pe/cedula/extra?documentType=DNI&documentNumber=44868598")
-
-https = Net::HTTP.new(url.host, url.port)
-https.use_ssl = true
-
-request = Net::HTTP::Get.new(url)
-request["Authorization"] = "Bearer <token>"
-
-response = https.request(request)
-puts response.read_body
-```
-
-#### cURL
-
-```bash
-curl --location --request GET 'https://api.verifik.co/v3/pe/cedula/extra?documentType=DNI&documentNumber=44868598' \
---header 'Authorization: Bearer <token>'
-```
-
-### Resposta (Response)
+### Sample Responses
 
 #### 200
 
@@ -165,8 +78,8 @@ curl --location --request GET 'https://api.verifik.co/v3/pe/cedula/extra?documen
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -187,6 +100,26 @@ curl --location --request GET 'https://api.verifik.co/v3/pe/cedula/extra?documen
   "message": "documentType must be one of: [DNI]"
 }
 ```
+
+A API de verificação de identidade da Verifik permite realizar verificação de identidade estendida para cidadãos peruanos usando o número do DNI (*Documento Nacional de Identidad*). Foi projetada para automatizar seus processos de KYC (Know Your Customer), prevenir fraudes e garantir o cumprimento de todos os requisitos regulatórios sem esforço.
+
+Construímos esta integração para empresas que precisam de uma forma rápida, segura e automatizada de acessar informações pessoais estendidas, incluindo nome completo, estado civil, data de nascimento, detalhamento do endereço (departamento, província e distrito) e outros campos de identidade relacionados.
+
+**O cabeçalho Authorization é obrigatório para autenticar o acesso a essas informações com segurança.**
+
+## O que esta API valida?
+
+Nossa API conecta-se diretamente aos registros oficiais peruanos para validar:
+
+-   **Nome completo e número do DNI**: suporta documentos do tipo *Documento Nacional de Identidad* (DNI).
+-   **Correspondência de identidade**: confirma que o nome informado corresponde ao número do DNI.
+-   **Dados pessoais estendidos**: retorna estado civil, data de nascimento, sexo, endereço, departamento, província e distrito.
+-   **Componentes do nome**: retorna `firstName`, `lastName`, `paternalLastName`, `maternalLastName` e `arrayName`.
+-   **Informações do documento**: retorna tipo e número do documento.
+
+Alguns campos estão sempre presentes na resposta, mas atualmente retornam a string `not_available` (não são omitidos): `photo`, `expeditionDate`, `expirationDate`, `ubigeoReniec` e `verificationDigit`. A foto não é oferecida atualmente neste endpoint.
+
+Ao validar esses elementos, você pode confiar que a pessoa com quem está negociando é real e possui um documento válido, reduzindo significativamente os riscos de personificação e fraude.
 
 ### Campos da resposta
 
@@ -230,3 +163,13 @@ Nosso serviço é monitorado 24/7 quanto à disponibilidade e oferece controles 
 
 A Verifik é uma plataforma líder em verificação de identidade, conformidade e prevenção de fraude em toda a América Latina.
 Nossas APIs automatizam processos de KYC, KYB, AML e validação biométrica, conectando empresas a fontes de dados oficiais na Colômbia, México, Peru, Chile, Uruguai, Argentina, Brasil e além.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/pe/cedula/extra
+```
+
+- Query params: `documentType`, `documentNumber`

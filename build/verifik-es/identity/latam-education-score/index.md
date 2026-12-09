@@ -3,109 +3,41 @@
 > Puntúa grados y licencias profesionales de Colombia, Perú, Panamá, México o Chile. country es obligatorio más una identidad.
 > Canonical docs: https://docs.verifik.co/verifik-es/identity/latam-education-score/
 
-El **score de educación** reúne grados universitarios y licencias profesionales en un puntaje para `CO`, `PE`, `PA`, `MX` o `CL` (se aceptan los nombres de país en inglés). `country` es obligatorio. También debe enviar una identidad: `documentNumber`, `licenseNumber`, `fullName`, o `firstName` y `lastName`. Un 409 trae `{ "validationError": "..." }`, no `MissingParameter`. Un país no soportado también es 409.
-
-## Qué devuelve la llamada
-
-- `educationScore` y `educationTier`
-- `highestLevel` y `hasActiveLicense`
-- `credentials` y `checkedSources`
-
-## Casos de uso
-
-- Ordene una contratación entre fuentes de grado y licencia.
-- Exija un país antes de puntuar.
-- Lea las sanciones como una baja del puntaje.
-
----
-
-## Referencia de la API
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/score/education
-```
+**GET** `https://api.verifik.co/v2/score/education`
 
-La respuesta incluye `educationScore` de 0 a 100, `educationTier`, `highestLevel`, `hasActiveLicense`, `hasSanctions` y `credentials`.
+La respuesta incluye educationScore de 0 a 100, educationTier, highestLevel, hasActiveLicense, hasSanctions y credentials.
 
 ### Headers
 
-| Nombre | Valor | Descripción |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato de la solicitud |
-| Accept | `application/json` | Formato de la respuesta |
-| Authorization | `Bearer <tu_token>` | JWT del cliente |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <tutoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Nombre | Tipo | Requerido | Ejemplo | Descripción |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `country` | string | **Sí** | `CO` | Obligatorio. `CO`, `PE`, `PA`, `MX`, `CL`, o el nombre en inglés `COLOMBIA`, `PERU`, `PANAMA`, `MEXICO`, `CHILE`. |
-| `documentNumber` | string | **Condicional** | `80123456` | Se requiere una identidad: este número, `licenseNumber`, `fullName`, o `firstName` y `lastName` juntos. |
-| `licenseNumber` | string | **Condicional** | `AN205-27910` | Matrícula profesional. Cuenta como la identidad obligatoria. |
-| `fullName` | string | **Condicional** | `ANA PEREZ` | Nombre completo. Cuenta como la identidad obligatoria. |
+| `country` | `string` | Yes | — | Obligatorio. CO, PE, PA, MX, CL, o el nombre en inglés COLOMBIA, PERU, PANAMA, MEXICO, CHILE. |
+| `documentNumber` | `string` | Conditional | — | Se requiere una identidad: este número, licenseNumber, fullName, o firstName y lastName juntos. Example: `80123456`. |
+| `licenseNumber` | `string` | Conditional | — | Matrícula profesional. Cuenta como la identidad obligatoria. Example: `AN205-27910`. |
+| `fullName` | `string` | Conditional | — | Nombre completo. Cuenta como la identidad obligatoria. Example: `ANA PEREZ`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/score/education",
-  params: {
-    country: "CO",
-    documentNumber: "80123456",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "country": "CO",
+  "documentNumber": "80123456",
+  "licenseNumber": "AN205-27910",
+  "fullName": "ANA PEREZ"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/score/education"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "country": "CO",
-    "documentNumber": "80123456",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/score/education?country=CO&documentNumber=80123456" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Registro encontrado)
 
@@ -163,7 +95,23 @@ curl -X GET "https://api.verifik.co/v2/score/education?country=CO&documentNumber
 }
 ```
 
+El **score de educación** reúne grados universitarios y licencias profesionales en un puntaje para `CO`, `PE`, `PA`, `MX` o `CL` (se aceptan los nombres de país en inglés). `country` es obligatorio. También debe enviar una identidad: `documentNumber`, `licenseNumber`, `fullName`, o `firstName` y `lastName`. Un 409 trae `{ "validationError": "..." }`, no `MissingParameter`. Un país no soportado también es 409.
+
+## Qué devuelve la llamada
+
+- `educationScore` y `educationTier`
+- `highestLevel` y `hasActiveLicense`
+- `credentials` y `checkedSources`
+
+## Casos de uso
+
+- Ordene una contratación entre fuentes de grado y licencia.
+- Exija un país antes de puntuar.
+- Lea las sanciones como una baja del puntaje.
+
 ---
+
+## Referencia de la API
 
 ### Notas
 
@@ -185,3 +133,13 @@ curl -X GET "https://api.verifik.co/v2/score/education?country=CO&documentNumber
 | Valor desconocido | `country: "US"`, `documentNumber: "1"` | 409 si el código de país no está soportado. |
 
 401 when the bearer token is missing or rejected.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/score/education
+```
+
+- Query params: `country`, `documentNumber`, `licenseNumber`, `fullName`

@@ -4,22 +4,120 @@ title: "Global - Teléfono Social"
 description: "Presencia en línea de un número telefónico a nivel mundial vía GET o POST /v2/look-ups/phone-social: los servicios en línea donde está registrado. Precio fijo por consulta exitosa."
 sidebar_label: "🌐 Teléfono Social"
 slug: /identity/phone-social
+hide_table_of_contents: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Global - Teléfono Social
 
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/look-ups/phone-social"
+	title="Global - Teléfono Social"
+	summary="El servicio Teléfono Social devuelve los servicios en línea (mensajería, redes sociales, comercio y similares) en los que está registrado un número telefónico. No devuelve nombre del titular, género, direcciones ni detalles de línea. Envíe countryCode (código de llamada numérico) y phone (número nacional, sin prefijo de país) por GET (…"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "countryCode",
+			"type": "string",
+			"required": true,
+			"description": "Código de llamada numérico, no ISO2. Ejemplo: 57 para Colombia, 1 para Estados Unidos.",
+			"example": "57"
+		},
+		{
+			"name": "phone",
+			"type": "string",
+			"required": true,
+			"description": "Número nacional de la línea a consultar, sin prefijo de país, espacios ni puntuación.",
+			"example": "3006094511"
+		}
+	]}
+	sampleQuery={{"countryCode":"57","phone":"3006094511"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"countryCode": "57",
+					"internetAddresses": [
+						{
+							"caption": null,
+							"id": "whatsapp",
+							"service": "whatsapp",
+							"type": "internet"
+						},
+						{
+							"caption": null,
+							"id": "amazon",
+							"service": "amazon",
+							"type": "internet"
+						}
+					],
+					"phone": "3006094511",
+					"phones": [
+						{
+							"countryCode": "CO",
+							"dialingCode": 57,
+							"e164Format": "+573006094511",
+							"nationalFormat": "3006094511"
+						}
+					],
+					"registeredServicesCount": 2
+				},
+				"signature": {
+					"dateTime": "March 13, 2024 10:48 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409 (Parámetros Faltantes)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "countryCode|phone is missing"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 (Origen no disponible)",
+			"body": {
+				"code": "Conflict",
+				"message": "Endpoint out of service."
+			}
+		}
+	]}
+/>
+
 ## Referencia de API
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/look-ups/phone-social
-```
-
-El servicio Teléfono Social devuelve los **servicios en línea** (mensajería, redes sociales, comercio y similares) en los que está registrado un número telefónico. **No** devuelve nombre del titular, género, direcciones ni detalles de línea. Envíe **`countryCode`** (código de llamada numérico) y **`phone`** (número nacional, sin prefijo de país) por **GET** (query) o **POST** (cuerpo JSON).
 
 #### Precio
 
@@ -36,123 +134,6 @@ El servicio Teléfono Social devuelve los **servicios en línea** (mensajería, 
 
 Los precios por plan están en la página de precios de su panel.
 
-### Headers
-
-| Nombre         | Valor              |
-| -------------- | ------------------ |
-| Content-Type   | `application/json` |
-| Authorization  | `Bearer <token>`   |
-
-### Parámetros
-
-| Nombre          | Tipo   | Requerido | Descripción                                                                 |
-| --------------- | ------ | --------- | --------------------------------------------------------------------------- |
-| `countryCode`   | string | Sí        | Código de llamada numérico, no ISO2. Ejemplo: `57` para Colombia, `1` para Estados Unidos. |
-| `phone`         | string | Sí        | Número nacional de la línea a consultar, sin prefijo de país, espacios ni puntuación. |
-
-### Solicitud
-
-<Tabs>
-<TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/look-ups/phone-social",
-  params: { countryCode: "57", phone: "3006094511" },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ""
-headers = {"Authorization": "Bearer <tu_token>"}
-conn.request("GET", "/v2/look-ups/phone-social?countryCode=57&phone=3006094511", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-</TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-<TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "countryCode": "57",
-    "internetAddresses": [
-      { "caption": null, "id": "whatsapp", "service": "whatsapp", "type": "internet" },
-      { "caption": null, "id": "amazon", "service": "amazon", "type": "internet" }
-    ],
-    "phone": "3006094511",
-    "phones": [
-      { "countryCode": "CO", "dialingCode": 57, "e164Format": "+573006094511", "nationalFormat": "3006094511" }
-    ],
-    "registeredServicesCount": 2
-  },
-  "signature": {
-    "dateTime": "March 13, 2024 10:48 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="409-1" label="409 (Parámetros Faltantes)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "countryCode|phone is missing"
-}
-```
-
-</TabItem>
-<TabItem value="409-2" label="409 (Origen no disponible)">
-
-```json
-{
-  "code": "Conflict",
-  "message": "Endpoint out of service."
-}
-```
-
-</TabItem>
-</Tabs>
-
 ### Notas
 
 - Se admiten **GET** y **POST**. POST envía los mismos campos en el cuerpo JSON.
@@ -162,3 +143,16 @@ print(data.decode("utf-8"))
 - **Precio fijo** por consulta exitosa. Un **404** significa que no se encontró nada y **nunca se cobra**.
 - La solicitud responde en 55 segundos. Una consulta lenta devuelve **409** con `Endpoint timed out, try again later.` y no se cobra.
 - Este endpoint **no** demuestra que quien llama posee el aparato. Para verificación OTP, use [Validaciones de Teléfono](/verifik-es/resources/validaciones-telefono).
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/look-ups/phone-social
+```
+
+- Query params: `countryCode`, `phone`
+
+</details>
