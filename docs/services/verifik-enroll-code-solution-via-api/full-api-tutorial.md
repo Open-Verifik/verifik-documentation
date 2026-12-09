@@ -140,7 +140,7 @@ All API endpoints return standardized error responses:
 ## Testing
 
 Use our sandbox environment for testing:
-- **Base URL**: `https://api-sandbox.verifik.co/v2/`
+- **Base URL**: `https://sandbox-api.verifik.co/v2/`
 - **Test Data**: Use provided test phone numbers and emails
 - **No Charges**: Sandbox usage doesn't count against your credits
 
