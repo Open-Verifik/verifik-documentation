@@ -1,11 +1,11 @@
 # Docs i18n — canonical endpoint inventory
 
-Generated: 2026-12-09T21:08:09.828Z
+Generated: 2026-12-09T21:13:23.455Z
 
-- **Files scanned:** 816
+- **Files scanned:** 810
 - **Unique endpoint URLs:** 514
 - **Duplicate URL groups (SEO / aliases):** 48
-- **Docs without `### Endpoint` block:** 238
+- **Docs without `### Endpoint` block:** 232
 
 ## Summary by priority (canonical primary path only)
 
@@ -733,12 +733,6 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `changelog/index.mdx`
 - `check-list/check-list-api-companion.mdx`
 - `check-list/check-list.mdx`
-- `compensar/COMPENSAR_API_REFERENCE.md`
-- `compensar/COMPENSAR_COMPLIANCE_MATRIX.md`
-- `compensar/COMPENSAR_EXECUTIVE_SUMMARY.md`
-- `compensar/COMPENSAR_FLOW_DIAGRAMS.md`
-- `compensar/COMPENSAR_PROPOSAL.md`
-- `compensar/COMPENSAR_README.md`
 - `demos/index.mdx`
 - `driver-validation/driver-verification.md`
 - `examples.mdx`

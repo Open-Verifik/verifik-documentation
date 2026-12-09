@@ -3,7 +3,7 @@
  * Generates `src/data/ask-ai-index.json` for the client-side "Ask Verifik AI" (Cmd+I) drawer.
  *
  * Scans canonical English documentation referenced by `sidebars.js` (plus key hub docs),
- * excludes legacy duplicates, drafts, compensar proposals, and unlisted LSE integration pages,
+ * excludes legacy duplicates, drafts, and unlisted LSE integration pages,
  * and merges country/category coverage from `src/data/smartcheck-coverage.json`.
  *
  * Target output size: ~180–340 KB for instant (<10ms) client-side scoring and synthesis.
@@ -21,7 +21,6 @@ const OUT_PATH = path.join(ROOT, "src", "data", "ask-ai-index.json");
 const EXTS = [".mdx", ".md"];
 const SKIP_PATH_SUBSTRINGS = [
 	"london-stock-exchange-integration",
-	"compensar/",
 	"endpoint-doc-index",
 ];
 
