@@ -4,7 +4,7 @@
 > Canonical docs: https://docs.verifik.co/services/background-check/
 
 > **INFO: SmartCheck Integration**
-Screen candidates, vendors, and business partners across multi-jurisdiction databases directly from the **SmartCheck** dashboard at [ai.verifik.co](https://ai.verifik.co) or automate high-volume screenings via [SmartBatch](/smart-batch).
+Screen candidates, vendors, and business partners across multi-jurisdiction databases directly from the **SmartCheck** API Playground at [ai.verifik.co/postman](https://ai.verifik.co/postman) or automate high-volume screenings via [SmartBatch](/smart-batch).
 
 Verifik's **Background Check** suite provides instant, automated screening across official criminal, judicial, disciplinary, fiscal, and international watchlist records. Designed for compliance teams, fintechs, employers, and gig-economy platforms, our APIs enable real-time risk mitigation and regulatory compliance.
 

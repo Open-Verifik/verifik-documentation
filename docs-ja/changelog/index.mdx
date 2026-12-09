@@ -1,0 +1,94 @@
+---
+id: index
+title: "API & MCP 変更履歴"
+description: "Verifik API、書類真贋判定、生体認証、SmartReports、SmartAccess OIDC/パスキー、Verifik MCP、および国別カバレッジのリリース履歴。"
+slug: /changelog
+---
+
+export const Tag = ({ kind, children }) => {
+  const palettes = {
+    api: { accent: "#3b82f6", bg: "rgba(59, 130, 246, 0.14)", border: "rgba(59, 130, 246, 0.34)" },
+    biometrics: { accent: "#10b981", bg: "rgba(16, 185, 129, 0.14)", border: "rgba(16, 185, 129, 0.34)" },
+    liveness: { accent: "#8b5cf6", bg: "rgba(139, 92, 246, 0.15)", border: "rgba(139, 92, 246, 0.36)" },
+    mcp: { accent: "#f59e0b", bg: "rgba(245, 158, 11, 0.14)", border: "rgba(245, 158, 11, 0.36)" },
+    coverage: { accent: "#0ea5e9", bg: "rgba(14, 165, 233, 0.14)", border: "rgba(14, 165, 233, 0.34)" },
+  };
+  const pal = palettes[kind] || palettes.api;
+  return (
+    <span
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        padding: "0.14rem 0.55rem",
+        marginRight: "0.4rem",
+        marginBottom: "0.35rem",
+        borderRadius: "999px",
+        border: `1px solid ${pal.border}`,
+        background: pal.bg,
+        color: `color-mix(in srgb, ${pal.accent} 70%, var(--ifm-heading-color))`,
+        fontSize: "0.72rem",
+        fontWeight: 750,
+        letterSpacing: "0.03em",
+        textTransform: "uppercase",
+        verticalAlign: "middle",
+      }}
+    >
+      {children}
+    </span>
+  );
+};
+
+# API & MCP 変更履歴
+
+Verifik プラットフォームで公開された新しい検証エンドポイント、生体なりすまし防止アップデート、SmartReports 機能、AI エージェントツールを追跡できます。
+
+---
+
+## 2026-12 — Agent-Native Docs, Skills, 7-Locale Workbench & Calibration Lab
+
+<Tag kind="mcp">MCP</Tag>
+<Tag kind="liveness">Document Liveness</Tag>
+<Tag kind="api">API</Tag>
+
+- **Agent-Native Docs**: [`skill.md`](pathname:///skill.md), [`llms.txt`](pathname:///llms.txt), [`openapi.json`](pathname:///openapi.json), [Agent Skills](/verifik-ja/ai/skills/).
+- **Biometrics, HumanID, Document Liveness & OCR Hub**: [Biometrics Hub](/verifik-ja/biometrics/) + full CRUD APIs.
+- **Interactive Calibration Lab**: [Demos & Simulators](/verifik-ja/demos/).
+- **SmartCheck Coverage**: [SmartCheck](/verifik-ja/smartcheck/).
+
+---
+
+## 2026-12 — Document Liveness v2 & Free AI Forensic Analysis
+
+<Tag kind="liveness">Document Liveness</Tag>
+<Tag kind="biometrics">Biometrics</Tag>
+<Tag kind="api">API</Tag>
+
+- `POST /v2/document-liveness` (Screen Replay, Printed Copy, Portrait Substitution, Digital Manipulation): [Create a Document Liveness Validation](/verifik-ja/resources/create-a-document-liveness/).
+- `SOFT` (`0.35`) / `REGULAR` (`0.50`) / `HARD` (`0.70`) calibrations + `includeForensicReport` (`$0.00` extra) + zero billing on `4xx`/`503`/timeout.
+
+---
+
+## 2026-11 — SmartReports Headless Run API & Puppeteer PDF Engine
+
+<Tag kind="api">API</Tag>
+<Tag kind="coverage">Country Coverage</Tag>
+
+- `POST /v2/smart-reports/run`: [Run a Smart Report](/verifik-ja/smart-reports/run-a-smart-report/).
+
+---
+
+## 2026-10 — Verifik Public MCP Server (`mcp.verifik.co`) & `@verifik/mcp`
+
+<Tag kind="mcp">MCP</Tag>
+<Tag kind="api">API</Tag>
+
+- Hosted Streamable HTTP (`https://mcp.verifik.co/mcp`) & local stdio (`npx -y @verifik/mcp`): [AI & MCP](/verifik-ja/ai/mcp/).
+
+---
+
+## 2026-09 — SmartAccess OIDC Provider, FIDO2 Passkeys & TOTP MFA
+
+<Tag kind="api">API</Tag>
+<Tag kind="biometrics">Biometrics</Tag>
+
+- [OIDC & JWKS](/verifik-ja/access/oidc-and-jwks/) · [Passkeys, Magic Links & TOTP MFA](/verifik-ja/access/passkeys-magic-links-mfa/) · [Users, Sessions & Webhooks](/verifik-ja/access/users-sessions-webhooks/).

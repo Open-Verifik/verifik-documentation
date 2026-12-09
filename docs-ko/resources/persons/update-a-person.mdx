@@ -1,0 +1,89 @@
+---
+id: update-a-person
+title: Update a Person
+description: Update an existing person record in the facial recognition system
+slug: /resources/persons/update-a-person
+hide_table_of_contents: true
+keywords:
+  - 'v2/face-recognition/persons/{id}'
+  - 'PUT /v2/face-recognition/persons/{id}'
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Update a Person
+
+<ApiEndpointWorkbench
+	method="PUT"
+	baseUrl="https://api.verifik.co"
+	path="/v2/face-recognition/persons/{id}"
+	title="Update a Person"
+	summary="Partially update an existing enrolled person by MongoDB _id. Send only the fields you want to change; sending images replaces the entire enrolled face set."
+	badges={[
+		{ label: "Partial updates supported", tone: "info" },
+		{ label: "images[] replaces enrolled poses", tone: "warning" },
+	]}
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "Request body encoding." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+	]}
+	pathParams={[
+		{ name: "id", type: "string", required: true, example: "person_123456789", description: "Person MongoDB `_id`." },
+	]}
+	bodyParams={[
+		{ name: "name", type: "string", required: false, example: "John Doe Updated", description: "Full name (digits may be stripped server-side)." },
+		{ name: "images", type: "string[]", required: false, description: "1–3 raw base64 face images. **Replaces** every enrolled face with this set (does not append)." },
+		{ name: "gender", type: "string", required: false, enum: ["M", "F"], example: "M", description: "Gender code (`M` or `F`)." },
+		{ name: "date_of_birth", type: "string", required: false, example: "1990-01-15", description: "ISO 8601 date (`YYYY-MM-DD`)." },
+		{ name: "nationality", type: "string", required: false, example: "US", description: "Nationality or country code." },
+		{ name: "collections", type: "string[]", required: false, description: "Collection IDs to associate with the person." },
+		{ name: "notes", type: "string", required: false, example: "Updated VIP customer", description: "Free-form notes." },
+	]}
+	sampleParams={{ id: "person_123456789" }}
+	sampleBody={{ name: "John Doe Updated", gender: "M", notes: "Updated VIP customer" }}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Updated person object.",
+			body: {
+				id: "PU4R2",
+				data: {
+					_id: "person_123456789",
+					name: "John Doe Updated",
+					gender: "M",
+					date_of_birth: { year: 1990, month: 1, day: 15 },
+					nationality: "US",
+					collections: ["collection_123456789"],
+					notes: "Updated VIP customer",
+					status: "active",
+					updatedAt: "2024-01-16T14:20:00.000Z",
+				},
+				signature: { message: "Certified by Verifik.co", dateTime: "December 9, 2026 3:00 PM" },
+			},
+		},
+		{ status: 404, id: "404", label: "404 Not Found", body: { error: "Person not found", message: "PERSON_NOT_FOUND" } },
+		{ status: 412, id: "412", label: "412 Base64 Required", body: { message: "only_images_in_base64", code: "ERROR" } },
+		{ status: 409, id: "409", label: "409 MissingParameter", body: { message: "Validation message or missing field", code: "MissingParameter" } },
+	]}
+/>
+
+## Notes
+
+- Partial updates are supported: omit fields to leave them unchanged.
+- Sending `images` **replaces** all enrolled poses; include existing poses alongside new ones if you want to keep both.
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+PUT https://api.verifik.co/v2/face-recognition/persons/{id}
+```
+
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Path params: `id` (required). Optional body: `name`, `images`, `gender`, `date_of_birth`, `nationality`, `collections`, `notes`.
+
+</details>

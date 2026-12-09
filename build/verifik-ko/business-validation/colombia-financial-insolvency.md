@@ -3,106 +3,39 @@
 > 금융감독원 회생·청산 기록을 대조합니다. 단순 미검출은 inConcordatoOrLiquidation이 false인 HTTP 200입니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/business-validation/colombia-financial-insolvency/
 
-**금융 회생** 조회는 Superintendencia Financiera의 회생·청산 행을 읽습니다. NIT 또는 이름을 보냅니다. 절차가 있을 때만 `inConcordatoOrLiquidation`이 true입니다. 절차가 없어도 HTTP 200이고 플래그는 false입니다. 이 경로는 그 단순 미검출에 404를 쓰지 않습니다.
-
-## 응답에 포함되는 값
-
-- `inConcordatoOrLiquidation`
-- `status`와 `entityType`
-- 단순 미검출이면 빈 `matches`
-
-## 사용 사례
-
-- 이미 청산 중인 금융회사의 온보딩을 멈춥니다.
-- 깨끗한 금융 조회를 200으로 보관합니다.
-- NIT 또는 법인명으로 검색합니다.
-
----
-
-## API 레퍼런스
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/superfinanciera/concordatos
-```
+**GET** `https://api.verifik.co/v2/co/superfinanciera/concordatos`
 
-일치에는 `status`, `entityType`, true인 `inConcordatoOrLiquidation`이 있습니다. 단순 미검출은 HTTP 200이고 플래그는 false입니다.
+일치에는 status, entityType, true인 inConcordatoOrLiquidation이 있습니다. 단순 미검출은 HTTP 200이고 플래그는 false입니다.
 
 ### Headers
 
-| 이름 | 값 | 설명 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | 요청 형식 |
-| Accept | `application/json` | 응답 형식 |
-| Authorization | `Bearer <token>` | 클라이언트 JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 이름 | 유형 | 필수 | 예시 | 설명 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **조건부** | `900123456` | NIT 또는 번호. 별칭 `nit`. 이름이 없으면 필수. |
-| `businessName` | string | **조건부** | `EJEMPLO SAS` | 이름. 별칭 `companyName`, `fullName`. 번호가 없으면 필수. |
-| `documentType` | string | 아니오 | `NIT` | 선택: `NIT`, `CC`, `CE`, `PAS`, `TI`. |
+| `documentNumber` | `string` | Conditional | — | NIT 또는 번호. 별칭 nit. 이름이 없으면 필수. Example: `900123456`. |
+| `businessName` | `string` | Conditional | — | 이름. 별칭 companyName, fullName. 번호가 없으면 필수. Example: `EJEMPLO SAS`. |
+| `documentType` | `string` | No | — | 선택: NIT, CC, CE, PAS, TI. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/superfinanciera/concordatos",
-  params: {
-    documentNumber: "860000001",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentNumber": "860000001",
+  "businessName": "EJEMPLO SAS",
+  "documentType": "NIT"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/superfinanciera/concordatos"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "860000001",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/superfinanciera/concordatos?documentNumber=860000001" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (레코드 있음)
 
@@ -166,7 +99,23 @@ curl -X GET "https://api.verifik.co/v2/co/superfinanciera/concordatos?documentNu
 }
 ```
 
+**금융 회생** 조회는 Superintendencia Financiera의 회생·청산 행을 읽습니다. NIT 또는 이름을 보냅니다. 절차가 있을 때만 `inConcordatoOrLiquidation`이 true입니다. 절차가 없어도 HTTP 200이고 플래그는 false입니다. 이 경로는 그 단순 미검출에 404를 쓰지 않습니다.
+
+## 응답에 포함되는 값
+
+- `inConcordatoOrLiquidation`
+- `status`와 `entityType`
+- 단순 미검출이면 빈 `matches`
+
+## 사용 사례
+
+- 이미 청산 중인 금융회사의 온보딩을 멈춥니다.
+- 깨끗한 금융 조회를 200으로 보관합니다.
+- NIT 또는 법인명으로 검색합니다.
+
 ---
+
+## API 레퍼런스
 
 ### 참고
 
@@ -188,3 +137,13 @@ curl -X GET "https://api.verifik.co/v2/co/superfinanciera/concordatos?documentNu
 | 알 수 없는 값 | `documentNumber: "800000111"` | inConcordatoOrLiquidation가 false인 200. 단순 미검출은 404가 아닙니다. |
 
 401 when the bearer token is missing or rejected.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/superfinanciera/concordatos
+```
+
+- Query params: `documentNumber`, `businessName`, `documentType`

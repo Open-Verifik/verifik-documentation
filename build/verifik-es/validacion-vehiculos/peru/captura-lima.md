@@ -5,99 +5,34 @@
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/pe/vehiculo/captura-lima
-```
+**GET** `https://api.verifik.co/v2/pe/vehiculo/captura-lima`
 
-Consulta en el SAT de Lima si una **`placa`** tiene orden de captura en la provincia de Lima. Una placa sin orden es una respuesta exitosa: `hasCaptureOrder` es `false` y `orders` queda vacío. Cuando hay orden, `message` trae el texto oficial del SAT y cada elemento de `orders` incluye `concept`, `amount` en soles, `period` y `documentNumber`. `status` se llena solo cuando el SAT lo envía. `columns` conserva las etiquetas originales de la fuente cuando el formulario público las trae.
+Consulta en el SAT de Lima si una placa tiene orden de captura en la provincia de Lima. Una placa sin orden es una respuesta exitosa: hasCaptureOrder es false y orders queda vacío. Cuando hay orden, message trae el texto oficial del SAT y cada elemento de orders incluye concept, amount en soles, period y documentNumber. status se llena…
 
-### Encabezados
+### Headers
 
-| Nombre          | Valor              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre    | Tipo   | Requerido | Descripción                                                                 | Ejemplo  |
-| ------- | ------ | -------- | --------------------------------------------------------------------------- | -------- |
-| `plate` | string | Sí      | Placa del vehículo, de 5 a 8 letras o dígitos, sin espacios. `F1E120` tiene orden. `V0R660` no.  | `F1E120` |
-| `force` | boolean | No      | Opcional. Envía `true` o `1` para omitir el resultado guardado y consultar de nuevo al SAT.  | `true` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Placa del vehículo, de 5 a 8 letras o dígitos, sin espacios. F1E120 tiene orden. V0R660 no. |
+| `force` | `boolean` | No | — | Opcional. Envía true o 1 para omitir el resultado guardado y consultar de nuevo al SAT. |
 
-### Solicitud
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/pe/vehiculo/captura-lima',
-  params: { plate: 'F1E120' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <tu_token>',
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "plate": "F1E120",
+  "force": "true"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>",
-}
-conn.request("GET", "/v2/pe/vehiculo/captura-lima?plate=F1E120", headers=headers)
-res = conn.getresponse()
-print(res.read().decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(
-  url: URL(string: "https://api.verifik.co/v2/pe/vehiculo/captura-lima?plate=F1E120")!,
-  timeoutInterval: Double.infinity
-)
-request.httpMethod = "GET"
-request.setValue("application/json", forHTTPHeaderField: "Accept")
-request.setValue("Bearer <tu_token>", forHTTPHeaderField: "Authorization")
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else { return }
-  print(String(data: data, encoding: .utf8)!)
-}
-task.resume()
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/pe/vehiculo/captura-lima?plate=F1E120');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setHeader('Accept', 'application/json');
-$request->setHeader('Authorization', 'Bearer <tu_token>');
-$response = $request->send();
-echo $response->getBody();
-```
-
-### Respuesta
+### Sample Responses
 
 #### Sin orden
 
@@ -170,3 +105,13 @@ echo $response->getBody();
 - `F1E120` tiene orden de captura. `V0R660` no.
 - Si no se puede consultar el SAT, la API responde **409** con `Endpoint_out_of_service`.
 - En **modo sandbox**, `ABC10001` tiene orden de captura y `ABC10002` no.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pe/vehiculo/captura-lima
+```
+
+- Query params: `plate`, `force`

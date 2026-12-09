@@ -3,119 +3,36 @@
 > Consulte o registro nacional de bloqueio de carteira de motorista do Registro Civil chileno por RUN: verifique se a CNH está bloqueada, nome do titular e detalhes do bloqueio para conformidade de frota e KYC.
 > Canonical docs: https://docs.verifik.co/verifik-pt/driver-validation/chile-driver-license-block/
 
-Consulte o registro nacional de bloqueio de carteira de motorista do **Servicio de Registro Civil e Identificación** por RUN.
-
-Diferente dos portais municipais que cobrem apenas uma comuna, este endpoint oferece **cobertura nacional** sobre bloqueios e suspensões de habilitação determinadas por tribunais ou autoridades civis em todo o Chile.
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/cl/driver-license/block
-```
+**GET** `https://api.verifik.co/v2/cl/driver-license/block`
 
-### Cabeçalhos
+Consulte o registro nacional de bloqueio de carteira de motorista do Registro Civil chileno por RUN: verifique se a CNH está bloqueada, nome do titular e detalhes do bloqueio para conformidade de frota e KYC.
 
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+### Headers
 
-### Parâmetros
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| Nome | Tipo | Obrigatório | Descrição | Exemplo |
-| --- | ---- | ----------- | --------- | ------- |
-| `documentNumber` | string | **Sim** | RUN chileno com dígito verificador (DV). Pontos e traços opcionais (`18.347.440-5` ou `18347440-5`). O dígito verificador deve ser válido. | `18347440-5` |
-| `force` | boolean | Não | Booleano opcional ou `1`/`true` para ignorar o cache do servidor e consultar a fonte oficial. | `false` |
+### Query Parameters
 
-### Requisição
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | RUN chileno com dígito verificador (DV). Pontos e traços opcionais (18.347.440-5 ou 18347440-5). O dígito verificador deve ser válido. |
+| `force` | `boolean` | No | — | Booleano opcional ou 1/true para ignorar o cache do servidor e consultar a fonte oficial. Example: `false`. |
 
-#### JavaScript
+### Example Query
 
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/cl/driver-license/block',
-  params: {
-    documentNumber: '18347440-5'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response?.data || error.message);
+```json
+{
+  "documentNumber": "18347440-5",
+  "force": "false"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/cl/driver-license/block"
-params = {"documentNumber": "18347440-5"}
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <token>"
-}
-
-response = requests.get(url, params=params, headers=headers)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/cl/driver-license/block?documentNumber=18347440-5" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <token>"
-```
-
-#### PHP
-
-```php
-<?php
-$curl = curl_init();
-
-curl_setopt_array($curl, array(
-  CURLOPT_URL => "https://api.verifik.co/v2/cl/driver-license/block?documentNumber=18347440-5",
-  CURLOPT_RETURNTRANSFER => true,
-  CURLOPT_HTTPHEADER => array(
-    "Accept: application/json",
-    "Authorization: Bearer <token>"
-  ),
-));
-
-$response = curl_exec($curl);
-curl_close($curl);
-echo $response;
-?>
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/cl/driver-license/block?documentNumber=18347440-5")!)
-request.httpMethod = "GET"
-request.setValue("application/json", forHTTPHeaderField: "Accept")
-request.setValue("Bearer <token>", forHTTPHeaderField: "Authorization")
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  if let data = data {
-    print(String(data: data, encoding: .utf8)!)
-  }
-}
-task.resume()
-```
-
-### Resposta
+### Sample Responses
 
 #### 200 (Sem bloqueio)
 
@@ -170,8 +87,6 @@ task.resume()
 }
 ```
 
-Um código **404** significa que o RUN consultado não possui registro de carteira de motorista na base do Registro Civil.
-
 #### 409 (Dígito verificador inválido)
 
 ```json
@@ -180,8 +95,6 @@ Um código **404** significa que o RUN consultado não possui registro de cartei
   "message": "documentNumber has a check digit (DV) that does not match the RUN/RUT. Send the number with the correct check digit, or without it."
 }
 ```
-
-Quando um dígito verificador informado falha na validação Módulo 11, a API retorna `409` sem cobrança de créditos.
 
 #### 409 (Dígito verificador ausente)
 
@@ -192,6 +105,10 @@ Quando um dígito verificador informado falha na validação Módulo 11, a API r
 }
 ```
 
+Consulte o registro nacional de bloqueio de carteira de motorista do **Servicio de Registro Civil e Identificación** por RUN.
+
+Diferente dos portais municipais que cobrem apenas uma comuna, este endpoint oferece **cobertura nacional** sobre bloqueios e suspensões de habilitação determinadas por tribunais ou autoridades civis em todo o Chile.
+
 ## Recursos
 
 - **Registro Nacional**: Dados oficiais do Registro Civil e Identificación do Chile.
@@ -199,3 +116,13 @@ Quando um dígito verificador informado falha na validação Módulo 11, a API r
 - **Verificação do titular**: Retorna o nome completo registrado na habilitação.
 - **Metadados de bloqueio**: Data do processo judicial, tipo e motivo da restrição.
 - **Proteção por dígito verificador**: Validação prévia por Módulo 11 evitando consultas incorretas sem descontar créditos.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/driver-license/block
+```
+
+- Query params: `documentNumber`, `force`

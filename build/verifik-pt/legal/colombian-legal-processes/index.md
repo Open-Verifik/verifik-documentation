@@ -1,88 +1,66 @@
 # 🇨🇴 Colômbia — Processos judiciais
 
 > Liste processos judiciais na Colômbia por CC ou NIT (Rama Judicial).
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/legal/colombian-legal-processes/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/rama/procesos
-```
+**GET** `https://api.verifik.co/v2/co/rama/procesos`
 
-Envie **`documentType`** (`CC` ou `NIT`) e **`documentNumber`** na **query**. A consulta depende de **correspondência por nome**; a lista pode vir vazia.
+Envie documentType (CC ou NIT) e documentNumber na query. A consulta depende de correspondência por nome; a lista pode vir vazia.
 
-### Cabeçalhos
+### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parâmetros
+### Query Parameters
 
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentType` | string | yes | `CC` ou `NIT`. |
-| `documentNumber` | string | yes | Número a consultar. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | CC ou NIT. |
+| `documentNumber` | `string` | Yes | — | Número a consultar. Example: `123456789`. |
 
-### Requisição
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/rama/procesos", {
-	params: { documentType: "CC", documentNumber: "123456789" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/rama/procesos"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Resposta
+### Sample Responses
 
 #### 200
 
 ```json
 {
-	"data": {
-		"consultedSubject": "MATEO VERIFIK",
-		"documentNumber": "123456789",
-		"documentType": "CC",
-		"list": [
-			{
-				"despacho": "JUZGADO XXX CIVIL MUNICIPAL DE BOGOTÁ ",
-				"departamento": "BOGOTÁ",
-				"fechaProceso": "2007-09-21T00:00:00",
-				"llaveProceso": "110014003XXXXXXXXX"
-			}
-		],
-		"pagination": {
-			"page": "1",
-			"pages": "2",
-			"records": "21"
-		}
-	},
-	"signature": {
-		"message": "Certified by Verifik.co",
-		"dateTime": "March 3, 2022 3:55 PM"
-	},
-	"id": "ABC12"
+  "data": {
+    "consultedSubject": "MATEO VERIFIK",
+    "documentNumber": "123456789",
+    "documentType": "CC",
+    "list": [
+      {
+        "despacho": "JUZGADO XXX CIVIL MUNICIPAL DE BOGOTÁ ",
+        "departamento": "BOGOTÁ",
+        "fechaProceso": "2007-09-21T00:00:00",
+        "llaveProceso": "110014003XXXXXXXXX"
+      }
+    ],
+    "pagination": {
+      "page": "1",
+      "pages": "2",
+      "records": "21"
+    }
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "March 3, 2022 3:55 PM"
+  },
+  "id": "ABC12"
 }
 ```
 
@@ -90,8 +68,8 @@ print(r.json())
 
 ```json
 {
-	"code": "NotFound",
-	"message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -99,11 +77,21 @@ print(r.json())
 
 ```json
 {
-	"code": "MissingParameter",
-	"message": "Erro de validação (documentType deve ser CC ou NIT)."
+  "code": "MissingParameter",
+  "message": "Erro de validação (documentType deve ser CC ou NIT)."
 }
 ```
 
 ### Notas
 
 - Apenas **`CC`** e **`NIT`** são aceitos para **`documentType`**.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/rama/procesos
+```
+
+- Query params: `documentType`, `documentNumber`

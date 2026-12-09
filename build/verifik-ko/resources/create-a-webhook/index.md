@@ -1,185 +1,45 @@
 # Create a Webhook
 
 > Create a new webhook for receiving notifications
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/create-a-webhook/
+
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/webhooks`
 
 This API allows you to create a new webhook within your account. You can associate a webhook with project Flows in this step or when you update the webhook.
 
-#### headers
+### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-#### body parameters
+### Body Parameters
 
-#### `url`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `url` | `string` | Yes | — | The url where we will send the information via POST. Example: `https://sandbox.verifik.co/v2/webhooks/logs`. |
+| `name` | `string` | Yes | — | The name of your webhook to identify it easily. Example: `Postman sample`. |
+| `isActive` | `boolean` | Yes | — | This boolean will enable/disable it whenever you require it. Example: `true`. |
+| `description` | `string` | No | — | Description to know what information you will be sending there. Example: `This is an example`. |
 
-**Type:** string
-**Required:** Yes
+### Example Request Body
 
-The url where we will send the information via POST.
-
-#### `name`
-
-**Type:** string
-**Required:** Yes
-
-The name of your webhook to identify it easily.
-
-#### `isActive`
-
-**Type:** boolean
-**Required:** Yes
-
-This boolean will enable/disable it whenever you require it.
-
-#### `description`
-
-**Type:** string
-**Required:** No
-
-Description to know what information you will be sending there.
-
-#### `link`
-
-**Type:** array
-**Required:** No
-
-Array of projectFlows that you want to link this webhook to.
-
-### Request Example
-
-#### Node.js
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'POST',
-  url: 'https://api.verifik.co/v2/webhooks',
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-  },
-  data: {
-    url: 'https://sandbox.verifik.co/v2/webhooks/logs',
-    name: 'Postman sample',
-    isActive: true,
-    description: 'This is an example',
-    link: ['66df24f4c80823e06a348019']
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-#### Python
-
-```python
-import http.client
-import json
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-payload = json.dumps({
+```json
+{
   "url": "https://sandbox.verifik.co/v2/webhooks/logs",
   "name": "Postman sample",
-  "isActive": True,
+  "isActive": true,
   "description": "This is an example",
-  "link": ["66df24f4c80823e06a348019"]
-})
-
-headers = {
-  'Content-Type': 'application/json',
-  'Authorization': 'Bearer <your_token>'
-}
-
-conn.request("POST", "/v2/webhooks", payload, headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('POST', 'https://api.verifik.co/v2/webhooks', [
-  'headers' => [
-    'Content-Type' => 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ],
-  'json' => [
-    'url' => 'https://sandbox.verifik.co/v2/webhooks/logs',
-    'name' => 'Postman sample',
-    'isActive' => true,
-    'description' => 'This is an example',
-    'link' => ['66df24f4c80823e06a348019']
+  "link": [
+    "66df24f4c80823e06a348019"
   ]
-]);
-
-echo $response->getBody();
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"io"
-	"net/http"
-)
-
-func main() {
-	url := "https://api.verifik.co/v2/webhooks"
-
-	payload := map[string]interface{}{
-		"url":         "https://sandbox.verifik.co/v2/webhooks/logs",
-		"name":        "Postman sample",
-		"isActive":    true,
-		"description": "This is an example",
-		"link":        []string{"66df24f4c80823e06a348019"},
-	}
-
-	jsonData, _ := json.Marshal(payload)
-
-	req, _ := http.NewRequest("POST", url, bytes.NewBuffer(jsonData))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer <your_token>")
-
-	client := &http.Client{}
-	resp, err := client.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	body, _ := io.ReadAll(resp.Body)
-	fmt.Println(string(body))
 }
 ```
 
-### Response Example
+### Sample Responses
 
 #### 200 OK
 
@@ -215,7 +75,12 @@ func main() {
 }
 ```
 
-- **Project Flow Integration**: Link webhooks to specific project flows
-- **Flexible Configuration**: Set custom URLs, names, and descriptions
-- **Multiple Programming Languages**: Support for JavaScript, Python, PHP, and Swift
-- **Error Handling**: Comprehensive error responses for various scenarios
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/webhooks
+```
+
+- Body params: `url`, `name`, `isActive`, `description`

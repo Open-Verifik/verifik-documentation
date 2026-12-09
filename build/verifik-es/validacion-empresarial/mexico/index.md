@@ -1,57 +1,38 @@
 # Verificación Empresarial Mexicana
 
 > Verificar empresas mexicanas usando FME (Folio Mercantil Electrónico)
-
 > Canonical docs: https://docs.verifik.co/verifik-es/validacion-empresarial/mexico/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/mx/company
-```
+**GET** `https://api.verifik.co/v2/mx/company`
 
-Nombre en catálogo: **Mexico - Mexican Business Verification** (`mexico_api_company`). Este punto de acceso consulta una persona moral mexicana por su identificador **FME** (*Folio Mercantil Electrónico*). `documentType` debe ser **`FME`** (no `RFC`). Usa GET con `documentType=FME` y `documentNumber` para obtener la razón social y la ciudad. Precio de lista **$0,30** por consulta. Los planes pueden bajar el precio por llamada.
+Nombre en catálogo: Mexico - Mexican Business Verification (mexico_api_company). Este punto de acceso consulta una persona moral mexicana por su identificador FME (*Folio Mercantil Electrónico*). documentType debe ser FME (no RFC). Usa GET con documentType=FME y documentNumber para obtener la razón social y la ciudad. Precio de lista $…
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Yes | Permitido: `FME`. |
-| `documentNumber` | string | Yes | Identificador FME (ej: `N-2021007002`). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Permitido: FME. |
+| `documentNumber` | `string` | Yes | — | Identificador FME (ej: N-2021007002). |
 
-### Solicitud
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/company", {
-  params: { documentType: "FME", documentNumber: "N-2021007002" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "documentType": "FME",
+  "documentNumber": "N-2021007002"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "FME", "documentNumber": "N-2021007002"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -106,8 +87,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -119,12 +100,18 @@ print(r.json())
   "message": "documentType must be one of: [FME]"
 }
 ```
+
+#### 409 (2)
+
 ```json
 {
   "code": "MissingParameter",
   "message": "missing documentNumber\n"
 }
 ```
+
+#### 409 (3)
+
 ```json
 {
   "code": "MissingParameter",
@@ -132,15 +119,16 @@ print(r.json())
 }
 ```
 
-#### 500
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "Server error."
-}
-```
-
 ### Notas
 
 - `documentNumber` debe coincidir con un registro FME existente.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/company
+```
+
+- Query params: `documentType`, `documentNumber`

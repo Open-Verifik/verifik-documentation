@@ -5,5 +5,11 @@
 
 SmartCheck는 Verifik의 검증 카탈로그입니다. 공식 데이터 소스를 검색하고 필수 입력값을 확인한 뒤 포털, REST API, SmartBatch, SmartReports 또는 MCP에서 동일한 서비스를 사용할 수 있습니다.
 
-> **TIP: 카탈로그 동기화**
-이 표는 문서 빌드 시 탐색 구조에서 다시 생성됩니다. 새로 문서화된 엔드포인트가 자동으로 표시됩니다.
+    **카탈로그 체험하기**
+    SmartCheck API 플레이그라운드에서 엔드포인트를 선택하고 계정 토큰으로 바로 테스트하세요.
+
+  [SmartCheck 열기 →](https://ai.verifik.co/postman)
+
+    - [SmartCheck](https://ai.verifik.co/postman): SmartCheck API 플레이그라운드에서 엔드포인트를 선택하고 계정 토큰으로 바로 테스트하세요.
+
+    - [API Reference](/verifik-ko/api-reference/overview/): 240+ Standalone APIs, SmartEnroll, SmartAccess, SmartBatch & SmartReports.

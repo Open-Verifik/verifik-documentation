@@ -3,111 +3,37 @@
 > A consulta ao registro empresarial de Eslováquia verifica uma pessoa jurídica no registro oficial de empresas. Envie o número de registro ou o identificador fiscal (IČO) em `documentNumber`. Use para onboarding KYB, diligência de fornecedores e triagem de contrapartes.
 > Canonical docs: https://docs.verifik.co/verifik-pt/business-validation/slovakia-company-lookup/
 
-A **consulta ao registro empresarial de Eslováquia** verifica uma pessoa jurídica no registro oficial de empresas. Envie o número de registro ou o identificador fiscal (IČO) em `documentNumber`. Use para onboarding KYB, diligência de fornecedores e triagem de contrapartes.
+### Endpoint
 
-`documentNumber` é obrigatório. `documentType` é opcional. Quando o enviar, use a família do identificador (por exemplo `ICO`) para distinguir países com mais de um número.
+**GET** `https://api.verifik.co/v2/sk/company`
 
-## O que o registro devolve
+Consulte o registro oficial de empresas de Eslováquia com documentNumber e um documentType opcional. Uma resposta bem-sucedida inclui a razão social, o status de registro, a data de constituição, o identificador fiscal (IČO) e o endereço registrado. Use em um onboarding KYB ou na diligência de um fornecedor. O exemplo mostra esses camp…
 
-- Razão social
-- Status de registro
-- Data de constituição
-- Identificador fiscal ou de registro
-- Endereço registrado
+### Headers
 
-## Casos de uso
-
-- Cadastrar um fornecedor ou uma contraparte em Eslováquia antes do primeiro pagamento.
-- Confirmar a razão social e o status de registro impressos em um contrato ou fatura.
-- Reunir a data de constituição, o identificador fiscal e o endereço para um dossiê KYB.
-
----
-
-## Referência da API
-
-### Ponto de acesso
-
-```http
-GET https://api.verifik.co/v2/sk/company
-```
-
-Consulte o registro oficial de empresas de Eslováquia com `documentNumber` e um `documentType` opcional. Uma resposta bem-sucedida inclui a razão social, o status de registro, a data de constituição, o identificador fiscal (IČO) e o endereço registrado. Use em um onboarding KYB ou na diligência de um fornecedor. O exemplo mostra esses campos. Os valores ao vivo, inclusive o texto de `status`, vêm do registro.
-
-### Cabeçalhos
-
-| Nome | Valor | Descrição |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato da requisição |
-| Accept | `application/json` | Formato da resposta |
-| Authorization | `Bearer <seu_token>` | Token JWT de autenticação do cliente |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <seutoken>` | Yes |
 
-### Parâmetros
+### Query Parameters
 
-| Nome | Tipo | Obrigatório | Exemplo | Descrição |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Sim** | `31333532` | Número oficial de registro empresarial ou identificador fiscal (IČO). |
-| `documentType` | string | Não | `ICO` | Tipo de documento societário ou prefixo de registro. Exemplos aceitos: `ICO`. Omita-o para enviar apenas o número oficial. |
+| `documentNumber` | `string` | Yes | — | Número oficial de registro empresarial ou identificador fiscal (IČO). Example: `31333532`. |
+| `documentType` | `string` | No | — | Tipo de documento societário ou prefixo de registro. Exemplos aceitos: ICO. Omita-o para enviar apenas o número oficial. |
 
----
+### Example Query
 
-### Requisição
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/sk/company",
-  params: {
-    documentType: "ICO",
-    documentNumber: "31333532",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <seu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "ICO",
+  "documentNumber": "31333532"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/sk/company"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <seu_token>",
-}
-params = {
-    "documentType": "ICO",
-    "documentNumber": "31333532",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/sk/company?documentType=ICO&documentNumber=31333532" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <seu_token>"
-```
-
----
-
-### Resposta
+### Sample Responses
 
 #### 200 (Registro encontrado)
 
@@ -170,7 +96,27 @@ curl -X GET "https://api.verifik.co/v2/sk/company?documentType=ICO&documentNumbe
 }
 ```
 
+A **consulta ao registro empresarial de Eslováquia** verifica uma pessoa jurídica no registro oficial de empresas. Envie o número de registro ou o identificador fiscal (IČO) em `documentNumber`. Use para onboarding KYB, diligência de fornecedores e triagem de contrapartes.
+
+`documentNumber` é obrigatório. `documentType` é opcional. Quando o enviar, use a família do identificador (por exemplo `ICO`) para distinguir países com mais de um número.
+
+## O que o registro devolve
+
+- Razão social
+- Status de registro
+- Data de constituição
+- Identificador fiscal ou de registro
+- Endereço registrado
+
+## Casos de uso
+
+- Cadastrar um fornecedor ou uma contraparte em Eslováquia antes do primeiro pagamento.
+- Confirmar a razão social e o status de registro impressos em um contrato ou fatura.
+- Reunir a data de constituição, o identificador fiscal e o endereço para um dossiê KYB.
+
 ---
+
+## Referência da API
 
 ### Observações
 
@@ -193,3 +139,13 @@ Com a conta em modo sandbox, os mesmos parâmetros exercitam esta rota. A tabela
 | **Número desconhecido** | `documentNumber: "000000000"` | 404 `NotFound` quando o registro não tem ficha para esse número. |
 
 401 quando o token bearer está ausente ou é recusado.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/sk/company
+```
+
+- Query params: `documentNumber`, `documentType`

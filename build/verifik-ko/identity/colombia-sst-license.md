@@ -3,104 +3,35 @@
 > 신원 번호로 콜롬비아 산업안전 면허와 기술 자격증을 읽습니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/identity/colombia-sst-license/
 
-**SST 면허** 조회는 콜롬비아 신원 번호의 산업안전 면허와 기술 적용자 자격증을 읽습니다. `documentNumber`는 필수입니다. 일치하면 유형, 결의 또는 자격증 번호, 발급일을 나열합니다.
-
-## 응답에 포함되는 값
-
-- `licenseType`, 결의 또는 자격증 번호, `issueDate`가 있는 `licenses[]`
-- `totalLicenses`
-- `status`와 `isRegistered`
-
-## 사용 사례
-
-- 협력업체가 현장에 들어가기 전에 SST 면허를 확인합니다.
-- 개인 면허와 기술 자격증을 함께 봅니다.
-- 공급업체 파일에 결의 번호를 보관합니다.
-
----
-
-## API 레퍼런스
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/sst/licencia
-```
+**GET** `https://api.verifik.co/v2/co/sst/licencia`
 
-응답에는 `fullName`, `profession`, `totalLicenses`, `licenses`가 있습니다. 면허와 자격증이 없으면 404 `NotFound`입니다.
+응답에는 fullName, profession, totalLicenses, licenses가 있습니다. 면허와 자격증이 없으면 404 NotFound입니다.
 
 ### Headers
 
-| 이름 | 값 | 설명 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | 요청 형식 |
-| Accept | `application/json` | 응답 형식 |
-| Authorization | `Bearer <token>` | 클라이언트 JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 이름 | 유형 | 필수 | 예시 | 설명 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **예** | `52111222` | SST 면허와 기술 자격증을 읽는 콜롬비아 신원 번호. 5–15자. |
+| `documentNumber` | `string` | Yes | — | SST 면허와 기술 자격증을 읽는 콜롬비아 신원 번호. 5–15자. Example: `52111222`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/sst/licencia",
-  params: {
-    documentNumber: "52111222",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentNumber": "52111222"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/sst/licencia"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "52111222",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/sst/licencia?documentNumber=52111222" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (레코드 있음)
 
@@ -158,7 +89,23 @@ curl -X GET "https://api.verifik.co/v2/co/sst/licencia?documentNumber=52111222" 
 }
 ```
 
+**SST 면허** 조회는 콜롬비아 신원 번호의 산업안전 면허와 기술 적용자 자격증을 읽습니다. `documentNumber`는 필수입니다. 일치하면 유형, 결의 또는 자격증 번호, 발급일을 나열합니다.
+
+## 응답에 포함되는 값
+
+- `licenseType`, 결의 또는 자격증 번호, `issueDate`가 있는 `licenses[]`
+- `totalLicenses`
+- `status`와 `isRegistered`
+
+## 사용 사례
+
+- 협력업체가 현장에 들어가기 전에 SST 면허를 확인합니다.
+- 개인 면허와 기술 자격증을 함께 봅니다.
+- 공급업체 파일에 결의 번호를 보관합니다.
+
 ---
+
+## API 레퍼런스
 
 ### 참고
 
@@ -180,3 +127,13 @@ curl -X GET "https://api.verifik.co/v2/co/sst/licencia?documentNumber=52111222" 
 | 알 수 없는 값 | `documentNumber: "000000000"` | 어느 원천에도 행이 없으면 404 NotFound. |
 
 401 when the bearer token is missing or rejected.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/sst/licencia
+```
+
+- Query params: `documentNumber`

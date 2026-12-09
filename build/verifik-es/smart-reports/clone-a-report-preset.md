@@ -1,184 +1,87 @@
 # Clonar un preset de reporte
 
 > Clona un preset de Smart Report del sistema en una Batch Configuration editable y una Smart Report Template vinculada
-
 > Canonical docs: https://docs.verifik.co/verifik-es/smart-reports/clone-a-report-preset/
-Clona un preset del sistema seleccionado de Smart Report en tu cuenta de cliente. La operación devuelve tanto una `BatchConfiguration` como una `SmartReportTemplate` vinculada, listas para ejecutarse de inmediato o personalizarse aún más.
-
-Este endpoint es **idempotente** para cuentas de cliente. Si ya existe una plantilla de cliente activa clonada desde `{systemKey}`, el servidor reutiliza esa configuración y plantilla (reasignando secuencias de pasos si es necesario) y devuelve `reused: true`. De lo contrario, crea una nueva `BatchConfiguration` (con `inputFormat: "csv"`, `outputFormat: "csv"`, `mergeStrategy: "sequential"`) y una nueva `SmartReportTemplate` de cliente (con `clonedFromSystemKey` establecido en `{systemKey}`) vinculada mediante `preferredReportTemplate` con `reused: false`. Este endpoint también está expuesto como la herramienta MCP `smart_report_clone_preset`.
 
 ### Endpoint
 
-```
-POST https://api.verifik.co/v2/smart-batch-presets/{systemKey}/clone
-```
+**POST** `https://api.verifik.co/v2/smart-batch-presets/{systemKey}/clone`
 
-También es accesible a través del proxy de Smart-Agent en `https://ai.verifik.co/v2/smart-batch-presets/{systemKey}/clone` usando tu propio encabezado `Authorization: Bearer ` por cliente. La ejecución compartida x402 está bloqueada con `403 Forbidden`.
+También es accesible a través del proxy de Smart-Agent en https://ai.verifik.co/v2/smart-batch-presets/{systemKey}/clone usando tu propio encabezado Authorization: Bearer  por cliente. La ejecución compartida x402 está bloqueada con 403 Forbidden.
 
-### Encabezados
+### Headers
 
-| Nombre        | Valor                  |
-| ------------- | ---------------------- |
-| Content-Type  | `application/json`     |
-| Authorization | `Bearer ` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-El token debe ser un **JWT de cliente**. Las credenciales faltantes o inválidas devuelven `401 Unauthorized`.
+### Path Parameters
 
-### Parámetros
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `systemKey` | `string` | Yes | — | Clave del preset obtenida de Listar presets de reportes. Recortada, máximo 120 caracteres, debe coincidir con /^[a-z0-9][a-z0-9._-]{1,118}$/i. |
 
-| Nombre      | Tipo   | Requerido | Descripción                                                                                                                                    |
-| ----------- | ------ | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `systemKey` | string | Sí        | Clave del preset obtenida de [Listar presets de reportes](/verifik-es/smart-reports/list-report-presets). Recortada, máximo `120` caracteres, debe coincidir con `/^[a-z0-9][a-z0-9._-]{1,118}$/i`. |
+### Example Path Parameters
 
-### Cuerpo
-
-No se requiere cuerpo de solicitud para este endpoint.
-
-### Solicitud
-
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-    const systemKey = "co.citizen.essential";
-    const res = await fetch(`https://api.verifik.co/v2/smart-batch-presets/${encodeURIComponent(systemKey)}/clone`, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-        },
-    });
-    console.log(await res.json());
-}
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$systemKey = "co.citizen.essential";
-$ch = curl_init("https://api.verifik.co/v2/smart-batch-presets/" . rawurlencode($systemKey) . "/clone");
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT")
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-system_key = "co.citizen.essential"
-url = f"https://api.verifik.co/v2/smart-batch-presets/{system_key}/clone"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-r = requests.post(url, headers=headers)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "encoding/json"
-    "fmt"
-    "net/http"
-    "net/url"
-    "os"
-)
-
-func main() {
-    systemKey := "co.citizen.essential"
-    endpoint := fmt.Sprintf("https://api.verifik.co/v2/smart-batch-presets/%s/clone", url.PathEscape(systemKey))
-    req, _ := http.NewRequest("POST", endpoint, nil)
-    req.Header.Set("Content-Type", "application/json")
-    req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-
-    var out map[string]interface{}
-    json.NewDecoder(resp.Body).Decode(&out)
-    fmt.Println(out)
+```json
+{
+  "systemKey": "systemKey_123456"
 }
 ```
 
-#### cURL
-
-```bash
-curl -sS -X POST "https://api.verifik.co/v2/smart-batch-presets/co.citizen.essential/clone" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200 creado
 
 ```json
 {
-    "data": {
-        "batchConfiguration": {
-            "_id": "67d1b4a0e4f5a60718293b12",
-            "name": "Colombia Citizen Essential",
-            "description": "Core Colombian identity and registry verification for citizens.",
-            "country": "CO",
-            "executor": "browser",
-            "inputFormat": "csv",
-            "outputFormat": "csv",
-            "mergeStrategy": "sequential",
-            "preferredReportTemplate": "67d1b4a1e4f5a60718293b15",
-            "isActive": true,
-            "steps": [
-                {
-                    "_id": "67d1b4a0e4f5a60718293b13",
-                    "appFeature": {
-                        "_id": "65f0a1b2c3d4e5f607182901",
-                        "name": "Colombian Cédula Validation",
-                        "code": "co-cedula",
-                        "price": 0.05
-                    },
-                    "sequence": 1,
-                    "enabled": true,
-                    "parameterDefaults": {},
-                    "queryMode": "byDocument",
-                    "inputFieldMapping": {},
-                    "outputFieldsToKeep": [],
-                    "maxRetries": 3,
-                    "retryDelayBaseSeconds": 4,
-                    "timeoutSeconds": 30
-                }
-            ],
-            "createdAt": "2026-10-15T14:20:00.000Z",
-            "updatedAt": "2026-10-15T14:20:00.000Z"
-        },
-        "template": {
-            "_id": "67d1b4a1e4f5a60718293b15",
-            "name": "Colombia Citizen Essential",
-            "clonedFromSystemKey": "co.citizen.essential",
-            "batchConfiguration": "67d1b4a0e4f5a60718293b12",
-            "isActive": true,
-            "createdAt": "2026-10-15T14:20:00.000Z",
-            "updatedAt": "2026-10-15T14:20:00.000Z"
-        },
-        "reused": false
-    }
+  "data": {
+    "batchConfiguration": {
+      "_id": "67d1b4a0e4f5a60718293b12",
+      "name": "Colombia Citizen Essential",
+      "description": "Core Colombian identity and registry verification for citizens.",
+      "country": "CO",
+      "executor": "browser",
+      "inputFormat": "csv",
+      "outputFormat": "csv",
+      "mergeStrategy": "sequential",
+      "preferredReportTemplate": "67d1b4a1e4f5a60718293b15",
+      "isActive": true,
+      "steps": [
+        {
+          "_id": "67d1b4a0e4f5a60718293b13",
+          "appFeature": {
+            "_id": "65f0a1b2c3d4e5f607182901",
+            "name": "Colombian Cédula Validation",
+            "code": "co-cedula",
+            "price": 0.05
+          },
+          "sequence": 1,
+          "enabled": true,
+          "parameterDefaults": {},
+          "queryMode": "byDocument",
+          "inputFieldMapping": {},
+          "outputFieldsToKeep": [],
+          "maxRetries": 3,
+          "retryDelayBaseSeconds": 4,
+          "timeoutSeconds": 30
+        }
+      ],
+      "createdAt": "2026-10-15T14:20:00.000Z",
+      "updatedAt": "2026-10-15T14:20:00.000Z"
+    },
+    "template": {
+      "_id": "67d1b4a1e4f5a60718293b15",
+      "name": "Colombia Citizen Essential",
+      "clonedFromSystemKey": "co.citizen.essential",
+      "batchConfiguration": "67d1b4a0e4f5a60718293b12",
+      "isActive": true,
+      "createdAt": "2026-10-15T14:20:00.000Z",
+      "updatedAt": "2026-10-15T14:20:00.000Z"
+    },
+    "reused": false
+  }
 }
 ```
 
@@ -186,28 +89,28 @@ curl -sS -X POST "https://api.verifik.co/v2/smart-batch-presets/co.citizen.essen
 
 ```json
 {
-    "data": {
-        "batchConfiguration": {
-            "_id": "67d1b4a0e4f5a60718293b12",
-            "name": "Colombia Citizen Essential",
-            "country": "CO",
-            "executor": "browser",
-            "inputFormat": "csv",
-            "outputFormat": "csv",
-            "mergeStrategy": "sequential",
-            "preferredReportTemplate": "67d1b4a1e4f5a60718293b15",
-            "isActive": true,
-            "steps": []
-        },
-        "template": {
-            "_id": "67d1b4a1e4f5a60718293b15",
-            "name": "Colombia Citizen Essential",
-            "clonedFromSystemKey": "co.citizen.essential",
-            "batchConfiguration": "67d1b4a0e4f5a60718293b12",
-            "isActive": true
-        },
-        "reused": true
-    }
+  "data": {
+    "batchConfiguration": {
+      "_id": "67d1b4a0e4f5a60718293b12",
+      "name": "Colombia Citizen Essential",
+      "country": "CO",
+      "executor": "browser",
+      "inputFormat": "csv",
+      "outputFormat": "csv",
+      "mergeStrategy": "sequential",
+      "preferredReportTemplate": "67d1b4a1e4f5a60718293b15",
+      "isActive": true,
+      "steps": []
+    },
+    "template": {
+      "_id": "67d1b4a1e4f5a60718293b15",
+      "name": "Colombia Citizen Essential",
+      "clonedFromSystemKey": "co.citizen.essential",
+      "batchConfiguration": "67d1b4a0e4f5a60718293b12",
+      "isActive": true
+    },
+    "reused": true
+  }
 }
 ```
 
@@ -215,8 +118,8 @@ curl -sS -X POST "https://api.verifik.co/v2/smart-batch-presets/co.citizen.essen
 
 ```json
 {
-    "message": "unauthorized",
-    "code": "Unauthorized"
+  "message": "unauthorized",
+  "code": "Unauthorized"
 }
 ```
 
@@ -224,8 +127,8 @@ curl -sS -X POST "https://api.verifik.co/v2/smart-batch-presets/co.citizen.essen
 
 ```json
 {
-    "message": "Access forbidden",
-    "code": "Forbidden"
+  "message": "Access forbidden",
+  "code": "Forbidden"
 }
 ```
 
@@ -233,37 +136,14 @@ curl -sS -X POST "https://api.verifik.co/v2/smart-batch-presets/co.citizen.essen
 
 ```json
 {
-    "message": "preset_not_found",
-    "code": "NotFound"
+  "message": "preset_not_found",
+  "code": "NotFound"
 }
 ```
 
-#### 409
+Clona un preset del sistema seleccionado de Smart Report en tu cuenta de cliente. La operación devuelve tanto una `BatchConfiguration` como una `SmartReportTemplate` vinculada, listas para ejecutarse de inmediato o personalizarse aún más.
 
-```json
-{
-    "message": "\"systemKey\" with value \"bad!key\" fails to match the required pattern: /^[a-z0-9][a-z0-9._-]{1,118}$/i",
-    "code": "MissingParameter"
-}
-```
-
-#### 409 sin pasos
-
-```json
-{
-    "message": "preset_has_no_steps",
-    "code": "Conflict"
-}
-```
-
-#### 500
-
-```json
-{
-    "message": "Internal Server Error",
-    "code": "InternalServerError"
-}
-```
+Este endpoint es **idempotente** para cuentas de cliente. Si ya existe una plantilla de cliente activa clonada desde `{systemKey}`, el servidor reutiliza esa configuración y plantilla (reasignando secuencias de pasos si es necesario) y devuelve `reused: true`. De lo contrario, crea una nueva `BatchConfiguration` (con `inputFormat: "csv"`, `outputFormat: "csv"`, `mergeStrategy: "sequential"`) y una nueva `SmartReportTemplate` de cliente (con `clonedFromSystemKey` establecido en `{systemKey}`) vinculada mediante `preferredReportTemplate` con `reused: false`. Este endpoint también está expuesto como la herramienta MCP `smart_report_clone_preset`.
 
 ### Notas
 
@@ -282,3 +162,13 @@ curl -sS -X POST "https://api.verifik.co/v2/smart-batch-presets/co.citizen.essen
 - [MCP y agentes de IA](/verifik-es/smart-reports/mcp-and-ai-agents)
 - [Webhooks de Smart Reports](/verifik-es/resources/smart-reports-webhooks)
 - [Ejecutar un Smart Report](/verifik-es/smart-reports/run-a-smart-report)
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/smart-batch-presets/{systemKey}/clone
+```
+
+- Path params: `systemKey`

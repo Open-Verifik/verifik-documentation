@@ -3,123 +3,36 @@
 > Extended Peruvian citizen identity verification with comprehensive DNI details using Verifik's KYC API. Connect with official sources and verify detailed identity data in seconds.
 > Canonical docs: https://docs.verifik.co/identity-validation/peru/v3-peruvian-citizen/
 
-Verifik's Identity Verification API helps you perform extended identity verification for Peruvian citizens using their DNI (Documento Nacional de Identidad) number. It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
-
-We built this integration for businesses that need a fast, secure, and automated way to access extended personal information, including full name, civil status, date of birth, address breakdown (department, province, and district), and related identity fields.
-
-**The Authorization header is required for authentication to access this information securely.**
-
-## What does this API validate?
-
-Our API connects directly with official Peruvian records to validate:
-
--   **Full Name & DNI Number**: Supports *Documento Nacional de Identidad* (DNI) documents.
--   **Identity Match**: Confirms that the name provided matches the DNI number.
--   **Extended Personal Data**: Returns civil status, date of birth, sex, address, department, province, and district.
--   **Name Components**: Returns `firstName`, `lastName`, `paternalLastName`, `maternalLastName`, and `arrayName`.
--   **Document Information**: Returns document type and number.
-
-Some fields are always present in the response but currently return the string `not_available` (they are not omitted): `photo`, `expeditionDate`, `expirationDate`, `ubigeoReniec`, and `verificationDigit`. Photo is not currently offered on this endpoint.
-
-By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v3/pe/cedula/extra
-```
+**GET** `https://api.verifik.co/v3/pe/cedula/extra`
 
-Returns **extended RENIEC DNI data** for Peruvian citizens: full name, civil status, date of birth, address (department, province, and district), and related identity fields. Send `documentType=DNI` and the 8-digit `documentNumber`.
-
-`photo`, `expeditionDate`, `expirationDate`, `ubigeoReniec`, and `verificationDigit` are included in the response shape but currently return `not_available`.
-
-Address fields follow the official hierarchy of department, then province, then district. `department` is the department or region (for example `ANCASH` or `LA LIBERTAD`). `province` is the province (for example `HUAYLAS` or `TRUJILLO`). `district` is the district (for example `CARAZ`). `homeDistrict` matches `district` on this endpoint. `area` is not returned.
+Returns extended RENIEC DNI data for Peruvian citizens: full name, civil status, date of birth, address (department, province, and district), and related identity fields. Send documentType=DNI and the 8-digit documentNumber.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| ---- | ---- | -------- | ----------- | ------- |
-| `documentType` | string | **Yes** | Document type. Allowed value: `DNI`. | `DNI` |
-| `documentNumber` | string | **Yes** | Eight-digit DNI number (no spaces). | `44868598` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Document type. Allowed value: DNI. Values: `DNI`. |
+| `documentNumber` | `string` | Yes | — | Eight-digit DNI number (no spaces). Example: `44868598`. |
 
-### Request
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v3/pe/cedula/extra',
-  params: {
-    documentType: 'DNI',
-    documentNumber: '44868598'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "DNI",
+  "documentNumber": "44868598"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v3/pe/cedula/extra?documentType=DNI&documentNumber=44868598"
-
-payload = {}
-headers = {
-  'Authorization': 'Bearer <token>'
-}
-
-response = requests.request("GET", url, headers=headers, data=payload)
-
-print(response.text)
-```
-
-#### Ruby
-
-```ruby
-require "uri"
-require "net/http"
-
-url = URI("https://api.verifik.co/v3/pe/cedula/extra?documentType=DNI&documentNumber=44868598")
-
-https = Net::HTTP.new(url.host, url.port)
-https.use_ssl = true
-
-request = Net::HTTP::Get.new(url)
-request["Authorization"] = "Bearer <token>"
-
-response = https.request(request)
-puts response.read_body
-```
-
-#### cURL
-
-```bash
-curl --location --request GET 'https://api.verifik.co/v3/pe/cedula/extra?documentType=DNI&documentNumber=44868598' \
---header 'Authorization: Bearer <token>'
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -165,8 +78,8 @@ curl --location --request GET 'https://api.verifik.co/v3/pe/cedula/extra?documen
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -187,6 +100,26 @@ curl --location --request GET 'https://api.verifik.co/v3/pe/cedula/extra?documen
   "message": "documentType must be one of: [DNI]"
 }
 ```
+
+Verifik's Identity Verification API helps you perform extended identity verification for Peruvian citizens using their DNI (Documento Nacional de Identidad) number. It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
+
+We built this integration for businesses that need a fast, secure, and automated way to access extended personal information, including full name, civil status, date of birth, address breakdown (department, province, and district), and related identity fields.
+
+**The Authorization header is required for authentication to access this information securely.**
+
+## What does this API validate?
+
+Our API connects directly with official Peruvian records to validate:
+
+-   **Full Name & DNI Number**: Supports *Documento Nacional de Identidad* (DNI) documents.
+-   **Identity Match**: Confirms that the name provided matches the DNI number.
+-   **Extended Personal Data**: Returns civil status, date of birth, sex, address, department, province, and district.
+-   **Name Components**: Returns `firstName`, `lastName`, `paternalLastName`, `maternalLastName`, and `arrayName`.
+-   **Document Information**: Returns document type and number.
+
+Some fields are always present in the response but currently return the string `not_available` (they are not omitted): `photo`, `expeditionDate`, `expirationDate`, `ubigeoReniec`, and `verificationDigit`. Photo is not currently offered on this endpoint.
+
+By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
 
 ### Response fields
 
@@ -230,3 +163,13 @@ Our service is monitored 24/7 for availability and offers role-based access cont
 
 Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
 Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, and beyond.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/pe/cedula/extra
+```
+
+- Query params: `documentType`, `documentNumber`

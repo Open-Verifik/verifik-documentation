@@ -3,6 +3,68 @@
 > 使用 Verifik 的 KYC API 通过 CURP 核验墨西哥个人身份。直接对接官方数据源，在数秒内完成个人数据核验。
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity/mexico/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/mx/curp`
+
+该接口基于官方记录核验墨西哥公民的 CURP（*Clave Única de Registro de Población*）。请通过 GET 请求传入 documentType 与 documentNumber；当 CURP 被识别时，成功响应将确认身份记录并返回经过校验的姓名与传记字段。
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 允许取值：CURP。 |
+| `documentNumber` | `string` | Yes | — | 待核验的 CURP 数值。 Example: `ABCD890513ABCDEF09`. |
+
+### Example Query
+
+```json
+{
+  "documentNumber": "ABCD890513ABCDEF09",
+  "documentType": "CURP"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentType": "CURP",
+    "documentNumber": "ABCD890513ABCDEF09",
+    "firstName": "Juan",
+    "lastName": "Pérez",
+    "fullName": "Juan Pérez",
+    "dateOfBirth": "1989-05-13",
+    "nationality": "Mexican"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "January 16, 2024 3:44 PM"
+  },
+  "id": "MX001"
+}
+```
+
+#### 409
+
+```json
+{
+  "code": "InvalidCurp",
+  "message": "CURP check digit is invalid. The last character should be 0.",
+  "documentation": "https://docs.verifik.co/identity/mexico#curp-format"
+}
+```
+
 Verifik 的身份核验 API 可使用人口唯一登记编码（CURP）对墨西哥公民进行身份核实。该接口旨在简化您的 KYC（了解您的客户）流程、防范欺诈，并轻松满足合规要求。
 
 我们专为需要快速、安全且自动化确认用户、员工或客户真实身份的企业打造此集成。
@@ -18,54 +80,6 @@ Verifik 的身份核验 API 可使用人口唯一登记编码（CURP）对墨西
 通过验证这些信息，您可以确信对接的人员真实存在并持有有效证件，从而显著降低身份冒用与欺诈风险。
 
 ## API 参考
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/mx/curp
-```
-
-该接口基于官方记录核验墨西哥公民的 **CURP**（*Clave Única de Registro de Población*）。请通过 GET 请求传入 `documentType` 与 `documentNumber`；当 CURP 被识别时，成功响应将确认身份记录并返回经过校验的姓名与传记字段。
-
-### 请求头（Headers）
-
-| 名称 | 取值 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### 参数（Parameters）
-
-| 名称 | 类型 | 必填 | 描述 |
-| --- | --- | --- | --- |
-| `documentType` | string | 是 | 允许取值：`CURP`。 |
-| `documentNumber` | string | 是 | 待核验的 CURP 数值。 |
-
-### 请求（Request）
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/curp", {
-  params: { documentNumber: "ABCD890513ABCDEF09", documentType: "CURP" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/curp"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "ABCD890513ABCDEF09", "documentType": "CURP"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
 
 ### CURP 格式 {#curp-format}
 
@@ -84,36 +98,6 @@ CURP 为 18 个字符。Verifik 在查询登记机关之前会检查结构和 RE
 校验位由前 17 个字符和 RENAPO 字典 `0123456789ABCDEFGHIJKLMNÑOPQRSTUVWXYZ` 计算。每个字符的字典值依次乘以 `18` 到 `2`，校验位为 `(10 - (合计 % 10)) % 10`。
 
 长度、字符结构、日期、性别、州代码、世纪同音字或校验位任一不符合时，返回 HTTP 409。校验位的说明中包含期望字符。`documentation` 始终指向英文页面：
-
-```json
-{
-  "code": "InvalidCurp",
-  "message": "CURP check digit is invalid. The last character should be 0.",
-  "documentation": "https://docs.verifik.co/identity/mexico#curp-format"
-}
-```
-
-### 响应（Response）
-
-#### 200
-
-```json
-{
-  "data": {
-    "documentType": "CURP",
-    "documentNumber": "ABCD890513ABCDEF09",
-    "firstName": "Juan",
-    "lastName": "Pérez",
-    "fullName": "Juan Pérez",
-    "dateOfBirth": "1989-05-13",
-    "nationality": "Mexican"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "MX001"
-}
-```
-
-#### 409
 
 ```json
 {
@@ -157,3 +141,13 @@ CURP 为 18 个字符。Verifik 在查询登记机关之前会检查结构和 RE
 
 Verifik 是拉丁美洲领先的身份核验、合规与反欺诈平台。
 我们的 API 自动化 KYC、KYB、AML 与生物识别验证流程，将企业与哥伦比亚、墨西哥、秘鲁、智利、乌拉圭、阿根廷及更多地区的官方数据源相连。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/curp
+```
+
+- Query params: `documentType`, `documentNumber`

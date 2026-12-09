@@ -1,162 +1,47 @@
 # Smart Report 一覧を取得する
 
 > 認証済みクライアントの Smart Report を、任意のフィルタ、ソート、ページネーション付きで一覧取得します。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/smart-reports/list-smart-reports/
-認証済みクライアントに属する `SmartReport` レコードを一覧取得します。結果には `template`、`smartBatch`、および `client` が展開（populate）され、`smartBatch`、`template`、`externalRefId`、`createdByChannel` によるフィルタリングと、任意のページネーションおよびソートが可能です。
 
-`page` を渡すと、レスポンスにページネーションメタデータ（`total`、`limit`、`page`、`pages`）が含まれます。`page` を省略すると、ページネーションメタデータなしで一致したリストが `{ data: [...] }` の形式で返されます。
+### Endpoint
 
-### エンドポイント
+**GET** `https://api.verifik.co/v2/smart-reports`
 
-```
-GET https://api.verifik.co/v2/smart-reports
-```
+このエンドポイントは、お客様自身のクライアント別 Authorization: Bearer  を使用して Smart-Agent プロキシ経由の https://ai.verifik.co/v2/smart-reports からも利用できます。共有 x402 による実行は 403 Forbidden でブロックされます。
 
-このエンドポイントは、お客様自身のクライアント別 `Authorization: Bearer ` を使用して Smart-Agent プロキシ経由の `https://ai.verifik.co/v2/smart-reports` からも利用できます。共有 x402 による実行は `403 Forbidden` でブロックされます。
+### Headers
 
-### ヘッダー
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| 名前 | 値 | 説明 |
-| --- | --- | --- |
-| `Content-Type` | `application/json` | リクエストペイロードの形式。 |
-| `Authorization` | `Bearer ` | クライアント単位の JWT（`authUser.clientId`）。 |
+### Query Parameters
 
-### パラメータ
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `smartBatch` | `string` | No | — | 特定の SmartBatch ObjectId に紐付くレポートでフィルタします。 |
+| `template` | `string` | No | — | 特定のテンプレート ObjectId に紐付くレポートでフィルタします。 |
+| `status` | `string` | No | — | 許可される値: "draft"、"pending"、"generating"、"generated"、"failed"、"sent"。将来の互換性のために Joi 検証で受け付けられますが、現在の一覧フィルタは smartBatch、template、externalRefId、createdByChannel に対して動作します。 |
+| `externalRefId` | `string` | No | — | 外部の相関識別子でフィルタします。最大 200 文字。 Example: `applicant-42`. |
+| `createdByChannel` | `string` | No | — | 発生元チャネルでフィルタします: "portal"、"api"、"mcp"、"x402"、または "webhook"。 |
+| `page` | `number` | No | — | 取得するページ番号。page を指定すると、total、limit、page、pages を含むページネーション付き出力が有効になります。 Example: `1`. |
+| `limit` | `number` | No | — | 1 ページあたりの最大アイテム数。page 指定時のデフォルトは 20 です。 |
+| `sort` | `string` | No | — | ソートフィールドと方向。page 指定時のデフォルトは "-updatedAt" です。 |
 
-| 名前 | 型 | 必須 | 説明 |
-| --- | --- | --- | --- |
-| `smartBatch` | string | いいえ | 特定の `SmartBatch` ObjectId に紐付くレポートでフィルタします。 |
-| `template` | string | いいえ | 特定のテンプレート ObjectId に紐付くレポートでフィルタします。 |
-| `status` | string | いいえ | 許可される値: `"draft"`、`"pending"`、`"generating"`、`"generated"`、`"failed"`、`"sent"`。将来の互換性のために Joi 検証で受け付けられますが、現在の一覧フィルタは `smartBatch`、`template`、`externalRefId`、`createdByChannel` に対して動作します。 |
-| `externalRefId` | string | いいえ | 外部の相関識別子でフィルタします。最大 `200` 文字。 |
-| `createdByChannel` | string | いいえ | 発生元チャネルでフィルタします: `"portal"`、`"api"`、`"mcp"`、`"x402"`、または `"webhook"`。 |
-| `page` | number | いいえ | 取得するページ番号。`page` を指定すると、`total`、`limit`、`page`、`pages` を含むページネーション付き出力が有効になります。 |
-| `limit` | number | いいえ | 1 ページあたりの最大アイテム数。`page` 指定時のデフォルトは `20` です。 |
-| `sort` | string | いいえ | ソートフィールドと方向。`page` 指定時のデフォルトは `"-updatedAt"` です。 |
+### Example Query
 
-#### フィルタリングとページネーションの注記
-
-- **前方互換性のある `status` パラメータ**: Joi は `status` を `"draft"`、`"pending"`、`"generating"`、`"generated"`、`"failed"`、`"sent"` に対して検証しますが、実際の一覧クエリは現在 `smartBatch`、`template`、`externalRefId`、および `createdByChannel` でフィルタリングを行います。
-- **2 種類の `200` レスポンス形式**: ダッシュボードや同期ジョブで `total` や `pages` が必要な場合は `page` を送信し、よりシンプルな `{ data: [...] }` ペイロードを取得したい場合は `page` を省略してください。
-
-### リクエスト
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const { data } = await axios.get("https://api.verifik.co/v2/smart-reports", {
-    params: {
-      createdByChannel: "api",
-      externalRefId: "applicant-42",
-      page: 1,
-      limit: 20,
-      sort: "-updatedAt",
-    },
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-    },
-  });
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$query = http_build_query([
-    "createdByChannel" => "api",
-    "externalRefId" => "applicant-42",
-    "page" => 1,
-    "limit" => 20,
-    "sort" => "-updatedAt",
-]);
-
-$ch = curl_init("https://api.verifik.co/v2/smart-reports?" . $query);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/smart-reports"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-params = {
-    "createdByChannel": "api",
-    "externalRefId": "applicant-42",
-    "page": 1,
-    "limit": 20,
-    "sort": "-updatedAt",
-}
-
-response = requests.get(url, params=params, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"net/url"
-	"os"
-)
-
-func main() {
-	params := url.Values{}
-	params.Set("createdByChannel", "api")
-	params.Set("externalRefId", "applicant-42")
-	params.Set("page", "1")
-	params.Set("limit", "20")
-	params.Set("sort", "-updatedAt")
-
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/smart-reports?"+params.Encode(), nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "createdByChannel": "api",
+  "externalRefId": "applicant-42",
+  "page": 1,
+  "limit": 20,
+  "sort": "-updatedAt"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-reports?createdByChannel=api&externalRefId=applicant-42&page=1&limit=20&sort=-updatedAt" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200 OK（page 指定あり）
 
@@ -245,14 +130,14 @@ curl -X GET "https://api.verifik.co/v2/smart-reports?createdByChannel=api&extern
 }
 ```
 
-#### 422
+認証済みクライアントに属する `SmartReport` レコードを一覧取得します。結果には `template`、`smartBatch`、および `client` が展開（populate）され、`smartBatch`、`template`、`externalRefId`、`createdByChannel` によるフィルタリングと、任意のページネーションおよびソートが可能です。
 
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+`page` を渡すと、レスポンスにページネーションメタデータ（`total`、`limit`、`page`、`pages`）が含まれます。`page` を省略すると、ページネーションメタデータなしで一致したリストが `{ data: [...] }` の形式で返されます。
+
+#### フィルタリングとページネーションの注記
+
+- **前方互換性のある `status` パラメータ**: Joi は `status` を `"draft"`、`"pending"`、`"generating"`、`"generated"`、`"failed"`、`"sent"` に対して検証しますが、実際の一覧クエリは現在 `smartBatch`、`template`、`externalRefId`、および `createdByChannel` でフィルタリングを行います。
+- **2 種類の `200` レスポンス形式**: ダッシュボードや同期ジョブで `total` や `pages` が必要な場合は `page` を送信し、よりシンプルな `{ data: [...] }` ペイロードを取得したい場合は `page` を省略してください。
 
 ### 注記
 
@@ -269,3 +154,13 @@ curl -X GET "https://api.verifik.co/v2/smart-reports?createdByChannel=api&extern
 - [SmartReports Webhook](/verifik-ja/resources/smart-reports-webhooks)
 - [Smart Report を作成する](/verifik-ja/smart-reports/create-a-smart-report)
 - [Smart Report を取得する](/verifik-ja/smart-reports/retrieve-a-smart-report)
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-reports
+```
+
+- Query params: `smartBatch`, `template`, `status`, `externalRefId`, `createdByChannel`, `page`, `limit`, `sort`

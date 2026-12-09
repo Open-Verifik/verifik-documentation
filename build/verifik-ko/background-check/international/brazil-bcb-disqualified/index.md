@@ -3,107 +3,41 @@
 > 브라질 중앙은행의 고위직 결격자 명부를 대조합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/background-check/international/brazil-bcb-disqualified/
 
-브라질 중앙은행의 고위직 결격자 명부를 대조합니다.
-
-## 응답에 포함되는 값
-
-- `foundInBrBcbDisqualified`
-- 일치 시 `details`
-- `fullName`
-
-## 사용 사례
-
-- 지급이나 온보딩 전에 대조합니다.
-- false 플래그를 깨끗한 200으로 다룹니다.
-- 이름, 또는 문서 유형과 번호를 보냅니다.
-
----
-
-## API 레퍼런스
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/br/bcb-disqualified
-```
+**GET** `https://api.verifik.co/v2/br/bcb-disqualified`
 
-일치하면 `foundInBrBcbDisqualified`가 true이고 `details`가 채워집니다. 목록에 없으면 HTTP 200이고 `foundInBrBcbDisqualified`는 false이며 `details`는 비어 있습니다.
+일치하면 foundInBrBcbDisqualified가 true이고 details가 채워집니다. 목록에 없으면 HTTP 200이고 foundInBrBcbDisqualified는 false이며 details는 비어 있습니다.
 
 ### Headers
 
-| 이름 | 값 | 설명 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | 요청 형식 |
-| Accept | `application/json` | 응답 형식 |
-| Authorization | `Bearer <token>` | 클라이언트 JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 이름 | 유형 | 필수 | 예시 | 설명 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | string | **조건부** | `SAMPLE NAME` | 이름. 지갑 목록이면 주소. 이것만으로 충분합니다. |
-| `documentType` | string | **조건부** | `CPF` | `fullName`을 생략하면 `documentNumber`와 함께 필수입니다. 이름 없는 CPF는 `dateOfBirth`도 필요합니다. |
-| `documentNumber` | string | **조건부** | `12345678901` | `fullName`을 생략하면 `documentType`과 함께 보내는 5자 이상 식별자. |
-| `dateOfBirth` | string | **조건부** | `1990-01-15` | `fullName`을 생략하고 CPF, CI, CCPA, DUI, CCUY일 때 필수입니다. |
+| `fullName` | `string` | Conditional | — | 이름. 지갑 목록이면 주소. 이것만으로 충분합니다. Example: `SAMPLE NAME`. |
+| `documentType` | `string` | Conditional | — | fullName을 생략하면 documentNumber와 함께 필수입니다. 이름 없는 CPF는 dateOfBirth도 필요합니다. |
+| `documentNumber` | `string` | Conditional | — | fullName을 생략하면 documentType과 함께 보내는 5자 이상 식별자. Example: `12345678901`. |
+| `dateOfBirth` | `string` | Conditional | — | fullName을 생략하고 CPF, CI, CCPA, DUI, CCUY일 때 필수입니다. Example: `1990-01-15`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/br/bcb-disqualified",
-  params: {
-    fullName: "SAMPLE NAME",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "fullName": "SAMPLE NAME",
+  "documentType": "CPF",
+  "documentNumber": "12345678901",
+  "dateOfBirth": "1990-01-15"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/br/bcb-disqualified"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "fullName": "SAMPLE NAME",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/br/bcb-disqualified?fullName=SAMPLE%20NAME" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (레코드 있음)
 
@@ -166,7 +100,23 @@ curl -X GET "https://api.verifik.co/v2/br/bcb-disqualified?fullName=SAMPLE%20NAM
 }
 ```
 
+브라질 중앙은행의 고위직 결격자 명부를 대조합니다.
+
+## 응답에 포함되는 값
+
+- `foundInBrBcbDisqualified`
+- 일치 시 `details`
+- `fullName`
+
+## 사용 사례
+
+- 지급이나 온보딩 전에 대조합니다.
+- false 플래그를 깨끗한 200으로 다룹니다.
+- 이름, 또는 문서 유형과 번호를 보냅니다.
+
 ---
+
+## API 레퍼런스
 
 ### 참고
 
@@ -188,3 +138,13 @@ curl -X GET "https://api.verifik.co/v2/br/bcb-disqualified?fullName=SAMPLE%20NAM
 | 알 수 없는 값 | `fullName: "CLEAN SAMPLE"` | 단순히 없으면 foundInBrBcbDisqualified이 false인 200. |
 
 401 when the bearer token is missing or rejected.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/br/bcb-disqualified
+```
+
+- Query params: `fullName`, `documentType`, `documentNumber`, `dateOfBirth`

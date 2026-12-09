@@ -3,65 +3,34 @@
 > Consultez le SOAP véhicule chilien par plaque uniquement. Retourne des objets soap et vehicle imbriqués avec statut, assureur, titulaire et dates de validité.
 > Canonical docs: https://docs.verifik.co/verifik-fr/vehicle-validation/chile/vehicle-soap-plate/
 
-Consultez le **SOAP** véhicule (*Seguro Obligatorio de Accidentes Personales*) au Chili avec **la plaque uniquement**. Le service interroge Boostr, enrichit via AACH lorsqu'un numéro de police est disponible, et renvoie les attributs du véhicule depuis Carvuk si le SOAP est absent.
-
-Charge utile **imbriquée** lorsque la source répond :
-
-- **`plate`** — Plaque chilienne (Patente), **4–6** caractères alphanumériques
-- **`message`** — vide si SOAP trouvé ; `No_active_SOAP_certificate_found_for_this_plate` si le véhicule existe sans SOAP actif
-- **`soap`** — si trouvé : **`status`**, **`policyNumber`**, **`insuranceCompany`**, **`validFrom`**, **`validTo`**, **`folioNumber`**, **`ownerName`**, **`ownerRut`**, **`premium`**
-- **`vehicle`** — **`brand`**, **`model`**, **`year`**, **`type`**, **`engineNumber`**
-- Réponse **signée** Verifik
-
-Utile pour la **conformité assurance**, l'**onboarding de flottes** et les **sinistres** lorsque seule la plaque est connue.
-
 ### Endpoint
 
-```
-GET v2/cl/vehicle-soap-plate
-```
+**GET** `https://api.verifik.co/v2/cl/vehicle-soap-plate`
 
-Interrogez par **plaque** (`plate`) uniquement. Les champs typiques incluent **status**, **insuranceCompany**, **ownerName**, **validFrom**, **validTo** dans **`soap`**, et **brand**, **model**, **year** dans **`vehicle`**.
+Interrogez par plaque (plate) uniquement. Les champs typiques incluent status, insuranceCompany, ownerName, validFrom, validTo dans soap, et brand, model, year dans vehicle.
 
-### En-têtes
+### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Paramètres
+### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `plate` | string | **Yes** | Plaque chilienne (Patente), 4–6 caractères alphanumériques. | `HTRT86` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Plaque chilienne (Patente), 4–6 caractères alphanumériques. Example: `HTRT86`. |
 
-### Requête
+### Example Query
 
-#### Node.js
-
-```javascript
-const { data } = await axios.get("https://api.verifik.co/v2/cl/vehicle-soap-plate", {
-  params: { plate: "HTRT86" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "HTRT86"
+}
 ```
 
-#### Python
-
-```python
-url = "https://api.verifik.co/v2/cl/vehicle-soap-plate"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "HTRT86"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Réponse
+### Sample Responses
 
 #### 200 SOAP trouvé
 
@@ -137,6 +106,18 @@ print(r.json())
 }
 ```
 
+Consultez le **SOAP** véhicule (*Seguro Obligatorio de Accidentes Personales*) au Chili avec **la plaque uniquement**. Le service interroge Boostr, enrichit via AACH lorsqu'un numéro de police est disponible, et renvoie les attributs du véhicule depuis Carvuk si le SOAP est absent.
+
+Charge utile **imbriquée** lorsque la source répond :
+
+- **`plate`** — Plaque chilienne (Patente), **4–6** caractères alphanumériques
+- **`message`** — vide si SOAP trouvé ; `No_active_SOAP_certificate_found_for_this_plate` si le véhicule existe sans SOAP actif
+- **`soap`** — si trouvé : **`status`**, **`policyNumber`**, **`insuranceCompany`**, **`validFrom`**, **`validTo`**, **`folioNumber`**, **`ownerName`**, **`ownerRut`**, **`premium`**
+- **`vehicle`** — **`brand`**, **`model`**, **`year`**, **`type`**, **`engineNumber`**
+- Réponse **signée** Verifik
+
+Utile pour la **conformité assurance**, l'**onboarding de flottes** et les **sinistres** lorsque seule la plaque est connue.
+
 ### Remarques
 
 - **Pas de SOAP actif** renvoie **HTTP 200** avec **`soap` vide** et **`message: No_active_SOAP_certificate_found_for_this_plate`** — ce n'est pas un 404.
@@ -144,3 +125,13 @@ print(r.json())
 - **Mode sandbox :** **`BBCC12`**–**`BBCC21`** et **`HTRT86`** renvoient des profils imbriqués stables ; **`ERR404`** renvoie **404**.
 - Pour plaque + police, voir [SOAP véhicule (plaque + police)](/verifik-fr/vehicle-validation/chile/vehicle-soap).
 - La **disponibilité** du registre dépend de l'environnement ; les pannes peuvent renvoyer **409** (timeout).
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/vehicle-soap-plate
+```
+
+- Query params: `plate`

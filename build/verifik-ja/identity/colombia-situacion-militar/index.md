@@ -1,79 +1,57 @@
 # 🇨🇴 コロンビア — 兵役状況
 
 > コロンビア市民証（CC）で兵役（situación militar）を照会します。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/colombia-situacion-militar/
-### エンドポイント
 
-```
-GET https://api.verifik.co/v2/co/situacion-militar
-```
+### Endpoint
 
-**クエリ**で **`documentType=CC`** と **`documentNumber`** を送ります。**CC**（市民証）のみ有効です。
+**GET** `https://api.verifik.co/v2/co/situacion-militar`
 
-### ヘッダー(Headers)
+クエリで documentType=CC と documentNumber を送ります。CC（市民証）のみ有効です。
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+### Headers
 
-### パラメータ(Parameters)
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentType` | string | yes | 必ず `CC`。CE・PPT などはこのエンドポイントでは拒否されます。 |
-| `documentNumber` | string | yes | 照会する市民証番号。 |
+### Query Parameters
 
-### リクエスト(Request)
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 必ず CC。CE・PPT などはこのエンドポイントでは拒否されます。 |
+| `documentNumber` | `string` | Yes | — | 照会する市民証番号。 Example: `1121329661`. |
 
-#### Node.js
+### Example Query
 
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/situacion-militar", {
-	params: { documentType: "CC", documentNumber: "1121329661" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "1121329661"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/situacion-militar"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "1121329661"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### レスポンス(Response)
+### Sample Responses
 
 #### 200
 
 ```json
 {
-	"data": {
-		"adress": "ソースに応じた住所または案内テキスト",
-		"documentNumber": "1121329661",
-		"documentType": "CC",
-		"fullName": "姓 名",
-		"place": "記録上の場所テキスト",
-		"remissSince": "該当する場合の日付または状態テキスト",
-		"state": "兵役状況のテキスト"
-	},
-	"signature": {
-		"message": "Certified by Verifik.co",
-		"dateTime": "April 20, 2026 10:00 AM"
-	},
-	"id": "ABC12"
+  "data": {
+    "adress": "ソースに応じた住所または案内テキスト",
+    "documentNumber": "1121329661",
+    "documentType": "CC",
+    "fullName": "姓 名",
+    "place": "記録上の場所テキスト",
+    "remissSince": "該当する場合の日付または状態テキスト",
+    "state": "兵役状況のテキスト"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "April 20, 2026 10:00 AM"
+  },
+  "id": "ABC12"
 }
 ```
 
@@ -81,8 +59,8 @@ print(r.json())
 
 ```json
 {
-	"code": "NotFound",
-	"message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -90,14 +68,22 @@ print(r.json())
 
 ```json
 {
-	"code": "MissingParameter",
-	"message": "検証エラー（クエリ不足または documentType が CC 以外）。"
+  "code": "MissingParameter",
+  "message": "検証エラー（クエリ不足または documentType が CC 以外）。"
 }
 ```
-
-`adress` は API が返す綴りのままです。
 
 ### 備考(Notes)
 
 - **`documentType`** は **`CC`** のみ有効です。
 - フィールド内容は公式ソース上のレコードにより異なる場合があります。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/situacion-militar
+```
+
+- Query params: `documentType`, `documentNumber`

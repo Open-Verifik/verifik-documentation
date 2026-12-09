@@ -4,6 +4,7 @@ title: "Colombia — Proveedores ficticios o insolventes (DIAN)"
 description: "Criba un NIT o un nombre contra la lista DIAN de proveedores ficticios o insolventes del artículo 671 del Estatuto Tributario."
 sidebar_label: "🇨🇴 Colombia — Proveedores ficticios"
 slug: "/business-validation/colombia-fictitious-suppliers"
+hide_table_of_contents: true
 keywords:
   - "v2/co/dian/proveedores-ficticios"
   - "/v2/co/dian/proveedores-ficticios"
@@ -13,10 +14,128 @@ keywords:
   - "colombia_api_dian_proveedores_ficticios"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Colombia — Proveedores ficticios o insolventes (DIAN)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/dian/proveedores-ficticios"
+	title="Colombia — Proveedores ficticios o insolventes (DIAN)"
+	summary="En un acierto, isFictitiousSupplier es true y matches trae número de resolución, fechas y dirección seccional. En una ausencia limpia, isFictitiousSupplier es false. Ambos resultados son HTTP 200."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato de la solicitud"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato de la respuesta"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <tutoken>",
+			"required": true,
+			"description": "JWT del cliente"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "NIT o número de persona, de 4 a 25 caracteres. Alias: nit. Obligatorio si no envía nombre.",
+			"example": "900123456"
+		},
+		{
+			"name": "businessName",
+			"type": "string",
+			"required": "conditional",
+			"description": "Razón o nombre comercial, de 2 a 200 caracteres. Alias: companyName y fullName. Obligatorio si no envía número.",
+			"example": "INDUSTRIAS EJEMPLO SAS"
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "Opcional. Valores: NIT, CC, CE, PAS, TI.",
+			"example": "NIT"
+		}
+	]}
+	sampleQuery={{"documentNumber":"900123456","businessName":"INDUSTRIAS EJEMPLO SAS","documentType":"NIT"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Registro encontrado)",
+			"body": {
+				"data": {
+					"documentType": "NIT",
+					"documentNumber": "900123456",
+					"businessName": "PROVEEDORA EJEMPLO SAS",
+					"isFictitiousSupplier": true,
+					"status": "PROVEEDOR FICTICIO",
+					"resolutionNumber": "RES-001",
+					"article": "Art. 671 Estatuto Tributario"
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (Parámetro faltante)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "At least one search parameter must be provided."
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-2",
+			"label": "200 (Sin coincidencia)",
+			"body": {
+				"data": {
+					"documentType": "NIT",
+					"documentNumber": "800000111",
+					"isFictitiousSupplier": false,
+					"status": "SIN REGISTRO EN LISTA DE PROVEEDORES FICTICIOS O INSOLVENTES",
+					"matches": []
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (No autorizado)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (Fuente no disponible)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official source is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 La consulta de **proveedores ficticios o insolventes** criba el artículo 671 de la DIAN. Envíe `documentNumber` (o el alias `nit`) o `businessName` (alias `companyName` y `fullName`). Un proveedor listado pone `isFictitiousSupplier` en true e incluye la resolución. Una ausencia limpia sigue siendo HTTP 200 con `isFictitiousSupplier` en false. Esta ruta no responde 404 por una ausencia limpia.
 
@@ -36,170 +155,6 @@ La consulta de **proveedores ficticios o insolventes** criba el artículo 671 de
 ---
 
 ## Referencia de la API
-
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/co/dian/proveedores-ficticios
-```
-
-En un acierto, `isFictitiousSupplier` es true y `matches` trae número de resolución, fechas y dirección seccional. En una ausencia limpia, `isFictitiousSupplier` es false. Ambos resultados son HTTP 200.
-
-### Headers
-
-| Nombre | Valor | Descripción |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato de la solicitud |
-| Accept | `application/json` | Formato de la respuesta |
-| Authorization | `Bearer <tu_token>` | JWT del cliente |
-
-### Parameters
-
-| Nombre | Tipo | Requerido | Ejemplo | Descripción |
-| :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Condicional** | `900123456` | NIT o número de persona, de 4 a 25 caracteres. Alias: `nit`. Obligatorio si no envía nombre. |
-| `businessName` | string | **Condicional** | `INDUSTRIAS EJEMPLO SAS` | Razón o nombre comercial, de 2 a 200 caracteres. Alias: `companyName` y `fullName`. Obligatorio si no envía número. |
-| `documentType` | string | No | `NIT` | Opcional. Valores: `NIT`, `CC`, `CE`, `PAS`, `TI`. |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/dian/proveedores-ficticios",
-  params: {
-    documentNumber: "900123456",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/dian/proveedores-ficticios"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "900123456",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/dian/proveedores-ficticios?documentNumber=900123456" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (Registro encontrado)">
-
-```json
-{
-  "data": {
-    "documentType": "NIT",
-    "documentNumber": "900123456",
-    "businessName": "PROVEEDORA EJEMPLO SAS",
-    "isFictitiousSupplier": true,
-    "status": "PROVEEDOR FICTICIO",
-    "resolutionNumber": "RES-001",
-    "article": "Art. 671 Estatuto Tributario"
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Parámetro faltante)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "At least one search parameter must be provided."
-}
-```
-
-</TabItem>
-<TabItem value="200-miss" label="200 (Sin coincidencia)">
-
-```json
-{
-  "data": {
-    "documentType": "NIT",
-    "documentNumber": "800000111",
-    "isFictitiousSupplier": false,
-    "status": "SIN REGISTRO EN LISTA DE PROVEEDORES FICTICIOS O INSOLVENTES",
-    "matches": []
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (No autorizado)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (Fuente no disponible)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official source is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### Notas
 
@@ -221,3 +176,16 @@ curl -X GET "https://api.verifik.co/v2/co/dian/proveedores-ficticios?documentNum
 | Valor desconocido | `documentNumber: "00000000"` | 200 con isFictitiousSupplier en false. Una ausencia limpia sigue siendo HTTP 200 y no es 404. |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/dian/proveedores-ficticios
+```
+
+- Query params: `documentNumber`, `businessName`, `documentType`
+
+</details>

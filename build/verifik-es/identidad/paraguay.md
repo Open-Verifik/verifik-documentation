@@ -3,6 +3,62 @@
 > Valida la identidad de personas en Paraguay con la API KYC de Verifik. Conecta con fuentes oficiales y verifica datos personales en segundos.
 > Canonical docs: https://docs.verifik.co/verifik-es/identidad/paraguay/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/py/cic`
+
+Consulta la identidad de un ciudadano paraguayo con documentNumber (CIC). Devuelve campos basados en registros oficiales para procesos de KYC y cumplimiento.
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | Número de documento CIC. Example: `1234567`. |
+
+### Example Query
+
+```json
+{
+  "documentNumber": "1234567"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentNumber": "1234567",
+    "firstName": "Fernando",
+    "lastName": "Silva",
+    "fullName": "Fernando Silva"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "January 16, 2024 3:44 PM"
+  },
+  "id": "PY001"
+}
+```
+
+#### 400
+
+```json
+{
+  "message": "Invalid document number",
+  "code": "INVALID_DOCUMENT"
+}
+```
+
 La API de Verificación de Identidad de Verifik te ayuda a autenticar ciudadanos paraguayos usando datos oficiales del gobierno. Está diseñada para agilizar tus procesos de KYC (Conozca a su Cliente), prevenir fraudes y asegurar el cumplimiento normativo sin complicaciones.
 
 Creamos esta integración para empresas que necesitan una forma rápida, segura y automatizada de confirmar la verdadera identidad de usuarios, empleados o clientes.
@@ -17,79 +73,6 @@ Nuestra API se conecta directamente con registros oficiales para validar:
 Al verificar estos detalles, puedes tener la certeza de que la persona con la que tratas es real y posee un documento válido, reduciendo significativamente el riesgo de suplantación y fraude.
 
 ## Referencia de API
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/py/cic
-```
-
-Consulta la identidad de un ciudadano paraguayo con **`documentNumber`** (CIC). Devuelve campos basados en registros oficiales para procesos de **KYC** y **cumplimiento**.
-
-### Encabezados
-
-| Nombre          | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parámetros
-
-| Nombre           | Tipo    | Requerido | Descripción                                    |
-| -------------- | ------- | -------- | ---------------------------------------------- |
-| `documentNumber` | string | Sí      | Número de documento CIC. |
-
-### Solicitud
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/py/cic", {
-  params: { documentNumber: "1234567" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/py/cic"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "1234567"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Respuesta
-
-#### 200
-
-```json
-{
-  "data": {
-    "documentNumber": "1234567",
-    "firstName": "Fernando",
-    "lastName": "Silva",
-    "fullName": "Fernando Silva"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "PY001"
-}
-```
-
-#### 400
-
-```json
-{
-  "message": "Invalid document number",
-  "code": "INVALID_DOCUMENT"
-}
-```
 
 ### Notas
 
@@ -125,3 +108,13 @@ Nuestro servicio está monitoreado 24/7 para disponibilidad y ofrece controles d
 
 Verifik es una plataforma líder en verificación de identidad, cumplimiento y prevención de fraude en América Latina.
 Nuestras APIs automatizan procesos de KYC, KYB, AML y validación biométrica, conectando empresas con fuentes oficiales de datos en Colombia, México, Perú, Chile, Uruguay, Argentina, Brasil, Paraguay y más allá.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/py/cic
+```
+
+- Query params: `documentNumber`

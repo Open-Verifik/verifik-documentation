@@ -3,7 +3,11 @@ id: argentina
 title: 🇦🇷 아르헨티나 기업(CUIT)
 description: Verifik KYB API로 아르헨티나 기업을 검증합니다. 공식 출처와 직접 연결되어 수 초 내에 기업 데이터를 확인합니다.
 slug: /business-validation/argentina
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,12 +23,111 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # 아르헨티나 기업 검증
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ar/company"
+	title="🇦🇷 아르헨티나 기업(CUIT)"
+	summary="documentType CUIT와 documentNumber로 아르헨티나 법인을 조회합니다. KYB, 벤더 심사, 컴플라이언스를 지원하는 등록 필드를 반환합니다."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "문서 유형. 허용 값: CUIT.",
+			"example": "CUIT"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "하이픈 없는 11자리 CUIT.",
+			"example": "33516727409"
+		}
+	]}
+	sampleQuery={{"documentType":"CUIT","documentNumber":"33516727409"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"businessName": "MERCADOLIBRE S.R.L.",
+					"contractDate": "15-07-1999",
+					"documentNumber": "30703088534",
+					"documentType": "CUIT",
+					"economicActivities": {
+						"mainActivity": [
+							{
+								"code": "620900 (F-883)",
+								"description": "SERVICIOS DE INFORMÁTICA N.C.P.",
+								"startDate": "04/2015"
+							}
+						],
+						"secondaryActivity": [
+							{
+								"code": "731009 (F-883)",
+								"description": "SERVICIOS DE PUBLICIDAD N.C.P.",
+								"startDate": "12/2014"
+							},
+							{
+								"code": "649999 (F-883)",
+								"description": "SERVICIOS DE FINANCIACIÓN Y ACTIVIDADES FINANCIERAS N.C.P.",
+								"startDate": "12/2014"
+							},
+							{
+								"code": "829900 (F-883)",
+								"description": "SERVICIOS EMPRESARIALES N.C.P.",
+								"startDate": "12/2014"
+							},
+							{
+								"code": "523090 (F-883)",
+								"description": "SERVICIOS DE GESTIÓN Y LOGÍSTICA PARA EL TRANSPORTE DE MERCADERÍAS N.C.P.",
+								"startDate": "08/2017"
+							}
+						]
+					},
+					"legalForm": "S.R.L."
+				},
+				"signature": {
+					"dateTime": "October 10, 2025 10:26 AM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "AXR7A"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		}
+	]}
+/>
 
 Verifik의 기업 검증 API는 공식 정부 데이터를 사용해 아르헨티나 기업을 인증할 수 있도록 합니다. KYB(Know Your Business) 절차를 자동화하고, 사기를 예방하며, 규제 요구사항을 손쉽게 충족할 수 있도록 설계되었습니다.
 
@@ -42,125 +145,6 @@ Verifik의 기업 검증 API는 공식 정부 데이터를 사용해 아르헨�
 이를 검증하면 거래 상대 기업이 적법하게 등록되어 있음을 확인할 수 있어 사기 위험을 크게 줄이고 규정 준수를 보장할 수 있습니다.
 
 ## API 레퍼런스
-
-### 엔드포인트
-
-```
-GET https://api.verifik.co/v2/ar/company
-```
-
-**`documentType`** `CUIT`와 **`documentNumber`**로 아르헨티나 법인을 조회합니다. **KYB**, **벤더 심사**, **컴플라이언스**를 지원하는 등록 필드를 반환합니다.
-
-### 헤더
-
-| 이름          | 값                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### 매개변수
-
-| 이름             | 형식   | 필수 | 설명                                       |
-| ---------------- | ------ | ---- | ------------------------------------------ |
-| `documentType`   | string | 예 | 문서 유형. 허용 값: `CUIT`.            |
-| `documentNumber` | string | 예 | 하이픈 없는 11자리 CUIT.               |
-
-### 요청
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ar/company", {
-  params: { documentType: "CUIT", documentNumber: "33516727409" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/ar/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CUIT", "documentNumber": "33516727409"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### 응답
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-    "data": {
-        "businessName": "MERCADOLIBRE S.R.L.",
-        "contractDate": "15-07-1999",
-        "documentNumber": "30703088534",
-        "documentType": "CUIT",
-        "economicActivities": {
-            "mainActivity": [
-                {
-                    "code": "620900 (F-883)",
-                    "description": "SERVICIOS DE INFORMÁTICA N.C.P.",
-                    "startDate": "04/2015"
-                }
-            ],
-            "secondaryActivity": [
-                {
-                    "code": "731009 (F-883)",
-                    "description": "SERVICIOS DE PUBLICIDAD N.C.P.",
-                    "startDate": "12/2014"
-                },
-                {
-                    "code": "649999 (F-883)",
-                    "description": "SERVICIOS DE FINANCIACIÓN Y ACTIVIDADES FINANCIERAS N.C.P.",
-                    "startDate": "12/2014"
-                },
-                {
-                    "code": "829900 (F-883)",
-                    "description": "SERVICIOS EMPRESARIALES N.C.P.",
-                    "startDate": "12/2014"
-                },
-                {
-                    "code": "523090 (F-883)",
-                    "description": "SERVICIOS DE GESTIÓN Y LOGÍSTICA PARA EL TRANSPORTE DE MERCADERÍAS N.C.P.",
-                    "startDate": "08/2017"
-                }
-            ]
-        },
-        "legalForm": "S.R.L."
-    },
-    "signature": {
-        "dateTime": "October 10, 2025 10:26 AM",
-        "message": "Certified by Verifik.co"
-    },
-    "id": "AXR7A"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### 참고
 
@@ -197,3 +181,15 @@ print(r.json())
 Verifik은 라틴 아메리카 전역에서 신원 확인, 컴플라이언스, 사기 방지를 위한 선도 플랫폼입니다.
 당사 API는 KYC, KYB, AML 및 생체 인증 프로세스를 자동화하여 기업을 콜롬비아, 멕시코, 페루, 칠레, 우루과이, 아르헨티나 등의 공식 데이터 소스와 연결합니다.
 
+<details>
+<summary>일반 텍스트 Markdown 레퍼런스</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/company
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

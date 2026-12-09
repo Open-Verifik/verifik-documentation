@@ -3,72 +3,38 @@
 > Valida la identidad de personas en Brasil con la API KYC de Verifik. Conecta con fuentes oficiales y verifica datos personales en segundos.
 > Canonical docs: https://docs.verifik.co/verifik-es/identidad/brasil/
 
-La API de Verificación de Identidad de Verifik te ayuda a autenticar ciudadanos brasileños usando el Cadastro de Pessoas Físicas (CPF). Está diseñada para agilizar tus procesos de KYC (Conozca a su Cliente), prevenir fraudes y asegurar el cumplimiento normativo sin complicaciones.
-
-Creamos esta integración para empresas que necesitan una forma rápida, segura y automatizada de confirmar la verdadera identidad de usuarios, empleados o clientes.
-
-## ¿Qué valida esta API?
-
-Nuestra API se conecta directamente con registros oficiales para validar:
-
--   **Nombre Completo y Número CPF**: Soporta *Cadastro de Pessoas Físicas* (CPF).
--   **Coincidencia de Identidad**: Verifica que el nombre proporcionado coincida con el número CPF.
--   **Verificación de Fecha de Nacimiento**: Valida que la fecha de nacimiento coincida con los registros oficiales.
-
-Al verificar estos detalles, puedes tener la certeza de que la persona con la que tratas es real y posee un documento válido, reduciendo significativamente el riesgo de suplantación y fraude.
-
-## Referencia de API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/br/cedula
-```
+**GET** `https://api.verifik.co/v2/br/cedula`
 
-Confirma el **CPF** de una persona física en Brasil contra fuentes oficiales. Envía **CPF**, **fecha de nacimiento** en `DD/MM/YYYY` y el número de documento con o sin separadores; si los datos coinciden, la respuesta devuelve nombres e identificadores normalizados. Pensado para **KYC**, **prevención de fraude** y **onboarding regulado**.
+Confirma el CPF de una persona física en Brasil contra fuentes oficiales. Envía CPF, fecha de nacimiento en DD/MM/YYYY y el número de documento con o sin separadores; si los datos coinciden, la respuesta devuelve nombres e identificadores normalizados. Pensado para KYC, prevención de fraude y onboarding regulado.
 
-### Encabezados
+### Headers
 
-| Nombre          | Valor              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre           | Tipo    | Requerido | Descripción                                    |
-| -------------- | ------- | -------- | ---------------------------------------------- |
-| `documentType` | string  | Sí      | Tipo de documento. Valor permitido: `CPF`. |
-| `documentNumber` | string | Sí      | Número CPF (con o sin separadores). |
-| `dateOfBirth` | string | Sí      | Fecha de nacimiento en formato `DD/MM/YYYY`. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Tipo de documento. Valor permitido: CPF. |
+| `documentNumber` | `string` | Yes | — | Número CPF (con o sin separadores). Example: `012.345.678-01`. |
+| `dateOfBirth` | `string` | Yes | — | Fecha de nacimiento en formato DD/MM/YYYY. Example: `17/02/2002`. |
 
-### Solicitud
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/br/cedula", {
-  params: { documentType: "CPF", documentNumber: "012.345.678-01", dateOfBirth: "17/02/2002" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "documentType": "CPF",
+  "documentNumber": "012.345.678-01",
+  "dateOfBirth": "17/02/2002"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/br/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CPF", "documentNumber": "012.345.678-01", "dateOfBirth": "17/02/2002"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -124,6 +90,8 @@ print(r.json())
 }
 ```
 
+#### 409 (2)
+
 ```json
 {
   "code": "MissingParameter",
@@ -131,35 +99,21 @@ print(r.json())
 }
 ```
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing dateOfBirth\n"
-}
-```
+La API de Verificación de Identidad de Verifik te ayuda a autenticar ciudadanos brasileños usando el Cadastro de Pessoas Físicas (CPF). Está diseñada para agilizar tus procesos de KYC (Conozca a su Cliente), prevenir fraudes y asegurar el cumplimiento normativo sin complicaciones.
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [CPF]"
-}
-```
+Creamos esta integración para empresas que necesitan una forma rápida, segura y automatizada de confirmar la verdadera identidad de usuarios, empleados o clientes.
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "dateOfBirth format required: DD/MM/YYYY\n"
-}
-```
+## ¿Qué valida esta API?
 
-#### 404
+Nuestra API se conecta directamente con registros oficiales para validar:
 
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
+-   **Nombre Completo y Número CPF**: Soporta *Cadastro de Pessoas Físicas* (CPF).
+-   **Coincidencia de Identidad**: Verifica que el nombre proporcionado coincida con el número CPF.
+-   **Verificación de Fecha de Nacimiento**: Valida que la fecha de nacimiento coincida con los registros oficiales.
+
+Al verificar estos detalles, puedes tener la certeza de que la persona con la que tratas es real y posee un documento válido, reduciendo significativamente el riesgo de suplantación y fraude.
+
+## Referencia de API
 
 ### Notas
 
@@ -195,3 +149,13 @@ Nuestro servicio está monitoreado 24/7 para disponibilidad y ofrece controles d
 
 Verifik es una plataforma líder en verificación de identidad, cumplimiento y prevención de fraude en América Latina.
 Nuestras APIs automatizan procesos de KYC, KYB, AML y validación biométrica, conectando empresas con fuentes oficiales de datos en Colombia, México, Perú, Chile, Uruguay, Argentina, Brasil y más allá.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/br/cedula
+```
+
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`

@@ -17,14 +17,14 @@ import { Card } from '@site/src/components/Card';
     <strong>Prueba el catálogo</strong>
     <span>Abre Smart-Agent, selecciona un endpoint y pruébalo con credenciales de tu cuenta.</span>
   </div>
-  <a href="https://ai.verifik.co">Abrir SmartCheck <span aria-hidden="true">→</span></a>
+  <a href="https://ai.verifik.co/postman">Abrir SmartCheck <span aria-hidden="true">→</span></a>
 </div>
 
 ## Un catálogo, cuatro formas de integrarlo
 
 <div className="row">
   <div className="col col--6">
-    <Card eyebrow="Explora" title="SmartCheck" description="Busca, filtra y prueba APIs de verificación individuales en Smart-Agent." link="https://ai.verifik.co" cta="Abrir SmartCheck" />
+    <Card eyebrow="Explora" title="SmartCheck" description="Busca, filtra y prueba APIs de verificación individuales en Smart-Agent." link="https://ai.verifik.co/postman" cta="Abrir SmartCheck" />
   </div>
   <div className="col col--6">
     <Card eyebrow="Integra" title="API REST" description="Explora Flujos Alojados, 240+ APIs independientes, SmartBatch y gestión." link="/verifik-es/api-reference/overview" cta="Ver Referencia API" />

@@ -5,57 +5,32 @@
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/ar/buenos-aires/traffic-infractions
-```
+**GET** `https://api.verifik.co/v2/ar/buenos-aires/traffic-infractions`
 
 Utiliza este endpoint para verificar si una placa tiene infracciones de tránsito en Buenos Aires. La respuesta incluye la placa, total de registros, números de caso y acta, estado, montos, autoridad emisora, fechas y detalles de infracción cuando se encuentren registros.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre | Tipo | Requerido | Descripción |
-| ---- | ---- | -------- | ----------- |
-| `plate` | string | **Yes** | Formato Mercosur `AA-123-BB` (envíe `AA123BB`, sin espacios ni signos de puntuación). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Formato Mercosur AA-123-BB (envíe AA123BB, sin espacios ni signos de puntuación). |
 
-### Solicitud
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v2/ar/buenos-aires/traffic-infractions', {
-  params: { plate: 'AA123BB' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-
-console.log(data);
+```json
+{
+  "plate": "AA123BB"
+}
 ```
 
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/ar/buenos-aires/traffic-infractions"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "AA123BB"}
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -136,3 +111,13 @@ print(response.json())
 
 - Este endpoint está limitado a registros de infracciones de tránsito de Buenos Aires.
 - `infractions` puede ser un array vacío cuando la placa no tiene infracciones devueltas.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/buenos-aires/traffic-infractions
+```
+
+- Query params: `plate`

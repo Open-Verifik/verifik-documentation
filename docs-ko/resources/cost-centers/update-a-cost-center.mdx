@@ -3,65 +3,88 @@ id: update-a-cost-center
 title: 비용 센터 수정
 description: 비용 센터의 이름, 코드, 국가 또는 활성 상태를 바꿉니다.
 slug: /resources/update-a-cost-center
+hide_table_of_contents: true
 keywords:
   - v2/cost-centers
   - PUT /v2/cost-centers
 ---
 
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-### 엔드포인트
+# 비용 센터 수정
 
-**PUT** `https://api.verifik.co/v2/cost-centers/{id}`
-
-비용 센터 하나를 수정합니다. 바꿀 필드만 보냅니다. 이미 기록된 요청은 당시의 비용 센터를 유지합니다.
-
-#### 헤더
-
-| 이름          | 값                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-#### 경로 매개변수
-
-#### `id`
-
-**타입:** string  
-**필수:** 예
-
-비용 센터 id입니다.
-
-#### 본문 매개변수
-
-#### `name`
-
-**타입:** string  
-**필수:** 아니요
-
-표시 이름. 최대 120자.
-
-#### `code`
-
-**타입:** string  
-**필수:** 아니요
-
-새 헤더 값. 문자, 숫자, `.`, `-`, `_`. 최대 60자. 계정당 고유.
-
-#### `country`
-
-**타입:** string  
-**필수:** 아니요
-
-ISO-2 국가 코드.
-
-#### `active`
-
-**타입:** boolean  
-**필수:** 아니요
-
-`true`로 다시 활성화하고, `false`로 새 요청에 지정되지 않게 합니다.
+<ApiEndpointWorkbench
+	method="PUT"
+	baseUrl="https://api.verifik.co"
+	path="/v2/cost-centers/{id}"
+	title="비용 센터 수정"
+	summary="비용 센터 하나를 수정합니다. 바꿀 필드만 보냅니다. 이미 기록된 요청은 당시의 비용 센터를 유지합니다."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	pathParams={[
+		{
+			"name": "id",
+			"type": "string",
+			"required": true,
+			"description": "Unique id path parameter."
+		}
+	]}
+	bodyParams={[
+		{
+			"name": "name",
+			"type": "string",
+			"required": false,
+			"description": "타입: string 표시 이름. 최대 120자."
+		},
+		{
+			"name": "code",
+			"type": "string",
+			"required": false,
+			"description": "타입: string 새 헤더 값. 문자, 숫자, ., -, _. 최대 60자. 계정당 고유."
+		},
+		{
+			"name": "country",
+			"type": "string",
+			"required": false,
+			"description": "타입: string ISO-2 국가 코드."
+		}
+	]}
+	sampleParams={{"id":"id_123456"}}
+	responses={[
+		{
+			"status": 404,
+			"id": "404-0",
+			"label": "404",
+			"body": {
+				"message": "cost_center_not_found",
+				"code": "NotFound"
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200",
+			"body": {
+				"message": "cost_center_code_taken",
+				"code": "Conflict"
+			}
+		}
+	]}
+/>
 
 ### 요청 예시
 
@@ -150,22 +173,16 @@ print(response.json())
 
 `data`는 갱신된 [비용 센터 객체](/verifik-ko/resources/the-cost-center-object)입니다.
 
-## 오류 응답
+<details>
+<summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-알 수 없는 id:
+### Endpoint
 
-```json
-{
-  "message": "cost_center_not_found",
-  "code": "NotFound"
-}
+```
+PUT https://api.verifik.co/v2/cost-centers/{id}
 ```
 
-계정의 다른 센터가 이미 쓰는 `code`:
+- Path params: `id`
+- Body params: `name`, `code`, `country`
 
-```json
-{
-  "message": "cost_center_code_taken",
-  "code": "Conflict"
-}
-```
+</details>

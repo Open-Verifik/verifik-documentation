@@ -1,161 +1,49 @@
 # List Smart Batches
 
 > List Smart Batches for the authenticated client with filtering, search, sorting, and optional pagination.
-
 > Canonical docs: https://docs.verifik.co/smart-reports/list-smart-batches/
-List the `SmartBatch` records belonging to the authenticated client account. Results default to newest first (`-createdAt`) and exclude the `rows` array unless you explicitly pass `includeRows=true`, keeping list responses compact.
-
-Send `page` to enable paginated output with `total`, `limit`, `page`, and `pages` metadata. Omit `page` to receive `{ data }` containing the matching batch array without pagination fields. Listing batches does not run checks and does not spend credits.
 
 ### Endpoint
 
-```text
-GET https://api.verifik.co/v2/smart-batches
-```
+**GET** `https://api.verifik.co/v2/smart-batches`
 
-This endpoint is also reachable through the Smart-Agent proxy at `https://ai.verifik.co/v2/smart-batches` using your own per-client `Authorization: Bearer `. Shared x402 execution is blocked with `403 Forbidden`.
+This endpoint is also reachable through the Smart-Agent proxy at https://ai.verifik.co/v2/smart-batches using your own per-client Authorization: Bearer . Shared x402 execution is blocked with 403 Forbidden.
 
 ### Headers
 
-| Name            | Value                  | Description                              |
-| --------------- | ---------------------- | ---------------------------------------- |
-| `Content-Type`  | `application/json`     | Request payload format.                  |
-| `Authorization` | `Bearer ` | Client-scoped JWT (`authUser.clientId`). |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name                 | Type    | Required | Description |
-| -------------------- | ------- | -------- | ----------- |
-| `batchConfiguration` | string  | No       | Filter batches by `BatchConfiguration` ObjectId. |
-| `status`             | string  | No       | Filter by batch status: `"draft"`, `"pending"`, `"processing"`, `"paused"`, `"completed"`, `"failed"`, or `"cancelled"`. |
-| `page`               | number  | No       | Page number (`>= 1`). Enables pagination and adds `total`, `limit`, `page`, and `pages` to the response. |
-| `limit`              | number  | No       | Maximum items per response (`1` to `200`). |
-| `perPage`            | number  | No       | Page size (`1` to `200`) when `page` is set. Defaults to `20`. |
-| `includeRows`        | boolean | No       | Set `true` to include `rows` on each returned batch. When omitted or `false`, `rows` is excluded. |
-| `search`             | string  | No       | Case-insensitive regex search on batch `name`. |
-| `sort`               | string  | No       | Sort field and direction. Defaults to `"-createdAt"`. |
-| `sortBy`             | string  | No       | Sort field name when paired with `sortOrder`. |
-| `sortOrder`          | string  | No       | Sort direction for `sortBy`: `"asc"` or `"desc"`. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `batchConfiguration` | `string` | No | — | Filter batches by BatchConfiguration ObjectId. |
+| `status` | `string` | No | — | Filter by batch status: "draft", "pending", "processing", "paused", "completed", "failed", or "cancelled". |
+| `page` | `number` | No | — | Page number (>= 1). Enables pagination and adds total, limit, page, and pages to the response. |
+| `limit` | `number` | No | — | Maximum items per response (1 to 200). |
+| `perPage` | `number` | No | `s` | Page size (1 to 200) when page is set. Defaults to 20. |
+| `includeRows` | `boolean` | No | — | Set true to include rows on each returned batch. When omitted or false, rows is excluded. |
+| `search` | `string` | No | — | Case-insensitive regex search on batch name. Example: `Colombia`. |
+| `sort` | `string` | No | `s` | Sort field and direction. Defaults to "-createdAt". |
+| `sortBy` | `string` | No | — | Sort field name when paired with sortOrder. |
+| `sortOrder` | `string` | No | — | Sort direction for sortBy: "asc" or "desc". |
 
-Unknown query parameters are rejected by Joi validation with `409 MissingParameter`.
+### Example Query
 
-### Request
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const { data } = await axios.get("https://api.verifik.co/v2/smart-batches", {
-    params: {
-      status: "processing",
-      page: 1,
-      perPage: 20,
-      search: "Colombia",
-      sort: "-createdAt",
-    },
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-    },
-  });
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$query = http_build_query([
-    "status" => "processing",
-    "page" => 1,
-    "perPage" => 20,
-    "search" => "Colombia",
-    "sort" => "-createdAt",
-]);
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches?" . $query);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/smart-batches"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-params = {
-    "status": "processing",
-    "page": 1,
-    "perPage": 20,
-    "search": "Colombia",
-    "sort": "-createdAt",
-}
-
-response = requests.get(url, params=params, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"net/url"
-	"os"
-)
-
-func main() {
-	params := url.Values{}
-	params.Set("status", "processing")
-	params.Set("page", "1")
-	params.Set("perPage", "20")
-	params.Set("search", "Colombia")
-	params.Set("sort", "-createdAt")
-
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/smart-batches?"+params.Encode(), nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "status": "processing",
+  "page": 1,
+  "perPage": 20,
+  "search": "Colombia",
+  "sort": "-createdAt"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-batches?status=processing&page=1&perPage=20&search=Colombia&sort=-createdAt" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### Response
+### Sample Responses
 
 #### 200 OK (With page)
 
@@ -252,14 +140,9 @@ curl -X GET "https://api.verifik.co/v2/smart-batches?status=processing&page=1&pe
 }
 ```
 
-#### 422
+List the `SmartBatch` records belonging to the authenticated client account. Results default to newest first (`-createdAt`) and exclude the `rows` array unless you explicitly pass `includeRows=true`, keeping list responses compact.
 
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+Send `page` to enable paginated output with `total`, `limit`, `page`, and `pages` metadata. Omit `page` to receive `{ data }` containing the matching batch array without pagination fields. Listing batches does not run checks and does not spend credits.
 
 ### Notes
 
@@ -276,3 +159,13 @@ curl -X GET "https://api.verifik.co/v2/smart-batches?status=processing&page=1&pe
 - [Run a Smart Report](/smart-reports/run-a-smart-report)
 - [Create a Smart Batch](/smart-reports/create-a-smart-batch)
 - [Retrieve a Smart Batch](/smart-reports/retrieve-a-smart-batch)
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-batches
+```
+
+- Query params: `batchConfiguration`, `status`, `page`, `limit`, `perPage`, `includeRows`, `search`, `sort`, `sortBy`, `sortOrder`

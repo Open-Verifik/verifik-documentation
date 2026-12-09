@@ -1,74 +1,51 @@
 # 🇨🇴 Colômbia — SIGEP por nome completo
 
 > Pesquise no diretório SIGEP pelo nome completo (servidores e contratados).
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/legal/sigep-public-servant-by-name/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/sigep/name
-```
+**GET** `https://api.verifik.co/v2/co/sigep/name`
 
-Use o parâmetro **`fullName`**. Com **documento**, prefira [SIGEP por documento](/verifik-pt/legal/sigep-public-servant-by-number).
+Use o parâmetro fullName. Com documento, prefira SIGEP por documento.
 
-### Cabeçalhos
+### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parâmetros
+### Query Parameters
 
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `fullName` | string | yes | Nome completo para buscar. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `fullName` | `string` | Yes | — | Nome completo para buscar. Example: `FRANCIA ELENA MARQUEZ MINA`. |
 
-### Requisição
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/sigep/name", {
-	params: { fullName: "FRANCIA ELENA MARQUEZ MINA" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
+```json
+{
+  "fullName": "FRANCIA ELENA MARQUEZ MINA"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/sigep/name"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"fullName": "FRANCIA ELENA MARQUEZ MINA"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Resposta
+### Sample Responses
 
 #### 200
 
 ```json
 {
-	"data": {
-		"fullName": "FRANCIA ELENA MARQUEZ MINA",
-		"legend": "",
-		"records": []
-	},
-	"signature": {
-		"message": "Certified by Verifik.co",
-		"dateTime": "October 27, 2025 8:46 AM"
-	},
-	"id": "4ROH0"
+  "data": {
+    "fullName": "FRANCIA ELENA MARQUEZ MINA",
+    "legend": "",
+    "records": []
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "October 27, 2025 8:46 AM"
+  },
+  "id": "4ROH0"
 }
 ```
 
@@ -76,8 +53,8 @@ print(r.json())
 
 ```json
 {
-	"code": "NotFound",
-	"message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -85,8 +62,8 @@ print(r.json())
 
 ```json
 {
-	"code": "MissingParameter",
-	"message": "missing fullName\n"
+  "code": "MissingParameter",
+  "message": "missing fullName\n"
 }
 ```
 
@@ -95,3 +72,13 @@ print(r.json())
 - **`fullName`** obrigatório.
 - **200** com **`records`** vazio é possível.
 - Falha no SIGEP: **409** `Endpoint_out_of_service`.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/sigep/name
+```
+
+- Query params: `fullName`

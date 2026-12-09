@@ -3,113 +3,36 @@
 > Retrieve and validate official Mexican SAT RFC (Registro Federal de Contribuyentes), homoclave, reverse CURP resolution, and SAT Art. 69 / 69-B compliance screening with Verifik's KYC & KYB API.
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/mexico-rfc/
 
-Verifik's **Mexico RFC API** enables bidirectional resolution and tax compliance verification between a Mexican **CURP** (*Clave Única de Registro de Población*) and an official **RFC** (*Registro Federal de Contribuyentes*):
+### Endpoint
 
-- **Forward Resolution (`CURP → RFC`)**: Pass an 18-character CURP to retrieve the citizen's validated full name, demographic profile, 13-character RFC, 3-character homoclave, and tax compliance status.
-- **Reverse Resolution (`RFC → CURP`) & Entity Lookup**: Pass a 13-character **Persona Física RFC** or a 12-character **Persona Moral RFC** to validate its official structure and check digit, resolve the citizen's 18-character CURP and full demographic record (for individuals), or retrieve the registered entity profile and tax compliance standing.
-- **Official Tax Compliance Screening (Art. 69 & 69-B)**: Every lookup automatically screens the RFC against official tax compliance registries (including Article 69-B simulated operations lists and Article 69 firm, exigible, unlocated, convicted, and canceled tax credit lists).
-
----
-
-## What does this API validate?
-
-- **Bidirectional `CURP ↔ RFC` & Homoclave**: Retrieves the active 13-character RFC and 3-character homoclave from a CURP, or reverse-resolves the 18-character `curp` and demographic identity from a 13-character RFC.
-- **Structural & Modulo-11 Check Digit Verification**: Validates both 12-character (*Persona Moral*) and 13-character (*Persona Física*) RFCs against the official Annex III modulo-11 verification algorithm (`checkDigitValid`, `personType`).
-- **Demographic & Name Confirmation**: Returns the registered legal name parsed into `firstName`, `paternalSurname`, `maternalSurname`, `dateOfBirth` (or `incorporationDate` for legal entities), `gender`, and `state`.
-- **Tax Compliance & Blacklist Screening (`satCompliance`)**: Screens the RFC against official Article 69-B (*Presuntos*, *Definitivos*, *Desvirtuados*, *Sentencia Favorable*) and Article 69 (*Créditos Firmes*, *Exigibles*, *No Localizados*, *Sentencias*, *Cancelados*) registries.
-- **Cryptographic Signature**: Includes a Verifik cryptographic signature with timestamp certifying origin and integrity.
-
----
-
-## API Reference
-
-### Endpoints
-
-```
-GET https://api.verifik.co/v2/mx/rfc
-```
+**GET** `https://api.verifik.co/v2/mx/rfc`
 
 *Alias endpoint:*
-```
-GET https://api.verifik.co/v2/mx/sat/rfc
-```
 
 ### Headers
 
-| Name | Value | Description |
-| --- | --- | --- |
-| `Accept` | `application/json` | Required response content type. |
-| `Authorization` | `Bearer <token>` | Your Verifik API JWT or client token. |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Default | Description | Example |
-| --- | --- | --- | --- | --- | --- |
-| `documentNumber` | string | **Yes** | — | Mexican **CURP** (18 chars) or **RFC** (12 chars *Persona Moral*, 13 chars *Persona Física*). Case-insensitive. | `LOPE900501HDFGRN01` or `LOPE9005011A8` |
-| `documentType` | string | No | Auto-detected | Document type: `CURP` or `RFC`. Automatically inferred from `documentNumber` length if omitted. | `CURP` / `RFC` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | Mexican CURP (18 chars) or RFC (12 chars *Persona Moral*, 13 chars *Persona Física*). Case-insensitive. Example: `LOPE900501HDFGRN01` or `LOPE9005011A8`. |
+| `documentType` | `string` | No | `Auto-detected` | Document type: CURP or RFC. Automatically inferred from documentNumber length if omitted. Example: `CURP` / `RFC`. |
 
----
+### Example Query
 
-### Request Examples
-
-#### cURL (by CURP)
-
-```bash
-curl -X GET "https://api.verifik.co/v2/mx/rfc?documentNumber=LOPE900501HDFGRN01&documentType=CURP" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN"
-```
-
-#### cURL (by RFC)
-
-```bash
-curl -X GET "https://api.verifik.co/v2/mx/rfc?documentNumber=LOPE9005011A8&documentType=RFC" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN"
-```
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const response = await axios.get("https://api.verifik.co/v2/mx/rfc", {
-  params: {
-    documentNumber: "LOPE900501HDFGRN01",
-    documentType: "CURP", // or "RFC"
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-
-console.log(response.data);
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/mx/rfc"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
+```json
+{
+  "documentNumber": "LOPE900501HDFGRN01",
+  "documentType": "CURP"
 }
-params = {
-    "documentNumber": "LOPE900501HDFGRN01",
-    "documentType": "CURP"  # or "RFC"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
 ```
 
----
-
-### Responses
+### Sample Responses
 
 #### 200 (Persona Física — Clean)
 
@@ -232,6 +155,22 @@ print(response.json())
 }
 ```
 
+Verifik's **Mexico RFC API** enables bidirectional resolution and tax compliance verification between a Mexican **CURP** (*Clave Única de Registro de Población*) and an official **RFC** (*Registro Federal de Contribuyentes*):
+
+- **Forward Resolution (`CURP → RFC`)**: Pass an 18-character CURP to retrieve the citizen's validated full name, demographic profile, 13-character RFC, 3-character homoclave, and tax compliance status.
+- **Reverse Resolution (`RFC → CURP`) & Entity Lookup**: Pass a 13-character **Persona Física RFC** or a 12-character **Persona Moral RFC** to validate its official structure and check digit, resolve the citizen's 18-character CURP and full demographic record (for individuals), or retrieve the registered entity profile and tax compliance standing.
+- **Official Tax Compliance Screening (Art. 69 & 69-B)**: Every lookup automatically screens the RFC against official tax compliance registries (including Article 69-B simulated operations lists and Article 69 firm, exigible, unlocated, convicted, and canceled tax credit lists).
+
+---
+
+## What does this API validate?
+
+- **Bidirectional `CURP ↔ RFC` & Homoclave**: Retrieves the active 13-character RFC and 3-character homoclave from a CURP, or reverse-resolves the 18-character `curp` and demographic identity from a 13-character RFC.
+- **Structural & Modulo-11 Check Digit Verification**: Validates both 12-character (*Persona Moral*) and 13-character (*Persona Física*) RFCs against the official Annex III modulo-11 verification algorithm (`checkDigitValid`, `personType`).
+- **Demographic & Name Confirmation**: Returns the registered legal name parsed into `firstName`, `paternalSurname`, `maternalSurname`, `dateOfBirth` (or `incorporationDate` for legal entities), `gender`, and `state`.
+- **Tax Compliance & Blacklist Screening (`satCompliance`)**: Screens the RFC against official Article 69-B (*Presuntos*, *Definitivos*, *Desvirtuados*, *Sentencia Favorable*) and Article 69 (*Créditos Firmes*, *Exigibles*, *No Localizados*, *Sentencias*, *Cancelados*) registries.
+- **Cryptographic Signature**: Includes a Verifik cryptographic signature with timestamp certifying origin and integrity.
+
 ---
 
 ## Response Fields
@@ -290,3 +229,13 @@ When testing in the **Sandbox environment** (`mode: sandbox`), no live credits a
 - [🇲🇽 Mexico — CURP](/identity/mexico): Comprehensive demographic validation via CURP.
 - [🇲🇽 Mexico — Professional License](/identity/mexico-cedula-profesional): Query official university degrees and professional licenses.
 - [🇲🇽 Mexico — INE Validation](/identity/mexico-ine): Validate official Mexican voting credentials.
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/rfc
+```
+
+- Query params: `documentNumber`, `documentType`

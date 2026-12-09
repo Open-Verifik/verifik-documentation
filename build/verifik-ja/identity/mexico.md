@@ -3,6 +3,68 @@
 > Verifik の KYC API を使用して、CURP によりメキシコ国民の本人確認を行います。公式ソースに直接接続し、個人情報を数秒で検証できます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/mexico/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/mx/curp`
+
+本エンドポイントは、メキシコ国民の CURP（*Clave Única de Registro de Población*）を公式記録に対して検証します。GET リクエストで documentType と documentNumber を送信すると、CURP が認識された場合に本人確認レコードが確認され、検証済みの氏名および基本情報フィールドが返されます。
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 許可される値: CURP。 |
+| `documentNumber` | `string` | Yes | — | 検証する CURP の値。 Example: `ABCD890513ABCDEF09`. |
+
+### Example Query
+
+```json
+{
+  "documentNumber": "ABCD890513ABCDEF09",
+  "documentType": "CURP"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentType": "CURP",
+    "documentNumber": "ABCD890513ABCDEF09",
+    "firstName": "Juan",
+    "lastName": "Pérez",
+    "fullName": "Juan Pérez",
+    "dateOfBirth": "1989-05-13",
+    "nationality": "Mexican"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "January 16, 2024 3:44 PM"
+  },
+  "id": "MX001"
+}
+```
+
+#### 409
+
+```json
+{
+  "code": "InvalidCurp",
+  "message": "CURP check digit is invalid. The last character should be 0.",
+  "documentation": "https://docs.verifik.co/identity/mexico#curp-format"
+}
+```
+
 Verifik の本人確認 API は、人口固有登録コード（CURP）を用いてメキシコ市民を認証します。KYC（Know Your Customer）プロセスの効率化、不正防止、各種規制要件への対応を簡単に実現できるよう設計されています。
 
 ユーザー、従業員、顧客の真の本人性を、迅速・安全・自動的に確認したいビジネス向けに構築しました。
@@ -18,54 +80,6 @@ Verifik の本人確認 API は、人口固有登録コード（CURP）を用い
 これらを検証することで、相手が実在し有効な文書を保有していることを確認でき、なりすましや不正のリスクを大幅に低減できます。
 
 ## API リファレンス
-
-### エンドポイント
-
-```
-https://api.verifik.co/v2/mx/curp
-```
-
-本エンドポイントは、メキシコ国民の **CURP**（*Clave Única de Registro de Población*）を公式記録に対して検証します。GET リクエストで `documentType` と `documentNumber` を送信すると、CURP が認識された場合に本人確認レコードが確認され、検証済みの氏名および基本情報フィールドが返されます。
-
-### ヘッダー
-
-| 名前 | 値 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### パラメーター
-
-| 名前 | 型 | 必須 | 説明 |
-| --- | --- | --- | --- |
-| `documentType` | string | はい | 許可される値: `CURP`。            |
-| `documentNumber` | string | はい | 検証する CURP の値。                |
-
-### リクエスト
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/curp", {
-  params: { documentNumber: "ABCD890513ABCDEF09", documentType: "CURP" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/curp"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "ABCD890513ABCDEF09", "documentType": "CURP"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
 
 ### CURP の形式 {#curp-format}
 
@@ -84,36 +98,6 @@ CURP は 18 文字です。Verifik は登録機関へ問い合わせる前に、
 検査数字は先頭 17 文字と RENAPO 辞書 `0123456789ABCDEFGHIJKLMNÑOPQRSTUVWXYZ` から計算します。各文字の辞書上の値に `18` から `2` までを掛け、数字は `(10 - (合計 % 10)) % 10` です。
 
 長さ、文字構成、日付、性別、州コード、世紀ホモクラベ、検査数字のいずれかが不正な場合は HTTP 409 です。検査数字のメッセージには期待する文字が含まれます。`documentation` は常に英語ページを指します。
-
-```json
-{
-  "code": "InvalidCurp",
-  "message": "CURP check digit is invalid. The last character should be 0.",
-  "documentation": "https://docs.verifik.co/identity/mexico#curp-format"
-}
-```
-
-### レスポンス
-
-#### 200
-
-```json
-{
-  "data": {
-    "documentType": "CURP",
-    "documentNumber": "ABCD890513ABCDEF09",
-    "firstName": "Juan",
-    "lastName": "Pérez",
-    "fullName": "Juan Pérez",
-    "dateOfBirth": "1989-05-13",
-    "nationality": "Mexican"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "MX001"
-}
-```
-
-#### 409
 
 ```json
 {
@@ -157,3 +141,13 @@ CURP は 18 文字です。Verifik は登録機関へ問い合わせる前に、
 
 Verifik は、ラテンアメリカ全域における本人確認、コンプライアンス、不正防止のためのリーディングプラットフォームです。
 当社の API は KYC、KYB、AML、生体検証プロセスを自動化し、コロンビア、メキシコ、ペルー、チリ、ウルグアイ、アルゼンチンなどの公式データソースとビジネスを接続します。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/curp
+```
+
+- Query params: `documentType`, `documentNumber`

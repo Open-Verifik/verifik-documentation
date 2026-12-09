@@ -4,6 +4,7 @@ title: RUNT - Vehicle Records by Plate Only
 description: Query a Colombian RUNT vehicle using only the license plate, without the owner's document type or number.
 sidebar_label: RUNT - Vehicle records by plate only
 slug: /vehicle-validation/colombia/runt-vehicle-by-plate-only
+hide_table_of_contents: true
 keywords:
   - colombia_api_runt_vehicle_by_plate_only
   - v2/co/runt/vehicle-by-plate-only
@@ -15,6 +16,9 @@ keywords:
   - 'https://api.verifik.co/v2/co/runt/vehicle-by-plate-only'
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -25,12 +29,153 @@ export const structuredData = {
 	keywords: "RUNT Colombia, vehicle by plate, license plate, Verifik API, GET /v2/co/runt/vehicle-by-plate-only",
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # RUNT - Vehicle Records by Plate Only
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/runt/vehicle-by-plate-only"
+	title="RUNT - Vehicle Records by Plate Only"
+	summary="Send plate as a query parameter. The handler returns the full RUNT vehicle shape. Name, technical, and status sections are included when available. Owner document fields are not required and may come back as null."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "plate",
+			"type": "string",
+			"required": true,
+			"description": "Colombian license plate, 5–9 alphanumeric characters.",
+			"example": "AA123BA"
+		}
+	]}
+	sampleQuery={{"plate":"AA123BA"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"datosTecnicos": {
+						"noEjes": "2",
+						"pasajerosSentados": "5",
+						"pesoBrutoVehicular": "1650"
+					},
+					"documentNumber": null,
+					"documentType": null,
+					"garantiasFavorDe": [],
+					"garantiasMobiliarias": [],
+					"informacionBlindaje": {},
+					"informacionGeneral": {
+						"cilidraje": "1600",
+						"claseVehiculo": "AUTOMOVIL",
+						"clasificacion": "AUTOMOVIL",
+						"color": "BLANCO PERLA",
+						"estadoDelVehiculo": "ACTIVO",
+						"fechaMatricula": "15/03/2018",
+						"linea": "COROLLA",
+						"marca": "TOYOTA",
+						"modelo": "2020",
+						"noChasis": "9FB10000001",
+						"noLicenciaTransito": "110000001",
+						"noMotor": "MTR0000001",
+						"noPlaca": "AA123BA",
+						"noVin": "9FB10000001",
+						"organismoTransito": "SECRETARIA DISTRITAL DE MOVILIDAD DE BOGOTA",
+						"prendas": "NO",
+						"puertas": "4",
+						"repotenciado": "NO",
+						"tarjetaRegistro": null,
+						"tarjetaServicio": "NO",
+						"tieneGravamenes": "NO",
+						"tipoCarroceria": "SEDAN",
+						"tipoCombustible": "GASOLINA",
+						"tipoServicio": "Particular"
+					},
+					"limitacionPropiedad": [],
+					"normalizacionSaneamiento": [],
+					"plate": "AA123BA",
+					"polizasResponsabilidadCivil": [],
+					"soat": [
+						{
+							"entidadExpideSoat": "SEGUROS DEL ESTADO S.A.",
+							"estado": "VIGENTE",
+							"fechaExpedicion": "01/01/2024",
+							"fechaVencimiento": "31/12/2024",
+							"fechaVigencia": "02/01/2024",
+							"noPoliza": "SOAT-000001",
+							"tipoTarifa": "221"
+						}
+					],
+					"solicitudes": [
+						{
+							"entidad": "SECRETARIA DISTRITAL DE MOVILIDAD DE BOGOTA",
+							"estado": "AUTORIZADA",
+							"fechaSolicitud": "15/03/2018",
+							"noSolicitud": "110000001",
+							"tramitesRealizados": "Tramite matricula inicial"
+						}
+					],
+					"tarjetaOperacion": {},
+					"tecnoMecanica": [
+						{
+							"vigente": "SI"
+						}
+					],
+					"vin": "9FB10000001"
+				},
+				"signature": {
+					"dateTime": "September 16, 2026 8:00 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "ABCDE"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing plate"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 (unavailable)",
+			"body": {
+				"code": "Endpoint_out_of_service",
+				"message": "Endpoint_out_of_service"
+			}
+		}
+	]}
+/>
 
 Query official RUNT vehicle information using **only** the license plate. Unlike [Vehicle records by plate](/vehicle-validation/colombia/runt-vehicle-by-plate), this endpoint does **not** require the owner's `documentType` or `documentNumber`.
 
@@ -47,177 +192,6 @@ Use it when you need name, technical, and status blocks for a Colombian plate wi
 
 ## API reference
 
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/runt/vehicle-by-plate-only
-```
-
-Send **`plate`** as a **query** parameter. The handler returns the full RUNT vehicle shape. Name, technical, and status sections are included when available. Owner document fields are not required and may come back as `null`.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `plate` | string | Yes | Colombian license plate, **5–9** alphanumeric characters. | `AA123BA` |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/runt/vehicle-by-plate-only", {
-	params: { plate: "AA123BA" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/runt/vehicle-by-plate-only"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-response = requests.get(url, headers=headers, params={"plate": "AA123BA"})
-print(response.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"datosTecnicos": {
-			"noEjes": "2",
-			"pasajerosSentados": "5",
-			"pesoBrutoVehicular": "1650"
-		},
-		"documentNumber": null,
-		"documentType": null,
-		"garantiasFavorDe": [],
-		"garantiasMobiliarias": [],
-		"informacionBlindaje": {},
-		"informacionGeneral": {
-			"cilidraje": "1600",
-			"claseVehiculo": "AUTOMOVIL",
-			"clasificacion": "AUTOMOVIL",
-			"color": "BLANCO PERLA",
-			"estadoDelVehiculo": "ACTIVO",
-			"fechaMatricula": "15/03/2018",
-			"linea": "COROLLA",
-			"marca": "TOYOTA",
-			"modelo": "2020",
-			"noChasis": "9FB10000001",
-			"noLicenciaTransito": "110000001",
-			"noMotor": "MTR0000001",
-			"noPlaca": "AA123BA",
-			"noVin": "9FB10000001",
-			"organismoTransito": "SECRETARIA DISTRITAL DE MOVILIDAD DE BOGOTA",
-			"prendas": "NO",
-			"puertas": "4",
-			"repotenciado": "NO",
-			"tarjetaRegistro": null,
-			"tarjetaServicio": "NO",
-			"tieneGravamenes": "NO",
-			"tipoCarroceria": "SEDAN",
-			"tipoCombustible": "GASOLINA",
-			"tipoServicio": "Particular"
-		},
-		"limitacionPropiedad": [],
-		"normalizacionSaneamiento": [],
-		"plate": "AA123BA",
-		"polizasResponsabilidadCivil": [],
-		"soat": [
-			{
-				"entidadExpideSoat": "SEGUROS DEL ESTADO S.A.",
-				"estado": "VIGENTE",
-				"fechaExpedicion": "01/01/2024",
-				"fechaVencimiento": "31/12/2024",
-				"fechaVigencia": "02/01/2024",
-				"noPoliza": "SOAT-000001",
-				"tipoTarifa": "221"
-			}
-		],
-		"solicitudes": [
-			{
-				"entidad": "SECRETARIA DISTRITAL DE MOVILIDAD DE BOGOTA",
-				"estado": "AUTORIZADA",
-				"fechaSolicitud": "15/03/2018",
-				"noSolicitud": "110000001",
-				"tramitesRealizados": "Tramite matricula inicial"
-			}
-		],
-		"tarjetaOperacion": {},
-		"tecnoMecanica": [
-			{
-				"vigente": "SI"
-			}
-		],
-		"vin": "9FB10000001"
-	},
-	"signature": {
-		"dateTime": "September 16, 2026 8:00 PM",
-		"message": "Certified by Verifik.co"
-	},
-	"id": "ABCDE"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "missing plate"
-}
-```
-
-  </TabItem>
-  <TabItem value="409-unavailable" label="409 (unavailable)">
-
-```json
-{
-	"code": "Endpoint_out_of_service",
-	"message": "Endpoint_out_of_service"
-}
-```
-
-  </TabItem>
-</Tabs>
-
 ### Notes
 
 - The AppFeature code is **`colombia_api_runt_vehicle_by_plate_only`**.
@@ -226,3 +200,16 @@ print(response.json())
 - Name, technical, and status blocks are returned when present; empty arrays or objects mean that section had no rows.
 - Sandbox plates **`AA123BA`** and **`ABC10001`–`ABC10010`** return stable 200s. **`ERR40401`** returns **404** `NotFound`.
 - **409** is used for validation errors and when the service is temporarily unavailable.
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/runt/vehicle-by-plate-only
+```
+
+- Query params: `plate`
+
+</details>

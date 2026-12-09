@@ -25,6 +25,8 @@ const LOCALE_PREFIXES = [
 	["/verifik-zh/", "zh-CN"],
 ];
 
+const ALL_NON_EN_LOCALES = new Set(["es", "fr", "pt", "ko", "ja", "zh-CN"]);
+
 const TAB_LABELS = {
 	"get-started": {
 		en: "Get Started",
@@ -118,100 +120,151 @@ const TAB_LABELS = {
 	},
 };
 
+function isBiometricsLivenessOcrPath(p) {
+	return (
+		p.startsWith("/biometrics") ||
+		p.startsWith("/biometria") ||
+		p.startsWith("/deteccion-vitalidad") ||
+		p.startsWith("/comparacion-facial") ||
+		p.startsWith("/busqueda-facial") ||
+		p.startsWith("/ocr-engines") ||
+		p.startsWith("/smart-scan") ||
+		p.includes("document-liveness") ||
+		p.includes("vivacidad-documentos") ||
+		p.includes("biometric-validation") ||
+		p.includes("validacion-biometrica") ||
+		p.includes("validaciones-biometricas") ||
+		p.includes("document-validation") ||
+		p.includes("validacion-documento") ||
+		p.includes("validaciones-documentos") ||
+		p.includes("name-validation") ||
+		p.startsWith("/resources/persons") ||
+		p.startsWith("/resources/personas") ||
+		p.includes("-a-person") ||
+		p.includes("-all-persons") ||
+		p.includes("the-person-object") ||
+		p.startsWith("/resources/collections") ||
+		p.startsWith("/resources/colecciones") ||
+		p.includes("-a-collection") ||
+		p.includes("-all-collections") ||
+		p.includes("the-collection-object")
+	);
+}
+
 const TABS = [
 	{
 		id: "get-started",
 		href: "/intro/",
-		localizedLocales: new Set(["es", "fr", "pt", "ko", "ja", "zh-CN"]),
+		localizedLocales: ALL_NON_EN_LOCALES,
 		Icon: Rocket,
 		match: (p) =>
 			p.startsWith("/intro") ||
 			p.startsWith("/authentication") ||
+			p.startsWith("/autenticacion") ||
 			p.startsWith("/clients") ||
+			p.startsWith("/clientes") ||
 			p.startsWith("/getting-started"),
 	},
 	{
 		id: "api-reference",
 		href: "/api-reference/overview/",
-		localizedLocales: new Set(["es"]),
+		localizedLocales: ALL_NON_EN_LOCALES,
 		Icon: Terminal,
 		match: (p) =>
-			p.startsWith("/api-reference") ||
-			p.startsWith("/webhooks") ||
-			p.startsWith("/ocr-engines") ||
-			p.startsWith("/phone-validations") ||
-			p.startsWith("/email-validations") ||
-			(p.startsWith("/resources") && !p.includes("document-liveness")),
+			!isBiometricsLivenessOcrPath(p) &&
+			(p.startsWith("/api-reference") ||
+				p.startsWith("/webhooks") ||
+				p.startsWith("/phone-validations") ||
+				p.startsWith("/email-validations") ||
+				p.startsWith("/resources")),
 	},
 	{
 		id: "smart-products",
 		href: "/smartcheck/",
-		localizedLocales: new Set(),
+		localeHrefOverrides: {
+			es: "/verifik-es/verificacion-inteligente/",
+		},
+		localizedLocales: ALL_NON_EN_LOCALES,
 		Icon: Layers,
 		match: (p) =>
-			p.startsWith("/smartcheck") ||
-			p.startsWith("/smartenroll") ||
-			p.startsWith("/smartaccess") ||
-			p.startsWith("/access") ||
-			p.startsWith("/smart-batch") ||
-			p.startsWith("/smart-reports") ||
-			p.startsWith("/smart-scan") ||
-			p.startsWith("/smart-enroll-self-hosted") ||
-			p.startsWith("/check-list"),
+			!isBiometricsLivenessOcrPath(p) &&
+			(p.startsWith("/smartcheck") ||
+				p.startsWith("/verificacion-inteligente") ||
+				p.startsWith("/smartenroll") ||
+				p.startsWith("/smart-enroll-auto-alojado") ||
+				p.startsWith("/smartaccess") ||
+				p.startsWith("/acceso-inteligente") ||
+				p.startsWith("/access") ||
+				p.startsWith("/smart-batch") ||
+				p.startsWith("/smart-reports") ||
+				p.startsWith("/smart-enroll-self-hosted") ||
+				p.startsWith("/check-list") ||
+				p.startsWith("/lista-verificacion")),
 	},
 	{
 		id: "biometrics",
-		href: "/resources/document-liveness/",
-		localizedLocales: new Set(),
+		href: "/biometrics/",
+		localizedLocales: ALL_NON_EN_LOCALES,
 		Icon: ScanFace,
-		match: (p) => p.includes("document-liveness") || p.startsWith("/biometrics"),
+		match: (p) => isBiometricsLivenessOcrPath(p),
 	},
 	{
 		id: "country-catalog",
 		href: "/identity/ekyc-identity-verification-guide/",
-		localizedLocales: new Set(),
+		localeHrefOverrides: {
+			es: "/verifik-es/identidad/guia-verificacion-identidad-ekyc/",
+		},
+		localizedLocales: ALL_NON_EN_LOCALES,
 		Icon: Globe,
 		match: (p) =>
 			p.startsWith("/identity") ||
+			p.startsWith("/identidad") ||
 			p.startsWith("/business-validation") ||
+			p.startsWith("/validacion-empresarial") ||
 			p.startsWith("/vehicle-validation") ||
+			p.startsWith("/validacion-vehicular") ||
+			p.startsWith("/validacion-vehiculos") ||
 			p.startsWith("/driver-validation") ||
+			p.startsWith("/validacion-conducir") ||
 			p.startsWith("/background-check") ||
+			p.startsWith("/antecedentes") ||
 			p.startsWith("/voting") ||
-			p.startsWith("/health"),
+			p.startsWith("/votacion") ||
+			p.startsWith("/health") ||
+			p.startsWith("/salud"),
 	},
 	{
 		id: "demos",
 		href: "/demos/",
-		localizedLocales: new Set(),
+		localizedLocales: ALL_NON_EN_LOCALES,
 		Icon: PlayCircle,
 		match: (p) => p.startsWith("/demos"),
 	},
 	{
 		id: "sdks",
 		href: "/sdks/",
-		localizedLocales: new Set(),
+		localizedLocales: ALL_NON_EN_LOCALES,
 		Icon: Package,
 		match: (p) => p.startsWith("/sdks"),
 	},
 	{
 		id: "ai-mcp",
 		href: "/ai/mcp/",
-		localizedLocales: new Set(["es"]),
+		localizedLocales: ALL_NON_EN_LOCALES,
 		Icon: Cpu,
 		match: (p) => p.startsWith("/ai/mcp"),
 	},
 	{
 		id: "agent-skills",
 		href: "/ai/skills/",
-		localizedLocales: new Set(),
+		localizedLocales: ALL_NON_EN_LOCALES,
 		Icon: Bot,
 		match: (p) => p.startsWith("/ai/skills"),
 	},
 	{
 		id: "changelog",
 		href: "/changelog/",
-		localizedLocales: new Set(),
+		localizedLocales: ALL_NON_EN_LOCALES,
 		Icon: History,
 		match: (p) => p.startsWith("/changelog"),
 	},
@@ -243,12 +296,14 @@ export default function ProductTabBar() {
 	return (
 		<div className={styles.tabBar} role="navigation" aria-label="Product sections">
 			<div className={styles.tabList}>
-				{TABS.map(({ id, href, localizedLocales, Icon }) => {
+				{TABS.map(({ id, href, localizedLocales, localeHrefOverrides, Icon }) => {
 					const label = TAB_LABELS[id][locale] || TAB_LABELS[id].en;
 					const resolvedHref =
-						locale !== "en" && localizedLocales.has(locale)
-							? `${prefix}${href.replace(/^\//, "")}`
-							: href;
+						locale !== "en" && localeHrefOverrides?.[locale]
+							? localeHrefOverrides[locale]
+							: locale !== "en" && localizedLocales.has(locale)
+								? `${prefix}${href.replace(/^\//, "")}`
+								: href;
 					const isActive = activeTabId === id;
 
 					return (

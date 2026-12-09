@@ -4,7 +4,7 @@
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/app-features/
 
 > **INFO: Catalog Engine**
-App Features represent the atomic building blocks of the Verifik platform. Every verification endpoint across identity, background screening, vehicle registries, business verification, and biometrics is registered as an **App Feature**, governing input validation, pricing, and dynamic UI rendering in **Smart-Agent** at [ai.verifik.co](https://ai.verifik.co).
+App Features represent the atomic building blocks of the Verifik platform. Every verification endpoint across identity, background screening, vehicle registries, business verification, and biometrics is registered as an **App Feature**, governing input validation, pricing, and dynamic UI rendering in **Smart-Agent** at [ai.verifik.co/postman](https://ai.verifik.co/postman).
 
 In the Verifik ecosystem, an **App Feature** defines the contract and runtime behavior of a specific verification service. Rather than hardcoding validation rules, UI forms, or parameter definitions on client applications, Verifik exposes the catalog programmatically.
 
@@ -89,7 +89,7 @@ The `dependencies` array allows clients to build dynamic, self-validating interf
 
 ## Dynamic UI Generation in Smart-Agent
 
-Smart-Agent ([ai.verifik.co](https://ai.verifik.co)) uses the App Features catalog to provide zero-code verification workflows:
+Smart-Agent ([ai.verifik.co/postman](https://ai.verifik.co/postman)) uses the App Features catalog to provide zero-code verification workflows:
 
 1. **Catalog Exploration**: Users browse services by country, category, and pricing.
 2. **Form Synthesis**: When a service is selected, the Smart-Agent UI dynamically constructs inputs based on the `dependencies` array, attaching appropriate regex validators and dropdown selectors.

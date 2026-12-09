@@ -3,104 +3,37 @@
 > パナマの弁護士適格番号を確認します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/panama-lawyer-idoneidad/
 
-**弁護士の適格**照会は番号でパナマの弁護士証を読みます。`idoneidad` または別名 `licenseNumber` を 1–10 桁で送ります。任意の `issueDate` は `DD-MM-YYYY` です。番号が無いと 409 `MissingParameter` です。
-
-## 応答に含まれる項目
-
-- 適格番号と氏名
-- `status`
-
-## 用途
-
-- 書面の前に弁護士を確認します。
-- 発行日があれば突き合わせます。
-- 数字でない適格番号を拒否します。
-
----
-
-## API リファレンス
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/pa/lawyer/idoneidad
-```
+**GET** `https://api.verifik.co/v2/pa/lawyer/idoneidad`
 
-一致には氏名、適格番号、状態があります。不明な番号は 404 `NotFound` です。
+一致には氏名、適格番号、状態があります。不明な番号は 404 NotFound です。
 
 ### Headers
 
-| 名前 | 値 | 説明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | リクエスト形式 |
-| Accept | `application/json` | レスポンス形式 |
-| Authorization | `Bearer <token>` | クライアント JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 名前 | 型 | 必須 | 例 | 説明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `idoneidad` | string | **条件付き** | `12345` | 弁護士の適格番号。1–10桁。別名 `licenseNumber`。どちらかは必須です。 |
-| `issueDate` | string | いいえ | `01-02-2010` | 任意の発行日 `DD-MM-YYYY`。 |
+| `idoneidad` | `string` | Conditional | — | 弁護士の適格番号。1–10桁。別名 licenseNumber。どちらかは必須です。 Example: `12345`. |
+| `issueDate` | `string` | No | — | 任意の発行日 DD-MM-YYYY。 Example: `01-02-2010`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/pa/lawyer/idoneidad",
-  params: {
-    idoneidad: "12345",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "idoneidad": "12345",
+  "issueDate": "01-02-2010"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/pa/lawyer/idoneidad"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "idoneidad": "12345",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/pa/lawyer/idoneidad?idoneidad=12345" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (レコードあり)
 
@@ -155,7 +88,22 @@ curl -X GET "https://api.verifik.co/v2/pa/lawyer/idoneidad?idoneidad=12345" \
 }
 ```
 
+**弁護士の適格**照会は番号でパナマの弁護士証を読みます。`idoneidad` または別名 `licenseNumber` を 1–10 桁で送ります。任意の `issueDate` は `DD-MM-YYYY` です。番号が無いと 409 `MissingParameter` です。
+
+## 応答に含まれる項目
+
+- 適格番号と氏名
+- `status`
+
+## 用途
+
+- 書面の前に弁護士を確認します。
+- 発行日があれば突き合わせます。
+- 数字でない適格番号を拒否します。
+
 ---
+
+## API リファレンス
 
 ### 注意
 
@@ -177,3 +125,13 @@ curl -X GET "https://api.verifik.co/v2/pa/lawyer/idoneidad?idoneidad=12345" \
 | 不明な値 | `idoneidad: "999999"` | 番号が不明だと 404 NotFound。 |
 
 401 when the bearer token is missing or rejected.
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pa/lawyer/idoneidad
+```
+
+- Query params: `idoneidad`, `issueDate`

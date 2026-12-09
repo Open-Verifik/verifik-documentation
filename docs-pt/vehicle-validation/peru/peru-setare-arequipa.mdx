@@ -3,12 +3,109 @@ id: peru-setare-arequipa
 title: Peru — Permissão de Táxi SETARE Arequipa
 description: "Valide se um veículo possui permissão de táxi SETARE ativa em Arequipa via GET /v2/pe/vehiculo/setare-arequipa."
 slug: /vehicle-validation/peru/setare-arequipa
+hide_table_of_contents: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Peru — Permissão de Táxi SETARE Arequipa
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/pe/vehiculo/setare-arequipa"
+	title="Peru — Permissão de Táxi SETARE Arequipa"
+	summary="Valida se um veículo possui autorização SETARE de táxi em Arequipa (Peru) a partir da placa (plate), retornando hasActivePermit, latestPermit e permits dos registros municipais oficiais."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "plate",
+			"type": "string",
+			"required": true,
+			"description": "Número da placa a consultar (6 caracteres alfanuméricos, ex. V3D236).",
+			"example": "V3D236"
+		}
+	]}
+	sampleQuery={{"plate":"V3D236"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"hasActivePermit": true,
+					"latestPermit": {
+						"permitNumber": "24581",
+						"manufactureYear": "2021",
+						"plate": "ABC10001",
+						"permitType": "Definitivo",
+						"companyName": "EMPRESA DE TAXIS AREQUIPA FORMAL S.A.C.",
+						"issueDate": "2024-03-15",
+						"expirationDate": "2029-03-15",
+						"status": "Vigente"
+					},
+					"permits": [
+						{
+							"permitNumber": "24581",
+							"manufactureYear": "2021",
+							"plate": "ABC10001",
+							"permitType": "Definitivo",
+							"companyName": "EMPRESA DE TAXIS AREQUIPA FORMAL S.A.C.",
+							"issueDate": "2024-03-15",
+							"expirationDate": "2029-03-15",
+							"status": "Vigente"
+						}
+					],
+					"plate": "ABC10001"
+				},
+				"signature": {
+					"dateTime": "November 13, 2026 5:43 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Placa no encontrada"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing plate\n"
+			}
+		}
+	]}
+/>
+
+### Notas
+
+- Envie `plate` sem espaços ou hifens (6 caracteres alfanuméricos).
+- Em **modo sandbox**, `ABC10001` retorna uma permissão ativa (`Vigente`) e `ABC10002` retorna uma permissão vencida (`Vencido`).
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
 
 ### Endpoint
 
@@ -16,115 +113,6 @@ import TabItem from '@theme/TabItem';
 GET https://api.verifik.co/v2/pe/vehiculo/setare-arequipa
 ```
 
-Valida se um veículo possui autorização **SETARE** de táxi em Arequipa (Peru) a partir da placa (**`plate`**), retornando `hasActivePermit`, `latestPermit` e `permits` dos registros municipais oficiais.
+- Query params: `plate`
 
-### Cabeçalhos (Headers)
-
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parâmetros
-
-| Nome    | Tipo   | Obrigatório | Descrição                                                                    | Exemplo  |
-| ------- | ------ | ----------- | ---------------------------------------------------------------------------- | -------- |
-| `plate` | string | **Sim**     | Número da placa a consultar (6 caracteres alfanuméricos, ex. `V3D236`).      | `V3D236` |
-
-### Requisição (Request)
-
-<Tabs>
-<TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v2/pe/vehiculo/setare-arequipa', {
-  params: { plate: 'V3D236' },
-  headers: { Accept: 'application/json', Authorization: 'Bearer <seu_token>' },
-});
-console.log(data);
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {"Accept": "application/json", "Authorization": "Bearer <seu_token>"}
-conn.request("GET", "/v2/pe/vehiculo/setare-arequipa?plate=V3D236", headers=headers)
-print(conn.getresponse().read().decode("utf-8"))
-```
-
-</TabItem>
-</Tabs>
-
-### Resposta (Response)
-
-<Tabs>
-<TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "hasActivePermit": true,
-    "latestPermit": {
-      "permitNumber": "24581",
-      "manufactureYear": "2021",
-      "plate": "ABC10001",
-      "permitType": "Definitivo",
-      "companyName": "EMPRESA DE TAXIS AREQUIPA FORMAL S.A.C.",
-      "issueDate": "2024-03-15",
-      "expirationDate": "2029-03-15",
-      "status": "Vigente"
-    },
-    "permits": [
-      {
-        "permitNumber": "24581",
-        "manufactureYear": "2021",
-        "plate": "ABC10001",
-        "permitType": "Definitivo",
-        "companyName": "EMPRESA DE TAXIS AREQUIPA FORMAL S.A.C.",
-        "issueDate": "2024-03-15",
-        "expirationDate": "2029-03-15",
-        "status": "Vigente"
-      }
-    ],
-    "plate": "ABC10001"
-  },
-  "signature": {
-    "dateTime": "November 13, 2026 5:43 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Placa no encontrada"
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing plate\n"
-}
-```
-
-</TabItem>
-</Tabs>
-
-### Notas
-
-- Envie `plate` sem espaços ou hifens (6 caracteres alfanuméricos).
-- Em **modo sandbox**, `ABC10001` retorna uma permissão ativa (`Vigente`) e `ABC10002` retorna uma permissão vencida (`Vencido`).
+</details>

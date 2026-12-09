@@ -1,63 +1,38 @@
 # SISCONMP — 研修・受講記録
 
 > コロンビア SISCONMP に登録された運送・貨物関連の研修記録を照会します。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/sisconmp-trainings/
-### エンドポイント
 
-```
-GET https://api.verifik.co/v2/co/sisconmp/trainings
-```
+### Endpoint
 
-**SISCONMP**（Sistema de Control y Monitoreo de Personal）で、運送・荷役オペレーター等の**研修登録**を確認します。参加者の **`documentType`** と **`documentNumber`** を**クエリ**で送り、教育機関・講座名・交付日・有効期限・免許状態などを取得できます。
+**GET** `https://api.verifik.co/v2/co/sisconmp/trainings`
 
-### ヘッダー
+SISCONMP（Sistema de Control y Monitoreo de Personal）で、運送・荷役オペレーター等の研修登録を確認します。参加者の documentType と documentNumber をクエリで送り、教育機関・講座名・交付日・有効期限・免許状態などを取得できます。
 
-| 名前 | 値 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+### Headers
 
-### パラメーター
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| 名前 | 型 | 必須 | 説明 |
-| --- | --- | --- | --- |
-| `documentType` | string | はい | 証明書種別。`CC`、`CE`、`PA` のいずれか。 |
-| `documentNumber` | string | はい | 参加者の証番号（スペース・句点なし）。 |
+### Query Parameters
 
-### リクエスト
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 証明書種別。CC、CE、PA のいずれか。 |
+| `documentNumber` | `string` | Yes | — | 参加者の証番号（スペース・句点なし）。 Example: `123456789`. |
 
-#### Node.js
+### Example Query
 
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/sisconmp/trainings", {
-  params: {
-    documentType: "CC",
-    documentNumber: "123456789",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/sisconmp/trainings"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200
 
@@ -87,7 +62,10 @@ print(r.json())
     "typeTraining": "CURSO BASICO",
     "typeVehicle": ""
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "July 13, 2023 4:05 PM"}
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "July 13, 2023 4:05 PM"
+  }
 }
 ```
 
@@ -95,8 +73,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -115,3 +93,13 @@ print(r.json())
 - **CURSO BASICO** は基礎講座を示す例です。
 - 講習証明には有効期限があり、更新が必要な場合があります。
 - **`inactive: "No"`** は当該記録が有効であることを示す例です。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/sisconmp/trainings
+```
+
+- Query params: `documentType`, `documentNumber`

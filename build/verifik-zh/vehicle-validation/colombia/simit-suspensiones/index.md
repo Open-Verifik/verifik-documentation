@@ -1,85 +1,63 @@
 # SIMIT — 驾照停用
 
 > 在哥伦比亚 SIMIT 中按身份证件查询驾驶证暂停或吊销记录。
-
 > Canonical docs: https://docs.verifik.co/verifik-zh/vehicle-validation/colombia/simit-suspensiones/
-### 端点
 
-```
-GET https://api.verifik.co/v2/co/simit/suspensiones
-```
+### Endpoint
 
-在 **SIMIT** 中查询驾驶证**暂停或吊销**及相关信息（数据源提供时可能含决议编号、日期等）。使用 **`documentType`** 与 **`documentNumber`** 标识持有人。
+**GET** `https://api.verifik.co/v2/co/simit/suspensiones`
 
-### 请求头
+在 SIMIT 中查询驾驶证暂停或吊销及相关信息（数据源提供时可能含决议编号、日期等）。使用 documentType 与 documentNumber 标识持有人。
 
-| 名称 | 值 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+### Headers
 
-### 参数
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| 名称 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| `documentType` | string | 是 | 持有人证件类型，如 `CC`、`PA`、`CE`、`TI`、`RC`、`NIT`。 |
-| `documentNumber` | string | 是 | 证件号码，无空格和标点。超出长度限制时可能返回 `409`。 |
+### Query Parameters
 
-### 请求
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 持有人证件类型，如 CC、PA、CE、TI、RC、NIT。 |
+| `documentNumber` | `string` | Yes | — | 证件号码，无空格和标点。超出长度限制时可能返回 409。 Example: `123456789`. |
 
-#### Node.js
+### Example Query
 
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/simit/suspensiones", {
-	params: { documentType: "CC", documentNumber: "123456789" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/simit/suspensiones"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### 响应
+### Sample Responses
 
 #### 200
 
 ```json
 {
-	"data": {
-		"documentType": "CC",
-		"documentNumber": "123456789",
-		"firstName": "JUAN CARLOS",
-		"lastName": "PEREZ LOPEZ",
-		"fullName": "JUAN CARLOS PEREZ LOPEZ",
-		"suspensiones": [
-			{
-				"numeroResolucion": "RES-2024-000123",
-				"fechaSuspension": "2024/03/15",
-				"estado": "VIGENTE",
-				"motivo": "Sanción por acumulación de puntos"
-			}
-		]
-	},
-	"signature": {
-		"message": "Certified by Verifik.co",
-		"dateTime": "April 8, 2026 11:00 PM"
-	},
-	"id": "IDNT1"
+  "data": {
+    "documentType": "CC",
+    "documentNumber": "123456789",
+    "firstName": "JUAN CARLOS",
+    "lastName": "PEREZ LOPEZ",
+    "fullName": "JUAN CARLOS PEREZ LOPEZ",
+    "suspensiones": [
+      {
+        "numeroResolucion": "RES-2024-000123",
+        "fechaSuspension": "2024/03/15",
+        "estado": "VIGENTE",
+        "motivo": "Sanción por acumulación de puntos"
+      }
+    ]
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "April 8, 2026 11:00 PM"
+  },
+  "id": "IDNT1"
 }
 ```
 
@@ -87,8 +65,8 @@ print(r.json())
 
 ```json
 {
-	"code": "NotFound",
-	"message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -96,8 +74,8 @@ print(r.json())
 
 ```json
 {
-	"code": "MissingParameter",
-	"message": "missing documentType. missing documentNumber"
+  "code": "MissingParameter",
+  "message": "missing documentType. missing documentNumber"
 }
 ```
 
@@ -105,3 +83,13 @@ print(r.json())
 
 - **SIMIT** 为哥伦比亚全国交通违法与处罚信息系统。
 - **`data`** 的具体字段以 **SIMIT** 上游返回为准，示例仅作参考。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/simit/suspensiones
+```
+
+- Query params: `documentType`, `documentNumber`

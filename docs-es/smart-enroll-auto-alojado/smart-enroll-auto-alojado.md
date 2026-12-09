@@ -705,7 +705,7 @@ Para soporte técnico y asistencia con documentación de la API:
 
 -   **Documentación**: Visita nuestro [portal de desarrolladores](https://docs.verifik.co)
 -   **Soporte**: Contacta a nuestro equipo de soporte
--   **Estado**: Revisa nuestra [página de estado de API](https://status.verifik.co)
+-   **Estado**: Revisa nuestra [página de estado de API](https://ai.verifik.co/smart-monitor/status-check)
 
 :::tip Obtener Ayuda
 Al contactar a soporte, incluye tu ID de proyecto, endpoint de API y detalles de solicitud/respuesta para asistencia más rápida.

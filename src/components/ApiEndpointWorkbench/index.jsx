@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useCallback, useRef, useEffect, Suspense } from "react";
+import { useLocation } from "@docusaurus/router";
 import CodeBlock from "@theme/CodeBlock";
 import { useLanguage } from "@site/src/contexts/CodeLanguageContext";
 import {
@@ -16,6 +17,8 @@ import SchemaTree, {
 	normalizeLanguageKey,
 	generateCodeSnippet,
 	buildEndpointAiPrompt,
+	detectWorkbenchLocale,
+	getWorkbenchStrings,
 } from "./SchemaTree";
 import styles from "./styles.module.css";
 
@@ -52,7 +55,8 @@ function renderBadgeIcon(tone) {
 }
 
 function renderHighlightedPath(path) {
-	const normalized = path.startsWith("/") ? path : `/${path}`;
+	const safe = String(path || "");
+	const normalized = safe.startsWith("/") ? safe : `/${safe}`;
 	const segments = normalized.split(/(\{[^}]+\}|:[A-Za-z0-9_]+)/g);
 	return segments.map((seg, idx) => {
 		if ((seg.startsWith("{") && seg.endsWith("}")) || seg.startsWith(":")) {
@@ -70,6 +74,30 @@ function renderHighlightedPath(path) {
 	});
 }
 
+function resolveBaseAndPath(baseUrl, path, url) {
+	const fallbackBase = String(baseUrl || "https://api.verifik.co").replace(/\/+$/, "");
+	if (url && !path) {
+		try {
+			const parsed = new URL(String(url));
+			return {
+				cleanBase: `${parsed.protocol}//${parsed.host}`,
+				cleanPath: parsed.pathname || "/",
+			};
+		} catch {
+			const raw = String(url);
+			return {
+				cleanBase: fallbackBase,
+				cleanPath: raw.startsWith("/") ? raw : `/${raw}`,
+			};
+		}
+	}
+	const rawPath = String(path || "");
+	return {
+		cleanBase: fallbackBase,
+		cleanPath: rawPath.startsWith("/") ? rawPath : `/${rawPath}`,
+	};
+}
+
 function useSafeLanguage() {
 	try {
 		return useLanguage();
@@ -78,10 +106,20 @@ function useSafeLanguage() {
 	}
 }
 
+function useSafePathname() {
+	try {
+		const loc = useLocation();
+		return loc?.pathname || "/";
+	} catch {
+		return "/";
+	}
+}
+
 export default function ApiEndpointWorkbench({
 	method = "GET",
 	baseUrl = "https://api.verifik.co",
 	path = "",
+	url = "",
 	title = "",
 	summary = "",
 	badges = [],
@@ -99,10 +137,22 @@ export default function ApiEndpointWorkbench({
 	aiNotes = [],
 	mcpTool = null,
 }) {
+	const pathname = useSafePathname();
+	const locale = useMemo(() => detectWorkbenchLocale(pathname), [pathname]);
+	const t = useMemo(() => getWorkbenchStrings(locale), [locale]);
+
 	const upperMethod = String(method || "GET").toUpperCase();
-	const cleanBase = String(baseUrl || "https://api.verifik.co").replace(/\/+$/, "");
-	const cleanPath = path.startsWith("/") ? path : `/${path}`;
+	const { cleanBase, cleanPath } = useMemo(
+		() => resolveBaseAndPath(baseUrl, path, url),
+		[baseUrl, path, url]
+	);
 	const canonicalUrl = `${cleanBase}${cleanPath}`;
+
+	const safeHeaders = useMemo(() => (Array.isArray(headers) ? headers.filter(Boolean) : []), [headers]);
+	const safePathParams = useMemo(() => (Array.isArray(pathParams) ? pathParams.filter(Boolean) : []), [pathParams]);
+	const safeQueryParams = useMemo(() => (Array.isArray(queryParams) ? queryParams.filter(Boolean) : []), [queryParams]);
+	const safeBodyParams = useMemo(() => (Array.isArray(bodyParams) ? bodyParams.filter(Boolean) : []), [bodyParams]);
+	const safeResponses = useMemo(() => (Array.isArray(responses) ? responses.filter(Boolean) : []), [responses]);
 
 	const { selectedLanguage, updateLanguage } = useSafeLanguage();
 	const [localLang, setLocalLang] = useState("curl");
@@ -174,17 +224,17 @@ export default function ApiEndpointWorkbench({
 				method: upperMethod,
 				baseUrl: cleanBase,
 				path: cleanPath,
-				headers,
+				headers: safeHeaders,
 				pathParams: sampleParams,
 				query: sampleQuery,
 				body: sampleBody,
 				timeoutMs,
 			}),
-		[activeLang, upperMethod, cleanBase, cleanPath, headers, sampleParams, sampleQuery, sampleBody, timeoutMs]
+		[activeLang, upperMethod, cleanBase, cleanPath, safeHeaders, sampleParams, sampleQuery, sampleBody, timeoutMs]
 	);
 
-	const safeRespIdx = activeRespIdx < responses.length ? activeRespIdx : 0;
-	const activeResponse = responses[safeRespIdx] || null;
+	const safeRespIdx = activeRespIdx < safeResponses.length ? activeRespIdx : 0;
+	const activeResponse = safeResponses[safeRespIdx] || null;
 
 	const responseJson = useMemo(() => {
 		if (!activeResponse) return "";
@@ -200,13 +250,13 @@ export default function ApiEndpointWorkbench({
 				baseUrl: cleanBase,
 				path: cleanPath,
 				summary,
-				headers,
-				pathParams,
-				queryParams,
-				bodyParams,
+				headers: safeHeaders,
+				pathParams: safePathParams,
+				queryParams: safeQueryParams,
+				bodyParams: safeBodyParams,
 				sampleQuery,
 				sampleBody,
-				responses,
+				responses: safeResponses,
 				timeoutMs,
 				aiNotes,
 				mcpTool,
@@ -217,13 +267,13 @@ export default function ApiEndpointWorkbench({
 			cleanBase,
 			cleanPath,
 			summary,
-			headers,
-			pathParams,
-			queryParams,
-			bodyParams,
+			safeHeaders,
+			safePathParams,
+			safeQueryParams,
+			safeBodyParams,
 			sampleQuery,
 			sampleBody,
-			responses,
+			safeResponses,
 			timeoutMs,
 			aiNotes,
 			mcpTool,
@@ -232,14 +282,20 @@ export default function ApiEndpointWorkbench({
 
 	const headerSchemaItems = useMemo(
 		() =>
-			(headers || []).map((h) => ({
+			safeHeaders.map((h) => ({
 				name: h.name,
 				value: h.value,
 				required: h.required !== false,
 				description: h.description || "",
 			})),
-		[headers]
+		[safeHeaders]
 	);
+
+	const hasAnyLeftSchema =
+		headerSchemaItems.length > 0 ||
+		safePathParams.length > 0 ||
+		safeQueryParams.length > 0 ||
+		safeBodyParams.length > 0;
 
 	return (
 		<div className={styles.workbench}>
@@ -256,8 +312,8 @@ export default function ApiEndpointWorkbench({
 							type="button"
 							className={`${styles.iconCopyBtn} ${copiedKey === "url" ? styles.iconCopyBtnCopied : ""}`}
 							onClick={() => triggerCopy("url", canonicalUrl)}
-							aria-label="Copy endpoint URL"
-							title={copiedKey === "url" ? "Copied URL!" : "Copy endpoint URL"}
+							aria-label={t.copyEndpointUrl}
+							title={copiedKey === "url" ? t.copiedUrl : t.copyEndpointUrl}
 						>
 							{copiedKey === "url" ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
 						</button>
@@ -269,18 +325,18 @@ export default function ApiEndpointWorkbench({
 						type="button"
 						className={styles.aiPromptBtn}
 						onClick={() => triggerCopy("ai", aiPromptText)}
-						title="Copy endpoint-specific AI integration prompt with schema and MCP safety rules"
+						title={t.copyAiPromptTitle}
 					>
 						{copiedKey === "ai" ? (
 							<Check size={14} aria-hidden="true" />
 						) : (
 							<Sparkles size={14} aria-hidden="true" />
 						)}
-						<span>{copiedKey === "ai" ? "Prompt Copied" : "Copy AI Prompt"}</span>
+						<span>{copiedKey === "ai" ? t.promptCopied : t.copyAiPrompt}</span>
 					</button>
 
 					<button type="button" className={styles.tryItBtn} onClick={handleOpenPlayground}>
-						<span>Try it</span>
+						<span>{t.tryIt}</span>
 						<Play size={12} fill="currentColor" aria-hidden="true" />
 					</button>
 				</div>
@@ -304,19 +360,27 @@ export default function ApiEndpointWorkbench({
 			)}
 
 			{/* Wide 2-Pane Split Workbench (3-column experience with left DocSidebar) */}
-			<div className={styles.splitGrid}>
+			<div className={hasAnyLeftSchema ? styles.splitGrid : styles.singleColumnGrid}>
 				{/* Left Pane: Interactive Parameter Trees */}
-				<div className={styles.leftPane}>
-					<SchemaTree title="Headers" items={headerSchemaItems} />
-					<SchemaTree title="Path Parameters" items={pathParams} />
-					<SchemaTree title="Query Parameters" items={queryParams} footnote={!bodyParams?.length ? paramFootnote : null} />
-					<SchemaTree
-						title="Body Parameters"
-						items={bodyParams}
-						badgeText="application/json"
-						footnote={paramFootnote}
-					/>
-				</div>
+				{hasAnyLeftSchema && (
+					<div className={styles.leftPane}>
+						<SchemaTree title={t.headers} items={headerSchemaItems} t={t} />
+						<SchemaTree title={t.pathParameters} items={safePathParams} t={t} />
+						<SchemaTree
+							title={t.queryParameters}
+							items={safeQueryParams}
+							footnote={safeBodyParams.length === 0 ? paramFootnote : null}
+							t={t}
+						/>
+						<SchemaTree
+							title={t.bodyParameters}
+							items={safeBodyParams}
+							badgeText="application/json"
+							footnote={paramFootnote}
+							t={t}
+						/>
+					</div>
+				)}
 
 				{/* Right Sticky Pane: Request & Response Cards */}
 				<div className={styles.rightPane}>
@@ -325,7 +389,7 @@ export default function ApiEndpointWorkbench({
 						<div className={styles.codeCardHeader}>
 							<div className={styles.codeCardTitle}>
 								<Terminal size={13} aria-hidden="true" />
-								<span>Request</span>
+								<span>{t.request}</span>
 							</div>
 							<button
 								type="button"
@@ -333,11 +397,11 @@ export default function ApiEndpointWorkbench({
 								onClick={() => triggerCopy("request", requestCode)}
 							>
 								{copiedKey === "request" ? <Check size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
-								<span>{copiedKey === "request" ? "Copied" : "Copy"}</span>
+								<span>{copiedKey === "request" ? t.copied : t.copy}</span>
 							</button>
 						</div>
 
-						<div className={styles.langTabs} role="tablist" aria-label="Request code language">
+						<div className={styles.langTabs} role="tablist" aria-label={t.requestLanguageAria}>
 							{WORKBENCH_LANGUAGES.map((lang) => (
 								<button
 									key={lang.value}
@@ -358,12 +422,12 @@ export default function ApiEndpointWorkbench({
 					</div>
 
 					{/* Response Card */}
-					{responses.length > 0 && activeResponse && (
+					{safeResponses.length > 0 && activeResponse && (
 						<div className={styles.codeCard}>
 							<div className={styles.codeCardHeader}>
 								<div className={styles.codeCardTitle}>
 									<span className={`${styles.statusDot} ${getStatusDotClass(activeResponse.status)}`} />
-									<span>Response</span>
+									<span>{t.response}</span>
 								</div>
 								<button
 									type="button"
@@ -375,12 +439,12 @@ export default function ApiEndpointWorkbench({
 									) : (
 										<Copy size={12} aria-hidden="true" />
 									)}
-									<span>{copiedKey === "response" ? "Copied" : "Copy"}</span>
+									<span>{copiedKey === "response" ? t.copied : t.copy}</span>
 								</button>
 							</div>
 
-							<div className={styles.statusTabsBar} role="tablist" aria-label="Response status examples">
-								{responses.map((resp, idx) => (
+							<div className={styles.statusTabsBar} role="tablist" aria-label={t.responseStatusAria}>
+								{safeResponses.map((resp, idx) => (
 									<button
 										key={resp.id || `${resp.status}-${idx}`}
 										type="button"
@@ -416,15 +480,17 @@ export default function ApiEndpointWorkbench({
 						method={upperMethod}
 						baseUrl={cleanBase}
 						path={cleanPath}
-						headers={headers}
-						pathParams={pathParams}
-						queryParams={queryParams}
-						bodyParams={bodyParams}
+						headers={safeHeaders}
+						pathParams={safePathParams}
+						queryParams={safeQueryParams}
+						bodyParams={safeBodyParams}
 						sampleParams={sampleParams}
 						sampleQuery={sampleQuery}
 						sampleBody={sampleBody}
-						responses={responses}
+						responses={safeResponses}
 						timeoutMs={timeoutMs}
+						locale={locale}
+						t={t}
 					/>
 				</Suspense>
 			)}

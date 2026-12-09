@@ -1,147 +1,55 @@
 # Smart Batch 조회
 
 > ID로 Smart Batch를 조회하고 저장된 행 결과를 병합하며 불완전한 행을 복구합니다.
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/smart-reports/retrieve-a-smart-batch/
-인증된 클라이언트에 대해 ID로 단일 `SmartBatch` 문서를 조회합니다. 페이로드를 반환하기 전에 서버는 외부에 저장된 `smartbatchrows` 출력을 `rows[].results`에 병합하고, `healIncompleteRows()`를 실행하여 활성화된 구성 단계가 누락된 채 `completed`로 표시된 행을 다시 엽니다.
 
-배치가 존재하지 않거나 다른 클라이언트 계정에 속한 경우 엔드포인트는 `{ "data": null }`과 함께 `200`을 반환합니다. 배치를 읽어도 검사가 실행되거나 크레딧이 소비되지 않습니다.
+### Endpoint
 
-### 엔드포인트
+**GET** `https://api.verifik.co/v2/smart-batches/{id}`
 
-```text
-GET https://api.verifik.co/v2/smart-batches/{id}
-```
+클라이언트별 Authorization: Bearer 를 사용하여 Smart-Agent 프록시(https://ai.verifik.co/v2/smart-batches/{id})를 통해서도 호출할 수 있습니다. 공유 x402 실행은 403 Forbidden으로 차단됩니다.
 
-클라이언트별 `Authorization: Bearer `를 사용하여 Smart-Agent 프록시(`https://ai.verifik.co/v2/smart-batches/{id}`)를 통해서도 호출할 수 있습니다. 공유 x402 실행은 `403 Forbidden`으로 차단됩니다.
+### Headers
 
-### 헤더
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| 이름 | 값 | 설명 |
-| ---- | -- | ---- |
-| `Content-Type` | `application/json` | 요청 페이로드 형식. |
-| `Authorization` | `Bearer ` | 클라이언트 범위 JWT (`authUser.clientId`). |
+### Path Parameters
 
-### 경로 매개변수
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | SmartBatch ObjectId. |
 
-| 이름 | 타입 | 필수 | 설명 |
-| ---- | ---- | ---- | ---- |
-| `id` | string | 예 | `SmartBatch` ObjectId. |
+### Query Parameters
 
-### 쿼리 매개변수
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `select` | `string` | No | — | 필드 프로젝션 표현식(예: 행 페이로드를 제외하려면 "-rows"). |
+| `columns` | `string` | No | — | 반환된 문서에 포함할 필드의 하위 집합. |
+| `populates[]` | `string` | No | — | 채울 관련 문서: "batchConfiguration" 및/또는 "client". |
 
-| 이름 | 타입 | 필수 | 설명 |
-| ---- | ---- | ---- | ---- |
-| `select` | string | 아니요 | 필드 프로젝션 표현식(예: 행 페이로드를 제외하려면 `"-rows"`). |
-| `columns` | string | 아니요 | 반환된 문서에 포함할 필드의 하위 집합. |
-| `populates[]` | string[] | 아니요 | 채울 관련 문서: `"batchConfiguration"` 및/또는 `"client"`. |
+### Example Path Parameters
 
-### 요청
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-  const { data } = await axios.get(`https://api.verifik.co/v2/smart-batches/${batchId}`, {
-    params: {
-      "populates[]": ["batchConfiguration", "client"],
-    },
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-    },
-  });
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-$query = "populates%5B%5D=batchConfiguration&populates%5B%5D=client";
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches/" . $batchId . "?" . $query);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-batch_id = "6801a2b3c4d5e6f7a8b9c0d3"
-url = f"https://api.verifik.co/v2/smart-batches/{batch_id}"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-params = [
-    ("populates[]", "batchConfiguration"),
-    ("populates[]", "client"),
-]
-
-response = requests.get(url, params=params, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"net/url"
-	"os"
-)
-
-func main() {
-	batchID := "6801a2b3c4d5e6f7a8b9c0d3"
-	params := url.Values{}
-	params.Add("populates[]", "batchConfiguration")
-	params.Add("populates[]", "client")
-
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/smart-batches/"+batchID+"?"+params.Encode(), nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
+### Example Query
 
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3?populates%5B%5D=batchConfiguration&populates%5B%5D=client" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
+```json
+{
+  "populates[]": [
+    "batchConfiguration",
+    "client"
+  ]
+}
 ```
 
-### 응답
+### Sample Responses
 
 #### 200 OK
 
@@ -229,14 +137,9 @@ curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3?po
 }
 ```
 
-#### 422
+인증된 클라이언트에 대해 ID로 단일 `SmartBatch` 문서를 조회합니다. 페이로드를 반환하기 전에 서버는 외부에 저장된 `smartbatchrows` 출력을 `rows[].results`에 병합하고, `healIncompleteRows()`를 실행하여 활성화된 구성 단계가 누락된 채 `completed`로 표시된 행을 다시 엽니다.
 
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+배치가 존재하지 않거나 다른 클라이언트 계정에 속한 경우 엔드포인트는 `{ "data": null }`과 함께 `200`을 반환합니다. 배치를 읽어도 검사가 실행되거나 크레딧이 소비되지 않습니다.
 
 ### 참고
 
@@ -252,3 +155,14 @@ curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3?po
 - [Smart Report 실행](/verifik-ko/smart-reports/run-a-smart-report)
 - [Smart Batch 진행률 조회](/verifik-ko/smart-reports/get-smart-batch-progress)
 - [Smart Batch 수정](/verifik-ko/smart-reports/update-a-smart-batch)
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-batches/{id}
+```
+
+- Path params: `id`
+- Query params: `select`, `columns`, `populates[]`

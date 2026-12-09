@@ -8,28 +8,15 @@
 
 Verifik REST API는 **네 가지 방식**으로 통합할 수 있습니다. **호스팅 흐름**으로 사용자 KYC/인증 UI를 실행하고, **독립 API**로 문서·얼굴·신원·기업·차량·제재 목록을 서버 간 단일 호출로 검증하며, **SmartBatch 및 SmartReports**로 다단계 조회를 체이닝하고 점수 기반 PDF 보고서를 생성하고, **관리 API**로 프로젝트·웹훅·비용 센터·크레딧·데이터 삭제를 운영합니다.
 
-모두 단일 Bearer 토큰(`Authorization: Bearer
+모두 단일 Bearer 토큰(`Authorization: Bearer `)과 일관된 응답 형식을 사용합니다.
 
-    }
-      title="독립 API"
-      description="240개 이상의 국가별 공식 조회와 문서 위변조 방지(Document Liveness), iBeta Level 2 생체 인증, SmartScan OCR을 호출합니다."
-      link="#standalone-apis"
-      cta="독립 API 보기"
-    />
+    - [호스팅 흐름 (SmartEnroll & SmartAccess)](#hosted-flows): AppRegistration 또는 로그인 흐름을 생성하고 사용자를 안내한 뒤 점수 및 웹훅을 수신합니다.
 
-    }
-      title="SmartBatch & SmartReports"
-      description="카탈로그 단계를 연결하고 async.verifik.co 대기열 및 HTML/PDF 보고서를 자동 생성합니다."
-      link="#orchestration-and-dossiers"
-      cta="배치 및 보고서 보기"
-    />
+    - [독립 API](#standalone-apis): 240개 이상의 국가별 공식 조회와 문서 위변조 방지(Document Liveness), iBeta Level 2 생체 인증, SmartScan OCR을 호출합니다.
 
-    }
-      title="관리, 결제 및 개인정보"
-      description="프로젝트, 플로우, 웹훅, 비용 센터, 사용량/크레딧 및 GDPR 데이터 삭제를 API로 제어합니다."
-      link="#management-billing-and-privacy"
-      cta="관리 API 보기"
-    />
+    - [SmartBatch & SmartReports](#orchestration-and-dossiers): 카탈로그 단계를 연결하고 async.verifik.co 대기열 및 HTML/PDF 보고서를 자동 생성합니다.
+
+    - [관리, 결제 및 개인정보](#management-billing-and-privacy): 프로젝트, 플로우, 웹훅, 비용 센터, 사용량/크레딧 및 GDPR 데이터 삭제를 API로 제어합니다.
 
 ---
 
@@ -92,7 +79,7 @@ Verifik REST API는 **네 가지 방식**으로 통합할 수 있습니다. **�
 | :--- | :--- | :--- |
 | **문서 진위 (Document Liveness)** | [`POST /v2/document-liveness`](/verifik-ko/resources/create-a-document-liveness) | 화면 재촬영, 인쇄 사본, 사진 교체, 디지털 위변조 탐지 및 AI 포렌식 리포트 |
 | **얼굴 생체 인증** | [`POST /v2/face-recognition/liveness`](/verifik-ko/biometrics/liveness) [`POST /v2/face-recognition/compare`](/verifik-ko/biometrics/compare) [`POST /v2/face-recognition/compare-with-liveness`](/verifik-ko/biometrics/compare-with-liveness) [`POST /v2/face-recognition/search`](/verifik-ko/biometrics/search) | iBeta Level 2 라이브니스, 1:1 비교, 1:N 얼굴 검색, ZK [HumanAuthn](/verifik-ko/biometrics/humanauthn) |
-| **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/verifik-ko/ocr-engines/scan-studio) [`POST /v2/ocr/scan-gpt`](/verifik-ko/ocr-engines/scan-gpt) [`POST /v2/ocr/scan-prompt`](/verifik-ko/ocr-engines/scan-prompt) | 구조화된 문서 추출, 양면 신분증 스캔 및 프롬프트 기반 추출 |
+| **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/verifik-ko/ocr-engines/scan-studio) [`POST /v2/ocr/scan-agent`](/verifik-ko/ocr-engines/scan-agent) [`POST /v2/ocr/scan-prompt`](/verifik-ko/ocr-engines/scan-prompt) | 구조화된 문서 추출, 양면 신분증 스캔 및 프롬프트 기반 추출 |
 | **OTP 메시징** | [`POST /v2/communication/email`](/verifik-ko/communication/email-otp) [`POST /v2/communication/sms`](/verifik-ko/communication/sms) [`POST /v2/communication/whatsapp`](/verifik-ko/communication/whatsapp) | 이메일, SMS, WhatsApp 일회용 인증 코드 발송 |
 
 ### 국가별 및 전문 검증 카탈로그 (240개 이상)
@@ -151,30 +138,10 @@ Verifik REST API는 **네 가지 방식**으로 통합할 수 있습니다. **�
 
 ## 시작하기
 
-    }
-      title="인증 및 토큰"
-      description="이메일/전화 로그인으로 Bearer JWT를 발급하거나 Smart-Agent에서 API 키를 생성하세요."
-      link="/verifik-ko/authentication/api-key-access-via-email"
-      cta="토큰 발급"
-    />
+    - [인증 및 토큰](/verifik-ko/authentication/api-key-access-via-email): 이메일/전화 로그인으로 Bearer JWT를 발급하거나 Smart-Agent에서 API 키를 생성하세요.
 
-    }
-      title="SmartCheck 카탈로그"
-      description="51개 국가와 240개 이상의 신원, 기업, 차량, 제재 엔드포인트를 필터링하세요."
-      link="/verifik-ko/smartcheck"
-      cta="SmartCheck 탐색"
-    />
+    - [SmartCheck 카탈로그](/verifik-ko/smartcheck): 51개 국가와 240개 이상의 신원, 기업, 차량, 제재 엔드포인트를 필터링하세요.
 
-    }
-      title="웹훅 설정"
-      description="SmartEnroll, SmartBatch, SmartAccess의 HMAC 서명 이벤트를 실시간 수신하세요."
-      link="/verifik-ko/resources/webhooks"
-      cta="웹훅 설정"
-    />
+    - [웹훅 설정](/verifik-ko/resources/webhooks): SmartEnroll, SmartBatch, SmartAccess의 HMAC 서명 이벤트를 실시간 수신하세요.
 
-    }
-      title="AI 및 MCP 연결"
-      description="Cursor, Claude 또는 VS Code가 MCP로 스키마와 크레딧 비용을 안전하게 탐색하도록 연결하세요."
-      link="/verifik-ko/ai/mcp"
-      cta="MCP 연결"
-    />
+    - [AI 및 MCP 연결](/verifik-ko/ai/mcp): Cursor, Claude 또는 VS Code가 MCP로 스키마와 크레딧 비용을 안전하게 탐색하도록 연결하세요.

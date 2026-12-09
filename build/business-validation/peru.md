@@ -3,112 +3,36 @@
 > Validate Peruvian companies with Verifik's KYB API. Connect with official sources and verify business data in seconds.
 > Canonical docs: https://docs.verifik.co/business-validation/peru/
 
-Verifik's Business Verification API helps you authenticate Peruvian companies using official government data. It's designed to streamline your KYB (Know Your Business) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
-
-We built this integration for businesses that need a fast, secure, and automated way to confirm the legitimacy of companies, partners, or vendors.
-
-## What does this API validate?
-
-Our API connects directly with official records to validate:
-
--   **Company Name & RUC Number**: Supports *Registro Único de Contribuyente* (RUC).
--   **Business Information**: Returns company name, address, taxpayer condition, and status.
--   **Company Match**: Confirms that the company information matches the RUC number.
-
-By verifying these details, you can be confident that the company you're dealing with is legitimate and properly registered, significantly lowering the risk of fraud and ensuring compliance.
-
-## API Reference
-
 ### Endpoint
 
-```
-https://api.verifik.co/v3/pe/company
-```
+**GET** `https://api.verifik.co/v3/pe/company`
 
-Look up a Peruvian company by **RUC** (`documentType=RUC` and the business `documentNumber`). Returns legal name, status, address, and taxpayer condition from official registries—useful for **KYB**, onboarding vendors, and due diligence.
+Look up a Peruvian company by RUC (documentType=RUC and the business documentNumber). Returns legal name, status, address, and taxpayer condition from official registries—useful for KYB, onboarding vendors, and due diligence.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name           | Type    | Required | Description                                    |
-| -------------- | ------- | -------- | ---------------------------------------------- |
-| `documentType` | string  | Yes      | Document type. Allowed value: `RUC`. |
-| `documentNumber` | string | Yes      | Company identifier. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Document type. Allowed value: RUC. Values: `RUC`. |
+| `documentNumber` | `string` | Yes | — | Company identifier. Example: `20605980008`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v3/pe/company", {
-  params: { documentType: "RUC", documentNumber: "20605980008" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v3/pe/company");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentType" => "RUC",
-    "documentNumber" => "20605980008"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v3/pe/company?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v3/pe/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "RUC", "documentNumber": "20605980008"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v3/pe/company?documentType=RUC&documentNumber=20605980008"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
+```json
+{
+  "documentType": "RUC",
+  "documentNumber": "20605980008"
 }
 ```
 
-### Response
+### Sample Responses
 
 #### 200
 
@@ -141,8 +65,8 @@ func main() {
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -154,12 +78,18 @@ func main() {
   "message": "documentType must be one of: [RUC]"
 }
 ```
+
+#### 409 (2)
+
 ```json
 {
   "code": "MissingParameter",
   "message": "missing documentNumber\n"
 }
 ```
+
+#### 409 (3)
+
 ```json
 {
   "code": "MissingParameter",
@@ -167,23 +97,21 @@ func main() {
 }
 ```
 
-#### 401
+Verifik's Business Verification API helps you authenticate Peruvian companies using official government data. It's designed to streamline your KYB (Know Your Business) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
 
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
+We built this integration for businesses that need a fast, secure, and automated way to confirm the legitimacy of companies, partners, or vendors.
 
-#### 500
+## What does this API validate?
 
-```json
-{
-    "code": "InternalServerError",
-    "message": "Server error."
-}
-```
+Our API connects directly with official records to validate:
+
+-   **Company Name & RUC Number**: Supports *Registro Único de Contribuyente* (RUC).
+-   **Business Information**: Returns company name, address, taxpayer condition, and status.
+-   **Company Match**: Confirms that the company information matches the RUC number.
+
+By verifying these details, you can be confident that the company you're dealing with is legitimate and properly registered, significantly lowering the risk of fraud and ensuring compliance.
+
+## API Reference
 
 ### Notes
 
@@ -219,3 +147,13 @@ Our service is monitored 24/7 for availability and offers role-based access cont
 
 Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
 Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, and beyond.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/pe/company
+```
+
+- Query params: `documentType`, `documentNumber`

@@ -3,95 +3,36 @@
 > Verify French legal entities and establishments using official SIRENE registry data via SIREN, SIRET, or corporate legal name.
 > Canonical docs: https://docs.verifik.co/business-validation/france-company-sirene/
 
-The **France Company Verification API** connects to the official corporate registry of France (the SIRENE directory) to authenticate companies, subsidiaries, and physical establishments operating under French jurisdiction.
-
-Verify legal entity status, 9-digit SIREN codes, 14-digit SIRET identifiers, European VAT numbers, corporate governance officers, and annual financial filings to power automated KYB and supplier due diligence workflows.
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/fr/company
-```
+**GET** `https://api.verifik.co/v2/fr/company`
 
 Query the official French corporate registry using a SIREN identifier, SIRET branch number, or legal entity name.
 
 ### Headers
 
-| Name | Value | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <token>` | Client JWT authentication token |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Parameter | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Conditional** | 9-digit legal entity SIREN or 14-digit establishment SIRET (e.g., `775670417`). Required if `companyName` is omitted. |
-| `companyName` | string | **Conditional** | Official legal entity or registered trade name (e.g., `LVMH`). Required if `documentNumber` is omitted. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Conditional | — | 9-digit legal entity SIREN or 14-digit establishment SIRET (e.g., 775670417). Required if companyName is omitted. |
+| `companyName` | `string` | Conditional | — | Official legal entity or registered trade name (e.g., LVMH). Required if documentNumber is omitted. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/fr/company",
-  params: {
-    documentNumber: "775670417",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentNumber": "775670417"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/fr/company"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>"
-}
-params = {
-    "documentNumber": "775670417"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/fr/company?documentNumber=775670417" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Company Found)
 
@@ -158,7 +99,13 @@ curl -X GET "https://api.verifik.co/v2/fr/company?documentNumber=775670417" \
 }
 ```
 
+The **France Company Verification API** connects to the official corporate registry of France (the SIRENE directory) to authenticate companies, subsidiaries, and physical establishments operating under French jurisdiction.
+
+Verify legal entity status, 9-digit SIREN codes, 14-digit SIRET identifiers, European VAT numbers, corporate governance officers, and annual financial filings to power automated KYB and supplier due diligence workflows.
+
 ---
+
+## API Reference
 
 ### Notes
 
@@ -178,3 +125,13 @@ Use the following test parameters in Sandbox mode to simulate each response scen
 | **Active French Corporation (by Name)** | `companyName: "LVMH"` | `200 OK` — `businessName: "LVMH MOET HENNESSY LOUIS VUITTON"`, `status: "ACTIVE"` |
 | **Not Found** | `documentNumber: "999999999"` | `404 Not Found` — `code: "NotFound"` |
 | **Missing Parameters** | Omit both `documentNumber` and `companyName` | `409 Conflict` — `code: "MissingParameter"` |
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/fr/company
+```
+
+- Query params: `documentNumber`, `companyName`

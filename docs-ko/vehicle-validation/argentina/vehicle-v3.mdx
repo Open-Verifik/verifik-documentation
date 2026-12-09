@@ -3,6 +3,7 @@ id: vehicle-validation-argentina-vehicle-v3
 title: 🇦🇷 아르헨티나 — 차량 v3
 description: 번호판으로 아르헨티나 차량 상세 정보(차량 식별자, 활성 보험 상태, 기술 시트 데이터 등)를 조회합니다.
 slug: /vehicle-validation/argentina/vehicle-v3
+hide_table_of_contents: true
 keywords:
   - v3/ar/vehicle
   - /v3/ar/vehicle
@@ -12,141 +13,108 @@ keywords:
   - GET /v3/ar/vehicle
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # 🇦🇷 아르헨티나 — 차량 v3
 
-### Endpoint
-
-```
-GET https://api.verifik.co/v3/ar/vehicle
-```
-
-이 엔드포인트를 사용하여 번호판으로 아르헨티나 차량 상세 정보를 조회합니다. 응답에는 엔진 번호, 섀시, 브랜드, 모델, 연식, 색상, 차량 유형, 활성 보험 상태 및 기술 시트 필드(가능한 경우)가 포함됩니다.
-
-### Headers
-
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parameters
-
-| 이름 | 유형 | 필수 | 설명 |
-| ---- | ---- | -------- | ----------- |
-| `plate` | string | **Yes** | 메르코수르 형식 `AA-123-BB` (`AA123BB`로 전송, 공백 및 구두점 없음). |
-
-### Request
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v3/ar/vehicle', {
-  params: { plate: 'AA123BB' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v3/ar/vehicle"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "AA123BB"}
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "brand": "TOYOTA",
-    "chassis": "AR10000001CH",
-    "color": "BLANCO",
-    "engineNumber": "AR10000001M",
-    "isActivePolicyFound": false,
-    "model": "COROLLA 2020",
-    "modelGroup": "COROLLA",
-    "plate": "AA123BB",
-    "technicalSheet": {
-      "engine": {
-        "engineDescription": "1.6L",
-        "fuel": "NAFTA",
-        "powerHp": "110"
-      },
-      "performance": {
-        "cityConsumption": "10 km/L",
-        "highwayConsumption": "14 km/L"
-      },
-      "dimensions": {
-        "doors": "4",
-        "occupants": "5"
-      }
-    },
-    "type": "AUTOMOVIL",
-    "year": "2020"
-  },
-  "signature": {
-    "dateTime": "July 1, 2026 10:00 AM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing plate\n"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "Server error."
-}
-```
-
-  </TabItem>
-</Tabs>
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v3/ar/vehicle"
+	title="🇦🇷 아르헨티나 — 차량 v3"
+	summary="이 엔드포인트를 사용하여 번호판으로 아르헨티나 차량 상세 정보를 조회합니다. 응답에는 엔진 번호, 섀시, 브랜드, 모델, 연식, 색상, 차량 유형, 활성 보험 상태 및 기술 시트 필드(가능한 경우)가 포함됩니다."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "plate",
+			"type": "string",
+			"required": true,
+			"description": "메르코수르 형식 AA-123-BB (AA123BB로 전송, 공백 및 구두점 없음).",
+			"example": "AA123BB"
+		}
+	]}
+	sampleQuery={{"plate":"AA123BB"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"brand": "TOYOTA",
+					"chassis": "AR10000001CH",
+					"color": "BLANCO",
+					"engineNumber": "AR10000001M",
+					"isActivePolicyFound": false,
+					"model": "COROLLA 2020",
+					"modelGroup": "COROLLA",
+					"plate": "AA123BB",
+					"technicalSheet": {
+						"engine": {
+							"engineDescription": "1.6L",
+							"fuel": "NAFTA",
+							"powerHp": "110"
+						},
+						"performance": {
+							"cityConsumption": "10 km/L",
+							"highwayConsumption": "14 km/L"
+						},
+						"dimensions": {
+							"doors": "4",
+							"occupants": "5"
+						}
+					},
+					"type": "AUTOMOVIL",
+					"year": "2020"
+				},
+				"signature": {
+					"dateTime": "July 1, 2026 10:00 AM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing plate\n"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-3",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 ### 응답 필드
 
@@ -168,3 +136,16 @@ print(response.json())
 
 - 일치하는 기술 데이터가 없으면 `technicalSheet`는 `null`이거나 부분적으로 채워질 수 있습니다.
 - 서비스는 조회 전에 번호판 대소문자를 정규화합니다.
+
+<details>
+<summary>일반 텍스트 Markdown 레퍼런스</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/ar/vehicle
+```
+
+- Query params: `plate`
+
+</details>

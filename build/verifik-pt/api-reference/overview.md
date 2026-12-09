@@ -8,28 +8,15 @@ Acesse o índice completo da documentação em [`/llms.txt`](https://docs.verifi
 
 A API REST da Verifik pode ser integrada de **quatro maneiras**: **Fluxos Hospedados** para onboarding KYC e autenticação com UI pronta, **APIs Independentes** para validar documentos, rostos, pessoas, empresas, veículos ou listas em uma chamada servidor a servidor, **SmartBatch e SmartReports** para encadear consultas e gerar dossiês PDF pontuados, e **APIs de Gestão** para configurar projetos, webhooks, centros de custo, créditos e exclusão LGPD/GDPR.
 
-Todas usam o mesmo token Bearer (`Authorization: Bearer
+Todas usam o mesmo token Bearer (`Authorization: Bearer `) e formato padronizado de resposta.
 
-    }
-      title="APIs Independentes"
-      description="Acesse mais de 240 fontes oficiais por país, além de Document Liveness, Biometria iBeta Nível 2 e SmartScan OCR."
-      link="#apis-independentes"
-      cta="Explorar APIs independentes"
-    />
+    - [Fluxos Hospedados (SmartEnroll e SmartAccess)](#fluxos-hospedados): Crie uma inscrição AppRegistration ou login, redirecione o usuário e receba pontuações e webhooks.
 
-    }
-      title="SmartBatch e SmartReports"
-      description="Encadeie etapas do catálogo, execute filas em async.verifik.co e gere relatórios HTML/PDF."
-      link="#orquestracao-e-relatorios"
-      cta="Explorar lotes e relatórios"
-    />
+    - [APIs Independentes](#apis-independentes): Acesse mais de 240 fontes oficiais por país, além de Document Liveness, Biometria iBeta Nível 2 e SmartScan OCR.
 
-    }
-      title="Gestão, Faturamento e Privacidade"
-      description="Gerencie Projetos, Fluxos, Webhooks, Centros de Custo, Uso/Créditos e exclusão LGPD/GDPR."
-      link="#gestao-faturamento-e-privacidade"
-      cta="Explorar APIs de gestão"
-    />
+    - [SmartBatch e SmartReports](#orquestracao-e-relatorios): Encadeie etapas do catálogo, execute filas em async.verifik.co e gere relatórios HTML/PDF.
+
+    - [Gestão, Faturamento e Privacidade](#gestao-faturamento-e-privacidade): Gerencie Projetos, Fluxos, Webhooks, Centros de Custo, Uso/Créditos e exclusão LGPD/GDPR.
 
 ---
 
@@ -92,7 +79,7 @@ Cabeçalho opcional de centro de custo: `x-cost-center: ` ([Centros de custo](/v
 | :--- | :--- | :--- |
 | **Document Liveness** | [`POST /v2/document-liveness`](/verifik-pt/resources/create-a-document-liveness) | Detecta foto de tela, cópia impressa, troca de retrato e edição digital com relatório forense opcional |
 | **Biometria e Rosto** | [`POST /v2/face-recognition/liveness`](/verifik-pt/biometrics/liveness) [`POST /v2/face-recognition/compare`](/verifik-pt/biometrics/compare) [`POST /v2/face-recognition/compare-with-liveness`](/verifik-pt/biometrics/compare-with-liveness) [`POST /v2/face-recognition/search`](/verifik-pt/biometrics/search) | Prova de vida iBeta Nível 2, comparação 1:1, busca 1:N e provas ZK [HumanAuthn](/verifik-pt/biometrics/humanauthn) |
-| **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/verifik-pt/ocr-engines/scan-studio) [`POST /v2/ocr/scan-gpt`](/verifik-pt/ocr-engines/scan-gpt) [`POST /v2/ocr/scan-prompt`](/verifik-pt/ocr-engines/scan-prompt) | Extração estruturada de documentos, leitura frente/verso e extração por prompt |
+| **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/verifik-pt/ocr-engines/scan-studio) [`POST /v2/ocr/scan-agent`](/verifik-pt/ocr-engines/scan-agent) [`POST /v2/ocr/scan-prompt`](/verifik-pt/ocr-engines/scan-prompt) | Extração estruturada de documentos, leitura frente/verso e extração por prompt |
 | **Comunicação OTP** | [`POST /v2/communication/email`](/verifik-pt/communication/email-otp) [`POST /v2/communication/sms`](/verifik-pt/communication/sms) [`POST /v2/communication/whatsapp`](/verifik-pt/communication/whatsapp) | Envio de códigos OTP por E-mail, SMS e WhatsApp |
 
 ### Catálogo por País (240+ fontes)
@@ -151,30 +138,10 @@ Login sem senha, OIDC/JWKS, Passkeys, Magic Links e Step-Up estão documentados 
 
 ## Primeiros Passos
 
-    }
-      title="Autenticação e Tokens"
-      description="Obtenha seu JWT Bearer por e-mail/telefone ou gere chaves no Smart-Agent."
-      link="/verifik-pt/authentication/api-key-access-via-email"
-      cta="Obter token"
-    />
+    - [Autenticação e Tokens](/verifik-pt/authentication/api-key-access-via-email): Obtenha seu JWT Bearer por e-mail/telefone ou gere chaves no Smart-Agent.
 
-    }
-      title="Catálogo SmartCheck"
-      description="Filtre 51 países e mais de 240 endpoints para identidade, KYB, veículos e sanções."
-      link="/verifik-pt/smartcheck"
-      cta="Explorar SmartCheck"
-    />
+    - [Catálogo SmartCheck](/verifik-pt/smartcheck): Filtre 51 países e mais de 240 endpoints para identidade, KYB, veículos e sanções.
 
-    }
-      title="Configurar Webhooks"
-      description="Receba eventos assinados HMAC em tempo real do SmartEnroll, SmartBatch e SmartAccess."
-      link="/verifik-pt/resources/webhooks"
-      cta="Configurar webhooks"
-    />
+    - [Configurar Webhooks](/verifik-pt/resources/webhooks): Receba eventos assinados HMAC em tempo real do SmartEnroll, SmartBatch e SmartAccess.
 
-    }
-      title="Conectar IA e MCP"
-      description="Permita que Cursor, Claude ou VS Code inspecionem esquemas e créditos via MCP."
-      link="/verifik-pt/ai/mcp"
-      cta="Conectar MCP"
-    />
+    - [Conectar IA e MCP](/verifik-pt/ai/mcp): Permita que Cursor, Claude ou VS Code inspecionem esquemas e créditos via MCP.

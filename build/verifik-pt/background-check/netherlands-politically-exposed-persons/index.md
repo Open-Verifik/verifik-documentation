@@ -3,121 +3,39 @@
 > Consulte um burgerservicenummer neerlandês (BSN) ou um nome completo nos registros oficiais de pessoas politicamente expostas de Países Baixos, conforme a Recomendação 12 do GAFI e a norma nacional de PLD/FT, com janela de 5 anos.
 > Canonical docs: https://docs.verifik.co/verifik-pt/background-check/netherlands-politically-exposed-persons/
 
-Consulte se uma pessoa em **Países Baixos** consta como pessoa politicamente exposta (PEP) pelo **burgerservicenummer neerlandês (BSN)** (`documentNumber`) ou pelo **nome legal completo** (`fullName`). A consulta segue a **Recomendação 12 do GAFI** e o marco nacional de PLD/FT abaixo, com uma **janela de 5 anos** para mandatos públicos encerrados.
+### Endpoint
 
-- **Marco:** Wet ter voorkoming van witwassen en financieren van terrorisme (Wwft Art. 1 & Uitvoeringsbesluit Wwft 2018)
-- **Autoridade:** Tweede Kamer der Staten-Generaal / De Nederlandsche Bank (DNB) / FIU-Nederland
-- **Fonte principal:** Tweede Kamer der Staten-Generaal Open Data OData v4 API / OpenSanctions PEP (NL) (`https://opendata.tweedekamer.nl/`)
+**GET** `https://api.verifik.co/v2/nl/politically-exposed-persons`
 
-- Onboarding e diligência reforçada de PEP nacionais.
-- Reconsulta periódica quando um mandato começa, muda ou termina.
-- Busca por nome quando o documento nacional ainda não está no cadastro.
+Uma chamada bem-sucedida devolve country, jurisdiction, documentType, documentNumber, fullName, isPEP, isActivePep, isFormerPep, totalMatches, matchCount, categories, includeFormer, lookbackYears (5), matches, checkedSources, regulation e dateTime. Cada correspondência inclui position, entity, category, categoryDescription, status (ACT…
 
----
+### Headers
 
-## Referência da API
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <seutoken>` | Yes |
 
-### Ponto de acesso
+### Query Parameters
 
-```http
-GET https://api.verifik.co/v2/nl/politically-exposed-persons
-```
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Conditional | — | Burgerservicenummer neerlandês (BSN). De 3 a 40 caracteres. Obrigatório se fullName for omitido. Aliases: id, dni, cedula. Exemplo: NL-TK-02891. |
+| `fullName` | `string` | Conditional | — | Nome legal completo, de 3 a 160 caracteres. Obrigatório se documentNumber for omitido. Alias: name. Exemplo: HENDRIKUS WILHELMUS MARIA SCHOOF. |
+| `documentType` | `string` | No | — | Tipo de documento, de 2 a 20 caracteres. O padrão é BSN e ele volta na resposta. |
+| `includeFormer` | `boolean` | No | `true` | Inclui mandatos encerrados dentro da janela de 5 anos. Padrão: true. Envie false para manter só papéis ACTIVE. Se o único achado for um ex-PEP, isPEP fica false e matches fica vazio. |
 
-Uma chamada bem-sucedida devolve `country`, `jurisdiction`, `documentType`, `documentNumber`, `fullName`, `isPEP`, `isActivePep`, `isFormerPep`, `totalMatches`, `matchCount`, `categories`, `includeFormer`, `lookbackYears` (5), `matches`, `checkedSources`, `regulation` e `dateTime`. Cada correspondência inclui `position`, `entity`, `category`, `categoryDescription`, `status` (`ACTIVE` ou `FORMER_PEP`), `source` e `sourceUrl`. O indicador de decisão na raiz é `isPEP`. Cada correspondência usa `isPep`. Quem não é PEP também responde HTTP 200, com `isPEP` false e `totalMatches` 0.
+### Example Query
 
-### Cabeçalhos
-
-| Nome | Valor |
-| :--- | :--- |
-| `Accept` | `application/json` |
-| `Authorization` | `Bearer <seu_token>` |
-
-### Parâmetros
-
-| Nome | Tipo | Obrigatório | Descrição |
-| :--- | :--- | :--- | :--- |
-| `documentNumber` | string | Condicional | Burgerservicenummer neerlandês (BSN). De 3 a 40 caracteres. Obrigatório se `fullName` for omitido. Aliases: `id`, `dni`, `cedula`. Exemplo: `NL-TK-02891`. |
-| `fullName` | string | Condicional | Nome legal completo, de 3 a 160 caracteres. Obrigatório se `documentNumber` for omitido. Alias: `name`. Exemplo: `HENDRIKUS WILHELMUS MARIA SCHOOF`. |
-| `documentType` | string | Não | Tipo de documento, de 2 a 20 caracteres. O padrão é `BSN` e ele volta na resposta. |
-| `includeFormer` | boolean | Não | Inclui mandatos encerrados dentro da janela de 5 anos. Padrão: `true`. Envie `false` para manter só papéis `ACTIVE`. Se o único achado for um ex-PEP, `isPEP` fica false e `matches` fica vazio. |
-
----
-
-## Categorias PEP
-
-Cada correspondência é classificada a partir do cargo em uma destas categorias:
-
-| Categoria | Descrição |
-| :--- | :--- |
-| `HEAD_OF_STATE_OR_GOVERNMENT` | Chefe de Estado, chefe de Governo ou autoridade do gabinete executivo |
-| `SENIOR_EXECUTIVE` | Alto funcionário do poder executivo ou ministro de gabinete |
-| `LEGISLATIVE` | Membro do parlamento nacional ou da assembleia legislativa |
-| `JUDICIAL_OR_OVERSIGHT` | Alta autoridade judicial, constitucional ou de controle superior |
-| `DIPLOMATIC_MILITARY_OR_CENTRAL_BANK` | Alto funcionário diplomático, militar ou do banco central |
-| `PUBLIC_OFFICIAL_PEP` | Pessoa politicamente exposta nos termos da Recomendação 12 do GAFI |
-
----
-
-### Requisição
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/nl/politically-exposed-persons",
-  params: {
-    documentType: "BSN",
-    documentNumber: "NL-TK-02891",
-    includeFormer: true,
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <seu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "BSN",
+  "documentNumber": "NL-TK-02891",
+  "includeFormer": true
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/nl/politically-exposed-persons"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <seu_token>",
-}
-params = {
-    "documentType": "BSN",
-    "documentNumber": "NL-TK-02891",
-    "includeFormer": "true",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/nl/politically-exposed-persons?documentType=BSN&documentNumber=NL-TK-02891&includeFormer=true" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <seu_token>"
-```
-
----
-
-### Resposta
+### Sample Responses
 
 #### 200 (correspondência PEP)
 
@@ -242,6 +160,31 @@ curl -X GET "https://api.verifik.co/v2/nl/politically-exposed-persons?documentTy
 }
 ```
 
+Consulte se uma pessoa em **Países Baixos** consta como pessoa politicamente exposta (PEP) pelo **burgerservicenummer neerlandês (BSN)** (`documentNumber`) ou pelo **nome legal completo** (`fullName`). A consulta segue a **Recomendação 12 do GAFI** e o marco nacional de PLD/FT abaixo, com uma **janela de 5 anos** para mandatos públicos encerrados.
+
+- **Marco:** Wet ter voorkoming van witwassen en financieren van terrorisme (Wwft Art. 1 & Uitvoeringsbesluit Wwft 2018)
+- **Autoridade:** Tweede Kamer der Staten-Generaal / De Nederlandsche Bank (DNB) / FIU-Nederland
+- **Fonte principal:** Tweede Kamer der Staten-Generaal Open Data OData v4 API / OpenSanctions PEP (NL) (`https://opendata.tweedekamer.nl/`)
+
+- Onboarding e diligência reforçada de PEP nacionais.
+- Reconsulta periódica quando um mandato começa, muda ou termina.
+- Busca por nome quando o documento nacional ainda não está no cadastro.
+
+---
+
+## Categorias PEP
+
+Cada correspondência é classificada a partir do cargo em uma destas categorias:
+
+| Categoria | Descrição |
+| :--- | :--- |
+| `HEAD_OF_STATE_OR_GOVERNMENT` | Chefe de Estado, chefe de Governo ou autoridade do gabinete executivo |
+| `SENIOR_EXECUTIVE` | Alto funcionário do poder executivo ou ministro de gabinete |
+| `LEGISLATIVE` | Membro do parlamento nacional ou da assembleia legislativa |
+| `JUDICIAL_OR_OVERSIGHT` | Alta autoridade judicial, constitucional ou de controle superior |
+| `DIPLOMATIC_MILITARY_OR_CENTRAL_BANK` | Alto funcionário diplomático, militar ou do banco central |
+| `PUBLIC_OFFICIAL_PEP` | Pessoa politicamente exposta nos termos da Recomendação 12 do GAFI |
+
 ---
 
 ## Sondas de sandbox
@@ -267,3 +210,13 @@ Com a conta em modo sandbox, estes valores são determinísticos:
 - Acerto ativo no sandbox: documento `NL-TK-02891` ou nome `HENDRIKUS WILHELMUS MARIA SCHOOF`, e também o documento `10000001`. Ex-PEP: documento `10000002` ou um nome que contenha `PEP FORMER`, `EX MINISTRO` ou `FORMER MINISTER`. Limpo: documento `55555555` com o nome `JUAN CARLOS CIUDADANO NO PEP`. Um documento que contenha `99999404`, ou um nome que contenha `NOTFOUND`, responde 404 no sandbox. Uma ausência em produção é HTTP 200 com `isPEP` false, não 404.
 - Esta rota consulta apenas Países Baixos (`NL`). Para uma busca transfronteiriça use [PEP global](/verifik-pt/background-check/world-politically-exposed-persons).
 - `checkedSources` lista as chaves de registro consultadas para esta jurisdição. `regulation.framework` e `regulation.authority` identificam a base de PLD/FT devolvida com o resultado.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/nl/politically-exposed-persons
+```
+
+- Query params: `documentNumber`, `fullName`, `documentType`, `includeFormer`

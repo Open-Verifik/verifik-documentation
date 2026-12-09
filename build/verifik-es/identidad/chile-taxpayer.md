@@ -3,66 +3,48 @@
 > Consulta contribuyente chileno por RUT: datos nominales orientados al registro tributario para KYB, facturación y validación de proveedores.
 > Canonical docs: https://docs.verifik.co/verifik-es/identidad/chile-taxpayer/
 
-Usa este endpoint cuando necesites datos **orientados al contribuyente** para un **RUT** chileno (no el flujo de cédula del registro civil). Complementa **[Verificación de identidad en Chile](/verifik-es/identidad/chile)** (`v2/cl/cedula`), pensado para **RUN / registro civil**.
-
-## Referencia de API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/cl/taxpayer
-```
+**GET** `https://api.verifik.co/v2/cl/taxpayer`
 
-Devuelve campos de nombre e identificadores alineados con uso **tributario**—útil para **KYB**, **altas de proveedores** y validación de **facturación** donde el **RUT** debe coincidir con el **contribuyente** registrado.
+Devuelve campos de nombre e identificadores alineados con uso tributario—útil para KYB, altas de proveedores y validación de facturación donde el RUT debe coincidir con el contribuyente registrado.
 
-### Encabezados
+### Headers
 
-| Nombre | Valor |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre | Tipo | Requerido | Descripción |
-| --- | --- | --- | --- |
-| `documentType` | string | Sí | Debe ser `RUT`. |
-| `documentNumber` | string | Sí | Identificador tributario (dígitos; el servicio normaliza formato). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Debe ser RUT. |
+| `documentNumber` | `string` | Yes | — | Identificador tributario (dígitos; el servicio normaliza formato). Example: `263007905`. |
 
-### Solicitud
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/cl/taxpayer", {
-  params: { documentType: "RUT", documentNumber: "263007905" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "documentType": "RUT",
+  "documentNumber": "263007905"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/cl/taxpayer"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "RUT", "documentNumber": "263007905"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
 ```json
 {
   "data": {
-    "arrayName": ["RICHARD", "DANIEL", "BARBERA", "MARICHAL"],
+    "arrayName": [
+      "RICHARD",
+      "DANIEL",
+      "BARBERA",
+      "MARICHAL"
+    ],
     "documentNumber": "263007905",
     "documentType": "RUT",
     "firstName": "RICHARD DANIEL",
@@ -95,6 +77,20 @@ print(r.json())
 }
 ```
 
+Usa este endpoint cuando necesites datos **orientados al contribuyente** para un **RUT** chileno (no el flujo de cédula del registro civil). Complementa **[Verificación de identidad en Chile](/verifik-es/identidad/chile)** (`v2/cl/cedula`), pensado para **RUN / registro civil**.
+
+## Referencia de API
+
 ### Notas
 
 - Prefiere **`v2/cl/cedula`** para coincidencia **RUN / registro civil**; usa **`v2/cl/taxpayer`** cuando la fuente de verdad sea el **contribuyente RUT**.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/taxpayer
+```
+
+- Query params: `documentType`, `documentNumber`

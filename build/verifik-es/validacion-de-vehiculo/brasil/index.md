@@ -5,117 +5,67 @@
 
 ### Endpoint
 
-```
-https://api.verifik.co/v2/br/vehicle
-```
+**GET** `https://api.verifik.co/v2/br/vehicle`
 
-El servicio de información de vehículos brasileños te permite verificar la autenticidad de la información de vehículos brasileños proporcionando el número de placa de matrícula del vehículo. El servicio devuelve información detallada sobre el vehículo, incluyendo su marca, modelo, año de fabricación, motor, transmisión, tipo de combustible y más.
-
-Este servicio es útil para concesionarios de autos, compañías de seguros y cualquier negocio o individuo que busque verificar información de vehículos brasileños.
+El servicio de información de vehículos brasileños te permite verificar la autenticidad de la información de vehículos brasileños proporcionando el número de placa de matrícula del vehículo. El servicio devuelve información detallada sobre el vehículo, incluyendo su marca, modelo, año de fabricación, motor, transmisión, tipo de combust…
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros de Consulta
+### Query Parameters
 
-| Name  | Type   | Required? | Description                                | Example   |
-| ----- | ------ | --------- | ------------------------------------------ | --------- |
-| plate | String | True      | Placa a consultar, sin espacios ni puntos. | `ABC0123` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `String` | Yes | — | Placa a consultar, sin espacios ni puntos. Example: `ABC0123`. |
 
-### Solicitud
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-	method: "GET",
-	url: "https://api.verifik.co/v2/br/vehicle",
-	params: { plate: "ITU7764" },
-	headers: {
-		Accept: "application/json",
-		Authorization: "Bearer <your_token>",
-	},
-};
-
-try {
-	const { data } = await axios.request(options);
-	console.log(data);
-} catch (error) {
-	console.error(error);
+```json
+{
+  "plate": "ITU7764"
 }
 ```
 
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/br/vehicle");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "plate" => "ITU7764"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/br/vehicle?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/br/vehicle"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ITU7764"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
 ```json
 {
-	"data": {
-		"bodyType": "Sedan",
-		"brand": "FIAT",
-		"chassis": "9BD197134D3048111",
-		"color": "VERMELHA",
-		"country": "Brasil",
-		"denatranWarning": "",
-		"doors": "4",
-		"engine": "1.4",
-		"factory": "Betim - MG",
-		"fipeCodes": ["001381-1"],
-		"fuelType": "Flexivel Alcool/Gasolina/GNV",
-		"irregularitiesCount": 0,
-		"irregularityCode": "",
-		"manufacturer": "FIAT",
-		"model": "Grand Siena TetraFuel 1.4 Flex GNV 4P",
-		"modelYear": "2013",
-		"plate": "ITU7764",
-		"transmission": "Manual",
-		"vehicle": "Grand Siena",
-		"version": "TetraFuel",
-		"yearOfManufacture": "2012"
-	},
-	"signature": {
-		"dateTime": "October 10, 2025 6:57 PM",
-		"message": "Certified by Verifik.co"
-	},
-	"id": "7ZNJG"
+  "data": {
+    "bodyType": "Sedan",
+    "brand": "FIAT",
+    "chassis": "9BD197134D3048111",
+    "color": "VERMELHA",
+    "country": "Brasil",
+    "denatranWarning": "",
+    "doors": "4",
+    "engine": "1.4",
+    "factory": "Betim - MG",
+    "fipeCodes": [
+      "001381-1"
+    ],
+    "fuelType": "Flexivel Alcool/Gasolina/GNV",
+    "irregularitiesCount": 0,
+    "irregularityCode": "",
+    "manufacturer": "FIAT",
+    "model": "Grand Siena TetraFuel 1.4 Flex GNV 4P",
+    "modelYear": "2013",
+    "plate": "ITU7764",
+    "transmission": "Manual",
+    "vehicle": "Grand Siena",
+    "version": "TetraFuel",
+    "yearOfManufacture": "2012"
+  },
+  "signature": {
+    "dateTime": "October 10, 2025 6:57 PM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "7ZNJG"
 }
 ```
 
@@ -123,8 +73,8 @@ print(r.json())
 
 ```json
 {
-	"code": "NotFound",
-	"message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -132,8 +82,8 @@ print(r.json())
 
 ```json
 {
-	"code": "MissingParameter",
-	"message": "missing plate\n"
+  "code": "MissingParameter",
+  "message": "missing plate\n"
 }
 ```
 
@@ -141,8 +91,8 @@ print(r.json())
 
 ```json
 {
-	"code": "InternalServerError",
-	"message": "Server error."
+  "code": "InternalServerError",
+  "message": "Server error."
 }
 ```
 
@@ -153,3 +103,13 @@ print(r.json())
 -   **Gestión de Flotas**: Rastrear información de vehículos de la empresa
 -   **Aplicación de la Ley**: Verificar registro y propiedad del vehículo
 -   **Debida Diligencia**: Verificar información del vehículo para transacciones
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/br/vehicle
+```
+
+- Query params: `plate`

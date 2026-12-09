@@ -3,113 +3,39 @@
 > SMS のワンタイムコードを POST します。経路が phoneGateway を sms に固定します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/communication/sms/
 
-**SMS メッセージ**は GET ではなく **POST** `https://api.verifik.co/v2/communication/sms` です。本文には `phone` と `+` で始まる `countryCode` が必要です。経路が `phoneGateway` を `sms` に固定するのでその項目は送りません。任意の `title` は 1–15 文字で、`language` が文言を選びます。アカウント所有者のトークンで呼べます。スタッフには Smart Tools の実行権限が必要です。
-
-## 応答に含まれる項目
-
-- `phone` と `countryCode`
-- `sms` に固定された `phoneGateway`
-- `status`
-
-## 用途
-
-- SMS でログインコードを送ります。
-- 国内番号と国番号を使います。
-- 経路に SMS ゲートウェイを選ばせます。
-
----
-
-## API リファレンス
-
 ### Endpoint
 
-```http
-POST https://api.verifik.co/v2/communication/sms
-```
+**POST** `https://api.verifik.co/v2/communication/sms`
 
-成功した送信は `phoneGateway` `sms` と状態 `sent` を返します。OTP が届いたときに課金されます。
+成功した送信は phoneGateway sms と状態 sent を返します。OTP が届いたときに課金されます。
 
 ### Headers
 
-| 名前 | 値 | 説明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | リクエスト形式 |
-| Accept | `application/json` | レスポンス形式 |
-| Authorization | `Bearer <token>` | クライアント JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Body Parameters
 
-| 名前 | 型 | 必須 | 例 | 説明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `phone` | string | **はい** | `3001234567` | 国内番号だけ。国番号は入れません。 |
-| `countryCode` | string | **はい** | `+57` | `+` で始まる国番号。 |
-| `title` | string | いいえ | `ACME` | 任意の送信者名 1–15文字。 |
-| `language` | string | いいえ | `es` | 任意のテンプレート言語。 |
+| `phone` | `string` | Yes | — | 国内番号だけ。国番号は入れません。 Example: `3001234567`. |
+| `countryCode` | `string` | Yes | — | + で始まる国番号。 Example: `+57`. |
+| `title` | `string` | No | — | 任意の送信者名 1–15文字。 Example: `ACME`. |
+| `language` | `string` | No | — | 任意のテンプレート言語。 Example: `es`. |
 
----
+### Example Request Body
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "POST",
-  url: "https://api.verifik.co/v2/communication/sms",
-  headers: {
-    "Content-Type": "application/json",
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-  data: {
-    "phone": "3001234567",
-    "countryCode": "+57"
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "phone": "3001234567",
+  "countryCode": "+57"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/communication/sms"
-headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-payload = {
-    "phone": "3001234567",
-    "countryCode": "+57",
-}
-
-response = requests.post(url, headers=headers, json=payload)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/communication/sms" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>" \
-  -d '{"phone":"3001234567","countryCode":"+57"}'
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (レコードあり)
 
@@ -164,7 +90,23 @@ curl -X POST "https://api.verifik.co/v2/communication/sms" \
 }
 ```
 
+**SMS メッセージ**は GET ではなく **POST** `https://api.verifik.co/v2/communication/sms` です。本文には `phone` と `+` で始まる `countryCode` が必要です。経路が `phoneGateway` を `sms` に固定するのでその項目は送りません。任意の `title` は 1–15 文字で、`language` が文言を選びます。アカウント所有者のトークンで呼べます。スタッフには Smart Tools の実行権限が必要です。
+
+## 応答に含まれる項目
+
+- `phone` と `countryCode`
+- `sms` に固定された `phoneGateway`
+- `status`
+
+## 用途
+
+- SMS でログインコードを送ります。
+- 国内番号と国番号を使います。
+- 経路に SMS ゲートウェイを選ばせます。
+
 ---
+
+## API リファレンス
 
 ### 注意
 
@@ -186,3 +128,13 @@ curl -X POST "https://api.verifik.co/v2/communication/sms" \
 | 不明な値 | `countryCode: "57"` | countryCode が + で始まらないと 409。 |
 
 401 when the bearer token is missing or rejected.
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/communication/sms
+```
+
+- Body params: `phone`, `countryCode`, `title`, `language`

@@ -3,26 +3,65 @@ id: delete-a-person
 title: Delete a Person
 description: Delete a person record from the facial recognition system
 slug: /resources/persons/delete-a-person
+hide_table_of_contents: true
 keywords:
   - 'v2/face-recognition/persons/{id}'
-  - '/v2/face-recognition/persons/{id}'
-  - v2/face-recognition/persons
-  - /v2/face-recognition/persons
-  - v2 face-recognition persons
-  - 'v2 face-recognition persons {id}'
-  - api/face-recognition/persons
-  - /api/face-recognition/persons
-  - api face-recognition persons
-  - 'api.verifik.co/v2/face-recognition/persons/{id}'
-  - 'https://api.verifik.co/v2/face-recognition/persons/{id}'
-  - 'GET v2/face-recognition/persons/{id}'
-  - 'GET /v2/face-recognition/persons/{id}'
-  - face-recognition/persons
-  - /face-recognition/persons
+  - 'DELETE /v2/face-recognition/persons/{id}'
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Delete a Person
+
+<ApiEndpointWorkbench
+	method="DELETE"
+	baseUrl="https://api.verifik.co"
+	path="/v2/face-recognition/persons/{id}"
+	title="Delete a Person"
+	summary="Permanently delete a person and their enrolled face encodings from the facial recognition index, or pass optional query param collection to detach from one collection only."
+	badges={[
+		{ label: "Permanent biometric purge", tone: "warning" },
+		{ label: "MCP: face_recognition_persons_delete", tone: "info" },
+	]}
+	mcpTool="face_recognition_persons_delete"
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "Request format." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+	]}
+	pathParams={[
+		{ name: "id", type: "string", required: true, example: "person_123456789", description: "Person MongoDB `_id`." },
+	]}
+	queryParams={[
+		{ name: "collection", type: "string", required: false, description: "Optional collection ID to detach the person from that single collection rather than deleting the full record when other collections remain." },
+	]}
+	sampleParams={{ id: "person_123456789" }}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Deleted person confirmation.",
+			body: {
+				id: "PD5M1",
+				data: { _id: "person_123456789" },
+				signature: { message: "Certified by Verifik.co", dateTime: "December 9, 2026 3:00 PM" },
+			},
+		},
+		{ status: 404, id: "404", label: "404 Not Found", body: { error: "Person not found", message: "PERSON_NOT_FOUND" } },
+		{ status: 401, id: "401", label: "401 Unauthorized", body: { message: "Authentication required", code: "UNAUTHORIZED" } },
+	]}
+	aiNotes={[
+		"Destructive operation: requires explicit human confirmation (and confirm: true when using MCP tool face_recognition_persons_delete).",
+	]}
+/>
+
+## Notes
+
+- **Permanent deletion**: when the full person is removed, face encodings and related enrollment data are permanently deleted.
+- **`collection` query**: use when you only need to detach membership from one collection.
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
 
 ### Endpoint
 
@@ -30,180 +69,7 @@ import TabItem from '@theme/TabItem';
 DELETE https://api.verifik.co/v2/face-recognition/persons/{id}
 ```
 
-Removes a person (and associated face data) from the system. With optional query **`collection`**, the API may remove the person from that collection only instead of deleting the entire record when other collections remain.
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Path params: `id` (required). Optional query: `collection`.
 
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Params
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `id` | string | Yes | Person ID in the URL path (`/persons/{id}`). |
-| `collection` | string | No | If set, may detach the person from this collection only (behavior when other collections exist is server-defined). |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const id = "person_123456789";
-  const res = await fetch(`https://api.verifik.co/v2/face-recognition/persons/${id}`, {
-    method: "DELETE",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-  });
-  console.log(await res.json());
-}
-
-run();
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$id = "person_123456789";
-$ch = curl_init("https://api.verifik.co/v2/face-recognition/persons/" . rawurlencode($id));
-curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-person_id = "person_123456789"
-url = f"https://api.verifik.co/v2/face-recognition/persons/{person_id}"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}",
-}
-r = requests.delete(url, headers=headers)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "fmt"
-    "io"
-    "net/http"
-    "os"
-)
-
-func main() {
-    id := "person_123456789"
-    url := "https://api.verifik.co/v2/face-recognition/persons/" + id
-    req, _ := http.NewRequest("DELETE", url, nil)
-    req.Header.Set("Content-Type", "application/json")
-    req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    body, _ := io.ReadAll(resp.Body)
-    fmt.Println(string(body))
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "id": "…",
-  "data": {
-    "_id": "person_123456789"
-  },
-  "signature": {
-    "message": "Certified by Verifik.co",
-    "dateTime": "…"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="401-403" label="401/403">
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-or
-
-```json
-{
-  "message": "token_expired",
-  "code": "FORBIDDEN"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "error": "Person not found",
-  "message": "PERSON_NOT_FOUND"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "message": "Validation message",
-  "code": "MissingParameter"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-  "message": "internal_error",
-  "code": "ERROR"
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Notes
-
-- **Permanent deletion**: when the full person is removed, face encodings and related enrollment data are deleted; this cannot be undone.
-- **`collection` query**: use when you only need to remove membership from one collection; if the person still belongs to others, the record may remain.
-- **404** if `{id}` does not exist or is outside your client scope.
+</details>

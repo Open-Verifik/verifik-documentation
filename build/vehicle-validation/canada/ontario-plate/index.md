@@ -3,63 +3,36 @@
 > Ontario licence plate sticker expiry check via GET /v2/ca/ontario/plate with plate and permitNumber.
 > Canonical docs: https://docs.verifik.co/vehicle-validation/canada/ontario-plate/
 
-Check Ontario licence plate sticker expiry using the **plate number** and **vehicle permit number** (green card / vehicle registration document issued by Ontario).
-
-Typical response fields: `expired`, `plateNumber`, `permitNumber`, `expiryDate`, and `success`. The `expired` flag is `true` when `expiryDate` is before the current time.
-
-Use this service to quickly confirm plate sticker validity against the Ontario government registry. Ideal for fleet onboarding, compliance checks, and vehicle verification.
-
-## API Reference
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/ca/ontario/plate
-```
+**GET** `https://api.verifik.co/v2/ca/ontario/plate`
 
-Send a GET request with **`plate`** and **`permitNumber`** query parameters.
+Send a GET request with plate and permitNumber query parameters.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| ---- | ---- | -------- | ----------- | ------- |
-| `plate` | string | **Yes** | Ontario passenger plate in **ABCD123** format (4 letters + 3 digits, entered without spaces). | `BKTR456` |
-| `permitNumber` | string | **Yes** | Vehicle permit number from the Ontario registration document (8 characters). | `N9166001` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Ontario passenger plate in ABCD123 format (4 letters + 3 digits, entered without spaces). Example: `BKTR456`. |
+| `permitNumber` | `string` | Yes | — | Vehicle permit number from the Ontario registration document (8 characters). Example: `N9166001`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ca/ontario/plate", {
-  params: { plate: "BKTR456", permitNumber: "N9166001" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "plate": "BKTR456",
+  "permitNumber": "N9166001"
+}
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/ca/ontario/plate"
-params = {"plate": "BKTR456", "permitNumber": "N9166001"}
-headers = {"Accept": "application/json", "Authorization": "Bearer <token>"}
-response = requests.get(url, params=params, headers=headers)
-print(response.text)
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -97,3 +70,19 @@ print(response.text)
   "message": "missing plate\n"
 }
 ```
+
+Check Ontario licence plate sticker expiry using the **plate number** and **vehicle permit number** (green card / vehicle registration document issued by Ontario).
+
+Typical response fields: `expired`, `plateNumber`, `permitNumber`, `expiryDate`, and `success`. The `expired` flag is `true` when `expiryDate` is before the current time.
+
+Use this service to quickly confirm plate sticker validity against the Ontario government registry. Ideal for fleet onboarding, compliance checks, and vehicle verification.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ca/ontario/plate
+```
+
+- Query params: `plate`, `permitNumber`

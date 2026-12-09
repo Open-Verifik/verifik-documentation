@@ -4,6 +4,7 @@ title: "Eslovaquia — Consulta y Verificación de Empresas (KYB)"
 description: "La consulta de registro mercantil de Eslovaquia verifica una persona jurídica contra el registro oficial de empresas. Envíe el número de registro o el identificador fiscal (IČO) en `documentNumber`. Sirve para el alta KYB, la debida diligencia de proveedores y el cribado de contrapartes."
 sidebar_label: "🇸🇰 Eslovaquia — Registro de empresas"
 slug: "/business-validation/slovakia-company-lookup"
+hide_table_of_contents: true
 keywords:
   - "v2/sk/company"
   - "/v2/sk/company"
@@ -13,10 +14,117 @@ keywords:
   - "slovakia_api_company_lookup"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Eslovaquia — Consulta y Verificación de Empresas (KYB)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/sk/company"
+	title="Eslovaquia — Consulta y Verificación de Empresas (KYB)"
+	summary="Consulte el registro oficial de empresas de Eslovaquia con documentNumber y un documentType opcional. Una respuesta correcta incluye la razón social, el estado de registro, la fecha de constitución, el identificador fiscal (IČO) y el domicilio registrado. Úsela en un alta KYB o en la debida diligencia de un proveedor. El ejemplo muestr…"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato de la solicitud"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato de la respuesta"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <tutoken>",
+			"required": true,
+			"description": "Token JWT de autenticación del cliente"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Número oficial de registro mercantil o identificador fiscal (IČO).",
+			"example": "31333532"
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "Tipo de documento societario o prefijo de registro. Ejemplos aceptados: ICO. Omítalo para enviar solo el número oficial.",
+			"example": "ICO"
+		}
+	]}
+	sampleQuery={{"documentType":"ICO","documentNumber":"31333532"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Registro encontrado)",
+			"body": {
+				"data": {
+					"documentType": "ICO",
+					"documentNumber": "31333532",
+					"businessName": "Example s.r.o.",
+					"status": "ACTIVE",
+					"incorporationDate": "2014-03-18",
+					"taxIdentifier": "31333532",
+					"address": {
+						"line1": "1 Example Street",
+						"locality": "Bratislava",
+						"postalCode": "811 01",
+						"country": "Slovakia"
+					}
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (Parámetro faltante)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404 (No encontrado)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (No autorizado)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (Registro no disponible)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official registry is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 La **consulta de registro mercantil de Eslovaquia** verifica una persona jurídica contra el registro oficial de empresas. Envíe el número de registro o el identificador fiscal (IČO) en `documentNumber`. Sirve para el alta KYB, la debida diligencia de proveedores y el cribado de contrapartes.
 
@@ -40,167 +148,6 @@ La **consulta de registro mercantil de Eslovaquia** verifica una persona jurídi
 
 ## Referencia de la API
 
-### Punto de acceso
-
-```http
-GET https://api.verifik.co/v2/sk/company
-```
-
-Consulte el registro oficial de empresas de Eslovaquia con `documentNumber` y un `documentType` opcional. Una respuesta correcta incluye la razón social, el estado de registro, la fecha de constitución, el identificador fiscal (IČO) y el domicilio registrado. Úsela en un alta KYB o en la debida diligencia de un proveedor. El ejemplo muestra esos campos. Los valores en vivo, incluido el texto de `status`, salen del registro.
-
-### Encabezados
-
-| Nombre | Valor | Descripción |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato de la solicitud |
-| Accept | `application/json` | Formato de la respuesta |
-| Authorization | `Bearer <tu_token>` | Token JWT de autenticación del cliente |
-
-### Parámetros
-
-| Nombre | Tipo | Requerido | Ejemplo | Descripción |
-| :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Sí** | `31333532` | Número oficial de registro mercantil o identificador fiscal (IČO). |
-| `documentType` | string | No | `ICO` | Tipo de documento societario o prefijo de registro. Ejemplos aceptados: `ICO`. Omítalo para enviar solo el número oficial. |
-
----
-
-### Solicitud
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/sk/company",
-  params: {
-    documentType: "ICO",
-    documentNumber: "31333532",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/sk/company"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>",
-}
-params = {
-    "documentType": "ICO",
-    "documentNumber": "31333532",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/sk/company?documentType=ICO&documentNumber=31333532" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <tu_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Respuesta
-
-<Tabs>
-<TabItem value="200" label="200 (Registro encontrado)">
-
-```json
-{
-  "data": {
-    "documentType": "ICO",
-    "documentNumber": "31333532",
-    "businessName": "Example s.r.o.",
-    "status": "ACTIVE",
-    "incorporationDate": "2014-03-18",
-    "taxIdentifier": "31333532",
-    "address": {
-      "line1": "1 Example Street",
-      "locality": "Bratislava",
-      "postalCode": "811 01",
-      "country": "Slovakia"
-    }
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Parámetro faltante)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber"
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404 (No encontrado)">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (No autorizado)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (Registro no disponible)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official registry is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
-
 ### Notas
 
 - **Formato del identificador.** El IČO tiene 8 dígitos. Envíe solo dígitos, sin espacios.
@@ -222,3 +169,16 @@ Con la cuenta en modo sandbox, los mismos parámetros ejercitan esta ruta. La ta
 | **Número desconocido** | `documentNumber: "000000000"` | 404 `NotFound` cuando el registro no tiene ficha para ese número. |
 
 401 cuando falta el token bearer o es rechazado.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/sk/company
+```
+
+- Query params: `documentNumber`, `documentType`
+
+</details>

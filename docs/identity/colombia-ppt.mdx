@@ -3,6 +3,7 @@ id: colombia-ppt
 title: Colombia — PPT (Temporary Protection Permit)
 description: Verify Permiso de Protección Temporal (PPT) status with Migración Colombia via GET /v2/co/foreigner-id/ppt.
 slug: /identity/colombia-ppt
+hide_table_of_contents: true
 keywords:
   - v2/co/foreigner-id/ppt
   - /v2/co/foreigner-id/ppt
@@ -20,6 +21,9 @@ keywords:
   - /foreigner-id/ppt
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -34,12 +38,98 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Colombia — PPT (Temporary Protection Permit)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/foreigner-id/ppt"
+	title="Colombia — PPT (Temporary Protection Permit)"
+	summary="The same integration is available as POST with a JSON body containing the same fields. GET uses query parameters as shown below."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "PPT number, digits only. Typically up to 7 digits (some systems pad to 15). Example: 2081381.",
+			"example": "123456789"
+		},
+		{
+			"name": "expeditionDate",
+			"type": "string",
+			"required": true,
+			"description": "Issue date in DD/MM/YYYY format (e.g. 07/03/2022). Must match the document.",
+			"example": "07/03/2022"
+		}
+	]}
+	sampleQuery={{"documentNumber":"123456789","expeditionDate":"07/03/2022"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"arrayName": [
+						"JUAN",
+						"MIGUEL",
+						"CAMERO",
+						"MORALES"
+					],
+					"documentNumber": "2081381",
+					"documentType": "PPT",
+					"expeditionDate": "07/03/2022",
+					"expirationDate": "30/05/2031",
+					"firstName": "JUAN MIGUEL",
+					"fullName": "JUAN MIGUEL CAMERO MORALES",
+					"lastName": "CAMERO MORALES",
+					"status": "VIGENTE"
+				},
+				"signature": {
+					"dateTime": "May 13, 2025 11:52 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "JD24J"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "expeditionDate must be a valid date in DD/MM/YYYY format"
+			}
+		}
+	]}
+/>
 
 Verifik validates **PPT** (*Permiso de Protección Temporal*) records published by **Migración Colombia** for KYC, eligibility, and compliance workflows.
 
@@ -50,21 +140,6 @@ Verifik validates **PPT** (*Permiso de Protección Temporal*) records published 
 - Responses are **signed** and may be **cached**
 
 ## API reference
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/foreigner-id/ppt
-```
-
-The same integration is available as **`POST`** with a JSON body containing the same fields. **`GET`** uses **query parameters** as shown below.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
 
 ### Document requirements
 
@@ -79,103 +154,11 @@ The same integration is available as **`POST`** with a JSON body containing the 
 
 Full comparison: [Colombia identity documents guide](/identity-validation/colombia/colombia-identity-documents-guide).
 
-### Parameters
-
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentNumber` | string | yes | PPT number, **digits only**. Typically **up to 7 digits** (some systems pad to 15). Example: `2081381`. |
-| `expeditionDate` | string | yes | Issue date in **`DD/MM/YYYY`** format (e.g. `07/03/2022`). Must match the document. |
-
-### Request
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/foreigner-id/ppt", {
-	params: {
-		documentNumber: "123456789",
-		expeditionDate: "07/03/2022",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/foreigner-id/ppt"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "123456789", "expeditionDate": "07/03/2022"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"arrayName": ["JUAN", "MIGUEL", "CAMERO", "MORALES"],
-		"documentNumber": "2081381",
-		"documentType": "PPT",
-		"expeditionDate": "07/03/2022",
-		"expirationDate": "30/05/2031",
-		"firstName": "JUAN MIGUEL",
-		"fullName": "JUAN MIGUEL CAMERO MORALES",
-		"lastName": "CAMERO MORALES",
-		"status": "VIGENTE"
-	},
-	"signature": {
-		"dateTime": "May 13, 2025 11:52 PM",
-		"message": "Certified by Verifik.co"
-	},
-	"id": "JD24J"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "expeditionDate must be a valid date in DD/MM/YYYY format"
-}
-```
-
-  </TabItem>
-</Tabs>
-
 ## Features
 
 - **Official PPT lookup** against Migración Colombia’s public consultation flow
 - **Validity and lifecycle fields** when returned by the source
+
 ## Use cases
 
 - **Humanitarian and social programs** that require proof of temporary protection status
@@ -187,3 +170,16 @@ print(r.json())
 - **`GET`** and **`POST`** are both routed to the same handler; use **`POST`** if you prefer a JSON body.
 - For **name / identity data** without expedition date, try [`/v2/co/cedula`](/identity-validation/colombia/colombian-citizen) with `documentType=PPT`. See the [documents guide](/identity-validation/colombia/colombia-identity-documents-guide).
 - Upstream portal or parsing changes may surface **404** / **500** when no row is found or the source is unavailable.
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/foreigner-id/ppt
+```
+
+- Query params: `documentNumber`, `expeditionDate`
+
+</details>

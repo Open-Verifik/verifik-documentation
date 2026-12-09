@@ -3,60 +3,36 @@
 > 通过 GET /v2/ar/dnrec/antecedentes，使用 PDF 上的申请代码（Solicitud）和安全代码（Cod. Segur.）验证阿根廷 DNREC 犯罪记录证明。返回身份字段及从官方证明中提取的犯罪记录声明。
 > Canonical docs: https://docs.verifik.co/verifik-zh/background-check/argentina-certificate-verify/
 
-## API 参考
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/ar/dnrec/antecedentes
-```
+**GET** `https://api.verifik.co/v2/ar/dnrec/antecedentes`
 
-使用官方 PDF 上的 **申请代码**（`Solicitud`）和 **安全代码**（`Cod. Segur.`）验证阿根廷 **DNREC** 犯罪记录证明。
+使用官方 PDF 上的 申请代码（Solicitud）和 安全代码（Cod. Segur.）验证阿根廷 DNREC 犯罪记录证明。
 
-### 请求头（Headers）
+### Headers
 
-| 名称           | 取值               |
-| -------------- | ------------------ |
-| Accept         | `application/json` |
-| Authorization  | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 参数（Parameters）
+### Query Parameters
 
-| 名称            | 类型   | 必填   | 描述                                              |
-| --------------- | ------ | ------ | ------------------------------------------------- |
-| `requestCode`   | string | **是** | 申请代码（`Solicitud`）。示例：`02118499487`。     |
-| `securityCode`  | string | **是** | 安全代码（`Cod. Segur.`）。示例：`371488F861`。   |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `requestCode` | `string` | Yes | — | 申请代码（Solicitud）。示例：02118499487。 |
+| `securityCode` | `string` | Yes | — | 安全代码（Cod. Segur.）。示例：371488F861。 |
 
-### 请求（Request）
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/ar/dnrec/antecedentes',
-  params: { requestCode: '02118499487', securityCode: '371488F861' },
-  headers: { Accept: 'application/json', Authorization: 'Bearer <您的令牌>' },
-};
-
-const { data } = await axios.request(options);
-console.log(data);
+```json
+{
+  "requestCode": "02118499487",
+  "securityCode": "371488F861"
+}
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {"Accept": "application/json", "Authorization": "Bearer <您的令牌>"}
-conn.request("GET", "/v2/ar/dnrec/antecedentes?requestCode=02118499487&securityCode=371488F861", headers=headers)
-print(conn.getresponse().read().decode("utf-8"))
-```
-
-### 响应（Response）
+### Sample Responses
 
 #### 200
 
@@ -102,7 +78,19 @@ print(conn.getresponse().read().decode("utf-8"))
 }
 ```
 
+## API 参考
+
 ### 说明
 
 - 两个参数均为必填；否则返回 **409** `MissingParameter`。
 - **沙盒模式**：`requestCode=02118499487`，`securityCode=371488F861`；`requestCode=90040401` → **404**。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/dnrec/antecedentes
+```
+
+- Query params: `requestCode`, `securityCode`

@@ -3,12 +3,63 @@ id: ssn-verification-united-states
 title: Verificación de SSN en Estados Unidos
 description: Valida Números de Seguro Social en Estados Unidos con la API KYC de Verifik. Conecta con fuentes oficiales y verifica datos de SSN en segundos.
 slug: /identity-validation/united-states/ssn-verification-social-security-number
+hide_table_of_contents: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Verificación de SSN en Estados Unidos
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/usa/ssn"
+	title="Verificación de SSN en Estados Unidos"
+	summary="Valida un Número de Seguro Social (SSN) de EE. UU. Pasando el SSN como parámetro de consulta documentNumber (tal como figura en el documento)."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "SSN a consultar, debe escribirse exactamente como aparece en el documento.",
+			"example": "123-45-678"
+		}
+	]}
+	sampleQuery={{"documentNumber":"123-45-678"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"firstYearIssued": "1936",
+					"issuingState": "Oklahoma (OK)",
+					"SSN": "123-45-678",
+					"valid": true
+				},
+				"signature": {
+					"dateTime": "April 11, 2023 3:42 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		}
+	]}
+/>
 
 La API de Verificación de SSN de Verifik te ayuda a autenticar Números de Seguro Social (SSN) emitidos en Estados Unidos usando datos oficiales del gobierno. Está diseñada para agilizar tus procesos de KYC (Conozca a su Cliente), prevenir fraudes y asegurar el cumplimiento normativo sin complicaciones.
 
@@ -25,77 +76,15 @@ Nuestra API se conecta directamente con registros oficiales para validar:
 
 Al verificar estos detalles, puedes tener la certeza de que el Número de Seguro Social es auténtico y válido, reduciendo significativamente el riesgo de fraude.
 
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
 ### Endpoint
 
 ```
 GET https://api.verifik.co/v2/usa/ssn
 ```
 
-Valida un Número de Seguro Social (SSN) de EE. UU. Pasando el SSN como parámetro de consulta `documentNumber` (tal como figura en el documento).
+- Query params: `documentNumber`
 
-### Headers
-
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parámetros
-
-| Name | Type | Required | Description | Example |
-| ---- | ---- | -------- | ----------- | ------- |
-| `documentNumber` | string | **Sí** | SSN a consultar, debe escribirse exactamente como aparece en el documento. | `123-45-678` |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/usa/ssn',
-  params: {
-    documentNumber: '123-45-678'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "firstYearIssued": "1936",
-    "issuingState": "Oklahoma (OK)",
-    "SSN": "123-45-678",
-    "valid": true
-  },
-  "signature": {
-    "dateTime": "April 11, 2023 3:42 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-</Tabs>
+</details>

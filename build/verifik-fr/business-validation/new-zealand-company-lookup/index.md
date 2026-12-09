@@ -3,111 +3,37 @@
 > La consultation du registre des entreprises de Nouvelle-Zélande vérifie une personne morale auprès du registre officiel. Envoyez le numéro d'immatriculation ou l'identifiant fiscal (NZBN) dans `documentNumber`. Elle sert à l'entrée en relation KYB, à la diligence fournisseurs et au criblage des contreparties.
 > Canonical docs: https://docs.verifik.co/verifik-fr/business-validation/new-zealand-company-lookup/
 
-La **consultation du registre des entreprises de Nouvelle-Zélande** vérifie une personne morale auprès du registre officiel. Envoyez le numéro d'immatriculation ou l'identifiant fiscal (NZBN) dans `documentNumber`. Elle sert à l'entrée en relation KYB, à la diligence fournisseurs et au criblage des contreparties.
+### Endpoint
 
-`documentNumber` est obligatoire. `documentType` est facultatif. Quand vous l'envoyez, indiquez la famille d'identifiant (par exemple `NZBN`) afin de distinguer les pays qui publient plusieurs numéros.
+**GET** `https://api.verifik.co/v2/nz/company`
 
-## Ce que renvoie le registre
+Interrogez le registre officiel des entreprises de Nouvelle-Zélande avec documentNumber et un documentType facultatif. Une réponse réussie contient la dénomination sociale, le statut d'immatriculation, la date de constitution, l'identifiant fiscal (NZBN) et l'adresse du siège. Utilisez-la dans un parcours KYB ou une diligence fournisse…
 
-- Dénomination sociale
-- Statut d'immatriculation
-- Date de constitution
-- Identifiant fiscal ou d'immatriculation
-- Adresse du siège
+### Headers
 
-## Cas d'usage
-
-- Entrer en relation avec un fournisseur ou une contrepartie en Nouvelle-Zélande avant le premier paiement.
-- Confirmer la dénomination et le statut figurant sur un contrat ou une facture.
-- Recueillir la date de constitution, l'identifiant fiscal et l'adresse pour un dossier KYB.
-
----
-
-## Référence de l'API
-
-### Point d'accès
-
-```http
-GET https://api.verifik.co/v2/nz/company
-```
-
-Interrogez le registre officiel des entreprises de Nouvelle-Zélande avec `documentNumber` et un `documentType` facultatif. Une réponse réussie contient la dénomination sociale, le statut d'immatriculation, la date de constitution, l'identifiant fiscal (NZBN) et l'adresse du siège. Utilisez-la dans un parcours KYB ou une diligence fournisseur. L'exemple montre ces champs. Les valeurs réelles, y compris le libellé de `status`, viennent du registre.
-
-### En-têtes
-
-| Nom | Valeur | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Format de la requête |
-| Accept | `application/json` | Format de la réponse |
-| Authorization | `Bearer <votre_token>` | Jeton JWT d'authentification du client |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <votretoken>` | Yes |
 
-### Paramètres
+### Query Parameters
 
-| Nom | Type | Requis | Exemple | Description |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Oui** | `9429000000000` | Numéro officiel d'immatriculation ou identifiant fiscal (NZBN). |
-| `documentType` | string | Non | `NZBN` | Type de document sociétaire ou préfixe de registre. Exemples acceptés : `NZBN`. Omettez-le pour n'envoyer que le numéro officiel. |
+| `documentNumber` | `string` | Yes | — | Numéro officiel d'immatriculation ou identifiant fiscal (NZBN). Example: `9429000000000`. |
+| `documentType` | `string` | No | — | Type de document sociétaire ou préfixe de registre. Exemples acceptés : NZBN. Omettez-le pour n'envoyer que le numéro officiel. |
 
----
+### Example Query
 
-### Requête
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/nz/company",
-  params: {
-    documentType: "NZBN",
-    documentNumber: "9429000000000",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <votre_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "NZBN",
+  "documentNumber": "9429000000000"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/nz/company"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <votre_token>",
-}
-params = {
-    "documentType": "NZBN",
-    "documentNumber": "9429000000000",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/nz/company?documentType=NZBN&documentNumber=9429000000000" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <votre_token>"
-```
-
----
-
-### Réponse
+### Sample Responses
 
 #### 200 (Fiche trouvée)
 
@@ -170,7 +96,27 @@ curl -X GET "https://api.verifik.co/v2/nz/company?documentType=NZBN&documentNumb
 }
 ```
 
+La **consultation du registre des entreprises de Nouvelle-Zélande** vérifie une personne morale auprès du registre officiel. Envoyez le numéro d'immatriculation ou l'identifiant fiscal (NZBN) dans `documentNumber`. Elle sert à l'entrée en relation KYB, à la diligence fournisseurs et au criblage des contreparties.
+
+`documentNumber` est obligatoire. `documentType` est facultatif. Quand vous l'envoyez, indiquez la famille d'identifiant (par exemple `NZBN`) afin de distinguer les pays qui publient plusieurs numéros.
+
+## Ce que renvoie le registre
+
+- Dénomination sociale
+- Statut d'immatriculation
+- Date de constitution
+- Identifiant fiscal ou d'immatriculation
+- Adresse du siège
+
+## Cas d'usage
+
+- Entrer en relation avec un fournisseur ou une contrepartie en Nouvelle-Zélande avant le premier paiement.
+- Confirmer la dénomination et le statut figurant sur un contrat ou une facture.
+- Recueillir la date de constitution, l'identifiant fiscal et l'adresse pour un dossier KYB.
+
 ---
+
+## Référence de l'API
 
 ### Remarques
 
@@ -193,3 +139,13 @@ Avec le compte en mode sandbox, les mêmes paramètres exercent cette route. Le 
 | **Numéro inconnu** | `documentNumber: "000000000"` | 404 `NotFound` lorsque le registre n'a pas de fiche pour ce numéro. |
 
 401 lorsque le jeton bearer est absent ou refusé.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/nz/company
+```
+
+- Query params: `documentNumber`, `documentType`

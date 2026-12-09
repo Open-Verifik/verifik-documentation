@@ -4,6 +4,7 @@ title: "Panama — Lawyer idoneidad"
 description: "Verify a Panamanian lawyer idoneidad number."
 sidebar_label: "🇵🇦 Panama — Lawyer idoneidad"
 slug: "/identity/panama-lawyer-idoneidad"
+hide_table_of_contents: true
 keywords:
   - "v2/pa/lawyer/idoneidad"
   - "/v2/pa/lawyer/idoneidad"
@@ -13,10 +14,109 @@ keywords:
   - "panama_api_lawyer_idoneidad"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Panama — Lawyer idoneidad
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/pa/lawyer/idoneidad"
+	title="Panama — Lawyer idoneidad"
+	summary="A hit includes the lawyer name, idoneidad number, and status. An unknown number is 404 NotFound."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Request payload format"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Response format"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <yourtoken>",
+			"required": true,
+			"description": "Client JWT"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "idoneidad",
+			"type": "string",
+			"required": "conditional",
+			"description": "Lawyer idoneidad number, 1 to 10 digits. Alias: licenseNumber. One of the two is required.",
+			"example": "12345"
+		},
+		{
+			"name": "issueDate",
+			"type": "string",
+			"required": false,
+			"description": "Optional issue date in DD-MM-YYYY.",
+			"example": "01-02-2010"
+		}
+	]}
+	sampleQuery={{"idoneidad":"12345","issueDate":"01-02-2010"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Record found)",
+			"body": {
+				"data": {
+					"idoneidad": "12345",
+					"fullName": "JUAN PEREZ",
+					"status": "IDONEO",
+					"issueDate": "01-02-2010"
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (Missing parameter)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "idoneidad or licenseNumber is required."
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404 (Not found)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (Unauthorized)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (Source unavailable)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official source is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 The **lawyer idoneidad** lookup reads the Panamanian bar certificate by number. Send `idoneidad` or the alias `licenseNumber` as 1 to 10 digits. Optional `issueDate` uses `DD-MM-YYYY`. A missing number is 409 `MissingParameter`.
 
@@ -34,157 +134,6 @@ The **lawyer idoneidad** lookup reads the Panamanian bar certificate by number. 
 ---
 
 ## API Reference
-
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/pa/lawyer/idoneidad
-```
-
-A hit includes the lawyer name, idoneidad number, and status. An unknown number is 404 `NotFound`.
-
-### Headers
-
-| Name | Value | Description |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <your_token>` | Client JWT |
-
-### Parameters
-
-| Name | Type | Required | Example | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `idoneidad` | string | **Conditional** | `12345` | Lawyer idoneidad number, 1 to 10 digits. Alias: `licenseNumber`. One of the two is required. |
-| `issueDate` | string | No | `01-02-2010` | Optional issue date in `DD-MM-YYYY`. |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/pa/lawyer/idoneidad",
-  params: {
-    idoneidad: "12345",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/pa/lawyer/idoneidad"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "idoneidad": "12345",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/pa/lawyer/idoneidad?idoneidad=12345" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (Record found)">
-
-```json
-{
-  "data": {
-    "idoneidad": "12345",
-    "fullName": "JUAN PEREZ",
-    "status": "IDONEO",
-    "issueDate": "01-02-2010"
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Missing parameter)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "idoneidad or licenseNumber is required."
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404 (Not found)">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (Unauthorized)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (Source unavailable)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official source is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### Notes
 
@@ -206,3 +155,16 @@ curl -X GET "https://api.verifik.co/v2/pa/lawyer/idoneidad?idoneidad=12345" \
 | Unknown value | `idoneidad: "999999"` | 404 NotFound when the number is unknown. |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pa/lawyer/idoneidad
+```
+
+- Query params: `idoneidad`, `issueDate`
+
+</details>

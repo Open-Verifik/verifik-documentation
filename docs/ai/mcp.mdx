@@ -106,7 +106,7 @@ Click **Install in VS Code** above, or save `.vscode/mcp.json` using a prompted 
     {
       "type": "promptString",
       "id": "verifikToken",
-      "description": "Verifik API Token (ai.verifik.co -> Settings -> API Tokens)",
+      "description": "Verifik API Token (https://ai.verifik.co/settings/api-key)",
       "password": true
     }
   ],
@@ -204,9 +204,9 @@ VERIFIK_API_BASE = "https://api.verifik.co"
 
 ## Create an API Token
 
-1. Sign in to [Smart-Agent](https://ai.verifik.co).
-2. Open **Settings → API Tokens**.
-3. Create a token and store it in your MCP client's secret configuration.
+1. Open [Smart-Agent API Tokens](https://ai.verifik.co/settings/api-key) (**Settings → API Tokens**).
+2. Create a token and store it in your MCP client's secret configuration.
+3. Top up credits in [Billing & Credits](https://ai.verifik.co/add-credits) or scope spend with [Cost Centers](https://ai.verifik.co/settings/cost-centers) as needed.
 
 Use `VERIFIK_API_TOKEN` for MCP and `VERIFIK_TOKEN` (or `VERIFIK_API_KEY`) for backend REST integrations. Never commit tokens or bundle them into client-side JavaScript.
 
@@ -250,7 +250,8 @@ Use [SmartReports MCP & AI Agents](/smart-reports/mcp-and-ai-agents) strictly fo
 ## Next Steps
 
 - [Install Verifik Agent Skills (`skill.md` + modular domain skills)](/ai/skills)
-- [Create a production API token in Smart-Agent](https://ai.verifik.co)
+- [Create a production API token in Smart-Agent](https://ai.verifik.co/settings/api-key)
+- [Test endpoints interactively in SmartCheck Playground](https://ai.verifik.co/postman)
 - [Browse the SmartReports MCP guide](/smart-reports/mcp-and-ai-agents)
 - [Inspect the OpenAPI 3.1.0 Specification](pathname:///openapi.json)
 - [Explore `@verifik/mcp` on GitHub](https://github.com/Open-Verifik/verifik-mcp)

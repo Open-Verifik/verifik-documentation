@@ -5,52 +5,34 @@
 
 ### Endpoint
 
-```
-https://api.verifik.co/v2/face-recognition/compare
-```
+**POST** `https://api.verifik.co/v2/face-recognition/compare`
 
 Compara dos imágenes faciales y retorna un score de similitud. Este servicio es ideal para verificación de identidad 1:1.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Body Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `image1` | string | Sí | Primera imagen facial en base64. |
-| `image2` | string | Sí | Segunda imagen facial en base64. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `image1` | `string` | Yes | — | Primera imagen facial en base64. Example: `<base64_image1>`. |
+| `image2` | `string` | Yes | — | Segunda imagen facial en base64. Example: `<base64_image2>`. |
 
-### Solicitud
+### Example Request Body
 
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const res = await fetch("https://api.verifik.co/v2/face-recognition/compare", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-    body: JSON.stringify({
-      image1: "<base64_image1>",
-      image2: "<base64_image2>"
-    }),
-  });
-  console.log(await res.json());
+```json
+{
+  "image1": "<base64_image1>",
+  "image2": "<base64_image2>"
 }
-
-run();
 ```
 
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -73,3 +55,13 @@ run();
 - Proporciona imágenes de alta calidad para mejores resultados.
 - Un score mayor a 0.7 generalmente indica una coincidencia.
 - Este servicio es ideal para verificación de identidad 1:1.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/face-recognition/compare
+```
+
+- Body params: `image1`, `image2`

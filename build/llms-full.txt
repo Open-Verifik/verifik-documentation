@@ -23,86 +23,36 @@ Verifik is one verification platform for identity, businesses, vehicles, biometr
 
 Use the guided product route when you want a configured experience. Use API and MCP routes when you need to compose Verifik into your own product.
 
-    }
-      title="SmartCheck"
-      description="Search Verifik's identity, KYB, vehicle, professional, and background-check catalog. Run one source at a time, inspect the result, and test API inputs."
-      link="/smartcheck"
-      cta="Explore SmartCheck"
-    />
+    - [SmartCheck](/smartcheck): Search Verifik's identity, KYB, vehicle, professional, and background-check catalog. Run one source at a time, inspect the result, and test API inputs.
 
-    }
-      title="SmartEnroll"
-      description="Build branded KYC onboarding with document capture, OCR, document liveness, face biometrics, database validation, background checks, and reviewer workflows."
-      link="/smartenroll"
-      cta="Explore SmartEnroll"
-    />
+    - [SmartEnroll](/smartenroll): Build branded KYC onboarding with document capture, OCR, document liveness, face biometrics, database validation, background checks, and reviewer workflows.
 
-    }
-      title="SmartAccess"
-      description="Create passwordless login with email and phone OTP, passkeys, magic links, TOTP MFA, face authentication, OIDC, sessions, and signed webhooks."
-      link="/smartaccess"
-      cta="Explore SmartAccess"
-    />
+    - [SmartAccess](/smartaccess): Create passwordless login with email and phone OTP, passkeys, magic links, TOTP MFA, face authentication, OIDC, sessions, and signed webhooks.
 
-    }
-      title="SmartScan"
-      description="Capture and extract document data with OCR, prompt-based scanning, agent workflows, barcode support, and structured fields ready for verification."
-      link="/smart-scan"
-      cta="Explore SmartScan"
-    />
+    - [SmartScan](/smart-scan): Capture and extract document data with OCR, prompt-based scanning, agent workflows, barcode support, and structured fields ready for verification.
 
-    }
-      title="SmartBatch"
-      description="Run many catalog lookups from a file or API, chain dependent verification steps, process asynchronously, and monitor progress and cost per row."
-      link="/smart-batch"
-      cta="Explore SmartBatch"
-    />
+    - [SmartBatch](/smart-batch): Run many catalog lookups from a file or API, chain dependent verification steps, process asynchronously, and monitor progress and cost per row.
 
-    }
-      title="SmartReports"
-      description="Turn multi-source checks into scored HTML/PDF dossiers with reusable templates, verification scores, webhooks, email delivery, and headless APIs."
-      link="/smart-reports"
-      cta="Explore SmartReports"
-    />
+    - [SmartReports](/smart-reports): Turn multi-source checks into scored HTML/PDF dossiers with reusable templates, verification scores, webhooks, email delivery, and headless APIs.
 
 ## Anti-fraud & biometric APIs
 
-    }
-      title="Document Liveness"
-      description="Detect screen replays, printed copies, portrait substitutions, and digital edits in one API call, with configurable thresholds and optional forensic reports."
-      link="/resources/document-liveness"
-      cta="Explore Document Liveness"
-    />
+    - [Document Liveness](/resources/document-liveness): Detect screen replays, printed copies, portrait substitutions, and digital edits in one API call, with configurable thresholds and optional forensic reports.
 
-    }
-      title="Biometrics & Face Liveness"
-      description="Run iBeta Level 2 passive face liveness, 1:1 face comparison, 1:N face search, and zero-knowledge HumanAuthn proofs."
-      link="/biometrics/liveness"
-      cta="Explore Biometrics APIs"
-    />
+    - [Biometrics & Face Liveness](/biometrics): Run iBeta Level 2 passive face liveness, 1:1 face comparison, 1:N face search, and zero-knowledge HumanAuthn proofs.
 
 ## Developer surfaces
 
-    }
-      title="REST API Reference"
-      description="Explore Hosted Flows, 240+ Standalone APIs, SmartBatch & SmartReports orchestration, Management APIs, and an AI-ready integration prompt."
-      link="/api-reference/overview"
-      cta="Explore API Reference"
-    />
+    - [REST API Reference](/api-reference/overview): Explore Hosted Flows, 240+ Standalone APIs, SmartBatch & SmartReports orchestration, Management APIs, and an AI-ready integration prompt.
 
-    }
-      title="MCP and AI agents"
-      description="Give Claude, Cursor, VS Code, and other MCP clients a live, account-scoped catalog with safe schema discovery before any credit-consuming call."
-      link="/ai/mcp"
-      cta="Connect Verifik MCP"
-    />
+    - [MCP and AI agents](/ai/mcp): Give Claude, Cursor, VS Code, and other MCP clients a live, account-scoped catalog with safe schema discovery before any credit-consuming call.
 
 ## How the products fit together
 
-1. **Discover and test** an identity, company, vehicle, or background source in SmartCheck.
-2. **Capture the user journey** with SmartEnroll, SmartScan, or SmartAccess.
-3. **Automate repeated checks** with SmartBatch.
-4. **Turn results into a decision** with SmartReports, verification scores, and webhooks.
+1. **Discover and test** an identity, company, vehicle, or background source in [SmartCheck Playground](https://ai.verifik.co/postman) (or manage keys in [API Keys](https://ai.verifik.co/settings/api-key)).
+2. **Capture the user journey** with [SmartEnroll](https://ai.verifik.co/smart-enroll/projects), [SmartScan](https://ai.verifik.co/smart-enroll/smart-scan), or [SmartAccess](https://ai.verifik.co/smart-access/projects).
+3. **Automate repeated checks** with [SmartBatch](https://ai.verifik.co/smart-reports/batch).
+4. **Turn results into a decision** with [SmartReports Builder](https://ai.verifik.co/smart-reports/builder), verification scores, and [SmartMonitor Webhooks](https://ai.verifik.co/smart-monitor/webhooks).
 5. **Integrate everything** through REST, hosted flows, SDKs, or MCP.
 
 > **TIP: Choose a starting point**
@@ -122,28 +72,15 @@ Read the full documentation map at [`/llms.txt`](https://docs.verifik.co/llms.tx
 
 Verifik's REST API can be integrated in **four ways**: **Hosted Flows** run guided KYC or authentication UIs for your end users, **Standalone APIs** check documents, faces, people, companies, vehicles, or watchlists in one server-to-server call, **SmartBatch & SmartReports** chain multi-step checks into async queues and scored PDF dossiers, and **Management APIs** configure projects, webhooks, cost centers, credits, and GDPR erasure from your backend.
 
-All four share a single client token (`Authorization: Bearer
+All four share a single client token (`Authorization: Bearer `) and return a uniform response envelope.
 
-    }
-      title="Standalone APIs"
-      description="Call 240+ direct country registries plus Document Liveness, iBeta Level 2 Biometrics, and SmartScan OCR directly."
-      link="#standalone-apis"
-      cta="Explore standalone APIs"
-    />
+    - [Hosted Flows (SmartEnroll & SmartAccess)](#hosted-flows): Create an AppRegistration or login flow, redirect or embed the guided UI, and retrieve verified scores and webhooks.
 
-    }
-      title="SmartBatch & SmartReports"
-      description="Chain catalog steps, run async queues on async.verifik.co, and render scored HTML/PDF compliance dossiers."
-      link="#orchestration-and-dossiers"
-      cta="Explore batch & reports"
-    />
+    - [Standalone APIs](#standalone-apis): Call 240+ direct country registries plus Document Liveness, iBeta Level 2 Biometrics, and SmartScan OCR directly.
 
-    }
-      title="Management, Billing & Privacy"
-      description="Configure Projects, Project Flows, Webhooks, Cost Centers, Usage/Credits, and GDPR / Habeas Data erasure."
-      link="#management-billing-and-privacy"
-      cta="Explore management APIs"
-    />
+    - [SmartBatch & SmartReports](#orchestration-and-dossiers): Chain catalog steps, run async queues on async.verifik.co, and render scored HTML/PDF compliance dossiers.
+
+    - [Management, Billing & Privacy](#management-billing-and-privacy): Configure Projects, Project Flows, Webhooks, Cost Centers, Usage/Credits, and GDPR / Habeas Data erasure.
 
 ---
 
@@ -238,7 +175,7 @@ Standalone APIs let your backend verify a document image, selfie, person, compan
 | :--- | :--- | :--- |
 | **Document Liveness** | [`POST /v2/document-liveness`](/resources/create-a-document-liveness) | Detect screen replays, printed copies, portrait substitutions, and digital tampering with optional AI forensic report |
 | **Biometrics & Face** | [`POST /v2/face-recognition/liveness`](/biometrics/liveness) [`POST /v2/face-recognition/compare`](/biometrics/compare) [`POST /v2/face-recognition/compare-with-liveness`](/biometrics/compare-with-liveness) [`POST /v2/face-recognition/search`](/biometrics/search) | iBeta Level 2 passive liveness, 1:1 face matching, combined compare+liveness, 1:N face search, and ZK [HumanAuthn](/biometrics/humanauthn) |
-| **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/ocr-engines/scan-studio) [`POST /v2/ocr/scan-gpt`](/ocr-engines/scan-gpt) [`POST /v2/ocr/scan-prompt`](/ocr-engines/scan-prompt) | Structured document field extraction, multi-side ID scanning, and prompt-driven extraction |
+| **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/ocr-engines/scan-studio) [`POST /v2/ocr/scan-agent`](/ocr-engines/scan-agent) [`POST /v2/ocr/scan-prompt`](/ocr-engines/scan-prompt) | Structured document field extraction, multi-side ID scanning, and prompt-driven extraction |
 | **Communication OTP** | [`POST /v2/communication/email`](/communication/email-otp) [`POST /v2/communication/sms`](/communication/sms) [`POST /v2/communication/whatsapp`](/communication/whatsapp) | Send one-time verification codes via Email, SMS, or WhatsApp (`authentication` / `flow2`) |
 
 ### Country & Specialist Verification Catalog (240+ Sources)
@@ -328,33 +265,13 @@ Passwordless sign-in, OIDC/JWKS, Passkeys, Magic Links, and Step-Up Authenticati
 
 ## Getting Started
 
-    }
-      title="Authentication & Tokens"
-      description="Obtain your Bearer JWT via email/phone login or create scoped API keys in Smart-Agent."
-      link="/authentication/api-key-access-via-email"
-      cta="Get your token"
-    />
+    - [Authentication & Tokens](/authentication/api-key-access-via-email): Obtain your Bearer JWT via email/phone login or create scoped API keys in Smart-Agent.
 
-    }
-      title="Browse SmartCheck Catalog"
-      description="Filter 51 countries and 240+ documented endpoints for identity, KYB, vehicles, and AML."
-      link="/smartcheck"
-      cta="Explore SmartCheck"
-    />
+    - [Browse SmartCheck Catalog](/smartcheck): Filter 51 countries and 240+ documented endpoints for identity, KYB, vehicles, and AML.
 
-    }
-      title="Configure Webhooks"
-      description="Receive HMAC-signed real-time events for SmartEnroll, SmartBatch, and SmartAccess."
-      link="/resources/webhooks"
-      cta="Set up webhooks"
-    />
+    - [Configure Webhooks](/resources/webhooks): Receive HMAC-signed real-time events for SmartEnroll, SmartBatch, and SmartAccess.
 
-    }
-      title="Connect AI & MCP"
-      description="Let Cursor, Claude, or VS Code discover schemas and credit costs safely with MCP."
-      link="/ai/mcp"
-      cta="Connect MCP"
-    />
+    - [Connect AI & MCP](/ai/mcp): Let Cursor, Claude, or VS Code discover schemas and credit costs safely with MCP.
 
 ---
 
@@ -601,120 +518,40 @@ func main() {
 
 ### Endpoint
 
-```
-https://api.verifik.co/v2/auth/session
-```
+**GET** `https://api.verifik.co/v2/auth/session`
 
-This method is responsible for renewing the access token generated using other login endpoints, which has a validity period of **30 days**. After this period, it is necessary to **generate** a new Access Token. The only parameter required for renewal is the previous access token, as long as it has not expired. This service only renews tokens that are still valid.
+This method is responsible for renewing the access token generated using other login endpoints, which has a validity period of 30 days. After this period, it is necessary to generate a new Access Token. The only parameter required for renewal is the previous access token, as long as it has not expired. This service only renews tokens t…
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Authorization | `<token>`          |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Authorization` | `<token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name           | Type   | Required | Description                                    |
-| -------------- | ------ | -------- | ---------------------------------------------- |
-| `origin`       | string | No       | Define what we are going to do with the token. In this case, the action will be "refresh". |
-| `expiresIn`    | number | No       | Number that can range from 1 to any number you wish. Each multiple represents a month, meaning 1: 1 month, 2: two months, 100: 100 months. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `origin` | `string` | No | — | Define what we are going to do with the token. In this case, the action will be "refresh". |
+| `expiresIn` | `number` | No | — | Number that can range from 1 to any number you wish. Each multiple represents a month, meaning 1: 1 month, 2: two months, 100: 100 months. Example: `120`. |
 
-### Request
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/auth/session',
-  params: {origin: 'refresh', expiresIn: 120},
-  headers: {
-    Authorization: '<token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "origin": "refresh",
+  "expiresIn": 120
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Authorization': '<token>'
-}
-
-conn.request("GET", "/v2/auth/session?origin=refresh&expiresIn=120", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-import Foundation
-
-let headers = [
-  "Authorization": "<token>"
-]
-
-let request = NSMutableURLRequest(url: NSURL(string: "https://api.verifik.co/v2/auth/session?origin=refresh&expiresIn=120")! as URL,
-                                        cachePolicy: .useProtocolCachePolicy,
-                                    timeoutInterval: 10.0)
-request.httpMethod = "GET"
-request.allHTTPHeaderFields = headers
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/auth/session?origin=refresh&expiresIn=120', [
-  'headers' => [
-    'Authorization' => '<token>',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
 ```json
 {
-    "accessToken": "eyJhbGcpXVCJ9.eyJjbGllbnR...JZCIYiUzNjEaIWxYShWeBaRs",
-    "tokenType": "bearer"
+  "accessToken": "eyJhbGcpXVCJ9.eyJjbGllbnR...JZCIYiUzNjEaIWxYShWeBaRs",
+  "tokenType": "bearer"
 }
 ```
 
@@ -722,12 +559,12 @@ echo $response->getBody();
 
 ```json
 {
-    "code": "Unauthorized",
-    "message": "Invalid or expired token.",
-    "signature": {
-        "dateTime": "August 31, 2022 3:24 PM",
-        "message": "Certified by Verifik.co"
-    }
+  "code": "Unauthorized",
+  "message": "Invalid or expired token.",
+  "signature": {
+    "dateTime": "August 31, 2022 3:24 PM",
+    "message": "Certified by Verifik.co"
+  }
 }
 ```
 
@@ -735,8 +572,8 @@ echo $response->getBody();
 
 ```json
 {
-    "code": "MissingParameter",
-    "message": "missing Authorization header"
+  "code": "MissingParameter",
+  "message": "missing Authorization header"
 }
 ```
 
@@ -748,6 +585,16 @@ echo $response->getBody();
 -   **Structured Response**: Organized data format for easy integration
 -   **Multiple Programming Languages**: Support for JavaScript, Python, PHP, and Swift
 -   **Error Handling**: Comprehensive error responses for various scenarios
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/auth/session
+```
+
+- Query params: `origin`, `expiresIn`
 
 ---
 
@@ -833,7 +680,7 @@ Click **Install in VS Code** above, or save `.vscode/mcp.json` using a prompted 
     {
       "type": "promptString",
       "id": "verifikToken",
-      "description": "Verifik API Token (ai.verifik.co -> Settings -> API Tokens)",
+      "description": "Verifik API Token (https://ai.verifik.co/settings/api-key)",
       "password": true
     }
   ],
@@ -924,9 +771,9 @@ VERIFIK_API_BASE = "https://api.verifik.co"
 
 ## Create an API Token
 
-1. Sign in to [Smart-Agent](https://ai.verifik.co).
-2. Open **Settings → API Tokens**.
-3. Create a token and store it in your MCP client's secret configuration.
+1. Open [Smart-Agent API Tokens](https://ai.verifik.co/settings/api-key) (**Settings → API Tokens**).
+2. Create a token and store it in your MCP client's secret configuration.
+3. Top up credits in [Billing & Credits](https://ai.verifik.co/add-credits) or scope spend with [Cost Centers](https://ai.verifik.co/settings/cost-centers) as needed.
 
 Use `VERIFIK_API_TOKEN` for MCP and `VERIFIK_TOKEN` (or `VERIFIK_API_KEY`) for backend REST integrations. Never commit tokens or bundle them into client-side JavaScript.
 
@@ -970,7 +817,8 @@ Use [SmartReports MCP & AI Agents](/smart-reports/mcp-and-ai-agents) strictly fo
 ## Next Steps
 
 - [Install Verifik Agent Skills (`skill.md` + modular domain skills)](/ai/skills)
-- [Create a production API token in Smart-Agent](https://ai.verifik.co)
+- [Create a production API token in Smart-Agent](https://ai.verifik.co/settings/api-key)
+- [Test endpoints interactively in SmartCheck Playground](https://ai.verifik.co/postman)
 - [Browse the SmartReports MCP guide](/smart-reports/mcp-and-ai-agents)
 - [Inspect the OpenAPI 3.1.0 Specification](https://docs.verifik.co/openapi.json)
 - [Explore `@verifik/mcp` on GitHub](https://github.com/Open-Verifik/verifik-mcp)
@@ -1002,54 +850,19 @@ Copy and paste this prompt into your AI coding assistant to bootstrap Verifik kn
 
 Load only the domain skill your task requires to keep your agent's context window fast, clean, and focused:
 
-    }
-      title="verifik-kyc-smartenroll.md"
-      description="App Registrations, resumable 30m continuation links, populated scores, webhooks, and GDPR/Habeas Data erasure."
-      link="https://docs.verifik.co/skills/verifik-kyc-smartenroll.md"
-      cta="Open skill (.md)"
-    />
+    - [verifik-kyc-smartenroll.md](https://docs.verifik.co/skills/verifik-kyc-smartenroll.md): App Registrations, resumable 30m continuation links, populated scores, webhooks, and GDPR/Habeas Data erasure.
 
-    }
-      title="verifik-kyb-business.md"
-      description="Colombia RUES v3, Mexico SAT/RFC, Brazil CNPJ, Peru SUNAT, Chile SII, UK Companies House, EU VIES, and OFAC screening."
-      link="https://docs.verifik.co/skills/verifik-kyb-business.md"
-      cta="Open skill (.md)"
-    />
+    - [verifik-kyb-business.md](https://docs.verifik.co/skills/verifik-kyb-business.md): Colombia RUES v3, Mexico SAT/RFC, Brazil CNPJ, Peru SUNAT, Chile SII, UK Companies House, EU VIES, and OFAC screening.
 
-    }
-      title="verifik-document-liveness.md"
-      description="Screen Replay, Printed Copy, Portrait Substitution, Digital Manipulation, SOFT/REGULAR/HARD calibrations, and $0.00 AI forensic reports."
-      link="https://docs.verifik.co/skills/verifik-document-liveness.md"
-      cta="Open skill (.md)"
-    />
+    - [verifik-document-liveness.md](https://docs.verifik.co/skills/verifik-document-liveness.md): Screen Replay, Printed Copy, Portrait Substitution, Digital Manipulation, SOFT/REGULAR/HARD calibrations, and $0.00 AI forensic reports.
 
-    }
-      title="verifik-biometrics-liveness.md"
-      description="Passive face liveness, 1:1 compare, combined compare-with-liveness, 1:N face search, collections, and ZK HumanAuthn."
-      link="https://docs.verifik.co/skills/verifik-biometrics-liveness.md"
-      cta="Open skill (.md)"
-    />
+    - [verifik-biometrics-liveness.md](https://docs.verifik.co/skills/verifik-biometrics-liveness.md): Passive face liveness, 1:1 compare, combined compare-with-liveness, 1:N face search, collections, and ZK HumanAuthn.
 
-    }
-      title="verifik-smartaccess-auth.md"
-      description="Passwordless OTP, Passkeys, Magic Links, TOTP MFA, OIDC/JWKS, and action-bound fail-closed Step-Up Authentication."
-      link="https://docs.verifik.co/skills/verifik-smartaccess-auth.md"
-      cta="Open skill (.md)"
-    />
+    - [verifik-smartaccess-auth.md](https://docs.verifik.co/skills/verifik-smartaccess-auth.md): Passwordless OTP, Passkeys, Magic Links, TOTP MFA, OIDC/JWKS, and action-bound fail-closed Step-Up Authentication.
 
-    }
-      title="verifik-smartreports-batch.md"
-      description="Chained SmartBatch presets, async.verifik.co queue gateway, up to 20,000-row batches, and scored HTML/PDF SmartReports."
-      link="https://docs.verifik.co/skills/verifik-smartreports-batch.md"
-      cta="Open skill (.md)"
-    />
+    - [verifik-smartreports-batch.md](https://docs.verifik.co/skills/verifik-smartreports-batch.md): Chained SmartBatch presets, async.verifik.co queue gateway, up to 20,000-row batches, and scored HTML/PDF SmartReports.
 
-    }
-      title="verifik-mcp.md"
-      description="Hosted Streamable HTTP vs local stdio setup, read-only & country filters, and mandatory free-discovery safety rules."
-      link="https://docs.verifik.co/skills/verifik-mcp.md"
-      cta="Open skill (.md)"
-    />
+    - [verifik-mcp.md](https://docs.verifik.co/skills/verifik-mcp.md): Hosted Streamable HTTP vs local stdio setup, read-only & country filters, and mandatory free-discovery safety rules.
 
 ## Install Skills in Your Agent
 
@@ -1117,6 +930,7 @@ Every documentation artifact is served with clean `text/markdown; charset=utf-8`
 
 ## Next Steps
 
+- [Create an API Token in Smart-Agent](https://ai.verifik.co/settings/api-key)
 - [Connect Verifik MCP (`https://mcp.verifik.co/mcp`)](/ai/mcp)
 - [Explore the API Reference Overview](/api-reference/overview)
 - [Browse the SmartCheck Country Coverage Catalog](/smartcheck)
@@ -1812,6 +1626,255 @@ export async function verifyStepUpProof(proofToken, projectId, expectedActionHas
 
 ---
 
+<!-- DOC: biometrics/overview.mdx | https://docs.verifik.co/biometrics.md -->
+
+# Biometrics, HumanID, Document Liveness & OCR
+
+> End-to-end identity anti-fraud stack combining Zero-Knowledge HumanID, iBeta Level 2 Face Biometrics, Document Liveness anti-spoofing, and SmartScan OCR with full CRUD APIs.
+
+> Canonical docs: https://docs.verifik.co/biometrics/
+const palettes = {
+    GET: { accent: "#10b981", bg: "rgba(16, 185, 129, 0.14)", border: "rgba(16, 185, 129, 0.34)" },
+    POST: { accent: "#3b82f6", bg: "rgba(59, 130, 246, 0.14)", border: "rgba(59, 130, 246, 0.34)" },
+    PUT: { accent: "#f59e0b", bg: "rgba(245, 158, 11, 0.14)", border: "rgba(245, 158, 11, 0.36)" },
+    DELETE: { accent: "#ef4444", bg: "rgba(239, 68, 68, 0.14)", border: "rgba(239, 68, 68, 0.34)" },
+    GUIDE: { accent: "#8b5cf6", bg: "rgba(139, 92, 246, 0.14)", border: "rgba(139, 92, 246, 0.34)" },
+    OBJECT: { accent: "#64748b", bg: "rgba(100, 116, 139, 0.14)", border: "rgba(100, 116, 139, 0.32)" },
+  };
+  const p = palettes[kind] || palettes.GET;
+  return (
+
+      {kind}
+
+  );
+};
+
+## Base URL & Auth
+- Base URL: https://api.verifik.co
+- Headers: Authorization: Bearer , Content-Type: application/json
+- Never expose VERIFIK_TOKEN in frontend/mobile code.
+
+## Recommended 3-Layer Verification Pipeline
+
+### Layer 1: HumanID & Face Biometrics
+- Passive iBeta Level 2 Face Liveness: POST /v2/face-recognition/liveness
+  Body: { os: "DESKTOP"|"IOS"|"ANDROID", image, liveness_min_score: 0.6 }
+- Combined Face Liveness + 1:1 ID Portrait Match: POST /v2/face-recognition/compare-with-liveness
+  Body: { probe, gallery: [idPortraitBase64], search_mode: "ACCURATE", liveness_min_score: 0.6, compare_min_score: 0.75 }
+- 1:N Deduplication Search: POST /v2/face-recognition/search (or /search-live-face)
+- Zero-Knowledge HumanID / HumanAuthn (no stored biometric templates):
+  - POST /v2/human-id/encrypt | POST /v2/human-id/encrypt-qr-code
+  - POST /v2/human-id/decrypt | POST /v2/human-id/preview
+- Resource CRUD:
+  - Persons: POST/GET /v2/face-recognition/persons, GET/PUT/DELETE /v2/face-recognition/persons/{id}, GET /v2/face-recognition/persons/lookup
+  - Collections: POST/GET /v2/face-recognition/collections, GET/PUT/DELETE /v2/face-recognition/collections/{id}
+  - Biometric Validations: POST/GET /v2/biometric-validations, GET/PUT/DELETE /v2/biometric-validations/{id}
+
+### Layer 2: Document Liveness (Anti-Spoofing)
+- Create validation: POST /v2/document-liveness
+  Body: {
+    image: "<base64-or-allowlisted-https-url>",
+    validateScreenReplay: true,
+    validatePrintedCopy: true,
+    validatePortraitSubstitution: true,
+    validateDigitalManipulation: true,
+    screenReplayCalibration: "REGULAR",
+    printedCopyCalibration: "REGULAR",
+    portraitSubstitutionCalibration: "HARD",
+    digitalManipulationCalibration: "HARD",
+    includeForensicReport: true
+  }
+- Calibration thresholds: SOFT >= 0.35, REGULAR >= 0.50, HARD >= 0.70.
+- includeForensicReport adds structured AI forensicAnalysis at $0.00 extra cost (~6s vs ~1s).
+- Zero charge on 4xx, 503, or timeouts.
+- Immutable forensic CRUD: POST /v2/document-liveness, GET /v2/document-liveness/{id}, GET /v2/document-liveness, DELETE /v2/document-liveness/{id}.
+
+### Layer 3: Document Scanning & OCR (SmartScan)
+- Scan Studio v3 (recommended trained OCR): POST /v3/ocr/scan-studio
+- Scan Agent (flow-trained OCR + optional Colombian PDF417 barcode anti-fraud): POST /v2/ocr/scan-agent
+- Scan Prompt (flexible schema extraction): POST /v2/ocr/scan-prompt (+ CRUD /v2/ocr/scan-prompt/template)
+- Document Validations CRUD: POST/GET /v2/document-validations, POST /v2/document-validations/app-registration, GET/PUT/DELETE /v2/document-validations/{id}, PUT /v2/document-validations/{id}/validate
+
+## Safety & Discovery
+- Inspect schemas & credit costs first via Verifik MCP (verifik_list_catalog -> verifik_get_feature at https://mcp.verifik.co/mcp) or read https://docs.verifik.co/skills/verifik-biometrics-liveness.md.
+- Require explicit human approval before executing any credit-consuming call.`;
+
+# Biometrics, HumanID, Document Liveness & OCR
+
+Stop presentation attacks, deepfakes, screen replays, swapped portraits, and synthetic IDs with one cohesive verification stack—combining **Zero-Knowledge HumanID & iBeta Level 2 Face Biometrics**, **4-pipeline Document Liveness**, and **SmartScan OCR** with complete CRUD lifecycle APIs.
+
+    - [HumanID & Face Biometrics](/biometrics/humanauthn/): Zero-knowledge HumanAuthn face proofs (zero stored templates), iBeta Level 2 passive face liveness, 1:1 comparison, 1:N deduplication, plus Persons, Collections & Biometric Validations CRUD.
+
+    - [Document Liveness](/resources/document-liveness/): Detect screen replays, printed photocopies, portrait substitutions, and digital edits with SOFT/REGULAR/HARD calibration, $0.00 AI forensic reports, and zero charge on errors.
+
+    - [Document Scanning & OCR](/ocr-engines/scan-studio/): Extract normalized identity fields, MRZ, and Colombian PDF417 anti-fraud barcodes via Scan Studio v3, Scan Agent, and Scan Prompt—backed by full Document Validations CRUD.
+
+---
+
+## Why Teams Combine All Three Layers
+
+Fraud rings rarely rely on a single vector. Running OCR, Document Liveness, and Face Biometrics together closes every gap from capture to ongoing authentication:
+
+| Defense Layer | Attack Vectors Blocked | Key Guarantees |
+| :--- | :--- | :--- |
+| **1. HumanID & Face Biometrics** | Selfie spoofs, printed masks, video replays, impostors, multi-account farming, and biometric database breaches | **iBeta Level 2** single-frame passive PAD (`ISO 30107 L1/L2`), 1:1 & 1:N matching, and **zero-knowledge HumanID** with zero central biometric template storage |
+| **2. Document Liveness** | Photographs of phone/monitor screens, color photocopies, physically pasted or Photoshopped portraits, edited text fields | Independent `SOFT` (`0.35`) / `REGULAR` (`0.50`) / `HARD` (`0.70`) thresholds, **`$0.00` AI forensic report**, and **zero billing** on `4xx`/`503`/timeout |
+| **3. Document Scanning & OCR** | Manual typo friction, doctored front text mismatched against rear barcodes, unnormalized dates & document types | Fine-tuned **Scan Studio v3**, **Scan Agent** with PDF417 barcode cross-check, flexible **Scan Prompt** templates, and full `DocumentValidation` audit records |
+
+### End-to-End Anti-Fraud Pipeline
+
+```mermaid
+flowchart LR
+  A["1. Capture: ID Front/Back + Live Selfie"] --> B["2. SmartScan OCR: Scan Studio v3 / Scan Agent"]
+  B --> C["3. Document Liveness: 4 PAD Pipelines + AI Forensics"]
+  C --> D["4. Face Biometrics: iBeta L2 PAD + 1:1 / 1:N Match"]
+  D --> E["5. HumanID / Verified Identity"]
+```
+
+---
+
+## Layer 1 — HumanID & Face Biometrics
+
+### HumanID / HumanAuthn (Zero-Knowledge Face Proofs)
+
+Authenticate humans directly from live biometric presence without storing raw biometric templates or feature vectors centrally.
+
+| Method | Endpoint / Guide | Resource |
+| :--- | :--- | :--- |
+|  | Overview & WebAuthn comparison | [HumanAuthn Overview](/biometrics/humanauthn/) |
+|  | Architecture comparison | [HumanAuthn vs UR Codes](/biometrics/humanauthn-vs-ur-codes/) |
+|  | `POST /v2/human-id/encrypt` | [Encrypt HumanID Proof](/biometrics/humanID-encrypt/) |
+|  | `POST /v2/human-id/encrypt-qr-code` | [Encrypt HumanID QR Code](/biometrics/humanID-encrypt-qr-code/) |
+|  | `POST /v2/human-id/decrypt` | [Decrypt & Verify HumanID Proof](/biometrics/humanID-decrypt/) |
+|  | `POST /v2/human-id/preview` | [Preview HumanID Metadata](/biometrics/humanID-preview/) |
+
+### Face Liveness, 1:1 Compare & 1:N Search
+
+Single-image **iBeta Level 2** liveness detection, portrait-to-selfie matching, and collection-wide deduplication.
+
+| Method | Endpoint / Guide | Resource |
+| :--- | :--- | :--- |
+|  | Capture quality rules & rejection codes | [Face Image Requirements](/biometrics/face-image-requirements/) |
+|  | `POST /v2/face-recognition/liveness` | [Face Liveness Detection](/biometrics/liveness/) |
+|  | `POST /v2/face-recognition/liveness-score` | [Face Liveness Score](/biometrics/liveness-score/) |
+|  | `POST /v2/face-recognition/compare` | [Compare Faces (1:1)](/biometrics/compare/) |
+|  | `POST /v2/face-recognition/compare-live` | [Compare Live Face](/biometrics/compare-live/) |
+|  | `POST /v2/face-recognition/compare-with-liveness` | [Compare with Liveness](/biometrics/compare-with-liveness/) |
+|  | `POST /v2/face-recognition/search` | [Search Faces (1:N)](/biometrics/search/) |
+|  | `POST /v2/face-recognition/search-live-face` | [Search Live Face (1:N + PAD)](/biometrics/search-live-face/) |
+|  | `POST /v2/face-recognition/search-active-user` | [Search Active User](/biometrics/search-active-user/) |
+|  | `POST /v2/face-recognition/search/crops` | [Search Face Crops](/biometrics/search-crops/) |
+|  | `POST /v2/face-recognition/verify` | [Verify Face](/biometrics/verify-face/) |
+|  | `POST /v2/face-recognition/face-validation` | [Face Validation](/biometrics/face-validation/) |
+
+### Persons CRUD
+
+Enroll, lookup, deduplicate, update, and remove enrolled biometric identities.
+
+| Method | Endpoint | Resource |
+| :--- | :--- | :--- |
+|  | Resource overview | [Persons Overview](/resources/persons/) |
+|  | Schema reference | [The Person Object](/resources/the-person-object/) |
+|  | `POST /v2/face-recognition/persons` | [Create a Person](/resources/create-a-person/) |
+|  | `POST /v2/face-recognition/persons/search-live-face` | [Create a Person with Liveness](/resources/create-a-person-with-liveness/) |
+|  | `GET /v2/face-recognition/persons/{id}` | [Retrieve a Person](/resources/retrieve-a-person/) |
+|  | `GET /v2/face-recognition/persons` | [List All Persons](/resources/list-all-persons/) |
+|  | `GET /v2/face-recognition/persons/lookup` | [Lookup a Person](/resources/lookup-a-person/) |
+|  | `PUT /v2/face-recognition/persons/{id}` | [Update a Person](/resources/persons/update-a-person/) |
+|  | `DELETE /v2/face-recognition/persons/{id}` | [Delete a Person](/resources/persons/delete-a-person/) |
+
+### Collections CRUD
+
+Segment enrolled `Person` profiles by tenant, country, or risk tier for fast 1:N searches.
+
+| Method | Endpoint | Resource |
+| :--- | :--- | :--- |
+|  | Schema reference | [The Collection Object](/resources/the-collection-object/) |
+|  | `POST /v2/face-recognition/collections` | [Create a Collection](/resources/create-a-collection/) |
+|  | `GET /v2/face-recognition/collections/{id}` | [Retrieve a Collection](/resources/retrieve-a-collection/) |
+|  | `GET /v2/face-recognition/collections` | [List All Collections](/resources/list-all-collections/) |
+|  | `PUT /v2/face-recognition/collections/{id}` | [Update a Collection](/resources/update-a-collection/) |
+|  | `DELETE /v2/face-recognition/collections/{id}` | [Delete a Collection](/resources/delete-a-collection/) |
+
+### Biometric Validations CRUD
+
+Persist and manage audit-ready biometric verification sessions across SmartEnroll and standalone API calls.
+
+| Method | Endpoint | Resource |
+| :--- | :--- | :--- |
+|  | Resource overview | [Biometric Validations Overview](/resources/biometric-validations/) |
+|  | Schema reference | [The Biometric Validation Object](/resources/the-biometric-validation-object/) |
+|  | `POST /v2/biometric-validations` | [Create a Biometric Validation](/resources/create-a-biometric-validation/) |
+|  | `GET /v2/biometric-validations/{id}` | [Retrieve a Biometric Validation](/resources/retrieve-a-biometric-validation/) |
+|  | `GET /v2/biometric-validations` | [List All Biometric Validations](/resources/list-all-biometric-validations/) |
+|  | `PUT /v2/biometric-validations/{id}` | [Update a Biometric Validation](/resources/update-a-biometric-validation/) |
+|  | `DELETE /v2/biometric-validations/{id}` | [Delete a Biometric Validation](/resources/delete-a-biometric-validation/) |
+
+---
+
+## Layer 2 — Document Liveness (Anti-Spoofing)
+
+Verify that a submitted ID photo was captured from a **genuine physical document**—not a phone/monitor screen replay, color photocopy, swapped portrait, or digitally edited template. Forensic records are immutable (`POST`, `GET`, `GET ALL`, `DELETE` — no `PUT`).
+
+| Method | Endpoint / Guide | Resource |
+| :--- | :--- | :--- |
+|  | Product overview & capabilities | [Document Liveness Overview](/resources/document-liveness/) |
+|  | `SOFT` / `REGULAR` / `HARD` thresholds & AI forensics | [Scoring & Forensics](/resources/document-liveness/scoring-and-forensics/) |
+|  | Per-pipeline pricing, `$0.00` forensics & zero-charge errors | [Capture, Pricing & Reliability](/resources/document-liveness/capture-pricing-and-reliability/) |
+|  | Schema reference | [The Document Liveness Object](/resources/the-document-liveness-object/) |
+|  | `POST /v2/document-liveness` | [Create a Document Liveness Validation](/resources/create-a-document-liveness/) |
+|  | `GET /v2/document-liveness/{id}` | [Retrieve a Document Liveness Validation](/resources/retrieve-a-document-liveness/) |
+|  | `GET /v2/document-liveness` | [List All Document Liveness Validations](/resources/list-all-document-liveness/) |
+|  | `DELETE /v2/document-liveness/{id}` | [Delete a Document Liveness Validation](/resources/delete-a-document-liveness/) |
+
+---
+
+## Layer 3 — Document Scanning & OCR (SmartScan)
+
+### OCR Engines
+
+Choose **Scan Studio v3** for high-accuracy trained identity models, **Scan Agent** for project-flow OCR with optional Colombian PDF417 barcode anti-fraud cross-checking, or **Scan Prompt** for custom prompt-driven document templates.
+
+| Method | Endpoint | Resource |
+| :--- | :--- | :--- |
+|  | `POST /v3/ocr/scan-studio` | [Scan Studio (OCR v3)](/ocr-engines/scan-studio/) |
+|  | `POST /v2/ocr/scan-agent` | [Scan Agent](/ocr-engines/scan-agent/) |
+|  | `POST /v2/ocr/scan-prompt` | [Scan Prompt](/ocr-engines/scan-prompt/) |
+|  | `POST /v2/ocr/scan-prompt/template` | [Create a Scan Prompt Template](/ocr-engines/scan-prompt/create-a-scan-prompt-template/) |
+|  | `GET /v2/ocr/scan-prompt/templates` | [List Scan Prompt Templates](/ocr-engines/scan-prompt/list-of-scan-prompt-templates/) |
+|  | `PUT /v2/ocr/scan-prompt/template/{id}` | [Update a Scan Prompt Template](/ocr-engines/scan-prompt/update-a-scan-prompt-template/) |
+|  | `DELETE /v2/ocr/scan-prompt/template/{id}` | [Delete a Scan Prompt Template](/ocr-engines/scan-prompt/delete-a-scan-prompt-template/) |
+
+### Document Validations CRUD
+
+Store, update, cross-validate extracted names/fields, and clean up document validation records.
+
+| Method | Endpoint | Resource |
+| :--- | :--- | :--- |
+|  | Resource overview | [Document Validations Overview](/resources/document-validations/) |
+|  | Schema reference | [The Document Validation Object](/resources/the-document-validation-object/) |
+|  | `POST /v2/document-validations` | [Create a Document Validation](/resources/create-a-document-validation/) |
+|  | `POST /v2/document-validations/app-registration` | [Create an App Registration Document Validation](/resources/document-validations/create-an-app-registration-document-validation/) |
+|  | `GET /v2/document-validations/{id}` | [Retrieve a Document Validation](/resources/retrieve-a-document-validation/) |
+|  | `GET /v2/document-validations` | [List All Document Validations](/resources/list-all-document-validations/) |
+|  | `PUT /v2/document-validations/{id}` | [Update a Document Validation](/resources/update-a-document-validation/) |
+|  | `PUT /v2/document-validations/{id}/validate` | [Validate Document Name & Registry](/resources/create-a-name-validation/) |
+|  | `DELETE /v2/document-validations/{id}` | [Delete a Document Validation](/resources/delete-a-document-validation/) |
+
+---
+
+## Agent-Ready Quickstart & Interactive Lab
+
+Copy the tailored prompt below straight into **Cursor**, **Claude Code**, **VS Code Copilot**, or **Codex** to scaffold the 3-layer Biometrics + Document Liveness + OCR pipeline safely with zero invented routes:
+
+    - [Document Liveness Calibration Lab](/demos/): Toggle all 4 anti-spoofing pipelines, adjust SOFT/REGULAR/HARD thresholds, and inspect live $0.00 AI forensic JSON payloads.
+
+    - [Live Biometrics & HumanID Demos](https://ai.verifik.co/smart-enroll/demos): Test passive iBeta Level 2 face liveness, 1:1 comparison, 1:N search, and zero-knowledge HumanID proofs interactively in Smart-Agent.
+
+    - [Connect Verifik MCP to Your IDE](/ai/mcp/): Discover live biometric, liveness, and OCR tool schemas and credit costs directly inside Cursor or Claude Code before spending credits.
+
+---
+
 <!-- DOC: resources/document-liveness/create-a-document-liveness.mdx | https://docs.verifik.co/resources/create-a-document-liveness.md -->
 
 # Create a Document Liveness Validation
@@ -1825,6 +1888,10 @@ export async function verifyStepUpProof(proofToken, projectId, expectedActionHas
 
 Evaluates a single identity document image across any combination of Screen Replay, Printed Copy, Portrait Substitution, and Digital Manipulation pipelines, with independent SOFT / REGULAR / HARD thresholds and an optional structured AI forensicAnalysis report.
 
+- Zero charge on 4xx / 503 / timeout
+- Forensic report $0.00 extra
+- Charged per enabled pipeline ($0.24 list → $0.04 enterprise)
+
 ### Headers
 
 | Name | Value | Required |
@@ -1836,7 +1903,7 @@ Evaluates a single identity document image across any combination of Screen Repl
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `image` | `string` | Yes | — | Document photo as raw Base64, `data:image/...;base64,...` data URI, or allowlisted Verifik HTTPS URL (`cdn.verifik.co`, `storage.verifik.co`, Verifik Spaces). Max **8 MB** (`JPEG`, `PNG`, `WebP`, `HEIC`). |
+| `image` | `string` | Yes | — | Document photo as raw Base64, `data:image/...;base64,...` data URI, or allowlisted Verifik HTTPS URL (`cdn.verifik.co`, `storage.verifik.co`, Verifik Spaces). Max **8 MB** (`JPEG`, `PNG`, `WebP`, `HEIC`). Example: `<base64-or-allowlisted-https-url>`. |
 | `validateScreenReplay` | `boolean` | Conditional | `false` | Detect photographs of screens, monitors, tablets, or smartphones. |
 | `validatePrintedCopy` | `boolean` | Conditional | `false` | Detect photocopies and printed reproductions. |
 | `validatePortraitSubstitution` | `boolean` | Conditional | `false` | Detect physically pasted or digitally swapped portraits. |
@@ -1995,6 +2062,17 @@ Validation or payload size error (never billed).
 }
 ```
 
+#### 503 Unavailable
+
+Transient upstream unavailability or 25s deadline exceeded (never billed).
+
+```json
+{
+  "code": "ServiceUnavailable",
+  "message": "document_liveness_unavailable"
+}
+```
+
 ## Pricing & Reliability
 
 - **Billing**: Charged per enabled pipeline (`$0.24` list, scaling down to `$0.04` on SmartEnterprise). `includeForensicReport: true` is included at `$0.00` extra cost. See [Pricing & Reliability](/resources/document-liveness/capture-pricing-and-reliability).
@@ -2040,6 +2118,10 @@ POST https://api.verifik.co/v2/document-liveness
 
 Detects whether a submitted face image comes from a live person or a spoof (printed photo, screen replay, video replay, or 3D mask). Returns a single-image liveness score and a pass/fail outcome based on liveness_min_score.
 
+- iBeta Level 2 Certified
+- ISO 30107 Level 1 & 2 PAD
+- Single-image passive check
+
 ### Headers
 
 | Name | Value | Required |
@@ -2052,9 +2134,9 @@ Detects whether a submitted face image comes from a live person or a spoof (prin
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `os` | `string` | Yes | — | Origin of capture. Suggested values: `DESKTOP`, `IOS`, `ANDROID`. Values: `DESKTOP`, `IOS`, `ANDROID`. |
-| `image` | `string` | Yes | — | Base64 image data (data URI or raw base64). If an `https` URL is provided, it will be downloaded and converted internally. |
+| `image` | `string` | Yes | — | Base64 image data (data URI or raw base64). If an `https` URL is provided, it will be downloaded and converted internally. Example: `<base64 or https url>`. |
 | `collection_id` | `string` | No | — | Optional collection ID (validated for the authenticated client) to associate with the liveness attempt. |
-| `liveness_min_score` | `number` | No | `0.6` | Threshold for pass/fail. Pass is determined by `liveness_score > min_score`. |
+| `liveness_min_score` | `number` | No | `0.6` | Threshold for pass/fail. Pass is determined by `liveness_score > min_score`. Example: `0.6`. |
 
 ### Example Request Body
 
@@ -2109,6 +2191,28 @@ Expired Bearer token.
 }
 ```
 
+#### 409 MissingParameter
+
+Required parameter omitted from request body.
+
+```json
+{
+  "message": "\"os\" is required",
+  "code": "MissingParameter"
+}
+```
+
+#### 500 Error
+
+Unexpected server error.
+
+```json
+{
+  "message": "internal_error",
+  "code": "ERROR"
+}
+```
+
 For the score-focused endpoint, see [`POST /v2/face-recognition/liveness-score`](/biometrics/liveness-score).
 
 > **TIP: Looking for ID card anti-spoofing?**
@@ -2150,138 +2254,54 @@ POST https://api.verifik.co/v2/face-recognition/liveness
 # Face Comparison
 
 > 1:1 face comparison to verify identity
-
 > Canonical docs: https://docs.verifik.co/biometrics/compare/
+
 ### Endpoint
 
-```
-POST https://api.verifik.co/v2/face-recognition/compare
-```
+**POST** `https://api.verifik.co/v2/face-recognition/compare`
 
-Compares a probe image against one or more gallery images and returns a similarity score. Use `search_mode` to balance speed and accuracy.
+Compare a probe face image against one or more gallery face images (for example selfie vs ID document portrait) and return a normalized similarity score.
+
+- 1:1 Face Matching
+- FAST & ACCURATE modes
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Params
+### Body Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `probe` | string[] | Yes | Array with at least one base64 image string. |
-| `gallery` | string[] | Yes | Array of base64 image strings to compare against. |
-| `search_mode` | string | Yes | One of `FAST` or `ACCURATE`. |
-| `compare_min_score` | number | No | Pass threshold for the comparison score (`0.67`–`0.95`). Default: `0.85`. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `probe` | `string[]` | Yes | — | Array with at least one raw base64 face image string. |
+| `gallery` | `string[]` | Yes | — | Array of raw base64 face image strings to compare against. |
+| `search_mode` | `string` | Yes | — | Speed vs accuracy engine mode (`FAST` or `ACCURATE`). Values: `FAST`, `ACCURATE`. |
+| `compare_min_score` | `number` | No | `0.85` | Pass threshold for the comparison score (`0.67`–`0.95`). Example: `0.85`. |
 
-### Image requirements
+### Example Request Body
 
-Match scores degrade when either face is small, cropped, heavily rotated or occluded. Comparison is more forgiving than liveness, but the same capture guidance still raises your match rates.
-
-See [Face Image Requirements](/biometrics/face-image-requirements) for the capture rules and threshold reference shared by the comparison, liveness and search endpoints.
-
-### Request
-
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const res = await fetch("https://api.verifik.co/v2/face-recognition/compare", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-    body: JSON.stringify({
-      probe: ["<base64>"];
-      gallery: ["<base64>", "<base64>"];
-      search_mode: "ACCURATE"
-    }),
-  });
-  console.log(await res.json());
-}
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/face-recognition/compare");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$body = json_encode([
-    "probe" => ["<base64>"],
-    "gallery" => ["<base64>", "<base64>"],
-    "search_mode" => "FAST"
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/face-recognition/compare"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
-}
-payload = {
-    "probe": ["<base64>"],
-    "gallery": ["<base64>", "<base64>"],
-    "search_mode": "FAST"
-}
-r = requests.post(url, json=payload, headers=headers)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "bytes"
-    "encoding/json"
-    "fmt"
-    "net/http"
-    "os"
-)
-
-func main() {
-    payload := map[string]interface{}{
-        "probe": []string{"<base64>"},
-        "gallery": []string{"<base64>", "<base64>"},
-        "search_mode": "ACCURATE",
-    }
-    b, _ := json.Marshal(payload)
-    req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/face-recognition/compare", bytes.NewBuffer(b))
-    req.Header.Set("Content-Type", "application/json")
-    req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    var out map[string]interface{}
-    json.NewDecoder(resp.Body).Decode(&out)
-    fmt.Println(out)
+```json
+{
+  "probe": [
+    "<base64>"
+  ],
+  "gallery": [
+    "<base64>",
+    "<base64>"
+  ],
+  "search_mode": "ACCURATE",
+  "compare_min_score": 0.85
 }
 ```
 
-### Response
+### Sample Responses
 
-#### 200
+#### 200 OK
+
+1:1 similarity score returned in certified Verifik envelope.
 
 ```json
 {
@@ -2296,25 +2316,7 @@ func main() {
 }
 ```
 
-#### 401/403
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-or
-
-```json
-{
-  "message": "token_expired",
-  "code": "FORBIDDEN"
-}
-```
-
-#### 409
+#### 409 MissingParameter
 
 ```json
 {
@@ -2323,7 +2325,7 @@ or
 }
 ```
 
-#### 412
+#### 412 Base64 Required
 
 ```json
 {
@@ -2332,16 +2334,16 @@ or
 }
 ```
 
-#### 500
+#### 401 Unauthorized
 
 ```json
 {
-  "message": "internal_error",
-  "code": "ERROR"
+  "message": "Authentication required",
+  "code": "UNAUTHORIZED"
 }
 ```
 
-### Face-match thresholds
+## Face-match thresholds
 
 | Context | Typical / allowed values |
 | --- | --- |
@@ -2349,14 +2351,24 @@ or
 | Hosted SmartEnroll / project flow allowed range | **`0.65`–`0.95`** |
 | Direct API (`compare_min_score`) | **`0.67`–`0.95`** (default `0.85` if omitted) |
 
-Printed ID portraits are often faded, scratched, or low-resolution. Some Colombian cédulas are especially poor, and the same document-quality problem can appear in other countries. Live selfie vs printed photo scores **lower** than live-vs-live. A score around **0.65–0.75** can still be a valid match for printed-document gallery images. Lowering the hosted threshold toward **`0.65`** increases acceptance of genuine printed-doc matches and may raise false accepts. Keep `0.85` unless you see real users failing. Prefer face-focused gallery/probe images; server-side `cropFace` is **not supported** on face-recognition compare endpoints (omit the field; prepare crops client-side if needed).
+Printed ID portraits often score lower against live selfies than live-vs-live comparisons. See [Face Image Requirements](/biometrics/face-image-requirements).
 
-### Notes
+## Notes
 
-- `probe` and `gallery` must be base64 strings; images shorter than ~100 characters are rejected with `412:only_images_in_base64`.
-- `search_mode` must be `FAST` or `ACCURATE` (required by validation).
-- Response is wrapped with `id`, `data`, and `signature` per standard middleware.
-- There is **no** `GET /v2/face-verifications/:id`. To read a SmartEnroll face-compare result, use [`GET /v2/app-registrations/:id?populates[]=compareFaceVerification`](/resources/app-registrations/retrieve-an-app-registration). FaceVerification records expire after about **90 days** in production (shorter in development).
+- `probe` and `gallery` must be base64 strings; images shorter than ~100 characters return `412:only_images_in_base64`.
+- Server-side `cropFace` is not supported on compare endpoints.
+- To read a SmartEnroll face-compare result, use [`GET /v2/app-registrations/:id?populates[]=compareFaceVerification`](/resources/app-registrations/retrieve-an-app-registration).
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/face-recognition/compare
+```
+
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Required body: `probe` (`string[]`), `gallery` (`string[]`), `search_mode` (`FAST` | `ACCURATE`). Optional: `compare_min_score` (`0.67`–`0.95`).
 
 ---
 
@@ -2365,147 +2377,53 @@ Printed ID portraits are often faded, scratched, or low-resolution. Some Colombi
 # Compare with Liveness (Sequential)
 
 > 1:1 comparison plus liveness detection with thresholds
-
 > Canonical docs: https://docs.verifik.co/biometrics/compare-with-liveness/
+
 ### Endpoint
 
-```
-POST https://api.verifik.co/v2/face-recognition/compare-with-liveness
-```
+**POST** `https://api.verifik.co/v2/face-recognition/compare-with-liveness`
 
-Performs comparison first and, if the comparison meets `compare_min_score` (or if not provided), proceeds to liveness on the probe with `liveness_min_score`.
+Executes 1:1 face comparison first and, if compare_min_score is met (or omitted), proceeds sequentially to run passive liveness detection on the probe image. Gallery supports HTTPS URLs.
+
+- Sequential Compare → Liveness
+- Gallery accepts Base64 or HTTPS URLs
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Params
+### Body Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `probe` | string | Yes | Base64 image string for the live capture. |
-| `gallery` | string[] | Yes | Array of base64 image strings to compare against. URLs are supported and will be fetched and converted internally. |
-| `search_mode` | string | Yes | One of `FAST` or `ACCURATE`. |
-| `liveness_min_score` | number | No | Liveness threshold; default 0.6 if not provided. |
-| `compare_min_score` | number | No | Optional comparison threshold (`0.67`–`0.95`). Hosted SmartEnroll default is `0.85`. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `probe` | `string` | Yes | — | Base64 image string for the live capture. Example: `<base64>`. |
+| `gallery` | `string[]` | Yes | — | Array of base64 image strings or `https` URLs (fetched and converted internally). |
+| `search_mode` | `string` | Yes | — | Comparison engine mode (`FAST` or `ACCURATE`). Values: `FAST`, `ACCURATE`. |
+| `liveness_min_score` | `number` | No | `0.6` | Passive liveness threshold. Example: `0.6`. |
+| `compare_min_score` | `number` | No | — | Optional comparison threshold (`0.67`–`0.95`). Hosted SmartEnroll default is `0.85`. |
 
-### Image requirements
+### Example Request Body
 
-This endpoint runs a liveness check as well as a comparison, so the stricter liveness capture rules apply to the live frame: a single fully visible face, a face box of at least `224x224` pixels, at least 25 pixels of border padding, at least 80 pixels between the pupils, and no more than ±30 degrees of pitch or yaw.
-
-See [Face Image Requirements](/biometrics/face-image-requirements) for the full rules, the rejection reason codes and the threshold reference.
-
-### Request
-
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const res = await fetch("https://api.verifik.co/v2/face-recognition/compare-with-liveness", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-    body: JSON.stringify({
-      probe: "<base64>",
-      gallery: ["<base64>"],
-      search_mode: "FAST",
-      liveness_min_score: 0.6,
-      compare_min_score: 0.8
-    }),
-  });
-  console.log(await res.json());
-}
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/face-recognition/compare-with-liveness");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$body = json_encode([
-    "probe" => "<base64>",
-    "gallery" => ["<base64>"],
-    "search_mode" => "ACCURATE",
-    "liveness_min_score" => 0.6,
-    "compare_min_score" => 0.8
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/face-recognition/compare-with-liveness"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
-}
-payload = {
-    "probe": "<base64>",
-    "gallery": ["<base64>"],
-    "search_mode": "FAST",
-    "liveness_min_score": 0.6,
-    "compare_min_score": 0.8
-}
-r = requests.post(url, json=payload, headers=headers)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "bytes"
-    "encoding/json"
-    "fmt"
-    "net/http"
-    "os"
-)
-
-func main() {
-    payload := map[string]interface{}{
-        "probe": "<base64>",
-        "gallery": []string{"<base64>"},
-        "search_mode": "FAST",
-        "liveness_min_score": 0.6,
-        "compare_min_score": 0.8,
-    }
-    b, _ := json.Marshal(payload)
-    req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/face-recognition/compare-with-liveness", bytes.NewBuffer(b))
-    req.Header.Set("Content-Type", "application/json")
-    req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    var out map[string]interface{}
-    json.NewDecoder(resp.Body).Decode(&out)
-    fmt.Println(out)
+```json
+{
+  "probe": "<base64>",
+  "gallery": [
+    "<base64>"
+  ],
+  "search_mode": "FAST",
+  "liveness_min_score": 0.6,
+  "compare_min_score": 0.8
 }
 ```
 
-### Response
+### Sample Responses
 
-#### 200
+#### 200 OK
+
+Combined comparison and liveness results.
 
 ```json
 {
@@ -2527,25 +2445,7 @@ func main() {
 }
 ```
 
-#### 401/403
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-or
-
-```json
-{
-  "message": "token_expired",
-  "code": "FORBIDDEN"
-}
-```
-
-#### 409
+#### 409 MissingParameter
 
 ```json
 {
@@ -2554,7 +2454,7 @@ or
 }
 ```
 
-#### 412
+#### 412 Base64 Required
 
 ```json
 {
@@ -2563,30 +2463,31 @@ or
 }
 ```
 
-#### 500
+#### 401 Unauthorized
 
 ```json
 {
-  "message": "internal_error",
-  "code": "ERROR"
+  "message": "Authentication required",
+  "code": "UNAUTHORIZED"
 }
 ```
 
-### Face-match thresholds
+## Notes
 
-| Context | Typical / allowed values |
-| --- | --- |
-| Hosted SmartEnroll / project flow default | **`0.85`** |
-| Direct API (`compare_min_score`) | **`0.67`–`0.95`** |
+- Comparison runs first; liveness runs on `probe` when `compare_min_score` is met or omitted.
+- `gallery` supports `https` URLs and downloads/converts them internally.
+- See [Face Image Requirements](/biometrics/face-image-requirements) for capture guidelines.
 
-Printed document faces vs live selfies often score lower than live-vs-live. Values near the API minimum (`0.67`) can be appropriate for printed-CC galleries after you validate false-accept risk. Server-side `cropFace` is **not supported** on this endpoint (ignored if sent); send face-focused images.
+Plaintext Markdown Reference
 
-### Notes
+### Endpoint
 
-- Comparison is executed first. Only if `compare_min_score` is not provided or met, liveness is executed on `probe`.
-- `liveness_min_score` defaults to 0.6 if not provided.
-- Gallery supports `https` URLs and will be downloaded and converted to base64 internally.
-- There is **no** `GET /v2/face-verifications/:id`. For SmartEnroll history, populate `compareFaceVerification` on the app registration (records TTL ~**90 days** in production).
+```
+POST https://api.verifik.co/v2/face-recognition/compare-with-liveness
+```
+
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Required body: `probe`, `gallery`, `search_mode`. Optional: `liveness_min_score` (default `0.6`), `compare_min_score` (`0.67`–`0.95`).
 
 ---
 
@@ -2941,6 +2842,10 @@ Ready to start using Smart Scan? Check out our [Scan Prompt API](/ocr-engines/sc
 
 Extract structured fields, normalized dates, bounding polygons, and per-field confidence scores from government-issued identity documents using Verifik's fine-tuned Scan Studio v3 OCR models.
 
+- Version 3 (Recommended)
+- Normalized fields & confidence scores
+- v2 deprecated (removal Nov 25, 2026)
+
 ### Headers
 
 | Name | Value | Required |
@@ -2952,7 +2857,7 @@ Extract structured fields, normalized dates, bounding polygons, and per-field co
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `image` | `string` | Yes | — | Image in Base64 encoded format or an HTTPS URL where the document image is hosted. |
+| `image` | `string` | Yes | — | Image in Base64 encoded format or an HTTPS URL where the document image is hosted. Example: `/9j/4AAQSkZJRgABAQEASA....AAD/4gIoS=`. |
 | `documentType` | `string` | Yes | — | The document type to extract structured OCR fields from. Supported values: `CC`, `RUT`, `PA`, `ENSAPA`, `DNI`, `CCVE`, `RIFVE`, `TLCC`. Values: `CC`, `RUT`, `PA`, `ENSAPA`, `DNI`, `CCVE`, `RIFVE`, `TLCC`. |
 
 ### Example Request Body
@@ -3255,6 +3160,321 @@ POST https://api.verifik.co/v3/ocr/scan-studio
 
 ---
 
+<!-- DOC: ocr-engines/scan-agent.mdx | https://docs.verifik.co/ocr-engines/scan-agent.md -->
+
+# Scan Agent
+
+> SmartScan OCR agent endpoint (POST /v2/ocr/scan-agent) for structured multi-side document extraction with optional Colombian cédula PDF417 barcode validation.
+> Canonical docs: https://docs.verifik.co/ocr-engines/scan-agent/
+
+### Endpoint
+
+**POST** `https://api.verifik.co/v2/ocr/scan-agent`
+
+SmartScan AI document extraction agent for single- or double-sided identity documents. Extracts structured fields using project flow rules or custom templates, sets validationMethod to SCAN_AGENT, and optionally runs Colombian cédula PDF417 barcode cross-checking.
+
+- Front & Back Capture
+- Optional Colombian PDF417 Barcode
+- Data Retention Governed
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Body Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `image` | `string` | Conditional | — | Front document image as raw Base64, `data:image/...;base64,...` data URI, or HTTPS URL. Example: `data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...`. |
+| `backImage` | `string` | No | — | Optional rear document image (required for Colombian cédula PDF417 barcode decoding). Example: `data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...`. |
+| `documentType` | `string` | No | — | Optional document type hint (for example `CC`, `DNI`, `INE`, `PA`). |
+| `template` | `string` | No | — | Optional 24-hex Scan Template ObjectId to pin extraction schema and fields. |
+| `project` | `string` | No | — | Optional 24-hex Project ObjectId associated with this extraction. |
+| `projectFlow` | `string` | No | — | Optional 24-hex ProjectFlow ObjectId supplying flow-level extraction and barcode rules. |
+| `documentValidationId` | `string` | No | — | Optional 24-hex `DocumentValidation` ObjectId to attach the extraction to. |
+| `colombianBarcodeValidation` | `boolean` | No | `false` | When `true`, runs Colombian cédula PDF417 barcode anti-fraud validation on `backImage` and attaches results under `OCRExtraction.barcodeValidation`. If omitted, the `projectFlow` setting applies. |
+| `barcodeReadAttempts` | `integer` | No | — | Optional barcode decode retry budget (`1`–`20`) when `colombianBarcodeValidation` is enabled. |
+
+Legacy alias `POST /v2/ocr/scan-gpt` shares the same `SCAN_AGENT` extraction family (`image` required; `documentType`, `backImage`, `template` optional). New integrations should use `POST /v2/ocr/scan-agent`.
+
+### Example Request Body
+
+```json
+{
+  "image": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...",
+  "backImage": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...",
+  "documentType": "CC",
+  "colombianBarcodeValidation": true
+}
+```
+
+### Sample Responses
+
+#### 200 OK (with Barcode)
+
+Structured extraction with Colombian PDF417 barcode cross-check confirmed.
+
+```json
+{
+  "data": {
+    "validationMethod": "SCAN_AGENT",
+    "OCRExtraction": {
+      "documentType": "CC",
+      "documentNumber": "1234567890",
+      "firstName": "MARIA",
+      "lastName": "LOPEZ GARCIA",
+      "barcodeValidation": {
+        "verdict": "confirmed",
+        "attempts": 1,
+        "barcode": {
+          "documentNumber": "1234567890",
+          "primerNombre": "MARIA",
+          "segundoNombre": "ELENA",
+          "primerApellido": "LOPEZ",
+          "segundoApellido": "GARCIA",
+          "gender": "F",
+          "dateOfBirth": "15/03/1992",
+          "bloodType": "O+",
+          "fullName": "MARIA ELENA LOPEZ GARCIA"
+        },
+        "matchScores": {
+          "documentNumber": 1,
+          "firstName": 0.98,
+          "lastName": 0.97
+        },
+        "disagreements": []
+      }
+    }
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "October 21, 2026 3:00 PM"
+  },
+  "id": "SA12B"
+}
+```
+
+#### 401 Unauthorized
+
+Missing or invalid Bearer token.
+
+```json
+{
+  "code": "UNAUTHORIZED",
+  "message": "Authentication required"
+}
+```
+
+#### 409 MissingParameter
+
+Invalid or missing required field.
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "\"image\" is required"
+}
+```
+
+**Scan Agent** is the SmartScan OCR entry point used by trained project flows and direct API integrations to extract structured fields from identity documents. It complements [Scan Prompt](/ocr-engines/scan-prompt) (flexible prompts) and [Scan Studio](/ocr-engines/scan-studio) (trained v3 models).
+
+## Colombian barcode validation {#colombian-barcode-validation}
+
+For Colombian **CC** flows, barcode cross-checking acts as an **automated anti-fraud shield**. If a fraudster presents a card with doctored front text (altered name or document number), barcode validation automatically flags the discrepancy (**`verdict: "mismatch"`**) and flags the registration for manual review (`NEEDS_MANUAL_VERIFICATION`). If the barcode itself has been tampered with or corrupted, decoding fails (**`verdict: "unreadable"`**).
+
+Enable barcode validation in either place:
+
+1. **Project flow** — turn on **`colombianBarcodeValidation`** in the SmartScan / SmartEnroll project flow settings in the Verifik client panel.
+2. **Request body** — pass **`colombianBarcodeValidation: true`** on `POST /v2/ocr/scan-agent` to force the read for that call (useful for tests or one-off API integrations).
+
+When enabled and a usable **back** image is present, the OCR extraction includes **`barcodeValidation`** with the same verdicts and fields as the standalone barcode API (`decoded` / `unreadable`, or `confirmed` / `mismatch` / `unreadable` when cross-check inputs are available from the flow).
+
+Standalone reference, fraud prevention guide, and billing rules: [Colombia — Cédula barcode (PDF417)](/identity-validation/colombia/colombian-cedula-barcode).
+
+## Data retention
+
+Scans that are not linked to a project use the account [data retention](/getting-started/data-retention) policy. The default policy is `store`.
+
+| | Immediate response | Saved scan row |
+| --- | --- | --- |
+| `url`, `backUrl` | `https` links that expire after one hour. They are never `data:` URIs. | The referenced image files remain only for as long as the selected policy retains them. |
+| Extracted fields | Full values, as read from the document. | Masked for stored records; after a purge, retained personal fields keep only the last four characters. |
+
+SmartEnroll scans linked to an app registration use the account, project, and flow policies. A stricter parent policy cannot be loosened by a child setting. Policy changes apply to newly created scans; older rows keep the retention stamp assigned when they were created.
+
+## Notes
+
+- Barcode validation requires a clear **rear** image; front-only uploads skip or mark the barcode step **`unreadable`**.
+- Credit usage follows your **SmartScan / smartENROLL** feature configuration (client panel or Postman). See [Smart Scan overview](/smart-scan).
+- Hosted document capture can also run barcode validation when the project enables it — see [App registration document validation](/resources/document-validations/create-an-app-registration-document-validation#colombian-cedula-barcode).
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/ocr/scan-agent
+```
+
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Body params: `image`, `backImage`, `documentType`, `template`, `project`, `projectFlow`, `documentValidationId`, `colombianBarcodeValidation`, `barcodeReadAttempts`.
+
+---
+
+<!-- DOC: ocr-engines/scan-prompt.mdx | https://docs.verifik.co/ocr-engines/scan-prompt.md -->
+
+# Scan Prompt
+
+> OCR API with prompt-based text extraction for legal documents
+> Canonical docs: https://docs.verifik.co/ocr-engines/scan-prompt/
+
+### Endpoint
+
+**POST** `https://api.verifik.co/v2/ocr/scan-prompt`
+
+Prompt-driven AI OCR extraction for identity and legal documents. Automatically detects document types, applies system or custom prompt templates, supports back-side capture, and classifies Colombian CC vs DRCC mismatches.
+
+- Custom Prompt Templates
+- Auto Document Classification
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Body Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `image` | `string` | Yes | — | Front document image in Base64 encoded format (data URI or raw Base64) or an HTTPS URL. Example: `data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...`. |
+| `backImage` | `string` | No | — | Optional rear document image for two-sided IDs. |
+| `documentType` | `string` | No | — | Specify the document type (e.g. `CC`, `DRCC`, `DNI`) so the AI validates and extracts without guessing. |
+| `template` | `string` | No | — | Optional 24-hex Scan Prompt Template ObjectId created via `POST /v2/ocr/scan-prompt/template`. |
+| `cropFace` | `boolean` | No | `false` | Pass `true` to crop the portrait face out of the document. |
+
+### Example Request Body
+
+```json
+{
+  "image": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...",
+  "cropFace": true,
+  "documentType": "DNI"
+}
+```
+
+### Sample Responses
+
+#### 200 OK
+
+Extracted structured fields and validation metadata.
+
+```json
+{
+  "id": "xjicp",
+  "data": {
+    "__v": 0,
+    "_id": "64d3ed6aed1c7d7ea391e617",
+    "url": "https://cdn.verifik.co/ocr/64404b1f9856cc8cebd762e7/1691610471704-image.jpeg",
+    "type": "ocr",
+    "client": "64404b1f9856cc8cebd762e7",
+    "status": "ACTIVE_BUT_UNVERIFIED",
+    "deleted": false,
+    "createdAt": "2023-08-09T19:47:54.214Z",
+    "updatedAt": "2023-08-09T19:47:54.214Z",
+    "requires2FA": false,
+    "documentType": "CUSTOM",
+    "OCRExtraction": {
+      "fullName": "Juan Miguel Rodríguez López",
+      "lastName": "Rodríguez López",
+      "firstName": "Juan Miguel",
+      "documentNumber": "01101101 01100001"
+    },
+    "documentNumber": "01101101 01100001",
+    "imageValidated": false,
+    "validationMethod": "SCAN_GPT"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "August 9, 2023 7:47 PM"
+  }
+}
+```
+
+#### 404 Not Found
+
+Document could not be extracted.
+
+```json
+{
+  "message": "Document not found",
+  "code": "DOCUMENT_NOT_FOUND"
+}
+```
+
+#### 409 MissingParameter
+
+Required image parameter missing.
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "\"image\" is required"
+}
+```
+
+## Features
+
+1. **AI-Powered Document Type Extraction**: Automatically identifies the type of legal document.
+2. **Precise data extraction**: Employs custom technology to extract relevant information with high accuracy.
+3. **Flexible prompt templates**: Uses pre-designed system prompts for efficient out-of-the-box extraction. Also allows users to create custom templates to refine logic, adjust extracted fields, or enhance the process by adding/removing data points.
+
+## Document match
+
+When `documentType` is `CC` (Colombian cédula) or `DRCC` (Colombian driver's license), `OCRExtraction` includes `documentClassification`:
+
+```json
+"documentClassification": {
+  "requestedDocumentType": "CC",
+  "detectedDocumentType": "DRCC",
+  "detectedDocumentName": "Licencia de Conducción",
+  "isMatch": false,
+  "confidence": 1,
+  "reason": "El documento es una licencia de conducción del Ministerio de Transporte."
+}
+```
+
+- `detectedDocumentType` is `CC`, `DRCC`, or `UNKNOWN`.
+- `isMatch` is true only when the photo is the document you asked for.
+- A driver's license sent as `CC` still returns HTTP 200, and `documentType` stays `CC`. `isMatch` is false. Refuse that photo in your app.
+- A cédula sent as `DRCC` is the same in the other direction.
+- A passport, a vehicle card (`TLCC`), or a classification that could not run is `UNKNOWN`, with `isMatch` false.
+
+The same scan can continue into a SmartCheck from [SmartScan in Smart-Agent](https://ai.verifik.co/smart-enroll/smart-scan). The photo is read, and a check configured on that document type, such as the Colombian cédula lookup, can run from the number OCR extracted.
+
+## Notes
+
+- Use Base64 encoded images or direct URLs for the `image` parameter.
+- The `cropFace` parameter helps improve accuracy by focusing on document content.
+- Specify `documentType` when you know the document type for better results.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/ocr/scan-prompt
+```
+
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Required body: `image`. Optional: `backImage`, `documentType`, `template`, `cropFace`.
+
+---
+
 <!-- DOC: smart-batch/smart-batch.md | https://docs.verifik.co/smart-batch.md -->
 
 # SmartBatch
@@ -3262,7 +3482,7 @@ POST https://api.verifik.co/v3/ocr/scan-studio
 > Run catalog lookups as a batch — Async in the background or Sync as a connected step chain — from ai.verifik.co or async.verifik.co
 > Canonical docs: https://docs.verifik.co/smart-batch/
 
-**SmartBatch** runs one or many catalog lookups as a batch. You pick the endpoints, map the input fields, and choose how the batch should run. Use it from the Smart-Agent UI at [ai.verifik.co](https://ai.verifik.co) or from the API at [async.verifik.co](https://async.verifik.co).
+**SmartBatch** runs one or many catalog lookups as a batch. You pick the endpoints, map the input fields, and choose how the batch should run. Use it from the Smart-Agent UI at [SmartBatch](https://ai.verifik.co/smart-reports/batch) or from the API at [async.verifik.co](https://async.verifik.co).
 
 A **batch configuration** is the reusable recipe: name, country, steps (catalog features), merge strategy, run mode, and optional notifications. Each time you upload a file or enqueue a single lookup, SmartBatch creates a batch from that recipe.
 
@@ -3314,7 +3534,7 @@ On `async.verifik.co`, omit `type` or send `type=sync` to wait for the result. S
 
 ## Create a configuration on ai.verifik.co
 
-Open [https://ai.verifik.co](https://ai.verifik.co), go to **Smart Batch**, and choose **Create**.
+Open [SmartBatch Create](https://ai.verifik.co/smart-batch/create) (or open [SmartBatch](https://ai.verifik.co/smart-reports/batch) and choose **Create**).
 
 ### 1. Basic Information
 
@@ -3349,15 +3569,15 @@ From the configuration you can upload a file or start a run. The **dashboard** s
 - Status and progress per row
 - Attempt history for each row
 - Cost per row
-- The linked webhook (click through to Smart Monitor)
+- The linked webhook (click through to [Smart Monitor Webhooks](https://ai.verifik.co/smart-monitor/webhooks))
 
-Linked batch configurations also appear on the webhook list and detail pages in Smart Monitor.
+Linked batch configurations also appear on the webhook list and detail pages in [Smart Monitor Webhooks](https://ai.verifik.co/smart-monitor/webhooks).
 
 ## File batches and one-row API calls
 
 | How you start | Host | Result |
 | --- | --- | --- |
-| Upload a file in Smart-Agent | [ai.verifik.co](https://ai.verifik.co) | One batch with N rows |
+| Upload a file in Smart-Agent | [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch) | One batch with N rows |
 | `GET`/`POST` the catalog path with `type=queue` | [async.verifik.co](https://async.verifik.co) | `202` and a one-row batch |
 
 When the configuration is **Async**, both paths use the same background worker. See [Call endpoints as queue (async)](/smart-batch/async-queue) for the API A–Z.
@@ -3379,7 +3599,7 @@ When the configuration is **Async**, both paths use the same background worker. 
 > Automated multi-source verification reports with Verification Scores, themed PDF rendering, headless REST API, and Streamable HTTP MCP tools.
 > Canonical docs: https://docs.verifik.co/smart-reports/
 
-**SmartReports** turns multi-step Verifik catalog verifications (`SmartCheck` + `SmartBatch`) into structured HTML and PDF dossiers with automated **Verification Scores**, email delivery, and real-time webhooks. You can design and inspect reports in the **Smart-Agent** portal, trigger end-to-end runs from your backend over the **Headless REST API**, or connect autonomous assistants via the **Model Context Protocol (MCP)**.
+**SmartReports** turns multi-step Verifik catalog verifications (`SmartCheck` + `SmartBatch`) into structured HTML and PDF dossiers with automated **Verification Scores**, email delivery, and real-time webhooks. You can design and inspect reports in the [SmartReports Builder](https://ai.verifik.co/smart-reports/builder), trigger end-to-end runs from your backend over the **Headless REST API**, or connect autonomous assistants via the **Model Context Protocol (MCP)**.
 
 > **INFO: Tenant isolation and per-client authentication**
 Every SmartReports, Template, Configuration, Preset, and Batch endpoint requires your own **per-client Verifik Bearer JWT** (`Authorization: Bearer `). Shared x402 service-account execution is strictly blocked (`403 Forbidden`), and credits are billed directly against your Verifik account balance per executed catalog step.
@@ -3419,7 +3639,7 @@ flowchart LR
 
 | Surface | Entry Point | Best For |
 | --- | --- | --- |
-| **Smart-Agent Portal** | `https://ai.verifik.co` | Interactive template builder, preset gallery, batch monitoring, report viewer, and the built-in **Developer & AI Agent Kit** (`API & AI Agent` / `API / MCP`). |
+| **Smart-Agent Portal** | [Builder](https://ai.verifik.co/smart-reports/builder) · [Templates](https://ai.verifik.co/smart-reports/templates) · [Batches](https://ai.verifik.co/smart-reports/batch) | Interactive template builder, preset gallery, batch monitoring, report viewer, and the built-in **Developer & AI Agent Kit** (`API & AI Agent` / `API / MCP`). |
 | **Headless REST API** | `https://api.verifik.co/v2/...` `https://ai.verifik.co/v2/...` | Backend services, automated KYC/KYB/fleet pipelines, webhook-driven PDF generation, and high-volume file batches without any browser UI. |
 | **Streamable HTTP MCP Server** | `https://ai.verifik.co/mcp` `https://ai.verifik.co/api/mcp` | Autonomous AI agents (Claude Desktop, Cursor, Windsurf, ChatGPT Agents, and custom JSON-RPC 2.0 MCP clients) calling the 10 `smart_report_*` tools directly. |
 
@@ -3576,6 +3796,10 @@ Explore the SmartReports guides and API reference sections:
 
 Execute a complete verification and report pipeline in a single request: resolves a preset (systemKey) or BatchConfiguration (batchConfigurationId), validates inputs, runs every verification step in FeatureRunner, creates both SmartBatch and SmartReport, optionally computes verificationScore, renders PDF/HTML, emails recipients, and dispatches webhooks.
 
+- Sync (<= 5 rows, 90s cap) & Auto-Async (202)
+- Per-client JWT required (no shared x402)
+- MCP Tool: smart_report_run
+
 ### Headers
 
 | Name | Value | Required |
@@ -3587,12 +3811,16 @@ Execute a complete verification and report pipeline in a single request: resolve
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `systemKey` | `string` | Conditional | — | Preset identifier. Trimmed, max `120` characters, pattern `/^[a-z0-9][a-z0-9._-]{1,118}$/i`. At least one of `systemKey` or `batchConfigurationId` is required. |
+| `systemKey` | `string` | Conditional | — | Preset identifier. Trimmed, max `120` characters, pattern `/^[a-z0-9][a-z0-9._-]{1,118}$/i`. At least one of `systemKey` or `batchConfigurationId` is required. Example: `example-preset`. |
 | `batchConfigurationId` | `string` | Conditional | — | Existing `BatchConfiguration` ObjectId. At least one of `systemKey` or `batchConfigurationId` is required. |
 | `templateId` | `string` | No | — | Report template ObjectId. Overrides the preferred template on the configuration or preset. |
-| `name` | `string` | No | — | Custom display name for the generated report and batch. Max `150` characters. |
+| `name` | `string` | No | — | Custom display name for the generated report and batch. Max `150` characters. Example: `Background Check - Applicant 42`. |
 | `inputs` | `object | object[]` | Conditional | — | Single input object or array of input objects (`min 1`, `max 500`). At least one of `inputs` or `rows` is required; `inputs` takes precedence if both are sent. |
+| `inputs.documentType` | `string` | No | — | Document type required by the target preset or batch configuration schema. Example: `CC`. |
+| `inputs.documentNumber` | `string` | No | — | Document number required by the target preset or batch configuration schema. Example: `1032386359`. |
 | `rows` | `object[]` | Conditional | — | Array of `1` to `500` row entries, formatted either as flat objects (`{ ... }`) or structured row objects (`{ rowIndex, inputData }`). At least one of `inputs` or `rows` is required. |
+| `rows.rowIndex` | `integer` | No | — | Zero-based index identifying this row in the batch. |
+| `rows.inputData` | `object` | Yes | — | Key-value map matching the preset or batch configuration input schema. |
 | `mode` | `string` | No | `sync` | Defaults to `"sync"` when row count is `<= 5`, and `"async"` when row count is `> 5`. Passing `mode: "sync"` with `> 5` rows returns `409 Conflict` (`sync_row_limit_exceeded`). Values: `sync`, `async`. |
 | `generatePdf` | `boolean` | No | `true` | Whether to render a PDF during the run. Note: if `emailTo` is provided, a PDF is rendered even when `generatePdf` is `false`. |
 | `includePdfBase64` | `boolean` | No | `false` | Whether to include the base64-encoded PDF in `data.pdf.buffer`. |
@@ -3603,8 +3831,8 @@ Execute a complete verification and report pipeline in a single request: resolve
 | `emailTo` | `string[]` | No | — | Array of valid recipient email addresses (max `20`) to deliver the report to. |
 | `emailSubject` | `string` | No | — | Custom email subject line. Max `250` characters. |
 | `emailLanguage` | `string` | No | `es` | Email template language (`"en"` or `"es"`). Values: `en`, `es`. |
-| `webhookUrl` | `string` | No | — | Per-report `http` or `https` webhook override URL. Max `2048` characters. |
-| `externalRefId` | `string` | No | — | Caller-supplied correlation ID (max `200` characters), echoed in the report and webhook payloads. |
+| `webhookUrl` | `string` | No | — | Per-report `http` or `https` webhook override URL. Max `2048` characters. Example: `https://webhooks.example.com/verifik`. |
+| `externalRefId` | `string` | No | — | Caller-supplied correlation ID (max `200` characters), echoed in the report and webhook payloads. Example: `applicant-42`. |
 | `createdByChannel` | `string` | No | `api` | Origin channel tag recorded on the SmartReport. Values: `portal`, `api`, `mcp`, `x402`, `webhook`. |
 
 Also reachable via the Smart-Agent proxy at `https://ai.verifik.co/v2/smart-reports/run` with a per-client `Authorization: Bearer ` header. Shared x402 execution returns `403 Forbidden`.
@@ -3742,6 +3970,28 @@ Missing or invalid JWT in Authorization header.
 {
   "message": "Unauthorized",
   "code": "Unauthorized"
+}
+```
+
+#### 403
+
+Shared x402 execution is forbidden on this endpoint.
+
+```json
+{
+  "message": "Shared x402 execution is forbidden on this endpoint",
+  "code": "Forbidden"
+}
+```
+
+#### 404
+
+Preset, batch configuration, or template not found.
+
+```json
+{
+  "message": "preset_not_found",
+  "code": "preset_not_found"
 }
 ```
 
@@ -4258,6 +4508,10 @@ If `projectFlow.type` is **`login`**, the same suffix becomes e.g. `login_email_
 
 Verify Colombian citizens and migrants in real time against official Registraduría Nacional del Estado Civil records. Supports Cédula de Ciudadanía (CC) and Permiso por Protección Temporal (PPT). POST with the same fields is also supported.
 
+- Official Registraduría Source
+- Law 1581 of 2012 Compliant
+- Also supports POST /v2/co/cedula
+
 ### Headers
 
 | Name | Value | Required |
@@ -4270,7 +4524,7 @@ Verify Colombian citizens and migrants in real time against official Registradur
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `documentType` | `string` | Yes | — | **`CC`** (Cédula de Ciudadanía) or **`PPT`** (Permiso por Protección Temporal) only (not `NIT` or `CE`). Values: `CC`, `PPT`. |
-| `documentNumber` | `string` | Yes | — | **5–10** characters (API validation). Enter digits only without spaces or periods. |
+| `documentNumber` | `string` | Yes | — | **5–10** characters (API validation). Enter digits only without spaces or periods. Example: `123456789`. |
 
 Same path is also reachable at `GET https://verifik.app/v2/co/cedula`. `POST` with the same fields is also supported.
 
@@ -4331,6 +4585,28 @@ Missing required documentType query parameter.
 {
   "code": "MissingParameter",
   "message": "missing documentType\n"
+}
+```
+
+#### 409 Invalid Type
+
+Unsupported documentType value supplied.
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "documentType must be one of: [CC,PPT]"
+}
+```
+
+#### 409 Missing Number
+
+Missing required documentNumber query parameter.
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "missing documentNumber\n"
 }
 ```
 
@@ -4432,6 +4708,68 @@ GET https://api.verifik.co/v2/co/cedula
 > Validate the identity of individuals in Mexico using CURP with Verifik's KYC API. Connect with official sources and verify personal data in seconds.
 > Canonical docs: https://docs.verifik.co/identity/mexico/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/mx/curp`
+
+This endpoint verifies a Mexican national’s CURP (*Clave Única de Registro de Población*) against official records. Send documentType and documentNumber on a GET request; a successful response confirms the identity record and returns validated name and biographical fields when the CURP is recognized.
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Allowed value: CURP. Values: `CURP`. |
+| `documentNumber` | `string` | Yes | — | The CURP value to validate. Example: `ABCD890513ABCDEF09`. |
+
+### Example Query
+
+```json
+{
+  "documentNumber": "ABCD890513ABCDEF09",
+  "documentType": "CURP"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentType": "CURP",
+    "documentNumber": "ABCD890513ABCDEF09",
+    "firstName": "Juan",
+    "lastName": "Pérez",
+    "fullName": "Juan Pérez",
+    "dateOfBirth": "1989-05-13",
+    "nationality": "Mexican"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "January 16, 2024 3:44 PM"
+  },
+  "id": "MX001"
+}
+```
+
+#### 409
+
+```json
+{
+  "code": "InvalidCurp",
+  "message": "CURP check digit is invalid. The last character should be 0.",
+  "documentation": "https://docs.verifik.co/identity/mexico#curp-format"
+}
+```
+
 Verifik's Identity Verification API helps you authenticate Mexican citizens using the Unique Population Registry Code (CURP). It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
 
 We built this integration for businesses that need a fast, secure, and automated way to confirm the true identity of users, employees, or customers.
@@ -4447,54 +4785,6 @@ Our API connects directly with official records to validate:
 By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
 
 ## API Reference
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/mx/curp
-```
-
-This endpoint verifies a Mexican national’s **CURP** (*Clave Única de Registro de Población*) against official records. Send `documentType` and `documentNumber` on a GET request; a successful response confirms the identity record and returns validated name and biographical fields when the CURP is recognized.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Yes | Allowed value: `CURP`. |
-| `documentNumber` | string | Yes | The CURP value to validate. |
-
-### Request
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/curp", {
-  params: { documentNumber: "ABCD890513ABCDEF09", documentType: "CURP" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/curp"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "ABCD890513ABCDEF09", "documentType": "CURP"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
 
 ### CURP format {#curp-format}
 
@@ -4513,36 +4803,6 @@ A CURP is 18 characters. Verifik checks the layout and the RENAPO check digit be
 The check digit is calculated from the first 17 characters with the RENAPO dictionary `0123456789ABCDEFGHIJKLMNÑOPQRSTUVWXYZ`. Each character's dictionary value is multiplied by `18` down to `2`, and the digit is `(10 - (sum % 10)) % 10`.
 
 A CURP that fails length, character layout, date, sex, state code, century homoclave, or the check digit is rejected with HTTP 409. The check-digit message includes the expected character. `documentation` always points at this English section:
-
-```json
-{
-  "code": "InvalidCurp",
-  "message": "CURP check digit is invalid. The last character should be 0.",
-  "documentation": "https://docs.verifik.co/identity/mexico#curp-format"
-}
-```
-
-### Response
-
-#### 200
-
-```json
-{
-  "data": {
-    "documentType": "CURP",
-    "documentNumber": "ABCD890513ABCDEF09",
-    "firstName": "Juan",
-    "lastName": "Pérez",
-    "fullName": "Juan Pérez",
-    "dateOfBirth": "1989-05-13",
-    "nationality": "Mexican"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "MX001"
-}
-```
-
-#### 409
 
 ```json
 {
@@ -4587,6 +4847,16 @@ Our service is monitored 24/7 for availability and offers role-based access cont
 Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
 Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, and beyond.
 
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/curp
+```
+
+- Query params: `documentType`, `documentNumber`
+
 ---
 
 <!-- DOC: identity/mexico-ine.mdx | https://docs.verifik.co/identity/mexico-ine.md -->
@@ -4602,6 +4872,10 @@ Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting 
 
 Validate a Mexican INE (Credencial para Votar) against the official electoral registry (lista nominal). Auto-detects CIC (9 digits), OCR (13 digits), or clave de elector (18 alphanumeric uppercase characters) to return electoral status, validity, and emission metadata.
 
+- Zero charge on 4xx / 5xx
+- Set client timeout >= 60s (~50s upstream)
+- Auto-detects CIC / OCR / Clave de Elector
+
 ### Headers
 
 | Name | Value | Required |
@@ -4614,10 +4888,10 @@ Validate a Mexican INE (Credencial para Votar) against the official electoral re
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `documentType` | `string` | Yes | — | Allowed value: `INE`. Values: `INE`. |
-| `documentNumber` | `string` | Yes | — | CIC (`cic`, 9 digits), OCR (`ocr`, 13 digits), or clave de elector (`elector_key`, 18 alphanumeric uppercase characters). |
-| `citizenIdentifier` | `string` | Conditional | — | Citizen identifier (`citizen_identifier`, 9 digits) from the back of the card. Required for models **E, F, G, H** together with CIC. |
+| `documentNumber` | `string` | Yes | — | CIC (`cic`, 9 digits), OCR (`ocr`, 13 digits), or clave de elector (`elector_key`, 18 alphanumeric uppercase characters). Example: `187639699`. |
+| `citizenIdentifier` | `string` | Conditional | — | Citizen identifier (`citizen_identifier`, 9 digits) from the back of the card. Required for models **E, F, G, H** together with CIC. Example: `031206745`. |
 | `emissionNumber` | `string` | Conditional | — | Emission number (`emission_number`, 1–2 digits). Required for model **C** together with OCR and clave de elector. |
-| `model` | `string` | No | — | Optional card model hint (`C`–`H`) to select the correct field combination. Values: `C`, `D`, `E`, `F`, `G`, `H`. |
+| `model` | `string` | No | — | Optional card model hint (`C`–`H`) to select the correct field combination. Values: `C`, `D`, `E`, `F`, `G`, `H`. Example: `E`. |
 
 Invalid parameter formats are rejected before any charge. Only a successful `200 OK` response is billed.
 
@@ -4684,6 +4958,17 @@ Missing required documentNumber query parameter (not billed).
 }
 ```
 
+#### 409 Timeout
+
+Retryable upstream timeout; safe to retry later without double-charging.
+
+```json
+{
+  "code": "Conflict",
+  "message": "Endpoint timed out, try again later."
+}
+```
+
 See the product page: [Mexico INE verification API](https://verifik.co/en/mexico-ine-verification-api/).
 
 Validate a Mexican **INE** (*Credencial para Votar*) against the electoral registry. Send `documentType=INE` and a primary identifier in `documentNumber`. The API auto-detects whether the value is a **CIC** (`cic`, 9 digits), an **OCR** (`ocr`, 13 digits), or a **clave de elector** (`elector_key`, 18 alphanumeric uppercase characters).
@@ -4730,131 +5015,36 @@ GET https://api.verifik.co/v2/mx/ine
 > Verify identities of Peruvian citizens using DNI v3 API
 > Canonical docs: https://docs.verifik.co/identity/peru/
 
-Verifik's Identity Verification API helps you authenticate Peruvian citizens using the National Identity Document (DNI). It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
-
-We built this integration for businesses that need a fast, secure, and automated way to confirm the true identity of users, employees, or customers.
-
-## What does this API validate?
-
-Our API connects directly with official records to validate:
-
--   **Full Name & DNI**: Supports *Documento Nacional de Identidad* (DNI).
--   **Personal Details**: Returns date of birth, gender, civil status, and address (`department`, `province`, `district`, and `homeDistrict`).
--   **Identity Match**: Confirms that the name provided matches the DNI number.
-
-By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
-
-## API Reference
-
 ### Endpoint
 
-```
-https://api.verifik.co/v3/pe/cedula
-```
+**GET** `https://api.verifik.co/v3/pe/cedula`
 
-Standard **Peruvian DNI (v3)** identity check against RENIEC: validates that the **document number** matches official records and returns core identity fields (name, dates, civil status, and address). Use `documentType=DNI` and the 8-digit `documentNumber`. Address fields are `department` (department or region), `province` (province), `district` (district), and `homeDistrict` (same value as `district`). `area` is not returned.
+Standard Peruvian DNI (v3) identity check against RENIEC: validates that the document number matches official records and returns core identity fields (name, dates, civil status, and address). Use documentType=DNI and the 8-digit documentNumber. Address fields are department (department or region), province (province), district (distri…
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Description |
-| ---- | ---- | -------- | ----------- |
-| `documentType` | string | Yes | Document type. Allowed value: `DNI`. |
-| `documentNumber` | string | Yes | Document number of the person to be queried. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Document type. Allowed value: DNI. Values: `DNI`. |
+| `documentNumber` | `string` | Yes | — | Document number of the person to be queried. Example: `1234567`. |
 
-### Request
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v3/pe/cedula',
-  params: {
-    documentType: 'DNI',
-    documentNumber: '1234567'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "DNI",
+  "documentNumber": "1234567"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v3/pe/cedula?documentType=DNI&documentNumber=1234567", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v3/pe/cedula?documentType=DNI&documentNumber=1234567');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v3/pe/cedula?documentType=DNI&documentNumber=1234567")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -4917,6 +5107,22 @@ task.resume()
 }
 ```
 
+Verifik's Identity Verification API helps you authenticate Peruvian citizens using the National Identity Document (DNI). It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
+
+We built this integration for businesses that need a fast, secure, and automated way to confirm the true identity of users, employees, or customers.
+
+## What does this API validate?
+
+Our API connects directly with official records to validate:
+
+-   **Full Name & DNI**: Supports *Documento Nacional de Identidad* (DNI).
+-   **Personal Details**: Returns date of birth, gender, civil status, and address (`department`, `province`, `district`, and `homeDistrict`).
+-   **Identity Match**: Confirms that the name provided matches the DNI number.
+
+By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
+
+## API Reference
+
 ### Response fields
 
 | Field | Typical value | Notes |
@@ -4960,6 +5166,16 @@ Our service is monitored 24/7 for availability and offers role-based access cont
 Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
 Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, and beyond.
 
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/pe/cedula
+```
+
+- Query params: `documentType`, `documentNumber`
+
 ---
 
 <!-- DOC: identity/chile.mdx | https://docs.verifik.co/identity/chile.md -->
@@ -4968,6 +5184,65 @@ Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting 
 
 > Verify Chilean national ID (RUN/RUT): confirm name and identity fields against official civil-registry sources for KYC, onboarding, and fraud prevention.
 > Canonical docs: https://docs.verifik.co/identity/chile/
+
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/cl/cedula`
+
+Verify Chilean national ID (RUN/RUT): confirm name and identity fields against official civil-registry sources for KYC, onboarding, and fraud prevention.
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Allowed value: RUN. Values: `RUN`. |
+| `documentNumber` | `string` | Yes | — | RUN value without spaces or separators. Example: `212957739`. |
+
+### Example Query
+
+```json
+{
+  "documentType": "RUN",
+  "documentNumber": "212957739"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentType": "RUN",
+    "documentNumber": "212957739",
+    "firstName": "Carlos",
+    "lastName": "Rodríguez",
+    "fullName": "Carlos Rodríguez"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "January 16, 2024 3:44 PM"
+  },
+  "id": "CL001"
+}
+```
+
+#### 400
+
+```json
+{
+  "message": "Invalid RUN number",
+  "code": "INVALID_RUN"
+}
+```
 
 Verifik's Identity Verification API helps you authenticate Chilean citizens using the Unique National Role (RUN). It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
 
@@ -4983,81 +5258,6 @@ Our API connects directly with official records to validate:
 By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
 
 ## API Reference
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/cl/cedula
-```
-
-Verify Chilean national ID (RUN/RUT): confirm name and identity fields against official civil-registry sources for KYC, onboarding, and fraud prevention.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Yes | Allowed value: `RUN`. |
-| `documentNumber` | string | Yes | RUN value without spaces or separators. |
-
-### Request
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/cl/cedula", {
-  params: { documentType: "RUN", documentNumber: "212957739" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/cl/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "RUN", "documentNumber": "212957739"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Response
-
-#### 200
-
-```json
-{
-  "data": {
-    "documentType": "RUN",
-    "documentNumber": "212957739",
-    "firstName": "Carlos",
-    "lastName": "Rodríguez",
-    "fullName": "Carlos Rodríguez"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "CL001"
-}
-```
-
-#### 400
-
-```json
-{
-  "message": "Invalid RUN number",
-  "code": "INVALID_RUN"
-}
-```
 
 ### Notes
 
@@ -5101,6 +5301,16 @@ Our service is monitored 24/7 for availability and offers role-based access cont
 Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
 Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, and beyond.
 
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/cedula
+```
+
+- Query params: `documentType`, `documentNumber`
+
 ---
 
 <!-- DOC: identity/brazil.mdx | https://docs.verifik.co/identity/brazil.md -->
@@ -5110,72 +5320,38 @@ Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting 
 > Validate the identity of individuals in Brazil with Verifik's KYC API. Connect with official sources and verify personal data in seconds.
 > Canonical docs: https://docs.verifik.co/identity/brazil/
 
-Verifik's Identity Verification API helps you authenticate Brazilian citizens using the Cadastro de Pessoas Físicas (CPF). It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
-
-We built this integration for businesses that need a fast, secure, and automated way to confirm the true identity of users, employees, or customers.
-
-## What does this API validate?
-
-Our API connects directly with official records to validate:
-
--   **Full Name & CPF Number**: Supports *Cadastro de Pessoas Físicas* (CPF).
--   **Identity Match**: Confirms that the name provided matches the CPF number.
--   **Date of Birth Verification**: Validates the date of birth matches the official records.
-
-By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
-
-## API Reference
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/br/cedula
-```
+**GET** `https://api.verifik.co/v2/br/cedula`
 
-Confirms a Brazilian natural person’s **CPF** against official sources. Provide **CPF**, **date of birth** in `DD/MM/YYYY`, and the document number with or without separators; when the data matches, the response returns normalized name parts and identifiers. Built for **KYC**, **fraud prevention**, and **regulated onboarding**.
+Confirms a Brazilian natural person’s CPF against official sources. Provide CPF, date of birth in DD/MM/YYYY, and the document number with or without separators; when the data matches, the response returns normalized name parts and identifiers. Built for KYC, fraud prevention, and regulated onboarding.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name           | Type    | Required | Description                                    |
-| -------------- | ------- | -------- | ---------------------------------------------- |
-| `documentType` | string  | Yes      | Document type. Allowed value: `CPF`. |
-| `documentNumber` | string | Yes      | CPF number (with or without separators). |
-| `dateOfBirth` | string | Yes      | Date of birth in `DD/MM/YYYY` format. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Document type. Allowed value: CPF. Values: `CPF`. |
+| `documentNumber` | `string` | Yes | — | CPF number (with or without separators). Example: `012.345.678-01`. |
+| `dateOfBirth` | `string` | Yes | — | Date of birth in DD/MM/YYYY format. Example: `17/02/2002`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/br/cedula", {
-  params: { documentType: "CPF", documentNumber: "012.345.678-01", dateOfBirth: "17/02/2002" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "documentType": "CPF",
+  "documentNumber": "012.345.678-01",
+  "dateOfBirth": "17/02/2002"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/br/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CPF", "documentNumber": "012.345.678-01", "dateOfBirth": "17/02/2002"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -5231,6 +5407,8 @@ print(r.json())
 }
 ```
 
+#### 409 (2)
+
 ```json
 {
   "code": "MissingParameter",
@@ -5238,35 +5416,21 @@ print(r.json())
 }
 ```
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing dateOfBirth\n"
-}
-```
+Verifik's Identity Verification API helps you authenticate Brazilian citizens using the Cadastro de Pessoas Físicas (CPF). It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [CPF]"
-}
-```
+We built this integration for businesses that need a fast, secure, and automated way to confirm the true identity of users, employees, or customers.
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "dateOfBirth format required: DD/MM/YYYY\n"
-}
-```
+## What does this API validate?
 
-#### 404
+Our API connects directly with official records to validate:
 
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
+-   **Full Name & CPF Number**: Supports *Cadastro de Pessoas Físicas* (CPF).
+-   **Identity Match**: Confirms that the name provided matches the CPF number.
+-   **Date of Birth Verification**: Validates the date of birth matches the official records.
+
+By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
+
+## API Reference
 
 ### Notes
 
@@ -5303,6 +5467,16 @@ Our service is monitored 24/7 for availability and offers role-based access cont
 Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
 Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, and beyond.
 
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/br/cedula
+```
+
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`
+
 ---
 
 <!-- DOC: business-validation/colombia-rues-business-information.mdx | https://docs.verifik.co/business-validation/colombia-rues-business-information.md -->
@@ -5312,77 +5486,38 @@ Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting 
 > Retrieve complete Colombian business information from RUES with Verifik's KYB API. Connect with official sources and verify comprehensive business data.
 > Canonical docs: https://docs.verifik.co/business-validation/colombia-rues-business-information/
 
-Verifik's RUES Complete Business Validation API helps you retrieve comprehensive business information from Colombia's RUES (Registro Único Empresarial y Social) registry. It's designed to streamline your KYB (Know Your Business) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
-
-We built this integration for businesses that need a fast, secure, and automated way to access complete business information for Colombian companies, partners, or vendors.
-
-## What does this API validate?
-
-Our API connects directly with official RUES records to validate:
-
--   **Company Name & NIT Number**: Supports *Número de Identificación Tributaria* (NIT).
--   **Complete Business Information**: Returns commercial registry data, economic activities, establishment owners, legal representatives, and more.
--   **Multiple Categories**: Supports various business categories including RM (Commercial Registry), PROP (Proponents), RUNEOL, RNT, ESAL, RESAL, JUEGOS, and EXTRANJERAS.
--   **Company Match**: Confirms that the company information matches the NIT number and provides comprehensive business details.
-
-By verifying these details, you can be confident that the company you're dealing with is legitimate and properly registered, significantly lowering the risk of fraud and ensuring compliance.
-
-## API Reference
-
 ### Endpoint
 
-```
-https://api.verifik.co/v3/co/rues-complete
-```
+**GET** `https://api.verifik.co/v3/co/rues-complete`
+
+Retrieve complete Colombian business information from RUES with Verifik's KYB API. Connect with official sources and verify comprehensive business data.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name           | Type    | Required | Description                                    |
-| -------------- | ------- | -------- | ---------------------------------------------- |
-| `category` | string  | Yes      | One of: `"RM"`, `"PROP"`, `"RUNEOL"`, `"RNT"`, `"ESAL"`, `"RESAL"`, `"JUEGOS"`, `"EXTRANJERAS"`. |
-| `documentNumber` | string | Yes      | Legal business ID (e.g., `1121329661`). |
-| `documentType` | string | Yes      | Company document type. For Colombia use `NIT`. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `category` | `string` | Yes | — | One of: "RM", "PROP", "RUNEOL", "RNT", "ESAL", "RESAL", "JUEGOS", "EXTRANJERAS". Values: `"RM"`, `"PROP"`, `"RUNEOL"`, `"RNT"`, `"ESAL"`, `"RESAL"`, `"JUEGOS"`, `"EXTRANJERAS"`. |
+| `documentNumber` | `string` | Yes | — | Legal business ID (e.g., 1121329661). |
+| `documentType` | `string` | Yes | — | Company document type. For Colombia use NIT. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get(
-  "https://api.verifik.co/v3/co/rues-complete",
-  {
-    params: { category: "RM", documentNumber: "1121329661", documentType: "NIT" },
-    headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-  }
-);
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v3/co/rues-complete"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
+```json
+{
+  "category": "RM",
+  "documentNumber": "1121329661",
+  "documentType": "NIT"
 }
-params = {"category": "RM", "documentNumber": "1121329661", "documentType": "NIT"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
 ```
 
-### Response
+### Sample Responses
 
 #### 200
 
@@ -5466,7 +5601,7 @@ print(r.json())
 }
 ```
 
-Category: `PROP`
+#### 200 (2)
 
 ```json
 {
@@ -5484,7 +5619,7 @@ Category: `PROP`
         "codeUnspsc": "41103700",
         "descripcion": "Cubetas de laboratorio"
       },
-      "...",
+      "..."
     ],
     "commercialRegistry": {
       "NIT": "824005670",
@@ -5664,7 +5799,8 @@ Category: `PROP`
 }
 ```
 
-Category `JUEGOS`
+#### 200 (3)
+
 ```json
 {
   "data": {
@@ -6232,332 +6368,176 @@ Category `JUEGOS`
   },
   "id": "F3QY1"
 }
-
 ```
 
-Category: `RNT`
+#### 200 (4)
 
 ```json
 {
-    "data": {
-        "commercialRegistry": {
-            "ESTABLECIMIENTO": "ESTABLECIMIENTO",
-            "NIT": "890700148",
-            "businessName": "CAJA DE COMPENSACION FAMILIAR COMFENALCO TOLIMA",
-            "chamberCommerce": "CAMARA DE COMERCIO DE IBAGUE",
-            "commercialAddress": null,
-            "department": null,
-            "email": null,
-            "employees": null,
-            "idRnt": "3790",
-            "landlinePhone": null,
-            "lastRenewedYear": "",
-            "legalRepresentativeIdNumber": null,
-            "legalRepresentativeName": null,
-            "mobilePhone": null,
-            "municipality": null,
-            "notificationAddress": null,
-            "notificationDepartment": null,
-            "notificationMunicipality": null,
-            "notificationPhone": null,
-            "providerEmail": null,
-            "providerLegalName": null,
-            "providerPhone": null,
-            "registrationDate": "Invalid date",
-            "rntTypeId": null,
-            "status": "CANCELADO POR NO RENOVAR",
-            "verificationDigit": null
-        }
-    },
-    "signature": {
-        "dateTime": "October 17, 2025 4:43 PM",
-        "message": "Certified by Verifik.co"
-    },
-    "id": "XELHO"
+  "data": {
+    "commercialRegistry": {
+      "ESTABLECIMIENTO": "ESTABLECIMIENTO",
+      "NIT": "890700148",
+      "businessName": "CAJA DE COMPENSACION FAMILIAR COMFENALCO TOLIMA",
+      "chamberCommerce": "CAMARA DE COMERCIO DE IBAGUE",
+      "commercialAddress": null,
+      "department": null,
+      "email": null,
+      "employees": null,
+      "idRnt": "3790",
+      "landlinePhone": null,
+      "lastRenewedYear": "",
+      "legalRepresentativeIdNumber": null,
+      "legalRepresentativeName": null,
+      "mobilePhone": null,
+      "municipality": null,
+      "notificationAddress": null,
+      "notificationDepartment": null,
+      "notificationMunicipality": null,
+      "notificationPhone": null,
+      "providerEmail": null,
+      "providerLegalName": null,
+      "providerPhone": null,
+      "registrationDate": "Invalid date",
+      "rntTypeId": null,
+      "status": "CANCELADO POR NO RENOVAR",
+      "verificationDigit": null
+    }
+  },
+  "signature": {
+    "dateTime": "October 17, 2025 4:43 PM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "XELHO"
 }
 ```
 
-Category: `RM`
+#### 200 (5)
 
 ```json
 {
-    "data": {
-        "commercialRegistry": {
-            "NIT": "901140289",
-            "acronym": null,
-            "businessName": "PICO GRUP S.A.S",
-            "chamberCommerce": "PIEDEMONTE ARAUCANO",
-            "commercialAddress": null,
-            "companyLocation": "PIEDEMONTE ARAUCANO",
-            "companyType": "SOCIEDADES POR ACCIONES SIMPLIFICADAS SAS",
-            "email": null,
-            "enrollmentDate": "2017-12-14",
-            "idRm": "560000026379",
-            "lastRenewedYear": "2022",
-            "lastUpdatedDate": "2025-06-03",
-            "legalRepresentatives": {
-                "faculty": "REPRESENTACION LEGAL (PRINCIPALES) ****1116870475 - PICO SANTAMARIA DAVINSON ANDRESFACULTADES ****GERENTE. ACTUARA COMO REPRESENTANTE LEGAL DE LA SOCIEDAD EL GERENTE GENERAL EN EJERCICIO DEL CARGO. EL GERENTE TENDRÁ LA ADMINISTRACIÓN Y GESTIÓN DE LOS NEGOCIOS SOCIALES CON SUJECIÓN A LA LEY, LOS ESTATUTOS SOCIALES, LOS REGLAMENTOS Y RESOLUCIONES DE LA ASAMBLEA GENERAL DE ACCIONISTAS. FUNCIONES Y ATRIBUCIONES DEL GERENTE GENERAL: EL GERENTE TENDRÁ LAS FUNCIONES DE SU CARGO Y LAS SIGUIENTES: 1. REPRESENTAR LEGALMENTE A LA SOCIEDAD, JUDICIAL O EXTRAJUDICIALMENTE, ANTE LOS ASOCIADOS, ANTE TERCEROS, Y ANTE CUALQUIER CLASE DE AUTORIDADES JUDICIALES Y ADMINISTRATIVAS, PERSONAS NATURALES O JURÍDICAS ETC. 2. EJECUTAR LOS ACUERDOS Y RESOLUCIONES DE LA ASAMBLEA GENERAL DE ACCIONISTAS. 3. REALIZAR LOS ACTOS Y CELEBRAR LOS CONTRATOS QUE TIENDAN A CUMPLIR LOS FINES DE LA SOCIEDAD. EN EJERCICIO DE ESTA FACULTAD PODRÁ: ENAJENAR, ADQUIRIR, MUDAR, GRAVAR, LIMITAR EN CUALQUIER FORMA Y A CUALQUIER TÍTULO LOS BIENES MUEBLES E INMUEBLES DE LA SOCIEDAD; TRANSIGIR, COMPROMETER, ARBITRAR, DESISTIR, NOVAR, RECIBIR E INTERPONER ACCIONES Y RECURSOS DE CUALQUIER GÉNERO DE TODOS LOS NEGOCIOS O ASUNTOS DE CUALQUIER ÍNDOLE QUE TENGA PENDIENTE LA SOCIEDAD; CONTRAER OBLIGACIONES CON GARANTÍA PERSONAL, PRENDARÍA O HIPOTECARIA; DAR O RECIBIR DINERO MUTUO, HACER DEPÓSITOS BANCARIOS; FIRMAR TODA CLASE DE TÍTULOS VALORES Y NEGOCIAR ESTA CLASE INSTRUMENTOS, FIRMARLOS, ACEPTARLOS, ENDOSARLOS, NEGOCIARLOS, PAGARLOS, PROTESTARLOS, DESCARGARLOS, TENERLOS O CANCELARLOS; INTERPONER TODA CLASE DE RECURSOS, COMPARECER EN JUICIOS E QUE SE DISCUTE EL DOMINIO DE LOS BIENES SOCIALES DE CUALQUIER CLASE; FORMAR NUEVAS SOCIEDADES O ENTRAR A FORMAR PARTE DE OTROS BIENES SOCIALES DE CUALQUIER CLASE; FORMAR NUEVAS SOCIEDADES O ENTRAR A FORMAR PARTE DE OTRAS YA EXISTENTES. 4. CONSTITUIR LOS APODERADOS JUDICIALES Y EXTRAJUDICIALES QUE JUZGUE NECESARIO PARA LA ADECUADA REPRESENTACIÓN DE LA SOCIEDAD DELEGÁNDOLES LAS FACULTADES QUE ESTIME CONVENIENTES, DE AQUELLAS QUE EL MISMO GOZA. 5. PRESENTAR LOS INFORMES Y DOCUMENTOS DE QUE TRATA EL ARTÍCULO 446 DE CÓDIGO DE COMERCIO A LA ASAMBLEA GENERAL. 6. DESIGNAR, PROMOVER Y REMOVER LOS EMPLEADOS DE LA SOCIEDAD SIEMPRE Y CUANDO ELLO NO DEPENDA DE OTRO ÓRGANO SOCIAL Y SEÑALAR EL GÉNERO DE SUS LABORES, REMUNERACIONES, ETC., Y HACER LOS RETIROS DE PERSONAL. 7. CONVOCAR A LA ASAMBLEA GENERAL DE ACCIONISTAS A SUS REUNIONES DE CUALQUIER ÍNDOLE. 8. DELEGAR DETERMINADAS FUNCIONES PROPIAS DE SU CARGO DENTRO DE LOS LÍMITES SEÑALADOS EN ESTOS ESTATUTOS. 9. CUIDAR LA RECAUDACIÓN E INVERSIÓN DE LOS FONDOS DE LA EMPRESA. 10. VELAR PORQUE TODOS LOS EMPLEADOS DE LA SOCIEDAD, CUMPLAN ESTRICTAMENTE SUS DEBERES Y PONER EN CONOCIMIENTO DE LA ASAMBLEA GENERAL DE ACCIONISTAS O FALTAS GRAVES QUE OCURRAN SOBRE ESTE EN PARTICULAR. 11. TODAS LAS DEMÁS FUNCIONES NO ATRIBUIDAS A LA ASAMBLEA GENERAL ACCIONISTAS Y TODAS LAS DEMÁS QUE LE DELEGUE LA LEY. 12. CONSTITUIR UNIONES TEMPORALES Y/O CONSORCIOS PREVIA AUTORIZACIÓN DE LA ASAMBLEA GENERAL DE ACCIONISTAS.",
-                "legalRepresentatives": [
-                    [
-                        {
-                            "documentNumber": "1116870475",
-                            "documentType": "CC",
-                            "name": "Davinson Andres Pico Santamaria",
-                            "role": "Representante Legal"
-                        }
-                    ]
-                ]
-            },
-            "organizationType": "SOCIEDAD ó PERSONA JURIDICA PRINCIPAL ó ESAL",
-            "reasonForCancellation": "SOCIEDAD COMERCIAL",
-            "registrationNumber": "0000026379",
-            "registrationStatus": "ACTIVA",
-            "renewalDate": "2022-05-31"
-        },
-        "economicActivities": [
+  "data": {
+    "commercialRegistry": {
+      "NIT": "901140289",
+      "acronym": null,
+      "businessName": "PICO GRUP S.A.S",
+      "chamberCommerce": "PIEDEMONTE ARAUCANO",
+      "commercialAddress": null,
+      "companyLocation": "PIEDEMONTE ARAUCANO",
+      "companyType": "SOCIEDADES POR ACCIONES SIMPLIFICADAS SAS",
+      "email": null,
+      "enrollmentDate": "2017-12-14",
+      "idRm": "560000026379",
+      "lastRenewedYear": "2022",
+      "lastUpdatedDate": "2025-06-03",
+      "legalRepresentatives": {
+        "faculty": "REPRESENTACION LEGAL (PRINCIPALES) ****1116870475 - PICO SANTAMARIA DAVINSON ANDRESFACULTADES ****GERENTE. ACTUARA COMO REPRESENTANTE LEGAL DE LA SOCIEDAD EL GERENTE GENERAL EN EJERCICIO DEL CARGO. EL GERENTE TENDRÁ LA ADMINISTRACIÓN Y GESTIÓN DE LOS NEGOCIOS SOCIALES CON SUJECIÓN A LA LEY, LOS ESTATUTOS SOCIALES, LOS REGLAMENTOS Y RESOLUCIONES DE LA ASAMBLEA GENERAL DE ACCIONISTAS. FUNCIONES Y ATRIBUCIONES DEL GERENTE GENERAL: EL GERENTE TENDRÁ LAS FUNCIONES DE SU CARGO Y LAS SIGUIENTES: 1. REPRESENTAR LEGALMENTE A LA SOCIEDAD, JUDICIAL O EXTRAJUDICIALMENTE, ANTE LOS ASOCIADOS, ANTE TERCEROS, Y ANTE CUALQUIER CLASE DE AUTORIDADES JUDICIALES Y ADMINISTRATIVAS, PERSONAS NATURALES O JURÍDICAS ETC. 2. EJECUTAR LOS ACUERDOS Y RESOLUCIONES DE LA ASAMBLEA GENERAL DE ACCIONISTAS. 3. REALIZAR LOS ACTOS Y CELEBRAR LOS CONTRATOS QUE TIENDAN A CUMPLIR LOS FINES DE LA SOCIEDAD. EN EJERCICIO DE ESTA FACULTAD PODRÁ: ENAJENAR, ADQUIRIR, MUDAR, GRAVAR, LIMITAR EN CUALQUIER FORMA Y A CUALQUIER TÍTULO LOS BIENES MUEBLES E INMUEBLES DE LA SOCIEDAD; TRANSIGIR, COMPROMETER, ARBITRAR, DESISTIR, NOVAR, RECIBIR E INTERPONER ACCIONES Y RECURSOS DE CUALQUIER GÉNERO DE TODOS LOS NEGOCIOS O ASUNTOS DE CUALQUIER ÍNDOLE QUE TENGA PENDIENTE LA SOCIEDAD; CONTRAER OBLIGACIONES CON GARANTÍA PERSONAL, PRENDARÍA O HIPOTECARIA; DAR O RECIBIR DINERO MUTUO, HACER DEPÓSITOS BANCARIOS; FIRMAR TODA CLASE DE TÍTULOS VALORES Y NEGOCIAR ESTA CLASE INSTRUMENTOS, FIRMARLOS, ACEPTARLOS, ENDOSARLOS, NEGOCIARLOS, PAGARLOS, PROTESTARLOS, DESCARGARLOS, TENERLOS O CANCELARLOS; INTERPONER TODA CLASE DE RECURSOS, COMPARECER EN JUICIOS E QUE SE DISCUTE EL DOMINIO DE LOS BIENES SOCIALES DE CUALQUIER CLASE; FORMAR NUEVAS SOCIEDADES O ENTRAR A FORMAR PARTE DE OTROS BIENES SOCIALES DE CUALQUIER CLASE; FORMAR NUEVAS SOCIEDADES O ENTRAR A FORMAR PARTE DE OTRAS YA EXISTENTES. 4. CONSTITUIR LOS APODERADOS JUDICIALES Y EXTRAJUDICIALES QUE JUZGUE NECESARIO PARA LA ADECUADA REPRESENTACIÓN DE LA SOCIEDAD DELEGÁNDOLES LAS FACULTADES QUE ESTIME CONVENIENTES, DE AQUELLAS QUE EL MISMO GOZA. 5. PRESENTAR LOS INFORMES Y DOCUMENTOS DE QUE TRATA EL ARTÍCULO 446 DE CÓDIGO DE COMERCIO A LA ASAMBLEA GENERAL. 6. DESIGNAR, PROMOVER Y REMOVER LOS EMPLEADOS DE LA SOCIEDAD SIEMPRE Y CUANDO ELLO NO DEPENDA DE OTRO ÓRGANO SOCIAL Y SEÑALAR EL GÉNERO DE SUS LABORES, REMUNERACIONES, ETC., Y HACER LOS RETIROS DE PERSONAL. 7. CONVOCAR A LA ASAMBLEA GENERAL DE ACCIONISTAS A SUS REUNIONES DE CUALQUIER ÍNDOLE. 8. DELEGAR DETERMINADAS FUNCIONES PROPIAS DE SU CARGO DENTRO DE LOS LÍMITES SEÑALADOS EN ESTOS ESTATUTOS. 9. CUIDAR LA RECAUDACIÓN E INVERSIÓN DE LOS FONDOS DE LA EMPRESA. 10. VELAR PORQUE TODOS LOS EMPLEADOS DE LA SOCIEDAD, CUMPLAN ESTRICTAMENTE SUS DEBERES Y PONER EN CONOCIMIENTO DE LA ASAMBLEA GENERAL DE ACCIONISTAS O FALTAS GRAVES QUE OCURRAN SOBRE ESTE EN PARTICULAR. 11. TODAS LAS DEMÁS FUNCIONES NO ATRIBUIDAS A LA ASAMBLEA GENERAL ACCIONISTAS Y TODAS LAS DEMÁS QUE LE DELEGUE LA LEY. 12. CONSTITUIR UNIONES TEMPORALES Y/O CONSORCIOS PREVIA AUTORIZACIÓN DE LA ASAMBLEA GENERAL DE ACCIONISTAS.",
+        "legalRepresentatives": [
+          [
             {
-                "code": "4530",
-                "description": "Comercio de partes, piezas (autopartes) y accesorios (lujos) para vehículos automotores",
-                "name": "ciiu_act_econ_pri"
-            },
-            {
-                "code": "4732",
-                "description": "Comercio al por menor de lubricantes (aceites, grasas), aditivos y productos de limpieza para vehículos automotores",
-                "name": "ciiu_act_econ_sec"
-            },
-            {
-                "code": "4520",
-                "description": "Mantenimiento y reparación de vehículos automotores",
-                "name": "ciiu3"
-            },
-            {
-                "code": "",
-                "description": "",
-                "name": "ciiu4"
+              "documentNumber": "1116870475",
+              "documentType": "CC",
+              "name": "Davinson Andres Pico Santamaria",
+              "role": "Representante Legal"
             }
-        ],
-        "establishmentOwner": [
-            {
-                "abbreviation": "",
-                "businessName": "CREDILLANTAS P G 2",
-                "chamberCode": "48",
-                "chamberDescription": "ARAUCA",
-                "codeClassIdentification": "06",
-                "companyTypeCode": "02",
-                "companyTypeDescription": "SOCIEDAD COMERCIAL",
-                "digitVerification": " ",
-                "lastYearRenewed": "2018",
-                "legalOrganizationCode": "02",
-                "legalOrganizationDescription": "ESTABLECIMIENTOS DE COMERCIO",
-                "numberIdentification": "00000000000000",
-                "registration": "0000031696",
-                "registrationCategory": "ESTABLECIMIENTO DE COMERCIO",
-                "registrationCategoryCode": "04",
-                "registrationDate": "2018-03-15",
-                "registrationStatusCode": "03",
-                "registrationStatusDescription": "CANCELADA",
-                "renewalDate": "2018-03-15"
-            },
-            {
-                "abbreviation": "",
-                "businessName": "CREDILLANTAS P.G.1",
-                "chamberCode": "56",
-                "chamberDescription": "PIEDEMONTE ARAUCANO",
-                "codeClassIdentification": "  ",
-                "companyTypeCode": "02",
-                "companyTypeDescription": "SOCIEDAD COMERCIAL",
-                "digitVerification": " ",
-                "lastYearRenewed": "2022",
-                "legalOrganizationCode": "02",
-                "legalOrganizationDescription": "ESTABLECIMIENTOS DE COMERCIO",
-                "numberIdentification": "00000000000000",
-                "registration": "0000026685",
-                "registrationCategory": "ESTABLECIMIENTO DE COMERCIO",
-                "registrationCategoryCode": "04",
-                "registrationDate": "2018-02-12",
-                "registrationStatusCode": "01",
-                "registrationStatusDescription": "ACTIVA",
-                "renewalDate": "2022-05-31"
-            }
+          ]
         ]
+      },
+      "organizationType": "SOCIEDAD ó PERSONA JURIDICA PRINCIPAL ó ESAL",
+      "reasonForCancellation": "SOCIEDAD COMERCIAL",
+      "registrationNumber": "0000026379",
+      "registrationStatus": "ACTIVA",
+      "renewalDate": "2022-05-31"
     },
-    "signature": {
-        "dateTime": "October 17, 2025 4:47 PM",
-        "message": "Certified by Verifik.co"
-    },
-    "id": "FD8T9"
+    "economicActivities": [
+      {
+        "code": "4530",
+        "description": "Comercio de partes, piezas (autopartes) y accesorios (lujos) para vehículos automotores",
+        "name": "ciiu_act_econ_pri"
+      },
+      {
+        "code": "4732",
+        "description": "Comercio al por menor de lubricantes (aceites, grasas), aditivos y productos de limpieza para vehículos automotores",
+        "name": "ciiu_act_econ_sec"
+      },
+      {
+        "code": "4520",
+        "description": "Mantenimiento y reparación de vehículos automotores",
+        "name": "ciiu3"
+      },
+      {
+        "code": "",
+        "description": "",
+        "name": "ciiu4"
+      }
+    ],
+    "establishmentOwner": [
+      {
+        "abbreviation": "",
+        "businessName": "CREDILLANTAS P G 2",
+        "chamberCode": "48",
+        "chamberDescription": "ARAUCA",
+        "codeClassIdentification": "06",
+        "companyTypeCode": "02",
+        "companyTypeDescription": "SOCIEDAD COMERCIAL",
+        "digitVerification": " ",
+        "lastYearRenewed": "2018",
+        "legalOrganizationCode": "02",
+        "legalOrganizationDescription": "ESTABLECIMIENTOS DE COMERCIO",
+        "numberIdentification": "00000000000000",
+        "registration": "0000031696",
+        "registrationCategory": "ESTABLECIMIENTO DE COMERCIO",
+        "registrationCategoryCode": "04",
+        "registrationDate": "2018-03-15",
+        "registrationStatusCode": "03",
+        "registrationStatusDescription": "CANCELADA",
+        "renewalDate": "2018-03-15"
+      },
+      {
+        "abbreviation": "",
+        "businessName": "CREDILLANTAS P.G.1",
+        "chamberCode": "56",
+        "chamberDescription": "PIEDEMONTE ARAUCANO",
+        "codeClassIdentification": "  ",
+        "companyTypeCode": "02",
+        "companyTypeDescription": "SOCIEDAD COMERCIAL",
+        "digitVerification": " ",
+        "lastYearRenewed": "2022",
+        "legalOrganizationCode": "02",
+        "legalOrganizationDescription": "ESTABLECIMIENTOS DE COMERCIO",
+        "numberIdentification": "00000000000000",
+        "registration": "0000026685",
+        "registrationCategory": "ESTABLECIMIENTO DE COMERCIO",
+        "registrationCategoryCode": "04",
+        "registrationDate": "2018-02-12",
+        "registrationStatusCode": "01",
+        "registrationStatusDescription": "ACTIVA",
+        "renewalDate": "2022-05-31"
+      }
+    ]
+  },
+  "signature": {
+    "dateTime": "October 17, 2025 4:47 PM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "FD8T9"
 }
 ```
 
-Category: `ESAL`
+Verifik's RUES Complete Business Validation API helps you retrieve comprehensive business information from Colombia's RUES (Registro Único Empresarial y Social) registry. It's designed to streamline your KYB (Know Your Business) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
 
-```json
-{
-    "data": {
-        "commercialRegistry": {
-            "NIT": "805019139",
-            "acronym": null,
-            "businessName": "FUNDACION MANOS DE LIBERTAD",
-            "commercialAddress": null,
-            "companyType": "FUNDACIONES",
-            "email": null,
-            "enrollmentDate": "2001-02-09",
-            "lastRenewedYear": "2025",
-            "lastUpdatedDate": "2025-02-28",
-            "legalRepresentatives": {
-                "faculty": "Por documento privado No. --------------- del 06 de febrero de 2001, inscritoen esta Cámara de Comercio el 12 de febrero de 2001 con el No. 211 del LibroI, se designó a: CARGO NOMBREIDENTIFICACIÓN REPRESENTANTE ELENA PEREZ DELGADO C.C.36110054 LEGAL- PRESIDENTE",
-                "legalRepresentatives": [
-                    [
-                        {
-                            "documentNumber": "36110054",
-                            "documentType": "CC",
-                            "name": "Elena Perez Delgado",
-                            "role": "Representante Legal"
-                        }
-                    ]
-                ]
-            },
-            "organizationType": "SOCIEDAD ó PERSONA JURIDICA PRINCIPAL ó ESAL",
-            "reasonForCancellation": "ENTIDAD SIN ANIMO DE LUCRO",
-            "registrationNumber": "9000004106",
-            "renewalDate": "2025-02-18"
-        },
-        "economicActivities": [
-            {
-                "code": "9499",
-                "description": "Actividades de otras asociaciones n.c.p.",
-                "name": "ciiu_act_econ_pri"
-            },
-            {
-                "code": "",
-                "description": "",
-                "name": "ciiu_act_econ_sec"
-            },
-            {
-                "code": "",
-                "description": "",
-                "name": "ciiu3"
-            },
-            {
-                "code": "",
-                "description": "",
-                "name": "ciiu4"
-            }
-        ],
-        "establishmentOwner": []
-    },
-    "signature": {
-        "dateTime": "October 17, 2025 4:48 PM",
-        "message": "Certified by Verifik.co"
-    },
-    "id": "DMD09"
-}
-```
+We built this integration for businesses that need a fast, secure, and automated way to access complete business information for Colombian companies, partners, or vendors.
 
-Category: `EXTRANJERAS`
+## What does this API validate?
 
-```json
-{
-    "data": {
-        "commercialRegistry": {
-            "NIT": "900537723",
-            "acronym": null,
-            "businessName": "SAVE THE CHILDREN INTERNATIONAL SCI",
-            "commercialAddress": null,
-            "companyType": "LAS DEMÁS ORGANIZACIONES CIVILES,CORPORACIONES,FUNDACIONES ",
-            "email": null,
-            "enrollmentDate": "2012-06-06",
-            "idRm": "40090042398",
-            "lastRenewedYear": "2023",
-            "lastUpdatedDate": "2023-09-18",
-            "legalRepresentatives": {
-                "faculty": "Por Escritura Pública No. 3156 del 18 de mayo de 2016, de Notaría 62de Bogotá D.C., inscrita en esta Cámara de Comercio el 26 de mayo de2016 con el No. 00001174 del Libro V de las entidades extranjeras sinánimo de lucro, se designó a:.CARGO NOMBRE IDENTIFICACIÓN.Apoderado Maria Paula Martinez C.C. No. 52249963 Judicial Ong Villa Extranjera",
-                "legalRepresentatives": [
-                    [
-                        {
-                            "documentNumber": "52249963",
-                            "documentType": "CC",
-                            "name": "Maria Paula Martinez",
-                            "role": "Apoderado"
-                        },
-                        {
-                            "documentType": "No tiene identificación proporcionada.",
-                            "name": "Ong Villa Extranjera",
-                            "role": "Judicial"
-                        }
-                    ]
-                ]
-            },
-            "organizationType": "SOCIEDAD ó PERSONA JURIDICA PRINCIPAL ó ESAL",
-            "reasonForCancellation": "ENTIDAD SIN ANIMO DE LUCRO EXTRANJERAS",
-            "registrationNumber": "0090042398",
-            "renewalDate": "2023-06-09"
-        },
-        "economicActivities": [
-            {
-                "code": "8899",
-                "description": "Otras actividades de asistencia social sin alojamiento n.c.p.",
-                "name": "ciiu_act_econ_pri"
-            },
-            {
-                "code": "",
-                "description": "",
-                "name": "ciiu_act_econ_sec"
-            },
-            {
-                "code": "",
-                "description": "",
-                "name": "ciiu3"
-            },
-            {
-                "code": "",
-                "description": "",
-                "name": "ciiu4"
-            }
-        ],
-        "establishmentOwner": []
-    },
-    "signature": {
-        "dateTime": "October 17, 2025 4:51 PM",
-        "message": "Certified by Verifik.co"
-    },
-    "id": "GR1KS"
-}
-```
+Our API connects directly with official RUES records to validate:
 
-#### 409
+-   **Company Name & NIT Number**: Supports *Número de Identificación Tributaria* (NIT).
+-   **Complete Business Information**: Returns commercial registry data, economic activities, establishment owners, legal representatives, and more.
+-   **Multiple Categories**: Supports various business categories including RM (Commercial Registry), PROP (Proponents), RUNEOL, RNT, ESAL, RESAL, JUEGOS, and EXTRANJERAS.
+-   **Company Match**: Confirms that the company information matches the NIT number and provides comprehensive business details.
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n"
-}
-```
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing category\n"
-}
-```
-
-#### 404
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
----
+By verifying these details, you can be confident that the company you're dealing with is legitimate and properly registered, significantly lowering the risk of fraud and ensuring compliance.
 
 ## Common Use Cases
 
@@ -6590,6 +6570,16 @@ Our service is monitored 24/7 for availability and offers role-based access cont
 Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
 Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, and beyond.
 
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/co/rues-complete
+```
+
+- Query params: `category`, `documentNumber`, `documentType`
+
 ---
 
 <!-- DOC: background-check/ofac-background-check.mdx | https://docs.verifik.co/background-check/international/ofac-background-check.md -->
@@ -6605,6 +6595,10 @@ Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting 
 
 Check whether a person or entity appears on the U.S. Treasury Office of Foreign Assets Control (OFAC) Specially Designated Nationals (SDN) and Blocked Persons List using documentType + documentNumber, or directly by fullName.
 
+- U.S. Treasury OFAC SDN List
+- Supports ID lookup or direct fullName
+- Dates format: dd/mm/yyyy
+
 ### Headers
 
 | Name | Value | Required |
@@ -6617,8 +6611,8 @@ Check whether a person or entity appears on the U.S. Treasury Office of Foreign 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `documentType` | `string` | Conditional | — | The document type to resolve before screening (for example `CC`, `CURP`, `DNI`). See the Document Types guide for country-specific mandatory fields. |
-| `documentNumber` | `string` | Conditional | — | Document number to consult, without spaces or periods. Required when querying via `documentType`. |
-| `fullName` | `string` | Conditional | — | Instead of `documentType` and `documentNumber`, pass the full name of the person or business directly. |
+| `documentNumber` | `string` | Conditional | — | Document number to consult, without spaces or periods. Required when querying via `documentType`. Example: `80251972`. |
+| `fullName` | `string` | Conditional | — | Instead of `documentType` and `documentNumber`, pass the full name of the person or business directly. Example: `Mateo Verifik`. |
 
 Provide either `fullName` OR `documentType` + `documentNumber`. Any date parameters (date of birth or expedition date) must use `dd/mm/yyyy` format.
 
@@ -6729,6 +6723,28 @@ Underlying identity document could not be resolved.
 {
   "code": "NotFound",
   "message": "Record not found."
+}
+```
+
+#### 409 Missing Params
+
+Neither fullName nor documentType + documentNumber was supplied.
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "missing documentType\n. missing documentNumber\n"
+}
+```
+
+#### 409 Invalid Type
+
+Unsupported documentType value.
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "documentType must be one of: [DNIAR]"
 }
 ```
 

@@ -3,53 +3,34 @@
 > GET /v3/pe/vehiculo/placa によりナンバープレートからペルーの車両情報および技術諸元データ（technicalSheet）を取得します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/peru/vehicle-v3/
 
-### エンドポイント
+### Endpoint
 
-```
-GET https://api.verifik.co/v3/pe/vehiculo/placa
-```
+**GET** `https://api.verifik.co/v3/pe/vehiculo/placa`
 
-ペルー車両情報 v3 サービスは、ナンバープレート（**`plate`**）に基づき登録車両詳細および技術諸元 `technicalSheet`（`engine`、`performance`、全長・全幅・全高・ホイールベース・車両重量・燃料タンク・ドア数・乗車定員を含む `dimensions`）を返します。
+ペルー車両情報 v3 サービスは、ナンバープレート（plate）に基づき登録車両詳細および技術諸元 technicalSheet（engine、performance、全長・全幅・全高・ホイールベース・車両重量・燃料タンク・ドア数・乗車定員を含む dimensions）を返します。
 
-### ヘッダー (Headers)
+### Headers
 
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### パラメータ
+### Query Parameters
 
-| 名前    | 型     | 必須     | 説明                                                   | 例       |
-| ------- | ------ | -------- | ------------------------------------------------------ | -------- |
-| `plate` | string | **はい** | スペースやピリオドを含まない車両ナンバープレート。     | `ABC123` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | スペースやピリオドを含まない車両ナンバープレート。 Example: `ABC123`. |
 
-### リクエスト (Request)
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v3/pe/vehiculo/placa', {
-  params: { plate: 'ABC123' },
-  headers: { Accept: 'application/json', Authorization: 'Bearer <あなたのトークン>' },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {"Accept": "application/json", "Authorization": "Bearer <あなたのトークン>"}
-conn.request("GET", "/v3/pe/vehiculo/placa?plate=ABC123", headers=headers)
-print(conn.getresponse().read().decode("utf-8"))
-```
-
-### レスポンス (Response)
+### Sample Responses
 
 #### 200
 
@@ -62,7 +43,9 @@ print(conn.getresponse().read().decode("utf-8"))
     "engineSerial": "EN000001",
     "model": "COROLLA XLI",
     "office": "LIMA",
-    "owners": ["SANDBOX OWNER"],
+    "owners": [
+      "SANDBOX OWNER"
+    ],
     "plate": "ABC10001",
     "serial": "CH000001",
     "status": "EN CIRCULACION",
@@ -119,3 +102,13 @@ print(conn.getresponse().read().decode("utf-8"))
 
 - 一致する技術データがない場合、`technicalSheet`（`dimensions`：`length`、`width`、`height`、`wheelbase`、`curbWeight`、`fuelTank`、`doors`、`occupants`）は `null` または部分的に返却されることがあります。
 - **サンドボックスモード**では、`ABC10001`–`ABC10010` などのナンバーで安定したデモプロフィールが返されます。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/pe/vehiculo/placa
+```
+
+- Query params: `plate`

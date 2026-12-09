@@ -1,22 +1,74 @@
 # 🇨🇴 コロンビア — 外国人 CE（Cédula de Extranjería）
 
 > Migración Colombia の CE を照会します。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/colombia-ce/
-### エンドポイント
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/co/foreigner-id/ce`
+
+documentNumber と発行日 expeditionDate（DD/MM/YYYY）で照会します。同じフィールドの POST JSON にも対応します。
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | CE 番号、数字のみ。コロンビアでは通常 6–7 桁。例：712046、1156043。 Example: `987654321`. |
+| `expeditionDate` | `string` | Yes | — | 発行日 DD/MM/YYYY（例：15/06/2020）。書類と一致させる。 |
+
+### Example Query
+
+```json
+{
+  "documentNumber": "987654321",
+  "expeditionDate": "15/06/2020"
+}
 ```
-GET https://api.verifik.co/v2/co/foreigner-id/ce
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentType": "CE",
+    "documentNumber": "987654321",
+    "status": "VIGENTE",
+    "fullName": "MARIA EJEMPLO PEREZ"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "April 20, 2026 10:00 AM"
+  },
+  "id": "CE01A"
+}
 ```
 
-**`documentNumber`** と発行日 **`expeditionDate`**（`DD/MM/YYYY`）で照会します。同じフィールドの **`POST`** JSON にも対応します。
+#### 404
 
-### ヘッダー(Headers)
+```json
+{
+  "code": "NotFound",
+  "message": "Record not found."
+}
+```
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+#### 409
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "expeditionDate must be a valid date in DD/MM/YYYY format"
+}
+```
 
 ### 書類要件
 
@@ -29,82 +81,18 @@ GET https://api.verifik.co/v2/co/foreigner-id/ce
 
 一覧比較：[身分証明書ガイド](/verifik-ja/identity-validation/colombia/colombia-identity-documents-guide)。
 
-### パラメータ(Parameters)
-
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentNumber` | string | yes | CE 番号、**数字のみ**。コロンビアでは通常 **6–7 桁**。例：`712046`、`1156043`。 |
-| `expeditionDate` | string | yes | 発行日 **`DD/MM/YYYY`**（例：`15/06/2020`）。書類と一致させる。 |
-
-### リクエスト(Request)
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/foreigner-id/ce", {
-	params: { documentNumber: "987654321", expeditionDate: "15/06/2020" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/foreigner-id/ce"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "987654321", "expeditionDate": "15/06/2020"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### レスポンス(Response)
-
-#### 200
-
-```json
-{
-	"data": {
-		"documentType": "CE",
-		"documentNumber": "987654321",
-		"status": "VIGENTE",
-		"fullName": "MARIA EJEMPLO PEREZ"
-	},
-	"signature": {
-		"message": "Certified by Verifik.co",
-		"dateTime": "April 20, 2026 10:00 AM"
-	},
-	"id": "CE01A"
-}
-```
-
-#### 404
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-#### 409
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "expeditionDate must be a valid date in DD/MM/YYYY format"
-}
-```
-
 ### 備考(Notes)
 
 - 日付は **`DD/MM/YYYY`** 形式です。
 - **`GET`** / **`POST`** は同じ処理です。
 - 上流の都合で **404** / **500** になる場合があります。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/foreigner-id/ce
+```
+
+- Query params: `documentNumber`, `expeditionDate`

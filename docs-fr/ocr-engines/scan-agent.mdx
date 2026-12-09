@@ -1,8 +1,9 @@
 ---
 id: scan-agent
-title: Scan Agent (SmartScan)
+title: Scan Agent
 description: SmartScan OCR agent endpoint (POST /v2/ocr/scan-agent) with optional Colombian cédula PDF417 barcode validation on document extractions.
 slug: /ocr-engines/scan-agent
+hide_table_of_contents: true
 keywords:
   - v2/ocr/scan-agent
   - /v2/ocr/scan-agent
@@ -20,33 +21,43 @@ keywords:
   - barcodeValidation
 ---
 
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Scan Agent (SmartScan)
+# Scan Agent
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ocr/scan-agent"
+	title="Scan Agent"
+	summary="SmartScan OCR agent endpoint (POST /v2/ocr/scan-agent) with optional Colombian cédula PDF417 barcode validation on document extractions."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	bodyParams={[
+		{
+			"name": "colombianBarcodeValidation",
+			"type": "boolean",
+			"required": false,
+			"description": "When true, runs Colombian cédula PDF417 barcode anti-fraud validation on the rear capture to detect altered or counterfeit cards, attaching results under OCRExtraction.barcodeValidation. If omitted, the project flow’s colombianBarcodeValidation setting applies."
+		}
+	]}
+/>
 
 **Scan Agent** is the SmartScan OCR entry point used by trained project flows to extract structured fields from identity documents. It complements [Scan Prompt](/ocr-engines/scan-prompt) (flexible prompts) and [Scan Studio](/ocr-engines/scan-studio) (trained models).
-
-### Endpoint
-
-```
-POST https://api.verifik.co/v2/ocr/scan-agent
-```
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-Exact fields depend on your **project flow** configuration (document type, sides to capture, and validation steps). Typical payloads include document images (`image`, `backImage`, or flow-specific keys) and a `projectFlow` identifier.
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `colombianBarcodeValidation` | boolean | No | When `true`, runs [Colombian cédula PDF417 barcode](/identity-validation/colombia/colombian-cedula-barcode) anti-fraud validation on the rear capture to detect altered or counterfeit cards, attaching results under `OCRExtraction.barcodeValidation`. If omitted, the project flow’s **`colombianBarcodeValidation`** setting applies. |
 
 ### Colombian barcode validation {#colombian-barcode-validation}
 
@@ -124,3 +135,16 @@ SmartEnroll scans linked to an app registration use the account, project, and fl
 - Barcode validation requires a clear **rear** image; front-only uploads skip or mark the barcode step **`unreadable`**.
 - Credit usage follows your **SmartScan / smartENROLL** feature configuration (client panel or Postman). See [Smart Scan overview](/smart-scan).
 - Hosted document capture can also run barcode validation when the project enables it — see [App registration document validation](/resources/document-validations/create-an-app-registration-document-validation#colombian-cedula-barcode).
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/ocr/scan-agent
+```
+
+- Body params: `colombianBarcodeValidation`
+
+</details>

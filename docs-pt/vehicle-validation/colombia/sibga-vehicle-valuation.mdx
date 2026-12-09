@@ -4,6 +4,7 @@ title: SIBGA - Avaliação comercial do veículo
 description: Valor comercial oficial do Ministerio de Transporte (SIBGA) para uma placa colombiana, homologado automaticamente a partir do RUNT.
 sidebar_label: SIBGA - Avaliação comercial do veículo
 slug: /vehicle-validation/colombia/sibga-vehicle-valuation
+hide_table_of_contents: true
 keywords:
   - colombia_api_vehicle_valuation_sibga
   - v2/co/sibga/valuation
@@ -11,6 +12,9 @@ keywords:
   - avaliação comercial SIBGA
   - api.verifik.co/v2/co/sibga/valuation
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -22,12 +26,243 @@ export const structuredData = {
 	keywords: "SIBGA Colômbia, valor comercial, RUNT, API Verifik, GET /v2/co/sibga/valuation",
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # SIBGA - Avaliação comercial do veículo
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/sibga/valuation"
+	title="SIBGA - Avaliação comercial do veículo"
+	summary="Envie plate como parâmetro de consulta. documentType e documentNumber são opcionais e devem ser enviados juntos. period é o ano tributável, de 2016 até o ano corrente, e assume o ano corrente se for omitido. A resposta inclui o valor comercial, a tabela por ano-modelo, o registro SIBGA homologado e um sinal de revisão quando uma pessoa…"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "plate",
+			"type": "string",
+			"required": true,
+			"description": "Placa colombiana, 5–9 caracteres alfanuméricos.",
+			"example": "CUT984"
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "Tipo de documento do proprietário. Um de CC, CE, PA, NIT. Obrigatório junto com documentNumber.",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": false,
+			"description": "Número do documento do proprietário, sem espaços nem pontuação. Obrigatório junto com documentType.",
+			"example": "63535790"
+		},
+		{
+			"name": "period",
+			"type": "number",
+			"required": false,
+			"description": "Ano tributável, de 2016 até o ano corrente. Se omitido, usa-se o ano corrente.",
+			"example": "2026"
+		}
+	]}
+	sampleQuery={{"plate":"CUT984","documentType":"CC","documentNumber":"63535790","period":"2026"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"plate": "CUT984",
+					"period": 2026,
+					"model": 2012,
+					"valuation": {
+						"commercialValue": 12180000,
+						"currency": "COP",
+						"period": 2026,
+						"model": 2012
+					},
+					"valuesByModel": [
+						{
+							"model": 2025,
+							"commercialValue": 45200000
+						},
+						{
+							"model": 2012,
+							"commercialValue": 12180000
+						},
+						{
+							"model": 2001,
+							"commercialValue": 6100000
+						}
+					],
+					"matched": {
+						"avalId": "63441603",
+						"vehicleType": {
+							"id": "1",
+							"name": "AUTOMOVILES"
+						},
+						"vehicleClass": {
+							"id": "1",
+							"name": "AUTOMOVIL"
+						},
+						"brand": {
+							"id": "128",
+							"name": "KIA"
+						},
+						"line": {
+							"id": "26457",
+							"name": "RIO UB EX"
+						},
+						"cylinderCapacity": "1400",
+						"score": 1
+					},
+					"confidence": {
+						"overall": "exact",
+						"line": {
+							"score": 1,
+							"tier": "exact"
+						},
+						"brand": {
+							"score": 1,
+							"tier": "exact"
+						},
+						"vehicleClass": {
+							"score": 1,
+							"tier": "exact"
+						}
+					},
+					"needsReview": false,
+					"reviewReason": null,
+					"alternatives": [],
+					"certificateUrl": "https://web.mintransporte.gov.co/Sibga/Home/GenerarCertificado?id=63441603&modelo=2012&periodo=2026",
+					"runtSource": {
+						"plate": "CUT984",
+						"marca": "KIA",
+						"linea": "RIO UB EX",
+						"modelo": "2012",
+						"cilindraje": "1396",
+						"claseVehiculo": "AUTOMOVIL",
+						"tipoServicio": "Particular"
+					},
+					"source": "SIBGA"
+				},
+				"signature": {
+					"dateTime": "October 9, 2026 5:00 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "ABCDE"
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200 (sem avaliação)",
+			"body": {
+				"data": {
+					"plate": "QTO942",
+					"period": 2026,
+					"model": 2026,
+					"valuation": null,
+					"valuesByModel": [
+						{
+							"model": 2025,
+							"commercialValue": 180000000
+						}
+					],
+					"matched": {
+						"avalId": "94222603",
+						"vehicleType": {
+							"id": "5",
+							"name": "ELECTRICOS"
+						},
+						"vehicleClass": {
+							"id": "726",
+							"name": "AUTOMOVIL"
+						},
+						"brand": {
+							"id": "223",
+							"name": "TESLA"
+						},
+						"line": {
+							"id": "47175",
+							"name": "MODEL Y"
+						},
+						"cylinderCapacity": null,
+						"score": 0.925
+					},
+					"confidence": {
+						"overall": "high",
+						"line": {
+							"score": 0.95,
+							"tier": "high"
+						},
+						"brand": {
+							"score": 1,
+							"tier": "exact"
+						},
+						"vehicleClass": {
+							"score": 0.8,
+							"tier": "high"
+						}
+					},
+					"needsReview": true,
+					"reviewReason": "model_not_valued_in_period",
+					"alternatives": [],
+					"certificateUrl": null,
+					"runtSource": {
+						"plate": "QTO942",
+						"marca": "TESLA",
+						"linea": "MODELO Y",
+						"modelo": "2026",
+						"claseVehiculo": "CAMIONETA"
+					},
+					"source": "SIBGA"
+				},
+				"signature": {
+					"dateTime": "October 9, 2026 5:00 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "ABCDE"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record_not_found"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "\"plate\" is required"
+			}
+		}
+	]}
+/>
 
 Devolve o valor comercial oficial do **Ministerio de Transporte (SIBGA)** para um veículo colombiano. A Verifik consulta a placa no **RUNT** e homologa marca, linha, classe, combustível e cilindrada com o catálogo SIBGA. Não é preciso manter uma tabela de equivalências.
 
@@ -49,200 +284,6 @@ Use para subscrição de seguros, crédito e avaliação de frotas quando a base
 
 ## Referência da API
 
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/sibga/valuation
-```
-
-Envie **`plate`** como parâmetro de consulta. **`documentType`** e **`documentNumber`** são opcionais e devem ser enviados juntos. **`period`** é o ano tributável, de **2016** até o ano corrente, e assume o ano corrente se for omitido. A resposta inclui o valor comercial, a tabela por ano-modelo, o registro SIBGA homologado e um sinal de revisão quando uma pessoa deve confirmar o resultado.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `plate` | string | Sim | Placa colombiana, **5–9** caracteres alfanuméricos. | `CUT984` |
-| `documentType` | string | Não | Tipo de documento do proprietário. Um de **`CC`**, **`CE`**, **`PA`**, **`NIT`**. Obrigatório junto com `documentNumber`. | `CC` |
-| `documentNumber` | string | Não | Número do documento do proprietário, sem espaços nem pontuação. Obrigatório junto com `documentType`. | `63535790` |
-| `period` | number | Não | Ano tributável, de **2016** até o ano corrente. Se omitido, usa-se o ano corrente. | `2026` |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/sibga/valuation", {
-	params: {
-		plate: "CUT984",
-		documentType: "CC",
-		documentNumber: "63535790",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/sibga/valuation"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "CUT984", "documentType": "CC", "documentNumber": "63535790"}
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"plate": "CUT984",
-		"period": 2026,
-		"model": 2012,
-		"valuation": {
-			"commercialValue": 12180000,
-			"currency": "COP",
-			"period": 2026,
-			"model": 2012
-		},
-		"valuesByModel": [
-			{ "model": 2025, "commercialValue": 45200000 },
-			{ "model": 2012, "commercialValue": 12180000 },
-			{ "model": 2001, "commercialValue": 6100000 }
-		],
-		"matched": {
-			"avalId": "63441603",
-			"vehicleType": { "id": "1", "name": "AUTOMOVILES" },
-			"vehicleClass": { "id": "1", "name": "AUTOMOVIL" },
-			"brand": { "id": "128", "name": "KIA" },
-			"line": { "id": "26457", "name": "RIO UB EX" },
-			"cylinderCapacity": "1400",
-			"score": 1
-		},
-		"confidence": {
-			"overall": "exact",
-			"line": { "score": 1, "tier": "exact" },
-			"brand": { "score": 1, "tier": "exact" },
-			"vehicleClass": { "score": 1, "tier": "exact" }
-		},
-		"needsReview": false,
-		"reviewReason": null,
-		"alternatives": [],
-		"certificateUrl": "https://web.mintransporte.gov.co/Sibga/Home/GenerarCertificado?id=63441603&modelo=2012&periodo=2026",
-		"runtSource": {
-			"plate": "CUT984",
-			"marca": "KIA",
-			"linea": "RIO UB EX",
-			"modelo": "2012",
-			"cilindraje": "1396",
-			"claseVehiculo": "AUTOMOVIL",
-			"tipoServicio": "Particular"
-		},
-		"source": "SIBGA"
-	},
-	"signature": {
-		"dateTime": "October 9, 2026 5:00 PM",
-		"message": "Certified by Verifik.co"
-	},
-	"id": "ABCDE"
-}
-```
-
-  </TabItem>
-  <TabItem value="200-unvalued" label="200 (sem avaliação)">
-
-```json
-{
-	"data": {
-		"plate": "QTO942",
-		"period": 2026,
-		"model": 2026,
-		"valuation": null,
-		"valuesByModel": [
-			{ "model": 2025, "commercialValue": 180000000 }
-		],
-		"matched": {
-			"avalId": "94222603",
-			"vehicleType": { "id": "5", "name": "ELECTRICOS" },
-			"vehicleClass": { "id": "726", "name": "AUTOMOVIL" },
-			"brand": { "id": "223", "name": "TESLA" },
-			"line": { "id": "47175", "name": "MODEL Y" },
-			"cylinderCapacity": null,
-			"score": 0.925
-		},
-		"confidence": {
-			"overall": "high",
-			"line": { "score": 0.95, "tier": "high" },
-			"brand": { "score": 1, "tier": "exact" },
-			"vehicleClass": { "score": 0.8, "tier": "high" }
-		},
-		"needsReview": true,
-		"reviewReason": "model_not_valued_in_period",
-		"alternatives": [],
-		"certificateUrl": null,
-		"runtSource": {
-			"plate": "QTO942",
-			"marca": "TESLA",
-			"linea": "MODELO Y",
-			"modelo": "2026",
-			"claseVehiculo": "CAMIONETA"
-		},
-		"source": "SIBGA"
-	},
-	"signature": {
-		"dateTime": "October 9, 2026 5:00 PM",
-		"message": "Certified by Verifik.co"
-	},
-	"id": "ABCDE"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record_not_found"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "\"plate\" is required"
-}
-```
-
-  </TabItem>
-</Tabs>
-
 ### Notes
 
 - O código do AppFeature é **`colombia_api_vehicle_valuation_sibga`**.
@@ -251,3 +292,16 @@ print(response.json())
 - Classes não suportadas, como um semirreboque, devolvem **404**.
 - No sandbox, as placas **`AA123BA`–`AA123BF`**, **`AA123BH`** e **`AA123BI`** devolvem veículos distintos com valor. **`AA123BG`** devolve **200** com `reviewReason: model_not_valued_in_period`. **`AA123BJ`** e **`ERR40401`** devolvem **404**. O documento **`90040401`** devolve **404** e **`90050001`** devolve **500**.
 - Consultas RUNT relacionadas: [veículo por placa](/verifik-pt/vehicle-validation/colombia/runt-vehicle-by-plate) e [veículo somente pela placa](/verifik-pt/vehicle-validation/colombia/runt-vehicle-by-plate-only).
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/sibga/valuation
+```
+
+- Query params: `plate`, `documentType`, `documentNumber`, `period`
+
+</details>

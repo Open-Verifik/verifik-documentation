@@ -5,57 +5,32 @@
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/ar/buenos-aires/technical-inspection
-```
+**GET** `https://api.verifik.co/v2/ar/buenos-aires/technical-inspection`
 
 Utiliza este endpoint para consultar el historial de inspección técnica vehicular en Buenos Aires por placa. La respuesta devuelve registros con identificadores de verificación, fechas de verificación y vencimiento, tipo de resultado, número de oblea, comentarios, marca y modelo del vehículo, y nombre de la planta de inspección.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre | Tipo | Requerido | Descripción |
-| ---- | ---- | -------- | ----------- |
-| `plate` | string | **Yes** | Formato Mercosur `AA-123-BB` (envíe `AA123BB`, sin espacios ni signos de puntuación). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Formato Mercosur AA-123-BB (envíe AA123BB, sin espacios ni signos de puntuación). |
 
-### Solicitud
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v2/ar/buenos-aires/technical-inspection', {
-  params: { plate: 'AA123BB' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-
-console.log(data);
+```json
+{
+  "plate": "AA123BB"
+}
 ```
 
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/ar/buenos-aires/technical-inspection"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "AA123BB"}
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -133,3 +108,13 @@ print(response.json())
 
 - Este endpoint está limitado a registros de inspección técnica de Buenos Aires.
 - Los campos de fecha se normalizan cuando la fuente devuelve un valor día/mes/año reconocible.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/buenos-aires/technical-inspection
+```
+
+- Query params: `plate`

@@ -1,125 +1,36 @@
 # Smart Report 삭제
 
 > 인증된 클라이언트에 속한 SmartReport를 삭제하고 삭제된 문서를 반환받습니다.
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/smart-reports/delete-a-smart-report/
-인증된 클라이언트에 속한 `SmartReport` 레코드를 삭제합니다. 성공 시 API는 `{ "data": ... }` 안에 삭제된 `SmartReport` 문서를 반환합니다.
 
-리포트 ID가 없거나 다른 클라이언트에 속한 경우, 이 엔드포인트는 `404 Not Found`(`{ "message": "not_found", "code": "NotFound" }`)를 반환합니다. 리포트를 삭제하면 `SmartReport` 문서만 제거되며 기반이 되는 `SmartBatch` 검증 데이터는 삭제되지 않습니다.
+### Endpoint
 
-### 엔드포인트
+**DELETE** `https://api.verifik.co/v2/smart-reports/{id}`
 
-```
-DELETE https://api.verifik.co/v2/smart-reports/{id}
-```
+이 엔드포인트는 본인의 클라이언트별 Authorization: Bearer 를 사용하여 Smart-Agent 프록시(https://ai.verifik.co/v2/smart-reports/{id})를 통해서도 호출할 수 있습니다. 공유 x402 실행은 403 Forbidden으로 차단됩니다.
 
-이 엔드포인트는 본인의 클라이언트별 `Authorization: Bearer `를 사용하여 Smart-Agent 프록시(`https://ai.verifik.co/v2/smart-reports/{id}`)를 통해서도 호출할 수 있습니다. 공유 x402 실행은 `403 Forbidden`으로 차단됩니다.
+### Headers
 
-### 헤더
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| 이름            | 값                     | 설명                                     |
-| --------------- | ---------------------- | ---------------------------------------- |
-| `Content-Type`  | `application/json`     | 요청 페이로드 형식.                      |
-| `Authorization` | `Bearer ` | 클라이언트 범위 JWT (`authUser.clientId`). |
+### Path Parameters
 
-### 매개변수
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | 삭제할 SmartReport ObjectId. |
 
-| 이름 | 타입   | 필수   | 설명 |
-| ---- | ------ | ------ | ---- |
-| `id` | string | **예** | 삭제할 `SmartReport` ObjectId. |
+### Example Path Parameters
 
-### 요청
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const id = "6801a2b3c4d5e6f7a8b9c0d1";
-  const { data } = await axios.delete(`https://api.verifik.co/v2/smart-reports/${id}`, {
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-    },
-  });
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$id = "6801a2b3c4d5e6f7a8b9c0d1";
-$ch = curl_init("https://api.verifik.co/v2/smart-reports/" . $id);
-curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-report_id = "6801a2b3c4d5e6f7a8b9c0d1"
-url = f"https://api.verifik.co/v2/smart-reports/{report_id}"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-response = requests.delete(url, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	id := "6801a2b3c4d5e6f7a8b9c0d1"
-	req, _ := http.NewRequest("DELETE", "https://api.verifik.co/v2/smart-reports/"+id, nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X DELETE "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### 응답
+### Sample Responses
 
 #### 200 OK
 
@@ -176,14 +87,9 @@ curl -X DELETE "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1
 }
 ```
 
-#### 422
+인증된 클라이언트에 속한 `SmartReport` 레코드를 삭제합니다. 성공 시 API는 `{ "data": ... }` 안에 삭제된 `SmartReport` 문서를 반환합니다.
 
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+리포트 ID가 없거나 다른 클라이언트에 속한 경우, 이 엔드포인트는 `404 Not Found`(`{ "message": "not_found", "code": "NotFound" }`)를 반환합니다. 리포트를 삭제하면 `SmartReport` 문서만 제거되며 기반이 되는 `SmartBatch` 검증 데이터는 삭제되지 않습니다.
 
 ### 참고 사항
 
@@ -198,3 +104,13 @@ curl -X DELETE "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1
 - [SmartReports 웹훅](/verifik-ko/resources/smart-reports-webhooks)
 - [Smart Report 목록 조회](/verifik-ko/smart-reports/list-smart-reports)
 - [Smart Report 생성](/verifik-ko/smart-reports/create-a-smart-report)
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/smart-reports/{id}
+```
+
+- Path params: `id`

@@ -1,127 +1,36 @@
 # Smart Batch のコストを見積もる
 
 > バッチ実行前にステップごとのクレジットコスト、保留行数、利用可能残高、不足分を事前確認します。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/smart-reports/estimate-smart-batch-cost/
-`SmartBatch` 上に残っている終了状態ではないすべての行について、実行前のクレジット見積もりを計算します。レスポンスでは、バッチの `BatchConfiguration` で有効になっているステップごとの内訳を示し、予測コストとクライアントアカウントの利用可能クレジット残高を比較します。
 
-このエンドポイントを呼び出してもカタログ照会は実行されず、クレジットも一切消費されません。
+### Endpoint
 
-### エンドポイント
+**GET** `https://api.verifik.co/v2/smart-batches/{id}/estimate`
 
-```text
-GET https://api.verifik.co/v2/smart-batches/{id}/estimate
-```
+このエンドポイントは、クライアント単位の Authorization: Bearer  を使用することで Smart-Agent プロキシ（https://ai.verifik.co/v2/smart-batches/{id}/estimate）経由でもアクセスできます。共有 x402 実行は 403 Forbidden でブロックされます。
 
-このエンドポイントは、クライアント単位の `Authorization: Bearer ` を使用することで Smart-Agent プロキシ（`https://ai.verifik.co/v2/smart-batches/{id}/estimate`）経由でもアクセスできます。共有 x402 実行は `403 Forbidden` でブロックされます。
+### Headers
 
-### ヘッダー
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| 名前 | 値 | 説明 |
-| --------------- | ---------------------- | ---------------------------------------- |
-| `Content-Type` | `application/json` | リクエストペイロード形式。 |
-| `Authorization` | `Bearer ` | クライアントスコープの JWT（`authUser.clientId`）。 |
+### Path Parameters
 
-### パラメータ
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | 見積もり対象の SmartBatch ObjectId。 |
 
-| 名前 | 型 | 必須 | 説明 |
-| ---- | ------ | ---- | ----------- |
-| `id` | string | はい | 見積もり対象の `SmartBatch` ObjectId。 |
+### Example Path Parameters
 
-### リクエスト
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-  const { data } = await axios.get(`https://api.verifik.co/v2/smart-batches/${batchId}/estimate`, {
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-    },
-  });
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches/" . $batchId . "/estimate");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-batch_id = "6801a2b3c4d5e6f7a8b9c0d3"
-url = f"https://api.verifik.co/v2/smart-batches/{batch_id}/estimate"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-response = requests.get(url, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	batchID := "6801a2b3c4d5e6f7a8b9c0d3"
-
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/smart-batches/"+batchID+"/estimate", nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/estimate" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200 OK
 
@@ -190,14 +99,9 @@ curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/es
 }
 ```
 
-#### 422
+`SmartBatch` 上に残っている終了状態ではないすべての行について、実行前のクレジット見積もりを計算します。レスポンスでは、バッチの `BatchConfiguration` で有効になっているステップごとの内訳を示し、予測コストとクライアントアカウントの利用可能クレジット残高を比較します。
 
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+このエンドポイントを呼び出してもカタログ照会は実行されず、クレジットも一切消費されません。
 
 ### 補足
 
@@ -213,3 +117,13 @@ curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/es
 - [Smart Report を実行する](/verifik-ja/smart-reports/run-a-smart-report)
 - [Smart Batch を開始する](/verifik-ja/smart-reports/start-a-smart-batch)
 - [Smart Batch の進捗を取得する](/verifik-ja/smart-reports/get-smart-batch-progress)
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-batches/{id}/estimate
+```
+
+- Path params: `id`

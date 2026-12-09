@@ -1,84 +1,59 @@
 # Actualizar Política de Retención de Cuenta
 
 > Configura los modos de almacenamiento y retención predeterminados para toda tu cuenta Verifik
-
 > Canonical docs: https://docs.verifik.co/verifik-es/resources/data-retention/update-client-retention-policy/
+
 ### Endpoint
 
-```http
-PUT https://api.verifik.co/v2/client-settings/data
-```
+**PUT** `https://api.verifik.co/v2/client-settings/data`
 
-Actualiza la política global de retención de datos en `ClientSettings.data`. Todos los proyectos y flujos heredan esta configuración salvo que definan una sobrescritura explícita.
+Actualiza la política global de retención de datos en ClientSettings.data. Todos los proyectos y flujos heredan esta configuración salvo que definan una sobrescritura explícita.
 
 ### Headers
 
-| Nombre | Valor |
-| :--- | :--- |
-| `Content-Type` | `application/json` |
-| `Authorization` | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Cuerpo de la solicitud
+### Body Parameters
 
-| Nombre | Tipo | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `mode` | `string` | No | Modo predeterminado (`store`, `ephemeral`, `none`) |
-| `types` | `object` | No | Reglas granulares para `documentImages`, `faceImages`, `ocrExtraction` y `documentLiveness` |
-| `webhookHoldHours` | `number` | No | Horas de retención para webhooks (`24` a `72`) |
-| `allowManualDelete` | `boolean` | No | Habilita o deshabilita las rutas de borrado manual |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `mode` | `string` | No | — | Modo predeterminado (store, ephemeral, none) |
+| `types` | `object` | No | — | Reglas granulares para documentImages, faceImages, ocrExtraction y documentLiveness |
+| `webhookHoldHours` | `number` | No | — | Horas de retención para webhooks (24 a 72) |
+| `allowManualDelete` | `boolean` | No | — | Habilita o deshabilita las rutas de borrado manual Example: `true`. |
 
-### Solicitud
+### Example Request Body
 
-#### Node.js
-
-```javascript
-const res = await fetch("https://api.verifik.co/v2/client-settings/data", {
-  method: "PUT",
-  headers: {
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    "Content-Type": "application/json",
+```json
+{
+  "mode": "store",
+  "types": {
+    "documentImages": {
+      "mode": "store",
+      "retentionHours": 720
+    },
+    "faceImages": {
+      "mode": "ephemeral",
+      "retentionHours": null
+    },
+    "ocrExtraction": {
+      "mode": "store",
+      "retentionHours": null
+    },
+    "documentLiveness": {
+      "mode": "none",
+      "retentionHours": null
+    }
   },
-  body: JSON.stringify({
-    mode: "store",
-    types: {
-      documentImages: { mode: "store", retentionHours: 720 },
-      faceImages: { mode: "ephemeral", retentionHours: null },
-      ocrExtraction: { mode: "store", retentionHours: null },
-      documentLiveness: { mode: "none", retentionHours: null },
-    },
-    webhookHoldHours: 24,
-    allowManualDelete: true,
-  }),
-});
-console.log(await res.json());
+  "webhookHoldHours": 24,
+  "allowManualDelete": true
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/client-settings/data"
-headers = {
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}",
-    "Content-Type": "application/json",
-}
-payload = {
-    "mode": "store",
-    "types": {
-        "documentImages": {"mode": "store", "retentionHours": 720},
-        "faceImages": {"mode": "ephemeral", "retentionHours": None},
-        "ocrExtraction": {"mode": "store", "retentionHours": None},
-        "documentLiveness": {"mode": "none", "retentionHours": None},
-    },
-    "webhookHoldHours": 24,
-    "allowManualDelete": True,
-}
-
-print(requests.put(url, json=payload, headers=headers).json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -87,10 +62,22 @@ print(requests.put(url, json=payload, headers=headers).json())
   "data": {
     "mode": "store",
     "types": {
-      "documentImages": { "mode": "store", "retentionHours": 720 },
-      "faceImages": { "mode": "ephemeral", "retentionHours": null },
-      "ocrExtraction": { "mode": "store", "retentionHours": null },
-      "documentLiveness": { "mode": "none", "retentionHours": null }
+      "documentImages": {
+        "mode": "store",
+        "retentionHours": 720
+      },
+      "faceImages": {
+        "mode": "ephemeral",
+        "retentionHours": null
+      },
+      "ocrExtraction": {
+        "mode": "store",
+        "retentionHours": null
+      },
+      "documentLiveness": {
+        "mode": "none",
+        "retentionHours": null
+      }
     },
     "webhookHoldHours": 24,
     "allowManualDelete": true
@@ -106,3 +93,13 @@ print(requests.put(url, json=payload, headers=headers).json())
   "code": "BadRequest"
 }
 ```
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+PUT https://api.verifik.co/v2/client-settings/data
+```
+
+- Body params: `mode`, `types`, `webhookHoldHours`, `allowManualDelete`

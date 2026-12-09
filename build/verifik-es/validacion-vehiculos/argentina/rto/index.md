@@ -5,57 +5,32 @@
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/ar/rto
-```
+**GET** `https://api.verifik.co/v2/ar/rto`
 
 Utiliza este endpoint para consultar registros de inspección RTO argentinos por placa. La respuesta incluye resultado de inspección, tipo de inspección, fechas de inspección y vencimiento, certificado, categoría de escalabilidad, centro de inspección y tipo de alerta.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre | Tipo | Requerido | Descripción |
-| ---- | ---- | -------- | ----------- |
-| `plate` | string | **Yes** | Formato Mercosur `AA-123-BB` (envíe `AA123BB`, sin espacios ni signos de puntuación). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Formato Mercosur AA-123-BB (envíe AA123BB, sin espacios ni signos de puntuación). |
 
-### Solicitud
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v2/ar/rto', {
-  params: { plate: 'AA123BB' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-
-console.log(data);
+```json
+{
+  "plate": "AA123BB"
+}
 ```
 
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/ar/rto"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "AA123BB"}
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -132,3 +107,13 @@ print(response.json())
 
 - Los campos de fecha se normalizan cuando la fuente devuelve un valor día/mes/año reconocible.
 - Los registros RTO se devuelven como un array `inspections` para manejar múltiples registros por placa.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/rto
+```
+
+- Query params: `plate`

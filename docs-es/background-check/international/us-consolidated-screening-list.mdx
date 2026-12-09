@@ -4,6 +4,7 @@ title: Estados Unidos — Lista Consolidada de Selección (CSL)
 description: Consulta consolidada de las 11 listas de restricciones comerciales, embargos y control de exportaciones de los Departamentos de Comercio, Estado y Tesoro de los Estados Unidos.
 sidebar_label: 🇺🇸 EE. UU. — Lista Consolidada (CSL)
 slug: /background-check/international/us-consolidated-screening-list
+hide_table_of_contents: true
 keywords:
   - v2/csl
   - /v2/csl
@@ -16,10 +17,127 @@ keywords:
   - control de exportaciones
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Estados Unidos — Lista Consolidada de Selección (CSL)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/csl"
+	title="Estados Unidos — Lista Consolidada de Selección (CSL)"
+	summary="Consulta consolidada de las 11 listas de restricciones comerciales, embargos y control de exportaciones de los Departamentos de Comercio, Estado y Tesoro de los Estados Unidos."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato de respuesta JSON"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "Token JWT de autenticación en Verifik"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "fullName",
+			"type": "string",
+			"required": "conditional",
+			"description": "Nombre completo o razón social de la entidad a consultar (ej. \"Aeroflot Russian Airlines\"). Obligatorio si no se incluye documentNumber.",
+			"example": "Aeroflot Russian Airlines"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "Identificador fiscal, registro mercantil o número de pasaporte de la contraparte. Obligatorio si no se incluye fullName."
+		}
+	]}
+	sampleQuery={{"fullName":"Aeroflot Russian Airlines"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Encontrado en Lista CSL)",
+			"body": {
+				"data": {
+					"fullName": "AEROFLOT RUSSIAN AIRLINES",
+					"firstName": "AEROFLOT RUSSIAN",
+					"lastName": "AIRLINES",
+					"arrayName": [
+						"AEROFLOT",
+						"RUSSIAN",
+						"AIRLINES"
+					],
+					"foundInCSL": true,
+					"details": {
+						"id": "csl-bis-denied-aeroflot",
+						"name": "PJSC Aeroflot Russian Airlines",
+						"schema": "Company",
+						"aliases": [
+							"Aeroflot"
+						],
+						"countries": [
+							"Russia"
+						],
+						"addresses": [
+							"Arbat Street 10, Moscow, Russia"
+						],
+						"identifiers": [
+							"OGRN 1027700092661"
+						],
+						"sanctions": "Export Privileges Denied",
+						"programs": [
+							"BIS Denied Persons List (DPL)"
+						],
+						"firstSeen": "2022-04-07",
+						"lastSeen": "2026-10-30"
+					}
+				},
+				"signature": {
+					"dateTime": "2026-10-30 18:30:00",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200 (Sin Restricciones / Registro Limpio)",
+			"body": {
+				"data": {
+					"fullName": "MATEO VERIFIK",
+					"firstName": "MATEO",
+					"lastName": "VERIFIK",
+					"arrayName": [
+						"MATEO",
+						"VERIFIK"
+					],
+					"foundInCSL": false,
+					"details": {}
+				},
+				"signature": {
+					"dateTime": "2026-10-30 18:30:00",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-2",
+			"label": "400 (Parámetros Faltantes)",
+			"body": {
+				"error": {
+					"message": "Either fullName or documentNumber must be provided",
+					"code": "MISSING_REQUIRED_PARAMETER"
+				}
+			}
+		}
+	]}
+/>
 
 El endpoint de la **Lista Consolidada de Selección (Consolidated Screening List - CSL)** agrupa y unifica las listas oficiales de restricciones de exportación, transferencias y comercio internacional mantenidas por las principales agencias del Gobierno Federal de los Estados Unidos:
 - **Departamento de Comercio (BIS):** Entity List, Denied Persons List (DPL), Unverified List (UVL) y Military End User (MEU) List.
@@ -38,172 +156,6 @@ Permite a empresas de comercio exterior, logística, banca, tecnología y manufa
 
 ---
 
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/csl
-```
-
-### Headers
-
-| Nombre | Valor | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `Accept` | `application/json` | Sí | Formato de respuesta JSON |
-| `Authorization` | `Bearer <token>` | Sí | Token JWT de autenticación en Verifik |
-
-### Parameters
-
-| Parámetro | Tipo | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `fullName` | string | Condicional | Nombre completo o razón social de la entidad a consultar (ej. `"Aeroflot Russian Airlines"`). Obligatorio si no se incluye `documentNumber`. |
-| `documentNumber` | string | Condicional | Identificador fiscal, registro mercantil o número de pasaporte de la contraparte. Obligatorio si no se incluye `fullName`. |
-
----
-
-### Request
-
-<Tabs>
-  <TabItem value="javascript" label="Node.js (JavaScript)">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/csl",
-  params: {
-    fullName: "Aeroflot Russian Airlines",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(JSON.stringify(data, null, 2));
-} catch (error) {
-  console.error("Error al consultar CSL:", error.response?.data || error.message);
-}
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/csl"
-
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>"
-}
-
-params = {
-    "fullName": "Aeroflot Russian Airlines"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-  </TabItem>
-  <TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/csl?fullName=Aeroflot%20Russian%20Airlines" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <tu_token>"
-```
-
-  </TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-  <TabItem value="200-found" label="200 (Encontrado en Lista CSL)">
-
-```json
-{
-  "data": {
-    "fullName": "AEROFLOT RUSSIAN AIRLINES",
-    "firstName": "AEROFLOT RUSSIAN",
-    "lastName": "AIRLINES",
-    "arrayName": ["AEROFLOT", "RUSSIAN", "AIRLINES"],
-    "foundInCSL": true,
-    "details": {
-      "id": "csl-bis-denied-aeroflot",
-      "name": "PJSC Aeroflot Russian Airlines",
-      "schema": "Company",
-      "aliases": [
-        "Aeroflot"
-      ],
-      "countries": [
-        "Russia"
-      ],
-      "addresses": [
-        "Arbat Street 10, Moscow, Russia"
-      ],
-      "identifiers": [
-        "OGRN 1027700092661"
-      ],
-      "sanctions": "Export Privileges Denied",
-      "programs": [
-        "BIS Denied Persons List (DPL)"
-      ],
-      "firstSeen": "2022-04-07",
-      "lastSeen": "2026-10-30"
-    }
-  },
-  "signature": {
-    "dateTime": "2026-10-30 18:30:00",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="200-clean" label="200 (Sin Restricciones / Registro Limpio)">
-
-```json
-{
-  "data": {
-    "fullName": "MATEO VERIFIK",
-    "firstName": "MATEO",
-    "lastName": "VERIFIK",
-    "arrayName": ["MATEO", "VERIFIK"],
-    "foundInCSL": false,
-    "details": {}
-  },
-  "signature": {
-    "dateTime": "2026-10-30 18:30:00",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="400" label="400 (Parámetros Faltantes)">
-
-```json
-{
-  "error": {
-    "message": "Either fullName or documentNumber must be provided",
-    "code": "MISSING_REQUIRED_PARAMETER"
-  }
-}
-```
-
-  </TabItem>
-</Tabs>
-
----
-
 ## Perfiles de Prueba Sandbox
 
 En ambiente Sandbox (`sandbox.verifik.co` o modo sandbox activo), puedes utilizar los siguientes perfiles de prueba:
@@ -212,3 +164,16 @@ En ambiente Sandbox (`sandbox.verifik.co` o modo sandbox activo), puedes utiliza
 | :--- | :--- |
 | `"Aeroflot Russian Airlines"` | Retorna coincidencia en la lista de denegación comercial de EE. UU. (`foundInCSL: true`). |
 | `"Mateo Verifik"` | Retorna sin restricciones de exportación ni comercio (`foundInCSL: false`). |
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/csl
+```
+
+- Query params: `fullName`, `documentNumber`
+
+</details>

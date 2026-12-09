@@ -3,109 +3,41 @@
 > 콜롬비아, 페루, 파나마, 멕시코, 칠레의 학위와 전문 면허를 점수화합니다. country와 신원 하나가 필수입니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/identity/latam-education-score/
 
-**교육 점수**는 `CO`, `PE`, `PA`, `MX`, `CL`(영어 국가명도 가능)의 대학 학위와 전문 면허를 하나의 점수로 모읍니다. `country`는 필수입니다. 신원도 하나 보내야 합니다. `documentNumber`, `licenseNumber`, `fullName`, 또는 `firstName`과 `lastName`. 409 본문은 `MissingParameter`가 아니라 `{ "validationError": "..." }`입니다. 지원하지 않는 국가도 409입니다.
-
-## 응답에 포함되는 값
-
-- `educationScore`와 `educationTier`
-- `highestLevel`과 `hasActiveLicense`
-- `credentials`와 `checkedSources`
-
-## 사용 사례
-
-- 학위와 면허 출처로 채용을 순위화합니다.
-- 점수 전에 국가를 요구합니다.
-- 제재를 점수 감소로 읽습니다.
-
----
-
-## API 레퍼런스
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/score/education
-```
+**GET** `https://api.verifik.co/v2/score/education`
 
-응답에는 0–100의 `educationScore`, `educationTier`, `highestLevel`, `hasActiveLicense`, `hasSanctions`, `credentials`가 있습니다.
+응답에는 0–100의 educationScore, educationTier, highestLevel, hasActiveLicense, hasSanctions, credentials가 있습니다.
 
 ### Headers
 
-| 이름 | 값 | 설명 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | 요청 형식 |
-| Accept | `application/json` | 응답 형식 |
-| Authorization | `Bearer <token>` | 클라이언트 JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 이름 | 유형 | 필수 | 예시 | 설명 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `country` | string | **예** | `CO` | 필수. `CO`, `PE`, `PA`, `MX`, `CL` 또는 영어 이름 `COLOMBIA`, `PERU`, `PANAMA`, `MEXICO`, `CHILE`. |
-| `documentNumber` | string | **조건부** | `80123456` | 신원 하나가 필요합니다. 이 번호, `licenseNumber`, `fullName`, 또는 `firstName`과 `lastName`. |
-| `licenseNumber` | string | **조건부** | `AN205-27910` | 전문 면허. 필수 신원으로 칩니다. |
-| `fullName` | string | **조건부** | `ANA PEREZ` | 전체 이름. 필수 신원으로 칩니다. |
+| `country` | `string` | Yes | — | 필수. CO, PE, PA, MX, CL 또는 영어 이름 COLOMBIA, PERU, PANAMA, MEXICO, CHILE. |
+| `documentNumber` | `string` | Conditional | — | 신원 하나가 필요합니다. 이 번호, licenseNumber, fullName, 또는 firstName과 lastName. Example: `80123456`. |
+| `licenseNumber` | `string` | Conditional | — | 전문 면허. 필수 신원으로 칩니다. Example: `AN205-27910`. |
+| `fullName` | `string` | Conditional | — | 전체 이름. 필수 신원으로 칩니다. Example: `ANA PEREZ`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/score/education",
-  params: {
-    country: "CO",
-    documentNumber: "80123456",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "country": "CO",
+  "documentNumber": "80123456",
+  "licenseNumber": "AN205-27910",
+  "fullName": "ANA PEREZ"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/score/education"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "country": "CO",
-    "documentNumber": "80123456",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/score/education?country=CO&documentNumber=80123456" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (레코드 있음)
 
@@ -163,7 +95,23 @@ curl -X GET "https://api.verifik.co/v2/score/education?country=CO&documentNumber
 }
 ```
 
+**교육 점수**는 `CO`, `PE`, `PA`, `MX`, `CL`(영어 국가명도 가능)의 대학 학위와 전문 면허를 하나의 점수로 모읍니다. `country`는 필수입니다. 신원도 하나 보내야 합니다. `documentNumber`, `licenseNumber`, `fullName`, 또는 `firstName`과 `lastName`. 409 본문은 `MissingParameter`가 아니라 `{ "validationError": "..." }`입니다. 지원하지 않는 국가도 409입니다.
+
+## 응답에 포함되는 값
+
+- `educationScore`와 `educationTier`
+- `highestLevel`과 `hasActiveLicense`
+- `credentials`와 `checkedSources`
+
+## 사용 사례
+
+- 학위와 면허 출처로 채용을 순위화합니다.
+- 점수 전에 국가를 요구합니다.
+- 제재를 점수 감소로 읽습니다.
+
 ---
+
+## API 레퍼런스
 
 ### 참고
 
@@ -185,3 +133,13 @@ curl -X GET "https://api.verifik.co/v2/score/education?country=CO&documentNumber
 | 알 수 없는 값 | `country: "US"`, `documentNumber: "1"` | 국가 코드가 지원되지 않으면 409. |
 
 401 when the bearer token is missing or rejected.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/score/education
+```
+
+- Query params: `country`, `documentNumber`, `licenseNumber`, `fullName`

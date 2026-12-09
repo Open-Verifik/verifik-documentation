@@ -3,6 +3,7 @@ id: colombia-police-compliance-corrective-measures-premium
 title: Colombia - Police RNMC premium
 description: CC-only Policía RNMC lookup. Send the document number and Verifik resolves the issue date. Costs 1.20 credits.
 slug: /background-check/colombia-police-compliance-corrective-measures-premium
+hide_table_of_contents: true
 keywords:
   - v2/co/policia/rnmc/premium
   - /v2/co/policia/rnmc/premium
@@ -10,10 +11,48 @@ keywords:
   - policia/rnmc/premium
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Police RNMC premium
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/policia/rnmc/premium"
+	title="Colombia - Police RNMC premium"
+	summary="CC-only Policía RNMC lookup. Send the document number and Verifik resolves the issue date. Costs 1.20 credits."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Must be CC.",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Citizenship card number, without spaces or dots.",
+			"example": "123456789"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"123456789"}}
+/>
 
 Same corrective-measures result as [Police RNMC](/background-check/colombia-police-compliance-corrective-measures). You send a Colombian citizenship card number. Verifik resolves the issue date. You do not send `date`.
 
@@ -29,58 +68,15 @@ Same corrective-measures result as [Police RNMC](/background-check/colombia-poli
 
 Use the standard lookup when you already have the expedition date, or when the document is `CE`, `PPT`, or `PA`. Use premium when you only have a `CC` number and want Verifik to resolve the issue date. Premium costs more because that extra resolution is included.
 
-## API Reference
+<details>
+<summary>纯文本 Markdown 参考</summary>
 
 ### Endpoint
 
 ```
-https://api.verifik.co/v2/co/policia/rnmc/premium
+GET https://api.verifik.co/v2/co/policia/rnmc/premium
 ```
 
-### Headers
+- Query params: `documentType`, `documentNumber`
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parameters
-
-| Name             | Type   | Required | Description                                                          |
-| ---------------- | ------ | -------- | -------------------------------------------------------------------- |
-| `documentType`   | string | Yes      | Must be `CC`.                                                        |
-| `documentNumber` | string | Yes      | Citizenship card number, without spaces or dots.                     |
-
-Do not send `date`. If you already have the expedition date, call the [standard RNMC endpoint](/background-check/colombia-police-compliance-corrective-measures).
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/co/policia/rnmc/premium',
-  params: {
-    documentType: 'CC',
-    documentNumber: '123456789',
-  },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <your_token>',
-  },
-};
-
-const { data } = await axios.request(options);
-console.log(data);
-```
-
-</TabItem>
-</Tabs>
-
-### Response
-
-The `data` object uses the same fields as the standard RNMC lookup: `documentType`, `documentNumber`, `fullName`, `firstName`, `lastName`, `arrayName`, `date`, `legend`, `records`, and `correctiveMeasures`. `date` is the expedition date used for the consult, in `DD/MM/YYYY`.
+</details>

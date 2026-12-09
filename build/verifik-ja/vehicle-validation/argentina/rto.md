@@ -3,59 +3,34 @@
 > ナンバープレートでアルゼンチンRTO検査記録を照会します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/argentina/rto/
 
-### エンドポイント
+### Endpoint
 
-```
-GET https://api.verifik.co/v2/ar/rto
-```
+**GET** `https://api.verifik.co/v2/ar/rto`
 
 このエンドポイントでナンバープレートからアルゼンチンRTO検査記録を照会します。レスポンスには検査結果、検査タイプ、検査日・有効期限、証明書、スケーラビリティカテゴリ、検査センター、アラートタイプが含まれます。
 
-### ヘッダー
+### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### パラメーター
+### Query Parameters
 
-| 名前 | 型 | 必須 | 説明 |
-| ---- | ---- | -------- | ----------- |
-| `plate` | string | **Yes** | メルコスール形式 `AA-123-BB`（`AA123BB` として送信。スペース・句読点なし）。 |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | メルコスール形式 AA-123-BB（AA123BB として送信。スペース・句読点なし）。 |
 
-### リクエスト
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v2/ar/rto', {
-  params: { plate: 'AA123BB' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-
-console.log(data);
+```json
+{
+  "plate": "AA123BB"
+}
 ```
 
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/ar/rto"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "AA123BB"}
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200
 
@@ -132,3 +107,13 @@ print(response.json())
 
 - ソースが認識可能な日/月/年値を返す場合、日付フィールドは正規化されます。
 - RTO記録は同一プレートの複数記録に対応するため `inspections` 配列で返されます。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/rto
+```
+
+- Query params: `plate`

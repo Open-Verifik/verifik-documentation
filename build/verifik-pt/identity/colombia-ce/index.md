@@ -1,22 +1,74 @@
 # 🇨🇴 Colômbia — CE (Cédula de Extranjería)
 
 > Consulte a CE junto à Migración Colombia.
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/identity/colombia-ce/
+
 ### Endpoint
 
+**GET** `https://api.verifik.co/v2/co/foreigner-id/ce`
+
+Envie documentNumber e expeditionDate (DD/MM/YYYY) na query. O mesmo payload em POST (JSON).
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | Número CE, somente dígitos. Geralmente 6–7 dígitos na Colômbia. Exemplos: 712046, 1156043. Example: `987654321`. |
+| `expeditionDate` | `string` | Yes | — | Data de expedição DD/MM/AAAA (ex. 15/06/2020). Deve coincidir com o documento. |
+
+### Example Query
+
+```json
+{
+  "documentNumber": "987654321",
+  "expeditionDate": "15/06/2020"
+}
 ```
-GET https://api.verifik.co/v2/co/foreigner-id/ce
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentType": "CE",
+    "documentNumber": "987654321",
+    "status": "VIGENTE",
+    "fullName": "MARIA EJEMPLO PEREZ"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "April 20, 2026 10:00 AM"
+  },
+  "id": "CE01A"
+}
 ```
 
-Envie **`documentNumber`** e **`expeditionDate`** (`DD/MM/YYYY`) na **query**. O mesmo payload em **`POST`** (JSON).
+#### 404
 
-### Cabeçalhos
+```json
+{
+  "code": "NotFound",
+  "message": "Record not found."
+}
+```
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+#### 409
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "expeditionDate must be a valid date in DD/MM/YYYY format"
+}
+```
 
 ### Requisitos do documento
 
@@ -29,81 +81,17 @@ Envie **`documentNumber`** e **`expeditionDate`** (`DD/MM/YYYY`) na **query**. O
 
 Comparação completa: [Guia de documentos de identidade](/verifik-pt/identity-validation/colombia/colombia-identity-documents-guide).
 
-### Parâmetros
-
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentNumber` | string | yes | Número CE, **somente dígitos**. Geralmente **6–7 dígitos** na Colômbia. Exemplos: `712046`, `1156043`. |
-| `expeditionDate` | string | yes | Data de expedição **`DD/MM/AAAA`** (ex. `15/06/2020`). Deve coincidir com o documento. |
-
-### Requisição
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/foreigner-id/ce", {
-	params: { documentNumber: "987654321", expeditionDate: "15/06/2020" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/foreigner-id/ce"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "987654321", "expeditionDate": "15/06/2020"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Resposta
-
-#### 200
-
-```json
-{
-	"data": {
-		"documentType": "CE",
-		"documentNumber": "987654321",
-		"status": "VIGENTE",
-		"fullName": "MARIA EJEMPLO PEREZ"
-	},
-	"signature": {
-		"message": "Certified by Verifik.co",
-		"dateTime": "April 20, 2026 10:00 AM"
-	},
-	"id": "CE01A"
-}
-```
-
-#### 404
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-#### 409
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "expeditionDate must be a valid date in DD/MM/YYYY format"
-}
-```
-
 ### Notas
 
 - Data em **`DD/MM/YYYY`**.
 - **`GET`** e **`POST`** usam o mesmo fluxo.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/foreigner-id/ce
+```
+
+- Query params: `documentNumber`, `expeditionDate`

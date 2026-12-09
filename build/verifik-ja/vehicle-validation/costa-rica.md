@@ -3,106 +3,34 @@
 > GET /v2/cr/vehicle で必要なナンバープレートを指定し、コスタリカの車両を照会します。利用可能な場合、所有者、仕様、違反、所有者履歴を返します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/costa-rica/
 
-本サービスは、**ナンバープレート** を用いてコスタリカで登録された車両に関する詳細情報を返します。一般的なデータには、現在の所有者、車両仕様（排気量、評価額、重量、定員、出力、駆動方式）、**違反** 履歴、ソースが公開している場合は **過去の所有者** が含まれます。
+### Endpoint
 
-フリート確認、保険、コンプライアンスのワークフローに使用します。
+**GET** `https://api.verifik.co/v2/cr/vehicle`
 
-## API リファレンス
+クエリパラメーター plate（スペースや句読点なし）を含む GET リクエストを送信します。レスポンスには、構造化された車両データ、所有者フィールド、利用可能な場合は履歴配列が含まれます。
 
-### エンドポイント
+### Headers
 
-```
-https://api.verifik.co/v2/cr/vehicle
-```
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-クエリパラメーター **`plate`**（スペースや句読点なし）を含む GET リクエストを送信します。レスポンスには、構造化された車両データ、所有者フィールド、利用可能な場合は履歴配列が含まれます。
+### Query Parameters
 
-### ヘッダー
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 照会するナンバープレート。スペースやドットを含めずに入力してください。 Example: `AA123BA`. |
 
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+### Example Query
 
-### パラメーター
-
-| 名前 | 型 | 必須 | 説明 | 例 |
-| ---- | ---- | ---- | ---- | ---- |
-| `plate` | string | **はい** | 照会するナンバープレート。スペースやドットを含めずに入力してください。 | `AA123BA` |
-
-### リクエスト
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/cr/vehicle", {
-  params: { plate: "AA123BA" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/cr/vehicle?plate=AA123BA", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/cr/vehicle?plate=AA123BA');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
+```json
+{
+  "plate": "AA123BA"
 }
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
 ```
 
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/cr/vehicle?plate=AA123BA")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200
 
@@ -145,8 +73,8 @@ task.resume()
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -158,6 +86,10 @@ task.resume()
   "message": "missing plate\n"
 }
 ```
+
+本サービスは、**ナンバープレート** を用いてコスタリカで登録された車両に関する詳細情報を返します。一般的なデータには、現在の所有者、車両仕様（排気量、評価額、重量、定員、出力、駆動方式）、**違反** 履歴、ソースが公開している場合は **過去の所有者** が含まれます。
+
+フリート確認、保険、コンプライアンスのワークフローに使用します。
 
 ## 機能
 
@@ -173,3 +105,13 @@ task.resume()
 - **リアルタイムデータ**: 最新の車両情報にアクセスできます。
 - **包括的なエラーハンドリング**: 各種シナリオに対応した詳細なエラーレスポンスを提供します。
 - **コスタリカ登録機関との連携**: コスタリカの公式車両データベースに直接アクセスできます。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cr/vehicle
+```
+
+- Query params: `plate`

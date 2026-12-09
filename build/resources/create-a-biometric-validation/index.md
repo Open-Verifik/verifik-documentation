@@ -1,263 +1,65 @@
 # Create a Biometric Validation
 
-> Create a new biometric validation request
-
+> Create a new biometric validation request via POST /v2/biometric-validations.
 > Canonical docs: https://docs.verifik.co/resources/create-a-biometric-validation/
+
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/biometric-validations`
 
-A Biometric Validation is an instance within Verifik's system that allows you to process and validate user identities through facial recognition and liveness detection. This process ensures the authenticity of users by verifying their unique biometric characteristics through advanced security technology.
+Create a Biometric Validation session to verify a user's identity via facial recognition and passive liveness detection across validation, login, onboarding, or one-time link flows.
+
+- SmartAccess & SmartEnroll Ready
+- Optional Email Link & Webhook
 
 ### Headers
 
-#### Content-Type
-Type: String
-Required: Yes
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-`application/json`
+### Body Parameters
 
-#### Authorization
-Type: String
-Required: Yes
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `project` | `string` | Yes | — | The unique ObjectId of the project where this biometric validation will run. Example: `project_123456789`. |
+| `projectFlow` | `string` | Yes | — | The unique ObjectId of the project flow configuration. Example: `flow_123456789`. |
+| `identifier` | `string` | Yes | — | Unique identifier for the user or session (email, phone, or custom user ID). Example: `user@example.com`. |
+| `type` | `string` | Yes | — | Validation flow type (`validation`, `login`, `onboarding`, or `oneTimeLink`). Values: `validation`, `login`, `onboarding`, `oneTimeLink`. |
+| `expiresAt` | `string` | No | — | Optional ISO-8601 expiration timestamp for the validation session. Example: `2026-12-15T11:30:00Z`. |
+| `redirectUrl` | `string` | No | — | Optional redirect URL after completion. Example: `https://example.com/success`. |
+| `webhookUrl` | `string` | No | — | Optional webhook URL for completion notifications. Example: `https://example.com/webhook`. |
+| `requires2FA` | `boolean` | No | `false` | Whether two-factor authentication is required. |
+| `ipAddress` | `string` | No | — | Optional client IP address of the end user. Example: `192.168.1.1`. |
+| `sendViaEmail` | `boolean` | No | `false` | Optional flag to send the validation link via email. |
+| `email` | `string` | Conditional | — | Recipient email address (required if `sendViaEmail` is `true`). Example: `user@example.com`. |
+| `language` | `string` | No | `en` | Language for email templates (`en` or `es`). Values: `en`, `es`. |
 
-`Bearer {YOUR_ACCESS_TOKEN}`
+### Example Request Body
 
-### Parameters
-
-#### `project`
-Type: String
-Required: Yes
-
-The unique identifier for the project where this biometric validation will be used.
-
-#### `projectFlow`
-Type: String
-Required: Yes
-
-The unique identifier for the project flow configuration.
-
-#### `identifier`
-Type: String
-Required: Yes
-
-A unique identifier for the user or session (e.g., email, phone, or custom ID).
-
-#### `type`
-Type: String
-Required: Yes
-
-Type of validation: `validation`, `login`, `onboarding`, or `oneTimeLink`.
-
-#### `expiresAt`
-Type: String
-Required: No
-
-Optional expiration date for the validation session.
-
-#### `redirectUrl`
-Type: String
-Required: No
-
-Optional URL for redirect after validation.
-
-#### `webhookUrl`
-Type: String
-Required: No
-
-Optional webhook URL for validation notifications.
-
-#### `requires2FA`
-Type: Boolean
-Required: No
-
-Optional flag indicating if two-factor authentication is required.
-
-#### `ipAddress`
-Type: String
-Required: No
-
-Optional IP address of the user.
-
-#### `sendViaEmail`
-Type: Boolean
-Required: No
-
-Optional flag to send validation link via email.
-
-#### `email`
-Type: String
-Required: No
-
-Email address to send validation link to (required if sendViaEmail is true).
-
-#### `language`
-Type: String
-Required: No
-
-Language for email templates (en/es). Defaults to "en".
-
-### `type` Values
-
-- `validation` - General biometric identity validation.
-- `login` - Biometric verification during user authentication.
-- `onboarding` - Biometric verification during user registration.
-
-### Request
-### Request
-
-#### Node.js
-
-```javascript
-const axios = require("axios");
-
-const config = {
-  method: "post",
-  url: "https://api.verifik.co/v2/biometric-validations",
-  headers: {
-    "Content-Type": "application/json",
-    "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-  },
-  data: {
-    project: "project_123456789",
-    projectFlow: "flow_123456789",
-    identifier: "user@example.com",
-    type: "validation",
-    expiresAt: "2024-01-15T11:30:00Z",
-    redirectUrl: "https://example.com/success",
-    webhookUrl: "https://example.com/webhook",
-    requires2FA: false,
-    ipAddress: "192.168.1.1",
-    sendViaEmail: true,
-    email: "user@example.com",
-    language: "en"
-  }
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
-```
-
-#### Python
-
-```python
-import requests
-import json
-
-url = "https://api.verifik.co/v2/biometric-validations"
-
-payload = json.dumps({
+```json
+{
   "project": "project_123456789",
   "projectFlow": "flow_123456789",
   "identifier": "user@example.com",
   "type": "validation",
-  "expiresAt": "2024-01-15T11:30:00Z",
+  "expiresAt": "2026-12-15T11:30:00Z",
   "redirectUrl": "https://example.com/success",
   "webhookUrl": "https://example.com/webhook",
-  "requires2FA": False,
+  "requires2FA": false,
   "ipAddress": "192.168.1.1",
-  "sendViaEmail": True,
+  "sendViaEmail": true,
   "email": "user@example.com",
   "language": "en"
-})
-
-headers = {
-  'Content-Type': 'application/json',
-  'Authorization': 'Bearer YOUR_ACCESS_TOKEN'
-}
-
-response = requests.request("POST", url, headers=headers, data=payload)
-
-print(response.text)
-```
-
-#### PHP
-
-```php
-<?php
-$curl = curl_init();
-
-curl_setopt_array($curl, array(
-  CURLOPT_URL => 'https://api.verifik.co/v2/biometric-validations',
-  CURLOPT_RETURNTRANSFER => true,
-  CURLOPT_CUSTOMREQUEST => 'POST',
-  CURLOPT_POSTFIELDS =>'{
-    "project": "project_123456789",
-    "projectFlow": "flow_123456789",
-    "identifier": "user@example.com",
-    "type": "validation",
-    "expiresAt": "2024-01-15T11:30:00Z",
-    "redirectUrl": "https://example.com/success",
-    "webhookUrl": "https://example.com/webhook",
-    "requires2FA": false,
-    "ipAddress": "192.168.1.1",
-    "sendViaEmail": true,
-    "email": "user@example.com",
-    "language": "en"
-  }',
-  CURLOPT_HTTPHEADER => array(
-    'Content-Type: application/json',
-    'Authorization: Bearer YOUR_ACCESS_TOKEN'
-  ),
-));
-
-$response = curl_exec($curl);
-
-curl_close($curl);
-echo $response;
-?>
-```
-
-#### Go
-
-```go
-package main
-
-import (
-  "fmt"
-  "strings"
-  "net/http"
-  "io/ioutil"
-)
-
-func main() {
-  url := "https://api.verifik.co/v2/biometric-validations"
-
-  payload := strings.NewReader(`{
-    "project": "project_123456789",
-    "projectFlow": "flow_123456789",
-    "identifier": "user@example.com",
-    "type": "validation",
-    "expiresAt": "2024-01-15T11:30:00Z",
-    "redirectUrl": "https://example.com/success",
-    "webhookUrl": "https://example.com/webhook",
-    "requires2FA": false,
-    "ipAddress": "192.168.1.1",
-    "sendViaEmail": true,
-    "email": "user@example.com",
-    "language": "en"
-  }`)
-
-  req, _ := http.NewRequest("POST", url, payload)
-
-  req.Header.Add("Content-Type", "application/json")
-  req.Header.Add("Authorization", "Bearer YOUR_ACCESS_TOKEN")
-
-  res, _ := http.DefaultClient.Do(req)
-
-  defer res.Body.Close()
-  body, _ := ioutil.ReadAll(res.Body)
-
-  fmt.Println(string(body))
 }
 ```
 
-### Response
+### Sample Responses
+
+#### 200 OK
+
+Biometric validation session created.
 
 ```json
 {
@@ -270,7 +72,7 @@ func main() {
     "status": "new",
     "identifier": "user@example.com",
     "type": "validation",
-    "expiresAt": "2024-01-15T11:30:00Z",
+    "expiresAt": "2026-12-15T11:30:00Z",
     "redirectUrl": "https://example.com/success",
     "webhookUrl": "https://example.com/webhook",
     "requires2FA": false,
@@ -278,18 +80,37 @@ func main() {
     "sendViaEmail": true,
     "email": "user@example.com",
     "language": "en",
-    "createdAt": "2024-01-15T10:30:00Z",
-    "updatedAt": "2024-01-15T10:30:00Z"
+    "createdAt": "2026-12-09T10:30:00Z",
+    "updatedAt": "2026-12-09T10:30:00Z"
   }
 }
 ```
 
-### Error Responses
+#### 409 MissingParameter
+
+Missing or invalid required parameter.
 
 ```json
 {
-  "success": false,
-  "error": "Invalid project flow",
-  "code": "INVALID_PROJECT_FLOW"
+  "code": "MissingParameter",
+  "message": "\"project\" is required"
 }
 ```
+
+## `type` Values
+
+- `validation` — General biometric identity validation.
+- `login` — Biometric verification during user authentication.
+- `onboarding` — Biometric verification during user registration.
+- `oneTimeLink` — One-time hosted biometric verification link.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/biometric-validations
+```
+
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Required body: `project`, `projectFlow`, `identifier`, `type` (`validation` | `login` | `onboarding` | `oneTimeLink`).

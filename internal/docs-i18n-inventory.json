@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-09T21:13:23.453Z",
+  "generatedAt": "2026-12-09T22:38:28.485Z",
   "docsRoot": "docs/",
-  "totalFilesScanned": 810,
-  "filesWithEndpoint": 514,
-  "uniqueEndpointUrls": 514,
-  "duplicateUrlGroups": 48,
-  "noEndpointCount": 232,
+  "totalFilesScanned": 814,
+  "filesWithEndpoint": 529,
+  "uniqueEndpointUrls": 529,
+  "duplicateUrlGroups": 59,
+  "noEndpointCount": 206,
   "canonical": [
     {
       "endpointUrl": "api/clients",
@@ -312,6 +312,23 @@
       "endpointUrl": "v2/belgium-sanctions",
       "primaryPath": "background-check/international/belgium-sanctions.mdx",
       "duplicatePaths": [],
+      "priority": "P2"
+    },
+    {
+      "endpointUrl": "v2/biometric-validations",
+      "primaryPath": "resources/biometric-validations/create-a-biometric-validation.mdx",
+      "duplicatePaths": [
+        "resources/biometric-validations/list-all-biometric-validations.mdx"
+      ],
+      "priority": "P2"
+    },
+    {
+      "endpointUrl": "v2/biometric-validations/{id}",
+      "primaryPath": "resources/biometric-validations/delete-a-biometric-validation.mdx",
+      "duplicatePaths": [
+        "resources/biometric-validations/retrieve-a-biometric-validation.mdx",
+        "resources/biometric-validations/update-a-biometric-validation.mdx"
+      ],
       "priority": "P2"
     },
     {
@@ -1182,6 +1199,23 @@
       "priority": "P2"
     },
     {
+      "endpointUrl": "v2/cost-centers",
+      "primaryPath": "resources/cost-centers/create-a-cost-center.mdx",
+      "duplicatePaths": [
+        "resources/cost-centers/list-all-cost-centers.mdx"
+      ],
+      "priority": "P2"
+    },
+    {
+      "endpointUrl": "v2/cost-centers/{id}",
+      "primaryPath": "resources/cost-centers/delete-a-cost-center.mdx",
+      "duplicatePaths": [
+        "resources/cost-centers/retrieve-a-cost-center.mdx",
+        "resources/cost-centers/update-a-cost-center.mdx"
+      ],
+      "priority": "P2"
+    },
+    {
       "endpointUrl": "v2/cr/cedula",
       "primaryPath": "identity/costa-rica.mdx",
       "duplicatePaths": [],
@@ -1214,6 +1248,18 @@
     {
       "endpointUrl": "v2/cr/votacion",
       "primaryPath": "identity/costa-rica/votacion.mdx",
+      "duplicatePaths": [],
+      "priority": "P2"
+    },
+    {
+      "endpointUrl": "v2/credits",
+      "primaryPath": "resources/credits/list-all-credit-records.mdx",
+      "duplicatePaths": [],
+      "priority": "P2"
+    },
+    {
+      "endpointUrl": "v2/credits/{id}",
+      "primaryPath": "resources/credits/retrieve-a-credit-record.mdx",
       "duplicatePaths": [],
       "priority": "P2"
     },
@@ -1328,12 +1374,45 @@
     {
       "endpointUrl": "v2/document-liveness",
       "primaryPath": "resources/document-liveness/create-a-document-liveness.mdx",
-      "duplicatePaths": [],
+      "duplicatePaths": [
+        "resources/document-liveness/list-all-document-liveness.mdx"
+      ],
+      "priority": "P2"
+    },
+    {
+      "endpointUrl": "v2/document-liveness/{id}",
+      "primaryPath": "resources/document-liveness/delete-a-document-liveness.mdx",
+      "duplicatePaths": [
+        "resources/document-liveness/retrieve-a-document-liveness.mdx"
+      ],
+      "priority": "P2"
+    },
+    {
+      "endpointUrl": "v2/document-validations",
+      "primaryPath": "resources/document-validations/create-a-document-validation.mdx",
+      "duplicatePaths": [
+        "resources/document-validations/list-all-document-validations.mdx"
+      ],
+      "priority": "P2"
+    },
+    {
+      "endpointUrl": "v2/document-validations/{id}",
+      "primaryPath": "resources/document-validations/delete-a-document-validation.mdx",
+      "duplicatePaths": [
+        "resources/document-validations/retrieve-a-document-validation.mdx",
+        "resources/document-validations/update-a-document-validation.mdx"
+      ],
       "priority": "P2"
     },
     {
       "endpointUrl": "v2/document-validations/{id}/files",
       "primaryPath": "resources/data-retention/delete-document-validation-files.mdx",
+      "duplicatePaths": [],
+      "priority": "P2"
+    },
+    {
+      "endpointUrl": "v2/document-validations/{id}/validate",
+      "primaryPath": "resources/document-validations/create-a-name-validation.mdx",
       "duplicatePaths": [],
       "priority": "P2"
     },
@@ -2118,6 +2197,12 @@
       "priority": "P2"
     },
     {
+      "endpointUrl": "v2/mx/rfc",
+      "primaryPath": "identity/mexico-rfc.mdx",
+      "duplicatePaths": [],
+      "priority": "P2"
+    },
+    {
       "endpointUrl": "v2/mx/siged/certificado",
       "primaryPath": "identity/mexico-siged-certificado.mdx",
       "duplicatePaths": [],
@@ -2220,19 +2305,19 @@
       "priority": "P2"
     },
     {
-      "endpointUrl": "v2/ocr/scan-gpt",
-      "primaryPath": "ocr-engines/scan-gpt.mdx",
-      "duplicatePaths": [],
-      "priority": "P2"
-    },
-    {
       "endpointUrl": "v2/ocr/scan-prompt",
       "primaryPath": "ocr-engines/scan-prompt.mdx",
       "duplicatePaths": [],
       "priority": "P2"
     },
     {
-      "endpointUrl": "v2/ocr/scan-prompt/template/:id",
+      "endpointUrl": "v2/ocr/scan-prompt/template",
+      "primaryPath": "ocr-engines/scan-prompt/create-a-scan-prompt-template.mdx",
+      "duplicatePaths": [],
+      "priority": "P2"
+    },
+    {
+      "endpointUrl": "v2/ocr/scan-prompt/template/{id}",
       "primaryPath": "ocr-engines/scan-prompt/delete-a-scan-prompt-template.mdx",
       "duplicatePaths": [
         "ocr-engines/scan-prompt/update-a-scan-prompt-template.mdx"
@@ -2857,6 +2942,20 @@
       "priority": "P2"
     },
     {
+      "endpointUrl": "v2/support-tickets",
+      "primaryPath": "resources/support-tickets/create-a-support-ticket.mdx",
+      "duplicatePaths": [
+        "resources/support-tickets/list-all-support-tickets.mdx"
+      ],
+      "priority": "P2"
+    },
+    {
+      "endpointUrl": "v2/support-tickets/{id}",
+      "primaryPath": "resources/support-tickets/retrieve-a-support-ticket.mdx",
+      "duplicatePaths": [],
+      "priority": "P2"
+    },
+    {
       "endpointUrl": "v2/sv/dui",
       "primaryPath": "identity/el-salvador.mdx",
       "duplicatePaths": [],
@@ -3072,6 +3171,23 @@
       "priority": "P2"
     },
     {
+      "endpointUrl": "v2/webhooks",
+      "primaryPath": "resources/webhooks/create-a-webhook.mdx",
+      "duplicatePaths": [
+        "resources/webhooks/list-all-webhooks.mdx"
+      ],
+      "priority": "P2"
+    },
+    {
+      "endpointUrl": "v2/webhooks/{id}",
+      "primaryPath": "resources/webhooks/delete-a-webhook.mdx",
+      "duplicatePaths": [
+        "resources/webhooks/retrieve-a-webhook.mdx",
+        "resources/webhooks/update-a-webhook.mdx"
+      ],
+      "priority": "P2"
+    },
+    {
       "endpointUrl": "v2/world-bank",
       "primaryPath": "background-check/international/world-bank.mdx",
       "duplicatePaths": [],
@@ -3249,6 +3365,21 @@
       ]
     },
     {
+      "url": "v2/biometric-validations",
+      "paths": [
+        "resources/biometric-validations/create-a-biometric-validation.mdx",
+        "resources/biometric-validations/list-all-biometric-validations.mdx"
+      ]
+    },
+    {
+      "url": "v2/biometric-validations/{id}",
+      "paths": [
+        "resources/biometric-validations/delete-a-biometric-validation.mdx",
+        "resources/biometric-validations/retrieve-a-biometric-validation.mdx",
+        "resources/biometric-validations/update-a-biometric-validation.mdx"
+      ]
+    },
+    {
       "url": "v2/ca/ontario/driver-license",
       "paths": [
         "driver-validation/ontario-driver-license.md",
@@ -3312,6 +3443,50 @@
       "paths": [
         "vehicle-validation/colombia/simit-consultation.mdx",
         "vehicle-validation/colombia/simit-general-query-by-document.mdx"
+      ]
+    },
+    {
+      "url": "v2/cost-centers",
+      "paths": [
+        "resources/cost-centers/create-a-cost-center.mdx",
+        "resources/cost-centers/list-all-cost-centers.mdx"
+      ]
+    },
+    {
+      "url": "v2/cost-centers/{id}",
+      "paths": [
+        "resources/cost-centers/delete-a-cost-center.mdx",
+        "resources/cost-centers/retrieve-a-cost-center.mdx",
+        "resources/cost-centers/update-a-cost-center.mdx"
+      ]
+    },
+    {
+      "url": "v2/document-liveness",
+      "paths": [
+        "resources/document-liveness/create-a-document-liveness.mdx",
+        "resources/document-liveness/list-all-document-liveness.mdx"
+      ]
+    },
+    {
+      "url": "v2/document-liveness/{id}",
+      "paths": [
+        "resources/document-liveness/delete-a-document-liveness.mdx",
+        "resources/document-liveness/retrieve-a-document-liveness.mdx"
+      ]
+    },
+    {
+      "url": "v2/document-validations",
+      "paths": [
+        "resources/document-validations/create-a-document-validation.mdx",
+        "resources/document-validations/list-all-document-validations.mdx"
+      ]
+    },
+    {
+      "url": "v2/document-validations/{id}",
+      "paths": [
+        "resources/document-validations/delete-a-document-validation.mdx",
+        "resources/document-validations/retrieve-a-document-validation.mdx",
+        "resources/document-validations/update-a-document-validation.mdx"
       ]
     },
     {
@@ -3389,7 +3564,7 @@
       ]
     },
     {
-      "url": "v2/ocr/scan-prompt/template/:id",
+      "url": "v2/ocr/scan-prompt/template/{id}",
       "paths": [
         "ocr-engines/scan-prompt/delete-a-scan-prompt-template.mdx",
         "ocr-engines/scan-prompt/update-a-scan-prompt-template.mdx"
@@ -3464,6 +3639,13 @@
       ]
     },
     {
+      "url": "v2/support-tickets",
+      "paths": [
+        "resources/support-tickets/create-a-support-ticket.mdx",
+        "resources/support-tickets/list-all-support-tickets.mdx"
+      ]
+    },
+    {
       "url": "v2/usa/florida/driver-license",
       "paths": [
         "driver-validation/florida-driver-license.md",
@@ -3497,6 +3679,21 @@
         "identity-validation/venezuela.mdx",
         "identity-validation/venezuela/venezuelan-citizen-information.mdx",
         "identity/venezuela.mdx"
+      ]
+    },
+    {
+      "url": "v2/webhooks",
+      "paths": [
+        "resources/webhooks/create-a-webhook.mdx",
+        "resources/webhooks/list-all-webhooks.mdx"
+      ]
+    },
+    {
+      "url": "v2/webhooks/{id}",
+      "paths": [
+        "resources/webhooks/delete-a-webhook.mdx",
+        "resources/webhooks/retrieve-a-webhook.mdx",
+        "resources/webhooks/update-a-webhook.mdx"
       ]
     },
     {
@@ -3584,6 +3781,7 @@
     "background-check/document-types.mdx",
     "biometrics/face-image-requirements.mdx",
     "biometrics/humanauthn-vs-ur-codes.md",
+    "biometrics/overview.mdx",
     "biometrics/zero-knowledge-face-proofs-overview.mdx",
     "business-validation/business-verification.mdx",
     "business-validation/chile.mdx",
@@ -3617,7 +3815,6 @@
     "identity-validation/peru.mdx",
     "identity-validation/united-states.mdx",
     "identity/identity-verification.mdx",
-    "identity/mexico-rfc.mdx",
     "integrations/avalanche.md",
     "integrations/blockdag-milestone-four.md",
     "integrations/blockdag-milestone-one.md",
@@ -3676,38 +3873,20 @@
     "resources/app-registrations/app-registrations.mdx",
     "resources/app-registrations/the-app-registration-object.mdx",
     "resources/biometric-validations/biometric-validations.mdx",
-    "resources/biometric-validations/create-a-biometric-validation.mdx",
-    "resources/biometric-validations/list-all-biometric-validations.mdx",
-    "resources/biometric-validations/retrieve-a-biometric-validation.mdx",
     "resources/biometric-validations/the-biometric-validation-object.mdx",
     "resources/collections/the-collection-object.mdx",
     "resources/cost-centers/cost-centers.mdx",
-    "resources/cost-centers/create-a-cost-center.mdx",
-    "resources/cost-centers/delete-a-cost-center.mdx",
-    "resources/cost-centers/list-all-cost-centers.mdx",
-    "resources/cost-centers/retrieve-a-cost-center.mdx",
     "resources/cost-centers/the-cost-center-object.mdx",
-    "resources/cost-centers/update-a-cost-center.mdx",
     "resources/credits/credits.mdx",
-    "resources/credits/list-all-credit-records.mdx",
-    "resources/credits/retrieve-a-credit-record.mdx",
     "resources/credits/the-credit-object.mdx",
     "resources/data-retention/data-retention-overview.md",
     "resources/data-retention/the-data-retention-policy-object.mdx",
     "resources/document-liveness/capture-pricing-and-reliability.mdx",
-    "resources/document-liveness/delete-a-document-liveness.mdx",
     "resources/document-liveness/document-liveness.mdx",
-    "resources/document-liveness/list-all-document-liveness.mdx",
-    "resources/document-liveness/retrieve-a-document-liveness.mdx",
     "resources/document-liveness/scoring-and-forensics.mdx",
     "resources/document-liveness/the-document-liveness-object.mdx",
-    "resources/document-validations/create-a-name-validation.mdx",
-    "resources/document-validations/delete-a-document-validation.mdx",
     "resources/document-validations/document-validations.mdx",
-    "resources/document-validations/list-all-document-validations.mdx",
-    "resources/document-validations/retrieve-a-document-validation.mdx",
     "resources/document-validations/the-document-validation-object.mdx",
-    "resources/document-validations/update-a-document-validation.mdx",
     "resources/email-validations/email-validations.mdx",
     "resources/email-validations/the-email-validation-object.mdx",
     "resources/information-validations.mdx",
@@ -3721,22 +3900,14 @@
     "resources/project-flows/the-project-flow-object.mdx",
     "resources/projects/projects.mdx",
     "resources/projects/the-project-object.mdx",
-    "resources/support-tickets/create-a-support-ticket.mdx",
-    "resources/support-tickets/list-all-support-tickets.mdx",
-    "resources/support-tickets/retrieve-a-support-ticket.mdx",
     "resources/support-tickets/sla-ans-policy.mdx",
     "resources/support-tickets/support-tickets.mdx",
     "resources/support-tickets/the-support-ticket-object.mdx",
-    "resources/webhooks/create-a-webhook.mdx",
-    "resources/webhooks/delete-a-webhook.mdx",
-    "resources/webhooks/list-all-webhooks.mdx",
-    "resources/webhooks/retrieve-a-webhook.mdx",
     "resources/webhooks/smart-enroll-kyc-webhooks.mdx",
     "resources/webhooks/smart-fleet-webhooks.mdx",
     "resources/webhooks/smart-reports-webhooks.mdx",
     "resources/webhooks/supported-events.mdx",
     "resources/webhooks/the-webhook-object.mdx",
-    "resources/webhooks/update-a-webhook.mdx",
     "resources/webhooks/webhook-integration.mdx",
     "resources/webhooks/webhooks.mdx",
     "roadmap/q1-2025.md",
@@ -5067,6 +5238,12 @@
         "priority": "P2"
       },
       {
+        "endpointUrl": "v2/mx/rfc",
+        "primaryPath": "identity/mexico-rfc.mdx",
+        "duplicatePaths": [],
+        "priority": "P2"
+      },
+      {
         "endpointUrl": "v2/mx/siged/certificado",
         "primaryPath": "identity/mexico-siged-certificado.mdx",
         "duplicatePaths": [],
@@ -6164,6 +6341,25 @@
         "priority": "P2"
       }
     ],
+    "resources/biometric-validations": [
+      {
+        "endpointUrl": "v2/biometric-validations",
+        "primaryPath": "resources/biometric-validations/create-a-biometric-validation.mdx",
+        "duplicatePaths": [
+          "resources/biometric-validations/list-all-biometric-validations.mdx"
+        ],
+        "priority": "P2"
+      },
+      {
+        "endpointUrl": "v2/biometric-validations/{id}",
+        "primaryPath": "resources/biometric-validations/delete-a-biometric-validation.mdx",
+        "duplicatePaths": [
+          "resources/biometric-validations/retrieve-a-biometric-validation.mdx",
+          "resources/biometric-validations/update-a-biometric-validation.mdx"
+        ],
+        "priority": "P2"
+      }
+    ],
     "transit/bolivia": [
       {
         "endpointUrl": "v2/bo/vehicle-soat",
@@ -6653,6 +6849,25 @@
         "priority": "P2"
       }
     ],
+    "resources/cost-centers": [
+      {
+        "endpointUrl": "v2/cost-centers",
+        "primaryPath": "resources/cost-centers/create-a-cost-center.mdx",
+        "duplicatePaths": [
+          "resources/cost-centers/list-all-cost-centers.mdx"
+        ],
+        "priority": "P2"
+      },
+      {
+        "endpointUrl": "v2/cost-centers/{id}",
+        "primaryPath": "resources/cost-centers/delete-a-cost-center.mdx",
+        "duplicatePaths": [
+          "resources/cost-centers/retrieve-a-cost-center.mdx",
+          "resources/cost-centers/update-a-cost-center.mdx"
+        ],
+        "priority": "P2"
+      }
+    ],
     "vehicle-validation/costa-rica": [
       {
         "endpointUrl": "v2/cr/traffic-infractions",
@@ -6669,10 +6884,59 @@
         "priority": "P2"
       }
     ],
+    "resources/credits": [
+      {
+        "endpointUrl": "v2/credits",
+        "primaryPath": "resources/credits/list-all-credit-records.mdx",
+        "duplicatePaths": [],
+        "priority": "P2"
+      },
+      {
+        "endpointUrl": "v2/credits/{id}",
+        "primaryPath": "resources/credits/retrieve-a-credit-record.mdx",
+        "duplicatePaths": [],
+        "priority": "P2"
+      }
+    ],
     "resources/document-liveness": [
       {
         "endpointUrl": "v2/document-liveness",
         "primaryPath": "resources/document-liveness/create-a-document-liveness.mdx",
+        "duplicatePaths": [
+          "resources/document-liveness/list-all-document-liveness.mdx"
+        ],
+        "priority": "P2"
+      },
+      {
+        "endpointUrl": "v2/document-liveness/{id}",
+        "primaryPath": "resources/document-liveness/delete-a-document-liveness.mdx",
+        "duplicatePaths": [
+          "resources/document-liveness/retrieve-a-document-liveness.mdx"
+        ],
+        "priority": "P2"
+      }
+    ],
+    "resources/document-validations": [
+      {
+        "endpointUrl": "v2/document-validations",
+        "primaryPath": "resources/document-validations/create-a-document-validation.mdx",
+        "duplicatePaths": [
+          "resources/document-validations/list-all-document-validations.mdx"
+        ],
+        "priority": "P2"
+      },
+      {
+        "endpointUrl": "v2/document-validations/{id}",
+        "primaryPath": "resources/document-validations/delete-a-document-validation.mdx",
+        "duplicatePaths": [
+          "resources/document-validations/retrieve-a-document-validation.mdx",
+          "resources/document-validations/update-a-document-validation.mdx"
+        ],
+        "priority": "P2"
+      },
+      {
+        "endpointUrl": "v2/document-validations/{id}/validate",
+        "primaryPath": "resources/document-validations/create-a-name-validation.mdx",
         "duplicatePaths": [],
         "priority": "P2"
       }
@@ -6875,12 +7139,6 @@
         "priority": "P2"
       },
       {
-        "endpointUrl": "v2/ocr/scan-gpt",
-        "primaryPath": "ocr-engines/scan-gpt.mdx",
-        "duplicatePaths": [],
-        "priority": "P2"
-      },
-      {
         "endpointUrl": "v2/ocr/scan-prompt",
         "primaryPath": "ocr-engines/scan-prompt.mdx",
         "duplicatePaths": [],
@@ -6895,7 +7153,13 @@
     ],
     "ocr-engines/scan-prompt": [
       {
-        "endpointUrl": "v2/ocr/scan-prompt/template/:id",
+        "endpointUrl": "v2/ocr/scan-prompt/template",
+        "primaryPath": "ocr-engines/scan-prompt/create-a-scan-prompt-template.mdx",
+        "duplicatePaths": [],
+        "priority": "P2"
+      },
+      {
+        "endpointUrl": "v2/ocr/scan-prompt/template/{id}",
         "primaryPath": "ocr-engines/scan-prompt/delete-a-scan-prompt-template.mdx",
         "duplicatePaths": [
           "ocr-engines/scan-prompt/update-a-scan-prompt-template.mdx"
@@ -6997,6 +7261,22 @@
         "priority": "P2"
       }
     ],
+    "resources/support-tickets": [
+      {
+        "endpointUrl": "v2/support-tickets",
+        "primaryPath": "resources/support-tickets/create-a-support-ticket.mdx",
+        "duplicatePaths": [
+          "resources/support-tickets/list-all-support-tickets.mdx"
+        ],
+        "priority": "P2"
+      },
+      {
+        "endpointUrl": "v2/support-tickets/{id}",
+        "primaryPath": "resources/support-tickets/retrieve-a-support-ticket.mdx",
+        "duplicatePaths": [],
+        "priority": "P2"
+      }
+    ],
     "identity-validation/united-states": [
       {
         "endpointUrl": "v2/usa/driver-license/barcode",
@@ -7048,6 +7328,25 @@
         "duplicatePaths": [
           "identity-validation/venezuela/venezuelan-citizen-information.mdx",
           "identity/venezuela.mdx"
+        ],
+        "priority": "P2"
+      }
+    ],
+    "resources/webhooks": [
+      {
+        "endpointUrl": "v2/webhooks",
+        "primaryPath": "resources/webhooks/create-a-webhook.mdx",
+        "duplicatePaths": [
+          "resources/webhooks/list-all-webhooks.mdx"
+        ],
+        "priority": "P2"
+      },
+      {
+        "endpointUrl": "v2/webhooks/{id}",
+        "primaryPath": "resources/webhooks/delete-a-webhook.mdx",
+        "duplicatePaths": [
+          "resources/webhooks/retrieve-a-webhook.mdx",
+          "resources/webhooks/update-a-webhook.mdx"
         ],
         "priority": "P2"
       }

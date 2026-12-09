@@ -1,131 +1,49 @@
 # Lookup a Person by Name
 
 > Find person records by name and optional date of birth (Mongo metadata, not 1:N face search)
-
 > Canonical docs: https://docs.verifik.co/resources/lookup-a-person/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/face-recognition/persons/lookup
-```
+**GET** `https://api.verifik.co/v2/face-recognition/persons/lookup`
 
-Finds persons already stored for your client by **name** (required) and optional **date of birth**. Use this when create returns `412 person_already_set`, or before you enroll, so you can get the **person `_id`** and collection **`code`** values without running a 1:N face search.
+Fast MongoDB metadata lookup to find already-enrolled persons by partial or full name (min 3 characters) and optional date of birth — returns person _id, enrolled thumbnails, and collection UUID codes without running a 1:N face search.
 
-This is a **Mongo metadata** lookup, not a face match. Digits in `name` are stripped the same way as create (`"Maria 123"` becomes `"Maria"`). Name match is case-insensitive **contains** (`Maria` finds `Maria Perez Gonzalez`). Use at least 3 characters.
-
-Use `collections[].code` (36-character UUID) as `collection_id` on face search. Do not send the Mongo collection `_id`.
+- Free metadata lookup (0 credits)
+- Returns collections[].code UUID
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Params
+### Query Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `name` | string | Yes | Partial or full name (min 3 characters after stripping digits). Case-insensitive contains. |
-| `date_of_birth` | string | No | `YYYY-MM-DD`. When set, narrows to that day. |
-| `page` | number | No | Page number (default: `1`). |
-| `limit` | number | No | Page size (default: `20`, max: `100`). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `name` | `string` | Yes | — | Partial or full name (min `3` characters after stripping digits). Case-insensitive contains. Example: `Maria Perez`. |
+| `date_of_birth` | `string` | No | — | Optional `YYYY-MM-DD` date to narrow results to that exact day. Example: `1994-02-07`. |
+| `page` | `number` | No | `1` | Page number. Example: `1`. |
+| `limit` | `number` | No | `20` | Page size (max `100`). Example: `20`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const params = new URLSearchParams({
-    name: "Maria Perez",
-    date_of_birth: "1994-02-07",
-    page: "1",
-    limit: "20",
-  });
-
-  const res = await fetch(`https://api.verifik.co/v2/face-recognition/persons/lookup?${params}`, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-  });
-  console.log(await res.json());
-}
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$query = http_build_query([
-    "name" => "Maria Perez",
-    "date_of_birth" => "1994-02-07",
-    "page" => 1,
-    "limit" => 20,
-]);
-$ch = curl_init("https://api.verifik.co/v2/face-recognition/persons/lookup?" . $query);
-curl_setopt($ch, CURLOPT_HTTPGET, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/face-recognition/persons/lookup"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}",
-}
-params = {"name": "Maria Perez", "date_of_birth": "1994-02-07", "page": 1, "limit": 20}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "fmt"
-    "io"
-    "net/http"
-    "os"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/face-recognition/persons/lookup?name=Maria%20Perez&date_of_birth=1994-02-07&page=1&limit=20"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Content-Type", "application/json")
-    req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
-    res, err := http.DefaultClient.Do(req)
-    if err != nil {
-        panic(err)
-    }
-    defer res.Body.Close()
-    body, _ := io.ReadAll(res.Body)
-    fmt.Println(string(body))
+```json
+{
+  "name": "Maria Perez",
+  "date_of_birth": "1994-02-07",
+  "page": 1,
+  "limit": 20
 }
 ```
 
-### Response
+### Sample Responses
 
-#### 200
+#### 200 OK
+
+Matching person records with thumbnails and collection UUID codes. Unknown names return data: [] with total: 0.
 
 ```json
 {
@@ -154,9 +72,7 @@ func main() {
 }
 ```
 
-An unknown name returns `200` with `"data": []` and `"total": 0`. That is not a 404.
-
-#### 409
+#### 409 Missing / Too Short
 
 ```json
 {
@@ -165,9 +81,7 @@ An unknown name returns `200` with `"data": []` and `"total": 0`. That is not a 
 }
 ```
 
-or `"message": "name_too_short"` when the name has fewer than 3 characters after stripping digits.
-
-#### 401/403
+#### 401 Unauthorized
 
 ```json
 {
@@ -176,9 +90,19 @@ or `"message": "name_too_short"` when the name has fewer than 3 characters after
 }
 ```
 
-### Notes
+## Notes
 
-- Prefer this helper (or the `data` object on `412 person_already_set`) over a 1:N search when you know part of the name and optional date of birth. Both include `thumbnails` so you can show the enrolled face next to a new capture.
-- A first name alone is enough (`name=Maria`). Add `date_of_birth` when many people share that given name.
-- `POST /v2/face-recognition/persons` uniqueness is also **name + date of birth** in a collection, not face similarity.
-- `collections[].code` is the value face search expects as `collection_id`.
+- Prefer this helper (or the `data` object returned on `412 person_already_set`) over a 1:N search when you know part of the name and optional date of birth.
+- Use `collections[].code` (36-character UUID) as `collection_id` on face search endpoints, not the Mongo `_id`.
+- An unknown name returns HTTP `200` with `"data": []` and `"total": 0` (not `404`).
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/face-recognition/persons/lookup
+```
+
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Query params: `name` (required, min 3 chars), `date_of_birth` (`YYYY-MM-DD`), `page`, `limit`.

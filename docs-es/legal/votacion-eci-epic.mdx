@@ -3,6 +3,7 @@ id: votacion-eci-epic
 title: "India — EPIC: mesa y lugar de votación | Verifik"
 description: Recupera asamblea, parte y detalles de centro de votación para un EPIC (Votante) de 10 caracteres vía la API de Verifik.
 slug: /legal/votacion-eci-epic
+hide_table_of_contents: true
 keywords:
   - India
   - EPIC
@@ -13,6 +14,10 @@ keywords:
   - asamblea constituyente
   - geografía electoral
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import SearchKeywords from '@site/src/components/SearchKeywords';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -28,13 +33,114 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-import SearchKeywords from '@site/src/components/SearchKeywords';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # India — EPIC: información de votación y mesa
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/in/epic/votacion"
+	title="India — EPIC: mesa y lugar de votación | Verifik"
+	summary="GET con documentType=EPIC (obligatorio) y documentNumber (EPIC de 10 caracteres). La respuesta se orienta a datos de mesa y ubicación (no al perfil de nombres de GET /v2/in/epic)."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Debe ser EPIC.",
+			"example": "EPIC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "EPIC / Voter ID. Exactamente 10 caracteres (alfanumérico).",
+			"example": "IHM2796746"
+		}
+	]}
+	sampleQuery={{"documentType":"EPIC","documentNumber":"IHM2796746"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentNumber": "IHM2796746",
+					"sectionNo": 1,
+					"partNumber": "142",
+					"partName": "Prafullakanan Deshapriya Bidyamandir (Balak)",
+					"partNameLocal": "প্রফুল্লকানন দেশপ্রিয় বিদ্যামন্দির (বালক)",
+					"partSerialNumber": 124,
+					"assemblyName": "Rajarhat  Gopalpur",
+					"assemblyNameLocal": "রাজারহাট গোপালপুর",
+					"acNumber": 117,
+					"districtName": "NORTH 24 PARGANAS",
+					"districtNameLocal": "উত্তর 24 পরগণা",
+					"stateName": "West Bengal",
+					"stateNameLocal": "पश्चिम बंगाल",
+					"parliamentName": "Dum dum",
+					"parliamentNameLocal": null,
+					"parliamentNo": "16",
+					"buildingName": "Prafullakanan Deshapriya Bidyamandir (Balak)",
+					"buildingNameLocal": "প্রফুল্লকানন দেশপ্রিয় বিদ্যামন্দির (বালক)",
+					"buildingAddress": "Krishnapur",
+					"buildingAddressLocal": "কৃষ্ণপুর",
+					"roomDetails": "- ROOM-2"
+				},
+				"signature": {
+					"dateTime": "March 25, 2026 10:54 AM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "0JXEN"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber\n"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-3",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 Este endpoint devuelve **dónde vota** el elector: asignación a **asamblea (AC)**, **distrito**, **parte** (sección de votación), **edificio** y datos de ubicación asociados a un **EPIC** válido de **10 caracteres**. Complementa la [API de solo nombres](../epic-eci) cuando necesitas **logística, soporte o comprobación de padrón** por lugar de votación.
 
@@ -46,130 +152,6 @@ Este endpoint devuelve **dónde vota** el elector: asignación a **asamblea (AC)
 - **EPIC**: El cuerpo de la consulta exige un EPIC de **10 caracteres** en `documentNumber`.
 
 ## Referencia de la API
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/in/epic/votacion
-```
-
-**GET** con `documentType=EPIC` (obligatorio) y `documentNumber` (EPIC de 10 caracteres). La respuesta se orienta a **datos de mesa y ubicación** (no al perfil de nombres de `GET /v2/in/epic`).
-
-### Headers
-
-| Nombre        | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parámetros
-
-| Nombre            | Tipo   | Requerido | Descripción                                                                 | Ejemplo     |
-| ----------------- | ------ | -------- | --------------------------------------------------------------------------- | ----------- |
-| `documentType`    | string | **Sí**   | Debe ser **`EPIC`**. | `EPIC` |
-| `documentNumber`  | string | **Sí**   | EPIC / Voter ID. **Exactamente 10 caracteres** (alfanumérico).              | `IHM2796746` |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/in/epic/votacion", {
-  params: { documentType: "EPIC", documentNumber: "IHM2796746" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/in/epic/votacion"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "EPIC", "documentNumber": "IHM2796746"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "documentNumber": "IHM2796746",
-    "sectionNo": 1,
-    "partNumber": "142",
-    "partName": "Prafullakanan Deshapriya Bidyamandir (Balak)",
-    "partNameLocal": "প্রফুল্লকানন দেশপ্রিয় বিদ্যামন্দির (বালক)",
-    "partSerialNumber": 124,
-    "assemblyName": "Rajarhat  Gopalpur",
-    "assemblyNameLocal": "রাজারহাট গোপালপুর",
-    "acNumber": 117,
-    "districtName": "NORTH 24 PARGANAS",
-    "districtNameLocal": "উত্তর 24 পরগণা",
-    "stateName": "West Bengal",
-    "stateNameLocal": "पश्चिम बंगाल",
-    "parliamentName": "Dum dum",
-    "parliamentNameLocal": null,
-    "parliamentNo": "16",
-    "buildingName": "Prafullakanan Deshapriya Bidyamandir (Balak)",
-    "buildingNameLocal": "প্রফুল্লকানন দেশপ্রিয় বিদ্যামন্দির (বালক)",
-    "buildingAddress": "Krishnapur",
-    "buildingAddressLocal": "কৃষ্ণপুর",
-    "roomDetails": "- ROOM-2"
-  },
-  "signature": {
-    "dateTime": "March 25, 2026 10:54 AM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "0JXEN"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "Server error."
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notas
 
@@ -208,3 +190,16 @@ Verifik unifica acceso a servicios de identidad y registro a nivel global, con u
   apiPaths={['v2/in/epic/votacion']}
   extra={['consulta de mesa', 'asamblea constituyente', 'centro de votación', 'polling station', 'voting center']}
 />
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/in/epic/votacion
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

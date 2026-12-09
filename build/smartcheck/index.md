@@ -6,13 +6,13 @@
 **SmartCheck is Verifik's verification catalog.** Search for an official data source, inspect the required inputs, test the endpoint in Smart-Agent, and use the same service from REST, SmartBatch, SmartReports, or MCP.
 
     **Try the catalog**
-    Open the Smart-Agent portal, select an endpoint, and test it with account-scoped credentials.
+    Open the SmartCheck API Playground, select an endpoint, and test it with account-scoped credentials.
 
-  [Open SmartCheck →](https://ai.verifik.co)
+  [Open SmartCheck →](https://ai.verifik.co/postman)
 
 ## One catalog, four ways to use it
 
-    - [SmartCheck](https://ai.verifik.co): Search, filter, test, and inspect individual verification APIs in the Smart-Agent portal.
+    - [SmartCheck](https://ai.verifik.co/postman): Search, filter, test, and inspect individual verification APIs in the SmartCheck API Playground.
 
     - [REST API](/api-reference/overview): Explore Hosted Flows, 240+ Standalone endpoints, SmartBatch, and Management APIs.
 
@@ -32,8 +32,8 @@
 
 1. Choose a country and verification capability.
 2. Open the endpoint guide and review the required document type and input fields.
-3. Create or reuse a token in [Smart-Agent](https://ai.verifik.co).
-4. Run the check interactively in SmartCheck.
+3. Create or reuse a token in [Smart-Agent Settings → API Keys](https://ai.verifik.co/settings/api-key).
+4. Run the check interactively in the [SmartCheck API Playground](https://ai.verifik.co/postman) or [SmartCheck AI Chat](https://ai.verifik.co/chat).
 5. Use the documented REST route from your backend or connect MCP for agent-assisted discovery.
 6. Review the response envelope, errors, pricing metadata, and source-specific limitations before production.
 

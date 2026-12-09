@@ -3,6 +3,7 @@ id: vehicle-validation-argentina-rto
 title: 🇦🇷 アルゼンチン — RTO
 description: ナンバープレートでアルゼンチンRTO検査記録を照会します。
 slug: /vehicle-validation/argentina/rto
+hide_table_of_contents: true
 keywords:
   - v2/ar/rto
   - /v2/ar/rto
@@ -12,131 +13,98 @@ keywords:
   - GET /v2/ar/rto
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # 🇦🇷 アルゼンチン — RTO
 
-### エンドポイント
-
-```
-GET https://api.verifik.co/v2/ar/rto
-```
-
-このエンドポイントでナンバープレートからアルゼンチンRTO検査記録を照会します。レスポンスには検査結果、検査タイプ、検査日・有効期限、証明書、スケーラビリティカテゴリ、検査センター、アラートタイプが含まれます。
-
-### ヘッダー
-
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### パラメーター
-
-| 名前 | 型 | 必須 | 説明 |
-| ---- | ---- | -------- | ----------- |
-| `plate` | string | **Yes** | メルコスール形式 `AA-123-BB`（`AA123BB` として送信。スペース・句読点なし）。 |
-
-### リクエスト
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v2/ar/rto', {
-  params: { plate: 'AA123BB' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/ar/rto"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "AA123BB"}
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### レスポンス
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "plate": "AA123BB",
-    "totalRecords": "1",
-    "inspections": [
-      {
-        "plate": "AA123BB",
-        "result": "CONDICIONAL",
-        "inspectionType": "RTO",
-        "inspectionDate": "2026-01-15",
-        "expirationDate": "2027-01-15",
-        "certificate": "RTO-10000001",
-        "scalabilityCategory": "L",
-        "inspectionCenter": "CENT UTN",
-        "alertType": "danger"
-      }
-    ]
-  },
-  "signature": {
-    "dateTime": "July 1, 2026 10:00 AM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing plate\n"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "Server error."
-}
-```
-
-  </TabItem>
-</Tabs>
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ar/rto"
+	title="🇦🇷 アルゼンチン — RTO"
+	summary="このエンドポイントでナンバープレートからアルゼンチンRTO検査記録を照会します。レスポンスには検査結果、検査タイプ、検査日・有効期限、証明書、スケーラビリティカテゴリ、検査センター、アラートタイプが含まれます。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "plate",
+			"type": "string",
+			"required": true,
+			"description": "メルコスール形式 AA-123-BB（AA123BB として送信。スペース・句読点なし）。",
+			"example": "AA123BB"
+		}
+	]}
+	sampleQuery={{"plate":"AA123BB"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"plate": "AA123BB",
+					"totalRecords": "1",
+					"inspections": [
+						{
+							"plate": "AA123BB",
+							"result": "CONDICIONAL",
+							"inspectionType": "RTO",
+							"inspectionDate": "2026-01-15",
+							"expirationDate": "2027-01-15",
+							"certificate": "RTO-10000001",
+							"scalabilityCategory": "L",
+							"inspectionCenter": "CENT UTN",
+							"alertType": "danger"
+						}
+					]
+				},
+				"signature": {
+					"dateTime": "July 1, 2026 10:00 AM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing plate\n"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-3",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 ### レスポンスフィールド
 
@@ -158,3 +126,16 @@ print(response.json())
 
 - ソースが認識可能な日/月/年値を返す場合、日付フィールドは正規化されます。
 - RTO記録は同一プレートの複数記録に対応するため `inspections` 配列で返されます。
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/rto
+```
+
+- Query params: `plate`
+
+</details>

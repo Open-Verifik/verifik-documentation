@@ -3,104 +3,35 @@
 > Read Colombian occupational-safety licenses and technical carnés by identity number.
 > Canonical docs: https://docs.verifik.co/identity/colombia-sst-license/
 
-The **SST license** lookup reads open occupational-safety licenses and technical applicator carnés for a Colombian identity number. `documentNumber` is required. A hit lists each license with its type, resolution or carné number, and issue date.
-
-## What the call returns
-
-- `licenses[]` with `licenseType`, resolution or carné number, and `issueDate`
-- `totalLicenses`
-- `status` and `isRegistered`
-
-## Use cases
-
-- Check an SST license before a contractor enters a site.
-- See both the natural-person license and the technical carné.
-- Keep the resolution number on the vendor file.
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/sst/licencia
-```
+**GET** `https://api.verifik.co/v2/co/sst/licencia`
 
-The payload includes `fullName`, `profession`, `totalLicenses`, and `licenses`. No license and no carné is 404 `NotFound`.
+The payload includes fullName, profession, totalLicenses, and licenses. No license and no carné is 404 NotFound.
 
 ### Headers
 
-| Name | Value | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <your_token>` | Client JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <yourtoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Example | Description |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Yes** | `52111222` | Colombian identity number, 5 to 15 characters, used to read SST licenses and technical carnés. |
+| `documentNumber` | `string` | Yes | — | Colombian identity number, 5 to 15 characters, used to read SST licenses and technical carnés. Example: `52111222`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/sst/licencia",
-  params: {
-    documentNumber: "52111222",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentNumber": "52111222"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/sst/licencia"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "52111222",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/sst/licencia?documentNumber=52111222" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Record found)
 
@@ -158,7 +89,23 @@ curl -X GET "https://api.verifik.co/v2/co/sst/licencia?documentNumber=52111222" 
 }
 ```
 
+The **SST license** lookup reads open occupational-safety licenses and technical applicator carnés for a Colombian identity number. `documentNumber` is required. A hit lists each license with its type, resolution or carné number, and issue date.
+
+## What the call returns
+
+- `licenses[]` with `licenseType`, resolution or carné number, and `issueDate`
+- `totalLicenses`
+- `status` and `isRegistered`
+
+## Use cases
+
+- Check an SST license before a contractor enters a site.
+- See both the natural-person license and the technical carné.
+- Keep the resolution number on the vendor file.
+
 ---
+
+## API Reference
 
 ### Notes
 
@@ -180,3 +127,13 @@ curl -X GET "https://api.verifik.co/v2/co/sst/licencia?documentNumber=52111222" 
 | Unknown value | `documentNumber: "000000000"` | 404 NotFound when neither source has a row. |
 
 401 when the bearer token is missing or rejected.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/sst/licencia
+```
+
+- Query params: `documentNumber`

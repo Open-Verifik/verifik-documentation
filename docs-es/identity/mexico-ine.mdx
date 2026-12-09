@@ -3,6 +3,7 @@ id: mexico-ine
 title: API para validar INE en México (lista nominal)
 description: Valida una credencial INE contra la lista nominal del padrón electoral mexicano usando CIC, OCR o clave de elector.
 slug: /identity/mexico-ine
+hide_table_of_contents: true
 keywords:
   - v2/mx/ine
   - /v2/mx/ine
@@ -20,10 +21,126 @@ keywords:
   - clave de elector
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # API para validar INE en México (lista nominal)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/mx/ine"
+	title="API para validar INE en México (lista nominal)"
+	summary="Envía un identificador INE para obtener el estatus electoral, la vigencia, metadatos de emisión y campos relacionados del padrón cuando la credencial es reconocida. La validación de la lista nominal del INE puede tardar unos 50 segundos, así que configura el timeout de la petición en al menos 60 segundos."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Valor permitido: INE.",
+			"example": "INE"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "CIC (cic, 9 dígitos), OCR (ocr, 13 dígitos) o clave de elector (elector_key, 18 caracteres alfanuméricos en mayúsculas).",
+			"example": "187639699"
+		},
+		{
+			"name": "citizenIdentifier",
+			"type": "string",
+			"required": false,
+			"description": "Identificador del ciudadano (citizen_identifier, 9 dígitos) en el reverso. Necesario para modelos E–H con CIC.",
+			"example": "031206745"
+		},
+		{
+			"name": "emissionNumber",
+			"type": "string",
+			"required": false,
+			"description": "Número de emisión (emission_number, 1–2 dígitos). Necesario para el modelo C.",
+			"example": "1"
+		},
+		{
+			"name": "model",
+			"type": "string",
+			"required": false,
+			"description": "Pista opcional del modelo: C, D, E, F, G o H.",
+			"example": "E"
+		}
+	]}
+	sampleQuery={{"documentType":"INE","documentNumber":"187639699","citizenIdentifier":"031206745","emissionNumber":"1","model":"E"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"cic": "187639699",
+					"documentNumber": "187639699",
+					"documentType": "INE",
+					"electorKey": "CSFTGV76061131H400",
+					"emissionNumber": "1",
+					"emissionYear": "2018",
+					"federalDistrict": "04",
+					"identifierType": "cic",
+					"localDistrict": "03",
+					"message": "Vigente como medio de identificacion y puede votar",
+					"messageCode": "3",
+					"ocr": "0276031206745",
+					"registrationYear": "2010",
+					"status": "OK",
+					"validity": "31 de diciembre de 2030"
+				},
+				"signature": {
+					"dateTime": "July 14, 2026 10:00 AM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber\n"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 - Timeout",
+			"body": {
+				"code": "Conflict",
+				"message": "Endpoint timed out, try again later."
+			}
+		}
+	]}
+/>
 
 Consulta el producto en [validar INE](https://verifik.co/api-validar-ine/).
 
@@ -39,130 +156,6 @@ Para consultar nombre y datos biográficos por **CURP**, usa **[Ciudadano mexica
 
 ## Referencia de la API
 
-### Endpoint
-
-```
-https://api.verifik.co/v2/mx/ine
-```
-
-Envía un identificador INE para obtener el **estatus** electoral, la **vigencia**, metadatos de emisión y campos relacionados del padrón cuando la credencial es reconocida. La validación de la lista nominal del INE puede tardar unos 50 segundos, así que configura el timeout de la petición en al menos 60 segundos.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `documentType` | string | Yes | Valor permitido: `INE`. | `INE` |
-| `documentNumber` | string | Yes | CIC (`cic`, 9 dígitos), OCR (`ocr`, 13 dígitos) o clave de elector (`elector_key`, 18 caracteres alfanuméricos en mayúsculas). | `187639699` |
-| `citizenIdentifier` | string | No | Identificador del ciudadano (`citizen_identifier`, 9 dígitos) en el reverso. Necesario para modelos E–H con CIC. | `031206745` |
-| `emissionNumber` | string | No | Número de emisión (`emission_number`, 1–2 dígitos). Necesario para el modelo C. | `1` |
-| `model` | string | No | Pista opcional del modelo: `C`, `D`, `E`, `F`, `G` o `H`. | `E` |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/ine", {
-  params: {
-    documentType: "INE",
-    documentNumber: "187639699",
-  },
-  timeout: 60000,
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/ine"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "INE", "documentNumber": "187639699"}
-r = requests.get(url, headers=headers, params=params, timeout=60)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "cic": "187639699",
-    "documentNumber": "187639699",
-    "documentType": "INE",
-    "electorKey": "CSFTGV76061131H400",
-    "emissionNumber": "1",
-    "emissionYear": "2018",
-    "federalDistrict": "04",
-    "identifierType": "cic",
-    "localDistrict": "03",
-    "message": "Vigente como medio de identificacion y puede votar",
-    "messageCode": "3",
-    "ocr": "0276031206745",
-    "registrationYear": "2010",
-    "status": "OK",
-    "validity": "31 de diciembre de 2030"
-  },
-  "signature": {
-    "dateTime": "July 14, 2026 10:00 AM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
-
-  </TabItem>
-  <TabItem value="409-timeout" label="409 - Timeout">
-
-```json
-{
-  "code": "Conflict",
-  "message": "Endpoint timed out, try again later."
-}
-```
-
-  </TabItem>
-</Tabs>
-
 ### Notes
 
 - `documentType` debe ser `INE`.
@@ -175,3 +168,16 @@ print(r.json())
 - Si la consulta no termina a tiempo, o el servicio no está disponible de forma temporal, la API devuelve un **409** reintentable con el mensaje `Endpoint timed out, try again later.` Reintentar más tarde es seguro y no genera un doble cobro.
 - Fixtures sandbox: `187639699`, `0276031206745`, `CSFTGV76061131H400`. El documento `900404019` devuelve **404**.
 - Relacionados: [Ciudadano mexicano (CURP)](/identity/mexico), [México — OCR INE](/identity/mexico-ine-ocr).
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/ine
+```
+
+- Query params: `documentType`, `documentNumber`, `citizenIdentifier`, `emissionNumber`, `model`
+
+</details>

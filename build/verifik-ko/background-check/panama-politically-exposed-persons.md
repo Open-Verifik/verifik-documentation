@@ -3,86 +3,40 @@
 > Screen Panamanian citizens (Cédula / CCPA) and full names against official Ley N° 23 de 2015, Acuerdo SBP N° 10-2015, National Assembly Deputies, and Executive High-Ranking Officials PEP registries with 2-year post-mandate look-back.
 > Canonical docs: https://docs.verifik.co/verifik-ko/background-check/panama-politically-exposed-persons/
 
-Screen Panamanian citizens by **Cédula (`documentNumber` or `cedula`)** or **Full Legal Name (`fullName`)** against consolidated official registries of Politically Exposed Persons (PEP) for anti-money laundering (AML/CFT) compliance under:
-
-- **Ley N° 23 de 2015** (*Que adopta medidas para prevenir el blanqueo de capitales, el financiamiento del terrorismo y el financiamiento de la proliferación de armas de destrucción masiva*)
-- **Acuerdo SBP N° 10-2015** (Superintendencia de Bancos de Panamá - Prevención de Blanqueo de Capitales)
-- Mandatory **2-year post-mandate lookback window** (*período de carencia* following cessation of public duties).
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/pa/politically-exposed-persons
-```
+**GET** `https://api.verifik.co/v2/pa/politically-exposed-persons`
+
+Screen Panamanian citizens (Cédula / CCPA) and full names against official Ley N° 23 de 2015, Acuerdo SBP N° 10-2015, National Assembly Deputies, and Executive High-Ranking Officials PEP registries with 2-year post-mandate look-back.
 
 ### Headers
 
-| Name | Value |
-| :--- | :--- |
-| `Accept` | `application/json` |
-| `Authorization` | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `cedula` | string | Conditional | Panamanian Cédula (e.g. `8-204-1062` or `8-0204-01062`). Required if `fullName` is omitted. |
-| `documentNumber` | string | Conditional | Alias for `cedula`. |
-| `documentType` | string | No | Document type: `CEDULA` (default) or `CCPA`. |
-| `fullName` | string | Conditional | Full legal name of the individual to screen. Required if cédula is omitted. |
-| `includeFormer` | boolean | No | Include former PEPs (*ex-PEP*) within the 2-year post-mandate statutory window. Defaults to `true`. |
-| `force` | boolean | No | Bypass recent lookup cache and force fresh screening. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `cedula` | `string` | Conditional | — | Panamanian Cédula (e.g. 8-204-1062 or 8-0204-01062). Required if fullName is omitted. |
+| `documentNumber` | `string` | Conditional | — | Alias for cedula. Example: `8-204-1062`. |
+| `documentType` | `string` | No | — | Document type: CEDULA (default) or CCPA. |
+| `fullName` | `string` | Conditional | — | Full legal name of the individual to screen. Required if cédula is omitted. |
+| `includeFormer` | `boolean` | No | `s` | Include former PEPs (*ex-PEP*) within the 2-year post-mandate statutory window. Defaults to true. |
+| `force` | `boolean` | No | — | Bypass recent lookup cache and force fresh screening. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/pa/politically-exposed-persons",
-  params: {
-    documentNumber: "8-204-1062",
-    includeFormer: true
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer YOUR_API_TOKEN"
-  }
-};
-
-const response = await axios.request(options);
-console.log(response.data);
+```json
+{
+  "documentNumber": "8-204-1062",
+  "includeFormer": true
+}
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/pa/politically-exposed-persons"
-params = {
-    "documentNumber": "8-204-1062",
-    "includeFormer": "true"
-}
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer YOUR_API_TOKEN"
-}
-
-response = requests.get(url, params=params, headers=headers)
-print(response.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200 (PEP Match)
 
@@ -162,10 +116,28 @@ print(response.json())
 }
 ```
 
+Screen Panamanian citizens by **Cédula (`documentNumber` or `cedula`)** or **Full Legal Name (`fullName`)** against consolidated official registries of Politically Exposed Persons (PEP) for anti-money laundering (AML/CFT) compliance under:
+
+- **Ley N° 23 de 2015** (*Que adopta medidas para prevenir el blanqueo de capitales, el financiamiento del terrorismo y el financiamiento de la proliferación de armas de destrucción masiva*)
+- **Acuerdo SBP N° 10-2015** (Superintendencia de Bancos de Panamá - Prevención de Blanqueo de Capitales)
+- Mandatory **2-year post-mandate lookback window** (*período de carencia* following cessation of public duties).
+
 ---
+
+## API Reference
 
 ### Notes
 
 - Mandatory compliance tool for financial entities, lawyers, accountants, real estate developers, and designated non-financial businesses (*APNFD*) regulated under Panamanian AML laws.
 - When `includeFormer=true`, individuals who stepped down within the last 2 years are returned with `isFormerPep: true` and `isPep: true`.
 - In sandbox mode, test cédulas include `8-204-1062` (Executive Official), `8-161-172` (National Assembly Deputy), and `8-712-901` (Clean / Non-PEP).
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pa/politically-exposed-persons
+```
+
+- Query params: `cedula`, `documentNumber`, `documentType`, `fullName`, `includeFormer`, `force`

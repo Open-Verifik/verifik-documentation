@@ -3,33 +3,44 @@ id: validar-una-validacion-telefono
 title: Validar una Validación de Teléfono
 slug: /resources/validar-una-validacion-telefono
 description: Verifica un OTP de teléfono con phone, countryCode y otp
+hide_table_of_contents: true
 keywords:
   - PUT /v2/phone-validations
   - v2/phone-validations
   - validar otp telefono
 ---
 
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
 
-### Endpoint
+# Validar una Validación de Teléfono
 
-```
-PUT https://api.verifik.co/v2/phone-validations
-```
-
-Confirma el OTP que recibió el usuario. Verifik busca la Phone Validation más reciente en estado **sent** (y no expirada) para ese teléfono — incluyendo registros **manuales / Smart Tools** y registros de flujo de proyecto.
+<ApiEndpointWorkbench
+	method="PUT"
+	baseUrl="https://api.verifik.co"
+	path="/v2/phone-validations"
+	title="Validar una Validación de Teléfono"
+	summary="Confirma el OTP que recibió el usuario. Verifik busca la Phone Validation más reciente en estado sent (y no expirada) para ese teléfono — incluyendo registros manuales / Smart Tools y registros de flujo de proyecto."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer {YOURACCESSTOKEN}",
+			"required": true,
+			"description": ""
+		}
+	]}
+/>
 
 :::tip Combínalo con el envío
 Los OTPs independientes se crean con [`POST /v2/phone-validations/manual`](./crear-una-validacion-telefono-manual.mdx).
 :::
-
-### Headers
-
-| Nombre | Valor |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer {YOUR_ACCESS_TOKEN}` |
 
 ### Parámetros del body
 
@@ -105,3 +116,14 @@ Hoy **no hay límite de intentos en el servidor**. Un código incorrecto respond
 | 409 | `phone_validation_already_validated` | El OTP ya fue validado. |
 | 404 | `phone_validation_not_found` | No hay Phone Validation para este teléfono. |
 | 409 | `MissingParameter` | Faltan campos requeridos. |
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+PUT https://api.verifik.co/v2/phone-validations
+```
+
+</details>

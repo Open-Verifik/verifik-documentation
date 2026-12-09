@@ -8,28 +8,15 @@
 
 Verifik REST API 支持**四种集成方式**：**托管流程**提供开箱即用的 KYC 与登录界面；**独立 API** 通过单次服务端请求直接核验证件、人脸、个人、企业、车辆或制裁名单；**SmartBatch 与 SmartReports** 将多个核验步骤串联为异步队列或带评分的 PDF 报告；**管理 API** 用于通过代码配置项目、Webhook、成本中心、积分与 GDPR 数据擦除。
 
-四种方式共用同一套 Bearer 令牌认证（`Authorization: Bearer
+四种方式共用同一套 Bearer 令牌认证（`Authorization: Bearer `）与统一响应包装格式。
 
-    }
-      title="独立 API"
-      description="直接调用 240+ 国家官方数据源，以及证件防伪（Document Liveness）、iBeta 2 级人脸活体和 SmartScan OCR。"
-      link="#standalone-apis"
-      cta="查看独立 API"
-    />
+    - [托管流程（SmartEnroll 与 SmartAccess）](#hosted-flows): 创建 AppRegistration 或登录流程，引导用户完成采集并接收评分和 Webhook。
 
-    }
-      title="SmartBatch 与 SmartReports"
-      description="串联目录步骤，通过 async.verifik.co 异步排队并生成带评分的 HTML/PDF 报告。"
-      link="#orchestration-and-dossiers"
-      cta="查看批量与报告"
-    />
+    - [独立 API](#standalone-apis): 直接调用 240+ 国家官方数据源，以及证件防伪（Document Liveness）、iBeta 2 级人脸活体和 SmartScan OCR。
 
-    }
-      title="管理、计费与隐私"
-      description="以编程方式管理项目、流程、Webhook、成本中心、用量积分以及数据保留与删除。"
-      link="#management-billing-and-privacy"
-      cta="查看管理 API"
-    />
+    - [SmartBatch 与 SmartReports](#orchestration-and-dossiers): 串联目录步骤，通过 async.verifik.co 异步排队并生成带评分的 HTML/PDF 报告。
+
+    - [管理、计费与隐私](#management-billing-and-privacy): 以编程方式管理项目、流程、Webhook、成本中心、用量积分以及数据保留与删除。
 
 ---
 
@@ -92,7 +79,7 @@ Verifik REST API 支持**四种集成方式**：**托管流程**提供开箱即�
 | :--- | :--- | :--- |
 | **证件防伪 (Document Liveness)** | [`POST /v2/document-liveness`](/verifik-zh/resources/create-a-document-liveness) | 检测屏幕翻拍、打印复印、人像替换与数字篡改，并支持 AI 取证报告 |
 | **生物识别与人脸** | [`POST /v2/face-recognition/liveness`](/verifik-zh/biometrics/liveness) [`POST /v2/face-recognition/compare`](/verifik-zh/biometrics/compare) [`POST /v2/face-recognition/compare-with-liveness`](/verifik-zh/biometrics/compare-with-liveness) [`POST /v2/face-recognition/search`](/verifik-zh/biometrics/search) | iBeta 2 级活体检测、1:1 人脸比对、1:N 检索与零知识 [HumanAuthn](/verifik-zh/biometrics/humanauthn) |
-| **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/verifik-zh/ocr-engines/scan-studio) [`POST /v2/ocr/scan-gpt`](/verifik-zh/ocr-engines/scan-gpt) [`POST /v2/ocr/scan-prompt`](/verifik-zh/ocr-engines/scan-prompt) | 结构化证件识别、双面扫描与自定义提示词提取 |
+| **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/verifik-zh/ocr-engines/scan-studio) [`POST /v2/ocr/scan-agent`](/verifik-zh/ocr-engines/scan-agent) [`POST /v2/ocr/scan-prompt`](/verifik-zh/ocr-engines/scan-prompt) | 结构化证件识别、双面扫描与自定义提示词提取 |
 | **通信验证码** | [`POST /v2/communication/email`](/verifik-zh/communication/email-otp) [`POST /v2/communication/sms`](/verifik-zh/communication/sms) [`POST /v2/communication/whatsapp`](/verifik-zh/communication/whatsapp) | 通过邮件、短信和 WhatsApp 发送一次性验证码 |
 
 ### 国家与专业核验目录（240+ 数据源）
@@ -151,30 +138,10 @@ Verifik REST API 支持**四种集成方式**：**托管流程**提供开箱即�
 
 ## 快速开始
 
-    }
-      title="认证与令牌"
-      description="通过邮箱/手机获取 Bearer JWT，或在 Smart-Agent 中创建 API 令牌。"
-      link="/verifik-zh/authentication/api-key-access-via-email"
-      cta="获取令牌"
-    />
+    - [认证与令牌](/verifik-zh/authentication/api-key-access-via-email): 通过邮箱/手机获取 Bearer JWT，或在 Smart-Agent 中创建 API 令牌。
 
-    }
-      title="SmartCheck 目录"
-      description="按国家筛选 51 个国家和地区、240+ 身份、企业、车辆和制裁接口。"
-      link="/verifik-zh/smartcheck"
-      cta="浏览 SmartCheck"
-    />
+    - [SmartCheck 目录](/verifik-zh/smartcheck): 按国家筛选 51 个国家和地区、240+ 身份、企业、车辆和制裁接口。
 
-    }
-      title="配置 Webhooks"
-      description="实时接收 SmartEnroll、SmartBatch 和 SmartAccess 的 HMAC 签名通知。"
-      link="/verifik-zh/resources/webhooks"
-      cta="配置 Webhooks"
-    />
+    - [配置 Webhooks](/verifik-zh/resources/webhooks): 实时接收 SmartEnroll、SmartBatch 和 SmartAccess 的 HMAC 签名通知。
 
-    }
-      title="连接 AI 与 MCP"
-      description="让 Cursor、Claude 或 VS Code 通过 MCP 安全发现接口 Schema 和积分成本。"
-      link="/verifik-zh/ai/mcp"
-      cta="连接 MCP"
-    />
+    - [连接 AI 与 MCP](/verifik-zh/ai/mcp): 让 Cursor、Claude 或 VS Code 通过 MCP 安全发现接口 Schema 和积分成本。

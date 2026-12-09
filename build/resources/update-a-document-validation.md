@@ -1,71 +1,59 @@
 # Update a Document Validation
 
-> Update an existing document validation record
-
+> Update an existing document validation record via PUT /v2/document-validations/{id}.
 > Canonical docs: https://docs.verifik.co/resources/update-a-document-validation/
+
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/document-validations/{id}`
 
-Method for updating an existing Document Validation. To make the service work, the `_id` parameter is required, which is generated when a Document Validation is created correctly.
+Update an existing Document Validation record by its _id. Note: generic updates currently return method_not_set; use dedicated action endpoints such as PUT /v2/document-validations/{id}/validate (Name Validation) for supported state transitions.
 
-> **WARNING**
-The Document Validation update functionality is currently not implemented in the system. This endpoint will return a "method_not_set" error if called.
+- See PUT .../validate for Name Validation
+- Tenant-scoped
 
 ### Headers
 
-#### Content-Type
-Type: String
-Required: Yes
-
-`application/json`
-
-#### Authorization
-Type: String
-Required: Yes
-
-`Bearer {YOUR_ACCESS_TOKEN}`
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
 ### Path Parameters
 
-#### `id`
-Type: string
-Required: Yes
-
-The unique identifier of the document validation to update.
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Unique ObjectId of the Document Validation. Example: `document_validation_123456789`. |
 
 ### Body Parameters
 
-#### `status`
-Type: string
-Required: No
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `status` | `string` | No | — | Target validation status. |
+| `documentData` | `object` | No | — | Document data payload. |
+| `riskScore` | `number` | No | — | Risk assessment score. |
 
-Update the validation status
+### Example Path Parameters
 
-#### `documentData`
-Type: object
-Required: No
+```json
+{
+  "id": "document_validation_123456789"
+}
+```
 
-Update document data fields
+### Example Request Body
 
-#### `riskScore`
+```json
+{
+  "status": "ACTIVE"
+}
+```
 
-**Type:** number
-**Required:** No
+### Sample Responses
 
-Update risk assessment score
+#### 405 Not Implemented
 
-### Important Notes
-
-* **Update Not Available**: The Document Validation update functionality is currently not implemented in the system.
-* **Alternative Methods**: To modify document validation data, you may need to:
-  * Create a new Document Validation record
-  * Use the name validation endpoint (`PUT /document-validations/{id}/validate`) for specific validation updates
-  * Contact support for manual updates if required
-
-### Response Example
-
-#### Error
+Generic Document Validation update returns method_not_set.
 
 ```json
 {
@@ -74,14 +62,18 @@ Update risk assessment score
 }
 ```
 
-### Important Notes
+> **WARNING: Current Update Behavior**
+Generic updates on `PUT /v2/document-validations/{id}` currently return `method_not_set`. Use dedicated action endpoints instead:
+- [Create a Name Validation](/resources/create-a-name-validation) (`PUT /v2/document-validations/{id}/validate`)
+- [Create a Document Validation](/resources/create-a-document-validation) (`POST /v2/document-validations`)
 
-* **Update Not Available**: The Document Validation update functionality is currently not implemented in the system.
-* **Alternative Methods**: To modify document validation data, you may need to:
-  * Create a new Document Validation record
-  * Use the name validation endpoint (`PUT /document-validations/{id}/validate`) for specific validation updates
-  * Contact support for manual updates if required
-- **Alternative Methods**: Suggestions for update alternatives
-- **Multiple Languages**: Support for JavaScript, Python, PHP, and Swift
-- **Error Handling**: Appropriate error response for unimplemented method
-- **Complete Documentation**: Detailed information about limitations and alternatives
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+PUT https://api.verifik.co/v2/document-validations/{id}
+```
+
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Path params: `id` (required). Note: returns `method_not_set`; use `PUT /v2/document-validations/{id}/validate` for name validation.

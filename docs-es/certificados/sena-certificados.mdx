@@ -3,6 +3,7 @@ id: sena-certificados
 title: Colombia — Certificados SENA
 description: Verifica registros de formación y certificación del SENA (Servicio Nacional de Aprendizaje) mediante GET /v2/co/sena/certificados.
 slug: /certificados/sena-certificados
+hide_table_of_contents: true
 keywords:
   - v2/co/sena/certificados
   - /v2/co/sena/certificados
@@ -10,10 +11,90 @@ keywords:
   - GET v2/co/sena/certificados
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Colombia — Certificados SENA
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/sena/certificados"
+	title="Colombia — Certificados SENA"
+	summary="GET con parámetros de consulta únicamente."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Uno de CC, TI, CE, PA, RC, PEP.",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Número de documento sin espacios ni puntuación.",
+			"example": "1234567890"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"1234567890"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": [
+					{
+						"record": "1",
+						"title": "TÉCNICO EN SISTEMAS",
+						"type": "TITULO",
+						"program": "ANALISIS Y DESARROLLO DE SOFTWARE",
+						"certificationDate": "15/06/2019",
+						"certificationSignature": "SIG-EJEMPLO",
+						"certificateDownload": "https://certificados.sena.edu.co/CertificadoDigital/cert-ejemplo.pdf"
+					}
+				],
+				"signature": {
+					"dateTime": "January 16, 2024 3:44 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of [CC, NIT]"
+			}
+		}
+	]}
+/>
 
 Este endpoint devuelve **registros de formación y certificación del SENA** (Servicio Nacional de Aprendizaje) para una persona en Colombia, obtenidos del portal oficial de certificados digitales del SENA. Cada fila describe el título del programa, el tipo de certificación, la fecha de expedición y un enlace para descargar el certificado digital cuando esté disponible.
 
@@ -23,117 +104,6 @@ Este endpoint devuelve **registros de formación y certificación del SENA** (Se
 
 - Un **arreglo de filas de certificados** en **`data`**, con campos como **`record`**, **`title`**, **`type`**, **`program`**, **`certificationDate`**, **`certificationSignature`** y **`certificateDownload`**
 - Una respuesta **firmada** por Verifik
-
-## Referencia de la API
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/sena/certificados
-```
-
-**GET** con **parámetros de consulta** únicamente.
-
-Resumen de consulta: **`documentType`**, **`documentNumber`**.
-
-### Encabezados
-
-| Nombre | Valor |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parámetros
-
-| nombre | tipo | requerido | descripción |
-| --- | --- | --- | --- |
-| `documentType` | string | sí | Uno de **`CC`**, **`TI`**, **`CE`**, **`PA`**, **`RC`**, **`PEP`**. |
-| `documentNumber` | string | sí | Número de documento **sin** espacios ni puntuación. |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/sena/certificados", {
-	params: {
-		documentType: "CC",
-		documentNumber: "1234567890",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/sena/certificados"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "1234567890"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": [
-		{
-			"record": "1",
-			"title": "TÉCNICO EN SISTEMAS",
-			"type": "TITULO",
-			"program": "ANALISIS Y DESARROLLO DE SOFTWARE",
-			"certificationDate": "15/06/2019",
-			"certificationSignature": "SIG-EJEMPLO",
-			"certificateDownload": "https://certificados.sena.edu.co/CertificadoDigital/cert-ejemplo.pdf"
-		}
-	],
-	"signature": {
-		"dateTime": "January 16, 2024 3:44 PM",
-		"message": "Certified by Verifik.co"
-	}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "documentType must be one of [CC, NIT]"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ## Características
 
@@ -154,3 +124,16 @@ print(r.json())
 - El validador de ruta acepta actualmente **`CC`** y **`NIT`** en la capa de middleware; otros tipos listados en el catálogo pueden depender del soporte del portal SENA.
 - La **disponibilidad** del portal SENA y el manejo de **captcha** dependen del entorno; las interrupciones pueden devolver errores **5xx**.
 - Trate los resultados como **datos personales / educativos** según la ley colombiana y sus políticas.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/sena/certificados
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

@@ -3,35 +3,59 @@ id: retrieve-a-cost-center
 title: 비용 센터 조회
 description: id로 비용 센터 하나를 조회합니다.
 slug: /resources/retrieve-a-cost-center
+hide_table_of_contents: true
 keywords:
   - v2/cost-centers
   - GET /v2/cost-centers
 ---
 
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-### 엔드포인트
+# 비용 센터 조회
 
-**GET** `https://api.verifik.co/v2/cost-centers/{id}`
-
-계정의 비용 센터 하나를 반환합니다. 코드, 국가, 활성 여부가 포함됩니다.
-
-#### 헤더
-
-| 이름          | 값                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-#### 경로 매개변수
-
-#### `id`
-
-**타입:** string  
-**필수:** 예
-
-만들 때 받은 비용 센터 id입니다.
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/cost-centers/{id}"
+	title="비용 센터 조회"
+	summary="계정의 비용 센터 하나를 반환합니다. 코드, 국가, 활성 여부가 포함됩니다."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	pathParams={[
+		{
+			"name": "id",
+			"type": "string",
+			"required": true,
+			"description": "Unique id path parameter."
+		}
+	]}
+	sampleParams={{"id":"id_123456"}}
+	responses={[
+		{
+			"status": 404,
+			"id": "404-0",
+			"label": "404",
+			"body": {
+				"message": "cost_center_not_found",
+				"code": "NotFound"
+			}
+		}
+	]}
+/>
 
 ### 요청 예시
 
@@ -110,11 +134,15 @@ print(response.json())
 
 `data`는 [비용 센터 객체](/verifik-ko/resources/the-cost-center-object)입니다.
 
-## 오류 응답
+<details>
+<summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-```json
-{
-  "message": "cost_center_not_found",
-  "code": "NotFound"
-}
+### Endpoint
+
 ```
+GET https://api.verifik.co/v2/cost-centers/{id}
+```
+
+- Path params: `id`
+
+</details>

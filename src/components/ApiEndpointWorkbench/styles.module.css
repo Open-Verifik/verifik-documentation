@@ -240,9 +240,11 @@
 
 .commandActions {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.5rem;
 	flex-shrink: 0;
+	max-width: 100%;
 }
 
 .aiPromptBtn {
@@ -363,6 +365,14 @@
 	grid-template-columns: minmax(0, 1fr);
 	gap: 1.75rem;
 	align-items: start;
+	max-width: 100%;
+}
+
+.singleColumnGrid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.25rem;
+	max-width: 100%;
 }
 
 @media (min-width: 1100px) {
@@ -482,6 +492,7 @@
 	background: transparent;
 	padding: 0;
 	border: none;
+	overflow-wrap: anywhere;
 }
 
 .paramType {
@@ -538,6 +549,8 @@
 	background: var(--wb-accent-soft);
 	padding: 0.1rem 0.45rem;
 	border-radius: 5px;
+	overflow-wrap: anywhere;
+	max-width: 100%;
 }
 
 .paramDesc {
@@ -652,6 +665,8 @@
 	overflow: hidden;
 	box-shadow: var(--wb-shadow);
 	color: var(--wb-code-text);
+	min-width: 0;
+	max-width: 100%;
 }
 
 .codeCardHeader {

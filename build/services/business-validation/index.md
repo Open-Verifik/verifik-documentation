@@ -4,7 +4,7 @@
 > Canonical docs: https://docs.verifik.co/services/business-validation/
 
 > **INFO: SmartCheck Integration**
-Automate Know Your Business (KYB) and commercial entity audits from the **SmartCheck** dashboard at [ai.verifik.co](https://ai.verifik.co) or execute bulk vendor reviews using [SmartBatch](/smart-batch).
+Automate Know Your Business (KYB) and commercial entity audits from the **SmartCheck** API Playground at [ai.verifik.co/postman](https://ai.verifik.co/postman) or execute bulk vendor reviews using [SmartBatch](/smart-batch).
 
 Verifik's **Business Validation** APIs provide programmatic access to official commercial registries, tax authority databases, and corporate oversight systems across Latin America, North America, and Europe.
 

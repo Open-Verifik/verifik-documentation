@@ -2,6 +2,7 @@
 id: create-an-app-registration-document-validation
 title: Create an App Registration Document Validation
 description: Create a document validation for an app registration to verify identity documents
+hide_table_of_contents: true
 keywords:
   - v2/document-validations/app-registration
   - /v2/document-validations/app-registration
@@ -17,226 +18,140 @@ keywords:
   - /document-validations/app-registration
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### Endpoint
+# Create an App Registration Document Validation
 
-```
-POST https://api.verifik.co/v2/document-validations/app-registration
-```
-
-A Document Validation is an instance within Verifik's system that allows you to process and validate identity documents during the app registration process. This process ensures the authenticity of user documents and provides secure verification through various analysis methods.
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/document-validations/app-registration"
+	title="Create an App Registration Document Validation"
+	summary="A Document Validation is an instance within Verifik's system that allows you to process and validate identity documents during the app registration process. This process ensures the authenticity of user documents and provides secure verification through various analysis methods."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	bodyParams={[
+		{
+			"name": "image",
+			"type": "string",
+			"required": false,
+			"description": "The base64 encoded image of the document that will be scanned and analyzed. Either image or backImage is required",
+			"example": "base64_encoded_document_image"
+		},
+		{
+			"name": "backImage",
+			"type": "string",
+			"required": false,
+			"description": "The base64 encoded image of the back side of the document that will be scanned and analyzed. Either image or backImage is required",
+			"example": "base64_encoded_back_image"
+		},
+		{
+			"name": "force",
+			"type": "boolean",
+			"required": false,
+			"description": "Use force to overwrite values from previous attempts. When set to true, this will allow creating a new document validation even if one already exists for the app registration. Defaults to false",
+			"default": "s",
+			"example": "true"
+		}
+	]}
+	sampleBody={{
+		"image": "base64_encoded_document_image",
+		"backImage": "base64_encoded_back_image",
+		"force": true
+	}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentValidation": {
+						"_id": "507f1f77bcf86cd799439011",
+						"appRegistration": "507f1f77bcf86cd799439012",
+						"client": "507f1f77bcf86cd799439013",
+						"project": "507f1f77bcf86cd799439014",
+						"projectFlow": "507f1f77bcf86cd799439015",
+						"documentType": "Passport",
+						"documentCategory": "ID",
+						"status": "ASSESSING",
+						"validationMethod": "OCR",
+						"inputMethod": "FILE_UPLOAD",
+						"imageValidated": false,
+						"namesMatch": false,
+						"fullNameMatchPercentage": 0,
+						"firstNameMatchPercentage": 0,
+						"lastNameMatchPercentage": 0,
+						"type": "validation",
+						"createdAt": "2025-01-01T00:00:00.000Z",
+						"updatedAt": "2025-01-01T00:00:00.000Z"
+					}
+				}
+			}
+		},
+		{
+			"status": 422,
+			"id": "422-1",
+			"label": "422",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing image"
+			}
+		},
+		{
+			"status": 422,
+			"id": "422-2",
+			"label": "422 (Missing Image or BackImage)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "Either image or backImage must be provided"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409",
+			"body": {
+				"code": "already_exists",
+				"message": "409:already_exists"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-4",
+			"label": "404 (App Registration Not Found)",
+			"body": {
+				"code": "appRegistration_not_found",
+				"message": "404:appRegistration_not_found"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-5",
+			"label": "404 (Document Settings Not Set)",
+			"body": {
+				"code": "document_settings_not_set",
+				"message": "404:document_settings_not_set"
+			}
+		}
+	]}
+/>
 
 :::warning
 The JWT Token you should use when creating `App Registration Document Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/resources/app-registrations/create-an-app-registration) to authenticate this request.
 :::
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Params
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `image` | string | No | The base64 encoded image of the document that will be scanned and analyzed. Either `image` or `backImage` is required |
-| `backImage` | string | No | The base64 encoded image of the back side of the document that will be scanned and analyzed. Either `image` or `backImage` is required |
-| `force` | boolean | No | Use `force` to overwrite values from previous attempts. When set to `true`, this will allow creating a new document validation even if one already exists for the app registration. Defaults to `false` |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const res = await fetch("https://api.verifik.co/v2/document-validations/app-registration", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-    body: JSON.stringify({
-      image: "base64_encoded_document_image",
-      backImage: "base64_encoded_back_image",
-      force: true
-    }),
-  });
-  console.log(await res.json());
-}
-
-run();
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/document-validations/app-registration");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$body = json_encode([
-    "image" => "base64_encoded_document_image",
-    "backImage" => "base64_encoded_back_image",
-    "force" => true
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/document-validations/app-registration"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
-}
-payload = {
-    "image": "base64_encoded_document_image",
-    "backImage": "base64_encoded_back_image",
-    "force": True
-}
-r = requests.post(url, json=payload, headers=headers)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "bytes"
-    "encoding/json"
-    "fmt"
-    "net/http"
-    "os"
-)
-
-func main() {
-    payload := map[string]interface{}{
-        "image": "base64_encoded_document_image",
-        "backImage": "base64_encoded_back_image",
-        "force": true,
-    }
-    b, _ := json.Marshal(payload)
-    req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/document-validations/app-registration", bytes.NewBuffer(b))
-    req.Header.Set("Content-Type", "application/json")
-    req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    var out map[string]interface{}
-    json.NewDecoder(resp.Body).Decode(&out)
-    fmt.Println(out)
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-    "data": {
-        "documentValidation": {
-            "_id": "507f1f77bcf86cd799439011",
-            "appRegistration": "507f1f77bcf86cd799439012",
-            "client": "507f1f77bcf86cd799439013",
-            "project": "507f1f77bcf86cd799439014",
-            "projectFlow": "507f1f77bcf86cd799439015",
-            "documentType": "Passport",
-            "documentCategory": "ID",
-            "status": "ASSESSING",
-            "validationMethod": "OCR",
-            "inputMethod": "FILE_UPLOAD",
-            "imageValidated": false,
-            "namesMatch": false,
-            "fullNameMatchPercentage": 0,
-            "firstNameMatchPercentage": 0,
-            "lastNameMatchPercentage": 0,
-            "type": "validation",
-            "createdAt": "2025-01-01T00:00:00.000Z",
-            "updatedAt": "2025-01-01T00:00:00.000Z"
-        }
-    }
-}
-```
-
-  </TabItem>
-  <TabItem value="422" label="422">
-
-```json
-{
-    "code": "MissingParameter",
-    "message": "missing image"
-}
-```
-
-  </TabItem>
-  <TabItem value="422-image" label="422 (Missing Image or BackImage)">
-
-```json
-{
-    "code": "MissingParameter",
-    "message": "Either image or backImage must be provided"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-    "code": "already_exists",
-    "message": "409:already_exists"
-}
-```
-
-This error occurs when a document validation already exists for the app registration and the `force` parameter is not set to `true`.
-
-  </TabItem>
-  <TabItem value="404-registration" label="404 (App Registration Not Found)">
-
-```json
-{
-    "code": "appRegistration_not_found",
-    "message": "404:appRegistration_not_found"
-}
-```
-
-  </TabItem>
-  <TabItem value="404-settings" label="404 (Document Settings Not Set)">
-
-```json
-{
-    "code": "document_settings_not_set",
-    "message": "404:document_settings_not_set"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notes
 
@@ -246,3 +161,16 @@ This error occurs when a document validation already exists for the app registra
 - **Status Values**: The document validation status can be `ASSESSING`, `VALIDATED`, `FAILED`, or other status values depending on the validation process.
 - **Credit Charging**: This endpoint automatically charges credits from your SmartEnroll plan.
 - **Force Flag**: Use the `force` parameter to overwrite existing document validations if needed.
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/document-validations/app-registration
+```
+
+- Body params: `image`, `backImage`, `force`
+
+</details>

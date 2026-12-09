@@ -4,6 +4,7 @@ title: Estados Unidos — Sanciones SEC (Securities and Exchange Commission)
 description: Verificación de sanciones, suspensiones bursátiles y alertas de entidades no registradas (Lista PAUSE) ante la Comisión de Bolsa y Valores de EE. UU. (SEC).
 sidebar_label: 🇺🇸 EE. UU. — Sanciones SEC
 slug: /background-check/international/sec-sanctions
+hide_table_of_contents: true
 keywords:
   - v2/sec
   - /v2/sec
@@ -14,10 +15,113 @@ keywords:
   - sanciones bursatiles usa
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Estados Unidos — Sanciones SEC
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/sec"
+	title="Estados Unidos — Sanciones SEC (Securities and Exchange Commission)"
+	summary="*Ruta alterna:* GET https://api.verifik.co/v2/sec-sanctions"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato de respuesta JSON"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "Token JWT de autenticación en Verifik"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "fullName",
+			"type": "string",
+			"required": "conditional",
+			"description": "Nombre completo de la persona natural o razón social de la entidad jurídica. Requerido si no se envían datos de documento.",
+			"example": "MARIA ELENA LOPEZ GARCIA"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "Número de identificación tributaria o registro corporativo. Requerido si no se envía fullName."
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "Tipo de documento (ej. EIN, PAS, CC). Predeterminado: CC.",
+			"default": "CC"
+		}
+	]}
+	sampleQuery={{"fullName":"MARIA ELENA LOPEZ GARCIA"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Sanción SEC Encontrada)",
+			"body": {
+				"data": {
+					"fullName": "MARIA ELENA LOPEZ GARCIA",
+					"firstName": "MARIA",
+					"lastName": "LOPEZ GARCIA",
+					"foundInSEC": true,
+					"details": {
+						"id": "us-sec-10000001",
+						"name": "MARIA ELENA LOPEZ GARCIA",
+						"schema": "LegalEntity",
+						"aliases": "LOPEZ GARCIA CAPITAL CORP",
+						"addresses": "100 Wall Street, New York, NY",
+						"phones": "+1-800-555-0199",
+						"emails": "compliance@sample-sec-entity.com",
+						"sanctions": "SEC PAUSE Alert and Enforcement Action",
+						"dataset": "us_sec_pause",
+						"firstSeen": "2019-02-14",
+						"lastSeen": "2024-01-01"
+					}
+				},
+				"signature": {
+					"dateTime": "2026-10-30 20:50:00",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200 (Sin Registros / Limpio)",
+			"body": {
+				"data": {
+					"fullName": "JUAN PEREZ",
+					"firstName": "JUAN",
+					"lastName": "PEREZ",
+					"foundInSEC": false,
+					"details": {}
+				},
+				"signature": {
+					"dateTime": "2026-10-30 20:50:00",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409 (Faltan Parámetros)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "Either fullName or documentNumber must be provided"
+			}
+		}
+	]}
+/>
 
 La **Comisión de Bolsa y Valores de los Estados Unidos (SEC)** es la entidad reguladora federal encargada de proteger a los inversionistas, mantener la integridad del mercado de capitales y sancionar irregularidades financieras y bursátiles.
 
@@ -33,162 +137,22 @@ El registro de enforcement de la SEC hace seguimiento a procedimientos administr
 
 ---
 
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/sec
-```
-
-*Ruta alterna:* `GET https://api.verifik.co/v2/sec-sanctions`
-
-### Headers
-
-| Nombre | Valor | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `Accept` | `application/json` | Sí | Formato de respuesta JSON |
-| `Authorization` | `Bearer <token>` | Sí | Token JWT de autenticación en Verifik |
-
-### Parameters
-
-| Parámetro | Tipo | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `fullName` | string | **Condicional** | Nombre completo de la persona natural o razón social de la entidad jurídica. Requerido si no se envían datos de documento. |
-| `documentNumber` | string | **Condicional** | Número de identificación tributaria o registro corporativo. Requerido si no se envía fullName. |
-| `documentType` | string | No | Tipo de documento (ej. `EIN`, `PAS`, `CC`). Predeterminado: `CC`. |
-
----
-
-### Request
-
-<Tabs>
-  <TabItem value="javascript" label="Node.js (JavaScript)">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/sec",
-  params: {
-    fullName: "MARIA ELENA LOPEZ GARCIA",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(JSON.stringify(data, null, 2));
-} catch (error) {
-  console.error("Error al consultar SEC:", error.response?.data || error.message);
-}
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/sec"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>"
-}
-params = {
-    "fullName": "MARIA ELENA LOPEZ GARCIA"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-  </TabItem>
-  <TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/sec?fullName=MARIA%20ELENA%20LOPEZ%20GARCIA" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <tu_token>"
-```
-
-  </TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-  <TabItem value="200-found" label="200 (Sanción SEC Encontrada)">
-
-```json
-{
-  "data": {
-    "fullName": "MARIA ELENA LOPEZ GARCIA",
-    "firstName": "MARIA",
-    "lastName": "LOPEZ GARCIA",
-    "foundInSEC": true,
-    "details": {
-      "id": "us-sec-10000001",
-      "name": "MARIA ELENA LOPEZ GARCIA",
-      "schema": "LegalEntity",
-      "aliases": "LOPEZ GARCIA CAPITAL CORP",
-      "addresses": "100 Wall Street, New York, NY",
-      "phones": "+1-800-555-0199",
-      "emails": "compliance@sample-sec-entity.com",
-      "sanctions": "SEC PAUSE Alert and Enforcement Action",
-      "dataset": "us_sec_pause",
-      "firstSeen": "2019-02-14",
-      "lastSeen": "2024-01-01"
-    }
-  },
-  "signature": {
-    "dateTime": "2026-10-30 20:50:00",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="200-clean" label="200 (Sin Registros / Limpio)">
-
-```json
-{
-  "data": {
-    "fullName": "JUAN PEREZ",
-    "firstName": "JUAN",
-    "lastName": "PEREZ",
-    "foundInSEC": false,
-    "details": {}
-  },
-  "signature": {
-    "dateTime": "2026-10-30 20:50:00",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409 (Faltan Parámetros)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "Either fullName or documentNumber must be provided"
-}
-```
-
-  </TabItem>
-</Tabs>
-
----
-
 ## Perfiles de Prueba Sandbox
 
 | Consulta de Sujeto | Endpoint | Resultado Esperado |
 | :--- | :--- | :--- |
 | Documento impar `10000001` | `/v2/sec` | Registro sancionatorio encontrado (`foundInSEC: true`). |
 | Documento par `10000002` | `/v2/sec` | Registro limpio (`foundInSEC: false`). |
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/sec
+```
+
+- Query params: `fullName`, `documentNumber`, `documentType`
+
+</details>

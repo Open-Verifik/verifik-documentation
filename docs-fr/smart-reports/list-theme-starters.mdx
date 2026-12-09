@@ -3,6 +3,7 @@ id: list-theme-starters
 title: Lister les thèmes de démarrage
 description: Récupérez les modèles de démarrage Smart Report thématiques intégrés, prêts à être prévisualisés ou clonés en modèles personnalisés.
 slug: /smart-reports/list-theme-starters
+hide_table_of_contents: true
 keywords:
   - v2/smart-report-templates/theme-starters
   - /v2/smart-report-templates/theme-starters
@@ -18,214 +19,117 @@ keywords:
   - /smart-report-templates/theme-starters
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Lister les thèmes de démarrage
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/smart-report-templates/theme-starters"
+	title="Lister les thèmes de démarrage"
+	summary="Le proxy Smart-Agent (https://ai.verifik.co) expose les mêmes chemins /v2/... et exige votre propre en-tête Authorization: Bearer <VERIFIK_JWT>."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <VERIFIKJWT>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "theme",
+			"type": "string",
+			"required": false,
+			"description": "Filtre de thème facultatif : \"premium_dark\", \"light_cards\", \"editorial\", \"dashboard\" ou \"smart_enroll_v2\" (alias de \"light_cards\" ; l'utilisation de la valeur canonique \"light_cards\" est recommandée).",
+			"example": "light_cards"
+		}
+	]}
+	sampleQuery={{"theme":"light_cards"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": [
+					{
+						"name": "Light Cards KYC Starter",
+						"description": "Clean card-based background verification report with score gauge",
+						"type": "System",
+						"systemKey": "starter_light_cards_kyc",
+						"country": "CO",
+						"category": "citizen",
+						"tier": "comprehensive",
+						"pageSize": "A4",
+						"orientation": "portrait",
+						"pdfEngine": "puppeteer",
+						"primaryColor": "#4F46E5",
+						"pageBackgroundColor": "#ffffff",
+						"sections": [
+							{
+								"id": "sec-cover",
+								"type": "coverPage",
+								"order": 0,
+								"label": "Verification Summary"
+							},
+							{
+								"id": "sec-score",
+								"type": "scoreGauge",
+								"order": 1,
+								"label": "Verification Score"
+							}
+						],
+						"reportTheme": {
+							"id": "light_cards",
+							"scoreEnabled": true,
+							"scoreProfile": "kyc",
+							"scoreScale": "percent"
+						},
+						"sampleData": {
+							"batchName": "KYC Sample",
+							"rowIndex": 0,
+							"inputData": {
+								"documentType": "CC",
+								"documentNumber": "1020304050"
+							},
+							"results": {}
+						}
+					}
+				]
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-1",
+			"label": "401",
+			"body": {
+				"message": "Unauthorized",
+				"code": "Unauthorized"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"message": "\"theme\" must be one of [premium_dark, light_cards, editorial, dashboard, smart_enroll_v2]",
+				"code": "MissingParameter"
+			}
+		}
+	]}
+/>
 
 Récupérez les modèles de démarrage thématiques intégrés de Verifik, éventuellement filtrés par `theme`. Chaque modèle de démarrage inclut des `sections` préconfigurées, `reportTheme`, `sampleData`, les propriétés de mise en page et les couleurs afin que vous puissiez lancer des rapports prêts pour la production sans assembler d'arborescences de sections de zéro.
 
 Dans les flux d'intégration headless et les agents IA, appelez ce point de terminaison pour choisir un point de départ visuel soigné, prévisualisez-le immédiatement via [Prévisualiser le HTML d'un modèle](/verifik-fr/smart-reports/preview-template-html), personnalisez les couleurs ou logos de marque et enregistrez votre propre modèle modifiable via [Créer un modèle de rapport](/verifik-fr/smart-reports/create-a-report-template).
-
-### Point de terminaison
-
-```
-GET https://api.verifik.co/v2/smart-report-templates/theme-starters
-```
-
-Le proxy Smart-Agent (`https://ai.verifik.co`) expose les mêmes chemins `/v2/...` et exige votre propre en-tête `Authorization: Bearer <VERIFIK_JWT>`.
-
-### En-têtes
-
-| Nom           | Valeur                 |
-| ------------- | ---------------------- |
-| Accept        | `application/json`     |
-| Authorization | `Bearer <VERIFIK_JWT>` |
-
-### Paramètres
-
-| Nom     | Type   | Requis | Description                                                                                                                                                     |
-| ------- | ------ | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `theme` | string | Non    | Filtre de thème facultatif : `"premium_dark"`, `"light_cards"`, `"editorial"`, `"dashboard"` ou `"smart_enroll_v2"` (alias de `"light_cards"` ; l'utilisation de la valeur canonique `"light_cards"` est recommandée). |
-
-### Requête
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const res = await fetch(
-    "https://api.verifik.co/v2/smart-report-templates/theme-starters?theme=light_cards",
-    {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(await res.json());
-}
-
-run();
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/smart-report-templates/theme-starters?theme=light_cards");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/smart-report-templates/theme-starters"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-r = requests.get(url, headers=headers, params={"theme": "light_cards"})
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	url := "https://api.verifik.co/v2/smart-report-templates/theme-starters?theme=light_cards"
-	req, _ := http.NewRequest("GET", url, nil)
-	req.Header.Set("Accept", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
-}
-```
-
-  </TabItem>
-  <TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-report-templates/theme-starters?theme=light_cards" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-  </TabItem>
-</Tabs>
-
-### Réponse
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": [
-    {
-      "name": "Light Cards KYC Starter",
-      "description": "Clean card-based background verification report with score gauge",
-      "type": "System",
-      "systemKey": "starter_light_cards_kyc",
-      "country": "CO",
-      "category": "citizen",
-      "tier": "comprehensive",
-      "pageSize": "A4",
-      "orientation": "portrait",
-      "pdfEngine": "puppeteer",
-      "primaryColor": "#4F46E5",
-      "pageBackgroundColor": "#ffffff",
-      "sections": [
-        {
-          "id": "sec-cover",
-          "type": "coverPage",
-          "order": 0,
-          "label": "Verification Summary"
-        },
-        {
-          "id": "sec-score",
-          "type": "scoreGauge",
-          "order": 1,
-          "label": "Verification Score"
-        }
-      ],
-      "reportTheme": {
-        "id": "light_cards",
-        "scoreEnabled": true,
-        "scoreProfile": "kyc",
-        "scoreScale": "percent"
-      },
-      "sampleData": {
-        "batchName": "KYC Sample",
-        "rowIndex": 0,
-        "inputData": {
-          "documentType": "CC",
-          "documentNumber": "1020304050"
-        },
-        "results": {}
-      }
-    }
-  ]
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Unauthorized",
-  "code": "Unauthorized"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "message": "\"theme\" must be one of [premium_dark, light_cards, editorial, dashboard, smart_enroll_v2]",
-  "code": "MissingParameter"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notes
 
@@ -242,3 +146,16 @@ curl -X GET "https://api.verifik.co/v2/smart-report-templates/theme-starters?the
 - [Créer un modèle de rapport](/verifik-fr/smart-reports/create-a-report-template)
 - [Prévisualiser le HTML d'un modèle](/verifik-fr/smart-reports/preview-template-html)
 - [Lister les profils de score](/verifik-fr/smart-reports/list-score-profiles)
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-report-templates/theme-starters
+```
+
+- Query params: `theme`
+
+</details>

@@ -3,103 +3,35 @@
 > Read COSEVI traffic tickets by a Costa Rican plate of 3 to 6 characters.
 > Canonical docs: https://docs.verifik.co/vehicle-validation/costa-rica/traffic-infractions/
 
-The **Costa Rica traffic infractions** lookup reads COSEVI tickets for one plate. `plate` is required and must be 3 to 6 characters. A validation failure returns HTTP 409 with code `409:invalid_params`, not `MissingParameter`. A plate with no tickets is 404 `NotFound`.
-
-## What the call returns
-
-- `plate` and `totalRecords`
-- `infractions[]` with status and amounts
-
-## Use cases
-
-- Check tickets before you register a vehicle.
-- Reject a plate that is not 3 to 6 characters.
-- Read the total amount on each ticket.
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/cr/traffic-infractions
-```
+**GET** `https://api.verifik.co/v2/cr/traffic-infractions`
 
-A hit includes `plate`, `totalRecords`, and `infractions` with series, number, date, status, authority, and amounts.
+A hit includes plate, totalRecords, and infractions with series, number, date, status, authority, and amounts.
 
 ### Headers
 
-| Name | Value | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <your_token>` | Client JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <yourtoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Example | Description |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `plate` | string | **Yes** | `123456` | License plate, 3 to 6 characters, without spaces. A missing or wrong-length plate returns code `409:invalid_params`. |
+| `plate` | `string` | Yes | — | License plate, 3 to 6 characters, without spaces. A missing or wrong-length plate returns code 409:invalid_params. Example: `123456`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/cr/traffic-infractions",
-  params: {
-    plate: "123456",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "plate": "123456"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/cr/traffic-infractions"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "plate": "123456",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/cr/traffic-infractions?plate=123456" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Record found)
 
@@ -161,7 +93,22 @@ curl -X GET "https://api.verifik.co/v2/cr/traffic-infractions?plate=123456" \
 }
 ```
 
+The **Costa Rica traffic infractions** lookup reads COSEVI tickets for one plate. `plate` is required and must be 3 to 6 characters. A validation failure returns HTTP 409 with code `409:invalid_params`, not `MissingParameter`. A plate with no tickets is 404 `NotFound`.
+
+## What the call returns
+
+- `plate` and `totalRecords`
+- `infractions[]` with status and amounts
+
+## Use cases
+
+- Check tickets before you register a vehicle.
+- Reject a plate that is not 3 to 6 characters.
+- Read the total amount on each ticket.
+
 ---
+
+## API Reference
 
 ### Notes
 
@@ -183,3 +130,13 @@ curl -X GET "https://api.verifik.co/v2/cr/traffic-infractions?plate=123456" \
 | Unknown value | `plate: "ABC"` | 404 NotFound when COSEVI has no ticket. |
 
 401 when the bearer token is missing or rejected.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cr/traffic-infractions
+```
+
+- Query params: `plate`

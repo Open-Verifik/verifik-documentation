@@ -4,12 +4,97 @@ title: Colombia — PEP (Permiso Especial de Permanencia)
 description: Valida el PEP ante Migración Colombia mediante GET /v2/co/foreigner-id/pep.
 sidebar_label: 🇨🇴 Colombia — PEP
 slug: /identidad/colombia-id-pep
+hide_table_of_contents: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Colombia — PEP (Permiso Especial de Permanencia)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/foreigner-id/pep"
+	title="Colombia — PEP (Permiso Especial de Permanencia)"
+	summary="La misma integración está disponible como POST con cuerpo JSON con los mismos campos. En GET usa parámetros de query como abajo."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Número del PEP, solo dígitos. 15 dígitos (longitud fija). Ejemplo: 123456789012345.",
+			"example": "123456789"
+		},
+		{
+			"name": "expeditionDate",
+			"type": "string",
+			"required": true,
+			"description": "Fecha de expedición en DD/MM/AAAA (ej. 10/10/2024). Debe coincidir con el documento.",
+			"example": "10/10/2024"
+		}
+	]}
+	sampleQuery={{"documentNumber":"123456789","expeditionDate":"10/10/2024"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"arrayName": [
+						"MATEO",
+						"VERIFIK"
+					],
+					"documentNumber": "123456789012345",
+					"documentType": "PEP",
+					"expirationDate": "08/08/2018",
+					"firstName": "MATEO",
+					"fullName": "MATEO VERIFIK",
+					"identification": "17609583",
+					"lastName": "VERIFIK",
+					"status": "VENCIDO"
+				},
+				"signature": {
+					"dateTime": "August 22, 2023 8:02 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "tnlkb"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "expeditionDate must be a valid date in DD/MM/YYYY format"
+			}
+		}
+	]}
+/>
 
 Verifik valida registros de **PEP** publicados por **Migración Colombia** para KYC, elegibilidad y cumplimiento.
 
@@ -20,21 +105,6 @@ Verifik valida registros de **PEP** publicados por **Migración Colombia** para 
 - Respuestas **firmadas** y posible **caché**
 
 ## Referencia de API
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/foreigner-id/pep
-```
-
-La misma integración está disponible como **`POST`** con cuerpo JSON con los mismos campos. En **`GET`** usa **parámetros de query** como abajo.
-
-### Encabezados
-
-| Nombre | Valor |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
 
 ### Requisitos del documento
 
@@ -47,103 +117,11 @@ La misma integración está disponible como **`POST`** con cuerpo JSON con los m
 
 Guía completa: [Guía de documentos](/verifik-es/validacion-identidad/colombia/guia-documentos-identidad-colombia).
 
-### Parámetros
-
-| nombre | tipo | requerido | descripción |
-| --- | --- | --- | --- |
-| `documentNumber` | string | sí | Número del PEP, **solo dígitos**. **15 dígitos** (longitud fija). Ejemplo: `123456789012345`. |
-| `expeditionDate` | string | sí | Fecha de expedición en **`DD/MM/AAAA`** (ej. `10/10/2024`). Debe coincidir con el documento. |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/foreigner-id/pep", {
-	params: {
-		documentNumber: "123456789",
-		expeditionDate: "10/10/2024",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/foreigner-id/pep"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "123456789", "expeditionDate": "10/10/2024"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"arrayName": ["MATEO", "VERIFIK"],
-		"documentNumber": "123456789012345",
-		"documentType": "PEP",
-		"expirationDate": "08/08/2018",
-		"firstName": "MATEO",
-		"fullName": "MATEO VERIFIK",
-		"identification": "17609583",
-		"lastName": "VERIFIK",
-		"status": "VENCIDO"
-	},
-	"signature": {
-		"dateTime": "August 22, 2023 8:02 PM",
-		"message": "Certified by Verifik.co"
-	},
-	"id": "tnlkb"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "expeditionDate must be a valid date in DD/MM/YYYY format"
-}
-```
-
-  </TabItem>
-</Tabs>
-
 ## Características
 
 - **Consulta oficial de PEP** contra el flujo de Migración Colombia
 - **Vigencia y fechas** cuando la fuente las devuelve
+
 ## Casos de uso
 
 - **Empleo, banca y servicios** para connacionales venezolanos con PEP en Colombia
@@ -154,3 +132,16 @@ print(r.json())
 - **`expeditionDate`** debe estar en **`DD/MM/AAAA`**; formatos incorrectos suelen devolver **409**.
 - **`GET`** y **`POST`** comparten el mismo manejador; usa **`POST`** si prefieres JSON en el cuerpo.
 - Cambios en el portal o indisponibilidad pueden producir **404** / **500**.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/foreigner-id/pep
+```
+
+- Query params: `documentNumber`, `expeditionDate`
+
+</details>

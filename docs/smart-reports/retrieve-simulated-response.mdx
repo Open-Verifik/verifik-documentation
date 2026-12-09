@@ -3,6 +3,7 @@ id: retrieve-simulated-response
 title: Retrieve a simulated response
 description: Retrieve a sandbox simulated payload, field outline, and empty/missing variants for a specific catalog endpoint code
 slug: /smart-reports/retrieve-simulated-response
+hide_table_of_contents: true
 keywords:
   - 'v2/smart-report-templates/simulated-responses/{code}'
   - '/v2/smart-report-templates/simulated-responses/{code}'
@@ -21,230 +22,133 @@ keywords:
   - /smart-report-templates/simulated-responses
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Retrieve a simulated response
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/smart-report-templates/simulated-responses/{code}"
+	title="Retrieve a simulated response"
+	summary="The Smart-Agent proxy (https://ai.verifik.co) exposes the same /v2/... paths and requires your own Authorization: Bearer <VERIFIK_JWT> header."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <VERIFIKJWT>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	pathParams={[
+		{
+			"name": "code",
+			"type": "string",
+			"required": true,
+			"description": "Catalog endpoint code from List simulated responses."
+		}
+	]}
+	queryParams={[
+		{
+			"name": "availability",
+			"type": "string",
+			"required": false,
+			"description": "Simulated state to place in sample: \"data\", \"empty\", or \"missing\". Defaults to \"data\".",
+			"default": "s",
+			"example": "data"
+		},
+		{
+			"name": "listSize",
+			"type": "integer",
+			"required": false,
+			"description": "Number of synthetic items to generate for array/list fields. Valid range: 2 to 30.",
+			"example": "5"
+		}
+	]}
+	sampleParams={{"code":"code_123456"}}
+	sampleQuery={{"availability":"data","listSize":5}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Found)",
+			"body": {
+				"data": {
+					"code": "co_cedula",
+					"found": true,
+					"name": "Colombia National ID Verification",
+					"country": "Colombia",
+					"category": "citizen",
+					"method": "GET",
+					"url": "https://api.verifik.co/v2/co/cedula",
+					"inputs": [
+						"documentType",
+						"documentNumber"
+					],
+					"availability": "data",
+					"outline": {
+						"fullName": "string",
+						"documentNumber": "string",
+						"status": "string"
+					},
+					"sample": {
+						"fullName": "MATEO ROJAS",
+						"documentNumber": "1020304050",
+						"status": "VIGENTE"
+					},
+					"dataSample": {
+						"fullName": "MATEO ROJAS",
+						"documentNumber": "1020304050",
+						"status": "VIGENTE"
+					},
+					"emptySample": {}
+				}
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200 (Not found)",
+			"body": {
+				"data": {
+					"code": "unknown_code",
+					"found": false,
+					"outline": {},
+					"sample": {},
+					"note": "No simulated response found in sandbox endpoint inventory for the requested code."
+				}
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-2",
+			"label": "401",
+			"body": {
+				"message": "Unauthorized",
+				"code": "Unauthorized"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409",
+			"body": {
+				"message": "\"availability\" must be one of [data, empty, missing]",
+				"code": "MissingParameter"
+			}
+		}
+	]}
+/>
 
 Retrieve the simulated sandbox response, field `outline`, `dataSample`, and `emptySample` for a catalog endpoint `code` discovered via [List simulated responses](/smart-reports/list-simulated-responses). You can switch the returned `sample` state between populated records (`"data"`), empty matches (`"empty"`), or missing data (`"missing"`), and control array row counts with `listSize`.
 
 In headless template design and automated QA workflows, this endpoint lets you validate how your template renders edge cases — such as empty tables, missing optional fields, or multi-page arrays (`listSize` from `2` to `30`) — before saving or shipping a template to production `SmartBatch` pipelines.
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/smart-report-templates/simulated-responses/{code}
-```
-
-The Smart-Agent proxy (`https://ai.verifik.co`) exposes the same `/v2/...` paths and requires your own `Authorization: Bearer <VERIFIK_JWT>` header.
-
-### Headers
-
-| Name          | Value                    |
-| ------------- | ------------------------ |
-| Accept        | `application/json`       |
-| Authorization | `Bearer <VERIFIK_JWT>`   |
-
-### Parameters
-
-| Name           | Type    | In    | Required | Description                                                                                  |
-| -------------- | ------- | ----- | -------- | -------------------------------------------------------------------------------------------- |
-| `code`         | string  | Path  | Yes      | Catalog endpoint code from [List simulated responses](/smart-reports/list-simulated-responses). |
-| `availability` | string  | Query | No       | Simulated state to place in `sample`: `"data"`, `"empty"`, or `"missing"`. Defaults to `"data"`. |
-| `listSize`     | integer | Query | No       | Number of synthetic items to generate for array/list fields. Valid range: `2` to `30`.       |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const code = "co_cedula";
-  const params = new URLSearchParams({
-    availability: "data",
-    listSize: "5",
-  });
-
-  const res = await fetch(
-    `https://api.verifik.co/v2/smart-report-templates/simulated-responses/${code}?${params.toString()}`,
-    {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(await res.json());
-}
-
-run();
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$code = "co_cedula";
-$query = http_build_query([
-    "availability" => "data",
-    "listSize" => 5,
-]);
-
-$ch = curl_init("https://api.verifik.co/v2/smart-report-templates/simulated-responses/" . $code . "?" . $query);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os
-import requests
-
-code = "co_cedula"
-url = f"https://api.verifik.co/v2/smart-report-templates/simulated-responses/{code}"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-params = {
-    "availability": "data",
-    "listSize": 5,
-}
-
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	url := "https://api.verifik.co/v2/smart-report-templates/simulated-responses/co_cedula?availability=data&listSize=5"
-	req, _ := http.NewRequest("GET", url, nil)
-	req.Header.Set("Accept", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
-}
-```
-
-  </TabItem>
-  <TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-report-templates/simulated-responses/co_cedula?availability=data&listSize=5" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200-found" label="200 (Found)">
-
-```json
-{
-  "data": {
-    "code": "co_cedula",
-    "found": true,
-    "name": "Colombia National ID Verification",
-    "country": "Colombia",
-    "category": "citizen",
-    "method": "GET",
-    "url": "https://api.verifik.co/v2/co/cedula",
-    "inputs": ["documentType", "documentNumber"],
-    "availability": "data",
-    "outline": {
-      "fullName": "string",
-      "documentNumber": "string",
-      "status": "string"
-    },
-    "sample": {
-      "fullName": "MATEO ROJAS",
-      "documentNumber": "1020304050",
-      "status": "VIGENTE"
-    },
-    "dataSample": {
-      "fullName": "MATEO ROJAS",
-      "documentNumber": "1020304050",
-      "status": "VIGENTE"
-    },
-    "emptySample": {}
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="200-not-found" label="200 (Not found)">
-
-```json
-{
-  "data": {
-    "code": "unknown_code",
-    "found": false,
-    "outline": {},
-    "sample": {},
-    "note": "No simulated response found in sandbox endpoint inventory for the requested code."
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Unauthorized",
-  "code": "Unauthorized"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "message": "\"availability\" must be one of [data, empty, missing]",
-  "code": "MissingParameter"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notes
 
@@ -262,3 +166,17 @@ curl -X GET "https://api.verifik.co/v2/smart-report-templates/simulated-response
 - [Introspect sample data](/smart-reports/introspect-sample-data)
 - [Generate template layout](/smart-reports/generate-template-layout)
 - [Preview template HTML](/smart-reports/preview-template-html)
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-report-templates/simulated-responses/{code}
+```
+
+- Path params: `code`
+- Query params: `availability`, `listSize`
+
+</details>

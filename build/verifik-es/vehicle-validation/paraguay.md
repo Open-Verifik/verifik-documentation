@@ -3,117 +3,34 @@
 > Servicio de validación de vehículos paraguayos para recuperar información integral de vehículos por placa de matrícula
 > Canonical docs: https://docs.verifik.co/verifik-es/vehicle-validation/paraguay/
 
-Este servicio proporciona información detallada sobre un vehículo en Paraguay usando su número de placa de matrícula. La respuesta incluye detalles del vehículo como la marca, chasis, tipo, año, número de ejes, el nombre del propietario, el tipo de servicio, el estado actual del vehículo y el número de placa de matrícula.
-
-Esta información es útil para varios propósitos, incluyendo verificación de vehículos, verificaciones de propiedad y monitoreo de cumplimiento.
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/py/vehicle
-```
+**GET** `https://api.verifik.co/v2/py/vehicle`
 
-Consulta un vehículo en Paraguay por **`plate`** (placa de matrícula). Devuelve detalles del vehículo y del propietario para **verificación** y **cumplimiento**.
+Consulta un vehículo en Paraguay por plate (placa de matrícula). Devuelve detalles del vehículo y del propietario para verificación y cumplimiento.
 
-### Encabezados
+### Headers
 
-| Nombre | Valor |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre | Tipo | Requerido | Descripción |
-| --- | --- | --- | --- |
-| `plate` | string | Sí | Número de placa a consultar. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Número de placa a consultar. Example: `ABC123`. |
 
-### Solicitud
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/py/vehicle',
-  params: {
-    plate: 'ABC123'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "plate": "ABC123"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/py/vehicle?plate=ABC123", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/py/vehicle?plate=ABC123');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/py/vehicle?plate=ABC123")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -142,8 +59,8 @@ task.resume()
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -155,6 +72,10 @@ task.resume()
   "message": "missing plate\n"
 }
 ```
+
+Este servicio proporciona información detallada sobre un vehículo en Paraguay usando su número de placa de matrícula. La respuesta incluye detalles del vehículo como la marca, chasis, tipo, año, número de ejes, el nombre del propietario, el tipo de servicio, el estado actual del vehículo y el número de placa de matrícula.
+
+Esta información es útil para varios propósitos, incluyendo verificación de vehículos, verificaciones de propiedad y monitoreo de cumplimiento.
 
 ## Características
 
@@ -176,3 +97,13 @@ task.resume()
 - **Integración con Registro Paraguayo**: Acceso directo a base de datos oficial de vehículos de Paraguay
 - **Clasificación de Tipo de Vehículo**: Soporte para varios tipos de vehículos incluyendo camiones, cisternas y vehículos comerciales
 - **Verificación de Propiedad**: Verificar propiedad del vehículo para propósitos legales y comerciales
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/py/vehicle
+```
+
+- Query params: `plate`

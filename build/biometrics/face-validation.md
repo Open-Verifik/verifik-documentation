@@ -3,112 +3,46 @@
 > Detect faces with POST /v2/face-recognition/face-validation. image is required. Defaults are min_score 0.5 and search_mode FAST.
 > Canonical docs: https://docs.verifik.co/biometrics/face-validation/
 
-**Face Detection** is `POST /v2/face-recognition/face-validation`, an alias of the detect engine. `image` is required. If you omit them, this route sets `min_score` to `0.5` and `search_mode` to `FAST`. The live payload is `face_count`, `faces` (each with `score` and `bbox`), `imageDimensions`, and `engine`.
-
-## What the call returns
-
-- `face_count`
-- `faces[].score` and `faces[].bbox`
-- `imageDimensions` and `engine`
-
-## Use cases
-
-- Count faces before liveness.
-- Read the box of the primary face.
-- Rely on the default score and mode when you only have an image.
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-POST https://api.verifik.co/v2/face-recognition/face-validation
-```
+**POST** `https://api.verifik.co/v2/face-recognition/face-validation`
 
-Read `face_count` first. Each item in `faces` has `score` and `bbox`. `imageDimensions` is the decoded width and height. `engine` names the detector.
+Detect faces in an image before running liveness or comparison. Returns face_count, bounding boxes (bbox) with detection confidence scores, decoded imageDimensions, and engine metadata.
+
+- Pre-Liveness Quality Gate
+- Defaults: min_score 0.5 · FAST
 
 ### Headers
 
-| Name | Value | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <your_token>` | Client JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Body Parameters
 
-| Name | Type | Required | Example | Description |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `image` | string | **Yes** | `data:image/jpeg;base64,AAAA` | Face image as base64 or a data URI. Required. |
-| `min_score` | number | No | `0.5` | Optional. This route defaults it to `0.5`. |
-| `search_mode` | string | No | `FAST` | Optional. This route defaults it to `FAST`. `ACCURATE` is the other value. |
+| `image` | `string` | Yes | — | Face image as raw base64 or a data URI. Example: `data:image/jpeg;base64,AAAA`. |
+| `min_score` | `number` | No | `0.5` | Minimum face detection confidence threshold. Example: `0.5`. |
+| `search_mode` | `string` | No | `FAST` | Detector mode (`FAST` or `ACCURATE`). Values: `FAST`, `ACCURATE`. |
 
----
+### Example Request Body
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "POST",
-  url: "https://api.verifik.co/v2/face-recognition/face-validation",
-  headers: {
-    "Content-Type": "application/json",
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-  data: {
-    "image": "data:image/jpeg;base64,AAAA"
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "image": "data:image/jpeg;base64,AAAA",
+  "min_score": 0.5,
+  "search_mode": "FAST"
 }
 ```
 
-#### Python
+### Sample Responses
 
-```python
-import requests
+#### 200 OK
 
-url = "https://api.verifik.co/v2/face-recognition/face-validation"
-headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-payload = {
-    "image": "data:image/jpeg;base64,AAAA",
-}
-
-response = requests.post(url, headers=headers, json=payload)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/face-recognition/face-validation" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>" \
-  -d '{"image":"data:image/jpeg;base64,AAAA"}'
-```
-
----
-
-### Response
-
-#### 200 (Record found)
+Detected face count, bounding boxes, and image dimensions.
 
 ```json
 {
@@ -138,7 +72,7 @@ curl -X POST "https://api.verifik.co/v2/face-recognition/face-validation" \
 }
 ```
 
-#### 409 (Missing parameter)
+#### 409 MissingParameter
 
 ```json
 {
@@ -147,16 +81,7 @@ curl -X POST "https://api.verifik.co/v2/face-recognition/face-validation" \
 }
 ```
 
-#### 404 (Not found)
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-#### 401 (Unauthorized)
+#### 401 Unauthorized
 
 ```json
 {
@@ -165,34 +90,26 @@ curl -X POST "https://api.verifik.co/v2/face-recognition/face-validation" \
 }
 ```
 
-#### 500 (Source unavailable)
+## Use cases
 
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official source is temporarily unavailable. Please retry shortly."
-}
-```
-
----
-
-### Notes
-
-- `image` is the only required field.
-- Omitted `min_score` becomes `0.5` and omitted `search_mode` becomes `FAST`.
-- The response uses `bbox`, not a separate landmark object.
-- Send a Bearer JWT in the `Authorization` header.
-- The JSON sample illustrates the fields. A live call returns the record for the values you send.
-- Do not send a cache-bypass flag. This page documents only the client parameters.
-
----
+- Count faces (`face_count === 1`) before calling [Liveness Detection](/biometrics/liveness).
+- Check primary face bounding box dimensions (`bbox`) against [Face Image Requirements](/biometrics/face-image-requirements).
 
 ## Sandbox
 
 | Scenario | Parameters | Result |
 | :--- | :--- | :--- |
-| Record on file | `image` only | 200 with face_count, faces, imageDimensions, and engine. |
-| Missing required value | Omit `image` | 409 MissingParameter. |
-| Unknown value | `min_score: 0.8`, `search_mode: "ACCURATE"` | 200 using the score and mode you sent. |
+| Record on file | `image` only | `200` with `face_count`, `faces`, `imageDimensions`, and `engine`. |
+| Missing required value | Omit `image` | `409 MissingParameter`. |
+| Custom threshold | `min_score: 0.8`, `search_mode: "ACCURATE"` | `200` using the supplied score and mode. |
 
-401 when the bearer token is missing or rejected.
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/face-recognition/face-validation
+```
+
+- Headers: `Content-Type: application/json`, `Accept: application/json`, `Authorization: Bearer <token>`
+- Required body: `image`. Optional: `min_score` (default `0.5`), `search_mode` (`FAST` | `ACCURATE`).

@@ -1,148 +1,52 @@
 # Retrieve a simulated response
 
 > Retrieve a sandbox simulated payload, field outline, and empty/missing variants for a specific catalog endpoint code
-
 > Canonical docs: https://docs.verifik.co/smart-reports/retrieve-simulated-response/
-Retrieve the simulated sandbox response, field `outline`, `dataSample`, and `emptySample` for a catalog endpoint `code` discovered via [List simulated responses](/smart-reports/list-simulated-responses). You can switch the returned `sample` state between populated records (`"data"`), empty matches (`"empty"`), or missing data (`"missing"`), and control array row counts with `listSize`.
-
-In headless template design and automated QA workflows, this endpoint lets you validate how your template renders edge cases — such as empty tables, missing optional fields, or multi-page arrays (`listSize` from `2` to `30`) — before saving or shipping a template to production `SmartBatch` pipelines.
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/smart-report-templates/simulated-responses/{code}
-```
+**GET** `https://api.verifik.co/v2/smart-report-templates/simulated-responses/{code}`
 
-The Smart-Agent proxy (`https://ai.verifik.co`) exposes the same `/v2/...` paths and requires your own `Authorization: Bearer ` header.
+The Smart-Agent proxy (https://ai.verifik.co) exposes the same /v2/... paths and requires your own Authorization: Bearer  header.
 
 ### Headers
 
-| Name          | Value                    |
-| ------------- | ------------------------ |
-| Accept        | `application/json`       |
-| Authorization | `Bearer `   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-### Parameters
+### Path Parameters
 
-| Name           | Type    | In    | Required | Description                                                                                  |
-| -------------- | ------- | ----- | -------- | -------------------------------------------------------------------------------------------- |
-| `code`         | string  | Path  | Yes      | Catalog endpoint code from [List simulated responses](/smart-reports/list-simulated-responses). |
-| `availability` | string  | Query | No       | Simulated state to place in `sample`: `"data"`, `"empty"`, or `"missing"`. Defaults to `"data"`. |
-| `listSize`     | integer | Query | No       | Number of synthetic items to generate for array/list fields. Valid range: `2` to `30`.       |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `code` | `string` | Yes | — | Catalog endpoint code from List simulated responses. |
 
-### Request
+### Query Parameters
 
-#### Node.js
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `availability` | `string` | No | `s` | Simulated state to place in sample: "data", "empty", or "missing". Defaults to "data". |
+| `listSize` | `integer` | No | — | Number of synthetic items to generate for array/list fields. Valid range: 2 to 30. Example: `5`. |
 
-```javascript
-const fetch = require("node-fetch");
+### Example Path Parameters
 
-async function run() {
-  const code = "co_cedula";
-  const params = new URLSearchParams({
-    availability: "data",
-    listSize: "5",
-  });
-
-  const res = await fetch(
-    `https://api.verifik.co/v2/smart-report-templates/simulated-responses/${code}?${params.toString()}`,
-    {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(await res.json());
-}
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$code = "co_cedula";
-$query = http_build_query([
-    "availability" => "data",
-    "listSize" => 5,
-]);
-
-$ch = curl_init("https://api.verifik.co/v2/smart-report-templates/simulated-responses/" . $code . "?" . $query);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-code = "co_cedula"
-url = f"https://api.verifik.co/v2/smart-report-templates/simulated-responses/{code}"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-params = {
-    "availability": "data",
-    "listSize": 5,
-}
-
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	url := "https://api.verifik.co/v2/smart-report-templates/simulated-responses/co_cedula?availability=data&listSize=5"
-	req, _ := http.NewRequest("GET", url, nil)
-	req.Header.Set("Accept", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "code": "code_123456"
 }
 ```
 
-#### cURL
+### Example Query
 
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-report-templates/simulated-responses/co_cedula?availability=data&listSize=5" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
+```json
+{
+  "availability": "data",
+  "listSize": 5
+}
 ```
 
-### Response
+### Sample Responses
 
 #### 200 (Found)
 
@@ -156,7 +60,10 @@ curl -X GET "https://api.verifik.co/v2/smart-report-templates/simulated-response
     "category": "citizen",
     "method": "GET",
     "url": "https://api.verifik.co/v2/co/cedula",
-    "inputs": ["documentType", "documentNumber"],
+    "inputs": [
+      "documentType",
+      "documentNumber"
+    ],
     "availability": "data",
     "outline": {
       "fullName": "string",
@@ -210,6 +117,10 @@ curl -X GET "https://api.verifik.co/v2/smart-report-templates/simulated-response
 }
 ```
 
+Retrieve the simulated sandbox response, field `outline`, `dataSample`, and `emptySample` for a catalog endpoint `code` discovered via [List simulated responses](/smart-reports/list-simulated-responses). You can switch the returned `sample` state between populated records (`"data"`), empty matches (`"empty"`), or missing data (`"missing"`), and control array row counts with `listSize`.
+
+In headless template design and automated QA workflows, this endpoint lets you validate how your template renders edge cases — such as empty tables, missing optional fields, or multi-page arrays (`listSize` from `2` to `30`) — before saving or shipping a template to production `SmartBatch` pipelines.
+
 ### Notes
 
 - If `{code}` is not present in the sandbox inventory, the endpoint returns HTTP `200` with `found: false`, empty `outline` and `sample` objects, and an explanatory `note`.
@@ -226,3 +137,14 @@ curl -X GET "https://api.verifik.co/v2/smart-report-templates/simulated-response
 - [Introspect sample data](/smart-reports/introspect-sample-data)
 - [Generate template layout](/smart-reports/generate-template-layout)
 - [Preview template HTML](/smart-reports/preview-template-html)
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-report-templates/simulated-responses/{code}
+```
+
+- Path params: `code`
+- Query params: `availability`, `listSize`

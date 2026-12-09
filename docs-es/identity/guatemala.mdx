@@ -3,7 +3,11 @@ id: guatemala
 title: Ciudadano Guatemalteco
 description: Valida la identidad de personas en Guatemala con la API KYC de Verifik. Conecta con fuentes oficiales y verifica datos personales en segundos.
 slug: /identidad/guatemala
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,12 +23,111 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Verificación de identidad en Guatemala
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/gt/cedula"
+	title="Ciudadano Guatemalteco"
+	summary="Valida la identidad de personas en Guatemala con la API KYC de Verifik. Conecta con fuentes oficiales y verifica datos personales en segundos."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Tipo de documento. Valor permitido: CUI.",
+			"example": "CUI"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Número de documento.",
+			"example": "2222624190903"
+		},
+		{
+			"name": "dateOfBirth",
+			"type": "string",
+			"required": true,
+			"description": "Fecha de nacimiento (DD/MM/YYYY).",
+			"example": "12/03/1984"
+		}
+	]}
+	sampleQuery={{"documentType":"CUI","documentNumber":"2222624190903","dateOfBirth":"12/03/1984"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"arrayName": [
+						"ERICK",
+						"ROBERTO",
+						"RAMIREZ",
+						"MORALES"
+					],
+					"documentNumber": "2222624190903",
+					"documentType": "CUI",
+					"firstName": "ERICK ROBERTO",
+					"fullName": "ERICK ROBERTO RAMIREZ MORALES",
+					"lastName": "RAMIREZ MORALES"
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "January 16, 2024 3:44 PM"
+				},
+				"id": "GT001"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentType\n. missing documentNumber\n. missing dateOfBirth\n"
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-2",
+			"label": "401",
+			"body": {
+				"message": "Authentication required",
+				"code": "UNAUTHORIZED"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-3",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 La API de Verificación de Identidad de Verifik te ayuda a autenticar ciudadanos guatemaltecos usando datos oficiales del gobierno. Está diseñada para agilizar tus procesos de KYC (Conozca a su Cliente), prevenir fraudes y asegurar el cumplimiento normativo sin complicaciones.
 
@@ -43,160 +146,6 @@ Al verificar estos detalles, puedes tener la certeza de que la persona con la qu
 Verifica un ciudadano guatemalteco usando **`documentType`** `CUI`, **`documentNumber`** y **`dateOfBirth`** (`DD/MM/YYYY`). Devuelve campos de identidad para apoyar **KYC** y **cumplimiento**.
 
 ## Referencia de API
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/gt/cedula
-```
-
-### Encabezados
-
-| Nombre          | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parámetros
-
-| Nombre           | Tipo    | Requerido | Descripción                                    |
-| -------------- | ------- | -------- | ---------------------------------------------- |
-| `documentType` | string  | Sí      | Tipo de documento. Valor permitido: `CUI`. |
-| `documentNumber` | string | Sí      | Número de documento. |
-| `dateOfBirth`  | string  | Sí      | Fecha de nacimiento (`DD/MM/YYYY`). |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/gt/cedula", {
-  params: { documentType: "CUI", documentNumber: "2222624190903", dateOfBirth: "12/03/1984" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/gt/cedula");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentType" => "CUI",
-    "documentNumber" => "2222624190903",
-    "dateOfBirth" => "12/03/1984"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/gt/cedula?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/gt/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CUI", "documentNumber": "2222624190903", "dateOfBirth": "12/03/1984"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/gt/cedula?documentType=CUI&documentNumber=2222624190903&dateOfBirth=12/03/1984"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "arrayName": [
-      "ERICK",
-      "ROBERTO",
-      "RAMIREZ",
-      "MORALES"
-    ],
-    "documentNumber": "2222624190903",
-    "documentType": "CUI",
-    "firstName": "ERICK ROBERTO",
-    "fullName": "ERICK ROBERTO RAMIREZ MORALES",
-    "lastName": "RAMIREZ MORALES"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "GT001"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n. missing documentNumber\n. missing dateOfBirth\n"
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-    "code": "InternalServerError",
-    "message": "Server error."
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notas
 
@@ -234,3 +183,15 @@ Nuestro servicio está monitoreado 24/7 para disponibilidad y ofrece controles d
 Verifik es una plataforma líder en verificación de identidad, cumplimiento y prevención de fraude en América Latina.
 Nuestras APIs automatizan procesos de KYC, KYB, AML y validación biométrica, conectando empresas con fuentes oficiales de datos en Colombia, México, Perú, Chile, Uruguay, Argentina, Brasil, Guatemala y más allá.
 
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/gt/cedula
+```
+
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`
+
+</details>

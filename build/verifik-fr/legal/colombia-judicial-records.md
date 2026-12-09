@@ -1,78 +1,57 @@
 # 🇨🇴 Colombie — Casier judiciaire (expedientes)
 
 > Consultez les dossiers judiciaires colombiens par CC, ville et numéro (Rama Judicial).
-
 > Canonical docs: https://docs.verifik.co/verifik-fr/legal/colombia-judicial-records/
-### Point d'accès
 
-```
-GET https://api.verifik.co/v2/co/rama/juzgado/expedientes
-```
+### Endpoint
 
-Envoyez **`documentType`** (**`CC`** uniquement), **`documentNumber`** et **`city`** en **query** (ex. `BOGOTA`).
+**GET** `https://api.verifik.co/v2/co/rama/juzgado/expedientes`
 
-### En-têtes
+Envoyez documentType (CC uniquement), documentNumber et city en query (ex. BOGOTA).
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+### Headers
 
-### Paramètres
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentType` | string | yes | **`CC`** seulement. |
-| `documentNumber` | string | yes | Numéro à interroger. |
-| `city` | string | yes | Code ville/circuit (ex. `BOGOTA`, `MEDELLIN`). |
+### Query Parameters
 
-### Requête
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | CC seulement. |
+| `documentNumber` | `string` | Yes | — | Numéro à interroger. Example: `1234567890`. |
+| `city` | `string` | Yes | — | Code ville/circuit (ex. BOGOTA, MEDELLIN). |
 
-#### Node.js
+### Example Query
 
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/rama/juzgado/expedientes", {
-	params: { documentType: "CC", documentNumber: "1234567890", city: "BOGOTA" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "1234567890",
+  "city": "BOGOTA"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/rama/juzgado/expedientes"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "1234567890", "city": "BOGOTA"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Réponse
+### Sample Responses
 
 #### 200
 
 ```json
 {
-	"data": {
-		"documentType": "CC",
-		"documentNumber": "1234567890",
-		"city": "BOGOTA",
-		"courtOfepms": "EPMS EXAMPLE",
-		"filingNumber": "2024-000123"
-	},
-	"signature": {
-		"message": "Certified by Verifik.co",
-		"dateTime": "March 3, 2022 3:55 PM"
-	},
-	"id": "ABC12"
+  "data": {
+    "documentType": "CC",
+    "documentNumber": "1234567890",
+    "city": "BOGOTA",
+    "courtOfepms": "EPMS EXAMPLE",
+    "filingNumber": "2024-000123"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "March 3, 2022 3:55 PM"
+  },
+  "id": "ABC12"
 }
 ```
 
@@ -80,8 +59,8 @@ print(r.json())
 
 ```json
 {
-	"code": "NotFound",
-	"message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -89,3 +68,13 @@ print(r.json())
 
 - L’API n’accepte que **`documentType`** = **`CC`**.
 - **`city`** doit être une valeur prise en charge par l’intégration.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/rama/juzgado/expedientes
+```
+
+- Query params: `documentType`, `documentNumber`, `city`

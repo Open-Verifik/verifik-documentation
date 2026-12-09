@@ -1,63 +1,38 @@
 # SIMIT — 分割払い合意
 
 > SIMIT 交通違反に関する分割払い合意の照会サービス。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/simit-agreements/
-### エンドポイント
 
-```
-https://api.verifik.co/v2/co/simit/acuerdos
-```
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/co/simit/acuerdos`
 
 SIMIT 分割払い合意サービスは、コロンビアの SIMIT システムにおける交通違反に関連する分割払い合意を効率的に取得する手段を提供します。必要な情報を指定してサービスを照会することで、違反者の詳細、決議番号、未払額などを含む包括的な情報を取得できます。
 
-### ヘッダー
+### Headers
 
-| 名前 | 値 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### パラメーター
+### Query Parameters
 
-| 名前 | 型 | 必須 | 説明 |
-| --- | --- | --- | --- |
-| `documentType` | string | はい | 文書タイプ。許可される値: `CC`, `PA`, `CE`, `TI`, `RC`。                                |
-| `documentNumber` | string | はい | 照会する文書番号。スペースやドットを含めずに入力してください。                          |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 文書タイプ。許可される値: CC, PA, CE, TI, RC。 |
+| `documentNumber` | `string` | Yes | — | 照会する文書番号。スペースやドットを含めずに入力してください。 Example: `123456789`. |
 
-### リクエスト
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/simit/acuerdos", {
-  params: {
-    documentType: "CC",
-    documentNumber: "123456789"
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/simit/acuerdos"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200
 
@@ -78,7 +53,10 @@ print(r.json())
       }
     ]
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "March 3, 2022 12:11 PM"}
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "March 3, 2022 12:11 PM"
+  }
 }
 ```
 
@@ -86,8 +64,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -107,3 +85,13 @@ print(r.json())
 - `permitePago: "N"` は、現時点で支払が許可されていないことを示します。
 - 金額はコロンビアペソ（COP）で表示されます。
 - 決議番号は特定の合意を追跡するために使用されます。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/simit/acuerdos
+```
+
+- Query params: `documentType`, `documentNumber`

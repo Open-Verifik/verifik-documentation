@@ -9,6 +9,10 @@
 
 Verify Colombian citizens and migrants in real time against official Registraduría Nacional del Estado Civil records. Supports Cédula de Ciudadanía (CC) and Permiso por Protección Temporal (PPT). POST with the same fields is also supported.
 
+- Official Registraduría Source
+- Law 1581 of 2012 Compliant
+- Also supports POST /v2/co/cedula
+
 ### Headers
 
 | Name | Value | Required |
@@ -21,7 +25,7 @@ Verify Colombian citizens and migrants in real time against official Registradur
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `documentType` | `string` | Yes | — | **`CC`** (Cédula de Ciudadanía) or **`PPT`** (Permiso por Protección Temporal) only (not `NIT` or `CE`). Values: `CC`, `PPT`. |
-| `documentNumber` | `string` | Yes | — | **5–10** characters (API validation). Enter digits only without spaces or periods. |
+| `documentNumber` | `string` | Yes | — | **5–10** characters (API validation). Enter digits only without spaces or periods. Example: `123456789`. |
 
 Same path is also reachable at `GET https://verifik.app/v2/co/cedula`. `POST` with the same fields is also supported.
 
@@ -82,6 +86,28 @@ Missing required documentType query parameter.
 {
   "code": "MissingParameter",
   "message": "missing documentType\n"
+}
+```
+
+#### 409 Invalid Type
+
+Unsupported documentType value supplied.
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "documentType must be one of: [CC,PPT]"
+}
+```
+
+#### 409 Missing Number
+
+Missing required documentNumber query parameter.
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "missing documentNumber\n"
 }
 ```
 

@@ -3,130 +3,40 @@
 > Consulta en tiempo real de Personas Expuestas Políticamente (PEP) en el Perú por DNI, CE o nombre completo bajo las Resoluciones SBS N° 2660-2015, 4349-2016, 00199-2025 y 02868-2025 (PLAFT).
 > Canonical docs: https://docs.verifik.co/verifik-es/background-check/peru-politically-exposed-persons/
 
-Verifik ofrece acceso programático al directorio consolidado de **Personas Expuestas Políticamente (PEP)** en la República del Perú, permitiendo a los sujetos obligados ante la **UIF-Perú / SBS** realizar la debida diligencia en el conocimiento del cliente, beneficiario final, directores y proveedores conforme a:
-
-- **Resolución SBS N° 2660-2015** (*Reglamento de Gestión de Riesgos de Lavado de Activos y del Financiamiento del Terrorismo*)
-- **Resolución SBS N° 4349-2016** (modificada por **Resolución SBS N° 00199-2025** y **Resolución SBS N° 02868-2025**), incluyendo las categorías `a` a `m` del **Anexo Numeral 2** y la ventana regulatoria de **2 años posteriores al cese en el cargo** (*ex-PEP*).
-
----
-
-## Casos de Uso
-
-- **Cumplimiento PLAFT / UIF-Perú:** Identificación automatizada de clientes o contrapartes bajo régimen reforzado de debida diligencia conforme a la normativa de la Superintendencia de Banca, Seguros y AFP (SBS).
-- **Onboarding Financiero, Fintech y Seguros:** Validación por **DNI**, **Carné de Extranjería (CE)** o **nombre completo** durante procesos de vinculación digital.
-- **Debida Diligencia de Proveedores y Contratación:** Detección de altos funcionarios, congresistas, alcaldes, gobernadores regionales, magistrados y responsables de logística/contrataciones del Estado.
-
----
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/pe/politically-exposed-persons
-```
+**GET** `https://api.verifik.co/v2/pe/politically-exposed-persons`
+
+Consulta en tiempo real de Personas Expuestas Políticamente (PEP) en el Perú por DNI, CE o nombre completo bajo las Resoluciones SBS N° 2660-2015, 4349-2016, 00199-2025 y 02868-2025 (PLAFT).
 
 ### Headers
 
-| Nombre | Valor | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `Accept` | `application/json` | Sí | Formato de respuesta JSON |
-| `Authorization` | `Bearer <token>` | Sí | Token JWT de autenticación en Verifik |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre | Tipo | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `documentNumber` | string | Condicional | Número de DNI peruano (8 dígitos) o Carné de Extranjería (`CE`, 9 a 12 caracteres). Requerido si no se envía `fullName`. |
-| `documentType` | string | No | Tipo de documento: `DNI` (predeterminado) o `CE`. |
-| `fullName` | string | Condicional | Nombre completo de la persona a consultar (ej. `DINA ERCILIA BOLUARTE ZEGARRA`). Requerido si no se envía `documentNumber`. |
-| `includeFormer` | boolean | No | Incluye ex-funcionarios (*ex-PEP*) dentro de la ventana de 2 años posteriores al cese establecida por la Res. SBS 4349-2016 / 02868-2025. Valor predeterminado: `true`. Envíe `false` para filtrar únicamente cargos vigentes. |
-| `force` | boolean | No | Si es `true`, omite el caché reciente y fuerza una consulta fresca. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Conditional | — | Número de DNI peruano (8 dígitos) o Carné de Extranjería (CE, 9 a 12 caracteres). Requerido si no se envía fullName. Example: `06256217`. |
+| `documentType` | `string` | No | — | Tipo de documento: DNI (predeterminado) o CE. |
+| `fullName` | `string` | Conditional | — | Nombre completo de la persona a consultar (ej. DINA ERCILIA BOLUARTE ZEGARRA). Requerido si no se envía documentNumber. |
+| `includeFormer` | `boolean` | No | `true` | Incluye ex-funcionarios (*ex-PEP*) dentro de la ventana de 2 años posteriores al cese establecida por la Res. SBS 4349-2016 / 02868-2025. Valor predeterminado: true. Envíe false para filtrar únicamente cargos vigentes. |
+| `force` | `boolean` | No | — | Si es true, omite el caché reciente y fuerza una consulta fresca. |
 
----
+### Example Query
 
-## Categorías SBS Anexo Numeral 2 (`a` – `m`)
-
-Cada coincidencia es clasificada automáticamente según el **Anexo Numeral 2 de la Resolución SBS N° 4349-2016 / 02868-2025**:
-
-| Categoría | Descripción (Anexo Numeral 2 SBS) |
-| :--- | :--- |
-| `a` | Presidente de la República, Vicepresidentes, Congresistas de la República y Parlamentarios Andinos |
-| `b` | Ministros, Viceministros, Secretarios Generales y Titulares de Organismos Públicos del Poder Ejecutivo |
-| `c` | Gobernadores, Vicegobernadores, Consejeros Regionales, Alcaldes y Regidores Municipales |
-| `d` | Jueces Supremos y Superiores, Magistrados del Tribunal Constitucional, JNJ y Fiscales Supremos / Superiores |
-| `e` | Titulares y Miembros de Directorio de Organismos Constitucionalmente Autónomos (BCRP, SBS, JNE, ONPE, RENIEC, Contraloría, Defensoría) |
-| `f` | Oficiales Generales y Almirantes de las Fuerzas Armadas y de la Policía Nacional del Perú (PNP) |
-| `g` | Embajadores, Cónsules y Representantes Diplomáticos del Perú |
-| `h` | Directores, Gerentes Generales y Ejecutivos de Empresas del Estado (FONAFE, Petroperú, Banco de la Nación) |
-| `i` | Fundadores, Miembros de Directivas Nacionales (CEN) y Representantes Legales de Partidos Políticos |
-| `j` | Altos Directivos de Organismos Internacionales acreditados en el Perú |
-| `k` | Funcionarios responsables de Administración, Presupuesto, Finanzas, Logística, Tesorería y Contrataciones del Estado |
-| `l` | Colaboradores directos, asociados cercanos y parientes hasta el segundo grado de consanguinidad o afinidad |
-| `m` | Otros altos funcionarios públicos y directivos obligados a presentar Declaración Jurada de Ingresos, Bienes y Rentas (DDJJ) o de Intereses (DJI) |
-
----
-
-### Request
-
-#### Node.js (JavaScript)
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/pe/politically-exposed-persons",
-  params: {
-    documentType: "DNI",
-    documentNumber: "06256217",
-    includeFormer: true,
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(JSON.stringify(data, null, 2));
-} catch (error) {
-  console.error("Error al consultar PEP Perú:", error.response?.data || error.message);
+```json
+{
+  "documentType": "DNI",
+  "documentNumber": "06256217",
+  "includeFormer": true
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/pe/politically-exposed-persons"
-
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>"
-}
-
-params = {
-    "documentType": "DNI",
-    "documentNumber": "06256217",
-    "includeFormer": "true"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/pe/politically-exposed-persons?documentType=DNI&documentNumber=06256217&includeFormer=true" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <tu_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Coincidencia PEP Encontrada)
 
@@ -140,7 +50,10 @@ curl -X GET "https://api.verifik.co/v2/pe/politically-exposed-persons?documentTy
     "isActivePep": true,
     "isFormerPep": true,
     "totalMatches": 2,
-    "categories": ["a", "b"],
+    "categories": [
+      "a",
+      "b"
+    ],
     "includeFormer": true,
     "matches": [
       {
@@ -218,6 +131,41 @@ curl -X GET "https://api.verifik.co/v2/pe/politically-exposed-persons?documentTy
 }
 ```
 
+Verifik ofrece acceso programático al directorio consolidado de **Personas Expuestas Políticamente (PEP)** en la República del Perú, permitiendo a los sujetos obligados ante la **UIF-Perú / SBS** realizar la debida diligencia en el conocimiento del cliente, beneficiario final, directores y proveedores conforme a:
+
+- **Resolución SBS N° 2660-2015** (*Reglamento de Gestión de Riesgos de Lavado de Activos y del Financiamiento del Terrorismo*)
+- **Resolución SBS N° 4349-2016** (modificada por **Resolución SBS N° 00199-2025** y **Resolución SBS N° 02868-2025**), incluyendo las categorías `a` a `m` del **Anexo Numeral 2** y la ventana regulatoria de **2 años posteriores al cese en el cargo** (*ex-PEP*).
+
+---
+
+## Casos de Uso
+
+- **Cumplimiento PLAFT / UIF-Perú:** Identificación automatizada de clientes o contrapartes bajo régimen reforzado de debida diligencia conforme a la normativa de la Superintendencia de Banca, Seguros y AFP (SBS).
+- **Onboarding Financiero, Fintech y Seguros:** Validación por **DNI**, **Carné de Extranjería (CE)** o **nombre completo** durante procesos de vinculación digital.
+- **Debida Diligencia de Proveedores y Contratación:** Detección de altos funcionarios, congresistas, alcaldes, gobernadores regionales, magistrados y responsables de logística/contrataciones del Estado.
+
+---
+
+## Categorías SBS Anexo Numeral 2 (`a` – `m`)
+
+Cada coincidencia es clasificada automáticamente según el **Anexo Numeral 2 de la Resolución SBS N° 4349-2016 / 02868-2025**:
+
+| Categoría | Descripción (Anexo Numeral 2 SBS) |
+| :--- | :--- |
+| `a` | Presidente de la República, Vicepresidentes, Congresistas de la República y Parlamentarios Andinos |
+| `b` | Ministros, Viceministros, Secretarios Generales y Titulares de Organismos Públicos del Poder Ejecutivo |
+| `c` | Gobernadores, Vicegobernadores, Consejeros Regionales, Alcaldes y Regidores Municipales |
+| `d` | Jueces Supremos y Superiores, Magistrados del Tribunal Constitucional, JNJ y Fiscales Supremos / Superiores |
+| `e` | Titulares y Miembros de Directorio de Organismos Constitucionalmente Autónomos (BCRP, SBS, JNE, ONPE, RENIEC, Contraloría, Defensoría) |
+| `f` | Oficiales Generales y Almirantes de las Fuerzas Armadas y de la Policía Nacional del Perú (PNP) |
+| `g` | Embajadores, Cónsules y Representantes Diplomáticos del Perú |
+| `h` | Directores, Gerentes Generales y Ejecutivos de Empresas del Estado (FONAFE, Petroperú, Banco de la Nación) |
+| `i` | Fundadores, Miembros de Directivas Nacionales (CEN) y Representantes Legales de Partidos Políticos |
+| `j` | Altos Directivos de Organismos Internacionales acreditados en el Perú |
+| `k` | Funcionarios responsables de Administración, Presupuesto, Finanzas, Logística, Tesorería y Contrataciones del Estado |
+| `l` | Colaboradores directos, asociados cercanos y parientes hasta el segundo grado de consanguinidad o afinidad |
+| `m` | Otros altos funcionarios públicos y directivos obligados a presentar Declaración Jurada de Ingresos, Bienes y Rentas (DDJJ) o de Intereses (DJI) |
+
 ---
 
 ## Perfiles de Prueba Sandbox
@@ -237,3 +185,13 @@ En ambiente Sandbox (`isSandbox` activo), puedes utilizar los siguientes documen
 | `10000009` | `DNI` | `JUAN CARLOS QUISPE MAMANI` | Registro limpio No PEP (`isPep: false`, `totalMatches: 0`) |
 | `001234567` | `CE` | `MARIA FERNANDA GOMEZ PEREZ` | Extranjero residente limpio No PEP (`isPep: false`, `totalMatches: 0`) |
 | `90040401` | `DNI` | — | Retorna `404 NotFound` |
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pe/politically-exposed-persons
+```
+
+- Query params: `documentNumber`, `documentType`, `fullName`, `includeFormer`, `force`

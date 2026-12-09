@@ -1,121 +1,45 @@
 # 전화번호 검증 확인
 
 > phone, countryCode, otp로 전화 OTP를 확인합니다
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/validate-a-phone-validation/
+
 ### Endpoint
 
-```
-PUT https://api.verifik.co/v2/phone-validations
-```
+**PUT** `https://api.verifik.co/v2/phone-validations`
 
-사용자가 받은 OTP를 확인합니다. Verifik는 해당 전화번호에 대해 가장 최근의 **sent**(그리고 만료되지 않은) Phone Validation을 조회합니다 — **수동 / Smart Tools** 레코드와 프로젝트 플로우 레코드를 모두 포함합니다.
-
-> **TIP: 전송과 함께 사용**
-단독 OTP는 [`POST /v2/phone-validations/manual`](/verifik-ko/resources/create-a-manual-phone-validation)로 생성합니다. 앱 등록 OTP는 [`POST /v2/phone-validations/app-registration`](/verifik-ko/resources/phone-validations/create-an-app-registration-phone-validation)를 사용합니다.
+사용자가 받은 OTP를 확인합니다. Verifik는 해당 전화번호에 대해 가장 최근의 sent(그리고 만료되지 않은) Phone Validation을 조회합니다 — 수동 / Smart Tools 레코드와 프로젝트 플로우 레코드를 모두 포함합니다.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer {YOUR_ACCESS_TOKEN}` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer {YOURACCESSTOKEN}` | Yes |
 
-### Body parameters
+### Body Parameters
 
-| Parameter | Type | Required | Description |
-| --- | --- | --- | --- |
-| `phone` | string | Yes | OTP를 보낼 때 사용한 것과 동일한 국내 번호입니다. |
-| `countryCode` | string | Yes | `+`로 시작하는 다이얼 코드입니다. |
-| `otp` | number | Yes | 사용자가 받은 숫자 코드입니다. |
-| `phoneGateway` | string | No | `sms` 또는 `whatsapp` — 두 채널을 모두 사용한 경우 조회 범위를 좁힙니다. |
-| `project` | string | No | 플로우 기반 레코드를 위한 선택적 프로젝트 필터입니다. |
-| `projectFlow` | string | No | 선택적 프로젝트 플로우 필터입니다(가능한 경우 권장). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `phone` | `string` | Yes | — | OTP를 보낼 때 사용한 것과 동일한 국내 번호입니다. Example: `3001234567`. |
+| `countryCode` | `string` | Yes | — | +로 시작하는 다이얼 코드입니다. Example: `+57`. |
+| `otp` | `number` | Yes | — | 사용자가 받은 숫자 코드입니다. Example: `123456`. |
+| `phoneGateway` | `string` | No | — | sms 또는 whatsapp — 두 채널을 모두 사용한 경우 조회 범위를 좁힙니다. |
+| `project` | `string` | No | — | 플로우 기반 레코드를 위한 선택적 프로젝트 필터입니다. |
+| `projectFlow` | `string` | No | — | 선택적 프로젝트 플로우 필터입니다(가능한 경우 권장). |
 
-### Request examples
+### Example Request Body
 
-#### cURL
-
-```bash
-curl -X PUT "https://api.verifik.co/v2/phone-validations" \
-  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "phone": "3001234567",
-    "countryCode": "+57",
-    "otp": 123456,
-    "phoneGateway": "whatsapp"
-  }'
+```json
+{
+  "phone": "3001234567",
+  "countryCode": "+57",
+  "otp": 123456,
+  "phoneGateway": "whatsapp"
+}
 ```
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.put(
-  "https://api.verifik.co/v2/phone-validations",
-  {
-    phone: "3001234567",
-    countryCode: "+57",
-    otp: 123456,
-    phoneGateway: "whatsapp",
-  },
-  {
-    headers: {
-      Authorization: "Bearer YOUR_ACCESS_TOKEN",
-      "Content-Type": "application/json",
-    },
-  }
-);
-
-console.log(data);
-```
-
-#### Python
-
-```python
-import requests
-
-response = requests.put(
-    "https://api.verifik.co/v2/phone-validations",
-    headers={
-        "Authorization": "Bearer YOUR_ACCESS_TOKEN",
-        "Content-Type": "application/json",
-    },
-    json={
-        "phone": "3001234567",
-        "countryCode": "+57",
-        "otp": 123456,
-        "phoneGateway": "whatsapp",
-    },
-)
-
-print(response.json())
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('PUT', 'https://api.verifik.co/v2/phone-validations', [
-  'headers' => [
-    'Authorization' => 'Bearer YOUR_ACCESS_TOKEN',
-    'Content-Type' => 'application/json',
-  ],
-  'json' => [
-    'phone' => '3001234567',
-    'countryCode' => '+57',
-    'otp' => 123456,
-    'phoneGateway' => 'whatsapp',
-  ],
-]);
-
-echo $response->getBody();
-```
+> **TIP: 전송과 함께 사용**
+단독 OTP는 [`POST /v2/phone-validations/manual`](/verifik-ko/resources/create-a-manual-phone-validation)로 생성합니다. 앱 등록 OTP는 [`POST /v2/phone-validations/app-registration`](/verifik-ko/resources/phone-validations/create-an-app-registration-phone-validation)를 사용합니다.
 
 ### Success response
 
@@ -156,3 +80,13 @@ echo $response->getBody();
 
 - [수동 전화번호 검증 생성](/verifik-ko/resources/create-a-manual-phone-validation)
 - [전화번호 검증 개요](/verifik-ko/resources/phone-validations)
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+PUT https://api.verifik.co/v2/phone-validations
+```
+
+- Body params: `phone`, `countryCode`, `otp`, `phoneGateway`, `project`, `projectFlow`

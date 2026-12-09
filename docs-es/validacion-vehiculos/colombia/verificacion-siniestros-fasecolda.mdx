@@ -4,7 +4,11 @@ title: Verificación de Siniestros
 description: Servicio de verificación de historial de reclamos de seguros Fasecolda. Consulta el historial de siniestros de vehículos en Colombia con la API de Verifik.
 slug: /validacion-vehiculos/colombia/verificacion-siniestros-fasecolda
 sidebar_label: Fasecolda - Verificación de Siniestros
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -20,12 +24,95 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Verificación de Siniestros - Fasecolda
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/fasecolda/sinister"
+	title="Verificación de Siniestros"
+	summary="Consulta el historial de accidentes y reclamos (seguros) en Fasecolda usando la placa del vehículo como parámetro de consulta (?plate=)."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "plate",
+			"type": "string",
+			"required": true,
+			"description": "Placa del vehículo a consultar, sin espacios ni puntos.",
+			"example": "ABC123"
+		}
+	]}
+	sampleQuery={{"plate":"ABC123"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"plate": "KDK605",
+					"sinister": [
+						{
+							"id": "1",
+							"accidentDate": "20/01/2015",
+							"protection": "Pérdida Menor Cuantía"
+						},
+						{
+							"id": "2",
+							"accidentDate": "17/08/2012",
+							"protection": "Pérdida Menor Cuantía"
+						},
+						{
+							"id": "3",
+							"accidentDate": "16/01/2017",
+							"protection": "Pérdida Menor Cuantía"
+						}
+					]
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "February 9, 2024 7:43 PM"
+				},
+				"id": "PFDB2"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing plate"
+			}
+		}
+	]}
+/>
 
 La API de Verificación de Siniestros Fasecolda de Verifik te ayuda a verificar el historial de reclamos de seguros de vehículos en Colombia usando datos oficiales de Fasecolda. Está diseñada para agilizar tus procesos de verificación de vehículos, evaluar riesgos y asegurar que tengas información completa sobre el historial de seguros de un vehículo.
 
@@ -42,116 +129,6 @@ Nuestra API se conecta directamente con registros oficiales de Fasecolda para va
 Al verificar estos detalles, puedes evaluar el historial de seguros de un vehículo y riesgos potenciales, ayudando significativamente con la valoración de vehículos y evaluación de riesgos.
 
 ## Referencia de API
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/fasecolda/sinister
-```
-
-Consulta el historial de accidentes y **reclamos** (seguros) en Fasecolda usando la **placa** del vehículo como **parámetro de consulta** (`?plate=`).
-
-### Encabezados
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parámetros
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `plate` | string | Yes | Placa del vehículo a consultar, sin espacios ni puntos. |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/fasecolda/sinister", {
-  params: { plate: "ABC123" },
-  headers: { 
-    Accept: "application/json", 
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` 
-  },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/fasecolda/sinister"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "plate": "KDK605",
-    "sinister": [
-      {
-        "id": "1",
-        "accidentDate": "20/01/2015",
-        "protection": "Pérdida Menor Cuantía"
-      },
-      {
-        "id": "2",
-        "accidentDate": "17/08/2012",
-        "protection": "Pérdida Menor Cuantía"
-      },
-      {
-        "id": "3",
-        "accidentDate": "16/01/2017",
-        "protection": "Pérdida Menor Cuantía"
-      }
-    ]
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "February 9, 2024 7:43 PM"},
-  "id": "PFDB2"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing plate"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notas
 
@@ -194,3 +171,16 @@ Nuestro servicio está monitoreado 24/7 para disponibilidad y ofrece controles d
 
 Verifik es una plataforma líder en verificación de identidad, cumplimiento y prevención de fraude en América Latina.
 Nuestras APIs automatizan procesos de KYC, KYB, AML, validación de vehículos y validación biométrica, conectando empresas con fuentes oficiales de datos en Colombia, México, Perú, Chile, Uruguay, Argentina, Brasil y más allá.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/fasecolda/sinister
+```
+
+- Query params: `plate`
+
+</details>

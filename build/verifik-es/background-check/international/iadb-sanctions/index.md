@@ -3,99 +3,36 @@
 > Verificación de empresas y personas sancionadas por el Banco Interamericano de Desarrollo (BID) por prácticas fraudulentas, corruptas o restrictivas.
 > Canonical docs: https://docs.verifik.co/verifik-es/background-check/international/iadb-sanctions/
 
-La **Lista de Sanciones del Banco Interamericano de Desarrollo (BID / IADB)** contiene personas jurídicas y naturales sancionadas por el Comité de Sanciones del Grupo BID tras investigaciones realizadas por la Oficina de Integridad Institucional (OII) por incurrir en prácticas prohibidas (fraude, corrupción, colusión o coerción).
-
-Las inhabilitaciones del Grupo BID son vinculantes y aplicables recíprocamente en las operaciones de financiamiento de los principales bancos multilaterales conforme al Acuerdo de Inhabilitación Cruzada.
-
----
-
-## Casos de Uso
-
-- **Debida Diligencia en Proyectos de Infraestructura en América Latina:** Verificación preventiva de oferentes y consorcios en proyectos de desarrollo financiados por el BID.
-- **Cumplimiento en Inhabilitación Cruzada:** Mitigación de riesgos de rescisión de contratos por sanciones activas de la banca multilateral.
-- **Programas de Integridad y Cumplimiento Corporativo:** Trazabilidad automatizada de proveedores para mitigar exposición a fraudes contractuales.
-
----
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/iadb-sanctions
-```
+**GET** `https://api.verifik.co/v2/iadb-sanctions`
+
+Verificación de empresas y personas sancionadas por el Banco Interamericano de Desarrollo (BID) por prácticas fraudulentas, corruptas o restrictivas.
 
 ### Headers
 
-| Nombre | Valor | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `Accept` | `application/json` | Sí | Formato de respuesta JSON |
-| `Authorization` | `Bearer <token>` | Sí | Token JWT de autenticación en Verifik |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Parámetro | Tipo | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `fullName` | string | **Condicional** | Nombre completo o razón social de la entidad a verificar. Requerido si no se envían datos de documento. |
-| `documentNumber` | string | **Condicional** | Número de documento tributario o cédula. Requerido si no se envía fullName. |
-| `documentType` | string | No | Tipo de documento (ej. `NIT`, `EIN`, `CC`, `PAS`). Predeterminado: `CC`. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `fullName` | `string` | Conditional | — | Nombre completo o razón social de la entidad a verificar. Requerido si no se envían datos de documento. Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | Número de documento tributario o cédula. Requerido si no se envía fullName. |
+| `documentType` | `string` | No | `CC` | Tipo de documento (ej. NIT, EIN, CC, PAS). Predeterminado: CC. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js (JavaScript)
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/iadb-sanctions",
-  params: {
-    fullName: "MARIA ELENA LOPEZ GARCIA",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(JSON.stringify(data, null, 2));
-} catch (error) {
-  console.error("Error al consultar BID:", error.response?.data || error.message);
+```json
+{
+  "fullName": "MARIA ELENA LOPEZ GARCIA"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/iadb-sanctions"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>"
-}
-params = {
-    "fullName": "MARIA ELENA LOPEZ GARCIA"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/iadb-sanctions?fullName=MARIA%20ELENA%20LOPEZ%20GARCIA" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <tu_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Sanción BID Encontrada)
 
@@ -152,6 +89,18 @@ curl -X GET "https://api.verifik.co/v2/iadb-sanctions?fullName=MARIA%20ELENA%20L
 }
 ```
 
+La **Lista de Sanciones del Banco Interamericano de Desarrollo (BID / IADB)** contiene personas jurídicas y naturales sancionadas por el Comité de Sanciones del Grupo BID tras investigaciones realizadas por la Oficina de Integridad Institucional (OII) por incurrir en prácticas prohibidas (fraude, corrupción, colusión o coerción).
+
+Las inhabilitaciones del Grupo BID son vinculantes y aplicables recíprocamente en las operaciones de financiamiento de los principales bancos multilaterales conforme al Acuerdo de Inhabilitación Cruzada.
+
+---
+
+## Casos de Uso
+
+- **Debida Diligencia en Proyectos de Infraestructura en América Latina:** Verificación preventiva de oferentes y consorcios en proyectos de desarrollo financiados por el BID.
+- **Cumplimiento en Inhabilitación Cruzada:** Mitigación de riesgos de rescisión de contratos por sanciones activas de la banca multilateral.
+- **Programas de Integridad y Cumplimiento Corporativo:** Trazabilidad automatizada de proveedores para mitigar exposición a fraudes contractuales.
+
 ---
 
 ## Perfiles de Prueba Sandbox
@@ -160,3 +109,13 @@ curl -X GET "https://api.verifik.co/v2/iadb-sanctions?fullName=MARIA%20ELENA%20L
 | :--- | :--- | :--- |
 | Documento impar `10000001` | `/v2/iadb-sanctions` | Sanción registrada (`foundInIADB: true`). |
 | Documento par `10000002` | `/v2/iadb-sanctions` | Registro limpio (`foundInIADB: false`). |
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/iadb-sanctions
+```
+
+- Query params: `fullName`, `documentNumber`, `documentType`

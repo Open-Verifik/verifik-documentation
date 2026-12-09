@@ -3,106 +3,39 @@
 > Parse and validate American driver license PDF417 barcodes conforming to AAMVA standards from raw barcode strings or rear document images.
 > Canonical docs: https://docs.verifik.co/verifik-ko/identity-validation/united-states/driver-license-barcode/
 
-The **United States Driver License Barcode API** decodes, standardizes, and validates the PDF417 two-dimensional barcode embedded on the reverse of driver licenses and identification cards issued by all 50 US states, the District of Columbia, and US territories.
-
-Engineered to comply with the American Association of Motor Vehicle Administrators (**AAMVA**) Card Design Standard (CDS), the API extracts demographics, document identifiers, expiration dates, REAL ID compliance indicators, and machine-readable data subfiles from either raw scanner output or camera image captures.
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-POST https://api.verifik.co/v2/usa/driver-license/barcode
-```
+**POST** `https://api.verifik.co/v2/usa/driver-license/barcode`
 
 Parse and extract structured identity data from a rear US driver license barcode payload or image.
 
 ### Headers
 
-| Name | Value | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <token>` | Client JWT authentication token |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Body Parameters
 
-| Parameter | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `rawBarcode` | string | **Conditional** | Raw ANSI/AAMVA PDF417 text string obtained from a hardware 2D barcode scanner or client SDK. Required if `backImage` is omitted. |
-| `backImage` | string | **Conditional** | Base64-encoded image string or public HTTPS URL of the rear side of the driver license. Required if `rawBarcode` is omitted. |
-| `licenseNumber` | string | No | Expected driver license number to confirm matching during parsing. |
-| `state` | string | No | Expected two-letter US state postal abbreviation (e.g., `CA`, `FL`, `NY`, `TX`). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `rawBarcode` | `string` | Conditional | — | Raw ANSI/AAMVA PDF417 text string obtained from a hardware 2D barcode scanner or client SDK. Required if backImage is omitted. |
+| `backImage` | `string` | Conditional | — | Base64-encoded image string or public HTTPS URL of the rear side of the driver license. Required if rawBarcode is omitted. Example: `https://cdn.example.com/id-back-california.jpg`. |
+| `licenseNumber` | `string` | No | — | Expected driver license number to confirm matching during parsing. |
+| `state` | `string` | No | — | Expected two-letter US state postal abbreviation (e.g., CA, FL, NY, TX). |
 
----
+### Example Request Body
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "POST",
-  url: "https://api.verifik.co/v2/usa/driver-license/barcode",
-  data: {
-    backImage: "https://cdn.example.com/id-back-california.jpg",
-    state: "CA",
-  },
-  headers: {
-    "Content-Type": "application/json",
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "backImage": "https://cdn.example.com/id-back-california.jpg",
+  "state": "CA"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/usa/driver-license/barcode"
-headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>"
-}
-payload = {
-    "rawBarcode": "@\n\u001e\rANSI 636014080002DL00410278ZA03190014DLDAQD1234567\n...",
-    "state": "CA"
-}
-
-response = requests.post(url, headers=headers, json=payload)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/usa/driver-license/barcode" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>" \
-  -d '{
-    "backImage": "https://cdn.example.com/id-back-california.jpg",
-    "state": "CA"
-  }'
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Barcode Decoded Successfully)
 
@@ -188,7 +121,13 @@ curl -X POST "https://api.verifik.co/v2/usa/driver-license/barcode" \
 }
 ```
 
+The **United States Driver License Barcode API** decodes, standardizes, and validates the PDF417 two-dimensional barcode embedded on the reverse of driver licenses and identification cards issued by all 50 US states, the District of Columbia, and US territories.
+
+Engineered to comply with the American Association of Motor Vehicle Administrators (**AAMVA**) Card Design Standard (CDS), the API extracts demographics, document identifiers, expiration dates, REAL ID compliance indicators, and machine-readable data subfiles from either raw scanner output or camera image captures.
+
 ---
+
+## API Reference
 
 ### Notes
 
@@ -207,3 +146,13 @@ Use the following test parameters in Sandbox mode to simulate each response scen
 | **Valid California REAL ID Barcode** | `licenseNumber: "D1234567"`, `state: "CA"` (or sample `rawBarcode`) | `200 OK` — `verdict: "decoded"`, `firstName: "JOHN"`, `lastName: "DOE"`, `iin: "636014"`, `issuerName: "California"`, `isRealIdCompliant: true` |
 | **Unreadable / Invalid Barcode** | `licenseNumber: "UNREADABLE"` or `rawBarcode: "INVALID"` | `404 Not Found` — `code: "NotFound"`, `message: "unreadable_barcode"` |
 | **Missing Parameters** | Omit `rawBarcode`, `backImage`, and `licenseNumber` | `409 Conflict` — `code: "MissingParameter"` |
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/usa/driver-license/barcode
+```
+
+- Body params: `rawBarcode`, `backImage`, `licenseNumber`, `state`

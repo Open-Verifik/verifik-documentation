@@ -9,6 +9,10 @@
 
 Check whether a person or entity appears on the U.S. Treasury Office of Foreign Assets Control (OFAC) Specially Designated Nationals (SDN) and Blocked Persons List using documentType + documentNumber, or directly by fullName.
 
+- U.S. Treasury OFAC SDN List
+- Supports ID lookup or direct fullName
+- Dates format: dd/mm/yyyy
+
 ### Headers
 
 | Name | Value | Required |
@@ -21,8 +25,8 @@ Check whether a person or entity appears on the U.S. Treasury Office of Foreign 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `documentType` | `string` | Conditional | — | The document type to resolve before screening (for example `CC`, `CURP`, `DNI`). See the Document Types guide for country-specific mandatory fields. |
-| `documentNumber` | `string` | Conditional | — | Document number to consult, without spaces or periods. Required when querying via `documentType`. |
-| `fullName` | `string` | Conditional | — | Instead of `documentType` and `documentNumber`, pass the full name of the person or business directly. |
+| `documentNumber` | `string` | Conditional | — | Document number to consult, without spaces or periods. Required when querying via `documentType`. Example: `80251972`. |
+| `fullName` | `string` | Conditional | — | Instead of `documentType` and `documentNumber`, pass the full name of the person or business directly. Example: `Mateo Verifik`. |
 
 Provide either `fullName` OR `documentType` + `documentNumber`. Any date parameters (date of birth or expedition date) must use `dd/mm/yyyy` format.
 
@@ -133,6 +137,28 @@ Underlying identity document could not be resolved.
 {
   "code": "NotFound",
   "message": "Record not found."
+}
+```
+
+#### 409 Missing Params
+
+Neither fullName nor documentType + documentNumber was supplied.
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "missing documentType\n. missing documentNumber\n"
+}
+```
+
+#### 409 Invalid Type
+
+Unsupported documentType value.
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "documentType must be one of: [DNIAR]"
 }
 ```
 

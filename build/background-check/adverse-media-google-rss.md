@@ -3,125 +3,42 @@
 > Real-time adverse media and negative news screening for AML/CFT compliance, cross-referencing subjects against financial crime and corruption news feeds.
 > Canonical docs: https://docs.verifik.co/background-check/adverse-media-google-rss/
 
-Under **Financial Action Task Force (FATF / GAFI)** recommendations and statutory Anti-Money Laundering and Counter-Terrorist Financing (AML/CFT) regulations, adverse media screening is essential to detect illicit activities before formal convictions or judicial indictments appear on public registries.
-
-Verifik's Adverse Media API performs real-time searches across indexed news articles, regulatory press releases, and investigative journalism reports via Google News RSS feeds, combining subject names with targeted legal and criminal typologies. The API extracts sentiment, filters false positives, deduplicates headlines, and computes a standardized **AML Risk Score (0–100)**.
-
----
-
-## Targeted Adverse Crime Typologies
-
-The engine automatically expands queries with localized multi-language criminal taxonomy keywords:
-
-- **Financial & Corporate Crimes:** Fraud (*estafa*), embezzlement (*peculado*), bribery (*soborno*), tax evasion (*evasión fiscal*), Ponzi schemes (*captación ilegal*).
-- **AML / CFT:** Money laundering (*lavado de activos*), terrorism financing (*financiación del terrorismo*), shell companies (*empresas de fachada*).
-- **Public Corruption:** Bid-rigging (*cartelización*), influence peddling (*tráfico de influencias*), illicit enrichment (*enriquecimiento ilícito*).
-- **Organized Crime & Penal:** Drug trafficking (*narcotráfico*), extortion (*extorsión*), asset forfeiture (*extinción de dominio*), arrest warrants (*orden de captura*).
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/media/adverse
-```
+**GET** `https://api.verifik.co/v2/co/media/adverse`
 
-*Global multi-region news search route:* `GET https://api.verifik.co/v2/media/google-rss`
+*Global multi-region news search route:* GET https://api.verifik.co/v2/media/google-rss
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Parameter | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `fullName` | string | **Conditional** | Full name of the individual or registered commercial business name. Required if `documentNumber` is omitted. |
-| `documentNumber` | string | **Conditional** | National ID (CC, NIT, CE). When supplied, the API automatically resolves the official name from national registries before querying. |
-| `documentType` | string | No | Document type: `CC` (default), `NIT`, `CE`, `PAS`. |
-| `country` | string | No | Regional jurisdiction filter: `co` (Colombia, default), `mx` (Mexico), `us` (United States), or `global`. |
-| `lang` | string | No | Language of the media search: `es` (Spanish, default) or `en` (English). |
-| `limit` | number | No | Maximum number of articles returned (default: `20`, maximum: `50`). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `fullName` | `string` | Conditional | — | Full name of the individual or registered commercial business name. Required if documentNumber is omitted. Example: `PEDRO PABLO RAMIREZ GOMEZ`. |
+| `documentNumber` | `string` | Conditional | — | National ID (CC, NIT, CE). When supplied, the API automatically resolves the official name from national registries before querying. |
+| `documentType` | `string` | No | — | Document type: CC (default), NIT, CE, PAS. |
+| `country` | `string` | No | — | Regional jurisdiction filter: co (Colombia, default), mx (Mexico), us (United States), or global. |
+| `lang` | `string` | No | — | Language of the media search: es (Spanish, default) or en (English). |
+| `limit` | `number` | No | `20` | Maximum number of articles returned (default: 20, maximum: 50). |
 
-### Use Cases
+### Example Query
 
-- **Enhanced Due Diligence (EDD):** Supplement standard watchlist checks for high-risk clients, PEPs, and corporate counterparties.
-- **Merchant & Executive Onboarding:** Safeguard brand reputation by identifying controversies before formal partnerships or hires.
-- **Ongoing AML Monitoring:** Periodically scan supplier bases for early-warning indicators of regulatory probes or criminal investigations.
-
----
-
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/media/adverse",
-  params: {
-    fullName: "PEDRO PABLO RAMIREZ GOMEZ",
-    country: "co",
-    lang: "es",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "fullName": "PEDRO PABLO RAMIREZ GOMEZ",
+  "country": "co",
+  "lang": "es"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-import urllib.parse
-import json
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-params = urllib.parse.urlencode({
-    "fullName": "PEDRO PABLO RAMIREZ GOMEZ",
-    "country": "co",
-    "lang": "es"
-})
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>"
-}
-
-conn.request("GET", f"/v2/co/media/adverse?{params}", headers=headers)
-res = conn.getresponse()
-data = res.read()
-
-print(json.loads(data.decode("utf-8")))
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/media/adverse?fullName=PEDRO%20PABLO%20RAMIREZ%20GOMEZ&country=co&lang=es" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Adverse Media Detected - High Risk)
 
@@ -146,7 +63,11 @@ curl -X GET "https://api.verifik.co/v2/co/media/adverse?fullName=PEDRO%20PABLO%2
         "sourceName": "El Tiempo",
         "publishedAt": "2025-08-14T14:32:00.000Z",
         "snippet": "En operativo conjunto con la Policía Judicial, fue ordenada la captura de presuntos implicados vinculados a operaciones comerciales irregulares...",
-        "matchedKeywords": ["fiscalia", "captura", "lavado de activos"],
+        "matchedKeywords": [
+          "fiscalia",
+          "captura",
+          "lavado de activos"
+        ],
         "severity": "HIGH"
       },
       {
@@ -155,7 +76,9 @@ curl -X GET "https://api.verifik.co/v2/co/media/adverse?fullName=PEDRO%20PABLO%2
         "sourceName": "El Espectador",
         "publishedAt": "2025-06-20T09:15:00.000Z",
         "snippet": "Sociedades vinculadas entraron a proceso de extinción de dominio por solicitud de autoridades judiciales...",
-        "matchedKeywords": ["extincion de dominio"],
+        "matchedKeywords": [
+          "extincion de dominio"
+        ],
         "severity": "MEDIUM"
       }
     ]
@@ -196,6 +119,31 @@ curl -X GET "https://api.verifik.co/v2/co/media/adverse?fullName=PEDRO%20PABLO%2
 }
 ```
 
+Under **Financial Action Task Force (FATF / GAFI)** recommendations and statutory Anti-Money Laundering and Counter-Terrorist Financing (AML/CFT) regulations, adverse media screening is essential to detect illicit activities before formal convictions or judicial indictments appear on public registries.
+
+Verifik's Adverse Media API performs real-time searches across indexed news articles, regulatory press releases, and investigative journalism reports via Google News RSS feeds, combining subject names with targeted legal and criminal typologies. The API extracts sentiment, filters false positives, deduplicates headlines, and computes a standardized **AML Risk Score (0–100)**.
+
+---
+
+## Targeted Adverse Crime Typologies
+
+The engine automatically expands queries with localized multi-language criminal taxonomy keywords:
+
+- **Financial & Corporate Crimes:** Fraud (*estafa*), embezzlement (*peculado*), bribery (*soborno*), tax evasion (*evasión fiscal*), Ponzi schemes (*captación ilegal*).
+- **AML / CFT:** Money laundering (*lavado de activos*), terrorism financing (*financiación del terrorismo*), shell companies (*empresas de fachada*).
+- **Public Corruption:** Bid-rigging (*cartelización*), influence peddling (*tráfico de influencias*), illicit enrichment (*enriquecimiento ilícito*).
+- **Organized Crime & Penal:** Drug trafficking (*narcotráfico*), extortion (*extorsión*), asset forfeiture (*extinción de dominio*), arrest warrants (*orden de captura*).
+
+---
+
+## API Reference
+
+### Use Cases
+
+- **Enhanced Due Diligence (EDD):** Supplement standard watchlist checks for high-risk clients, PEPs, and corporate counterparties.
+- **Merchant & Executive Onboarding:** Safeguard brand reputation by identifying controversies before formal partnerships or hires.
+- **Ongoing AML Monitoring:** Periodically scan supplier bases for early-warning indicators of regulatory probes or criminal investigations.
+
 ---
 
 ## Sandbox Probes
@@ -206,3 +154,13 @@ Test deterministic risk profiles in sandbox mode:
 | :--- | :--- | :--- |
 | `PEDRO PABLO RAMIREZ GOMEZ` / `75086330` | `co` | High AML Risk profile (`hasAdverseMedia: true`, `riskScore: 85`, `riskLevel: "HIGH"`). |
 | `MARIA FERNANDA ROJAS` / `12345678` | `co` | Clean record (`hasAdverseMedia: false`, `riskScore: 0`, `riskLevel: "LOW"`). |
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/media/adverse
+```
+
+- Query params: `fullName`, `documentNumber`, `documentType`, `country`, `lang`, `limit`

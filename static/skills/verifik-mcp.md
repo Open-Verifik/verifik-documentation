@@ -41,5 +41,7 @@ Use this skill when connecting an AI coding assistant or autonomous agent to Ver
 
 ## Reference Docs (Markdown Mirrors)
 
+- Create an API Token: `https://ai.verifik.co/settings/api-key`
+- SmartCheck API Playground: `https://ai.verifik.co/postman`
 - AI & MCP Guide + Interactive Config Builder: `https://docs.verifik.co/ai/mcp.md`
 - Agent Skills Hub: `https://docs.verifik.co/ai/skills.md`

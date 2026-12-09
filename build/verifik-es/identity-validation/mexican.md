@@ -3,6 +3,67 @@
 > Valida la identidad de personas en México usando CURP con la API KYC de Verifik. Conecta con fuentes oficiales y verifica datos personales en segundos.
 > Canonical docs: https://docs.verifik.co/verifik-es/identity-validation/mexican/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/mx/curp`
+
+Este punto de acceso verifica el CURP (*Clave Única de Registro de Población*) frente a registros oficiales. Envía documentType y documentNumber en una solicitud GET; una respuesta exitosa confirma el registro de identidad y devuelve el nombre y datos biográficos validados cuando el CURP es reconocido.
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Valor permitido: CURP. |
+| `documentNumber` | `string` | Yes | — | El valor CURP a validar. Example: `ABCD890513ABCDEF09`. |
+
+### Example Query
+
+```json
+{
+  "documentNumber": "ABCD890513ABCDEF09",
+  "documentType": "CURP"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentType": "CURP",
+    "documentNumber": "ABCD890513ABCDEF09",
+    "firstName": "Juan",
+    "lastName": "Pérez",
+    "fullName": "Juan Pérez",
+    "dateOfBirth": "1989-05-13",
+    "nationality": "Mexican"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "January 16, 2024 3:44 PM"
+  },
+  "id": "MX001"
+}
+```
+
+#### 400
+
+```json
+{
+  "message": "Invalid CURP number",
+  "code": "INVALID_CURP"
+}
+```
+
 La API de Verificación de Identidad de Verifik te ayuda a autenticar ciudadanos mexicanos usando la Clave Única de Registro de Población (CURP). Está diseñada para agilizar tus procesos de KYC (Conozca a su Cliente), prevenir fraudes y asegurar el cumplimiento normativo sin complicaciones.
 
 Creamos esta integración para empresas que necesitan una forma rápida, segura y automatizada de confirmar la verdadera identidad de usuarios, empleados o clientes.
@@ -18,83 +79,6 @@ Nuestra API se conecta directamente con registros oficiales para validar:
 Al verificar estos detalles, puedes tener la certeza de que la persona con la que tratas es real y posee un documento válido, reduciendo significativamente el riesgo de suplantación y fraude.
 
 ## Referencia de API
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/mx/curp
-```
-
-Este punto de acceso verifica el **CURP** (*Clave Única de Registro de Población*) frente a registros oficiales. Envía `documentType` y `documentNumber` en una solicitud GET; una respuesta exitosa confirma el registro de identidad y devuelve el nombre y datos biográficos validados cuando el CURP es reconocido.
-
-### Encabezados
-
-| Nombre | Valor |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parámetros
-
-| Nombre | Tipo | Requerido | Descripción |
-| --- | --- | --- | --- |
-| `documentType` | string | Sí | Valor permitido: `CURP`. |
-| `documentNumber` | string | Sí | El valor CURP a validar. |
-
-### Solicitud
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/curp", {
-  params: { documentNumber: "ABCD890513ABCDEF09", documentType: "CURP" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/curp"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "ABCD890513ABCDEF09", "documentType": "CURP"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Respuesta
-
-#### 200
-
-```json
-{
-  "data": {
-    "documentType": "CURP",
-    "documentNumber": "ABCD890513ABCDEF09",
-    "firstName": "Juan",
-    "lastName": "Pérez",
-    "fullName": "Juan Pérez",
-    "dateOfBirth": "1989-05-13",
-    "nationality": "Mexican"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "MX001"
-}
-```
-
-#### 400
-
-```json
-{
-  "message": "Invalid CURP number",
-  "code": "INVALID_CURP"
-}
-```
 
 ### Notas
 
@@ -130,3 +114,13 @@ Nuestro servicio está monitoreado 24/7 para disponibilidad y ofrece controles d
 
 Verifik es una plataforma líder en verificación de identidad, cumplimiento y prevención de fraude en América Latina.
 Nuestras APIs automatizan procesos de KYC, KYB, AML y validación biométrica, conectando empresas con fuentes oficiales de datos en Colombia, México, Perú, Chile, Uruguay, Argentina y más allá.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/curp
+```
+
+- Query params: `documentType`, `documentNumber`

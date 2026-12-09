@@ -3,6 +3,7 @@ id: colombia-registraduria-matrimonio
 title: 哥伦比亚 — 婚姻民事登记（SCCRC）
 description: 通过 GET /v2/co/registraduria/matrimonio（Registraduría SCCRC），按证件、姓名或序列号搜索哥伦比亚婚姻民事登记记录。
 slug: /identity/colombia-registraduria-matrimonio
+hide_table_of_contents: true
 keywords:
   - v2/co/registraduria/matrimonio
   - /v2/co/registraduria/matrimonio
@@ -18,6 +19,9 @@ keywords:
   - registro civil matrimonio
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -32,12 +36,141 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # 哥伦比亚 — 婚姻民事登记（SCCRC）
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/registraduria/matrimonio"
+	title="哥伦比亚 — 婚姻民事登记（SCCRC）"
+	summary="用于 婚姻登记 查询。同一集成也支持带 JSON 正文的 POST。GET 使用如下所示的查询参数。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "NUIP/CC；需要 sexo",
+			"example": "10000001"
+		},
+		{
+			"name": "sexo",
+			"type": "string",
+			"required": "conditional",
+			"description": "证件或姓名搜索时必填（MASCULINO / FEMENINO）",
+			"example": "MASCULINO"
+		},
+		{
+			"name": "serial",
+			"type": "string",
+			"required": "conditional",
+			"description": "婚姻登记序列号",
+			"example": "0042012345"
+		},
+		{
+			"name": "primerNombre",
+			"type": "string",
+			"required": "conditional",
+			"description": "第一名（姓名模式）",
+			"example": "JUAN"
+		},
+		{
+			"name": "primerApellido",
+			"type": "string",
+			"required": "conditional",
+			"description": "第一姓（姓名模式）",
+			"example": "PEREZ"
+		},
+		{
+			"name": "fecha",
+			"type": "string",
+			"required": "conditional",
+			"description": "结婚日期 DD/MM/YYYY（姓名模式）",
+			"example": "20/06/2015"
+		},
+		{
+			"name": "segundoNombre",
+			"type": "string",
+			"required": false,
+			"description": "第二名",
+			"example": "CARLOS"
+		},
+		{
+			"name": "segundoApellido",
+			"type": "string",
+			"required": false,
+			"description": "第二姓",
+			"example": "GOMEZ"
+		}
+	]}
+	sampleQuery={{"documentNumber":"10000001","sexo":"MASCULINO","serial":"0042012345","primerNombre":"JUAN","primerApellido":"PEREZ","fecha":"20/06/2015","segundoNombre":"CARLOS","segundoApellido":"GOMEZ"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CC",
+					"documentNumber": "10000001",
+					"firstName": "JUAN CARLOS",
+					"lastName": "PEREZ GOMEZ",
+					"fullName": "JUAN CARLOS PEREZ GOMEZ",
+					"arrayName": [
+						"JUAN",
+						"CARLOS",
+						"PEREZ",
+						"GOMEZ"
+					],
+					"sexo": "MASCULINO",
+					"serial": "0042012345",
+					"oficina": "NOTARIA UNICA - BOGOTA D.C.",
+					"fecha": "20/06/2015",
+					"recordType": "REGISTRO CIVIL DE MATRIMONIO"
+				},
+				"signature": {
+					"dateTime": "July 20, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "Provide serial, or documentNumber+sexo, or name fields with sexo and fecha"
+			}
+		}
+	]}
+/>
 
 查询 **Registraduría Nacional del Estado Civil**（**SCCRC**）的 **婚姻民事登记簿**（*registro civil de matrimonio*）。
 
@@ -54,123 +187,6 @@ import TabItem from '@theme/TabItem';
 - 可用时的 **`oficina`** / **`expeditionPlace`**、**`fecha`**
 - **`recordType`** — `REGISTRO CIVIL DE MATRIMONIO`
 - **已签名**的 Verifik 响应包装
-
-## API 参考
-
-### 端点
-
-```
-GET https://api.verifik.co/v2/co/registraduria/matrimonio
-```
-
-用于 **婚姻登记** 查询。同一集成也支持带 JSON 正文的 **`POST`**。**`GET`** 使用如下所示的**查询参数**。
-
-### 请求头（Headers）
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### 参数（Parameters）
-
-| name | type | required | description | Examples |
-| --- | --- | --- | --- | --- |
-| `documentNumber` | string | conditional | NUIP/CC；需要 **`sexo`** | `10000001` |
-| `sexo` | string | conditional | 证件或姓名搜索时必填（`MASCULINO` / `FEMENINO`） | `MASCULINO` |
-| `serial` | string | conditional | 婚姻登记序列号 | `0042012345` |
-| `primerNombre` | string | conditional | 第一名（姓名模式） | `JUAN` |
-| `primerApellido` | string | conditional | 第一姓（姓名模式） | `PEREZ` |
-| `fecha` | string | conditional | 结婚日期 **`DD/MM/YYYY`**（姓名模式） | `20/06/2015` |
-| `segundoNombre` | string | no | 第二名 | `CARLOS` |
-| `segundoApellido` | string | no | 第二姓 | `GOMEZ` |
-
-### 请求（Request）
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/registraduria/matrimonio", {
-	params: {
-		documentNumber: "10000001",
-		sexo: "MASCULINO",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/registraduria/matrimonio"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "10000001", "sexo": "MASCULINO"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### 响应（Response）
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"documentType": "CC",
-		"documentNumber": "10000001",
-		"firstName": "JUAN CARLOS",
-		"lastName": "PEREZ GOMEZ",
-		"fullName": "JUAN CARLOS PEREZ GOMEZ",
-		"arrayName": ["JUAN", "CARLOS", "PEREZ", "GOMEZ"],
-		"sexo": "MASCULINO",
-		"serial": "0042012345",
-		"oficina": "NOTARIA UNICA - BOGOTA D.C.",
-		"fecha": "20/06/2015",
-		"recordType": "REGISTRO CIVIL DE MATRIMONIO"
-	},
-	"signature": {
-		"dateTime": "July 20, 2026 12:00 PM",
-		"message": "Certified by Verifik.co"
-	}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "Provide serial, or documentNumber+sexo, or name fields with sexo and fecha"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ## 功能
 
@@ -190,3 +206,16 @@ print(r.json())
 - **沙箱：** 证件号 **`10000001`–`10000010`**；姓名模式遵循与[按姓名查询](/verifik-zh/identity-validation/colombia/colombian-citizen-by-name)相同的沙箱档案。
 - 来源暂时不可用时可能表现为 **409**（`Endpoint_out_of_service`）。
 - 相关：[按证件查询公民](/verifik-zh/identity-validation/colombia/colombian-citizen)、[按姓名查询公民](/verifik-zh/identity-validation/colombia/colombian-citizen-by-name)、[按序列号查询民事登记](/verifik-zh/identity/colombia-registraduria-serial)、[Registraduría 证明](/verifik-zh/identity/colombia-registraduria-certificate)。
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/registraduria/matrimonio
+```
+
+- Query params: `documentNumber`, `sexo`, `serial`, `primerNombre`, `primerApellido`, `fecha`, `segundoNombre`, `segundoApellido`
+
+</details>

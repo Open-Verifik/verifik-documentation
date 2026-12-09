@@ -1,143 +1,48 @@
 # Retrieve an Email Validation
 
 > Retrieve a specific email validation record using its unique identifier
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/retrieve-an-email-validation/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/email-validations/{id}
-```
+**GET** `https://api.verifik.co/v2/email-validations/{id}`
 
 This service retrieves a specific email validation record using its unique identifier. The response includes all the details about the email validation process, including status, OTP information, and associated project data.
 
-#### Headers
+### Headers
 
-#### `Content-Type`
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+### Path Parameters
 
-#### `Authorization`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Unique id path parameter. |
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+### Example Path Parameters
 
-#### Path Parameters
-
-#### `id`
-
-**Type:** String
-**Required:** Yes
-
-The unique identifier of the email validation record you want to retrieve.
-
-#### Query Parameters
-
-#### `populates[]`
-
-**Type:** String
-**Required:** No
-
-Optional array of related data to include. Available options: `client`, `project`, `projectFlow`.
-
-### Request
-
-#### Node.js
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/email-validations/email_validation_123456789',
-  params: {
-    'populates[]': ['client', 'project', 'projectFlow']
-  },
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "id": "email_validation_123456789"
 }
 ```
 
-#### Python
+### Example Query
 
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-}
-
-conn.request("GET", "/v2/email-validations/email_validation_123456789?populates[]=client&populates[]=project&populates[]=projectFlow", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/email-validations/email_validation_123456789', [
-  'headers' => [
-    'Content-Type': 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ],
-  'query' => [
-    'populates[]' => ['client', 'project', 'projectFlow']
+```json
+{
+  "populates[]": [
+    "client",
+    "project",
+    "projectFlow"
   ]
-]);
-
-echo $response->getBody();
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"fmt"
-	"io"
-	"net/http"
-)
-
-func main() {
-	url := "https://api.verifik.co/v2/email-validations/email_validation_123456789?populates[]=client&populates[]=project&populates[]=projectFlow"
-
-	req, _ := http.NewRequest("GET", url, nil)
-	req.Header.Add("Content-Type", "application/json")
-	req.Header.Add("Authorization", "Bearer <your_token>")
-
-	client := &http.Client{}
-	res, _ := client.Do(req)
-	defer res.Body.Close()
-
-	body, _ := io.ReadAll(res.Body)
-	fmt.Println(string(body))
 }
 ```
 
-### Response
+### Sample Responses
 
 #### 200
 
@@ -194,6 +99,18 @@ func main() {
 }
 ```
 
+#### `Content-Type`
+
+**Type:** String
+**Required:** Required
+**Value:** `application/json`
+
+#### `Authorization`
+
+**Type:** String
+**Required:** Required
+**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+
 ### Characteristics
 
 - **Retrieval by ID**: Get a specific email validation using its unique ID
@@ -203,3 +120,13 @@ func main() {
 - **Configuration**: Redirect URLs, webhooks and security configurations
 - **Multiple Languages**: Support for JavaScript, Python, PHP and Swift
 - **Error Handling**: Detailed error responses for different scenarios
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/email-validations/{id}
+```
+
+- Path params: `id`

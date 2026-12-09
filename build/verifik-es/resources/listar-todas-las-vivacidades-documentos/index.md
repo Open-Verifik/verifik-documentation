@@ -7,71 +7,37 @@
 
 **GET** `https://api.verifik.co/v2/document-liveness`
 
-Devuelve una lista paginada de los registros de Vivacidad de Documento pertenecientes a tu cliente autenticado (o `AppRegistration` activo). Las imágenes guardadas con `saveImage: true` se devuelven automáticamente como URLs prefirmadas con vigencia limitada.
+Devuelve una lista paginada de los registros de Vivacidad de Documento pertenecientes a tu cliente autenticado (o AppRegistration activo). Las imágenes guardadas con saveImage: true se devuelven automáticamente como URLs prefirmadas con vigencia limitada.
 
-### Cabeceras
+### Headers
 
-| Nombre | Valor | Requerido |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| `Content-Type` | `application/json` | Sí |
-| `Authorization` | `Bearer <token>` | Sí |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros de Consulta
+### Query Parameters
 
-| Parámetro | Tipo | Predeterminado | Descripción |
-| :--- | :--- | :--- | :--- |
-| `page` | `number` | `1` | Número de página a consultar. |
-| `perPage` | `number` | `25` | Registros por página. |
-| `sort` | `string` | `-createdAt` | Criterio de ordenamiento (ej., `-createdAt`, `aggregatedScore`). |
-| `where_isLive` | `boolean` | — | Filtra por veredicto global (`true` o `false`). |
-| `where_appRegistration` | `string` | — | Filtra por ObjectId de `AppRegistration`. |
-| `populates[]` | `string[]` | — | Relaciones opcionales a expandir (`client`, `appRegistration`). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `page` | `number` | No | `1` | Número de página a consultar. Example: `1`. |
+| `perPage` | `number` | No | `25` | Registros por página. Example: `10`. |
+| `sort` | `string` | No | `-createdAt` | Criterio de ordenamiento (ej., -createdAt, aggregatedScore). |
+| `whereisLive` | `boolean` | No | — | Filtra por veredicto global (true o false). |
+| `whereappRegistration` | `string` | No | — | Filtra por ObjectId de AppRegistration. |
+| `populates[]` | `string[]` | No | — | Relaciones opcionales a expandir (client, appRegistration). |
 
-### Solicitud
+### Example Query
 
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/document-liveness?page=1&perPage=10&where_isLive=false" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```json
+{
+  "page": 1,
+  "perPage": 10,
+  "where_isLive": "false"
+}
 ```
 
-#### Node.js
-
-```javascript
-const res = await fetch(
-  "https://api.verifik.co/v2/document-liveness?page=1&perPage=10&where_isLive=false",
-  {
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-  }
-);
-
-const { data, total, page, pages } = await res.json();
-console.log({ count: data.length, total, page, pages });
-```
-
-#### Python
-
-```python
-import os, requests
-
-res = requests.get(
-    "https://api.verifik.co/v2/document-liveness",
-    params={"page": 1, "perPage": 10, "where_isLive": "false"},
-    headers={
-        "Content-Type": "application/json",
-        "Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}",
-    },
-    timeout=15,
-)
-print(res.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200 OK
 
@@ -109,3 +75,13 @@ print(res.json())
   "message": "forbidden"
 }
 ```
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/document-liveness
+```
+
+- Query params: `page`, `perPage`, `sort`, `whereisLive`, `whereappRegistration`, `populates[]`

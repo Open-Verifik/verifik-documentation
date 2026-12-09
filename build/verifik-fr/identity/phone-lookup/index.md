@@ -3,72 +3,36 @@
 > Recherchez un numéro de téléphone dans le monde via GET ou POST /v2/look-ups/phone. Renvoie le nom du titulaire listé et les champs de profil associés lorsqu'ils sont disponibles.
 > Canonical docs: https://docs.verifik.co/verifik-fr/identity/phone-lookup/
 
-## Référence de l'API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/look-ups/phone
-```
+**GET** `https://api.verifik.co/v2/look-ups/phone`
 
-Le service de recherche de téléphone associe un numéro mobile ou fixe dans le monde au **nom du titulaire listé** et aux champs de profil associés lorsque la source a une correspondance. Envoyez **`countryCode`** (indicatif d'appel numérique) et **`phone`** (numéro national, sans préfixe pays) en **GET** (query) ou **POST** (corps JSON). Un objet `data` réussi inclut `name`, `phone`, `countryCode` et peut inclure `score`, `gender`, `about`, `jobTitle`, `companyName`, `phones`, `addresses`, `internetAddresses`, `imId`, `access` et `enhanced`. Utilisez-le pour l'onboarding, la détection de fraude et la vérification de contacts — pas comme preuve OTP de possession du terminal.
+Le service de recherche de téléphone associe un numéro mobile ou fixe dans le monde au nom du titulaire listé et aux champs de profil associés lorsque la source a une correspondance. Envoyez countryCode (indicatif d'appel numérique) et phone (numéro national, sans préfixe pays) en GET (query) ou POST (corps JSON). Un objet data réussi…
 
-Pour envoyer un code à usage unique par SMS ou WhatsApp, voir [Validations de téléphone](/verifik-fr/resources/phone-validations).
+### Headers
 
-### En-têtes (Headers)
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| Nom            | Valeur              |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+### Query Parameters
 
-### Paramètres
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `countryCode` | `string` | Yes | — | Indicatif d'appel numérique, pas un code ISO2. Exemple : 57 pour la Colombie, 1 pour les États-Unis. |
+| `phone` | `string` | Yes | — | Numéro national de la ligne à interroger, sans préfixe pays, espaces ni ponctuation. Example: `3006094511`. |
 
-| Nom             | Type   | Requis  | Description                                                                 |
-| --------------- | ------ | ------- | --------------------------------------------------------------------------- |
-| `countryCode`   | string | **Oui** | Indicatif d'appel numérique, pas un code ISO2. Exemple : `57` pour la Colombie, `1` pour les États-Unis. |
-| `phone`         | string | **Oui** | Numéro national de la ligne à interroger, sans préfixe pays, espaces ni ponctuation. |
+### Example Query
 
-### Requête (Request)
-
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/look-ups/phone",
-  params: { countryCode: "57", phone: "3006094511" },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <votre_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "countryCode": "57",
+  "phone": "3006094511"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ""
-headers = {}
-conn.request("GET", "/v2/look-ups/phone?countryCode=57&phone=3006094511", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-### Réponse (Response)
+### Sample Responses
 
 #### 200
 
@@ -124,6 +88,8 @@ print(data.decode("utf-8"))
 }
 ```
 
+## Référence de l'API
+
 ### Remarques (Notes)
 
 - **GET** et **POST** sont tous deux pris en charge. POST envoie les mêmes champs dans le corps JSON.
@@ -133,3 +99,13 @@ print(data.decode("utf-8"))
 - Cette route n'a pas de fixtures sandbox. Les recherches interrogent la source live. Les pannes temporaires renvoient **409** avec `Endpoint out of service.`
 - Un **404** signifie qu'aucune fiche n'a été trouvée (ou que l'indicatif est inconnu). Les clients payants **ne sont pas facturés** pour les 404.
 - Cet endpoint **ne prouve pas** que l'appelant possède le terminal. Pour une vérification OTP, utilisez [Validations de téléphone](/verifik-fr/resources/phone-validations).
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/look-ups/phone
+```
+
+- Query params: `countryCode`, `phone`

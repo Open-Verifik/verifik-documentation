@@ -3,6 +3,7 @@ id: vehicle-validation-peru-peruvian-vehicle
 title: Peru - Vehicle Information
 description: Query Peruvian vehicle details by license plate, including identifiers and technical-sheet data when available via GET /v3/pe/vehiculo/placa.
 slug: /vehicle-validation/peru/peruvian-vehicle
+hide_table_of_contents: true
 keywords:
   - v3/pe/vehiculo/placa
   - /v3/pe/vehiculo/placa
@@ -15,12 +16,113 @@ keywords:
   - /pe/vehiculo/placa
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Peru - Vehicle Information
 
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v3/pe/vehiculo/placa"
+	title="Peru - Vehicle Information"
+	summary="Query a Peruvian vehicle by plate (no spaces or periods). The response may include brand, model, year, engineSerial, chasisSerial, vin, serial, color, status, owners, and technicalSheet (engine, performance, dimensions) when available. Use for verification, insurance, fleet, and compliance workflows."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "plate",
+			"type": "string",
+			"required": true,
+			"description": "Plate number to consult, without spaces or points.",
+			"example": "ABC123"
+		}
+	]}
+	sampleQuery={{"plate":"ABC123"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"brand": "TOYOTA",
+					"chasisSerial": "CH000001",
+					"color": "PLATA METALICO",
+					"engineSerial": "EN000001",
+					"model": "COROLLA XLI",
+					"office": "LIMA",
+					"owners": [
+						"SANDBOX OWNER"
+					],
+					"plate": "ABC10001",
+					"serial": "CH000001",
+					"status": "EN CIRCULACION",
+					"technicalSheet": {
+						"engine": {
+							"engineDescription": "1.5L",
+							"fuel": "GASOLINA",
+							"powerHp": "105"
+						},
+						"performance": {
+							"cityConsumption": "12 km/L",
+							"highwayConsumption": "15 km/L"
+						},
+						"dimensions": {
+							"doors": "5",
+							"occupants": "7"
+						}
+					},
+					"vin": "CH000001",
+					"year": "2022"
+				},
+				"signature": {
+					"dateTime": "July 17, 2026 3:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing plate\n"
+			}
+		}
+	]}
+/>
+
 The Peruvian Vehicle Information service returns registered vehicle details for a license plate (**`plate`**): make, model, year, engine and chassis identifiers, status, owners when available, and optional technical-sheet fields.
+
+### Notes
+
+- `technicalSheet` can be `null` or partially populated when matching technical data is unavailable.
+- Sandbox plates such as `ABC10001`–`ABC10010` return stable demo profiles.
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
 
 ### Endpoint
 
@@ -28,123 +130,6 @@ The Peruvian Vehicle Information service returns registered vehicle details for 
 GET https://api.verifik.co/v3/pe/vehiculo/placa
 ```
 
-Query a Peruvian vehicle by **`plate`** (no spaces or periods). The response may include `brand`, `model`, `year`, `engineSerial`, `chasisSerial`, `vin`, `serial`, `color`, `status`, `owners`, and `technicalSheet` (`engine`, `performance`, `dimensions`) when available. Use for **verification**, **insurance**, **fleet**, and **compliance** workflows.
+- Query params: `plate`
 
-### Headers
-
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parameters
-
-| Name    | Type   | Required | Description | Example |
-| ------- | ------ | -------- | ----------- | ------- |
-| `plate` | string | **Yes**  | Plate number to consult, without spaces or points. | `ABC123` |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v3/pe/vehiculo/placa', {
-  params: { plate: 'ABC123' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v3/pe/vehiculo/placa"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "brand": "TOYOTA",
-    "chasisSerial": "CH000001",
-    "color": "PLATA METALICO",
-    "engineSerial": "EN000001",
-    "model": "COROLLA XLI",
-    "office": "LIMA",
-    "owners": ["SANDBOX OWNER"],
-    "plate": "ABC10001",
-    "serial": "CH000001",
-    "status": "EN CIRCULACION",
-    "technicalSheet": {
-      "engine": {
-        "engineDescription": "1.5L",
-        "fuel": "GASOLINA",
-        "powerHp": "105"
-      },
-      "performance": {
-        "cityConsumption": "12 km/L",
-        "highwayConsumption": "15 km/L"
-      },
-      "dimensions": {
-        "doors": "5",
-        "occupants": "7"
-      }
-    },
-    "vin": "CH000001",
-    "year": "2022"
-  },
-  "signature": {
-    "dateTime": "July 17, 2026 3:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing plate\n"
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Notes
-
-- `technicalSheet` can be `null` or partially populated when matching technical data is unavailable.
-- Sandbox plates such as `ABC10001`–`ABC10010` return stable demo profiles.
+</details>

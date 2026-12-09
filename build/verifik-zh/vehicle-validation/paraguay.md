@@ -3,117 +3,34 @@
 > 巴拉圭车辆核验服务，按车牌检索完整车辆信息。
 > Canonical docs: https://docs.verifik.co/verifik-zh/vehicle-validation/paraguay/
 
-本服务可使用车牌返回巴拉圭车辆的详细信息。响应中包含车辆的品牌、底盘号、类型、年份、轴数、车主姓名、服务类型、当前状态及车牌号。
-
-该信息可用于车辆核验、车主核查及合规监控等多种场景。
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/py/vehicle
-```
+**GET** `https://api.verifik.co/v2/py/vehicle`
 
-通过 **`plate`**（车牌）查询巴拉圭车辆。返回车辆与车主等信息，用于 **车辆核验** 与 **合规**。
+通过 plate（车牌）查询巴拉圭车辆。返回车辆与车主等信息，用于 车辆核验 与 合规。
 
-### 请求头（Headers）
+### Headers
 
-| 名称           | 取值                |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 参数（Parameters）
+### Query Parameters
 
-| 名称 | 类型 | 必填 | 描述 | 示例 |
-| ---- | ---- | ---- | ---- | ---- |
-| `plate` | string | **是** | 待查询的车牌。 | `ABC123` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 待查询的车牌。 Example: `ABC123`. |
 
-### 请求（Request）
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/py/vehicle',
-  params: {
-    plate: 'ABC123'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "plate": "ABC123"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/py/vehicle?plate=ABC123", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/py/vehicle?plate=ABC123');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/py/vehicle?plate=ABC123")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-### 响应（Response）
+### Sample Responses
 
 #### 200
 
@@ -142,8 +59,8 @@ task.resume()
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -155,6 +72,10 @@ task.resume()
   "message": "missing plate\n"
 }
 ```
+
+本服务可使用车牌返回巴拉圭车辆的详细信息。响应中包含车辆的品牌、底盘号、类型、年份、轴数、车主姓名、服务类型、当前状态及车牌号。
+
+该信息可用于车辆核验、车主核查及合规监控等多种场景。
 
 ## 功能特性
 
@@ -176,3 +97,13 @@ task.resume()
 - **巴拉圭登记接入**：直接对接巴拉圭官方车辆数据库。
 - **多种车型**：支持卡车、油罐车与其他商用车等多种车辆类型。
 - **车主核验**：用于法律与商业目的的车主核验。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/py/vehicle
+```
+
+- Query params: `plate`

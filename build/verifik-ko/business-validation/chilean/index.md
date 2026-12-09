@@ -3,129 +3,36 @@
 > RUT로 칠레 기업을 조회합니다. 공식 등기소 데이터 기반의 법인명, 사업 분류, 활동, 승인된 서비스 라인을 제공해 KYB 및 공급업체 실사에 활용할 수 있습니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/business-validation/chilean/
 
-Verifik의 기업 검증 API는 정부 공식 데이터를 활용해 칠레 기업의 진위를 확인할 수 있도록 합니다. KYB(Know Your Business) 절차를 자동화하고 사기를 방지하며 규제 요구사항을 손쉽게 충족할 수 있도록 설계되었습니다.
+### Endpoint
 
-기업, 파트너, 공급업체의 적법성을 빠르고 안전하게 자동으로 확인해야 하는 비즈니스를 위해 만들어졌습니다.
-
-본 서비스는 문서 종류와 번호를 입력해 칠레 기업 정보를 조회할 수 있게 합니다. 응답에는 회사명, 사업 분류, 하위 분류, 경제 활동이 포함되며, 해당 기업이 활동을 승인받은 서비스 목록도 함께 제공됩니다.
-
-### 엔드포인트
-
-```
-https://api.verifik.co/v2/cl/company
-```
+**GET** `https://api.verifik.co/v2/cl/company`
 
 RUT로 칠레 기업을 조회합니다. 공식 등기소 데이터 기반의 법인명, 사업 분류, 활동, 승인된 서비스 라인을 제공해 KYB 및 공급업체 실사에 활용할 수 있습니다.
 
-### 헤더(Headers)
+### Headers
 
-| 이름           | 값                  |
-| -------------- | ------------------- |
-| Accept         | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 매개변수(Parameters)
+### Query Parameters
 
-| 이름             | 형식    | 필수 | 설명                                                                                                            | 예시          |
-| ---------------- | ------- | ---- | --------------------------------------------------------------------------------------------------------------- | ------------- |
-| `documentType`   | string  | **예** | 문서 종류. 허용 값: RUT.                                                                                        | `RUT`         |
-| `documentNumber` | string  | **예** | 조회할 기업의 RUT. 원문 문서 규정에 따라 점과 하이픈을 포함해 입력합니다.                                       | `33516727409` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 문서 종류. 허용 값: RUT. |
+| `documentNumber` | `string` | Yes | — | 조회할 기업의 RUT. 원문 문서 규정에 따라 점과 하이픈을 포함해 입력합니다. Example: `33516727409`. |
 
-### 요청(Request)
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/cl/company',
-  params: {
-    documentType: 'RUT',
-    documentNumber: '212957739'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "RUT",
+  "documentNumber": "212957739"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-}
-conn.request("GET", "/v2/cl/company?documentType=RUT&documentNumber=212957739", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/cl/company?documentType=RUT&documentNumber=212957739');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setHeader('Accept', 'application/json');
-$request->setHeader('Authorization', 'Bearer <your_token>');
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/cl/company?documentType=RUT&documentNumber=212957739")!,
-                         timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-request.setValue("application/json", forHTTPHeaderField: "Accept")
-request.setValue("Bearer <your_token>", forHTTPHeaderField: "Authorization")
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-### 응답(Response)
+### Sample Responses
 
 #### 200
 
@@ -181,6 +88,9 @@ task.resume()
   "message": "missing documentType\n. missing documentNumber\n"
 }
 ```
+
+#### 409 (2)
+
 ```json
 {
   "code": "MissingParameter",
@@ -197,7 +107,11 @@ task.resume()
 }
 ```
 
----
+Verifik의 기업 검증 API는 정부 공식 데이터를 활용해 칠레 기업의 진위를 확인할 수 있도록 합니다. KYB(Know Your Business) 절차를 자동화하고 사기를 방지하며 규제 요구사항을 손쉽게 충족할 수 있도록 설계되었습니다.
+
+기업, 파트너, 공급업체의 적법성을 빠르고 안전하게 자동으로 확인해야 하는 비즈니스를 위해 만들어졌습니다.
+
+본 서비스는 문서 종류와 번호를 입력해 칠레 기업 정보를 조회할 수 있게 합니다. 응답에는 회사명, 사업 분류, 하위 분류, 경제 활동이 포함되며, 해당 기업이 활동을 승인받은 서비스 목록도 함께 제공됩니다.
 
 ## 이 API는 무엇을 검증합니까?
 
@@ -238,3 +152,13 @@ Verifik은 데이터 안전을 최우선으로 합니다. 고급 암호화(HTTPS
 
 Verifik은 라틴아메리카 전역에서 신원 확인, 컴플라이언스, 사기 예방을 제공하는 선도적인 플랫폼입니다.
 저희 API는 KYC, KYB, AML, 생체 인증 절차를 자동화하며, 콜롬비아, 멕시코, 페루, 칠레, 우루과이, 아르헨티나, 브라질 및 그 외 지역의 공식 데이터 소스와 비즈니스를 연결합니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/company
+```
+
+- Query params: `documentType`, `documentNumber`

@@ -3,7 +3,11 @@ id: chile
 title: Ciudadano Chileno
 description: "Verifica identidad en Chile con RUN/RUT: datos nominales frente a fuentes del registro civil oficial para KYC, onboarding y prevención de fraude."
 slug: /identidad/chile
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,12 +23,84 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Verificación de identidad en Chile
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/cl/cedula"
+	title="Ciudadano Chileno"
+	summary="Verifica identidad en Chile con RUN/RUT: datos nominales frente a fuentes del registro civil oficial para KYC, onboarding y prevención de fraude."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Valores permitidos: RUN o RUT. Ambos se refieren al mismo número de identificación.",
+			"enum": [
+				"RUN",
+				"RUT"
+			],
+			"example": "RUN"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Valor RUN/RUT sin espacios ni separadores.",
+			"example": "212957739"
+		}
+	]}
+	sampleQuery={{"documentType":"RUN","documentNumber":"212957739"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "RUN",
+					"documentNumber": "212957739",
+					"firstName": "Carlos",
+					"lastName": "Rodríguez",
+					"fullName": "Carlos Rodríguez"
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "January 16, 2024 3:44 PM"
+				},
+				"id": "CL001"
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-1",
+			"label": "400",
+			"body": {
+				"message": "Invalid RUN number",
+				"code": "INVALID_RUN"
+			}
+		}
+	]}
+/>
 
 La API de Verificación de Identidad de Verifik te ayuda a autenticar ciudadanos chilenos usando el Rol Único Nacional (RUN). Está diseñada para agilizar tus procesos de KYC (Conozca a su Cliente), prevenir fraudes y asegurar el cumplimiento normativo sin complicaciones.
 
@@ -40,91 +116,6 @@ Nuestra API se conecta directamente con registros oficiales para validar:
 Al verificar estos detalles, puedes tener la certeza de que la persona con la que tratas es real y posee un documento válido, reduciendo significativamente el riesgo de suplantación y fraude.
 
 ## Referencia de API
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/cl/cedula
-```
-
-Verifica identidad en Chile con RUN/RUT: datos nominales frente a fuentes del registro civil oficial para KYC, onboarding y prevención de fraude.
-
-### Encabezados
-
-| Nombre | Valor |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parámetros
-
-| Nombre | Tipo | Requerido | Descripción |
-| --- | --- | --- | --- |
-| `documentType` | string | Sí | Valores permitidos: `RUN` o `RUT`. Ambos se refieren al mismo número de identificación. |
-| `documentNumber` | string | Sí | Valor RUN/RUT sin espacios ni separadores. |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/cl/cedula", {
-  params: { documentType: "RUN", documentNumber: "212957739" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/cl/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "RUN", "documentNumber": "212957739"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "documentType": "RUN",
-    "documentNumber": "212957739",
-    "firstName": "Carlos",
-    "lastName": "Rodríguez",
-    "fullName": "Carlos Rodríguez"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "CL001"
-}
-```
-
-  </TabItem>
-  <TabItem value="400" label="400">
-
-```json
-{
-  "message": "Invalid RUN number",
-  "code": "INVALID_RUN"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notas
 
@@ -165,4 +156,15 @@ Nuestro servicio está monitoreado 24/7 para disponibilidad y ofrece controles d
 Verifik es una plataforma líder en verificación de identidad, cumplimiento y prevención de fraude en América Latina.
 Nuestras APIs automatizan procesos de KYC, KYB, AML y validación biométrica, conectando empresas con fuentes oficiales de datos en Colombia, México, Perú, Chile, Uruguay, Argentina y más allá.
 
+<details>
+<summary>Referencia Markdown en texto plano</summary>
 
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/cedula
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

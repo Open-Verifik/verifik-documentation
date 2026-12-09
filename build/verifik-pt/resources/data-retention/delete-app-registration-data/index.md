@@ -1,70 +1,36 @@
 # Delete Enrollee Data (Right to Erasure)
 
 > Permanently erase all KYC images, selfies, and PII for an enrollee in compliance with GDPR and Habeas Data
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/data-retention/delete-app-registration-data/
+
 ### Endpoint
 
-```http
-DELETE https://api.verifik.co/v2/app-registrations/{id}/data
-```
+**DELETE** `https://api.verifik.co/v2/app-registrations/{id}/data`
 
-Executes a **Right to Erasure (GDPR / Ley 1581)** request for a single enrollment registration. All associated document images, facial selfies, and personal data (names, dates, document numbers, raw and encrypted OCR) are permanently purged across DigitalOcean Spaces and MongoDB.
-
-A minimal billing and status tombstone is retained for reporting.
+Executes a Right to Erasure (GDPR / Ley 1581) request for a single enrollment registration. All associated document images, facial selfies, and personal data (names, dates, document numbers, raw and encrypted OCR) are permanently purged across DigitalOcean Spaces and MongoDB.
 
 ### Headers
 
-| Name | Value |
-| :--- | :--- |
-| `Content-Type` | `application/json` |
-| `Authorization` | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
 ### Path Parameters
 
-| Name | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | The unique identifier of the app registration record |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | The unique identifier of the app registration record |
 
-### Request
+### Example Path Parameters
 
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function eraseEnrollee() {
-  const regId = "6add0c680b29eb28766c82ce";
-  const res = await fetch(`https://api.verifik.co/v2/app-registrations/${regId}/data`, {
-    method: "DELETE",
-    headers: {
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-      "Content-Type": "application/json",
-    },
-  });
-  console.log(await res.json());
+```json
+{
+  "id": "id_123456"
 }
-
-eraseEnrollee();
 ```
 
-#### Python
-
-```python
-import os, requests
-
-reg_id = "6add0c680b29eb28766c82ce"
-url = f"https://api.verifik.co/v2/app-registrations/{reg_id}/data"
-headers = {
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}",
-    "Content-Type": "application/json"
-}
-
-response = requests.delete(url, headers=headers)
-print(response.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -100,3 +66,13 @@ print(response.json())
   "code": "NotFound"
 }
 ```
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/app-registrations/{id}/data
+```
+
+- Path params: `id`

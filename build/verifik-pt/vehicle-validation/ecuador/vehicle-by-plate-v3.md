@@ -3,104 +3,35 @@
 > Lê um veículo equatoriano por placa em GET /v3/ec/vehiculo/placa, com identificação, revision e technicalSheet.
 > Canonical docs: https://docs.verifik.co/verifik-pt/vehicle-validation/ecuador/vehicle-by-plate-v3/
 
-A consulta de **veículo v3 do Equador** é `GET /v3/ec/vehiculo/placa`. `plate` é obrigatória. O corpo inclui campos de identificação (`vin`, `brand`, `model`, `year`, `color` e dados da placa), um objeto `revision` com datas de inspeção e um `technicalSheet` com motor, desempenho e dimensões.
-
-## O que a chamada devolve
-
-- Identificação: `vin`, `brand`, `model`, `year`, `color`
-- `revision` com inspeções
-- `technicalSheet.engine`, `performance` e `dimensions`
-
-## Casos de uso
-
-- Confirme um veículo antes do seguro.
-- Leia o último ano de inspeção.
-- Guarde o VIN com a placa.
-
----
-
-## Referência da API
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v3/ec/vehiculo/placa
-```
+**GET** `https://api.verifik.co/v3/ec/vehiculo/placa`
 
-Espere `plate`, campos de identificação, `revision` e `technicalSheet`. Uma placa desconhecida é 404 `NotFound`.
+Espere plate, campos de identificação, revision e technicalSheet. Uma placa desconhecida é 404 NotFound.
 
 ### Headers
 
-| Nome | Valor | Descrição |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato da solicitação |
-| Accept | `application/json` | Formato da resposta |
-| Authorization | `Bearer <seu_token>` | JWT do cliente |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <seutoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Nome | Tipo | Obrigatório | Exemplo | Descrição |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `plate` | string | **Sim** | `ABC1234` | Placa equatoriana. Obrigatória. |
+| `plate` | `string` | Yes | — | Placa equatoriana. Obrigatória. Example: `ABC1234`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v3/ec/vehiculo/placa",
-  params: {
-    plate: "ABC1234",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "plate": "ABC1234"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v3/ec/vehiculo/placa"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "plate": "ABC1234",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v3/ec/vehiculo/placa?plate=ABC1234" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Registro encontrado)
 
@@ -166,7 +97,23 @@ curl -X GET "https://api.verifik.co/v3/ec/vehiculo/placa?plate=ABC1234" \
 }
 ```
 
+A consulta de **veículo v3 do Equador** é `GET /v3/ec/vehiculo/placa`. `plate` é obrigatória. O corpo inclui campos de identificação (`vin`, `brand`, `model`, `year`, `color` e dados da placa), um objeto `revision` com datas de inspeção e um `technicalSheet` com motor, desempenho e dimensões.
+
+## O que a chamada devolve
+
+- Identificação: `vin`, `brand`, `model`, `year`, `color`
+- `revision` com inspeções
+- `technicalSheet.engine`, `performance` e `dimensions`
+
+## Casos de uso
+
+- Confirme um veículo antes do seguro.
+- Leia o último ano de inspeção.
+- Guarde o VIN com a placa.
+
 ---
+
+## Referência da API
 
 ### Notas
 
@@ -188,3 +135,13 @@ curl -X GET "https://api.verifik.co/v3/ec/vehiculo/placa?plate=ABC1234" \
 | Valor desconhecido | `plate: "ZZZ0000"` | 404 NotFound se a placa for desconhecida. |
 
 401 when the bearer token is missing or rejected.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/ec/vehiculo/placa
+```
+
+- Query params: `plate`

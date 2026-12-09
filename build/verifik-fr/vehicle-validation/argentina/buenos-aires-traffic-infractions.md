@@ -3,59 +3,34 @@
 > Vérifiez les infractions routières de Buenos Aires par plaque d'immatriculation argentine.
 > Canonical docs: https://docs.verifik.co/verifik-fr/vehicle-validation/argentina/buenos-aires-traffic-infractions/
 
-### Point d'accès
+### Endpoint
 
-```
-GET https://api.verifik.co/v2/ar/buenos-aires/traffic-infractions
-```
+**GET** `https://api.verifik.co/v2/ar/buenos-aires/traffic-infractions`
 
 Utilisez ce point d'accès pour vérifier si une plaque présente des infractions routières à Buenos Aires. La réponse inclut la plaque, le total des enregistrements, les numéros de dossier et d'acte, le statut, les montants, l'autorité émettrice, les dates et les détails d'infraction lorsque des enregistrements sont trouvés.
 
-### En-têtes
+### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Paramètres
+### Query Parameters
 
-| Nom | Type | Requis | Description |
-| ---- | ---- | -------- | ----------- |
-| `plate` | string | **Yes** | Format Mercosur `AA-123-BB` (envoyez `AA123BB`, sans espaces ni ponctuation). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Format Mercosur AA-123-BB (envoyez AA123BB, sans espaces ni ponctuation). |
 
-### Requête
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v2/ar/buenos-aires/traffic-infractions', {
-  params: { plate: 'AA123BB' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-
-console.log(data);
+```json
+{
+  "plate": "AA123BB"
+}
 ```
 
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/ar/buenos-aires/traffic-infractions"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "AA123BB"}
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-### Réponse
+### Sample Responses
 
 #### 200
 
@@ -136,3 +111,13 @@ print(response.json())
 
 - Ce point d'accès est limité aux infractions routières de Buenos Aires.
 - `infractions` peut être un tableau vide lorsque la plaque n'a pas d'infractions renvoyées.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/buenos-aires/traffic-infractions
+```
+
+- Query params: `plate`

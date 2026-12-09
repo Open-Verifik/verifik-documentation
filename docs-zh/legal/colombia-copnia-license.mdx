@@ -3,12 +3,95 @@ id: colombia-copnia-license
 title: 哥伦比亚 — 按注册号查询 COPNIA 执照
 description: 通过 GET /v2/co/copnia/matricula 按注册号（matrícula）查询单条 COPNIA 专业执照。
 slug: /legal/colombia-copnia-license
+hide_table_of_contents: true
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # 哥伦比亚 — 按注册号查询 COPNIA 执照
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/copnia/matricula"
+	title="哥伦比亚 — 按注册号查询 COPNIA 执照"
+	summary="以 查询参数 发送 licenseNumber。处理程序在同一对象中返回人员和六个执照字段。典型值形如 091132-0839078 CNDC（6–40 个字符）。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "licenseNumber",
+			"type": "string",
+			"required": true,
+			"description": "COPNIA 注册号（matrícula），6–40 个字符。允许空格。",
+			"example": "091132-0839078 CNDC"
+		}
+	]}
+	sampleQuery={{"licenseNumber":"091132-0839078 CNDC"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"arrayName": [
+						"HENRY",
+						"ANDRES",
+						"CASTANEDA",
+						"ACOSTA"
+					],
+					"documentNumber": "80176161",
+					"documentType": "CC",
+					"firstName": "HENRY ANDRES",
+					"fullName": "HENRY ANDRES CASTANEDA ACOSTA",
+					"lastName": "CASTANEDA ACOSTA",
+					"licenseNumber": "091132-0839078 CNDC",
+					"licenseStatus": "VIGENTE",
+					"licenseType": "MATRICULA PROFESIONAL",
+					"profession": "INGENIERIA DE SOFTWARE",
+					"resolutionDate": "2026-07-27",
+					"resolutionNumber": "RN2026NALA032094"
+				},
+				"signature": {
+					"dateTime": "September 15, 2026 9:00 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "ABCDE"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "licenseNumber length must be at least 6 characters long"
+			}
+		}
+	]}
+/>
 
 Verifik 使用单个 **`licenseNumber`**（matrícula）查询 **COPNIA**（*Consejo Profesional Nacional de Ingeniería*）。已有注册号、需要持有人和状态时使用。
 
@@ -17,115 +100,6 @@ Verifik 使用单个 **`licenseNumber`**（matrícula）查询 **COPNIA**（*Con
 - **身份** 字段：`documentType`、`documentNumber`、`firstName`、`lastName`、`fullName`、`arrayName`
 - 展平的执照字段：**`licenseNumber`**、**`licenseStatus`**、**`licenseType`**、**`profession`**、**`resolutionDate`**、**`resolutionNumber`**
 - **已签名** 的 Verifik 响应（无 `licenses[]` 数组）
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/copnia/matricula
-```
-
-以 **查询参数** 发送 **`licenseNumber`**。处理程序在同一对象中返回人员和六个执照字段。典型值形如 `091132-0839078 CNDC`（6–40 个字符）。
-
-### 请求头
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### 参数
-
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `licenseNumber` | string | 是 | COPNIA 注册号（matrícula），**6–40** 个字符。允许空格。 | `091132-0839078 CNDC` |
-
-### 请求
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/copnia/matricula", {
-	params: {
-		licenseNumber: "091132-0839078 CNDC",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/copnia/matricula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"licenseNumber": "091132-0839078 CNDC"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### 响应
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"arrayName": ["HENRY", "ANDRES", "CASTANEDA", "ACOSTA"],
-		"documentNumber": "80176161",
-		"documentType": "CC",
-		"firstName": "HENRY ANDRES",
-		"fullName": "HENRY ANDRES CASTANEDA ACOSTA",
-		"lastName": "CASTANEDA ACOSTA",
-		"licenseNumber": "091132-0839078 CNDC",
-		"licenseStatus": "VIGENTE",
-		"licenseType": "MATRICULA PROFESIONAL",
-		"profession": "INGENIERIA DE SOFTWARE",
-		"resolutionDate": "2026-07-27",
-		"resolutionNumber": "RN2026NALA032094"
-	},
-	"signature": {
-		"dateTime": "September 15, 2026 9:00 PM",
-		"message": "Certified by Verifik.co"
-	},
-	"id": "ABCDE"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "licenseNumber length must be at least 6 characters long"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ## 功能
 
@@ -146,3 +120,16 @@ print(r.json())
 - 规范化后为空字符串时返回 **`409`**（`invalid_license_number`）。
 - 来源或会话失败可能返回带 `timeout_data_source` 的 **`409`**。
 - 请将响应视为 **敏感个人数据**。
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/copnia/matricula
+```
+
+- Query params: `licenseNumber`
+
+</details>

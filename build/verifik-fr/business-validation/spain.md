@@ -3,134 +3,58 @@
 > Vérifier les entreprises en Espagne avec l'API KYB Verifik (CIF/NIF).
 > Canonical docs: https://docs.verifik.co/verifik-fr/business-validation/spain/
 
-L'API de vérification d'entreprise de Verifik vous permet d'authentifier les sociétés espagnoles à partir des données officielles du gouvernement. Elle est conçue pour fluidifier vos processus KYB (Know Your Business), prévenir la fraude et vous assurer de respecter sans effort toutes les exigences réglementaires.
-
-Nous avons construit cette intégration pour les entreprises qui ont besoin d'un moyen rapide, sécurisé et automatisé de confirmer la légitimité de sociétés, partenaires ou fournisseurs.
-
-## Que valide cette API ?
-
-Notre API se connecte directement aux registres officiels pour valider :
-
--   **Nom et identifiant de la société** : prend en charge les identifiants espagnols (CIF/NIF).
--   **Informations sur l'entreprise** : retourne la raison sociale et le statut.
--   **Correspondance d'entreprise** : confirme que les informations correspondent à l'identifiant.
-
-En vérifiant ces éléments, vous pouvez avoir la certitude que la société avec laquelle vous traitez est légitime et dûment enregistrée, ce qui réduit considérablement les risques de fraude et garantit votre conformité.
-
-## Référence de l'API
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/es/company
-```
+**GET** `https://api.verifik.co/v2/es/company`
 
-Interroge une personne morale espagnole avec **`documentType`** (`CIF` ou `NIF`) et **`documentNumber`** (identifiant fiscal). Retourne des champs orientés registre pour le **KYB**, la **due diligence fournisseurs** et la **conformité**.
+Interroge une personne morale espagnole avec documentType (CIF ou NIF) et documentNumber (identifiant fiscal). Retourne des champs orientés registre pour le KYB, la due diligence fournisseurs et la conformité.
 
-### En-têtes (Headers)
+### Headers
 
-| Nom            | Valeur              |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Paramètres
+### Query Parameters
 
-| Nom              | Type   | Requis  | Description                                    |
-| ---------------- | ------ | ------- | ---------------------------------------------- |
-| `documentType`   | string | **Oui** | Type de document (`CIF` ou `NIF`).             |
-| `documentNumber` | string | **Oui** | Identifiant de la société.                     |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Type de document (CIF ou NIF). |
+| `documentNumber` | `string` | Yes | — | Identifiant de la société. Example: `33011826`. |
 
-### Requête (Request)
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/es/company", {
-  params: { documentType: "CIF", documentNumber: "33011826" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/es/company");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentType" => "CIF",
-    "documentNumber" => "33011826"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/es/company?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/es/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CIF", "documentNumber": "33011826"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/es/company?documentType=CIF&documentNumber=33011826"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
+```json
+{
+  "documentType": "CIF",
+  "documentNumber": "33011826"
 }
 ```
 
-### Réponse (Response)
+### Sample Responses
 
 #### 200
 
 ```json
 {
-    "data": {
-        "address": "C/ MATEMATICO PEDRAYES, 23 33005, OVIEDO, ASTURIAS",
-        "businessName": "SERESCO SA.",
-        "cnae": "6209 Otros servicios relacionados con las tecnologías de la información y la informática",
-        "constitutionDate": "",
-        "documentNumber": "33011826",
-        "documentType": "CIF",
-        "legalForm": "SOCIEDAD ANONIMA",
-        "phone": "985235364",
-        "sic": "7379 Servicios relacionados con computación SC",
-        "socialObject": ""
-    },
-    "signature": {
-        "dateTime": "May 18, 2026 10:30 PM",
-        "message": "Certified by Verifik.co"
-    },
-    "id": "BC529"
+  "data": {
+    "address": "C/ MATEMATICO PEDRAYES, 23 33005, OVIEDO, ASTURIAS",
+    "businessName": "SERESCO SA.",
+    "cnae": "6209 Otros servicios relacionados con las tecnologías de la información y la informática",
+    "constitutionDate": "",
+    "documentNumber": "33011826",
+    "documentType": "CIF",
+    "legalForm": "SOCIEDAD ANONIMA",
+    "phone": "985235364",
+    "sic": "7379 Servicios relacionados con computación SC",
+    "socialObject": ""
+  },
+  "signature": {
+    "dateTime": "May 18, 2026 10:30 PM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "BC529"
 }
 ```
 
@@ -138,8 +62,8 @@ func main() {
 
 ```json
 {
-    "code": "MissingParameter",
-    "message": "documentType must be one of: [NIF,CIF]"
+  "code": "MissingParameter",
+  "message": "documentType must be one of: [NIF,CIF]"
 }
 ```
 
@@ -147,8 +71,8 @@ func main() {
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -165,10 +89,26 @@ func main() {
 
 ```json
 {
-    "code": "InternalServerError",
-    "message": "Server error."
+  "code": "InternalServerError",
+  "message": "Server error."
 }
 ```
+
+L'API de vérification d'entreprise de Verifik vous permet d'authentifier les sociétés espagnoles à partir des données officielles du gouvernement. Elle est conçue pour fluidifier vos processus KYB (Know Your Business), prévenir la fraude et vous assurer de respecter sans effort toutes les exigences réglementaires.
+
+Nous avons construit cette intégration pour les entreprises qui ont besoin d'un moyen rapide, sécurisé et automatisé de confirmer la légitimité de sociétés, partenaires ou fournisseurs.
+
+## Que valide cette API ?
+
+Notre API se connecte directement aux registres officiels pour valider :
+
+-   **Nom et identifiant de la société** : prend en charge les identifiants espagnols (CIF/NIF).
+-   **Informations sur l'entreprise** : retourne la raison sociale et le statut.
+-   **Correspondance d'entreprise** : confirme que les informations correspondent à l'identifiant.
+
+En vérifiant ces éléments, vous pouvez avoir la certitude que la société avec laquelle vous traitez est légitime et dûment enregistrée, ce qui réduit considérablement les risques de fraude et garantit votre conformité.
+
+## Référence de l'API
 
 ### Notes
 
@@ -204,3 +144,13 @@ Notre service est surveillé 24h/24 et 7j/7 et offre des contrôles d'accès bas
 
 Verifik est une plateforme leader pour la vérification d'identité, la conformité et la prévention de la fraude en Amérique latine et en Europe.
 Nos API automatisent les processus KYC, KYB, AML et de validation biométrique, en connectant les entreprises à des sources de données officielles en Colombie, au Mexique, au Pérou, au Chili, en Uruguay, en Argentine, au Brésil, en Espagne et au-delà.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/es/company
+```
+
+- Query params: `documentType`, `documentNumber`

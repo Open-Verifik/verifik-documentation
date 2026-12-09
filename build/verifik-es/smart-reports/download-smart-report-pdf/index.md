@@ -1,172 +1,50 @@
 # Descargar PDF de Smart Report
 
 > Descarga el flujo binario del PDF renderizado para una fila de un SmartReport.
-
 > Canonical docs: https://docs.verifik.co/verifik-es/smart-reports/download-smart-report-pdf/
-Descarga el archivo PDF renderizado de un `SmartReport` como un flujo binario (`Content-Type: application/pdf`). Utiliza este endpoint siempre que tu backend, portal o integración necesite los bytes crudos del PDF en lugar del sobre JSON en base64 devuelto por [Generar PDF de Smart Report](/verifik-es/smart-reports/generate-smart-report-pdf).
-
-El parámetro de consulta opcional `rowIndex` selecciona qué fila del `SmartBatch` vinculado renderizar o descargar. Si se omite `rowIndex`, el endpoint toma por defecto `dataSnapshot.rowIndex` del `SmartReport`, y luego `0`.
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/smart-reports/{id}/download
-```
+**GET** `https://api.verifik.co/v2/smart-reports/{id}/download`
 
-Este endpoint también es accesible a través del proxy de Smart-Agent en `https://ai.verifik.co/v2/smart-reports/{id}/download` usando tu propio encabezado por cliente `Authorization: Bearer `. La ejecución compartida mediante x402 está bloqueada con `403 Forbidden`.
+Este endpoint también es accesible a través del proxy de Smart-Agent en https://ai.verifik.co/v2/smart-reports/{id}/download usando tu propio encabezado por cliente Authorization: Bearer . La ejecución compartida mediante x402 está bloqueada con 403 Forbidden.
 
-### Encabezados
+### Headers
 
-| Nombre          | Valor                  | Descripción                                       |
-| --------------- | ---------------------- | ------------------------------------------------- |
-| `Accept`        | `application/pdf`      | Flujo de respuesta binario PDF.                   |
-| `Authorization` | `Bearer ` | JWT con alcance de cliente (`authUser.clientId`). |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/pdf` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-### Parámetros
+### Path Parameters
 
-| Nombre     | Ubicación | Tipo   | Requerido | Descripción |
-| ---------- | --------- | ------ | --------- | ----------- |
-| `id`       | path      | string | **Sí**    | ObjectId de `SmartReport`. |
-| `rowIndex` | query     | number | No        | Índice de fila base cero a descargar. Toma por defecto `dataSnapshot.rowIndex` y luego `0`. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | ObjectId de SmartReport. |
 
-### Solicitud
+### Query Parameters
 
-Debido a que este endpoint transmite bytes binarios crudos de PDF en lugar de JSON, configura tu cliente HTTP para leer buffers binarios en lugar de analizar JSON.
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `rowIndex` | `number` | No | `dataSnapshot.rowIndex` | Índice de fila base cero a descargar. Toma por defecto dataSnapshot.rowIndex y luego 0. |
 
-#### Node.js
+### Example Path Parameters
 
-```javascript
-import fs from "fs";
-import axios from "axios";
-
-const run = async () => {
-  const id = "6801a2b3c4d5e6f7a8b9c0d1";
-  const response = await axios.get(`https://api.verifik.co/v2/smart-reports/${id}/download`, {
-    params: { rowIndex: 0 },
-    responseType: "arraybuffer",
-    headers: {
-      Accept: "application/pdf",
-      Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-    },
-  });
-
-  fs.writeFileSync("report.pdf", Buffer.from(response.data));
-  console.log(`Guardado report.pdf (${response.data.byteLength} bytes)`);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$id = "6801a2b3c4d5e6f7a8b9c0d1";
-$ch = curl_init("https://api.verifik.co/v2/smart-reports/" . $id . "/download?rowIndex=0");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/pdf",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-$pdfBytes = curl_exec($ch);
-$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-curl_close($ch);
-
-if ($httpCode === 200) {
-    file_put_contents("report.pdf", $pdfBytes);
-    echo "Guardado report.pdf (" . strlen($pdfBytes) . " bytes)\n";
-} else {
-    echo "Error al descargar ($httpCode): $pdfBytes\n";
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### Python
+### Example Query
 
-```python
-import os
-import requests
-
-report_id = "6801a2b3c4d5e6f7a8b9c0d1"
-url = f"https://api.verifik.co/v2/smart-reports/{report_id}/download"
-headers = {
-    "Accept": "application/pdf",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-params = {"rowIndex": 0}
-
-resp = requests.get(url, params=params, headers=headers)
-resp.raise_for_status()
-
-with open("report.pdf", "wb") as f:
-    f.write(resp.content)
-
-print(f"Guardado report.pdf ({len(resp.content)} bytes)")
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"fmt"
-	"io"
-	"net/http"
-	"os"
-)
-
-func main() {
-	id := "6801a2b3c4d5e6f7a8b9c0d1"
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/smart-reports/"+id+"/download?rowIndex=0", nil)
-	req.Header.Set("Accept", "application/pdf")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	pdfBytes, err := io.ReadAll(resp.Body)
-	if err != nil {
-		panic(err)
-	}
-
-	if resp.StatusCode != http.StatusOK {
-		fmt.Printf("Error al descargar (%d): %s\n", resp.StatusCode, string(pdfBytes))
-		return
-	}
-
-	if err := os.WriteFile("report.pdf", pdfBytes, 0644); err != nil {
-		panic(err)
-	}
-	fmt.Printf("Guardado report.pdf (%d bytes)\n", len(pdfBytes))
+```json
+{
+  "rowIndex": 0
 }
 ```
 
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1/download?rowIndex=0" \
-  -H "Accept: application/pdf" \
-  -H "Authorization: Bearer $VERIFIK_JWT" \
-  -o report.pdf
-```
-
-### Respuesta
-
-#### 200 OK (PDF binario)
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/pdf
-Content-Disposition: attachment; filename="Consulta_1.pdf"
-Content-Length: 148320
-
-%PDF-1.4
-... (flujo binario PDF) ...
-```
+### Sample Responses
 
 #### 401
 
@@ -213,13 +91,9 @@ Content-Length: 148320
 }
 ```
 
-#### Encabezados de respuesta (`200 OK`)
+Descarga el archivo PDF renderizado de un `SmartReport` como un flujo binario (`Content-Type: application/pdf`). Utiliza este endpoint siempre que tu backend, portal o integración necesite los bytes crudos del PDF en lugar del sobre JSON en base64 devuelto por [Generar PDF de Smart Report](/verifik-es/smart-reports/generate-smart-report-pdf).
 
-| Encabezado            | Valor / Formato                                    | Descripción |
-| --------------------- | -------------------------------------------------- | ----------- |
-| `Content-Type`        | `application/pdf`                                  | Tipo MIME binario de PDF. |
-| `Content-Disposition` | `attachment; filename="Consulta_<rowIndex+1>.pdf"` | Nombre de archivo adjunto con numeración de fila base uno (p. ej. `Consulta_1.pdf` para `rowIndex: 0`). |
-| `Content-Length`      | Entero de longitud en bytes                        | Tamaño exacto en bytes del PDF transmitido. |
+El parámetro de consulta opcional `rowIndex` selecciona qué fila del `SmartBatch` vinculado renderizar o descargar. Si se omite `rowIndex`, el endpoint toma por defecto `dataSnapshot.rowIndex` del `SmartReport`, y luego `0`.
 
 #### Códigos de error
 
@@ -266,3 +140,14 @@ Content-Length: 148320
 - [Webhooks de SmartReports](/verifik-es/resources/smart-reports-webhooks)
 - [Generar PDF de Smart Report](/verifik-es/smart-reports/generate-smart-report-pdf)
 - [Recuperar HTML de Smart Report](/verifik-es/smart-reports/retrieve-smart-report-html)
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-reports/{id}/download
+```
+
+- Path params: `id`
+- Query params: `rowIndex`

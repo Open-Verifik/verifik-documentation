@@ -3,131 +3,36 @@
 > DNI v3 API を使用してペルー市民の本人確認を行います。
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/peru/
 
-Verifik の本人確認 API は、国民身分証（DNI）を用いてペルー市民を認証します。KYC（Know Your Customer）プロセスの効率化、不正防止、各種規制要件への対応を簡単に実現できるよう設計されています。
+### Endpoint
 
-ユーザー、従業員、顧客の真の本人性を、迅速・安全・自動的に確認したいビジネス向けに構築しました。
+**GET** `https://api.verifik.co/v3/pe/cedula`
 
-## この API は何を検証しますか？
+ペルー国民の DNI（v3） の標準本人確認です。RENIEC の公式データと照合し、文書番号の有効性と氏名の一致などを確認します。documentType=DNI と 8 桁の documentNumber を指定します。住所フィールドは department（県または地域）、province（郡）、district（地区）、homeDistrict（district と同じ値）です。area は返されません。
 
-本 API は公式記録と直接接続し、以下を検証します。
+### Headers
 
--   **氏名と DNI**: *Documento Nacional de Identidad*（DNI）に対応します。
--   **個人情報**: 生年月日、性別、配偶者の有無、住所（`department`、`province`、`district`、`homeDistrict`）を返します。
--   **本人一致**: 入力された氏名が DNI 番号と一致するかを確認します。
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-これらを検証することで、相手が実在し有効な文書を保有していることを確認でき、なりすましや不正のリスクを大幅に低減できます。
+### Query Parameters
 
-## API リファレンス
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 文書タイプ。許可される値: DNI。 |
+| `documentNumber` | `string` | Yes | — | 照会対象者の文書番号。 Example: `1234567`. |
 
-### エンドポイント
+### Example Query
 
-```
-https://api.verifik.co/v3/pe/cedula
-```
-
-ペルー国民の **DNI（v3）** の標準本人確認です。RENIEC の公式データと照合し、**文書番号**の有効性と氏名の一致などを確認します。`documentType=DNI` と 8 桁の `documentNumber` を指定します。住所フィールドは `department`（県または地域）、`province`（郡）、`district`（地区）、`homeDistrict`（`district` と同じ値）です。`area` は返されません。
-
-### ヘッダー
-
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### パラメーター
-
-| 名前 | 型 | 必須 | 説明 |
-| ---- | ---- | ---- | ---- |
-| `documentType` | string | はい | 文書タイプ。許可される値: `DNI`。       |
-| `documentNumber` | string | はい | 照会対象者の文書番号。                    |
-
-### リクエスト
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v3/pe/cedula',
-  params: {
-    documentType: 'DNI',
-    documentNumber: '1234567'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "DNI",
+  "documentNumber": "1234567"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v3/pe/cedula?documentType=DNI&documentNumber=1234567", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v3/pe/cedula?documentType=DNI&documentNumber=1234567');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v3/pe/cedula?documentType=DNI&documentNumber=1234567")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200
 
@@ -190,6 +95,22 @@ task.resume()
 }
 ```
 
+Verifik の本人確認 API は、国民身分証（DNI）を用いてペルー市民を認証します。KYC（Know Your Customer）プロセスの効率化、不正防止、各種規制要件への対応を簡単に実現できるよう設計されています。
+
+ユーザー、従業員、顧客の真の本人性を、迅速・安全・自動的に確認したいビジネス向けに構築しました。
+
+## この API は何を検証しますか？
+
+本 API は公式記録と直接接続し、以下を検証します。
+
+-   **氏名と DNI**: *Documento Nacional de Identidad*（DNI）に対応します。
+-   **個人情報**: 生年月日、性別、配偶者の有無、住所（`department`、`province`、`district`、`homeDistrict`）を返します。
+-   **本人一致**: 入力された氏名が DNI 番号と一致するかを確認します。
+
+これらを検証することで、相手が実在し有効な文書を保有していることを確認でき、なりすましや不正のリスクを大幅に低減できます。
+
+## API リファレンス
+
 ### レスポンスフィールド
 
 | フィールド | 典型的な値 | 備考 |
@@ -232,3 +153,13 @@ task.resume()
 
 Verifik は、ラテンアメリカ全域における本人確認、コンプライアンス、不正防止のためのリーディングプラットフォームです。
 当社の API は KYC、KYB、AML、生体検証プロセスを自動化し、コロンビア、メキシコ、ペルー、チリ、ウルグアイ、アルゼンチンなどの公式データソースとビジネスを接続します。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/pe/cedula
+```
+
+- Query params: `documentType`, `documentNumber`

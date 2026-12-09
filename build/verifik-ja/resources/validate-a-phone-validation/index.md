@@ -1,121 +1,45 @@
 # 電話番号認証を検証
 
 > phone、countryCode、otp で電話 OTP を確認する
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/validate-a-phone-validation/
+
 ### Endpoint
 
-```
-PUT https://api.verifik.co/v2/phone-validations
-```
+**PUT** `https://api.verifik.co/v2/phone-validations`
 
-ユーザーが受け取った OTP を確認します。Verifik は、その電話番号に対する最新の **sent**（かつ未期限切れ）の Phone Validation を検索します。これには **手動 / Smart Tools** のレコードとプロジェクトフローのレコードが含まれます。
-
-> **TIP: 送信とセットで使用**
-スタンドアロン OTP は [`POST /v2/phone-validations/manual`](/verifik-ja/resources/create-a-manual-phone-validation) で作成します。App Registration OTP は [`POST /v2/phone-validations/app-registration`](/verifik-ja/resources/phone-validations/create-an-app-registration-phone-validation) を使用します。
+ユーザーが受け取った OTP を確認します。Verifik は、その電話番号に対する最新の sent（かつ未期限切れ）の Phone Validation を検索します。これには 手動 / Smart Tools のレコードとプロジェクトフローのレコードが含まれます。
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer {YOUR_ACCESS_TOKEN}` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer {YOURACCESSTOKEN}` | Yes |
 
-### Body parameters
+### Body Parameters
 
-| Parameter | Type | Required | Description |
-| --- | --- | --- | --- |
-| `phone` | string | Yes | OTP 送信時と同じ国内番号。 |
-| `countryCode` | string | Yes | `+` で始まるダイヤルコード。 |
-| `otp` | number | Yes | ユーザーが受け取った数字コード。 |
-| `phoneGateway` | string | No | `sms` または `whatsapp` — 両チャネルが使われた場合に検索を絞り込みます。 |
-| `project` | string | No | フローベースのレコード用の任意のプロジェクトフィルタ。 |
-| `projectFlow` | string | No | 任意のプロジェクトフローフィルタ（利用可能な場合は推奨）。 |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `phone` | `string` | Yes | — | OTP 送信時と同じ国内番号。 Example: `3001234567`. |
+| `countryCode` | `string` | Yes | — | + で始まるダイヤルコード。 Example: `+57`. |
+| `otp` | `number` | Yes | — | ユーザーが受け取った数字コード。 Example: `123456`. |
+| `phoneGateway` | `string` | No | — | sms または whatsapp — 両チャネルが使われた場合に検索を絞り込みます。 |
+| `project` | `string` | No | — | フローベースのレコード用の任意のプロジェクトフィルタ。 |
+| `projectFlow` | `string` | No | — | 任意のプロジェクトフローフィルタ（利用可能な場合は推奨）。 |
 
-### Request examples
+### Example Request Body
 
-#### cURL
-
-```bash
-curl -X PUT "https://api.verifik.co/v2/phone-validations" \
-  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "phone": "3001234567",
-    "countryCode": "+57",
-    "otp": 123456,
-    "phoneGateway": "whatsapp"
-  }'
+```json
+{
+  "phone": "3001234567",
+  "countryCode": "+57",
+  "otp": 123456,
+  "phoneGateway": "whatsapp"
+}
 ```
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.put(
-  "https://api.verifik.co/v2/phone-validations",
-  {
-    phone: "3001234567",
-    countryCode: "+57",
-    otp: 123456,
-    phoneGateway: "whatsapp",
-  },
-  {
-    headers: {
-      Authorization: "Bearer YOUR_ACCESS_TOKEN",
-      "Content-Type": "application/json",
-    },
-  }
-);
-
-console.log(data);
-```
-
-#### Python
-
-```python
-import requests
-
-response = requests.put(
-    "https://api.verifik.co/v2/phone-validations",
-    headers={
-        "Authorization": "Bearer YOUR_ACCESS_TOKEN",
-        "Content-Type": "application/json",
-    },
-    json={
-        "phone": "3001234567",
-        "countryCode": "+57",
-        "otp": 123456,
-        "phoneGateway": "whatsapp",
-    },
-)
-
-print(response.json())
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('PUT', 'https://api.verifik.co/v2/phone-validations', [
-  'headers' => [
-    'Authorization' => 'Bearer YOUR_ACCESS_TOKEN',
-    'Content-Type' => 'application/json',
-  ],
-  'json' => [
-    'phone' => '3001234567',
-    'countryCode' => '+57',
-    'otp' => 123456,
-    'phoneGateway' => 'whatsapp',
-  ],
-]);
-
-echo $response->getBody();
-```
+> **TIP: 送信とセットで使用**
+スタンドアロン OTP は [`POST /v2/phone-validations/manual`](/verifik-ja/resources/create-a-manual-phone-validation) で作成します。App Registration OTP は [`POST /v2/phone-validations/app-registration`](/verifik-ja/resources/phone-validations/create-an-app-registration-phone-validation) を使用します。
 
 ### Success response
 
@@ -156,3 +80,13 @@ echo $response->getBody();
 
 - [手動の電話番号認証を作成](/verifik-ja/resources/create-a-manual-phone-validation)
 - [電話番号認証の概要](/verifik-ja/resources/phone-validations)
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+PUT https://api.verifik.co/v2/phone-validations
+```
+
+- Body params: `phone`, `countryCode`, `otp`, `phoneGateway`, `project`, `projectFlow`

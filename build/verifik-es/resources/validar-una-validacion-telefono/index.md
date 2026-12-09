@@ -1,25 +1,23 @@
 # Validar una Validación de Teléfono
 
 > Verifica un OTP de teléfono con phone, countryCode y otp
-
 > Canonical docs: https://docs.verifik.co/verifik-es/resources/validar-una-validacion-telefono/
+
 ### Endpoint
 
-```
-PUT https://api.verifik.co/v2/phone-validations
-```
+**PUT** `https://api.verifik.co/v2/phone-validations`
 
-Confirma el OTP que recibió el usuario. Verifik busca la Phone Validation más reciente en estado **sent** (y no expirada) para ese teléfono — incluyendo registros **manuales / Smart Tools** y registros de flujo de proyecto.
-
-> **TIP: Combínalo con el envío**
-Los OTPs independientes se crean con [`POST /v2/phone-validations/manual`](./crear-una-validacion-telefono-manual.mdx).
+Confirma el OTP que recibió el usuario. Verifik busca la Phone Validation más reciente en estado sent (y no expirada) para ese teléfono — incluyendo registros manuales / Smart Tools y registros de flujo de proyecto.
 
 ### Headers
 
-| Nombre | Valor |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer {YOUR_ACCESS_TOKEN}` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer {YOURACCESSTOKEN}` | Yes |
+
+> **TIP: Combínalo con el envío**
+Los OTPs independientes se crean con [`POST /v2/phone-validations/manual`](./crear-una-validacion-telefono-manual.mdx).
 
 ### Parámetros del body
 
@@ -90,3 +88,11 @@ Hoy **no hay límite de intentos en el servidor**. Un código incorrecto respond
 | 409 | `phone_validation_already_validated` | El OTP ya fue validado. |
 | 404 | `phone_validation_not_found` | No hay Phone Validation para este teléfono. |
 | 409 | `MissingParameter` | Faltan campos requeridos. |
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+PUT https://api.verifik.co/v2/phone-validations
+```

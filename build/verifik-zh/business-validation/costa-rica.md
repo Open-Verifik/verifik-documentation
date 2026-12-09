@@ -3,112 +3,36 @@
 > 通过 GET /v2/cr/company 与 documentType NITE 及 documentNumber 在哥斯达黎加进行 KYB 企业查询，适用于注册与合规场景。
 > Canonical docs: https://docs.verifik.co/verifik-zh/business-validation/costa-rica/
 
-Verifik 的企业核验 API 可基于政府官方数据对哥斯达黎加企业进行身份核实。该接口旨在简化您的 KYB（了解您的企业）流程、防范欺诈，并轻松满足合规要求。
-
-我们专为需要快速、安全且自动化确认企业、合作伙伴或供应商合法性的组织打造此集成。
-
-## 此 API 验证哪些内容？
-
-我们的 API 直接对接官方记录，验证以下内容：
-
--   **公司名称与 NITE 编号**：支持 *Número de Identificación Tributaria de Empresas*（NITE）。
--   **企业信息**：返回公司名称及登记详情。
--   **企业匹配**：确认企业信息与 NITE 编号相符。
-
-通过验证这些信息，您可以确信对接的企业真实合法且依法登记，从而显著降低欺诈风险并保障合规。
-
-## API 参考
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/cr/company
-```
+**GET** `https://api.verifik.co/v2/cr/company`
 
-使用该接口可核验哥斯达黎加法人实体的 **NITE**（*Número de Identificación Tributaria de Empresas*）记录。请传入 **`documentType`** 为 `NITE` 以及企业 **`documentNumber`**；响应将返回已登记的企业标识与相关字段，适用于 **KYB** 与开通流程。
+使用该接口可核验哥斯达黎加法人实体的 NITE（*Número de Identificación Tributaria de Empresas*）记录。请传入 documentType 为 NITE 以及企业 documentNumber；响应将返回已登记的企业标识与相关字段，适用于 KYB 与开通流程。
 
-### 请求头（Headers）
+### Headers
 
-| 名称           | 取值                |
-| -------------- | ------------------- |
-| Accept         | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 参数（Parameters）
+### Query Parameters
 
-| 名称              | 类型    | 必填 | 描述                              |
-| ----------------- | ------- | ---- | --------------------------------- |
-| `documentType`    | string  | 是   | 证件类型。允许取值：`NITE`。       |
-| `documentNumber`  | string  | 是   | 企业标识。                        |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 证件类型。允许取值：NITE。 |
+| `documentNumber` | `string` | Yes | — | 企业标识。 Example: `3101122876`. |
 
-### 请求（Request）
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/cr/company", {
-  params: { documentType: "NITE", documentNumber: "3101122876" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/cr/company");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentType" => "NITE",
-    "documentNumber" => "3101122876"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/cr/company?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/cr/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "NITE", "documentNumber": "3101122876"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/cr/company?documentType=NITE&documentNumber=3101122876"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
+```json
+{
+  "documentType": "NITE",
+  "documentNumber": "3101122876"
 }
 ```
 
-### 响应（Response）
+### Sample Responses
 
 #### 200
 
@@ -131,8 +55,8 @@ func main() {
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -144,12 +68,18 @@ func main() {
   "message": "documentType must be one of: [NITE]"
 }
 ```
+
+#### 409 (2)
+
 ```json
 {
   "code": "MissingParameter",
   "message": "missing documentNumber\n"
 }
 ```
+
+#### 409 (3)
+
 ```json
 {
   "code": "MissingParameter",
@@ -157,23 +87,21 @@ func main() {
 }
 ```
 
-#### 401
+Verifik 的企业核验 API 可基于政府官方数据对哥斯达黎加企业进行身份核实。该接口旨在简化您的 KYB（了解您的企业）流程、防范欺诈，并轻松满足合规要求。
 
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
+我们专为需要快速、安全且自动化确认企业、合作伙伴或供应商合法性的组织打造此集成。
 
-#### 500
+## 此 API 验证哪些内容？
 
-```json
-{
-    "code": "InternalServerError",
-    "message": "Server error."
-}
-```
+我们的 API 直接对接官方记录，验证以下内容：
+
+-   **公司名称与 NITE 编号**：支持 *Número de Identificación Tributaria de Empresas*（NITE）。
+-   **企业信息**：返回公司名称及登记详情。
+-   **企业匹配**：确认企业信息与 NITE 编号相符。
+
+通过验证这些信息，您可以确信对接的企业真实合法且依法登记，从而显著降低欺诈风险并保障合规。
+
+## API 参考
 
 ### 备注
 
@@ -209,3 +137,13 @@ func main() {
 
 Verifik 是拉丁美洲领先的身份核验、合规与反欺诈平台。
 我们的 API 自动化 KYC、KYB、AML 与生物识别验证流程，将企业与哥伦比亚、墨西哥、秘鲁、智利、乌拉圭、阿根廷、巴西、哥斯达黎加及更多地区的官方数据源相连。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cr/company
+```
+
+- Query params: `documentType`, `documentNumber`

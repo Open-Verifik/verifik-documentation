@@ -3,72 +3,36 @@
 > Consulte o registro eleitoral hondurenho (Donde Me Toca Votar) por DNIHN. Retorna local de votação, JRV, elegibilidade e dados de residência.
 > Canonical docs: https://docs.verifik.co/verifik-pt/identity/honduras/votacion/
 
-A Verifik consulta o registro nacional de consulta eleitoral **Donde Me Toca Votar** usando **DNIHN** (número de identidade com **13 dígitos**). Use este endpoint para **verificação eleitoral**, **integração de eleitores** e **conformidade** quando os dados eleitorais hondurenhos forem permitidos.
-
-Retorna detalhes do local de votação quando a fonte os fornece:
-
-- **`documentType`** — valor permitido: **DNIHN**
-- **`documentNumber`** — número de identidade hondurenho (**13** dígitos)
-- **`fullName`** — nome completo do cidadão no registro eleitoral
-- **`gender`** — sexo quando fornecido pela fonte
-- **`department`**, **`municipality`**, **`electoralSector`** — residência e setor eleitoral
-- **`pollingPlace`**, **`pollingTable`** (JRV), **`lineNumber`** — detalhes do local de votação
-- **`enabled`** — se o cidadão está habilitado a votar
-- **`fullAddress`** — endereço formatado do local de votação
-- **Campos opcionais** — `latitude`, `longitude` quando incluídos pela fonte
-- Resposta **assinada** pela Verifik
-
 ### Endpoint
 
-```
-GET v2/hn/votacion
-```
+**GET** `https://api.verifik.co/v2/hn/votacion`
 
-Consulte o registro nacional com **`documentType`** `DNIHN` e um **`documentNumber`** de **13 dígitos**. Respostas bem-sucedidas incluem local de votação, JRV (mesa), departamento, município e elegibilidade para fluxos de **KYC**, **verificação eleitoral** e **conformidade**.
+Consulte o registro nacional com documentType DNIHN e um documentNumber de 13 dígitos. Respostas bem-sucedidas incluem local de votação, JRV (mesa), departamento, município e elegibilidade para fluxos de KYC, verificação eleitoral e conformidade.
 
 ### Headers
 
-| Header | Valor | Descrição |
-| --- | --- | --- |
-| Accept | application/json | Formato de resposta |
-| Authorization | Bearer \<token\> | Seu JWT Verifik |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer \<token\>` | Yes |
 
-### Parâmetros
+### Query Parameters
 
-| Campo | Tipo | Obrigatório | Descrição | Exemplo |
-| --- | --- | --- | --- | --- |
-| documentType | String | Sim | Tipo de documento. Valor permitido: `DNIHN`. | `DNIHN` |
-| documentNumber | String | Sim | Número de identidade hondurenho (**13** dígitos). | `0501199705651` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `String` | Yes | — | Tipo de documento. Valor permitido: DNIHN. |
+| `documentNumber` | `String` | Yes | — | Número de identidade hondurenho (13 dígitos). Example: `0501199705651`. |
 
-### Requisição
+### Example Query
 
-#### JavaScript
-
-```javascript
-const { data } = await axios.get("https://api.verifik.co/v2/hn/votacion", {
-  params: {
-    documentType: "DNIHN",
-    documentNumber: "0501199705651",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "documentType": "DNIHN",
+  "documentNumber": "0501199705651"
+}
 ```
 
-#### Python
-
-```python
-url = "https://api.verifik.co/v2/hn/votacion"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "DNIHN", "documentNumber": "0501199705651"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Resposta
+### Sample Responses
 
 #### 200
 
@@ -113,6 +77,21 @@ print(r.json())
 }
 ```
 
+A Verifik consulta o registro nacional de consulta eleitoral **Donde Me Toca Votar** usando **DNIHN** (número de identidade com **13 dígitos**). Use este endpoint para **verificação eleitoral**, **integração de eleitores** e **conformidade** quando os dados eleitorais hondurenhos forem permitidos.
+
+Retorna detalhes do local de votação quando a fonte os fornece:
+
+- **`documentType`** — valor permitido: **DNIHN**
+- **`documentNumber`** — número de identidade hondurenho (**13** dígitos)
+- **`fullName`** — nome completo do cidadão no registro eleitoral
+- **`gender`** — sexo quando fornecido pela fonte
+- **`department`**, **`municipality`**, **`electoralSector`** — residência e setor eleitoral
+- **`pollingPlace`**, **`pollingTable`** (JRV), **`lineNumber`** — detalhes do local de votação
+- **`enabled`** — se o cidadão está habilitado a votar
+- **`fullAddress`** — endereço formatado do local de votação
+- **Campos opcionais** — `latitude`, `longitude` quando incluídos pela fonte
+- Resposta **assinada** pela Verifik
+
 ### Notas
 
 - **`documentType`** deve ser **`DNIHN`**; **`documentNumber`** deve ter exatamente **13** dígitos numéricos.
@@ -121,3 +100,13 @@ print(r.json())
 - **Limites da fonte:** se o registro eleitoral limitar solicitações, a Verifik pode retornar **409** com `Endpoint_out_of_service` (temporário; tente novamente mais tarde).
 - Trate as respostas como **dados pessoais sensíveis**; cumpra as leis de privacidade aplicáveis.
 - Veja também: [Cidadão hondurenho](/identity/honduras).
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/hn/votacion
+```
+
+- Query params: `documentType`, `documentNumber`

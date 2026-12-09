@@ -1,122 +1,36 @@
 # Retrieve a Webhook
 
 > Retrieve a specific webhook using its unique identifier
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/retrieve-a-webhook/
+
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/webhooks/{id}`
 
 We will query by ID any webhook that is stored in our Database.
 
-#### headers
+### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-#### path parameters
+### Path Parameters
 
-#### `id`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Unique id path parameter. |
 
-**Type:** string
-**Required:** Yes
+### Example Path Parameters
 
-ID of the webhook that you want to bring the information.
-
-### Request Example
-
-#### Node.js
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/webhooks/66de320d6a5c6ef0e02d4223',
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "id": "66de320d6a5c6ef0e02d4223"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-  'Content-Type': 'application/json',
-  'Authorization': 'Bearer <your_token>'
-}
-
-conn.request("GET", "/v2/webhooks/66de320d6a5c6ef0e02d4223", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/webhooks/66de320d6a5c6ef0e02d4223', [
-  'headers' => [
-    'Content-Type': 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"fmt"
-	"io"
-	"net/http"
-)
-
-func main() {
-	url := "https://api.verifik.co/v2/webhooks/66de320d6a5c6ef0e02d4223"
-
-	req, _ := http.NewRequest("GET", url, nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer <your_token>")
-
-	client := &http.Client{}
-	resp, err := client.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	body, _ := io.ReadAll(resp.Body)
-	fmt.Println(string(body))
-}
-```
-
-### Response Example
+### Sample Responses
 
 #### 200 OK
 
@@ -149,3 +63,13 @@ func main() {
   "message": "Record not found."
 }
 ```
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/webhooks/{id}
+```
+
+- Path params: `id`

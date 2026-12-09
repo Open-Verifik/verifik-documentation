@@ -4,10 +4,106 @@ title: SIMIT — Suspensions de permis
 description: Vérifie dans le SIMIT colombien les suspensions ou annulations de permis de conduire par pièce d’identité.
 sidebar_label: SIMIT — Suspensions
 slug: /vehicle-validation/colombia/simit-suspensiones
+hide_table_of_contents: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# SIMIT — Suspensions de permis
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/simit/suspensiones"
+	title="SIMIT — Suspensions de permis"
+	summary="Interroge le SIMIT pour connaître les suspensions ou annulations du permis de conduire (et données associées lorsque la source les fournit). Identifie le titulaire avec documentType et documentNumber."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "Type de pièce du titulaire : CC, PA, CE, TI, RC, NIT, etc.",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": false,
+			"description": "Numéro sans espaces ni ponctuation. Une longueur excessive peut renvoyer 409.",
+			"example": "123456789"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"123456789"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CC",
+					"documentNumber": "123456789",
+					"firstName": "JUAN CARLOS",
+					"lastName": "PEREZ LOPEZ",
+					"fullName": "JUAN CARLOS PEREZ LOPEZ",
+					"suspensiones": [
+						{
+							"numeroResolucion": "RES-2024-000123",
+							"fechaSuspension": "2024/03/15",
+							"estado": "VIGENTE",
+							"motivo": "Sanción por acumulación de puntos"
+						}
+					]
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "April 8, 2026 11:00 PM"
+				},
+				"id": "IDNT1"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentType. missing documentNumber"
+			}
+		}
+	]}
+/>
+
+### Notes
+
+- Le **SIMIT** est le registre national colombien des infractions et sanctions routières.
+- La structure exacte de **`data`** dépend du téléchargement **SIMIT** (l’exemple est indicatif).
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
 
 ### Endpoint
 
@@ -15,110 +111,6 @@ import TabItem from '@theme/TabItem';
 GET https://api.verifik.co/v2/co/simit/suspensiones
 ```
 
-Interroge le **SIMIT** pour connaître les **suspensions ou annulations** du permis de conduire (et données associées lorsque la source les fournit). Identifie le titulaire avec **`documentType`** et **`documentNumber`**.
+- Query params: `documentType`, `documentNumber`
 
-### En-têtes
-
-| Nom | Valeur |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Paramètres
-
-| Nom | Type | Obligatoire | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Oui | Type de pièce du titulaire : `CC`, `PA`, `CE`, `TI`, `RC`, `NIT`, etc. |
-| `documentNumber` | string | Oui | Numéro sans espaces ni ponctuation. Une longueur excessive peut renvoyer `409`. |
-
-### Requête
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/simit/suspensiones", {
-	params: { documentType: "CC", documentNumber: "123456789" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/simit/suspensiones"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Réponse
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"documentType": "CC",
-		"documentNumber": "123456789",
-		"firstName": "JUAN CARLOS",
-		"lastName": "PEREZ LOPEZ",
-		"fullName": "JUAN CARLOS PEREZ LOPEZ",
-		"suspensiones": [
-			{
-				"numeroResolucion": "RES-2024-000123",
-				"fechaSuspension": "2024/03/15",
-				"estado": "VIGENTE",
-				"motivo": "Sanción por acumulación de puntos"
-			}
-		]
-	},
-	"signature": {
-		"message": "Certified by Verifik.co",
-		"dateTime": "April 8, 2026 11:00 PM"
-	},
-	"id": "IDNT1"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "missing documentType. missing documentNumber"
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Notes
-
-- Le **SIMIT** est le registre national colombien des infractions et sanctions routières.
-- La structure exacte de **`data`** dépend du téléchargement **SIMIT** (l’exemple est indicatif).
+</details>

@@ -4,25 +4,89 @@ title: 🇨🇴 コロンビア — PPT（一時保護許可）
 description: Migración Colombia の PPT 状態を照会します。
 sidebar_label: 🇨🇴 PPT
 slug: /identity/colombia-ppt
+hide_table_of_contents: true
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### エンドポイント
+# 🇨🇴 コロンビア — PPT（一時保護許可）
 
-```
-GET https://api.verifik.co/v2/co/foreigner-id/ppt
-```
-
-**`documentNumber`** と発行日 **`expeditionDate`**（`DD/MM/YYYY`）が必要です。**`POST`** でも同じフィールドを JSON で送れます。
-
-### ヘッダー(Headers)
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/foreigner-id/ppt"
+	title="🇨🇴 コロンビア — PPT（一時保護許可）"
+	summary="documentNumber と発行日 expeditionDate（DD/MM/YYYY）が必要です。POST でも同じフィールドを JSON で送れます。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "PPT 番号、数字のみ。通常 最大 7 桁（15 桁パディングのシステムあり）。例：2081381。",
+			"example": "123456789"
+		},
+		{
+			"name": "expeditionDate",
+			"type": "string",
+			"required": true,
+			"description": "発行日 DD/MM/YYYY（例：07/03/2022）。書類と一致させる。",
+			"example": "07/03/2022"
+		}
+	]}
+	sampleQuery={{"documentNumber":"123456789","expeditionDate":"07/03/2022"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "PPT",
+					"documentNumber": "2081381",
+					"status": "VIGENTE",
+					"fullName": "JUAN MIGUEL CAMERO MORALES"
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "May 13, 2025 11:52 PM"
+				},
+				"id": "JD24J"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "expeditionDate must be a valid date in DD/MM/YYYY format"
+			}
+		}
+	]}
+/>
 
 ### 書類要件
 
@@ -37,93 +101,21 @@ GET https://api.verifik.co/v2/co/foreigner-id/ppt
 
 一覧比較：[身分証明書ガイド](/verifik-ja/identity-validation/colombia/colombia-identity-documents-guide)。
 
-### パラメータ(Parameters)
-
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentNumber` | string | yes | PPT 番号、**数字のみ**。通常 **最大 7 桁**（15 桁パディングのシステムあり）。例：`2081381`。 |
-| `expeditionDate` | string | yes | 発行日 **`DD/MM/YYYY`**（例：`07/03/2022`）。書類と一致させる。 |
-
-### リクエスト(Request)
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/foreigner-id/ppt", {
-	params: { documentNumber: "123456789", expeditionDate: "07/03/2022" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/foreigner-id/ppt"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "123456789", "expeditionDate": "07/03/2022"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### レスポンス(Response)
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"documentType": "PPT",
-		"documentNumber": "2081381",
-		"status": "VIGENTE",
-		"fullName": "JUAN MIGUEL CAMERO MORALES"
-	},
-	"signature": {
-		"message": "Certified by Verifik.co",
-		"dateTime": "May 13, 2025 11:52 PM"
-	},
-	"id": "JD24J"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "expeditionDate must be a valid date in DD/MM/YYYY format"
-}
-```
-
-  </TabItem>
-</Tabs>
-
 ### 備考(Notes)
 
 - 日付は **`DD/MM/YYYY`** 形式です。
 - **`GET`** / **`POST`** は同じ処理です。
 - 上流の不調で **404** / **500** になることがあります。
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/foreigner-id/ppt
+```
+
+- Query params: `documentNumber`, `expeditionDate`
+
+</details>

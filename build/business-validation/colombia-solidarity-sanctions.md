@@ -3,106 +3,39 @@
 > Read Supersolidaria sanctions for a cooperative or person. A clean miss is HTTP 200 with isSanctioned false.
 > Canonical docs: https://docs.verifik.co/business-validation/colombia-solidarity-sanctions/
 
-The **solidarity sanctions** lookup reads the Supersolidaria bulletin of sanctioned entities and persons. Send a number or a name. `isSanctioned` is true only when a sanction is on file. A clean miss is HTTP 200 with `isSanctioned` false, `sanctionsCount` 0, and status `SIN SANCIONES REGISTRADAS`. This route does not return 404 for that miss.
-
-## What the call returns
-
-- `isSanctioned` and `sanctionsCount`
-- `status`
-- `matches`
-
-## Use cases
-
-- Screen a cooperative before you fund it.
-- Record a clean solidarity check as 200.
-- Search by NIT or by the sanctioned name.
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/supersolidaria/sanciones
-```
+**GET** `https://api.verifik.co/v2/co/supersolidaria/sanciones`
 
-A hit includes `sanctionsCount` and `matches`. A clean miss is HTTP 200 with `isSanctioned` false.
+A hit includes sanctionsCount and matches. A clean miss is HTTP 200 with isSanctioned false.
 
 ### Headers
 
-| Name | Value | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <your_token>` | Client JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <yourtoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Example | Description |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Conditional** | `900123456` | NIT or person number. Alias `nit`. |
-| `businessName` | string | **Conditional** | `EJEMPLO SAS` | Name. Aliases `companyName` and `fullName`. |
-| `documentType` | string | No | `NIT` | Optional: `NIT`, `CC`, `CE`, `PAS`, `TI`. |
+| `documentNumber` | `string` | Conditional | — | NIT or person number. Alias nit. Example: `900123456`. |
+| `businessName` | `string` | Conditional | — | Name. Aliases companyName and fullName. Example: `EJEMPLO SAS`. |
+| `documentType` | `string` | No | — | Optional: NIT, CC, CE, PAS, TI. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/supersolidaria/sanciones",
-  params: {
-    documentNumber: "900555111",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentNumber": "900555111",
+  "businessName": "EJEMPLO SAS",
+  "documentType": "NIT"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/supersolidaria/sanciones"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "900555111",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/supersolidaria/sanciones?documentNumber=900555111" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Record found)
 
@@ -167,7 +100,23 @@ curl -X GET "https://api.verifik.co/v2/co/supersolidaria/sanciones?documentNumbe
 }
 ```
 
+The **solidarity sanctions** lookup reads the Supersolidaria bulletin of sanctioned entities and persons. Send a number or a name. `isSanctioned` is true only when a sanction is on file. A clean miss is HTTP 200 with `isSanctioned` false, `sanctionsCount` 0, and status `SIN SANCIONES REGISTRADAS`. This route does not return 404 for that miss.
+
+## What the call returns
+
+- `isSanctioned` and `sanctionsCount`
+- `status`
+- `matches`
+
+## Use cases
+
+- Screen a cooperative before you fund it.
+- Record a clean solidarity check as 200.
+- Search by NIT or by the sanctioned name.
+
 ---
+
+## API Reference
 
 ### Notes
 
@@ -189,3 +138,13 @@ curl -X GET "https://api.verifik.co/v2/co/supersolidaria/sanciones?documentNumbe
 | Unknown value | `documentNumber: "800000111"` | 200 with isSanctioned false. A clean miss is not 404. |
 
 401 when the bearer token is missing or rejected.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/supersolidaria/sanciones
+```
+
+- Query params: `documentNumber`, `businessName`, `documentType`

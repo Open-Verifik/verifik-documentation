@@ -1,59 +1,62 @@
 # 비용 센터 수정
 
 > 비용 센터의 이름, 코드, 국가 또는 활성 상태를 바꿉니다.
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/update-a-cost-center/
-### 엔드포인트
+
+### Endpoint
 
 **PUT** `https://api.verifik.co/v2/cost-centers/{id}`
 
 비용 센터 하나를 수정합니다. 바꿀 필드만 보냅니다. 이미 기록된 요청은 당시의 비용 센터를 유지합니다.
 
-#### 헤더
+### Headers
 
-| 이름          | 값                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-#### 경로 매개변수
+### Path Parameters
 
-#### `id`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Unique id path parameter. |
 
-**타입:** string
-**필수:** 예
+### Body Parameters
 
-비용 센터 id입니다.
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `name` | `string` | No | — | 타입: string 표시 이름. 최대 120자. |
+| `code` | `string` | No | — | 타입: string 새 헤더 값. 문자, 숫자, ., -, _. 최대 60자. 계정당 고유. |
+| `country` | `string` | No | — | 타입: string ISO-2 국가 코드. |
 
-#### 본문 매개변수
+### Example Path Parameters
 
-#### `name`
+```json
+{
+  "id": "id_123456"
+}
+```
 
-**타입:** string
-**필수:** 아니요
+### Sample Responses
 
-표시 이름. 최대 120자.
+#### 404
 
-#### `code`
+```json
+{
+  "message": "cost_center_not_found",
+  "code": "NotFound"
+}
+```
 
-**타입:** string
-**필수:** 아니요
+#### 200
 
-새 헤더 값. 문자, 숫자, `.`, `-`, `_`. 최대 60자. 계정당 고유.
-
-#### `country`
-
-**타입:** string
-**필수:** 아니요
-
-ISO-2 국가 코드.
-
-#### `active`
-
-**타입:** boolean
-**필수:** 아니요
-
-`true`로 다시 활성화하고, `false`로 새 요청에 지정되지 않게 합니다.
+```json
+{
+  "message": "cost_center_code_taken",
+  "code": "Conflict"
+}
+```
 
 ### 요청 예시
 
@@ -132,22 +135,13 @@ print(response.json())
 
 `data`는 갱신된 [비용 센터 객체](/verifik-ko/resources/the-cost-center-object)입니다.
 
-## 오류 응답
+일반 텍스트 Markdown 레퍼런스
 
-알 수 없는 id:
+### Endpoint
 
-```json
-{
-  "message": "cost_center_not_found",
-  "code": "NotFound"
-}
+```
+PUT https://api.verifik.co/v2/cost-centers/{id}
 ```
 
-계정의 다른 센터가 이미 쓰는 `code`:
-
-```json
-{
-  "message": "cost_center_code_taken",
-  "code": "Conflict"
-}
-```
+- Path params: `id`
+- Body params: `name`, `code`, `country`

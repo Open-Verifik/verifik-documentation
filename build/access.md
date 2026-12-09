@@ -11,7 +11,7 @@ The **Access API** exposes SmartAccess authentication programmatically so you ca
 https://api.verifik.co
 ```
 
-Public login-initiation and OTP/biometric validation endpoints operate on a **Project** and **ProjectFlow** (`type: "login"`) configured in [Verifik](https://ai.verifik.co). Protected endpoints (such as session verification and server-initiated step-up) require:
+Public login-initiation and OTP/biometric validation endpoints operate on a **Project** and **ProjectFlow** (`type: "login"`) configured in [Verifik SmartAccess](https://ai.verifik.co/smart-access/projects). Protected endpoints (such as session verification and server-initiated step-up) require:
 
 ```
 Authorization: Bearer <your_token>
@@ -19,7 +19,7 @@ Authorization: Bearer <your_token>
 
 ## Quick Start Setup
 
-You can configure your project visually in [ai.verifik.co](https://ai.verifik.co) or manage resources via API:
+You can configure your project visually in [ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects) or manage resources via API:
 
 1. **Create a Project** — [Create Project](/resources/projects/projects-create)
 2. **Configure a Login Flow (`type: "login"`)** — [Update Project Flow](/resources/project-flows/project-flows-update)

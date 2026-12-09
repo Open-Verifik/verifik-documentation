@@ -1,128 +1,36 @@
 # Delete a Smart Batch
 
 > Delete a Smart Batch owned by your client account and return the removed document.
-
 > Canonical docs: https://docs.verifik.co/smart-reports/delete-a-smart-batch/
-Delete a `SmartBatch` owned by the authenticated client. If the batch exists and belongs to your client account, the server deletes it and returns the removed `SmartBatch` document in `data`.
-
-If the batch ID does not exist or belongs to another client, the endpoint returns `404` (`not_found`). Deleting a batch does not refund previously spent credits.
 
 ### Endpoint
 
-```text
-DELETE https://api.verifik.co/v2/smart-batches/{id}
-```
+**DELETE** `https://api.verifik.co/v2/smart-batches/{id}`
 
-This endpoint is also reachable through the Smart-Agent proxy at `https://ai.verifik.co/v2/smart-batches/{id}` using your own per-client `Authorization: Bearer `. Shared x402 execution is blocked with `403 Forbidden`.
+This endpoint is also reachable through the Smart-Agent proxy at https://ai.verifik.co/v2/smart-batches/{id} using your own per-client Authorization: Bearer . Shared x402 execution is blocked with 403 Forbidden.
 
 ### Headers
 
-| Name            | Value                  | Description                              |
-| --------------- | ---------------------- | ---------------------------------------- |
-| `Content-Type`  | `application/json`     | Request payload format.                  |
-| `Authorization` | `Bearer ` | Client-scoped JWT (`authUser.clientId`). |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-### Parameters
+### Path Parameters
 
-| Name | Type   | Required | Description |
-| ---- | ------ | -------- | ----------- |
-| `id` | string | Yes      | `SmartBatch` ObjectId to delete. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | SmartBatch ObjectId to delete. |
 
-### Request
+### Example Path Parameters
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-  const { data } = await axios.delete(`https://api.verifik.co/v2/smart-batches/${batchId}`, {
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-    },
-  });
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches/" . $batchId);
-curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-batch_id = "6801a2b3c4d5e6f7a8b9c0d3"
-url = f"https://api.verifik.co/v2/smart-batches/{batch_id}"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-response = requests.delete(url, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	batchID := "6801a2b3c4d5e6f7a8b9c0d3"
-
-	req, _ := http.NewRequest("DELETE", "https://api.verifik.co/v2/smart-batches/"+batchID, nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X DELETE "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### Response
+### Sample Responses
 
 #### 200 OK
 
@@ -185,14 +93,9 @@ curl -X DELETE "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3
 }
 ```
 
-#### 422
+Delete a `SmartBatch` owned by the authenticated client. If the batch exists and belongs to your client account, the server deletes it and returns the removed `SmartBatch` document in `data`.
 
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+If the batch ID does not exist or belongs to another client, the endpoint returns `404` (`not_found`). Deleting a batch does not refund previously spent credits.
 
 ### Notes
 
@@ -207,3 +110,13 @@ curl -X DELETE "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3
 - [Run a Smart Report](/smart-reports/run-a-smart-report)
 - [List Smart Batches](/smart-reports/list-smart-batches)
 - [Cancel a Smart Batch](/smart-reports/cancel-a-smart-batch)
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/smart-batches/{id}
+```
+
+- Path params: `id`

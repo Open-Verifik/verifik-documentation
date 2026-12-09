@@ -3,7 +3,7 @@
 > Exécutez des consultations du catalogue en lot — Async en arrière-plan ou Sync comme chaîne d'étapes — depuis ai.verifik.co ou async.verifik.co
 > Canonical docs: https://docs.verifik.co/verifik-fr/smart-batch/
 
-**SmartBatch** exécute une ou plusieurs consultations du catalogue en lot. Vous choisissez les points de terminaison, mappez les champs d'entrée et décidez comment le lot doit s'exécuter. Utilisez-le depuis l'UI Smart-Agent sur [ai.verifik.co](https://ai.verifik.co) ou depuis l'API sur [async.verifik.co](https://async.verifik.co).
+**SmartBatch** exécute une ou plusieurs consultations du catalogue en lot. Vous choisissez les points de terminaison, mappez les champs d'entrée et décidez comment le lot doit s'exécuter. Utilisez-le depuis l'UI Smart-Agent sur [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch) ou depuis l'API sur [async.verifik.co](https://async.verifik.co).
 
 Une **configuration de lot** est la recette réutilisable : nom, pays, étapes (fonctionnalités du catalogue), stratégie de fusion, mode d'exécution et notifications facultatives. Chaque fois que vous téléversez un fichier ou enfilez une consultation, SmartBatch crée un lot à partir de cette recette.
 
@@ -55,7 +55,7 @@ Sur `async.verifik.co`, omettez `type` ou envoyez `type=sync` pour attendre le r
 
 ## Créer une configuration sur ai.verifik.co
 
-Ouvrez [https://ai.verifik.co](https://ai.verifik.co), allez dans **Smart Batch** et choisissez **Créer**.
+Ouvrez [ai.verifik.co/smart-batch/create](https://ai.verifik.co/smart-batch/create), allez dans **Smart Batch** et choisissez **Créer**.
 
 ### 1. Informations de base
 
@@ -98,7 +98,7 @@ Les configurations de lot liées apparaissent aussi sur la liste et le détail d
 
 | Comment vous démarrez | Hôte | Résultat |
 | --- | --- | --- |
-| Téléverser un fichier dans Smart-Agent | [ai.verifik.co](https://ai.verifik.co) | Un lot de N lignes |
+| Téléverser un fichier dans Smart-Agent | [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch) | Un lot de N lignes |
 | `GET`/`POST` le chemin catalogue avec `type=queue` | [async.verifik.co](https://async.verifik.co) | `202` et un lot d'une ligne |
 
 Lorsque la configuration est **Async**, les deux chemins utilisent le même worker en arrière-plan. Voir [Appeler les endpoints en file (async)](/verifik-fr/smart-batch/async-queue) pour l'API de A à Z.

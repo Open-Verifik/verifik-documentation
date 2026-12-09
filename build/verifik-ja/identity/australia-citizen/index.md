@@ -3,110 +3,37 @@
 > オーストラリアの本人確認と個人事業主の照会は、この識別子（ABN）の公式情報源で個人または個人事業主を確認します。その番号を `documentNumber` として送ってください。受付に法的氏名、登録状態、情報源が公開する本人属性が必要なときに使います。
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/australia-citizen/
 
-**オーストラリアの本人確認と個人事業主の照会**は、この識別子（ABN）の公式情報源で個人または個人事業主を確認します。その番号を `documentNumber` として送ってください。受付に法的氏名、登録状態、情報源が公開する本人属性が必要なときに使います。
+### Endpoint
 
-`documentNumber` は必須です。`documentType` の既定値は `ABN` です。既定値のままにするなら省略し、明示するなら `ABN` を送ってください。
+**GET** `https://api.verifik.co/v2/au/citizen`
 
-## レジストリが返す項目
+documentNumber で オーストラリア の公式な本人・個人事業主の情報源を照会します。documentType は識別子の種類（ABN）を選びます。成功時のペイロードには法的氏名、登録状態、送った識別子、情報源が公開する公式の本人属性が含まれます。個人または個人事業主の KYC 受付に使ってください。下の例はこれらの項目です。実際の値は公式情報源から返ります。
 
-- 個人または個人事業主の法的氏名
-- 登録状態
-- 照会した識別子
-- 情報源が公開する公式の本人属性
+### Headers
 
-## 用途
-
-- 受付のときに オーストラリアの個人事業主または登録された個人を確認します。
-- ファイル上の法的氏名を公式の識別子と突き合わせます。
-- 登録状態と、公式情報源が公開する本人属性を保管します。
-
----
-
-## API リファレンス
-
-### エンドポイント
-
-```http
-GET https://api.verifik.co/v2/au/citizen
-```
-
-`documentNumber` で オーストラリア の公式な本人・個人事業主の情報源を照会します。`documentType` は識別子の種類（ABN）を選びます。成功時のペイロードには法的氏名、登録状態、送った識別子、情報源が公開する公式の本人属性が含まれます。個人または個人事業主の KYC 受付に使ってください。下の例はこれらの項目です。実際の値は公式情報源から返ります。
-
-### ヘッダー
-
-| 名前 | 値 | 説明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | リクエスト形式 |
-| Accept | `application/json` | レスポンス形式 |
-| Authorization | `Bearer <your_token>` | クライアント JWT 認証トークン |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <yourtoken>` | Yes |
 
-### パラメータ
+### Query Parameters
 
-| 名前 | 型 | 必須 | 例 | 説明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **はい** | `51824753556` | 個人または個人事業主の公式な本人番号または納税番号（ABN）。 |
-| `documentType` | string | いいえ | `ABN` | 書類種別の識別子。既定値は `ABN` です。 |
+| `documentNumber` | `string` | Yes | — | 個人または個人事業主の公式な本人番号または納税番号（ABN）。 Example: `51824753556`. |
+| `documentType` | `string` | No | — | 書類種別の識別子。既定値は ABN です。 |
 
----
+### Example Query
 
-### リクエスト
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/au/citizen",
-  params: {
-    documentType: "ABN",
-    documentNumber: "51824753556",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "ABN",
+  "documentNumber": "51824753556"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/au/citizen"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "ABN",
-    "documentNumber": "51824753556",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/au/citizen?documentType=ABN&documentNumber=51824753556" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### レスポンス
+### Sample Responses
 
 #### 200 (記録あり)
 
@@ -166,7 +93,26 @@ curl -X GET "https://api.verifik.co/v2/au/citizen?documentType=ABN&documentNumbe
 }
 ```
 
+**オーストラリアの本人確認と個人事業主の照会**は、この識別子（ABN）の公式情報源で個人または個人事業主を確認します。その番号を `documentNumber` として送ってください。受付に法的氏名、登録状態、情報源が公開する本人属性が必要なときに使います。
+
+`documentNumber` は必須です。`documentType` の既定値は `ABN` です。既定値のままにするなら省略し、明示するなら `ABN` を送ってください。
+
+## レジストリが返す項目
+
+- 個人または個人事業主の法的氏名
+- 登録状態
+- 照会した識別子
+- 情報源が公開する公式の本人属性
+
+## 用途
+
+- 受付のときに オーストラリアの個人事業主または登録された個人を確認します。
+- ファイル上の法的氏名を公式の識別子と突き合わせます。
+- 登録状態と、公式情報源が公開する本人属性を保管します。
+
 ---
+
+## API リファレンス
 
 ### 備考
 
@@ -189,3 +135,13 @@ curl -X GET "https://api.verifik.co/v2/au/citizen?documentType=ABN&documentNumbe
 | **不明な番号** | `documentNumber: "000000000"` | 登記にその番号の記録がない場合は 404 `NotFound`。 |
 
 bearer トークンがない、または拒否された場合は 401。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/au/citizen
+```
+
+- Query params: `documentNumber`, `documentType`

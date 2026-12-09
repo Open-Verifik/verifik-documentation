@@ -3,6 +3,65 @@
 > Valide a identidade de pessoas no Equador com a API KYC da Verifik. Conecte-se a fontes oficiais e verifique dados pessoais em segundos.
 > Canonical docs: https://docs.verifik.co/verifik-pt/identity/ecuador/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/ec/cedula`
+
+Verifique um cidadão equatoriano com documentType CCEC e documentNumber. Retorna campos de identidade de registros oficiais para KYC e conformidade.
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Tipo de documento. Valor permitido: CCEC. |
+| `documentNumber` | `string` | Yes | — | Número do documento sem espaços ou pontos. Example: `0102260098`. |
+
+### Example Query
+
+```json
+{
+  "documentType": "CCEC",
+  "documentNumber": "0102260098"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentType": "CCEC",
+    "documentNumber": "123456789",
+    "firstName": "Luis",
+    "lastName": "Vega",
+    "fullName": "Luis Vega"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "January 16, 2024 3:44 PM"
+  },
+  "id": "EC001"
+}
+```
+
+#### 400
+
+```json
+{
+  "message": "Invalid document number",
+  "code": "INVALID_DOCUMENT"
+}
+```
+
 A API de verificação de identidade da Verifik permite autenticar cidadãos equatorianos usando dados governamentais oficiais. Foi projetada para automatizar seus processos KYC (*Know Your Customer*), prevenir fraudes e garantir o cumprimento de todos os requisitos regulatórios sem esforço.
 
 Construímos esta integração para empresas que precisam de uma forma rápida, segura e automatizada de confirmar a verdadeira identidade de usuários, funcionários ou clientes.
@@ -17,81 +76,6 @@ Nossa API conecta-se diretamente aos registros oficiais para validar:
 Ao validar esses elementos, você pode confiar que a pessoa com quem está negociando é real e possui um documento válido, reduzindo significativamente os riscos de personificação e fraude.
 
 ## Referência da API
-
-### Ponto de acesso
-
-```
-GET https://api.verifik.co/v2/ec/cedula
-```
-
-Verifique um cidadão equatoriano com **`documentType`** `CCEC` e **`documentNumber`**. Retorna campos de identidade de registros oficiais para **KYC** e **conformidade**.
-
-### Cabeçalhos
-
-| Nome | Valor |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parâmetros
-
-| Nome | Tipo | Obrigatório | Descrição |
-| --- | --- | --- | --- |
-| `documentType` | string | Sim | Tipo de documento. Valor permitido: `CCEC`. |
-| `documentNumber` | string | Sim | Número do documento sem espaços ou pontos. |
-
-### Requisição
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ec/cedula", {
-  params: { documentType: "CCEC", documentNumber: "0102260098" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/ec/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CCEC", "documentNumber": "0102260098"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Resposta
-
-#### 200
-
-```json
-{
-  "data": {
-    "documentType": "CCEC",
-    "documentNumber": "123456789",
-    "firstName": "Luis",
-    "lastName": "Vega",
-    "fullName": "Luis Vega"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "EC001"
-}
-```
-
-#### 400
-
-```json
-{
-  "message": "Invalid document number",
-  "code": "INVALID_DOCUMENT"
-}
-```
 
 ### Notas
 
@@ -127,3 +111,13 @@ Nosso serviço é monitorado 24/7 quanto à disponibilidade e oferece controles 
 
 A Verifik é uma plataforma líder em verificação de identidade, conformidade e prevenção a fraudes na América Latina.
 Nossas APIs automatizam processos KYC, KYB, AML e validação biométrica, conectando empresas a fontes oficiais na Colômbia, México, Peru, Chile, Uruguai, Argentina, Brasil, Equador e além.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ec/cedula
+```
+
+- Query params: `documentType`, `documentNumber`

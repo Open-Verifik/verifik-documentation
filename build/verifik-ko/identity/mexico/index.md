@@ -3,6 +3,68 @@
 > Verifik의 KYC API로 CURP를 사용해 멕시코 본인을 검증합니다. 공식 출처와 직접 연결되어 수 초 내에 개인 데이터를 확인합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/identity/mexico/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/mx/curp`
+
+본 엔드포인트는 멕시코 국민의 CURP(*Clave Única de Registro de Población*)를 공식 기록과 대조해 검증합니다. documentType과 documentNumber를 GET 요청으로 전달하면, CURP가 인식될 경우 신원 기록을 확인하고 검증된 이름 및 인적 정보 필드를 반환합니다.
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 허용 값: CURP. |
+| `documentNumber` | `string` | Yes | — | 검증할 CURP 값. Example: `ABCD890513ABCDEF09`. |
+
+### Example Query
+
+```json
+{
+  "documentNumber": "ABCD890513ABCDEF09",
+  "documentType": "CURP"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentType": "CURP",
+    "documentNumber": "ABCD890513ABCDEF09",
+    "firstName": "Juan",
+    "lastName": "Pérez",
+    "fullName": "Juan Pérez",
+    "dateOfBirth": "1989-05-13",
+    "nationality": "Mexican"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "January 16, 2024 3:44 PM"
+  },
+  "id": "MX001"
+}
+```
+
+#### 409
+
+```json
+{
+  "code": "InvalidCurp",
+  "message": "CURP check digit is invalid. The last character should be 0.",
+  "documentation": "https://docs.verifik.co/identity/mexico#curp-format"
+}
+```
+
 Verifik의 신원 확인 API는 인구 등록 고유 번호(CURP, *Clave Única de Registro de Población*)를 사용해 멕시코 국민의 신원을 인증할 수 있도록 합니다. KYC(Know Your Customer) 절차를 자동화하고, 사기를 예방하며, 규제 요구사항을 손쉽게 충족할 수 있도록 설계되었습니다.
 
 사용자, 직원, 고객의 진짜 신원을 빠르고 안전하게 자동으로 확인해야 하는 비즈니스를 위해 만들어졌습니다.
@@ -18,54 +80,6 @@ Verifik의 신원 확인 API는 인구 등록 고유 번호(CURP, *Clave Única 
 이러한 항목을 검증함으로써 거래 상대가 실존하며 유효한 문서를 보유하고 있음을 확신할 수 있고, 신원 도용 및 사기 위험을 크게 낮출 수 있습니다.
 
 ## API 레퍼런스
-
-### 엔드포인트
-
-```
-https://api.verifik.co/v2/mx/curp
-```
-
-본 엔드포인트는 멕시코 국민의 **CURP**(*Clave Única de Registro de Población*)를 공식 기록과 대조해 검증합니다. `documentType`과 `documentNumber`를 GET 요청으로 전달하면, CURP가 인식될 경우 신원 기록을 확인하고 검증된 이름 및 인적 정보 필드를 반환합니다.
-
-### 헤더(Headers)
-
-| 이름           | 값                  |
-| -------------- | ------------------- |
-| Accept         | `application/json`  |
-| Authorization  | `Bearer <token>`    |
-
-### 매개변수(Parameters)
-
-| 이름             | 형식    | 필수 | 설명                          |
-| ---------------- | ------- | ---- | ----------------------------- |
-| `documentType`   | string  | 예   | 허용 값: `CURP`.              |
-| `documentNumber` | string  | 예   | 검증할 CURP 값.               |
-
-### 요청(Request)
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/curp", {
-  params: { documentNumber: "ABCD890513ABCDEF09", documentType: "CURP" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/curp"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "ABCD890513ABCDEF09", "documentType": "CURP"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
 
 ### CURP 형식 {#curp-format}
 
@@ -84,36 +98,6 @@ CURP는 18자입니다. Verifik는 등기소에 조회하기 전에 구성과 RE
 검증 숫자는 앞 17자와 RENAPO 사전 `0123456789ABCDEFGHIJKLMNÑOPQRSTUVWXYZ`로 계산합니다. 각 문자의 사전 값에 `18`부터 `2`까지 곱하고, 숫자는 `(10 - (합 % 10)) % 10`입니다.
 
 길이, 문자 구성, 날짜, 성별, 주 코드, 세기 동음이자, 검증 숫자 중 하나라도 실패하면 HTTP 409입니다. 검증 숫자 메시지에는 기대 문자가 들어갑니다. `documentation`은 항상 영어 페이지를 가리킵니다.
-
-```json
-{
-  "code": "InvalidCurp",
-  "message": "CURP check digit is invalid. The last character should be 0.",
-  "documentation": "https://docs.verifik.co/identity/mexico#curp-format"
-}
-```
-
-### 응답(Response)
-
-#### 200
-
-```json
-{
-  "data": {
-    "documentType": "CURP",
-    "documentNumber": "ABCD890513ABCDEF09",
-    "firstName": "Juan",
-    "lastName": "Pérez",
-    "fullName": "Juan Pérez",
-    "dateOfBirth": "1989-05-13",
-    "nationality": "Mexican"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "MX001"
-}
-```
-
-#### 409
 
 ```json
 {
@@ -157,3 +141,13 @@ Verifik은 데이터 안전을 최우선으로 합니다. 고급 암호화(HTTPS
 
 Verifik은 라틴아메리카 전역에서 신원 확인, 컴플라이언스, 사기 예방을 제공하는 선도적인 플랫폼입니다.
 저희 API는 KYC, KYB, AML, 생체 인증 절차를 자동화하며, 콜롬비아, 멕시코, 페루, 칠레, 우루과이, 아르헨티나 및 그 외 지역의 공식 데이터 소스와 비즈니스를 연결합니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/curp
+```
+
+- Query params: `documentType`, `documentNumber`

@@ -3,111 +3,37 @@
 > ニュージーランドの法人登記照会は、公式の事業者登記で法人を確認します。法人登録番号または納税識別子（NZBN）を `documentNumber` として送ってください。KYB の受付、仕入先の調査、取引先の審査に使います。
 > Canonical docs: https://docs.verifik.co/verifik-ja/business-validation/new-zealand-company-lookup/
 
-**ニュージーランドの法人登記照会**は、公式の事業者登記で法人を確認します。法人登録番号または納税識別子（NZBN）を `documentNumber` として送ってください。KYB の受付、仕入先の調査、取引先の審査に使います。
+### Endpoint
 
-`documentNumber` は必須です。`documentType` は任意です。送るときは識別子の種類（例: `NZBN`）を指定し、番号が複数ある国を区別します。
+**GET** `https://api.verifik.co/v2/nz/company`
 
-## レジストリが返す項目
+documentNumber と任意の documentType で ニュージーランド の公式事業者登記を照会します。成功時のペイロードには法的商号、登記状態、設立日、納税識別子（NZBN）、登記上の住所が含まれます。KYB の受付または仕入先調査で使ってください。下の例はこれらの項目です。status の文言を含む実際の値は登記から返ります。
 
-- 法的商号
-- 登記状態
-- 設立日
-- 納税または登記の識別子
-- 登記上の住所
+### Headers
 
-## 用途
-
-- 最初の支払の前に、ニュージーランドの仕入先または取引先を受け付けます。
-- 契約書や請求書に記載された法的商号と登記状態を確認します。
-- KYB ファイルに設立日、納税識別子、登記住所を集めます。
-
----
-
-## API リファレンス
-
-### エンドポイント
-
-```http
-GET https://api.verifik.co/v2/nz/company
-```
-
-`documentNumber` と任意の `documentType` で ニュージーランド の公式事業者登記を照会します。成功時のペイロードには法的商号、登記状態、設立日、納税識別子（NZBN）、登記上の住所が含まれます。KYB の受付または仕入先調査で使ってください。下の例はこれらの項目です。`status` の文言を含む実際の値は登記から返ります。
-
-### ヘッダー
-
-| 名前 | 値 | 説明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | リクエスト形式 |
-| Accept | `application/json` | レスポンス形式 |
-| Authorization | `Bearer <your_token>` | クライアント JWT 認証トークン |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <yourtoken>` | Yes |
 
-### パラメータ
+### Query Parameters
 
-| 名前 | 型 | 必須 | 例 | 説明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **はい** | `9429000000000` | 公式の法人登録番号または納税識別子（NZBN）。 |
-| `documentType` | string | いいえ | `NZBN` | 法人書類の種類または登記の接頭辞。例: `NZBN`。公式番号だけを送る場合は省略します。 |
+| `documentNumber` | `string` | Yes | — | 公式の法人登録番号または納税識別子（NZBN）。 Example: `9429000000000`. |
+| `documentType` | `string` | No | — | 法人書類の種類または登記の接頭辞。例: NZBN。公式番号だけを送る場合は省略します。 |
 
----
+### Example Query
 
-### リクエスト
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/nz/company",
-  params: {
-    documentType: "NZBN",
-    documentNumber: "9429000000000",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "NZBN",
+  "documentNumber": "9429000000000"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/nz/company"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "NZBN",
-    "documentNumber": "9429000000000",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/nz/company?documentType=NZBN&documentNumber=9429000000000" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### レスポンス
+### Sample Responses
 
 #### 200 (記録あり)
 
@@ -170,7 +96,27 @@ curl -X GET "https://api.verifik.co/v2/nz/company?documentType=NZBN&documentNumb
 }
 ```
 
+**ニュージーランドの法人登記照会**は、公式の事業者登記で法人を確認します。法人登録番号または納税識別子（NZBN）を `documentNumber` として送ってください。KYB の受付、仕入先の調査、取引先の審査に使います。
+
+`documentNumber` は必須です。`documentType` は任意です。送るときは識別子の種類（例: `NZBN`）を指定し、番号が複数ある国を区別します。
+
+## レジストリが返す項目
+
+- 法的商号
+- 登記状態
+- 設立日
+- 納税または登記の識別子
+- 登記上の住所
+
+## 用途
+
+- 最初の支払の前に、ニュージーランドの仕入先または取引先を受け付けます。
+- 契約書や請求書に記載された法的商号と登記状態を確認します。
+- KYB ファイルに設立日、納税識別子、登記住所を集めます。
+
 ---
+
+## API リファレンス
 
 ### 備考
 
@@ -193,3 +139,13 @@ curl -X GET "https://api.verifik.co/v2/nz/company?documentType=NZBN&documentNumb
 | **不明な番号** | `documentNumber: "000000000"` | 登記にその番号の記録がない場合は 404 `NotFound`。 |
 
 bearer トークンがない、または拒否された場合は 401。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/nz/company
+```
+
+- Query params: `documentNumber`, `documentType`

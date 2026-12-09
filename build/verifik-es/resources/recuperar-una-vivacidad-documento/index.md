@@ -7,63 +7,30 @@
 
 **GET** `https://api.verifik.co/v2/document-liveness/{id}`
 
-Recupera un registro individual de Vivacidad de Documento perteneciente a tu cliente autenticado (o a tu registro `AppRegistration` activo). Si la verificación se ejecutó con `saveImage: true`, `imageUrl` se devuelve automáticamente como una **URL prefirmada con vigencia limitada**.
+Recupera un registro individual de Vivacidad de Documento perteneciente a tu cliente autenticado (o a tu registro AppRegistration activo). Si la verificación se ejecutó con saveImage: true, imageUrl se devuelve automáticamente como una URL prefirmada con vigencia limitada.
 
-### Cabeceras
+### Headers
 
-| Nombre | Valor | Requerido |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| `Content-Type` | `application/json` | Sí |
-| `Authorization` | `Bearer <token>` | Sí |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros de Ruta y Consulta
+### Path Parameters
 
-| Parámetro | Ubicación | Tipo | Requerido | Descripción |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | Ruta | `string` | **Sí** | ObjectId hexadecimal de 24 caracteres del registro (ej., `69001b0d3440483cbaae2d68`). Un ID con formato inválido devuelve `400:invalid_id`. |
-| `populates[]` | Consulta | `string[]` | No | Relaciones opcionales a expandir (`client`, `appRegistration`). |
+| `id` | `string` | Yes | — | Unique id path parameter. |
 
-### Solicitud
+### Example Path Parameters
 
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/document-liveness/69001b0d3440483cbaae2d68" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```json
+{
+  "id": "69001b0d3440483cbaae2d68"
+}
 ```
 
-#### Node.js
-
-```javascript
-const res = await fetch("https://api.verifik.co/v2/document-liveness/69001b0d3440483cbaae2d68", {
-  headers: {
-    "Content-Type": "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-
-const payload = await res.json();
-console.log(payload.data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-res = requests.get(
-    "https://api.verifik.co/v2/document-liveness/69001b0d3440483cbaae2d68",
-    headers={
-        "Content-Type": "application/json",
-        "Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}",
-    },
-    timeout=15,
-)
-print(res.json())
-```
-
-### Respuestas
+### Sample Responses
 
 #### 200 OK
 
@@ -113,5 +80,19 @@ print(res.json())
 }
 ```
 
-> **INFO: Aislamiento por cliente**
-Las consultas se filtran estrictamente por el cliente autenticado (o `appRegistration` del flujo). Consultar un ID perteneciente a otra cuenta devuelve `404 Not Found`.
+### Parámetros de Ruta y Consulta
+
+| Parámetro | Ubicación | Tipo | Requerido | Descripción |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | Ruta | `string` | **Sí** | ObjectId hexadecimal de 24 caracteres del registro (ej., `69001b0d3440483cbaae2d68`). Un ID con formato inválido devuelve `400:invalid_id`. |
+| `populates[]` | Consulta | `string[]` | No | Relaciones opcionales a expandir (`client`, `appRegistration`). |
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/document-liveness/{id}
+```
+
+- Path params: `id`

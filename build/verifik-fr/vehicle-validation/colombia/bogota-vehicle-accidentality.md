@@ -1,59 +1,36 @@
 # Bogotá — Historique d’accidents
 
 > Antécédents d’accidents pour un véhicule immatriculé à Bogotá (Colombie), par plaque.
-
 > Canonical docs: https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/bogota-vehicle-accidentality/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/bogota/vehicle/accidentality
-```
+**GET** `https://api.verifik.co/v2/co/bogota/vehicle/accidentality`
 
-Retourne l’historique d’accidents d’un véhicule immatriculé à Bogotá. Passez la **plaque** en paramètre **`plate`**. La réponse contient un tableau `accident` (dates, numéro de formulaire `form`, gravité `seriousness`).
+Retourne l’historique d’accidents d’un véhicule immatriculé à Bogotá. Passez la plaque en paramètre plate. La réponse contient un tableau accident (dates, numéro de formulaire form, gravité seriousness).
 
-### En-têtes (Headers)
+### Headers
 
-| Nom | Valeur |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Paramètres
+### Query Parameters
 
-| Nom | Type | Requis | Description |
-| --- | --- | --- | --- |
-| `plate` | string | **Oui** | Plaque d’immatriculation, sans espaces ni points. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Plaque d’immatriculation, sans espaces ni points. Example: `ABC123`. |
 
-### Requête (Request)
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/bogota/vehicle/accidentality", {
-  params: { plate: "ABC123" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/bogota/vehicle/accidentality"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Réponse (Response)
+### Sample Responses
 
 #### 200
 
@@ -79,7 +56,10 @@ print(r.json())
     ],
     "plate": "TSP331"
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "July 3, 2024 3:58 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "July 3, 2024 3:58 PM"
+  },
   "id": "3C9YY"
 }
 ```
@@ -88,8 +68,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -107,3 +87,13 @@ print(r.json())
 - **SOLO DAÑOS** signifie dommages matériels uniquement (pas de blessés).
 - Le champ **`form`** est la référence du rapport d’accident officiel.
 - Les dates peuvent être renvoyées en espagnol (jour de la semaine inclus).
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/bogota/vehicle/accidentality
+```
+
+- Query params: `plate`

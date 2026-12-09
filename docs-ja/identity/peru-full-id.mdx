@@ -3,7 +3,11 @@ id: peru-full-id
 title: 🇵🇪 ペルー — DNI（拡張データ）
 description: Verifik の KYC API を使用して、ペルー市民の DNI（国民身分証明書）に関する拡張情報を取得します。公式の RENIEC データに直接接続し、数秒で本人確認を行います。
 slug: /identity/peru-full-id
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,12 +23,119 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # 🇵🇪 ペルー — DNI（拡張データ）
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v3/pe/cedula/extra"
+	title="🇵🇪 ペルー — DNI（拡張データ）"
+	summary="ペルー国民の DNI 拡張照会です。氏名、配偶者の有無、生年月日、住所（県、郡、地区）および関連する本人情報フィールドを返します。documentType=DNI と 8 桁の documentNumber を指定します。"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "文書種別。許可値は DNI のみ。",
+			"example": "DNI"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "8 桁の DNI 番号（スペースなし）。",
+			"example": "44868598"
+		}
+	]}
+	sampleQuery={{"documentType":"DNI","documentNumber":"44868598"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"address": "SAN MARTIN-SAN MARTIN-SHAPAJA",
+					"arrayName": [
+						"JORGE",
+						"EDUARDO",
+						"VARGAS",
+						"RAMIREZ"
+					],
+					"civilStatus": "SOLTERO",
+					"dateOfBirth": "03-04-1986",
+					"documentNumber": "44868598",
+					"documentType": "DNI",
+					"expeditionDate": "not_available",
+					"expirationDate": "not_available",
+					"firstName": "JORGE EDUARDO",
+					"fullName": "JORGE EDUARDO VARGAS RAMIREZ",
+					"lastName": "VARGAS RAMIREZ",
+					"maternalLastName": "RAMIREZ",
+					"paternalLastName": "VARGAS",
+					"photo": "not_available",
+					"sex": "M",
+					"ubigeoReniec": "not_available",
+					"verificationDigit": "not_available",
+					"department": "SAN MARTIN",
+					"province": "SAN MARTIN",
+					"district": "SHAPAJA",
+					"homeDistrict": "SHAPAJA"
+				},
+				"signature": {
+					"dateTime": "October 5, 2026 7:00 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "G2ZOZ"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409 - パラメーター不足",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentType\n. missing documentNumber\n"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 - 不正な documentType",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of: [DNI]"
+			}
+		}
+	]}
+/>
 
 Verifik の本人確認 API を使用すると、ペルー市民の DNI（*Documento Nacional de Identidad*）番号で拡張本人確認を実行できます。KYC（Know Your Customer）プロセスの効率化、不正防止、各種規制要件への対応を簡単に実現できるよう設計されています。
 
@@ -45,185 +156,6 @@ Verifik の本人確認 API を使用すると、ペルー市民の DNI（*Docum
 一部のフィールドはレスポンスに常に含まれますが、現在は文字列 `not_available` を返します（省略されません）: `photo`、`expeditionDate`、`expirationDate`、`ubigeoReniec`、`verificationDigit`。このエンドポイントでは現在、写真は提供されていません。
 
 これらを検証することで、相手が実在し有効な文書を保有していることを確認でき、なりすましや不正のリスクを大幅に低減できます。
-
-### エンドポイント
-
-```
-GET https://api.verifik.co/v3/pe/cedula/extra
-```
-
-ペルー国民の **DNI 拡張照会**です。氏名、配偶者の有無、生年月日、住所（県、郡、地区）および関連する本人情報フィールドを返します。`documentType=DNI` と 8 桁の `documentNumber` を指定します。
-
-`photo`、`expeditionDate`、`expirationDate`、`ubigeoReniec`、`verificationDigit` はレスポンスの構造に含まれますが、現在は `not_available` を返します。
-
-住所フィールドは県、郡、地区の公式階層に従います。`department` は県または地域です（例: `ANCASH`、`LA LIBERTAD`）。`province` は郡です（例: `HUAYLAS`、`TRUJILLO`）。`district` は地区です（例: `CARAZ`）。このエンドポイントでは `homeDistrict` は `district` と同じ値です。`area` は返されません。
-
-### ヘッダー（Headers）
-
-| 名前           | 値                  |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
-
-### パラメーター（Parameters）
-
-| 名前 | 型 | 必須 | 説明 | 例 |
-| ---- | ---- | ---- | ---- | ---- |
-| `documentType` | string | **はい** | 文書種別。許可値は `DNI` のみ。 | `DNI` |
-| `documentNumber` | string | **はい** | 8 桁の DNI 番号（スペースなし）。 | `44868598` |
-
-### リクエスト（Request）
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v3/pe/cedula/extra',
-  params: {
-    documentType: 'DNI',
-    documentNumber: '44868598'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <あなたのトークン>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v3/pe/cedula/extra?documentType=DNI&documentNumber=44868598"
-
-payload = {}
-headers = {
-  'Authorization': 'Bearer <token>'
-}
-
-response = requests.request("GET", url, headers=headers, data=payload)
-
-print(response.text)
-```
-
-  </TabItem>
-  <TabItem value="ruby" label="Ruby">
-
-```ruby
-require "uri"
-require "net/http"
-
-url = URI("https://api.verifik.co/v3/pe/cedula/extra?documentType=DNI&documentNumber=44868598")
-
-https = Net::HTTP.new(url.host, url.port)
-https.use_ssl = true
-
-request = Net::HTTP::Get.new(url)
-request["Authorization"] = "Bearer <token>"
-
-response = https.request(request)
-puts response.read_body
-```
-
-  </TabItem>
-  <TabItem value="curl" label="cURL">
-
-```bash
-curl --location --request GET 'https://api.verifik.co/v3/pe/cedula/extra?documentType=DNI&documentNumber=44868598' \
---header 'Authorization: Bearer <token>'
-```
-
-  </TabItem>
-</Tabs>
-
-### レスポンス（Response）
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "address": "SAN MARTIN-SAN MARTIN-SHAPAJA",
-    "arrayName": [
-      "JORGE",
-      "EDUARDO",
-      "VARGAS",
-      "RAMIREZ"
-    ],
-    "civilStatus": "SOLTERO",
-    "dateOfBirth": "03-04-1986",
-    "documentNumber": "44868598",
-    "documentType": "DNI",
-    "expeditionDate": "not_available",
-    "expirationDate": "not_available",
-    "firstName": "JORGE EDUARDO",
-    "fullName": "JORGE EDUARDO VARGAS RAMIREZ",
-    "lastName": "VARGAS RAMIREZ",
-    "maternalLastName": "RAMIREZ",
-    "paternalLastName": "VARGAS",
-    "photo": "not_available",
-    "sex": "M",
-    "ubigeoReniec": "not_available",
-    "verificationDigit": "not_available",
-    "department": "SAN MARTIN",
-    "province": "SAN MARTIN",
-    "district": "SHAPAJA",
-    "homeDistrict": "SHAPAJA"
-  },
-  "signature": {
-    "dateTime": "October 5, 2026 7:00 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "G2ZOZ"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409 - パラメーター不足">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n. missing documentNumber\n"
-}
-```
-
-  </TabItem>
-  <TabItem value="409b" label="409 - 不正な documentType">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [DNI]"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### レスポンスフィールド
 
@@ -267,3 +199,16 @@ curl --location --request GET 'https://api.verifik.co/v3/pe/cedula/extra?documen
 
 Verifik は、ラテンアメリカ全域における本人確認、コンプライアンス、不正防止のためのリーディングプラットフォームです。
 当社の API は KYC、KYB、AML、生体検証プロセスを自動化し、コロンビア、メキシコ、ペルー、チリ、ウルグアイ、アルゼンチン、ブラジルなどの公式データソースとビジネスを接続します。
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/pe/cedula/extra
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

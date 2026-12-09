@@ -1,57 +1,28 @@
 # ボゴタ — タクシー運転者（ナンバープレート）
 
 > 車両のナンバープレートで、ボゴタの登録タクシー運転者および運行カード情報を取得します。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/bogota-taxi-drivers-by-plate/
-### エンドポイント
 
-```
-GET https://api.verifik.co/v2/co/bogota/taxi-drivers/plate
-```
+### Endpoint
 
-ボゴタの登録タクシーについて、運転者情報と運行カードの内容を返します。車両の **plate（ナンバー）** は URL の最後の **パス** として渡します（例：`…/plate/WMN482`）。クエリ文字列ではありません。5～6文字とし、スペースやピリオドは含めません。
+**GET** `https://api.verifik.co/v2/co/bogota/taxi-drivers/plate`
 
-### ヘッダー
+ボゴタの登録タクシーについて、運転者情報と運行カードの内容を返します。車両の plate（ナンバー） は URL の最後の パス として渡します（例：…/plate/WMN482）。クエリ文字列ではありません。5～6文字とし、スペースやピリオドは含めません。
 
-| 名前 | 値 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+### Headers
 
-### パラメーター
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| 名前 | 型 | 必須 | 説明 |
-| --- | --- | --- | --- |
-| `plate` | string | はい | `/plate/` の直後のパス。5～6文字。スペースやピリオドなし。 |
+### Query Parameters
 
-### リクエスト
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | /plate/ の直後のパス。5～6文字。スペースやピリオドなし。 |
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/bogota/taxi-drivers/plate/WMN482", {
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/bogota/taxi-drivers/plate/WMN482"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-r = requests.get(url, headers=headers)
-print(r.json())
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200
 
@@ -164,3 +135,13 @@ print(r.json())
   "message": "missing plate\n"
 }
 ```
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/bogota/taxi-drivers/plate
+```
+
+- Query params: `plate`

@@ -3,112 +3,36 @@
 > 使用 Verifik 的 KYB API 核验巴拉圭企业。直接对接官方数据源，在数秒内完成企业数据核验。
 > Canonical docs: https://docs.verifik.co/verifik-zh/business-validation/paraguay/
 
-Verifik 的企业核验 API 可基于政府官方数据对巴拉圭企业进行身份核实。该接口旨在简化您的 KYB（了解您的企业）流程、防范欺诈，并轻松满足合规要求。
-
-我们专为需要快速、安全且自动化确认企业、合作伙伴或供应商合法性的组织打造此集成。
-
-## 此 API 验证哪些内容？
-
-我们的 API 直接对接官方记录，验证以下内容：
-
--   **公司名称与 RUC 号码**：支持 *Registro Único de Contribuyente*（RUC）。
--   **企业信息**：返回公司名称及登记详情。
--   **企业匹配**：确认企业信息与 RUC 号码相符。
-
-通过验证这些信息，您可以确信对接的企业真实合法且依法登记，从而显著降低欺诈风险并保障合规。
-
-## API 参考
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/py/company
-```
+**GET** `https://api.verifik.co/v2/py/company`
 
-使用 **`documentType`**（`RUC`）和 **`documentNumber`** 查询巴拉圭企业。返回登记相关字段，可用于 **KYB**、**供应商尽调**与 **合规**。
+使用 documentType（RUC）和 documentNumber 查询巴拉圭企业。返回登记相关字段，可用于 KYB、供应商尽调与 合规。
 
-### 请求头（Headers）
+### Headers
 
-| 名称           | 取值                |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 参数（Parameters）
+### Query Parameters
 
-| 名称              | 类型    | 必填 | 描述                          |
-| ----------------- | ------- | ---- | ----------------------------- |
-| `documentType`    | string  | 是   | 证件类型。允许取值：`RUC`。     |
-| `documentNumber`  | string  | 是   | 企业标识。                    |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 证件类型。允许取值：RUC。 |
+| `documentNumber` | `string` | Yes | — | 企业标识。 Example: `80033331`. |
 
-### 请求（Request）
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/py/company", {
-  params: { documentType: "RUC", documentNumber: "80033331" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/py/company");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentType" => "RUC",
-    "documentNumber" => "80033331"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/py/company?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/py/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "RUC", "documentNumber": "80033331"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/py/company?documentType=RUC&documentNumber=80033331"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
+```json
+{
+  "documentType": "RUC",
+  "documentNumber": "80033331"
 }
 ```
 
-### 响应（Response）
+### Sample Responses
 
 #### 200
 
@@ -132,8 +56,8 @@ func main() {
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -145,12 +69,18 @@ func main() {
   "message": "documentType must be one of: [RUC]"
 }
 ```
+
+#### 409 (2)
+
 ```json
 {
   "code": "MissingParameter",
   "message": "missing documentNumber\n"
 }
 ```
+
+#### 409 (3)
+
 ```json
 {
   "code": "MissingParameter",
@@ -158,23 +88,21 @@ func main() {
 }
 ```
 
-#### 401
+Verifik 的企业核验 API 可基于政府官方数据对巴拉圭企业进行身份核实。该接口旨在简化您的 KYB（了解您的企业）流程、防范欺诈，并轻松满足合规要求。
 
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
+我们专为需要快速、安全且自动化确认企业、合作伙伴或供应商合法性的组织打造此集成。
 
-#### 500
+## 此 API 验证哪些内容？
 
-```json
-{
-    "code": "InternalServerError",
-    "message": "Server error."
-}
-```
+我们的 API 直接对接官方记录，验证以下内容：
+
+-   **公司名称与 RUC 号码**：支持 *Registro Único de Contribuyente*（RUC）。
+-   **企业信息**：返回公司名称及登记详情。
+-   **企业匹配**：确认企业信息与 RUC 号码相符。
+
+通过验证这些信息，您可以确信对接的企业真实合法且依法登记，从而显著降低欺诈风险并保障合规。
+
+## API 参考
 
 ### 备注
 
@@ -210,3 +138,13 @@ func main() {
 
 Verifik 是拉丁美洲领先的身份核验、合规与反欺诈平台。
 我们的 API 自动化 KYC、KYB、AML 与生物识别验证流程，将企业与哥伦比亚、墨西哥、秘鲁、智利、乌拉圭、阿根廷、巴西、巴拉圭及更多地区的官方数据源相连。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/py/company
+```
+
+- Query params: `documentType`, `documentNumber`

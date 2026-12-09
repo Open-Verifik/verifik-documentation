@@ -3,12 +3,158 @@ id: verificar-afiliaciones-colombianas
 title: Colombia — Afiliaciones de salud y seguridad social
 description: Consulta EPS, ARL, pensión (AP), cajas de compensación y cesantías en Colombia mediante GET /v2/co/afiliaciones.
 slug: /legal/verificar-afiliaciones-colombianas
+hide_table_of_contents: true
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Colombia — Afiliaciones de salud y seguridad social
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/afiliaciones"
+	title="Colombia — Afiliaciones de salud y seguridad social"
+	summary="Solo GET por query; envía documentType, documentNumber y date (DD/MM/AAAA)."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Uno de CC, CE, PA, PE.",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Número sin espacios ni signos (longitud mínima validada por la API).",
+			"example": "123456789"
+		},
+		{
+			"name": "date",
+			"type": "string",
+			"required": true,
+			"description": "Fecha de expedición del documento en DD/MM/AAAA.",
+			"example": "05/05/2020"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"123456789","date":"05/05/2020"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"informaciónPersonal": {
+						"fechaCorte": "2022-08-19",
+						"documentoIdentidad": "CC 123456789",
+						"primerNombre": "MATEO",
+						"segundoNombre": "",
+						"primerApellido": "VERIFIK",
+						"segundoApellido": "",
+						"sexo": "M"
+					},
+					"eps": {
+						"fechaCorte": "2022-08-19",
+						"eps": "FAMISANAR E.P.S. LTDA - CAFAM - COLSUBSIDIO -CM",
+						"regimen": "Subsidiado",
+						"fechaAfiliacion": "01/09/2020",
+						"estadoAfiliacion": "Activo",
+						"tipoAfiliado": "CABEZA DE FAMILIA",
+						"departamentoMunicipio": "BOGOTA D.C."
+					},
+					"ap": {
+						"fechaCorte": "2022-08-19",
+						"pensiones": [
+							{
+								"regimenPensional": "PENSIONES: AHORRO INDIVIDUAL",
+								"administradoraPensional": "SOCIEDAD ADMINISTRADORA DE FONDOS DE PENSIONES Y CESANTIAS PORVENIR SA",
+								"fechaAfiliacionPensional": "1996-03-01",
+								"estadoPensional": "Inactivo"
+							}
+						]
+					},
+					"arl": {
+						"fechaCorte": "2022-08-19",
+						"riesgos": [
+							{
+								"administradora": "POSITIVA COMPAÑIA DE SEGUROS",
+								"fecha": "2016-09-01",
+								"estado": "Activa",
+								"actividad": "…",
+								"municipioLaboral": "Bogotá, D.C.- BOGOTÁ"
+							}
+						]
+					},
+					"cajaCompensacion": {
+						"fechaCorte": "2022-08-19",
+						"cajas": []
+					},
+					"cesantias": {
+						"fechaCorte": "2022-08-19",
+						"cesantias": []
+					}
+				},
+				"signature": {
+					"dateTime": "August 30, 2022 2:49 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404 - Fecha incorrecta",
+			"body": {
+				"code": "NotFound",
+				"message": "The expedition date is incorrect."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 - Parámetros faltantes",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of [CC, CE, PA, PE]"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409 - Conexión",
+			"body": {
+				"code": "Conflict",
+				"message": "Unable to connect to the source. Please try again later."
+			}
+		}
+	]}
+/>
 
 Verifik devuelve **datos de afiliación e información personal** de una persona en Colombia a partir de fuentes oficiales de **salud y seguridad social** (incluido el flujo **RUAF / SISPRO**), usando **tipo de documento**, **número** y **fecha de expedición**. Suele incluir bloques de **EPS**, **ARL**, **pensión (AP)**, **caja de compensación** y **cesantías**, además de **datos personales** cuando la fuente los provee.
 
@@ -23,181 +169,11 @@ Este endpoint es solo **GET** (parámetros en query). Úsalo para **empleo**, **
 - Bloques de **caja de compensación** y **cesantías** (pueden ser listas vacías)
 - Respuesta **firmada** por Verifik
 
-## Referencia de API
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/afiliaciones
-```
-
-Solo **GET** por query; envía **`documentType`**, **`documentNumber`** y **`date`** (`DD/MM/AAAA`).
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parámetros
-
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentType` | string | sí | Uno de **`CC`**, **`CE`**, **`PA`**, **`PE`**. |
-| `documentNumber` | string | sí | Número sin espacios ni signos (longitud mínima validada por la API). |
-| `date` | string | sí | **Fecha de expedición** del documento en **`DD/MM/AAAA`**. |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/afiliaciones", {
-	params: {
-		documentType: "CC",
-		documentNumber: "123456789",
-		date: "05/05/2020",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/afiliaciones"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789", "date": "05/05/2020"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"informaciónPersonal": {
-			"fechaCorte": "2022-08-19",
-			"documentoIdentidad": "CC 123456789",
-			"primerNombre": "MATEO",
-			"segundoNombre": "",
-			"primerApellido": "VERIFIK",
-			"segundoApellido": "",
-			"sexo": "M"
-		},
-		"eps": {
-			"fechaCorte": "2022-08-19",
-			"eps": "FAMISANAR E.P.S. LTDA - CAFAM - COLSUBSIDIO -CM",
-			"regimen": "Subsidiado",
-			"fechaAfiliacion": "01/09/2020",
-			"estadoAfiliacion": "Activo",
-			"tipoAfiliado": "CABEZA DE FAMILIA",
-			"departamentoMunicipio": "BOGOTA D.C."
-		},
-		"ap": {
-			"fechaCorte": "2022-08-19",
-			"pensiones": [
-				{
-					"regimenPensional": "PENSIONES: AHORRO INDIVIDUAL",
-					"administradoraPensional": "SOCIEDAD ADMINISTRADORA DE FONDOS DE PENSIONES Y CESANTIAS PORVENIR SA",
-					"fechaAfiliacionPensional": "1996-03-01",
-					"estadoPensional": "Inactivo"
-				}
-			]
-		},
-		"arl": {
-			"fechaCorte": "2022-08-19",
-			"riesgos": [
-				{
-					"administradora": "POSITIVA COMPAÑIA DE SEGUROS",
-					"fecha": "2016-09-01",
-					"estado": "Activa",
-					"actividad": "…",
-					"municipioLaboral": "Bogotá, D.C.- BOGOTÁ"
-				}
-			]
-		},
-		"cajaCompensacion": {
-			"fechaCorte": "2022-08-19",
-			"cajas": []
-		},
-		"cesantias": {
-			"fechaCorte": "2022-08-19",
-			"cesantias": []
-		}
-	},
-	"signature": {
-		"dateTime": "August 30, 2022 2:49 PM",
-		"message": "Certified by Verifik.co"
-	}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="404-date" label="404 - Fecha incorrecta">
-
-```json
-{
-	"code": "NotFound",
-	"message": "The expedition date is incorrect."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409 - Parámetros faltantes">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "documentType must be one of [CC, CE, PA, PE]"
-}
-```
-
-  </TabItem>
-  <TabItem value="409-connection" label="409 - Conexión">
-
-```json
-{
-	"code": "Conflict",
-	"message": "Unable to connect to the source. Please try again later."
-}
-```
-
-  </TabItem>
-</Tabs>
-
 ## Características
 
 - **Tipos de documento** válidos en validación: **CC**, **CE**, **PA**, **PE**
 - **Fecha de expedición** en **`DD/MM/AAAA`**
+
 ## Casos de uso
 
 - **Contratación** y relación laboral
@@ -210,3 +186,16 @@ print(r.json())
 - **`PE`** se refiere al **permiso especial de permanencia** según la integración, no a “PEP” (persona políticamente expuesta).
 - Un **404** (registro no encontrado o fecha de expedición incorrecta) se cobra. Los fallos de conexión (captcha, timeout o caída del origen) devuelven **409** con `Unable to connect to the source. Please try again later.` y no se cobran.
 - Los datos pueden incluir **información personal sensible**; úsala solo donde la ley lo permita.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/afiliaciones
+```
+
+- Query params: `documentType`, `documentNumber`, `date`
+
+</details>

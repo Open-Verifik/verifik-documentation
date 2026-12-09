@@ -1,59 +1,36 @@
 # Bogotá — Acidentes de veículo
 
 > Histórico de acidentes de trânsito em Bogotá (Colômbia) pela placa do veículo.
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/bogota-vehicle-accidentality/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/bogota/vehicle/accidentality
-```
+**GET** `https://api.verifik.co/v2/co/bogota/vehicle/accidentality`
 
-Fornece o histórico de acidentes de um veículo registrado em Bogotá. Use o parâmetro de consulta **`plate`**. A resposta inclui uma lista `accident` com datas, número de formulário (`form`) e gravidade (`seriousness`).
+Fornece o histórico de acidentes de um veículo registrado em Bogotá. Use o parâmetro de consulta plate. A resposta inclui uma lista accident com datas, número de formulário (form) e gravidade (seriousness).
 
-### Cabeçalhos
+### Headers
 
-| Nome | Valor |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parâmetros
+### Query Parameters
 
-| Nome | Tipo | Obrigatório | Descrição |
-| --- | --- | --- | --- |
-| `plate` | string | Sim | Placa a consultar, sem espaços nem pontos. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Placa a consultar, sem espaços nem pontos. Example: `ABC123`. |
 
-### Requisição
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/bogota/vehicle/accidentality", {
-  params: { plate: "ABC123" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/bogota/vehicle/accidentality"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Resposta
+### Sample Responses
 
 #### 200
 
@@ -79,7 +56,10 @@ print(r.json())
     ],
     "plate": "TSP331"
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "July 3, 2024 3:58 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "July 3, 2024 3:58 PM"
+  },
   "id": "3C9YY"
 }
 ```
@@ -88,8 +68,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -107,3 +87,13 @@ print(r.json())
 - **SOLO DAÑOS** indica apenas danos materiais (sem vítimas).
 - O campo **`form`** é o número de referência do boletim de ocorrência.
 - As datas podem vir em espanhol (dia da semana incluído).
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/bogota/vehicle/accidentality
+```
+
+- Query params: `plate`

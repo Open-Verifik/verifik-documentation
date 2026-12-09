@@ -3,59 +3,34 @@
 > Consultez les enregistrements d'inspection RTO argentine par plaque.
 > Canonical docs: https://docs.verifik.co/verifik-fr/vehicle-validation/argentina/rto/
 
-### Point d'accès
+### Endpoint
 
-```
-GET https://api.verifik.co/v2/ar/rto
-```
+**GET** `https://api.verifik.co/v2/ar/rto`
 
 Utilisez ce point d'accès pour consulter les enregistrements d'inspection RTO argentine par plaque. La réponse inclut le résultat, le type d'inspection, les dates d'inspection et d'expiration, le certificat, la catégorie d'évolutivité, le centre d'inspection et le type d'alerte.
 
-### En-têtes
+### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Paramètres
+### Query Parameters
 
-| Nom | Type | Requis | Description |
-| ---- | ---- | -------- | ----------- |
-| `plate` | string | **Yes** | Format Mercosur `AA-123-BB` (envoyez `AA123BB`, sans espaces ni ponctuation). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Format Mercosur AA-123-BB (envoyez AA123BB, sans espaces ni ponctuation). |
 
-### Requête
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v2/ar/rto', {
-  params: { plate: 'AA123BB' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-
-console.log(data);
+```json
+{
+  "plate": "AA123BB"
+}
 ```
 
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/ar/rto"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "AA123BB"}
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-### Réponse
+### Sample Responses
 
 #### 200
 
@@ -132,3 +107,13 @@ print(response.json())
 
 - Les champs de date sont normalisés lorsque la source renvoie une valeur jour/mois/année reconnaissable.
 - Les enregistrements RTO sont renvoyés dans un tableau `inspections` pour gérer plusieurs enregistrements par plaque.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/rto
+```
+
+- Query params: `plate`

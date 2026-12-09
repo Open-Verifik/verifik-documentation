@@ -1,106 +1,56 @@
 # Crear un Ticket de Soporte
 
 > Crea un nuevo ticket de soporte para atención al cliente
-
 > Canonical docs: https://docs.verifik.co/verifik-es/resources/crear-un-ticket-soporte/
+
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/support-tickets`
 
 Este endpoint te permite crear un nuevo ticket de soporte para atención al cliente y seguimiento de problemas.
 
-#### encabezados
+### Headers
 
-| Nombre        | Valor                        |
-| ------------- | ---------------------------- |
-| Content-Type  | `application/json`           |
-| Authorization | `Bearer {YOUR_ACCESS_TOKEN}` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer {YOURACCESSTOKEN}` | Yes |
 
-#### parámetros del cuerpo
+### Body Parameters
 
-#### `title`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `title` | `string` | No | — | Requerido: Sí Título o asunto del ticket de soporte. Example: `Problema de Integración de API`. |
+| `description` | `string` | No | — | Requerido: Sí Descripción detallada del problema o solicitud. |
+| `priority` | `string` | No | — | Requerido: Sí Nivel de prioridad: low, medium, high, urgent |
+| `category` | `string` | No | — | Requerido: Sí Categoría: technical, billing, account, feature_request, general |
+| `tags` | `array of string` | No | — | Requerido: No Arreglo de etiquetas para categorizar el ticket. |
 
-**Tipo:** string
-**Requerido:** Sí
+### Example Request Body
 
-Título o asunto del ticket de soporte.
-
-#### `description`
-
-**Tipo:** string
-**Requerido:** Sí
-
-Descripción detallada del problema o solicitud.
-
-#### `priority`
-
-**Tipo:** string
-**Requerido:** Sí
-
-Nivel de prioridad: `low`, `medium`, `high`, `urgent`
-
-#### `category`
-
-**Tipo:** string
-**Requerido:** Sí
-
-Categoría: `technical`, `billing`, `account`, `feature_request`, `general`
-
-#### `tags`
-
-**Tipo:** array of string
-**Requerido:** No
-
-Arreglo de etiquetas para categorizar el ticket.
-
-#### `attachments`
-
-**Tipo:** array of object
-**Requerido:** No
-
-Arreglo de archivos adjuntos.
-
-### Ejemplo de Solicitud
-
-#### Node.js
-
-```javascript
-const axios = require("axios");
-
-const config = {
-  method: "post",
-  url: "https://api.verifik.co/v2/support-tickets",
-  headers: {
-    "Content-Type": "application/json",
-    "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-  },
-  data: {
-    title: "Problema de Integración de API",
-    description: "Tengo problemas para integrar la API de validación biométrica. Obtengo errores 401 al intentar autenticarme.",
-    priority: "high",
-    category: "technical",
-    tags: ["api", "autenticación", "biométrica"],
-    attachments: [
-      {
-        filename: "error_logs.txt",
-        url: "https://storage.verifik.co/attachments/error_logs.txt",
-        size: 1024,
-        type: "text/plain"
-      }
-    ]
-  }
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
+```json
+{
+  "title": "Problema de Integración de API",
+  "description": "Tengo problemas para integrar la API de validación biométrica. Obtengo errores 401 al intentar autenticarme.",
+  "priority": "high",
+  "category": "technical",
+  "tags": [
+    "api",
+    "autenticación",
+    "biométrica"
+  ],
+  "attachments": [
+    {
+      "filename": "error_logs.txt",
+      "url": "https://storage.verifik.co/attachments/error_logs.txt",
+      "size": 1024,
+      "type": "text/plain"
+    }
+  ]
+}
 ```
 
-### Ejemplo de Respuesta
+### Sample Responses
 
 #### 200 OK
 
@@ -132,7 +82,11 @@ axios.request(config)
         "type": "text/plain"
       }
     ],
-    "tags": ["api", "autenticación", "biométrica"],
+    "tags": [
+      "api",
+      "autenticación",
+      "biométrica"
+    ],
     "resolution": null,
     "createdAt": "2024-01-15T10:30:00Z",
     "updatedAt": "2024-01-15T10:30:00Z",
@@ -150,9 +104,21 @@ axios.request(config)
 }
 ```
 
+#### Error (2)
+
 ```json
 {
   "error": "Nivel de prioridad inválido",
   "message": "INVALID_PRIORITY"
 }
 ```
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/support-tickets
+```
+
+- Body params: `title`, `description`, `priority`, `category`, `tags`

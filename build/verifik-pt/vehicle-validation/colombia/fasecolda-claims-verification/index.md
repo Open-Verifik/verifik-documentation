@@ -1,59 +1,36 @@
 # Fasecolda — Sinistros (seguro)
 
 > Consulte histórico de sinistros e reclamações Fasecolda para veículos na Colômbia.
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/fasecolda-claims-verification/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/fasecolda/sinister
-```
+**GET** `https://api.verifik.co/v2/co/fasecolda/sinister`
 
-Consulta o histórico de acidentes e sinistros de seguro (**sinister**) na base Fasecolda. Envie a **placa** colombiana como parâmetro de consulta **`plate`**.
+Consulta o histórico de acidentes e sinistros de seguro (sinister) na base Fasecolda. Envie a placa colombiana como parâmetro de consulta plate.
 
-### Cabeçalhos
+### Headers
 
-| Nome | Valor |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parâmetros
+### Query Parameters
 
-| Nome | Tipo | Obrigatório | Descrição |
-| --- | --- | --- | --- |
-| `plate` | string | Sim | Placa do veículo, sem espaços nem pontos. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Placa do veículo, sem espaços nem pontos. Example: `ABC123`. |
 
-### Requisição
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/fasecolda/sinister", {
-  params: { plate: "ABC123" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/fasecolda/sinister"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Resposta
+### Sample Responses
 
 #### 200
 
@@ -79,7 +56,10 @@ print(r.json())
       }
     ]
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "February 9, 2024 7:43 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "February 9, 2024 7:43 PM"
+  },
   "id": "PFDB2"
 }
 ```
@@ -88,8 +68,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -107,3 +87,13 @@ print(r.json())
 - **Sinister** no path da API corresponde à terminologia colombiana de sinistros/reclamações.
 - **Pérdida Menor Cuantía** indica sinistros de menor montante.
 - Cada item pode incluir ID, data do acidente e tipo de cobertura.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/fasecolda/sinister
+```
+
+- Query params: `plate`

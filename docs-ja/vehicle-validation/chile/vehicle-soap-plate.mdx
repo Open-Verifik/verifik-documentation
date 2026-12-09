@@ -4,15 +4,123 @@ title: "🇨🇱 チリ — 車両 SOAP（ナンバーのみ）"
 description: "ナンバープレートのみでチリ車両 SOAP を照会します。ネストされた soap/vehicle オブジェクトとステータス、保険会社、所有者、有効期間を返します。"
 slug: /vehicle-validation/chile/vehicle-soap-plate
 sidebar_label: "🇨🇱 チリ — 車両 SOAP（ナンバーのみ）"
+hide_table_of_contents: true
 keywords:
   - v2/cl/vehicle-soap-plate
   - GET v2/cl/vehicle-soap-plate
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # 🇨🇱 チリ — 車両 SOAP（ナンバーのみ）
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/cl/vehicle-soap-plate"
+	title="🇨🇱 チリ — 車両 SOAP（ナンバーのみ）"
+	summary="ナンバー（plate）のみで照会。soap の status, insuranceCompany, ownerName, validFrom, validTo および vehicle の brand, model, year などが含まれます。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "plate",
+			"type": "string",
+			"required": true,
+			"description": "チリナンバー（Patente）、4–6 文字の英数字。",
+			"example": "HTRT86"
+		}
+	]}
+	sampleQuery={{"plate":"HTRT86"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 SOAP あり",
+			"body": {
+				"data": {
+					"plate": "HTRT86",
+					"message": "",
+					"soap": {
+						"status": "CERTIFICADO VALIDO",
+						"policyNumber": "94596506",
+						"insuranceCompany": "MUTUAL DE SEGUROS DE CHILE",
+						"validFrom": "01/04/2026",
+						"validTo": "31/03/2027",
+						"folioNumber": "FOL789",
+						"ownerName": "JUAN PEREZ LOPEZ",
+						"ownerRut": "12.345.678-9",
+						"premium": "$50.000"
+					},
+					"vehicle": {
+						"brand": "MITSUBISHI",
+						"model": "L200 KATANA 2.4",
+						"year": "2016",
+						"type": "CAMIONETA",
+						"engineNumber": "ENG123456"
+					}
+				},
+				"signature": {
+					"dateTime": "July 7, 2026 11:00 AM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200 アクティブ SOAP なし",
+			"body": {
+				"data": {
+					"plate": "CSXZ27",
+					"message": "No_active_SOAP_certificate_found_for_this_plate",
+					"soap": {},
+					"vehicle": {
+						"brand": "MAHINDRA",
+						"model": "PIK UP",
+						"year": "2011",
+						"type": "",
+						"engineNumber": ""
+					}
+				},
+				"signature": {
+					"dateTime": "July 7, 2026 11:00 AM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Vehicle_not_found_for_this_plate"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing plate\n"
+			}
+		}
+	]}
+/>
 
 **ナンバープレートのみ**でチリの **SOAP**（*Seguro Obligatorio de Accidentes Personales*）を照会します。Boostr で SOAP を取得し、証券番号があれば AACH で enrich、SOAP がない場合は Carvuk から車両属性を返します。
 
@@ -26,140 +134,6 @@ import TabItem from "@theme/TabItem";
 
 ナンバーのみ判明時の**保険コンプライアンス**、**フリートオンボーディング**、**クレーム**に使用します。
 
-### エンドポイント
-
-```
-GET v2/cl/vehicle-soap-plate
-```
-
-**ナンバー**（`plate`）のみで照会。**`soap`** の **status**, **insuranceCompany**, **ownerName**, **validFrom**, **validTo** および **`vehicle`** の **brand**, **model**, **year** などが含まれます。
-
-### ヘッダー
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### パラメータ
-
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `plate` | string | **Yes** | チリナンバー（Patente）、4–6 文字の英数字。 | `HTRT86` |
-
-### リクエスト
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-const { data } = await axios.get("https://api.verifik.co/v2/cl/vehicle-soap-plate", {
-  params: { plate: "HTRT86" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-url = "https://api.verifik.co/v2/cl/vehicle-soap-plate"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "HTRT86"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### レスポンス
-
-<Tabs>
-  <TabItem value="200-soap" label="200 SOAP あり">
-
-```json
-{
-  "data": {
-    "plate": "HTRT86",
-    "message": "",
-    "soap": {
-      "status": "CERTIFICADO VALIDO",
-      "policyNumber": "94596506",
-      "insuranceCompany": "MUTUAL DE SEGUROS DE CHILE",
-      "validFrom": "01/04/2026",
-      "validTo": "31/03/2027",
-      "folioNumber": "FOL789",
-      "ownerName": "JUAN PEREZ LOPEZ",
-      "ownerRut": "12.345.678-9",
-      "premium": "$50.000"
-    },
-    "vehicle": {
-      "brand": "MITSUBISHI",
-      "model": "L200 KATANA 2.4",
-      "year": "2016",
-      "type": "CAMIONETA",
-      "engineNumber": "ENG123456"
-    }
-  },
-  "signature": {
-    "dateTime": "July 7, 2026 11:00 AM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="200-no-soap" label="200 アクティブ SOAP なし">
-
-```json
-{
-  "data": {
-    "plate": "CSXZ27",
-    "message": "No_active_SOAP_certificate_found_for_this_plate",
-    "soap": {},
-    "vehicle": {
-      "brand": "MAHINDRA",
-      "model": "PIK UP",
-      "year": "2011",
-      "type": "",
-      "engineNumber": ""
-    }
-  },
-  "signature": {
-    "dateTime": "July 7, 2026 11:00 AM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Vehicle_not_found_for_this_plate"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing plate\n"
-}
-```
-
-  </TabItem>
-</Tabs>
-
 ### 注意
 
 - **アクティブ SOAP なし**は **HTTP 200**、空の **`soap`**、**`message: No_active_SOAP_certificate_found_for_this_plate`** — 404 ではありません。
@@ -167,3 +141,16 @@ print(r.json())
 - **サンドボックス:** **`BBCC12`**–**`BBCC21`**, **`HTRT86`** は安定ネストプロフィール；**`ERR404`** → **404**。
 - ナンバー+証券照会は [車両 SOAP（ナンバー+証券）](/verifik-ja/vehicle-validation/chile/vehicle-soap) を参照。
 - レジストリ**可用性**は環境依存；**409** タイムアウトの可能性あり。
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/vehicle-soap-plate
+```
+
+- Query params: `plate`
+
+</details>

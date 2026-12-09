@@ -3,107 +3,39 @@
 > コロンビアの政党役員を照合します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/background-check/colombia-pep-political-parties/
 
-コロンビアの政党役員を照合します。
-
-## 応答に含まれる項目
-
-- `isPEP`
-- `matches`
-- `fullName` と `documentNumber`
-- 単なる未検出では空の `matches`
-
-## 用途
-
-- 受付の前にコロンビアの PEP 名簿を照合します。
-- 未掲載の人物を HTTP 200 として保存します。
-- 氏名または文書番号で検索します。
-
----
-
-## API リファレンス
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/pep/partidos-politicos
-```
+**GET** `https://api.verifik.co/v2/co/pep/partidos-politicos`
 
-一致すると `isPEP` は true です。この名簿に無い人は HTTP 200 で `isPEP` は false、`matches` は空です。404 ではありません。
+一致すると isPEP は true です。この名簿に無い人は HTTP 200 で isPEP は false、matches は空です。404 ではありません。
 
 ### Headers
 
-| 名前 | 値 | 説明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | リクエスト形式 |
-| Accept | `application/json` | レスポンス形式 |
-| Authorization | `Bearer <token>` | クライアント JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 名前 | 型 | 必須 | 例 | 説明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | string | **条件付き** | `MARIA LOPEZ` | 氏名だけで足ります。名簿にあれば `partyName`、`entityName`、`country` も受けます。 |
-| `documentNumber` | string | **条件付き** | `80123456` | 識別子 4–30文字。 |
-| `documentType` | string | いいえ | `CC` | 任意: `CC`、`NIT`、`CE`、`PAS`、`TI`、`CD`。 |
+| `fullName` | `string` | Conditional | — | 氏名だけで足ります。名簿にあれば partyName、entityName、country も受けます。 Example: `MARIA LOPEZ`. |
+| `documentNumber` | `string` | Conditional | — | 識別子 4–30文字。 Example: `80123456`. |
+| `documentType` | `string` | No | — | 任意: CC、NIT、CE、PAS、TI、CD。 |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/pep/partidos-politicos",
-  params: {
-    fullName: "MARIA LOPEZ",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "fullName": "MARIA LOPEZ",
+  "documentNumber": "80123456",
+  "documentType": "CC"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/pep/partidos-politicos"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "fullName": "MARIA LOPEZ",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/pep/partidos-politicos?fullName=MARIA%20LOPEZ" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (レコードあり)
 
@@ -169,7 +101,24 @@ curl -X GET "https://api.verifik.co/v2/co/pep/partidos-politicos?fullName=MARIA%
 }
 ```
 
+コロンビアの政党役員を照合します。
+
+## 応答に含まれる項目
+
+- `isPEP`
+- `matches`
+- `fullName` と `documentNumber`
+- 単なる未検出では空の `matches`
+
+## 用途
+
+- 受付の前にコロンビアの PEP 名簿を照合します。
+- 未掲載の人物を HTTP 200 として保存します。
+- 氏名または文書番号で検索します。
+
 ---
+
+## API リファレンス
 
 ### 注意
 
@@ -191,3 +140,13 @@ curl -X GET "https://api.verifik.co/v2/co/pep/partidos-politicos?fullName=MARIA%
 | 不明な値 | `fullName: "CLEAN NAME"` | isPEP が false の 200。単なる未検出は 404 ではありません。 |
 
 401 when the bearer token is missing or rejected.
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/pep/partidos-politicos
+```
+
+- Query params: `fullName`, `documentNumber`, `documentType`

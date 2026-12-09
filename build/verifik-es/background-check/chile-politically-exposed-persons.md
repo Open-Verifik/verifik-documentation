@@ -3,86 +3,40 @@
 > Consulta de Personas Expuestas Políticamente (PEP) en Chile conforme a la Ley N° 19.913, Circular UAF N° 49/2012 y registros de altos funcionarios públicos con período de carencia de 2 años por RUT o nombre completo.
 > Canonical docs: https://docs.verifik.co/verifik-es/background-check/chile-politically-exposed-persons/
 
-Permite consultar y verificar si un ciudadano o residente chileno ostenta la condición de **Persona Expuesta Políticamente (PEP)** por **RUT (`documentNumber` o `rut`)** o por **Nombre Completo (`fullName`)** conforme al marco legal chileno de prevención del lavado de activos y financiamiento del terrorismo:
+### Endpoint
 
-- **Ley N° 19.913** (*Crea la Unidad de Análisis Financiero y regula el sistema antilavado de activos*)
-- **Circular UAF N° 49/2012** (Instrucciones para la debida diligencia de Personas Expuestas Políticamente)
-- Período legal de carencia de **2 años posteriores a la dejación del cargo público** (*ex-PEP*).
+**GET** `https://api.verifik.co/v2/cl/politically-exposed-persons`
 
----
+Consulta de Personas Expuestas Políticamente (PEP) en Chile conforme a la Ley N° 19.913, Circular UAF N° 49/2012 y registros de altos funcionarios públicos con período de carencia de 2 años por RUT o nombre completo.
 
-## Referencia de API
+### Headers
 
-### Punto de acceso
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-```http
-GET https://api.verifik.co/v2/cl/politically-exposed-persons
-```
+### Query Parameters
 
-### Encabezados
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `rut` | `string` | Conditional | — | RUT chileno (ej. 16152235-6 o 7012456-8). Obligatorio si se omite fullName. |
+| `documentNumber` | `string` | Conditional | — | Sinónimo de rut. Example: `16152235-6`. |
+| `documentType` | `string` | No | — | Tipo de documento: RUT (predeterminado). |
+| `fullName` | `string` | Conditional | — | Nombre completo de la persona a consultar. Obligatorio si se omite el RUT. |
+| `includeFormer` | `boolean` | No | `true` | Incluye ex-funcionarios dentro de la ventana de 2 años tras cesar en el cargo. Predeterminado: true. |
+| `force` | `boolean` | No | — | Omite el caché reciente y fuerza una consulta en tiempo real. |
 
-| Nombre | Valor |
-| :--- | :--- |
-| `Accept` | `application/json` |
-| `Authorization` | `Bearer <token>` |
+### Example Query
 
-### Parámetros
-
-| Nombre | Tipo | Obligatorio | Descripción |
-| :--- | :--- | :--- | :--- |
-| `rut` | string | Condicional | RUT chileno (ej. `16152235-6` o `7012456-8`). Obligatorio si se omite `fullName`. |
-| `documentNumber` | string | Condicional | Sinónimo de `rut`. |
-| `documentType` | string | No | Tipo de documento: `RUT` (predeterminado). |
-| `fullName` | string | Condicional | Nombre completo de la persona a consultar. Obligatorio si se omite el RUT. |
-| `includeFormer` | boolean | No | Incluye ex-funcionarios dentro de la ventana de 2 años tras cesar en el cargo. Predeterminado: `true`. |
-| `force` | boolean | No | Omite el caché reciente y fuerza una consulta en tiempo real. |
-
----
-
-### Solicitud
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/cl/politically-exposed-persons",
-  params: {
-    documentNumber: "16152235-6",
-    includeFormer: true
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer SU_TOKEN_AQUI"
-  }
-};
-
-const response = await axios.request(options);
-console.log(response.data);
-```
-
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/cl/politically-exposed-persons"
-params = {
-    "documentNumber": "16152235-6",
-    "includeFormer": "true"
+```json
+{
+  "documentNumber": "16152235-6",
+  "includeFormer": true
 }
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer SU_TOKEN_AQUI"
-}
-
-response = requests.get(url, params=params, headers=headers)
-print(response.json())
 ```
 
-### Respuesta
+### Sample Responses
 
 #### 200 (Coincidencia PEP)
 
@@ -162,10 +116,28 @@ print(response.json())
 }
 ```
 
+Permite consultar y verificar si un ciudadano o residente chileno ostenta la condición de **Persona Expuesta Políticamente (PEP)** por **RUT (`documentNumber` o `rut`)** o por **Nombre Completo (`fullName`)** conforme al marco legal chileno de prevención del lavado de activos y financiamiento del terrorismo:
+
+- **Ley N° 19.913** (*Crea la Unidad de Análisis Financiero y regula el sistema antilavado de activos*)
+- **Circular UAF N° 49/2012** (Instrucciones para la debida diligencia de Personas Expuestas Políticamente)
+- Período legal de carencia de **2 años posteriores a la dejación del cargo público** (*ex-PEP*).
+
 ---
+
+## Referencia de API
 
 ### Notas
 
 - Herramienta de cumplimiento para bancos, corredoras de bolsa, fintechs y sujetos obligados ante la UAF Chile.
 - Si `includeFormer=true`, los ex-funcionarios dentro de la ventana de 2 años se retornan con `isFormerPep: true` e `isPep: true`.
 - En modo Sandbox, los identificadores de prueba incluyen `16152235-6` (Poder Ejecutivo), `7012456-8` (Ministro de Hacienda) y `18945612-3` (Sin registros PEP).
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/politically-exposed-persons
+```
+
+- Query params: `rut`, `documentNumber`, `documentType`, `fullName`, `includeFormer`, `force`

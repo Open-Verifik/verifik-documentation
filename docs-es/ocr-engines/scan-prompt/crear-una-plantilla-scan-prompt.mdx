@@ -1,0 +1,102 @@
+---
+id: ocr-engines-scan-prompt-crear-una-plantilla
+title: Crear una Plantilla de Scan Prompt
+description: Crea una plantilla personalizada de extracción OCR para Scan Prompt con campos, tipos de documento e instrucciones mediante POST /v2/ocr/scan-prompt/template.
+slug: /ocr-engines/scan-prompt/crear-una-plantilla-scan-prompt
+hide_table_of_contents: true
+keywords:
+  - POST /v2/ocr/scan-prompt/template
+  - v2/ocr/scan-prompt/template
+  - crear plantilla scan prompt
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Crear una Plantilla de Scan Prompt
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ocr/scan-prompt/template"
+	title="Crear una Plantilla de Scan Prompt"
+	summary="Crea una plantilla reutilizable de extracción OCR de Scan Prompt a nivel de cliente, definiendo los documentTypes objetivo, campos a extraer, formato de salida e instrucciones del prompt."
+	badges={[
+		{ label: "Plantilla por cliente", tone: "info" },
+		{ label: "Reutilizable en Scan Prompt y Scan Agent", tone: "success" },
+	]}
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "Codificación del cuerpo de la solicitud." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Tu token JWT Bearer de Verifik." },
+	]}
+	bodyParams={[
+		{ name: "name", type: "string", required: true, example: "Plantilla CC Personalizada", description: "Nombre visible de la plantilla OCR." },
+		{ name: "code", type: "string", required: true, example: "custom_cc_v1", description: "Código único legible por máquina para la plantilla." },
+		{ name: "prompt", type: "string", required: true, example: "From the provided image of the legal document, extract the fields {{fields}} in {{format}} format.", description: "Texto de instrucciones del prompt (mínimo `50` caracteres)." },
+		{ name: "documentTypes", type: "string[]", required: true, description: "Arreglo no vacío (`1`–`100`) de tipos de documento compatibles (por ejemplo `[\"CC\"]`)." },
+		{ name: "fields", type: "string[]", required: true, description: "Arreglo no vacío (`1`–`100`) de claves de campos estructurados a extraer." },
+		{ name: "format", type: "string", required: true, example: "json", description: "Formato de salida deseado (por ejemplo `json`)." },
+		{ name: "description", type: "string", required: false, example: "Plantilla personalizada para cédulas colombianas", description: "Descripción opcional de la plantilla." },
+		{ name: "project", type: "string", required: false, description: "ObjectId de 24 caracteres del Proyecto opcional para acotar la plantilla." },
+		{ name: "version", type: "number", required: false, default: 1, description: "Versión opcional de la plantilla (`0.1`–`9999`)." },
+	]}
+	sampleBody={{
+		name: "Plantilla CC Personalizada",
+		code: "custom_cc_v1",
+		description: "Plantilla personalizada para cédulas colombianas",
+		prompt: "From the provided image of the legal document, extract the fields {{fields}} in {{format}} format.",
+		documentTypes: ["CC"],
+		fields: ["firstName", "lastName", "documentNumber", "dateOfBirth"],
+		format: "json",
+		version: 1,
+	}}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Plantilla de Scan Prompt recién creada.",
+			body: {
+				data: {
+					_id: "67a1b2c3d4e5f6a7b8c9d0e1",
+					name: "Plantilla CC Personalizada",
+					code: "custom_cc_v1",
+					description: "Plantilla personalizada para cédulas colombianas",
+					documentTypes: ["CC"],
+					fields: ["firstName", "lastName", "documentNumber", "dateOfBirth"],
+					prompt: "From the provided image of the legal document, extract the fields {{fields}} in {{format}} format.",
+					format: "json",
+					system: false,
+					client: "68f18d25aafc7dbd2a0bd416",
+					active: true,
+					version: 1,
+					createdAt: "2026-12-09T12:00:00.000Z",
+				},
+			},
+		},
+		{
+			status: 409,
+			id: "409-missing",
+			label: "409 MissingParameter",
+			description: "Prompt menor a 50 caracteres o campo obligatorio faltante.",
+			body: {
+				code: "MissingParameter",
+				message: '"prompt" length must be at least 50 characters long',
+			},
+		},
+	]}
+/>
+
+<details>
+<summary>Referencia rápida del endpoint</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/ocr/scan-prompt/template
+```
+
+- Encabezados: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Cuerpo obligatorio: `name`, `code`, `prompt` (mín. 50 caracteres), `documentTypes` (1–100 elementos), `fields` (1–100 elementos), `format`.
+- Cuerpo opcional: `description`, `project`, `version`.
+
+</details>

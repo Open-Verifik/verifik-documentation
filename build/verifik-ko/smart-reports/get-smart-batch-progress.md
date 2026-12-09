@@ -1,127 +1,36 @@
 # Smart Batch 진행률 조회
 
 > Smart Batch의 경량 행 카운터, 실행 모드, FeatureRunner 실행 및 크레딧 사용 지표를 폴링합니다.
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/smart-reports/get-smart-batch-progress/
-전체 `rows` 배열을 전송하지 않고 `SmartBatch`의 경량 진행률 요약을 가져옵니다. 응답에는 행 카운터(`totalRows`, `completedRows`, `failedRows`, `partialRows`, `pendingRows`), 실행 타임스탬프, `creditsSpent`, 그리고 `FeatureRunner` 실행이 뒷받침되는 경우 중첩된 `run` 및 원장 `spend` 세부 정보가 포함됩니다.
 
-서버 측 `FeatureRunner` 실행은 `batchConfiguration.notification.webhookUrl`이 구성된 경우 완료 시 `smart_batch_batch_completed` 웹훅 이벤트(`runId` 및 `creditsSpent` 포함)도 발생시킵니다. 이 엔드포인트를 폴링해도 크레딧이 소비되지 않습니다.
+### Endpoint
 
-### 엔드포인트
+**GET** `https://api.verifik.co/v2/smart-batches/{id}/progress`
 
-```text
-GET https://api.verifik.co/v2/smart-batches/{id}/progress
-```
+클라이언트별 Authorization: Bearer 를 사용하여 Smart-Agent 프록시(https://ai.verifik.co/v2/smart-batches/{id}/progress)를 통해서도 호출할 수 있습니다. 공유 x402 실행은 403 Forbidden으로 차단됩니다.
 
-클라이언트별 `Authorization: Bearer `를 사용하여 Smart-Agent 프록시(`https://ai.verifik.co/v2/smart-batches/{id}/progress`)를 통해서도 호출할 수 있습니다. 공유 x402 실행은 `403 Forbidden`으로 차단됩니다.
+### Headers
 
-### 헤더
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| 이름 | 값 | 설명 |
-| ---- | -- | ---- |
-| `Content-Type` | `application/json` | 요청 페이로드 형식. |
-| `Authorization` | `Bearer ` | 클라이언트 범위 JWT (`authUser.clientId`). |
+### Path Parameters
 
-### 매개변수
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | 진행률을 폴링할 SmartBatch ObjectId. |
 
-| 이름 | 타입 | 필수 | 설명 |
-| ---- | ---- | ---- | ---- |
-| `id` | string | 예 | 진행률을 폴링할 `SmartBatch` ObjectId. |
+### Example Path Parameters
 
-### 요청
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-  const { data } = await axios.get(`https://api.verifik.co/v2/smart-batches/${batchId}/progress`, {
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-    },
-  });
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches/" . $batchId . "/progress");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-batch_id = "6801a2b3c4d5e6f7a8b9c0d3"
-url = f"https://api.verifik.co/v2/smart-batches/{batch_id}/progress"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-response = requests.get(url, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	batchID := "6801a2b3c4d5e6f7a8b9c0d3"
-
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/smart-batches/"+batchID+"/progress", nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/progress" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### 응답
+### Sample Responses
 
 #### 200 OK (FeatureRunner 포함)
 
@@ -205,23 +114,9 @@ curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/pr
 }
 ```
 
-#### 409
+전체 `rows` 배열을 전송하지 않고 `SmartBatch`의 경량 진행률 요약을 가져옵니다. 응답에는 행 카운터(`totalRows`, `completedRows`, `failedRows`, `partialRows`, `pendingRows`), 실행 타임스탬프, `creditsSpent`, 그리고 `FeatureRunner` 실행이 뒷받침되는 경우 중첩된 `run` 및 원장 `spend` 세부 정보가 포함됩니다.
 
-```json
-{
-  "message": "\"id\" is required",
-  "code": "MissingParameter"
-}
-```
-
-#### 422
-
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+서버 측 `FeatureRunner` 실행은 `batchConfiguration.notification.webhookUrl`이 구성된 경우 완료 시 `smart_batch_batch_completed` 웹훅 이벤트(`runId` 및 `creditsSpent` 포함)도 발생시킵니다. 이 엔드포인트를 폴링해도 크레딧이 소비되지 않습니다.
 
 ### 참고
 
@@ -237,3 +132,13 @@ curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/pr
 - [Smart Report 실행](/verifik-ko/smart-reports/run-a-smart-report)
 - [Smart Batch 조회](/verifik-ko/smart-reports/retrieve-a-smart-batch)
 - [Smart Batch 일시 중지](/verifik-ko/smart-reports/pause-a-smart-batch)
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-batches/{id}/progress
+```
+
+- Path params: `id`

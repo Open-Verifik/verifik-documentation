@@ -3,110 +3,37 @@
 > La verificación de identidad y de empresario individual de Estados Unidos consulta a una persona o autónomo en la fuente oficial de este identificador (NPI). Envíe ese número en `documentNumber`. Úsela cuando el alta necesita el nombre legal, el estado de registro y los atributos de identidad que publica la fuente.
 > Canonical docs: https://docs.verifik.co/verifik-es/identity/united-states-citizen/
 
-La **verificación de identidad y de empresario individual de Estados Unidos** consulta a una persona o autónomo en la fuente oficial de este identificador (NPI). Envíe ese número en `documentNumber`. Úsela cuando el alta necesita el nombre legal, el estado de registro y los atributos de identidad que publica la fuente.
+### Endpoint
 
-`documentNumber` es obligatorio. `documentType` toma por defecto `NPI`. Omítalo para conservar ese valor o envíe `NPI` de forma explícita.
+**GET** `https://api.verifik.co/v2/us/citizen`
 
-## Qué devuelve el registro
+Consulte la fuente oficial de identidad y de autónomos de Estados Unidos con documentNumber. documentType elige la familia del identificador (NPI). Una respuesta correcta incluye el nombre legal, el estado de registro, el identificador enviado y los atributos oficiales de identidad que publica la fuente. Sirve para el KYC de una person…
 
-- Nombre legal de la persona o del autónomo
-- Estado de registro
-- Identificador consultado
-- Atributos oficiales de identidad que publica la fuente
+### Headers
 
-## Casos de uso
-
-- Confirmar un autónomo o una persona registrada en Estados Unidos durante el alta.
-- Cruzar el nombre legal del expediente con el identificador oficial.
-- Guardar el estado de registro y los atributos de identidad que publica la fuente oficial.
-
----
-
-## Referencia de la API
-
-### Punto de acceso
-
-```http
-GET https://api.verifik.co/v2/us/citizen
-```
-
-Consulte la fuente oficial de identidad y de autónomos de Estados Unidos con `documentNumber`. `documentType` elige la familia del identificador (NPI). Una respuesta correcta incluye el nombre legal, el estado de registro, el identificador enviado y los atributos oficiales de identidad que publica la fuente. Sirve para el KYC de una persona o un autónomo. El ejemplo muestra esos campos. Los valores en vivo salen de la fuente oficial.
-
-### Encabezados
-
-| Nombre | Valor | Descripción |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato de la solicitud |
-| Accept | `application/json` | Formato de la respuesta |
-| Authorization | `Bearer <tu_token>` | Token JWT de autenticación del cliente |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <tutoken>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre | Tipo | Requerido | Ejemplo | Descripción |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Sí** | `1234567893` | Número oficial de identidad o de contribuyente de la persona o del autónomo (NPI). |
-| `documentType` | string | No | `NPI` | Identificador del tipo de documento. El valor por defecto es `NPI`. |
+| `documentNumber` | `string` | Yes | — | Número oficial de identidad o de contribuyente de la persona o del autónomo (NPI). Example: `1234567893`. |
+| `documentType` | `string` | No | `es` | Identificador del tipo de documento. El valor por defecto es NPI. |
 
----
+### Example Query
 
-### Solicitud
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/us/citizen",
-  params: {
-    documentType: "NPI",
-    documentNumber: "1234567893",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "NPI",
+  "documentNumber": "1234567893"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/us/citizen"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>",
-}
-params = {
-    "documentType": "NPI",
-    "documentNumber": "1234567893",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/us/citizen?documentType=NPI&documentNumber=1234567893" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <tu_token>"
-```
-
----
-
-### Respuesta
+### Sample Responses
 
 #### 200 (Registro encontrado)
 
@@ -166,7 +93,26 @@ curl -X GET "https://api.verifik.co/v2/us/citizen?documentType=NPI&documentNumbe
 }
 ```
 
+La **verificación de identidad y de empresario individual de Estados Unidos** consulta a una persona o autónomo en la fuente oficial de este identificador (NPI). Envíe ese número en `documentNumber`. Úsela cuando el alta necesita el nombre legal, el estado de registro y los atributos de identidad que publica la fuente.
+
+`documentNumber` es obligatorio. `documentType` toma por defecto `NPI`. Omítalo para conservar ese valor o envíe `NPI` de forma explícita.
+
+## Qué devuelve el registro
+
+- Nombre legal de la persona o del autónomo
+- Estado de registro
+- Identificador consultado
+- Atributos oficiales de identidad que publica la fuente
+
+## Casos de uso
+
+- Confirmar un autónomo o una persona registrada en Estados Unidos durante el alta.
+- Cruzar el nombre legal del expediente con el identificador oficial.
+- Guardar el estado de registro y los atributos de identidad que publica la fuente oficial.
+
 ---
+
+## Referencia de la API
 
 ### Notas
 
@@ -189,3 +135,13 @@ Con la cuenta en modo sandbox, los mismos parámetros ejercitan esta ruta. La ta
 | **Número desconocido** | `documentNumber: "000000000"` | 404 `NotFound` cuando el registro no tiene ficha para ese número. |
 
 401 cuando falta el token bearer o es rechazado.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/us/citizen
+```
+
+- Query params: `documentNumber`, `documentType`

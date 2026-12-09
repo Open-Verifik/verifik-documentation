@@ -3,6 +3,7 @@ id: colombia-cedula-registraduria
 title: コロンビア — Registraduría（SCCRC）市民照会
 description: GET /v2/co/cedula/registraduria（Registraduría SCCRC のみ）で文書番号によりコロンビア出生民事登録を照会します。
 slug: /identity/colombia-cedula-registraduria
+hide_table_of_contents: true
 keywords:
   - v2/co/cedula/registraduria
   - /v2/co/cedula/registraduria
@@ -18,6 +19,9 @@ keywords:
   - registraduria sccrc document
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -32,12 +36,101 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # コロンビア — Registraduría（SCCRC）市民照会
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/cedula/registraduria"
+	title="コロンビア — Registraduría（SCCRC）市民照会"
+	summary="POST も同一です。GET は以下の query parameters を使用します。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "必ず CC",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "コロンビア国民 ID 番号",
+			"example": "1032386359"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"1032386359"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CC",
+					"documentNumber": "1032386359",
+					"firstName": "LILIA MANUELA",
+					"lastName": "LESPORT FERNANDEZ",
+					"fullName": "LILIA MANUELA LESPORT FERNANDEZ",
+					"arrayName": [
+						"LILIA",
+						"MANUELA",
+						"LESPORT",
+						"FERNANDEZ"
+					],
+					"sexo": "FEMENINO",
+					"serial": "0043721066",
+					"oficina": "NOTARIA 1 VILLANUEVA - LA GUAJIRA",
+					"expeditionPlace": "NOTARIA 1 VILLANUEVA - LA GUAJIRA",
+					"fecha": "29 DE DICIEMBRE DE 2009",
+					"dateOfBirth": "29 DE DICIEMBRE DE 2009",
+					"recordType": "REGISTRO CIVIL DE NACIMIENTO"
+				},
+				"signature": {
+					"dateTime": "July 22, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber"
+			}
+		}
+	]}
+/>
 
 **Registraduría Nacional del Estado Civil**（**SCCRC**）の**出生民事登録**（*registro civil de nacimiento*）を、コロンビアの **cédula（CC）** 番号で照会します。
 
@@ -52,119 +145,6 @@ import TabItem from '@theme/TabItem';
 - **`recordType`** — `REGISTRO CIVIL DE NACIMIENTO`
 - **署名付き** Verifik レスポンス
 
-## API リファレンス
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/cedula/registraduria
-```
-
-**`POST`** も同一です。**`GET`** は以下の **query parameters** を使用します。
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| name | type | required | description | Examples |
-| --- | --- | --- | --- | --- |
-| `documentType` | string | yes | 必ず **`CC`** | `CC` |
-| `documentNumber` | string | yes | コロンビア国民 ID 番号 | `1032386359` |
-
-### Request
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/cedula/registraduria", {
-	params: {
-		documentType: "CC",
-		documentNumber: "1032386359",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/cedula/registraduria"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "1032386359"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"documentType": "CC",
-		"documentNumber": "1032386359",
-		"firstName": "LILIA MANUELA",
-		"lastName": "LESPORT FERNANDEZ",
-		"fullName": "LILIA MANUELA LESPORT FERNANDEZ",
-		"arrayName": ["LILIA", "MANUELA", "LESPORT", "FERNANDEZ"],
-		"sexo": "FEMENINO",
-		"serial": "0043721066",
-		"oficina": "NOTARIA 1 VILLANUEVA - LA GUAJIRA",
-		"expeditionPlace": "NOTARIA 1 VILLANUEVA - LA GUAJIRA",
-		"fecha": "29 DE DICIEMBRE DE 2009",
-		"dateOfBirth": "29 DE DICIEMBRE DE 2009",
-		"recordType": "REGISTRO CIVIL DE NACIMIENTO"
-	},
-	"signature": {
-		"dateTime": "July 22, 2026 12:00 PM",
-		"message": "Certified by Verifik.co"
-	}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "missing documentNumber"
-}
-```
-
-  </TabItem>
-</Tabs>
-
 ## 機能
 
 - SCCRC **文書モード**照会（CC のみ）
@@ -178,3 +158,16 @@ print(r.json())
 - SCCRC の文書検索は、[名前照会](/identity-validation/colombia/colombian-citizen-by-name)で見つかっても **404** になることがあります。
 - 一時的な障害は **409**（`Endpoint_out_of_service`）として返る場合があります。
 - 関連: [文書照会](/identity-validation/colombia/colombian-citizen)、[名前照会](/identity-validation/colombia/colombian-citizen-by-name)、[シリアル照会](/identity/colombia-registraduria-serial)。
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cedula/registraduria
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

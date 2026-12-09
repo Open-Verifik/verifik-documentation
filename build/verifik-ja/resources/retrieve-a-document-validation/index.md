@@ -1,8 +1,8 @@
 # Retrieve a Document Validation
 
 > Retrieve a specific document validation record using its unique identifier
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/retrieve-a-document-validation/
+
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/document-validations/{id}`
@@ -11,128 +11,37 @@ With this service, you can bring all Document Validations that you have created 
 
 ### Headers
 
-#### Content-Type
-Type: String
-Required: Yes
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-`application/json`
+### Path Parameters
 
-#### Authorization
-Type: String
-Required: Yes
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | ID of the Document Validation that you want to bring the information. |
 
-`Bearer <token>`
+### Example Path Parameters
 
-### Query Parameters
-
-#### `id`
-Type: string
-Required: Yes
-
-ID of the Document Validation that you want to bring the information.
-
-#### `populates[]`
-Type: string
-Required: No
-
-Options: `appRegistration`, `projectFlow`
-
-### Request
-
-#### Node.js
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/document-validations/document_validation_123456789',
-  params: {
-    'populates[]': ['appRegistration', 'projectFlow']
-  },
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "id": "document_validation_123456789"
 }
 ```
 
-#### Python
+### Example Query
 
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-}
-
-conn.request("GET", "/v2/document-validations/document_validation_123456789?populates[]=appRegistration&populates[]=projectFlow", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/document-validations/document_validation_123456789', [
-  'headers' => [
-    'Content-Type' => 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ],
-  'query' => [
-    'populates[]' => ['appRegistration', 'projectFlow']
+```json
+{
+  "populates[]": [
+    "appRegistration",
+    "projectFlow"
   ]
-]);
-
-echo $response->getBody();
-```
-
-#### Go
-
-```go
-package main
-
-import (
-  "fmt"
-  "net/http"
-  "io/ioutil"
-)
-
-func main() {
-  url := "https://api.verifik.co/v2/document-validations/document_validation_123456789?populates[]=appRegistration&populates[]=projectFlow"
-
-  req, _ := http.NewRequest("GET", url, nil)
-
-  req.Header.Add("Content-Type", "application/json")
-  req.Header.Add("Authorization", "Bearer <your_token>")
-
-  res, _ := http.DefaultClient.Do(req)
-
-  defer res.Body.Close()
-  body, _ := ioutil.ReadAll(res.Body)
-
-  fmt.Println(string(body))
 }
 ```
 
-### Response
+### Sample Responses
 
 #### 200
 
@@ -195,16 +104,12 @@ func main() {
 }
 ```
 
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/document-validations/{id}
 ```
 
-### Features
-
-- **Retrieval by ID**: Get a specific document validation using its unique ID
-- **Complete Information**: Includes all document validation process details
-- **Document Data**: Information extracted from the document (name, number, birth date)
-- **OCR Results**: Confidence and extracted text from optical character recognition
-- **Images**: Front and back document images in base64
-- **Related Data**: Application registration and project flow information
-- **Validation Results**: Document authenticity and data consistency
-- **Multiple Languages**: Support for JavaScript, Python, PHP, and Swift
-- **Error Handling**: Detailed error responses for different scenarios
+- Path params: `id`

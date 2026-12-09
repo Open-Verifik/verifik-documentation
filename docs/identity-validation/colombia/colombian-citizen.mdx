@@ -3,6 +3,7 @@ id: colombian-citizen
 title: Colombian Citizen
 description: Validate the identity of individuals in Colombia with Verifik’s KYC API. Connect with official sources and verify personal data in seconds.
 slug: /identity-validation/colombia/colombian-citizen
+hide_table_of_contents: true
 keywords:
   - v2/co/cedula
   - /v2/co/cedula
@@ -17,6 +18,9 @@ keywords:
   - co/cedula
   - /co/cedula
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -71,32 +75,94 @@ export const faqData = {
 	],
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }} />
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+	<script type="application/ld+json">{JSON.stringify(faqData)}</script>
+</Head>
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+# Colombian Citizen
 
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/cedula
-```
-
-Same path on the app host: `GET https://verifik.app/v2/co/cedula`.
-
-The route also accepts **`POST`** with the same fields in the body (for clients that prefer it).
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/cedula"
+	title="Colombian Citizen"
+	summary="Same path on the app host: GET https://verifik.app/v2/co/cedula."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "One of CC, CE, PPT, NIT, PEP. See the documents guide.",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Document number, digits only (no spaces or periods). 5–10 characters (API validation). CC is commonly 8 or 10 digits; PPT is often up to 7 digits in official records. Example: 1032386359.",
+			"example": "123456789"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"123456789"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CC",
+					"documentNumber": "123456789",
+					"firstName": "Juan",
+					"lastName": "Pérez",
+					"fullName": "Juan Pérez"
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "January 16, 2024 3:44 PM"
+				},
+				"id": "AB123"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"message": "Document not found",
+				"code": "DOCUMENT_NOT_FOUND"
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-2",
+			"label": "401",
+			"body": {
+				"message": "Authentication required",
+				"code": "UNAUTHORIZED"
+			}
+		}
+	]}
+/>
 
 :::tip Scan the card instead of typing the number
-Photograph the cédula in [Smart Agent](https://ai.verifik.co). OCR reads the number, and a SmartCheck on that document type can call this `/v2/co/cedula` API with what it read. When the scan asks for `CC` or a Colombian driver's license (`DRCC`), the response includes `documentClassification`. `isMatch` is false if the photo is the other document, so a license is not treated as a cédula. See [Scan Prompt](/ocr-engines/scan-prompt).
+Photograph the cédula in [SmartScan (Smart-Agent)](https://ai.verifik.co/smart-enroll/smart-scan). OCR reads the number, and a SmartCheck on that document type can call this `/v2/co/cedula` API with what it read. When the scan asks for `CC` or a Colombian driver's license (`DRCC`), the response includes `documentClassification`. `isMatch` is false if the photo is the other document, so a license is not treated as a cédula. See [Scan Prompt](/ocr-engines/scan-prompt).
 :::
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
 
 ### Document requirements
 
@@ -119,13 +185,6 @@ Photograph the cédula in [Smart Agent](https://ai.verifik.co). OCR reads the nu
 - **PEP immigration status** (15-digit Migración number) → [Colombia PEP](/identity/colombia-pep-id)
 
 Full comparison: [Colombia identity documents guide](/identity-validation/colombia/colombia-identity-documents-guide).
-
-### Parameters
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Yes | One of **`CC`**, **`CE`**, **`PPT`**, **`NIT`**, **`PEP`**. See the [documents guide](/identity-validation/colombia/colombia-identity-documents-guide). |
-| `documentNumber` | string | Yes | Document number, **digits only** (no spaces or periods). **5–10** characters (API validation). CC is commonly **8** or **10** digits; PPT is often **up to 7** digits in official records. Example: `1032386359`. |
 
 ### Dynamic pricing {#dynamic-pricing}
 
@@ -165,95 +224,6 @@ Credit amounts are **illustrative**; actual values depend on your plan.
 
 - **Billing:** [Dynamic pricing](/legal/billing-policy#dynamic-pricing-billing)
 - **Direct premium route:** Contact Verifik support for the explicit premium route documentation. It always uses premium pricing.
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const options = {
-	method: "GET",
-	url: "https://api.verifik.co/v2/co/cedula",
-	params: { documentType: "CC", documentNumber: "123456789" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-};
-
-const { data } = await axios.request(options);
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/cedula"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
-}
-params = {
-    "documentType": "CC",
-    "documentNumber": "123456789"
-}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"documentType": "CC",
-		"documentNumber": "123456789",
-		"firstName": "Juan",
-		"lastName": "Pérez",
-		"fullName": "Juan Pérez"
-	},
-	"signature": {
-		"message": "Certified by Verifik.co",
-		"dateTime": "January 16, 2024 3:44 PM"
-	},
-	"id": "AB123"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"message": "Document not found",
-	"code": "DOCUMENT_NOT_FOUND"
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-	"message": "Authentication required",
-	"code": "UNAUTHORIZED"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notes
 
@@ -342,8 +312,15 @@ Explore other verification services in the Colombian ecosystem:
   </div>
 </details>
 
+<details>
+<summary>Plaintext Markdown Reference</summary>
 
+### Endpoint
 
+```
+GET https://api.verifik.co/v2/co/cedula
+```
 
+- Query params: `documentType`, `documentNumber`
 
-
+</details>

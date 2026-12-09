@@ -4,6 +4,7 @@ title: "コロンビア — 連帯部門の制裁"
 description: "協同組合または個人の Supersolidaria 制裁を読みます。単なる未検出は isSanctioned が false の HTTP 200 です。"
 sidebar_label: "🇨🇴 コロンビア — 連帯制裁"
 slug: "/business-validation/colombia-solidarity-sanctions"
+hide_table_of_contents: true
 keywords:
   - "v2/co/supersolidaria/sanciones"
   - "/v2/co/supersolidaria/sanciones"
@@ -13,10 +14,126 @@ keywords:
   - "colombia_api_supersolidaria_sanciones"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # コロンビア — 連帯部門の制裁
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/supersolidaria/sanciones"
+	title="コロンビア — 連帯部門の制裁"
+	summary="一致には sanctionsCount と matches があります。単なる未検出は isSanctioned が false の HTTP 200 です。"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "リクエスト形式"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "レスポンス形式"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "クライアント JWT"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "NIT または番号。別名 nit。",
+			"example": "900123456"
+		},
+		{
+			"name": "businessName",
+			"type": "string",
+			"required": "conditional",
+			"description": "名称。別名 companyName と fullName。",
+			"example": "EJEMPLO SAS"
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "任意: NIT、CC、CE、PAS、TI。",
+			"example": "NIT"
+		}
+	]}
+	sampleQuery={{"documentNumber":"900555111","businessName":"EJEMPLO SAS","documentType":"NIT"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (レコードあり)",
+			"body": {
+				"data": {
+					"documentNumber": "900555111",
+					"businessName": "COOPERATIVA EJEMPLO",
+					"isSanctioned": true,
+					"status": "SANCIONADO",
+					"sanctionsCount": 1
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (パラメータ不足)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "Either documentNumber/nit or businessName/fullName must be provided."
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-2",
+			"label": "200 (一致なし)",
+			"body": {
+				"data": {
+					"documentNumber": "800000111",
+					"isSanctioned": false,
+					"status": "SIN SANCIONES REGISTRADAS",
+					"sanctionsCount": 0,
+					"matches": []
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (未認証)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (情報源が利用不可)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official source is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 **連帯制裁**照会は Supersolidaria の制裁掲示を読みます。番号または名称を送ります。制裁があるときだけ `isSanctioned` は true です。単なる未検出は HTTP 200 で `isSanctioned` は false、`sanctionsCount` は 0、状態は `SIN SANCIONES REGISTRADAS` です。この経路はその未検出に 404 を使いません。
 
@@ -35,168 +152,6 @@ import TabItem from "@theme/TabItem";
 ---
 
 ## API リファレンス
-
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/co/supersolidaria/sanciones
-```
-
-一致には `sanctionsCount` と `matches` があります。単なる未検出は `isSanctioned` が false の HTTP 200 です。
-
-### Headers
-
-| 名前 | 値 | 説明 |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | リクエスト形式 |
-| Accept | `application/json` | レスポンス形式 |
-| Authorization | `Bearer <token>` | クライアント JWT |
-
-### Parameters
-
-| 名前 | 型 | 必須 | 例 | 説明 |
-| :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **条件付き** | `900123456` | NIT または番号。別名 `nit`。 |
-| `businessName` | string | **条件付き** | `EJEMPLO SAS` | 名称。別名 `companyName` と `fullName`。 |
-| `documentType` | string | いいえ | `NIT` | 任意: `NIT`、`CC`、`CE`、`PAS`、`TI`。 |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/supersolidaria/sanciones",
-  params: {
-    documentNumber: "900555111",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/supersolidaria/sanciones"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "900555111",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/supersolidaria/sanciones?documentNumber=900555111" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (レコードあり)">
-
-```json
-{
-  "data": {
-    "documentNumber": "900555111",
-    "businessName": "COOPERATIVA EJEMPLO",
-    "isSanctioned": true,
-    "status": "SANCIONADO",
-    "sanctionsCount": 1
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (パラメータ不足)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "Either documentNumber/nit or businessName/fullName must be provided."
-}
-```
-
-</TabItem>
-<TabItem value="200-miss" label="200 (一致なし)">
-
-```json
-{
-  "data": {
-    "documentNumber": "800000111",
-    "isSanctioned": false,
-    "status": "SIN SANCIONES REGISTRADAS",
-    "sanctionsCount": 0,
-    "matches": []
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (未認証)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (情報源が利用不可)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official source is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### 注意
 
@@ -218,3 +173,16 @@ curl -X GET "https://api.verifik.co/v2/co/supersolidaria/sanciones?documentNumbe
 | 不明な値 | `documentNumber: "800000111"` | isSanctioned が false の 200。単なる未検出は 404 ではありません。 |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/supersolidaria/sanciones
+```
+
+- Query params: `documentNumber`, `businessName`, `documentType`
+
+</details>

@@ -3,114 +3,38 @@
 > Validate the identity of individuals in Uruguay with Verifik's KYC API. Connect with official sources and verify personal data in seconds.
 > Canonical docs: https://docs.verifik.co/verifik-pt/identity/uruguay/
 
-Verifik's Identity Verification API helps you authenticate Uruguayan citizens using official government data. It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
-
-We built this integration for businesses that need a fast, secure, and automated way to confirm the true identity of users, employees, or customers.
-
-## What does this API validate?
-
-Our API connects directly with official records to validate:
-
--   **Full Name & CCUY Number**: Supports *Cédula de Ciudadanía Uruguaya* (CCUY).
--   **Identity Match**: Confirms that the name provided matches the CCUY number.
--   **Date of Birth Verification**: Validates the date of birth matches the official records.
-
-By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
-
-## API Reference
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/uy/cedula
-```
+**GET** `https://api.verifik.co/v2/uy/cedula`
 
-Verify Uruguayan identification by `documentType=CCUY`, `documentNumber`, and `dateOfBirth`.
+Verify Uruguayan identification by documentType=CCUY, documentNumber, and dateOfBirth.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Yes | Allowed: `CCUY`. |
-| `documentNumber` | string | Yes | Document number. |
-| `dateOfBirth` | string | Yes | `DD/MM/YYYY`. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Allowed: CCUY. Values: `CCUY`. |
+| `documentNumber` | `string` | Yes | — | Document number. Example: `123456789`. |
+| `dateOfBirth` | `string` | Yes | — | DD/MM/YYYY. Example: `20/02/1978`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/uy/cedula", {
-  params: { documentType: "CCUY", documentNumber: "123456789", dateOfBirth: "20/02/1978" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/uy/cedula");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentType" => "CCUY",
-    "documentNumber" => "123456789",
-    "dateOfBirth" => "20/02/1978"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/uy/cedula?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/uy/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CCUY", "documentNumber": "123456789", "dateOfBirth": "20/02/1978"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/uy/cedula?documentType=CCUY&documentNumber=123456789&dateOfBirth=20/02/1978"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
+```json
+{
+  "documentType": "CCUY",
+  "documentNumber": "123456789",
+  "dateOfBirth": "20/02/1978"
 }
 ```
 
-### Response
+### Sample Responses
 
 #### 200
 
@@ -123,7 +47,10 @@ func main() {
     "lastName": "García",
     "fullName": "Ana García"
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "January 16, 2024 3:44 PM"
+  },
   "id": "UY001"
 }
 ```
@@ -164,35 +91,21 @@ func main() {
 }
 ```
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n"
-}
-```
+Verifik's Identity Verification API helps you authenticate Uruguayan citizens using official government data. It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
+We built this integration for businesses that need a fast, secure, and automated way to confirm the true identity of users, employees, or customers.
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [CCUY]"
-}
-```
+## What does this API validate?
 
-#### 500
+Our API connects directly with official records to validate:
 
-```json
-{
-    "code": "InternalServerError",
-    "message": "Server error."
-}
-```
+-   **Full Name & CCUY Number**: Supports *Cédula de Ciudadanía Uruguaya* (CCUY).
+-   **Identity Match**: Confirms that the name provided matches the CCUY number.
+-   **Date of Birth Verification**: Validates the date of birth matches the official records.
+
+By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
+
+## API Reference
 
 ### Notes
 
@@ -228,3 +141,13 @@ Our service is monitored 24/7 for availability and offers role-based access cont
 
 Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
 Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, and beyond.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/uy/cedula
+```
+
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`

@@ -4,6 +4,7 @@ title: "Ecuador — Voting location"
 description: "Read the CNE polling place for a 10-digit Ecuadorian cédula with documentType CCEC."
 sidebar_label: "🇪🇨 Ecuador — Voting location"
 slug: "/identity/ecuador/votacion"
+hide_table_of_contents: true
 keywords:
   - "v2/ec/votacion"
   - "/v2/ec/votacion"
@@ -13,10 +14,112 @@ keywords:
   - "ecuador_api_voting_location"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Ecuador — Voting location
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ec/votacion"
+	title="Ecuador — Voting location"
+	summary="Fields include fullName, province, canton, parish, and pollingTable. An unknown cédula is 404 NotFound. A bad check digit is 409 InvalidDocumentNumber."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Request payload format"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Response format"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <yourtoken>",
+			"required": true,
+			"description": "Client JWT"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Must be CCEC.",
+			"example": "CCEC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "10-digit Ecuadorian cédula, including the check digit. Province digits must be 01–24 or 30. A bad number returns 409 InvalidDocumentNumber.",
+			"example": "1700000019"
+		}
+	]}
+	sampleQuery={{"documentType":"CCEC","documentNumber":"1700000019"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Record found)",
+			"body": {
+				"data": {
+					"documentType": "CCEC",
+					"documentNumber": "1700000019",
+					"fullName": "MARIA ELENA LOPEZ",
+					"province": "PICHINCHA",
+					"canton": "QUITO",
+					"parish": "INAQUITO",
+					"pollingTable": "1"
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (Missing parameter)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "\"documentType\" is required"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404 (Not found)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (Unauthorized)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (Source unavailable)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official source is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 The **Ecuador voting location** lookup reads the CNE padrón. `documentType` must be `CCEC` and `documentNumber` must be a 10-digit cédula whose province code is 01–24 or 30 and whose check digit is valid. The payload includes the name plus province, canton, parish, and junta (`pollingTable`).
 
@@ -35,162 +138,6 @@ The **Ecuador voting location** lookup reads the CNE padrón. `documentType` mus
 ---
 
 ## API Reference
-
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/ec/votacion
-```
-
-Fields include `fullName`, `province`, `canton`, `parish`, and `pollingTable`. An unknown cédula is 404 `NotFound`. A bad check digit is 409 `InvalidDocumentNumber`.
-
-### Headers
-
-| Name | Value | Description |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <your_token>` | Client JWT |
-
-### Parameters
-
-| Name | Type | Required | Example | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `documentType` | string | **Yes** | `CCEC` | Must be `CCEC`. |
-| `documentNumber` | string | **Yes** | `1700000019` | 10-digit Ecuadorian cédula, including the check digit. Province digits must be 01–24 or 30. A bad number returns 409 `InvalidDocumentNumber`. |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/ec/votacion",
-  params: {
-    documentType: "CCEC",
-    documentNumber: "1700000019",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/ec/votacion"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "CCEC",
-    "documentNumber": "1700000019",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/ec/votacion?documentType=CCEC&documentNumber=1700000019" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (Record found)">
-
-```json
-{
-  "data": {
-    "documentType": "CCEC",
-    "documentNumber": "1700000019",
-    "fullName": "MARIA ELENA LOPEZ",
-    "province": "PICHINCHA",
-    "canton": "QUITO",
-    "parish": "INAQUITO",
-    "pollingTable": "1"
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Missing parameter)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "\"documentType\" is required"
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404 (Not found)">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (Unauthorized)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (Source unavailable)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official source is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### Notes
 
@@ -212,3 +159,16 @@ curl -X GET "https://api.verifik.co/v2/ec/votacion?documentType=CCEC&documentNum
 | Unknown value | `documentNumber: "1700000092"` | 404 NotFound when the padrón has no row. |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ec/votacion
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

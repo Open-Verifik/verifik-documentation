@@ -17,7 +17,7 @@ Este acordo descreve os canais de suporte, os objetivos de atendimento e os comp
 
 ## 1. Canais e horários de atendimento
 
-O cliente abrirá os incidentes e fará o seu acompanhamento por meio de tickets de suporte no [painel do cliente](https://ai.verifik.co/). Esse painel é o canal oficial de atendimento.
+O cliente abrirá os incidentes e fará o seu acompanhamento por meio de tickets de suporte no [painel do cliente](https://ai.verifik.co/support). Esse painel é o canal oficial de atendimento.
 
 Se o cliente não puder acessar o painel do cliente, poderá escrever para [support@mg.verifik.co](mailto:support@mg.verifik.co) como contato secundário.
 

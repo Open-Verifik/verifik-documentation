@@ -3,6 +3,7 @@ id: mexico-siged-certificado
 title: México — Certificado de estudios (folio)
 description: Valida un certificado electrónico de estudios mexicano por folio contra el registro oficial de certificados.
 slug: /identity/mexico-siged-certificado
+hide_table_of_contents: true
 keywords:
   - v2/mx/siged/certificado
   - /v2/mx/siged/certificado
@@ -22,152 +23,130 @@ keywords:
   - registro oficial de certificados
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # México — Certificado de estudios (folio)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/mx/siged/certificado"
+	title="México — Certificado de estudios (folio)"
+	summary="Una coincidencia devuelve folio, fullName, status, certificateType, career, institution, level, studyType, average, averageText, periodStart, periodEnd, registrationDate, laborTraining, federalEntity e issueDate. Los campos vacíos son null."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "folio",
+			"type": "string",
+			"required": true,
+			"description": "Folio impreso en el certificado electrónico. De 4 a 64 caracteres.",
+			"example": "SIGED10000001"
+		},
+		{
+			"name": "fullName",
+			"type": "string",
+			"required": false,
+			"description": "Nombre completo esperado. Una discrepancia responde 409 name_mismatch. Se ignora cuando también se envía curp. De 3 a 160 caracteres.",
+			"example": "Ana Lopez Ruiz"
+		},
+		{
+			"name": "curp",
+			"type": "string",
+			"required": false,
+			"description": "CURP de la persona. Cuando se envía, prevalece sobre fullName. De 17 a 18 caracteres.",
+			"example": "LOPE900501HDFGRN01"
+		}
+	]}
+	sampleQuery={{"folio":"SIGED10000001","fullName":"Ana Lopez Ruiz","curp":"LOPE900501HDFGRN01"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"average": "9.1",
+					"averageText": "NUEVE PUNTO UNO",
+					"career": "BACHILLERATO TECNOLOGICO",
+					"certificateType": "CERTIFICADO DE TERMINACION DE ESTUDIOS",
+					"federalEntity": null,
+					"firstName": "ANA",
+					"folio": "SIGED10000001",
+					"fullName": "ANA LOPEZ RUIZ",
+					"institution": "DIRECCION GENERAL DE EDUCACION TECNOLOGICA INDUSTRIAL",
+					"issueDate": null,
+					"laborTraining": "TECNICO - PROGRAMACION",
+					"lastName": "LOPEZ RUIZ",
+					"level": "IEMS",
+					"periodEnd": "2021",
+					"periodStart": "2018",
+					"registrationDate": "2021-07-15",
+					"status": "Vigente",
+					"studyType": "EDUCACION MEDIA SUPERIOR"
+				},
+				"signature": {
+					"dateTime": "October 20, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409 (nombre)",
+			"body": {
+				"code": "Conflict",
+				"message": "name_mismatch"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 (folio faltante)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "\"folio\" is required"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409 (no disponible)",
+			"body": {
+				"code": "Conflict",
+				"message": "Endpoint_out_of_service"
+			}
+		}
+	]}
+/>
 
 Valida un certificado electrónico de estudios mexicano por folio contra el registro oficial de certificados. Opcionalmente envía `fullName` o `curp` para confirmar que el certificado pertenece a esa persona. Cuando se envían ambos, gana `curp`. Una discrepancia responde **409** `name_mismatch`.
 
 Esto comprueba el registro del certificado. No prueba la identidad por sí solo. Para el registro civil por CURP, consulta [Ciudadano mexicano (CURP)](/identity/mexico). Para una cédula profesional, consulta [Cédula profesional](/identity/mexico-cedula-profesional).
 
 ## API reference
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/mx/siged/certificado
-```
-
-Una coincidencia devuelve `folio`, `fullName`, `status`, `certificateType`, `career`, `institution`, `level`, `studyType`, `average`, `averageText`, `periodStart`, `periodEnd`, `registrationDate`, `laborTraining`, `federalEntity` e `issueDate`. Los campos vacíos son `null`.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `folio` | string | Sí | Folio impreso en el certificado electrónico. De 4 a 64 caracteres. | `SIGED10000001` |
-| `fullName` | string | No | Nombre completo esperado. Una discrepancia responde 409 `name_mismatch`. Se ignora cuando también se envía `curp`. De 3 a 160 caracteres. | `Ana Lopez Ruiz` |
-| `curp` | string | No | CURP de la persona. Cuando se envía, prevalece sobre `fullName`. De 17 a 18 caracteres. | `LOPE900501HDFGRN01` |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/siged/certificado", {
-  params: {
-    folio: "SIGED10000001",
-    fullName: "Ana Lopez Ruiz",
-  },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/siged/certificado"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"folio": "SIGED10000001", "fullName": "Ana Lopez Ruiz"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-Para comprobar al titular por CURP, envía `folio` y `curp` y omite `fullName`.
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "average": "9.1",
-    "averageText": "NUEVE PUNTO UNO",
-    "career": "BACHILLERATO TECNOLOGICO",
-    "certificateType": "CERTIFICADO DE TERMINACION DE ESTUDIOS",
-    "federalEntity": null,
-    "firstName": "ANA",
-    "folio": "SIGED10000001",
-    "fullName": "ANA LOPEZ RUIZ",
-    "institution": "DIRECCION GENERAL DE EDUCACION TECNOLOGICA INDUSTRIAL",
-    "issueDate": null,
-    "laborTraining": "TECNICO - PROGRAMACION",
-    "lastName": "LOPEZ RUIZ",
-    "level": "IEMS",
-    "periodEnd": "2021",
-    "periodStart": "2018",
-    "registrationDate": "2021-07-15",
-    "status": "Vigente",
-    "studyType": "EDUCACION MEDIA SUPERIOR"
-  },
-  "signature": {
-    "dateTime": "October 20, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409 (nombre)">
-
-```json
-{
-  "code": "Conflict",
-  "message": "name_mismatch"
-}
-```
-
-  </TabItem>
-  <TabItem value="409-missing" label="409 (folio faltante)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "\"folio\" is required"
-}
-```
-
-  </TabItem>
-  <TabItem value="409-down" label="409 (no disponible)">
-
-```json
-{
-  "code": "Conflict",
-  "message": "Endpoint_out_of_service"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notes
 
@@ -181,3 +160,16 @@ Para comprobar al titular por CURP, envía `folio` y `curp` y omite `fullName`.
 - Un `folio` ausente responde **409** `MissingParameter`.
 - Cuando no se puede alcanzar el registro, la respuesta es **409** `Endpoint_out_of_service`. Reintenta más tarde.
 - Relacionado: [Ciudadano mexicano (CURP)](/identity/mexico), [Cédula profesional](/identity/mexico-cedula-profesional), [Licencia de profesionista de salud](/identity/mexico-health-worker).
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/siged/certificado
+```
+
+- Query params: `folio`, `fullName`, `curp`
+
+</details>

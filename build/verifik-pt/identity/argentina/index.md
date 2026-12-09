@@ -3,135 +3,36 @@
 > Valide a identidade de pessoas na Argentina com a API KYC da Verifik. Conecte-se a fontes oficiais e verifique dados pessoais em segundos.
 > Canonical docs: https://docs.verifik.co/verifik-pt/identity/argentina/
 
-A API de verificação de identidade da Verifik permite autenticar cidadãos argentinos usando dados governamentais oficiais. Foi projetada para automatizar seus processos de KYC (*Know Your Customer*), prevenir fraudes e garantir o cumprimento de todos os requisitos regulatórios.
+### Endpoint
 
-Construímos esta integração para empresas que precisam confirmar de forma rápida, segura e automatizada a verdadeira identidade de usuários, funcionários ou clientes.
+**GET** `https://api.verifik.co/v2/ar/cedula`
 
-## O que esta API valida?
+Verifique uma identidade argentina usando documentType DNIAR e documentNumber. Retorna campos de identidade para KYC e conformidade.
 
-Nossa API conecta-se diretamente aos registros oficiais para validar:
+### Headers
 
--   **Nome completo e número DNI**: suporta o *Documento Nacional de Identidad* (DNI).
--   **Correspondência de identidade**: confirma que o nome informado corresponde ao número DNI.
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-Ao validar esses elementos, você pode confiar que a pessoa é real e possui um documento válido, reduzindo significativamente os riscos de personificação e fraude.
+### Query Parameters
 
-## Referência da API
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Tipo de documento. Valor permitido: DNIAR. |
+| `documentNumber` | `string` | Yes | — | Número do documento sem espaços. Example: `123456789`. |
 
-### Ponto de acesso
+### Example Query
 
-```
-GET https://api.verifik.co/v2/ar/cedula
-```
-
-Verifique uma identidade argentina usando **`documentType`** `DNIAR` e **`documentNumber`**. Retorna campos de identidade para **KYC** e **conformidade**.
-
-### Cabeçalhos
-
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parâmetros
-
-| Nome             | Tipo   | Obrigatório | Descrição                                  |
-| ---------------- | ------ | ---- | ------------------------------------------ |
-| `documentType`   | string | Sim | Tipo de documento. Valor permitido: `DNIAR`. |
-| `documentNumber` | string | Sim | Número do documento sem espaços.           |
-
-### Requisição
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/ar/cedula',
-  params: {documentType: 'DNIAR', documentNumber: '123456789'},
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'jwt <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "DNIAR",
+  "documentNumber": "123456789"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "JWT token"
-}
-
-conn.request("GET", "/v2/ar/cedula?documentType=DNIAR&documentNumber=123456789", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/ar/cedula?documentType=DNIAR&documentNumber=123456789', [
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'JWT token',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-#### Swift
-
-```swift
-import Foundation
-
-let headers = [
-  "Accept": "application/json",
-  "Authorization": "JWT token"
-]
-
-let request = NSMutableURLRequest(url: NSURL(string: "https://api.verifik.co/v2/ar/cedula?documentType=DNIAR&documentNumber=123456789")! as URL,
-                                        cachePolicy: .useProtocolCachePolicy,
-                                    timeoutInterval: 10.0)
-request.httpMethod = "GET"
-request.allHTTPHeaderFields = headers
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
-```
-
-### Resposta
+### Sample Responses
 
 #### 200
 
@@ -159,8 +60,8 @@ dataTask.resume()
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -168,8 +69,8 @@ dataTask.resume()
 
 ```json
 {
-    "code": "MissingParameter",
-    "message": "missing documentType\n. missing documentNumber\n"
+  "code": "MissingParameter",
+  "message": "missing documentType\n. missing documentNumber\n"
 }
 ```
 
@@ -177,12 +78,23 @@ dataTask.resume()
 
 ```json
 {
-    "code": "MissingParameter",
-    "message": "documentType must be one of: [DNIAR]"
+  "code": "MissingParameter",
+  "message": "documentType must be one of: [DNIAR]"
 }
 ```
 
----
+A API de verificação de identidade da Verifik permite autenticar cidadãos argentinos usando dados governamentais oficiais. Foi projetada para automatizar seus processos de KYC (*Know Your Customer*), prevenir fraudes e garantir o cumprimento de todos os requisitos regulatórios.
+
+Construímos esta integração para empresas que precisam confirmar de forma rápida, segura e automatizada a verdadeira identidade de usuários, funcionários ou clientes.
+
+## O que esta API valida?
+
+Nossa API conecta-se diretamente aos registros oficiais para validar:
+
+-   **Nome completo e número DNI**: suporta o *Documento Nacional de Identidad* (DNI).
+-   **Correspondência de identidade**: confirma que o nome informado corresponde ao número DNI.
+
+Ao validar esses elementos, você pode confiar que a pessoa é real e possui um documento válido, reduzindo significativamente os riscos de personificação e fraude.
 
 ## Casos de uso comuns
 
@@ -212,3 +124,13 @@ Nosso serviço é monitorado 24/7 e oferece controles de acesso baseados em fun�
 
 A Verifik é uma plataforma líder em verificação de identidade, conformidade e prevenção a fraudes na América Latina.
 Nossas APIs automatizam processos de KYC, KYB, AML e validação biométrica, conectando empresas a fontes oficiais na Colômbia, México, Peru, Chile, Uruguai, Argentina e além.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/cedula
+```
+
+- Query params: `documentType`, `documentNumber`

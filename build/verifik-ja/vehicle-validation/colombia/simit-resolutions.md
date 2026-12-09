@@ -1,63 +1,38 @@
 # SIMIT — 決議
 
 > SIMIT 交通違反決議照会サービス。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/simit-resolutions/
-### エンドポイント
 
-```
-https://api.verifik.co/v2/co/simit/resoluciones
-```
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/co/simit/resoluciones`
 
 SIMIT 決議サービスは、コロンビアの特定の個人または法人に対する交通違反決議の詳細情報を提供します。本サービスは、違反者の氏名、決議のステータス、決議日、未払額などのデータを返します。
 
-### ヘッダー
+### Headers
 
-| 名前 | 値 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### パラメーター
+### Query Parameters
 
-| 名前 | 型 | 必須 | 説明 |
-| --- | --- | --- | --- |
-| `documentType` | string | はい | 文書タイプ。許可される値: `CC`, `PA`, `CE`, `TI`, `RC`。                              |
-| `documentNumber` | string | はい | 照会する文書番号。スペースやドットを含めずに入力してください。                          |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 文書タイプ。許可される値: CC, PA, CE, TI, RC。 |
+| `documentNumber` | `string` | Yes | — | 照会する文書番号。スペースやドットを含めずに入力してください。 Example: `123456789`. |
 
-### リクエスト
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/simit/resoluciones", {
-  params: {
-    documentType: "CC",
-    documentNumber: "123456789"
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/simit/resoluciones"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200
 
@@ -77,7 +52,10 @@ print(r.json())
       }
     ]
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "March 3, 2022 4:09 PM"}
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "March 3, 2022 4:09 PM"
+  }
 }
 ```
 
@@ -85,8 +63,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -105,3 +83,13 @@ print(r.json())
 - ステータス "Pendiente de pago" は、決議の支払が未払いであることを示します。
 - 決議番号は、特定の行政決定を追跡するために使用されます。
 - 金額はコロンビアペソ（COP）で表示されます。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/simit/resoluciones
+```
+
+- Query params: `documentType`, `documentNumber`

@@ -1,122 +1,40 @@
 # Colombian Citizen with Extra Data
 
 > Access detailed information about Colombian citizens using their government-issued ID with extended private data
-
 > Canonical docs: https://docs.verifik.co/identity-validation/colombia/colombian-citizen-with-extra-data/
+
 ### Endpoint
 
-```
-https://api.verifik.co/v2/co/cedula/extra
-```
+**GET** `https://api.verifik.co/v2/co/cedula/extra`
 
 Access detailed information about a Colombian citizen using their government-issued ID (Cédula de Ciudadanía). This API endpoint provides core details—full name, first name, last name, and ID number—along with extended private data, including date of birth, gender, and living status, for enhanced identity verification.
 
-#### Key Use Case
-
-Designed for businesses requiring in-depth identity checks for advanced KYC processes, fraud detection, or compliance in Colombia. Use responsibly due to the sensitive nature of the data returned.
-
-**Note:** This endpoint is exclusive to Colombian ID documents (Cédula de Ciudadanía). For other countries or document types, please refer to our alternative validation services.
-
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
 ### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `documentType` | String | True | Type of document. Valid parameter: CC. | `CC` |
-| `documentNumber` | String | True | Document number of the person to consult, without spaces or periods. | `123456789` |
-| `date` | String | True | Document issue date. Valid format: DD/MM/YYYY. | `10/10/2020` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `String` | Yes | — | Type of document. Valid parameter: CC. |
+| `documentNumber` | `String` | Yes | — | Document number of the person to consult, without spaces or periods. Example: `123456789`. |
+| `date` | `String` | Yes | — | Document issue date. Valid format: DD/MM/YYYY. Example: `10/10/2020`. |
 
-### Request
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/co/cedula/extra',
-  params: {documentType: 'CC', documentNumber: '123456789', date: '10/10/2020'},
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789",
+  "date": "10/10/2020"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/co/cedula/extra?documentType=CC&documentNumber=123456789&date=10/10/2020", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/co/cedula/extra?documentType=CC&documentNumber=123456789&date=10%2F10%2F2020")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/co/cedula/extra?documentType=CC&documentNumber=123456789&date=10/10/2020');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-$request->setBody('');
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -152,8 +70,8 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -161,8 +79,8 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-    "code": "MissingParameter",
-    "message": "missing documentType\n. missing documentNumber\n"
+  "code": "MissingParameter",
+  "message": "missing documentType\n. missing documentNumber\n"
 }
 ```
 
@@ -170,8 +88,8 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-    "code": "MissingParameter",
-    "message": "documentType must be one of: [CC]"
+  "code": "MissingParameter",
+  "message": "documentType must be one of: [CC]"
 }
 ```
 
@@ -179,10 +97,16 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-    "code": "MissingParameter",
-    "message": "date format required: DD/MM/YYYY\n"
+  "code": "MissingParameter",
+  "message": "date format required: DD/MM/YYYY\n"
 }
 ```
+
+#### Key Use Case
+
+Designed for businesses requiring in-depth identity checks for advanced KYC processes, fraud detection, or compliance in Colombia. Use responsibly due to the sensitive nature of the data returned.
+
+**Note:** This endpoint is exclusive to Colombian ID documents (Cédula de Ciudadanía). For other countries or document types, please refer to our alternative validation services.
 
 ### Notes
 
@@ -190,3 +114,13 @@ catch(HTTP_Request2_Exception $e) {
 - Only `CC` (Cédula de Ciudadanía) document type is supported
 - Returns sensitive personal information including date of birth, gender, and living status
 - Use responsibly and ensure compliance with data protection regulations
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cedula/extra
+```
+
+- Query params: `documentType`, `documentNumber`, `date`

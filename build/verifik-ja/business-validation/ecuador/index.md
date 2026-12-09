@@ -3,112 +3,36 @@
 > Verifik の KYB API を使用してエクアドル企業を検証します。公式ソースに直接接続し、企業データを数秒で確認できます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/business-validation/ecuador/
 
-Verifik の法人検証 API は、公的な政府データを利用してエクアドルの企業を認証します。KYB（Know Your Business）プロセスの効率化、不正防止、規制要件への対応を支援します。
+### Endpoint
 
-企業、パートナー、ベンダーの正当性を迅速・安全・自動で確認する必要があるビジネス向けに構築されています。
+**GET** `https://api.verifik.co/v3/ec/company`
 
-## この API は何を検証しますか？
+documentType RUCEC と documentNumber（13 桁・区切りなし）でエクアドル法人を照会します。経済活動、制度、法定代理人など登記ベースのフィールドを返し、KYB、取引先審査、コンプライアンスに利用できます。
 
-本 API は公式記録と直接接続し、以下を検証します。
+### Headers
 
--   **商号・RUCEC**: *Registro Único de Contribuyentes del Ecuador*（RUCEC）に対応します。
--   **企業情報**: 商号、ステータス、納税者種別、制度、主要経済活動、会計・源泉徴収フラグ、納税者日付、法定代理人を返します。
--   **企業の一致**: 入力情報が RUCEC 番号と一致するかを確認します。
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-これらを検証することで、不正リスクの低減とコンプライアンス運用を支援できます。
+### Query Parameters
 
-## API リファレンス
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 書類種別。許可値: RUCEC。 |
+| `documentNumber` | `string` | Yes | — | スペースやピリオドなしの 13 桁 RUCEC。 Example: `1793197955001`. |
 
-### エンドポイント
+### Example Query
 
-```
-GET https://api.verifik.co/v3/ec/company
-```
-
-**`documentType`** `RUCEC` と **`documentNumber`**（13 桁・区切りなし）でエクアドル法人を照会します。経済活動、制度、法定代理人など登記ベースのフィールドを返し、**KYB**、**取引先審査**、**コンプライアンス**に利用できます。
-
-### ヘッダー（Headers）
-
-| 名前           | 値                  |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
-
-### パラメータ（Parameters）
-
-| 名前             | 型     | 必須 | 説明                                           | 例              |
-| ---------------- | ------ | ---- | ---------------------------------------------- | --------------- |
-| `documentType`   | string | はい | 書類種別。許可値: `RUCEC`。                    | `RUCEC`         |
-| `documentNumber` | string | はい | スペースやピリオドなしの 13 桁 RUCEC。         | `1793197955001` |
-
-### リクエスト（Request）
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v3/ec/company", {
-  params: { documentType: "RUCEC", documentNumber: "1793197955001" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v3/ec/company");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentType" => "RUCEC",
-    "documentNumber" => "1793197955001"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v3/ec/company?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v3/ec/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "RUCEC", "documentNumber": "1793197955001"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v3/ec/company?documentType=RUCEC&documentNumber=1793197955001"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
+```json
+{
+  "documentType": "RUCEC",
+  "documentNumber": "1793197955001"
 }
 ```
 
-### レスポンス（Response）
+### Sample Responses
 
 #### 200
 
@@ -169,6 +93,8 @@ func main() {
 }
 ```
 
+#### 409 (2)
+
 ```json
 {
   "code": "MissingParameter",
@@ -185,14 +111,21 @@ func main() {
 }
 ```
 
-#### 500
+Verifik の法人検証 API は、公的な政府データを利用してエクアドルの企業を認証します。KYB（Know Your Business）プロセスの効率化、不正防止、規制要件への対応を支援します。
 
-```json
-{
-  "code": "InternalServerError",
-  "message": "Server error."
-}
-```
+企業、パートナー、ベンダーの正当性を迅速・安全・自動で確認する必要があるビジネス向けに構築されています。
+
+## この API は何を検証しますか？
+
+本 API は公式記録と直接接続し、以下を検証します。
+
+-   **商号・RUCEC**: *Registro Único de Contribuyentes del Ecuador*（RUCEC）に対応します。
+-   **企業情報**: 商号、ステータス、納税者種別、制度、主要経済活動、会計・源泉徴収フラグ、納税者日付、法定代理人を返します。
+-   **企業の一致**: 入力情報が RUCEC 番号と一致するかを確認します。
+
+これらを検証することで、不正リスクの低減とコンプライアンス運用を支援できます。
+
+## API リファレンス
 
 ### Notes
 
@@ -231,3 +164,13 @@ func main() {
 
 Verifik は、ラテンアメリカ全域における本人確認、コンプライアンス、不正防止のリーディングプラットフォームです。
 当社の API は KYC、KYB、AML、生体認証プロセスを自動化し、コロンビア、メキシコ、ペルー、チリ、エクアドル、アルゼンチン、ブラジルなどの公式データソースと企業を接続します。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/ec/company
+```
+
+- Query params: `documentType`, `documentNumber`

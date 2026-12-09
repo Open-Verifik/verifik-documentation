@@ -3,71 +3,36 @@
 > Verifik의 KYB API로 멕시코 기업을 검증합니다. 공식 출처와 직접 연결되어 수 초 내에 기업 데이터를 확인합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/business-validation/mexican-companies/
 
-Verifik의 기업 검증 API는 정부 공식 데이터를 활용해 멕시코 기업의 진위를 확인할 수 있도록 합니다. KYB(Know Your Business) 절차를 자동화하고 사기를 방지하며 규제 요구사항을 손쉽게 충족할 수 있도록 설계되었습니다.
+### Endpoint
 
-기업, 파트너, 공급업체의 적법성을 빠르고 안전하게 자동으로 확인해야 하는 비즈니스를 위해 만들어졌습니다.
+**GET** `https://api.verifik.co/v2/mx/company`
 
-## 이 API는 무엇을 검증합니까?
+본 엔드포인트는 멕시코 법인을 FME(*Folio Mercantil Electrónico*) 식별자로 조회합니다. documentType=FME와 documentNumber를 사용해 GET 요청을 보내면, 정부 상업 등기소에서 제공하는 법인명, 도시 등 공식 등록 정보를 받아볼 수 있습니다.
 
-당사의 API는 공식 기록과 직접 연결되어 다음을 검증합니다.
+### Headers
 
--   **회사명 및 FME 번호**: *Folio Mercantil Electrónico*(FME)를 지원합니다.
--   **기업 정보**: 회사명, 도시, 등록 정보를 반환합니다.
--   **회사 일치 여부**: 입력된 기업 정보가 FME 번호와 일치하는지 확인합니다.
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-이러한 항목을 검증함으로써 거래 상대 기업이 실재하며 정상 등록된 기업임을 확신할 수 있고, 사기 위험을 크게 낮추는 동시에 컴플라이언스를 확보할 수 있습니다.
+### Query Parameters
 
-## API 레퍼런스
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 문서 종류. 허용 값: FME. |
+| `documentNumber` | `string` | Yes | — | FME 식별자(예: N-2021007002). |
 
-### 엔드포인트
+### Example Query
 
-```
-https://api.verifik.co/v2/mx/company
-```
-
-본 엔드포인트는 멕시코 법인을 **FME**(*Folio Mercantil Electrónico*) 식별자로 조회합니다. `documentType=FME`와 `documentNumber`를 사용해 GET 요청을 보내면, 정부 상업 등기소에서 제공하는 법인명, 도시 등 공식 등록 정보를 받아볼 수 있습니다.
-
-### 헤더(Headers)
-
-| 이름           | 값                  |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
-
-### 매개변수(Parameters)
-
-| 이름             | 형식    | 필수 | 설명                                       |
-| ---------------- | ------- | ---- | ------------------------------------------ |
-| `documentType`   | string  | 예   | 문서 종류. 허용 값: `FME`.                 |
-| `documentNumber` | string  | 예   | FME 식별자(예: `N-2021007002`).            |
-
-### 요청(Request)
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/company", {
-  params: { documentType: "FME", documentNumber: "N-2021007002" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "documentType": "FME",
+  "documentNumber": "N-2021007002"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "FME", "documentNumber": "N-2021007002"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### 응답(Response)
+### Sample Responses
 
 #### 200
 
@@ -122,8 +87,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -135,12 +100,18 @@ print(r.json())
   "message": "documentType must be one of: [FME]"
 }
 ```
+
+#### 409 (2)
+
 ```json
 {
   "code": "MissingParameter",
   "message": "missing documentNumber\n"
 }
 ```
+
+#### 409 (3)
+
 ```json
 {
   "code": "MissingParameter",
@@ -148,14 +119,21 @@ print(r.json())
 }
 ```
 
-#### 500
+Verifik의 기업 검증 API는 정부 공식 데이터를 활용해 멕시코 기업의 진위를 확인할 수 있도록 합니다. KYB(Know Your Business) 절차를 자동화하고 사기를 방지하며 규제 요구사항을 손쉽게 충족할 수 있도록 설계되었습니다.
 
-```json
-{
-  "code": "InternalServerError",
-  "message": "Server error."
-}
-```
+기업, 파트너, 공급업체의 적법성을 빠르고 안전하게 자동으로 확인해야 하는 비즈니스를 위해 만들어졌습니다.
+
+## 이 API는 무엇을 검증합니까?
+
+당사의 API는 공식 기록과 직접 연결되어 다음을 검증합니다.
+
+-   **회사명 및 FME 번호**: *Folio Mercantil Electrónico*(FME)를 지원합니다.
+-   **기업 정보**: 회사명, 도시, 등록 정보를 반환합니다.
+-   **회사 일치 여부**: 입력된 기업 정보가 FME 번호와 일치하는지 확인합니다.
+
+이러한 항목을 검증함으로써 거래 상대 기업이 실재하며 정상 등록된 기업임을 확신할 수 있고, 사기 위험을 크게 낮추는 동시에 컴플라이언스를 확보할 수 있습니다.
+
+## API 레퍼런스
 
 ### 비고
 
@@ -191,3 +169,13 @@ Verifik은 데이터 안전을 최우선으로 합니다. 고급 암호화(HTTPS
 
 Verifik은 라틴아메리카 전역에서 신원 확인, 컴플라이언스, 사기 예방을 제공하는 선도적인 플랫폼입니다.
 저희 API는 KYC, KYB, AML, 생체 인증 절차를 자동화하며, 콜롬비아, 멕시코, 페루, 칠레, 우루과이, 아르헨티나, 브라질 및 그 외 지역의 공식 데이터 소스와 비즈니스를 연결합니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/company
+```
+
+- Query params: `documentType`, `documentNumber`

@@ -3,111 +3,37 @@
 > 에스토니아 법인 등기 조회는 공식 사업자 등록부에서 법인을 확인합니다. 법인 등록번호 또는 납세 식별자(Registrikood / EE_VAT)를 `documentNumber`로 보내세요. KYB 온보딩, 공급업체 실사, 거래 상대 심사에 사용합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/business-validation/estonia-company-lookup/
 
-**에스토니아 법인 등기 조회**는 공식 사업자 등록부에서 법인을 확인합니다. 법인 등록번호 또는 납세 식별자(Registrikood / EE_VAT)를 `documentNumber`로 보내세요. KYB 온보딩, 공급업체 실사, 거래 상대 심사에 사용합니다.
+### Endpoint
 
-`documentNumber`는 필수입니다. `documentType`은 선택입니다. 보낼 때는 식별자 종류(예: `REGKOOD`)를 지정해 번호가 여러 개인 국가를 구분합니다.
+**GET** `https://api.verifik.co/v2/ee/company`
 
-## 등록부가 반환하는 항목
+documentNumber와 선택적 documentType으로 에스토니아 공식 사업자 등록부를 조회합니다. 성공 응답에는 법적 상호, 등록 상태, 설립일, 납세 식별자(Registrikood / EE_VAT), 등록 주소가 포함됩니다. KYB 온보딩 또는 공급업체 실사에서 사용하세요. 아래 예시는 그 필드를 보여 줍니다. status 문구를 포함한 실제 값은 등록부에서 옵니다.
 
-- 법적 상호
-- 등록 상태
-- 설립일
-- 납세 또는 등록 식별자
-- 등록 주소
+### Headers
 
-## 사용 사례
-
-- 첫 지급 전에 에스토니아의 공급업체 또는 거래 상대를 온보딩합니다.
-- 계약서나 청구서에 적힌 법적 상호와 등록 상태를 확인합니다.
-- KYB 파일에 설립일, 납세 식별자, 등록 주소를 수집합니다.
-
----
-
-## API 레퍼런스
-
-### 엔드포인트
-
-```http
-GET https://api.verifik.co/v2/ee/company
-```
-
-`documentNumber`와 선택적 `documentType`으로 에스토니아 공식 사업자 등록부를 조회합니다. 성공 응답에는 법적 상호, 등록 상태, 설립일, 납세 식별자(Registrikood / EE_VAT), 등록 주소가 포함됩니다. KYB 온보딩 또는 공급업체 실사에서 사용하세요. 아래 예시는 그 필드를 보여 줍니다. `status` 문구를 포함한 실제 값은 등록부에서 옵니다.
-
-### 헤더
-
-| 이름 | 값 | 설명 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | 요청 형식 |
-| Accept | `application/json` | 응답 형식 |
-| Authorization | `Bearer <your_token>` | 고객 JWT 인증 토큰 |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <yourtoken>` | Yes |
 
-### 매개변수
+### Query Parameters
 
-| 이름 | 유형 | 필수 | 예시 | 설명 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **예** | `10000018` | 공식 법인 등록번호 또는 납세 식별자(Registrikood / EE_VAT). |
-| `documentType` | string | 아니요 | `REGKOOD` | 법인 문서 유형 또는 등록부 접두사. 예: `REGKOOD`, `EE_VAT`. 공식 번호만 보내려면 생략하세요. |
+| `documentNumber` | `string` | Yes | — | 공식 법인 등록번호 또는 납세 식별자(Registrikood / EE_VAT). Example: `10000018`. |
+| `documentType` | `string` | No | — | 법인 문서 유형 또는 등록부 접두사. 예: REGKOOD, EE_VAT. 공식 번호만 보내려면 생략하세요. |
 
----
+### Example Query
 
-### 요청
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/ee/company",
-  params: {
-    documentType: "REGKOOD",
-    documentNumber: "10000018",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "REGKOOD",
+  "documentNumber": "10000018"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/ee/company"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "REGKOOD",
-    "documentNumber": "10000018",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/ee/company?documentType=REGKOOD&documentNumber=10000018" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### 응답
+### Sample Responses
 
 #### 200 (기록 있음)
 
@@ -170,7 +96,27 @@ curl -X GET "https://api.verifik.co/v2/ee/company?documentType=REGKOOD&documentN
 }
 ```
 
+**에스토니아 법인 등기 조회**는 공식 사업자 등록부에서 법인을 확인합니다. 법인 등록번호 또는 납세 식별자(Registrikood / EE_VAT)를 `documentNumber`로 보내세요. KYB 온보딩, 공급업체 실사, 거래 상대 심사에 사용합니다.
+
+`documentNumber`는 필수입니다. `documentType`은 선택입니다. 보낼 때는 식별자 종류(예: `REGKOOD`)를 지정해 번호가 여러 개인 국가를 구분합니다.
+
+## 등록부가 반환하는 항목
+
+- 법적 상호
+- 등록 상태
+- 설립일
+- 납세 또는 등록 식별자
+- 등록 주소
+
+## 사용 사례
+
+- 첫 지급 전에 에스토니아의 공급업체 또는 거래 상대를 온보딩합니다.
+- 계약서나 청구서에 적힌 법적 상호와 등록 상태를 확인합니다.
+- KYB 파일에 설립일, 납세 식별자, 등록 주소를 수집합니다.
+
 ---
+
+## API 레퍼런스
 
 ### 참고
 
@@ -193,3 +139,13 @@ curl -X GET "https://api.verifik.co/v2/ee/company?documentType=REGKOOD&documentN
 | **알 수 없는 번호** | `documentNumber: "000000000"` | 등록부에 해당 번호가 없으면 404 `NotFound`. |
 
 bearer 토큰이 없거나 거부되면 401.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ee/company
+```
+
+- Query params: `documentNumber`, `documentType`

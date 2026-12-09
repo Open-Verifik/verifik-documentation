@@ -3,106 +3,36 @@
 > 身元番号で CPAE の経営学専門証を照会します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/colombia-cpae-license/
 
-**CPAE 免許**照会は Consejo Profesional de Administración de Empresas を読みます。`documentNumber` は必須です。任意の `documentType` は `CC`、`CE`、`TI`、`PEP`、`PPT` を受けます。一致すると氏名、職種、登録と有効の有無を返します。
-
-## 応答に含まれる項目
-
-- `fullName` と `profession`
-- `entity` — CPAE
-- `status`、`isRegistered`、`isActive`
-
-## 用途
-
-- 採用時に経営学の資格証を確認します。
-- 資格証がまだ有効か確認します。
-- KYC ファイルに CPAE の職種文言を保存します。
-
----
-
-## API リファレンス
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/cpae
-```
+**GET** `https://api.verifik.co/v2/co/cpae`
 
-応答には `fullName`、`profession`、`entity`、`status`、`isRegistered`、`isActive` があります。不明な番号は 404 `NotFound` です。
+応答には fullName、profession、entity、status、isRegistered、isActive があります。不明な番号は 404 NotFound です。
 
 ### Headers
 
-| 名前 | 値 | 説明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | リクエスト形式 |
-| Accept | `application/json` | レスポンス形式 |
-| Authorization | `Bearer <token>` | クライアント JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 名前 | 型 | 必須 | 例 | 説明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **はい** | `80123456` | コロンビアの身分番号。5文字から15文字。`documentType` は `CC`、`CE`、`TI`、`PEP`、`PPT` です。 |
+| `documentNumber` | `string` | Yes | — | コロンビアの身分番号。5文字から15文字。documentType は CC、CE、TI、PEP、PPT です。 Example: `80123456`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/cpae",
-  params: {
-    documentType: "CC",
-    documentNumber: "52987654",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "52987654"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/cpae"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "CC",
-    "documentNumber": "52987654",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/cpae?documentType=CC&documentNumber=52987654" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (レコードあり)
 
@@ -161,7 +91,23 @@ curl -X GET "https://api.verifik.co/v2/co/cpae?documentType=CC&documentNumber=52
 }
 ```
 
+**CPAE 免許**照会は Consejo Profesional de Administración de Empresas を読みます。`documentNumber` は必須です。任意の `documentType` は `CC`、`CE`、`TI`、`PEP`、`PPT` を受けます。一致すると氏名、職種、登録と有効の有無を返します。
+
+## 応答に含まれる項目
+
+- `fullName` と `profession`
+- `entity` — CPAE
+- `status`、`isRegistered`、`isActive`
+
+## 用途
+
+- 採用時に経営学の資格証を確認します。
+- 資格証がまだ有効か確認します。
+- KYC ファイルに CPAE の職種文言を保存します。
+
 ---
+
+## API リファレンス
 
 ### 注意
 
@@ -183,3 +129,13 @@ curl -X GET "https://api.verifik.co/v2/co/cpae?documentType=CC&documentNumber=52
 | 不明な値 | `documentNumber: "000000000"` | CPAE に資格証が無いと 404 NotFound。 |
 
 401 when the bearer token is missing or rejected.
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cpae
+```
+
+- Query params: `documentNumber`

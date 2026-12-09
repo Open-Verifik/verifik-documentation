@@ -3,12 +3,12 @@
 > Deterministic mapping from each Verifik API endpoint path to its canonical documentation page, grouped by country and topic.
 > Canonical docs: https://docs.verifik.co/verifik-ko/reference/endpoint-doc-index/
 
-This page lists every Verifik API endpoint that has a canonical doc page (514 entries),
+This page lists every Verifik API endpoint that has a canonical doc page (529 entries),
 grouped by country or topic. Use it when you have a raw URL fragment (e.g. `v2/co/cedula`) and want to jump to the documentation.
 
 If the search bar didn't find your endpoint, this page lists every API path along with whitespace-tokenized aliases so it shows up regardless of how you typed the URL.
 
-_Last regenerated: 2026-12-09T21:13:23.505Z_
+_Last regenerated: 2026-12-09T22:38:28.540Z_
 
 ## Argentina
 
@@ -314,6 +314,7 @@ _Last regenerated: 2026-12-09T21:13:23.505Z_
 | `v2/mx/ine/ocr` | v2 mx ine ocr mx/ine/ocr /mx/ine/ocr api/mx/ine/ocr /api/mx/ine/ocr api mx ine ocr ine/ocr /ine/ocr api.verifik.co/v2/mx/ine/ocr https://api.verifik.co/v2/mx/ine/ocr GET v2/mx/ine/ocr GET /v2/mx/ine/ocr | [Mexico — INE OCR](/identity/mexico-ine-ocr) |
 | `v2/mx/issste/affiliation` | v2 mx issste affiliation mx/issste/affiliation /mx/issste/affiliation api/mx/issste/affiliation /api/mx/issste/affiliation api mx issste affiliation issste/affiliation /issste/affiliation api.verifik.co/v2/mx/issste/affiliation https://api.verifik.co/v2/mx/issste/affiliation GET v2/mx/issste/affiliation GET /v2/mx/issste/affiliation | [Mexico — ISSSTE Social Security Affiliation](/identity/mexico-issste) |
 | `v2/mx/politically-exposed-persons` | v2 mx politically-exposed-persons mx/politically-exposed-persons /mx/politically-exposed-persons api/mx/politically-exposed-persons /api/mx/politically-exposed-persons api mx politically-exposed-persons api.verifik.co/v2/mx/politically-exposed-persons https://api.verifik.co/v2/mx/politically-exposed-persons GET v2/mx/politically-exposed-persons GET /v2/mx/politically-exposed-persons | [Mexico — Politically Exposed Persons (PEP)](/background-check/mexico-politically-exposed-persons) |
+| `v2/mx/rfc` | v2 mx rfc mx/rfc /mx/rfc api/mx/rfc /api/mx/rfc api mx rfc api.verifik.co/v2/mx/rfc https://api.verifik.co/v2/mx/rfc GET v2/mx/rfc GET /v2/mx/rfc | [Mexico — RFC & Tax Compliance (CURP ↔ RFC)](/identity/mexico-rfc) |
 | `v2/mx/siged/certificado` | v2 mx siged certificado mx/siged/certificado /mx/siged/certificado api/mx/siged/certificado /api/mx/siged/certificado api mx siged certificado siged/certificado /siged/certificado api.verifik.co/v2/mx/siged/certificado https://api.verifik.co/v2/mx/siged/certificado GET v2/mx/siged/certificado GET /v2/mx/siged/certificado | [Mexico — Education Certificate (folio)](/identity/mexico-siged-certificado) |
 | `v2/mx/vehiculo/placa` | v2 mx vehiculo placa mx/vehiculo/placa /mx/vehiculo/placa api/mx/vehiculo/placa /api/mx/vehiculo/placa api mx vehiculo placa vehiculo/placa /vehiculo/placa api.verifik.co/v2/mx/vehiculo/placa https://api.verifik.co/v2/mx/vehiculo/placa GET v2/mx/vehiculo/placa GET /v2/mx/vehiculo/placa | [Mexico Vehicle by Plate](/vehicle-validation/mexico) |
 
@@ -524,6 +525,8 @@ _Last regenerated: 2026-12-09T21:13:23.505Z_
 
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
+| `v2/biometric-validations` | v2 biometric-validations biometric-validations /biometric-validations api/biometric-validations /api/biometric-validations api biometric-validations api.verifik.co/v2/biometric-validations https://api.verifik.co/v2/biometric-validations GET v2/biometric-validations GET /v2/biometric-validations | [Create a Biometric Validation](/resources/create-a-biometric-validation) |
+| `v2/biometric-validations/{id}` | v2/biometric-validations /v2/biometric-validations v2 biometric-validations biometric-validations /biometric-validations api/biometric-validations /api/biometric-validations api biometric-validations | [Delete a Biometric Validation](/resources/delete-a-biometric-validation) |
 | `v2/biometric-validations/app-login` | v2 biometric-validations app-login biometric-validations/app-login /biometric-validations/app-login api/biometric-validations/app-login /api/biometric-validations/app-login api biometric-validations app-login api.verifik.co/v2/biometric-validations/app-login https://api.verifik.co/v2/biometric-validations/app-login GET v2/biometric-validations/app-login GET /v2/biometric-validations/app-login | [Create an App Login Biometric Validation](/resources/create-an-app-login-biometric-validation) |
 | `v2/biometric-validations/app-registration` | v2 biometric-validations app-registration biometric-validations/app-registration /biometric-validations/app-registration api/biometric-validations/app-registration /api/biometric-validations/app-registration api biometric-validations app-registration api.verifik.co/v2/biometric-validations/app-registration https://api.verifik.co/v2/biometric-validations/app-registration GET v2/biometric-validations/app-registration GET /v2/biometric-validations/app-registration | [Create an App Registration Biometric Validation](/resources/app-registrations/create-an-app-registration-biometric-validation) |
 | `v2/biometric-validations/validate` | v2 biometric-validations validate biometric-validations/validate /biometric-validations/validate api/biometric-validations/validate /api/biometric-validations/validate api biometric-validations validate api.verifik.co/v2/biometric-validations/validate https://api.verifik.co/v2/biometric-validations/validate GET v2/biometric-validations/validate GET /v2/biometric-validations/validate | [Validate an App Login Biometric Validation](/resources/validate-an-app-login-biometric-validation) |
@@ -630,6 +633,20 @@ _Last regenerated: 2026-12-09T21:13:23.505Z_
 | `v2/communication/sms` | v2 communication sms communication/sms /communication/sms api/communication/sms /api/communication/sms api communication sms api.verifik.co/v2/communication/sms https://api.verifik.co/v2/communication/sms GET v2/communication/sms GET /v2/communication/sms | [SMS messaging](/communication/sms) |
 | `v2/communication/whatsapp` | v2 communication whatsapp communication/whatsapp /communication/whatsapp api/communication/whatsapp /api/communication/whatsapp api communication whatsapp api.verifik.co/v2/communication/whatsapp https://api.verifik.co/v2/communication/whatsapp GET v2/communication/whatsapp GET /v2/communication/whatsapp | [WhatsApp messaging](/communication/whatsapp) |
 
+## Cost Centers
+
+| Endpoint | Aliases | Page |
+| --- | --- | --- |
+| `v2/cost-centers` | v2 cost-centers cost-centers /cost-centers api/cost-centers /api/cost-centers api cost-centers api.verifik.co/v2/cost-centers https://api.verifik.co/v2/cost-centers GET v2/cost-centers GET /v2/cost-centers | [Create a Cost Center](/resources/create-a-cost-center) |
+| `v2/cost-centers/{id}` | v2/cost-centers /v2/cost-centers v2 cost-centers cost-centers /cost-centers api/cost-centers /api/cost-centers api cost-centers | [Deactivate a Cost Center](/resources/delete-a-cost-center) |
+
+## Credits
+
+| Endpoint | Aliases | Page |
+| --- | --- | --- |
+| `v2/credits` | v2 credits credits /credits api/credits /api/credits api credits api.verifik.co/v2/credits https://api.verifik.co/v2/credits GET v2/credits GET /v2/credits | [List All Credit Records](/resources/list-all-credit-records) |
+| `v2/credits/{id}` | v2/credits /v2/credits v2 credits credits /credits api/credits /api/credits api credits | [Retrieve a Credit Record](/resources/credits/retrieve-a-credit-record) |
+
 ## Crypto
 
 | Endpoint | Aliases | Page |
@@ -697,12 +714,16 @@ _Last regenerated: 2026-12-09T21:13:23.505Z_
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
 | `v2/document-liveness` | v2 document-liveness document-liveness /document-liveness api/document-liveness /api/document-liveness api document-liveness api.verifik.co/v2/document-liveness https://api.verifik.co/v2/document-liveness GET v2/document-liveness GET /v2/document-liveness | [Create a Document Liveness Validation](/resources/create-a-document-liveness) |
+| `v2/document-liveness/{id}` | v2/document-liveness /v2/document-liveness v2 document-liveness document-liveness /document-liveness api/document-liveness /api/document-liveness api document-liveness | [Delete a Document Liveness Validation](/resources/delete-a-document-liveness) |
 
 ## Document Validations
 
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
+| `v2/document-validations` | v2 document-validations document-validations /document-validations api/document-validations /api/document-validations api document-validations api.verifik.co/v2/document-validations https://api.verifik.co/v2/document-validations GET v2/document-validations GET /v2/document-validations | [Create a Document Validation](/resources/create-a-document-validation) |
+| `v2/document-validations/{id}` | v2/document-validations /v2/document-validations v2 document-validations document-validations /document-validations api/document-validations /api/document-validations api document-validations | [Delete a Document Validation](/resources/delete-a-document-validation) |
 | `v2/document-validations/{id}/files` | v2/document-validations/files /v2/document-validations/files v2 document-validations files document-validations/files /document-validations/files api/document-validations/files /api/document-validations/files api document-validations files | [Delete Document Files](/resources/data-retention/delete-document-validation-files) |
+| `v2/document-validations/{id}/validate` | v2/document-validations/validate /v2/document-validations/validate v2 document-validations validate document-validations/validate /document-validations/validate api/document-validations/validate /api/document-validations/validate api document-validations validate | [Create a Name Validation](/resources/create-a-name-validation) |
 | `v2/document-validations/app-registration` | v2 document-validations app-registration document-validations/app-registration /document-validations/app-registration api/document-validations/app-registration /api/document-validations/app-registration api document-validations app-registration api.verifik.co/v2/document-validations/app-registration https://api.verifik.co/v2/document-validations/app-registration GET v2/document-validations/app-registration GET /v2/document-validations/app-registration | [Create an App Registration Document Validation](/resources/app-registrations/create-an-app-registration-document-validation) |
 
 ## Dod Chinese Military Companies
@@ -1155,10 +1176,10 @@ _Last regenerated: 2026-12-09T21:13:23.505Z_
 
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
-| `v2/ocr/scan-agent` | v2 ocr scan-agent ocr/scan-agent /ocr/scan-agent api/ocr/scan-agent /api/ocr/scan-agent api ocr scan-agent api.verifik.co/v2/ocr/scan-agent https://api.verifik.co/v2/ocr/scan-agent GET v2/ocr/scan-agent GET /v2/ocr/scan-agent | [Scan Agent (SmartScan)](/ocr-engines/scan-agent) |
-| `v2/ocr/scan-gpt` | v2 ocr scan-gpt ocr/scan-gpt /ocr/scan-gpt api/ocr/scan-gpt /api/ocr/scan-gpt api ocr scan-gpt api.verifik.co/v2/ocr/scan-gpt https://api.verifik.co/v2/ocr/scan-gpt GET v2/ocr/scan-gpt GET /v2/ocr/scan-gpt | [Scan Agent](/ocr-engines/scan-gpt) |
+| `v2/ocr/scan-agent` | v2 ocr scan-agent ocr/scan-agent /ocr/scan-agent api/ocr/scan-agent /api/ocr/scan-agent api ocr scan-agent api.verifik.co/v2/ocr/scan-agent https://api.verifik.co/v2/ocr/scan-agent GET v2/ocr/scan-agent GET /v2/ocr/scan-agent | [Scan Agent](/ocr-engines/scan-agent) |
 | `v2/ocr/scan-prompt` | v2 ocr scan-prompt ocr/scan-prompt /ocr/scan-prompt api/ocr/scan-prompt /api/ocr/scan-prompt api ocr scan-prompt api.verifik.co/v2/ocr/scan-prompt https://api.verifik.co/v2/ocr/scan-prompt GET v2/ocr/scan-prompt GET /v2/ocr/scan-prompt | [Scan Prompt](/ocr-engines/scan-prompt) |
-| `v2/ocr/scan-prompt/template/:id` | v2 ocr scan-prompt template :id ocr/scan-prompt/template/:id /ocr/scan-prompt/template/:id api/ocr/scan-prompt/template/:id /api/ocr/scan-prompt/template/:id api ocr scan-prompt template :id scan-prompt/template/:id /scan-prompt/template/:id template/:id /template/:id api.verifik.co/v2/ocr/scan-prompt/template/:id https://api.verifik.co/v2/ocr/scan-prompt/template/:id GET v2/ocr/scan-prompt/template/:id GET /v2/ocr/scan-prompt/template/:id | [Delete a Scan Prompt Template](/ocr-engines/scan-prompt/delete-a-scan-prompt-template) |
+| `v2/ocr/scan-prompt/template` | v2 ocr scan-prompt template ocr/scan-prompt/template /ocr/scan-prompt/template api/ocr/scan-prompt/template /api/ocr/scan-prompt/template api ocr scan-prompt template scan-prompt/template /scan-prompt/template api.verifik.co/v2/ocr/scan-prompt/template https://api.verifik.co/v2/ocr/scan-prompt/template GET v2/ocr/scan-prompt/template GET /v2/ocr/scan-prompt/template | [Create a Scan Prompt Template](/ocr-engines/scan-prompt/create-a-scan-prompt-template) |
+| `v2/ocr/scan-prompt/template/{id}` | v2/ocr/scan-prompt/template /v2/ocr/scan-prompt/template v2 ocr scan-prompt template ocr/scan-prompt/template /ocr/scan-prompt/template api/ocr/scan-prompt/template /api/ocr/scan-prompt/template api ocr scan-prompt template scan-prompt/template /scan-prompt/template | [Delete a Scan Prompt Template](/ocr-engines/scan-prompt/delete-a-scan-prompt-template) |
 | `v2/ocr/scan-prompt/templates` | v2 ocr scan-prompt templates ocr/scan-prompt/templates /ocr/scan-prompt/templates api/ocr/scan-prompt/templates /api/ocr/scan-prompt/templates api ocr scan-prompt templates scan-prompt/templates /scan-prompt/templates api.verifik.co/v2/ocr/scan-prompt/templates https://api.verifik.co/v2/ocr/scan-prompt/templates GET v2/ocr/scan-prompt/templates GET /v2/ocr/scan-prompt/templates | [List of Scan Prompt Templates](/ocr-engines/scan-prompt/list-of-scan-prompt-templates) |
 
 ## Ofac
@@ -1400,6 +1421,13 @@ _Last regenerated: 2026-12-09T21:13:23.505Z_
 | --- | --- | --- |
 | `v2/spain-police-wanted` | v2 spain-police-wanted spain-police-wanted /spain-police-wanted api/spain-police-wanted /api/spain-police-wanted api spain-police-wanted api.verifik.co/v2/spain-police-wanted https://api.verifik.co/v2/spain-police-wanted GET v2/spain-police-wanted GET /v2/spain-police-wanted | [Spain National Police Most Wanted List](/background-check/international/spain-police-wanted) |
 
+## Support Tickets
+
+| Endpoint | Aliases | Page |
+| --- | --- | --- |
+| `v2/support-tickets` | v2 support-tickets support-tickets /support-tickets api/support-tickets /api/support-tickets api support-tickets api.verifik.co/v2/support-tickets https://api.verifik.co/v2/support-tickets GET v2/support-tickets GET /v2/support-tickets | [Create a Support Ticket](/resources/create-a-support-ticket) |
+| `v2/support-tickets/{id}` | v2/support-tickets /v2/support-tickets v2 support-tickets support-tickets /support-tickets api/support-tickets /api/support-tickets api support-tickets | [Retrieve a Support Ticket](/resources/retrieve-a-support-ticket) |
+
 ## Switzerland Finma Rulings
 
 | Endpoint | Aliases | Page |
@@ -1491,6 +1519,13 @@ _Last regenerated: 2026-12-09T21:13:23.505Z_
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
 | `v2/usage` | v2 usage usage /usage api/usage /api/usage api usage api.verifik.co/v2/usage https://api.verifik.co/v2/usage GET v2/usage GET /v2/usage | [Usage API](/resources/usage) |
+
+## Webhooks
+
+| Endpoint | Aliases | Page |
+| --- | --- | --- |
+| `v2/webhooks` | v2 webhooks webhooks /webhooks api/webhooks /api/webhooks api webhooks api.verifik.co/v2/webhooks https://api.verifik.co/v2/webhooks GET v2/webhooks GET /v2/webhooks | [Create a Webhook](/resources/create-a-webhook) |
+| `v2/webhooks/{id}` | v2/webhooks /v2/webhooks v2 webhooks webhooks /webhooks api/webhooks /api/webhooks api webhooks | [Delete a Webhook](/resources/delete-a-webhook) |
 
 ## World
 

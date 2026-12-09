@@ -1,57 +1,28 @@
 # Bogotá — Taxista por placa
 
 > Consulta dados do motorista de táxi registrado em Bogotá e da carta de operação pela placa do veículo.
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/bogota-taxi-drivers-by-plate/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/bogota/taxi-drivers/plate
-```
+**GET** `https://api.verifik.co/v2/co/bogota/taxi-drivers/plate`
 
-Retorna informações do motorista e da carta de operação de um táxi de Bogotá. Envie a **placa** do veículo como último **segmento de caminho** (por exemplo `…/plate/WMN482`), não como parâmetro de consulta. A placa deve ter 5–6 caracteres, sem espaços nem pontos.
+Retorna informações do motorista e da carta de operação de um táxi de Bogotá. Envie a placa do veículo como último segmento de caminho (por exemplo …/plate/WMN482), não como parâmetro de consulta. A placa deve ter 5–6 caracteres, sem espaços nem pontos.
 
-### Cabeçalhos
+### Headers
 
-| Nome | Valor |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parâmetros
+### Query Parameters
 
-| Nome | Tipo | Obrigatório | Descrição |
-| --- | --- | --- | --- |
-| `plate` | string | Sim | Segmento após `/plate/`. 5–6 caracteres; sem espaços ou pontos. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Segmento após /plate/. 5–6 caracteres; sem espaços ou pontos. |
 
-### Requisição
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/bogota/taxi-drivers/plate/WMN482", {
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/bogota/taxi-drivers/plate/WMN482"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-r = requests.get(url, headers=headers)
-print(r.json())
-```
-
-### Resposta
+### Sample Responses
 
 #### 200
 
@@ -164,3 +135,13 @@ print(r.json())
   "message": "missing plate\n"
 }
 ```
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/bogota/taxi-drivers/plate
+```
+
+- Query params: `plate`

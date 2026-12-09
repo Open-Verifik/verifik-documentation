@@ -3,60 +3,36 @@
 > GET /v2/ar/dnrec/antecedentes를 통해 PDF의 신청 코드(Solicitud)와 보안 코드(Cod. Segur.)로 아르헨티나 DNREC 범죄 경력 증명서를 확인합니다. 신원 정보와 공식 증명서에서 추출한 범죄 경력 진술을 반환합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/background-check/argentina-certificate-verify/
 
-## API 참조
+### Endpoint
 
-### 엔드포인트
+**GET** `https://api.verifik.co/v2/ar/dnrec/antecedentes`
 
-```
-GET https://api.verifik.co/v2/ar/dnrec/antecedentes
-```
+공식 PDF에 인쇄된 신청 코드(Solicitud)와 보안 코드(Cod. Segur.)를 사용하여 아르헨티나 DNREC 범죄 경력 증명서를 확인합니다.
 
-공식 PDF에 인쇄된 **신청 코드**(`Solicitud`)와 **보안 코드**(`Cod. Segur.`)를 사용하여 아르헨티나 **DNREC** 범죄 경력 증명서를 확인합니다.
+### Headers
 
-### 헤더 (Headers)
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| 이름           | 값                 |
-| -------------- | ------------------ |
-| Accept         | `application/json` |
-| Authorization  | `Bearer <token>`   |
+### Query Parameters
 
-### 매개변수
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `requestCode` | `string` | Yes | — | 신청 코드(Solicitud). 예: 02118499487. |
+| `securityCode` | `string` | Yes | — | 보안 코드(Cod. Segur.). 예: 371488F861. |
 
-| 이름            | 형식   | 필수   | 설명                                              |
-| --------------- | ------ | ------ | ------------------------------------------------- |
-| `requestCode`   | string | **예** | 신청 코드(`Solicitud`). 예: `02118499487`.         |
-| `securityCode`  | string | **예** | 보안 코드(`Cod. Segur.`). 예: `371488F861`.      |
+### Example Query
 
-### 요청 (Request)
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/ar/dnrec/antecedentes',
-  params: { requestCode: '02118499487', securityCode: '371488F861' },
-  headers: { Accept: 'application/json', Authorization: 'Bearer <토큰>' },
-};
-
-const { data } = await axios.request(options);
-console.log(data);
+```json
+{
+  "requestCode": "02118499487",
+  "securityCode": "371488F861"
+}
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {"Accept": "application/json", "Authorization": "Bearer <토큰>"}
-conn.request("GET", "/v2/ar/dnrec/antecedentes?requestCode=02118499487&securityCode=371488F861", headers=headers)
-print(conn.getresponse().read().decode("utf-8"))
-```
-
-### 응답 (Response)
+### Sample Responses
 
 #### 200
 
@@ -102,7 +78,19 @@ print(conn.getresponse().read().decode("utf-8"))
 }
 ```
 
+## API 참조
+
 ### 참고
 
 - 두 매개변수 모두 필수이며, 누락 시 **409** `MissingParameter`가 반환됩니다.
 - **샌드박스 모드**: `requestCode=02118499487`, `securityCode=371488F861`; `requestCode=90040401` → **404**.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/dnrec/antecedentes
+```
+
+- Query params: `requestCode`, `securityCode`

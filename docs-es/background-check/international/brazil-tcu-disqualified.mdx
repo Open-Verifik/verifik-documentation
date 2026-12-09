@@ -4,6 +4,7 @@ title: "Lista restrictiva — Inhabilitados del TCU de Brasil"
 description: "Criba la lista del TCU de Brasil de personas inhabilitadas para el servicio público."
 sidebar_label: "Lista restrictiva — Inhabilitados del TCU de Brasil"
 slug: "/background-check/international/brazil-tcu-disqualified"
+hide_table_of_contents: true
 keywords:
   - "v2/br/tcu-disqualified"
   - "/v2/br/tcu-disqualified"
@@ -13,10 +14,131 @@ keywords:
   - "world_api_br_tcu_disqualified"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Lista restrictiva — Inhabilitados del TCU de Brasil
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/br/tcu-disqualified"
+	title="Lista restrictiva — Inhabilitados del TCU de Brasil"
+	summary="Una coincidencia pone foundInBrTcuDisqualified en true y llena details. Quien no está en la lista es HTTP 200 con foundInBrTcuDisqualified en false y details vacío."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato de la solicitud"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato de la respuesta"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <tutoken>",
+			"required": true,
+			"description": "JWT del cliente"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "fullName",
+			"type": "string",
+			"required": "conditional",
+			"description": "Nombre o, en una lista de billeteras, la dirección. Basta por sí solo.",
+			"example": "SAMPLE NAME"
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": "conditional",
+			"description": "Obligatorio con documentNumber si omite fullName. Un CPF sin nombre también exige dateOfBirth.",
+			"example": "CPF"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "Identificador de al menos 5 caracteres, con documentType, si omite fullName.",
+			"example": "12345678901"
+		},
+		{
+			"name": "dateOfBirth",
+			"type": "string",
+			"required": "conditional",
+			"description": "Obligatoria para CPF, CI, CCPA, DUI o CCUY si omite fullName.",
+			"example": "1990-01-15"
+		}
+	]}
+	sampleQuery={{"fullName":"SAMPLE NAME","documentType":"CPF","documentNumber":"12345678901","dateOfBirth":"1990-01-15"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Registro encontrado)",
+			"body": {
+				"data": {
+					"fullName": "SAMPLE NAME",
+					"foundInBrTcuDisqualified": true,
+					"details": {
+						"listName": "Watchlist — Brazil TCU public-service disqualification"
+					}
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (Parámetro faltante)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing fullName or documentType|documentNumber"
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-2",
+			"label": "200 (Sin coincidencia)",
+			"body": {
+				"data": {
+					"fullName": "CLEAN SAMPLE",
+					"foundInBrTcuDisqualified": false,
+					"details": {}
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (No autorizado)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (Fuente no disponible)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official source is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 Criba la lista del TCU de Brasil de personas inhabilitadas para el servicio público.
 
@@ -35,167 +157,6 @@ Criba la lista del TCU de Brasil de personas inhabilitadas para el servicio púb
 ---
 
 ## Referencia de la API
-
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/br/tcu-disqualified
-```
-
-Una coincidencia pone `foundInBrTcuDisqualified` en true y llena `details`. Quien no está en la lista es HTTP 200 con `foundInBrTcuDisqualified` en false y `details` vacío.
-
-### Headers
-
-| Nombre | Valor | Descripción |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato de la solicitud |
-| Accept | `application/json` | Formato de la respuesta |
-| Authorization | `Bearer <tu_token>` | JWT del cliente |
-
-### Parameters
-
-| Nombre | Tipo | Requerido | Ejemplo | Descripción |
-| :--- | :--- | :--- | :--- | :--- |
-| `fullName` | string | **Condicional** | `SAMPLE NAME` | Nombre o, en una lista de billeteras, la dirección. Basta por sí solo. |
-| `documentType` | string | **Condicional** | `CPF` | Obligatorio con `documentNumber` si omite `fullName`. Un CPF sin nombre también exige `dateOfBirth`. |
-| `documentNumber` | string | **Condicional** | `12345678901` | Identificador de al menos 5 caracteres, con `documentType`, si omite `fullName`. |
-| `dateOfBirth` | string | **Condicional** | `1990-01-15` | Obligatoria para CPF, CI, CCPA, DUI o CCUY si omite `fullName`. |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/br/tcu-disqualified",
-  params: {
-    fullName: "SAMPLE NAME",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/br/tcu-disqualified"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "fullName": "SAMPLE NAME",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/br/tcu-disqualified?fullName=SAMPLE%20NAME" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (Registro encontrado)">
-
-```json
-{
-  "data": {
-    "fullName": "SAMPLE NAME",
-    "foundInBrTcuDisqualified": true,
-    "details": {
-      "listName": "Watchlist — Brazil TCU public-service disqualification"
-    }
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Parámetro faltante)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing fullName or documentType|documentNumber"
-}
-```
-
-</TabItem>
-<TabItem value="200-miss" label="200 (Sin coincidencia)">
-
-```json
-{
-  "data": {
-    "fullName": "CLEAN SAMPLE",
-    "foundInBrTcuDisqualified": false,
-    "details": {}
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (No autorizado)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (Fuente no disponible)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official source is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### Notas
 
@@ -217,3 +178,16 @@ curl -X GET "https://api.verifik.co/v2/br/tcu-disqualified?fullName=SAMPLE%20NAM
 | Valor desconocido | `fullName: "CLEAN SAMPLE"` | 200 con foundInBrTcuDisqualified en false si el sujeto simplemente no está. |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/br/tcu-disqualified
+```
+
+- Query params: `fullName`, `documentType`, `documentNumber`, `dateOfBirth`
+
+</details>

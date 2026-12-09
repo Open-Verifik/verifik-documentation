@@ -3,6 +3,7 @@ id: panama
 title: Panamanian Citizen
 description: 'Verify Panamanian CCPA national ID data (document and name) for KYC and fraud prevention.'
 slug: /identity/panama
+hide_table_of_contents: true
 keywords:
   - v2/pa/cedula
   - /v2/pa/cedula
@@ -18,6 +19,9 @@ keywords:
   - /pa/cedula
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -32,12 +36,110 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Identity Verification in Panama
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/pa/cedula"
+	title="Panamanian Citizen"
+	summary="Verify Panamanian CCPA (*Cédula de Identidad Personal*) data. Send documentType (CCPA) and a normalized documentNumber; the response confirms that the identity record is consistent for KYC, customer onboarding, and fraud controls."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Document type. Allowed value: CCPA.",
+			"enum": [
+				"CCPA"
+			],
+			"example": "CCPA"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Full Panamanian cédula after normalization (see Accepted documentNumber formats below).",
+			"example": "8-1251-1829"
+		}
+	]}
+	sampleQuery={{"documentType":"CCPA","documentNumber":"8-1251-1829"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CCPA",
+					"documentNumber": "8-1251-1829",
+					"firstName": "Roberto",
+					"lastName": "Martínez",
+					"fullName": "Roberto Martínez"
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "January 16, 2024 3:44 PM"
+				},
+				"id": "PA001"
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-1",
+			"label": "400",
+			"body": {
+				"message": "Invalid document number",
+				"code": "INVALID_DOCUMENT"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber"
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401",
+			"body": {
+				"message": "Authentication required",
+				"code": "UNAUTHORIZED"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 Verifik's Identity Verification API helps you authenticate Panamanian citizens. It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
 
@@ -53,28 +155,6 @@ Our API validates:
 By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
 
 ## API Reference
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/pa/cedula
-```
-
-Verify Panamanian **CCPA** (*Cédula de Identidad Personal*) data. Send **`documentType`** (`CCPA`) and a normalized **`documentNumber`**; the response confirms that the identity record is consistent for **KYC**, customer onboarding, and fraud controls.
-
-### Headers
-
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parameters
-
-| Name           | Type    | Required | Description                                    |
-| -------------- | ------- | -------- | ---------------------------------------------- |
-| `documentType` | string  | Yes      | Document type. Allowed value: `CCPA`. |
-| `documentNumber` | string | Yes      | Full Panamanian cédula after normalization (see **[Accepted `documentNumber` formats](#accepted-documentnumber-formats)** below). |
 
 ### Accepted `documentNumber` formats
 
@@ -101,142 +181,6 @@ Province codes are **1–13**. Invalid codes (e.g. `14`) are rejected.
 **Validation error:** If `documentNumber` is not a complete valid cédula after normalization, the API responds with **409** and a message indicating incorrect format (e.g. `Format incorrect: documentNumber`).
 
 Format rules align with the [cedula-panama](https://github.com/merlos/cedula-panama) validator (MIT).
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/pa/cedula", {
-  params: { documentType: "CCPA", documentNumber: "8-1251-1829" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/pa/cedula");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentType" => "CCPA",
-    "documentNumber" => "8-1251-1829"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/pa/cedula?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/pa/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CCPA", "documentNumber": "8-1251-1829"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/pa/cedula?documentType=CCPA&documentNumber=8-1251-1829"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
-}
-```
-
-  </TabItem>
- </Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "documentType": "CCPA",
-    "documentNumber": "8-1251-1829",
-    "firstName": "Roberto",
-    "lastName": "Martínez",
-    "fullName": "Roberto Martínez"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "PA001"
-}
-```
-
-  </TabItem>
-  <TabItem value="400" label="400">
-
-```json
-{
-  "message": "Invalid document number",
-  "code": "INVALID_DOCUMENT"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber"
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-    "code": "InternalServerError",
-    "message": "Server error."
-}
-```
-
-  </TabItem>
- </Tabs>
 
 ### Notes
 
@@ -272,3 +216,16 @@ Our service is monitored 24/7 for availability and offers role-based access cont
 
 Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
 Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with identity verification coverage across Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, Panama, and beyond.
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pa/cedula
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

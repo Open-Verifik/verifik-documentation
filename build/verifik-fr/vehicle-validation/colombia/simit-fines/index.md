@@ -1,63 +1,38 @@
 # SIMIT - Amendes
 
 > Service d'amendes et de contraventions routières SIMIT
-
 > Canonical docs: https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/simit-fines/
+
 ### Endpoint
 
-```
-https://api.verifik.co/v2/co/simit/comparendos
-```
+**GET** `https://api.verifik.co/v2/co/simit/comparendos`
 
 Le service Contraventions routières fournit des informations détaillées sur les contraventions associées à un véhicule en Colombie. En saisissant le numéro de plaque, vous accédez à des détails complets sur chaque contravention : statut, date, lieu et type d'infraction.
 
-### En-têtes (Headers)
+### Headers
 
-| Nom | Valeur |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Paramètres
+### Query Parameters
 
-| Nom | Type | Requis | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | **Oui** | Type de document. Valeurs autorisées : `CC`, `PA`, `CE`, `TI`, `RC`. |
-| `documentNumber` | string | **Oui** | Numéro de document à interroger, sans espaces ni points. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Type de document. Valeurs autorisées : CC, PA, CE, TI, RC. |
+| `documentNumber` | `string` | Yes | — | Numéro de document à interroger, sans espaces ni points. Example: `123456789`. |
 
-### Requête (Request)
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/simit/comparendos", {
-  params: {
-    documentType: "CC",
-    documentNumber: "123456789"
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/simit/comparendos"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Réponse (Response)
+### Sample Responses
 
 #### 200
 
@@ -83,7 +58,10 @@ print(r.json())
       }
     ]
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "February 13, 2023 6:17 AM"}
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "February 13, 2023 6:17 AM"
+  }
 }
 ```
 
@@ -91,8 +69,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -112,3 +90,13 @@ print(r.json())
 - Les amendes sont exprimées en pesos colombiens (COP).
 - Le statut « Pendiente » indique que la contravention est en attente de paiement.
 - Les infractions détectées par photo sont signalées avec `fotodeteccion: true`.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/simit/comparendos
+```
+
+- Query params: `documentType`, `documentNumber`

@@ -5,120 +5,40 @@
 
 ### Endpoint
 
-```
-https://api.verifik.co/v2/auth/session
-```
+**GET** `https://api.verifik.co/v2/auth/session`
 
-This method is responsible for renewing the access token generated using other login endpoints, which has a validity period of **30 days**. After this period, it is necessary to **generate** a new Access Token. The only parameter required for renewal is the previous access token, as long as it has not expired. This service only renews tokens that are still valid.
+This method is responsible for renewing the access token generated using other login endpoints, which has a validity period of 30 days. After this period, it is necessary to generate a new Access Token. The only parameter required for renewal is the previous access token, as long as it has not expired. This service only renews tokens t…
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Authorization | `<token>`          |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Authorization` | `<token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name           | Type   | Required | Description                                    |
-| -------------- | ------ | -------- | ---------------------------------------------- |
-| `origin`       | string | No       | Define what we are going to do with the token. In this case, the action will be "refresh". |
-| `expiresIn`    | number | No       | Number that can range from 1 to any number you wish. Each multiple represents a month, meaning 1: 1 month, 2: two months, 100: 100 months. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `origin` | `string` | No | — | Define what we are going to do with the token. In this case, the action will be "refresh". |
+| `expiresIn` | `number` | No | — | Number that can range from 1 to any number you wish. Each multiple represents a month, meaning 1: 1 month, 2: two months, 100: 100 months. Example: `120`. |
 
-### Request
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/auth/session',
-  params: {origin: 'refresh', expiresIn: 120},
-  headers: {
-    Authorization: '<token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "origin": "refresh",
+  "expiresIn": 120
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Authorization': '<token>'
-}
-
-conn.request("GET", "/v2/auth/session?origin=refresh&expiresIn=120", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-import Foundation
-
-let headers = [
-  "Authorization": "<token>"
-]
-
-let request = NSMutableURLRequest(url: NSURL(string: "https://api.verifik.co/v2/auth/session?origin=refresh&expiresIn=120")! as URL,
-                                        cachePolicy: .useProtocolCachePolicy,
-                                    timeoutInterval: 10.0)
-request.httpMethod = "GET"
-request.allHTTPHeaderFields = headers
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/auth/session?origin=refresh&expiresIn=120', [
-  'headers' => [
-    'Authorization' => '<token>',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
 ```json
 {
-    "accessToken": "eyJhbGcpXVCJ9.eyJjbGllbnR...JZCIYiUzNjEaIWxYShWeBaRs",
-    "tokenType": "bearer"
+  "accessToken": "eyJhbGcpXVCJ9.eyJjbGllbnR...JZCIYiUzNjEaIWxYShWeBaRs",
+  "tokenType": "bearer"
 }
 ```
 
@@ -126,12 +46,12 @@ echo $response->getBody();
 
 ```json
 {
-    "code": "Unauthorized",
-    "message": "Invalid or expired token.",
-    "signature": {
-        "dateTime": "August 31, 2022 3:24 PM",
-        "message": "Certified by Verifik.co"
-    }
+  "code": "Unauthorized",
+  "message": "Invalid or expired token.",
+  "signature": {
+    "dateTime": "August 31, 2022 3:24 PM",
+    "message": "Certified by Verifik.co"
+  }
 }
 ```
 
@@ -139,8 +59,8 @@ echo $response->getBody();
 
 ```json
 {
-    "code": "MissingParameter",
-    "message": "missing Authorization header"
+  "code": "MissingParameter",
+  "message": "missing Authorization header"
 }
 ```
 
@@ -152,3 +72,13 @@ echo $response->getBody();
 -   **Structured Response**: Organized data format for easy integration
 -   **Multiple Programming Languages**: Support for JavaScript, Python, PHP, and Swift
 -   **Error Handling**: Comprehensive error responses for various scenarios
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/auth/session
+```
+
+- Query params: `origin`, `expiresIn`

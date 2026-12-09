@@ -1,143 +1,48 @@
 # 電話番号認証を取得
 
 > 一意の識別子を使用して特定の電話番号認証レコードを取得する
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/retrieve-a-phone-validation/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/phone-validations/{id}
-```
+**GET** `https://api.verifik.co/v2/phone-validations/{id}`
 
 このサービスは、一意の識別子を使用して特定の電話番号認証レコードを取得します。レスポンスには、ステータス、OTP 情報、関連するプロジェクトデータを含む、電話番号認証プロセスの詳細がすべて含まれます。このエンドポイントは、電話番号認証の現在のステータスを確認したり、監査目的で詳細を取得したりするのに役立ちます。
 
-#### Headers
+### Headers
 
-#### `Content-Type`
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+### Path Parameters
 
-#### `Authorization`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Unique id path parameter. |
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+### Example Path Parameters
 
-#### Path Parameters
-
-#### `id`
-
-**Type:** String
-**Required:** Yes
-
-取得したい Phone Validation の一意の識別子。
-
-#### Query Parameters
-
-#### `populates[]`
-
-**Type:** String
-**Required:** No
-
-任意。レスポンスに含める関連オブジェクトのリスト。利用可能なオプション: `client`、`project`、`projectFlow`。
-
-### Request
-
-#### Node.js
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/phone-validations/phone_validation_123456789',
-  params: {
-    'populates[]': ['client', 'project', 'projectFlow']
-  },
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "id": "phone_validation_123456789"
 }
 ```
 
-#### Python
+### Example Query
 
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-}
-
-conn.request("GET", "/v2/phone-validations/phone_validation_123456789?populates[]=client&populates[]=project&populates[]=projectFlow", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/phone-validations/phone_validation_123456789', [
-  'headers' => [
-    'Content-Type' => 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ],
-  'query' => [
-    'populates[]' => ['client', 'project', 'projectFlow']
+```json
+{
+  "populates[]": [
+    "client",
+    "project",
+    "projectFlow"
   ]
-]);
-
-echo $response->getBody();
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"fmt"
-	"io"
-	"net/http"
-)
-
-func main() {
-	url := "https://api.verifik.co/v2/phone-validations/phone_validation_123456789?populates[]=client&populates[]=project&populates[]=projectFlow"
-
-	req, _ := http.NewRequest("GET", url, nil)
-	req.Header.Add("Content-Type", "application/json")
-	req.Header.Add("Authorization", "Bearer <your_token>")
-
-	client := &http.Client{}
-	res, _ := client.Do(req)
-	defer res.Body.Close()
-
-	body, _ := io.ReadAll(res.Body)
-	fmt.Println(string(body))
 }
 ```
 
-### Response
+### Sample Responses
 
 #### 200
 
@@ -195,6 +100,18 @@ func main() {
 }
 ```
 
+#### `Content-Type`
+
+**Type:** String
+**Required:** Required
+**Value:** `application/json`
+
+#### `Authorization`
+
+**Type:** String
+**Required:** Required
+**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+
 ## Features
 
 - **ID による取得**: 一意の ID を使用して特定の電話番号認証を取得
@@ -205,3 +122,13 @@ func main() {
 - **国コード**: 完全な国コードと番号情報
 - **複数言語**: JavaScript、Python、PHP、Swift に対応
 - **エラーハンドリング**: さまざまなシナリオ向けの詳細なエラーレスポンス
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/phone-validations/{id}
+```
+
+- Path params: `id`

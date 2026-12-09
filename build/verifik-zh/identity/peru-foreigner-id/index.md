@@ -3,118 +3,36 @@
 > 秘鲁外国居民身份证核验服务，用于核实外国人身份证件。
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity/peru-foreigner-id/
 
-秘鲁身份核验服务允许通过外国人身份证号核验在秘鲁的个人身份。该服务返回个人姓名全称及其他相关信息，包括移民身份、国籍、居留到期、外国人身份证详情等，并附带签名以证明响应的真实性。
-
-该服务非常适合用于核验在秘鲁的外国居民，并获取其移民身份与证件有效性。
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/pe/foreigner-id/ce
-```
+**GET** `https://api.verifik.co/v2/pe/foreigner-id/ce`
 
-### 请求头（Headers）
+秘鲁外国居民身份证核验服务，用于核实外国人身份证件。
 
-| 名称           | 取值                |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+### Headers
 
-### 参数（Parameters）
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| 名称              | 类型    | 必填   | 描述                                  | 示例           |
-| ----------------- | ------- | ------ | ------------------------------------- | -------------- |
-| `documentNumber`  | string  | **是** | 待查询人员的证件号码。                 | `005015372`    |
-| `dateOfBirth`     | string  | **是** | 证件持有人的出生日期。                 | `16/08/1993`   |
+### Query Parameters
 
-### 请求（Request）
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | 待查询人员的证件号码。 Example: `005015372`. |
+| `dateOfBirth` | `string` | Yes | — | 证件持有人的出生日期。 Example: `16/08/1993`. |
 
-#### JavaScript
+### Example Query
 
-```javascript
-const axios = require('axios');
-
-let config = {
-  method: 'get',
-  maxBodyLength: Infinity,
-  url: 'https://api.verifik.co/v2/pe/foreigner-id/ce',
-  params: {
-    documentNumber: '005015372',
-    dateOfBirth: '16/08/1993'
-  },
-  headers: {
-    'Authorization': 'Bearer <token>'
-  }
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
-```
-
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/pe/foreigner-id/ce?documentNumber=005015372&dateOfBirth=16/08/1993", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/pe/foreigner-id/ce?documentNumber=005015372&dateOfBirth=16/08/1993');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
+```json
+{
+  "documentNumber": "005015372",
+  "dateOfBirth": "16/08/1993"
 }
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
 ```
 
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/pe/foreigner-id/ce?documentNumber=005015372&dateOfBirth=16/08/1993")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-### 响应（Response）
+### Sample Responses
 
 #### 200
 
@@ -150,8 +68,8 @@ task.resume()
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -173,6 +91,10 @@ task.resume()
 }
 ```
 
+秘鲁身份核验服务允许通过外国人身份证号核验在秘鲁的个人身份。该服务返回个人姓名全称及其他相关信息，包括移民身份、国籍、居留到期、外国人身份证详情等，并附带签名以证明响应的真实性。
+
+该服务非常适合用于核验在秘鲁的外国居民，并获取其移民身份与证件有效性。
+
 ## 功能特性
 
 - **外国人身份证核验**：在秘鲁核验外国人身份证件。
@@ -189,3 +111,13 @@ task.resume()
 - **秘鲁移民数据接入**：直接对接秘鲁官方移民数据库。
 - **外国人证件管理**：覆盖外国人身份证的完整生命周期。
 - **居留合规**：监控居留状态与到期日期。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pe/foreigner-id/ce
+```
+
+- Query params: `documentNumber`, `dateOfBirth`

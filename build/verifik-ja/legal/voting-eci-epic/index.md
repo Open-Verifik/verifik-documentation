@@ -3,68 +3,36 @@
 > インド EPIC（Voter ID）の議会区・部・投票所の詳細を、ECI 指向ソースと Verifik API で取得します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/legal/voting-eci-epic/
 
-このエンドポイントは、有効な **10 文字 EPIC**（*Elector's Photo Identity Card*）に基づき、有権者が **どこで投票するよう割り当てられているか** — 議会区、地区、部（part）、建物名および関連する場所フィールド — を返します。物流・サポート・コンプライアンスで **投票所コンテキスト** が必要な場合、[氏名照会 API](/verifik-ja/legal/epic-eci) を補完します。
-
-## この API は何を検証しますか？
-
-API は指定 EPIC の選挙 **場所・割当** データを返します。例:
-
-- **選挙区と部**: 議会区（AC）識別子、部番号・名称、該当する場合は通し番号。
-- **地理**: ソースが公開する地区、州、議会関連情報。
-- **投票所**: EPIC に対して返される建物名、住所、部屋・ブース詳細。
-- **EPIC 一致**: `documentNumber` に完全で有効な **10 文字** EPIC を使用する必要があります。
-
-## API リファレンス
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/in/epic/votacion
-```
+**GET** `https://api.verifik.co/v2/in/epic/votacion`
 
-`documentNumber` に EPIC を指定して **GET** を送信します。レスポンスは **投票場所** データ向けです（`GET /v2/in/epic` の氏名のみプロファイルではありません）。
+documentNumber に EPIC を指定して GET を送信します。レスポンスは 投票場所 データ向けです（GET /v2/in/epic の氏名のみプロファイルではありません）。
 
 ### Headers
 
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 名前             | 型     | 必須     | 説明                                                                            | 例          |
-| ---------------- | ------ | -------- | ------------------------------------------------------------------------------- | ----------- |
-| `documentType` | string | **はい** | **`EPIC`** のみ。 | `EPIC` |
-| `documentNumber` | string | **はい** | EPIC / Voter ID。**ちょうど 10 文字**（発行どおりの英数字）である必要があります。 | `IHM2796746` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | EPIC のみ。 |
+| `documentNumber` | `string` | Yes | — | EPIC / Voter ID。ちょうど 10 文字（発行どおりの英数字）である必要があります。 Example: `IHM2796746`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/in/epic/votacion", {
-  params: { documentType: "EPIC", documentNumber: "IHM2796746" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "documentType": "EPIC",
+  "documentNumber": "IHM2796746"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/in/epic/votacion"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "EPIC", "documentNumber": "IHM2796746"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -128,6 +96,19 @@ print(r.json())
 }
 ```
 
+このエンドポイントは、有効な **10 文字 EPIC**（*Elector's Photo Identity Card*）に基づき、有権者が **どこで投票するよう割り当てられているか** — 議会区、地区、部（part）、建物名および関連する場所フィールド — を返します。物流・サポート・コンプライアンスで **投票所コンテキスト** が必要な場合、[氏名照会 API](/verifik-ja/legal/epic-eci) を補完します。
+
+## この API は何を検証しますか？
+
+API は指定 EPIC の選挙 **場所・割当** データを返します。例:
+
+- **選挙区と部**: 議会区（AC）識別子、部番号・名称、該当する場合は通し番号。
+- **地理**: ソースが公開する地区、州、議会関連情報。
+- **投票所**: EPIC に対して返される建物名、住所、部屋・ブース詳細。
+- **EPIC 一致**: `documentNumber` に完全で有効な **10 文字** EPIC を使用する必要があります。
+
+## API リファレンス
+
 ### Notes
 
 - `documentNumber` は **ちょうど 10 文字** である必要があります。無効な長さや形式では `409` が返る場合があります。
@@ -158,3 +139,13 @@ Verifik は ECI 指向の選挙データを正規化し、単一の API 契約�
 ## Verifik について
 
 Verifik は単一のセキュリティモデルの背後でグローバルな身分・車両・レジストリサービスへのアクセスを統合するため、既存の Verifik エンドポイントと並んでインドの選挙チェックを追加できます。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/in/epic/votacion
+```
+
+- Query params: `documentType`, `documentNumber`

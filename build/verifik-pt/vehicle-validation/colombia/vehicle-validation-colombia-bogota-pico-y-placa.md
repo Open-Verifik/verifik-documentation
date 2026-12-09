@@ -1,59 +1,36 @@
 # Bogotá — Pico y Placa
 
 > Consulta em tempo real o Pico y Placa (restrição por final de placa) em Bogotá, Colômbia.
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/vehicle-validation-colombia-bogota-pico-y-placa/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/vehiculo/pico-y-placa
-```
+**GET** `https://api.verifik.co/v2/co/vehiculo/pico-y-placa`
 
-Informação **em tempo real** sobre **Pico y Placa** para veículos registrados em **Bogotá**. A restrição usa o **último dígito** da placa. **Exceções** (deficiência ou outras autorizadas) podem aparecer na resposta quando aplicáveis à **`plate`**.
+Informação em tempo real sobre Pico y Placa para veículos registrados em Bogotá. A restrição usa o último dígito da placa. Exceções (deficiência ou outras autorizadas) podem aparecer na resposta quando aplicáveis à plate.
 
-### Cabeçalhos
+### Headers
 
-| Nome | Valor |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parâmetros
+### Query Parameters
 
-| Nome | Tipo | Obrigatório | Descrição |
-| --- | --- | --- | --- |
-| `plate` | string | Sim | Placa sem espaços (formato de Bogotá). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Placa sem espaços (formato de Bogotá). Example: `ABC123`. |
 
-### Requisição
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/vehiculo/pico-y-placa", {
-  params: { plate: "ABC123" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/vehiculo/pico-y-placa"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Resposta
+### Sample Responses
 
 #### 200
 
@@ -83,7 +60,10 @@ print(r.json())
       ]
     }
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "August 23, 2022 10:55 AM"}
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "August 23, 2022 10:55 AM"
+  }
 }
 ```
 
@@ -91,8 +71,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -111,3 +91,13 @@ print(r.json())
 - A regra usa o **último dígito** da placa.
 - **Autorizações especiais** (deficiência, emergência etc.) podem constar como exceção.
 - **`ACTIVO`**: exemplo de exceção vigente.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/vehiculo/pico-y-placa
+```
+
+- Query params: `plate`

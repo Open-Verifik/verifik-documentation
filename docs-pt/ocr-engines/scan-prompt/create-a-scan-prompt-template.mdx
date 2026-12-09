@@ -1,0 +1,102 @@
+---
+id: ocr-engines-scan-prompt-create-a-scan-prompt-template
+title: Criar modelo Scan Prompt
+description: Crie um modelo personalizado de extração OCR Scan Prompt com campos, tipos de documento e instruções de prompt via POST /v2/ocr/scan-prompt/template.
+slug: /ocr-engines/scan-prompt/create-a-scan-prompt-template
+hide_table_of_contents: true
+keywords:
+  - POST /v2/ocr/scan-prompt/template
+  - v2/ocr/scan-prompt/template
+  - criar modelo scan prompt
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Criar modelo Scan Prompt
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ocr/scan-prompt/template"
+	title="Criar modelo Scan Prompt"
+	summary="Cria um modelo reutilizável de extração Scan Prompt com escopo de cliente definindo documentTypes suportados, campos estruturados, formato de saída e instruções do prompt."
+	badges={[
+		{ label: "Modelo com escopo de cliente", tone: "info" },
+		{ label: "Reutilizável no Scan Prompt e Scan Agent", tone: "success" },
+	]}
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "Codificação do corpo da requisição." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Seu token JWT Bearer da Verifik." },
+	]}
+	bodyParams={[
+		{ name: "name", type: "string", required: true, example: "Custom CC Template", description: "Nome de exibição do modelo OCR." },
+		{ name: "code", type: "string", required: true, example: "custom_cc_v1", description: "Código único legível por máquina para o modelo." },
+		{ name: "prompt", type: "string", required: true, example: "From the provided image of the legal document, extract the fields {{fields}} in {{format}} format.", description: "Texto de instrução do prompt (mínimo de 50 caracteres)." },
+		{ name: "documentTypes", type: "string[]", required: true, description: "Array não vazio (1 a 100) dos tipos de documento suportados (ex.: [\"CC\"])." },
+		{ name: "fields", type: "string[]", required: true, description: "Array não vazio (1 a 100) das chaves de campos estruturados a extrair." },
+		{ name: "format", type: "string", required: true, example: "json", description: "Formato de saída desejado (por exemplo json)." },
+		{ name: "description", type: "string", required: false, example: "Custom template for Colombian ID cards", description: "Descrição opcional do modelo." },
+		{ name: "project", type: "string", required: false, description: "ObjectId hexadecimal de 24 caracteres opcional do projeto." },
+		{ name: "version", type: "number", required: false, default: 1, description: "Versão opcional do modelo (0.1 a 9999)." },
+	]}
+	sampleBody={{
+		name: "Custom CC Template",
+		code: "custom_cc_v1",
+		description: "Custom template for Colombian ID cards",
+		prompt: "From the provided image of the legal document, extract the fields {{fields}} in {{format}} format.",
+		documentTypes: ["CC"],
+		fields: ["firstName", "lastName", "documentNumber", "dateOfBirth"],
+		format: "json",
+		version: 1,
+	}}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Modelo Scan Prompt recém-criado.",
+			body: {
+				data: {
+					_id: "67a1b2c3d4e5f6a7b8c9d0e1",
+					name: "Custom CC Template",
+					code: "custom_cc_v1",
+					description: "Custom template for Colombian ID cards",
+					documentTypes: ["CC"],
+					fields: ["firstName", "lastName", "documentNumber", "dateOfBirth"],
+					prompt: "From the provided image of the legal document, extract the fields {{fields}} in {{format}} format.",
+					format: "json",
+					system: false,
+					client: "68f18d25aafc7dbd2a0bd416",
+					active: true,
+					version: 1,
+					createdAt: "2026-12-09T12:00:00.000Z",
+				},
+			},
+		},
+		{
+			status: 409,
+			id: "409-missing",
+			label: "409 MissingParameter",
+			description: "Prompt com menos de 50 caracteres ou campo obrigatório ausente.",
+			body: {
+				code: "MissingParameter",
+				message: '"prompt" length must be at least 50 characters long',
+			},
+		},
+	]}
+/>
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/ocr/scan-prompt/template
+```
+
+- Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Campos obrigatórios: `name`, `code`, `prompt` (mín. 50 car.), `documentTypes` (1–100 itens), `fields` (1–100 itens), `format`.
+- Campos opcionais: `description`, `project`, `version`.
+
+</details>

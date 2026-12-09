@@ -3,81 +3,39 @@
 > Verifik의 KYC API로 스페인 개인의 신원을 검증합니다. 공식 출처와 직접 연결되어 수 초 내에 개인 데이터를 확인합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/identity/spain-citizen/
 
-Verifik의 신원 확인 API는 정부 공식 데이터를 활용해 스페인 국민 및 거주자의 신원을 인증할 수 있도록 합니다. KYC(Know Your Customer) 절차를 자동화하고, 사기를 예방하며, 규제 요구사항을 손쉽게 충족할 수 있도록 설계되었습니다.
+### Endpoint
 
-사용자, 직원, 고객의 진짜 신원을 빠르고 안전하게 자동으로 확인해야 하는 비즈니스를 위해 만들어졌습니다.
+**GET** `https://api.verifik.co/v2/es/cedula`
 
-## 이 API는 무엇을 검증합니까?
+스페인 개인의 신원을 공식 출처와 대조합니다. documentType(DNIES 또는 NIE), 공백 없는 documentNumber와 함께, DNIES 및 X, Y, Z로 시작하지 않는 NIE(M으로 시작하는 NIE 등)에는 유효일 expirationDate(DD/MM/YYYY)를 전달하고, X, Y, Z로 시작하는 NIE에는 supportNumber(EU 등록 증명서 C + 숫자 8자리, TIE E + 숫자 8자리)를 전달해야 합니다. KYC, 사기 방지, 규제 대상 온보딩에 적합합니다.
 
-당사의 API는 공식 기록과 직접 연결되어 다음을 검증합니다.
+### Headers
 
--   **전체 성명 및 문서 번호**: *Documento Nacional de Identidad*(DNI)와 *Número de Identidad de Extranjero*(NIE)를 지원합니다.
--   **신원 일치 여부**: 제공된 이름이 문서 번호와 일치하는지 확인합니다.
--   **만료일 검증**: 문서의 만료일을 검증합니다.
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-이러한 항목을 검증함으로써 거래 상대가 실존하며 유효한 문서를 보유하고 있음을 확신할 수 있고, 신원 도용 및 사기 위험을 크게 낮출 수 있습니다.
+### Query Parameters
 
-## API 레퍼런스
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 문서 종류. 허용 값: DNIES, NIE. |
+| `documentNumber` | `string` | Yes | — | 공백 없이 입력한 문서 번호. Example: `123456789`. |
+| `expirationDate` | `string` | Conditional | — | DD/MM/YYYY 형식의 유효일. DNIES와 X, Y, Z로 시작하지 않는 NIE(M NIE 등)에 필수입니다. X, Y, Z로 시작하는 NIE에서는 이 값만으로 조회할 수 없습니다. Example: `17/07/2024`. |
+| `supportNumber` | `string` | Conditional | — | X, Y, Z로 시작하는 NIE에 필수입니다. 허용 형식: C + 숫자 8자리(EU 등록 증명서) 또는 E + 숫자 8자리(거주 카드 TIE). C 또는 E 뒤에 1~7자리 숫자가 오면 문자 바로 뒤에 0을 채우며 공백과 하이픈은 무시됩니다. |
 
-### 엔드포인트
+### Example Query
 
-```
-GET https://api.verifik.co/v2/es/cedula
-```
-
-스페인 개인의 신원을 공식 출처와 대조합니다. **`documentType`**(`DNIES` 또는 `NIE`), 공백 없는 **`documentNumber`**와 함께, `DNIES` 및 `X`, `Y`, `Z`로 시작하지 않는 `NIE`(`M`으로 시작하는 NIE 등)에는 유효일 **`expirationDate`**(`DD/MM/YYYY`)를 전달하고, `X`, `Y`, `Z`로 시작하는 `NIE`에는 **`supportNumber`**(EU 등록 증명서 `C` + 숫자 8자리, TIE `E` + 숫자 8자리)를 전달해야 합니다. **KYC**, **사기 방지**, **규제 대상 온보딩**에 적합합니다.
-
-### 헤더(Headers)
-
-| 이름           | 값                  |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
-
-### 매개변수(Parameters)
-
-| 이름             | 형식    | 필수   | 설명                                            |
-| ---------------- | ------- | ------ | ----------------------------------------------- |
-| `documentType`   | string  | 예     | 문서 종류. 허용 값: `DNIES`, `NIE`.             |
-| `documentNumber` | string  | 예     | 공백 없이 입력한 문서 번호.                     |
-| `expirationDate` | string  | 조건부 | `DD/MM/YYYY` 형식의 유효일. `DNIES`와 `X`, `Y`, `Z`로 시작하지 않는 `NIE`(`M` NIE 등)에 필수입니다. `X`, `Y`, `Z`로 시작하는 `NIE`에서는 이 값만으로 조회할 수 없습니다. |
-| `supportNumber`  | string  | 조건부 | `X`, `Y`, `Z`로 시작하는 `NIE`에 필수입니다. 허용 형식: `C` + 숫자 8자리(EU 등록 증명서) 또는 `E` + 숫자 8자리(거주 카드 TIE). `C` 또는 `E` 뒤에 1~7자리 숫자가 오면 문자 바로 뒤에 0을 채우며 공백과 하이픈은 무시됩니다. |
-
-### 요청(Request)
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-// DNIES 또는 X/Y/Z로 시작하지 않는 NIE (expirationDate 필수)
-const { data } = await axios.get("https://api.verifik.co/v2/es/cedula", {
-  params: { documentType: "DNIES", documentNumber: "123456789", expirationDate: "17/07/2024" },
-  headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-
-// X/Y/Z로 시작하는 NIE (supportNumber 필수: C + 숫자 8자리 또는 E + 숫자 8자리)
-// params: { documentType: "NIE", documentNumber: "X1234567L", supportNumber: "E25758657" }
+```json
+{
+  "documentType": "DNIES",
+  "documentNumber": "123456789",
+  "expirationDate": "17/07/2024"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/es/cedula"
-headers = {"Content-Type": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-# DNIES 또는 X/Y/Z로 시작하지 않는 NIE (expirationDate 필수)
-params = {"documentType": "DNIES", "documentNumber": "123456789", "expirationDate": "17/07/2024"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-
-# X/Y/Z로 시작하는 NIE (supportNumber 필수: C + 숫자 8자리 또는 E + 숫자 8자리)
-# params = {"documentType": "NIE", "documentNumber": "X1234567L", "supportNumber": "E25758657"}
-```
-
-### 응답(Response)
+### Sample Responses
 
 #### 200
 
@@ -87,9 +45,15 @@ print(r.json())
     "documentType": "DNIES",
     "documentNumber": "123456789",
     "fullName": "Juan Pérez",
-    "names": ["Juan", "Pérez"]
+    "names": [
+      "Juan",
+      "Pérez"
+    ]
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "January 16, 2024 3:44 PM"
+  },
   "id": "ES001"
 }
 ```
@@ -130,40 +94,21 @@ print(r.json())
 }
 ```
 
-```json
-{
-  "code": "InvalidParameter",
-  "message": "supportNumber must be C or E followed by 8 digits (C + 8 digits for the EU registration certificate, E + 8 digits for the TIE)."
-}
-```
+Verifik의 신원 확인 API는 정부 공식 데이터를 활용해 스페인 국민 및 거주자의 신원을 인증할 수 있도록 합니다. KYC(Know Your Customer) 절차를 자동화하고, 사기를 예방하며, 규제 요구사항을 손쉽게 충족할 수 있도록 설계되었습니다.
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "expirationDate is required for DNIES"
-}
-```
+사용자, 직원, 고객의 진짜 신원을 빠르고 안전하게 자동으로 확인해야 하는 비즈니스를 위해 만들어졌습니다.
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n"
-}
-```
+## 이 API는 무엇을 검증합니까?
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
+당사의 API는 공식 기록과 직접 연결되어 다음을 검증합니다.
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [DNIES, NIE]"
-}
-```
+-   **전체 성명 및 문서 번호**: *Documento Nacional de Identidad*(DNI)와 *Número de Identidad de Extranjero*(NIE)를 지원합니다.
+-   **신원 일치 여부**: 제공된 이름이 문서 번호와 일치하는지 확인합니다.
+-   **만료일 검증**: 문서의 만료일을 검증합니다.
+
+이러한 항목을 검증함으로써 거래 상대가 실존하며 유효한 문서를 보유하고 있음을 확신할 수 있고, 신원 도용 및 사기 위험을 크게 낮출 수 있습니다.
+
+## API 레퍼런스
 
 ### 비고
 
@@ -200,3 +145,13 @@ Verifik은 데이터 안전을 최우선으로 합니다. 고급 암호화(HTTPS
 
 Verifik은 라틴아메리카와 유럽 전역에서 신원 확인, 컴플라이언스, 사기 예방을 제공하는 선도적인 플랫폼입니다.
 저희 API는 KYC, KYB, AML, 생체 인증 절차를 자동화하며, 콜롬비아, 멕시코, 페루, 칠레, 우루과이, 아르헨티나, 브라질, 스페인 및 그 외 지역의 공식 데이터 소스와 비즈니스를 연결합니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/es/cedula
+```
+
+- Query params: `documentType`, `documentNumber`, `expirationDate`, `supportNumber`

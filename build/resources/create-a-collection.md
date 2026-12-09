@@ -1,123 +1,45 @@
 # Create a Collection
 
+> Create a new collection for storing faces generated using Verifik's Life Detection services. Collections are required for the majority of biometric services.
 > Canonical docs: https://docs.verifik.co/resources/create-a-collection/
+
 ### Endpoint
 
-```
-POST https://api.verifik.co/v2/face-recognition/collections
-```
+**POST** `https://api.verifik.co/v2/face-recognition/collections`
 
-Create a new collection for storing faces generated using Verifik's Life Detection services. Collections are required for the majority of biometric services.
+Create a new face recognition collection to organize enrolled persons for 1:N biometric searches, deduplication, and liveness verification workflows.
+
+- Face Recognition Namespace
+- Client-scoped
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Params
+### Body Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `name` | string | Yes | Display name for the collection |
-| `description` | string | No | Optional description |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `name` | `string` | Yes | — | Display name for the collection. Example: `Test Example`. |
+| `description` | `string` | No | — | Optional human-readable description. Example: `Example on how to create a collection`. |
 
-### Request
+### Example Request Body
 
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const res = await fetch("https://api.verifik.co/v2/face-recognition/collections", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-    body: JSON.stringify({
-      name: "Test Example",
-      description: "Example on how to create a collection",
-    }),
-  });
-  console.log(await res.json());
-}
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/face-recognition/collections");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
-    "name" => "Test Example",
-    "description" => "Example on how to create a collection"
-]));
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/face-recognition/collections"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
-}
-payload = {
-    "name": "Test Example",
-    "description": "Example on how to create a collection"
-}
-r = requests.post(url, json=payload, headers=headers)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "bytes"
-    "encoding/json"
-    "fmt"
-    "net/http"
-    "os"
-)
-
-func main() {
-    payload, _ := json.Marshal(map[string]string{
-        "name":        "Test Example",
-        "description": "Example on how to create a collection",
-    })
-    req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/face-recognition/collections", bytes.NewReader(payload))
-    req.Header.Set("Content-Type", "application/json")
-    req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    var out map[string]interface{}
-    json.NewDecoder(resp.Body).Decode(&out)
-    fmt.Println(out)
+```json
+{
+  "name": "Test Example",
+  "description": "Example on how to create a collection"
 }
 ```
 
-### Response
+### Sample Responses
 
-#### 200
+#### 200 OK
+
+Newly created face recognition collection.
 
 ```json
 {
@@ -135,7 +57,7 @@ func main() {
 }
 ```
 
-#### 401/403
+#### 401 / 403
 
 ```json
 {
@@ -144,7 +66,7 @@ func main() {
 }
 ```
 
-#### 409
+#### 409 MissingParameter
 
 ```json
 {
@@ -153,7 +75,7 @@ func main() {
 }
 ```
 
-#### 400
+#### 400 Bad Request
 
 ```json
 {
@@ -161,8 +83,19 @@ func main() {
 }
 ```
 
-### Notes
+## Notes
 
 - **Authentication**: Send a valid bearer token; the new collection is associated with your client.
 - **Name**: `name` is required; `description` is optional but recommended for organization.
 - **Errors**: `409` / `MissingParameter` typically indicates missing or invalid body fields per API validation.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/face-recognition/collections
+```
+
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Body: `name` (required), `description` (optional).

@@ -3,6 +3,7 @@ id: mexico-siged-certificado
 title: 멕시코 — 학업 증명서 (folio)
 description: folio로 공식 학업 증명서 등록부에서 멕시코 전자 학업 증명서를 검증합니다.
 slug: /identity/mexico-siged-certificado
+hide_table_of_contents: true
 keywords:
   - v2/mx/siged/certificado
   - /v2/mx/siged/certificado
@@ -21,152 +22,130 @@ keywords:
   - folio
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # 멕시코 — 학업 증명서 (folio)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/mx/siged/certificado"
+	title="멕시코 — 학업 증명서 (folio)"
+	summary="일치하면 folio, fullName, status, certificateType, career, institution, level, studyType, average, averageText, periodStart, periodEnd, registrationDate, laborTraining, federalEntity, issueDate를 반환합니다. 빈 필드는 null입니다."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "folio",
+			"type": "string",
+			"required": true,
+			"description": "전자 증명서에 인쇄된 folio. 4–64자.",
+			"example": "SIGED10000001"
+		},
+		{
+			"name": "fullName",
+			"type": "string",
+			"required": false,
+			"description": "예상 전체 이름. 불일치하면 409 name_mismatch. curp도 보내면 무시됩니다. 3–160자.",
+			"example": "Ana Lopez Ruiz"
+		},
+		{
+			"name": "curp",
+			"type": "string",
+			"required": false,
+			"description": "해당자의 CURP. 보내면 fullName보다 우선합니다. 17–18자.",
+			"example": "LOPE900501HDFGRN01"
+		}
+	]}
+	sampleQuery={{"folio":"SIGED10000001","fullName":"Ana Lopez Ruiz","curp":"LOPE900501HDFGRN01"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"average": "9.1",
+					"averageText": "NUEVE PUNTO UNO",
+					"career": "BACHILLERATO TECNOLOGICO",
+					"certificateType": "CERTIFICADO DE TERMINACION DE ESTUDIOS",
+					"federalEntity": null,
+					"firstName": "ANA",
+					"folio": "SIGED10000001",
+					"fullName": "ANA LOPEZ RUIZ",
+					"institution": "DIRECCION GENERAL DE EDUCACION TECNOLOGICA INDUSTRIAL",
+					"issueDate": null,
+					"laborTraining": "TECNICO - PROGRAMACION",
+					"lastName": "LOPEZ RUIZ",
+					"level": "IEMS",
+					"periodEnd": "2021",
+					"periodStart": "2018",
+					"registrationDate": "2021-07-15",
+					"status": "Vigente",
+					"studyType": "EDUCACION MEDIA SUPERIOR"
+				},
+				"signature": {
+					"dateTime": "October 20, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409 (name)",
+			"body": {
+				"code": "Conflict",
+				"message": "name_mismatch"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 (missing folio)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "\"folio\" is required"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409 (unavailable)",
+			"body": {
+				"code": "Conflict",
+				"message": "Endpoint_out_of_service"
+			}
+		}
+	]}
+/>
 
 folio로 공식 학업 증명서 등록부에서 멕시코 전자 학업 증명서를 검증합니다. 선택적으로 `fullName` 또는 `curp`를 보내 증명서가 해당자에게 속하는지 확인할 수 있습니다. 둘 다 보내면 `curp`가 우선합니다. 불일치는 **409** `name_mismatch`를 반환합니다.
 
 이것은 증명서 기록을 확인합니다. 그 자체로 신원을 증명하지는 않습니다. CURP 민사 기록은 [멕시코 시민(CURP)](/verifik-ko/identity/mexico)을 참고하세요. 전문 면허는 [전문 면허](/verifik-ko/identity/mexico-cedula-profesional)를 참고하세요.
 
 ## API reference
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/mx/siged/certificado
-```
-
-일치하면 `folio`, `fullName`, `status`, `certificateType`, `career`, `institution`, `level`, `studyType`, `average`, `averageText`, `periodStart`, `periodEnd`, `registrationDate`, `laborTraining`, `federalEntity`, `issueDate`를 반환합니다. 빈 필드는 `null`입니다.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `folio` | string | 예 | 전자 증명서에 인쇄된 folio. 4–64자. | `SIGED10000001` |
-| `fullName` | string | 아니오 | 예상 전체 이름. 불일치하면 409 `name_mismatch`. `curp`도 보내면 무시됩니다. 3–160자. | `Ana Lopez Ruiz` |
-| `curp` | string | 아니오 | 해당자의 CURP. 보내면 `fullName`보다 우선합니다. 17–18자. | `LOPE900501HDFGRN01` |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/siged/certificado", {
-  params: {
-    folio: "SIGED10000001",
-    fullName: "Ana Lopez Ruiz",
-  },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/siged/certificado"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"folio": "SIGED10000001", "fullName": "Ana Lopez Ruiz"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-소유자를 CURP로 확인하려면 `folio`와 `curp`를 보내고 `fullName`은 생략하세요.
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "average": "9.1",
-    "averageText": "NUEVE PUNTO UNO",
-    "career": "BACHILLERATO TECNOLOGICO",
-    "certificateType": "CERTIFICADO DE TERMINACION DE ESTUDIOS",
-    "federalEntity": null,
-    "firstName": "ANA",
-    "folio": "SIGED10000001",
-    "fullName": "ANA LOPEZ RUIZ",
-    "institution": "DIRECCION GENERAL DE EDUCACION TECNOLOGICA INDUSTRIAL",
-    "issueDate": null,
-    "laborTraining": "TECNICO - PROGRAMACION",
-    "lastName": "LOPEZ RUIZ",
-    "level": "IEMS",
-    "periodEnd": "2021",
-    "periodStart": "2018",
-    "registrationDate": "2021-07-15",
-    "status": "Vigente",
-    "studyType": "EDUCACION MEDIA SUPERIOR"
-  },
-  "signature": {
-    "dateTime": "October 20, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409 (name)">
-
-```json
-{
-  "code": "Conflict",
-  "message": "name_mismatch"
-}
-```
-
-  </TabItem>
-  <TabItem value="409-missing" label="409 (missing folio)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "\"folio\" is required"
-}
-```
-
-  </TabItem>
-  <TabItem value="409-down" label="409 (unavailable)">
-
-```json
-{
-  "code": "Conflict",
-  "message": "Endpoint_out_of_service"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notes
 
@@ -180,3 +159,16 @@ print(r.json())
 - `folio`가 없으면 **409** `MissingParameter`를 반환합니다.
 - 등록부에 연결할 수 없으면 응답은 **409** `Endpoint_out_of_service`입니다. 나중에 다시 시도하세요.
 - 관련: [멕시코 시민(CURP)](/verifik-ko/identity/mexico), [전문 면허](/verifik-ko/identity/mexico-cedula-profesional), [보건 전문가 면허](/verifik-ko/identity/mexico-health-worker).
+
+<details>
+<summary>일반 텍스트 Markdown 레퍼런스</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/siged/certificado
+```
+
+- Query params: `folio`, `fullName`, `curp`
+
+</details>

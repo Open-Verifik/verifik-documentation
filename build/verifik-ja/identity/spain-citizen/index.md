@@ -3,81 +3,39 @@
 > Verifik の KYC API でスペインの個人の本人確認を行います。公式ソースに直接接続し、個人情報を数秒で検証できます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/spain-citizen/
 
-Verifik の本人確認 API は、公的な政府データを利用してスペイン市民および居住者を認証します。KYC（Know Your Customer）プロセスの効率化、不正防止、各種規制要件への対応を簡単に実現できるよう設計されています。
+### Endpoint
 
-ユーザー、従業員、顧客の真の本人性を、迅速・安全・自動的に確認したいビジネス向けに構築しました。
+**GET** `https://api.verifik.co/v2/es/cedula`
 
-## この API は何を検証しますか？
+スペイン国民・居住者の本人確認を公式ソースと照合します。documentType（DNIES または NIE）、スペースなしの documentNumber を指定し、DNIES および X・Y・Z で始まらない NIE（M で始まる NIE など）では有効日 expirationDate（DD/MM/YYYY）を指定します。X・Y・Z で始まる NIE は supportNumber（EU 登録証明書は C + 数字 8 桁、TIE は E + 数字 8 桁）が必須です。KYC、不正防止、規制対応オンボーディング向けです。
 
-本 API は公式記録と直接接続し、以下を検証します。
+### Headers
 
--   **氏名と文書番号**: *Documento Nacional de Identidad*（DNI）および *Número de Identidad de Extranjero*（NIE）に対応します。
--   **本人一致**: 入力された氏名が文書番号と一致するかを確認します。
--   **有効期限の検証**: 文書の有効期限を検証します。
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-これらを検証することで、相手が実在し有効な文書を保有していることを確認でき、なりすましや不正のリスクを大幅に低減できます。
+### Query Parameters
 
-## API リファレンス
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 文書タイプ。許可される値: DNIES, NIE。 |
+| `documentNumber` | `string` | Yes | — | スペースを含まない文書番号。 Example: `123456789`. |
+| `expirationDate` | `string` | Conditional | — | 有効日（DD/MM/YYYY 形式）。DNIES、および X・Y・Z で始まらない NIE（M NIE など）では必須です。X・Y・Z で始まる NIE ではこの日付だけでは照会できません。 Example: `17/07/2024`. |
+| `supportNumber` | `string` | Conditional | — | X・Y・Z で始まる NIE では必須です。対応形式は C + 数字 8 桁（EU 登録証明書）または E + 数字 8 桁（居住カード TIE）です。C または E の後が 1〜7 桁の場合は文字の直後に 0 で埋められ、空白やハイフンは無視されます。 |
 
-### エンドポイント
+### Example Query
 
-```
-GET https://api.verifik.co/v2/es/cedula
-```
-
-スペイン国民・居住者の本人確認を公式ソースと照合します。**`documentType`**（`DNIES` または `NIE`）、スペースなしの **`documentNumber`** を指定し、`DNIES` および `X`・`Y`・`Z` で始まらない `NIE`（`M` で始まる NIE など）では有効日 **`expirationDate`**（`DD/MM/YYYY`）を指定します。`X`・`Y`・`Z` で始まる `NIE` は **`supportNumber`**（EU 登録証明書は `C` + 数字 8 桁、TIE は `E` + 数字 8 桁）が必須です。**KYC**、**不正防止**、**規制対応オンボーディング**向けです。
-
-### ヘッダー
-
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### パラメーター
-
-| 名前             | 型     | 必須   | 説明                                       |
-| ---------------- | ------ | ------ | ------------------------------------------ |
-| `documentType`   | string | はい   | 文書タイプ。許可される値: `DNIES`, `NIE`。   |
-| `documentNumber` | string | はい   | スペースを含まない文書番号。                 |
-| `expirationDate` | string | 条件付き | 有効日（`DD/MM/YYYY` 形式）。`DNIES`、および `X`・`Y`・`Z` で始まらない `NIE`（`M` NIE など）では必須です。`X`・`Y`・`Z` で始まる `NIE` ではこの日付だけでは照会できません。 |
-| `supportNumber`  | string | 条件付き | `X`・`Y`・`Z` で始まる `NIE` では必須です。対応形式は `C` + 数字 8 桁（EU 登録証明書）または `E` + 数字 8 桁（居住カード TIE）です。`C` または `E` の後が 1〜7 桁の場合は文字の直後に 0 で埋められ、空白やハイフンは無視されます。 |
-
-### リクエスト
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-// DNIES または X/Y/Z で始まらない NIE（expirationDate が必須）
-const { data } = await axios.get("https://api.verifik.co/v2/es/cedula", {
-  params: { documentType: "DNIES", documentNumber: "123456789", expirationDate: "17/07/2024" },
-  headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-
-// X/Y/Z で始まる NIE（supportNumber が必須: C + 数字 8 桁 または E + 数字 8 桁）
-// params: { documentType: "NIE", documentNumber: "X1234567L", supportNumber: "E25758657" }
+```json
+{
+  "documentType": "DNIES",
+  "documentNumber": "123456789",
+  "expirationDate": "17/07/2024"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/es/cedula"
-headers = {"Content-Type": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-# DNIES または X/Y/Z で始まらない NIE（expirationDate が必須）
-params = {"documentType": "DNIES", "documentNumber": "123456789", "expirationDate": "17/07/2024"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-
-# X/Y/Z で始まる NIE（supportNumber が必須: C + 数字 8 桁 または E + 数字 8 桁）
-# params = {"documentType": "NIE", "documentNumber": "X1234567L", "supportNumber": "E25758657"}
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200
 
@@ -87,9 +45,15 @@ print(r.json())
     "documentType": "DNIES",
     "documentNumber": "123456789",
     "fullName": "Juan Pérez",
-    "names": ["Juan", "Pérez"]
+    "names": [
+      "Juan",
+      "Pérez"
+    ]
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "January 16, 2024 3:44 PM"
+  },
   "id": "ES001"
 }
 ```
@@ -130,40 +94,21 @@ print(r.json())
 }
 ```
 
-```json
-{
-  "code": "InvalidParameter",
-  "message": "supportNumber must be C or E followed by 8 digits (C + 8 digits for the EU registration certificate, E + 8 digits for the TIE)."
-}
-```
+Verifik の本人確認 API は、公的な政府データを利用してスペイン市民および居住者を認証します。KYC（Know Your Customer）プロセスの効率化、不正防止、各種規制要件への対応を簡単に実現できるよう設計されています。
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "expirationDate is required for DNIES"
-}
-```
+ユーザー、従業員、顧客の真の本人性を、迅速・安全・自動的に確認したいビジネス向けに構築しました。
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n"
-}
-```
+## この API は何を検証しますか？
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
+本 API は公式記録と直接接続し、以下を検証します。
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [DNIES, NIE]"
-}
-```
+-   **氏名と文書番号**: *Documento Nacional de Identidad*（DNI）および *Número de Identidad de Extranjero*（NIE）に対応します。
+-   **本人一致**: 入力された氏名が文書番号と一致するかを確認します。
+-   **有効期限の検証**: 文書の有効期限を検証します。
+
+これらを検証することで、相手が実在し有効な文書を保有していることを確認でき、なりすましや不正のリスクを大幅に低減できます。
+
+## API リファレンス
 
 ### メモ
 
@@ -200,3 +145,13 @@ print(r.json())
 
 Verifik は、ラテンアメリカおよびヨーロッパ全域における本人確認、コンプライアンス、不正防止のためのリーディングプラットフォームです。
 当社の API は KYC、KYB、AML、生体検証プロセスを自動化し、コロンビア、メキシコ、ペルー、チリ、ウルグアイ、アルゼンチン、ブラジル、スペインなどの公式データソースとビジネスを接続します。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/es/cedula
+```
+
+- Query params: `documentType`, `documentNumber`, `expirationDate`, `supportNumber`

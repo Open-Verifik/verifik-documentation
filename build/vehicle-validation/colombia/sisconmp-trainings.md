@@ -1,63 +1,38 @@
 # SISCONMP Training Records
 
 > SISCONMP training records service
-
 > Canonical docs: https://docs.verifik.co/vehicle-validation/colombia/sisconmp-trainings/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/sisconmp/trainings
-```
+**GET** `https://api.verifik.co/v2/co/sisconmp/trainings`
 
-Verify **transport and cargo operator** training and registration in Colombia’s **SISCONMP** (Sistema de Control y Monitoreo de Personal). You can retrieve training records for the participant by passing **`documentType`** and **`documentNumber`** as **query** parameters (institution, course name, issue/expiry dates, license status, etc.).
+Verify transport and cargo operator training and registration in Colombia’s SISCONMP (Sistema de Control y Monitoreo de Personal). You can retrieve training records for the participant by passing documentType and documentNumber as query parameters (institution, course name, issue/expiry dates, license status, etc.).
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Yes | Document type. Allowed values: `CC`, `CE`, `PA`. |
-| `documentNumber` | string | Yes | Driver's document number, without spaces or periods. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Document type. Allowed values: CC, CE, PA. Values: `CC`, `CE`, `PA`. |
+| `documentNumber` | `string` | Yes | — | Driver's document number, without spaces or periods. Example: `123456789`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/sisconmp/trainings", {
-  params: {
-    documentType: "CC",
-    documentNumber: "123456789"
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/sisconmp/trainings"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -87,7 +62,10 @@ print(r.json())
     "typeTraining": "CURSO BASICO",
     "typeVehicle": ""
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "July 13, 2023 4:05 PM"}
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "July 13, 2023 4:05 PM"
+  }
 }
 ```
 
@@ -95,8 +73,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -116,3 +94,13 @@ print(r.json())
 - Training certificates have specific expiration dates that must be renewed.
 - License numbers are typically the same as the document number.
 - "inactive: No" indicates the training record is currently active.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/sisconmp/trainings
+```
+
+- Query params: `documentType`, `documentNumber`

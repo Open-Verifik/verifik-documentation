@@ -3,71 +3,34 @@
 > Validación de vehículos en EE. UU. por VIN de 17 caracteres (decodificación NHTSA)
 > Canonical docs: https://docs.verifik.co/verifik-es/validacion-vehiculos/estados-unidos-vin/
 
-Este servicio decodifica un **VIN de 17 caracteres** para vehículos del mercado estadounidense y devuelve atributos estructurados (marca, modelo, año, motor, clase de carrocería y campos relacionados) a partir de datos tipo NHTSA VPIC.
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/usa/vehicle-by-vin
-```
+**GET** `https://api.verifik.co/v2/usa/vehicle-by-vin`
 
-Decodifica por **VIN** con el parámetro `vin` (exactamente 17 caracteres).
+Decodifica por VIN con el parámetro vin (exactamente 17 caracteres).
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| ---- | ---- | -------- | ----------- | ------- |
-| `vin` | string | **Sí** | VIN de 17 caracteres (letras y números, sin espacios). | `1G3AK47A7CM535209` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `vin` | `string` | Yes | — | VIN de 17 caracteres (letras y números, sin espacios). Example: `1G3AK47A7CM535209`. |
 
-### Solicitud
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/usa/vehicle-by-vin',
-  params: {
-    vin: '1G3AK47A7CM535209'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "vin": "1G3AK47A7CM535209"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/usa/vehicle-by-vin?vin=1G3AK47A7CM535209", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -92,7 +55,19 @@ print(data.decode("utf-8"))
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
+
+Este servicio decodifica un **VIN de 17 caracteres** para vehículos del mercado estadounidense y devuelve atributos estructurados (marca, modelo, año, motor, clase de carrocería y campos relacionados) a partir de datos tipo NHTSA VPIC.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/usa/vehicle-by-vin
+```
+
+- Query params: `vin`

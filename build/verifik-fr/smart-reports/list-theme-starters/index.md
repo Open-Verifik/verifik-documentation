@@ -1,129 +1,36 @@
 # Lister les thèmes de démarrage
 
 > Récupérez les modèles de démarrage Smart Report thématiques intégrés, prêts à être prévisualisés ou clonés en modèles personnalisés.
-
 > Canonical docs: https://docs.verifik.co/verifik-fr/smart-reports/list-theme-starters/
-Récupérez les modèles de démarrage thématiques intégrés de Verifik, éventuellement filtrés par `theme`. Chaque modèle de démarrage inclut des `sections` préconfigurées, `reportTheme`, `sampleData`, les propriétés de mise en page et les couleurs afin que vous puissiez lancer des rapports prêts pour la production sans assembler d'arborescences de sections de zéro.
 
-Dans les flux d'intégration headless et les agents IA, appelez ce point de terminaison pour choisir un point de départ visuel soigné, prévisualisez-le immédiatement via [Prévisualiser le HTML d'un modèle](/verifik-fr/smart-reports/preview-template-html), personnalisez les couleurs ou logos de marque et enregistrez votre propre modèle modifiable via [Créer un modèle de rapport](/verifik-fr/smart-reports/create-a-report-template).
+### Endpoint
 
-### Point de terminaison
+**GET** `https://api.verifik.co/v2/smart-report-templates/theme-starters`
 
-```
-GET https://api.verifik.co/v2/smart-report-templates/theme-starters
-```
+Le proxy Smart-Agent (https://ai.verifik.co) expose les mêmes chemins /v2/... et exige votre propre en-tête Authorization: Bearer .
 
-Le proxy Smart-Agent (`https://ai.verifik.co`) expose les mêmes chemins `/v2/...` et exige votre propre en-tête `Authorization: Bearer `.
+### Headers
 
-### En-têtes
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| Nom           | Valeur                 |
-| ------------- | ---------------------- |
-| Accept        | `application/json`     |
-| Authorization | `Bearer ` |
+### Query Parameters
 
-### Paramètres
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `theme` | `string` | No | — | Filtre de thème facultatif : "premium_dark", "light_cards", "editorial", "dashboard" ou "smart_enroll_v2" (alias de "light_cards" ; l'utilisation de la valeur canonique "light_cards" est recommandée). |
 
-| Nom     | Type   | Requis | Description                                                                                                                                                     |
-| ------- | ------ | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `theme` | string | Non    | Filtre de thème facultatif : `"premium_dark"`, `"light_cards"`, `"editorial"`, `"dashboard"` ou `"smart_enroll_v2"` (alias de `"light_cards"` ; l'utilisation de la valeur canonique `"light_cards"` est recommandée). |
+### Example Query
 
-### Requête
-
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const res = await fetch(
-    "https://api.verifik.co/v2/smart-report-templates/theme-starters?theme=light_cards",
-    {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(await res.json());
-}
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/smart-report-templates/theme-starters?theme=light_cards");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/smart-report-templates/theme-starters"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-r = requests.get(url, headers=headers, params={"theme": "light_cards"})
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	url := "https://api.verifik.co/v2/smart-report-templates/theme-starters?theme=light_cards"
-	req, _ := http.NewRequest("GET", url, nil)
-	req.Header.Set("Accept", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "theme": "light_cards"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-report-templates/theme-starters?theme=light_cards" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### Réponse
+### Sample Responses
 
 #### 200
 
@@ -195,6 +102,10 @@ curl -X GET "https://api.verifik.co/v2/smart-report-templates/theme-starters?the
 }
 ```
 
+Récupérez les modèles de démarrage thématiques intégrés de Verifik, éventuellement filtrés par `theme`. Chaque modèle de démarrage inclut des `sections` préconfigurées, `reportTheme`, `sampleData`, les propriétés de mise en page et les couleurs afin que vous puissiez lancer des rapports prêts pour la production sans assembler d'arborescences de sections de zéro.
+
+Dans les flux d'intégration headless et les agents IA, appelez ce point de terminaison pour choisir un point de départ visuel soigné, prévisualisez-le immédiatement via [Prévisualiser le HTML d'un modèle](/verifik-fr/smart-reports/preview-template-html), personnalisez les couleurs ou logos de marque et enregistrez votre propre modèle modifiable via [Créer un modèle de rapport](/verifik-fr/smart-reports/create-a-report-template).
+
 ### Notes
 
 - `"smart_enroll_v2"` est accepté comme alias pour `"light_cards"`, bien que le filtrage par l'ID de thème canonique `"light_cards"` soit recommandé.
@@ -210,3 +121,13 @@ curl -X GET "https://api.verifik.co/v2/smart-report-templates/theme-starters?the
 - [Créer un modèle de rapport](/verifik-fr/smart-reports/create-a-report-template)
 - [Prévisualiser le HTML d'un modèle](/verifik-fr/smart-reports/preview-template-html)
 - [Lister les profils de score](/verifik-fr/smart-reports/list-score-profiles)
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-report-templates/theme-starters
+```
+
+- Query params: `theme`

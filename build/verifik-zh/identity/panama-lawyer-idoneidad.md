@@ -3,104 +3,37 @@
 > 核验巴拿马律师适任编号。
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity/panama-lawyer-idoneidad/
 
-**律师适任**查询按编号读取巴拿马律师证书。发送 1 到 10 位的 `idoneidad` 或别名 `licenseNumber`。可选 `issueDate` 使用 `DD-MM-YYYY`。缺少编号为 409 `MissingParameter`。
-
-## 调用返回的内容
-
-- 适任编号与姓名
-- `status`
-
-## 使用场景
-
-- 提交文件前确认律师。
-- 有签发日期时进行核对。
-- 拒绝非数字适任编号。
-
----
-
-## API 参考
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/pa/lawyer/idoneidad
-```
+**GET** `https://api.verifik.co/v2/pa/lawyer/idoneidad`
 
-命中含姓名、适任编号和状态。未知编号为 404 `NotFound`。
+命中含姓名、适任编号和状态。未知编号为 404 NotFound。
 
 ### Headers
 
-| 名称 | 值 | 说明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | 请求格式 |
-| Accept | `application/json` | 响应格式 |
-| Authorization | `Bearer <token>` | 客户端 JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 名称 | 类型 | 必填 | 示例 | 说明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `idoneidad` | string | **条件必填** | `12345` | 律师适任编号，1 到 10 位数字。别名 `licenseNumber`。二者必填其一。 |
-| `issueDate` | string | 否 | `01-02-2010` | 可选签发日期，格式 `DD-MM-YYYY`。 |
+| `idoneidad` | `string` | Conditional | — | 律师适任编号，1 到 10 位数字。别名 licenseNumber。二者必填其一。 Example: `12345`. |
+| `issueDate` | `string` | No | — | 可选签发日期，格式 DD-MM-YYYY。 Example: `01-02-2010`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/pa/lawyer/idoneidad",
-  params: {
-    idoneidad: "12345",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "idoneidad": "12345",
+  "issueDate": "01-02-2010"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/pa/lawyer/idoneidad"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "idoneidad": "12345",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/pa/lawyer/idoneidad?idoneidad=12345" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200（找到记录）
 
@@ -155,7 +88,22 @@ curl -X GET "https://api.verifik.co/v2/pa/lawyer/idoneidad?idoneidad=12345" \
 }
 ```
 
+**律师适任**查询按编号读取巴拿马律师证书。发送 1 到 10 位的 `idoneidad` 或别名 `licenseNumber`。可选 `issueDate` 使用 `DD-MM-YYYY`。缺少编号为 409 `MissingParameter`。
+
+## 调用返回的内容
+
+- 适任编号与姓名
+- `status`
+
+## 使用场景
+
+- 提交文件前确认律师。
+- 有签发日期时进行核对。
+- 拒绝非数字适任编号。
+
 ---
+
+## API 参考
 
 ### 说明
 
@@ -177,3 +125,13 @@ curl -X GET "https://api.verifik.co/v2/pa/lawyer/idoneidad?idoneidad=12345" \
 | 未知的值 | `idoneidad: "999999"` | 编号未知时为 404 NotFound。 |
 
 401 when the bearer token is missing or rejected.
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pa/lawyer/idoneidad
+```
+
+- Query params: `idoneidad`, `issueDate`

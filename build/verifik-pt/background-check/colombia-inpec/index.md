@@ -3,132 +3,38 @@
 > Consulte a população privada de liberdade sob custódia do INPEC (Instituto Nacional Penitenciário e Carcerário da Colômbia).
 > Canonical docs: https://docs.verifik.co/verifik-pt/background-check/colombia-inpec/
 
-## Referência da API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/co/inpec
-```
+**GET** `https://api.verifik.co/v2/co/inpec`
 
-O serviço de Verificação de Antecedentes Penitenciários do INPEC permite verificar o status atual de encarceramento de pessoas em estabelecimentos administrados pelo Instituto Nacional Penitenciário e Carcerário da Colômbia (INPEC). Este endpoint da API valida se uma pessoa está atualmente privada de liberdade em algum centro de detenção administrado pelo INPEC e fornece informações detalhadas sobre seu status legal, tipo de admissão, localização da prisão e número único de identificação dentro do sistema penitenciário.
+O serviço de Verificação de Antecedentes Penitenciários do INPEC permite verificar o status atual de encarceramento de pessoas em estabelecimentos administrados pelo Instituto Nacional Penitenciário e Carcerário da Colômbia (INPEC). Este endpoint da API valida se uma pessoa está atualmente privada de liberdade em algum centro de detenç…
 
-Este serviço é projetado para autoridades judiciais, órgãos de aplicação da lei, órgãos de controle estatal e organizações autorizadas que precisam verificar o status atual de pessoas dentro do sistema penitenciário colombiano para fins legais, de segurança ou de due diligence.
+### Headers
 
-### Cabeçalhos
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+### Query Parameters
 
-### Parâmetros
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Tipo de documento. Parâmetros válidos: CC, CE. |
+| `documentNumber` | `string` | Yes | — | Número do documento da pessoa a ser consultada, sem espaços ou pontos. Example: `80086615`. |
+| `firstSurname` | `string` | Yes | — | Primeiro sobrenome da pessoa a ser consultada. Example: `MURCIA`. |
 
-> **INFO**
-Para a lista completa de **tipos de documento** suportados e seus parâmetros obrigatórios específicos, consulte o guia [Tipos de documento](/background-check/document-types).
+### Example Query
 
-| Nome             | Tipo   | Obrigatório | Descrição                                                                 |
-| ---------------- | ------ | ----------- | ------------------------------------------------------------------------- |
-| `documentType`   | string | Sim         | Tipo de documento. Parâmetros válidos: CC, CE.                            |
-| `documentNumber` | string | Sim         | Número do documento da pessoa a ser consultada, sem espaços ou pontos.    |
-| `firstSurname`   | string | Sim         | Primeiro sobrenome da pessoa a ser consultada.                            |
-
-### Requisição
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/co/inpec',
-  params: {
-    documentType: 'CC',
-    documentNumber: '80086615',
-    firstSurname: 'MURCIA'
-  },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <seu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "80086615",
+  "firstSurname": "MURCIA"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "Bearer <seu_token>"
-}
-
-conn.request("GET", "/v2/co/inpec?documentType=CC&documentNumber=80086615&firstSurname=MURCIA", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-import Foundation
-
-let headers = [
-  "Accept": "application/json",
-  "Authorization": "Bearer <seu_token>"
-]
-
-let request = NSMutableURLRequest(url: NSURL(string: "https://api.verifik.co/v2/co/inpec?documentType=CC&documentNumber=80086615&firstSurname=MURCIA")! as URL,
-                                        cachePolicy: .useProtocolCachePolicy,
-                                    timeoutInterval: 10.0)
-request.httpMethod = "GET"
-request.allHTTPHeaderFields = headers
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/co/inpec?documentType=CC&documentNumber=80086615&firstSurname=MURCIA', [
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'Bearer <seu_token>',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-### Resposta
+### Sample Responses
 
 #### 200 - Registro encontrado
 
@@ -205,6 +111,11 @@ echo $response->getBody();
 }
 ```
 
+> **INFO**
+Para a lista completa de **tipos de documento** suportados e seus parâmetros obrigatórios específicos, consulte o guia [Tipos de documento](/background-check/document-types).
+
+## Referência da API
+
 ### Campos da resposta
 
 #### Objeto Data
@@ -245,3 +156,13 @@ echo $response->getBody();
 - **Triagem de segurança**: validar informações para emprego ou autorizações de segurança.
 - **Verificação familiar**: permitir que parentes confirmem o status de detenção.
 - **Verificação de conformidade**: garantir conformidade regulatória para cargos sensíveis.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/inpec
+```
+
+- Query params: `documentType`, `documentNumber`, `firstSurname`

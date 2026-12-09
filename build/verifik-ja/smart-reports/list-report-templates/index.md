@@ -1,162 +1,48 @@
 # レポートテンプレート一覧を取得する
 
 > クライアントアカウントで利用可能な Smart Report テンプレート（カスタムテンプレートおよび組み込みのシステムスターターを含む）を一覧取得します
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/smart-reports/list-report-templates/
-認証済みクライアントが利用できる Smart Report テンプレートを一覧取得します。デフォルトでは、クライアント所有のカスタムテンプレートと Verifik 組み込みの `"System"` テンプレートの両方を返すため、再利用可能なテンプレート ID（`_id`）の検索、レイアウトやテーマ設定の確認、`SmartBatch` 実行やサンプルレンダリング前のテンプレート選択を行えます。
 
-ヘッドレス検証パイプラインや AI エージェントのワークフローでは、まずこのエンドポイントを呼び出して `batchConfiguration` に紐付いた既存テンプレートを見つけたり、組み込み `"System"` テンプレートを `country`・`category`・`tier` でフィルタリングしたり、クローンや更新の前にカスタムテンプレートが有効かどうかを確認したりします。テンプレートの一覧取得では PDF のレンダリングやクレジットの消費は行われません。
+### Endpoint
 
-### エンドポイント
+**GET** `https://api.verifik.co/v2/smart-report-templates`
 
-```
-GET https://api.verifik.co/v2/smart-report-templates
-```
+Smart-Agent プロキシ（https://ai.verifik.co）も同じ /v2/... パスを公開しており、お客様自身の Authorization: Bearer  ヘッダーが必要です。
 
-Smart-Agent プロキシ（`https://ai.verifik.co`）も同じ `/v2/...` パスを公開しており、お客様自身の `Authorization: Bearer ` ヘッダーが必要です。
+### Headers
 
-レスポンスでは `batchConfiguration` と `client` が展開（populate）され、`+thumbnail.image` が選択されるため、ダッシュボードやヘッドレスプレビューは追加のリクエストなしでテンプレートのサムネイルを取得できます。
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-### ヘッダー
+### Query Parameters
 
-| 名前 | 値 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer ` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `batchConfiguration` | `string` | No | — | 特定の SmartBatch 設定 ObjectId にリンクされたテンプレートでフィルタします。 |
+| `type` | `string` | No | — | 作成元でフィルタします: "client" または "System"。省略すると、クライアント自身のテンプレートと組み込み "System" テンプレートの両方が返されます。 |
+| `country` | `string` | No | — | 国フィルタ。サーバー上で自動的に大文字へ変換されます（例: CO、MX、COLOMBIA）。 |
+| `category` | `string` | No | — | ドメインカテゴリフィルタ: "citizen"、"company"、または "vehicle"。 |
+| `tier` | `string` | No | — | テンプレートティアフィルタ: "essential" または "comprehensive"。 |
+| `isActive` | `boolean` | No | — | 有効状態（true または false）でフィルタします。 |
+| `search` | `string` | No | — | name と systemKey に対する大文字・小文字を区別しない正規表現検索。type を指定せずに search を送信すると、自社テンプレートと "System" テンプレートの両方に一致します。 |
+| `page` | `integer` | No | — | ページ番号（1 始まり）。このモジュールでページネーションを有効にするには、page と limit の両方を同時に指定する必要があります。 |
+| `limit` | `integer` | No | — | ページサイズ。結果をページネーションするには page とともに指定する必要があります。 Example: `20`. |
+| `sort` | `string` | No | — | ソート指定。デフォルトは type: 1, createdAt: -1（テンプレート種別順、新しい順）です。 |
 
-### パラメータ
+### Example Query
 
-すべてのクエリパラメータは任意です。
-
-| 名前 | 型 | 必須 | 説明 |
-| --- | --- | --- | --- |
-| `batchConfiguration` | string | いいえ | 特定の `SmartBatch` 設定 ObjectId にリンクされたテンプレートでフィルタします。 |
-| `type` | string | いいえ | 作成元でフィルタします: `"client"` または `"System"`。省略すると、クライアント自身のテンプレートと組み込み `"System"` テンプレートの両方が返されます。 |
-| `country` | string | いいえ | 国フィルタ。サーバー上で自動的に大文字へ変換されます（例: `CO`、`MX`、`COLOMBIA`）。 |
-| `category` | string | いいえ | ドメインカテゴリフィルタ: `"citizen"`、`"company"`、または `"vehicle"`。 |
-| `tier` | string | いいえ | テンプレートティアフィルタ: `"essential"` または `"comprehensive"`。 |
-| `isActive` | boolean | いいえ | 有効状態（`true` または `false`）でフィルタします。 |
-| `search` | string | いいえ | `name` と `systemKey` に対する大文字・小文字を区別しない正規表現検索。`type` を指定せずに `search` を送信すると、自社テンプレートと `"System"` テンプレートの両方に一致します。 |
-| `page` | integer | いいえ | ページ番号（1 始まり）。このモジュールでページネーションを有効にするには、`page` と `limit` の両方を同時に指定する必要があります。 |
-| `limit` | integer | いいえ | ページサイズ。結果をページネーションするには `page` とともに指定する必要があります。 |
-| `sort` | string | いいえ | ソート指定。デフォルトは `type: 1, createdAt: -1`（テンプレート種別順、新しい順）です。 |
-
-### リクエスト
-
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const params = new URLSearchParams({
-    category: "citizen",
-    isActive: "true",
-    page: "1",
-    limit: "20",
-  });
-
-  const res = await fetch(
-    `https://api.verifik.co/v2/smart-report-templates?${params.toString()}`,
-    {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(await res.json());
-}
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$query = http_build_query([
-    "category" => "citizen",
-    "isActive" => "true",
-    "page" => 1,
-    "limit" => 20,
-]);
-
-$ch = curl_init("https://api.verifik.co/v2/smart-report-templates?" . $query);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/smart-report-templates"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-params = {
-    "category": "citizen",
-    "isActive": "true",
-    "page": 1,
-    "limit": 20,
-}
-
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	url := "https://api.verifik.co/v2/smart-report-templates?category=citizen&isActive=true&page=1&limit=20"
-	req, _ := http.NewRequest("GET", url, nil)
-	req.Header.Set("Accept", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "category": "citizen",
+  "isActive": "true",
+  "page": 1,
+  "limit": 20
 }
 ```
 
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-report-templates?category=citizen&isActive=true&page=1&limit=20" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200
 
@@ -213,6 +99,10 @@ curl -X GET "https://api.verifik.co/v2/smart-report-templates?category=citizen&i
 }
 ```
 
+認証済みクライアントが利用できる Smart Report テンプレートを一覧取得します。デフォルトでは、クライアント所有のカスタムテンプレートと Verifik 組み込みの `"System"` テンプレートの両方を返すため、再利用可能なテンプレート ID（`_id`）の検索、レイアウトやテーマ設定の確認、`SmartBatch` 実行やサンプルレンダリング前のテンプレート選択を行えます。
+
+ヘッドレス検証パイプラインや AI エージェントのワークフローでは、まずこのエンドポイントを呼び出して `batchConfiguration` に紐付いた既存テンプレートを見つけたり、組み込み `"System"` テンプレートを `country`・`category`・`tier` でフィルタリングしたり、クローンや更新の前にカスタムテンプレートが有効かどうかを確認したりします。テンプレートの一覧取得では PDF のレンダリングやクレジットの消費は行われません。
+
 ### 注記
 
 - 結果をページネーションするには、`page` と `limit` の両方を一緒に指定する必要があります。片方のみを送信してもページネーションは有効になりません。
@@ -228,3 +118,13 @@ curl -X GET "https://api.verifik.co/v2/smart-report-templates?category=citizen&i
 - [レポートテンプレートを作成する](/verifik-ja/smart-reports/create-a-report-template)
 - [レポートテンプレートを取得する](/verifik-ja/smart-reports/retrieve-a-report-template)
 - [テーマスターター一覧を取得する](/verifik-ja/smart-reports/list-theme-starters)
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-report-templates
+```
+
+- Query params: `batchConfiguration`, `type`, `country`, `category`, `tier`, `isActive`, `search`, `page`, `limit`, `sort`

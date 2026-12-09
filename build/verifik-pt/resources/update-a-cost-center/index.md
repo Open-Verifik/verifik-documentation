@@ -1,20 +1,61 @@
 # Atualizar um centro de custo
 
 > Altere o nome, o código, o país ou o estado ativo de um centro de custo.
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/update-a-cost-center/
+
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/cost-centers/{id}`
 
 Atualiza um centro de custo. Envie só os campos que quer mudar. As solicitações já gravadas mantêm o centro que tinham.
 
-#### cabeçalhos
+### Headers
 
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Path Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Unique id path parameter. |
+
+### Body Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `name` | `string` | No | — | Nome exibido, até 120 caracteres. |
+| `code` | `string` | No | — | Novo valor do header. Letras, números, ., - e _, até 60 caracteres. Único por conta. |
+| `country` | `string` | No | — | Código de país ISO-2. |
+
+### Example Path Parameters
+
+```json
+{
+  "id": "id_123456"
+}
+```
+
+### Sample Responses
+
+#### 200 OK
+
+```json
+{
+  "data": {
+    "_id": "6acfbdda92451bac5d0a7ebe",
+    "client": "69c2b824295cd7d276e478ad",
+    "name": "Operação Espanha",
+    "code": "SPAIN-OPS",
+    "country": "ES",
+    "active": true,
+    "createdAt": "2026-10-14T17:37:30.469Z",
+    "updatedAt": "2026-10-14T18:02:11.120Z"
+  }
+}
+```
 
 #### parâmetros de rota
 
@@ -24,36 +65,6 @@ Atualiza um centro de custo. Envie só os campos que quer mudar. As solicitaçõ
 **Obrigatório:** Sim
 
 O id do centro de custo.
-
-#### parâmetros do corpo
-
-#### `name`
-
-**Tipo:** string
-**Obrigatório:** Não
-
-Nome exibido, até 120 caracteres.
-
-#### `code`
-
-**Tipo:** string
-**Obrigatório:** Não
-
-Novo valor do header. Letras, números, `.`, `-` e `_`, até 60 caracteres. Único por conta.
-
-#### `country`
-
-**Tipo:** string
-**Obrigatório:** Não
-
-Código de país ISO-2.
-
-#### `active`
-
-**Tipo:** boolean
-**Obrigatório:** Não
-
-`true` para reativar, `false` para não atribuir a novas solicitações.
 
 ### Exemplo de solicitação
 
@@ -111,43 +122,13 @@ response = requests.put(
 print(response.json())
 ```
 
-### Exemplo de resposta
+Referência Markdown em texto simples
 
-#### 200 OK
+### Endpoint
 
-```json
-{
-  "data": {
-    "_id": "6acfbdda92451bac5d0a7ebe",
-    "client": "69c2b824295cd7d276e478ad",
-    "name": "Operação Espanha",
-    "code": "SPAIN-OPS",
-    "country": "ES",
-    "active": true,
-    "createdAt": "2026-10-14T17:37:30.469Z",
-    "updatedAt": "2026-10-14T18:02:11.120Z"
-  }
-}
+```
+PUT https://api.verifik.co/v2/cost-centers/{id}
 ```
 
-`data` é o [objeto centro de custo](/verifik-pt/resources/the-cost-center-object) atualizado.
-
-## Respostas de erro
-
-Id desconhecido:
-
-```json
-{
-  "message": "cost_center_not_found",
-  "code": "NotFound"
-}
-```
-
-Um `code` que outro centro da conta já usa:
-
-```json
-{
-  "message": "cost_center_code_taken",
-  "code": "Conflict"
-}
-```
+- Path params: `id`
+- Body params: `name`, `code`, `country`

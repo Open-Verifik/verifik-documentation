@@ -3,7 +3,11 @@ id: venezuela
 title: Citoyen vénézuélien (CCVE)
 description: Vérification d'identité nationale au Venezuela—cédula CCVE par numéro de document via GET /v2/ve/cedula pour KYC et lutte contre la fraude.
 slug: /identity/venezuela
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,12 +23,151 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Vérification d'identité au Venezuela
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ve/cedula"
+	title="Citoyen vénézuélien (CCVE)"
+	summary="Cette route retourne les données d'identité des ressortissants vénézuéliens via la classe de document CCVE (*Cédula de Identidad*). Transmettez le numéro de cédula via documentNumber ; l'API résout l'enregistrement et retourne des champs de nom structurés pour le KYC, l'onboarding et les contrôles de fraude. Pour les résidents étranger…"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Numéro de cédula nationale (CCVE). Les points et espaces sont retirés. N'envoyez pas documentType — cette route applique toujours CCVE.",
+			"example": "10000001"
+		}
+	]}
+	sampleQuery={{"documentNumber":"10000001"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"arrayName": [
+						"CARLA",
+						"SARAI",
+						"PULIDO",
+						"RAMIREZ"
+					],
+					"documentNumber": "30246051",
+					"documentType": "CCVE",
+					"firstName": "CARLA SARAI",
+					"fullName": "CARLA SARAI PULIDO RAMIREZ",
+					"lastName": "PULIDO RAMIREZ"
+				},
+				"signature": {
+					"dateTime": "November 13, 2025 3:52 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "OHZC9"
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200 (avec champs optionnels)",
+			"body": {
+				"data": {
+					"arrayName": [
+						"NEIVIS",
+						"JOSEFINA",
+						"PEREZ",
+						"VARGAS"
+					],
+					"birthDate": "1998-03-01",
+					"documentNumber": "28055196",
+					"documentType": "CCVE",
+					"firstName": "NEIVIS JOSEFINA",
+					"fullName": "NEIVIS JOSEFINA PEREZ VARGAS",
+					"gender": "FEMENINO",
+					"lastName": "PEREZ VARGAS"
+				},
+				"signature": {
+					"dateTime": "November 13, 2025 8:12 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "GGLIK"
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-2",
+			"label": "401",
+			"body": {
+				"message": "Authentication required",
+				"code": "UNAUTHORIZED"
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-3",
+			"label": "403",
+			"body": {
+				"message": "Access forbidden",
+				"code": "FORBIDDEN"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-4",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-5",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-6",
+			"label": "409 (hors service)",
+			"body": {
+				"code": "Endpoint_out_of_service",
+				"message": "Endpoint_out_of_service"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-7",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 L'API de vérification d'identité de Verifik vous permet d'authentifier les citoyens vénézuéliens à partir des données officielles du gouvernement. Elle est conçue pour fluidifier vos processus KYC (Know Your Customer), prévenir la fraude et vous assurer de respecter sans effort toutes les exigences réglementaires.
 
@@ -41,219 +184,6 @@ Notre API se connecte directement aux registres officiels pour valider :
 En vérifiant ces éléments, vous pouvez avoir la certitude que la personne avec qui vous traitez existe et possède un document valide, ce qui réduit considérablement les risques d'usurpation d'identité et de fraude.
 
 ## Référence de l'API
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/ve/cedula
-```
-
-Cette route retourne les données d'identité des **ressortissants vénézuéliens** via la classe de document **CCVE** (*Cédula de Identidad*). Transmettez le numéro de cédula via **`documentNumber`** ; l'API résout l'enregistrement et retourne des champs de nom structurés pour le **KYC**, l'onboarding et les contrôles de fraude. Pour les **résidents étrangers**, utilisez plutôt [`GET /v2/ve/foreigner-id`](/identity/venezuela-foreigner-id) (CEVE).
-
-### En-têtes (Headers)
-
-| Nom            | Valeur              |
-| -------------- | ------------------- |
-| Accept         | `application/json`  |
-| Authorization  | `Bearer <token>`    |
-
-### Paramètres
-
-| Nom              | Type   | Requis  | Description                                                                                                  |
-| ---------------- | ------ | ------- | ------------------------------------------------------------------------------------------------------------ |
-| `documentNumber` | string | **Oui** | Numéro de cédula nationale (CCVE). Les points et espaces sont retirés. N'envoyez pas `documentType` — cette route applique toujours **CCVE**. |
-
-### Requête (Request)
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ve/cedula", {
-  params: { documentNumber: "10000001" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/ve/cedula");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentNumber" => "10000001"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/ve/cedula?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/ve/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "10000001"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/ve/cedula?documentNumber=10000001"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Réponse (Response)
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "arrayName": [
-      "CARLA",
-      "SARAI",
-      "PULIDO",
-      "RAMIREZ"
-    ],
-    "documentNumber": "30246051",
-    "documentType": "CCVE",
-    "firstName": "CARLA SARAI",
-    "fullName": "CARLA SARAI PULIDO RAMIREZ",
-    "lastName": "PULIDO RAMIREZ"
-  },
-  "signature": {
-    "dateTime": "November 13, 2025 3:52 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "OHZC9"
-}
-```
-
-  </TabItem>
-  <TabItem value="200-optional" label="200 (avec champs optionnels)">
-
-```json
-{
-  "data": {
-    "arrayName": [
-      "NEIVIS",
-      "JOSEFINA",
-      "PEREZ",
-      "VARGAS"
-    ],
-    "birthDate": "1998-03-01",
-    "documentNumber": "28055196",
-    "documentType": "CCVE",
-    "firstName": "NEIVIS JOSEFINA",
-    "fullName": "NEIVIS JOSEFINA PEREZ VARGAS",
-    "gender": "FEMENINO",
-    "lastName": "PEREZ VARGAS"
-  },
-  "signature": {
-    "dateTime": "November 13, 2025 8:12 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "GGLIK"
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-  </TabItem>
-  <TabItem value="403" label="403">
-
-```json
-{
-  "message": "Access forbidden",
-  "code": "FORBIDDEN"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber"
-}
-```
-
-  </TabItem>
-  <TabItem value="409-out-of-service" label="409 (hors service)">
-
-```json
-{
-  "code": "Endpoint_out_of_service",
-  "message": "Endpoint_out_of_service"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-    "code": "InternalServerError",
-    "message": "Server error."
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notes
 
@@ -292,3 +222,15 @@ Notre service est surveillé 24h/24 et 7j/7 et offre des contrôles d'accès bas
 Verifik est une plateforme leader pour la vérification d'identité, la conformité et la prévention de la fraude en Amérique latine.
 Nos API automatisent les processus KYC, KYB, AML et de validation biométrique, en connectant les entreprises à des sources de données officielles en Colombie, au Mexique, au Pérou, au Chili, en Uruguay, en Argentine, au Brésil, au Venezuela et au-delà.
 
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ve/cedula
+```
+
+- Query params: `documentNumber`
+
+</details>

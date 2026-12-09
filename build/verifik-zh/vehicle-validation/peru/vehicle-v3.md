@@ -5,51 +5,32 @@
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v3/pe/vehiculo/placa
-```
+**GET** `https://api.verifik.co/v3/pe/vehiculo/placa`
 
-秘鲁车辆信息 v3 服务按车牌号（**`plate`**）返回登记车辆详情，并在可用时返回 `technicalSheet`（`engine`、`performance` 以及包含车长、车宽、车高、轴距、整备质量、油箱容积、车门数与座位数在内的 `dimensions`）。
+秘鲁车辆信息 v3 服务按车牌号（plate）返回登记车辆详情，并在可用时返回 technicalSheet（engine、performance 以及包含车长、车宽、车高、轴距、整备质量、油箱容积、车门数与座位数在内的 dimensions）。
 
-### 请求头（Headers）
+### Headers
 
-| 名称          | 值                 |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 参数（Parameters）
+### Query Parameters
 
-| 名称    | 类型   | 必填   | 描述                                       | 示例     |
-| ------- | ------ | ------ | ------------------------------------------ | -------- |
-| `plate` | string | **是** | 要查询的车牌号，不含空格或句点。           | `ABC123` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 要查询的车牌号，不含空格或句点。 Example: `ABC123`. |
 
-### 请求（Request）
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v3/pe/vehiculo/placa', {
-  params: { plate: 'ABC123' },
-  headers: { Accept: 'application/json', Authorization: 'Bearer <您的令牌>' },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {"Accept": "application/json", "Authorization": "Bearer <您的令牌>"}
-conn.request("GET", "/v3/pe/vehiculo/placa?plate=ABC123", headers=headers)
-print(conn.getresponse().read().decode("utf-8"))
-```
-
-### 响应（Response）
+### Sample Responses
 
 #### 200
 
@@ -62,7 +43,9 @@ print(conn.getresponse().read().decode("utf-8"))
     "engineSerial": "EN000001",
     "model": "COROLLA XLI",
     "office": "LIMA",
-    "owners": ["SANDBOX OWNER"],
+    "owners": [
+      "SANDBOX OWNER"
+    ],
     "plate": "ABC10001",
     "serial": "CH000001",
     "status": "EN CIRCULACION",
@@ -119,3 +102,13 @@ print(conn.getresponse().read().decode("utf-8"))
 
 - 当无匹配技术规格数据时，`technicalSheet`（包含 `dimensions` 中的 `length`、`width`、`height`、`wheelbase`、`curbWeight`、`fuelTank`、`doors`、`occupants`）可能为 `null` 或部分填充。
 - 在**沙盒模式**下，`ABC10001`–`ABC10010` 返回稳定的演示车辆档案。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/pe/vehiculo/placa
+```
+
+- Query params: `plate`

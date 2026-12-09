@@ -3,134 +3,105 @@ id: eliminar-una-vivacidad-documento
 title: Eliminar una Validación de Vivacidad de Documento
 description: Elimina permanentemente un registro de Vivacidad de Documento y borra su imagen asociada del almacenamiento privado.
 slug: /resources/eliminar-una-vivacidad-documento
+hide_table_of_contents: true
 keywords:
   - DELETE /v2/document-liveness/{id}
   - eliminar vivacidad documento
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Eliminar una Validación de Vivacidad de Documento
 
-### Endpoint
-
-**DELETE** `https://api.verifik.co/v2/document-liveness/{id}`
-
-Elimina permanentemente un registro de Vivacidad de Documento perteneciente a tu cliente autenticado. Si el registro se creó con `saveImage: true`, Verifik también borra automáticamente el archivo de imagen guardado en almacenamiento privado.
+<ApiEndpointWorkbench
+	method="DELETE"
+	baseUrl="https://api.verifik.co"
+	path="/v2/document-liveness/{id}"
+	title="Eliminar una Validación de Vivacidad de Documento"
+	summary="Elimina permanentemente un registro de Vivacidad de Documento perteneciente a tu cliente autenticado. Si el registro se creó con saveImage: true, Verifik también borra automáticamente el archivo de imagen guardado en almacenamiento privado."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	pathParams={[
+		{
+			"name": "id",
+			"type": "string",
+			"required": true,
+			"description": "ObjectId hexadecimal de 24 caracteres del registro a eliminar. Un ID mal formado devuelve 400:invalid_id."
+		}
+	]}
+	sampleParams={{"id":"69001b0d3440483cbaae2d68"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 OK",
+			"body": {
+				"data": {
+					"_id": "69001b0d3440483cbaae2d68",
+					"client": "68f18d25aafc7dbd2a0bd416",
+					"imageSaved": true,
+					"isLive": true,
+					"aggregatedScore": 0.7764,
+					"createdAt": "2026-12-08T17:30:00.000Z",
+					"updatedAt": "2026-12-08T17:30:00.000Z"
+				}
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-1",
+			"label": "400 ID inválido",
+			"body": {
+				"code": "BadRequest",
+				"message": "invalid_id"
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-2",
+			"label": "403 Prohibido",
+			"body": {
+				"code": "Forbidden",
+				"message": "forbidden"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-3",
+			"label": "404 No encontrado",
+			"body": {
+				"code": "NotFound",
+				"message": "The endpoint does not contain the data requested"
+			}
+		}
+	]}
+/>
 
 :::warning Acción permanente
 La eliminación es irreversible y borra de inmediato tanto el registro en base de datos como la imagen asociada.
 :::
 
-### Cabeceras
+<details>
+<summary>Referencia Markdown en texto plano</summary>
 
-| Nombre | Valor | Requerido |
-| :--- | :--- | :--- |
-| `Content-Type` | `application/json` | Sí |
-| `Authorization` | `Bearer <token>` | Sí |
+### Endpoint
 
-### Parámetros de Ruta
-
-| Parámetro | Tipo | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `id` | `string` | **Sí** | ObjectId hexadecimal de 24 caracteres del registro a eliminar. Un ID mal formado devuelve `400:invalid_id`. |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="curl" label="cURL" default>
-
-```bash
-curl -X DELETE "https://api.verifik.co/v2/document-liveness/69001b0d3440483cbaae2d68" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+DELETE https://api.verifik.co/v2/document-liveness/{id}
 ```
 
-  </TabItem>
-  <TabItem value="nodejs" label="Node.js">
+- Path params: `id`
 
-```javascript
-const res = await fetch("https://api.verifik.co/v2/document-liveness/69001b0d3440483cbaae2d68", {
-  method: "DELETE",
-  headers: {
-    "Content-Type": "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-
-const payload = await res.json();
-console.log("Eliminado:", payload.data._id);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-res = requests.delete(
-    "https://api.verifik.co/v2/document-liveness/69001b0d3440483cbaae2d68",
-    headers={
-        "Content-Type": "application/json",
-        "Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}",
-    },
-    timeout=15,
-)
-print(res.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuestas
-
-<Tabs>
-  <TabItem value="200" label="200 OK" default>
-
-```json
-{
-  "data": {
-    "_id": "69001b0d3440483cbaae2d68",
-    "client": "68f18d25aafc7dbd2a0bd416",
-    "imageSaved": true,
-    "isLive": true,
-    "aggregatedScore": 0.7764,
-    "createdAt": "2026-12-08T17:30:00.000Z",
-    "updatedAt": "2026-12-08T17:30:00.000Z"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="400" label="400 ID inválido">
-
-```json
-{
-  "code": "BadRequest",
-  "message": "invalid_id"
-}
-```
-
-  </TabItem>
-  <TabItem value="403" label="403 Prohibido">
-
-```json
-{
-  "code": "Forbidden",
-  "message": "forbidden"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404 No encontrado">
-
-```json
-{
-  "code": "NotFound",
-  "message": "The endpoint does not contain the data requested"
-}
-```
-
-  </TabItem>
-</Tabs>
+</details>

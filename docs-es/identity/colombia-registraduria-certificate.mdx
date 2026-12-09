@@ -3,12 +3,100 @@ id: colombia-registraduria-certificate
 title: Colombia — Certificado de vigencia de cédula (Registraduría)
 description: Obtén el certificado oficial de vigencia de la cédula colombiana (CC) con número y fecha de expedición mediante GET /v2/co/registraduria/certificado.
 slug: /identidad/colombia-registraduria-certificate
+hide_table_of_contents: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Colombia — Certificado de vigencia de cédula (Registraduría)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/registraduria/certificado"
+	title="Colombia — Certificado de vigencia de cédula (Registraduría)"
+	summary="La misma integración está disponible como POST con cuerpo JSON con los mismos campos. GET usa parámetros de consulta como abajo."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Debe ser CC.",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Número de CC sin espacios ni signos.",
+			"example": "123456789"
+		},
+		{
+			"name": "date",
+			"type": "string",
+			"required": true,
+			"description": "Fecha de expedición en DD/MM/AAAA.",
+			"example": "10/10/2020"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"123456789","date":"10/10/2020"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"codigoVerificacion": "ABC123XYZ",
+					"novedad": "VIGENTE",
+					"pdfBase64": "JVBERi0xLjQK...",
+					"documento": {
+						"cedula": "123456789",
+						"fechaExpedicion": "10/10/2020",
+						"lugarExpedicion": "BOGOTA D.C.",
+						"nombre": "JUAN PEREZ"
+					}
+				},
+				"signature": {
+					"dateTime": "August 23, 2022 11:42 AM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "date format required: DD/MM/YYYY\n"
+			}
+		}
+	]}
+/>
 
 Consulta el producto en [API KYC Colombia](https://verifik.co/api-kyc-colombia/).
 
@@ -22,113 +110,6 @@ El flujo aplica a titulares de **CC**. Producción exige **`documentType=CC`**, 
 - **Datos del documento** (número, expedición, lugar, nombre) cuando el parseo es correcto
 - **Código de verificación** y **PDF** (**pdfBase64**) para auditoría
 - Respuesta **firmada** por Verifik
-
-## Referencia de API
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/registraduria/certificado
-```
-
-La misma integración está disponible como **`POST`** con cuerpo JSON con los mismos campos. **`GET`** usa **parámetros de consulta** como abajo.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parámetros
-
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentType` | string | sí | Debe ser **`CC`**. |
-| `documentNumber` | string | sí | Número de CC sin espacios ni signos. |
-| `date` | string | sí | **Fecha de expedición** en **`DD/MM/AAAA`**. |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/registraduria/certificado", {
-	params: { documentType: "CC", documentNumber: "123456789", date: "10/10/2020" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/registraduria/certificado"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789", "date": "10/10/2020"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"codigoVerificacion": "ABC123XYZ",
-		"novedad": "VIGENTE",
-		"pdfBase64": "JVBERi0xLjQK...",
-		"documento": {
-			"cedula": "123456789",
-			"fechaExpedicion": "10/10/2020",
-			"lugarExpedicion": "BOGOTA D.C.",
-			"nombre": "JUAN PEREZ"
-		}
-	},
-	"signature": {
-		"dateTime": "August 23, 2022 11:42 AM",
-		"message": "Certified by Verifik.co"
-	}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "date format required: DD/MM/YYYY\n"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ## Características
 
@@ -148,3 +129,16 @@ print(r.json())
 - Problemas temporales de disponibilidad de la fuente pueden aparecer como **409** con códigos como **`Endpoint_out_of_service`**.
 - **`GET`** y **`POST`** comparten el mismo manejador.
 - Trata **pdfBase64** y datos personales como **sensibles**; cumple la normativa colombiana y tus contratos.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/registraduria/certificado
+```
+
+- Query params: `documentType`, `documentNumber`, `date`
+
+</details>

@@ -1,5 +1,6 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
 import OriginalDocSidebar from "@theme-original/DocSidebar";
+import endpointMethodsData from "@site/src/data/endpoint-methods.json";
 
 const ISO_BY_FLAG = {
 	"🇦🇷": "AR",
@@ -242,13 +243,39 @@ const DRIVER_LABELS_BY_LOCALE = {
 };
 
 const ANCHOR_LABELS = {
-	apiRef: { en: "API Reference", es: "Referencia API" },
-	console: { en: "Smart-Agent", es: "Smart-Agent" },
-	openapi: { en: "OpenAPI Spec", es: "OpenAPI Spec" },
-	mcp: { en: "MCP Server", es: "Servidor MCP" },
-	skills: { en: "Agent Skills", es: "Agent Skills" },
-	llms: { en: "llms.txt", es: "llms.txt" },
+	apiRef: {
+		en: "API Reference",
+		es: "Referencia API",
+		fr: "Référence API",
+		pt: "Referência API",
+		ko: "API 레퍼런스",
+		ja: "API リファレンス",
+		"zh-CN": "API 参考",
+	},
+	console: { en: "Smart-Agent" },
+	openapi: { en: "OpenAPI Spec" },
+	mcp: {
+		en: "MCP Server",
+		es: "Servidor MCP",
+		fr: "Serveur MCP",
+		pt: "Servidor MCP",
+		ko: "MCP 서버",
+		ja: "MCP サーバー",
+		"zh-CN": "MCP 服务器",
+	},
+	skills: {
+		en: "Agent Skills",
+		es: "Skills IA",
+		fr: "Skills Agent",
+		pt: "Skills IA",
+		ko: "에이전트 스킬",
+		ja: "Agent スキル",
+		"zh-CN": "Agent 技能",
+	},
+	llms: { en: "llms.txt" },
 };
+
+const PREFIX_BY_LOCALE = new Map(LOCALE_PREFIX_ENTRIES.map(([prefix, loc]) => [loc, prefix]));
 
 function normalizeCountryText(value = "") {
 	return value
@@ -486,21 +513,59 @@ function childEndpointLabel(kind, entry, locale, flag, fallback) {
 
 // Non-endpoint overview/conceptual doc slugs that should never get an HTTP method badge
 const NON_ENDPOINT_SLUG_RE =
-	/(overview|guide|the-[a-z-]+-object|supported-events|sla-ans-policy|pricing|scoring-and-forensics|face-image-requirements|humanauthn-vs-ur-codes|sms-and-whatsapp-prices|webhook-integration|kyc-webhooks|fleet-webhooks|reports-webhooks|email-access-example|api-companion|data-retention-overview|mcp-and-ai-agents|headless-api-guide|smart-enroll-self-hosted|endpoint-doc-index|roadmap|privacy-policy|terms-and-conditions|service-level-agreement|billing-policy|enterprise|sandbox)/i;
+	/(overview|guide|the-[a-z-]+-object|supported-events|sla-ans-policy|pricing|scoring-and-forensics|face-image-requirements|humanauthn-vs-ur-codes|sms-and-whatsapp-prices|webhook-integration|kyc-webhooks|fleet-webhooks|reports-webhooks|email-access-example|api-companion|data-retention-overview|mcp-and-ai-agents|headless-api-guide|smart-enroll-self-hosted|endpoint-doc-index|roadmap|privacy-policy|terms-and-conditions|service-level-agreement|billing-policy|enterprise|sandbox|^\/biometrics\/?$|^\/resources\/document-liveness\/?$|^\/resources\/persons\/?$|^\/resources\/collections\/?$|^\/resources\/biometric-validations\/?$|^\/resources\/document-validations\/?$|^\/smart-scan\/?$)/i;
 
-const DELETE_METHOD_RE = /(?:^|\/|-)(?:delete|erase|remove|revoke)(?:-|\/|$)|-delete\/?$/i;
-const PUT_METHOD_RE = /(?:^|\/|-)(?:update)(?:-|\/|$)|-update\/?$/i;
+const DELETE_METHOD_RE =
+	/(?:^|\/|-)(?:delete|erase|remove|revoke)(?:-|\/|$)|-delete\/?$/i;
+const PUT_METHOD_RE =
+	/(?:^|\/|-)(?:update|edit|put)(?:-|\/|$)|-update\/?$|(?:^|\/)create-a-name-validation\/?$/i;
 const POST_METHOD_RE =
-	/(?:^|\/)(?:create-a-|create-an-|run-a-|start-a-|pause-a-|resume-a-|retry-|cancel-a-|append-|clone-a-|generate-|preview-template|introspect-|send-|resend-|sync-|estimate-|validate-a-|validate-an-|api-key-access-|renew-your-token|create-new-token)|(?:^|\/)projects-create\/?$|(?:^|\/)biometrics\/(?:liveness|liveness-score|compare|search|face-validation|zero-knowledge-face-proofs-(?:encrypt|decrypt|preview))|(?:^|\/)ocr-engines\/scan-|(?:^|\/)communication\/(?:email-otp|sms|whatsapp)/i;
+	/(?:^|\/)(?:create-a-|create-an-|run-a-|start-a-|pause-a-|resume-a-|retry-|cancel-a-|append-|clone-a-|generate-|preview-template|introspect-|send-|resend-|sync-|estimate-|validate-a-|validate-an-|api-key-access-|renew-your-token|create-new-token)|(?:^|\/)projects-create\/?$|(?:^|\/)biometrics\/(?:liveness|liveness-score|compare|search|verify-face|face-validation|humanid-(?:encrypt|decrypt|preview)|zero-knowledge-face-proofs-(?:encrypt|decrypt|preview))|(?:^|\/)ocr-engines\/(?:scan-studio|scan-agent|scan-prompt)\/?$|(?:^|\/)communication\/(?:email-otp|sms|whatsapp)/i;
 const GET_METHOD_RE =
-	/(?:^|\/)(?:list-all-|list-|retrieve-|get-|lookup-|download-|account-information)|(?:^|\/)projects-(?:list|show)\/?$|(?:^|\/)resources\/usage\/?$/i;
+	/(?:^|\/)(?:list-all-|list-of-|list-|retrieve-|get-|lookup-|download-|account-information)|(?:^|\/)projects-(?:list|show)\/?$|(?:^|\/)resources\/usage\/?$/i;
+
+// Precomputed O(1) slug -> HTTP method map from src/data/endpoint-methods.json
+const ENDPOINT_METHOD_MAP = new Map();
+if (endpointMethodsData && typeof endpointMethodsData === "object") {
+	for (const [rawPath, rawMethod] of Object.entries(endpointMethodsData)) {
+		if (!rawPath || typeof rawMethod !== "string") continue;
+		const normalizedKey = normalizePath(
+			rawPath.startsWith("/") ? rawPath : `/${rawPath}`,
+		).toLocaleLowerCase();
+		const m = rawMethod.trim().toLowerCase();
+		const badgeKey =
+			m === "patch"
+				? "put"
+				: m === "get" || m === "post" || m === "put" || m === "delete"
+					? m
+					: null;
+		if (badgeKey) {
+			ENDPOINT_METHOD_MAP.set(normalizedKey, badgeKey);
+		}
+	}
+}
+
+function stripLocalePrefix(normalizedLowerHref) {
+	for (const [prefix] of LOCALE_PREFIX_ENTRIES) {
+		if (normalizedLowerHref.startsWith(prefix)) {
+			return `/${normalizedLowerHref.slice(prefix.length)}`;
+		}
+	}
+	return normalizedLowerHref;
+}
 
 function detectHttpMethod(item) {
 	if (!item || item.type !== "link" || !item.href) return null;
 	const href = normalizePath(item.href).toLocaleLowerCase();
+
+	// 1. Exact O(1) lookup from prebuild-generated endpoint-methods.json (EN + all 6 locales)
+	const exactMethod =
+		ENDPOINT_METHOD_MAP.get(href) || ENDPOINT_METHOD_MAP.get(stripLocalePrefix(href));
+	if (exactMethod) return exactMethod;
+
+	// 2. Heuristic fallback for any API route not yet in endpoint-methods.json
 	if (NON_ENDPOINT_SLUG_RE.test(href)) return null;
 
-	// Only badge REST API / Resources / SmartReports / CheckList / Biometrics / OCR / Auth / Communication endpoints
 	const isApiArea =
 		href.includes("/resources/") ||
 		href.includes("/smart-reports/") ||
@@ -627,14 +692,15 @@ function groupCountries(category, locale) {
 
 function buildDeveloperAnchorItem(pathname) {
 	const locale = localeForPath(pathname);
-	const isEs = locale === "es";
-	const apiRefHref = isEs ? "/verifik-es/api-reference/overview/" : "/api-reference/overview/";
-	const mcpHref = isEs ? "/verifik-es/ai/mcp/" : "/ai/mcp/";
+	const prefix = PREFIX_BY_LOCALE.get(locale) || "/";
+	const apiRefHref = `${prefix}api-reference/overview/`;
+	const mcpHref = `${prefix}ai/mcp/`;
+	const skillsHref = `${prefix}ai/skills/`;
 	const normalized = normalizePath(pathname);
 
 	const anchors = [
 		{
-			label: isEs ? ANCHOR_LABELS.apiRef.es : ANCHOR_LABELS.apiRef.en,
+			label: ANCHOR_LABELS.apiRef[locale] || ANCHOR_LABELS.apiRef.en,
 			href: apiRefHref,
 			dot: "",
 			active: normalized.includes("/api-reference/"),
@@ -655,15 +721,15 @@ function buildDeveloperAnchorItem(pathname) {
 			external: true,
 		},
 		{
-			label: isEs ? ANCHOR_LABELS.mcp.es : ANCHOR_LABELS.mcp.en,
+			label: ANCHOR_LABELS.mcp[locale] || ANCHOR_LABELS.mcp.en,
 			href: mcpHref,
 			dot: "",
 			active: normalized.includes("/ai/mcp/"),
 			external: false,
 		},
 		{
-			label: ANCHOR_LABELS.skills.en,
-			href: "/ai/skills/",
+			label: ANCHOR_LABELS.skills[locale] || ANCHOR_LABELS.skills.en,
+			href: skillsHref,
 			dot: "",
 			active: normalized.includes("/ai/skills/"),
 			external: false,
@@ -744,9 +810,10 @@ function getPreparedSidebar(sidebar, locale) {
 
 /**
  * Single O(N) bottom-up pass that expands only the active ancestor branch
- * while keeping sibling categories untouched and preserving object references.
+ * while keeping unrelated top-level categories collapsed and preserving object
+ * references for untouched branches.
  */
-function applyActiveExpansion(items, targetPath) {
+function applyActiveExpansion(items, targetPath, depth = 0) {
 	let anyActive = false;
 	let changed = false;
 
@@ -761,19 +828,24 @@ function applyActiveExpansion(items, targetPath) {
 		}
 
 		if (item.type === "category") {
-			const childResult = applyActiveExpansion(item.items || [], targetPath);
+			const childResult = applyActiveExpansion(item.items || [], targetPath, depth + 1);
 			const selfActive = itemHref(item) === targetPath;
 			const isActive = selfActive || childResult.hasActive;
 			if (isActive) {
 				anyActive = true;
 			}
 
-			const needsExpand = isActive && item.collapsed !== false;
-			if (needsExpand || childResult.changed) {
+			const desiredCollapsed = isActive
+				? false
+				: depth === 0 && item.collapsible !== false
+					? true
+					: item.collapsed;
+
+			if (desiredCollapsed !== item.collapsed || childResult.changed) {
 				changed = true;
 				return {
 					...item,
-					collapsed: isActive ? false : item.collapsed,
+					collapsed: desiredCollapsed,
 					items: childResult.items,
 				};
 			}
@@ -799,8 +871,52 @@ function enhanceSidebar(sidebar, pathname) {
 	// once per (sidebar, locale), annotating API endpoints with HTTP badges, and
 	// expanding only the active ancestor branch.
 	const prepared = getPreparedSidebar(sidebar, locale);
-	const { items } = applyActiveExpansion(prepared, targetPath);
+	const { items } = applyActiveExpansion(prepared, targetPath, 0);
 	return [devAnchors, ...items];
+}
+
+function scrollActiveSidebarItemIntoView(menu, behavior) {
+	if (!menu) return;
+
+	const activeLink =
+		menu.querySelector(".menu__link--active:not(.menu__link--sublist)") ||
+		menu.querySelector('.menu__link[aria-current="page"]') ||
+		menu.querySelector(".menu__link--active");
+
+	if (!activeLink) return;
+
+	const menuRect = menu.getBoundingClientRect();
+	if (menuRect.height <= 0) return;
+
+	const linkRect = activeLink.getBoundingClientRect();
+	const topCategory = activeLink.closest(".theme-doc-sidebar-item-category-level-1");
+
+	let targetScrollTop;
+	if (topCategory) {
+		const catRect = topCategory.getBoundingClientRect();
+		const catTopInScroll = catRect.top - menuRect.top + menu.scrollTop;
+		const linkBottomFromCat = linkRect.bottom - catRect.top;
+
+		// Frame the active top-level category cleanly near the top (~16px offset)
+		// if the active link stays visible within the sidebar viewport; otherwise
+		// center the deep active link directly.
+		if (linkBottomFromCat + 24 <= menu.clientHeight) {
+			targetScrollTop = Math.max(0, catTopInScroll - 16);
+		} else {
+			const linkTopInScroll = linkRect.top - menuRect.top + menu.scrollTop;
+			targetScrollTop = Math.max(
+				0,
+				linkTopInScroll - menu.clientHeight / 2 + linkRect.height / 2,
+			);
+		}
+	} else {
+		const linkTopInScroll = linkRect.top - menuRect.top + menu.scrollTop;
+		targetScrollTop = Math.max(0, linkTopInScroll - 64);
+	}
+
+	if (Math.abs(menu.scrollTop - targetScrollTop) > 4) {
+		menu.scrollTo({ top: targetScrollTop, behavior });
+	}
 }
 
 export default function DocSidebar(props) {
@@ -808,5 +924,62 @@ export default function DocSidebar(props) {
 		() => enhanceSidebar(props.sidebar, props.path),
 		[props.sidebar, props.path],
 	);
+
+	// On route navigation: collapse unrelated top-level categories (while still letting
+	// users manually expand any category later) and smoothly scroll the active section
+	// or link into view.
+	useEffect(() => {
+		if (typeof window === "undefined" || typeof document === "undefined") return;
+
+		const prefersReducedMotion =
+			window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
+		const behavior = prefersReducedMotion ? "auto" : "smooth";
+
+		let settleTimerId = null;
+		const rafId = window.requestAnimationFrame(() => {
+			const menu = document.querySelector(".theme-doc-sidebar-container .menu");
+			if (!menu) return;
+
+			// Auto-collapse unrelated expanded top-level categories so the sidebar
+			// immediately focuses on the newly navigated product section.
+			const topCategories = menu.querySelectorAll(
+				":scope > .menu__list > li.theme-doc-sidebar-item-category-level-1:not(.menu__list-item--collapsed)",
+			);
+			let collapsedAny = false;
+			topCategories.forEach((categoryEl) => {
+				const hasActive = Boolean(
+					categoryEl.querySelector('.menu__link--active, .menu__link[aria-current="page"]'),
+				);
+				if (!hasActive) {
+					const toggle = categoryEl.querySelector(
+						":scope > .menu__list-item-collapsible > .menu__caret, :scope > .menu__list-item-collapsible > .menu__link--sublist-caret",
+					);
+					if (toggle && typeof toggle.click === "function") {
+						toggle.click();
+						collapsedAny = true;
+					}
+				}
+			});
+
+			scrollActiveSidebarItemIntoView(menu, behavior);
+
+			// Re-align scroll after Docusaurus <Collapsible> height transitions settle
+			settleTimerId = window.setTimeout(
+				() => {
+					const freshMenu = document.querySelector(".theme-doc-sidebar-container .menu");
+					scrollActiveSidebarItemIntoView(freshMenu, behavior);
+				},
+				collapsedAny ? 260 : 180,
+			);
+		});
+
+		return () => {
+			window.cancelAnimationFrame(rafId);
+			if (settleTimerId !== null) {
+				window.clearTimeout(settleTimerId);
+			}
+		};
+	}, [props.path]);
+
 	return <OriginalDocSidebar {...props} sidebar={enhancedSidebar} />;
 }

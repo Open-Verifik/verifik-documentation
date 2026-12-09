@@ -3,71 +3,36 @@
 > Query official Costa Rican TSE Donde Votar registry by CCCR. Returns polling place, junta, province, canton, district, and map coordinates.
 > Canonical docs: https://docs.verifik.co/identity/costa-rica/votacion/
 
-Verifik queries the **TSE Donde Votar** electoral registry using **CCCR** (Costa Rican cédula, **9 to 13 digits**). Use this endpoint for **electoral verification**, **voter onboarding**, and **compliance** workflows where Costa Rican electoral data is permitted.
-
-Returns electoral location details when the source provides them:
-
-- **`documentType`** — allowed value: **CCCR**
-- **`documentNumber`** — Costa Rican cédula (**9 to 13** digits)
-- **`fullName`**, **`firstName`**, **`firstLastName`**, **`secondLastName`** — citizen name from the electoral registry
-- **`gender`** — gender code when provided by the source
-- **`province`**, **`canton`**, **`district`** — residence and electoral geography
-- **`pollingPlace`**, **`pollingTable`** — polling location details
-- **`electoralCode`**, **`electorNumber`**, **`schoolAddress`** — TSE junta metadata
-- **Optional fields** — `latitude`, `longitude` when included by the source
-- **Signed** Verifik response
-
 ### Endpoint
 
-```
-GET v2/cr/votacion
-```
+**GET** `https://api.verifik.co/v2/cr/votacion`
 
-Query the TSE Donde Votar registry with **`documentType`** `CCCR` and a **`documentNumber`** of **9 to 13 digits**. Typical successful responses include polling place, junta (table), province, canton, and district for **KYC**, **electoral verification**, and **compliance** workflows.
+Query the TSE Donde Votar registry with documentType CCCR and a documentNumber of 9 to 13 digits. Typical successful responses include polling place, junta (table), province, canton, and district for KYC, electoral verification, and compliance workflows.
 
 ### Headers
 
-| Header | Value | Description |
-| --- | --- | --- |
-| Accept | application/json | Response format |
-| Authorization | Bearer \<token\> | Your Verifik JWT |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer \<token\>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Field | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| documentType | String | Yes | Document type. Allowed value: `CCCR`. | `CCCR` |
-| documentNumber | String | Yes | Costa Rican cédula (**9 to 13** digits). | `401310036` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `String` | Yes | — | Document type. Allowed value: CCCR. Values: `CCCR`. |
+| `documentNumber` | `String` | Yes | — | Costa Rican cédula (9 to 13 digits). Example: `401310036`. |
 
-### Request
+### Example Query
 
-#### JavaScript
-
-```javascript
-const { data } = await axios.get("https://api.verifik.co/v2/cr/votacion", {
-  params: {
-    documentType: "CCCR",
-    documentNumber: "401310036",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "documentType": "CCCR",
+  "documentNumber": "401310036"
+}
 ```
 
-#### Python
-
-```python
-url = "https://api.verifik.co/v2/cr/votacion"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CCCR", "documentNumber": "401310036"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -117,6 +82,20 @@ print(r.json())
 }
 ```
 
+Verifik queries the **TSE Donde Votar** electoral registry using **CCCR** (Costa Rican cédula, **9 to 13 digits**). Use this endpoint for **electoral verification**, **voter onboarding**, and **compliance** workflows where Costa Rican electoral data is permitted.
+
+Returns electoral location details when the source provides them:
+
+- **`documentType`** — allowed value: **CCCR**
+- **`documentNumber`** — Costa Rican cédula (**9 to 13** digits)
+- **`fullName`**, **`firstName`**, **`firstLastName`**, **`secondLastName`** — citizen name from the electoral registry
+- **`gender`** — gender code when provided by the source
+- **`province`**, **`canton`**, **`district`** — residence and electoral geography
+- **`pollingPlace`**, **`pollingTable`** — polling location details
+- **`electoralCode`**, **`electorNumber`**, **`schoolAddress`** — TSE junta metadata
+- **Optional fields** — `latitude`, `longitude` when included by the source
+- **Signed** Verifik response
+
 ### Notes
 
 - **`documentType`** must be **`CCCR`**; **`documentNumber`** must be **9 to 13** numeric digits.
@@ -124,3 +103,13 @@ print(r.json())
 - **Sandbox mode:** use padded test IDs **`010000001`** through **`010000010`** for stable success profiles; **`090040401`** returns **404**.
 - Treat responses as **sensitive personal data**; comply with applicable privacy laws.
 - See also: [Costa Rican Citizen identity lookup](/identity/costa-rica).
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cr/votacion
+```
+
+- Query params: `documentType`, `documentNumber`

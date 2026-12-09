@@ -3,68 +3,38 @@
 > 使用 Verifik KYC API，将巴西个人 CPF 与官方来源比对并完成身份核验。
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity/brazil/
 
-Verifik 身份核验 API 使用 **Cadastro de Pessoas Físicas（CPF）** 认证巴西国民，旨在简化 KYC、防范欺诈并满足合规要求。
-
-## 本 API 核验什么？
-
-连接官方登记数据以核验：
-
-- **全名与 CPF 号码**：支持 *Cadastro de Pessoas Físicas*（CPF）。
-- **身份一致性**：提供的姓名是否与 CPF 号码一致。
-- **出生日期**：出生日期是否与官方记录一致。
-
-## API 参考
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/br/cedula
-```
+**GET** `https://api.verifik.co/v2/br/cedula`
 
-将巴西自然人的 **CPF** 与官方来源比对。请提供 **CPF**、**出生日期**（`DD/MM/YYYY`）以及带或不带分隔符的证件号码；数据一致时，响应返回规范化姓名组成部分与标识符。适用于 **KYC**、**反欺诈**与**受监管入驻**。
+将巴西自然人的 CPF 与官方来源比对。请提供 CPF、出生日期（DD/MM/YYYY）以及带或不带分隔符的证件号码；数据一致时，响应返回规范化姓名组成部分与标识符。适用于 KYC、反欺诈与受监管入驻。
 
-### 请求头（Headers）
+### Headers
 
-| 名称           | 取值                |
-| -------------- | ------------------- |
-| Accept         | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 参数（Parameters）
+### Query Parameters
 
-| 名称 | 类型 | 必填 | 描述 |
-| ---- | ---- | ---- | ---- |
-| `documentType` | string | **是** | 证件类型。允许值：`CPF`。 |
-| `documentNumber` | string | **是** | CPF 号码（可含或不含分隔符）。 |
-| `dateOfBirth` | string | **是** | 出生日期，格式：`DD/MM/YYYY`。 |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 证件类型。允许值：CPF。 |
+| `documentNumber` | `string` | Yes | — | CPF 号码（可含或不含分隔符）。 Example: `012.345.678-01`. |
+| `dateOfBirth` | `string` | Yes | — | 出生日期，格式：DD/MM/YYYY。 Example: `17/02/2002`. |
 
-### 请求（Request）
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/br/cedula", {
-  params: { documentType: "CPF", documentNumber: "012.345.678-01", dateOfBirth: "17/02/2002" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "documentType": "CPF",
+  "documentNumber": "012.345.678-01",
+  "dateOfBirth": "17/02/2002"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/br/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CPF", "documentNumber": "012.345.678-01", "dateOfBirth": "17/02/2002"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### 响应（Response）
+### Sample Responses
 
 #### 200
 
@@ -120,6 +90,8 @@ print(r.json())
 }
 ```
 
+#### 409 (2)
+
 ```json
 {
   "code": "MissingParameter",
@@ -127,36 +99,28 @@ print(r.json())
 }
 ```
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing dateOfBirth\n"
-}
-```
+Verifik 身份核验 API 使用 **Cadastro de Pessoas Físicas（CPF）** 认证巴西国民，旨在简化 KYC、防范欺诈并满足合规要求。
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [CPF]"
-}
-```
+## 本 API 核验什么？
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "dateOfBirth format required: DD/MM/YYYY\n"
-}
-```
+连接官方登记数据以核验：
 
-#### 404
+- **全名与 CPF 号码**：支持 *Cadastro de Pessoas Físicas*（CPF）。
+- **身份一致性**：提供的姓名是否与 CPF 号码一致。
+- **出生日期**：出生日期是否与官方记录一致。
 
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
+## API 参考
 
 ### 备注
 
 - CPF 必须有效；出生日期为必填且须与记录一致。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/br/cedula
+```
+
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`

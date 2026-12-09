@@ -1,147 +1,55 @@
 # Recuperar un Smart Batch
 
 > Recupera un Smart Batch por ID, fusionando resultados de filas almacenados y reparando filas incompletas.
-
 > Canonical docs: https://docs.verifik.co/verifik-es/smart-reports/retrieve-a-smart-batch/
-Recupera un único documento `SmartBatch` por ID para el cliente autenticado. Antes de devolver la carga útil, el servidor fusiona las salidas almacenadas externamente en `smartbatchrows` dentro de `rows[].results` y ejecuta `healIncompleteRows()` para reabrir las filas marcadas como `completed` a las que les falten pasos de configuración habilitados.
-
-Si el lote no existe o pertenece a otra cuenta de cliente, el endpoint devuelve `200` con `{ "data": null }`. Leer un lote no ejecuta comprobaciones ni consume créditos.
 
 ### Endpoint
 
-```text
-GET https://api.verifik.co/v2/smart-batches/{id}
-```
+**GET** `https://api.verifik.co/v2/smart-batches/{id}`
 
-Este endpoint también es accesible a través del proxy de Smart-Agent en `https://ai.verifik.co/v2/smart-batches/{id}` usando tu propio encabezado `Authorization: Bearer ` por cliente. La ejecución compartida x402 está bloqueada con `403 Forbidden`.
+Este endpoint también es accesible a través del proxy de Smart-Agent en https://ai.verifik.co/v2/smart-batches/{id} usando tu propio encabezado Authorization: Bearer  por cliente. La ejecución compartida x402 está bloqueada con 403 Forbidden.
 
-### Encabezados
+### Headers
 
-| Nombre          | Valor                  | Descripción                                         |
-| --------------- | ---------------------- | --------------------------------------------------- |
-| `Content-Type`  | `application/json`     | Formato de carga útil de la solicitud.              |
-| `Authorization` | `Bearer ` | JWT delimitado al cliente (`authUser.clientId`).    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-### Parámetros de ruta
+### Path Parameters
 
-| Nombre | Tipo   | Requerido | Descripción                 |
-| ------ | ------ | --------- | --------------------------- |
-| `id`   | string | Sí        | ObjectId de `SmartBatch`.   |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | ObjectId de SmartBatch. |
 
-### Parámetros de consulta
+### Query Parameters
 
-| Nombre        | Tipo     | Requerido | Descripción |
-| ------------- | -------- | --------- | ----------- |
-| `select`      | string   | No        | Expresión de proyección de campos (por ejemplo `"-rows"` para excluir las cargas útiles de filas). |
-| `columns`     | string   | No        | Subconjunto de campos a incluir en el documento devuelto. |
-| `populates[]` | string[] | No        | Documentos relacionados a popular: `"batchConfiguration"` y/o `"client"`. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `select` | `string` | No | — | Expresión de proyección de campos (por ejemplo "-rows" para excluir las cargas útiles de filas). |
+| `columns` | `string` | No | — | Subconjunto de campos a incluir en el documento devuelto. |
+| `populates[]` | `string[]` | No | — | Documentos relacionados a popular: "batchConfiguration" y/o "client". |
 
-### Solicitud
+### Example Path Parameters
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-  const { data } = await axios.get(`https://api.verifik.co/v2/smart-batches/${batchId}`, {
-    params: {
-      "populates[]": ["batchConfiguration", "client"],
-    },
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-    },
-  });
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-$query = "populates%5B%5D=batchConfiguration&populates%5B%5D=client";
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches/" . $batchId . "?" . $query);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-batch_id = "6801a2b3c4d5e6f7a8b9c0d3"
-url = f"https://api.verifik.co/v2/smart-batches/{batch_id}"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-params = [
-    ("populates[]", "batchConfiguration"),
-    ("populates[]", "client"),
-]
-
-response = requests.get(url, params=params, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"net/url"
-	"os"
-)
-
-func main() {
-	batchID := "6801a2b3c4d5e6f7a8b9c0d3"
-	params := url.Values{}
-	params.Add("populates[]", "batchConfiguration")
-	params.Add("populates[]", "client")
-
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/smart-batches/"+batchID+"?"+params.Encode(), nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
+### Example Query
 
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3?populates%5B%5D=batchConfiguration&populates%5B%5D=client" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
+```json
+{
+  "populates[]": [
+    "batchConfiguration",
+    "client"
+  ]
+}
 ```
 
-### Respuesta
+### Sample Responses
 
 #### 200 OK
 
@@ -229,14 +137,9 @@ curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3?po
 }
 ```
 
-#### 422
+Recupera un único documento `SmartBatch` por ID para el cliente autenticado. Antes de devolver la carga útil, el servidor fusiona las salidas almacenadas externamente en `smartbatchrows` dentro de `rows[].results` y ejecuta `healIncompleteRows()` para reabrir las filas marcadas como `completed` a las que les falten pasos de configuración habilitados.
 
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+Si el lote no existe o pertenece a otra cuenta de cliente, el endpoint devuelve `200` con `{ "data": null }`. Leer un lote no ejecuta comprobaciones ni consume créditos.
 
 ### Notas
 
@@ -252,3 +155,14 @@ curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3?po
 - [Ejecutar un Smart Report](/verifik-es/smart-reports/run-a-smart-report)
 - [Obtener progreso de Smart Batch](/verifik-es/smart-reports/get-smart-batch-progress)
 - [Actualizar un Smart Batch](/verifik-es/smart-reports/update-a-smart-batch)
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-batches/{id}
+```
+
+- Path params: `id`
+- Query params: `select`, `columns`, `populates[]`

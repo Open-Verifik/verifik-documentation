@@ -4,6 +4,7 @@ title: "Colombia — Sistema integrado de información societaria (SIIS)"
 description: "Lee los reportes SIIS de Supersociedades por NIT o razón social. Una sociedad que no está en el SIIS es HTTP 200 con found en false."
 sidebar_label: "🇨🇴 Colombia — SIIS"
 slug: "/business-validation/colombia-siis"
+hide_table_of_contents: true
 keywords:
   - "v2/co/supersociedades/siis"
   - "/v2/co/supersociedades/siis"
@@ -13,10 +14,125 @@ keywords:
   - "colombia_api_supersociedades_siis"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Colombia — Sistema integrado de información societaria (SIIS)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/supersociedades/siis"
+	title="Colombia — Sistema integrado de información societaria (SIIS)"
+	summary="Un reporte incluye status, ciiu, dirección, financialSummary y filings. found false significa que la sociedad no está en el SIIS. Ambos son HTTP 200."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato de la solicitud"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato de la respuesta"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <tutoken>",
+			"required": true,
+			"description": "JWT del cliente"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "NIT o número de persona. Alias nit. Obligatorio si no envía nombre.",
+			"example": "900123456"
+		},
+		{
+			"name": "businessName",
+			"type": "string",
+			"required": "conditional",
+			"description": "Nombre, de 2 a 200 caracteres. Alias companyName y fullName. Obligatorio si no envía número.",
+			"example": "INDUSTRIAS EJEMPLO SAS"
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "Opcional: NIT, CC, CE, PAS o TI.",
+			"example": "NIT"
+		}
+	]}
+	sampleQuery={{"documentNumber":"900673447","businessName":"INDUSTRIAS EJEMPLO SAS","documentType":"NIT"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Registro encontrado)",
+			"body": {
+				"data": {
+					"documentNumber": "900673447",
+					"businessName": "EJEMPLO SAS",
+					"found": true,
+					"status": "ACTIVA",
+					"inLiquidationOrReorganization": false
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (Parámetro faltante)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing parameter"
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-2",
+			"label": "200 (Sin coincidencia)",
+			"body": {
+				"data": {
+					"documentNumber": "800000111",
+					"found": false,
+					"status": "NO REGISTRADA EN SIIS SUPERSOCIEDADES",
+					"filings": []
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (No autorizado)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (Fuente no disponible)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official source is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 La consulta **SIIS** lee los reportes societarios supervisados por Supersociedades. Envíe un NIT o una razón social. `found` es true si hay un reporte y false si la sociedad simplemente no está en el SIIS. Esa ausencia limpia es HTTP 200, con estado `NO REGISTRADA EN SIIS SUPERSOCIEDADES`. Use `inLiquidationOrReorganization` para ver una alerta concursal.
 
@@ -36,167 +152,6 @@ La consulta **SIIS** lee los reportes societarios supervisados por Supersociedad
 ---
 
 ## Referencia de la API
-
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/co/supersociedades/siis
-```
-
-Un reporte incluye `status`, `ciiu`, dirección, `financialSummary` y `filings`. `found` false significa que la sociedad no está en el SIIS. Ambos son HTTP 200.
-
-### Headers
-
-| Nombre | Valor | Descripción |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato de la solicitud |
-| Accept | `application/json` | Formato de la respuesta |
-| Authorization | `Bearer <tu_token>` | JWT del cliente |
-
-### Parameters
-
-| Nombre | Tipo | Requerido | Ejemplo | Descripción |
-| :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Condicional** | `900123456` | NIT o número de persona. Alias `nit`. Obligatorio si no envía nombre. |
-| `businessName` | string | **Condicional** | `INDUSTRIAS EJEMPLO SAS` | Nombre, de 2 a 200 caracteres. Alias `companyName` y `fullName`. Obligatorio si no envía número. |
-| `documentType` | string | No | `NIT` | Opcional: `NIT`, `CC`, `CE`, `PAS` o `TI`. |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/supersociedades/siis",
-  params: {
-    documentNumber: "900673447",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/supersociedades/siis"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "900673447",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/supersociedades/siis?documentNumber=900673447" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (Registro encontrado)">
-
-```json
-{
-  "data": {
-    "documentNumber": "900673447",
-    "businessName": "EJEMPLO SAS",
-    "found": true,
-    "status": "ACTIVA",
-    "inLiquidationOrReorganization": false
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Parámetro faltante)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing parameter"
-}
-```
-
-</TabItem>
-<TabItem value="200-miss" label="200 (Sin coincidencia)">
-
-```json
-{
-  "data": {
-    "documentNumber": "800000111",
-    "found": false,
-    "status": "NO REGISTRADA EN SIIS SUPERSOCIEDADES",
-    "filings": []
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (No autorizado)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (Fuente no disponible)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official source is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### Notas
 
@@ -218,3 +173,16 @@ curl -X GET "https://api.verifik.co/v2/co/supersociedades/siis?documentNumber=90
 | Valor desconocido | `documentNumber: "800000111"` | 200 y found es false en una ausencia limpia. Esa ausencia no es 404. |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/supersociedades/siis
+```
+
+- Query params: `documentNumber`, `businessName`, `documentType`
+
+</details>

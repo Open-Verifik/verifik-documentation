@@ -3,108 +3,34 @@
 > Costa Rican vehicle lookup by license plate via GET /v2/cr/vehicle with required plate; returns owner, specs, infractions, and owner history when available.
 > Canonical docs: https://docs.verifik.co/vehicle-validation/costa-rica/
 
-This service returns detailed information about a vehicle registered in Costa Rica using its **license plate**. Typical data includes the current owner, vehicle specifications (displacement, fiscal value, weights, capacity, power, traction), **infraction** history, and **previous owners** when exposed by the source.
-
-Use it for fleet checks, insurance, and compliance workflows.
-
-## API Reference
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/cr/vehicle
-```
+**GET** `https://api.verifik.co/v2/cr/vehicle`
 
-Send a GET request with the **`plate`** query parameter (no spaces or punctuation). A successful response includes structured vehicle data, owner fields, and history arrays when available.
+Send a GET request with the plate query parameter (no spaces or punctuation). A successful response includes structured vehicle data, owner fields, and history arrays when available.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| ---- | ---- | -------- | ----------- | ------- |
-| `plate` | string | **Yes** | Plate to consult without spaces or points. | `AA123BA` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Plate to consult without spaces or points. Example: `AA123BA`. |
 
-Sandbox clients can use plates `AA123BA`–`AA123BJ` for stable demo profiles; `ERR40401` returns 404.
+### Example Query
 
-### Request
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/cr/vehicle", {
-  params: { plate: "AA123BA" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/cr/vehicle?plate=AA123BA", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/cr/vehicle?plate=AA123BA');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
+```json
+{
+  "plate": "AA123BA"
 }
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
 ```
 
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/cr/vehicle?plate=AA123BA")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -147,8 +73,8 @@ task.resume()
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -160,6 +86,10 @@ task.resume()
   "message": "missing plate\n"
 }
 ```
+
+This service returns detailed information about a vehicle registered in Costa Rica using its **license plate**. Typical data includes the current owner, vehicle specifications (displacement, fiscal value, weights, capacity, power, traction), **infraction** history, and **previous owners** when exposed by the source.
+
+Use it for fleet checks, insurance, and compliance workflows.
 
 ## Features
 
@@ -175,3 +105,13 @@ task.resume()
 - **Real-time Data**: Access current and up-to-date vehicle information
 - **Comprehensive Error Handling**: Detailed error responses for various scenarios
 - **Costa Rican Registry Integration**: Direct access to official Costa Rican vehicle database
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cr/vehicle
+```
+
+- Query params: `plate`

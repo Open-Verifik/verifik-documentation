@@ -1,186 +1,91 @@
 # Recuperar una Validación de Email
 
 > Recupera un registro específico de validación de email usando su identificador único
-
 > Canonical docs: https://docs.verifik.co/verifik-es/resources/recuperar-una-validacion-email/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/email-validations/{id}
-```
+**GET** `https://api.verifik.co/v2/email-validations/{id}`
 
 Este servicio recupera un registro específico de validación de email usando su identificador único. La respuesta incluye todos los detalles del proceso de validación de email, incluyendo estado, información del OTP y datos del proyecto asociado.
 
-### Encabezados
+### Headers
 
-#### `Content-Type`
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-**Tipo:** String
-**Requerido:** Sí
-**Valor:** `application/json`
+### Path Parameters
 
-#### `Authorization`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Unique id path parameter. |
 
-**Tipo:** String
-**Requerido:** Sí
-**Valor:** `Bearer {YOUR_ACCESS_TOKEN}`
+### Example Path Parameters
 
-### Parámetros de Ruta
-
-#### `id`
-
-**Tipo:** String
-**Requerido:** Sí
-
-El identificador único del registro de validación de email que deseas recuperar.
-
-### Parámetros de Consulta
-
-#### `populates[]`
-
-**Tipo:** String
-**Requerido:** No
-
-Arreglo opcional de datos relacionados a incluir. Opciones disponibles: `client`, `project`, `projectFlow`.
-
-### Solicitud
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const options = {
-    method: "GET",
-    url: "https://api.verifik.co/v2/email-validations/email_validation_123456789",
-    params: {
-        "populates[]": ["client", "project", "projectFlow"],
-    },
-    headers: {
-        "Content-Type": "application/json",
-        Authorization: "Bearer <your_token>",
-    },
-};
-
-try {
-    const { data } = await axios.request(options);
-    console.log(data);
-} catch (error) {
-    console.error(error);
+```json
+{
+  "id": "email_validation_123456789"
 }
 ```
 
-#### Python
+### Example Query
 
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-}
-
-conn.request("GET", "/v2/email-validations/email_validation_123456789?populates[]=client&populates[]=project&populates[]=projectFlow", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/email-validations/email_validation_123456789', [
-  'headers' => [
-    'Content-Type': 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ],
-  'query' => [
-    'populates[]' => ['client', 'project', 'projectFlow']
+```json
+{
+  "populates[]": [
+    "client",
+    "project",
+    "projectFlow"
   ]
-]);
-
-echo $response->getBody();
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"fmt"
-	"io"
-	"net/http"
-)
-
-func main() {
-	url := "https://api.verifik.co/v2/email-validations/email_validation_123456789?populates[]=client&populates[]=project&populates[]=projectFlow"
-
-	req, _ := http.NewRequest("GET", url, nil)
-	req.Header.Add("Content-Type", "application/json")
-	req.Header.Add("Authorization", "Bearer <your_token>")
-
-	client := &http.Client{}
-	res, _ := client.Do(req)
-	defer res.Body.Close()
-
-	body, _ := io.ReadAll(res.Body)
-	fmt.Println(string(body))
 }
 ```
 
-### Respuesta
+### Sample Responses
 
 #### 200
 
 ```json
 {
-    "success": true,
-    "data": {
-        "_id": "email_validation_123456789",
-        "client": {
-            "_id": "client_123456789",
-            "name": "Example Client",
-            "email": "client@example.com"
-        },
-        "project": {
-            "_id": "project_123456789",
-            "name": "Example Project",
-            "description": "Example project description"
-        },
-        "projectFlow": {
-            "_id": "flow_123456789",
-            "name": "Example Flow",
-            "type": "onboarding"
-        },
-        "status": "validated",
-        "email": "user@example.com",
-        "type": "validation",
-        "validationMethod": "verificationCode",
-        "verificationCode": "123456",
-        "expiresAt": "2024-01-15T11:30:00Z",
-        "redirectUrl": "https://example.com/success",
-        "webhookUrl": "https://example.com/webhook",
-        "requires2FA": false,
-        "ipAddress": "192.168.1.1",
-        "attempts": 1,
-        "maxAttempts": 3,
-        "createdAt": "2024-01-15T10:30:00Z",
-        "updatedAt": "2024-01-15T10:32:00Z",
-        "validatedAt": "2024-01-15T10:32:00Z"
+  "success": true,
+  "data": {
+    "_id": "email_validation_123456789",
+    "client": {
+      "_id": "client_123456789",
+      "name": "Example Client",
+      "email": "client@example.com"
     },
-    "signature": {
-        "dateTime": "April 11, 2023 12:25 PM",
-        "message": "Certified by Verifik.co"
-    }
+    "project": {
+      "_id": "project_123456789",
+      "name": "Example Project",
+      "description": "Example project description"
+    },
+    "projectFlow": {
+      "_id": "flow_123456789",
+      "name": "Example Flow",
+      "type": "onboarding"
+    },
+    "status": "validated",
+    "email": "user@example.com",
+    "type": "validation",
+    "validationMethod": "verificationCode",
+    "verificationCode": "123456",
+    "expiresAt": "2024-01-15T11:30:00Z",
+    "redirectUrl": "https://example.com/success",
+    "webhookUrl": "https://example.com/webhook",
+    "requires2FA": false,
+    "ipAddress": "192.168.1.1",
+    "attempts": 1,
+    "maxAttempts": 3,
+    "createdAt": "2024-01-15T10:30:00Z",
+    "updatedAt": "2024-01-15T10:32:00Z",
+    "validatedAt": "2024-01-15T10:32:00Z"
+  },
+  "signature": {
+    "dateTime": "April 11, 2023 12:25 PM",
+    "message": "Certified by Verifik.co"
+  }
 }
 ```
 
@@ -188,9 +93,9 @@ func main() {
 
 ```json
 {
-    "success": false,
-    "error": "Email validation not found",
-    "code": "EMAIL_VALIDATION_NOT_FOUND"
+  "success": false,
+  "error": "Email validation not found",
+  "code": "EMAIL_VALIDATION_NOT_FOUND"
 }
 ```
 
@@ -203,3 +108,13 @@ func main() {
 -   **Configuración**: URLs de redirección, webhooks y configuraciones de seguridad
 -   **Múltiples lenguajes**: Soporte para JavaScript, Python, PHP y Swift
 -   **Manejo de errores**: Respuestas de error detalladas para distintos escenarios
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/email-validations/{id}
+```
+
+- Path params: `id`

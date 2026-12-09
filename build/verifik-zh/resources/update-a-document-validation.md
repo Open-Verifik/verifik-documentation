@@ -1,69 +1,43 @@
 # Update a Document Validation
 
 > Update an existing document validation record
-
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/update-a-document-validation/
+
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/document-validations/{id}`
 
-Method for updating an existing Document Validation. To make the service work, the `_id` parameter is required, which is generated when a Document Validation is created correctly.
-
-> **WARNING**
-The Document Validation update functionality is currently not implemented in the system. This endpoint will return a "method_not_set" error if called.
+Method for updating an existing Document Validation. To make the service work, the _id parameter is required, which is generated when a Document Validation is created correctly.
 
 ### Headers
 
-#### Content-Type
-Type: String
-Required: Yes
-
-`application/json`
-
-#### Authorization
-Type: String
-Required: Yes
-
-`Bearer {YOUR_ACCESS_TOKEN}`
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
 ### Path Parameters
 
-#### `id`
-Type: string
-Required: Yes
-
-The unique identifier of the document validation to update.
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Unique id path parameter. |
 
 ### Body Parameters
 
-#### `status`
-Type: string
-Required: No
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `status` | `string` | No | — | Update the validation status |
+| `documentData` | `object` | No | — | Update document data fields |
 
-Update the validation status
+### Example Path Parameters
 
-#### `documentData`
-Type: object
-Required: No
+```json
+{
+  "id": "id_123456"
+}
+```
 
-Update document data fields
-
-#### `riskScore`
-
-**Type:** number
-**Required:** No
-
-Update risk assessment score
-
-### Important Notes
-
-* **Update Not Available**: The Document Validation update functionality is currently not implemented in the system.
-* **Alternative Methods**: To modify document validation data, you may need to:
-  * Create a new Document Validation record
-  * Use the name validation endpoint (`PUT /document-validations/{id}/validate`) for specific validation updates
-  * Contact support for manual updates if required
-
-### Response Example
+### Sample Responses
 
 #### Error
 
@@ -73,6 +47,17 @@ Update risk assessment score
   "message": "method_not_set"
 }
 ```
+
+> **WARNING**
+The Document Validation update functionality is currently not implemented in the system. This endpoint will return a "method_not_set" error if called.
+
+### Important Notes
+
+* **Update Not Available**: The Document Validation update functionality is currently not implemented in the system.
+* **Alternative Methods**: To modify document validation data, you may need to:
+  * Create a new Document Validation record
+  * Use the name validation endpoint (`PUT /document-validations/{id}/validate`) for specific validation updates
+  * Contact support for manual updates if required
 
 ### Important Notes
 
@@ -85,3 +70,14 @@ Update risk assessment score
 - **Multiple Languages**: Support for JavaScript, Python, PHP, and Swift
 - **Error Handling**: Appropriate error response for unimplemented method
 - **Complete Documentation**: Detailed information about limitations and alternatives
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+PUT https://api.verifik.co/v2/document-validations/{id}
+```
+
+- Path params: `id`
+- Body params: `status`, `documentData`

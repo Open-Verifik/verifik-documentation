@@ -3,6 +3,7 @@ id: epic-eci
 title: Inde EPIC (Voter ID) — Recherche de nom | Verifik
 description: Récupérez le nom de l'électeur et les champs associés auprès de la Commission électorale de l'Inde (ECI) à partir d'un EPIC (Voter ID) de 10 caractères via l'API Verifik.
 slug: /legal/epic-eci
+hide_table_of_contents: true
 keywords:
   - India
   - EPIC
@@ -26,6 +27,10 @@ keywords:
   - /in/epic
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import SearchKeywords from '@site/src/components/SearchKeywords';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -40,13 +45,111 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-import SearchKeywords from '@site/src/components/SearchKeywords';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Inde — Recherche de nom EPIC (Voter ID)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/in/epic"
+	title="Inde EPIC (Voter ID) — Recherche de nom | Verifik"
+	summary="Envoyez une requête GET avec l'EPIC dans le paramètre de requête documentNumber. Le service renvoie des champs de nom structurés, des valeurs optionnelles en écriture locale, et un bloc signature Verifik en cas de succès."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Doit être EPIC.",
+			"example": "EPIC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "EPIC / Voter ID. Doit faire exactement 10 caractères (alphanumérique).",
+			"example": "IHM2796746"
+		}
+	]}
+	sampleQuery={{"documentType":"EPIC","documentNumber":"IHM2796746"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"arrayName": [
+						"SHREEYA",
+						"JAISWAL"
+					],
+					"arrayNameLocal": [
+						"শ্রিয়া",
+						"জয়সোয়াল"
+					],
+					"documentNumber": "IHM2796746",
+					"documentType": "EPIC",
+					"firstName": "SHREEYA",
+					"firstNameLocal": "শ্রিয়া",
+					"fullName": "SHREEYA JAISWAL",
+					"fullNameLocal": "শ্রিয়া জয়সোয়াল",
+					"lastName": "JAISWAL",
+					"lastNameLocal": "জয়সোয়াল",
+					"relativeFullName": "AJAY JAISWAL",
+					"relativeFullNameLocal": "অজয় জয়সোয়াল"
+				},
+				"signature": {
+					"dateTime": "March 25, 2026 11:38 AM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "D4QMS"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber\n"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-3",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 Verifik expose un endpoint REST unique pour consulter les **informations de nom** liées à un **EPIC** indien (*Elector's Photo Identity Card*) à partir de sources alignées sur la **Commission électorale de l'Inde (ECI)**. Utilisez-le pour les contrôles d'identité, l'onboarding et les flux de conformité qui doivent confirmer qu'un numéro de Voter ID renvoie des données de nom cohérentes.
 
@@ -61,121 +164,6 @@ L'API se connecte aux données électorales officielles pour renvoyer :
 Cela réduit les contrôles manuels et maintient la vérification électorale alignée sur le registre sous-jacent.
 
 ## Référence de l'API
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/in/epic
-```
-
-Envoyez une requête **GET** avec l'EPIC dans le paramètre de requête `documentNumber`. Le service renvoie des champs de nom structurés, des valeurs optionnelles en écriture locale, et un bloc **signature** Verifik en cas de succès.
-
-### En-têtes (Headers)
-
-| Nom           | Valeur             |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Paramètres
-
-| Nom              | Type   | Requis   | Description                                                                   | Exemple     |
-| ---------------- | ------ | -------- | ----------------------------------------------------------------------------- | ----------- |
-| `documentType` | string | **Oui**  | Doit être **`EPIC`**. | `EPIC` |
-| `documentNumber` | string | **Oui**  | EPIC / Voter ID. Doit faire **exactement 10 caractères** (alphanumérique). | `IHM2796746` |
-
-### Requête
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/in/epic", {
-  params: { documentType: "EPIC", documentNumber: "IHM2796746" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/in/epic"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "EPIC", "documentNumber": "IHM2796746"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Réponse
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "arrayName": ["SHREEYA", "JAISWAL"],
-    "arrayNameLocal": ["শ্রিয়া", "জয়সোয়াল"],
-    "documentNumber": "IHM2796746",
-    "documentType": "EPIC",
-    "firstName": "SHREEYA",
-    "firstNameLocal": "শ্রিয়া",
-    "fullName": "SHREEYA JAISWAL",
-    "fullNameLocal": "শ্রিয়া জয়সোয়াল",
-    "lastName": "JAISWAL",
-    "lastNameLocal": "জয়সোয়াল",
-    "relativeFullName": "AJAY JAISWAL",
-    "relativeFullNameLocal": "অজয় জয়সোয়াল"
-  },
-  "signature": {
-    "dateTime": "March 25, 2026 11:38 AM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "D4QMS"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "Server error."
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notes
 
@@ -216,3 +204,16 @@ Verifik fournit des API d'identité, de conformité et de prévention de la frau
   apiPaths={['v2/in/epic']}
   extra={['voter id lookup', 'electoral identity', 'name lookup']}
 />
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/in/epic
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

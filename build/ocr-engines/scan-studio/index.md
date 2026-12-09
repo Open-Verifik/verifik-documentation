@@ -9,6 +9,10 @@
 
 Extract structured fields, normalized dates, bounding polygons, and per-field confidence scores from government-issued identity documents using Verifik's fine-tuned Scan Studio v3 OCR models.
 
+- Version 3 (Recommended)
+- Normalized fields & confidence scores
+- v2 deprecated (removal Nov 25, 2026)
+
 ### Headers
 
 | Name | Value | Required |
@@ -20,7 +24,7 @@ Extract structured fields, normalized dates, bounding polygons, and per-field co
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `image` | `string` | Yes | — | Image in Base64 encoded format or an HTTPS URL where the document image is hosted. |
+| `image` | `string` | Yes | — | Image in Base64 encoded format or an HTTPS URL where the document image is hosted. Example: `/9j/4AAQSkZJRgABAQEASA....AAD/4gIoS=`. |
 | `documentType` | `string` | Yes | — | The document type to extract structured OCR fields from. Supported values: `CC`, `RUT`, `PA`, `ENSAPA`, `DNI`, `CCVE`, `RIFVE`, `TLCC`. Values: `CC`, `RUT`, `PA`, `ENSAPA`, `DNI`, `CCVE`, `RIFVE`, `TLCC`. |
 
 ### Example Request Body

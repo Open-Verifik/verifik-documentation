@@ -3,119 +3,36 @@
 > コロンビアの公共契約に関するバックグラウンド調査。
 > Canonical docs: https://docs.verifik.co/verifik-ja/background-check/colombia-public-contracts/
 
-## API リファレンス
+### Endpoint
 
-### エンドポイント
-
-```
-https://api.verifik.co/v2/co/contracts
-```
+**GET** `https://api.verifik.co/v2/co/contracts`
 
 公共契約サービスでは、文書番号と文書タイプを指定することで、対象者または対象企業に関連する公共契約の一覧を取得できます。レスポンスには契約者情報、契約金額、関係機関、契約期間など各契約の有用な詳細が含まれます。
 
-本サービスは透明性を高め、コロンビアにおける国家との公共契約の監視を容易にします。
+### Headers
 
-### ヘッダー
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+### Query Parameters
 
-### パラメーター
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 文書タイプ。許可される値: CC, NIT。 |
+| `documentNumber` | `string` | Yes | — | 照会する文書番号。 Example: `123456789`. |
 
-> **INFO**
-対応する **文書タイプ** とそれぞれの必須パラメーターの一覧については、[文書タイプ](/background-check/document-types) ガイドをご参照ください。
+### Example Query
 
-| 名前             | 型     | 必須 | 説明                                            |
-| ---------------- | ------ | ---- | ----------------------------------------------- |
-| `documentType`   | string | はい | 文書タイプ。許可される値: CC, NIT。              |
-| `documentNumber` | string | はい | 照会する文書番号。                              |
-
-### リクエスト
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/co/contracts',
-  params: {documentType: 'CC', documentNumber: '123456789'},
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/co/contracts?documentType=CC&documentNumber=63535790", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/co/contracts?documentType=CC&documentNumber=63535790")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/co/contracts?documentType=CC&documentNumber=63535790');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200
 
@@ -159,8 +76,8 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -168,8 +85,8 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-"code": "MissingParameter",
-"message": "missing documentType\n. missing documentNumber\n"
+  "code": "MissingParameter",
+  "message": "missing documentType\n. missing documentNumber\n"
 }
 ```
 
@@ -177,7 +94,20 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-"code": "MissingParameter",
-"message": "documentType must be one of: [CC,NIT]"
+  "code": "MissingParameter",
+  "message": "documentType must be one of: [CC,NIT]"
 }
 ```
+
+> **INFO**
+対応する **文書タイプ** とそれぞれの必須パラメーターの一覧については、[文書タイプ](/background-check/document-types) ガイドをご参照ください。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/contracts
+```
+
+- Query params: `documentType`, `documentNumber`

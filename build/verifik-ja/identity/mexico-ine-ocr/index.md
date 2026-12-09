@@ -3,82 +3,36 @@
 > OCR によりメキシコ INE の表面・裏面画像から個人・証明書フィールドを抽出します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/mexico-ine-ocr/
 
-メキシコの **INE**（*Credencial para Votar*）の表面（および任意の裏面）画像からフィールドを抽出します。JSON で次を送信します:
-
-- **`front`**（必須）— 表面の公開 URL または base64 画像/PDF
-- **`back`**（任意）— 裏面の公開 URL または base64。CIC・OCR・MRZ の精度向上
-
-抽出成功時は氏名、CURP、clave de elector、CIC、OCR、住所、有効期限などのメタデータを返します。
-
-識別子で選挙ステータスを検証するには **[メキシコ — INE 検証](/verifik-ja/identity/mexico-ine)**（`v2/mx/ine`）を使用してください。CURP は **[メキシコ市民（CURP）](/verifik-ja/identity/mexico)**（`v2/mx/curp`）を使用してください。
-
-## API reference
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/mx/ine/ocr
-```
+**POST** `https://api.verifik.co/v2/mx/ine/ocr`
 
-Submit front (and optional back) images. Verifik runs OCR, then the INE nominal list validation on the extracted numbers, and returns nested `ocr` + `validation` + `validateParamsUsed`. A validation can take around 50 seconds, so set the client request timeout to at least 60 seconds.
+Submit front (and optional back) images. Verifik runs OCR, then the INE nominal list validation on the extracted numbers, and returns nested ocr + validation + validateParamsUsed. A validation can take around 50 seconds, so set the client request timeout to at least 60 seconds.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Body Parameters
 
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `front` | string | Yes | Front image as a public URL or base64 string (with or without `data:` prefix). Supported: JPG, JPEG, PNG, GIF, PDF. | `https://example.com/ine-front.jpg` |
-| `back` | string | No | Back image as a public URL or base64 string. Improves OCR accuracy. | `https://example.com/ine-back.jpg` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `front` | `string` | Yes | — | Front image as a public URL or base64 string (with or without data: prefix). Supported: JPG, JPEG, PNG, GIF, PDF. Example: `https://example.com/ine-front.jpg`. |
+| `back` | `string` | No | — | Back image as a public URL or base64 string. Improves OCR accuracy. Example: `https://example.com/ine-back.jpg`. |
 
-### Request
+### Example Request Body
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.post(
-  "https://api.verifik.co/v2/mx/ine/ocr",
-  {
-    front: "https://example.com/ine-front.jpg",
-    back: "https://example.com/ine-back.jpg",
-  },
-  {
-    timeout: 60000,
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-  }
-);
-console.log(data);
+```json
+{
+  "front": "https://example.com/ine-front.jpg",
+  "back": "https://example.com/ine-back.jpg"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/ine/ocr"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}",
-}
-payload = {
-    "front": "https://example.com/ine-front.jpg",
-    "back": "https://example.com/ine-back.jpg",
-}
-r = requests.post(url, headers=headers, json=payload, timeout=60)
-print(r.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -145,6 +99,17 @@ print(r.json())
 }
 ```
 
+メキシコの **INE**（*Credencial para Votar*）の表面（および任意の裏面）画像からフィールドを抽出します。JSON で次を送信します:
+
+- **`front`**（必須）— 表面の公開 URL または base64 画像/PDF
+- **`back`**（任意）— 裏面の公開 URL または base64。CIC・OCR・MRZ の精度向上
+
+抽出成功時は氏名、CURP、clave de elector、CIC、OCR、住所、有効期限などのメタデータを返します。
+
+識別子で選挙ステータスを検証するには **[メキシコ — INE 検証](/verifik-ja/identity/mexico-ine)**（`v2/mx/ine`）を使用してください。CURP は **[メキシコ市民（CURP）](/verifik-ja/identity/mexico)**（`v2/mx/curp`）を使用してください。
+
+## API reference
+
 ### Notes
 
 - `front` is required; `back` is optional but recommended for CIC, OCR, citizen identifier, and MRZ fields.
@@ -155,3 +120,13 @@ print(r.json())
 - If the lookup cannot finish in time, or the service is temporarily unavailable, the API returns a retryable **409** with message `Endpoint timed out, try again later.` Retrying later is safe and will not double-charge.
 - Sandbox: any valid `front` string returns a fixture; a `front` value containing `404` returns **404**.
 - Related: [Mexico — INE Validation](/verifik-ja/identity/mexico-ine), [Mexican Citizen (CURP)](/verifik-ja/identity/mexico).
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/mx/ine/ocr
+```
+
+- Body params: `front`, `back`

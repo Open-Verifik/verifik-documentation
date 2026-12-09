@@ -1,59 +1,36 @@
 # SIMIT - Consulta General por Número de Placa
 
 > Servicio de datos completos SIMIT por placa
-
 > Canonical docs: https://docs.verifik.co/verifik-es/validacion-vehiculos/colombia/consulta-general-por-placa-simit/
+
 ### Endpoint
 
-```
-https://api.verifik.co/v2/co/simit/consultar/placa
-```
+**GET** `https://api.verifik.co/v2/co/simit/consultar/placa`
 
 Este Servicio permite a los usuarios obtener información detallada sobre multas y comparendos asociados con un número de placa de matrícula específico en Colombia. La respuesta incluye detalles completos sobre cada comparendo, como el tipo de infracción, el monto de la multa y el estado actual del comparendo.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `plate` | string | Yes | Placa de matrícula a consultar, sin espacios ni puntos. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Placa de matrícula a consultar, sin espacios ni puntos. Example: `ABC123`. |
 
-### Solicitud
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/simit/consultar/placa", {
-  params: { plate: "ABC123" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/simit/consultar/placa"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -117,7 +94,10 @@ print(r.json())
         "totalAcuerdosPagar": 11,
         "cantAcuerdosPagar": 0
       },
-      "signature": {"message": "Certified by Verifik.co", "dateTime": "August 31, 2022 4:16 PM"}
+      "signature": {
+        "message": "Certified by Verifik.co",
+        "dateTime": "August 31, 2022 4:16 PM"
+      }
     }
   }
 }
@@ -127,8 +107,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -148,3 +128,13 @@ print(r.json())
 - "Cursos" muestra cursos de educación vial relacionados con las violaciones del vehículo.
 - "AcuerdosPago" muestra acuerdos de pago para multas pendientes.
 - Los montos se proporcionan en Pesos Colombianos (COP).
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/simit/consultar/placa
+```
+
+- Query params: `plate`

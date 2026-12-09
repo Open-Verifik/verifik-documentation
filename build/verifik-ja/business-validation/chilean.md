@@ -3,129 +3,36 @@
 > RUT を用いてチリの企業を照会します。法人名、業種、活動内容、認可された業務範囲を公式登記データから取得し、KYB やベンダーデューデリジェンスに活用できます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/business-validation/chilean/
 
-Verifik の法人検証 API は、公的な政府データを利用してチリの企業を認証します。KYB（Know Your Business）プロセスの効率化、不正防止、各種規制要件への対応を簡単に実現できるよう設計されています。
+### Endpoint
 
-企業、取引先、ベンダーの正当性を迅速・安全・自動的に確認したいビジネス向けに構築しました。
-
-本サービスでは、文書タイプと文書番号を指定することで、チリ企業に関する情報を取得できます。レスポンスには企業名、業種カテゴリー、サブカテゴリー、活動内容が含まれます。さらに、その企業が認可されている業務一覧も提供します。
-
-### エンドポイント
-
-```
-https://api.verifik.co/v2/cl/company
-```
+**GET** `https://api.verifik.co/v2/cl/company`
 
 RUT を用いてチリの企業を照会します。法人名、業種、活動内容、認可された業務範囲を公式登記データから取得し、KYB やベンダーデューデリジェンスに活用できます。
 
-### ヘッダー
+### Headers
 
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### パラメーター
+### Query Parameters
 
-| 名前 | 型 | 必須 | 説明 | 例 |
-| ---- | ---- | ---- | ---- | ---- |
-| `documentType` | string | **はい** | 文書タイプ。許可される値: RUT。 | `RUT` |
-| `documentNumber` | string | **はい** | 照会対象の企業の RUT。元のドキュメントで定められているとおり、ドットとハイフンを付けて指定します。 | `33516727409` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 文書タイプ。許可される値: RUT。 |
+| `documentNumber` | `string` | Yes | — | 照会対象の企業の RUT。元のドキュメントで定められているとおり、ドットとハイフンを付けて指定します。 Example: `33516727409`. |
 
-### リクエスト
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/cl/company',
-  params: {
-    documentType: 'RUT',
-    documentNumber: '212957739'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "RUT",
+  "documentNumber": "212957739"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-}
-conn.request("GET", "/v2/cl/company?documentType=RUT&documentNumber=212957739", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/cl/company?documentType=RUT&documentNumber=212957739');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setHeader('Accept', 'application/json');
-$request->setHeader('Authorization', 'Bearer <your_token>');
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/cl/company?documentType=RUT&documentNumber=212957739")!,
-                         timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-request.setValue("application/json", forHTTPHeaderField: "Accept")
-request.setValue("Bearer <your_token>", forHTTPHeaderField: "Authorization")
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200
 
@@ -181,6 +88,9 @@ task.resume()
   "message": "missing documentType\n. missing documentNumber\n"
 }
 ```
+
+#### 409 (2)
+
 ```json
 {
   "code": "MissingParameter",
@@ -197,7 +107,11 @@ task.resume()
 }
 ```
 
----
+Verifik の法人検証 API は、公的な政府データを利用してチリの企業を認証します。KYB（Know Your Business）プロセスの効率化、不正防止、各種規制要件への対応を簡単に実現できるよう設計されています。
+
+企業、取引先、ベンダーの正当性を迅速・安全・自動的に確認したいビジネス向けに構築しました。
+
+本サービスでは、文書タイプと文書番号を指定することで、チリ企業に関する情報を取得できます。レスポンスには企業名、業種カテゴリー、サブカテゴリー、活動内容が含まれます。さらに、その企業が認可されている業務一覧も提供します。
 
 ## この API は何を検証しますか？
 
@@ -238,3 +152,13 @@ task.resume()
 
 Verifik は、ラテンアメリカ全域における本人確認、コンプライアンス、不正防止のためのリーディングプラットフォームです。
 当社の API は KYC、KYB、AML、生体検証プロセスを自動化し、コロンビア、メキシコ、ペルー、チリ、ウルグアイ、アルゼンチン、ブラジルなどの公式データソースとビジネスを接続します。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/company
+```
+
+- Query params: `documentType`, `documentNumber`

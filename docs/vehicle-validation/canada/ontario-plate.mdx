@@ -3,6 +3,7 @@ id: ontario-plate
 title: "\U0001F1E8\U0001F1E6 Canada - Ontario Plate Expiry"
 description: 'Ontario licence plate sticker expiry check via GET /v2/ca/ontario/plate with plate and permitNumber.'
 slug: /vehicle-validation/canada/ontario-plate
+hide_table_of_contents: true
 keywords:
   - v2/ca/ontario/plate
   - /v2/ca/ontario/plate
@@ -18,10 +19,87 @@ keywords:
   - /ca/ontario/plate
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # 🇨🇦 Canada - Ontario Plate Expiry
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ca/ontario/plate"
+	title={"\\U0001F1E8\\U0001F1E6 Canada - Ontario Plate Expiry"}
+	summary="Send a GET request with plate and permitNumber query parameters."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "plate",
+			"type": "string",
+			"required": true,
+			"description": "Ontario passenger plate in ABCD123 format (4 letters + 3 digits, entered without spaces).",
+			"example": "BKTR456"
+		},
+		{
+			"name": "permitNumber",
+			"type": "string",
+			"required": true,
+			"description": "Vehicle permit number from the Ontario registration document (8 characters).",
+			"example": "N9166001"
+		}
+	]}
+	sampleQuery={{"plate":"BKTR456","permitNumber":"N9166001"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"expired": false,
+					"expiryDate": "2027-01-24T04:41:22.932Z",
+					"permitNumber": "N9166001",
+					"plateNumber": "BKTR456",
+					"success": true
+				},
+				"signature": {
+					"dateTime": "July 7, 2026 11:31 AM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "8X9FD"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing plate\n"
+			}
+		}
+	]}
+/>
 
 Check Ontario licence plate sticker expiry using the **plate number** and **vehicle permit number** (green card / vehicle registration document issued by Ontario).
 
@@ -29,102 +107,15 @@ Typical response fields: `expired`, `plateNumber`, `permitNumber`, `expiryDate`,
 
 Use this service to quickly confirm plate sticker validity against the Ontario government registry. Ideal for fleet onboarding, compliance checks, and vehicle verification.
 
-## API Reference
+<details>
+<summary>Plaintext Markdown Reference</summary>
 
 ### Endpoint
 
 ```
-https://api.verifik.co/v2/ca/ontario/plate
+GET https://api.verifik.co/v2/ca/ontario/plate
 ```
 
-Send a GET request with **`plate`** and **`permitNumber`** query parameters.
+- Query params: `plate`, `permitNumber`
 
-### Headers
-
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parameters
-
-| Name | Type | Required | Description | Example |
-| ---- | ---- | -------- | ----------- | ------- |
-| `plate` | string | **Yes** | Ontario passenger plate in **ABCD123** format (4 letters + 3 digits, entered without spaces). | `BKTR456` |
-| `permitNumber` | string | **Yes** | Vehicle permit number from the Ontario registration document (8 characters). | `N9166001` |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ca/ontario/plate", {
-  params: { plate: "BKTR456", permitNumber: "N9166001" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/ca/ontario/plate"
-params = {"plate": "BKTR456", "permitNumber": "N9166001"}
-headers = {"Accept": "application/json", "Authorization": "Bearer <token>"}
-response = requests.get(url, params=params, headers=headers)
-print(response.text)
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "expired": false,
-    "expiryDate": "2027-01-24T04:41:22.932Z",
-    "permitNumber": "N9166001",
-    "plateNumber": "BKTR456",
-    "success": true
-  },
-  "signature": {
-    "dateTime": "July 7, 2026 11:31 AM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "8X9FD"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing plate\n"
-}
-```
-
-  </TabItem>
-</Tabs>
+</details>

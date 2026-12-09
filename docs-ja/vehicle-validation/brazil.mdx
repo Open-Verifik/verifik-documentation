@@ -3,182 +3,109 @@ id: vehicle-validation-brazil
 title: 🇧🇷 ブラジル — 車両情報
 description: "ブラジルのナンバープレート照会：登記スタイルの車両属性（メーカー、モデル、年式、VIN/シャーシ、該当時は FIPE コード）をフリート、保険、担保、マーケットプレイス向けに提供します。"
 slug: /vehicle-validation/brazil
+hide_table_of_contents: true
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # 🇧🇷 ブラジル — 車両情報
 
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/br/vehicle"
+	title="🇧🇷 ブラジル — 車両情報"
+	summary="ブラジルのナンバープレートを指定すると、Verifik は1回のリクエストで構造化された車両データを返し、実物の資産を検証済みの正規化された属性に紐づけられます。フリート・モビリティのオンボーディング、保険の見積もり・事故対応、担保付き融資・担保審査、ナンバーが主な識別子となるマーケットプレイスやディーラーでの確認などを想定しています。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "plate",
+			"type": "string",
+			"required": true,
+			"description": "照会するナンバープレート（英数字。大文字・小文字は正規化されます）。例: PZY7H82。",
+			"example": "PZY7H82"
+		}
+	]}
+	sampleQuery={{"plate":"PZY7H82"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"bodyType": "AU - HATCH PEQUENO",
+					"brand": "HYUNDAI",
+					"chassis": "9BHBG51CAJP791679",
+					"color": "BRANCA",
+					"country": "Brasil",
+					"denatranWarning": "",
+					"doors": "0",
+					"engine": "998",
+					"factory": "NACIONAL",
+					"fipeCodes": [],
+					"fuelType": "ALCOOL / GASOLINA",
+					"irregularitiesCount": 0,
+					"irregularityCode": "",
+					"manufacturer": "HYUNDAI",
+					"model": "HYUNDAI/HB20 1.0M COMFOR",
+					"modelYear": "2018",
+					"plate": "PZY7H82",
+					"transmission": "",
+					"vehicle": "AUTOMOVEL",
+					"version": "HB20",
+					"yearOfManufacture": "2017"
+				},
+				"signature": {
+					"dateTime": "June 30, 2026 3:10 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing plate\n"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-3",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
+
 ## 車両情報照会
-
-### エンドポイント
-
-```
-GET https://api.verifik.co/v2/br/vehicle
-```
-
-ブラジルの**ナンバープレート**を指定すると、**Verifik** は1回のリクエストで構造化された車両データを返し、実物の資産を検証済みの正規化された属性に紐づけられます。**フリート・モビリティのオンボーディング**、**保険の見積もり・事故対応**、**担保付き融資・担保審査**、ナンバーが主な識別子となる**マーケットプレイスやディーラーでの確認**などを想定しています。
-
-Verifik API はそのナンバーに対する**正規化された車両レコード**を返します。**ナンバー**、**メーカー**、**モデル**、**モデル年式**と**製造年**、**シャーシ（VIN）**、**エンジン**、**色**、**ボディタイプ**、**燃料種別**、**トランスミッション**、**ドア数**、**製造元または工場**、該当する場合は **FIPE コード**、登記に**不備や制限の指標**がある場合はその指標などを含みます。処理を続ける前に、目の前の車両が公式のラインと一致するか確認するために使用します。
-
-### ヘッダー
-
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### パラメーター
-
-| 名前 | 型 | 必須 | 説明 |
-| ---- | ---- | ---- | ---- |
-| `plate` | string | **はい** | 照会するナンバープレート（英数字。大文字・小文字は正規化されます）。例: `PZY7H82`。 |
-
-### リクエスト
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/br/vehicle",
-  params: { plate: "PZY7H82" },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-conn.request("GET", "/v2/br/vehicle?plate=PZY7H82", "", headers)
-res = conn.getresponse()
-print(res.read().decode("utf-8"))
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$client = new \GuzzleHttp\Client();
-$response = $client->request('GET', 'https://api.verifik.co/v2/br/vehicle', [
-  'query' => ['plate' => 'PZY7H82'],
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ],
-]);
-echo $response->getBody();
-```
-
-  </TabItem>
-  <TabItem value="swift" label="Swift">
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/br/vehicle?plate=PZY7H82")!)
-request.httpMethod = "GET"
-request.setValue("application/json", forHTTPHeaderField: "Accept")
-request.setValue("Bearer <your_token>", forHTTPHeaderField: "Authorization")
-let task = URLSession.shared.dataTask(with: request) { data, _, _ in
-  print(String(data: data ?? Data(), encoding: .utf8) ?? "")
-}
-task.resume()
-```
-
-  </TabItem>
-</Tabs>
-
-### レスポンス
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "bodyType": "AU - HATCH PEQUENO",
-    "brand": "HYUNDAI",
-    "chassis": "9BHBG51CAJP791679",
-    "color": "BRANCA",
-    "country": "Brasil",
-    "denatranWarning": "",
-    "doors": "0",
-    "engine": "998",
-    "factory": "NACIONAL",
-    "fipeCodes": [],
-    "fuelType": "ALCOOL / GASOLINA",
-    "irregularitiesCount": 0,
-    "irregularityCode": "",
-    "manufacturer": "HYUNDAI",
-    "model": "HYUNDAI/HB20 1.0M COMFOR",
-    "modelYear": "2018",
-    "plate": "PZY7H82",
-    "transmission": "",
-    "vehicle": "AUTOMOVEL",
-    "version": "HB20",
-    "yearOfManufacture": "2017"
-  },
-  "signature": {
-    "dateTime": "June 30, 2026 3:10 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing plate\n"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "Server error."
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### レスポンスフィールド
 
@@ -214,3 +141,16 @@ task.resume()
 - FIPE の一致がない場合、**`fipeCodes`** は空配列になることがあります。
 - プライマリソースで一致がない場合、fallback プロバイダーでは返されるフィールド範囲が少し異なることがあります。
 - 一部のアカウントでは **ナンバープレート別の拡張データシート** プロダクトが有効になります。その機能が有効なときは AppFeature カタログに記載の URL を使用してください。
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/br/vehicle
+```
+
+- Query params: `plate`
+
+</details>

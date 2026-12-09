@@ -3,6 +3,7 @@ id: colombia-copnia
 title: Colombia — COPNIA professional licenses by document
 description: Query COPNIA (Consejo Profesional Nacional de Ingeniería) professional licenses by Colombian ID via GET /v2/co/copnia.
 slug: /legal/colombia-copnia
+hide_table_of_contents: true
 keywords:
   - colombia_api_copnia
   - v2/co/copnia
@@ -15,6 +16,9 @@ keywords:
   - api.verifik.co/v2/co/copnia
   - 'https://api.verifik.co/v2/co/copnia'
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -30,12 +34,105 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Colombia — COPNIA professional licenses by document
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/copnia"
+	title="Colombia — COPNIA professional licenses by document"
+	summary="Send documentType and documentNumber as query parameters. The handler returns the person plus a licenses array. Detail fields (licenseStatus, licenseType, resolutionDate, resolutionNumber) are hydrated for at most 10 licenses; additional rows keep list data (licenseNumber and profession) only."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "One of CC, CE, PA, PEP, PE, PPT, TI, NIT.",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Document number without spaces or punctuation (minimum 5 characters).",
+			"example": "80176161"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"80176161"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"arrayName": [
+						"HENRY",
+						"ANDRES",
+						"CASTANEDA",
+						"ACOSTA"
+					],
+					"documentNumber": "80176161",
+					"documentType": "CC",
+					"firstName": "HENRY ANDRES",
+					"fullName": "HENRY ANDRES CASTANEDA ACOSTA",
+					"lastName": "CASTANEDA ACOSTA",
+					"licenses": [
+						{
+							"licenseNumber": "091132-0839078 CNDC",
+							"licenseStatus": "VIGENTE",
+							"licenseType": "MATRICULA PROFESIONAL",
+							"profession": "INGENIERIA DE SOFTWARE",
+							"resolutionDate": "2026-07-27",
+							"resolutionNumber": "RN2026NALA032094"
+						}
+					]
+				},
+				"signature": {
+					"dateTime": "September 15, 2026 9:00 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "ABCDE"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of [CC, CE, PA, PEP, PE, PPT, TI, NIT]"
+			}
+		}
+	]}
+/>
 
 Verifik queries **COPNIA** (*Consejo Profesional Nacional de Ingeniería*) using **`documentType`** and **`documentNumber`**. The live source is the COPNIA Certificate of Good Standing portal. Use this endpoint for **credentialing**, **hiring**, and **compliance** checks on Colombian engineering professionals.
 
@@ -45,123 +142,6 @@ Verifik queries **COPNIA** (*Consejo Profesional Nacional de Ingeniería*) using
 - **`licenses[]`** — professional registrations found for that person
 - Each license may include **`licenseNumber`**, **`licenseStatus`**, **`licenseType`**, **`profession`**, **`resolutionDate`**, **`resolutionNumber`**
 - A **signed** Verifik response
-
-## API reference
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/copnia
-```
-
-Send **`documentType`** and **`documentNumber`** as **query** parameters. The handler returns the person plus a `licenses` array. Detail fields (`licenseStatus`, `licenseType`, `resolutionDate`, `resolutionNumber`) are hydrated for at most **10** licenses; additional rows keep list data (`licenseNumber` and `profession`) only.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `documentType` | string | Yes | One of **`CC`**, **`CE`**, **`PA`**, **`PEP`**, **`PE`**, **`PPT`**, **`TI`**, **`NIT`**. | `CC` |
-| `documentNumber` | string | Yes | Document number without spaces or punctuation (minimum **5** characters). | `80176161` |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/copnia", {
-	params: {
-		documentType: "CC",
-		documentNumber: "80176161",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/copnia"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "80176161"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"arrayName": ["HENRY", "ANDRES", "CASTANEDA", "ACOSTA"],
-		"documentNumber": "80176161",
-		"documentType": "CC",
-		"firstName": "HENRY ANDRES",
-		"fullName": "HENRY ANDRES CASTANEDA ACOSTA",
-		"lastName": "CASTANEDA ACOSTA",
-		"licenses": [
-			{
-				"licenseNumber": "091132-0839078 CNDC",
-				"licenseStatus": "VIGENTE",
-				"licenseType": "MATRICULA PROFESIONAL",
-				"profession": "INGENIERIA DE SOFTWARE",
-				"resolutionDate": "2026-07-27",
-				"resolutionNumber": "RN2026NALA032094"
-			}
-		]
-	},
-	"signature": {
-		"dateTime": "September 15, 2026 9:00 PM",
-		"message": "Certified by Verifik.co"
-	},
-	"id": "ABCDE"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "documentType must be one of [CC, CE, PA, PEP, PE, PPT, TI, NIT]"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ## Features
 
@@ -183,3 +163,16 @@ print(r.json())
 - A source or session failure can return **`409`** with `timeout_data_source`.
 - Treat responses as **sensitive personal data** and follow Colombian habeas data rules.
 - To look up one matrícula by registration number, use [COPNIA by license](/legal/colombia-copnia-license).
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/copnia
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

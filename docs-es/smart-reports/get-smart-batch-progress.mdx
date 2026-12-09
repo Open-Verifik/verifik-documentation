@@ -3,6 +3,7 @@ id: get-smart-batch-progress
 title: Obtener progreso de Smart Batch
 description: 'Consulta contadores ligeros de filas, modo de ejecución y métricas de ejecución y gasto de créditos de FeatureRunner para un Smart Batch.'
 slug: /smart-reports/get-smart-batch-progress
+hide_table_of_contents: true
 keywords:
   - 'v2/smart-batches/{id}/progress'
   - '/v2/smart-batches/{id}/progress'
@@ -29,246 +30,146 @@ keywords:
   - api smart-batches progress
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Obtener progreso de Smart Batch
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/smart-batches/{id}/progress"
+	title="Obtener progreso de Smart Batch"
+	summary="Este endpoint también es accesible a través del proxy de Smart-Agent en https://ai.verifik.co/v2/smart-batches/{id}/progress usando tu propio encabezado Authorization: Bearer <VERIFIK_JWT> por cliente. La ejecución compartida x402 está bloqueada con 403 Forbidden."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato de carga útil de la solicitud."
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <VERIFIKJWT>",
+			"required": true,
+			"description": "JWT delimitado al cliente (authUser.clientId)."
+		}
+	]}
+	pathParams={[
+		{
+			"name": "id",
+			"type": "string",
+			"required": true,
+			"description": "ObjectId de SmartBatch a consultar."
+		}
+	]}
+	sampleParams={{"id":"id_123456"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 OK (Con FeatureRunner)",
+			"body": {
+				"data": {
+					"batchId": "6801a2b3c4d5e6f7a8b9c0d3",
+					"status": "processing",
+					"serverSide": true,
+					"totalRows": 25,
+					"completedRows": 12,
+					"failedRows": 1,
+					"partialRows": 2,
+					"pendingRows": 10,
+					"startedAt": "2026-11-24T20:10:00.000Z",
+					"creditsSpent": 1.6,
+					"run": {
+						"id": "6801a2b3c4d5e6f7a8b9c0e1",
+						"status": "processing",
+						"mergeStrategy": "sequential",
+						"totalItems": 25,
+						"completedItems": 12,
+						"failedItems": 1,
+						"partialItems": 2,
+						"startedAt": "2026-11-24T20:10:00.500Z",
+						"completedAt": null
+					},
+					"spend": {
+						"credits": 1.6,
+						"calls": 28,
+						"billableCalls": 24
+					}
+				}
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200 OK (Sin run)",
+			"body": {
+				"data": {
+					"batchId": "6801a2b3c4d5e6f7a8b9c0d3",
+					"status": "completed",
+					"serverSide": true,
+					"totalRows": 10,
+					"completedRows": 10,
+					"failedRows": 0,
+					"partialRows": 0,
+					"pendingRows": 0,
+					"startedAt": "2026-11-24T20:10:00.000Z",
+					"completedAt": "2026-11-24T20:12:30.000Z",
+					"creditsSpent": 0.4
+				}
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-2",
+			"label": "401",
+			"body": {
+				"message": "Unauthorized",
+				"code": "Unauthorized"
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-3",
+			"label": "403",
+			"body": {
+				"message": "Shared x402 execution is forbidden on this endpoint",
+				"code": "Forbidden"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-4",
+			"label": "404",
+			"body": {
+				"message": "batch_not_found",
+				"code": "NotFound"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-5",
+			"label": "409",
+			"body": {
+				"message": "\"id\" is required",
+				"code": "MissingParameter"
+			}
+		},
+		{
+			"status": 422,
+			"id": "422-6",
+			"label": "422",
+			"body": {
+				"message": "UnprocessableEntity",
+				"code": "UnprocessableEntity"
+			}
+		}
+	]}
+/>
 
 Obtén un resumen ligero de progreso para un `SmartBatch` sin transferir todo el arreglo `rows`. La respuesta incluye contadores de filas (`totalRows`, `completedRows`, `failedRows`, `partialRows`, `pendingRows`), marcas de tiempo de ejecución, `creditsSpent` y —cuando está respaldado por una ejecución de `FeatureRunner`— los detalles anidados de `run` y el libro mayor de gasto (`spend`).
 
 Las ejecuciones de `FeatureRunner` del lado del servidor también emiten un evento webhook `smart_batch_batch_completed` (incluyendo `runId` y `creditsSpent`) al finalizar cuando está configurado `batchConfiguration.notification.webhookUrl`. Consultar este endpoint no consume créditos.
-
-### Endpoint
-
-```text
-GET https://api.verifik.co/v2/smart-batches/{id}/progress
-```
-
-Este endpoint también es accesible a través del proxy de Smart-Agent en `https://ai.verifik.co/v2/smart-batches/{id}/progress` usando tu propio encabezado `Authorization: Bearer <VERIFIK_JWT>` por cliente. La ejecución compartida x402 está bloqueada con `403 Forbidden`.
-
-### Encabezados
-
-| Nombre          | Valor                  | Descripción                                         |
-| --------------- | ---------------------- | --------------------------------------------------- |
-| `Content-Type`  | `application/json`     | Formato de carga útil de la solicitud.              |
-| `Authorization` | `Bearer <VERIFIK_JWT>` | JWT delimitado al cliente (`authUser.clientId`).    |
-
-### Parámetros
-
-| Nombre | Tipo   | Requerido | Descripción                             |
-| ------ | ------ | --------- | --------------------------------------- |
-| `id`   | string | Sí        | ObjectId de `SmartBatch` a consultar.   |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-  const { data } = await axios.get(`https://api.verifik.co/v2/smart-batches/${batchId}/progress`, {
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-    },
-  });
-
-  console.log(data);
-};
-
-run();
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches/" . $batchId . "/progress");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os
-import requests
-
-batch_id = "6801a2b3c4d5e6f7a8b9c0d3"
-url = f"https://api.verifik.co/v2/smart-batches/{batch_id}/progress"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-response = requests.get(url, headers=headers)
-print(response.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	batchID := "6801a2b3c4d5e6f7a8b9c0d3"
-
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/smart-batches/"+batchID+"/progress", nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
-}
-```
-
-  </TabItem>
-  <TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/progress" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200-run" label="200 OK (Con FeatureRunner)">
-
-```json
-{
-  "data": {
-    "batchId": "6801a2b3c4d5e6f7a8b9c0d3",
-    "status": "processing",
-    "serverSide": true,
-    "totalRows": 25,
-    "completedRows": 12,
-    "failedRows": 1,
-    "partialRows": 2,
-    "pendingRows": 10,
-    "startedAt": "2026-11-24T20:10:00.000Z",
-    "creditsSpent": 1.6,
-    "run": {
-      "id": "6801a2b3c4d5e6f7a8b9c0e1",
-      "status": "processing",
-      "mergeStrategy": "sequential",
-      "totalItems": 25,
-      "completedItems": 12,
-      "failedItems": 1,
-      "partialItems": 2,
-      "startedAt": "2026-11-24T20:10:00.500Z",
-      "completedAt": null
-    },
-    "spend": {
-      "credits": 1.6,
-      "calls": 28,
-      "billableCalls": 24
-    }
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="200-no-run" label="200 OK (Sin run)">
-
-```json
-{
-  "data": {
-    "batchId": "6801a2b3c4d5e6f7a8b9c0d3",
-    "status": "completed",
-    "serverSide": true,
-    "totalRows": 10,
-    "completedRows": 10,
-    "failedRows": 0,
-    "partialRows": 0,
-    "pendingRows": 0,
-    "startedAt": "2026-11-24T20:10:00.000Z",
-    "completedAt": "2026-11-24T20:12:30.000Z",
-    "creditsSpent": 0.4
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Unauthorized",
-  "code": "Unauthorized"
-}
-```
-
-  </TabItem>
-  <TabItem value="403" label="403">
-
-```json
-{
-  "message": "Shared x402 execution is forbidden on this endpoint",
-  "code": "Forbidden"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "message": "batch_not_found",
-  "code": "NotFound"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "message": "\"id\" is required",
-  "code": "MissingParameter"
-}
-```
-
-  </TabItem>
-  <TabItem value="422" label="422">
-
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notas
 
@@ -284,3 +185,16 @@ curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/pr
 - [Ejecutar un Smart Report](/verifik-es/smart-reports/run-a-smart-report)
 - [Recuperar un Smart Batch](/verifik-es/smart-reports/retrieve-a-smart-batch)
 - [Pausar un Smart Batch](/verifik-es/smart-reports/pause-a-smart-batch)
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-batches/{id}/progress
+```
+
+- Path params: `id`
+
+</details>

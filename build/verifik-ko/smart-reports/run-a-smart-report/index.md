@@ -1,238 +1,70 @@
 # Smart Report 실행
 
 > 단일 헤드리스 API 호출로 검증 단계 실행, SmartBatch 및 SmartReport 생성, 선택적 점수 계산, PDF/HTML 렌더링, 이메일 전송 및 웹훅 발송을 모두 처리합니다.
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/smart-reports/run-a-smart-report/
-단일 요청으로 전체 검증 및 리포트 파이프라인을 실행합니다. `POST /v2/smart-reports/run`은 리포트를 위한 기본 **올인원 헤드리스 실행 엔드포인트**입니다. 프리셋(`systemKey`) 또는 기존 `BatchConfiguration`(`batchConfigurationId`)을 해석하고, 구성의 입력 스키마에 따라 입력값을 검증하며, 계정 기능 권한을 확인한 뒤 `FeatureRunner`에서 모든 검증 단계를 실행하고, `SmartBatch`(`headlessRun: true`)와 `SmartReport`를 모두 생성하며, 선택적으로 `verificationScore` 계산, PDF/HTML 출력 렌더링, 이메일 전송 및 웹훅 발송을 수행합니다.
 
-소규모 실행(최대 5행)의 경우 기본값으로 동기 실행(`mode: "sync"`)되며, 90초 동기 시간 창 내에 완료되면 `200 OK`를 반환합니다. 더 큰 배치이거나 90초 동기 제한 시간을 초과하는 실행은 자동으로 비동기 실행으로 전환되어 폴링 및 다운로드 URL과 함께 `202 Accepted`를 반환합니다.
+### Endpoint
 
-### 엔드포인트
+**POST** `https://api.verifik.co/v2/smart-reports/run`
 
-```
-POST https://api.verifik.co/v2/smart-reports/run
-```
+이 엔드포인트는 본인의 클라이언트별 Authorization: Bearer  헤더로 인증할 경우 Smart-Agent 프록시(https://ai.verifik.co/v2/smart-reports/run)를 통해서도 호출할 수 있습니다. 공유 x402 실행은 403 Forbidden으로 차단됩니다.
 
-이 엔드포인트는 본인의 클라이언트별 `Authorization: Bearer ` 헤더로 인증할 경우 Smart-Agent 프록시(`https://ai.verifik.co/v2/smart-reports/run`)를 통해서도 호출할 수 있습니다. 공유 x402 실행은 `403 Forbidden`으로 차단됩니다.
+### Headers
 
-### 헤더
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| 이름            | 값                     | 설명                                     |
-| --------------- | ---------------------- | ---------------------------------------- |
-| `Content-Type`  | `application/json`     | 요청 페이로드 형식.                      |
-| `Authorization` | `Bearer ` | 클라이언트 범위 JWT (`authUser.clientId`). |
+### Body Parameters
 
-클라이언트 범위 JWT(`authUser.clientId`)가 필요합니다. `clientId`가 없는 토큰은 `409 Conflict`(`client_context_required`)를 반환합니다. 누락되었거나 유효하지 않은 JWT는 `401 Unauthorized`를 반환합니다.
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `systemKey` | `string` | Conditional | — | 프리셋 식별자. 앞뒤 공백 제거, 최대 120자, 패턴 /^[a-z0-9][a-z0-9._-]{1,118}$/i. systemKey 또는 batchConfigurationId 중 최소 하나가 필요합니다. Example: `example-preset`. |
+| `batchConfigurationId` | `string` | Conditional | — | 기존 BatchConfiguration ObjectId. systemKey 또는 batchConfigurationId 중 최소 하나가 필요합니다. |
+| `templateId` | `string` | No | — | 리포트 템플릿 ObjectId. 구성 또는 프리셋의 기본 템플릿을 재정의합니다. |
+| `name` | `string` | No | — | 생성된 리포트 및 배치의 사용자 지정 표시 이름. 최대 150자. Example: `Background Check - Applicant 42`. |
+| `inputs` | `string` | Conditional | — | 단일 입력 객체 또는 입력 객체 배열(최소 1, 최대 500). inputs 또는 rows 중 최소 하나가 필요하며, 둘 다 전송하면 inputs가 우선합니다. |
+| `rows` | `string` | Conditional | — | 플랫 객체({ ... }) 또는 구조화된 행 객체({ rowIndex, inputData }) 형식의 1~500개 행 항목 배열. inputs 또는 rows 중 최소 하나가 필요합니다. |
+| `mode` | `string` | No | — | "sync" 또는 "async". 행 수가 <= 5이면 기본값이 "sync", > 5이면 "async"입니다. > 5행과 함께 mode: "sync"를 전달하면 409 Conflict(sync_row_limit_exceeded)가 반환됩니다. |
+| `generatePdf` | `string` | No | `true` | 실행 중 PDF 렌더링 여부. 기본값 true. 참고: emailTo가 제공되면 generatePdf가 false여도 PDF가 렌더링됩니다. |
+| `includePdfBase64` | `string` | No | `false` | data.pdf.buffer에 base64로 인코딩된 PDF 포함 여부. 기본값 false. |
+| `pdfEngine` | `string` | No | — | PDF 렌더링 엔진: "puppeteer" 또는 "pdfkit". 기본값은 템플릿 설정 또는 "puppeteer"입니다. |
+| `score` | `string` | No | — | verificationScore 계산 및 첨부 여부. Example: `true`. |
+| `scoreProfile` | `string` | No | — | score 활성화 시 사용되는 점수 프로필 식별자. 최대 64자. |
+| `rowIndex` | `string` | No | `0` | PDF/HTML/점수 출력에 사용할 0부터 시작하는 행 인덱스(>= 0). 기본값 0. |
+| `emailTo` | `string` | No | — | 리포트를 전달할 유효한 수신자 이메일 주소 배열(최대 20개). |
+| `emailSubject` | `string` | No | — | 사용자 지정 이메일 제목. 최대 250자. |
+| `emailLanguage` | `string` | No | `es` | 이메일 템플릿 언어: "en" 또는 "es". 기본값 "es". |
+| `webhookUrl` | `string` | No | — | 리포트별 http 또는 https 웹훅 재정의 URL. 최대 2048자. Example: `https://webhooks.example.com/verifik`. |
+| `externalRefId` | `string` | No | — | 호출자가 제공하는 상관관계 ID(최대 200자). 리포트 및 웹훅 페이로드에 그대로 포함됩니다. Example: `applicant-42`. |
+| `createdByChannel` | `string` | No | `api` | 발생 채널: "portal", "api", "mcp", "x402" 또는 "webhook". 기본값 "api". |
 
-### 요청 본문
+### Example Request Body
 
-| 이름                   | 타입               | 필수        | 설명 |
-| ---------------------- | ------------------ | ----------- | ---- |
-| `systemKey`            | string             | 조건부 필수 | 프리셋 식별자. 앞뒤 공백 제거, 최대 `120`자, 패턴 `/^[a-z0-9][a-z0-9._-]{1,118}$/i`. `systemKey` 또는 `batchConfigurationId` 중 최소 하나가 필요합니다. |
-| `batchConfigurationId` | string             | 조건부 필수 | 기존 `BatchConfiguration` ObjectId. `systemKey` 또는 `batchConfigurationId` 중 최소 하나가 필요합니다. |
-| `templateId`           | string             | 아니요      | 리포트 템플릿 ObjectId. 구성 또는 프리셋의 기본 템플릿을 재정의합니다. |
-| `name`                 | string             | 아니요      | 생성된 리포트 및 배치의 사용자 지정 표시 이름. 최대 `150`자. |
-| `inputs`               | object 또는 object[] | 조건부 필수 | 단일 입력 객체 또는 입력 객체 배열(`최소 1`, `최대 500`). `inputs` 또는 `rows` 중 최소 하나가 필요하며, 둘 다 전송하면 `inputs`가 우선합니다. |
-| `rows`                 | object[]           | 조건부 필수 | 플랫 객체(`{ ... }`) 또는 구조화된 행 객체(`{ rowIndex, inputData }`) 형식의 `1`~`500`개 행 항목 배열. `inputs` 또는 `rows` 중 최소 하나가 필요합니다. |
-| `mode`                 | string             | 아니요      | `"sync"` 또는 `"async"`. 행 수가 `<= 5`이면 기본값이 `"sync"`, `> 5`이면 `"async"`입니다. `> 5`행과 함께 `mode: "sync"`를 전달하면 `409 Conflict`(`sync_row_limit_exceeded`)가 반환됩니다. |
-| `generatePdf`          | boolean            | 아니요      | 실행 중 PDF 렌더링 여부. 기본값 `true`. 참고: `emailTo`가 제공되면 `generatePdf`가 `false`여도 PDF가 렌더링됩니다. |
-| `includePdfBase64`     | boolean            | 아니요      | `data.pdf.buffer`에 base64로 인코딩된 PDF 포함 여부. 기본값 `false`. |
-| `pdfEngine`            | string             | 아니요      | PDF 렌더링 엔진: `"puppeteer"` 또는 `"pdfkit"`. 기본값은 템플릿 설정 또는 `"puppeteer"`입니다. |
-| `score`                | boolean            | 아니요      | `verificationScore` 계산 및 첨부 여부. |
-| `scoreProfile`         | string             | 아니요      | `score` 활성화 시 사용되는 점수 프로필 식별자. 최대 `64`자. |
-| `rowIndex`             | integer            | 아니요      | PDF/HTML/점수 출력에 사용할 0부터 시작하는 행 인덱스(`>= 0`). 기본값 `0`. |
-| `emailTo`              | string[]           | 아니요      | 리포트를 전달할 유효한 수신자 이메일 주소 배열(최대 `20`개). |
-| `emailSubject`         | string             | 아니요      | 사용자 지정 이메일 제목. 최대 `250`자. |
-| `emailLanguage`        | string             | 아니요      | 이메일 템플릿 언어: `"en"` 또는 `"es"`. 기본값 `"es"`. |
-| `webhookUrl`           | string             | 아니요      | 리포트별 `http` 또는 `https` 웹훅 재정의 URL. 최대 `2048`자. |
-| `externalRefId`        | string             | 아니요      | 호출자가 제공하는 상관관계 ID(최대 `200`자). 리포트 및 웹훅 페이로드에 그대로 포함됩니다. |
-| `createdByChannel`     | string             | 아니요      | 발생 채널: `"portal"`, `"api"`, `"mcp"`, `"x402"` 또는 `"webhook"`. 기본값 `"api"`. |
-
-#### 실행 동작 및 매개변수 규칙
-
-- **대상 해석(`systemKey` vs `batchConfigurationId`)**: 프리셋 `systemKey` 또는 기존 `batchConfigurationId` 중 하나를 제공하세요. 알 수 없는 ID나 프리셋은 `404 Not Found`(`batch_configuration_not_found`, `preset_not_found` 또는 `template_not_found`)를 반환합니다. 단계가 없는 구성이나 프리셋은 `409 Conflict`(`preset_has_no_steps` 또는 `batch_configuration_has_no_steps`)를 반환합니다.
-- **계정 기능 권한**: 실행 전, 해석된 프리셋 또는 배치 구성의 모든 단계를 클라이언트 계정의 활성 기능 권한과 대조 확인합니다. 권한이 없는 단계가 있으면 `409 Conflict`(`endpoints_not_in_account`)로 실패합니다.
-- **동기 제한 시간 및 자동 폴백**: 동기 실행은 최대 `90000` ms(`SYNC_DEADLINE_MS = 90s`)까지 대기합니다. 90초 이내에 검증 또는 렌더링이 완료되지 않으면 API가 자동으로 `mode: "async"` 및 `pollUrl`과 함께 `202 Accepted`를 반환하므로, 연동 시스템에서 [Smart Report 조회](/verifik-ko/smart-reports/retrieve-a-smart-report)를 폴링하거나 웹훅을 기다릴 수 있습니다.
-- **이메일 설정 시 PDF 생성 보장**: `emailTo`를 설정하면 명시적으로 `generatePdf: false`를 전달한 경우에도 전달을 위해 PDF가 생성됩니다.
-
-### 요청
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const { data } = await axios.post(
-    "https://api.verifik.co/v2/smart-reports/run",
-    {
-      systemKey: "example-preset",
-      name: "Background Check - Applicant 42",
-      inputs: {
-        documentType: "CC",
-        documentNumber: "1032386359",
-      },
-      mode: "sync",
-      generatePdf: true,
-      includePdfBase64: false,
-      pdfEngine: "puppeteer",
-      score: true,
-      emailTo: ["compliance@example.com"],
-      emailLanguage: "en",
-      webhookUrl: "https://webhooks.example.com/verifik",
-      externalRefId: "applicant-42",
-    },
-    {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/smart-reports/run");
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
-    "systemKey" => "example-preset",
-    "name" => "Background Check - Applicant 42",
-    "inputs" => [
-        "documentType" => "CC",
-        "documentNumber" => "1032386359",
-    ],
-    "mode" => "sync",
-    "generatePdf" => true,
-    "includePdfBase64" => false,
-    "pdfEngine" => "puppeteer",
-    "score" => true,
-    "emailTo" => ["compliance@example.com"],
-    "emailLanguage" => "en",
-    "webhookUrl" => "https://webhooks.example.com/verifik",
-    "externalRefId" => "applicant-42",
-]));
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/smart-reports/run"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-payload = {
-    "systemKey": "example-preset",
-    "name": "Background Check - Applicant 42",
-    "inputs": {
-        "documentType": "CC",
-        "documentNumber": "1032386359",
-    },
-    "mode": "sync",
-    "generatePdf": True,
-    "includePdfBase64": False,
-    "pdfEngine": "puppeteer",
-    "score": True,
-    "emailTo": ["compliance@example.com"],
-    "emailLanguage": "en",
-    "webhookUrl": "https://webhooks.example.com/verifik",
-    "externalRefId": "applicant-42",
-}
-
-response = requests.post(url, json=payload, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	body, _ := json.Marshal(map[string]interface{}{
-		"systemKey": "example-preset",
-		"name":      "Background Check - Applicant 42",
-		"inputs": map[string]interface{}{
-			"documentType":   "CC",
-			"documentNumber": "1032386359",
-		},
-		"mode":             "sync",
-		"generatePdf":      true,
-		"includePdfBase64": false,
-		"pdfEngine":        "puppeteer",
-		"score":            true,
-		"emailTo":          []string{"compliance@example.com"},
-		"emailLanguage":    "en",
-		"webhookUrl":       "https://webhooks.example.com/verifik",
-		"externalRefId":    "applicant-42",
-	})
-
-	req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/smart-reports/run", bytes.NewReader(body))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "systemKey": "example-preset",
+  "name": "Background Check - Applicant 42",
+  "inputs": {
+    "documentType": "CC",
+    "documentNumber": "1032386359"
+  },
+  "mode": "sync",
+  "generatePdf": true,
+  "includePdfBase64": false,
+  "pdfEngine": "puppeteer",
+  "score": true,
+  "emailTo": [
+    "compliance@example.com"
+  ],
+  "emailLanguage": "en",
+  "webhookUrl": "https://webhooks.example.com/verifik",
+  "externalRefId": "applicant-42"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/smart-reports/run" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT" \
-  -d '{
-    "systemKey": "example-preset",
-    "name": "Background Check - Applicant 42",
-    "inputs": {
-      "documentType": "CC",
-      "documentNumber": "1032386359"
-    },
-    "mode": "sync",
-    "generatePdf": true,
-    "includePdfBase64": false,
-    "pdfEngine": "puppeteer",
-    "score": true,
-    "emailTo": ["compliance@example.com"],
-    "emailLanguage": "en",
-    "webhookUrl": "https://webhooks.example.com/verifik",
-    "externalRefId": "applicant-42"
-  }'
-```
-
-### 응답
+### Sample Responses
 
 #### 200 OK (동기)
 
@@ -285,7 +117,9 @@ curl -X POST "https://api.verifik.co/v2/smart-reports/run" \
     },
     "email": {
       "success": true,
-      "recipients": ["compliance@example.com"],
+      "recipients": [
+        "compliance@example.com"
+      ],
       "subject": "Verification Report",
       "messageId": "<message-id@example.com>"
     }
@@ -354,32 +188,16 @@ curl -X POST "https://api.verifik.co/v2/smart-reports/run" \
 }
 ```
 
-#### 409
+단일 요청으로 전체 검증 및 리포트 파이프라인을 실행합니다. `POST /v2/smart-reports/run`은 리포트를 위한 기본 **올인원 헤드리스 실행 엔드포인트**입니다. 프리셋(`systemKey`) 또는 기존 `BatchConfiguration`(`batchConfigurationId`)을 해석하고, 구성의 입력 스키마에 따라 입력값을 검증하며, 계정 기능 권한을 확인한 뒤 `FeatureRunner`에서 모든 검증 단계를 실행하고, `SmartBatch`(`headlessRun: true`)와 `SmartReport`를 모두 생성하며, 선택적으로 `verificationScore` 계산, PDF/HTML 출력 렌더링, 이메일 전송 및 웹훅 발송을 수행합니다.
 
-```json
-{
-  "message": "sync_row_limit_exceeded",
-  "code": "sync_row_limit_exceeded"
-}
-```
+소규모 실행(최대 5행)의 경우 기본값으로 동기 실행(`mode: "sync"`)되며, 90초 동기 시간 창 내에 완료되면 `200 OK`를 반환합니다. 더 큰 배치이거나 90초 동기 제한 시간을 초과하는 실행은 자동으로 비동기 실행으로 전환되어 폴링 및 다운로드 URL과 함께 `202 Accepted`를 반환합니다.
 
-#### 422
+#### 실행 동작 및 매개변수 규칙
 
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
-
-#### 500
-
-```json
-{
-  "message": "InternalServerError",
-  "code": "InternalServerError"
-}
-```
+- **대상 해석(`systemKey` vs `batchConfigurationId`)**: 프리셋 `systemKey` 또는 기존 `batchConfigurationId` 중 하나를 제공하세요. 알 수 없는 ID나 프리셋은 `404 Not Found`(`batch_configuration_not_found`, `preset_not_found` 또는 `template_not_found`)를 반환합니다. 단계가 없는 구성이나 프리셋은 `409 Conflict`(`preset_has_no_steps` 또는 `batch_configuration_has_no_steps`)를 반환합니다.
+- **계정 기능 권한**: 실행 전, 해석된 프리셋 또는 배치 구성의 모든 단계를 클라이언트 계정의 활성 기능 권한과 대조 확인합니다. 권한이 없는 단계가 있으면 `409 Conflict`(`endpoints_not_in_account`)로 실패합니다.
+- **동기 제한 시간 및 자동 폴백**: 동기 실행은 최대 `90000` ms(`SYNC_DEADLINE_MS = 90s`)까지 대기합니다. 90초 이내에 검증 또는 렌더링이 완료되지 않으면 API가 자동으로 `mode: "async"` 및 `pollUrl`과 함께 `202 Accepted`를 반환하므로, 연동 시스템에서 [Smart Report 조회](/verifik-ko/smart-reports/retrieve-a-smart-report)를 폴링하거나 웹훅을 기다릴 수 있습니다.
+- **이메일 설정 시 PDF 생성 보장**: `emailTo`를 설정하면 명시적으로 `generatePdf: false`를 전달한 경우에도 전달을 위해 PDF가 생성됩니다.
 
 #### 오류 코드
 
@@ -423,3 +241,13 @@ curl -X POST "https://api.verifik.co/v2/smart-reports/run" \
 - [SmartReports 웹훅](/verifik-ko/resources/smart-reports-webhooks)
 - [Smart Report 조회](/verifik-ko/smart-reports/retrieve-a-smart-report)
 - [Smart Report PDF 다운로드](/verifik-ko/smart-reports/download-smart-report-pdf)
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/smart-reports/run
+```
+
+- Body params: `systemKey`, `batchConfigurationId`, `templateId`, `name`, `inputs`, `rows`, `mode`, `generatePdf`, `includePdfBase64`, `pdfEngine`, `score`, `scoreProfile`, `rowIndex`, `emailTo`, `emailSubject`, `emailLanguage`, `webhookUrl`, `externalRefId`, `createdByChannel`

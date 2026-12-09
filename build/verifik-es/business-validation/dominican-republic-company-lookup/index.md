@@ -3,111 +3,37 @@
 > La consulta de registro mercantil de República Dominicana verifica una persona jurídica contra el registro oficial de empresas. Envíe el número de registro o el identificador fiscal (RNC) en `documentNumber`. Sirve para el alta KYB, la debida diligencia de proveedores y el cribado de contrapartes.
 > Canonical docs: https://docs.verifik.co/verifik-es/business-validation/dominican-republic-company-lookup/
 
-La **consulta de registro mercantil de República Dominicana** verifica una persona jurídica contra el registro oficial de empresas. Envíe el número de registro o el identificador fiscal (RNC) en `documentNumber`. Sirve para el alta KYB, la debida diligencia de proveedores y el cribado de contrapartes.
+### Endpoint
 
-`documentNumber` es obligatorio. `documentType` es opcional. Si lo envía, use la familia del identificador (por ejemplo `RNC`) para distinguir países con varios números.
+**GET** `https://api.verifik.co/v2/do/company`
 
-## Qué devuelve el registro
+Consulte el registro oficial de empresas de República Dominicana con documentNumber y un documentType opcional. Una respuesta correcta incluye la razón social, el estado de registro, la fecha de constitución, el identificador fiscal (RNC) y el domicilio registrado. Úsela en un alta KYB o en la debida diligencia de un proveedor. El ejem…
 
-- Razón social
-- Estado de registro
-- Fecha de constitución
-- Identificador fiscal o de registro
-- Domicilio registrado
+### Headers
 
-## Casos de uso
-
-- Dar de alta un proveedor o una contraparte en República Dominicana antes del primer pago.
-- Confirmar la razón social y el estado de registro que figuran en un contrato o una factura.
-- Reunir la fecha de constitución, el identificador fiscal y el domicilio para un expediente KYB.
-
----
-
-## Referencia de la API
-
-### Punto de acceso
-
-```http
-GET https://api.verifik.co/v2/do/company
-```
-
-Consulte el registro oficial de empresas de República Dominicana con `documentNumber` y un `documentType` opcional. Una respuesta correcta incluye la razón social, el estado de registro, la fecha de constitución, el identificador fiscal (RNC) y el domicilio registrado. Úsela en un alta KYB o en la debida diligencia de un proveedor. El ejemplo muestra esos campos. Los valores en vivo, incluido el texto de `status`, salen del registro.
-
-### Encabezados
-
-| Nombre | Valor | Descripción |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato de la solicitud |
-| Accept | `application/json` | Formato de la respuesta |
-| Authorization | `Bearer <tu_token>` | Token JWT de autenticación del cliente |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <tutoken>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre | Tipo | Requerido | Ejemplo | Descripción |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Sí** | `101000001` | Número oficial de registro mercantil o identificador fiscal (RNC). |
-| `documentType` | string | No | `RNC` | Tipo de documento societario o prefijo de registro. Ejemplos aceptados: `RNC`. Omítalo para enviar solo el número oficial. |
+| `documentNumber` | `string` | Yes | — | Número oficial de registro mercantil o identificador fiscal (RNC). Example: `101000001`. |
+| `documentType` | `string` | No | — | Tipo de documento societario o prefijo de registro. Ejemplos aceptados: RNC. Omítalo para enviar solo el número oficial. |
 
----
+### Example Query
 
-### Solicitud
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/do/company",
-  params: {
-    documentType: "RNC",
-    documentNumber: "101000001",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "RNC",
+  "documentNumber": "101000001"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/do/company"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>",
-}
-params = {
-    "documentType": "RNC",
-    "documentNumber": "101000001",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/do/company?documentType=RNC&documentNumber=101000001" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <tu_token>"
-```
-
----
-
-### Respuesta
+### Sample Responses
 
 #### 200 (Registro encontrado)
 
@@ -170,7 +96,27 @@ curl -X GET "https://api.verifik.co/v2/do/company?documentType=RNC&documentNumbe
 }
 ```
 
+La **consulta de registro mercantil de República Dominicana** verifica una persona jurídica contra el registro oficial de empresas. Envíe el número de registro o el identificador fiscal (RNC) en `documentNumber`. Sirve para el alta KYB, la debida diligencia de proveedores y el cribado de contrapartes.
+
+`documentNumber` es obligatorio. `documentType` es opcional. Si lo envía, use la familia del identificador (por ejemplo `RNC`) para distinguir países con varios números.
+
+## Qué devuelve el registro
+
+- Razón social
+- Estado de registro
+- Fecha de constitución
+- Identificador fiscal o de registro
+- Domicilio registrado
+
+## Casos de uso
+
+- Dar de alta un proveedor o una contraparte en República Dominicana antes del primer pago.
+- Confirmar la razón social y el estado de registro que figuran en un contrato o una factura.
+- Reunir la fecha de constitución, el identificador fiscal y el domicilio para un expediente KYB.
+
 ---
+
+## Referencia de la API
 
 ### Notas
 
@@ -193,3 +139,13 @@ Con la cuenta en modo sandbox, los mismos parámetros ejercitan esta ruta. La ta
 | **Número desconocido** | `documentNumber: "000000000"` | 404 `NotFound` cuando el registro no tiene ficha para ese número. |
 
 401 cuando falta el token bearer o es rechazado.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/do/company
+```
+
+- Query params: `documentNumber`, `documentType`

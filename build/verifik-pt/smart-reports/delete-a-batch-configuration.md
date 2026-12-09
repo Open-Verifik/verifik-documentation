@@ -1,161 +1,70 @@
 # Excluir uma configuração de lote
 
 > Exclua uma Configuração de Lote pertencente à sua conta de cliente e receba o documento removido
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/smart-reports/delete-a-batch-configuration/
-Exclua uma `BatchConfiguration` pertencente à sua conta de cliente. O endpoint remove o documento de configuração e retorna o documento excluído em `data`.
-
-Se `{id}` não existir ou pertencer a outra conta de cliente, o endpoint retorna `404` (`not_found`). Excluir uma configuração não executa consultas e não consome créditos.
 
 ### Endpoint
 
-```
-DELETE https://api.verifik.co/v2/batch-configurations/{id}
-```
+**DELETE** `https://api.verifik.co/v2/batch-configurations/{id}`
 
-Também acessível pelo proxy do Smart-Agent em `https://ai.verifik.co/v2/batch-configurations/{id}` usando seu próprio cabeçalho `Authorization: Bearer ` por cliente. A execução compartilhada via x402 é bloqueada com `403 Forbidden`.
+Também acessível pelo proxy do Smart-Agent em https://ai.verifik.co/v2/batch-configurations/{id} usando seu próprio cabeçalho Authorization: Bearer  por cliente. A execução compartilhada via x402 é bloqueada com 403 Forbidden.
 
-### Cabeçalhos
+### Headers
 
-| Nome | Valor |
-| ---- | ----- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer ` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-O token deve ser um **JWT de cliente**. Credenciais ausentes ou inválidas retornam `401 Unauthorized`.
+### Path Parameters
 
-### Parâmetros
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | ObjectId da BatchConfiguration a excluir. |
 
-| Nome | Tipo | Obrigatório | Descrição |
-| ---- | ---- | ----------- | --------- |
-| `id` | string | Sim | ObjectId da `BatchConfiguration` a excluir. |
+### Example Path Parameters
 
-### Requisição
-
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-    const id = "67d1b4a0e4f5a60718293b12";
-    const res = await fetch(`https://api.verifik.co/v2/batch-configurations/${id}`, {
-        method: "DELETE",
-        headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-        },
-    });
-    console.log(await res.json());
-}
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$id = "67d1b4a0e4f5a60718293b12";
-$ch = curl_init("https://api.verifik.co/v2/batch-configurations/" . $id);
-curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT")
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-config_id = "67d1b4a0e4f5a60718293b12"
-url = f"https://api.verifik.co/v2/batch-configurations/{config_id}"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-r = requests.delete(url, headers=headers)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "encoding/json"
-    "fmt"
-    "net/http"
-    "os"
-)
-
-func main() {
-    id := "67d1b4a0e4f5a60718293b12"
-    req, _ := http.NewRequest("DELETE", "https://api.verifik.co/v2/batch-configurations/"+id, nil)
-    req.Header.Set("Content-Type", "application/json")
-    req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-
-    var out map[string]interface{}
-    json.NewDecoder(resp.Body).Decode(&out)
-    fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
-
-```bash
-curl -sS -X DELETE "https://api.verifik.co/v2/batch-configurations/67d1b4a0e4f5a60718293b12" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### Resposta
+### Sample Responses
 
 #### 200
 
 ```json
 {
-    "data": {
-        "_id": "67d1b4a0e4f5a60718293b12",
-        "name": "Colombia Citizen Essential",
-        "description": "Core Colombian identity and registry verification for citizens.",
-        "country": "CO",
-        "executor": "browser",
-        "inputFormat": "csv",
-        "outputFormat": "csv",
-        "mergeStrategy": "sequential",
-        "preferredReportTemplate": "67d1b4a1e4f5a60718293b15",
-        "isActive": true,
-        "steps": [
-            {
-                "_id": "67d1b4a0e4f5a60718293b13",
-                "appFeature": "65f0a1b2c3d4e5f607182901",
-                "sequence": 1,
-                "enabled": true,
-                "parameterDefaults": {},
-                "queryMode": "byDocument",
-                "inputFieldMapping": {},
-                "outputFieldsToKeep": [],
-                "maxRetries": 3,
-                "retryDelayBaseSeconds": 4,
-                "timeoutSeconds": 30
-            }
-        ],
-        "createdAt": "2026-10-15T14:20:00.000Z",
-        "updatedAt": "2026-10-15T14:20:00.000Z"
-    }
+  "data": {
+    "_id": "67d1b4a0e4f5a60718293b12",
+    "name": "Colombia Citizen Essential",
+    "description": "Core Colombian identity and registry verification for citizens.",
+    "country": "CO",
+    "executor": "browser",
+    "inputFormat": "csv",
+    "outputFormat": "csv",
+    "mergeStrategy": "sequential",
+    "preferredReportTemplate": "67d1b4a1e4f5a60718293b15",
+    "isActive": true,
+    "steps": [
+      {
+        "_id": "67d1b4a0e4f5a60718293b13",
+        "appFeature": "65f0a1b2c3d4e5f607182901",
+        "sequence": 1,
+        "enabled": true,
+        "parameterDefaults": {},
+        "queryMode": "byDocument",
+        "inputFieldMapping": {},
+        "outputFieldsToKeep": [],
+        "maxRetries": 3,
+        "retryDelayBaseSeconds": 4,
+        "timeoutSeconds": 30
+      }
+    ],
+    "createdAt": "2026-10-15T14:20:00.000Z",
+    "updatedAt": "2026-10-15T14:20:00.000Z"
+  }
 }
 ```
 
@@ -163,8 +72,8 @@ curl -sS -X DELETE "https://api.verifik.co/v2/batch-configurations/67d1b4a0e4f5a
 
 ```json
 {
-    "message": "Unauthorized",
-    "code": "Unauthorized"
+  "message": "Unauthorized",
+  "code": "Unauthorized"
 }
 ```
 
@@ -172,8 +81,8 @@ curl -sS -X DELETE "https://api.verifik.co/v2/batch-configurations/67d1b4a0e4f5a
 
 ```json
 {
-    "message": "Access forbidden",
-    "code": "Forbidden"
+  "message": "Access forbidden",
+  "code": "Forbidden"
 }
 ```
 
@@ -181,10 +90,14 @@ curl -sS -X DELETE "https://api.verifik.co/v2/batch-configurations/67d1b4a0e4f5a
 
 ```json
 {
-    "message": "not_found",
-    "code": "NotFound"
+  "message": "not_found",
+  "code": "NotFound"
 }
 ```
+
+Exclua uma `BatchConfiguration` pertencente à sua conta de cliente. O endpoint remove o documento de configuração e retorna o documento excluído em `data`.
+
+Se `{id}` não existir ou pertencer a outra conta de cliente, o endpoint retorna `404` (`not_found`). Excluir uma configuração não executa consultas e não consome créditos.
 
 ### Notas
 
@@ -201,3 +114,13 @@ curl -sS -X DELETE "https://api.verifik.co/v2/batch-configurations/67d1b4a0e4f5a
 - [MCP e agentes de IA](/verifik-pt/smart-reports/mcp-and-ai-agents)
 - [Webhooks do Smart Reports](/verifik-pt/resources/smart-reports-webhooks)
 - [Executar um Smart Report](/verifik-pt/smart-reports/run-a-smart-report)
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/batch-configurations/{id}
+```
+
+- Path params: `id`

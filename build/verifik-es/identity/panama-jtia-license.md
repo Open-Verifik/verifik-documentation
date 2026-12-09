@@ -3,106 +3,39 @@
 > Verifica una idoneidad de ingeniería, arquitectura o técnico en la JTIA por cédula, matrícula o nombre.
 > Canonical docs: https://docs.verifik.co/verifik-es/identity/panama-jtia-license/
 
-La consulta de **licencia JTIA** lee la idoneidad de ingenieros, arquitectos y técnicos. Envíe `documentNumber` (o `cedula`), `licenseNumber` (o `idoneidad`) o `fullName`. Una cédula que no se puede normalizar responde 409. Sin fila en la junta es 404 `NotFound`.
-
-## Qué devuelve la llamada
-
-- Cédula normalizada
-- `licenseNumber` y `fullName`
-- `status`
-
-## Casos de uso
-
-- Verifique un ingeniero antes de un permiso de construcción.
-- Busque por cédula si no tiene la matrícula.
-- Busque por nombre si solo tiene el contrato.
-
----
-
-## Referencia de la API
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/pa/professional/jtia
-```
+**GET** `https://api.verifik.co/v2/pa/professional/jtia`
 
 Un acierto incluye la cédula normalizada, el nombre, la matrícula y el estado.
 
 ### Headers
 
-| Nombre | Valor | Descripción |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato de la solicitud |
-| Accept | `application/json` | Formato de la respuesta |
-| Authorization | `Bearer <tu_token>` | JWT del cliente |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <tutoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Nombre | Tipo | Requerido | Ejemplo | Descripción |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Condicional** | `8-224-2444` | Cédula panameña, también como `cedula`. La API la normaliza (por ejemplo `8-224-2444`). |
-| `licenseNumber` | string | **Condicional** | `JTIA-100` | Idoneidad o matrícula. Alias: `idoneidad`. |
-| `fullName` | string | **Condicional** | `ANA RUIZ` | Nombre, de 3 a 160 caracteres. Basta por sí solo. |
+| `documentNumber` | `string` | Conditional | — | Cédula panameña, también como cedula. La API la normaliza (por ejemplo 8-224-2444). |
+| `licenseNumber` | `string` | Conditional | — | Idoneidad o matrícula. Alias: idoneidad. Example: `JTIA-100`. |
+| `fullName` | `string` | Conditional | — | Nombre, de 3 a 160 caracteres. Basta por sí solo. Example: `ANA RUIZ`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/pa/professional/jtia",
-  params: {
-    documentNumber: "8-224-2444",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentNumber": "8-224-2444",
+  "licenseNumber": "JTIA-100",
+  "fullName": "ANA RUIZ"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/pa/professional/jtia"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "8-224-2444",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/pa/professional/jtia?documentNumber=8-224-2444" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Registro encontrado)
 
@@ -157,7 +90,23 @@ curl -X GET "https://api.verifik.co/v2/pa/professional/jtia?documentNumber=8-224
 }
 ```
 
+La consulta de **licencia JTIA** lee la idoneidad de ingenieros, arquitectos y técnicos. Envíe `documentNumber` (o `cedula`), `licenseNumber` (o `idoneidad`) o `fullName`. Una cédula que no se puede normalizar responde 409. Sin fila en la junta es 404 `NotFound`.
+
+## Qué devuelve la llamada
+
+- Cédula normalizada
+- `licenseNumber` y `fullName`
+- `status`
+
+## Casos de uso
+
+- Verifique un ingeniero antes de un permiso de construcción.
+- Busque por cédula si no tiene la matrícula.
+- Busque por nombre si solo tiene el contrato.
+
 ---
+
+## Referencia de la API
 
 ### Notas
 
@@ -179,3 +128,13 @@ curl -X GET "https://api.verifik.co/v2/pa/professional/jtia?documentNumber=8-224
 | Valor desconocido | `documentNumber: "1-1-1"` | 409 si la cédula no se normaliza, o 404 si la JTIA no tiene fila. |
 
 401 when the bearer token is missing or rejected.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pa/professional/jtia
+```
+
+- Query params: `documentNumber`, `licenseNumber`, `fullName`

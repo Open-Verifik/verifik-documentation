@@ -153,19 +153,9 @@ Because SmartAccess implements standard **OAuth 2.0 / OpenID Connect** with rota
 - **Public signing keys**: `/.well-known/jwks.json`
 - **Security**: Authorization Code + PKCE (`S256`), refresh token rotation with reuse detection, FIDO2/WebAuthn Passkeys (`acr: "aal2"`), and HMAC-SHA256 signed `auth.*` webhooks.
 
-    }
-      title="OIDC Provider & ES256 JWKS"
-      description="Configure Authorization Code + PKCE, verify ID tokens with rotating JWKS, and rotate refresh tokens safely."
-      link="/access/oidc-and-jwks/"
-      cta="Read OIDC guide"
-    />
+    - [OIDC Provider & ES256 JWKS](/access/oidc-and-jwks/): Configure Authorization Code + PKCE, verify ID tokens with rotating JWKS, and rotate refresh tokens safely.
 
-    }
-      title="Passkeys, Magic Links & TOTP"
-      description="Add hardware-backed WebAuthn Passkeys, single-use magic links, and RFC 6238 authenticator MFA."
-      link="/access/passkeys-magic-links-mfa/"
-      cta="Read Passkeys guide"
-    />
+    - [Passkeys, Magic Links & TOTP](/access/passkeys-magic-links-mfa/): Add hardware-backed WebAuthn Passkeys, single-use magic links, and RFC 6238 authenticator MFA.
 
 ---
 

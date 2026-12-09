@@ -1,0 +1,85 @@
+---
+id: delete-a-biometric-validation
+title: "생체 검증 삭제"
+description: "DELETE /v2/biometric-validations/{id}를 통해 생체 검증 레코드를 영구 삭제하고 App Registration 및 Person 연결을 해제합니다."
+slug: /resources/delete-a-biometric-validation
+hide_table_of_contents: true
+keywords:
+  - DELETE /v2/biometric-validations/{id}
+  - delete biometric validation
+  - v2/biometric-validations
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# 생체 검증 삭제
+
+<ApiEndpointWorkbench
+	method="DELETE"
+	baseUrl="https://api.verifik.co"
+	path="/v2/biometric-validations/{id}"
+	title="Delete a Biometric Validation"
+	summary="Permanently deletes the Biometric Validation associated with an App Registration and cleanly unlinks both the biometricValidation and person references so the user can re-enroll or be purged."
+	badges={[
+		{ label: "Permanent irreversible delete", tone: "warning" },
+		{ label: "Unlinks AppRegistration & Person", tone: "info" },
+	]}
+	headers={[
+		{ name: "Accept", value: "application/json", required: true, description: "Response format." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "App Registration flow token (`appRegistrationId` claim) or authorized client JWT with delete permission." },
+	]}
+	pathParams={[
+		{ name: "id", type: "string", required: true, example: "674de8df21c72be3cc42b8a7", description: "24-character hexadecimal ObjectId of the App Registration / Biometric Validation to delete." },
+	]}
+	sampleParams={{ id: "674de8df21c72be3cc42b8a7" }}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Biometric Validation deleted and unlinked from the App Registration.",
+			body: {
+				data: {
+					deleted: true,
+					_id: "674de8df21c72be3cc42b8a7",
+				},
+			},
+		},
+		{
+			status: 403,
+			id: "403",
+			label: "403 Forbidden",
+			description: "Token lacks required `appRegistrationId` claim or delete permission.",
+			body: { code: "Forbidden", message: "access_denied" },
+		},
+		{
+			status: 404,
+			id: "404",
+			label: "404 Not Found",
+			description: "Associated App Registration or Biometric Validation not found.",
+			body: { code: "NotFound", message: "appRegistration_not_found" },
+		},
+	]}
+	aiNotes={[
+		"Destructive operation: requires explicit user confirmation before executing.",
+		"Active flow tokens must carry the appRegistrationId claim and target an AppRegistration in STARTED or ONGOING status.",
+	]}
+/>
+
+:::warning Permanent action
+Deleting a Biometric Validation permanently removes the biometric record and clears the `biometricValidation` link on the associated `AppRegistration`.
+:::
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/biometric-validations/{id}
+```
+
+- Headers: `Accept: application/json`, `Authorization: Bearer <token>`
+- Path params: `id` (required).
+
+</details>

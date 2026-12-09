@@ -1,117 +1,53 @@
 # 更新成本中心
 
 > 更改成本中心的名称、代码、国家或启用状态。
-
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/update-a-cost-center/
-### 接口
+
+### Endpoint
 
 **PUT** `https://api.verifik.co/v2/cost-centers/{id}`
 
 更新一个成本中心。只发送要更改的字段。已经记录的请求仍保留当时的成本中心。
 
-#### 请求头
+### Headers
 
-| 名称          | 值                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-#### 路径参数
+### Path Parameters
 
-#### `id`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Unique id path parameter. |
 
-**类型:** string
-**必填:** 是
+### Body Parameters
 
-成本中心 id。
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `name` | `string` | No | — | 显示名称，最多 120 个字符。 Example: `西班牙运营`. |
+| `code` | `string` | No | — | 新的请求头值。字母、数字、.、- 和 _，最多 60 个字符。每个账户唯一。 |
+| `country` | `string` | No | — | ISO-2 国家代码。 |
 
-#### 请求体参数
+### Example Path Parameters
 
-#### `name`
-
-**类型:** string
-**必填:** 否
-
-显示名称，最多 120 个字符。
-
-#### `code`
-
-**类型:** string
-**必填:** 否
-
-新的请求头值。字母、数字、`.`、`-` 和 `_`，最多 60 个字符。每个账户唯一。
-
-#### `country`
-
-**类型:** string
-**必填:** 否
-
-ISO-2 国家代码。
-
-#### `active`
-
-**类型:** boolean
-**必填:** 否
-
-`true` 重新启用，`false` 则不再分配给新请求。
-
-### 请求示例
-
-#### cURL
-
-```bash
-curl -X PUT "https://api.verifik.co/v2/cost-centers/6acfbdda92451bac5d0a7ebe" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"name":"西班牙运营","active":true}'
+```json
+{
+  "id": "6acfbdda92451bac5d0a7ebe"
+}
 ```
 
-#### Node.js
+### Example Request Body
 
-```javascript
-const axios = require("axios");
-
-const config = {
-  method: "put",
-  url: "https://api.verifik.co/v2/cost-centers/6acfbdda92451bac5d0a7ebe",
-  headers: {
-    "Content-Type": "application/json",
-    "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-  },
-  data: {
-    name: "西班牙运营",
-    active: true
-  }
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
+```json
+{
+  "name": "西班牙运营",
+  "active": true
+}
 ```
 
-#### Python
-
-```python
-import os
-import requests
-
-response = requests.put(
-    "https://api.verifik.co/v2/cost-centers/6acfbdda92451bac5d0a7ebe",
-    headers={
-        "Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}",
-        "Content-Type": "application/json",
-    },
-    json={"name": "西班牙运营", "active": True},
-)
-
-print(response.json())
-```
-
-### 响应示例
+### Sample Responses
 
 #### 200 OK
 
@@ -130,24 +66,13 @@ print(response.json())
 }
 ```
 
-`data` 是更新后的[成本中心对象](/verifik-zh/resources/the-cost-center-object)。
+纯文本 Markdown 参考
 
-## 错误响应
+### Endpoint
 
-未知 id：
-
-```json
-{
-  "message": "cost_center_not_found",
-  "code": "NotFound"
-}
+```
+PUT https://api.verifik.co/v2/cost-centers/{id}
 ```
 
-账户上另一个中心已经使用的 `code`：
-
-```json
-{
-  "message": "cost_center_code_taken",
-  "code": "Conflict"
-}
-```
+- Path params: `id`
+- Body params: `name`, `code`, `country`

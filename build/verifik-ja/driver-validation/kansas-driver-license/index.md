@@ -3,123 +3,40 @@
 > GET /v2/usa/kansas/driver-license。免許番号・生年月日・氏名でカンザス州の運転免許を照会します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/driver-validation/kansas-driver-license/
 
-**カンザス州**で発行された運転免許の **状態、制限、裏書、指定** などを API で照会します。有効な免許番号と、必須の本人確認パラメータを指定すると、免許の状態・有効期限・制限・裏書・指定などの情報を返します。
+### Endpoint
 
-州の規制に沿った **運転者資格の確認** に利用できます。
+**GET** `https://api.verifik.co/v2/usa/kansas/driver-license`
 
-### エンドポイント
+documentNumber（免許番号）、dateOfBirth（生年月日、DD/MM/YYYY）、firstName、lastName をクエリパラメータで指定します。日付形式は API の要件に合わせてください。
 
-```
-GET https://api.verifik.co/v2/usa/kansas/driver-license
-```
+### Headers
 
-**`documentNumber`**（免許番号）、**`dateOfBirth`**（生年月日、**DD/MM/YYYY**）、**`firstName`**、**`lastName`** をクエリパラメータで指定します。日付形式は API の要件に合わせてください。
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### ヘッダー
+### Query Parameters
 
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | カンザス州の運転免許番号。 Example: `K12345678`. |
+| `dateOfBirth` | `string` | Yes | — | 生年月日（DD/MM/YYYY）。 Example: `29/01/1974`. |
+| `firstName` | `string` | Yes | — | 名。 Example: `MATEO`. |
+| `lastName` | `string` | Yes | — | 姓。 Example: `VERIFIK`. |
 
-### パラメーター
+### Example Query
 
-| 名前 | 型 | 必須 | 説明 | 例 |
-| ---- | ---- | ---- | ---- | ---- |
-| `documentNumber` | string | はい | カンザス州の運転免許番号。 | `K12345678` |
-| `dateOfBirth` | string | はい | 生年月日（**DD/MM/YYYY**）。 | `29/01/1974` |
-| `firstName` | string | はい | 名。 | `MATEO` |
-| `lastName` | string | はい | 姓。 | `VERIFIK` |
-
-### リクエスト
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/usa/kansas/driver-license',
-  params: {
-    documentNumber: 'K12345678',
-    dateOfBirth: '29/01/1974',
-    firstName: 'MATEO',
-    lastName: 'VERIFIK'
-  },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentNumber": "K12345678",
+  "dateOfBirth": "29/01/1974",
+  "firstName": "MATEO",
+  "lastName": "VERIFIK"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/usa/kansas/driver-license?documentNumber=K12345678&dateOfBirth=29/01/1974&firstName=MATEO&lastName=VERIFIK", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/usa/kansas/driver-license?documentNumber=K12345678&dateOfBirth=29/01/1974&firstName=MATEO&lastName=VERIFIK")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/usa/kansas/driver-license?documentNumber=K12345678&dateOfBirth=29/01/1974&firstName=MATEO&lastName=VERIFIK');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200
 
@@ -154,8 +71,8 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -176,3 +93,17 @@ catch(HTTP_Request2_Exception $e) {
   "message": "dateOfBirth format required: DD/MM/YYYY\n"
 }
 ```
+
+**カンザス州**で発行された運転免許の **状態、制限、裏書、指定** などを API で照会します。有効な免許番号と、必須の本人確認パラメータを指定すると、免許の状態・有効期限・制限・裏書・指定などの情報を返します。
+
+州の規制に沿った **運転者資格の確認** に利用できます。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/usa/kansas/driver-license
+```
+
+- Query params: `documentNumber`, `dateOfBirth`, `firstName`, `lastName`

@@ -3,107 +3,41 @@
 > Filtre a lista do TCU do Brasil de pessoas inabilitadas para o serviço público.
 > Canonical docs: https://docs.verifik.co/verifik-pt/background-check/international/brazil-tcu-disqualified/
 
-Filtre a lista do TCU do Brasil de pessoas inabilitadas para o serviço público.
-
-## O que a chamada devolve
-
-- `foundInBrTcuDisqualified`
-- `details` numa correspondência
-- `fullName`
-
-## Casos de uso
-
-- Filtre antes de pagar ou admitir.
-- Trate uma bandeira false como um 200 limpo.
-- Envie um nome, ou tipo e número.
-
----
-
-## Referência da API
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/br/tcu-disqualified
-```
+**GET** `https://api.verifik.co/v2/br/tcu-disqualified`
 
-Uma correspondência põe `foundInBrTcuDisqualified` em true e preenche `details`. Quem não está na lista é HTTP 200 com `foundInBrTcuDisqualified` false e `details` vazio.
+Uma correspondência põe foundInBrTcuDisqualified em true e preenche details. Quem não está na lista é HTTP 200 com foundInBrTcuDisqualified false e details vazio.
 
 ### Headers
 
-| Nome | Valor | Descrição |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato da solicitação |
-| Accept | `application/json` | Formato da resposta |
-| Authorization | `Bearer <seu_token>` | JWT do cliente |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <seutoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Nome | Tipo | Obrigatório | Exemplo | Descrição |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | string | **Condicional** | `SAMPLE NAME` | Nome ou, numa lista de carteiras, o endereço. Basta sozinho. |
-| `documentType` | string | **Condicional** | `CPF` | Obrigatório com `documentNumber` se omitir `fullName`. Um CPF sem nome também exige `dateOfBirth`. |
-| `documentNumber` | string | **Condicional** | `12345678901` | Identificador de pelo menos 5 caracteres, com `documentType`, se omitir `fullName`. |
-| `dateOfBirth` | string | **Condicional** | `1990-01-15` | Obrigatória para CPF, CI, CCPA, DUI ou CCUY se omitir `fullName`. |
+| `fullName` | `string` | Conditional | — | Nome ou, numa lista de carteiras, o endereço. Basta sozinho. Example: `SAMPLE NAME`. |
+| `documentType` | `string` | Conditional | — | Obrigatório com documentNumber se omitir fullName. Um CPF sem nome também exige dateOfBirth. |
+| `documentNumber` | `string` | Conditional | — | Identificador de pelo menos 5 caracteres, com documentType, se omitir fullName. Example: `12345678901`. |
+| `dateOfBirth` | `string` | Conditional | — | Obrigatória para CPF, CI, CCPA, DUI ou CCUY se omitir fullName. Example: `1990-01-15`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/br/tcu-disqualified",
-  params: {
-    fullName: "SAMPLE NAME",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "fullName": "SAMPLE NAME",
+  "documentType": "CPF",
+  "documentNumber": "12345678901",
+  "dateOfBirth": "1990-01-15"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/br/tcu-disqualified"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "fullName": "SAMPLE NAME",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/br/tcu-disqualified?fullName=SAMPLE%20NAME" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Registro encontrado)
 
@@ -166,7 +100,23 @@ curl -X GET "https://api.verifik.co/v2/br/tcu-disqualified?fullName=SAMPLE%20NAM
 }
 ```
 
+Filtre a lista do TCU do Brasil de pessoas inabilitadas para o serviço público.
+
+## O que a chamada devolve
+
+- `foundInBrTcuDisqualified`
+- `details` numa correspondência
+- `fullName`
+
+## Casos de uso
+
+- Filtre antes de pagar ou admitir.
+- Trate uma bandeira false como um 200 limpo.
+- Envie um nome, ou tipo e número.
+
 ---
+
+## Referência da API
 
 ### Notas
 
@@ -188,3 +138,13 @@ curl -X GET "https://api.verifik.co/v2/br/tcu-disqualified?fullName=SAMPLE%20NAM
 | Valor desconhecido | `fullName: "CLEAN SAMPLE"` | 200 com foundInBrTcuDisqualified false se o sujeito simplesmente não estiver. |
 
 401 when the bearer token is missing or rejected.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/br/tcu-disqualified
+```
+
+- Query params: `fullName`, `documentType`, `documentNumber`, `dateOfBirth`

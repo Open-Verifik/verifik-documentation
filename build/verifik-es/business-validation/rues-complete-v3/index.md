@@ -3,83 +3,38 @@
 > Expediente completo en RUES por NIT y categoría mediante GET /v3/co/rues-complete.
 > Canonical docs: https://docs.verifik.co/verifik-es/business-validation/rues-complete-v3/
 
-Recupera información empresarial **completa** del registro RUES de Colombia (mismos parámetros que `GET /v3/co/rues`, con mucho más detalle en la respuesta).
-
-## ¿Cuál endpoint usar?
-
-| | **`GET /v3/co/rues`** (básico) | **`GET /v3/co/rues-complete`** (este API) |
-| --- | --- | --- |
-| **Uso** | Verificación KYB rápida; **resumen** por categoría | **Expediente completo** para onboarding o debida diligencia |
-| **Datos típicos** | Campos principales de la categoría (ej. RM: razón social, NIT, cámara, estado de matrícula) | Registro mercantil, **actividades económicas**, **establecimientos**, **representantes legales**, etc. |
-| **Parámetros** | `documentType` (**`NIT`**), `documentNumber`, `category` obligatoria | **Los mismos** |
-| **Precio en catálogo** | Precio de lista **$0,30** por consulta (SmartCheck **$0,30**). Los planes pueden bajar el precio por llamada. | Precio de lista **$0,40** por consulta (SmartCheck **$0,40**) porque agrega más datos oficiales. Los planes pueden bajar el precio por llamada. |
-
-Usa el endpoint **básico** para confirmar existencia e identificadores. Usa **completo** cuando necesites representantes, actividades, establecimientos o un registro firmado para cumplimiento.
-
-Ver también: [Colombia — Consulta RUES (v3)](/verifik-es/business-validation/colombia-rues-v3).
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v3/co/rues-complete
-```
+**GET** `https://api.verifik.co/v3/co/rues-complete`
 
-También disponible como `GET https://verifik.app/v3/co/rues-complete` (misma ruta en el host de la aplicación).
+También disponible como GET https://verifik.app/v3/co/rues-complete (misma ruta en el host de la aplicación).
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Sí | Debe ser **`NIT`**. |
-| `documentNumber` | string | Sí | NIT; el servidor elimina caracteres no alfanuméricos. |
-| `category` | string | Sí | Obligatoria. Una de **`RM`**, **`PROP`**, **`RUNEOL`**, **`RNT`**, **`ESAL`**, **`RESAL`**, **`JUEGOS`**, **`EXTRANJERAS`**. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Debe ser NIT. |
+| `documentNumber` | `string` | Yes | — | NIT; el servidor elimina caracteres no alfanuméricos. Example: `1121329661`. |
+| `category` | `string` | Yes | — | Obligatoria. Una de RM, PROP, RUNEOL, RNT, ESAL, RESAL, JUEGOS, EXTRANJERAS. |
 
-### Notas
+### Example Query
 
-- Esta ruta solo admite los parámetros anteriores. **`municipality`**, **`chamber`** y **`page`** **no** forman parte de **`GET /v3/co/rues-complete`**.
-- Para un **resumen** más ligero, usa **`GET /v3/co/rues`** ([Colombia — Consulta RUES (v3)](/verifik-es/business-validation/colombia-rues-v3)).
-- **Precio:** la consulta completa tiene un costo mayor que la básica porque Verifik consolida más detalle de RUES (representantes, actividades, establecimientos, etc.) en una sola respuesta firmada.
-
-### Solicitud
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get(
-  "https://api.verifik.co/v3/co/rues-complete",
-  {
-    params: { category: "RM", documentNumber: "1121329661", documentType: "NIT" },
-    headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-  }
-);
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v3/co/rues-complete"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
+```json
+{
+  "category": "RM",
+  "documentNumber": "1121329661",
+  "documentType": "NIT"
 }
-params = {"category": "RM", "documentNumber": "1121329661", "documentType": "NIT"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
 ```
 
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -163,7 +118,7 @@ print(r.json())
 }
 ```
 
-Categoría: `PROP`
+#### 200 (2)
 
 ```json
 {
@@ -181,7 +136,7 @@ Categoría: `PROP`
         "codeUnspsc": "41103700",
         "descripcion": "Cubetas de laboratorio"
       },
-      "...",
+      "..."
     ],
     "commercialRegistry": {
       "NIT": "824005670",
@@ -221,7 +176,8 @@ Categoría: `PROP`
 }
 ```
 
-Categoría `JUEGOS`
+#### 200 (3)
+
 ```json
 {
   "data": {
@@ -296,7 +252,6 @@ Categoría `JUEGOS`
   },
   "id": "F3QY1"
 }
-
 ```
 
 #### 409
@@ -308,6 +263,8 @@ Categoría `JUEGOS`
 }
 ```
 
+#### 409 (2)
+
 ```json
 {
   "code": "MissingParameter",
@@ -315,11 +272,33 @@ Categoría `JUEGOS`
 }
 ```
 
-#### 404
+Recupera información empresarial **completa** del registro RUES de Colombia (mismos parámetros que `GET /v3/co/rues`, con mucho más detalle en la respuesta).
 
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
+## ¿Cuál endpoint usar?
+
+| | **`GET /v3/co/rues`** (básico) | **`GET /v3/co/rues-complete`** (este API) |
+| --- | --- | --- |
+| **Uso** | Verificación KYB rápida; **resumen** por categoría | **Expediente completo** para onboarding o debida diligencia |
+| **Datos típicos** | Campos principales de la categoría (ej. RM: razón social, NIT, cámara, estado de matrícula) | Registro mercantil, **actividades económicas**, **establecimientos**, **representantes legales**, etc. |
+| **Parámetros** | `documentType` (**`NIT`**), `documentNumber`, `category` obligatoria | **Los mismos** |
+| **Precio en catálogo** | Precio de lista **$0,30** por consulta (SmartCheck **$0,30**). Los planes pueden bajar el precio por llamada. | Precio de lista **$0,40** por consulta (SmartCheck **$0,40**) porque agrega más datos oficiales. Los planes pueden bajar el precio por llamada. |
+
+Usa el endpoint **básico** para confirmar existencia e identificadores. Usa **completo** cuando necesites representantes, actividades, establecimientos o un registro firmado para cumplimiento.
+
+Ver también: [Colombia — Consulta RUES (v3)](/verifik-es/business-validation/colombia-rues-v3).
+
+### Notas
+
+- Esta ruta solo admite los parámetros anteriores. **`municipality`**, **`chamber`** y **`page`** **no** forman parte de **`GET /v3/co/rues-complete`**.
+- Para un **resumen** más ligero, usa **`GET /v3/co/rues`** ([Colombia — Consulta RUES (v3)](/verifik-es/business-validation/colombia-rues-v3)).
+- **Precio:** la consulta completa tiene un costo mayor que la básica porque Verifik consolida más detalle de RUES (representantes, actividades, establecimientos, etc.) en una sola respuesta firmada.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
 ```
+GET https://api.verifik.co/v3/co/rues-complete
+```
+
+- Query params: `documentType`, `documentNumber`, `category`

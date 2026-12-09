@@ -1,175 +1,56 @@
 # Smart Report PDF を生成する
 
 > SmartReport から PDF をレンダリングし、任意で検証スコアを計算して生成 Webhook を発火させ、base64 出力とダウンロード URL を受け取ります。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/smart-reports/generate-smart-report-pdf/
-既存の `SmartReport` に対して `"puppeteer"` または `"pdfkit"` を使用して PDF をレンダリングし、任意で `verificationScore` を算出して、`downloadUrl` と `htmlUrl` とともに base64 エンコードされた PDF バッファを受け取ります。
 
-成功すると、このエンドポイントはレポートを `status: "generated"` にマークし、スコアリングが有効な場合は `verificationScoreSummary` を保存して、`smart_batch_report_generated` Webhook を発火させます。PDF 生成が失敗した場合、レポートは `status: "failed"` にマークされ、`smart_batch_report_generation_failed` Webhook が発火されます。
+### Endpoint
 
-### エンドポイント
+**POST** `https://api.verifik.co/v2/smart-reports/{id}/generate`
 
-```
-POST https://api.verifik.co/v2/smart-reports/{id}/generate
-```
+このエンドポイントは（カスタム printHtml ドキュメントに対応するため）最大 64 MB の JSON ペイロードを受け付けます。お客様自身のクライアント別 Authorization: Bearer  を使用して Smart-Agent プロキシ経由の https://ai.verifik.co/v2/smart-reports/{id}/generate からも利用できます。共有 x402 による実行は 403 Forbidden でブロックされます。
 
-このエンドポイントは（カスタム `printHtml` ドキュメントに対応するため）最大 **64 MB** の JSON ペイロードを受け付けます。お客様自身のクライアント別 `Authorization: Bearer ` を使用して Smart-Agent プロキシ経由の `https://ai.verifik.co/v2/smart-reports/{id}/generate` からも利用できます。共有 x402 による実行は `403 Forbidden` でブロックされます。
+### Headers
 
-### ヘッダー
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| 名前 | 値 | 説明 |
-| --- | --- | --- |
-| `Content-Type` | `application/json` | リクエストペイロードの形式（上限 64 MB）。 |
-| `Authorization` | `Bearer ` | クライアント単位の JWT（`authUser.clientId`）。 |
+### Path Parameters
 
-### パラメータ
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | SmartReport ObjectId。 |
 
-| 名前 | 型 | 必須 | 説明 |
-| --- | --- | --- | --- |
-| `id` | string | **はい** | `SmartReport` ObjectId。 |
+### Body Parameters
 
-### ボディ
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `engine` | `string` | No | — | PDF レンダリングエンジン: "pdfkit" または "puppeteer"。 |
+| `rowIndex` | `number` | No | — | リンクされた SmartBatch からの 0 始まりの行インデックス。デフォルトは行 0 です。 |
+| `printHtml` | `string` | No | — | <html を含むテーマなしテンプレートで使用する完全な HTML 文字列（最大 64000000 文字）。 |
+| `score` | `boolean` | No | — | verificationScore を計算し、レポートに verificationScoreSummary を保存するかどうか。 Example: `true`. |
+| `scoreProfile` | `string` | No | — | score が有効な場合に使用するスコアリングプロファイル識別子。最大 64 文字。 |
 
-| 名前 | 型 | 必須 | 説明 |
-| --- | --- | --- | --- |
-| `engine` | string | いいえ | PDF レンダリングエンジン: `"pdfkit"` または `"puppeteer"`。 |
-| `rowIndex` | number | いいえ | リンクされた `SmartBatch` からの 0 始まりの行インデックス。デフォルトは行 `0` です。 |
-| `printHtml` | string | いいえ | `<html` を含むテーマなしテンプレートで使用する完全な HTML 文字列（最大 `64000000` 文字）。 |
-| `score` | boolean | いいえ | `verificationScore` を計算し、レポートに `verificationScoreSummary` を保存するかどうか。 |
-| `scoreProfile` | string | いいえ | `score` が有効な場合に使用するスコアリングプロファイル識別子。最大 `64` 文字。 |
+### Example Path Parameters
 
-#### レンダリングとスコアリングの動作
-
-- **デフォルトの行選択**: `rowIndex` を省略すると、生成は行 `0` がデフォルトになります。範囲外の行をリクエストすると `409 Conflict`（`row_not_found`）が返ります。
-- **カスタム HTML（`printHtml`）**: 完全な `<html` マークアップを提供するテーマなしテンプレートを扱う場合は、`printHtml`（最大 `64000000` 文字）を渡します。
-- **検証スコアリング**: `score: true`（および任意で `scoreProfile`）を設定すると、`verificationScore` を計算してレスポンスのトップレベルに返し、`SmartReport` に `verificationScoreSummary` を保存します。不明なプロファイルは `409 Conflict`（`unknown_score_profile`）で失敗します。
-
-### リクエスト
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const id = "6801a2b3c4d5e6f7a8b9c0d1";
-  const { data } = await axios.post(
-    `https://api.verifik.co/v2/smart-reports/${id}/generate`,
-    {
-      engine: "puppeteer",
-      rowIndex: 0,
-      score: true,
-    },
-    {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log({
-    status: data.data.status,
-    pdfSize: data.pdf.size,
-    downloadUrl: data.pdf.downloadUrl,
-  });
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$id = "6801a2b3c4d5e6f7a8b9c0d1";
-$ch = curl_init("https://api.verifik.co/v2/smart-reports/" . $id . "/generate");
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
-    "engine" => "puppeteer",
-    "rowIndex" => 0,
-    "score" => true,
-]));
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-report_id = "6801a2b3c4d5e6f7a8b9c0d1"
-url = f"https://api.verifik.co/v2/smart-reports/{report_id}/generate"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-payload = {
-    "engine": "puppeteer",
-    "rowIndex": 0,
-    "score": True,
-}
-
-response = requests.post(url, json=payload, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	id := "6801a2b3c4d5e6f7a8b9c0d1"
-	body, _ := json.Marshal(map[string]interface{}{
-		"engine":   "puppeteer",
-		"rowIndex": 0,
-		"score":    true,
-	})
-
-	req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/smart-reports/"+id+"/generate", bytes.NewReader(body))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
+### Example Request Body
 
-```bash
-curl -X POST "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1/generate" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT" \
-  -d '{
-    "engine": "puppeteer",
-    "rowIndex": 0,
-    "score": true
-  }'
+```json
+{
+  "engine": "puppeteer",
+  "rowIndex": 0,
+  "score": true
+}
 ```
 
-### レスポンス
+### Sample Responses
 
 #### 200 OK
 
@@ -237,23 +118,15 @@ curl -X POST "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1/g
 }
 ```
 
-#### 422
+既存の `SmartReport` に対して `"puppeteer"` または `"pdfkit"` を使用して PDF をレンダリングし、任意で `verificationScore` を算出して、`downloadUrl` と `htmlUrl` とともに base64 エンコードされた PDF バッファを受け取ります。
 
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+成功すると、このエンドポイントはレポートを `status: "generated"` にマークし、スコアリングが有効な場合は `verificationScoreSummary` を保存して、`smart_batch_report_generated` Webhook を発火させます。PDF 生成が失敗した場合、レポートは `status: "failed"` にマークされ、`smart_batch_report_generation_failed` Webhook が発火されます。
 
-#### 500
+#### レンダリングとスコアリングの動作
 
-```json
-{
-  "message": "InternalServerError",
-  "code": "InternalServerError"
-}
-```
+- **デフォルトの行選択**: `rowIndex` を省略すると、生成は行 `0` がデフォルトになります。範囲外の行をリクエストすると `409 Conflict`（`row_not_found`）が返ります。
+- **カスタム HTML（`printHtml`）**: 完全な `<html` マークアップを提供するテーマなしテンプレートを扱う場合は、`printHtml`（最大 `64000000` 文字）を渡します。
+- **検証スコアリング**: `score: true`（および任意で `scoreProfile`）を設定すると、`verificationScore` を計算してレスポンスのトップレベルに返し、`SmartReport` に `verificationScoreSummary` を保存します。不明なプロファイルは `409 Conflict`（`unknown_score_profile`）で失敗します。
 
 #### エラーコード
 
@@ -288,3 +161,14 @@ curl -X POST "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1/g
 - [SmartReports Webhook](/verifik-ja/resources/smart-reports-webhooks)
 - [Smart Report PDF をダウンロードする](/verifik-ja/smart-reports/download-smart-report-pdf)
 - [Smart Report をメールで送信する](/verifik-ja/smart-reports/send-smart-report-email)
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/smart-reports/{id}/generate
+```
+
+- Path params: `id`
+- Body params: `engine`, `rowIndex`, `printHtml`, `score`, `scoreProfile`

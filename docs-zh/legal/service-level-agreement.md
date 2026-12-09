@@ -17,7 +17,7 @@ slug: /legal/service-level-agreement
 
 ## 1. 支持渠道与服务时间
 
-客户通过[客户面板](https://ai.verifik.co/)中的支持工单提出事件并跟进处理。该面板是官方支持渠道。
+客户通过[客户面板](https://ai.verifik.co/support)中的支持工单提出事件并跟进处理。该面板是官方支持渠道。
 
 如果客户无法访问客户面板，可以作为辅助联系方式写信至 [support@mg.verifik.co](mailto:support@mg.verifik.co)。
 

@@ -3,59 +3,34 @@
 > 通过阿根廷车牌查询布宜诺斯艾利斯车辆技术检验历史。
 > Canonical docs: https://docs.verifik.co/verifik-zh/vehicle-validation/argentina/buenos-aires-technical-inspection/
 
-### 端点
+### Endpoint
 
-```
-GET https://api.verifik.co/v2/ar/buenos-aires/technical-inspection
-```
+**GET** `https://api.verifik.co/v2/ar/buenos-aires/technical-inspection`
 
 使用此端点通过车牌查询布宜诺斯艾利斯车辆技术检验历史。响应返回检验记录，包括验证标识、检验与到期日期、结果类型、检验贴纸编号、备注、车辆品牌型号及检验站名称。
 
-### 请求头
+### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 参数
+### Query Parameters
 
-| 名称 | 类型 | 必填 | 说明 |
-| ---- | ---- | -------- | ----------- |
-| `plate` | string | **Yes** | Mercosur 格式 `AA-123-BB`（以 `AA123BB` 发送，不含空格或标点）。 |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Mercosur 格式 AA-123-BB（以 AA123BB 发送，不含空格或标点）。 |
 
-### 请求
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v2/ar/buenos-aires/technical-inspection', {
-  params: { plate: 'AA123BB' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-
-console.log(data);
+```json
+{
+  "plate": "AA123BB"
+}
 ```
 
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/ar/buenos-aires/technical-inspection"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "AA123BB"}
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-### 响应
+### Sample Responses
 
 #### 200
 
@@ -133,3 +108,13 @@ print(response.json())
 
 - 此端点仅涵盖布宜诺斯艾利斯技术检验记录。
 - 当数据源返回可识别的日/月/年值时，日期字段会被标准化。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/buenos-aires/technical-inspection
+```
+
+- Query params: `plate`

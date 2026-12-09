@@ -8,11 +8,11 @@
     **Prueba el catálogo**
     Abre Smart-Agent, selecciona un endpoint y pruébalo con credenciales de tu cuenta.
 
-  [Abrir SmartCheck →](https://ai.verifik.co)
+  [Abrir SmartCheck →](https://ai.verifik.co/postman)
 
 ## Un catálogo, cuatro formas de integrarlo
 
-    - [SmartCheck](https://ai.verifik.co): Busca, filtra y prueba APIs de verificación individuales en Smart-Agent.
+    - [SmartCheck](https://ai.verifik.co/postman): Busca, filtra y prueba APIs de verificación individuales en Smart-Agent.
 
     - [API REST](/verifik-es/api-reference/overview): Explora Flujos Alojados, 240+ APIs independientes, SmartBatch y gestión.
 

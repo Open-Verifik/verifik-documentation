@@ -3,106 +3,35 @@
 > Lê a vigência na Registraduría de uma cédula colombiana: se o número existe e se o titular consta como vivo.
 > Canonical docs: https://docs.verifik.co/verifik-pt/identity/colombia-cedula-vigencia/
 
-A consulta de **estado da cédula na Colômbia** lê a vigência da Registraduría. Envie `documentNumber`. A resposta diz se o número existe e se o titular consta como vivo, com o texto de estado publicado pelo registro. Use-a quando a admissão precisa do estado atual da CC antes de uma consulta de identidade mais ampla.
-
-## O que a chamada devolve
-
-- `documentType` — CC
-- `documentNumber` — a cédula enviada
-- `exists` — se o registro tem o número
-- `isAlive` — true, false ou null
-- `documentStatus` — o texto de vigência do registro
-
-## Casos de uso
-
-- Confirme que a CC está no registro antes de abrir uma conta.
-- Separe um registro de pessoa falecida de uma cédula vigente no KYC.
-- Guarde o texto de estado junto do número do documento.
-
----
-
-## Referência da API
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/cedula/vigencia
-```
+**GET** `https://api.verifik.co/v2/co/cedula/vigencia`
 
-Uma resposta bem-sucedida inclui `documentType` (CC), `documentNumber`, `exists`, `isAlive` e `documentStatus`. `exists` é false quando o registro diz que o número não consta. `isAlive` é true, false ou null se a fonte não resolver essa pergunta. Use-a num dossiê KYC que precise da vigência atual.
+Uma resposta bem-sucedida inclui documentType (CC), documentNumber, exists, isAlive e documentStatus. exists é false quando o registro diz que o número não consta. isAlive é true, false ou null se a fonte não resolver essa pergunta. Use-a num dossiê KYC que precise da vigência atual.
 
 ### Headers
 
-| Nome | Valor | Descrição |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato da solicitação |
-| Accept | `application/json` | Formato da resposta |
-| Authorization | `Bearer <seu_token>` | JWT do cliente |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <seutoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Nome | Tipo | Obrigatório | Exemplo | Descrição |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Sim** | `1121329661` | Cédula de ciudadanía colombiana, de 5 a 10 dígitos, sem espaços nem pontuação. |
+| `documentNumber` | `string` | Yes | — | Cédula de ciudadanía colombiana, de 5 a 10 dígitos, sem espaços nem pontuação. Example: `1121329661`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/cedula/vigencia",
-  params: {
-    documentNumber: "1121329661",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentNumber": "1121329661"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/cedula/vigencia"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "1121329661",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/cedula/vigencia?documentNumber=1121329661" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Registro encontrado)
 
@@ -158,7 +87,25 @@ curl -X GET "https://api.verifik.co/v2/co/cedula/vigencia?documentNumber=1121329
 }
 ```
 
+A consulta de **estado da cédula na Colômbia** lê a vigência da Registraduría. Envie `documentNumber`. A resposta diz se o número existe e se o titular consta como vivo, com o texto de estado publicado pelo registro. Use-a quando a admissão precisa do estado atual da CC antes de uma consulta de identidade mais ampla.
+
+## O que a chamada devolve
+
+- `documentType` — CC
+- `documentNumber` — a cédula enviada
+- `exists` — se o registro tem o número
+- `isAlive` — true, false ou null
+- `documentStatus` — o texto de vigência do registro
+
+## Casos de uso
+
+- Confirme que a CC está no registro antes de abrir uma conta.
+- Separe um registro de pessoa falecida de uma cédula vigente no KYC.
+- Guarde o texto de estado junto do número do documento.
+
 ---
+
+## Referência da API
 
 ### Notas
 
@@ -180,3 +127,13 @@ curl -X GET "https://api.verifik.co/v2/co/cedula/vigencia?documentNumber=1121329
 | Valor desconhecido | `documentNumber: "0000000000"` | 404 NotFound quando a fonte não tem o registro. |
 
 401 when the bearer token is missing or rejected.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cedula/vigencia
+```
+
+- Query params: `documentNumber`

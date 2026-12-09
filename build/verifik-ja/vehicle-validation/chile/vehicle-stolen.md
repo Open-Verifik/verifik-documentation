@@ -3,66 +3,34 @@
 > チリ車両に有効な盗難・窃盗届出（encargo por robo o hurto）があるかを照会します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/chile/vehicle-stolen/
 
-チリ車両に有効な **盗難・窃盗届出**（*encargo por robo o hurto*）があるかを照会します。
+### Endpoint
 
-照会が成功すると署名付きペイロードを返します。
+**GET** `https://api.verifik.co/v2/cl/vehicle-stolen`
 
-- **`plate`** — チリナンバー（Patente）、**4–7** 文字の英数字
-- **`hasTheftReport`** — 有効な届出がある場合 `true`、それ以外は `false`
-- **`description`** — ステータス文言（例: `NO REGISTRA ENCARGO Vigentes`）
-- **`theftReport`** — 届出オブジェクト: **`typeCode`**, **`plateOriginal`**, **`plateFormatted`**, **`reportDate`**, **`partiallyResolved`**, **`items`**
-- **`items[]`** — 盗難部品: **`name`**, **`description`**, **`serial`**, **`resolvedDate`**, **`delivered`**, **`deliveryDate`**, **`type`**
-- Verifik **署名**付きレスポンス
+主なフィールド: plate, hasTheftReport, description, ネストされた theftReport。有効な届出がなくても HTTP 200 を返します。
 
-チリ車両の登録・融資前の**保険引受**、**フリートオンボーディング**、**デューデリジェンス**に使用します。
+### Headers
 
-### エンドポイント
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-```
-GET v2/cl/vehicle-stolen
-```
+### Query Parameters
 
-主なフィールド: **`plate`**, **`hasTheftReport`**, **`description`**, ネストされた **`theftReport`**。有効な届出がなくても **HTTP 200** を返します。
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | チリナンバー（Patente）、4–7 文字の英数字。 Example: `PTKX93`. |
 
-### ヘッダー
+### Example Query
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### パラメータ
-
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `plate` | string | **Yes** | チリナンバー（Patente）、4–7 文字の英数字。 | `PTKX93` |
-
-### リクエスト
-
-#### Node.js
-
-```javascript
-const { data } = await axios.get("https://api.verifik.co/v2/cl/vehicle-stolen", {
-  params: { plate: "PTKX93" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "PTKX93"
+}
 ```
 
-#### Python
-
-```python
-url = "https://api.verifik.co/v2/cl/vehicle-stolen"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "PTKX93"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200 届出なし
 
@@ -149,9 +117,32 @@ print(r.json())
 }
 ```
 
+チリ車両に有効な **盗難・窃盗届出**（*encargo por robo o hurto*）があるかを照会します。
+
+照会が成功すると署名付きペイロードを返します。
+
+- **`plate`** — チリナンバー（Patente）、**4–7** 文字の英数字
+- **`hasTheftReport`** — 有効な届出がある場合 `true`、それ以外は `false`
+- **`description`** — ステータス文言（例: `NO REGISTRA ENCARGO Vigentes`）
+- **`theftReport`** — 届出オブジェクト: **`typeCode`**, **`plateOriginal`**, **`plateFormatted`**, **`reportDate`**, **`partiallyResolved`**, **`items`**
+- **`items[]`** — 盗難部品: **`name`**, **`description`**, **`serial`**, **`resolvedDate`**, **`delivered`**, **`deliveryDate`**, **`type`**
+- Verifik **署名**付きレスポンス
+
+チリ車両の登録・融資前の**保険引受**、**フリートオンボーディング**、**デューデリジェンス**に使用します。
+
 ### 注記
 
 - **有効な盗難届出なし**は **`hasTheftReport: false`** の **HTTP 200** です。404 ではありません。
 - **サンドボックス:** **`PTKX93`** は届出なし、**`NG8245`** は盗難届出の安定プロファイルを返します。
 - 無効なナンバー形式は **409** `invalid_plate_format` を返します。
 - レジストリの**可用性**は環境依存です。障害時は **409** タイムアウトになる場合があります。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/vehicle-stolen
+```
+
+- Query params: `plate`

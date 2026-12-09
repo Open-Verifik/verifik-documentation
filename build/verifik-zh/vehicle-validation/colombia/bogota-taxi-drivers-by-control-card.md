@@ -1,57 +1,36 @@
 # 🇨🇴 波哥大 - 出租车（控制卡）
 
 > 通过控制卡号查询波哥大登记出租车驾驶员及营运卡信息。
-
 > Canonical docs: https://docs.verifik.co/verifik-zh/vehicle-validation/colombia/bogota-taxi-drivers-by-control-card/
-### 端点
 
-```
-https://api.verifik.co/v2/co/bogota/taxi-drivers/card/{controlCardNumber}
-```
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/co/bogota/taxi-drivers/card/{controlCardNumber}`
 
 本服务通过控制卡号返回波哥大出租车的驾驶员与营运卡详情。
 
-### 请求头
+### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 参数
+### Path Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `controlCardNumber` | string | Yes | 待查询的控制卡号。 |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `controlCardNumber` | `string` | Yes | — | 待查询的控制卡号。 |
 
-### 请求
+### Example Path Parameters
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/bogota/taxi-drivers/card/3002873", {
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "controlCardNumber": "3002873"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/bogota/taxi-drivers/card/3002873"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-r = requests.get(url, headers=headers)
-print(r.json())
-```
-
-### 响应
+### Sample Responses
 
 #### 200
 
@@ -122,3 +101,13 @@ print(r.json())
   "message": "missing controlCardNumber\n"
 }
 ```
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/bogota/taxi-drivers/card/{controlCardNumber}
+```
+
+- Path params: `controlCardNumber`

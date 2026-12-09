@@ -25,11 +25,17 @@ POST | /api/zelf-proof/encrypt | create-qr-zelfproof | Global | https://docs.ver
 GET | /v2/anti-kleptocracy-visa | Anti-Kleptocracy and Human Rights Visa Restrictions | Global | https://docs.verifik.co/background-check/international/anti-kleptocracy-visa.md
 GET | /v2/app-logins | List All App Logins | Global | https://docs.verifik.co/resources/list-all-app-logins.md
 GET | /v2/app-logins/{id} | Retrieve an App Login | Global | https://docs.verifik.co/resources/retrieve-an-app-login.md
-GET | /v2/app-registrations | Create an App Registration | Global | https://docs.verifik.co/resources/app-registrations/create-an-app-registration.md
+GET | /v2/app-logins/%7Bid%7D | Retrieve an App Login | Global | https://docs.verifik.co/resources/retrieve-an-app-login.md
+GET | /v2/app-registrations | List App Registrations | Global | https://docs.verifik.co/resources/app-registrations/list-all-app-registrations.md
+POST | /v2/app-registrations | Create an App Registration | Global | https://docs.verifik.co/resources/app-registrations/create-an-app-registration.md
 GET | /v2/app-registrations/{id} | Get App Registration | Global | https://docs.verifik.co/resources/app-registrations/retrieve-an-app-registration.md
 DELETE | /v2/app-registrations/{id}/data | Delete Enrollee Data (Right to Erasure) | Global | https://docs.verifik.co/resources/data-retention/delete-app-registration-data.md
 POST | /v2/app-registrations/{id}/resend-link | Resend an App Registration Link | Global | https://docs.verifik.co/resources/app-registrations/resend-an-app-registration-link.md
 PUT | /v2/app-registrations/{id}/sync | Sync App Registration Status | Global | https://docs.verifik.co/resources/app-registrations/sync-app-registration-status.md
+GET | /v2/app-registrations/%7Bid%7D | Get App Registration | Global | https://docs.verifik.co/resources/app-registrations/retrieve-an-app-registration.md
+DELETE | /v2/app-registrations/%7Bid%7D/data | Delete Enrollee Data (Right to Erasure) | Global | https://docs.verifik.co/resources/data-retention/delete-app-registration-data.md
+POST | /v2/app-registrations/%7Bid%7D/resend-link | Resend an App Registration Link | Global | https://docs.verifik.co/resources/app-registrations/resend-an-app-registration-link.md
+PUT | /v2/app-registrations/%7Bid%7D/sync | Sync App Registration Status | Global | https://docs.verifik.co/resources/app-registrations/sync-app-registration-status.md
 GET | /v2/ar/buenos-aires/technical-inspection | Buenos Aires Technical Inspection | Argentina | https://docs.verifik.co/vehicle-validation/argentina/buenos-aires-technical-inspection.md
 GET | /v2/ar/buenos-aires/traffic-infractions | Buenos Aires Traffic Infractions | Argentina | https://docs.verifik.co/vehicle-validation/argentina/buenos-aires-traffic-infractions.md
 GET | /v2/ar/cedula | Argentine Citizen | Argentina | https://docs.verifik.co/identity/argentina.md
@@ -47,12 +53,25 @@ GET | /v2/australia-sanctions | Australian Sanctions Consolidated List | Global 
 GET | /v2/austria-sanctions | Austrian National Bank Terrorism Financing Restrictions | Global | https://docs.verifik.co/background-check/international/austria-sanctions.md
 GET | /v2/auth/session | Renew your token (JWT) | Global | https://docs.verifik.co/authentication/renew-your-token-jwt.md
 GET | /v2/azerbaijan-fms-sanctions | Azerbaijan Domestic List | Global | https://docs.verifik.co/background-check/international/azerbaijan-fms-sanctions.md
+GET | /v2/batch-configurations | List batch configurations | Global | https://docs.verifik.co/smart-reports/list-batch-configurations.md
 POST | /v2/batch-configurations | Create a batch configuration | Global | https://docs.verifik.co/smart-reports/create-a-batch-configuration.md
 DELETE | /v2/batch-configurations/{id} | Delete a batch configuration | Global | https://docs.verifik.co/smart-reports/delete-a-batch-configuration.md
 GET | /v2/batch-configurations/{id}/input-schema | Retrieve configuration input schema | Global | https://docs.verifik.co/smart-reports/retrieve-configuration-input-schema.md
+DELETE | /v2/batch-configurations/%7Bid%7D | Delete a batch configuration | Global | https://docs.verifik.co/smart-reports/delete-a-batch-configuration.md
+GET | /v2/batch-configurations/%7Bid%7D | Retrieve a batch configuration | Global | https://docs.verifik.co/smart-reports/retrieve-a-batch-configuration.md
+PUT | /v2/batch-configurations/%7Bid%7D | Update a batch configuration | Global | https://docs.verifik.co/smart-reports/update-a-batch-configuration.md
+GET | /v2/batch-configurations/%7Bid%7D/input-schema | Retrieve configuration input schema | Global | https://docs.verifik.co/smart-reports/retrieve-configuration-input-schema.md
 GET | /v2/be/company | Belgium — Business & Corporate Registry Lookup (KYB) | Belgium | https://docs.verifik.co/business-validation/belgium-company-lookup.md
 GET | /v2/be/politically-exposed-persons | Belgium — Politically Exposed Persons (PEP) | Belgium | https://docs.verifik.co/background-check/belgium-politically-exposed-persons.md
 GET | /v2/belgium-sanctions | Belgian Financial Sanctions | Global | https://docs.verifik.co/background-check/international/belgium-sanctions.md
+GET | /v2/biometric-validations | List All Biometric Validations | Global | https://docs.verifik.co/resources/list-all-biometric-validations.md
+POST | /v2/biometric-validations | Create a Biometric Validation | Global | https://docs.verifik.co/resources/create-a-biometric-validation.md
+DELETE | /v2/biometric-validations/{id} | Delete a Biometric Validation | Global | https://docs.verifik.co/resources/delete-a-biometric-validation.md
+GET | /v2/biometric-validations/{id} | Retrieve a Biometric Validation | Global | https://docs.verifik.co/resources/retrieve-a-biometric-validation.md
+PUT | /v2/biometric-validations/{id} | Update a Biometric Validation | Global | https://docs.verifik.co/resources/update-a-biometric-validation.md
+DELETE | /v2/biometric-validations/%7Bid%7D | Delete a Biometric Validation | Global | https://docs.verifik.co/resources/delete-a-biometric-validation.md
+GET | /v2/biometric-validations/%7Bid%7D | Retrieve a Biometric Validation | Global | https://docs.verifik.co/resources/retrieve-a-biometric-validation.md
+PUT | /v2/biometric-validations/%7Bid%7D | Update a Biometric Validation | Global | https://docs.verifik.co/resources/update-a-biometric-validation.md
 POST | /v2/biometric-validations/app-login | Create an App Login Biometric Validation | Global | https://docs.verifik.co/resources/create-an-app-login-biometric-validation.md
 POST | /v2/biometric-validations/app-registration | Create an App Registration Biometric Validation | Global | https://docs.verifik.co/resources/app-registrations/create-an-app-registration-biometric-validation.md
 POST | /v2/biometric-validations/validate | Validate an App Login Biometric Validation | Global | https://docs.verifik.co/resources/validate-an-app-login-biometric-validation.md
@@ -84,8 +103,12 @@ GET | /v2/canada-nro | Canadian Named Research Organizations | Global | https://
 GET | /v2/canada-terrorist-entities | Canadian Listed Terrorist Entities | Global | https://docs.verifik.co/background-check/international/canada-terrorist-entities.md
 GET | /v2/cbp-wro | CBP Withhold Release Orders and Findings | Global | https://docs.verifik.co/background-check/international/cbp-wro.md
 GET | /v2/ch/company | Switzerland — Business & Corporate Registry Lookup (KYB) | Switzerland | https://docs.verifik.co/business-validation/switzerland-company-lookup.md
+GET | /v2/check-lists | List checklists | Global | https://docs.verifik.co/check-list/list-all-check-lists.md
 POST | /v2/check-lists | Create a checklist | Global | https://docs.verifik.co/check-list/create-a-check-list.md
 DELETE | /v2/check-lists/{id} | Delete a checklist | Global | https://docs.verifik.co/check-list/delete-a-check-list.md
+DELETE | /v2/check-lists/%7Bid%7D | Delete a checklist | Global | https://docs.verifik.co/check-list/delete-a-check-list.md
+GET | /v2/check-lists/%7Bid%7D | Get a checklist | Global | https://docs.verifik.co/check-list/retrieve-a-check-list.md
+PUT | /v2/check-lists/%7Bid%7D | Update a checklist | Global | https://docs.verifik.co/check-list/update-a-check-list.md
 GET | /v2/china-sanctions | China Sanctions Research | Global | https://docs.verifik.co/background-check/international/china-sanctions.md
 GET | /v2/cia-world-leaders | CIA World Leaders (Foreign PEP Directory) | Global | https://docs.verifik.co/background-check/international/cia-world-leaders.md
 GET | /v2/cl/cedula | Chilean Citizen | Chile | https://docs.verifik.co/identity/chile.md
@@ -107,6 +130,7 @@ GET | /v2/clients/me | Account Information | Global | https://docs.verifik.co/cl
 GET | /v2/co/adres | Colombia — ADRES (BDUA affiliation) | Colombia | https://docs.verifik.co/legal/colombia-adres.md
 GET | /v2/co/afiliaciones | Colombia — Health & social security affiliations | Colombia | https://docs.verifik.co/legal/verify-colombian-affiliations.md
 GET | /v2/co/bogota/taxi-drivers/card/{controlcardnumber} | Bogotá Taxi Driver Information by Control Card | Colombia | https://docs.verifik.co/vehicle-validation/colombia/vehicle-validation-colombia-bogota-taxi-drivers-by-control-card.md
+GET | /v2/co/bogota/taxi-drivers/card/%7BcontrolCardNumber%7D | Bogotá Taxi Driver Information by Control Card | Colombia | https://docs.verifik.co/vehicle-validation/colombia/vehicle-validation-colombia-bogota-taxi-drivers-by-control-card.md
 GET | /v2/co/bogota/taxi-drivers/plate | Bogotá Taxi Driver Information by Plate | Colombia | https://docs.verifik.co/vehicle-validation/colombia/vehicle-validation-colombia-bogota-taxi-drivers-by-plate.md
 GET | /v2/co/bogota/vehicle/accidentality | Vehicle Accidentality | Colombia | https://docs.verifik.co/vehicle-validation/colombia/bogota-vehicle-accidentality.md
 GET | /v2/co/bogota/vehicle/fines | Vehicle Fines Check | Colombia | https://docs.verifik.co/vehicle-validation/colombia/bogota-vehicle-fines.md
@@ -194,13 +218,21 @@ GET | /v2/co/vehiculo/pico-y-placa | Pico y Placa | Colombia | https://docs.veri
 POST | /v2/communication/email | Email OTP | Global | https://docs.verifik.co/communication/email-otp.md
 POST | /v2/communication/sms | SMS messaging | Global | https://docs.verifik.co/communication/sms.md
 POST | /v2/communication/whatsapp | WhatsApp messaging | Global | https://docs.verifik.co/communication/whatsapp.md
+GET | /v2/cost-centers | List Cost Centers | Global | https://docs.verifik.co/resources/list-all-cost-centers.md
+POST | /v2/cost-centers | Create a Cost Center | Global | https://docs.verifik.co/resources/create-a-cost-center.md
+DELETE | /v2/cost-centers/{id} | Deactivate a Cost Center | Global | https://docs.verifik.co/resources/delete-a-cost-center.md
+DELETE | /v2/cost-centers/%7Bid%7D | Deactivate a Cost Center | Global | https://docs.verifik.co/resources/delete-a-cost-center.md
+GET | /v2/cost-centers/%7Bid%7D | Retrieve a Cost Center | Global | https://docs.verifik.co/resources/retrieve-a-cost-center.md
+PUT | /v2/cost-centers/%7Bid%7D | Update a Cost Center | Global | https://docs.verifik.co/resources/update-a-cost-center.md
 GET | /v2/cr/cedula | Costa Rican Citizen (CCCR) | Costa Rica | https://docs.verifik.co/identity/costa-rica.md
 GET | /v2/cr/company | Costa Rican Business Verification (NITE) | Costa Rica | https://docs.verifik.co/business-validation/costa-rica.md
 GET | /v2/cr/politically-exposed-persons | Costa Rica — Politically Exposed Persons (PEP) | Costa Rica | https://docs.verifik.co/background-check/costa-rica-politically-exposed-persons.md
 GET | /v2/cr/traffic-infractions | Costa Rica — Traffic infractions | Costa Rica | https://docs.verifik.co/vehicle-validation/costa-rica/traffic-infractions.md
 GET | /v2/cr/vehicle | 🇨🇷 Costa Rica - Vehicle Information | Costa Rica | https://docs.verifik.co/vehicle-validation/costa-rica.md
 GET | /v2/cr/votacion | Costa Rica - Voting Location | Costa Rica | https://docs.verifik.co/identity/costa-rica/votacion.md
-GET | /v2/credits | List Credit Records | Global | https://docs.verifik.co/resources/list-all-credit-records.md
+GET | /v2/credits | List All Credit Records | Global | https://docs.verifik.co/resources/list-all-credit-records.md
+GET | /v2/credits/{id} | Retrieve a Credit Record | Global | https://docs.verifik.co/resources/credits/retrieve-a-credit-record.md
+GET | /v2/credits/%7Bid%7D | Retrieve a Credit Record | Global | https://docs.verifik.co/resources/credits/retrieve-a-credit-record.md
 GET | /v2/crypto/fbi-lazarus | Watchlist — FBI Lazarus crypto wallets | Global | https://docs.verifik.co/background-check/international/fbi-lazarus-crypto-wallets.md
 GET | /v2/crypto/ransomwhere | Watchlist — ransomwhe.re ransomware addresses | Global | https://docs.verifik.co/background-check/international/ransomwhere-crypto-addresses.md
 GET | /v2/csl | US Consolidated Screening List (CSL) | Global | https://docs.verifik.co/background-check/international/us-consolidated-screening-list.md
@@ -219,8 +251,24 @@ GET | /v2/dk/citizen | Denmark — Citizen Identity & Sole Proprietor Verificati
 GET | /v2/dk/company | Denmark — Business & Corporate Registry Lookup (KYB) | Denmark | https://docs.verifik.co/business-validation/denmark-company-lookup.md
 GET | /v2/do/cedula | Dominican Citizen | Dominican Republic | https://docs.verifik.co/identity/dominican-republic.md
 GET | /v2/do/company | Dominican Republic — Business & Corporate Registry Lookup (KYB) | Dominican Republic | https://docs.verifik.co/business-validation/dominican-republic-company-lookup.md
+GET | /v2/document-liveness | List All Document Liveness Validations | Global | https://docs.verifik.co/resources/list-all-document-liveness.md
 POST | /v2/document-liveness | Create a Document Liveness Validation | Global | https://docs.verifik.co/resources/create-a-document-liveness.md
+DELETE | /v2/document-liveness/{id} | Delete a Document Liveness Validation | Global | https://docs.verifik.co/resources/delete-a-document-liveness.md
+GET | /v2/document-liveness/{id} | Retrieve a Document Liveness Validation | Global | https://docs.verifik.co/resources/retrieve-a-document-liveness.md
+DELETE | /v2/document-liveness/%7Bid%7D | Delete a Document Liveness Validation | Global | https://docs.verifik.co/resources/delete-a-document-liveness.md
+GET | /v2/document-liveness/%7Bid%7D | Retrieve a Document Liveness Validation | Global | https://docs.verifik.co/resources/retrieve-a-document-liveness.md
+GET | /v2/document-validations | List All Document Validations | Global | https://docs.verifik.co/resources/list-all-document-validations.md
+POST | /v2/document-validations | Create a Document Validation | Global | https://docs.verifik.co/resources/create-a-document-validation.md
+DELETE | /v2/document-validations/{id} | Delete a Document Validation | Global | https://docs.verifik.co/resources/delete-a-document-validation.md
+GET | /v2/document-validations/{id} | Retrieve a Document Validation | Global | https://docs.verifik.co/resources/retrieve-a-document-validation.md
+PUT | /v2/document-validations/{id} | Update a Document Validation | Global | https://docs.verifik.co/resources/update-a-document-validation.md
 DELETE | /v2/document-validations/{id}/files | Delete Document Files | Global | https://docs.verifik.co/resources/data-retention/delete-document-validation-files.md
+PUT | /v2/document-validations/{id}/validate | Create a Name Validation | Global | https://docs.verifik.co/resources/create-a-name-validation.md
+DELETE | /v2/document-validations/%7Bid%7D | Delete a Document Validation | Global | https://docs.verifik.co/resources/delete-a-document-validation.md
+GET | /v2/document-validations/%7Bid%7D | Retrieve a Document Validation | Global | https://docs.verifik.co/resources/retrieve-a-document-validation.md
+PUT | /v2/document-validations/%7Bid%7D | Update a Document Validation | Global | https://docs.verifik.co/resources/update-a-document-validation.md
+DELETE | /v2/document-validations/%7Bid%7D/files | Delete Document Files | Global | https://docs.verifik.co/resources/data-retention/delete-document-validation-files.md
+PUT | /v2/document-validations/%7Bid%7D/validate | Create a Name Validation | Global | https://docs.verifik.co/resources/create-a-name-validation.md
 POST | /v2/document-validations/app-registration | Create an App Registration Document Validation | Global | https://docs.verifik.co/resources/app-registrations/create-an-app-registration-document-validation.md
 GET | /v2/dod-chinese-military-companies | US DoD Chinese Military Companies | Global | https://docs.verifik.co/background-check/international/dod-chinese-military-companies.md
 GET | /v2/dss-most-wanted | Diplomatic Security Service (DSS) Most Wanted | Global | https://docs.verifik.co/background-check/international/dss-most-wanted.md
@@ -232,9 +280,13 @@ GET | /v2/ee/citizen | Estonia — Citizen Identity & Sole Proprietor Verificati
 GET | /v2/ee/company | Estonia — Business & Corporate Registry Lookup (KYB) | Estonia | https://docs.verifik.co/business-validation/estonia-company-lookup.md
 GET | /v2/ee/politically-exposed-persons | Estonia — Politically Exposed Persons (PEP) | Estonia | https://docs.verifik.co/background-check/estonia-politically-exposed-persons.md
 GET | /v2/egypt-terrorists | Egypt Domestic Terrorist List | Global | https://docs.verifik.co/background-check/international/egypt-terrorists.md
+GET | /v2/email-validations | List All Email Validations | Global | https://docs.verifik.co/resources/list-all-email-validations.md
 POST | /v2/email-validations | Create an Email Validation | Global | https://docs.verifik.co/resources/create-an-email-validation.md
 PUT | /v2/email-validations/{id} | Validate an App Registration Email Validation | Global | https://docs.verifik.co/resources/app-registrations/validate-an-app-registration-email-validation.md
 POST | /v2/email-validations/{id}/validate | Validate an Email Validation | Global | https://docs.verifik.co/resources/validate-an-email-validation.md
+GET | /v2/email-validations/%7Bid%7D | Retrieve an Email Validation | Global | https://docs.verifik.co/resources/retrieve-an-email-validation.md
+PUT | /v2/email-validations/%7Bid%7D | Validate an App Registration Email Validation | Global | https://docs.verifik.co/resources/app-registrations/validate-an-app-registration-email-validation.md
+POST | /v2/email-validations/%7Bid%7D/validate | Validate an Email Validation | Global | https://docs.verifik.co/resources/validate-an-email-validation.md
 POST | /v2/email-validations/app-registration | Create an App Registration Email Validation | Global | https://docs.verifik.co/resources/app-registrations/create-an-app-registration-email-validation.md
 GET | /v2/es/cedula | Spanish Citizen | Spain | https://docs.verifik.co/identity/spain-citizen.md
 GET | /v2/es/company | Spanish Business Verification | Spain | https://docs.verifik.co/business-validation/spain.md
@@ -251,8 +303,14 @@ GET | /v2/eu-terrorists | EU Terrorists Sanctions (CP931) | Global | https://doc
 GET | /v2/eu-travel-bans | EU Consolidated Travel Bans | Global | https://docs.verifik.co/background-check/international/eu-travel-bans.md
 GET | /v2/eu/vat | European Union — VIES VAT Validation | European Union | https://docs.verifik.co/business-validation/european-union-vies-vat.md
 GET | /v2/europol | Europol Background Check | Global | https://docs.verifik.co/background-check/international/europol-background-check.md
+GET | /v2/face-recognition/collections | List All Collections | Global | https://docs.verifik.co/resources/list-all-collections.md
 POST | /v2/face-recognition/collections | Create a Collection | Global | https://docs.verifik.co/resources/create-a-collection.md
+DELETE | /v2/face-recognition/collections/{id} | Delete a Collection | Global | https://docs.verifik.co/resources/delete-a-collection.md
 GET | /v2/face-recognition/collections/{id} | Retrieve a Collection | Global | https://docs.verifik.co/resources/retrieve-a-collection.md
+PUT | /v2/face-recognition/collections/{id} | Update a Collection | Global | https://docs.verifik.co/resources/update-a-collection.md
+DELETE | /v2/face-recognition/collections/%7Bid%7D | Delete a Collection | Global | https://docs.verifik.co/resources/delete-a-collection.md
+GET | /v2/face-recognition/collections/%7Bid%7D | Retrieve a Collection | Global | https://docs.verifik.co/resources/retrieve-a-collection.md
+PUT | /v2/face-recognition/collections/%7Bid%7D | Update a Collection | Global | https://docs.verifik.co/resources/update-a-collection.md
 POST | /v2/face-recognition/compare | Face Comparison | Global | https://docs.verifik.co/biometrics/compare.md
 POST | /v2/face-recognition/compare-live | Face Comparison (Live) | Global | https://docs.verifik.co/biometrics/compare-live.md
 POST | /v2/face-recognition/compare-with-liveness | Compare with Liveness (Sequential) | Global | https://docs.verifik.co/biometrics/compare-with-liveness.md
@@ -260,8 +318,14 @@ POST | /v2/face-recognition/detect | Face Detection | Global | https://docs.veri
 POST | /v2/face-recognition/face-validation | Face Detection | Global | https://docs.verifik.co/biometrics/face-validation.md
 POST | /v2/face-recognition/liveness | Liveness Detection | Global | https://docs.verifik.co/biometrics/liveness.md
 POST | /v2/face-recognition/liveness-score | Liveness Score | Global | https://docs.verifik.co/biometrics/liveness-score.md
+GET | /v2/face-recognition/persons | List All Persons | Global | https://docs.verifik.co/resources/list-all-persons.md
 POST | /v2/face-recognition/persons | Create a Person | Global | https://docs.verifik.co/resources/create-a-person.md
+DELETE | /v2/face-recognition/persons/{id} | Delete a Person | Global | https://docs.verifik.co/resources/persons/delete-a-person.md
 GET | /v2/face-recognition/persons/{id} | Retrieve a Person | Global | https://docs.verifik.co/resources/retrieve-a-person.md
+PUT | /v2/face-recognition/persons/{id} | Update a Person | Global | https://docs.verifik.co/resources/persons/update-a-person.md
+DELETE | /v2/face-recognition/persons/%7Bid%7D | Delete a Person | Global | https://docs.verifik.co/resources/persons/delete-a-person.md
+GET | /v2/face-recognition/persons/%7Bid%7D | Retrieve a Person | Global | https://docs.verifik.co/resources/retrieve-a-person.md
+PUT | /v2/face-recognition/persons/%7Bid%7D | Update a Person | Global | https://docs.verifik.co/resources/persons/update-a-person.md
 GET | /v2/face-recognition/persons/lookup | Lookup a Person by Name | Global | https://docs.verifik.co/resources/lookup-a-person.md
 POST | /v2/face-recognition/persons/search-live-face | Create a Person with Liveness | Global | https://docs.verifik.co/resources/create-a-person-with-liveness.md
 POST | /v2/face-recognition/search | Face Search (1:N) | Global | https://docs.verifik.co/biometrics/search.md
@@ -347,6 +411,7 @@ GET | /v2/mx/ine | Mexico INE Verification API (lista nominal) | Mexico | https:
 POST | /v2/mx/ine/ocr | Mexico — INE OCR | Mexico | https://docs.verifik.co/identity/mexico-ine-ocr.md
 GET | /v2/mx/issste/affiliation | Mexico — ISSSTE Social Security Affiliation | Mexico | https://docs.verifik.co/identity/mexico-issste.md
 GET | /v2/mx/politically-exposed-persons | Mexico — Politically Exposed Persons (PEP) | Mexico | https://docs.verifik.co/background-check/mexico-politically-exposed-persons.md
+GET | /v2/mx/rfc | Mexico — RFC & Tax Compliance (CURP ↔ RFC) | Mexico | https://docs.verifik.co/identity/mexico-rfc.md
 GET | /v2/mx/siged/certificado | Mexico — Education Certificate (folio) | Mexico | https://docs.verifik.co/identity/mexico-siged-certificado.md
 GET | /v2/mx/vehiculo/placa | Mexico Vehicle by Plate | Mexico | https://docs.verifik.co/vehicle-validation/mexico.md
 GET | /v2/nca-most-wanted | UK NCA Most Wanted | Global | https://docs.verifik.co/background-check/international/nca-most-wanted.md
@@ -363,10 +428,13 @@ GET | /v2/no/politically-exposed-persons | Norway — Politically Exposed Person
 GET | /v2/norges-bank-exclusions | Norges Bank Observation and Exclusion | Global | https://docs.verifik.co/background-check/international/norges-bank-exclusions.md
 GET | /v2/nz/company | New Zealand — Business & Corporate Registry Lookup (KYB) | New Zealand | https://docs.verifik.co/business-validation/new-zealand-company-lookup.md
 GET | /v2/occ-actions | US OCC Enforcement Actions | Global | https://docs.verifik.co/background-check/international/occ-actions.md
-POST | /v2/ocr/scan-agent | Scan Agent (SmartScan) | Global | https://docs.verifik.co/ocr-engines/scan-agent.md
-POST | /v2/ocr/scan-gpt | Scan Agent | Global | https://docs.verifik.co/ocr-engines/scan-gpt.md
+POST | /v2/ocr/scan-agent | Scan Agent | Global | https://docs.verifik.co/ocr-engines/scan-agent.md
 POST | /v2/ocr/scan-prompt | Scan Prompt | Global | https://docs.verifik.co/ocr-engines/scan-prompt.md
-DELETE | /v2/ocr/scan-prompt/template/:id | Delete a Scan Prompt Template | Global | https://docs.verifik.co/ocr-engines/scan-prompt/delete-a-scan-prompt-template.md
+POST | /v2/ocr/scan-prompt/template | Create a Scan Prompt Template | Global | https://docs.verifik.co/ocr-engines/scan-prompt/create-a-scan-prompt-template.md
+DELETE | /v2/ocr/scan-prompt/template/{id} | Delete a Scan Prompt Template | Global | https://docs.verifik.co/ocr-engines/scan-prompt/delete-a-scan-prompt-template.md
+PUT | /v2/ocr/scan-prompt/template/{id} | Update a Scan Prompt Template | Global | https://docs.verifik.co/ocr-engines/scan-prompt/update-a-scan-prompt-template.md
+DELETE | /v2/ocr/scan-prompt/template/%7Bid%7D | Delete a Scan Prompt Template | Global | https://docs.verifik.co/ocr-engines/scan-prompt/delete-a-scan-prompt-template.md
+PUT | /v2/ocr/scan-prompt/template/%7Bid%7D | Update a Scan Prompt Template | Global | https://docs.verifik.co/ocr-engines/scan-prompt/update-a-scan-prompt-template.md
 GET | /v2/ocr/scan-prompt/templates | List of Scan Prompt Templates | Global | https://docs.verifik.co/ocr-engines/scan-prompt/list-of-scan-prompt-templates.md
 GET | /v2/ofac | OFAC Background Check | Global | https://docs.verifik.co/background-check/international/ofac-background-check.md
 GET | /v2/offshore-leaks | ICIJ Offshore Leaks Database | Global | https://docs.verifik.co/background-check/international/icij-offshore-leaks.md
@@ -394,8 +462,11 @@ GET | /v2/pe/vehiculo/setare-arequipa | Peru - SETARE Arequipa Taxi Permit | Per
 GET | /v2/pe/vehiculo/soat | Peru - Vehicle Insurance | Peru | https://docs.verifik.co/vehicle-validation/peru/vehicle-insurance.md
 GET | /v2/philippines-procor-wanted | Philippines Most Wanted – Cordillera Region | Global | https://docs.verifik.co/background-check/international/philippines-procor-wanted.md
 GET | /v2/philippines-sec-advisories | Philippines SEC Advisories | Global | https://docs.verifik.co/background-check/international/philippines-sec-advisories.md
+GET | /v2/phone-validations | List All Phone Validations | Global | https://docs.verifik.co/resources/list-all-phone-validations.md
+POST | /v2/phone-validations | Create a Phone Validation | Global | https://docs.verifik.co/resources/create-a-phone-validation.md
 PUT | /v2/phone-validations | Validate an App Registration Phone Validation | Global | https://docs.verifik.co/resources/app-registrations/validate-an-app-registration-phone-validation.md
 GET | /v2/phone-validations/{id} | Retrieve a Phone Validation | Global | https://docs.verifik.co/resources/retrieve-a-phone-validation.md
+GET | /v2/phone-validations/%7Bid%7D | Retrieve a Phone Validation | Global | https://docs.verifik.co/resources/retrieve-a-phone-validation.md
 POST | /v2/phone-validations/app-registration | Create an App Registration Phone Validation | Global | https://docs.verifik.co/resources/app-registrations/create-an-app-registration-phone-validation.md
 POST | /v2/phone-validations/manual | Create a Manual Phone Validation | Global | https://docs.verifik.co/resources/create-a-manual-phone-validation.md
 GET | /v2/pl/citizen | Poland — Citizen Identity & Sole Proprietor Verification (KYC) | Poland | https://docs.verifik.co/identity/poland-citizen.md
@@ -407,6 +478,7 @@ GET | /v2/politie-opsporingslijst | Netherlands Police Nationale Opsporingslijst
 GET | /v2/pr/company | Puerto Rico — Business & Corporate Registry Lookup (KYB) | Puerto Rico | https://docs.verifik.co/business-validation/puerto-rico-company-lookup.md
 POST | /v2/project-flows | Smart Enroll Project Flow | Global | https://docs.verifik.co/resources/project-flows/create-a-project-flow/smart-enroll-project-flow.md
 PUT | /v2/projects/{id}/data-retention | Update Project Retention Policy | Global | https://docs.verifik.co/resources/data-retention/update-project-retention-policy.md
+PUT | /v2/projects/%7Bid%7D/data-retention | Update Project Retention Policy | Global | https://docs.verifik.co/resources/data-retention/update-project-retention-policy.md
 POST | /v2/projects/email-login | API Key Access via Email | Global | https://docs.verifik.co/authentication/api-key-access-via-email.md
 POST | /v2/projects/phone-login | API Key Access via Phone | Global | https://docs.verifik.co/authentication/api-key-access-via-phone.md
 GET | /v2/pt/company | Portugal — Business & Corporate Registry Lookup (KYB) | Portugal | https://docs.verifik.co/business-validation/portugal-company-lookup.md
@@ -431,6 +503,8 @@ GET | /v2/sk/citizen | Slovakia — Citizen Identity & Sole Proprietor Verificat
 GET | /v2/sk/company | Slovakia — Business & Corporate Registry Lookup (KYB) | Slovakia | https://docs.verifik.co/business-validation/slovakia-company-lookup.md
 GET | /v2/smart-batch-presets | List report presets | Global | https://docs.verifik.co/smart-reports/list-report-presets.md
 POST | /v2/smart-batch-presets/{systemkey}/clone | Clone a report preset | Global | https://docs.verifik.co/smart-reports/clone-a-report-preset.md
+POST | /v2/smart-batch-presets/%7BsystemKey%7D/clone | Clone a report preset | Global | https://docs.verifik.co/smart-reports/clone-a-report-preset.md
+GET | /v2/smart-batches | List Smart Batches | Global | https://docs.verifik.co/smart-reports/list-smart-batches.md
 POST | /v2/smart-batches | Create a Smart Batch | Global | https://docs.verifik.co/smart-reports/create-a-smart-batch.md
 DELETE | /v2/smart-batches/{id} | Delete a Smart Batch | Global | https://docs.verifik.co/smart-reports/delete-a-smart-batch.md
 POST | /v2/smart-batches/{id}/cancel | Cancel a Smart Batch | Global | https://docs.verifik.co/smart-reports/cancel-a-smart-batch.md
@@ -443,29 +517,62 @@ POST | /v2/smart-batches/{id}/retry-steps | Retry Smart Batch row steps | Global
 GET | /v2/smart-batches/{id}/rows/{rowindex}/report | Retrieve Smart Batch row report | Global | https://docs.verifik.co/smart-reports/retrieve-batch-row-report.md
 POST | /v2/smart-batches/{id}/rows/append | Append rows to a Smart Batch | Global | https://docs.verifik.co/smart-reports/append-smart-batch-rows.md
 POST | /v2/smart-batches/{id}/start | Start a Smart Batch | Global | https://docs.verifik.co/smart-reports/start-a-smart-batch.md
+DELETE | /v2/smart-batches/%7Bid%7D | Delete a Smart Batch | Global | https://docs.verifik.co/smart-reports/delete-a-smart-batch.md
+GET | /v2/smart-batches/%7Bid%7D | Retrieve a Smart Batch | Global | https://docs.verifik.co/smart-reports/retrieve-a-smart-batch.md
+PUT | /v2/smart-batches/%7Bid%7D | Update a Smart Batch | Global | https://docs.verifik.co/smart-reports/update-a-smart-batch.md
+POST | /v2/smart-batches/%7Bid%7D/cancel | Cancel a Smart Batch | Global | https://docs.verifik.co/smart-reports/cancel-a-smart-batch.md
+GET | /v2/smart-batches/%7Bid%7D/estimate | Estimate Smart Batch cost | Global | https://docs.verifik.co/smart-reports/estimate-smart-batch-cost.md
+POST | /v2/smart-batches/%7Bid%7D/pause | Pause a Smart Batch | Global | https://docs.verifik.co/smart-reports/pause-a-smart-batch.md
+GET | /v2/smart-batches/%7Bid%7D/progress | Get Smart Batch progress | Global | https://docs.verifik.co/smart-reports/get-smart-batch-progress.md
+POST | /v2/smart-batches/%7Bid%7D/resume | Resume a Smart Batch | Global | https://docs.verifik.co/smart-reports/resume-a-smart-batch.md
+POST | /v2/smart-batches/%7Bid%7D/retry-failed | Retry failed Smart Batch rows | Global | https://docs.verifik.co/smart-reports/retry-failed-batch-rows.md
+POST | /v2/smart-batches/%7Bid%7D/retry-steps | Retry Smart Batch row steps | Global | https://docs.verifik.co/smart-reports/retry-batch-row-steps.md
+GET | /v2/smart-batches/%7Bid%7D/rows/%7BrowIndex%7D/report | Retrieve Smart Batch row report | Global | https://docs.verifik.co/smart-reports/retrieve-batch-row-report.md
+POST | /v2/smart-batches/%7Bid%7D/rows/append | Append rows to a Smart Batch | Global | https://docs.verifik.co/smart-reports/append-smart-batch-rows.md
+POST | /v2/smart-batches/%7Bid%7D/start | Start a Smart Batch | Global | https://docs.verifik.co/smart-reports/start-a-smart-batch.md
 POST | /v2/smart-batches/from-file | Create a Smart Batch from a file | Global | https://docs.verifik.co/smart-reports/create-smart-batch-from-file.md
 GET | /v2/smart-batches/stats/{configid} | Get configuration batch stats | Global | https://docs.verifik.co/smart-reports/get-configuration-batch-stats.md
+GET | /v2/smart-batches/stats/%7BconfigId%7D | Get configuration batch stats | Global | https://docs.verifik.co/smart-reports/get-configuration-batch-stats.md
+GET | /v2/smart-report-templates | List report templates | Global | https://docs.verifik.co/smart-reports/list-report-templates.md
 POST | /v2/smart-report-templates | Create a report template | Global | https://docs.verifik.co/smart-reports/create-a-report-template.md
 DELETE | /v2/smart-report-templates/{id} | Delete a report template | Global | https://docs.verifik.co/smart-reports/delete-a-report-template.md
 POST | /v2/smart-report-templates/{id}/download-sample | Download template sample | Global | https://docs.verifik.co/smart-reports/download-template-sample.md
 POST | /v2/smart-report-templates/{id}/send-sample | Send template sample | Global | https://docs.verifik.co/smart-reports/send-template-sample.md
+DELETE | /v2/smart-report-templates/%7Bid%7D | Delete a report template | Global | https://docs.verifik.co/smart-reports/delete-a-report-template.md
+GET | /v2/smart-report-templates/%7Bid%7D | Retrieve a report template | Global | https://docs.verifik.co/smart-reports/retrieve-a-report-template.md
+PUT | /v2/smart-report-templates/%7Bid%7D | Update a report template | Global | https://docs.verifik.co/smart-reports/update-a-report-template.md
+POST | /v2/smart-report-templates/%7Bid%7D/download-sample | Download template sample | Global | https://docs.verifik.co/smart-reports/download-template-sample.md
+POST | /v2/smart-report-templates/%7Bid%7D/send-sample | Send template sample | Global | https://docs.verifik.co/smart-reports/send-template-sample.md
 POST | /v2/smart-report-templates/generate-layout | Generate template layout | Global | https://docs.verifik.co/smart-reports/generate-template-layout.md
 POST | /v2/smart-report-templates/introspect | Introspect sample data | Global | https://docs.verifik.co/smart-reports/introspect-sample-data.md
 POST | /v2/smart-report-templates/preview-html | Preview template HTML | Global | https://docs.verifik.co/smart-reports/preview-template-html.md
 GET | /v2/smart-report-templates/score-profiles | List score profiles | Global | https://docs.verifik.co/smart-reports/list-score-profiles.md
 GET | /v2/smart-report-templates/simulated-responses | List simulated responses | Global | https://docs.verifik.co/smart-reports/list-simulated-responses.md
 GET | /v2/smart-report-templates/simulated-responses/{code} | Retrieve a simulated response | Global | https://docs.verifik.co/smart-reports/retrieve-simulated-response.md
+GET | /v2/smart-report-templates/simulated-responses/%7Bcode%7D | Retrieve a simulated response | Global | https://docs.verifik.co/smart-reports/retrieve-simulated-response.md
 GET | /v2/smart-report-templates/theme-starters | List theme starters | Global | https://docs.verifik.co/smart-reports/list-theme-starters.md
+GET | /v2/smart-reports | List Smart Reports | Global | https://docs.verifik.co/smart-reports/list-smart-reports.md
 POST | /v2/smart-reports | Create a Smart Report | Global | https://docs.verifik.co/smart-reports/create-a-smart-report.md
 DELETE | /v2/smart-reports/{id} | Delete a Smart Report | Global | https://docs.verifik.co/smart-reports/delete-a-smart-report.md
 GET | /v2/smart-reports/{id}/download | Download Smart Report PDF | Global | https://docs.verifik.co/smart-reports/download-smart-report-pdf.md
 POST | /v2/smart-reports/{id}/generate | Generate Smart Report PDF | Global | https://docs.verifik.co/smart-reports/generate-smart-report-pdf.md
 GET | /v2/smart-reports/{id}/html | Retrieve Smart Report HTML | Global | https://docs.verifik.co/smart-reports/retrieve-smart-report-html.md
 POST | /v2/smart-reports/{id}/send-email | Send Smart Report by Email | Global | https://docs.verifik.co/smart-reports/send-smart-report-email.md
+DELETE | /v2/smart-reports/%7Bid%7D | Delete a Smart Report | Global | https://docs.verifik.co/smart-reports/delete-a-smart-report.md
+GET | /v2/smart-reports/%7Bid%7D | Retrieve a Smart Report | Global | https://docs.verifik.co/smart-reports/retrieve-a-smart-report.md
+PUT | /v2/smart-reports/%7Bid%7D | Update a Smart Report | Global | https://docs.verifik.co/smart-reports/update-a-smart-report.md
+GET | /v2/smart-reports/%7Bid%7D/download | Download Smart Report PDF | Global | https://docs.verifik.co/smart-reports/download-smart-report-pdf.md
+POST | /v2/smart-reports/%7Bid%7D/generate | Generate Smart Report PDF | Global | https://docs.verifik.co/smart-reports/generate-smart-report-pdf.md
+GET | /v2/smart-reports/%7Bid%7D/html | Retrieve Smart Report HTML | Global | https://docs.verifik.co/smart-reports/retrieve-smart-report-html.md
+POST | /v2/smart-reports/%7Bid%7D/send-email | Send Smart Report by Email | Global | https://docs.verifik.co/smart-reports/send-smart-report-email.md
 POST | /v2/smart-reports/run | Run a Smart Report | Global | https://docs.verifik.co/smart-reports/run-a-smart-report.md
 GET | /v2/south-africa-fic-tfs | South Africa Targeted Financial Sanctions | Global | https://docs.verifik.co/background-check/international/south-africa-fic-tfs.md
 GET | /v2/south-africa-wanted | South Africa Wanted Persons | Global | https://docs.verifik.co/background-check/international/south-africa-wanted.md
 GET | /v2/spain-police-wanted | Spain National Police Most Wanted List | Spain | https://docs.verifik.co/background-check/international/spain-police-wanted.md
+GET | /v2/support-tickets | List All Support Tickets | Global | https://docs.verifik.co/resources/list-all-support-tickets.md
+POST | /v2/support-tickets | Create a Support Ticket | Global | https://docs.verifik.co/resources/create-a-support-ticket.md
+GET | /v2/support-tickets/{id} | Retrieve a Support Ticket | Global | https://docs.verifik.co/resources/retrieve-a-support-ticket.md
+GET | /v2/support-tickets/%7Bid%7D | Retrieve a Support Ticket | Global | https://docs.verifik.co/resources/retrieve-a-support-ticket.md
 GET | /v2/sv/dui | Salvadoran Citizen | El Salvador | https://docs.verifik.co/identity/el-salvador.md
 GET | /v2/sv/politically-exposed-persons | El Salvador — Politically Exposed Persons (PEP) | El Salvador | https://docs.verifik.co/background-check/el-salvador-politically-exposed-persons.md
 GET | /v2/switzerland-finma-rulings | Swiss FINMA Final Rulings | Global | https://docs.verifik.co/background-check/international/switzerland-finma-rulings.md
@@ -500,7 +607,12 @@ GET | /v2/ve/cedula | Venezuelan Citizen (CCVE) | Venezuela | https://docs.verif
 GET | /v2/ve/company | Venezuela — Business & Corporate Registry Lookup (KYB) | Venezuela | https://docs.verifik.co/business-validation/venezuela-company-lookup.md
 GET | /v2/ve/foreigner-id | 🇻🇪 Venezuela - Foreigner ID (CEVE) | Venezuela | https://docs.verifik.co/identity/venezuela-foreigner-id.md
 GET | /v2/ve/politically-exposed-persons | Venezuela — Politically Exposed Persons (PEP) | Venezuela | https://docs.verifik.co/background-check/venezuela-politically-exposed-persons.md
+GET | /v2/webhooks | List All Webhooks | Global | https://docs.verifik.co/resources/list-all-webhooks.md
 POST | /v2/webhooks | Create a Webhook | Global | https://docs.verifik.co/resources/create-a-webhook.md
+DELETE | /v2/webhooks/{id} | Delete a Webhook | Global | https://docs.verifik.co/resources/delete-a-webhook.md
+DELETE | /v2/webhooks/%7Bid%7D | Delete a Webhook | Global | https://docs.verifik.co/resources/delete-a-webhook.md
+GET | /v2/webhooks/%7Bid%7D | Retrieve a Webhook | Global | https://docs.verifik.co/resources/retrieve-a-webhook.md
+PUT | /v2/webhooks/%7Bid%7D | Update a Webhook | Global | https://docs.verifik.co/resources/update-a-webhook.md
 GET | /v2/world-bank | World Bank Debarred Firms & Individuals | Global | https://docs.verifik.co/background-check/international/world-bank.md
 GET | /v2/world/lei | Global — Legal Entity Identifier (GLEIF LEI) | Global | https://docs.verifik.co/business-validation/world-gleif-lei.md
 GET | /v2/world/pep | Global — Politically Exposed Persons (PEP) | Global | https://docs.verifik.co/background-check/world-politically-exposed-persons.md
@@ -520,5 +632,11 @@ GET | /v3/pe/cedula/extra | 🇵🇪 Peru - Full ID | Peru | https://docs.verifi
 GET | /v3/pe/company | Peruvian Business Verification | Peru | https://docs.verifik.co/business-validation/peru.md
 GET | /v3/pe/vehiculo/placa | Peru - Vehicle Information | Peru | https://docs.verifik.co/vehicle-validation/peru/vehicle-v3.md
 DELETE | /v3/project-flows/{id} | Delete Project Flow | Global | https://docs.verifik.co/resources/project-flows/project-flows-delete.md
+DELETE | /v3/project-flows/%7Bid%7D | Delete Project Flow | Global | https://docs.verifik.co/resources/project-flows/project-flows-delete.md
+PUT | /v3/project-flows/%7Bid%7D | Update Project Flow | Global | https://docs.verifik.co/resources/project-flows/project-flows-update.md
+GET | /v3/projects | List Projects | Global | https://docs.verifik.co/resources/projects/list-all-projects.md
 POST | /v3/projects | Create Project | Global | https://docs.verifik.co/resources/projects/projects-create.md
 DELETE | /v3/projects/{id} | Delete Project | Global | https://docs.verifik.co/resources/projects/projects-delete.md
+DELETE | /v3/projects/%7Bid%7D | Delete Project | Global | https://docs.verifik.co/resources/projects/projects-delete.md
+GET | /v3/projects/%7Bid%7D | Get Project | Global | https://docs.verifik.co/resources/projects/retrieve-a-project.md
+PUT | /v3/projects/%7Bid%7D | Update Project | Global | https://docs.verifik.co/resources/projects/update-a-project.md

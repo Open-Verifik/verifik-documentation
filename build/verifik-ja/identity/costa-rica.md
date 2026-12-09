@@ -3,113 +3,36 @@
 > GET /v2/cr/cedula を介し、documentType と documentNumber でコスタリカの国民 ID（CCCR cédula）を検証します。KYC や不正防止に活用できます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/costa-rica/
 
-Verifik の本人確認 API は、公的な政府データを利用してコスタリカ市民を認証します。KYC（Know Your Customer）プロセスの効率化、不正防止、各種規制要件への対応を簡単に実現できるよう設計されています。
+### Endpoint
 
-ユーザー、従業員、顧客の真の本人性を、迅速・安全・自動的に確認したいビジネス向けに構築しました。
+**GET** `https://api.verifik.co/v2/cr/cedula`
 
-## この API は何を検証しますか？
+本エンドポイントは、公式ソースに対して CCCR（*Cédula de Identidad Costarricense*）を検証します。GET リクエストで documentType に CCCR、documentNumber に cédula 番号（スペースなし）を指定すると、レスポンスには KYC、オンボーディング、不正検知に活用できる構造化された氏名フィールドが含まれます。
 
-本 API は公式記録と直接接続し、以下を検証します。
+### Headers
 
--   **氏名と CCCR 番号**: *Cédula de Identidad Costarricense*（CCCR）に対応します。
--   **本人一致**: 入力された氏名が CCCR 番号と一致するかを確認します。
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-これらを検証することで、相手が実在し有効な文書を保有していることを確認でき、なりすましや不正のリスクを大幅に低減できます。
+### Query Parameters
 
-## API リファレンス
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 文書タイプ。許可される値: CCCR。 |
+| `documentNumber` | `string` | Yes | — | スペースを含まない cédula 番号。 Example: `010000001`. |
 
-### エンドポイント
+### Example Query
 
-```
-https://api.verifik.co/v2/cr/cedula
-```
-
-本エンドポイントは、公式ソースに対して **CCCR**（*Cédula de Identidad Costarricense*）を検証します。GET リクエストで **`documentType`** に `CCCR`、**`documentNumber`** に cédula 番号（スペースなし）を指定すると、レスポンスには **KYC**、オンボーディング、不正検知に活用できる構造化された氏名フィールドが含まれます。
-
-### ヘッダー
-
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### パラメーター
-
-| 名前             | 型     | 必須 | 説明                                       |
-| ---------------- | ------ | ---- | ------------------------------------------ |
-| `documentType`   | string | はい | 文書タイプ。許可される値: `CCCR`。           |
-| `documentNumber` | string | はい | スペースを含まない cédula 番号。             |
-
-サンドボックスクライアントは、安定したデモプロファイル用にドキュメント番号 `010000001`–`010000010`（正規形 `10000001`–`10000010`）を使用できます。`090040401` は404を返し、`090040402` は以下に示す「更新が必要」というレスポンスを返します。
-
-### リクエスト
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/cr/cedula", {
-  params: { documentType: "CCCR", documentNumber: "010000001" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/cr/cedula");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentType" => "CCCR",
-    "documentNumber" => "010000001"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/cr/cedula?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/cr/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CCCR", "documentNumber": "010000001"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/cr/cedula?documentType=CCCR&documentNumber=010000001"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
+```json
+{
+  "documentType": "CCCR",
+  "documentNumber": "010000001"
 }
 ```
 
-### レスポンス
+### Sample Responses
 
 #### 200
 
@@ -122,7 +45,10 @@ func main() {
     "lastName": "LOPEZ GARCIA",
     "fullName": "MARIA ELENA LOPEZ GARCIA"
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "July 27, 2026 3:00 PM"}
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "July 27, 2026 3:00 PM"
+  }
 }
 ```
 
@@ -140,7 +66,10 @@ func main() {
       "en": "The expiration date on file for this citizen's last request is less than twelve months away, so the document must be renewed in person at a TSE office."
     }
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "July 27, 2026 3:00 PM"}
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "July 27, 2026 3:00 PM"
+  }
 }
 ```
 
@@ -166,10 +95,25 @@ func main() {
 
 ```json
 {
-    "code": "InternalServerError",
-    "message": "Server error."
+  "code": "InternalServerError",
+  "message": "Server error."
 }
 ```
+
+Verifik の本人確認 API は、公的な政府データを利用してコスタリカ市民を認証します。KYC（Know Your Customer）プロセスの効率化、不正防止、各種規制要件への対応を簡単に実現できるよう設計されています。
+
+ユーザー、従業員、顧客の真の本人性を、迅速・安全・自動的に確認したいビジネス向けに構築しました。
+
+## この API は何を検証しますか？
+
+本 API は公式記録と直接接続し、以下を検証します。
+
+-   **氏名と CCCR 番号**: *Cédula de Identidad Costarricense*（CCCR）に対応します。
+-   **本人一致**: 入力された氏名が CCCR 番号と一致するかを確認します。
+
+これらを検証することで、相手が実在し有効な文書を保有していることを確認でき、なりすましや不正のリスクを大幅に低減できます。
+
+## API リファレンス
 
 ### 注意事項
 
@@ -206,3 +150,13 @@ func main() {
 
 Verifik は、ラテンアメリカ全域における本人確認、コンプライアンス、不正防止のためのリーディングプラットフォームです。
 当社の API は KYC、KYB、AML、生体検証プロセスを自動化し、コロンビア、メキシコ、ペルー、チリ、ウルグアイ、アルゼンチン、ブラジル、コスタリカなどの公式データソースとビジネスを接続します。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cr/cedula
+```
+
+- Query params: `documentType`, `documentNumber`

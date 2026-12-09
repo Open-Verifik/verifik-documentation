@@ -1,59 +1,36 @@
 # 🇨🇴 SIMIT — 번호판 기반 일반 조회
 
 > 번호판별 SIMIT 종합 데이터 서비스.
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/general-query-of-simit-by-license-plate/
-### 엔드포인트
 
-```
-https://api.verifik.co/v2/co/simit/consultar/placa
-```
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/co/simit/consultar/placa`
 
 본 서비스는 콜롬비아 내 특정 차량 번호판과 연결된 교통 과태료 및 통고에 대한 상세 정보를 조회할 수 있도록 합니다. 응답에는 위반 종류, 과태료 금액, 통고의 현재 상태 등 각 통고에 대한 종합 정보가 포함됩니다.
 
-### 헤더(Headers)
+### Headers
 
-| 이름           | 값                  |
-| -------------- | ------------------- |
-| Accept         | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 매개변수(Parameters)
+### Query Parameters
 
-| 이름     | 형식    | 필수 | 설명                                            |
-| -------- | ------- | ---- | ----------------------------------------------- |
-| `plate`  | string  | 예   | 조회할 번호판. 공백이나 점 없이 입력합니다.     |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 조회할 번호판. 공백이나 점 없이 입력합니다. Example: `ABC123`. |
 
-### 요청(Request)
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/simit/consultar/placa", {
-  params: { plate: "ABC123" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/simit/consultar/placa"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### 응답(Response)
+### Sample Responses
 
 #### 200
 
@@ -117,7 +94,10 @@ print(r.json())
         "totalAcuerdosPagar": 11,
         "cantAcuerdosPagar": 0
       },
-      "signature": {"message": "Certified by Verifik.co", "dateTime": "August 31, 2022 4:16 PM"}
+      "signature": {
+        "message": "Certified by Verifik.co",
+        "dateTime": "August 31, 2022 4:16 PM"
+      }
     }
   }
 }
@@ -127,8 +107,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -148,3 +128,13 @@ print(r.json())
 - "Cursos"는 차량 위반과 관련된 교통 교육 과정을 보여 줍니다.
 - "AcuerdosPago"는 미납 과태료에 대한 분할 납부 합의를 표시합니다.
 - 금액은 콜롬비아 페소(COP)로 제공됩니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/simit/consultar/placa
+```
+
+- Query params: `plate`

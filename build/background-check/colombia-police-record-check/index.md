@@ -3,121 +3,36 @@
 > Colombian police record check — pending judicial matters via GET or POST /v2/co/policia/consultar
 > Canonical docs: https://docs.verifik.co/background-check/colombia-police-record-check/
 
-See the product page: [Colombia KYC API](https://verifik.co/en/colombia-kyc-api/).
-
-## API Reference
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/co/policia/consultar
-```
+**GET** `https://api.verifik.co/v2/co/policia/consultar`
 
-The Colombian Police Record Check verifies whether a person has pending matters with Colombian judicial authorities, in accordance with Article 248 of the Colombian Constitution. Send **`documentType`** and **`documentNumber`** via **GET** (query) or **POST** (JSON body). A successful `data` object includes `documentType`, `documentNumber`, `firstName`, `lastName`, `fullName`, `arrayName`, and `details`. Use this for hiring, onboarding, and due-diligence background checks.
+The Colombian Police Record Check verifies whether a person has pending matters with Colombian judicial authorities, in accordance with Article 248 of the Colombian Constitution. Send documentType and documentNumber via GET (query) or POST (JSON body). A successful data object includes documentType, documentNumber, firstName, lastName,…
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-> **INFO**
-For the complete list of supported **Document Types** and their specific mandatory parameters, please visit the [Document Types](/background-check/document-types) guide.
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Document type. Valid values: CC, CE, PPT, PA, DP. DP is Documento Diplomático. PPT is accepted; the Policía portal maps it like a passport. |
+| `documentNumber` | `string` | Yes | — | Document number of the person to consult, without spaces or points. Example: `1032386359`. |
 
-| Name             | Type   | Required | Description                                                                 |
-| ---------------- | ------ | -------- | --------------------------------------------------------------------------- |
-| `documentType`   | string | Yes      | Document type. Valid values: **CC**, **CE**, **PPT**, **PA**, **DP**. **DP** is Documento Diplomático. **PPT** is accepted; the Policía portal maps it like a passport. |
-| `documentNumber` | string | Yes      | Document number of the person to consult, without spaces or points.         |
+### Example Query
 
-This endpoint does **not** take a `date` parameter (unlike [RNMC](/background-check/colombia-police-compliance-corrective-measures)).
-
-### Request
-
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/policia/consultar",
-  params: { documentType: "CC", documentNumber: "1032386359" },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "1032386359"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/co/policia/consultar?documentType=CC&documentNumber=1032386359", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/co/policia/consultar?documentType=CC&documentNumber=1032386359")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/co/policia/consultar?documentType=CC&documentNumber=1032386359');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -129,7 +44,12 @@ catch(HTTP_Request2_Exception $e) {
     "firstName": "LILIA MANUELA",
     "lastName": "LESPORT FERNANDEZ",
     "fullName": "LILIA MANUELA LESPORT FERNANDEZ",
-    "arrayName": ["LILIA", "MANUELA", "LESPORT", "FERNANDEZ"],
+    "arrayName": [
+      "LILIA",
+      "MANUELA",
+      "LESPORT",
+      "FERNANDEZ"
+    ],
     "details": "NO TIENE ASUNTOS PENDIENTES CON LAS AUTORIDADES JUDICIALES de conformidad con lo establecido en el artículo 248 de la Constitución Política de Colombia."
   },
   "signature": {
@@ -176,6 +96,13 @@ catch(HTTP_Request2_Exception $e) {
 }
 ```
 
+> **INFO**
+For the complete list of supported **Document Types** and their specific mandatory parameters, please visit the [Document Types](/background-check/document-types) guide.
+
+See the product page: [Colombia KYC API](https://verifik.co/en/colombia-kyc-api/).
+
+## API Reference
+
 ### Notes
 
 - **GET** and **POST** are both supported. POST accepts the same fields in a JSON body.
@@ -187,3 +114,13 @@ catch(HTTP_Request2_Exception $e) {
 - This route does not require an expedition `date` (RNMC does).
 - Temporary upstream or captcha failures return **409** with `Endpoint_out_of_service` or `captcha_failed`.
 - For pending corrective measures, use [Colombia - Verify Police Compliance with Corrective Measures](/background-check/colombia-police-compliance-corrective-measures) (`GET /v2/co/policia/rnmc`).
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/policia/consultar
+```
+
+- Query params: `documentType`, `documentNumber`

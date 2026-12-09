@@ -1,22 +1,66 @@
 # 🇨🇴 哥伦比亚公民（CC / PPT）
 
 > 通过 /v2/co/cedula 核验哥伦比亚 CC 或 PPT，对接官方民事登记数据源。
-
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity-validation/colombia/colombian-citizen/
-### 端点
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/co/cedula`
+
+GET https://verifik.app/v2/co/cedula 为同一路径。亦支持 POST 提交相同字段。
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | CC、CE、PPT、NIT、PEP 之一。见 证件指南。 |
+| `documentNumber` | `string` | Yes | — | 证件号码，仅数字（无空格或句点）。5–10 位（API 校验）。CC 常见 8 或 10 位；PPT 在官方记录中常为最多 7 位。示例：1032386359。 Example: `123456789`. |
+
+### Example Query
+
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
 ```
-GET https://api.verifik.co/v2/co/cedula
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentType": "CC",
+    "documentNumber": "123456789",
+    "firstName": "Juan",
+    "lastName": "Pérez",
+    "fullName": "Juan Pérez"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "January 16, 2024 3:44 PM"
+  },
+  "id": "AB123"
+}
 ```
 
-`GET https://verifik.app/v2/co/cedula` 为同一路径。亦支持 **`POST`** 提交相同字段。
+#### 404
 
-### 标头
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+```json
+{
+  "message": "Document not found",
+  "code": "DOCUMENT_NOT_FOUND"
+}
+```
 
 ### 证件要求
 
@@ -39,13 +83,6 @@ GET https://api.verifik.co/v2/co/cedula
 - **移民 PEP**（*Permiso Especial de Permanencia*，15 位）→ [哥伦比亚 PEP](/verifik-zh/identity/colombia-pep-id)
 
 完整对照：[身份证件指南](/verifik-zh/identity-validation/colombia/colombia-identity-documents-guide)。
-
-### 参数
-
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentType` | string | yes | **`CC`**、**`CE`**、**`PPT`**、**`NIT`**、**`PEP`** 之一。见 [证件指南](/verifik-zh/identity-validation/colombia/colombia-identity-documents-guide)。 |
-| `documentNumber` | string | yes | 证件号码，**仅数字**（无空格或句点）。**5–10** 位（API 校验）。CC 常见 **8** 或 **10** 位；PPT 在官方记录中常为**最多 7** 位。示例：`1032386359`。 |
 
 ### 动态定价 {#dynamic-pricing}
 
@@ -86,66 +123,17 @@ flowchart LR
 - **计费：** [动态定价](/verifik-zh/legal/billing-policy#dynamic-pricing-billing)
 - **直接高级路由：** 请联系 Verifik 支持获取显式高级路由文档。始终按高级定价计费。
 
-### 请求
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/cedula", {
-	params: { documentType: "CC", documentNumber: "123456789" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### 响应
-
-#### 200
-
-```json
-{
-	"data": {
-		"documentType": "CC",
-		"documentNumber": "123456789",
-		"firstName": "Juan",
-		"lastName": "Pérez",
-		"fullName": "Juan Pérez"
-	},
-	"signature": {
-		"message": "Certified by Verifik.co",
-		"dateTime": "January 16, 2024 3:44 PM"
-	},
-	"id": "AB123"
-}
-```
-
-#### 404
-
-```json
-{
-	"message": "Document not found",
-	"code": "DOCUMENT_NOT_FOUND"
-}
-```
-
 ### 备注
 
 - **`documentType`** 可为 **`CC`**、**`CE`**、**`PPT`**、**`NIT`**、**`PEP`**。仅需 Procuraduría 姓名时使用 [哥伦比亚 Procuraduría](/verifik-zh/identity/colombia-procuraduria)。
 - 扩展字段请使用 [国民身份证（扩展）](/verifik-zh/identity/colombia-full-id)。如需显式高级路由，请联系 Verifik 支持。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cedula
+```
+
+- Query params: `documentType`, `documentNumber`

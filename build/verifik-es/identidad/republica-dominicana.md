@@ -3,123 +3,56 @@
 > Valida la identidad de personas en República Dominicana con la API KYC de Verifik. Conecta con fuentes oficiales y verifica datos personales en segundos.
 > Canonical docs: https://docs.verifik.co/verifik-es/identidad/republica-dominicana/
 
-La API de Verificación de Identidad de Verifik te ayuda a autenticar ciudadanos dominicanos usando datos oficiales del gobierno. Está diseñada para agilizar tus procesos de KYC (Conozca a su Cliente), prevenir fraudes y asegurar el cumplimiento normativo sin complicaciones.
-
-Creamos esta integración para empresas que necesitan una forma rápida, segura y automatizada de confirmar la verdadera identidad de usuarios, empleados o clientes.
-
-## ¿Qué valida esta API?
-
-Nuestra API se conecta directamente con registros oficiales para validar:
-
--   **Nombre Completo y Número CIE**: Soporta *Cédula de Identidad y Electoral* (CIE).
--   **Coincidencia de Identidad**: Verifica que el nombre proporcionado coincida con el número CIE.
-
-Al verificar estos detalles, puedes tener la certeza de que la persona con la que tratas es real y posee un documento válido, reduciendo significativamente el riesgo de suplantación y fraude.
-
-## Referencia de API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/do/cedula
-```
+**GET** `https://api.verifik.co/v2/do/cedula`
 
-### Encabezados
+Valida la identidad de personas en República Dominicana con la API KYC de Verifik. Conecta con fuentes oficiales y verifica datos personales en segundos.
 
-| Nombre          | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+### Headers
 
-### Parámetros
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| Nombre           | Tipo    | Requerido | Descripción                                    |
-| -------------- | ------- | -------- | ---------------------------------------------- |
-| `documentType` | string  | Sí      | Tipo de documento. Valor permitido: `CIE`. |
-| `documentNumber` | string | Sí      | Número de documento. |
+### Query Parameters
 
-### Solicitud
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Tipo de documento. Valor permitido: CIE. |
+| `documentNumber` | `string` | Yes | — | Número de documento. Example: `123456789`. |
 
-#### Node.js
+### Example Query
 
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/do/cedula", {
-  params: { documentNumber: "123456789", documentType: "CIE" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/do/cedula");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentNumber" => "123456789",
-    "documentType" => "CIE"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/do/cedula?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/do/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "123456789", "documentType": "CIE"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/do/cedula?documentNumber=123456789&documentType=CIE"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
+```json
+{
+  "documentNumber": "123456789",
+  "documentType": "CIE"
 }
 ```
 
-### Respuesta
+### Sample Responses
 
 #### 200
 
 ```json
 {
   "data": {
-    "arrayName": ["MATEO", "VERIFIK"],
+    "arrayName": [
+      "MATEO",
+      "VERIFIK"
+    ],
     "documentNumber": "12345678909876",
     "documentType": "CIE",
     "firstName": "MATEO",
     "fullName": "MATEO VERIFIK",
     "lastName": "VERIFIK"
   },
-  "signature": {"dateTime": "July 3, 2024 3:24 PM", "message": "Certified by Verifik.co"},
+  "signature": {
+    "dateTime": "July 3, 2024 3:24 PM",
+    "message": "Certified by Verifik.co"
+  },
   "id": "YOESE"
 }
 ```
@@ -155,10 +88,25 @@ func main() {
 
 ```json
 {
-    "code": "InternalServerError",
-    "message": "Server error."
+  "code": "InternalServerError",
+  "message": "Server error."
 }
 ```
+
+La API de Verificación de Identidad de Verifik te ayuda a autenticar ciudadanos dominicanos usando datos oficiales del gobierno. Está diseñada para agilizar tus procesos de KYC (Conozca a su Cliente), prevenir fraudes y asegurar el cumplimiento normativo sin complicaciones.
+
+Creamos esta integración para empresas que necesitan una forma rápida, segura y automatizada de confirmar la verdadera identidad de usuarios, empleados o clientes.
+
+## ¿Qué valida esta API?
+
+Nuestra API se conecta directamente con registros oficiales para validar:
+
+-   **Nombre Completo y Número CIE**: Soporta *Cédula de Identidad y Electoral* (CIE).
+-   **Coincidencia de Identidad**: Verifica que el nombre proporcionado coincida con el número CIE.
+
+Al verificar estos detalles, puedes tener la certeza de que la persona con la que tratas es real y posee un documento válido, reduciendo significativamente el riesgo de suplantación y fraude.
+
+## Referencia de API
 
 ### Notas
 
@@ -194,3 +142,13 @@ Nuestro servicio está monitoreado 24/7 para disponibilidad y ofrece controles d
 
 Verifik es una plataforma líder en verificación de identidad, cumplimiento y prevención de fraude en América Latina.
 Nuestras APIs automatizan procesos de KYC, KYB, AML y validación biométrica, conectando empresas con fuentes oficiales de datos en Colombia, México, Perú, Chile, Uruguay, Argentina, Brasil, República Dominicana y más allá.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/do/cedula
+```
+
+- Query params: `documentType`, `documentNumber`

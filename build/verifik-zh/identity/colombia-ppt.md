@@ -1,22 +1,74 @@
 # 🇨🇴 哥伦比亚 — PPT（临时保护许可）
 
 > 查询哥伦比亚 Migración Colombia 签发的 PPT 状态。
-
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity/colombia-ppt/
-### 端点
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/co/foreigner-id/ppt`
+
+使用 documentNumber 与签发日期 expeditionDate（DD/MM/YYYY）。也可用 POST 提交相同 JSON 字段。
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | PPT 号码，仅数字。通常最多 7 位（部分系统补零至 15 位）。示例：2081381。 Example: `123456789`. |
+| `expeditionDate` | `string` | Yes | — | 签发日期 DD/MM/YYYY（如 07/03/2022）。须与证件一致。 |
+
+### Example Query
+
+```json
+{
+  "documentNumber": "123456789",
+  "expeditionDate": "07/03/2022"
+}
 ```
-GET https://api.verifik.co/v2/co/foreigner-id/ppt
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentType": "PPT",
+    "documentNumber": "2081381",
+    "status": "VIGENTE",
+    "fullName": "JUAN MIGUEL CAMERO MORALES"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "May 13, 2025 11:52 PM"
+  },
+  "id": "JD24J"
+}
 ```
 
-使用 **`documentNumber`** 与签发日期 **`expeditionDate`**（`DD/MM/YYYY`）。也可用 **`POST`** 提交相同 JSON 字段。
+#### 404
 
-### 标头
+```json
+{
+  "code": "NotFound",
+  "message": "Record not found."
+}
+```
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+#### 409
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "expeditionDate must be a valid date in DD/MM/YYYY format"
+}
+```
 
 ### 证件要求
 
@@ -31,82 +83,18 @@ GET https://api.verifik.co/v2/co/foreigner-id/ppt
 
 完整对照：[身份证件指南](/verifik-zh/identity-validation/colombia/colombia-identity-documents-guide)。
 
-### 参数
-
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentNumber` | string | yes | PPT 号码，**仅数字**。通常**最多 7 位**（部分系统补零至 15 位）。示例：`2081381`。 |
-| `expeditionDate` | string | yes | 签发日期 **`DD/MM/YYYY`**（如 `07/03/2022`）。须与证件一致。 |
-
-### 请求
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/foreigner-id/ppt", {
-	params: { documentNumber: "123456789", expeditionDate: "07/03/2022" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/foreigner-id/ppt"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "123456789", "expeditionDate": "07/03/2022"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### 响应
-
-#### 200
-
-```json
-{
-	"data": {
-		"documentType": "PPT",
-		"documentNumber": "2081381",
-		"status": "VIGENTE",
-		"fullName": "JUAN MIGUEL CAMERO MORALES"
-	},
-	"signature": {
-		"message": "Certified by Verifik.co",
-		"dateTime": "May 13, 2025 11:52 PM"
-	},
-	"id": "JD24J"
-}
-```
-
-#### 404
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-#### 409
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "expeditionDate must be a valid date in DD/MM/YYYY format"
-}
-```
-
 ### 说明
 
 - 日期格式为 **`DD/MM/YYYY`**。
 - **`GET`** 与 **`POST`** 行为一致。
 - 上游不可用可能出现 **404** / **500**。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/foreigner-id/ppt
+```
+
+- Query params: `documentNumber`, `expeditionDate`

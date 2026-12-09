@@ -4,6 +4,7 @@ title: España — Validación de Identificación Fiscal (NIF, NIE, CIF)
 description: Valida de manera algorítmica y mediante la autoridad tributaria oficial números de identificación fiscal españoles (DNI/NIF, NIE y CIF), comprobando dígito de control, tipo de entidad, provincia y registro VIES.
 sidebar_label: 🇪🇸 España — Validación NIF / NIE / CIF
 slug: /business-validation/spain-tax-id-validation
+hide_table_of_contents: true
 keywords:
   - v2/es/tax-id/validate
   - /v2/es/tax-id/validate
@@ -13,10 +14,96 @@ keywords:
   - checksum nif cif
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # España — Validación de Identificación Fiscal (NIF, NIE, CIF)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/es/tax-id/validate"
+	title="España — Validación de Identificación Fiscal (NIF, NIE, CIF)"
+	summary="Valida de manera algorítmica y mediante la autoridad tributaria oficial números de identificación fiscal españoles (DNI/NIF, NIE y CIF), comprobando dígito de control, tipo de entidad, provincia y registro VIES."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato de respuesta JSON"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "Token JWT de autenticación en Verifik"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Número de identificación fiscal español a validar (ej. A28015865, 12345678Z, X1234567L).",
+			"example": "A28015865"
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "Tipo de documento opcional (NIF, NIE, CIF). Si se omite, el sistema infiere automáticamente la categoría."
+		}
+	]}
+	sampleQuery={{"documentNumber":"A28015865"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (CIF Válido - Sociedad Anónima)",
+			"body": {
+				"data": {
+					"valid": true,
+					"documentNumber": "A28015865",
+					"documentType": "CIF",
+					"category": "CORPORATION_CIF",
+					"entityTypeDescription": "Sociedad Anónima",
+					"province": "Madrid",
+					"viesRegistered": true,
+					"businessName": "TELEFONICA SA"
+				},
+				"signature": {
+					"dateTime": "2026-10-31 00:00:00",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200 (Identificador Inválido)",
+			"body": {
+				"data": {
+					"valid": false,
+					"documentNumber": "A28015869",
+					"documentType": "CIF",
+					"error": "Checksum inválido para CIF español"
+				},
+				"signature": {
+					"dateTime": "2026-10-31 00:00:00",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409 (Faltan Parámetros)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentNumber is required"
+			}
+		}
+	]}
+/>
 
 La API de **Validación de Identificación Fiscal de España** de Verifik ejecuta una verificación integral de números de identificación tributaria españoles, cubriendo:
 
@@ -33,146 +120,6 @@ Adicionalmente, para personas jurídicas con CIF válido, el servicio realiza un
 - **Prevención de Errores de Facturación:** Validación sintáctica y algorítmica inmediata en formularios de registro antes de enviar facturas con NIF/CIF erróneo.
 - **Clasificación Automática de Entidades:** Identificación del tipo societario (Sociedad Anónima, Sociedad Limitada, Cooperativa, etc.) y provincia de origen a partir del CIF.
 - **Onboarding Digital en España:** Verificación de autenticidad en tiempo real sin fricción para autónomos y empresas españolas.
-
----
-
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/es/tax-id/validate
-```
-
-### Headers
-
-| Nombre | Valor | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `Accept` | `application/json` | Sí | Formato de respuesta JSON |
-| `Authorization` | `Bearer <token>` | Sí | Token JWT de autenticación en Verifik |
-
-### Parameters
-
-| Parámetro | Tipo | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `documentNumber` | string | Sí | Número de identificación fiscal español a validar (ej. `A28015865`, `12345678Z`, `X1234567L`). |
-| `documentType` | string | No | Tipo de documento opcional (`NIF`, `NIE`, `CIF`). Si se omite, el sistema infiere automáticamente la categoría. |
-
----
-
-### Request
-
-<Tabs>
-  <TabItem value="javascript" label="Node.js (JavaScript)">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/es/tax-id/validate",
-  params: {
-    documentNumber: "A28015865",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(JSON.stringify(data, null, 2));
-} catch (error) {
-  console.error("Error al validar identificación fiscal en España:", error.response?.data || error.message);
-}
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/es/tax-id/validate"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>"
-}
-params = {
-    "documentNumber": "A28015865"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-  </TabItem>
-  <TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/es/tax-id/validate?documentNumber=A28015865" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <tu_token>"
-```
-
-  </TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-  <TabItem value="200-cif" label="200 (CIF Válido - Sociedad Anónima)">
-
-```json
-{
-  "data": {
-    "valid": true,
-    "documentNumber": "A28015865",
-    "documentType": "CIF",
-    "category": "CORPORATION_CIF",
-    "entityTypeDescription": "Sociedad Anónima",
-    "province": "Madrid",
-    "viesRegistered": true,
-    "businessName": "TELEFONICA SA"
-  },
-  "signature": {
-    "dateTime": "2026-10-31 00:00:00",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="200-invalid" label="200 (Identificador Inválido)">
-
-```json
-{
-  "data": {
-    "valid": false,
-    "documentNumber": "A28015869",
-    "documentType": "CIF",
-    "error": "Checksum inválido para CIF español"
-  },
-  "signature": {
-    "dateTime": "2026-10-31 00:00:00",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409 (Faltan Parámetros)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentNumber is required"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ---
 
@@ -197,3 +144,16 @@ Utilice los siguientes parámetros de prueba en modo Sandbox para simular cada e
 | **Dígito de Control Inválido** | `documentNumber: "A28015860"` | `200 OK` — `valid: false`, `expectedCheckCharacter: "5"` |
 | **No Encontrado** | `documentNumber: "999999999"` | `404 Not Found` — `code: "NotFound"` |
 | **Parámetros Faltantes** | Omitir `documentNumber` | `409 Conflict` — `code: "MissingParameter"` |
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/es/tax-id/validate
+```
+
+- Query params: `documentNumber`, `documentType`
+
+</details>

@@ -1,0 +1,87 @@
+---
+id: verify-face
+title: 'Verify Face (1:1 vs enrolled person)'
+description: Match probe face images against a specific enrolled person by ID
+slug: /biometrics/verify-face
+hide_table_of_contents: true
+keywords:
+  - v2/face-recognition/verify
+  - POST /v2/face-recognition/verify
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Verify Face (1:1 vs enrolled person)
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/face-recognition/verify"
+	title="Verify Face (1:1 vs Enrolled Person)"
+	summary="Verify that one or more probe face images match a specific enrolled person by MongoDB _id, returning the enrolled profile and similarity score when min_score is met."
+	badges={[
+		{ label: "1:1 Against Enrolled Person ID", tone: "info" },
+		{ label: "Optional Collection Scope", tone: "success" },
+	]}
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "Request body encoding." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+	]}
+	bodyParams={[
+		{ name: "id", type: "string", required: true, example: "68defec6a9a7b4933d5652f3", description: "MongoDB `_id` of the enrolled person to verify against." },
+		{ name: "images", type: "string[]", required: true, description: "Raw base64 face images of the subject." },
+		{ name: "min_score", type: "number", required: true, example: 0.75, description: "Match threshold (`0.5`–`1.0`)." },
+		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "Engine mode (`FAST` or `ACCURATE`)." },
+		{ name: "collection_id", type: "string", required: false, description: "Optional collection scope when the person belongs to multiple collections." },
+	]}
+	sampleBody={{
+		id: "68defec6a9a7b4933d5652f3",
+		images: ["<base64>", "<base64>"],
+		min_score: 0.75,
+		search_mode: "FAST",
+	}}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Verified enrolled person profile and similarity score.",
+			body: {
+				id: "9DVKW",
+				data: {
+					match: {
+						id: "68defec6a9a7b4933d5652f3",
+						name: "Jane Doe",
+						score: 0.9132,
+						gender: "F",
+						date_of_birth: "1990-01-15",
+						thumbnails: [{ id: "thumb-uuid", thumbnail: "<base64>" }],
+						collections: [],
+					},
+				},
+				signature: { message: "Certified by Verifik.co", dateTime: "April 9, 2026 12:12 AM" },
+			},
+		},
+		{ status: 409, id: "409", label: "409 MissingParameter", body: { message: '"min_score" is required', code: "MissingParameter" } },
+		{ status: 401, id: "401", label: "401 Unauthorized", body: { message: "Authentication required", code: "UNAUTHORIZED" } },
+	]}
+/>
+
+## Notes
+
+- Unlike [Face Search (1:N)](/verifik-zh/biometrics/search), use this when you already know which enrolled person `id` to test against.
+- For comparing two arbitrary image sets without an enrolled `id`, use [Face Comparison](/verifik-zh/biometrics/compare).
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/face-recognition/verify
+```
+
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Required body: `id`, `images`, `min_score` (`0.5`–`1.0`), `search_mode`. Optional: `collection_id`.
+
+</details>

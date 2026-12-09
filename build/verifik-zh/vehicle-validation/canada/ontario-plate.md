@@ -3,63 +3,36 @@
 > 通过 GET /v2/ca/ontario/plate 使用 plate 和 permitNumber 查询安大略车牌贴纸到期日。
 > Canonical docs: https://docs.verifik.co/verifik-zh/vehicle-validation/canada/ontario-plate/
 
-使用**车牌号**和**车辆许可号**（安大略登记文件 / 绿卡）查询安大略车牌贴纸到期日。
-
-典型响应字段：`expired`、`plateNumber`、`permitNumber`、`expiryDate`、`success`。当 `expiryDate` 早于当前时间时，`expired` 为 `true`。
-
-用于快速确认安大略政府登记源中的贴纸有效性，适用于车队入驻、合规检查与车辆核验。
-
-## API 参考
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/ca/ontario/plate
-```
+**GET** `https://api.verifik.co/v2/ca/ontario/plate`
 
-发送带有查询参数 **`plate`** 和 **`permitNumber`** 的 GET 请求。
+发送带有查询参数 plate 和 permitNumber 的 GET 请求。
 
-### 请求头
+### Headers
 
-| 名称 | 值 |
-| ---- | -- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 参数
+### Query Parameters
 
-| 名称 | 类型 | 必填 | 说明 | 示例 |
-| ---- | ---- | ---- | ---- | ---- |
-| `plate` | string | **是** | 安大略乘用车牌 **ABCD123** 格式（4 位字母 + 3 位数字，无空格）。 | `BKTR456` |
-| `permitNumber` | string | **是** | 安大略登记文件上的许可号（8 位）。 | `N9166001` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 安大略乘用车牌 ABCD123 格式（4 位字母 + 3 位数字，无空格）。 Example: `BKTR456`. |
+| `permitNumber` | `string` | Yes | — | 安大略登记文件上的许可号（8 位）。 Example: `N9166001`. |
 
-### 请求
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ca/ontario/plate", {
-  params: { plate: "BKTR456", permitNumber: "N9166001" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "plate": "BKTR456",
+  "permitNumber": "N9166001"
+}
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/ca/ontario/plate"
-params = {"plate": "BKTR456", "permitNumber": "N9166001"}
-headers = {"Accept": "application/json", "Authorization": "Bearer <token>"}
-response = requests.get(url, params=params, headers=headers)
-print(response.text)
-```
-
-### 响应
+### Sample Responses
 
 #### 200
 
@@ -97,3 +70,19 @@ print(response.text)
   "message": "missing plate\n"
 }
 ```
+
+使用**车牌号**和**车辆许可号**（安大略登记文件 / 绿卡）查询安大略车牌贴纸到期日。
+
+典型响应字段：`expired`、`plateNumber`、`permitNumber`、`expiryDate`、`success`。当 `expiryDate` 早于当前时间时，`expired` 为 `true`。
+
+用于快速确认安大略政府登记源中的贴纸有效性，适用于车队入驻、合规检查与车辆核验。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ca/ontario/plate
+```
+
+- Query params: `plate`, `permitNumber`

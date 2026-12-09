@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v2/document-liveness`
 
-Returns a paginated list of Document Liveness validation records owned by your authenticated client (or active onboarding `AppRegistration`). Saved `imageUrl` fields are automatically returned as time-limited presigned URLs.
+Returns a paginated list of Document Liveness validation records owned by your authenticated client (or active onboarding AppRegistration). Saved imageUrl fields are automatically returned as time-limited presigned URLs.
 
 ### Headers
 
@@ -18,102 +18,26 @@ Returns a paginated list of Document Liveness validation records owned by your a
 
 ### Query Parameters
 
-| Parameter | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `page` | `number` | `1` | Page number to retrieve. |
-| `perPage` | `number` | `25` | Number of records per page. |
-| `sort` | `string` | `-createdAt` | Sort order (e.g., `-createdAt`, `aggregatedScore`). |
-| `where_isLive` | `boolean` | — | Filter by overall verdict (`true` or `false`). |
-| `where_appRegistration` | `string` | — | Filter by associated `AppRegistration` ObjectId. |
-| `populates[]` | `string[]` | — | Optional related objects to expand (`client`, `appRegistration`). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `page` | `number` | No | `1` | Page number to retrieve. Example: `1`. |
+| `perPage` | `number` | No | `25` | Number of records per page. Example: `10`. |
+| `sort` | `string` | No | `-createdAt` | Sort order (e.g., -createdAt, aggregatedScore). |
+| `whereisLive` | `boolean` | No | — | Filter by overall verdict (true or false). |
+| `whereappRegistration` | `string` | No | — | Filter by associated AppRegistration ObjectId. |
+| `populates[]` | `string[]` | No | — | Optional related objects to expand (client, appRegistration). |
 
-### Request
+### Example Query
 
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/document-liveness?page=1&perPage=10&where_isLive=false" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN"
-```
-
-#### Node.js
-
-```javascript
-const res = await fetch(
-  "https://api.verifik.co/v2/document-liveness?page=1&perPage=10&where_isLive=false",
-  {
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-  }
-);
-
-const { data, total, page, pages } = await res.json();
-console.log({ count: data.length, total, page, pages });
-```
-
-#### Python
-
-```python
-import os, requests
-
-res = requests.get(
-    "https://api.verifik.co/v2/document-liveness",
-    params={"page": 1, "perPage": 10, "where_isLive": "false"},
-    headers={
-        "Content-Type": "application/json",
-        "Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}",
-    },
-    timeout=15,
-)
-print(res.json())
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init('https://api.verifik.co/v2/document-liveness?page=1&perPage=10&where_isLive=false');
-curl_setopt_array($ch, [
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        'Content-Type: application/json',
-        'Authorization: Bearer ' . getenv('VERIFIK_TOKEN'),
-    ],
-]);
-echo curl_exec($ch);
-curl_close($ch);
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"fmt"
-	"io"
-	"net/http"
-	"os"
-)
-
-func main() {
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/document-liveness?page=1&perPage=10&where_isLive=false", nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-	body, _ := io.ReadAll(resp.Body)
-	fmt.Println(string(body))
+```json
+{
+  "page": 1,
+  "perPage": 10,
+  "where_isLive": "false"
 }
 ```
 
-### Response
+### Sample Responses
 
 #### 200 OK
 
@@ -155,3 +79,13 @@ func main() {
   "message": "forbidden"
 }
 ```
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/document-liveness
+```
+
+- Query params: `page`, `perPage`, `sort`, `whereisLive`, `whereappRegistration`, `populates[]`

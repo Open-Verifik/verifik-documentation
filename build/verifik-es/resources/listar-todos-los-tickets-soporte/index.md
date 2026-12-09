@@ -1,99 +1,45 @@
 # Listar Todos los Tickets de Soporte
 
 > Recupera una lista de todos los tickets de soporte con filtrado opcional y paginación
-
 > Canonical docs: https://docs.verifik.co/verifik-es/resources/listar-todos-los-tickets-soporte/
+
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/support-tickets`
 
 Recupera una lista de tickets de soporte con filtrado opcional y paginación.
 
-#### encabezados
+### Headers
 
-| Nombre        | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-#### parámetros de consulta
+### Query Parameters
 
-#### `page`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `page` | `number` | No | — | Requerido: No Número de página para paginación. Example: `1`. |
+| `limit` | `number` | No | — | Requerido: No Número de elementos por página. Example: `10`. |
+| `status` | `string` | No | — | Requerido: No Filtrar por estado del ticket. Example: `open`. |
+| `category` | `string` | No | — | Requerido: No Filtrar por categoría del ticket. Example: `technical`. |
+| `priority` | `string` | No | — | Requerido: No Filtrar por prioridad del ticket. Example: `high`. |
 
-**Tipo:** number
-**Requerido:** No
+### Example Query
 
-Número de página para paginación.
-
-#### `limit`
-
-**Tipo:** number
-**Requerido:** No
-
-Número de elementos por página.
-
-#### `status`
-
-**Tipo:** string
-**Requerido:** No
-
-Filtrar por estado del ticket.
-
-#### `category`
-
-**Tipo:** string
-**Requerido:** No
-
-Filtrar por categoría del ticket.
-
-#### `priority`
-
-**Tipo:** string
-**Requerido:** No
-
-Filtrar por prioridad del ticket.
-
-#### `countByStatus`
-
-**Tipo:** boolean
-**Requerido:** No
-
-Incluir conteos por estado en la respuesta.
-
-### Ejemplo de Solicitud
-
-#### Node.js
-
-```javascript
-const axios = require("axios");
-
-const config = {
-  method: "get",
-  url: "https://api.verifik.co/v2/support-tickets",
-  headers: {
-    "Content-Type": "application/json",
-    "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-  },
-  params: {
-    page: 1,
-    limit: 10,
-    status: "open",
-    category: "technical",
-    priority: "high",
-    countByStatus: true
-  }
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
+```json
+{
+  "page": 1,
+  "limit": 10,
+  "status": "open",
+  "category": "technical",
+  "priority": "high",
+  "countByStatus": true
+}
 ```
 
-### Ejemplo de Respuesta
+### Sample Responses
 
 #### 200 OK
 
@@ -110,7 +56,11 @@ axios.request(config)
       "category": "technical",
       "client": "client_123456789",
       "assignedTo": null,
-      "tags": ["api", "autenticación", "biométrica"],
+      "tags": [
+        "api",
+        "autenticación",
+        "biométrica"
+      ],
       "createdAt": "2024-01-15T10:30:00Z",
       "updatedAt": "2024-01-15T10:30:00Z"
     }
@@ -140,3 +90,13 @@ axios.request(config)
   "code": "INVALID_PARAMETERS"
 }
 ```
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/support-tickets
+```
+
+- Query params: `page`, `limit`, `status`, `category`, `priority`

@@ -3,78 +3,36 @@
 > Verifica un certificado de antecedentes penales DNREC de Argentina usando el código de solicitud (Solicitud) y el código de seguridad (Cod. Segur.) impresos en el PDF. Devuelve datos de identidad, la declaración de antecedentes y el certificado en PDF codificado en base64.
 > Canonical docs: https://docs.verifik.co/verifik-es/verificacion-antecendentes/verificacion-antecendentes-argentina-certificado-penal/
 
-## Referencia de API
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/ar/dnrec/antecedentes
-```
+**GET** `https://api.verifik.co/v2/ar/dnrec/antecedentes`
 
-Verifica un certificado de antecedentes penales **DNREC** de Argentina usando el **código de solicitud** (`Solicitud`) y el **código de seguridad** (`Cod. Segur.`) impresos en el PDF oficial. Devuelve datos estructurados de identidad, la **declaración de antecedentes penales** extraída del certificado y el **PDF en base64**.
+Verifica un certificado de antecedentes penales DNREC de Argentina usando el código de solicitud (Solicitud) y el código de seguridad (Cod. Segur.) impresos en el PDF oficial. Devuelve datos estructurados de identidad, la declaración de antecedentes penales extraída del certificado y el PDF en base64.
 
 ### Headers
 
-| Nombre        | Valor              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre           | Tipo   | Requerido | Descripción                                                                 |
-| ---------------- | ------ | --------- | --------------------------------------------------------------------------- |
-| `requestCode`    | string | Sí        | Código de solicitud (`Solicitud`) del certificado. Ejemplo: `02118499487`. |
-| `securityCode`   | string | Sí        | Código de seguridad (`Cod. Segur.`) del certificado. Ejemplo: `371488F861`. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `requestCode` | `string` | Yes | — | Código de solicitud (Solicitud) del certificado. Ejemplo: 02118499487. |
+| `securityCode` | `string` | Yes | — | Código de seguridad (Cod. Segur.) del certificado. Ejemplo: 371488F861. |
 
-### Solicitud
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/ar/dnrec/antecedentes',
-  params: {
-    requestCode: '02118499487',
-    securityCode: '371488F861',
-  },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <tu_token>',
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "requestCode": "02118499487",
+  "securityCode": "371488F861"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>",
-}
-conn.request(
-    "GET",
-    "/v2/ar/dnrec/antecedentes?requestCode=02118499487&securityCode=371488F861",
-    headers=headers,
-)
-res = conn.getresponse()
-print(res.read().decode("utf-8"))
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -120,8 +78,20 @@ print(res.read().decode("utf-8"))
 }
 ```
 
+## Referencia de API
+
 ### Notas
 
 - `requestCode` y `securityCode` son obligatorios; valores faltantes devuelven **409** `MissingParameter`.
 - Códigos inválidos o vencidos devuelven **404** `NotFound`.
 - En **modo sandbox**, usa `requestCode=02118499487` y `securityCode=371488F861` para una respuesta de ejemplo estable; `requestCode=90040401` devuelve **404**.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/dnrec/antecedentes
+```
+
+- Query params: `requestCode`, `securityCode`

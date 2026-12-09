@@ -3,15 +3,284 @@ id: vehicle-values-by-plate-fasecolda
 title: Fasecolda — Valores por placa
 description: Valores comerciais e dados do veículo Fasecolda por placa com cruzamento entre fontes e detalhamento de confiança.
 slug: /vehicle-validation/colombia/vehicle-values-by-plate-fasecolda
+hide_table_of_contents: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Fasecolda — Valores por placa
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/fasecolda/values-by-plate"
+	title="Fasecolda — Valores por placa"
+	summary="O serviço Fasecolda de valores fornece informações detalhadas sobre veículos registrados na Colômbia: code, marke, line1, line2, line3, class, year, bcpp, valueModel, cylinderCapacity, fuel e matchDetails quando resolvido por cruzamento entre fontes."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "plate",
+			"type": "string",
+			"required": true,
+			"description": "Placa colombiana de veículo ou motocicleta. Espaços, hífens e pontos são removidos automaticamente.",
+			"example": "ABC123"
+		}
+	]}
+	sampleQuery={{"plate":"ABC123"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Correspondência Direta)",
+			"body": {
+				"data": {
+					"absShow": "NO",
+					"airbags": "0",
+					"airconditioningShow": "SI",
+					"axles": "2",
+					"bcpp": "64200",
+					"brakes": "DISCO/TAMBOR",
+					"capacityLoad": "0",
+					"capacityPassengers": "5",
+					"category": "LIVIANO PASAJEROS",
+					"class": "AUTOMOVIL",
+					"code": "08001151",
+					"country": "COL",
+					"cylinderCapacity": "1598",
+					"doors": "5",
+					"electricChairs": "0",
+					"electricGlasses": "0",
+					"electricMirrors": "0",
+					"explorersShow": "NO",
+					"foodSystem": "NO APLICA",
+					"fuel": "GASOLINA",
+					"groupUpdate": "1",
+					"homoloCode": "08001151",
+					"importedShow": "NO",
+					"line1": "SANDERO [FL]",
+					"line2": "AUTHENTIQUE",
+					"line3": "MT 1600CC 8V AA",
+					"long": "4057",
+					"marke": "RENAULT",
+					"novelty": "A",
+					"observation": "",
+					"plate": "ABC123",
+					"power": "90",
+					"rearSuspension": "NO APLICA",
+					"reverseCameraShow": "NO",
+					"segmentCylinder": "L",
+					"segmentSize": "B",
+					"sensorsShow": "NO",
+					"service": "PARTICULAR",
+					"sunroofShow": "NO",
+					"tachometer": "NO APLICA",
+					"traction": "DELANTERA",
+					"transmission": "4X2",
+					"typeAddress": "HIDRÁULICA",
+					"typeAirConditioning": "MANUAL",
+					"typeBox": "MECANICA",
+					"typeHeadlights": "HALOGENO",
+					"typology": "HATCHBACK",
+					"upholsteryLeatherShow": "NO",
+					"valueModel": [
+						{
+							"modelo": "2016",
+							"valor": 34500,
+							"estado": "USADO",
+							"modeloId": 47,
+							"idEstado": 1
+						},
+						{
+							"modelo": "2015",
+							"valor": 32800,
+							"estado": "USADO",
+							"modeloId": 46,
+							"idEstado": 1
+						}
+					],
+					"weight": "1108",
+					"year": "2016"
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "October 20, 2026 2:20 PM"
+				},
+				"id": "mhlt7"
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200 (Cruzamento entre Fontes)",
+			"body": {
+				"data": {
+					"absShow": "SI",
+					"airbags": "2",
+					"airconditioningShow": "SI",
+					"axles": "2",
+					"bcpp": "91500",
+					"brakes": "DISCO/TAMBOR",
+					"capacityLoad": "0",
+					"capacityPassengers": "5",
+					"category": "LIVIANOS PASAJEROS",
+					"class": "AUTOMOVIL",
+					"code": "06433106",
+					"country": "MEXICO",
+					"cylinderCapacity": "1598",
+					"doors": "4",
+					"electricChairs": "0",
+					"electricGlasses": "4",
+					"electricMirrors": "2",
+					"explorersShow": "SI",
+					"foodSystem": "INYECCION ELECTRONICA",
+					"fuel": "GASOLINA",
+					"groupUpdate": "L",
+					"homoloCode": "06433106",
+					"importedShow": "SI",
+					"line1": "VERSA [FL]",
+					"line2": "ADVANCE",
+					"line3": "AT 1600CC 2AB ABS",
+					"long": "4492",
+					"marke": "NISSAN",
+					"matchConfidence": "0.76",
+					"matchDetails": {
+						"ccPoints": "0.25/0.25",
+						"ccScore": "1",
+						"extraGuideTokens": [
+							"ADVANCE",
+							"AT",
+							"1600",
+							"2",
+							"AB",
+							"ABS"
+						],
+						"formula": "0.55 * textScore + 0.25 * ccScore + 0.20 * yearScore",
+						"guideReferenceTokens": [
+							"VERSA",
+							"ADVANCE",
+							"AT",
+							"1600",
+							"2",
+							"AB",
+							"ABS"
+						],
+						"matchedTokens": [
+							"VERSA"
+						],
+						"penalties": [
+							"-0.24 on line/trim text: registered vehicle line \"VERSA\" matched (VERSA), while the valuation catalog reference includes additional trim/spec tokens (ADVANCE, AT, 1600, 2, AB, ABS) not specified in the base vehicle record."
+						],
+						"runtLineTokens": [
+							"VERSA"
+						],
+						"textPoints": "0.31/0.55",
+						"textScore": "0.57",
+						"unmatchedRuntTokens": [],
+						"yearPoints": "0.20/0.20",
+						"yearScore": "1"
+					},
+					"matchNote": "Cross-source specification match: brand, line, cylinder capacity, model year, and vehicle class were verified from official vehicle records and matched to the closest Fasecolda valuation catalog reference. Score 0.76/1.00 (-0.24 on line/trim text: registered vehicle line \"VERSA\" matched (VERSA), while the valuation catalog reference includes additional trim/spec tokens (ADVANCE, AT, 1600, 2, AB, ABS) not specified in the base vehicle record.)",
+					"matchSource": "runt_fallback",
+					"novelty": "M",
+					"observation": "Ninguna",
+					"plate": "ABC123",
+					"power": "106",
+					"rearSuspension": "EJE RIGIDO",
+					"reverseCameraShow": "SI",
+					"runtVehicle": {
+						"brand": "NISSAN",
+						"cylinderCapacity": "1598",
+						"line": "VERSA",
+						"vehicleClass": "AUTOMOVIL",
+						"year": "2016"
+					},
+					"segmentCylinder": "1500 A 2000 CC",
+					"segmentSize": "MEDIANO",
+					"sensorsShow": "SI",
+					"service": "PARTICULAR",
+					"sunroofShow": "NO",
+					"tachometer": "SI",
+					"traction": "DELANTERA",
+					"transmission": "4X2",
+					"typeAddress": "ELECTRICA",
+					"typeAirConditioning": "MANUAL",
+					"typeBox": "AUTOMATICA",
+					"typeHeadlights": "HALOGENO",
+					"typology": "SEDAN",
+					"upholsteryLeatherShow": "NO",
+					"valueModel": [
+						{
+							"id": "891204",
+							"modelo": "2016",
+							"valor": "43800"
+						}
+					],
+					"weight": "1077",
+					"year": "2016"
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "October 20, 2026 2:20 PM"
+				},
+				"id": "k9p2x"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 422,
+			"id": "422-3",
+			"label": "422",
+			"body": {
+				"code": "UnprocessableEntity",
+				"message": "invalid_plate_format"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing plate"
+			}
+		}
+	]}
+/>
 
 A API de Valores de Veículos por Placa Fasecolda da Verifik recupera avaliações comerciais oficiais e especificações técnicas de veículos registrados na Colômbia. Para maximizar a cobertura em automóveis, SUVs, picapes, caminhões e motocicletas, este endpoint conecta **duas fontes oficiais complementares**:
 
 1. **Resolução Primária (Índice Direto Placa-Código)**: Resolve a placa diretamente quando há um código Fasecolda associado.
 2. **Resolução Secundária (Cruzamento de Especificações Técnicas entre Fontes)**: Quando a placa não possui código direto, a Verifik consulta as especificações técnicas verificadas (`brand`, `line`, `cylinderCapacity`, `year`, `vehicleClass`) em um registro oficial secundário e as cruza com o catálogo Fasecolda (`matchSource: "runt_fallback"`), retornando `matchConfidence`, `matchNote`, `matchDetails` e `runtVehicle`.
+
+### Notes
+
+- **Cobertura de Dupla Fonte (Carros e Motos)**: Combina o índice direto por placa e o cruzamento de especificações técnicas oficiais com o catálogo Fasecolda (`matchSource: "runt_fallback"`).
+- **Fórmula de Confiança (`matchConfidence` e `matchDetails`)**: Calculada como `0.55 * textScore + 0.25 * ccScore + 0.20 * yearScore` (mínimo `0.60`), detalhando as deduções em `matchDetails.penalties`.
+- **Unidades de Avaliação**: `valueModel` contém os valores históricos por ano de modelo e `bcpp` indica o preço comercial base em Pesos Colombianos (COP).
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
 
 ### Endpoint
 
@@ -19,291 +288,6 @@ A API de Valores de Veículos por Placa Fasecolda da Verifik recupera avaliaçõ
 GET https://api.verifik.co/v2/co/fasecolda/values-by-plate
 ```
 
-O serviço Fasecolda de valores fornece informações detalhadas sobre veículos registrados na Colômbia: `code`, `marke`, `line1`, `line2`, `line3`, `class`, `year`, `bcpp`, `valueModel`, `cylinderCapacity`, `fuel` e `matchDetails` quando resolvido por cruzamento entre fontes.
+- Query params: `plate`
 
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `plate` | string | Yes | Placa colombiana de veículo ou motocicleta. Espaços, hífens e pontos são removidos automaticamente. | `ABC123` |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/fasecolda/values-by-plate", {
-  params: { plate: "ABC123" },
-  headers: { 
-    Accept: "application/json", 
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` 
-  },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/fasecolda/values-by-plate"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200 (Correspondência Direta)">
-
-```json
-{
-  "data": {
-    "absShow": "NO",
-    "airbags": "0",
-    "airconditioningShow": "SI",
-    "axles": "2",
-    "bcpp": "64200",
-    "brakes": "DISCO/TAMBOR",
-    "capacityLoad": "0",
-    "capacityPassengers": "5",
-    "category": "LIVIANO PASAJEROS",
-    "class": "AUTOMOVIL",
-    "code": "08001151",
-    "country": "COL",
-    "cylinderCapacity": "1598",
-    "doors": "5",
-    "electricChairs": "0",
-    "electricGlasses": "0",
-    "electricMirrors": "0",
-    "explorersShow": "NO",
-    "foodSystem": "NO APLICA",
-    "fuel": "GASOLINA",
-    "groupUpdate": "1",
-    "homoloCode": "08001151",
-    "importedShow": "NO",
-    "line1": "SANDERO [FL]",
-    "line2": "AUTHENTIQUE",
-    "line3": "MT 1600CC 8V AA",
-    "long": "4057",
-    "marke": "RENAULT",
-    "novelty": "A",
-    "observation": "",
-    "plate": "ABC123",
-    "power": "90",
-    "rearSuspension": "NO APLICA",
-    "reverseCameraShow": "NO",
-    "segmentCylinder": "L",
-    "segmentSize": "B",
-    "sensorsShow": "NO",
-    "service": "PARTICULAR",
-    "sunroofShow": "NO",
-    "tachometer": "NO APLICA",
-    "traction": "DELANTERA",
-    "transmission": "4X2",
-    "typeAddress": "HIDRÁULICA",
-    "typeAirConditioning": "MANUAL",
-    "typeBox": "MECANICA",
-    "typeHeadlights": "HALOGENO",
-    "typology": "HATCHBACK",
-    "upholsteryLeatherShow": "NO",
-    "valueModel": [
-      {
-        "modelo": "2016",
-        "valor": 34500,
-        "estado": "USADO",
-        "modeloId": 47,
-        "idEstado": 1
-      },
-      {
-        "modelo": "2015",
-        "valor": 32800,
-        "estado": "USADO",
-        "modeloId": 46,
-        "idEstado": 1
-      }
-    ],
-    "weight": "1108",
-    "year": "2016"
-  },
-  "signature": {
-    "message": "Certified by Verifik.co",
-    "dateTime": "October 20, 2026 2:20 PM"
-  },
-  "id": "mhlt7"
-}
-```
-
-  </TabItem>
-  <TabItem value="200-cross-source" label="200 (Cruzamento entre Fontes)">
-
-```json
-{
-  "data": {
-    "absShow": "SI",
-    "airbags": "2",
-    "airconditioningShow": "SI",
-    "axles": "2",
-    "bcpp": "91500",
-    "brakes": "DISCO/TAMBOR",
-    "capacityLoad": "0",
-    "capacityPassengers": "5",
-    "category": "LIVIANOS PASAJEROS",
-    "class": "AUTOMOVIL",
-    "code": "06433106",
-    "country": "MEXICO",
-    "cylinderCapacity": "1598",
-    "doors": "4",
-    "electricChairs": "0",
-    "electricGlasses": "4",
-    "electricMirrors": "2",
-    "explorersShow": "SI",
-    "foodSystem": "INYECCION ELECTRONICA",
-    "fuel": "GASOLINA",
-    "groupUpdate": "L",
-    "homoloCode": "06433106",
-    "importedShow": "SI",
-    "line1": "VERSA [FL]",
-    "line2": "ADVANCE",
-    "line3": "AT 1600CC 2AB ABS",
-    "long": "4492",
-    "marke": "NISSAN",
-    "matchConfidence": "0.76",
-    "matchDetails": {
-      "ccPoints": "0.25/0.25",
-      "ccScore": "1",
-      "extraGuideTokens": [
-        "ADVANCE",
-        "AT",
-        "1600",
-        "2",
-        "AB",
-        "ABS"
-      ],
-      "formula": "0.55 * textScore + 0.25 * ccScore + 0.20 * yearScore",
-      "guideReferenceTokens": [
-        "VERSA",
-        "ADVANCE",
-        "AT",
-        "1600",
-        "2",
-        "AB",
-        "ABS"
-      ],
-      "matchedTokens": [
-        "VERSA"
-      ],
-      "penalties": [
-        "-0.24 on line/trim text: registered vehicle line \"VERSA\" matched (VERSA), while the valuation catalog reference includes additional trim/spec tokens (ADVANCE, AT, 1600, 2, AB, ABS) not specified in the base vehicle record."
-      ],
-      "runtLineTokens": [
-        "VERSA"
-      ],
-      "textPoints": "0.31/0.55",
-      "textScore": "0.57",
-      "unmatchedRuntTokens": [],
-      "yearPoints": "0.20/0.20",
-      "yearScore": "1"
-    },
-    "matchNote": "Cross-source specification match: brand, line, cylinder capacity, model year, and vehicle class were verified from official vehicle records and matched to the closest Fasecolda valuation catalog reference. Score 0.76/1.00 (-0.24 on line/trim text: registered vehicle line \"VERSA\" matched (VERSA), while the valuation catalog reference includes additional trim/spec tokens (ADVANCE, AT, 1600, 2, AB, ABS) not specified in the base vehicle record.)",
-    "matchSource": "runt_fallback",
-    "novelty": "M",
-    "observation": "Ninguna",
-    "plate": "ABC123",
-    "power": "106",
-    "rearSuspension": "EJE RIGIDO",
-    "reverseCameraShow": "SI",
-    "runtVehicle": {
-      "brand": "NISSAN",
-      "cylinderCapacity": "1598",
-      "line": "VERSA",
-      "vehicleClass": "AUTOMOVIL",
-      "year": "2016"
-    },
-    "segmentCylinder": "1500 A 2000 CC",
-    "segmentSize": "MEDIANO",
-    "sensorsShow": "SI",
-    "service": "PARTICULAR",
-    "sunroofShow": "NO",
-    "tachometer": "SI",
-    "traction": "DELANTERA",
-    "transmission": "4X2",
-    "typeAddress": "ELECTRICA",
-    "typeAirConditioning": "MANUAL",
-    "typeBox": "AUTOMATICA",
-    "typeHeadlights": "HALOGENO",
-    "typology": "SEDAN",
-    "upholsteryLeatherShow": "NO",
-    "valueModel": [
-      {
-        "id": "891204",
-        "modelo": "2016",
-        "valor": "43800"
-      }
-    ],
-    "weight": "1077",
-    "year": "2016"
-  },
-  "signature": {
-    "message": "Certified by Verifik.co",
-    "dateTime": "October 20, 2026 2:20 PM"
-  },
-  "id": "k9p2x"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="422" label="422">
-
-```json
-{
-  "code": "UnprocessableEntity",
-  "message": "invalid_plate_format"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing plate"
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Notes
-
-- **Cobertura de Dupla Fonte (Carros e Motos)**: Combina o índice direto por placa e o cruzamento de especificações técnicas oficiais com o catálogo Fasecolda (`matchSource: "runt_fallback"`).
-- **Fórmula de Confiança (`matchConfidence` e `matchDetails`)**: Calculada como `0.55 * textScore + 0.25 * ccScore + 0.20 * yearScore` (mínimo `0.60`), detalhando as deduções em `matchDetails.penalties`.
-- **Unidades de Avaliação**: `valueModel` contém os valores históricos por ano de modelo e `bcpp` indica o preço comercial base em Pesos Colombianos (COP).
+</details>

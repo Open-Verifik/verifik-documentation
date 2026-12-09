@@ -3,7 +3,11 @@ id: costa-rica
 title: Ciudadano costarricense (CCCR)
 description: "Verificación de cédula nacional (CCCR): GET /v2/cr/cedula con documentType y documentNumber para KYC y prevención de fraude."
 slug: /identidad/costa-rica
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,12 +23,118 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Verificación de identidad en Costa Rica
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/cr/cedula"
+	title="Ciudadano costarricense (CCCR)"
+	summary="Este endpoint verifica la CCCR (*Cédula de Identidad Costarricense*) frente a fuentes oficiales. Envía documentType con valor CCCR y el documentNumber (cédula sin espacios) en una solicitud GET; la respuesta incluye nombres estructurados para KYC, onboarding y control de fraude."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Tipo de documento. Valor permitido: CCCR.",
+			"example": "CCCR"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Número de cédula sin espacios.",
+			"example": "010000001"
+		}
+	]}
+	sampleQuery={{"documentType":"CCCR","documentNumber":"010000001"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CCCR",
+					"documentNumber": "010000001",
+					"firstName": "MARIA ELENA",
+					"lastName": "LOPEZ GARCIA",
+					"fullName": "MARIA ELENA LOPEZ GARCIA"
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "July 27, 2026 3:00 PM"
+				}
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200 (Requiere Renovación)",
+			"body": {
+				"data": {
+					"documentType": "CCCR",
+					"documentNumber": "020000002",
+					"status": "requires_renewal",
+					"expired": true,
+					"message": {
+						"es": "La fecha de vencimiento de su última solicitud, es menor a doce meses, por lo que debe renovar su documento en las oficinas del TSE",
+						"en": "The expiration date on file for this citizen's last request is less than twelve months away, so the document must be renewed in person at a TSE office."
+					}
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "July 27, 2026 3:00 PM"
+				}
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-2",
+			"label": "400",
+			"body": {
+				"message": "Invalid document number",
+				"code": "INVALID_DOCUMENT"
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401",
+			"body": {
+				"message": "Authentication required",
+				"code": "UNAUTHORIZED"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 La API de Verificación de Identidad de Verifik te ayuda a autenticar ciudadanos costarricenses usando datos oficiales del gobierno. Está diseñada para agilizar tus procesos de KYC (Conozca a su Cliente), prevenir fraudes y asegurar el cumplimiento normativo sin complicaciones.
 
@@ -40,174 +150,6 @@ Nuestra API se conecta directamente con registros oficiales para validar:
 Al verificar estos detalles, puedes tener la certeza de que la persona con la que tratas es real y posee un documento válido, reduciendo significativamente el riesgo de suplantación y fraude.
 
 ## Referencia de API
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/cr/cedula
-```
-
-Este endpoint verifica la **CCCR** (*Cédula de Identidad Costarricense*) frente a fuentes oficiales. Envía **`documentType`** con valor `CCCR` y el **`documentNumber`** (cédula sin espacios) en una solicitud GET; la respuesta incluye nombres estructurados para **KYC**, onboarding y control de fraude.
-
-### Encabezados
-
-| Nombre          | Valor              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parámetros
-
-| Nombre           | Tipo    | Requerido | Descripción                                    |
-| -------------- | ------- | -------- | ---------------------------------------------- |
-| `documentType` | string  | Sí      | Tipo de documento. Valor permitido: `CCCR`. |
-| `documentNumber` | string | Sí      | Número de cédula sin espacios. |
-
-Los clientes de sandbox pueden usar los números de documento `010000001`–`010000010` (canónico `10000001`–`10000010`) para perfiles de demostración estables; `090040401` devuelve 404; `090040402` devuelve la respuesta de "requiere renovación" que se muestra a continuación.
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/cr/cedula", {
-  params: { documentType: "CCCR", documentNumber: "010000001" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/cr/cedula");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentType" => "CCCR",
-    "documentNumber" => "010000001"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/cr/cedula?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/cr/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CCCR", "documentNumber": "010000001"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/cr/cedula?documentType=CCCR&documentNumber=010000001"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
-}
-```
-
-  </TabItem>
- </Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "documentType": "CCCR",
-    "documentNumber": "010000001",
-    "firstName": "MARIA ELENA",
-    "lastName": "LOPEZ GARCIA",
-    "fullName": "MARIA ELENA LOPEZ GARCIA"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "July 27, 2026 3:00 PM"}
-}
-```
-
-  </TabItem>
-  <TabItem value="200-renewal" label="200 (Requiere Renovación)">
-
-```json
-{
-  "data": {
-    "documentType": "CCCR",
-    "documentNumber": "020000002",
-    "status": "requires_renewal",
-    "expired": true,
-    "message": {
-      "es": "La fecha de vencimiento de su última solicitud, es menor a doce meses, por lo que debe renovar su documento en las oficinas del TSE",
-      "en": "The expiration date on file for this citizen's last request is less than twelve months away, so the document must be renewed in person at a TSE office."
-    }
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "July 27, 2026 3:00 PM"}
-}
-```
-
-  </TabItem>
-  <TabItem value="400" label="400">
-
-```json
-{
-  "message": "Invalid document number",
-  "code": "INVALID_DOCUMENT"
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-    "code": "InternalServerError",
-    "message": "Server error."
-}
-```
-
-  </TabItem>
- </Tabs>
 
 ### Notas
 
@@ -245,3 +187,15 @@ Nuestro servicio está monitoreado 24/7 para disponibilidad y ofrece controles d
 Verifik es una plataforma líder en verificación de identidad, cumplimiento y prevención de fraude en América Latina.
 Nuestras APIs automatizan procesos de KYC, KYB, AML y validación biométrica, conectando empresas con fuentes oficiales de datos en Colombia, México, Perú, Chile, Uruguay, Argentina, Brasil, Costa Rica y más allá.
 
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cr/cedula
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

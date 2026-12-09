@@ -3,63 +3,34 @@
 > Verifik 経由でナンバープレート（matrícula）によりスペインの車両登録データを照会します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/spain/
 
-## API リファレンス
+### Endpoint
 
-### エンドポイント
-
-```
-https://api.verifik.co/v2/es/vehicle
-```
+**GET** `https://api.verifik.co/v2/es/vehicle`
 
 スペインのナンバープレートに対する車両情報を返します。該当する場合、メーカー、モデル、年式、車両種別などのフィールドが含まれます。
 
-### ヘッダー
+### Headers
 
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### パラメーター
+### Query Parameters
 
-| 名前    | 型     | 必須 | 説明                                 |
-| ------- | ------ | ---- | ------------------------------------ |
-| `plate` | string | はい | 照会するナンバープレート（スペース不可）。 |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 照会するナンバープレート（スペース不可）。 Example: `5684CCD`. |
 
-### リクエスト
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/es/vehicle",
-  params: { plate: "5684CCD" },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "plate": "5684CCD"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/es/vehicle?plate=5684CCD" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200
 
@@ -103,3 +74,13 @@ curl -X GET "https://api.verifik.co/v2/es/vehicle?plate=5684CCD" \
 - **保険と引受**: ナンバープレートから車両属性を確認します。
 - **マーケットプレイスと物流**: フリートや出品中の車両を検証します。
 - **コンプライアンス**: スペインで登録された車両に紐づくチェックを支援します。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/es/vehicle
+```
+
+- Query params: `plate`

@@ -1,0 +1,92 @@
+---
+id: create-a-document-validation
+title: Créer une Document Validation
+description: Créez un nouvel enregistrement Document Validation autonome via POST /v2/document-validations.
+slug: /resources/create-a-document-validation
+hide_table_of_contents: true
+keywords:
+  - POST /v2/document-validations
+  - v2/document-validations
+  - créer document validation
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Créer une Document Validation
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/document-validations"
+	title="Créer une Document Validation"
+	summary="Crée directement un enregistrement Document Validation sous votre compte client avec documentType, documentNumber, URL d'image et métadonnées webhook/redirect facultatives."
+	badges={[
+		{ label: "Création directe serveur à serveur", tone: "info" },
+		{ label: "Support Webhook et Redirect", tone: "success" },
+	]}
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "Encodage du corps de la requête." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "JWT client disposant de la permission smartEnrollScan:create ou smartBusinessProjects:create." },
+	]}
+	bodyParams={[
+		{ name: "documentType", type: "string", required: true, example: "CC", description: "Code du type de document (par exemple CC, DNI, INE, PA)." },
+		{ name: "documentNumber", type: "string", required: false, example: "1234567890", description: "Numéro de document associé à la validation." },
+		{ name: "type", type: "string", required: false, default: "validation", enum: ["validation", "login", "signup", "ocr", "demo"], example: "validation", description: "Type de flux de validation." },
+		{ name: "url", type: "string", required: false, example: "https://storage.verifik.co/docs/front.jpg", description: "URL HTTPS facultative de l'image du document." },
+		{ name: "redirectUrl", type: "string", required: false, example: "https://example.com/kyc/complete", description: "URL de redirection facultative après validation." },
+		{ name: "webhookUrl", type: "string", required: false, example: "https://example.com/webhooks/verifik", description: "URL de rappel webhook facultative." },
+		{ name: "requires2FA", type: "boolean", required: false, default: false, description: "Indique si l'authentification à deux facteurs est requise." },
+	]}
+	sampleBody={{
+		documentType: "CC",
+		documentNumber: "1234567890",
+		type: "validation",
+		redirectUrl: "https://example.com/kyc/complete",
+		webhookUrl: "https://example.com/webhooks/verifik",
+		requires2FA: false,
+	}}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Enregistrement Document Validation nouvellement créé.",
+			body: {
+				data: {
+					_id: "67a2b3c4d5e6f7a8b9c0d1e2",
+					client: "68f18d25aafc7dbd2a0bd416",
+					documentType: "CC",
+					documentNumber: "1234567890",
+					type: "validation",
+					status: "ASSESSING",
+					requires2FA: false,
+					redirectUrl: "https://example.com/kyc/complete",
+					webhookUrl: "https://example.com/webhooks/verifik",
+					createdAt: "2026-12-09T14:00:00.000Z",
+					updatedAt: "2026-12-09T14:00:00.000Z",
+				},
+			},
+		},
+		{ status: 401, id: "401", label: "401 Unauthorized", body: { code: "UNAUTHORIZED", message: "Authentication required" } },
+		{ status: 409, id: "409", label: "409 MissingParameter", body: { code: "MissingParameter", message: "Missing required fields" } },
+	]}
+/>
+
+## Endpoints associés
+
+- Pour lancer une vérification officielle du nom sur une validation existante, utilisez [Valider le nom et le registre](/verifik-fr/resources/create-a-name-validation).
+- Consultez [Vue d'ensemble Document Validations](/verifik-fr/resources/document-validations) pour l'ensemble du cycle de vie CRUD.
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/document-validations
+```
+
+- En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Paramètres du corps : `documentType`, `documentNumber`, `type` (`validation` | `login` | `signup` | `ocr` | `demo`), `url`, `redirectUrl`, `webhookUrl`, `requires2FA`.
+
+</details>

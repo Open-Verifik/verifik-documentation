@@ -1,225 +1,89 @@
 # Lista de Validaciones de Correo Electrónico
 
 > Obtén un listado de todas las validaciones de email con filtrado y paginación opcionales
-
 > Canonical docs: https://docs.verifik.co/verifik-es/resources/validaciones-de-correo-electronico/lista-de-validaciones-de-correo-electronico/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/email-validations
-```
+**GET** `https://api.verifik.co/v2/email-validations`
 
 Este servicio recupera un listado de todas las validaciones de email con filtrado y paginación opcionales. Puedes filtrar por proyecto, estado, tipo y otros parámetros para encontrar validaciones específicas.
 
-### Encabezados
+### Headers
 
-#### `Content-Type`
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-**Tipo:** String
-**Requerido:** Sí
-**Valor:** `application/json`
+### Query Parameters
 
-#### `Authorization`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `page` | `Number` | No | — | Requerido: No Número de página para la paginación (por defecto: 1). |
+| `limit` | `Number` | No | — | Requerido: No Cantidad de registros por página (por defecto: 10, máx.: 100). |
+| `project` | `String` | No | — | Requerido: No Filtra por ID de proyecto. |
+| `status` | `String` | No | — | Requerido: No Filtra por estado: new, sent, validated, expired, failed. |
+| `type` | `String` | No | — | Requerido: No Filtra por tipo: validation, login, onboarding, oneTimeLink. |
+| `email` | `String` | No | — | Requerido: No Filtra por dirección de email. |
 
-**Tipo:** String
-**Requerido:** Sí
-**Valor:** `Bearer {YOUR_ACCESS_TOKEN}`
+### Example Query
 
-### Parámetros de Consulta
-
-#### `page`
-
-**Tipo:** Number
-**Requerido:** No
-
-Número de página para la paginación (por defecto: 1).
-
-#### `limit`
-
-**Tipo:** Number
-**Requerido:** No
-
-Cantidad de registros por página (por defecto: 10, máx.: 100).
-
-#### `project`
-
-**Tipo:** String
-**Requerido:** No
-
-Filtra por ID de proyecto.
-
-#### `status`
-
-**Tipo:** String
-**Requerido:** No
-
-Filtra por estado: `new`, `sent`, `validated`, `expired`, `failed`.
-
-#### `type`
-
-**Tipo:** String
-**Requerido:** No
-
-Filtra por tipo: `validation`, `login`, `onboarding`, `oneTimeLink`.
-
-#### `email`
-
-**Tipo:** String
-**Requerido:** No
-
-Filtra por dirección de email.
-
-#### `populates[]`
-
-**Tipo:** String
-**Requerido:** No
-
-Arreglo opcional de datos relacionados a incluir. Opciones disponibles: `client`, `project`, `projectFlow`.
-
-### Solicitud
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const options = {
-    method: "GET",
-    url: "https://api.verifik.co/v2/email-validations",
-    params: {
-        page: 1,
-        limit: 10,
-        status: "validated",
-        type: "validation",
-        "populates[]": ["client", "project"],
-    },
-    headers: {
-        "Content-Type": "application/json",
-        Authorization: "Bearer <your_token>",
-    },
-};
-
-try {
-    const { data } = await axios.request(options);
-    console.log(data);
-} catch (error) {
-    console.error(error);
-}
-```
-
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-}
-
-conn.request("GET", "/v2/email-validations?page=1&limit=10&status=validated&type=validation&populates[]=client&populates[]=project", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/email-validations', [
-  'headers' => [
-    'Content-Type' => 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ],
-  'query' => [
-    'page' => 1,
-    'limit' => 10,
-    'status' => 'validated',
-    'type' => 'validation',
-    'populates[]' => ['client', 'project']
+```json
+{
+  "page": 1,
+  "limit": 10,
+  "status": "validated",
+  "type": "validation",
+  "populates[]": [
+    "client",
+    "project"
   ]
-]);
-
-echo $response->getBody();
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"fmt"
-	"io"
-	"net/http"
-)
-
-func main() {
-	url := "https://api.verifik.co/v2/email-validations?page=1&limit=10&status=validated&type=validation&populates[]=client&populates[]=project"
-
-	req, _ := http.NewRequest("GET", url, nil)
-	req.Header.Add("Content-Type", "application/json")
-	req.Header.Add("Authorization", "Bearer <your_token>")
-
-	client := &http.Client{}
-	res, _ := client.Do(req)
-	defer res.Body.Close()
-
-	body, _ := io.ReadAll(res.Body)
-	fmt.Println(string(body))
 }
 ```
 
-### Respuesta
+### Sample Responses
 
 #### 200
 
 ```json
 {
-    "success": true,
-    "data": [
-        {
-            "_id": "email_validation_123456789",
-            "client": {
-                "_id": "client_123456789",
-                "name": "Example Client",
-                "email": "client@example.com"
-            },
-            "project": {
-                "_id": "project_123456789",
-                "name": "Example Project",
-                "description": "Example project description"
-            },
-            "status": "validated",
-            "email": "user@example.com",
-            "type": "validation",
-            "validationMethod": "verificationCode",
-            "expiresAt": "2024-01-15T11:30:00Z",
-            "attempts": 1,
-            "maxAttempts": 3,
-            "createdAt": "2024-01-15T10:30:00Z",
-            "updatedAt": "2024-01-15T10:32:00Z",
-            "validatedAt": "2024-01-15T10:32:00Z"
-        }
-    ],
-    "pagination": {
-        "page": 1,
-        "limit": 10,
-        "total": 1,
-        "pages": 1
-    },
-    "signature": {
-        "dateTime": "April 11, 2023 12:25 PM",
-        "message": "Certified by Verifik.co"
+  "success": true,
+  "data": [
+    {
+      "_id": "email_validation_123456789",
+      "client": {
+        "_id": "client_123456789",
+        "name": "Example Client",
+        "email": "client@example.com"
+      },
+      "project": {
+        "_id": "project_123456789",
+        "name": "Example Project",
+        "description": "Example project description"
+      },
+      "status": "validated",
+      "email": "user@example.com",
+      "type": "validation",
+      "validationMethod": "verificationCode",
+      "expiresAt": "2024-01-15T11:30:00Z",
+      "attempts": 1,
+      "maxAttempts": 3,
+      "createdAt": "2024-01-15T10:30:00Z",
+      "updatedAt": "2024-01-15T10:32:00Z",
+      "validatedAt": "2024-01-15T10:32:00Z"
     }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 10,
+    "total": 1,
+    "pages": 1
+  },
+  "signature": {
+    "dateTime": "April 11, 2023 12:25 PM",
+    "message": "Certified by Verifik.co"
+  }
 }
 ```
 
@@ -227,9 +91,9 @@ func main() {
 
 ```json
 {
-    "success": false,
-    "error": "Invalid query parameters",
-    "code": "INVALID_PARAMETERS"
+  "success": false,
+  "error": "Invalid query parameters",
+  "code": "INVALID_PARAMETERS"
 }
 ```
 
@@ -242,3 +106,13 @@ func main() {
 -   **Múltiples estados**: Filtra por estado (new, sent, validated, expired, failed)
 -   **Múltiples lenguajes**: Soporte para JavaScript, Python, PHP y Swift
 -   **Información detallada**: Incluye intentos, límites y marcas de tiempo de validación
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/email-validations
+```
+
+- Query params: `page`, `limit`, `project`, `status`, `type`, `email`

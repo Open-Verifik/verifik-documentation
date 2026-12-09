@@ -4,6 +4,7 @@ title: "Colombie — Licence d'administration des entreprises (CPAE)"
 description: "Consulte la carte professionnelle d'administration des entreprises au CPAE par numéro d'identité."
 sidebar_label: "🇨🇴 Colombie — Licence CPAE"
 slug: "/identity/colombia-cpae-license"
+hide_table_of_contents: true
 keywords:
   - "v2/co/cpae"
   - "/v2/co/cpae"
@@ -13,10 +14,106 @@ keywords:
   - "colombia_api_cpae"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Colombie — Licence d'administration des entreprises (CPAE)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/cpae"
+	title="Colombie — Licence d'administration des entreprises (CPAE)"
+	summary="La réponse contient fullName, profession, entity, status, isRegistered et isActive. Un numéro inconnu est un 404 NotFound."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Format de la requête"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Format de la réponse"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <votretoken>",
+			"required": true,
+			"description": "JWT client"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Numéro d'identité colombien, 5 à 15 caractères. documentType peut valoir CC, CE, TI, PEP ou PPT.",
+			"example": "80123456"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"52987654"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Enregistrement trouvé)",
+			"body": {
+				"data": {
+					"documentType": "CC",
+					"documentNumber": "52987654",
+					"fullName": "CARLOS RUIZ",
+					"profession": "ADMINISTRACION DE EMPRESAS",
+					"entity": "CONSEJO PROFESIONAL DE ADMINISTRACION DE EMPRESAS (CPAE)",
+					"status": "VIGENTE",
+					"isRegistered": true,
+					"isActive": true
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (Paramètre manquant)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "\"documentNumber\" is required"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404 (Introuvable)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (Non autorisé)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (Source indisponible)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official source is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 La consultation de **licence CPAE** lit le Consejo Profesional de Administración de Empresas. `documentNumber` est obligatoire. `documentType` facultatif accepte `CC`, `CE`, `TI`, `PEP` ou `PPT`. Un résultat renvoie le nom, la profession et si la carte est enregistrée et active.
 
@@ -35,162 +132,6 @@ La consultation de **licence CPAE** lit le Consejo Profesional de Administració
 ---
 
 ## Référence de l'API
-
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/co/cpae
-```
-
-La réponse contient `fullName`, `profession`, `entity`, `status`, `isRegistered` et `isActive`. Un numéro inconnu est un 404 `NotFound`.
-
-### Headers
-
-| Nom | Valeur | Description |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | Format de la requête |
-| Accept | `application/json` | Format de la réponse |
-| Authorization | `Bearer <votre_token>` | JWT client |
-
-### Parameters
-
-| Nom | Type | Requis | Exemple | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Oui** | `80123456` | Numéro d'identité colombien, 5 à 15 caractères. `documentType` peut valoir `CC`, `CE`, `TI`, `PEP` ou `PPT`. |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/cpae",
-  params: {
-    documentType: "CC",
-    documentNumber: "52987654",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/cpae"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "CC",
-    "documentNumber": "52987654",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/cpae?documentType=CC&documentNumber=52987654" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (Enregistrement trouvé)">
-
-```json
-{
-  "data": {
-    "documentType": "CC",
-    "documentNumber": "52987654",
-    "fullName": "CARLOS RUIZ",
-    "profession": "ADMINISTRACION DE EMPRESAS",
-    "entity": "CONSEJO PROFESIONAL DE ADMINISTRACION DE EMPRESAS (CPAE)",
-    "status": "VIGENTE",
-    "isRegistered": true,
-    "isActive": true
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Paramètre manquant)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "\"documentNumber\" is required"
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404 (Introuvable)">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (Non autorisé)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (Source indisponible)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official source is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### Notes
 
@@ -212,3 +153,16 @@ curl -X GET "https://api.verifik.co/v2/co/cpae?documentType=CC&documentNumber=52
 | Valeur inconnue | `documentNumber: "000000000"` | 404 NotFound si le CPAE n'a pas de carte. |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cpae
+```
+
+- Query params: `documentNumber`
+
+</details>

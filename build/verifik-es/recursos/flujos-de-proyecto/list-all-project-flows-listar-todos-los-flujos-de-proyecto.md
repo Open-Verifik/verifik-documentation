@@ -1,67 +1,42 @@
 # Listar Todos los Flujos de Proyecto
 
+> Recupera una lista de todos los flujos de proyecto con filtrado y paginación opcionales
 > Canonical docs: https://docs.verifik.co/verifik-es/recursos/flujos-de-proyecto/list-all-project-flows-listar-todos-los-flujos-de-proyecto/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v3/project-flows
-```
+**GET** `https://api.verifik.co/v3/project-flows`
 
 Recupera una lista de todos los flujos de proyecto con filtrado y paginación opcionales.
 
-### Encabezados
+### Headers
 
-| Nombre | Valor |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros de Consulta
+### Query Parameters
 
-| Nombre | Tipo | Requerido | Descripción |
-| --- | --- | --- | --- |
-| `page` | number | No | Número de página para paginación |
-| `perPage` | number | No | Número de registros por página |
-| `type` | string | No | Filtrar por tipo: `onboarding` o `login` |
-| `status` | string | No | Filtrar por estado: `draft`, `active`, `paused`, `deleted` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `page` | `number` | No | — | Número de página para paginación Example: `1`. |
+| `perPage` | `number` | No | — | Número de registros por página Example: `20`. |
+| `type` | `string` | No | — | Filtrar por tipo: onboarding o login |
+| `status` | `string` | No | — | Filtrar por estado: draft, active, paused, deleted |
 
-### Ejemplo de Solicitud
+### Example Query
 
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const res = await fetch("https://api.verifik.co/v3/project-flows?page=1&perPage=20", {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-  });
-  console.log(await res.json());
+```json
+{
+  "page": 1,
+  "perPage": 20
 }
-
-run();
 ```
 
-#### Python
+### Sample Responses
 
-```python
-import os, requests
-
-url = "https://api.verifik.co/v3/project-flows"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
-}
-params = {"page": 1, "perPage": 20}
-r = requests.get(url, params=params, headers=headers)
-print(r.json())
-```
-
-### Ejemplo de Respuesta
+#### 200
 
 ```json
 {
@@ -84,3 +59,13 @@ print(r.json())
   }
 }
 ```
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/project-flows
+```
+
+- Query params: `page`, `perPage`, `type`, `status`

@@ -12,7 +12,7 @@
 当你不希望 HTTP 客户端等待慢查询时，使用 `type=queue`：
 
 - 稍后通过 webhook 或邮件处理结果。
-- 在 [ai.verifik.co](https://ai.verifik.co) 打开批次并查看仪表盘。
+- 在 [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch) 打开批次并查看仪表盘。
 - 在 [api.verifik.co](https://api.verifik.co) 轮询 `GET /v2/smart-batches/:id`。
 
 需要在同一响应中拿到身份载荷时，使用 sync（省略 `type`，或发送 `type=sync`）。
@@ -223,7 +223,7 @@ print(response.status_code, response.json())
 | 字段 | 含义 |
 | --- | --- |
 | `status` | 成功入队时始终为 `queued` |
-| `batchId` | Smart Batch id。在 [ai.verifik.co](https://ai.verifik.co) 打开或轮询 Node |
+| `batchId` | Smart Batch id。在 [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch) 打开或轮询 Node |
 | `rowIndex` | 该批次中的行（单行 API 调用使用 `0`） |
 | `attemptCount` | 已记录的尝试次数（入队时为 `0`） |
 
@@ -250,13 +250,13 @@ Queue keys：
 
 ### Webhook 或邮件
 
-在 [ai.verifik.co](https://ai.verifik.co) 的批处理配置上设置 **Webhook URL** 和 **完成时发送邮件**（创建向导 → 检查并创建，或编辑配置）。它们不是查询参数。
+在 [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch) 的批处理配置上设置 **Webhook URL** 和 **完成时发送邮件**（创建向导 → 检查并创建，或编辑配置）。它们不是查询参数。
 
 Smart Monitor 的 webhook 列表和详情会显示关联了哪些批处理配置。
 
 ### Smart-Agent 仪表盘
 
-打开 [https://ai.verifik.co](https://ai.verifik.co)，进入批次（`202` 中的 `batchId`），查看状态、尝试、每行费用和关联 webhook。
+打开 [ai.verifik.co/smart-reports/batch](https://ai.verifik.co/smart-reports/batch)，进入批次（`202` 中的 `batchId`），查看状态、尝试、每行费用和关联 webhook。
 
 你也可以先创建配置（运行模式 **Async**），再从 API 入队，让行落到该配方上。
 

@@ -3,37 +3,68 @@ id: verificacion-antecedentes-fbi-correcto
 title: Verificación de Antecedentes FBI
 description: El servicio de verificación de antecedentes del FBI permite a los desarrolladores verificar si una persona o documento aparece en la base de datos del FBI. Al proporcionar el tipo de documento y número de documento, o el nombre completo, los usuarios pueden recuperar información sobre el individuo, incluyendo su nombre completo, primer nombre y apellido, si se encuentra una coincidencia.
 slug: /verificacion-de-antecedentes/internacional/verificacion-de-antecedentes-del-fbi
+hide_table_of_contents: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Verificación de Antecedentes FBI
 
-### Endpoint
-
-```
-https://api.verifik.co/v2/fbi
-```
-
-El servicio de verificación de antecedentes del FBI permite a los desarrolladores verificar si una persona o documento aparece en la base de datos del FBI. Al proporcionar el tipo de documento y número de documento, o el nombre completo, los usuarios pueden recuperar información sobre el individuo, incluyendo su nombre completo, primer nombre y apellido, si se encuentra una coincidencia.
-
-Este servicio es ideal para verificar la autenticidad de documentos y realizar verificaciones detalladas de identidad como parte de procesos de cumplimiento, seguridad o regulatorios.
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/fbi"
+	title="Verificación de Antecedentes FBI"
+	summary="El servicio de verificación de antecedentes del FBI permite a los desarrolladores verificar si una persona o documento aparece en la base de datos del FBI. Al proporcionar el tipo de documento y número de documento, o el nombre completo, los usuarios pueden recuperar información sobre el individuo, incluyendo su nombre completo, primer…"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"80251972"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CC",
+					"documentNumber": "80251972",
+					"fullName": "WILVER VILLEGAS PALOMINO",
+					"firstName": "WILVER",
+					"lastName": "VILLEGAS PALOMINO",
+					"arrayName": [
+						"WILVER",
+						"VILLEGAS",
+						"PALOMINO"
+					],
+					"foundInFBI": true,
+					"urlFBI": "https://www.fbi.gov/wanted/cei/wilver-villegas-palomino-"
+				},
+				"signature": {
+					"dateTime": "June 28, 2022 12:36 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		}
+	]}
+/>
 
 ### Casos de Uso
 
 - **Verificación de Identidad:** Asegurar que los documentos presentados por individuos sean válidos y consistentes con los registros del FBI.
 - **Cumplimiento:** Cumplir con los requisitos regulatorios mediante la realización de verificaciones exhaustivas de antecedentes en individuos involucrados en transacciones sensibles.
 - **Prevención de Fraude:** Proteger su negocio verificando las identidades de los individuos antes de establecer relaciones o procesar operaciones críticas.
-
-### Headers
-
-| Nombre         | Valor              |
-| -------------- | ------------------ |
-| Content-Type   | `application/json` |
-| Authorization  | `Bearer <token>`   |
-
-### Parámetros
 
 #### Consulta por Documento
 
@@ -48,62 +79,13 @@ Este servicio es ideal para verificar la autenticidad de documentos y realizar v
 | ------------ | ------ | --------- | --------------------------------------------------------------------------- |
 | `fullName`   | string | No        | En lugar de documentType y documentNumber, puede pasar el nombre directamente de la persona/empresa. |
 
-### Solicitud
+<details>
+<summary>Referencia Markdown en texto plano</summary>
 
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
+### Endpoint
 
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/fbi',
-  params: {documentType: 'CC', documentNumber: '80251972'},
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'jwt <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
+```
+GET https://api.verifik.co/v2/fbi
 ```
 
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "documentType": "CC",
-    "documentNumber": "80251972",
-    "fullName": "WILVER VILLEGAS PALOMINO",
-    "firstName": "WILVER",
-    "lastName": "VILLEGAS PALOMINO",
-    "arrayName": [
-      "WILVER",
-      "VILLEGAS",
-      "PALOMINO"
-    ],
-    "foundInFBI": true,
-    "urlFBI": "https://www.fbi.gov/wanted/cei/wilver-villegas-palomino-"
-  },
-  "signature": {
-    "dateTime": "June 28, 2022 12:36 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-</Tabs>
+</details>

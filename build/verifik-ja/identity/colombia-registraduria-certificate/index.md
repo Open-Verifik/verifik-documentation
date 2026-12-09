@@ -1,81 +1,60 @@
 # 🇨🇴 コロンビア — 選挙管理庁 身分証明書有効性証明（CC）
 
 > CC番号と発行日で Registraduría の公式有効性証明書（PDF）を取得します。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/colombia-registraduria-certificate/
-### エンドポイント
 
-```
-GET https://api.verifik.co/v2/co/registraduria/certificado
-```
+### Endpoint
 
-**CC（市民権 ID）** 専用です。本番では **`documentType=CC`**、**`documentNumber`**、発行日 **`date`**（`DD/MM/YYYY`）が必須です。同じフィールドで **`POST`** JSON も利用できます。
+**GET** `https://api.verifik.co/v2/co/registraduria/certificado`
 
-### ヘッダー（Headers）
+CC（市民権 ID） 専用です。本番では documentType=CC、documentNumber、発行日 date（DD/MM/YYYY）が必須です。同じフィールドで POST JSON も利用できます。
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+### Headers
 
-### パラメーター（Parameters）
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentType` | string | yes | **`CC`** のみ。 |
-| `documentNumber` | string | yes | スペース・句読点なしの CC 番号。 |
-| `date` | string | yes | 書類 **発行日** **`DD/MM/YYYY`**。 |
+### Query Parameters
 
-### リクエスト（Request）
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | CC のみ。 |
+| `documentNumber` | `string` | Yes | — | スペース・句読点なしの CC 番号。 Example: `123456789`. |
+| `date` | `string` | Yes | — | 書類 発行日 DD/MM/YYYY。 Example: `10/10/2020`. |
 
-#### Node.js
+### Example Query
 
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/registraduria/certificado", {
-	params: { documentType: "CC", documentNumber: "123456789", date: "10/10/2020" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789",
+  "date": "10/10/2020"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/registraduria/certificado"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789", "date": "10/10/2020"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### レスポンス（Response）
+### Sample Responses
 
 #### 200
 
 ```json
 {
-	"data": {
-		"codigoVerificacion": "ABC123XYZ",
-		"novedad": "VIGENTE",
-		"pdfBase64": "JVBERi0xLjQK...",
-		"documento": {
-			"cedula": "123456789",
-			"fechaExpedicion": "10/10/2020",
-			"lugarExpedicion": "BOGOTA D.C.",
-			"nombre": "JUAN PEREZ"
-		}
-	},
-	"signature": {
-		"dateTime": "August 23, 2022 11:42 AM",
-		"message": "Certified by Verifik.co"
-	}
+  "data": {
+    "codigoVerificacion": "ABC123XYZ",
+    "novedad": "VIGENTE",
+    "pdfBase64": "JVBERi0xLjQK...",
+    "documento": {
+      "cedula": "123456789",
+      "fechaExpedicion": "10/10/2020",
+      "lugarExpedicion": "BOGOTA D.C.",
+      "nombre": "JUAN PEREZ"
+    }
+  },
+  "signature": {
+    "dateTime": "August 23, 2022 11:42 AM",
+    "message": "Certified by Verifik.co"
+  }
 }
 ```
 
@@ -83,8 +62,8 @@ print(r.json())
 
 ```json
 {
-	"code": "NotFound",
-	"message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -92,8 +71,8 @@ print(r.json())
 
 ```json
 {
-	"code": "MissingParameter",
-	"message": "date format required: DD/MM/YYYY\n"
+  "code": "MissingParameter",
+  "message": "date format required: DD/MM/YYYY\n"
 }
 ```
 
@@ -102,3 +81,13 @@ print(r.json())
 - **`date`** は **発行日**です（生年月日ではありません）。
 - **`GET`** / **`POST`** は同じハンドラです。
 - **pdfBase64** に個人情報が含まれる場合があります。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/registraduria/certificado
+```
+
+- Query params: `documentType`, `documentNumber`, `date`

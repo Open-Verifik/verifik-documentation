@@ -3,6 +3,7 @@ id: colombia-cedula-registraduria
 title: 콜롬비아 — Registraduría(SCCRC) 시민 조회
 description: GET /v2/co/cedula/registraduria(Registraduría SCCRC 전용)로 문서 번호로 콜롬비아 출생 민사등록을 조회합니다.
 slug: /identity/colombia-cedula-registraduria
+hide_table_of_contents: true
 keywords:
   - v2/co/cedula/registraduria
   - /v2/co/cedula/registraduria
@@ -18,6 +19,9 @@ keywords:
   - registraduria sccrc document
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -32,12 +36,101 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # 콜롬비아 — Registraduría(SCCRC) 시민 조회
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/cedula/registraduria"
+	title="콜롬비아 — Registraduría(SCCRC) 시민 조회"
+	summary="POST도 동일합니다. GET은 아래 query parameters를 사용합니다."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "반드시 CC",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "콜롬비아 신분증 번호",
+			"example": "1032386359"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"1032386359"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CC",
+					"documentNumber": "1032386359",
+					"firstName": "LILIA MANUELA",
+					"lastName": "LESPORT FERNANDEZ",
+					"fullName": "LILIA MANUELA LESPORT FERNANDEZ",
+					"arrayName": [
+						"LILIA",
+						"MANUELA",
+						"LESPORT",
+						"FERNANDEZ"
+					],
+					"sexo": "FEMENINO",
+					"serial": "0043721066",
+					"oficina": "NOTARIA 1 VILLANUEVA - LA GUAJIRA",
+					"expeditionPlace": "NOTARIA 1 VILLANUEVA - LA GUAJIRA",
+					"fecha": "29 DE DICIEMBRE DE 2009",
+					"dateOfBirth": "29 DE DICIEMBRE DE 2009",
+					"recordType": "REGISTRO CIVIL DE NACIMIENTO"
+				},
+				"signature": {
+					"dateTime": "July 22, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber"
+			}
+		}
+	]}
+/>
 
 **Registraduría Nacional del Estado Civil** (**SCCRC**)의 **출생 민사등록**(*registro civil de nacimiento*)을 콜롬비아 **cédula(CC)** 번호로 조회합니다.
 
@@ -54,117 +147,6 @@ import TabItem from '@theme/TabItem';
 
 ## API 참조
 
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/cedula/registraduria
-```
-
-**`POST`**도 동일합니다. **`GET`**은 아래 **query parameters**를 사용합니다.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| name | type | required | description | Examples |
-| --- | --- | --- | --- | --- |
-| `documentType` | string | yes | 반드시 **`CC`** | `CC` |
-| `documentNumber` | string | yes | 콜롬비아 신분증 번호 | `1032386359` |
-
-### Request
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/cedula/registraduria", {
-	params: {
-		documentType: "CC",
-		documentNumber: "1032386359",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/cedula/registraduria"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "1032386359"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"documentType": "CC",
-		"documentNumber": "1032386359",
-		"firstName": "LILIA MANUELA",
-		"lastName": "LESPORT FERNANDEZ",
-		"fullName": "LILIA MANUELA LESPORT FERNANDEZ",
-		"arrayName": ["LILIA", "MANUELA", "LESPORT", "FERNANDEZ"],
-		"sexo": "FEMENINO",
-		"serial": "0043721066",
-		"oficina": "NOTARIA 1 VILLANUEVA - LA GUAJIRA",
-		"expeditionPlace": "NOTARIA 1 VILLANUEVA - LA GUAJIRA",
-		"fecha": "29 DE DICIEMBRE DE 2009",
-		"dateOfBirth": "29 DE DICIEMBRE DE 2009",
-		"recordType": "REGISTRO CIVIL DE NACIMIENTO"
-	},
-	"signature": {
-		"dateTime": "July 22, 2026 12:00 PM",
-		"message": "Certified by Verifik.co"
-	}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "missing documentNumber"
-}
-```
-
-  </TabItem>
-</Tabs>
-
 ## 기능
 
 - SCCRC **문서 모드** 조회 (CC만)
@@ -178,3 +160,16 @@ print(r.json())
 - SCCRC 문서 검색은 [이름 조회](/identity-validation/colombia/colombian-citizen-by-name)가 성공해도 **404**를 반환할 수 있습니다.
 - 일시적 장애는 **409** (`Endpoint_out_of_service`)로 나타날 수 있습니다.
 - 관련: [문서 조회](/identity-validation/colombia/colombian-citizen), [이름 조회](/identity-validation/colombia/colombian-citizen-by-name), [시리얼 조회](/identity/colombia-registraduria-serial).
+
+<details>
+<summary>일반 텍스트 Markdown 레퍼런스</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cedula/registraduria
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

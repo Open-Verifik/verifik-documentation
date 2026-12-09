@@ -3,77 +3,38 @@
 > Retrieve complete Colombian business information from RUES with Verifik's KYB API. Connect with official sources and verify comprehensive business data.
 > Canonical docs: https://docs.verifik.co/business-validation/colombia-rues-business-information/
 
-Verifik's RUES Complete Business Validation API helps you retrieve comprehensive business information from Colombia's RUES (Registro Único Empresarial y Social) registry. It's designed to streamline your KYB (Know Your Business) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
-
-We built this integration for businesses that need a fast, secure, and automated way to access complete business information for Colombian companies, partners, or vendors.
-
-## What does this API validate?
-
-Our API connects directly with official RUES records to validate:
-
--   **Company Name & NIT Number**: Supports *Número de Identificación Tributaria* (NIT).
--   **Complete Business Information**: Returns commercial registry data, economic activities, establishment owners, legal representatives, and more.
--   **Multiple Categories**: Supports various business categories including RM (Commercial Registry), PROP (Proponents), RUNEOL, RNT, ESAL, RESAL, JUEGOS, and EXTRANJERAS.
--   **Company Match**: Confirms that the company information matches the NIT number and provides comprehensive business details.
-
-By verifying these details, you can be confident that the company you're dealing with is legitimate and properly registered, significantly lowering the risk of fraud and ensuring compliance.
-
-## API Reference
-
 ### Endpoint
 
-```
-https://api.verifik.co/v3/co/rues-complete
-```
+**GET** `https://api.verifik.co/v3/co/rues-complete`
+
+Retrieve complete Colombian business information from RUES with Verifik's KYB API. Connect with official sources and verify comprehensive business data.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name           | Type    | Required | Description                                    |
-| -------------- | ------- | -------- | ---------------------------------------------- |
-| `category` | string  | Yes      | One of: `"RM"`, `"PROP"`, `"RUNEOL"`, `"RNT"`, `"ESAL"`, `"RESAL"`, `"JUEGOS"`, `"EXTRANJERAS"`. |
-| `documentNumber` | string | Yes      | Legal business ID (e.g., `1121329661`). |
-| `documentType` | string | Yes      | Company document type. For Colombia use `NIT`. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `category` | `string` | Yes | — | One of: "RM", "PROP", "RUNEOL", "RNT", "ESAL", "RESAL", "JUEGOS", "EXTRANJERAS". Values: `"RM"`, `"PROP"`, `"RUNEOL"`, `"RNT"`, `"ESAL"`, `"RESAL"`, `"JUEGOS"`, `"EXTRANJERAS"`. |
+| `documentNumber` | `string` | Yes | — | Legal business ID (e.g., 1121329661). |
+| `documentType` | `string` | Yes | — | Company document type. For Colombia use NIT. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get(
-  "https://api.verifik.co/v3/co/rues-complete",
-  {
-    params: { category: "RM", documentNumber: "1121329661", documentType: "NIT" },
-    headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-  }
-);
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v3/co/rues-complete"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
+```json
+{
+  "category": "RM",
+  "documentNumber": "1121329661",
+  "documentType": "NIT"
 }
-params = {"category": "RM", "documentNumber": "1121329661", "documentType": "NIT"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
 ```
 
-### Response
+### Sample Responses
 
 #### 200
 
@@ -157,7 +118,7 @@ print(r.json())
 }
 ```
 
-Category: `PROP`
+#### 200 (2)
 
 ```json
 {
@@ -175,7 +136,7 @@ Category: `PROP`
         "codeUnspsc": "41103700",
         "descripcion": "Cubetas de laboratorio"
       },
-      "...",
+      "..."
     ],
     "commercialRegistry": {
       "NIT": "824005670",
@@ -355,7 +316,8 @@ Category: `PROP`
 }
 ```
 
-Category `JUEGOS`
+#### 200 (3)
+
 ```json
 {
   "data": {
@@ -923,332 +885,176 @@ Category `JUEGOS`
   },
   "id": "F3QY1"
 }
-
 ```
 
-Category: `RNT`
+#### 200 (4)
 
 ```json
 {
-    "data": {
-        "commercialRegistry": {
-            "ESTABLECIMIENTO": "ESTABLECIMIENTO",
-            "NIT": "890700148",
-            "businessName": "CAJA DE COMPENSACION FAMILIAR COMFENALCO TOLIMA",
-            "chamberCommerce": "CAMARA DE COMERCIO DE IBAGUE",
-            "commercialAddress": null,
-            "department": null,
-            "email": null,
-            "employees": null,
-            "idRnt": "3790",
-            "landlinePhone": null,
-            "lastRenewedYear": "",
-            "legalRepresentativeIdNumber": null,
-            "legalRepresentativeName": null,
-            "mobilePhone": null,
-            "municipality": null,
-            "notificationAddress": null,
-            "notificationDepartment": null,
-            "notificationMunicipality": null,
-            "notificationPhone": null,
-            "providerEmail": null,
-            "providerLegalName": null,
-            "providerPhone": null,
-            "registrationDate": "Invalid date",
-            "rntTypeId": null,
-            "status": "CANCELADO POR NO RENOVAR",
-            "verificationDigit": null
-        }
-    },
-    "signature": {
-        "dateTime": "October 17, 2025 4:43 PM",
-        "message": "Certified by Verifik.co"
-    },
-    "id": "XELHO"
+  "data": {
+    "commercialRegistry": {
+      "ESTABLECIMIENTO": "ESTABLECIMIENTO",
+      "NIT": "890700148",
+      "businessName": "CAJA DE COMPENSACION FAMILIAR COMFENALCO TOLIMA",
+      "chamberCommerce": "CAMARA DE COMERCIO DE IBAGUE",
+      "commercialAddress": null,
+      "department": null,
+      "email": null,
+      "employees": null,
+      "idRnt": "3790",
+      "landlinePhone": null,
+      "lastRenewedYear": "",
+      "legalRepresentativeIdNumber": null,
+      "legalRepresentativeName": null,
+      "mobilePhone": null,
+      "municipality": null,
+      "notificationAddress": null,
+      "notificationDepartment": null,
+      "notificationMunicipality": null,
+      "notificationPhone": null,
+      "providerEmail": null,
+      "providerLegalName": null,
+      "providerPhone": null,
+      "registrationDate": "Invalid date",
+      "rntTypeId": null,
+      "status": "CANCELADO POR NO RENOVAR",
+      "verificationDigit": null
+    }
+  },
+  "signature": {
+    "dateTime": "October 17, 2025 4:43 PM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "XELHO"
 }
 ```
 
-Category: `RM`
+#### 200 (5)
 
 ```json
 {
-    "data": {
-        "commercialRegistry": {
-            "NIT": "901140289",
-            "acronym": null,
-            "businessName": "PICO GRUP S.A.S",
-            "chamberCommerce": "PIEDEMONTE ARAUCANO",
-            "commercialAddress": null,
-            "companyLocation": "PIEDEMONTE ARAUCANO",
-            "companyType": "SOCIEDADES POR ACCIONES SIMPLIFICADAS SAS",
-            "email": null,
-            "enrollmentDate": "2017-12-14",
-            "idRm": "560000026379",
-            "lastRenewedYear": "2022",
-            "lastUpdatedDate": "2025-06-03",
-            "legalRepresentatives": {
-                "faculty": "REPRESENTACION LEGAL (PRINCIPALES) ****1116870475 - PICO SANTAMARIA DAVINSON ANDRESFACULTADES ****GERENTE. ACTUARA COMO REPRESENTANTE LEGAL DE LA SOCIEDAD EL GERENTE GENERAL EN EJERCICIO DEL CARGO. EL GERENTE TENDRÁ LA ADMINISTRACIÓN Y GESTIÓN DE LOS NEGOCIOS SOCIALES CON SUJECIÓN A LA LEY, LOS ESTATUTOS SOCIALES, LOS REGLAMENTOS Y RESOLUCIONES DE LA ASAMBLEA GENERAL DE ACCIONISTAS. FUNCIONES Y ATRIBUCIONES DEL GERENTE GENERAL: EL GERENTE TENDRÁ LAS FUNCIONES DE SU CARGO Y LAS SIGUIENTES: 1. REPRESENTAR LEGALMENTE A LA SOCIEDAD, JUDICIAL O EXTRAJUDICIALMENTE, ANTE LOS ASOCIADOS, ANTE TERCEROS, Y ANTE CUALQUIER CLASE DE AUTORIDADES JUDICIALES Y ADMINISTRATIVAS, PERSONAS NATURALES O JURÍDICAS ETC. 2. EJECUTAR LOS ACUERDOS Y RESOLUCIONES DE LA ASAMBLEA GENERAL DE ACCIONISTAS. 3. REALIZAR LOS ACTOS Y CELEBRAR LOS CONTRATOS QUE TIENDAN A CUMPLIR LOS FINES DE LA SOCIEDAD. EN EJERCICIO DE ESTA FACULTAD PODRÁ: ENAJENAR, ADQUIRIR, MUDAR, GRAVAR, LIMITAR EN CUALQUIER FORMA Y A CUALQUIER TÍTULO LOS BIENES MUEBLES E INMUEBLES DE LA SOCIEDAD; TRANSIGIR, COMPROMETER, ARBITRAR, DESISTIR, NOVAR, RECIBIR E INTERPONER ACCIONES Y RECURSOS DE CUALQUIER GÉNERO DE TODOS LOS NEGOCIOS O ASUNTOS DE CUALQUIER ÍNDOLE QUE TENGA PENDIENTE LA SOCIEDAD; CONTRAER OBLIGACIONES CON GARANTÍA PERSONAL, PRENDARÍA O HIPOTECARIA; DAR O RECIBIR DINERO MUTUO, HACER DEPÓSITOS BANCARIOS; FIRMAR TODA CLASE DE TÍTULOS VALORES Y NEGOCIAR ESTA CLASE INSTRUMENTOS, FIRMARLOS, ACEPTARLOS, ENDOSARLOS, NEGOCIARLOS, PAGARLOS, PROTESTARLOS, DESCARGARLOS, TENERLOS O CANCELARLOS; INTERPONER TODA CLASE DE RECURSOS, COMPARECER EN JUICIOS E QUE SE DISCUTE EL DOMINIO DE LOS BIENES SOCIALES DE CUALQUIER CLASE; FORMAR NUEVAS SOCIEDADES O ENTRAR A FORMAR PARTE DE OTROS BIENES SOCIALES DE CUALQUIER CLASE; FORMAR NUEVAS SOCIEDADES O ENTRAR A FORMAR PARTE DE OTRAS YA EXISTENTES. 4. CONSTITUIR LOS APODERADOS JUDICIALES Y EXTRAJUDICIALES QUE JUZGUE NECESARIO PARA LA ADECUADA REPRESENTACIÓN DE LA SOCIEDAD DELEGÁNDOLES LAS FACULTADES QUE ESTIME CONVENIENTES, DE AQUELLAS QUE EL MISMO GOZA. 5. PRESENTAR LOS INFORMES Y DOCUMENTOS DE QUE TRATA EL ARTÍCULO 446 DE CÓDIGO DE COMERCIO A LA ASAMBLEA GENERAL. 6. DESIGNAR, PROMOVER Y REMOVER LOS EMPLEADOS DE LA SOCIEDAD SIEMPRE Y CUANDO ELLO NO DEPENDA DE OTRO ÓRGANO SOCIAL Y SEÑALAR EL GÉNERO DE SUS LABORES, REMUNERACIONES, ETC., Y HACER LOS RETIROS DE PERSONAL. 7. CONVOCAR A LA ASAMBLEA GENERAL DE ACCIONISTAS A SUS REUNIONES DE CUALQUIER ÍNDOLE. 8. DELEGAR DETERMINADAS FUNCIONES PROPIAS DE SU CARGO DENTRO DE LOS LÍMITES SEÑALADOS EN ESTOS ESTATUTOS. 9. CUIDAR LA RECAUDACIÓN E INVERSIÓN DE LOS FONDOS DE LA EMPRESA. 10. VELAR PORQUE TODOS LOS EMPLEADOS DE LA SOCIEDAD, CUMPLAN ESTRICTAMENTE SUS DEBERES Y PONER EN CONOCIMIENTO DE LA ASAMBLEA GENERAL DE ACCIONISTAS O FALTAS GRAVES QUE OCURRAN SOBRE ESTE EN PARTICULAR. 11. TODAS LAS DEMÁS FUNCIONES NO ATRIBUIDAS A LA ASAMBLEA GENERAL ACCIONISTAS Y TODAS LAS DEMÁS QUE LE DELEGUE LA LEY. 12. CONSTITUIR UNIONES TEMPORALES Y/O CONSORCIOS PREVIA AUTORIZACIÓN DE LA ASAMBLEA GENERAL DE ACCIONISTAS.",
-                "legalRepresentatives": [
-                    [
-                        {
-                            "documentNumber": "1116870475",
-                            "documentType": "CC",
-                            "name": "Davinson Andres Pico Santamaria",
-                            "role": "Representante Legal"
-                        }
-                    ]
-                ]
-            },
-            "organizationType": "SOCIEDAD ó PERSONA JURIDICA PRINCIPAL ó ESAL",
-            "reasonForCancellation": "SOCIEDAD COMERCIAL",
-            "registrationNumber": "0000026379",
-            "registrationStatus": "ACTIVA",
-            "renewalDate": "2022-05-31"
-        },
-        "economicActivities": [
+  "data": {
+    "commercialRegistry": {
+      "NIT": "901140289",
+      "acronym": null,
+      "businessName": "PICO GRUP S.A.S",
+      "chamberCommerce": "PIEDEMONTE ARAUCANO",
+      "commercialAddress": null,
+      "companyLocation": "PIEDEMONTE ARAUCANO",
+      "companyType": "SOCIEDADES POR ACCIONES SIMPLIFICADAS SAS",
+      "email": null,
+      "enrollmentDate": "2017-12-14",
+      "idRm": "560000026379",
+      "lastRenewedYear": "2022",
+      "lastUpdatedDate": "2025-06-03",
+      "legalRepresentatives": {
+        "faculty": "REPRESENTACION LEGAL (PRINCIPALES) ****1116870475 - PICO SANTAMARIA DAVINSON ANDRESFACULTADES ****GERENTE. ACTUARA COMO REPRESENTANTE LEGAL DE LA SOCIEDAD EL GERENTE GENERAL EN EJERCICIO DEL CARGO. EL GERENTE TENDRÁ LA ADMINISTRACIÓN Y GESTIÓN DE LOS NEGOCIOS SOCIALES CON SUJECIÓN A LA LEY, LOS ESTATUTOS SOCIALES, LOS REGLAMENTOS Y RESOLUCIONES DE LA ASAMBLEA GENERAL DE ACCIONISTAS. FUNCIONES Y ATRIBUCIONES DEL GERENTE GENERAL: EL GERENTE TENDRÁ LAS FUNCIONES DE SU CARGO Y LAS SIGUIENTES: 1. REPRESENTAR LEGALMENTE A LA SOCIEDAD, JUDICIAL O EXTRAJUDICIALMENTE, ANTE LOS ASOCIADOS, ANTE TERCEROS, Y ANTE CUALQUIER CLASE DE AUTORIDADES JUDICIALES Y ADMINISTRATIVAS, PERSONAS NATURALES O JURÍDICAS ETC. 2. EJECUTAR LOS ACUERDOS Y RESOLUCIONES DE LA ASAMBLEA GENERAL DE ACCIONISTAS. 3. REALIZAR LOS ACTOS Y CELEBRAR LOS CONTRATOS QUE TIENDAN A CUMPLIR LOS FINES DE LA SOCIEDAD. EN EJERCICIO DE ESTA FACULTAD PODRÁ: ENAJENAR, ADQUIRIR, MUDAR, GRAVAR, LIMITAR EN CUALQUIER FORMA Y A CUALQUIER TÍTULO LOS BIENES MUEBLES E INMUEBLES DE LA SOCIEDAD; TRANSIGIR, COMPROMETER, ARBITRAR, DESISTIR, NOVAR, RECIBIR E INTERPONER ACCIONES Y RECURSOS DE CUALQUIER GÉNERO DE TODOS LOS NEGOCIOS O ASUNTOS DE CUALQUIER ÍNDOLE QUE TENGA PENDIENTE LA SOCIEDAD; CONTRAER OBLIGACIONES CON GARANTÍA PERSONAL, PRENDARÍA O HIPOTECARIA; DAR O RECIBIR DINERO MUTUO, HACER DEPÓSITOS BANCARIOS; FIRMAR TODA CLASE DE TÍTULOS VALORES Y NEGOCIAR ESTA CLASE INSTRUMENTOS, FIRMARLOS, ACEPTARLOS, ENDOSARLOS, NEGOCIARLOS, PAGARLOS, PROTESTARLOS, DESCARGARLOS, TENERLOS O CANCELARLOS; INTERPONER TODA CLASE DE RECURSOS, COMPARECER EN JUICIOS E QUE SE DISCUTE EL DOMINIO DE LOS BIENES SOCIALES DE CUALQUIER CLASE; FORMAR NUEVAS SOCIEDADES O ENTRAR A FORMAR PARTE DE OTROS BIENES SOCIALES DE CUALQUIER CLASE; FORMAR NUEVAS SOCIEDADES O ENTRAR A FORMAR PARTE DE OTRAS YA EXISTENTES. 4. CONSTITUIR LOS APODERADOS JUDICIALES Y EXTRAJUDICIALES QUE JUZGUE NECESARIO PARA LA ADECUADA REPRESENTACIÓN DE LA SOCIEDAD DELEGÁNDOLES LAS FACULTADES QUE ESTIME CONVENIENTES, DE AQUELLAS QUE EL MISMO GOZA. 5. PRESENTAR LOS INFORMES Y DOCUMENTOS DE QUE TRATA EL ARTÍCULO 446 DE CÓDIGO DE COMERCIO A LA ASAMBLEA GENERAL. 6. DESIGNAR, PROMOVER Y REMOVER LOS EMPLEADOS DE LA SOCIEDAD SIEMPRE Y CUANDO ELLO NO DEPENDA DE OTRO ÓRGANO SOCIAL Y SEÑALAR EL GÉNERO DE SUS LABORES, REMUNERACIONES, ETC., Y HACER LOS RETIROS DE PERSONAL. 7. CONVOCAR A LA ASAMBLEA GENERAL DE ACCIONISTAS A SUS REUNIONES DE CUALQUIER ÍNDOLE. 8. DELEGAR DETERMINADAS FUNCIONES PROPIAS DE SU CARGO DENTRO DE LOS LÍMITES SEÑALADOS EN ESTOS ESTATUTOS. 9. CUIDAR LA RECAUDACIÓN E INVERSIÓN DE LOS FONDOS DE LA EMPRESA. 10. VELAR PORQUE TODOS LOS EMPLEADOS DE LA SOCIEDAD, CUMPLAN ESTRICTAMENTE SUS DEBERES Y PONER EN CONOCIMIENTO DE LA ASAMBLEA GENERAL DE ACCIONISTAS O FALTAS GRAVES QUE OCURRAN SOBRE ESTE EN PARTICULAR. 11. TODAS LAS DEMÁS FUNCIONES NO ATRIBUIDAS A LA ASAMBLEA GENERAL ACCIONISTAS Y TODAS LAS DEMÁS QUE LE DELEGUE LA LEY. 12. CONSTITUIR UNIONES TEMPORALES Y/O CONSORCIOS PREVIA AUTORIZACIÓN DE LA ASAMBLEA GENERAL DE ACCIONISTAS.",
+        "legalRepresentatives": [
+          [
             {
-                "code": "4530",
-                "description": "Comercio de partes, piezas (autopartes) y accesorios (lujos) para vehículos automotores",
-                "name": "ciiu_act_econ_pri"
-            },
-            {
-                "code": "4732",
-                "description": "Comercio al por menor de lubricantes (aceites, grasas), aditivos y productos de limpieza para vehículos automotores",
-                "name": "ciiu_act_econ_sec"
-            },
-            {
-                "code": "4520",
-                "description": "Mantenimiento y reparación de vehículos automotores",
-                "name": "ciiu3"
-            },
-            {
-                "code": "",
-                "description": "",
-                "name": "ciiu4"
+              "documentNumber": "1116870475",
+              "documentType": "CC",
+              "name": "Davinson Andres Pico Santamaria",
+              "role": "Representante Legal"
             }
-        ],
-        "establishmentOwner": [
-            {
-                "abbreviation": "",
-                "businessName": "CREDILLANTAS P G 2",
-                "chamberCode": "48",
-                "chamberDescription": "ARAUCA",
-                "codeClassIdentification": "06",
-                "companyTypeCode": "02",
-                "companyTypeDescription": "SOCIEDAD COMERCIAL",
-                "digitVerification": " ",
-                "lastYearRenewed": "2018",
-                "legalOrganizationCode": "02",
-                "legalOrganizationDescription": "ESTABLECIMIENTOS DE COMERCIO",
-                "numberIdentification": "00000000000000",
-                "registration": "0000031696",
-                "registrationCategory": "ESTABLECIMIENTO DE COMERCIO",
-                "registrationCategoryCode": "04",
-                "registrationDate": "2018-03-15",
-                "registrationStatusCode": "03",
-                "registrationStatusDescription": "CANCELADA",
-                "renewalDate": "2018-03-15"
-            },
-            {
-                "abbreviation": "",
-                "businessName": "CREDILLANTAS P.G.1",
-                "chamberCode": "56",
-                "chamberDescription": "PIEDEMONTE ARAUCANO",
-                "codeClassIdentification": "  ",
-                "companyTypeCode": "02",
-                "companyTypeDescription": "SOCIEDAD COMERCIAL",
-                "digitVerification": " ",
-                "lastYearRenewed": "2022",
-                "legalOrganizationCode": "02",
-                "legalOrganizationDescription": "ESTABLECIMIENTOS DE COMERCIO",
-                "numberIdentification": "00000000000000",
-                "registration": "0000026685",
-                "registrationCategory": "ESTABLECIMIENTO DE COMERCIO",
-                "registrationCategoryCode": "04",
-                "registrationDate": "2018-02-12",
-                "registrationStatusCode": "01",
-                "registrationStatusDescription": "ACTIVA",
-                "renewalDate": "2022-05-31"
-            }
+          ]
         ]
+      },
+      "organizationType": "SOCIEDAD ó PERSONA JURIDICA PRINCIPAL ó ESAL",
+      "reasonForCancellation": "SOCIEDAD COMERCIAL",
+      "registrationNumber": "0000026379",
+      "registrationStatus": "ACTIVA",
+      "renewalDate": "2022-05-31"
     },
-    "signature": {
-        "dateTime": "October 17, 2025 4:47 PM",
-        "message": "Certified by Verifik.co"
-    },
-    "id": "FD8T9"
+    "economicActivities": [
+      {
+        "code": "4530",
+        "description": "Comercio de partes, piezas (autopartes) y accesorios (lujos) para vehículos automotores",
+        "name": "ciiu_act_econ_pri"
+      },
+      {
+        "code": "4732",
+        "description": "Comercio al por menor de lubricantes (aceites, grasas), aditivos y productos de limpieza para vehículos automotores",
+        "name": "ciiu_act_econ_sec"
+      },
+      {
+        "code": "4520",
+        "description": "Mantenimiento y reparación de vehículos automotores",
+        "name": "ciiu3"
+      },
+      {
+        "code": "",
+        "description": "",
+        "name": "ciiu4"
+      }
+    ],
+    "establishmentOwner": [
+      {
+        "abbreviation": "",
+        "businessName": "CREDILLANTAS P G 2",
+        "chamberCode": "48",
+        "chamberDescription": "ARAUCA",
+        "codeClassIdentification": "06",
+        "companyTypeCode": "02",
+        "companyTypeDescription": "SOCIEDAD COMERCIAL",
+        "digitVerification": " ",
+        "lastYearRenewed": "2018",
+        "legalOrganizationCode": "02",
+        "legalOrganizationDescription": "ESTABLECIMIENTOS DE COMERCIO",
+        "numberIdentification": "00000000000000",
+        "registration": "0000031696",
+        "registrationCategory": "ESTABLECIMIENTO DE COMERCIO",
+        "registrationCategoryCode": "04",
+        "registrationDate": "2018-03-15",
+        "registrationStatusCode": "03",
+        "registrationStatusDescription": "CANCELADA",
+        "renewalDate": "2018-03-15"
+      },
+      {
+        "abbreviation": "",
+        "businessName": "CREDILLANTAS P.G.1",
+        "chamberCode": "56",
+        "chamberDescription": "PIEDEMONTE ARAUCANO",
+        "codeClassIdentification": "  ",
+        "companyTypeCode": "02",
+        "companyTypeDescription": "SOCIEDAD COMERCIAL",
+        "digitVerification": " ",
+        "lastYearRenewed": "2022",
+        "legalOrganizationCode": "02",
+        "legalOrganizationDescription": "ESTABLECIMIENTOS DE COMERCIO",
+        "numberIdentification": "00000000000000",
+        "registration": "0000026685",
+        "registrationCategory": "ESTABLECIMIENTO DE COMERCIO",
+        "registrationCategoryCode": "04",
+        "registrationDate": "2018-02-12",
+        "registrationStatusCode": "01",
+        "registrationStatusDescription": "ACTIVA",
+        "renewalDate": "2022-05-31"
+      }
+    ]
+  },
+  "signature": {
+    "dateTime": "October 17, 2025 4:47 PM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "FD8T9"
 }
 ```
 
-Category: `ESAL`
+Verifik's RUES Complete Business Validation API helps you retrieve comprehensive business information from Colombia's RUES (Registro Único Empresarial y Social) registry. It's designed to streamline your KYB (Know Your Business) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
 
-```json
-{
-    "data": {
-        "commercialRegistry": {
-            "NIT": "805019139",
-            "acronym": null,
-            "businessName": "FUNDACION MANOS DE LIBERTAD",
-            "commercialAddress": null,
-            "companyType": "FUNDACIONES",
-            "email": null,
-            "enrollmentDate": "2001-02-09",
-            "lastRenewedYear": "2025",
-            "lastUpdatedDate": "2025-02-28",
-            "legalRepresentatives": {
-                "faculty": "Por documento privado No. --------------- del 06 de febrero de 2001, inscritoen esta Cámara de Comercio el 12 de febrero de 2001 con el No. 211 del LibroI, se designó a: CARGO NOMBREIDENTIFICACIÓN REPRESENTANTE ELENA PEREZ DELGADO C.C.36110054 LEGAL- PRESIDENTE",
-                "legalRepresentatives": [
-                    [
-                        {
-                            "documentNumber": "36110054",
-                            "documentType": "CC",
-                            "name": "Elena Perez Delgado",
-                            "role": "Representante Legal"
-                        }
-                    ]
-                ]
-            },
-            "organizationType": "SOCIEDAD ó PERSONA JURIDICA PRINCIPAL ó ESAL",
-            "reasonForCancellation": "ENTIDAD SIN ANIMO DE LUCRO",
-            "registrationNumber": "9000004106",
-            "renewalDate": "2025-02-18"
-        },
-        "economicActivities": [
-            {
-                "code": "9499",
-                "description": "Actividades de otras asociaciones n.c.p.",
-                "name": "ciiu_act_econ_pri"
-            },
-            {
-                "code": "",
-                "description": "",
-                "name": "ciiu_act_econ_sec"
-            },
-            {
-                "code": "",
-                "description": "",
-                "name": "ciiu3"
-            },
-            {
-                "code": "",
-                "description": "",
-                "name": "ciiu4"
-            }
-        ],
-        "establishmentOwner": []
-    },
-    "signature": {
-        "dateTime": "October 17, 2025 4:48 PM",
-        "message": "Certified by Verifik.co"
-    },
-    "id": "DMD09"
-}
-```
+We built this integration for businesses that need a fast, secure, and automated way to access complete business information for Colombian companies, partners, or vendors.
 
-Category: `EXTRANJERAS`
+## What does this API validate?
 
-```json
-{
-    "data": {
-        "commercialRegistry": {
-            "NIT": "900537723",
-            "acronym": null,
-            "businessName": "SAVE THE CHILDREN INTERNATIONAL SCI",
-            "commercialAddress": null,
-            "companyType": "LAS DEMÁS ORGANIZACIONES CIVILES,CORPORACIONES,FUNDACIONES ",
-            "email": null,
-            "enrollmentDate": "2012-06-06",
-            "idRm": "40090042398",
-            "lastRenewedYear": "2023",
-            "lastUpdatedDate": "2023-09-18",
-            "legalRepresentatives": {
-                "faculty": "Por Escritura Pública No. 3156 del 18 de mayo de 2016, de Notaría 62de Bogotá D.C., inscrita en esta Cámara de Comercio el 26 de mayo de2016 con el No. 00001174 del Libro V de las entidades extranjeras sinánimo de lucro, se designó a:.CARGO NOMBRE IDENTIFICACIÓN.Apoderado Maria Paula Martinez C.C. No. 52249963 Judicial Ong Villa Extranjera",
-                "legalRepresentatives": [
-                    [
-                        {
-                            "documentNumber": "52249963",
-                            "documentType": "CC",
-                            "name": "Maria Paula Martinez",
-                            "role": "Apoderado"
-                        },
-                        {
-                            "documentType": "No tiene identificación proporcionada.",
-                            "name": "Ong Villa Extranjera",
-                            "role": "Judicial"
-                        }
-                    ]
-                ]
-            },
-            "organizationType": "SOCIEDAD ó PERSONA JURIDICA PRINCIPAL ó ESAL",
-            "reasonForCancellation": "ENTIDAD SIN ANIMO DE LUCRO EXTRANJERAS",
-            "registrationNumber": "0090042398",
-            "renewalDate": "2023-06-09"
-        },
-        "economicActivities": [
-            {
-                "code": "8899",
-                "description": "Otras actividades de asistencia social sin alojamiento n.c.p.",
-                "name": "ciiu_act_econ_pri"
-            },
-            {
-                "code": "",
-                "description": "",
-                "name": "ciiu_act_econ_sec"
-            },
-            {
-                "code": "",
-                "description": "",
-                "name": "ciiu3"
-            },
-            {
-                "code": "",
-                "description": "",
-                "name": "ciiu4"
-            }
-        ],
-        "establishmentOwner": []
-    },
-    "signature": {
-        "dateTime": "October 17, 2025 4:51 PM",
-        "message": "Certified by Verifik.co"
-    },
-    "id": "GR1KS"
-}
-```
+Our API connects directly with official RUES records to validate:
 
-#### 409
+-   **Company Name & NIT Number**: Supports *Número de Identificación Tributaria* (NIT).
+-   **Complete Business Information**: Returns commercial registry data, economic activities, establishment owners, legal representatives, and more.
+-   **Multiple Categories**: Supports various business categories including RM (Commercial Registry), PROP (Proponents), RUNEOL, RNT, ESAL, RESAL, JUEGOS, and EXTRANJERAS.
+-   **Company Match**: Confirms that the company information matches the NIT number and provides comprehensive business details.
 
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n"
-}
-```
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing category\n"
-}
-```
-
-#### 404
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
----
+By verifying these details, you can be confident that the company you're dealing with is legitimate and properly registered, significantly lowering the risk of fraud and ensuring compliance.
 
 ## Common Use Cases
 
@@ -1280,3 +1086,13 @@ Our service is monitored 24/7 for availability and offers role-based access cont
 
 Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
 Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, and beyond.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/co/rues-complete
+```
+
+- Query params: `category`, `documentNumber`, `documentType`

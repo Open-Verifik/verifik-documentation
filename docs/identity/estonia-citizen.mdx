@@ -4,6 +4,7 @@ title: "Estonia — Citizen Identity & Sole Proprietor Verification (KYC)"
 description: "The Estonia Citizen Identity & Sole Proprietor Verification checks a person or sole proprietor against the official source for this identifier (REGKOOD). Send that number as `documentNumber`. Use it when onboarding needs the legal name, registration status, and the identity attributes the source publishes."
 sidebar_label: "🇪🇪 Estonia — Citizen & Sole Proprietor"
 slug: "/identity/estonia-citizen"
+hide_table_of_contents: true
 keywords:
   - "v2/ee/citizen"
   - "/v2/ee/citizen"
@@ -13,10 +14,115 @@ keywords:
   - "estonia_api_identity_lookup"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Estonia — Citizen Identity & Sole Proprietor Verification (KYC)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ee/citizen"
+	title="Estonia — Citizen Identity & Sole Proprietor Verification (KYC)"
+	summary="Query the official identity and sole-proprietor source of Estonia with documentNumber. documentType selects the identifier family (REGKOOD). A successful payload includes the legal name, registration status, the identifier you sent, and the official identity attributes the source publishes. Use it for KYC onboarding of a person or sole…"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Request payload format"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Response format"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <yourtoken>",
+			"required": true,
+			"description": "Client JWT authentication token"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Official identity or taxpayer number for the person or sole proprietor (REGKOOD).",
+			"example": "10000018"
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "Document type identifier. Defaults to REGKOOD.",
+			"default": "s",
+			"example": "REGKOOD"
+		}
+	]}
+	sampleQuery={{"documentType":"REGKOOD","documentNumber":"10000018"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Record found)",
+			"body": {
+				"data": {
+					"documentType": "REGKOOD",
+					"documentNumber": "10000018",
+					"fullName": "Alex Example",
+					"registrationStatus": "ACTIVE",
+					"attributes": {
+						"locality": "Tallinn",
+						"postalCode": "10111",
+						"country": "Estonia"
+					}
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (Missing parameter)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404 (Not found)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (Unauthorized)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (Registry unavailable)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official registry is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 The **Estonia Citizen Identity & Sole Proprietor Verification** checks a person or sole proprietor against the official source for this identifier (REGKOOD). Send that number as `documentNumber`. Use it when onboarding needs the legal name, registration status, and the identity attributes the source publishes.
 
@@ -39,164 +145,6 @@ The **Estonia Citizen Identity & Sole Proprietor Verification** checks a person 
 
 ## API Reference
 
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/ee/citizen
-```
-
-Query the official identity and sole-proprietor source of Estonia with `documentNumber`. `documentType` selects the identifier family (REGKOOD). A successful payload includes the legal name, registration status, the identifier you sent, and the official identity attributes the source publishes. Use it for KYC onboarding of a person or sole proprietor. The sample below shows those fields. Live values come from the official source.
-
-### Headers
-
-| Name | Value | Description |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <your_token>` | Client JWT authentication token |
-
-### Parameters
-
-| Name | Type | Required | Example | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Yes** | `10000018` | Official identity or taxpayer number for the person or sole proprietor (REGKOOD). |
-| `documentType` | string | No | `REGKOOD` | Document type identifier. Defaults to `REGKOOD`. |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/ee/citizen",
-  params: {
-    documentType: "REGKOOD",
-    documentNumber: "10000018",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/ee/citizen"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "REGKOOD",
-    "documentNumber": "10000018",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/ee/citizen?documentType=REGKOOD&documentNumber=10000018" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (Record found)">
-
-```json
-{
-  "data": {
-    "documentType": "REGKOOD",
-    "documentNumber": "10000018",
-    "fullName": "Alex Example",
-    "registrationStatus": "ACTIVE",
-    "attributes": {
-      "locality": "Tallinn",
-      "postalCode": "10111",
-      "country": "Estonia"
-    }
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Missing parameter)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber"
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404 (Not found)">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (Unauthorized)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (Registry unavailable)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official registry is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
-
 ### Notes
 
 - **Identifier format.** The registry code (registrikood) is 8 digits. An Estonian VAT number is the prefix EE plus 9 digits. Send the registry code without spaces.
@@ -218,3 +166,16 @@ With the account in sandbox mode, the same parameters exercise this route. The t
 | **Unknown number** | `documentNumber: "000000000"` | 404 `NotFound` when the registry has no record for that number. |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ee/citizen
+```
+
+- Query params: `documentNumber`, `documentType`
+
+</details>

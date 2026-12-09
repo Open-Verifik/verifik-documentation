@@ -30,6 +30,7 @@ Use this skill when adding passwordless authentication, OIDC SSO, or cryptograph
 
 ## Reference Docs (Markdown Mirrors)
 
+- SmartAccess Projects Console: `https://ai.verifik.co/smart-access/projects`
 - SmartAccess Overview: `https://docs.verifik.co/smartaccess.md`
 - Step-Up Authentication API: `https://docs.verifik.co/access/step-up-authentication.md`
 - OIDC & JWKS: `https://docs.verifik.co/access/oidc-and-jwks.md`

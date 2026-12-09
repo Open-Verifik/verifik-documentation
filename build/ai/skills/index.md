@@ -21,54 +21,19 @@ Copy and paste this prompt into your AI coding assistant to bootstrap Verifik kn
 
 Load only the domain skill your task requires to keep your agent's context window fast, clean, and focused:
 
-    }
-      title="verifik-kyc-smartenroll.md"
-      description="App Registrations, resumable 30m continuation links, populated scores, webhooks, and GDPR/Habeas Data erasure."
-      link="https://docs.verifik.co/skills/verifik-kyc-smartenroll.md"
-      cta="Open skill (.md)"
-    />
+    - [verifik-kyc-smartenroll.md](https://docs.verifik.co/skills/verifik-kyc-smartenroll.md): App Registrations, resumable 30m continuation links, populated scores, webhooks, and GDPR/Habeas Data erasure.
 
-    }
-      title="verifik-kyb-business.md"
-      description="Colombia RUES v3, Mexico SAT/RFC, Brazil CNPJ, Peru SUNAT, Chile SII, UK Companies House, EU VIES, and OFAC screening."
-      link="https://docs.verifik.co/skills/verifik-kyb-business.md"
-      cta="Open skill (.md)"
-    />
+    - [verifik-kyb-business.md](https://docs.verifik.co/skills/verifik-kyb-business.md): Colombia RUES v3, Mexico SAT/RFC, Brazil CNPJ, Peru SUNAT, Chile SII, UK Companies House, EU VIES, and OFAC screening.
 
-    }
-      title="verifik-document-liveness.md"
-      description="Screen Replay, Printed Copy, Portrait Substitution, Digital Manipulation, SOFT/REGULAR/HARD calibrations, and $0.00 AI forensic reports."
-      link="https://docs.verifik.co/skills/verifik-document-liveness.md"
-      cta="Open skill (.md)"
-    />
+    - [verifik-document-liveness.md](https://docs.verifik.co/skills/verifik-document-liveness.md): Screen Replay, Printed Copy, Portrait Substitution, Digital Manipulation, SOFT/REGULAR/HARD calibrations, and $0.00 AI forensic reports.
 
-    }
-      title="verifik-biometrics-liveness.md"
-      description="Passive face liveness, 1:1 compare, combined compare-with-liveness, 1:N face search, collections, and ZK HumanAuthn."
-      link="https://docs.verifik.co/skills/verifik-biometrics-liveness.md"
-      cta="Open skill (.md)"
-    />
+    - [verifik-biometrics-liveness.md](https://docs.verifik.co/skills/verifik-biometrics-liveness.md): Passive face liveness, 1:1 compare, combined compare-with-liveness, 1:N face search, collections, and ZK HumanAuthn.
 
-    }
-      title="verifik-smartaccess-auth.md"
-      description="Passwordless OTP, Passkeys, Magic Links, TOTP MFA, OIDC/JWKS, and action-bound fail-closed Step-Up Authentication."
-      link="https://docs.verifik.co/skills/verifik-smartaccess-auth.md"
-      cta="Open skill (.md)"
-    />
+    - [verifik-smartaccess-auth.md](https://docs.verifik.co/skills/verifik-smartaccess-auth.md): Passwordless OTP, Passkeys, Magic Links, TOTP MFA, OIDC/JWKS, and action-bound fail-closed Step-Up Authentication.
 
-    }
-      title="verifik-smartreports-batch.md"
-      description="Chained SmartBatch presets, async.verifik.co queue gateway, up to 20,000-row batches, and scored HTML/PDF SmartReports."
-      link="https://docs.verifik.co/skills/verifik-smartreports-batch.md"
-      cta="Open skill (.md)"
-    />
+    - [verifik-smartreports-batch.md](https://docs.verifik.co/skills/verifik-smartreports-batch.md): Chained SmartBatch presets, async.verifik.co queue gateway, up to 20,000-row batches, and scored HTML/PDF SmartReports.
 
-    }
-      title="verifik-mcp.md"
-      description="Hosted Streamable HTTP vs local stdio setup, read-only & country filters, and mandatory free-discovery safety rules."
-      link="https://docs.verifik.co/skills/verifik-mcp.md"
-      cta="Open skill (.md)"
-    />
+    - [verifik-mcp.md](https://docs.verifik.co/skills/verifik-mcp.md): Hosted Streamable HTTP vs local stdio setup, read-only & country filters, and mandatory free-discovery safety rules.
 
 ## Install Skills in Your Agent
 
@@ -136,6 +101,7 @@ Every documentation artifact is served with clean `text/markdown; charset=utf-8`
 
 ## Next Steps
 
+- [Create an API Token in Smart-Agent](https://ai.verifik.co/settings/api-key)
 - [Connect Verifik MCP (`https://mcp.verifik.co/mcp`)](/ai/mcp)
 - [Explore the API Reference Overview](/api-reference/overview)
 - [Browse the SmartCheck Country Coverage Catalog](/smartcheck)

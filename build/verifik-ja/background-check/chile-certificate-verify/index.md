@@ -3,56 +3,36 @@
 > GET /v2/cl/registro-civil/certificado により folio と検証コード（Código Verificador）でチリ Registro Civil（SRCEI）証明書を照合します。PDFメタデータと有罪判決登録の詳細を返します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/background-check/chile-certificate-verify/
 
-## API リファレンス
+### Endpoint
 
-### エンドポイント
+**GET** `https://api.verifik.co/v2/cl/registro-civil/certificado`
 
-```
-GET https://api.verifik.co/v2/cl/registro-civil/certificado
-```
+folio と 検証コード（Código Verificador）を使用して Registro Civil（SRCEI） 証明書を照合します。
 
-**folio** と **検証コード**（`Código Verificador`）を使用して **Registro Civil（SRCEI）** 証明書を照合します。
+### Headers
 
-### ヘッダー (Headers)
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| 名前           | 値                 |
-| -------------- | ------------------ |
-| Accept         | `application/json` |
-| Authorization  | `Bearer <token>`   |
+### Query Parameters
 
-### パラメータ
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `folio` | `string` | Yes | — | 証明書 folio（10〜15 文字）。例: 50070080804. |
+| `verificationCode` | `string` | Yes | — | 検証コード。例: 2aacbb9a636a. |
 
-| 名前                | 型     | 必須     | 説明                                           |
-| ------------------- | ------ | -------- | ---------------------------------------------- |
-| `folio`             | string | **はい** | 証明書 folio（10〜15 文字）。例: `50070080804`.  |
-| `verificationCode`  | string | **はい** | 検証コード。例: `2aacbb9a636a`.                 |
+### Example Query
 
-### リクエスト (Request)
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v2/cl/registro-civil/certificado', {
-  params: { folio: '50070080804', verificationCode: '2aacbb9a636a' },
-  headers: { Accept: 'application/json', Authorization: 'Bearer <トークン>' },
-});
-console.log(data);
+```json
+{
+  "folio": "50070080804",
+  "verificationCode": "2aacbb9a636a"
+}
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {"Accept": "application/json", "Authorization": "Bearer <トークン>"}
-conn.request("GET", "/v2/cl/registro-civil/certificado?folio=50070080804&verificationCode=2aacbb9a636a", headers=headers)
-print(conn.getresponse().read().decode("utf-8"))
-```
-
-### レスポンス (Response)
+### Sample Responses
 
 #### 200
 
@@ -102,7 +82,19 @@ print(conn.getresponse().read().decode("utf-8"))
 }
 ```
 
+## API リファレンス
+
 ### 備考
 
 - `folio`: **10〜15** 文字。
 - **サンドボックスモード**: `folio=50070080804`、`verificationCode=2aacbb9a636a`; `folio=9004040100001` → **404**。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/registro-civil/certificado
+```
+
+- Query params: `folio`, `verificationCode`

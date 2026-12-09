@@ -5,51 +5,32 @@
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/pe/vehiculo/setare-arequipa
-```
+**GET** `https://api.verifik.co/v2/pe/vehiculo/setare-arequipa`
 
-Valida se um veículo possui autorização **SETARE** de táxi em Arequipa (Peru) a partir da placa (**`plate`**), retornando `hasActivePermit`, `latestPermit` e `permits` dos registros municipais oficiais.
+Valida se um veículo possui autorização SETARE de táxi em Arequipa (Peru) a partir da placa (plate), retornando hasActivePermit, latestPermit e permits dos registros municipais oficiais.
 
-### Cabeçalhos (Headers)
+### Headers
 
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parâmetros
+### Query Parameters
 
-| Nome    | Tipo   | Obrigatório | Descrição                                                                    | Exemplo  |
-| ------- | ------ | ----------- | ---------------------------------------------------------------------------- | -------- |
-| `plate` | string | **Sim**     | Número da placa a consultar (6 caracteres alfanuméricos, ex. `V3D236`).      | `V3D236` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Número da placa a consultar (6 caracteres alfanuméricos, ex. V3D236). |
 
-### Requisição (Request)
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v2/pe/vehiculo/setare-arequipa', {
-  params: { plate: 'V3D236' },
-  headers: { Accept: 'application/json', Authorization: 'Bearer <seu_token>' },
-});
-console.log(data);
+```json
+{
+  "plate": "V3D236"
+}
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {"Accept": "application/json", "Authorization": "Bearer <seu_token>"}
-conn.request("GET", "/v2/pe/vehiculo/setare-arequipa?plate=V3D236", headers=headers)
-print(conn.getresponse().read().decode("utf-8"))
-```
-
-### Resposta (Response)
+### Sample Responses
 
 #### 200
 
@@ -110,3 +91,13 @@ print(conn.getresponse().read().decode("utf-8"))
 
 - Envie `plate` sem espaços ou hifens (6 caracteres alfanuméricos).
 - Em **modo sandbox**, `ABC10001` retorna uma permissão ativa (`Vigente`) e `ABC10002` retorna uma permissão vencida (`Vencido`).
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pe/vehiculo/setare-arequipa
+```
+
+- Query params: `plate`

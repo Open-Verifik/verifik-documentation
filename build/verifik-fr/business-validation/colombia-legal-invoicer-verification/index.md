@@ -3,71 +3,36 @@
 > Validez l'enregistrement de facturier légal auprès de la DIAN pour les entreprises colombiennes avec l'API KYB de Verifik.
 > Canonical docs: https://docs.verifik.co/verifik-fr/business-validation/colombia-legal-invoicer-verification/
 
-L'API de vérification de facturier légal de Verifik vous aide à valider si une entreprise colombienne possède un facturier légal enregistré auprès de la DIAN (*Dirección de Impuestos y Aduanas Nacionales*). Elle est conçue pour fluidifier vos processus KYB (Know Your Business), prévenir la fraude et vous assurer de respecter sans effort toutes les exigences réglementaires.
+### Endpoint
 
-Nous avons construit cette intégration pour les entreprises qui ont besoin d'un moyen rapide, sécurisé et automatisé de confirmer le statut d'enregistrement de facturier des entreprises, partenaires ou fournisseurs colombiens.
+**GET** `https://api.verifik.co/v2/co/company/dian/invoicer`
 
-## Que valide cette API ?
+Même chemin sur l'application : GET https://verifik.app/v2/co/company/dian/invoicer.
 
-Notre API se connecte directement aux registres officiels de la DIAN pour valider :
+### Headers
 
--   **NIT de l'entreprise et enregistrement de facturation électronique** : prend en charge le *Número de Identificación Tributaria* (NIT).
--   **Contact du facturier** : renvoie l'**e-mail** du facturier enregistré et les champs associés lorsque la DIAN les expose.
--   **Contrôle d'enregistrement** : confirme que l'entité apparaît dans le jeu de données **facturier légal** de la DIAN pour la facturation électronique (distinct du statut fiscal général — voir [Vérification DIAN](/verifik-fr/business-validation/colombia-dian-verification)).
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-En vérifiant ces éléments, vous pouvez avoir la certitude que l'entreprise dispose des capacités de facturation appropriées et est conforme aux exigences DIAN, ce qui réduit considérablement les risques de fraude et garantit la conformité.
+### Query Parameters
 
-## Référence API
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Doit être NIT. |
+| `documentNumber` | `string` | Yes | — | NIF (NIT). Les espaces sont supprimés côté serveur ; vous pouvez inclure ou omettre le chiffre de vérification. Longueur minimale 5 caractères (validation API). Example: `901708460`. |
 
-### Point d'accès
+### Example Query
 
-```
-GET https://api.verifik.co/v2/co/company/dian/invoicer
-```
-
-Même chemin sur l'application : `GET https://verifik.app/v2/co/company/dian/invoicer`.
-
-### En-têtes
-
-| Nom | Valeur |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Paramètres
-
-| Nom | Type | Requis | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Oui | Doit être **`NIT`**. |
-| `documentNumber` | string | Oui | NIF (NIT). Les espaces sont supprimés côté serveur ; vous pouvez inclure ou omettre le chiffre de vérification. Longueur minimale **5** caractères (validation API). |
-
-### Requête
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/company/dian/invoicer", {
-  params: { documentType: "NIT", documentNumber: "901708460" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "documentType": "NIT",
+  "documentNumber": "901708460"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/company/dian/invoicer"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "NIT", "documentNumber": "901708460"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Réponse
+### Sample Responses
 
 #### 200
 
@@ -90,10 +55,9 @@ print(r.json())
 #### 404
 
 ```json
-
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -105,12 +69,18 @@ print(r.json())
   "message": "documentType must be one of: [NIT]"
 }
 ```
+
+#### 409 (2)
+
 ```json
 {
   "code": "MissingParameter",
   "message": "missing documentNumber\n"
 }
 ```
+
+#### 409 (3)
+
 ```json
 {
   "code": "MissingParameter",
@@ -118,14 +88,21 @@ print(r.json())
 }
 ```
 
-#### 500
+L'API de vérification de facturier légal de Verifik vous aide à valider si une entreprise colombienne possède un facturier légal enregistré auprès de la DIAN (*Dirección de Impuestos y Aduanas Nacionales*). Elle est conçue pour fluidifier vos processus KYB (Know Your Business), prévenir la fraude et vous assurer de respecter sans effort toutes les exigences réglementaires.
 
-```json
-{
-  "code": "InternalServerError",
-  "message": "Server error."
-}
-```
+Nous avons construit cette intégration pour les entreprises qui ont besoin d'un moyen rapide, sécurisé et automatisé de confirmer le statut d'enregistrement de facturier des entreprises, partenaires ou fournisseurs colombiens.
+
+## Que valide cette API ?
+
+Notre API se connecte directement aux registres officiels de la DIAN pour valider :
+
+-   **NIT de l'entreprise et enregistrement de facturation électronique** : prend en charge le *Número de Identificación Tributaria* (NIT).
+-   **Contact du facturier** : renvoie l'**e-mail** du facturier enregistré et les champs associés lorsque la DIAN les expose.
+-   **Contrôle d'enregistrement** : confirme que l'entité apparaît dans le jeu de données **facturier légal** de la DIAN pour la facturation électronique (distinct du statut fiscal général — voir [Vérification DIAN](/verifik-fr/business-validation/colombia-dian-verification)).
+
+En vérifiant ces éléments, vous pouvez avoir la certitude que l'entreprise dispose des capacités de facturation appropriées et est conforme aux exigences DIAN, ce qui réduit considérablement les risques de fraude et garantit la conformité.
+
+## Référence API
 
 ### Notes
 
@@ -163,3 +140,13 @@ Notre service est surveillé 24 h/24 pour la disponibilité et propose des contr
 
 Verifik est une plateforme leader de vérification d'identité, conformité et prévention de la fraude en Amérique latine.
 Nos API automatisent les processus KYC, KYB, AML et de validation biométrique, connectant les entreprises aux sources de données officielles en Colombie, Mexique, Pérou, Chili, Uruguay, Argentine, Brésil et au-delà.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/company/dian/invoicer
+```
+
+- Query params: `documentType`, `documentNumber`

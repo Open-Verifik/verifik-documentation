@@ -1,0 +1,85 @@
+---
+id: update-a-collection
+title: Update a Collection
+description: 'Update an existing face recognition collection by its unique id. You can change the name, description, project, and optionally sync which people belong to the collection.'
+slug: /resources/update-a-collection
+hide_table_of_contents: true
+keywords:
+  - 'v2/face-recognition/collections/{id}'
+  - 'PUT /v2/face-recognition/collections/{id}'
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Update a Collection
+
+<ApiEndpointWorkbench
+	method="PUT"
+	baseUrl="https://api.verifik.co"
+	path="/v2/face-recognition/collections/{id}"
+	title="Update a Collection"
+	summary="Update a face recognition collection you own by its unique _id. Supports renaming, updating descriptions or project links, and reconciling collection membership via the optional people array."
+	badges={[
+		{ label: "Syncs with Face Engine", tone: "info" },
+		{ label: "Optional people reconciliation", tone: "warning" },
+	]}
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "Request body encoding." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+	]}
+	pathParams={[
+		{ name: "id", type: "string", required: true, example: "65b9592267cc4f096dbe743d", description: "Unique identifier of the collection to update (`_id` in responses)." },
+	]}
+	bodyParams={[
+		{ name: "name", type: "string", required: true, example: "Updated name", description: "Display name for the collection (required on every update request)." },
+		{ name: "description", type: "string", required: false, example: "Updated description", description: "Optional description." },
+		{ name: "project", type: "string", required: false, description: "Optional project ObjectId to associate with the collection." },
+		{ name: "people", type: "object[]", required: false, description: "Optional list of person objects with `_id` or `id`; when sent, collection membership is reconciled." },
+	]}
+	sampleParams={{ id: "65b9592267cc4f096dbe743d" }}
+	sampleBody={{ name: "Updated name", description: "Updated description" }}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Updated collection object.",
+			body: {
+				data: {
+					__v: 0,
+					_id: "65b9592267cc4f096dbe743d",
+					code: "d96db430-27d2-4f43-bcff-c4b239ac6d2e",
+					name: "Updated name",
+					client: "6158e492dd0767a2b8b3f829",
+					deleted: false,
+					createdAt: "2024-01-30T20:16:34.841Z",
+					updatedAt: "2024-01-30T21:00:00.000Z",
+					description: "Updated description",
+				},
+			},
+		},
+		{ status: 403, id: "403", label: "401 / 403", body: { message: "Access forbidden", code: "Forbidden" } },
+		{ status: 404, id: "404", label: "404 Not Found", body: { message: "invalid_collection", code: "ERROR" } },
+		{ status: 409, id: "409", label: "409 MissingParameter", body: { message: "Validation message from server", code: "MissingParameter" } },
+	]}
+/>
+
+## Notes
+
+- **`name`**: Required on every update request body.
+- **`people`**: When provided, the API reconciles collection membership against the listed person IDs.
+- **Face recognition sync**: The server also syncs collection metadata with Verifik's face recognition service when name or description change.
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+PUT https://api.verifik.co/v2/face-recognition/collections/{id}
+```
+
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Path params: `id` (required). Body: `name` (required), `description`, `project`, `people`.
+
+</details>

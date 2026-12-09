@@ -5,74 +5,34 @@
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/pe/driver-license
-```
+**GET** `https://api.verifik.co/v2/pe/driver-license`
 
-Consulta una **licencia de conducir** peruana por **DNI**. Devuelve **categoría**, **estado**, **vencimiento**, **restricciones**, **trámites**, **cursos regulatorios** y campos relacionados cuando están disponibles en registros oficiales de transporte.
+Consulta una licencia de conducir peruana por DNI. Devuelve categoría, estado, vencimiento, restricciones, trámites, cursos regulatorios y campos relacionados cuando están disponibles en registros oficiales de transporte.
 
 ### Headers
 
-| Nombre        | Valor              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre             | Tipo   | Requerido | Descripción                                      | Ejemplo    |
-| ------------------ | ------ | --------- | ------------------------------------------------ | ---------- |
-| `documentType`     | string | Sí        | Tipo de documento. Valor válido: `DNI`.          | `DNI`      |
-| `documentNumber`   | string | Sí        | Número de DNI (6–8 dígitos), sin espacios.       | `10000001` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Tipo de documento. Valor válido: DNI. |
+| `documentNumber` | `string` | Yes | — | Número de DNI (6–8 dígitos), sin espacios. Example: `10000001`. |
 
-### Solicitud
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/pe/driver-license',
-  params: {
-    documentType: 'DNI',
-    documentNumber: '10000001',
-  },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <tu_token>',
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "DNI",
+  "documentNumber": "10000001"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>",
-}
-conn.request(
-    "GET",
-    "/v2/pe/driver-license?documentType=DNI&documentNumber=10000001",
-    headers=headers,
-)
-res = conn.getresponse()
-print(res.read().decode("utf-8"))
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -175,3 +135,13 @@ print(res.read().decode("utf-8"))
 - `documentNumber` debe tener **6–8** dígitos.
 - `hasProcedureInProgress` es `true` si `hasProcedureInProgressA` o `hasProcedureInProgressB` indica un trámite de licencia en curso.
 - En **modo sandbox**, usa `documentNumber` **10000001**–**10000010** para respuestas de ejemplo estables; `90040401` devuelve **404**.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pe/driver-license
+```
+
+- Query params: `documentType`, `documentNumber`

@@ -3,7 +3,11 @@ id: colombia-dian-verification
 title: 🇨🇴 コロンビア — DIAN 税務確認
 description: "コロンビア DIAN で NIT による企業の税務登録状態を確認します。GET /v2/co/company/dian。"
 slug: /business-validation/colombia-dian-verification
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,12 +23,117 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # 🇨🇴 コロンビア — DIAN 税務確認
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/company/dian"
+	title="🇨🇴 コロンビア — DIAN 税務確認"
+	summary="アプリホストでも同一パス: GET https://verifik.app/v2/co/company/dian"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "必ず NIT。",
+			"example": "NIT"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "税 ID（NIT）。サーバー側で 空白除去；検証桁の有無は任意。API 検証上 最小 5 文字。",
+			"example": "901708460"
+		}
+	]}
+	sampleQuery={{"documentType":"NIT","documentNumber":"901708460"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 - 法人",
+			"body": {
+				"data": {
+					"date": "2025-10-10T16:49:00Z",
+					"descripcion": "Los datos de la persona estan activos, es decir tiene vigentes sus responsabilidades ",
+					"estado": "REGISTRO ACTIVO",
+					"nombreRazon": "SAY SHANNON COLOMBIA SAS",
+					"nit": "901708460"
+				},
+				"signature": {
+					"dateTime": "October 10, 2025 4:49 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "5RCBO"
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200 - 自然人",
+			"body": {
+				"data": {
+					"date": "2026-01-20T22:07:00Z",
+					"descripcion": "Los datos de la persona estan activos, es decir tiene vigentes sus responsabilidades ",
+					"estado": "REGISTRO ACTIVO",
+					"nombreRazon": "RODRIGUEZ MARTINEZ CARLOS ANDRES",
+					"nit": "1234567890",
+					"fullName": "CARLOS ANDRES RODRIGUEZ MARTINEZ",
+					"firstName": "CARLOS ANDRES",
+					"lastName": "RODRIGUEZ MARTINEZ",
+					"arrayName": [
+						"RODRIGUEZ",
+						"MARTINEZ",
+						"CARLOS",
+						"ANDRES"
+					]
+				},
+				"signature": {
+					"dateTime": "January 20, 2026 10:07 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "5SQEM"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of: [NIT]"
+			}
+		}
+	]}
+/>
 
 Verifik の DIAN 確認 API は、公的データを用いてコロンビア企業の **税務当局（DIAN）** 登録状態を認証します。KYB（Know Your Business）の効率化、不正防止、規制要件への対応を支援します。
 
@@ -39,135 +148,6 @@ Verifik の DIAN 確認 API は、公的データを用いてコロンビア企�
 -   **企業一致**: NIT と企業情報の一致、および有効な税務義務の確認。
 
 ## API リファレンス
-
-### エンドポイント
-
-```
-GET https://api.verifik.co/v2/co/company/dian
-```
-
-アプリホストでも同一パス: `GET https://verifik.app/v2/co/company/dian`
-
-### ヘッダー
-
-| 名前 | 値 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### パラメータ
-
-| 名前 | 型 | 必須 | 説明 |
-| --- | --- | --- | --- |
-| `documentType` | string | はい | 必ず **`NIT`**。 |
-| `documentNumber` | string | はい | 税 ID（NIT）。サーバー側で **空白除去**；検証桁の有無は任意。API 検証上 **最小 5 文字**。 |
-
-### リクエスト
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/company/dian", {
-  params: { documentType: "NIT", documentNumber: "901708460" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/company/dian"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "NIT", "documentNumber": "901708460"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### レスポンス
-
-200 成功時は **法人** または **自然人（persona natural）** の 2 パターンがあります。自然人の場合、Verifik が `nombreRazon` から氏名フィールドを分割します。
-
-<Tabs>
-  <TabItem value="200-company" label="200 - 法人">
-
-```json
-{
-  "data": {
-    "date": "2025-10-10T16:49:00Z",
-    "descripcion": "Los datos de la persona estan activos, es decir tiene vigentes sus responsabilidades ",
-    "estado": "REGISTRO ACTIVO",
-    "nombreRazon": "SAY SHANNON COLOMBIA SAS",
-    "nit": "901708460"
-  },
-  "signature": {
-    "dateTime": "October 10, 2025 4:49 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "5RCBO"
-}
-```
-
-  </TabItem>
-  <TabItem value="200-person" label="200 - 自然人">
-
-```json
-{
-  "data": {
-    "date": "2026-01-20T22:07:00Z",
-    "descripcion": "Los datos de la persona estan activos, es decir tiene vigentes sus responsabilidades ",
-    "estado": "REGISTRO ACTIVO",
-    "nombreRazon": "RODRIGUEZ MARTINEZ CARLOS ANDRES",
-    "nit": "1234567890",
-    "fullName": "CARLOS ANDRES RODRIGUEZ MARTINEZ",
-    "firstName": "CARLOS ANDRES",
-    "lastName": "RODRIGUEZ MARTINEZ",
-    "arrayName": [
-      "RODRIGUEZ",
-      "MARTINEZ",
-      "CARLOS",
-      "ANDRES"
-    ]
-  },
-  "signature": {
-    "dateTime": "January 20, 2026 10:07 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "5SQEM"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [NIT]"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### 注意
 
@@ -193,3 +173,16 @@ print(r.json())
 -   **自動コンプライアンス**: KYB チェックを効率化し不正を防止
 -   **即時結果**: 数秒で照会、リアルタイムオンボーディングに最適
 -   **信頼できるデータ**: 公式税務記録に基づく情報
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/company/dian
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

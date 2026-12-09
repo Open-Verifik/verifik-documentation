@@ -3,6 +3,7 @@ id: colombia-registraduria-serial
 title: Colombie — Consultation du registre civil par serial (SCCRC)
 description: Localisez un acte de naissance civil colombien par numéro de serial via GET /v2/co/registraduria/serial (Registraduría SCCRC).
 slug: /identity/colombia-registraduria-serial
+hide_table_of_contents: true
 keywords:
   - v2/co/registraduria/serial
   - /v2/co/registraduria/serial
@@ -18,6 +19,9 @@ keywords:
   - registro civil serial
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -32,12 +36,94 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Colombie — Consultation du registre civil par serial (SCCRC)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/registraduria/serial"
+	title="Colombie — Consultation du registre civil par serial (SCCRC)"
+	summary="Utilisez cet endpoint lorsque vous avez le serial du registre civil et avez besoin des champs d’identité associés. La même intégration est disponible en POST avec un corps JSON. GET utilise des paramètres de requête comme indiqué ci-dessous."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "serial",
+			"type": "string",
+			"required": true,
+			"description": "Serial du registre civil (jusqu’à 10 chiffres ; zéros initiaux autorisés)",
+			"example": "0031058170"
+		}
+	]}
+	sampleQuery={{"serial":"0031058170"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CC",
+					"documentNumber": "10000001",
+					"firstName": "ALIXON DAYANA",
+					"lastName": "TORRES MORA",
+					"fullName": "ALIXON DAYANA TORRES MORA",
+					"arrayName": [
+						"ALIXON",
+						"DAYANA",
+						"TORRES",
+						"MORA"
+					],
+					"sexo": "FEMENINO",
+					"serial": "0031058170",
+					"oficina": "NOTARIA UNICA - BOGOTA D.C.",
+					"expeditionPlace": "NOTARIA UNICA - BOGOTA D.C.",
+					"fecha": "15/03/1990",
+					"dateOfBirth": "15/03/1990",
+					"recordType": "REGISTRO CIVIL DE NACIMIENTO"
+				},
+				"signature": {
+					"dateTime": "July 20, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing serial"
+			}
+		}
+	]}
+/>
 
 Localisez un acte de **naissance** du registre civil (*registro civil de nacimiento*) de la **Registraduría Nacional del Estado Civil** (**SCCRC**) à l’aide du **serial** imprimé sur le document du registre.
 
@@ -51,117 +137,6 @@ Cela complète [citoyen par document](/identity-validation/colombia/colombian-ci
 - **`oficina`** / **`expeditionPlace`**, **`fecha`** / **`dateOfBirth`** lorsqu’ils sont disponibles
 - **`recordType`** — `REGISTRO CIVIL DE NACIMIENTO`
 - Un wrapper de réponse Verifik **signé**
-
-## Référence API
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/registraduria/serial
-```
-
-Utilisez cet endpoint lorsque vous avez le **serial du registre civil** et avez besoin des champs d’identité associés. La même intégration est disponible en **`POST`** avec un corps JSON. **`GET`** utilise des **paramètres de requête** comme indiqué ci-dessous.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| name | type | required | description | Examples |
-| --- | --- | --- | --- | --- |
-| `serial` | string | yes | Serial du registre civil (jusqu’à **10** chiffres ; zéros initiaux autorisés) | `0031058170` |
-
-### Request
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/registraduria/serial", {
-	params: {
-		serial: "0031058170",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/registraduria/serial"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"serial": "0031058170"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"documentType": "CC",
-		"documentNumber": "10000001",
-		"firstName": "ALIXON DAYANA",
-		"lastName": "TORRES MORA",
-		"fullName": "ALIXON DAYANA TORRES MORA",
-		"arrayName": ["ALIXON", "DAYANA", "TORRES", "MORA"],
-		"sexo": "FEMENINO",
-		"serial": "0031058170",
-		"oficina": "NOTARIA UNICA - BOGOTA D.C.",
-		"expeditionPlace": "NOTARIA UNICA - BOGOTA D.C.",
-		"fecha": "15/03/1990",
-		"dateOfBirth": "15/03/1990",
-		"recordType": "REGISTRO CIVIL DE NACIMIENTO"
-	},
-	"signature": {
-		"dateTime": "July 20, 2026 12:00 PM",
-		"message": "Certified by Verifik.co"
-	}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "missing serial"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ## Fonctionnalités
 
@@ -181,3 +156,16 @@ print(r.json())
 - **Serial d’exemple sandbox :** `0031058170` (correspond aux numéros de document sandbox dans la plage **`10000001`–`10000010`**).
 - Des problèmes temporaires de disponibilité de la source peuvent apparaître en **409** (`Endpoint_out_of_service`).
 - Voir aussi : [Certificat Registraduría](/identity/colombia-registraduria-certificate), [Citoyen par nom](/identity-validation/colombia/colombian-citizen-by-name), [Registre de mariage](/identity/colombia-registraduria-matrimonio).
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/registraduria/serial
+```
+
+- Query params: `serial`
+
+</details>

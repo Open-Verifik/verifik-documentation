@@ -3,12 +3,91 @@ id: deudores-morosos
 title: Colombia — Deudores morosos (BDME)
 description: Consulta la BDME (Base de Datos de Morosos) de Colombia mediante GET /v2/co/deudoresmorosos.
 slug: /finance/deudores-morosos
+hide_table_of_contents: true
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Colombia — Deudores morosos (BDME)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/deudoresmorosos"
+	title="Colombia — Deudores morosos (BDME)"
+	summary="Solo GET por query: documentType y documentNumber. No hay ruta POST en el backend actual."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Tipo de documento. Usa CC, CE, PA, NIT o PPT (mapeo a tipos BDME en la integración).",
+			"example": "NIT"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Número sin espacios ni signos.",
+			"example": "800096561"
+		}
+	]}
+	sampleQuery={{"documentType":"NIT","documentNumber":"800096561"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "NIT",
+					"documentNumber": "800096561",
+					"reportingEntity": "…",
+					"reportedName": "…",
+					"phone": "…",
+					"city": "…",
+					"status": "…"
+				},
+				"signature": {
+					"dateTime": "January 16, 2024 3:44 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentType\n. missing documentNumber\n"
+			}
+		}
+	]}
+/>
 
 Verifik consulta la **BDME** (*Base de Datos de Morosos*), el boletín de **deudores morosos** de la **Contaduría General de la Nación**, usando **`documentType`** y **`documentNumber`**. La integración devuelve **estado** y campos de **reporte** cuando la fuente responde con coincidencia.
 
@@ -17,113 +96,6 @@ Verifik consulta la **BDME** (*Base de Datos de Morosos*), el boletín de **deud
 - Eco de **`documentType`** / **`documentNumber`**
 - **`status`** y campos de entidad / ciudad / teléfono cuando existan
 - Respuesta **firmada** por Verifik
-
-## Referencia de API
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/deudoresmorosos
-```
-
-Solo **GET** por query: **`documentType`** y **`documentNumber`**. No hay ruta **POST** en el backend actual.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parámetros
-
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentType` | string | sí | Tipo de documento. Usa **`CC`**, **`CE`**, **`PA`**, **`NIT`** o **`PPT`** (mapeo a tipos BDME en la integración). |
-| `documentNumber` | string | sí | Número **sin** espacios ni signos. |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/deudoresmorosos", {
-	params: {
-		documentType: "NIT",
-		documentNumber: "800096561",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/deudoresmorosos"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "NIT", "documentNumber": "800096561"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"documentType": "NIT",
-		"documentNumber": "800096561",
-		"reportingEntity": "…",
-		"reportedName": "…",
-		"phone": "…",
-		"city": "…",
-		"status": "…"
-	},
-	"signature": {
-		"dateTime": "January 16, 2024 3:44 PM",
-		"message": "Certified by Verifik.co"
-	}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "missing documentType\n. missing documentNumber\n"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ## Características
 
@@ -141,3 +113,16 @@ print(r.json())
 - **`documentType`** y **`documentNumber`** son **obligatorios** (409 si falta alguno).
 - La BDME es un boletín oficial; interpreta resultados según normativa y política interna.
 - **PPT** usa el mapeo de la integración; valida en tu entorno si es crítico.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/deudoresmorosos
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

@@ -1,50 +1,57 @@
 # Criar um centro de custo
 
 > Crie um centro de custo com um nome exibido, um código único e um país ISO-2.
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/create-a-cost-center/
+
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/cost-centers`
 
 Cria um centro de custo na sua conta. Gerir centros de custo não consome créditos.
 
-#### cabeçalhos
+### Headers
 
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-#### parâmetros do corpo
+### Body Parameters
 
-#### `name`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `name` | `string` | Yes | — | Nome exibido, até 120 caracteres. Example: `<name>`. |
+| `code` | `string` | Yes | — | Valor que você enviará em x-cost-center. Letras, números, ., - e _, até 60 caracteres. Único por conta. Example: `<code>`. |
+| `country` | `string` | Yes | — | Código de país ISO-2, por exemplo ES. |
 
-**Tipo:** string
-**Obrigatório:** Sim
+### Example Request Body
 
-Nome exibido, até 120 caracteres.
+```json
+{
+  "name": "<name>",
+  "code": "<code>",
+  "country": "ES"
+}
+```
 
-#### `code`
+### Sample Responses
 
-**Tipo:** string
-**Obrigatório:** Sim
+#### 200 OK
 
-Valor que você enviará em `x-cost-center`. Letras, números, `.`, `-` e `_`, até 60 caracteres. Único por conta.
-
-#### `country`
-
-**Tipo:** string
-**Obrigatório:** Sim
-
-Código de país ISO-2, por exemplo `ES`.
-
-#### `active`
-
-**Tipo:** boolean
-**Obrigatório:** Não
-
-Padrão `true`.
+```json
+{
+  "data": {
+    "_id": "6acfbdda92451bac5d0a7ebe",
+    "client": "69c2b824295cd7d276e478ad",
+    "name": "Operação Espanha",
+    "code": "SPAIN-OPS",
+    "country": "ES",
+    "active": true,
+    "createdAt": "2026-10-14T17:37:30.469Z",
+    "updatedAt": "2026-10-14T17:37:30.469Z"
+  }
+}
+```
 
 ### Exemplo de solicitação
 
@@ -103,43 +110,12 @@ response = requests.post(
 print(response.json())
 ```
 
-### Exemplo de resposta
+Referência Markdown em texto simples
 
-#### 200 OK
+### Endpoint
 
-```json
-{
-  "data": {
-    "_id": "6acfbdda92451bac5d0a7ebe",
-    "client": "69c2b824295cd7d276e478ad",
-    "name": "Operação Espanha",
-    "code": "SPAIN-OPS",
-    "country": "ES",
-    "active": true,
-    "createdAt": "2026-10-14T17:37:30.469Z",
-    "updatedAt": "2026-10-14T17:37:30.469Z"
-  }
-}
+```
+POST https://api.verifik.co/v2/cost-centers
 ```
 
-`data` é o novo [objeto centro de custo](/verifik-pt/resources/the-cost-center-object).
-
-## Respostas de erro
-
-Um código que já existe na conta:
-
-```json
-{
-  "message": "cost_center_code_taken",
-  "code": "Conflict"
-}
-```
-
-Um campo ausente ou inválido, como `name`, `code` ou `country`:
-
-```json
-{
-  "message": "\"name\" is required",
-  "code": "MissingParameter"
-}
-```
+- Body params: `name`, `code`, `country`

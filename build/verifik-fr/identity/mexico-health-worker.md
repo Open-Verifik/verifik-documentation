@@ -3,79 +3,40 @@
 > Confirmez qu'une personne détient une licence professionnelle mexicaine liée à la santé. Une personne qui ne détient que des licences hors santé retourne 404.
 > Canonical docs: https://docs.verifik.co/verifik-fr/identity/mexico-health-worker/
 
-Confirme qu'une personne détient au moins une licence professionnelle liée à la santé dans le registre officiel des professions. Les mêmes modes de recherche que pour [Mexique — Licence professionnelle](/verifik-fr/identity/mexico-cedula-profesional) s'appliquent : CURP, numéro de licence ou nom. Les licences hors santé sont retirées du résultat.
-
-Les titres de santé comprennent la médecine, les soins infirmiers, l'art dentaire, la pharmacie, la nutrition, la psychologie clinique, la psychiatrie, l'obstétrique, la physiothérapie et l'optométrie. La médecine vétérinaire est exclue. Une personne qui ne détient que des licences hors santé retourne **404**.
-
-Il s'agit d'un contrôle de titres, pas d'une preuve d'identité. Pour l'ensemble des licences, utilisez [Mexique — Licence professionnelle](/verifik-fr/identity/mexico-cedula-profesional). Pour l'état civil, utilisez [Citoyen mexicain (CURP)](/verifik-fr/identity/mexico).
-
-## API reference
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/mx/health-worker
-```
+**GET** `https://api.verifik.co/v2/mx/health-worker`
 
-Une correspondance retourne les mêmes champs d'identité que l'endpoint de licence générale, plus `isHealthWorker: true` et `nonHealthCount` (nombre de licences hors santé écartées). `cedulas` ne contient que les licences de santé.
+Une correspondance retourne les mêmes champs d'identité que l'endpoint de licence générale, plus isHealthWorker: true et nonHealthCount (nombre de licences hors santé écartées). cedulas ne contient que les licences de santé.
 
 ### Headers
 
-| Nom | Valeur |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-Envoyez `documentType` + `documentNumber`, ou `firstName` + `lastName`. Ne mélangez pas les deux modes.
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | No | — | CURP ou CEDULA (insensible à la casse). Le CURP est à privilégier pour un recrutement dans la santé. |
+| `documentNumber` | `string` | No | — | Un CURP de 17 à 18 caractères ou un numéro de licence. Example: `LOPE900501HDFGRN01`. |
+| `firstName` | `string` | No | — | Prénoms. 2 à 80 caractères. Example: `ANA`. |
+| `lastName` | `string` | No | — | Les deux noms de famille, le paternel en premier. 2 à 80 caractères. Example: `LOPEZ RUIZ`. |
 
-| Nom | Type | Requis | Description | Exemple |
-| --- | --- | --- | --- | --- |
-| `documentType` | string | Mode document | `CURP` ou `CEDULA` (insensible à la casse). Le CURP est à privilégier pour un recrutement dans la santé. | `CURP` |
-| `documentNumber` | string | Avec `documentType` | Un CURP de 17 à 18 caractères ou un numéro de licence. | `LOPE900501HDFGRN01` |
-| `firstName` | string | Mode nom | Prénoms. 2 à 80 caractères. | `ANA` |
-| `lastName` | string | Mode nom | Les deux noms de famille, le paternel en premier. 2 à 80 caractères. | `LOPEZ RUIZ` |
+### Example Query
 
-### How matching works
-
-La recherche est identique à celle de l'endpoint de licence générale, puis un filtre santé est appliqué.
-
-- **CURP** tente une correspondance directe (`matchMethod: "curp"`), puis un repli sur le nom exact, sans coût supplémentaire (`matchMethod: "curp_to_name"`).
-- **CEDULA** est une correspondance exacte sur le numéro de licence. Une licence hors santé retourne **404**.
-- **Nom** est une correspondance exacte du nom complet. Si aucune des licences correspondantes n'est un titre de santé, la réponse est **404**.
-- `nonHealthCount` est le nombre de licences trouvées puis exclues. `isHealthWorker` vaut `true` chaque fois que cet endpoint retourne 200.
-
-### Request
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/health-worker", {
-  params: {
-    documentType: "CURP",
-    documentNumber: "LOPE900501HDFGRN01",
-  },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "documentType": "CURP",
+  "documentNumber": "LOPE900501HDFGRN01",
+  "firstName": "ANA",
+  "lastName": "LOPEZ RUIZ"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/health-worker"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CURP", "documentNumber": "LOPE900501HDFGRN01"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -83,7 +44,11 @@ print(r.json())
 {
   "data": {
     "ambiguous": false,
-    "arrayName": ["ANA", "LOPEZ", "RUIZ"],
+    "arrayName": [
+      "ANA",
+      "LOPEZ",
+      "RUIZ"
+    ],
     "cedulas": [
       {
         "curp": "LOPE900501HDFGRN01",
@@ -144,6 +109,23 @@ print(r.json())
 }
 ```
 
+Confirme qu'une personne détient au moins une licence professionnelle liée à la santé dans le registre officiel des professions. Les mêmes modes de recherche que pour [Mexique — Licence professionnelle](/verifik-fr/identity/mexico-cedula-profesional) s'appliquent : CURP, numéro de licence ou nom. Les licences hors santé sont retirées du résultat.
+
+Les titres de santé comprennent la médecine, les soins infirmiers, l'art dentaire, la pharmacie, la nutrition, la psychologie clinique, la psychiatrie, l'obstétrique, la physiothérapie et l'optométrie. La médecine vétérinaire est exclue. Une personne qui ne détient que des licences hors santé retourne **404**.
+
+Il s'agit d'un contrôle de titres, pas d'une preuve d'identité. Pour l'ensemble des licences, utilisez [Mexique — Licence professionnelle](/verifik-fr/identity/mexico-cedula-profesional). Pour l'état civil, utilisez [Citoyen mexicain (CURP)](/verifik-fr/identity/mexico).
+
+## API reference
+
+### How matching works
+
+La recherche est identique à celle de l'endpoint de licence générale, puis un filtre santé est appliqué.
+
+- **CURP** tente une correspondance directe (`matchMethod: "curp"`), puis un repli sur le nom exact, sans coût supplémentaire (`matchMethod: "curp_to_name"`).
+- **CEDULA** est une correspondance exacte sur le numéro de licence. Une licence hors santé retourne **404**.
+- **Nom** est une correspondance exacte du nom complet. Si aucune des licences correspondantes n'est un titre de santé, la réponse est **404**.
+- `nonHealthCount` est le nombre de licences trouvées puis exclues. `isHealthWorker` vaut `true` chaque fois que cet endpoint retourne 200.
+
 ### Notes
 
 - **404** signifie qu'aucune licence de santé n'a été trouvée. Cela couvre un CURP valide sans aucune licence, ainsi qu'une personne qui ne détient que des licences hors santé (par exemple le droit).
@@ -156,3 +138,13 @@ print(r.json())
 - Un CURP de moins de 17 caractères ou de plus de 18, ou un `documentType` invalide, retourne **409** `MissingParameter`.
 - Lorsque le registre est injoignable, la réponse est **409** `Endpoint_out_of_service`. Réessayez plus tard.
 - Voir aussi : [Mexique — Licence professionnelle](/verifik-fr/identity/mexico-cedula-profesional), [Citoyen mexicain (CURP)](/verifik-fr/identity/mexico), [Validation INE](/verifik-fr/identity/mexico-ine).
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/health-worker
+```
+
+- Query params: `documentType`, `documentNumber`, `firstName`, `lastName`

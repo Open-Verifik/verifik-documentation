@@ -1,227 +1,63 @@
 # Gerar layout do template
 
 > Gere, adicione ou edite seções estruturadas de Smart Report a partir de linguagem natural usando IA
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/smart-reports/generate-template-layout/
-Gere, adicione ou edite definições estruturadas de `ReportSection` a partir de um `prompt` em linguagem natural usando o modelo de layout da Verifik (temperatura `0.2`). Passe dados de verificação de exemplo em `previewData` para que o modelo alinhe as vinculações de `dataPath` e os layouts de coluna das seções com a estrutura real do seu payload.
-
-Em construtores de relatórios headless e pipelines de agentes de IA, use este endpoint para criar layouts completos (`"create"`), acrescentar novas seções a um template existente (`"append"`) ou refinar uma única seção (`"edit"`) sem escrever o JSON da seção manualmente. Combine esta chamada com [Pré-visualizar HTML do template](/verifik-pt/smart-reports/preview-template-html) para inspecionar o resultado renderizado antes de persistir com [Criar um template de relatório](/verifik-pt/smart-reports/create-a-report-template) ou [Atualizar um template de relatório](/verifik-pt/smart-reports/update-a-report-template).
 
 ### Endpoint
 
-```
-POST https://api.verifik.co/v2/smart-report-templates/generate-layout
-```
+**POST** `https://api.verifik.co/v2/smart-report-templates/generate-layout`
 
-O proxy do Smart-Agent (`https://ai.verifik.co`) expõe os mesmos caminhos `/v2/...` e exige o seu próprio cabeçalho `Authorization: Bearer `.
+O proxy do Smart-Agent (https://ai.verifik.co) expõe os mesmos caminhos /v2/... e exige o seu próprio cabeçalho Authorization: Bearer .
 
-### Cabeçalhos
+### Headers
 
-| Nome          | Valor                  |
-| ------------- | ---------------------- |
-| Content-Type  | `application/json`     |
-| Accept        | `application/json`     |
-| Authorization | `Bearer ` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-### Corpo
+### Body Parameters
 
-| Nome              | Tipo          | Obrigatório | Descrição                                                                                                                                      |
-| ----------------- | ------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `prompt`          | string        | Sim         | Instruções em linguagem natural descrevendo o layout a criar, as seções a adicionar ou as alterações a aplicar no modo de edição.             |
-| `mode`            | string        | Sim         | Modo de geração: `"create"`, `"edit"` ou `"append"`.                                                                                           |
-| `previewData`     | object        | Não         | JSON de verificação de exemplo (por exemplo, `inputData`, `results`, `batchName`) usado para embasar as expressões `dataPath` e as colunas geradas. |
-| `currentSections` | object[]      | Não         | Array `ReportSection` existente. Recomendado no modo `"append"` para que as novas seções geradas continuem a sequência atual de `order`.       |
-| `selectedSection` | object / null | Não         | Objeto `ReportSection` de destino a modificar quando `mode` é `"edit"`. Se for `null` ou omitido no modo `"edit"`, o comportamento recorre ao modo `"create"`. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `prompt` | `string` | Yes | — | Instruções em linguagem natural descrevendo o layout a criar, as seções a adicionar ou as alterações a aplicar no modo de edição. |
+| `mode` | `string` | Yes | — | Modo de geração: "create", "edit" ou "append". |
+| `previewData` | `object` | No | — | JSON de verificação de exemplo (por exemplo, inputData, results, batchName) usado para embasar as expressões dataPath e as colunas geradas. |
+| `currentSections` | `object[]` | No | — | Array ReportSection existente. Recomendado no modo "append" para que as novas seções geradas continuem a sequência atual de order. |
+| `selectedSection` | `object / null` | No | — | Objeto ReportSection de destino a modificar quando mode é "edit". Se for null ou omitido no modo "edit", o comportamento recorre ao modo "create". |
 
-### Requisição
+### Example Request Body
 
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const res = await fetch(
-    "https://api.verifik.co/v2/smart-report-templates/generate-layout",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-      body: JSON.stringify({
-        prompt:
-          "Create a clean 2-column driver summary section followed by a table of traffic citations.",
-        mode: "create",
-        previewData: {
-          batchName: "Driver Onboarding",
-          rowIndex: 0,
-          inputData: {
-            documentType: "CC",
-            documentNumber: "1020304050",
-          },
-          results: {
-            identity: { fullName: "Mateo Rojas", status: "active" },
-            fines: [{ code: "C02", amount: 580000, status: "pending" }],
-          },
-        },
-      }),
-    }
-  );
-
-  console.log(await res.json());
-}
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$payload = [
-    "prompt" => "Create a clean 2-column driver summary section followed by a table of traffic citations.",
-    "mode" => "create",
-    "previewData" => [
-        "batchName" => "Driver Onboarding",
-        "rowIndex" => 0,
-        "inputData" => [
-            "documentType" => "CC",
-            "documentNumber" => "1020304050",
-        ],
-        "results" => [
-            "identity" => ["fullName" => "Mateo Rojas", "status" => "active"],
-            "fines" => [
-                ["code" => "C02", "amount" => 580000, "status" => "pending"],
-            ],
-        ],
-    ],
-];
-
-$ch = curl_init("https://api.verifik.co/v2/smart-report-templates/generate-layout");
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-echo curl_exec($ch);
-curl_close($ch);
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/smart-report-templates/generate-layout"
-headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-payload = {
-    "prompt": "Create a clean 2-column driver summary section followed by a table of traffic citations.",
-    "mode": "create",
-    "previewData": {
-        "batchName": "Driver Onboarding",
-        "rowIndex": 0,
-        "inputData": {
-            "documentType": "CC",
-            "documentNumber": "1020304050",
-        },
-        "results": {
-            "identity": {"fullName": "Mateo Rojas", "status": "active"},
-            "fines": [{"code": "C02", "amount": 580000, "status": "pending"}],
-        },
+```json
+{
+  "prompt": "Create a clean 2-column driver summary section followed by a table of traffic citations.",
+  "mode": "create",
+  "previewData": {
+    "batchName": "Driver Onboarding",
+    "rowIndex": 0,
+    "inputData": {
+      "documentType": "CC",
+      "documentNumber": "1020304050"
     },
-}
-
-r = requests.post(url, json=payload, headers=headers)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	body, _ := json.Marshal(map[string]interface{}{
-		"prompt": "Create a clean 2-column driver summary section followed by a table of traffic citations.",
-		"mode":   "create",
-		"previewData": map[string]interface{}{
-			"batchName": "Driver Onboarding",
-			"rowIndex":  0,
-			"inputData": map[string]interface{}{
-				"documentType":   "CC",
-				"documentNumber": "1020304050",
-			},
-			"results": map[string]interface{}{
-				"identity": map[string]interface{}{"fullName": "Mateo Rojas", "status": "active"},
-				"fines": []map[string]interface{}{
-					{"code": "C02", "amount": 580000, "status": "pending"},
-				},
-			},
-		},
-	})
-
-	req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/smart-report-templates/generate-layout", bytes.NewReader(body))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Accept", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
-}
-```
-
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/smart-report-templates/generate-layout" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT" \
-  -d '{
-    "prompt": "Create a clean 2-column driver summary section followed by a table of traffic citations.",
-    "mode": "create",
-    "previewData": {
-      "batchName": "Driver Onboarding",
-      "rowIndex": 0,
-      "inputData": {
-        "documentType": "CC",
-        "documentNumber": "1020304050"
+    "results": {
+      "identity": {
+        "fullName": "Mateo Rojas",
+        "status": "active"
       },
-      "results": {
-        "identity": { "fullName": "Mateo Rojas", "status": "active" },
-        "fines": [{ "code": "C02", "amount": 580000, "status": "pending" }]
-      }
+      "fines": [
+        {
+          "code": "C02",
+          "amount": 580000,
+          "status": "pending"
+        }
+      ]
     }
-  }'
+  }
+}
 ```
 
-### Resposta
+### Sample Responses
 
 #### 200 (modo create / append)
 
@@ -243,9 +79,18 @@ curl -X POST "https://api.verifik.co/v2/smart-report-templates/generate-layout" 
       "label": "Traffic Citations",
       "dataPath": "results.fines",
       "columns": [
-        { "key": "code", "label": "Code" },
-        { "key": "amount", "label": "Amount" },
-        { "key": "status", "label": "Status" }
+        {
+          "key": "code",
+          "label": "Code"
+        },
+        {
+          "key": "amount",
+          "label": "Amount"
+        },
+        {
+          "key": "status",
+          "label": "Status"
+        }
       ]
     }
   ]
@@ -294,6 +139,10 @@ curl -X POST "https://api.verifik.co/v2/smart-report-templates/generate-layout" 
 }
 ```
 
+Gere, adicione ou edite definições estruturadas de `ReportSection` a partir de um `prompt` em linguagem natural usando o modelo de layout da Verifik (temperatura `0.2`). Passe dados de verificação de exemplo em `previewData` para que o modelo alinhe as vinculações de `dataPath` e os layouts de coluna das seções com a estrutura real do seu payload.
+
+Em construtores de relatórios headless e pipelines de agentes de IA, use este endpoint para criar layouts completos (`"create"`), acrescentar novas seções a um template existente (`"append"`) ou refinar uma única seção (`"edit"`) sem escrever o JSON da seção manualmente. Combine esta chamada com [Pré-visualizar HTML do template](/verifik-pt/smart-reports/preview-template-html) para inspecionar o resultado renderizado antes de persistir com [Criar um template de relatório](/verifik-pt/smart-reports/create-a-report-template) ou [Atualizar um template de relatório](/verifik-pt/smart-reports/update-a-report-template).
+
 ### Notas
 
 - Os modos `"create"` e `"append"` retornam `{ "data": [ ...ReportSection ] }` (um array), enquanto o modo `"edit"` com um `selectedSection` não nulo retorna `{ "data": { ...ReportSection } }` (um único objeto).
@@ -310,3 +159,13 @@ curl -X POST "https://api.verifik.co/v2/smart-report-templates/generate-layout" 
 - [Pré-visualizar HTML do template](/verifik-pt/smart-reports/preview-template-html)
 - [Criar um template de relatório](/verifik-pt/smart-reports/create-a-report-template)
 - [Atualizar um template de relatório](/verifik-pt/smart-reports/update-a-report-template)
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/smart-report-templates/generate-layout
+```
+
+- Body params: `prompt`, `mode`, `previewData`, `currentSections`, `selectedSection`

@@ -3,132 +3,38 @@
 > Query the population deprived of liberty under the custody of INPEC (Colombian National Penitentiary and Prison Institute)
 > Canonical docs: https://docs.verifik.co/background-check/colombia-inpec/
 
-## API Reference
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/co/inpec
-```
+**GET** `https://api.verifik.co/v2/co/inpec`
 
-The INPEC Prison Records Check service allows verification of the current incarceration status of individuals in facilities managed by the Colombian National Penitentiary and Prison Institute (INPEC). This API endpoint validates whether a person is currently deprived of liberty in any INPEC-administered detention center and provides detailed information about their legal status, admission type, prison location, and unique identification number within the penitentiary system.
-
-This service is designed for judicial authorities, law enforcement agencies, state control bodies, and authorized organizations that need to verify the current status of individuals within the Colombian penitentiary system for legal, security, or due diligence purposes.
+The INPEC Prison Records Check service allows verification of the current incarceration status of individuals in facilities managed by the Colombian National Penitentiary and Prison Institute (INPEC). This API endpoint validates whether a person is currently deprived of liberty in any INPEC-administered detention center and provides de…
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-> **INFO**
-For the complete list of supported **Document Types** and their specific mandatory parameters, please visit the [Document Types](/background-check/document-types) guide.
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Document type. Valid parameters: CC, CE. |
+| `documentNumber` | `string` | Yes | — | Document number of the person to consult, without spaces or periods. Example: `80086615`. |
+| `firstSurname` | `string` | Yes | — | First surname of the person to consult. Example: `MURCIA`. |
 
-| Name             | Type   | Required | Description                                                                 |
-| ---------------- | ------ | -------- | --------------------------------------------------------------------------- |
-| `documentType`   | string | Yes      | Document type. Valid parameters: CC, CE.                                    |
-| `documentNumber` | string | Yes      | Document number of the person to consult, without spaces or periods.         |
-| `firstSurname`   | string | Yes      | First surname of the person to consult.                                     |
+### Example Query
 
-### Request
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/co/inpec',
-  params: {
-    documentType: 'CC',
-    documentNumber: '80086615',
-    firstSurname: 'MURCIA'
-  },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "80086615",
+  "firstSurname": "MURCIA"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "Bearer <your_token>"
-}
-
-conn.request("GET", "/v2/co/inpec?documentType=CC&documentNumber=80086615&firstSurname=MURCIA", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-import Foundation
-
-let headers = [
-  "Accept": "application/json",
-  "Authorization": "Bearer <your_token>"
-]
-
-let request = NSMutableURLRequest(url: NSURL(string: "https://api.verifik.co/v2/co/inpec?documentType=CC&documentNumber=80086615&firstSurname=MURCIA")! as URL,
-                                        cachePolicy: .useProtocolCachePolicy,
-                                    timeoutInterval: 10.0)
-request.httpMethod = "GET"
-request.allHTTPHeaderFields = headers
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/co/inpec?documentType=CC&documentNumber=80086615&firstSurname=MURCIA', [
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-### Response
+### Sample Responses
 
 #### 200 - Record Found
 
@@ -205,6 +111,11 @@ echo $response->getBody();
 }
 ```
 
+> **INFO**
+For the complete list of supported **Document Types** and their specific mandatory parameters, please visit the [Document Types](/background-check/document-types) guide.
+
+## API Reference
+
 ### Response Fields
 
 #### Data Object
@@ -245,3 +156,13 @@ echo $response->getBody();
 - **Security Screening**: Validate information for employment or security clearances
 - **Family Verification**: Allow relatives to confirm detention status
 - **Compliance Verification**: Ensure regulatory compliance for sensitive positions
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/inpec
+```
+
+- Query params: `documentType`, `documentNumber`, `firstSurname`

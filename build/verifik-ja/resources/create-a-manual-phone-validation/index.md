@@ -1,40 +1,48 @@
 # 手動の電話番号認証を作成
 
 > プロジェクトなしでスタンドアロンの SMS または WhatsApp OTP を送信する（Smart Tools / API）
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/create-a-manual-phone-validation/
+
 ### Endpoint
 
-```
-POST https://api.verifik.co/v2/phone-validations/manual
-```
+**POST** `https://api.verifik.co/v2/phone-validations/manual`
 
-**スタンドアロン** の Phone Validation を作成し、SMS または WhatsApp で OTP を送信します。`project` や `projectFlow` は不要です。**Smart Tools → WhatsApp / SMS Messages** が使用するエンドポイントと同じです。
-
-送信成功後は [電話番号認証を検証](/verifik-ja/resources/validate-a-phone-validation) に進んでください。
-
-> **INFO: 請求**
-クレジットはメッセージ送信**前**に、国別の SMS / WhatsApp 料金で確認されます。実際に OTP が配信された場合（`sent: true`）にのみ課金されます。
+スタンドアロン の Phone Validation を作成し、SMS または WhatsApp で OTP を送信します。project や projectFlow は不要です。Smart Tools → WhatsApp / SMS Messages が使用するエンドポイントと同じです。
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer {YOUR_ACCESS_TOKEN}` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer {YOURACCESSTOKEN}` | Yes |
 
-### Body parameters
+### Body Parameters
 
-| Parameter | Type | Required | Description |
-| --- | --- | --- | --- |
-| `phone` | string | Yes | 国内番号のみ（スペースは除去されます）。ここにダイヤルコードを含めないでください。 |
-| `countryCode` | string | Yes | `+` で始まるダイヤルコード（例: `+57`）。必ず送信し、電話番号と一緒にユーザーへ表示してください（例: `+57 3001234567`）。 |
-| `phoneGateway` | string | Yes | `sms` または `whatsapp`。 |
-| `title` | string | No | テンプレート内の会社名 / 送信者名（1〜15 文字）。デフォルトはクライアント名です。WhatsApp の `flow2` と SMS の文言で使用されます。 |
-| `language` | string | No | テンプレート言語（`en`、`es` など）。`whatsappTemplate` が `flow2` のとき、`flow2_en` / `flow2_es` を選択します。 |
-| `whatsappTemplate` | string | No | WhatsApp のみ。`authentication`（**デフォルト**）または `flow2`。SMS では無視されます。 |
-| `force` | boolean | No | `true` の場合、同一電話番号 + ゲートウェイの約 2 分の再送クールダウンをバイパスします。明示的な「再送信」アクション用です。 |
-| `ipAddress` | string | No | 監査用の任意のクライアント IP。 |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `phone` | `string` | Yes | — | 国内番号のみ（スペースは除去されます）。ここにダイヤルコードを含めないでください。 Example: `3001234567`. |
+| `countryCode` | `string` | Yes | — | + で始まるダイヤルコード（例: +57）。必ず送信し、電話番号と一緒にユーザーへ表示してください（例: +57 3001234567）。 |
+| `phoneGateway` | `string` | Yes | — | sms または whatsapp。 |
+| `title` | `string` | No | — | テンプレート内の会社名 / 送信者名（1〜15 文字）。デフォルトはクライアント名です。WhatsApp の flow2 と SMS の文言で使用されます。 Example: `Company ABC`. |
+| `language` | `string` | No | — | テンプレート言語（en、es など）。whatsappTemplate が flow2 のとき、flow2_en / flow2_es を選択します。 |
+| `whatsappTemplate` | `string` | No | — | WhatsApp のみ。authentication（デフォルト）または flow2。SMS では無視されます。 |
+| `force` | `boolean` | No | — | true の場合、同一電話番号 + ゲートウェイの約 2 分の再送クールダウンをバイパスします。明示的な「再送信」アクション用です。 |
+| `ipAddress` | `string` | No | — | 監査用の任意のクライアント IP。 |
+
+### Example Request Body
+
+```json
+{
+  "phone": "3001234567",
+  "countryCode": "+57",
+  "phoneGateway": "whatsapp",
+  "title": "Company ABC",
+  "language": "en"
+}
+```
+
+> **INFO: 請求**
+クレジットはメッセージ送信**前**に、国別の SMS / WhatsApp 料金で確認されます。実際に OTP が配信された場合（`sent: true`）にのみ課金されます。
 
 ### WhatsApp templates
 
@@ -52,95 +60,6 @@ POST https://api.verifik.co/v2/phone-validations/manual
   "language": "es",
   "whatsappTemplate": "flow2"
 }
-```
-
-### Request examples
-
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/phone-validations/manual" \
-  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "phone": "3001234567",
-    "countryCode": "+57",
-    "phoneGateway": "whatsapp",
-    "title": "Company ABC",
-    "language": "en"
-  }'
-```
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.post(
-  "https://api.verifik.co/v2/phone-validations/manual",
-  {
-    phone: "3001234567",
-    countryCode: "+57",
-    phoneGateway: "whatsapp",
-    title: "Company ABC",
-    language: "en",
-  },
-  {
-    headers: {
-      Authorization: "Bearer YOUR_ACCESS_TOKEN",
-      "Content-Type": "application/json",
-    },
-  }
-);
-
-console.log(data);
-```
-
-#### Python
-
-```python
-import requests
-
-response = requests.post(
-    "https://api.verifik.co/v2/phone-validations/manual",
-    headers={
-        "Authorization": "Bearer YOUR_ACCESS_TOKEN",
-        "Content-Type": "application/json",
-    },
-    json={
-        "phone": "3001234567",
-        "countryCode": "+57",
-        "phoneGateway": "whatsapp",
-        "title": "Company ABC",
-        "language": "en",
-    },
-)
-
-print(response.json())
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('POST', 'https://api.verifik.co/v2/phone-validations/manual', [
-  'headers' => [
-    'Authorization' => 'Bearer YOUR_ACCESS_TOKEN',
-    'Content-Type' => 'application/json',
-  ],
-  'json' => [
-    'phone' => '3001234567',
-    'countryCode' => '+57',
-    'phoneGateway' => 'whatsapp',
-    'title' => 'Company ABC',
-    'language' => 'en',
-  ],
-]);
-
-echo $response->getBody();
 ```
 
 ### Success response
@@ -193,3 +112,13 @@ echo $response->getBody();
 ### Next step
 
 コードを [`PUT /v2/phone-validations`](/verifik-ja/resources/validate-a-phone-validation) で確認してください。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/phone-validations/manual
+```
+
+- Body params: `phone`, `countryCode`, `phoneGateway`, `title`, `language`, `whatsappTemplate`, `force`, `ipAddress`

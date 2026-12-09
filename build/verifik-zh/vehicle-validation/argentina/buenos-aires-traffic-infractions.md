@@ -3,59 +3,34 @@
 > 通过阿根廷车牌查询布宜诺斯艾利斯交通违章记录。
 > Canonical docs: https://docs.verifik.co/verifik-zh/vehicle-validation/argentina/buenos-aires-traffic-infractions/
 
-### 端点
+### Endpoint
 
-```
-GET https://api.verifik.co/v2/ar/buenos-aires/traffic-infractions
-```
+**GET** `https://api.verifik.co/v2/ar/buenos-aires/traffic-infractions`
 
 使用此端点检查车牌在布宜诺斯艾利斯是否有交通违章。响应包括车牌、记录总数、案件与文书编号、状态、金额、签发机构、日期及违章详情（如有记录）。
 
-### 请求头
+### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 参数
+### Query Parameters
 
-| 名称 | 类型 | 必填 | 说明 |
-| ---- | ---- | -------- | ----------- |
-| `plate` | string | **Yes** | Mercosur 格式 `AA-123-BB`（以 `AA123BB` 发送，不含空格或标点）。 |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Mercosur 格式 AA-123-BB（以 AA123BB 发送，不含空格或标点）。 |
 
-### 请求
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v2/ar/buenos-aires/traffic-infractions', {
-  params: { plate: 'AA123BB' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-
-console.log(data);
+```json
+{
+  "plate": "AA123BB"
+}
 ```
 
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/ar/buenos-aires/traffic-infractions"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "AA123BB"}
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-### 响应
+### Sample Responses
 
 #### 200
 
@@ -136,3 +111,13 @@ print(response.json())
 
 - 此端点仅涵盖布宜诺斯艾利斯交通违章记录。
 - 车牌无返回违章时，`infractions` 可能为空数组。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/buenos-aires/traffic-infractions
+```
+
+- Query params: `plate`

@@ -3,95 +3,36 @@
 > Lookup and verify British corporations, directors, status, LEI, and public notices through the official corporate registry.
 > Canonical docs: https://docs.verifik.co/business-validation/uk-company-lookup/
 
-The **United Kingdom Company Lookup API** verifies businesses incorporated in England, Wales, Scotland, and Northern Ireland through the official corporate registry of Great Britain.
-
-Retrieve real-time legal status, 8-character company numbers, Legal Entity Identifiers (LEI), corporate creation dates, registered office addresses, and official regulatory filings to automate KYB verification and vendor screening.
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/gb/company
-```
+**GET** `https://api.verifik.co/v2/gb/company`
 
 Query the official corporate registry of the United Kingdom by company registration number or registered corporate name.
 
 ### Headers
 
-| Name | Value | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <token>` | Client JWT authentication token |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Parameter | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `companyNumber` | string | **Conditional** | 8-character alphanumeric UK company registration number (e.g., `00048839`, `SC123456`, `NI123456`). Required if `companyName` is omitted. |
-| `companyName` | string | **Conditional** | Registered corporate name (e.g., `BARCLAYS PLC`). Required if `companyNumber` is omitted. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `companyNumber` | `string` | Conditional | — | 8-character alphanumeric UK company registration number (e.g., 00048839, SC123456, NI123456). Required if companyName is omitted. |
+| `companyName` | `string` | Conditional | — | Registered corporate name (e.g., BARCLAYS PLC). Required if companyNumber is omitted. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/gb/company",
-  params: {
-    companyNumber: "00048839",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "companyNumber": "00048839"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/gb/company"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>"
-}
-params = {
-    "companyNumber": "00048839"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/gb/company?companyNumber=00048839" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Company Found)
 
@@ -152,7 +93,13 @@ curl -X GET "https://api.verifik.co/v2/gb/company?companyNumber=00048839" \
 }
 ```
 
+The **United Kingdom Company Lookup API** verifies businesses incorporated in England, Wales, Scotland, and Northern Ireland through the official corporate registry of Great Britain.
+
+Retrieve real-time legal status, 8-character company numbers, Legal Entity Identifiers (LEI), corporate creation dates, registered office addresses, and official regulatory filings to automate KYB verification and vendor screening.
+
 ---
+
+## API Reference
 
 ### Notes
 
@@ -172,3 +119,13 @@ Use the following test parameters in Sandbox mode to simulate each response scen
 | **Active UK PLC (by Name)** | `companyName: "BARCLAYS PLC"` | `200 OK` — `businessName: "BARCLAYS PLC"`, `companyNumber: "00048839"` |
 | **Not Found** | `companyNumber: "99999999"` | `404 Not Found` — `code: "NotFound"` |
 | **Missing Parameters** | Omit both `companyNumber` and `companyName` | `409 Conflict` — `code: "MissingParameter"` |
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/gb/company
+```
+
+- Query params: `companyNumber`, `companyName`

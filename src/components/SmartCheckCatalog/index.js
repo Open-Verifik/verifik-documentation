@@ -22,6 +22,7 @@ const COPY = {
 		scopeBadge: "Scope",
 		total: "total",
 		discover: "Discover via MCP",
+		playground: "Open SmartCheck Playground",
 		copyMcp: "Copy MCP Prompt",
 		copiedMcp: "MCP Prompt Copied",
 		summary: (countries, scopes, endpoints) =>
@@ -41,6 +42,7 @@ const COPY = {
 		scopeBadge: "Alcance",
 		total: "en total",
 		discover: "Descubrir con MCP",
+		playground: "Abrir SmartCheck",
 		copyMcp: "Copiar prompt MCP",
 		copiedMcp: "Prompt MCP copiado",
 		summary: (countries, scopes, endpoints) =>
@@ -60,6 +62,7 @@ const COPY = {
 		scopeBadge: "Périmètre",
 		total: "au total",
 		discover: "Découvrir via MCP",
+		playground: "Ouvrir SmartCheck",
 		copyMcp: "Copier le prompt MCP",
 		copiedMcp: "Prompt MCP copié",
 		summary: (countries, scopes, endpoints) =>
@@ -79,6 +82,7 @@ const COPY = {
 		scopeBadge: "Escopo",
 		total: "no total",
 		discover: "Descobrir via MCP",
+		playground: "Abrir SmartCheck",
 		copyMcp: "Copiar prompt MCP",
 		copiedMcp: "Prompt MCP copiado",
 		summary: (countries, scopes, endpoints) =>
@@ -98,6 +102,7 @@ const COPY = {
 		scopeBadge: "지역",
 		total: "총",
 		discover: "MCP로 탐색",
+		playground: "SmartCheck 열기",
 		copyMcp: "MCP 프롬프트 복사",
 		copiedMcp: "MCP 프롬프트 복사됨",
 		summary: (countries, scopes, endpoints) =>
@@ -117,6 +122,7 @@ const COPY = {
 		scopeBadge: "広域",
 		total: "合計",
 		discover: "MCP で探索",
+		playground: "SmartCheck を開く",
 		copyMcp: "MCP プロンプトをコピー",
 		copiedMcp: "コピーしました",
 		summary: (countries, scopes, endpoints) =>
@@ -136,6 +142,7 @@ const COPY = {
 		scopeBadge: "区域",
 		total: "共",
 		discover: "通过 MCP 探索",
+		playground: "打开 SmartCheck",
 		copyMcp: "复制 MCP 提示词",
 		copiedMcp: "已复制 MCP 提示词",
 		summary: (countries, scopes, endpoints) =>
@@ -276,9 +283,19 @@ export default function SmartCheckCatalog() {
 						{copy.summary(totals.sovereign, totals.regional, coverage.documentedEndpointCount)}
 					</p>
 				</div>
-				<Link className={styles.mcpLink} to="/ai/mcp/">
-					{copy.discover} →
-				</Link>
+				<div className={styles.headerActions}>
+					<a
+						className={styles.playgroundLink}
+						href="https://ai.verifik.co/postman"
+						target="_blank"
+						rel="noreferrer"
+					>
+						{copy.playground || "Open SmartCheck Playground"} ↗
+					</a>
+					<Link className={styles.mcpLink} to="/ai/mcp/">
+						{copy.discover} →
+					</Link>
+				</div>
 			</div>
 
 			<div className={styles.controls}>

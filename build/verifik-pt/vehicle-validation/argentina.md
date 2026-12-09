@@ -3,93 +3,34 @@
 > Consulte informações de veículos na Argentina pela placa.
 > Canonical docs: https://docs.verifik.co/verifik-pt/vehicle-validation/argentina/
 
-O serviço de informações de veículos na Argentina fornece detalhes de veículos registrados pela placa, incluindo marca, modelo, ano, motor e dados de registro.
+### Endpoint
 
-### Ponto de acesso
+**GET** `https://api.verifik.co/v2/ar/vehicle`
 
-```
-GET https://api.verifik.co/v2/ar/vehicle
-```
+Consulte um veículo argentino com plate. Retorna detalhes e registro para verificação de veículos e conformidade.
 
-Consulte um veículo argentino com **`plate`**. Retorna detalhes e registro para **verificação de veículos** e **conformidade**.
+### Headers
 
-### Serviços relacionados de veículos na Argentina
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-- [Argentina Veículo v3](/verifik-pt/vehicle-validation/argentina/vehicle-v3) retorna identificadores do veículo, status da apólice ativa e dados da ficha técnica quando disponíveis.
-- [Buenos Aires — Infrações de trânsito](/verifik-pt/vehicle-validation/argentina/buenos-aires-traffic-infractions) consulta registros de infrações de trânsito por placa.
-- [Buenos Aires — Inspeção técnica](/verifik-pt/vehicle-validation/argentina/buenos-aires-technical-inspection) consulta o histórico VTV por placa.
-- [Argentina RTO](/verifik-pt/vehicle-validation/argentina/rto) consulta registros de inspeção RTO por placa.
+### Query Parameters
 
-### Cabeçalhos
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `String` | Yes | — | Formato Mercosur AA-123-BB (envie AA123BB, sem espaços ou pontos). |
 
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+### Example Query
 
-### Parâmetros
-
-| Nome   | Tipo   | Obrigatório | Descrição                               | Exemplo |
-| ------ | ------ | ---- | --------------------------------------- | ------- |
-| plate  | String | Sim | Formato Mercosur `AA-123-BB` (envie `AA123BB`, sem espaços ou pontos). | `AA123BB` |
-
-### Requisição
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/ar/vehicle',
-  params: {plate: 'AA123BB'},
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "plate": "AA123BB"
 }
 ```
 
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/ar/vehicle");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "plate" => "AA123BB"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/ar/vehicle?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/ar/vehicle"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "AA123BB"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Resposta
+### Sample Responses
 
 #### 200
 
@@ -144,6 +85,15 @@ print(r.json())
 }
 ```
 
+O serviço de informações de veículos na Argentina fornece detalhes de veículos registrados pela placa, incluindo marca, modelo, ano, motor e dados de registro.
+
+### Serviços relacionados de veículos na Argentina
+
+- [Argentina Veículo v3](/verifik-pt/vehicle-validation/argentina/vehicle-v3) retorna identificadores do veículo, status da apólice ativa e dados da ficha técnica quando disponíveis.
+- [Buenos Aires — Infrações de trânsito](/verifik-pt/vehicle-validation/argentina/buenos-aires-traffic-infractions) consulta registros de infrações de trânsito por placa.
+- [Buenos Aires — Inspeção técnica](/verifik-pt/vehicle-validation/argentina/buenos-aires-technical-inspection) consulta o histórico VTV por placa.
+- [Argentina RTO](/verifik-pt/vehicle-validation/argentina/rto) consulta registros de inspeção RTO por placa.
+
 ## Casos de uso
 
 - **Seguros**: confirmar detalhes do veículo
@@ -151,3 +101,13 @@ print(r.json())
 - **Gestão de frota**: gerenciar informações de veículos
 - **Conformidade**: confirmar registro e titularidade
 - **Due diligence**: verificar informações antes da transação
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/vehicle
+```
+
+- Query params: `plate`

@@ -3,91 +3,63 @@
 > Consultez une licence professionnelle COPNIA par numéro d'inscription via GET /v2/co/copnia/matricula.
 > Canonical docs: https://docs.verifik.co/verifik-fr/legal/colombia-copnia-license/
 
-Verifik interroge **COPNIA** (*Consejo Profesional Nacional de Ingeniería*) avec un seul **`licenseNumber`** (matrícula). Utilisez-le lorsque vous avez déjà le numéro d’inscription et besoin du titulaire et du statut.
-
-## Ce que renvoie l’API
-
-- Champs d’**identité** : `documentType`, `documentNumber`, `firstName`, `lastName`, `fullName`, `arrayName`
-- Champs de licence aplatis : **`licenseNumber`**, **`licenseStatus`**, **`licenseType`**, **`profession`**, **`resolutionDate`**, **`resolutionNumber`**
-- Réponse Verifik **signée** (pas de tableau `licenses[]`)
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/copnia/matricula
-```
+**GET** `https://api.verifik.co/v2/co/copnia/matricula`
 
-Envoyez **`licenseNumber`** en **query**. Le handler renvoie la personne et les six champs de licence sur le même objet. Une valeur typique ressemble à `091132-0839078 CNDC` (6–40 caractères).
+Envoyez licenseNumber en query. Le handler renvoie la personne et les six champs de licence sur le même objet. Une valeur typique ressemble à 091132-0839078 CNDC (6–40 caractères).
 
-### En-têtes
+### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Paramètres
+### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `licenseNumber` | string | Oui | Numéro d’inscription COPNIA (matrícula), **6–40** caractères. Les espaces sont autorisés. | `091132-0839078 CNDC` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `licenseNumber` | `string` | Yes | — | Numéro d’inscription COPNIA (matrícula), 6–40 caractères. Les espaces sont autorisés. Example: `091132-0839078 CNDC`. |
 
-### Requête
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/copnia/matricula", {
-	params: {
-		licenseNumber: "091132-0839078 CNDC",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
+```json
+{
+  "licenseNumber": "091132-0839078 CNDC"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/copnia/matricula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"licenseNumber": "091132-0839078 CNDC"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Réponse
+### Sample Responses
 
 #### 200
 
 ```json
 {
-	"data": {
-		"arrayName": ["HENRY", "ANDRES", "CASTANEDA", "ACOSTA"],
-		"documentNumber": "80176161",
-		"documentType": "CC",
-		"firstName": "HENRY ANDRES",
-		"fullName": "HENRY ANDRES CASTANEDA ACOSTA",
-		"lastName": "CASTANEDA ACOSTA",
-		"licenseNumber": "091132-0839078 CNDC",
-		"licenseStatus": "VIGENTE",
-		"licenseType": "MATRICULA PROFESIONAL",
-		"profession": "INGENIERIA DE SOFTWARE",
-		"resolutionDate": "2026-07-27",
-		"resolutionNumber": "RN2026NALA032094"
-	},
-	"signature": {
-		"dateTime": "September 15, 2026 9:00 PM",
-		"message": "Certified by Verifik.co"
-	},
-	"id": "ABCDE"
+  "data": {
+    "arrayName": [
+      "HENRY",
+      "ANDRES",
+      "CASTANEDA",
+      "ACOSTA"
+    ],
+    "documentNumber": "80176161",
+    "documentType": "CC",
+    "firstName": "HENRY ANDRES",
+    "fullName": "HENRY ANDRES CASTANEDA ACOSTA",
+    "lastName": "CASTANEDA ACOSTA",
+    "licenseNumber": "091132-0839078 CNDC",
+    "licenseStatus": "VIGENTE",
+    "licenseType": "MATRICULA PROFESIONAL",
+    "profession": "INGENIERIA DE SOFTWARE",
+    "resolutionDate": "2026-07-27",
+    "resolutionNumber": "RN2026NALA032094"
+  },
+  "signature": {
+    "dateTime": "September 15, 2026 9:00 PM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "ABCDE"
 }
 ```
 
@@ -95,8 +67,8 @@ print(r.json())
 
 ```json
 {
-	"code": "NotFound",
-	"message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -104,10 +76,18 @@ print(r.json())
 
 ```json
 {
-	"code": "MissingParameter",
-	"message": "licenseNumber length must be at least 6 characters long"
+  "code": "MissingParameter",
+  "message": "licenseNumber length must be at least 6 characters long"
 }
 ```
+
+Verifik interroge **COPNIA** (*Consejo Profesional Nacional de Ingeniería*) avec un seul **`licenseNumber`** (matrícula). Utilisez-le lorsque vous avez déjà le numéro d’inscription et besoin du titulaire et du statut.
+
+## Ce que renvoie l’API
+
+- Champs d’**identité** : `documentType`, `documentNumber`, `firstName`, `lastName`, `fullName`, `arrayName`
+- Champs de licence aplatis : **`licenseNumber`**, **`licenseStatus`**, **`licenseType`**, **`profession`**, **`resolutionDate`**, **`resolutionNumber`**
+- Réponse Verifik **signée** (pas de tableau `licenses[]`)
 
 ## Fonctionnalités
 
@@ -128,3 +108,13 @@ print(r.json())
 - Une valeur qui se normalise en chaîne vide renvoie **`409`** (`invalid_license_number`).
 - Une panne de source ou de session peut renvoyer **`409`** avec `timeout_data_source`.
 - Traitez la réponse comme **donnée personnelle sensible**.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/copnia/matricula
+```
+
+- Query params: `licenseNumber`

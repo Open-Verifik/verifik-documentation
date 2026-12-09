@@ -3,109 +3,42 @@
 > 核验秘鲁大学学位和 CONCYTEC RENACYT 研究人员登记。
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity/peru-renacyt/
 
-**RENACYT** 查询读取 SUNEDU 学位和 CONCYTEC 研究人员登记。至少发送 `documentNumber`（别名 `dni`）、`codigoRegistro`、`orcid` 或 `fullName` 之一。发送证件号时 `documentType` 默认为 `DNI`。
-
-## 调用返回的内容
-
-- 学位与研究人员字段
-- 有则含 `codigoRegistro` 与 `orcid`
-- `fullName` 与 `documentNumber`
-
-## 使用场景
-
-- 拨款前确认研究人员。
-- 把 ORCID 与 DNI 对齐。
-- 读取招聘档案需要的 RENACYT 代码。
-
----
-
-## API 参考
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/pe/education/renacyt
-```
+**GET** `https://api.verifik.co/v2/pe/education/renacyt`
 
-命中可含学位、RENACYT 代码和 ORCID。没有记录时为 404 `NotFound`。
+命中可含学位、RENACYT 代码和 ORCID。没有记录时为 404 NotFound。
 
 ### Headers
 
-| 名称 | 值 | 说明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | 请求格式 |
-| Accept | `application/json` | 响应格式 |
-| Authorization | `Bearer <token>` | 客户端 JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 名称 | 类型 | 必填 | 示例 | 说明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **条件必填** | `12345678` | DNI 或其他号码。别名 `dni`。默认 `documentType` 为 `DNI`。也接受 `CE`、`PASAPORTE`、`PTP`。 |
-| `codigoRegistro` | string | **条件必填** | `REN-100` | RENACYT 登记码。只发它即可。 |
-| `orcid` | string | **条件必填** | `0000-0002-1825-0097` | ORCID，10 到 30 个字符。只发它即可。 |
-| `fullName` | string | **条件必填** | `LUCIA QUISPE` | 研究者姓名。只发它即可。 |
+| `documentNumber` | `string` | Conditional | `documentType` | DNI 或其他号码。别名 dni。默认 documentType 为 DNI。也接受 CE、PASAPORTE、PTP。 Example: `12345678`. |
+| `codigoRegistro` | `string` | Conditional | — | RENACYT 登记码。只发它即可。 Example: `REN-100`. |
+| `orcid` | `string` | Conditional | — | ORCID，10 到 30 个字符。只发它即可。 Example: `0000-0002-1825-0097`. |
+| `fullName` | `string` | Conditional | — | 研究者姓名。只发它即可。 Example: `LUCIA QUISPE`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/pe/education/renacyt",
-  params: {
-    documentType: "DNI",
-    documentNumber: "12345678",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "DNI",
+  "documentNumber": "12345678",
+  "codigoRegistro": "REN-100",
+  "orcid": "0000-0002-1825-0097",
+  "fullName": "LUCIA QUISPE"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/pe/education/renacyt"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "DNI",
-    "documentNumber": "12345678",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/pe/education/renacyt?documentType=DNI&documentNumber=12345678" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200（找到记录）
 
@@ -161,7 +94,23 @@ curl -X GET "https://api.verifik.co/v2/pe/education/renacyt?documentType=DNI&doc
 }
 ```
 
+**RENACYT** 查询读取 SUNEDU 学位和 CONCYTEC 研究人员登记。至少发送 `documentNumber`（别名 `dni`）、`codigoRegistro`、`orcid` 或 `fullName` 之一。发送证件号时 `documentType` 默认为 `DNI`。
+
+## 调用返回的内容
+
+- 学位与研究人员字段
+- 有则含 `codigoRegistro` 与 `orcid`
+- `fullName` 与 `documentNumber`
+
+## 使用场景
+
+- 拨款前确认研究人员。
+- 把 ORCID 与 DNI 对齐。
+- 读取招聘档案需要的 RENACYT 代码。
+
 ---
+
+## API 参考
 
 ### 说明
 
@@ -183,3 +132,13 @@ curl -X GET "https://api.verifik.co/v2/pe/education/renacyt?documentType=DNI&doc
 | 未知的值 | `documentNumber: "00000000"` | SUNEDU 和 RENACYT 都没有记录时为 404 NotFound。 |
 
 401 when the bearer token is missing or rejected.
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pe/education/renacyt
+```
+
+- Query params: `documentNumber`, `codigoRegistro`, `orcid`, `fullName`

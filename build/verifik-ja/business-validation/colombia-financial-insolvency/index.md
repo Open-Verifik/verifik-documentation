@@ -3,106 +3,39 @@
 > 金融監督当局の和議・清算記録を照合します。単なる未検出は inConcordatoOrLiquidation が false の HTTP 200 です。
 > Canonical docs: https://docs.verifik.co/verifik-ja/business-validation/colombia-financial-insolvency/
 
-**金融の和議**照会は Superintendencia Financiera の和議・清算の行を読みます。NIT または名称を送ります。手続があるときだけ `inConcordatoOrLiquidation` は true です。手続が無くても HTTP 200 でフラグは false です。この経路はその単なる未検出に 404 を使いません。
-
-## 応答に含まれる項目
-
-- `inConcordatoOrLiquidation`
-- `status` と `entityType`
-- 単なる未検出では空の `matches`
-
-## 用途
-
-- すでに清算中の金融会社の受付を止めます。
-- きれいな金融照会を 200 として保存します。
-- NIT または法人名で検索します。
-
----
-
-## API リファレンス
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/superfinanciera/concordatos
-```
+**GET** `https://api.verifik.co/v2/co/superfinanciera/concordatos`
 
-一致には `status`、`entityType`、true の `inConcordatoOrLiquidation` があります。単なる未検出は HTTP 200 でフラグは false です。
+一致には status、entityType、true の inConcordatoOrLiquidation があります。単なる未検出は HTTP 200 でフラグは false です。
 
 ### Headers
 
-| 名前 | 値 | 説明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | リクエスト形式 |
-| Accept | `application/json` | レスポンス形式 |
-| Authorization | `Bearer <token>` | クライアント JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 名前 | 型 | 必須 | 例 | 説明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **条件付き** | `900123456` | NIT または番号。別名 `nit`。名前が無いと必須。 |
-| `businessName` | string | **条件付き** | `EJEMPLO SAS` | 名称。別名 `companyName` と `fullName`。番号が無いと必須。 |
-| `documentType` | string | いいえ | `NIT` | 任意: `NIT`、`CC`、`CE`、`PAS`、`TI`。 |
+| `documentNumber` | `string` | Conditional | — | NIT または番号。別名 nit。名前が無いと必須。 Example: `900123456`. |
+| `businessName` | `string` | Conditional | — | 名称。別名 companyName と fullName。番号が無いと必須。 Example: `EJEMPLO SAS`. |
+| `documentType` | `string` | No | — | 任意: NIT、CC、CE、PAS、TI。 |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/superfinanciera/concordatos",
-  params: {
-    documentNumber: "860000001",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentNumber": "860000001",
+  "businessName": "EJEMPLO SAS",
+  "documentType": "NIT"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/superfinanciera/concordatos"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "860000001",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/superfinanciera/concordatos?documentNumber=860000001" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (レコードあり)
 
@@ -166,7 +99,23 @@ curl -X GET "https://api.verifik.co/v2/co/superfinanciera/concordatos?documentNu
 }
 ```
 
+**金融の和議**照会は Superintendencia Financiera の和議・清算の行を読みます。NIT または名称を送ります。手続があるときだけ `inConcordatoOrLiquidation` は true です。手続が無くても HTTP 200 でフラグは false です。この経路はその単なる未検出に 404 を使いません。
+
+## 応答に含まれる項目
+
+- `inConcordatoOrLiquidation`
+- `status` と `entityType`
+- 単なる未検出では空の `matches`
+
+## 用途
+
+- すでに清算中の金融会社の受付を止めます。
+- きれいな金融照会を 200 として保存します。
+- NIT または法人名で検索します。
+
 ---
+
+## API リファレンス
 
 ### 注意
 
@@ -188,3 +137,13 @@ curl -X GET "https://api.verifik.co/v2/co/superfinanciera/concordatos?documentNu
 | 不明な値 | `documentNumber: "800000111"` | inConcordatoOrLiquidation が false の 200。単なる未検出は 404 ではありません。 |
 
 401 when the bearer token is missing or rejected.
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/superfinanciera/concordatos
+```
+
+- Query params: `documentNumber`, `businessName`, `documentType`

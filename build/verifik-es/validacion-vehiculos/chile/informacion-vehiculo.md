@@ -3,135 +3,62 @@
 > Servicio de información de vehículos chilenos
 > Canonical docs: https://docs.verifik.co/verifik-es/validacion-vehiculos/chile/informacion-vehiculo/
 
-<mark >`GET - https://api.verifik.co/v2/cl/vehicle`</mark>
+### Endpoint
 
-Este endpoint de API te permite verificar la información de un vehículo registrado en Chile proporcionando su número de placa de matrícula. La respuesta incluye detalles como el número de chasis, número de motor, fabricante, modelo, año, color y cualquier multa pendiente asociada con el vehículo. Además, la API también proporciona información sobre el propietario del vehículo, tipo y origen, cuando esté disponible. Ten en cuenta que necesitas proporcionar el número de placa de matrícula del vehículo para consultar su información.
+**GET** `https://api.verifik.co/v2/cl/vehicle`
 
-### Implementación
+Verifica información de un vehículo registrado en Chile por placa (chasis, motor, marca, modelo, año, color, multas y propietario).
 
-**Headers**
+### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-**Parámetros de Consulta**
+### Query Parameters
 
-<table><thead><tr><th width="99">Name</th><th width="88">Type</th><th width="105">Required?</th><th width="341">Description</th><th>Example</th></tr></thead><tbody><tr><td>plate</td><td>String</td><td><code>True</code></td><td>Formato actual BB-CC-12 (enviar como BBCC12, cuatro letras + dos dígitos, sin espacios ni puntos).</td><td><code>BBCC12</code></td></tr></tbody></table>
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Formato actual BB-CC-12 (enviar como BBCC12, cuatro letras + dos dígitos, sin espacios ni puntos). |
 
-#### Solicitud
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-	method: "GET",
-	url: "<https://api.verifik.co/v2/cl/vehicle>",
-	params: { plate: "BBCC12" },
-	headers: {
-		Accept: "application/json",
-		Authorization: "jwt <tu_token>",
-	},
-};
-
-try {
-	const { data } = await axios.request(options);
-	console.log(data);
-} catch (error) {
-	console.error(error);
+```json
+{
+  "plate": "BBCC12"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/cl/vehicle?plate=", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/cl/vehicle?plate=")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/cl/vehicle?plate=');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-$request->setBody('');
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-```
-
-**Respuesta**
+### Sample Responses
 
 #### 200
 
 ```json
 {
-	"data": {
-		"chasisNumber": "ME1KG0447E2066723",
-		"color": "NEGRO",
-		"engineNumber": "1ES3032465",
-		"fines": "NO POSEE MULTAS",
-		"manufacturer": "NO DISPONIBLE",
-		"mark": "YAMAHA",
-		"model": "FZ 16",
-		"orderTheft": "NO DISPONIBLE",
-		"origin": "NO DISPONIBLE",
-		"owner": "",
-		"plate": "BBCC12",
-		"publicTrans": "NO DISPONIBLE",
-		"revision": "NO DISPONIBLE",
-		"rut": "26043542-6",
-		"type": "MOTO",
-		"typeTransPub": "NO DISPONIBLE",
-		"year": "2014"
-	},
-	"signature": {
-		"dateTime": "April 21, 2023 8:32 PM",
-		"message": "Certified by Verifik.co"
-	}
+  "data": {
+    "chasisNumber": "ME1KG0447E2066723",
+    "color": "NEGRO",
+    "engineNumber": "1ES3032465",
+    "fines": "NO POSEE MULTAS",
+    "manufacturer": "NO DISPONIBLE",
+    "mark": "YAMAHA",
+    "model": "FZ 16",
+    "orderTheft": "NO DISPONIBLE",
+    "origin": "NO DISPONIBLE",
+    "owner": "",
+    "plate": "BBCC12",
+    "publicTrans": "NO DISPONIBLE",
+    "revision": "NO DISPONIBLE",
+    "rut": "26043542-6",
+    "type": "MOTO",
+    "typeTransPub": "NO DISPONIBLE",
+    "year": "2014"
+  },
+  "signature": {
+    "dateTime": "April 21, 2023 8:32 PM",
+    "message": "Certified by Verifik.co"
+  }
 }
 ```
 
@@ -139,8 +66,8 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-	"code": "NotFound",
-	"message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -148,7 +75,17 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-	"code": "MissingParameter",
-	"message": "missing plate\n"
+  "code": "MissingParameter",
+  "message": "missing plate\n"
 }
+```
+
+Este endpoint de API te permite verificar la información de un vehículo registrado en Chile proporcionando su número de placa de matrícula. La respuesta incluye detalles como el número de chasis, número de motor, fabricante, modelo, año, color y cualquier multa pendiente asociada con el vehículo. Además, la API también proporciona información sobre el propietario del vehículo, tipo y origen, cuando esté disponible.
+
+Referencia rápida del endpoint
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/vehicle
 ```

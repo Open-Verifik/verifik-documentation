@@ -3,102 +3,35 @@
 > Valida de manera algorítmica y mediante la autoridad tributaria oficial números de identificación fiscal españoles (DNI/NIF, NIE y CIF), comprobando dígito de control, tipo de entidad, provincia y registro VIES.
 > Canonical docs: https://docs.verifik.co/verifik-es/business-validation/spain-tax-id-validation/
 
-La API de **Validación de Identificación Fiscal de España** de Verifik ejecuta una verificación integral de números de identificación tributaria españoles, cubriendo:
-
-- **DNI / NIF de Personas Físicas:** 8 dígitos numéricos más letra de control calculada mediante algoritmo Módulo 23 (`TRWAGMYFPDXBNJZSQVHLCKE`).
-- **NIE de Residentes Extranjeros:** Prefijo de letra (`X`, `Y`, `Z`), 7 dígitos numéricos y letra de control Módulo 23.
-- **CIF de Personas Jurídicas:** Letra de tipo de entidad (`A`–`W`), código provincial de 2 dígitos, 5 dígitos correlativos y dígito o letra de control algorítmico.
-
-Adicionalmente, para personas jurídicas con CIF válido, el servicio realiza una comprobación enriquecida no bloqueante contra la autoridad tributaria oficial y el censo europeo VIES para corroborar el alta fiscal y razón social oficial.
-
----
-
-## Casos de Uso
-
-- **Prevención de Errores de Facturación:** Validación sintáctica y algorítmica inmediata en formularios de registro antes de enviar facturas con NIF/CIF erróneo.
-- **Clasificación Automática de Entidades:** Identificación del tipo societario (Sociedad Anónima, Sociedad Limitada, Cooperativa, etc.) y provincia de origen a partir del CIF.
-- **Onboarding Digital en España:** Verificación de autenticidad en tiempo real sin fricción para autónomos y empresas españolas.
-
----
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/es/tax-id/validate
-```
+**GET** `https://api.verifik.co/v2/es/tax-id/validate`
+
+Valida de manera algorítmica y mediante la autoridad tributaria oficial números de identificación fiscal españoles (DNI/NIF, NIE y CIF), comprobando dígito de control, tipo de entidad, provincia y registro VIES.
 
 ### Headers
 
-| Nombre | Valor | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `Accept` | `application/json` | Sí | Formato de respuesta JSON |
-| `Authorization` | `Bearer <token>` | Sí | Token JWT de autenticación en Verifik |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Parámetro | Tipo | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `documentNumber` | string | Sí | Número de identificación fiscal español a validar (ej. `A28015865`, `12345678Z`, `X1234567L`). |
-| `documentType` | string | No | Tipo de documento opcional (`NIF`, `NIE`, `CIF`). Si se omite, el sistema infiere automáticamente la categoría. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | Número de identificación fiscal español a validar (ej. A28015865, 12345678Z, X1234567L). |
+| `documentType` | `string` | No | — | Tipo de documento opcional (NIF, NIE, CIF). Si se omite, el sistema infiere automáticamente la categoría. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js (JavaScript)
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/es/tax-id/validate",
-  params: {
-    documentNumber: "A28015865",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(JSON.stringify(data, null, 2));
-} catch (error) {
-  console.error("Error al validar identificación fiscal en España:", error.response?.data || error.message);
+```json
+{
+  "documentNumber": "A28015865"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/es/tax-id/validate"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>"
-}
-params = {
-    "documentNumber": "A28015865"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/es/tax-id/validate?documentNumber=A28015865" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <tu_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (CIF Válido - Sociedad Anónima)
 
@@ -147,6 +80,22 @@ curl -X GET "https://api.verifik.co/v2/es/tax-id/validate?documentNumber=A280158
 }
 ```
 
+La API de **Validación de Identificación Fiscal de España** de Verifik ejecuta una verificación integral de números de identificación tributaria españoles, cubriendo:
+
+- **DNI / NIF de Personas Físicas:** 8 dígitos numéricos más letra de control calculada mediante algoritmo Módulo 23 (`TRWAGMYFPDXBNJZSQVHLCKE`).
+- **NIE de Residentes Extranjeros:** Prefijo de letra (`X`, `Y`, `Z`), 7 dígitos numéricos y letra de control Módulo 23.
+- **CIF de Personas Jurídicas:** Letra de tipo de entidad (`A`–`W`), código provincial de 2 dígitos, 5 dígitos correlativos y dígito o letra de control algorítmico.
+
+Adicionalmente, para personas jurídicas con CIF válido, el servicio realiza una comprobación enriquecida no bloqueante contra la autoridad tributaria oficial y el censo europeo VIES para corroborar el alta fiscal y razón social oficial.
+
+---
+
+## Casos de Uso
+
+- **Prevención de Errores de Facturación:** Validación sintáctica y algorítmica inmediata en formularios de registro antes de enviar facturas con NIF/CIF erróneo.
+- **Clasificación Automática de Entidades:** Identificación del tipo societario (Sociedad Anónima, Sociedad Limitada, Cooperativa, etc.) y provincia de origen a partir del CIF.
+- **Onboarding Digital en España:** Verificación de autenticidad en tiempo real sin fricción para autónomos y empresas españolas.
+
 ---
 
 ## Perfiles de Prueba Sandbox
@@ -170,3 +119,13 @@ Utilice los siguientes parámetros de prueba en modo Sandbox para simular cada e
 | **Dígito de Control Inválido** | `documentNumber: "A28015860"` | `200 OK` — `valid: false`, `expectedCheckCharacter: "5"` |
 | **No Encontrado** | `documentNumber: "999999999"` | `404 Not Found` — `code: "NotFound"` |
 | **Parámetros Faltantes** | Omitir `documentNumber` | `409 Conflict` — `code: "MissingParameter"` |
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/es/tax-id/validate
+```
+
+- Query params: `documentNumber`, `documentType`

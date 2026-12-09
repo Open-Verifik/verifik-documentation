@@ -1,156 +1,53 @@
 # Reintentar filas fallidas de Smart Batch
 
 > Vuelve a encolar filas fallidas y parciales de un Smart Batch sin volver a ejecutar ni cobrar filas completadas.
-
 > Canonical docs: https://docs.verifik.co/verifik-es/smart-reports/retry-failed-batch-rows/
-Vuelve a encolar las filas en estado `"failed"` o `"partial"` de un `SmartBatch` sin afectar las filas que ya se completaron. Opcionalmente pasa `rowIndexes` para reintentar solo un subconjunto específico de filas; omite `rowIndexes` para reintentar todas las filas `"failed"` y `"partial"` del lote.
-
-La solicitud falla con `409 Conflict` (`batch_is_processing`) si el lote se encuentra actualmente en estado `"processing"`. Devolver `retried: 0` indica que no coincidió ninguna fila fallida o parcial elegible.
 
 ### Endpoint
 
-```text
-POST https://api.verifik.co/v2/smart-batches/{id}/retry-failed
-```
+**POST** `https://api.verifik.co/v2/smart-batches/{id}/retry-failed`
 
-Este endpoint también es accesible a través del proxy de Smart-Agent en `https://ai.verifik.co/v2/smart-batches/{id}/retry-failed` usando tu propio encabezado `Authorization: Bearer ` por cliente. La ejecución compartida x402 está bloqueada con `403 Forbidden`.
+Este endpoint también es accesible a través del proxy de Smart-Agent en https://ai.verifik.co/v2/smart-batches/{id}/retry-failed usando tu propio encabezado Authorization: Bearer  por cliente. La ejecución compartida x402 está bloqueada con 403 Forbidden.
 
-### Encabezados
+### Headers
 
-| Nombre          | Valor                  | Descripción                                         |
-| --------------- | ---------------------- | --------------------------------------------------- |
-| `Content-Type`  | `application/json`     | Formato de carga útil de la solicitud.              |
-| `Authorization` | `Bearer ` | JWT delimitado al cliente (`authUser.clientId`).    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-### Parámetros
+### Path Parameters
 
-| Nombre | Tipo   | Requerido | Descripción                |
-| ------ | ------ | --------- | -------------------------- |
-| `id`   | string | Sí        | ObjectId de `SmartBatch`.  |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | ObjectId de SmartBatch. |
 
-### Cuerpo
+### Body Parameters
 
-| Nombre       | Tipo      | Requerido | Descripción |
-| ------------ | --------- | --------- | ----------- |
-| `rowIndexes` | integer[] | No        | Índices de fila específicos en base `0` (`>= 0`, máximo `10000` elementos) a reintentar. Omítelo para reintentar todas las filas `"failed"` y `"partial"`. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `rowIndexes` | `integer[]` | No | — | Índices de fila específicos en base 0 (>= 0, máximo 10000 elementos) a reintentar. Omítelo para reintentar todas las filas "failed" y "partial". |
 
-Las claves desconocidas en el cuerpo son rechazadas por la validación Joi con `409 MissingParameter`.
+### Example Path Parameters
 
-### Solicitud
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-  const { data } = await axios.post(
-    `https://api.verifik.co/v2/smart-batches/${batchId}/retry-failed`,
-    {
-      rowIndexes: [2, 5],
-    },
-    {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-$payload = [
-    "rowIndexes" => [2, 5],
-];
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches/" . $batchId . "/retry-failed");
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-batch_id = "6801a2b3c4d5e6f7a8b9c0d3"
-url = f"https://api.verifik.co/v2/smart-batches/{batch_id}/retry-failed"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-payload = {
-    "rowIndexes": [2, 5],
-}
-
-response = requests.post(url, json=payload, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	batchID := "6801a2b3c4d5e6f7a8b9c0d3"
-	body, _ := json.Marshal(map[string]interface{}{
-		"rowIndexes": []int{2, 5},
-	})
-
-	req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/smart-batches/"+batchID+"/retry-failed", bytes.NewReader(body))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
+### Example Request Body
 
-```bash
-curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/retry-failed" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT" \
-  -d '{
-    "rowIndexes": [2, 5]
-  }'
+```json
+{
+  "rowIndexes": [
+    2,
+    5
+  ]
+}
 ```
 
-### Respuesta
+### Sample Responses
 
 #### 200 OK
 
@@ -215,23 +112,9 @@ curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/r
 }
 ```
 
-#### 409 (MissingParameter)
+Vuelve a encolar las filas en estado `"failed"` o `"partial"` de un `SmartBatch` sin afectar las filas que ya se completaron. Opcionalmente pasa `rowIndexes` para reintentar solo un subconjunto específico de filas; omite `rowIndexes` para reintentar todas las filas `"failed"` y `"partial"` del lote.
 
-```json
-{
-  "message": "\"rowIndexes[0]\" must be greater than or equal to 0",
-  "code": "MissingParameter"
-}
-```
-
-#### 422
-
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+La solicitud falla con `409 Conflict` (`batch_is_processing`) si el lote se encuentra actualmente en estado `"processing"`. Devolver `retried: 0` indica que no coincidió ninguna fila fallida o parcial elegible.
 
 ### Notas
 
@@ -247,3 +130,14 @@ curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/r
 - [Ejecutar un Smart Report](/verifik-es/smart-reports/run-a-smart-report)
 - [Reintentar pasos de fila de Smart Batch](/verifik-es/smart-reports/retry-batch-row-steps)
 - [Obtener progreso de Smart Batch](/verifik-es/smart-reports/get-smart-batch-progress)
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/smart-batches/{id}/retry-failed
+```
+
+- Path params: `id`
+- Body params: `rowIndexes`

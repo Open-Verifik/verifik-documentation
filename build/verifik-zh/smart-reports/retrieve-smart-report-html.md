@@ -1,165 +1,13 @@
 # 获取 Smart Report HTML
 
 > 在 JSON 信封中获取已渲染的报告 HTML、批次行数据以及可选的核验评分。
-
 > Canonical docs: https://docs.verifik.co/verifik-zh/smart-reports/retrieve-smart-report-html/
-获取 `SmartReport` 渲染后的 HTML，以及关联的 `batchId`、`templateId`、`rowIndex`、可选的 `verificationScore` 和对应的 `row` 负载（`rowIndex`、`status`、`inputData`、`results`、`errors`）。
 
-**重要提示**：此端点返回的响应头为 `Content-Type: application/json`，并将 HTML 字符串放在 `data.html` 字段中，**而不会**直接返回原始 `text/html` 文档。
+### Endpoint
 
-### 端点
+**GET** `https://api.verifik.co/v2/smart-reports/{id}/html`
 
-```
-GET https://api.verifik.co/v2/smart-reports/{id}/html
-```
-
-使用你自己的每客户 `Authorization: Bearer `，也可通过 Smart-Agent 代理地址 `https://ai.verifik.co/v2/smart-reports/{id}/html` 访问此端点。共享 x402 执行会被拦截并返回 `403 Forbidden`。
-
-### 请求头
-
-| 名称 | 值 | 说明 |
-| --- | --- | --- |
-| `Accept` | `application/json` | JSON 信封响应格式。 |
-| `Authorization` | `Bearer ` | 客户作用域 JWT（`authUser.clientId`）。 |
-
-### 参数
-
-| 名称 | 位置 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- | --- |
-| `id` | path | string | **是** | `SmartReport` ObjectId。 |
-| `rowIndex` | query | integer | 否 | 从零开始的行索引（`>= 0`）。 |
-| `preview` | query | boolean | 否 | 为 `true` 时以预览模式渲染。 |
-| `score` | query | boolean | 否 | 是否计算并在 `data` 中包含 `verificationScore`。 |
-| `scoreProfile` | query | string | 否 | 启用 `score` 时使用的评分配置标识符（最长 `64` 个字符）。 |
-
-### 请求示例
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const id = "6801a2b3c4d5e6f7a8b9c0d1";
-  const { data } = await axios.get(`https://api.verifik.co/v2/smart-reports/${id}/html`, {
-    params: {
-      rowIndex: 0,
-      preview: false,
-      score: true,
-    },
-    headers: {
-      Accept: "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-    },
-  });
-
-  console.log({
-    reportId: data.data.reportId,
-    htmlLength: data.data.html.length,
-    rowStatus: data.data.row?.status,
-  });
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$id = "6801a2b3c4d5e6f7a8b9c0d1";
-$query = http_build_query([
-    "rowIndex" => 0,
-    "preview" => "false",
-    "score" => "true",
-]);
-
-$ch = curl_init("https://api.verifik.co/v2/smart-reports/" . $id . "/html?" . $query);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-report_id = "6801a2b3c4d5e6f7a8b9c0d1"
-url = f"https://api.verifik.co/v2/smart-reports/{report_id}/html"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-params = {
-    "rowIndex": 0,
-    "preview": False,
-    "score": True,
-}
-
-response = requests.get(url, params=params, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"net/url"
-	"os"
-)
-
-func main() {
-	id := "6801a2b3c4d5e6f7a8b9c0d1"
-	params := url.Values{}
-	params.Set("rowIndex", "0")
-	params.Set("preview", "false")
-	params.Set("score", "true")
-
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/smart-reports/"+id+"/html?"+params.Encode(), nil)
-	req.Header.Set("Accept", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
-}
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1/html?rowIndex=0&preview=false&score=true" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### 响应示例
-
-#### 200 OK
-
-```json
-{
-  "data": {
-    "reportId": "6801a2b3c4d5e6f7a8b9c0d1",
-    "batchId": "6801a2b3c4d5e6f7a8b9c0d3",
-    "templateId": "6801a2b3c4d5e6f7a8b9c0d2",
-    "rowIndex": 0,
-    "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\" /></head><body><h1>Verification Report</h1></body></html>",
+使用你自己的每客户 Authorization: Bearer </head><body><h1>Verification Report</h1></body></html>",
     "verificationScore": {},
     "row": {
       "rowIndex": 0,
@@ -211,14 +59,9 @@ curl -X GET "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1/ht
 }
 ```
 
-#### 422
+获取 `SmartReport` 渲染后的 HTML，以及关联的 `batchId`、`templateId`、`rowIndex`、可选的 `verificationScore` 和对应的 `row` 负载（`rowIndex`、`status`、`inputData`、`results`、`errors`）。
 
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+**重要提示**：此端点返回的响应头为 `Content-Type: application/json`，并将 HTML 字符串放在 `data.html` 字段中，**而不会**直接返回原始 `text/html` 文档。
 
 #### 错误码说明
 
@@ -252,3 +95,14 @@ curl -X GET "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1/ht
 - [SmartReports Webhooks](/verifik-zh/resources/smart-reports-webhooks)
 - [生成 Smart Report PDF](/verifik-zh/smart-reports/generate-smart-report-pdf)
 - [下载 Smart Report PDF](/verifik-zh/smart-reports/download-smart-report-pdf)
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-reports/{id}/html
+```
+
+- Path params: `id`
+- Query params: `rowIndex`, `preview`, `score`, `scoreProfile`

@@ -3,6 +3,7 @@ id: retrieve-a-report-template
 title: Recuperar una plantilla de reporte
 description: Recupera una única plantilla de Smart Report por ID, incluidas sus secciones, configuración de tema y datos de muestra
 slug: /smart-reports/retrieve-a-report-template
+hide_table_of_contents: true
 keywords:
   - 'v2/smart-report-templates/{id}'
   - '/v2/smart-report-templates/{id}'
@@ -21,226 +22,124 @@ keywords:
   - /smart-report-templates
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Recuperar una plantilla de reporte
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/smart-report-templates/{id}"
+	title="Recuperar una plantilla de reporte"
+	summary="El proxy de Smart-Agent (https://ai.verifik.co) expone las mismas rutas /v2/... y requiere tu propio encabezado Authorization: Bearer <VERIFIK_JWT>."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <VERIFIKJWT>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	pathParams={[
+		{
+			"name": "id",
+			"type": "string",
+			"required": true,
+			"description": "ObjectId de plantilla de Smart Report."
+		}
+	]}
+	sampleParams={{"id":"id_123456"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"_id": "67c1f94b2d8a1c0012a4b301",
+					"name": "Colombia Driver Onboarding Report",
+					"description": "Themed driver verification report for fleet onboarding",
+					"client": {
+						"_id": "507f1f77bcf86cd799439013",
+						"name": "Acme Mobility"
+					},
+					"batchConfiguration": {
+						"_id": "67c1f8102d8a1c0012a4b210",
+						"name": "Colombia Driver Onboarding"
+					},
+					"country": "CO",
+					"category": "citizen",
+					"isActive": true,
+					"pageSize": "A4",
+					"layoutVersion": 2,
+					"orientation": "portrait",
+					"margins": {
+						"top": 40,
+						"right": 40,
+						"bottom": 40,
+						"left": 40
+					},
+					"pdfEngine": "puppeteer",
+					"primaryColor": "#4F46E5",
+					"identityColor": "#111827",
+					"pageBackgroundColor": "#ffffff",
+					"reportTheme": {
+						"id": "light_cards",
+						"scoreEnabled": true,
+						"scoreProfile": "cabify_driver",
+						"scoreScale": "percent"
+					},
+					"sections": [
+						{
+							"id": "sec-header",
+							"type": "header",
+							"order": 0,
+							"label": "Driver Verification Report"
+						}
+					],
+					"createdAt": "2026-09-10T03:32:00.000Z",
+					"updatedAt": "2026-09-10T03:35:12.000Z"
+				}
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200 (No encontrado)",
+			"body": {
+				"data": null
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-2",
+			"label": "401",
+			"body": {
+				"message": "Unauthorized",
+				"code": "Unauthorized"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409",
+			"body": {
+				"message": "\"id\" must be a valid ObjectId",
+				"code": "MissingParameter"
+			}
+		}
+	]}
+/>
 
 Recupera una única plantilla de Smart Report por su ObjectId (`{id}`). Esto devuelve la especificación completa de la plantilla, incluidas `sections`, `reportTheme`, `sampleData`, la configuración de diseño de página y las referencias pobladas de `batchConfiguration` y `client`.
 
 En flujos headless y de IA, usa este endpoint para cargar el arreglo `sections` actual antes de llamar a [Generar diseño de plantilla](/verifik-es/smart-reports/generate-template-layout) en modo `append` o `edit`, para obtener el `sampleData` guardado destinado a [Previsualizar HTML de plantilla](/verifik-es/smart-reports/preview-template-html), o para inspeccionar una plantilla antes de ejecutar una actualización `PUT`. Por seguridad y eficiencia en el tamaño del payload, `security.password` y `thumbnail.image` se excluyen en este endpoint.
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/smart-report-templates/{id}
-```
-
-El proxy de Smart-Agent (`https://ai.verifik.co`) expone las mismas rutas `/v2/...` y requiere tu propio encabezado `Authorization: Bearer <VERIFIK_JWT>`.
-
-### Encabezados
-
-| Nombre        | Valor                  |
-| ------------- | ---------------------- |
-| Accept        | `application/json`     |
-| Authorization | `Bearer <VERIFIK_JWT>` |
-
-### Parámetros
-
-| Nombre | Tipo   | Requerido | Descripción                            |
-| ------ | ------ | --------- | -------------------------------------- |
-| `id`   | string | Sí        | ObjectId de plantilla de Smart Report. |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const id = "67c1f94b2d8a1c0012a4b301";
-  const res = await fetch(
-    `https://api.verifik.co/v2/smart-report-templates/${id}`,
-    {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(await res.json());
-}
-
-run();
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$id = "67c1f94b2d8a1c0012a4b301";
-$ch = curl_init("https://api.verifik.co/v2/smart-report-templates/" . $id);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os
-import requests
-
-template_id = "67c1f94b2d8a1c0012a4b301"
-url = f"https://api.verifik.co/v2/smart-report-templates/{template_id}"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-r = requests.get(url, headers=headers)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	id := "67c1f94b2d8a1c0012a4b301"
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/smart-report-templates/"+id, nil)
-	req.Header.Set("Accept", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
-}
-```
-
-  </TabItem>
-  <TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-report-templates/67c1f94b2d8a1c0012a4b301" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "_id": "67c1f94b2d8a1c0012a4b301",
-    "name": "Colombia Driver Onboarding Report",
-    "description": "Themed driver verification report for fleet onboarding",
-    "client": {
-      "_id": "507f1f77bcf86cd799439013",
-      "name": "Acme Mobility"
-    },
-    "batchConfiguration": {
-      "_id": "67c1f8102d8a1c0012a4b210",
-      "name": "Colombia Driver Onboarding"
-    },
-    "country": "CO",
-    "category": "citizen",
-    "isActive": true,
-    "pageSize": "A4",
-    "layoutVersion": 2,
-    "orientation": "portrait",
-    "margins": {
-      "top": 40,
-      "right": 40,
-      "bottom": 40,
-      "left": 40
-    },
-    "pdfEngine": "puppeteer",
-    "primaryColor": "#4F46E5",
-    "identityColor": "#111827",
-    "pageBackgroundColor": "#ffffff",
-    "reportTheme": {
-      "id": "light_cards",
-      "scoreEnabled": true,
-      "scoreProfile": "cabify_driver",
-      "scoreScale": "percent"
-    },
-    "sections": [
-      {
-        "id": "sec-header",
-        "type": "header",
-        "order": 0,
-        "label": "Driver Verification Report"
-      }
-    ],
-    "createdAt": "2026-09-10T03:32:00.000Z",
-    "updatedAt": "2026-09-10T03:35:12.000Z"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="200-null" label="200 (No encontrado)">
-
-```json
-{
-  "data": null
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Unauthorized",
-  "code": "Unauthorized"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "message": "\"id\" must be a valid ObjectId",
-  "code": "MissingParameter"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notas
 
@@ -257,3 +156,16 @@ curl -X GET "https://api.verifik.co/v2/smart-report-templates/67c1f94b2d8a1c0012
 - [Actualizar una plantilla de reporte](/verifik-es/smart-reports/update-a-report-template)
 - [Eliminar una plantilla de reporte](/verifik-es/smart-reports/delete-a-report-template)
 - [Descargar muestra de plantilla](/verifik-es/smart-reports/download-template-sample)
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-report-templates/{id}
+```
+
+- Path params: `id`
+
+</details>

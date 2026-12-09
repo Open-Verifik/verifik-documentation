@@ -3,6 +3,7 @@ id: mexico-cedula-profesional
 title: メキシコ — 専門免許
 description: CURP、免許番号、または氏名で、公式の専門免許登録からメキシコの専門免許を照会します。
 slug: /identity/mexico-cedula-profesional
+hide_table_of_contents: true
 keywords:
   - v2/mx/cedula-profesional
   - /v2/mx/cedula-profesional
@@ -21,10 +22,188 @@ keywords:
   - mexico professional license
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # メキシコ — 専門免許
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/mx/cedula-profesional"
+	title="メキシコ — 専門免許"
+	summary="一致すると、fullName、matchMethod、ambiguous、および licenseNumber、title、profession、institution、registrationYear を含む cedulas[] を返します。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "CURP または CEDULA（大文字小文字を区別しません）。",
+			"example": "CURP"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": false,
+			"description": "17〜18文字の CURP（自動的に大文字化）または免許番号。",
+			"example": "LOPE900501HDFGRN01"
+		},
+		{
+			"name": "firstName",
+			"type": "string",
+			"required": false,
+			"description": "名。2〜80文字。",
+			"example": "ANA"
+		},
+		{
+			"name": "lastName",
+			"type": "string",
+			"required": false,
+			"description": "二つの姓。父姓を先に。2〜80文字。",
+			"example": "LOPEZ RUIZ"
+		}
+	]}
+	sampleQuery={{"documentType":"CURP","documentNumber":"LOPE900501HDFGRN01","firstName":"ANA","lastName":"LOPEZ RUIZ"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (CURP)",
+			"body": {
+				"data": {
+					"ambiguous": false,
+					"arrayName": [
+						"ANA",
+						"LOPEZ",
+						"RUIZ"
+					],
+					"cedulas": [
+						{
+							"curp": "LOPE900501HDFGRN01",
+							"firstName": "ANA",
+							"fullName": "ANA LOPEZ RUIZ",
+							"gender": "MUJER",
+							"institution": "UNIVERSIDAD NACIONAL AUTONOMA DE MEXICO",
+							"lastName": "LOPEZ RUIZ",
+							"licenseNumber": "10050101",
+							"licenseType": "C1",
+							"profession": "LICENCIATURA COMO MEDICO CIRUJANO",
+							"registrationYear": 2019,
+							"title": "LICENCIATURA COMO MEDICO CIRUJANO"
+						},
+						{
+							"curp": "LOPE900501HDFGRN01",
+							"firstName": "ANA",
+							"fullName": "ANA LOPEZ RUIZ",
+							"gender": "MUJER",
+							"institution": "UNIVERSIDAD NACIONAL AUTONOMA DE MEXICO",
+							"lastName": "LOPEZ RUIZ",
+							"licenseNumber": "20050101",
+							"licenseType": "C1",
+							"profession": "LICENCIATURA EN DERECHO",
+							"registrationYear": 2019,
+							"title": "LICENCIATURA EN DERECHO"
+						}
+					],
+					"curp": "LOPE900501HDFGRN01",
+					"documentNumber": "LOPE900501HDFGRN01",
+					"documentType": "CURP",
+					"firstName": "ANA",
+					"fullName": "ANA LOPEZ RUIZ",
+					"lastName": "LOPEZ RUIZ",
+					"matchMethod": "curp",
+					"matchNote": null
+				},
+				"signature": {
+					"dateTime": "October 20, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200 (name fallback)",
+			"body": {
+				"data": {
+					"ambiguous": false,
+					"arrayName": [
+						"ANA",
+						"LOPEZ",
+						"RUIZ"
+					],
+					"cedulas": [
+						{
+							"curp": null,
+							"firstName": "ANA",
+							"fullName": "ANA LOPEZ RUIZ",
+							"gender": "MUJER",
+							"institution": "UNIVERSIDAD NACIONAL AUTONOMA DE MEXICO",
+							"lastName": "LOPEZ RUIZ",
+							"licenseNumber": "10000031",
+							"licenseType": "C1",
+							"profession": "LICENCIATURA COMO MEDICO CIRUJANO",
+							"registrationYear": 2019,
+							"title": "LICENCIATURA COMO MEDICO CIRUJANO"
+						}
+					],
+					"curp": "LOPE000003MDFRRN03",
+					"documentNumber": "LOPE000003MDFRRN03",
+					"documentType": "CURP",
+					"firstName": "ANA",
+					"fullName": "ANA LOPEZ RUIZ",
+					"lastName": "LOPEZ RUIZ",
+					"matchMethod": "curp_to_name",
+					"matchNote": "Matched by name after CURP resolution; the registry had no direct CURP hit."
+				},
+				"signature": {
+					"dateTime": "October 20, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType and documentNumber, or firstName and lastName, are required"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409 (unavailable)",
+			"body": {
+				"code": "Conflict",
+				"message": "Endpoint_out_of_service"
+			}
+		}
+	]}
+/>
 
 公式の専門免許登録で、対象者が専門免許（cédula profesional）を保有していることを確認します。これは資格の検証であり、本人確認そのものではありません。
 
@@ -38,200 +217,12 @@ import TabItem from '@theme/TabItem';
 
 ## API reference
 
-### Endpoint
-
-```
-https://api.verifik.co/v2/mx/cedula-profesional
-```
-
-一致すると、`fullName`、`matchMethod`、`ambiguous`、および `licenseNumber`、`title`、`profession`、`institution`、`registrationYear` を含む `cedulas[]` を返します。
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-`documentType` と `documentNumber`、または `firstName` と `lastName` を送信します。二つの方式を混ぜないでください。
-
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `documentType` | string | 書類モード | `CURP` または `CEDULA`（大文字小文字を区別しません）。 | `CURP` |
-| `documentNumber` | string | `documentType` と併用 | 17〜18文字の CURP（自動的に大文字化）または免許番号。 | `LOPE900501HDFGRN01` |
-| `firstName` | string | 氏名モード | 名。2〜80文字。 | `ANA` |
-| `lastName` | string | 氏名モード | 二つの姓。父姓を先に。2〜80文字。 | `LOPEZ RUIZ` |
-
 ### How matching works
 
 - **CURP。** その CURP に紐づく免許を先に返します（`matchMethod: "curp"`）。直接紐づく免許がない場合、Verifik は CURP 保有者の公式氏名を解決し、完全な氏名が一致する行を検索します。この段階に追加料金はありません（`matchMethod: "curp_to_name"`、`matchNote` 付き）。同じ CURP を持つ行が優先されます。そうでなければ、CURP がなく氏名が完全一致する行を返します。
 - **`ambiguous: true`** は、それらの行が複数の機関と登録年のグループにまたがるため、同名異人の可能性があることを意味します。行を確認するか、免許番号を尋ねてください。
 - **CEDULA。** 免許番号の完全一致です（`matchMethod: "license"`）。
 - **氏名。** アクセントと大文字小文字を区別しない完全な氏名の一致です（`matchMethod: "name"`）。`ambiguous` は同じ機関／年の規則を使います。CURP を優先してください。
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/cedula-profesional", {
-  params: {
-    documentType: "CURP",
-    documentNumber: "LOPE900501HDFGRN01",
-  },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/cedula-profesional"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CURP", "documentNumber": "LOPE900501HDFGRN01"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-氏名モードでは `firstName=ANA` と `lastName=LOPEZ RUIZ` を使い、`documentType` と `documentNumber` は省略します。
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200 (CURP)">
-
-```json
-{
-  "data": {
-    "ambiguous": false,
-    "arrayName": ["ANA", "LOPEZ", "RUIZ"],
-    "cedulas": [
-      {
-        "curp": "LOPE900501HDFGRN01",
-        "firstName": "ANA",
-        "fullName": "ANA LOPEZ RUIZ",
-        "gender": "MUJER",
-        "institution": "UNIVERSIDAD NACIONAL AUTONOMA DE MEXICO",
-        "lastName": "LOPEZ RUIZ",
-        "licenseNumber": "10050101",
-        "licenseType": "C1",
-        "profession": "LICENCIATURA COMO MEDICO CIRUJANO",
-        "registrationYear": 2019,
-        "title": "LICENCIATURA COMO MEDICO CIRUJANO"
-      },
-      {
-        "curp": "LOPE900501HDFGRN01",
-        "firstName": "ANA",
-        "fullName": "ANA LOPEZ RUIZ",
-        "gender": "MUJER",
-        "institution": "UNIVERSIDAD NACIONAL AUTONOMA DE MEXICO",
-        "lastName": "LOPEZ RUIZ",
-        "licenseNumber": "20050101",
-        "licenseType": "C1",
-        "profession": "LICENCIATURA EN DERECHO",
-        "registrationYear": 2019,
-        "title": "LICENCIATURA EN DERECHO"
-      }
-    ],
-    "curp": "LOPE900501HDFGRN01",
-    "documentNumber": "LOPE900501HDFGRN01",
-    "documentType": "CURP",
-    "firstName": "ANA",
-    "fullName": "ANA LOPEZ RUIZ",
-    "lastName": "LOPEZ RUIZ",
-    "matchMethod": "curp",
-    "matchNote": null
-  },
-  "signature": {
-    "dateTime": "October 20, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="200-name" label="200 (name fallback)">
-
-```json
-{
-  "data": {
-    "ambiguous": false,
-    "arrayName": ["ANA", "LOPEZ", "RUIZ"],
-    "cedulas": [
-      {
-        "curp": null,
-        "firstName": "ANA",
-        "fullName": "ANA LOPEZ RUIZ",
-        "gender": "MUJER",
-        "institution": "UNIVERSIDAD NACIONAL AUTONOMA DE MEXICO",
-        "lastName": "LOPEZ RUIZ",
-        "licenseNumber": "10000031",
-        "licenseType": "C1",
-        "profession": "LICENCIATURA COMO MEDICO CIRUJANO",
-        "registrationYear": 2019,
-        "title": "LICENCIATURA COMO MEDICO CIRUJANO"
-      }
-    ],
-    "curp": "LOPE000003MDFRRN03",
-    "documentNumber": "LOPE000003MDFRRN03",
-    "documentType": "CURP",
-    "firstName": "ANA",
-    "fullName": "ANA LOPEZ RUIZ",
-    "lastName": "LOPEZ RUIZ",
-    "matchMethod": "curp_to_name",
-    "matchNote": "Matched by name after CURP resolution; the registry had no direct CURP hit."
-  },
-  "signature": {
-    "dateTime": "October 20, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType and documentNumber, or firstName and lastName, are required"
-}
-```
-
-  </TabItem>
-  <TabItem value="409-down" label="409 (unavailable)">
-
-```json
-{
-  "code": "Conflict",
-  "message": "Endpoint_out_of_service"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notes
 
@@ -246,3 +237,16 @@ print(r.json())
 - 17文字未満または18文字を超える CURP、あるいは無効な `documentType` は **409** `MissingParameter` を返します。
 - 登録に到達できない場合、応答は **409** `Endpoint_out_of_service` です。後でもう一度試してください。
 - 関連: [メキシコ市民（CURP）](/verifik-ja/identity/mexico)、[INE 検証](/verifik-ja/identity/mexico-ine)、[医療従事者の免許](/verifik-ja/identity/mexico-health-worker)、[学業証明書（folio）](/verifik-ja/identity/mexico-siged-certificado)。
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/cedula-profesional
+```
+
+- Query params: `documentType`, `documentNumber`, `firstName`, `lastName`
+
+</details>

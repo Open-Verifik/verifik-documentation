@@ -3,26 +3,67 @@ id: retrieve-a-cost-center
 title: Consultar um centro de custo
 description: Consulte um centro de custo pelo id.
 slug: /resources/retrieve-a-cost-center
+hide_table_of_contents: true
 keywords:
   - v2/cost-centers
   - GET /v2/cost-centers
 ---
 
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-### Endpoint
+# Consultar um centro de custo
 
-**GET** `https://api.verifik.co/v2/cost-centers/{id}`
-
-Devolve um centro de custo da sua conta, com o código, o país e se está ativo.
-
-#### cabeçalhos
-
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/cost-centers/{id}"
+	title="Consultar um centro de custo"
+	summary="Devolve um centro de custo da sua conta, com o código, o país e se está ativo."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	pathParams={[
+		{
+			"name": "id",
+			"type": "string",
+			"required": true,
+			"description": "Unique id path parameter."
+		}
+	]}
+	sampleParams={{"id":"id_123456"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 OK",
+			"body": {
+				"data": {
+					"_id": "6acfbdda92451bac5d0a7ebe",
+					"client": "69c2b824295cd7d276e478ad",
+					"name": "Operação Espanha",
+					"code": "SPAIN-OPS",
+					"country": "ES",
+					"active": true,
+					"createdAt": "2026-10-14T17:37:30.469Z",
+					"updatedAt": "2026-10-14T17:37:30.469Z"
+				}
+			}
+		}
+	]}
+/>
 
 #### parâmetros de rota
 
@@ -85,36 +126,15 @@ print(response.json())
 </TabItem>
 </Tabs>
 
-### Exemplo de resposta
+<details>
+<summary>Referência Markdown em texto simples</summary>
 
-<Tabs groupId="status">
-<TabItem value="200" label="200 OK">
+### Endpoint
 
-```json
-{
-  "data": {
-    "_id": "6acfbdda92451bac5d0a7ebe",
-    "client": "69c2b824295cd7d276e478ad",
-    "name": "Operação Espanha",
-    "code": "SPAIN-OPS",
-    "country": "ES",
-    "active": true,
-    "createdAt": "2026-10-14T17:37:30.469Z",
-    "updatedAt": "2026-10-14T17:37:30.469Z"
-  }
-}
+```
+GET https://api.verifik.co/v2/cost-centers/{id}
 ```
 
-</TabItem>
-</Tabs>
+- Path params: `id`
 
-`data` é o [objeto centro de custo](/verifik-pt/resources/the-cost-center-object).
-
-## Respostas de erro
-
-```json
-{
-  "message": "cost_center_not_found",
-  "code": "NotFound"
-}
-```
+</details>

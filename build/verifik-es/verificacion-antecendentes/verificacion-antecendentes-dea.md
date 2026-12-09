@@ -3,145 +3,29 @@
 > El servicio de verificación de antecedentes de DEA permite a los desarrolladores verificar si una persona o entidad aparece en la lista de vigilancia de la Administración de Control de Drogas de Estados Unidos (DEA). Al proporcionar el tipo de documento y número de documento, o el nombre completo, los usuarios pueden determinar rápidamente si el individuo u organización ha sido marcado por la DEA.
 > Canonical docs: https://docs.verifik.co/verifik-es/verificacion-antecendentes/verificacion-antecendentes-dea/
 
-## Referencia de API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/dea
-```
+**GET** `https://api.verifik.co/v2/dea`
 
-El servicio de verificación de antecedentes de DEA permite a los desarrolladores verificar si una persona o entidad aparece en la lista de vigilancia de la Administración de Control de Drogas de Estados Unidos (DEA). Al proporcionar el tipo de documento y número de documento, o el nombre completo, los usuarios pueden determinar rápidamente si el individuo u organización ha sido marcado por la DEA.
-
-**Nota:** Las fechas (fecha de nacimiento o fecha de expedición) deben ir en formato dd/mm/yyyy.
-
-El servicio retorna un indicador booleano que muestra si existe una coincidencia y, si es aplicable, incluye una URL que enlaza al registro oficial de la DEA.
-
-Esta herramienta es esencial para el cumplimiento regulatorio y la mitigación de riesgos en industrias donde individuos o entidades pueden estar involucrados con sustancias controladas.
-
-### Casos de Uso
-
-- **Cumplimiento Regulatorio:** Asegurar que las operaciones comerciales cumplan con las regulaciones federales de Estados Unidos mediante la verificación de individuos o entidades por banderas relacionadas con la DEA.
-- **Prevención de Fraude:** Identificar riesgos potenciales asociados con individuos u organizaciones involucradas en sustancias controladas.
-- **Cumplimiento KYC y AML:** Esencial para industrias como salud, farmacéutica, logística y finanzas para cumplir con las regulaciones de Conoce a tu Cliente (KYC) y Anti-Lavado de Dinero (AML).
+El servicio de verificación de antecedentes de DEA permite a los desarrolladores verificar si una persona o entidad aparece en la lista de vigilancia de la Administración de Control de Drogas de Estados Unidos (DEA). Al proporcionar el tipo de documento y número de documento, o el nombre completo, los usuarios pueden determinar rápidam…
 
 ### Headers
 
-| Nombre        | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Example Query
 
-> **INFO**
-Para consultar la lista completa de **Tipos de Documento** soportados y sus parámetros obligatorios específicos, visita la guía de [Tipos de Documento](/verifik-es/verificacion-antecendentes/tipos-documento).
-
-#### Consulta por Documento
-
-| Nombre           | Tipo   | Requerido | Descripción                                              |
-| ---------------- | ------ | --------- | -------------------------------------------------------- |
-| `documentType`   | string | No        | El tipo de documento que desea solicitar.                |
-| `documentNumber` | string | No        | Número de documento a consultar, sin espacios ni puntos. |
-
-#### Consulta por Nombre Completo
-
-| Nombre     | Tipo   | Requerido | Descripción                                                                                          |
-| ---------- | ------ | --------- | ---------------------------------------------------------------------------------------------------- |
-| `fullName` | string | No        | En lugar de documentType y documentNumber, puede pasar el nombre directamente de la persona/empresa. |
-
-### Solicitud
-
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/dea",
-  params: { documentType: "CC", documentNumber: "80251972" },
-  headers: {
-    Accept: "application/json",
-    Authorization: "jwt <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "80251972"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "JWT token"
-}
-
-conn.request("GET", "/v2/dea?fullName=Mateo%20Verifik", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-import Foundation
-
-let headers = [
-  "Accept": "application/json",
-  "Authorization": "JWT token"
-]
-
-let request = NSMutableURLRequest(url: NSURL(string: "https://api.verifik.co/v2/dea?fullName=Mateo%20Verifik")! as URL,
-                                        cachePolicy: .useProtocolCachePolicy,
-                                    timeoutInterval: 10.0)
-request.httpMethod = "GET"
-request.allHTTPHeaderFields = headers
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/dea?fullName=Mateo Verifik', [
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'JWT token',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -153,7 +37,10 @@ echo $response->getBody();
     "fullName": "MATEO VERIFIK",
     "firstName": "MATEO",
     "lastName": "VERIFIK",
-    "arrayName": ["MATEO", "VERIFIK"],
+    "arrayName": [
+      "MATEO",
+      "VERIFIK"
+    ],
     "foundInDEA": true,
     "urlDEA": "https://www.dea.gov/fugitives/ismael-zambada-garcia"
   },
@@ -182,6 +69,30 @@ echo $response->getBody();
 }
 ```
 
+> **INFO**
+Para consultar la lista completa de **Tipos de Documento** soportados y sus parámetros obligatorios específicos, visita la guía de [Tipos de Documento](/verifik-es/verificacion-antecendentes/tipos-documento).
+
+## Referencia de API
+
+### Casos de Uso
+
+- **Cumplimiento Regulatorio:** Asegurar que las operaciones comerciales cumplan con las regulaciones federales de Estados Unidos mediante la verificación de individuos o entidades por banderas relacionadas con la DEA.
+- **Prevención de Fraude:** Identificar riesgos potenciales asociados con individuos u organizaciones involucradas en sustancias controladas.
+- **Cumplimiento KYC y AML:** Esencial para industrias como salud, farmacéutica, logística y finanzas para cumplir con las regulaciones de Conoce a tu Cliente (KYC) y Anti-Lavado de Dinero (AML).
+
+#### Consulta por Documento
+
+| Nombre           | Tipo   | Requerido | Descripción                                              |
+| ---------------- | ------ | --------- | -------------------------------------------------------- |
+| `documentType`   | string | No        | El tipo de documento que desea solicitar.                |
+| `documentNumber` | string | No        | Número de documento a consultar, sin espacios ni puntos. |
+
+#### Consulta por Nombre Completo
+
+| Nombre     | Tipo   | Requerido | Descripción                                                                                          |
+| ---------- | ------ | --------- | ---------------------------------------------------------------------------------------------------- |
+| `fullName` | string | No        | En lugar de documentType y documentNumber, puede pasar el nombre directamente de la persona/empresa. |
+
 ### Características
 
 - **Verificación de Base de Datos DEA**: Realizar verificaciones en tiempo real contra la lista de vigilancia de la Administración de Control de Drogas de Estados Unidos
@@ -191,3 +102,11 @@ echo $response->getBody();
 - **Respuesta Estructurada**: Formato de datos organizado para fácil integración
 - **Múltiples Lenguajes de Programación**: Soporte para JavaScript, Python, PHP y Swift
 - **Error Handling**: Respuestas de error comprensivas para varios escenarios
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/dea
+```

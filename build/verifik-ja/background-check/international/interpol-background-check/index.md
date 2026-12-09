@@ -3,133 +3,37 @@
 > 個人または企業の犯罪関連背景情報を照会するための API エンドポイントです。文書タイプおよび文書番号を指定するとレスポンスが返却されます。レスポンスには文書タイプ、文書番号、名、姓、氏名、自然人および法人の名前構成要素が含まれます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/background-check/international/interpol-background-check/
 
-## API リファレンス
+### Endpoint
 
-### エンドポイント
+**GET** `https://api.verifik.co/v2/interpol`
 
-```
-https://api.verifik.co/v2/interpol
-```
+本エンドポイントでは、documentType と documentNumber、または fullName 単独で、自然人または法人に関する Interpol 関連の犯罪背景情報を照会します。レスポンスでは、該当する場合に身元情報フィールドおよび一致詳細を返します。法執行機関およびセキュリティ機関による安全かつ正当な利用を想定しています。
 
-本エンドポイントでは、`documentType` と `documentNumber`、または `fullName` 単独で、自然人または法人に関する Interpol 関連の犯罪背景情報を照会します。レスポンスでは、該当する場合に身元情報フィールドおよび一致詳細を返します。法執行機関およびセキュリティ機関による安全かつ正当な利用を想定しています。
+### Headers
 
-**注:** 日付（生年月日や発行日）は `dd/mm/yyyy` 形式で指定してください。
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### ヘッダー
+### Query Parameters
 
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | No | — | 照会する文書タイプ。 Example: `CC`. |
+| `documentNumber` | `string` | No | — | 照会する文書番号。スペースやドットを含めずに入力してください。 Example: `80251972`. |
+| `fullName` | `string` | No | — | documentType と documentNumber の代わりに、対象者または企業の氏名を直接指定できます。 |
 
-### パラメーター
+### Example Query
 
-> **INFO**
-対応する **文書タイプ** とそれぞれの必須パラメーターの一覧については、[文書タイプ](/background-check/document-types) ガイドをご参照ください。
-
-| 名前             | 型     | 必須   | 説明                                                                                              |
-| ---------------- | ------ | ------ | ------------------------------------------------------------------------------------------------- |
-| `documentType`   | string | いいえ | 照会する文書タイプ。                                                                              |
-| `documentNumber` | string | いいえ | 照会する文書番号。スペースやドットを含めずに入力してください。                                    |
-| `fullName`       | string | いいえ | documentType と documentNumber の代わりに、対象者または企業の氏名を直接指定できます。              |
-
-### ユースケース
-
-- **犯罪歴の確認:** 採用、セキュリティクリアランス、法令遵守などの目的での国際的な記録の照会。
-- **法執行機関:** Interpol データに対するスクリーニングを行う認可機関による利用。
-
-### リクエスト
-
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/interpol",
-  params: { documentType: "CC", documentNumber: "80251972" },
-  headers: {
-    Accept: "application/json",
-    Authorization: "jwt <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "80251972"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "JWT token"
-}
-
-conn.request("GET", "/v2/interpol?fullName=IVAN%20LUCIANO%20MARQUEZ%20MARIN%20ARANGO", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-import Foundation
-
-let headers = [
-  "Accept": "application/json",
-  "Authorization": "JWT token"
-]
-
-let request = NSMutableURLRequest(url: NSURL(string: "https://api.verifik.co/v2/interpol?fullName=IVAN%20LUCIANO%20MARQUEZ%20MARIN%20ARANGO")! as URL,
-                                        cachePolicy: .useProtocolCachePolicy,
-                                    timeoutInterval: 10.0)
-request.httpMethod = "GET"
-request.allHTTPHeaderFields = headers
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/interpol?fullName=IVAN LUCIANO MARQUEZ MARIN ARANGO', [
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'JWT token',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200 (該当あり)
 
@@ -141,7 +45,13 @@ echo $response->getBody();
     "firstName": "IVAN LUCIANO MARQUEZ",
     "lastName": "MARIN ARANGO",
     "fullName": "IVAN LUCIANO MARQUEZ MARIN ARANGO",
-    "arrayName": ["IVAN", "LUCIANO", "MARQUEZ", "MARIN", "ARANGO"],
+    "arrayName": [
+      "IVAN",
+      "LUCIANO",
+      "MARQUEZ",
+      "MARIN",
+      "ARANGO"
+    ],
     "foundInInterpol": true,
     "details": {
       "totalCards": "2",
@@ -154,7 +64,9 @@ echo $response->getBody();
             }
           ],
           "weight": "0",
-          "languagesSpokenIds": ["SPA"],
+          "languagesSpokenIds": [
+            "SPA"
+          ],
           "height": "1.75",
           "sexId": "M",
           "countryOfBirthId": "CO",
@@ -184,7 +96,10 @@ echo $response->getBody();
     "firstName": "MATEO",
     "lastName": "VERIFIK",
     "fullName": "MATEO VERIFIK",
-    "arrayName": ["MATEO", "VERIFIK"],
+    "arrayName": [
+      "MATEO",
+      "VERIFIK"
+    ],
     "foundInInterpol": false,
     "details": {}
   },
@@ -214,6 +129,16 @@ echo $response->getBody();
 }
 ```
 
+> **INFO**
+対応する **文書タイプ** とそれぞれの必須パラメーターの一覧については、[文書タイプ](/background-check/document-types) ガイドをご参照ください。
+
+## API リファレンス
+
+### ユースケース
+
+- **犯罪歴の確認:** 採用、セキュリティクリアランス、法令遵守などの目的での国際的な記録の照会。
+- **法執行機関:** Interpol データに対するスクリーニングを行う認可機関による利用。
+
 ### 注意事項
 
 - 本サービスは Interpol のデータベースにアクセスするものであり、認可された法執行機関およびセキュリティ機関による利用に限られます。無許可の利用は固く禁じられています。
@@ -221,3 +146,13 @@ echo $response->getBody();
 - 重要な意思決定にあたっては、必ず公式の Interpol チャネルや現地当局を通じて情報を確認してください。
 - **犯罪歴の検索:** Interpol 関連の記録に対して横断的に検索します。
 - **構造化されたレスポンス:** 統合に適しており、上記のとおり JavaScript、Python、PHP、Swift のサンプルをサポートします。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/interpol
+```
+
+- Query params: `documentType`, `documentNumber`, `fullName`

@@ -3,6 +3,7 @@ id: create-a-manual-phone-validation
 title: Criar uma Validação de Telefone Manual
 slug: /resources/create-a-manual-phone-validation
 description: Envie um OTP independente por SMS ou WhatsApp sem um projeto (Smart Tools / API)
+hide_table_of_contents: true
 keywords:
   - v2/phone-validations/manual
   - /v2/phone-validations/manual
@@ -16,29 +17,42 @@ keywords:
   - smart tools sms
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### Endpoint
+# Criar uma Validação de Telefone Manual
 
-```
-POST https://api.verifik.co/v2/phone-validations/manual
-```
-
-Cria uma Validação de Telefone **independente** e envia um OTP por SMS ou WhatsApp. Não é necessário `project` ou `projectFlow`. Este é o mesmo endpoint usado por **Smart Tools → WhatsApp / SMS Messages**.
-
-Após um envio bem-sucedido, continue com [Validar uma Validação de Telefone](/verifik-pt/resources/validate-a-phone-validation).
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/phone-validations/manual"
+	title="Criar uma Validação de Telefone Manual"
+	summary="Cria uma Validação de Telefone independente e envia um OTP por SMS ou WhatsApp. Não é necessário project ou projectFlow. Este é o mesmo endpoint usado por Smart Tools → WhatsApp / SMS Messages."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer {YOURACCESSTOKEN}",
+			"required": true,
+			"description": ""
+		}
+	]}
+	sampleBody={{
+		"phone": "3001234567",
+		"countryCode": "+57",
+		"phoneGateway": "whatsapp",
+		"title": "Company ABC",
+		"language": "en"
+	}}
+/>
 
 :::info Cobrança
 Os créditos são verificados **antes** do envio da mensagem, usando os preços de SMS/WhatsApp por país. Você é cobrado apenas quando o OTP é realmente entregue (`sent: true`).
 :::
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer {YOUR_ACCESS_TOKEN}` |
 
 ### Parâmetros do body
 
@@ -70,102 +84,6 @@ Os créditos são verificados **antes** do envio da mensagem, usando os preços 
   "whatsappTemplate": "flow2"
 }
 ```
-
-### Exemplos de requisição
-
-<Tabs groupId="language">
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X POST "https://api.verifik.co/v2/phone-validations/manual" \
-  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "phone": "3001234567",
-    "countryCode": "+57",
-    "phoneGateway": "whatsapp",
-    "title": "Company ABC",
-    "language": "en"
-  }'
-```
-
-</TabItem>
-<TabItem value="nodejs" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.post(
-  "https://api.verifik.co/v2/phone-validations/manual",
-  {
-    phone: "3001234567",
-    countryCode: "+57",
-    phoneGateway: "whatsapp",
-    title: "Company ABC",
-    language: "en",
-  },
-  {
-    headers: {
-      Authorization: "Bearer YOUR_ACCESS_TOKEN",
-      "Content-Type": "application/json",
-    },
-  }
-);
-
-console.log(data);
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-response = requests.post(
-    "https://api.verifik.co/v2/phone-validations/manual",
-    headers={
-        "Authorization": "Bearer YOUR_ACCESS_TOKEN",
-        "Content-Type": "application/json",
-    },
-    json={
-        "phone": "3001234567",
-        "countryCode": "+57",
-        "phoneGateway": "whatsapp",
-        "title": "Company ABC",
-        "language": "en",
-    },
-)
-
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="php" label="PHP">
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('POST', 'https://api.verifik.co/v2/phone-validations/manual', [
-  'headers' => [
-    'Authorization' => 'Bearer YOUR_ACCESS_TOKEN',
-    'Content-Type' => 'application/json',
-  ],
-  'json' => [
-    'phone' => '3001234567',
-    'countryCode' => '+57',
-    'phoneGateway' => 'whatsapp',
-    'title' => 'Company ABC',
-    'language' => 'en',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-</TabItem>
-</Tabs>
 
 ### Resposta de sucesso
 
@@ -218,3 +136,14 @@ Mostre o destino como **`countryCode` + `phone` nacional** (ex.: `+57 3001234567
 ### Próximo passo
 
 Verifique o código com [`PUT /v2/phone-validations`](/verifik-pt/resources/validate-a-phone-validation).
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/phone-validations/manual
+```
+
+</details>

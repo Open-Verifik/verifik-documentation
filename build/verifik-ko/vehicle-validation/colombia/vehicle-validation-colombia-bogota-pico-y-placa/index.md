@@ -1,59 +1,36 @@
 # 🇨🇴 보고타 — 피코이플라카
 
 > 콜롬비아 보고타 등록 차량의 피코 이 플라카(교통 제한) 정보를 실시간으로 조회합니다.
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/vehicle-validation-colombia-bogota-pico-y-placa/
-### 엔드포인트
 
-```
-GET https://api.verifik.co/v2/co/vehiculo/pico-y-placa
-```
+### Endpoint
 
-**보고타**에 등록된 차량의 **피코 이 플라카**(번호판 끝자리 통행 제한) **실시간** 정보를 조회합니다. 조회한 **`plate`** 에 **예외**(장애 등 승인된 면제)가 있으면 응답에 포함될 수 있습니다.
+**GET** `https://api.verifik.co/v2/co/vehiculo/pico-y-placa`
 
-### 헤더(Headers)
+보고타에 등록된 차량의 피코 이 플라카(번호판 끝자리 통행 제한) 실시간 정보를 조회합니다. 조회한 plate 에 예외(장애 등 승인된 면제)가 있으면 응답에 포함될 수 있습니다.
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+### Headers
 
-### 매개변수(Parameters)
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `plate` | string | yes | 조회할 번호판(공백 없음·보고타 형식). |
+### Query Parameters
 
-### 요청(Request)
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 조회할 번호판(공백 없음·보고타 형식). Example: `ABC123`. |
 
-#### Node.js
+### Example Query
 
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/vehiculo/pico-y-placa", {
-  params: { plate: "ABC123" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/vehiculo/pico-y-placa"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### 응답(Response)
+### Sample Responses
 
 #### 200
 
@@ -83,7 +60,10 @@ print(r.json())
       ]
     }
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "August 23, 2022 10:55 AM"}
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "August 23, 2022 10:55 AM"
+  }
 }
 ```
 
@@ -91,8 +71,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -111,3 +91,13 @@ print(r.json())
 - 제한은 번호판 **끝자리**를 기준으로 합니다.
 - **특별 허가**(장애·긴급 등)가 있으면 예외로 반환될 수 있습니다.
 - **`ACTIVO`** 는 해당 예외가 유효함을 나타내는 예시입니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/vehiculo/pico-y-placa
+```
+
+- Query params: `plate`

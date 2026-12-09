@@ -29,9 +29,12 @@ Use this skill when building user onboarding with document capture, OCR, Documen
 
 ## Reference Docs (Markdown Mirrors)
 
+- SmartEnroll Projects Console: `https://ai.verifik.co/smart-enroll/projects`
+- Webhooks Console: `https://ai.verifik.co/smart-monitor/webhooks`
+- Data Retention Settings: `https://ai.verifik.co/settings/data-retention`
 - SmartEnroll Guide: `https://docs.verifik.co/smartenroll.md`
 - SmartEnroll API Companion: `https://docs.verifik.co/smartenroll/api-companion.md`
 - Create App Registration: `https://docs.verifik.co/resources/app-registrations/create-an-app-registration.md`
 - Resend Link: `https://docs.verifik.co/resources/app-registrations/resend-an-app-registration-link.md`
-- SmartEnroll Webhooks: `https://docs.verifik.co/resources/webhooks/smart-enroll-kyc-webhooks.md`
+- SmartEnroll Webhooks: `https://docs.verifik.co/resources/smart-enroll-kyc-webhooks.md`
 - Data Retention Overview: `https://docs.verifik.co/resources/data-retention/data-retention-overview.md`

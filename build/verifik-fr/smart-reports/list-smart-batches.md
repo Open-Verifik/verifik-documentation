@@ -1,161 +1,49 @@
 # Lister les Smart Batches
 
 > Lister les Smart Batches du client authentifié avec filtrage, recherche, tri et pagination facultative.
-
 > Canonical docs: https://docs.verifik.co/verifik-fr/smart-reports/list-smart-batches/
-Listez les enregistrements `SmartBatch` appartenant au compte client authentifié. Par défaut, les résultats sont triés du plus récent au plus ancien (`-createdAt`) et excluent le tableau `rows` sauf si vous passez explicitement `includeRows=true`, ce qui garde les réponses de liste compactes.
 
-Envoyez `page` pour activer la sortie paginée avec les métadonnées `total`, `limit`, `page` et `pages`. Omettez `page` pour recevoir `{ data }` contenant le tableau des lots correspondants sans champs de pagination. Le listage des lots n'exécute aucune vérification et ne consomme pas de crédits.
+### Endpoint
 
-### Point de terminaison
+**GET** `https://api.verifik.co/v2/smart-batches`
 
-```text
-GET https://api.verifik.co/v2/smart-batches
-```
+Ce point de terminaison est également accessible via le proxy Smart-Agent à l'adresse https://ai.verifik.co/v2/smart-batches avec votre propre en-tête Authorization: Bearer . L'exécution partagée x402 est bloquée avec 403 Forbidden.
 
-Ce point de terminaison est également accessible via le proxy Smart-Agent à l'adresse `https://ai.verifik.co/v2/smart-batches` avec votre propre en-tête `Authorization: Bearer `. L'exécution partagée x402 est bloquée avec `403 Forbidden`.
+### Headers
 
-### En-têtes
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| Nom             | Valeur                 | Description                               |
-| --------------- | ---------------------- | ----------------------------------------- |
-| `Content-Type`  | `application/json`     | Format de la charge utile de la requête.  |
-| `Authorization` | `Bearer ` | JWT lié au client (`authUser.clientId`).  |
+### Query Parameters
 
-### Paramètres
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `batchConfiguration` | `string` | No | — | Filtrer les lots par ObjectId BatchConfiguration. |
+| `status` | `string` | No | — | Filtrer par statut de lot : "draft", "pending", "processing", "paused", "completed", "failed" ou "cancelled". |
+| `page` | `number` | No | — | Numéro de page (>= 1). Active la pagination et ajoute total, limit, page et pages à la réponse. |
+| `limit` | `number` | No | — | Nombre maximal d'éléments par réponse (1 à 200). |
+| `perPage` | `number` | No | `.` | Taille de page (1 à 200) lorsque page est défini. 20 par défaut. |
+| `includeRows` | `boolean` | No | — | Définissez true pour inclure rows sur chaque lot renvoyé. Lorsqu'il est omis ou vaut false, rows est exclu. |
+| `search` | `string` | No | — | Recherche par expression régulière insensible à la casse sur le champ name du lot. Example: `Colombia`. |
+| `sort` | `string` | No | `.` | Champ et sens de tri. "-createdAt" par défaut. |
+| `sortBy` | `string` | No | — | Nom du champ de tri lorsqu'il est associé à sortOrder. |
+| `sortOrder` | `string` | No | — | Sens de tri pour sortBy : "asc" ou "desc". |
 
-| Nom                  | Type    | Requis | Description |
-| -------------------- | ------- | ------ | ----------- |
-| `batchConfiguration` | string  | Non    | Filtrer les lots par ObjectId `BatchConfiguration`. |
-| `status`             | string  | Non    | Filtrer par statut de lot : `"draft"`, `"pending"`, `"processing"`, `"paused"`, `"completed"`, `"failed"` ou `"cancelled"`. |
-| `page`               | number  | Non    | Numéro de page (`>= 1`). Active la pagination et ajoute `total`, `limit`, `page` et `pages` à la réponse. |
-| `limit`              | number  | Non    | Nombre maximal d'éléments par réponse (`1` à `200`). |
-| `perPage`            | number  | Non    | Taille de page (`1` à `200`) lorsque `page` est défini. `20` par défaut. |
-| `includeRows`        | boolean | Non    | Définissez `true` pour inclure `rows` sur chaque lot renvoyé. Lorsqu'il est omis ou vaut `false`, `rows` est exclu. |
-| `search`             | string  | Non    | Recherche par expression régulière insensible à la casse sur le champ `name` du lot. |
-| `sort`               | string  | Non    | Champ et sens de tri. `"-createdAt"` par défaut. |
-| `sortBy`             | string  | Non    | Nom du champ de tri lorsqu'il est associé à `sortOrder`. |
-| `sortOrder`          | string  | Non    | Sens de tri pour `sortBy` : `"asc"` ou `"desc"`. |
+### Example Query
 
-Les paramètres de requête inconnus sont rejetés par la validation Joi avec `409 MissingParameter`.
-
-### Requête
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const { data } = await axios.get("https://api.verifik.co/v2/smart-batches", {
-    params: {
-      status: "processing",
-      page: 1,
-      perPage: 20,
-      search: "Colombia",
-      sort: "-createdAt",
-    },
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-    },
-  });
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$query = http_build_query([
-    "status" => "processing",
-    "page" => 1,
-    "perPage" => 20,
-    "search" => "Colombia",
-    "sort" => "-createdAt",
-]);
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches?" . $query);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/smart-batches"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-params = {
-    "status": "processing",
-    "page": 1,
-    "perPage": 20,
-    "search": "Colombia",
-    "sort": "-createdAt",
-}
-
-response = requests.get(url, params=params, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"net/url"
-	"os"
-)
-
-func main() {
-	params := url.Values{}
-	params.Set("status", "processing")
-	params.Set("page", "1")
-	params.Set("perPage", "20")
-	params.Set("search", "Colombia")
-	params.Set("sort", "-createdAt")
-
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/smart-batches?"+params.Encode(), nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "status": "processing",
+  "page": 1,
+  "perPage": 20,
+  "search": "Colombia",
+  "sort": "-createdAt"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-batches?status=processing&page=1&perPage=20&search=Colombia&sort=-createdAt" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### Réponse
+### Sample Responses
 
 #### 200 OK (Avec pagination)
 
@@ -252,14 +140,9 @@ curl -X GET "https://api.verifik.co/v2/smart-batches?status=processing&page=1&pe
 }
 ```
 
-#### 422
+Listez les enregistrements `SmartBatch` appartenant au compte client authentifié. Par défaut, les résultats sont triés du plus récent au plus ancien (`-createdAt`) et excluent le tableau `rows` sauf si vous passez explicitement `includeRows=true`, ce qui garde les réponses de liste compactes.
 
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+Envoyez `page` pour activer la sortie paginée avec les métadonnées `total`, `limit`, `page` et `pages`. Omettez `page` pour recevoir `{ data }` contenant le tableau des lots correspondants sans champs de pagination. Le listage des lots n'exécute aucune vérification et ne consomme pas de crédits.
 
 ### Notes
 
@@ -276,3 +159,13 @@ curl -X GET "https://api.verifik.co/v2/smart-batches?status=processing&page=1&pe
 - [Exécuter un Smart Report](/verifik-fr/smart-reports/run-a-smart-report)
 - [Créer un Smart Batch](/verifik-fr/smart-reports/create-a-smart-batch)
 - [Récupérer un Smart Batch](/verifik-fr/smart-reports/retrieve-a-smart-batch)
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-batches
+```
+
+- Query params: `batchConfiguration`, `status`, `page`, `limit`, `perPage`, `includeRows`, `search`, `sort`, `sortBy`, `sortOrder`

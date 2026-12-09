@@ -3,7 +3,11 @@ id: business-validation-colombia-verify-legal-invoicer-in-dian-for-colombian-com
 title: 哥伦比亚 — 法定开票人核验
 description: "核验哥伦比亚企业在 DIAN 的法定开票人登记。GET /v2/co/company/dian/invoicer。"
 slug: /business-validation/colombia/verify-legal-invoicer-in-dian-for-colombian-companies
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -18,12 +22,115 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # 哥伦比亚 — 法定开票人核验
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/company/dian/invoicer"
+	title="哥伦比亚 — 法定开票人核验"
+	summary="应用域名：GET https://verifik.app/v2/co/company/dian/invoicer"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "必须为 NIT。",
+			"example": "NIT"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "税号 (NIT)。服务端去除空格；可含或省略校验位。API 校验最少 5 个字符。",
+			"example": "901708460"
+		}
+	]}
+	sampleQuery={{"documentType":"NIT","documentNumber":"901708460"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentNumber": "901708460",
+					"documentType": "NIT",
+					"email": "info@sayshannon.com",
+					"nit": "901708460"
+				},
+				"signature": {
+					"dateTime": "October 10, 2025 5:11 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "JS4GP"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of: [NIT]"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 (2)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber\n"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409 (3)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentType\n"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-5",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 Verifik 法定开票人核验 API 确认哥伦比亚企业是否在 DIAN（*Dirección de Impuestos y Aduanas Nacionales*）登记 **法定开票人**，用于 KYB、防欺诈与合规。
 
@@ -37,127 +144,21 @@ Verifik 法定开票人核验 API 确认哥伦比亚企业是否在 DIAN（*Dire
 
 ## API 参考
 
-### 端点
-
-```
-GET https://api.verifik.co/v2/co/company/dian/invoicer
-```
-
-应用域名：`GET https://verifik.app/v2/co/company/dian/invoicer`
-
-### 请求头
-
-| 名称 | 值 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### 参数
-
-| 名称 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| `documentType` | string | 是 | 必须为 **`NIT`**。 |
-| `documentNumber` | string | 是 | 税号 (NIT)。服务端去除空格；可含或省略校验位。API 校验最少 **5** 个字符。 |
-
-### 请求
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/company/dian/invoicer", {
-  params: { documentType: "NIT", documentNumber: "901708460" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/company/dian/invoicer"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "NIT", "documentNumber": "901708460"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### 响应
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "documentNumber": "901708460",
-    "documentType": "NIT",
-    "email": "info@sayshannon.com",
-    "nit": "901708460"
-  },
-  "signature": {
-    "dateTime": "October 10, 2025 5:11 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "JS4GP"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [NIT]"
-}
-```
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "Server error."
-}
-```
-
-  </TabItem>
-</Tabs>
-
 ### 说明
 
 - 仅 **`GET` 查询**，无请求体。JSON 响应请用 **`Accept`**（非 `Content-Type`）。
 - 本路由返回 **法定开票人 / 电子发票登记** 数据（如可用时的 **email**）。一般 **纳税人** 状态与义务请用 **[DIAN 税务核验](../colombia-dian-verification.mdx)**（`GET /v2/co/company/dian`）。
 - 当 DIAN 未返回该 NIT 的开票人 **email** 时可能出现 **404**（见集成逻辑）。
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/company/dian/invoicer
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

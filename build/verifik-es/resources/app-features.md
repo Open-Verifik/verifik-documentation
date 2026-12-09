@@ -4,7 +4,7 @@
 > Canonical docs: https://docs.verifik.co/verifik-es/resources/app-features/
 
 > **INFO: Motor del Catálogo**
-Las **App Features** constituyen las piezas atómicas fundamentales del ecosistema Verifik. Cada servicio de consulta de identidad, antecedentes, vehículos, empresas y biometría se encuentra registrado como una funcionalidad dentro de este catálogo, regulando la validación de parámetros, el consumo de créditos y la renderización dinámica de formularios en **Smart-Agent** en [ai.verifik.co](https://ai.verifik.co).
+Las **App Features** constituyen las piezas atómicas fundamentales del ecosistema Verifik. Cada servicio de consulta de identidad, antecedentes, vehículos, empresas y biometría se encuentra registrado como una funcionalidad dentro de este catálogo, regulando la validación de parámetros, el consumo de créditos y la renderización dinámica de formularios en **Smart-Agent** en [ai.verifik.co/postman](https://ai.verifik.co/postman).
 
 En la arquitectura de Verifik, un **App Feature** define el contrato técnico y el comportamiento en tiempo de ejecución de un servicio de verificación específico. En lugar de codificar reglas de validación rígidas en las aplicaciones cliente, Verifik expone este catálogo de manera programática.
 
@@ -89,7 +89,7 @@ El arreglo `dependencies` permite a las aplicaciones construir formularios autov
 
 ## Generación Dinámica de UI en Smart-Agent
 
-Smart-Agent ([ai.verifik.co](https://ai.verifik.co)) utiliza este catálogo para ofrecer experiencias sin código:
+Smart-Agent ([ai.verifik.co/postman](https://ai.verifik.co/postman)) utiliza este catálogo para ofrecer experiencias sin código:
 
 1. **Navegación del Catálogo**: Los usuarios filtran servicios por país, categoría temática y costo.
 2. **Construcción de Formularios**: Al seleccionar un servicio, la interfaz de Smart-Agent genera automáticamente los campos de entrada a partir de `dependencies`, aplicando máscaras de texto y selectores.

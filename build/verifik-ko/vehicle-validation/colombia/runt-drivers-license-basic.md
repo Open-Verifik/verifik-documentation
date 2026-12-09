@@ -1,23 +1,20 @@
 # 🇨🇴 RUNT — 운전면허 (Basic)
 
 > /v3/co/runt/conductor 에서 RUNT 운전면허를 조회합니다. primerApellido 필수. Basic 요금.
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/runt-drivers-license-basic/
-### 엔드포인트
 
-```
-GET https://api.verifik.co/v3/co/runt/conductor
-```
+### Endpoint
 
-[Premium v2](/vehicle-validation/colombia/runt-drivers-license) (`GET /v2/co/runt/conductor`) 와 같은 조회이며 **Basic** 운전자 요금입니다. `TI`를 포함한 모든 문서 유형에 `primerApellido`(최소 2자)가 **필수**입니다. 없으면 `409 MissingParameter`. 이 엔드포인트는 성을 찾지 않으며 RUI 요금을 더하지 않습니다.
+**GET** `https://api.verifik.co/v3/co/runt/conductor`
 
-v2에서 `primerApellido`를 보내면 같은 Basic 요금입니다.
+Premium v2 (GET /v2/co/runt/conductor) 와 같은 조회이며 Basic 운전자 요금입니다. TI를 포함한 모든 문서 유형에 primerApellido(최소 2자)가 필수입니다. 없으면 409 MissingParameter. 이 엔드포인트는 성을 찾지 않으며 RUI 요금을 더하지 않습니다.
 
-| | Premium `GET /v2/co/runt/conductor` | Basic `GET /v3/co/runt/conductor` |
-| --- | --- | --- |
-| 성 (`primerApellido`) | 선택. **`PA`만 필수**. 생략하면 Verifik가 찾습니다. | 모든 유형에 필수 (최소 2자). |
-| 문서 유형 | `CC`, `TI`, `CE`, `PA`, `PPT` | `CC`, `TI`, `CE`, `PA`, `PPT` |
-| 요금 | 성 생략: **Premium**. `TI`이고 성이 없으면 운전자 정가 + RUI 정가 (`GET /v2/co/rui`). 성을 보내면 v3과 같은 **Basic**. | **Basic**. 성 조회도 RUI 요금도 없습니다. |
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
 ### 파라미터
 
@@ -64,4 +61,12 @@ curl -G "https://api.verifik.co/v3/co/runt/conductor" \
 		"message": "Certified by Verifik.co"
 	}
 }
+```
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/co/runt/conductor
 ```

@@ -3,98 +3,37 @@
 > Consulte si una persona u organización figura en Medidas especiales 311 y 9714 de FinCEN, lista publicada por la Red de Ejecución de Delitos Financieros (FinCEN).
 > Canonical docs: https://docs.verifik.co/verifik-es/background-check/international/fincen-special-measures/
 
-Consulte si una persona u organización figura en **Medidas especiales 311 y 9714 de FinCEN**. La Red de Ejecución de Delitos Financieros (FinCEN) publica esta lista para Estados Unidos.
-
-Esta lista cubre las medidas especiales de la Sección 311 de la USA PATRIOT Act y las actuaciones de la Sección 9714, que imponen requisitos adicionales a transacciones con una jurisdicción, institución o clase de operaciones designada.
-
-Envíe `fullName`, `documentNumber` o ambos. Al menos uno de los dos es obligatorio. La respuesta establece `foundInFincenSpecialMeasures` en `true` cuando la consulta coincide con un registro publicado y en `false` cuando no coincide. Si hay coincidencia, `details` incluye el nombre listado, el tipo de entidad, el régimen o programa, las medidas, el país, los identificadores y las observaciones. Use el resultado en KYC, ALA/CFT, alta de proveedores y filtrado de pagos. Revise cada coincidencia antes de depender de ella. Esta llamada no sustituye la lista oficial y no es una determinación legal.
-
-## Referencia de la API
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/fincen-special-measures
-```
+**GET** `https://api.verifik.co/v2/fincen-special-measures`
 
-Una respuesta correcta devuelve `data.fullName`, `data.firstName` y `data.lastName` cuando el registro de origen separa el nombre, `data.documentNumber` si usted lo envió, `data.foundInFincenSpecialMeasures` y `data.details`. Si hay coincidencia, `details` incluye el nombre listado, el tipo de entidad, el régimen o programa, las medidas, el país, los identificadores y las observaciones. El objeto `signature` incluye `dateTime` y el mensaje `Certified by Verifik.co`. Cuando `foundInFincenSpecialMeasures` es `false`, `details` es un objeto vacío.
+Una respuesta correcta devuelve data.fullName, data.firstName y data.lastName cuando el registro de origen separa el nombre, data.documentNumber si usted lo envió, data.foundInFincenSpecialMeasures y data.details. Si hay coincidencia, details incluye el nombre listado, el tipo de entidad, el régimen o programa, las medidas, el país, lo…
 
 ### Headers
 
-| Nombre        | Valor              | Descripción             |
-| ------------- | ------------------ | ----------------------- |
-| Content-Type  | `application/json` | Formato de la solicitud |
-| Accept        | `application/json` | Formato de la respuesta |
-| Authorization | `Bearer <token>`   | JWT de Verifik          |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Parámetro        | Tipo   | Requerido   | Ejemplo                  | Descripción                                                                                                      |
-| ---------------- | ------ | ----------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| `fullName`       | string | Condicional | `SAMPLE DESIGNATED NAME` | Nombre legal completo de la persona o razón social de la organización. Obligatorio si no envía `documentNumber`. |
-| `documentNumber` | string | Condicional | `A1234567`               | Número de identificación o de registro societario, sin espacios. Obligatorio si no envía `fullName`.             |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `fullName` | `string` | Conditional | — | Nombre legal completo de la persona o razón social de la organización. Obligatorio si no envía documentNumber. Example: `SAMPLE DESIGNATED NAME`. |
+| `documentNumber` | `string` | Conditional | — | Número de identificación o de registro societario, sin espacios. Obligatorio si no envía fullName. Example: `A1234567`. |
 
-### Casos de uso
+### Example Query
 
-- **Cribado de sanciones:** Verifique clientes, contrapartes y beneficiarios antes del alta o de liberar un pago.
-- **Revisiones ALA/CFT:** Deje constancia de la consulta frente a las medidas publicadas de esta jurisdicción.
-- **Pista de auditoría:** Conserve la respuesta certificada en el expediente.
-
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/fincen-special-measures",
-  params: {
-    fullName: "SAMPLE DESIGNATED NAME",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "fullName": "SAMPLE DESIGNATED NAME",
+  "documentNumber": "A1234567"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/fincen-special-measures"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>",
-}
-params = {
-    "fullName": "SAMPLE DESIGNATED NAME",
-}
-
-response = requests.get(url, headers=headers, params=params)
-response.raise_for_status()
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/fincen-special-measures?fullName=SAMPLE%20DESIGNATED%20NAME" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <tu_token>"
-```
-
-### Response
+### Sample Responses
 
 #### 200 (Coincidencia)
 
@@ -155,6 +94,20 @@ curl -X GET "https://api.verifik.co/v2/fincen-special-measures?fullName=SAMPLE%2
 }
 ```
 
+Consulte si una persona u organización figura en **Medidas especiales 311 y 9714 de FinCEN**. La Red de Ejecución de Delitos Financieros (FinCEN) publica esta lista para Estados Unidos.
+
+Esta lista cubre las medidas especiales de la Sección 311 de la USA PATRIOT Act y las actuaciones de la Sección 9714, que imponen requisitos adicionales a transacciones con una jurisdicción, institución o clase de operaciones designada.
+
+Envíe `fullName`, `documentNumber` o ambos. Al menos uno de los dos es obligatorio. La respuesta establece `foundInFincenSpecialMeasures` en `true` cuando la consulta coincide con un registro publicado y en `false` cuando no coincide. Si hay coincidencia, `details` incluye el nombre listado, el tipo de entidad, el régimen o programa, las medidas, el país, los identificadores y las observaciones. Use el resultado en KYC, ALA/CFT, alta de proveedores y filtrado de pagos. Revise cada coincidencia antes de depender de ella. Esta llamada no sustituye la lista oficial y no es una determinación legal.
+
+## Referencia de la API
+
+### Casos de uso
+
+- **Cribado de sanciones:** Verifique clientes, contrapartes y beneficiarios antes del alta o de liberar un pago.
+- **Revisiones ALA/CFT:** Deje constancia de la consulta frente a las medidas publicadas de esta jurisdicción.
+- **Pista de auditoría:** Conserve la respuesta certificada en el expediente.
+
 ### Notes
 
 - Envíe `fullName` o `documentNumber`. Al menos uno es obligatorio. Si faltan ambos, la API responde HTTP 409 con código `MissingParameter` y el mensaje `Either fullName or documentNumber must be provided`.
@@ -163,3 +116,13 @@ curl -X GET "https://api.verifik.co/v2/fincen-special-measures?fullName=SAMPLE%2
 - Una coincidencia es un resultado de cribado para revisión de cumplimiento. No es una determinación legal y no sustituye la fuente oficial.
 - Autentique con un JWT Bearer en el encabezado `Authorization`. Cree o renueve el JWT con la [API de autenticación](/verifik-es/autenticacion/renovar-tu-token-jwt).
 - El resultado refleja la lista en el momento de la llamada. Haga una nueva solicitud cuando necesite un resultado posterior.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/fincen-special-measures
+```
+
+- Query params: `fullName`, `documentNumber`

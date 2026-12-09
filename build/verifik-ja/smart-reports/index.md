@@ -43,7 +43,7 @@ flowchart LR
 
 | インターフェース | エントリーポイント | 最適な用途 |
 | --- | --- | --- |
-| **Smart-Agent ポータル** | `https://ai.verifik.co` | 対話型テンプレートビルダー、プリセットギャラリー、バッチ監視、レポートビューア、および組み込みの **Developer & AI Agent Kit**（`API & AI Agent` / `API / MCP`）。 |
+| **Smart-Agent ポータル** | [ai.verifik.co/smart-reports/builder](https://ai.verifik.co/smart-reports/builder) | 対話型テンプレートビルダー、プリセットギャラリー、バッチ監視、レポートビューア、および組み込みの **Developer & AI Agent Kit**（`API & AI Agent` / `API / MCP`）。 |
 | **ヘッドレス REST API** | `https://api.verifik.co/v2/...` `https://ai.verifik.co/v2/...` | ブラウザ UI を介さないバックエンドサービス、自動化された KYC/KYB/フリートパイプライン、Webhook 駆動の PDF 生成、および大容量ファイルバッチ。 |
 | **Streamable HTTP MCP サーバー** | `https://ai.verifik.co/mcp` `https://ai.verifik.co/api/mcp` | 10 個の `smart_report_*` ツールを直接呼び出す自律型 AI エージェント（Claude Desktop、Cursor、Windsurf、ChatGPT Agents、カスタム JSON-RPC 2.0 MCP クライアント）。 |
 

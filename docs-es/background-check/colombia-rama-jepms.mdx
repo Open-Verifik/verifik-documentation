@@ -4,6 +4,7 @@ title: Colombia — Juzgados de Ejecución de Penas y Medidas de Seguridad (JEPM
 description: Consulta oficial de expedientes, condenas activas, autos de ejecución de penas y privación de libertad en los Juzgados de Ejecución de Penas y Medidas de Seguridad de la Rama Judicial de Colombia.
 sidebar_label: 🇨🇴 Colombia — Rama Judicial JEPMS
 slug: /background-check/colombia-rama-jepms
+hide_table_of_contents: true
 keywords:
   - v2/co/rama/jepms
   - /v2/co/rama/jepms
@@ -15,10 +16,124 @@ keywords:
   - privacion de la libertad colombia
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Colombia — Rama Judicial JEPMS (Ejecución de Penas y Medidas de Seguridad)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/rama/jepms"
+	title="Colombia — Juzgados de Ejecución de Penas y Medidas de Seguridad (JEPMS)"
+	summary="*Ruta alterna:* GET https://api.verifik.co/v2/co/rama/juzgado/expedientes"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato de respuesta JSON"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "Token JWT de autenticación en Verifik"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "Tipo de documento de identidad: CC (predeterminado), CE, TI, PAS.",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Número de documento de identidad del sujeto a consultar (sin puntos ni espacios, ej. 2373969).",
+			"example": "2373969"
+		},
+		{
+			"name": "city",
+			"type": "string",
+			"required": false,
+			"description": "Distrito judicial o ciudad a consultar. Valor por defecto: bogota. Admite las principales cabeceras de distrito judicial (ej. medellin, cali, barranquilla, bucaramanga, etc.).",
+			"default": "bogota",
+			"example": "bogota"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"2373969","city":"bogota"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Con Expediente de Ejecución Penal)",
+			"body": {
+				"data": {
+					"documentType": "CC",
+					"documentNumber": "2373969",
+					"city": "bogota",
+					"hasRecords": true,
+					"totalCases": 1,
+					"cases": [
+						{
+							"courtOfEPMS": "JUZGADO 015 DE EJECUCION DE PENAS Y MEDIDAS DE SEGURIDAD DE BOGOTA",
+							"city": "BOGOTA",
+							"filingNumber": "11001318701520180012300",
+							"receiptDate": "2018-04-12",
+							"municipality": "BOGOTA D.C.",
+							"corporation": "JUZGADOS DE EJECUCION DE PENAS",
+							"codeRoom": "00",
+							"consOffice": "015",
+							"year": "2018",
+							"appeal": "00",
+							"name": "RODRIGUEZ PEREZ CARLOS ALBERTO",
+							"representative": "DEFENSORIA DEL PUEBLO",
+							"court": "JUZGADO 15 DE EJECUCION DE PENAS",
+							"isDeprivedOfLiberty": true
+						}
+					]
+				},
+				"signature": {
+					"dateTime": "2026-10-30 18:30:00",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200 (Sin Registros Penales)",
+			"body": {
+				"data": {
+					"documentType": "CC",
+					"documentNumber": "12345678",
+					"city": "bogota",
+					"hasRecords": false,
+					"totalCases": 0,
+					"cases": []
+				},
+				"signature": {
+					"dateTime": "2026-10-30 18:30:00",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-2",
+			"label": "400 (Parámetros Inválidos)",
+			"body": {
+				"error": {
+					"message": "Invalid document number. Please check input parameters.",
+					"code": "INVALID_PARAMETERS"
+				}
+			}
+		}
+	]}
+/>
 
 Verifik permite consultar directamente los registros oficiales de los **Juzgados de Ejecución de Penas y Medidas de Seguridad (JEPMS)** de la Rama Judicial de la República de Colombia.
 
@@ -36,174 +151,6 @@ Este endpoint es esencial para procesos de debida diligencia legal y verificaci�
 
 ---
 
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/co/rama/jepms
-```
-
-*Ruta alterna:* `GET https://api.verifik.co/v2/co/rama/juzgado/expedientes`
-
-### Headers
-
-| Nombre | Valor | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `Accept` | `application/json` | Sí | Formato de respuesta JSON |
-| `Authorization` | `Bearer <token>` | Sí | Token JWT de autenticación en Verifik |
-
-### Parameters
-
-| Parámetro | Tipo | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `documentType` | string | No | Tipo de documento de identidad: `CC` (predeterminado), `CE`, `TI`, `PAS`. |
-| `documentNumber` | string | **Sí** | Número de documento de identidad del sujeto a consultar (sin puntos ni espacios, ej. `2373969`). |
-| `city` | string | No | Distrito judicial o ciudad a consultar. Valor por defecto: `bogota`. Admite las principales cabeceras de distrito judicial (ej. `medellin`, `cali`, `barranquilla`, `bucaramanga`, etc.). |
-
----
-
-### Request
-
-<Tabs>
-  <TabItem value="javascript" label="Node.js (JavaScript)">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/rama/jepms",
-  params: {
-    documentType: "CC",
-    documentNumber: "2373969",
-    city: "bogota",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(JSON.stringify(data, null, 2));
-} catch (error) {
-  console.error("Error al consultar JEPMS:", error.response?.data || error.message);
-}
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/rama/jepms"
-
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>"
-}
-
-params = {
-    "documentType": "CC",
-    "documentNumber": "2373969",
-    "city": "bogota"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-  </TabItem>
-  <TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/rama/jepms?documentType=CC&documentNumber=2373969&city=bogota" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <tu_token>"
-```
-
-  </TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-  <TabItem value="200-records" label="200 (Con Expediente de Ejecución Penal)">
-
-```json
-{
-  "data": {
-    "documentType": "CC",
-    "documentNumber": "2373969",
-    "city": "bogota",
-    "hasRecords": true,
-    "totalCases": 1,
-    "cases": [
-      {
-        "courtOfEPMS": "JUZGADO 015 DE EJECUCION DE PENAS Y MEDIDAS DE SEGURIDAD DE BOGOTA",
-        "city": "BOGOTA",
-        "filingNumber": "11001318701520180012300",
-        "receiptDate": "2018-04-12",
-        "municipality": "BOGOTA D.C.",
-        "corporation": "JUZGADOS DE EJECUCION DE PENAS",
-        "codeRoom": "00",
-        "consOffice": "015",
-        "year": "2018",
-        "appeal": "00",
-        "name": "RODRIGUEZ PEREZ CARLOS ALBERTO",
-        "representative": "DEFENSORIA DEL PUEBLO",
-        "court": "JUZGADO 15 DE EJECUCION DE PENAS",
-        "isDeprivedOfLiberty": true
-      }
-    ]
-  },
-  "signature": {
-    "dateTime": "2026-10-30 18:30:00",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="200-clean" label="200 (Sin Registros Penales)">
-
-```json
-{
-  "data": {
-    "documentType": "CC",
-    "documentNumber": "12345678",
-    "city": "bogota",
-    "hasRecords": false,
-    "totalCases": 0,
-    "cases": []
-  },
-  "signature": {
-    "dateTime": "2026-10-30 18:30:00",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="400" label="400 (Parámetros Inválidos)">
-
-```json
-{
-  "error": {
-    "message": "Invalid document number. Please check input parameters.",
-    "code": "INVALID_PARAMETERS"
-  }
-}
-```
-
-  </TabItem>
-</Tabs>
-
----
-
 ## Perfiles de Prueba Sandbox
 
 En ambiente Sandbox (`sandbox.verifik.co` o modo sandbox activo), puedes utilizar los siguientes identificadores:
@@ -212,3 +159,16 @@ En ambiente Sandbox (`sandbox.verifik.co` o modo sandbox activo), puedes utiliza
 | :--- | :--- | :--- | :--- |
 | `2373969` | `CC` | `bogota` | Retorna expediente judicial activo de ejecución de pena (`hasRecords: true`, `isDeprivedOfLiberty: true`). |
 | `12345678` | `CC` | `bogota` | Sin registros judiciales en juzgados de ejecución de penas (`hasRecords: false`, `totalCases: 0`). |
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/rama/jepms
+```
+
+- Query params: `documentType`, `documentNumber`, `city`
+
+</details>

@@ -3,6 +3,7 @@ id: send-template-sample
 title: 发送模板示例
 description: 渲染示例 Smart Report PDF 并通过邮件发送给一个或多个收件人，供相关方审阅
 slug: /smart-reports/send-template-sample
+hide_table_of_contents: true
 keywords:
   - 'v2/smart-report-templates/{id}/send-sample'
   - '/v2/smart-report-templates/{id}/send-sample'
@@ -25,312 +26,163 @@ keywords:
   - 'GET /v2/smart-report-templates/{id}/send-sample'
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# 发送模板示例
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/smart-report-templates/{id}/send-sample"
+	title="发送模板示例"
+	summary="Smart-Agent 代理（https://ai.verifik.co）暴露了完全相同的 /v2/... 路径，并同样要求携带你自己的 Authorization: Bearer <VERIFIK_JWT> 请求头。"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <VERIFIKJWT>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	pathParams={[
+		{
+			"name": "id",
+			"type": "string",
+			"required": true,
+			"description": "Smart Report 模板 ObjectId。"
+		}
+	]}
+	bodyParams={[
+		{
+			"name": "recipients",
+			"type": "string[]",
+			"required": true,
+			"description": "有效收件人邮箱地址数组（至少 1 个）。"
+		},
+		{
+			"name": "sampleData",
+			"type": "object",
+			"required": true,
+			"description": "示例负载，包含 inputData、results、batchName 和 rowIndex。"
+		},
+		{
+			"name": "subject",
+			"type": "string",
+			"required": false,
+			"description": "自定义邮件主题行。默认使用模板的 name，格式为 ` Sample Report: <name> `。",
+			"example": "Sample Report: Colombia Driver Onboarding"
+		},
+		{
+			"name": "language",
+			"type": "string",
+			"required": false,
+			"description": "邮件文案语言：\"en\" 或 \"es\"。默认为 \"es\"。",
+			"example": "en"
+		},
+		{
+			"name": "printHtml",
+			"type": "string",
+			"required": false,
+			"description": "可选的预渲染 HTML 文档，直接转换为 PDF，而非从模板 sections 渲染。"
+		},
+		{
+			"name": "pdfBase64",
+			"type": "string",
+			"required": false,
+			"description": "可选的 base64 编码 PDF 附件，无需服务端生成 PDF 即可直接发送。"
+		}
+	]}
+	sampleParams={{"id":"id_123456"}}
+	sampleBody={{
+		"recipients": [
+			"compliance@acme.example"
+		],
+		"subject": "Sample Report: Colombia Driver Onboarding",
+		"language": "en",
+		"sampleData": {
+			"batchName": "Driver Onboarding Sample",
+			"rowIndex": 0,
+			"inputData": {
+				"documentType": "CC",
+				"documentNumber": "1020304050"
+			},
+			"results": {
+				"identity": {
+					"fullName": "Mateo Rojas",
+					"status": "active"
+				}
+			}
+		}
+	}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"success": true,
+				"message": "Sample email sent successfully",
+				"recipients": [
+					"compliance@acme.example"
+				],
+				"messageId": "<a1b2c3d4-5678-90ef-1234-567890abcdef@verifik.co>",
+				"delivery": {
+					"sentAt": "2026-09-10T04:15:22.000Z",
+					"recipients": [
+						"compliance@acme.example"
+					],
+					"subject": "Sample Report: Colombia Driver Onboarding",
+					"status": "sent",
+					"messageId": "<a1b2c3d4-5678-90ef-1234-567890abcdef@verifik.co>",
+					"errorMessage": null
+				}
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-1",
+			"label": "401",
+			"body": {
+				"message": "Unauthorized",
+				"code": "Unauthorized"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404",
+			"body": {
+				"message": "Template not found",
+				"code": "template_not_found"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409",
+			"body": {
+				"message": "\"recipients\" must contain at least 1 items",
+				"code": "MissingParameter"
+			}
+		}
+	]}
+/>
 
 使用 `sampleData` 渲染已保存的 Smart Report 模板（`{id}`），并将生成的 PDF 直接通过电子邮件发送给一个或多个 `recipients`。你也可以选择提供 `printHtml` 以跳过 HTML 生成步骤，或提供 `pdfBase64` 以直接附加预渲染的 PDF 缓冲区。
 
 在无头 CI/CD 流水线、模板审批工作流与 AI 智能体自动化中，无需自行搭建邮件基础设施即可使用此端点将格式化后的报告预览分发给合规审阅人员或产品相关方。最高支持 `64MB` 的 JSON 请求体，足以容纳嵌入字体、Logo、预渲染 HTML 或 base64 PDF。
-
-### 端点
-
-```
-POST https://api.verifik.co/v2/smart-report-templates/{id}/send-sample
-```
-
-Smart-Agent 代理（`https://ai.verifik.co`）暴露了完全相同的 `/v2/...` 路径，并同样要求携带你自己的 `Authorization: Bearer <VERIFIK_JWT>` 请求头。
-
-### 请求头
-
-| 名称 | 值 |
-| --- | --- |
-| Content-Type | `application/json` |
-| Accept | `application/json` |
-| Authorization | `Bearer <VERIFIK_JWT>` |
-
-### 参数
-
-| 名称 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| `id` | string | 是 | Smart Report 模板 ObjectId。 |
-
-### 请求体参数
-
-支持最大 `64MB` 的 JSON 负载。
-
-| 名称 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| `recipients` | string[] | 是 | 有效收件人邮箱地址数组（至少 `1` 个）。 |
-| `sampleData` | object | 是 | 示例负载，包含 `inputData`、`results`、`batchName` 和 `rowIndex`。 |
-| `subject` | string | 否 | 自定义邮件主题行。默认使用模板的 `name`，格式为 `` `Sample Report: <name>` ``。 |
-| `language` | string | 否 | 邮件文案语言：`"en"` 或 `"es"`。默认为 `"es"`。 |
-| `printHtml` | string | 否 | 可选的预渲染 HTML 文档，直接转换为 PDF，而非从模板 `sections` 渲染。 |
-| `pdfBase64` | string | 否 | 可选的 base64 编码 PDF 附件，无需服务端生成 PDF 即可直接发送。 |
-
-### 请求示例
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const id = "67c1f94b2d8a1c0012a4b301";
-  const res = await fetch(
-    `https://api.verifik.co/v2/smart-report-templates/${id}/send-sample`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-      body: JSON.stringify({
-        recipients: ["compliance@acme.example"],
-        subject: "Sample Report: Colombia Driver Onboarding",
-        language: "en",
-        sampleData: {
-          batchName: "Driver Onboarding Sample",
-          rowIndex: 0,
-          inputData: {
-            documentType: "CC",
-            documentNumber: "1020304050",
-          },
-          results: {
-            identity: {
-              fullName: "Mateo Rojas",
-              status: "active",
-            },
-          },
-        },
-      }),
-    }
-  );
-
-  console.log(await res.json());
-}
-
-run();
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$id = "67c1f94b2d8a1c0012a4b301";
-$payload = [
-    "recipients" => ["compliance@acme.example"],
-    "subject" => "Sample Report: Colombia Driver Onboarding",
-    "language" => "en",
-    "sampleData" => [
-        "batchName" => "Driver Onboarding Sample",
-        "rowIndex" => 0,
-        "inputData" => [
-            "documentType" => "CC",
-            "documentNumber" => "1020304050",
-        ],
-        "results" => [
-            "identity" => [
-                "fullName" => "Mateo Rojas",
-                "status" => "active",
-            ],
-        ],
-    ],
-];
-
-$ch = curl_init("https://api.verifik.co/v2/smart-report-templates/" . $id . "/send-sample");
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-echo curl_exec($ch);
-curl_close($ch);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os
-import requests
-
-template_id = "67c1f94b2d8a1c0012a4b301"
-url = f"https://api.verifik.co/v2/smart-report-templates/{template_id}/send-sample"
-headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-payload = {
-    "recipients": ["compliance@acme.example"],
-    "subject": "Sample Report: Colombia Driver Onboarding",
-    "language": "en",
-    "sampleData": {
-        "batchName": "Driver Onboarding Sample",
-        "rowIndex": 0,
-        "inputData": {
-            "documentType": "CC",
-            "documentNumber": "1020304050",
-        },
-        "results": {
-            "identity": {
-                "fullName": "Mateo Rojas",
-                "status": "active",
-            }
-        },
-    },
-}
-
-r = requests.post(url, json=payload, headers=headers)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	id := "67c1f94b2d8a1c0012a4b301"
-	body, _ := json.Marshal(map[string]interface{}{
-		"recipients": []string{"compliance@acme.example"},
-		"subject":    "Sample Report: Colombia Driver Onboarding",
-		"language":   "en",
-		"sampleData": map[string]interface{}{
-			"batchName": "Driver Onboarding Sample",
-			"rowIndex":  0,
-			"inputData": map[string]interface{}{
-				"documentType":   "CC",
-				"documentNumber": "1020304050",
-			},
-			"results": map[string]interface{}{
-				"identity": map[string]interface{}{
-					"fullName": "Mateo Rojas",
-					"status":   "active",
-				},
-			},
-		},
-	})
-
-	req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/smart-report-templates/"+id+"/send-sample", bytes.NewReader(body))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Accept", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
-}
-```
-
-  </TabItem>
-  <TabItem value="curl" label="cURL">
-
-```bash
-curl -X POST "https://api.verifik.co/v2/smart-report-templates/67c1f94b2d8a1c0012a4b301/send-sample" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT" \
-  -d '{
-    "recipients": ["compliance@acme.example"],
-    "subject": "Sample Report: Colombia Driver Onboarding",
-    "language": "en",
-    "sampleData": {
-      "batchName": "Driver Onboarding Sample",
-      "rowIndex": 0,
-      "inputData": {
-        "documentType": "CC",
-        "documentNumber": "1020304050"
-      },
-      "results": {
-        "identity": {
-          "fullName": "Mateo Rojas",
-          "status": "active"
-        }
-      }
-    }
-  }'
-```
-
-  </TabItem>
-</Tabs>
-
-### 响应示例
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "success": true,
-  "message": "Sample email sent successfully",
-  "recipients": ["compliance@acme.example"],
-  "messageId": "<a1b2c3d4-5678-90ef-1234-567890abcdef@verifik.co>",
-  "delivery": {
-    "sentAt": "2026-09-10T04:15:22.000Z",
-    "recipients": ["compliance@acme.example"],
-    "subject": "Sample Report: Colombia Driver Onboarding",
-    "status": "sent",
-    "messageId": "<a1b2c3d4-5678-90ef-1234-567890abcdef@verifik.co>",
-    "errorMessage": null
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Unauthorized",
-  "code": "Unauthorized"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "message": "Template not found",
-  "code": "template_not_found"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "message": "\"recipients\" must contain at least 1 items",
-  "code": "MissingParameter"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### 注意事项
 
@@ -347,3 +199,17 @@ curl -X POST "https://api.verifik.co/v2/smart-report-templates/67c1f94b2d8a1c001
 - [下载模板示例](/verifik-zh/smart-reports/download-template-sample)
 - [预览模板 HTML](/verifik-zh/smart-reports/preview-template-html)
 - [获取报告模板](/verifik-zh/smart-reports/retrieve-a-report-template)
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/smart-report-templates/{id}/send-sample
+```
+
+- Path params: `id`
+- Body params: `recipients`, `sampleData`, `subject`, `language`, `printHtml`, `pdfBase64`
+
+</details>

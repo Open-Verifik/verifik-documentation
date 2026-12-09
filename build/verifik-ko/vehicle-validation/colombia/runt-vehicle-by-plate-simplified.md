@@ -1,116 +1,91 @@
 # 🇨🇴 RUNT — 차량 확인(간편)
 
 > 콜롬비아 RUNT에서 번호판과 소유자 서류 정보로 핵심 차량 정보를 조회합니다.
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/runt-vehicle-by-plate-simplified/
-### 엔드포인트
 
-```
-GET https://api.verifik.co/v2/co/runt/vehicle-by-plate-simplified
-```
+### Endpoint
 
-차량 이력 조회의 **간편 버전**으로, 보험·검사 이력보다 법적·물리적 핵심 지표를 빠르게 확인할 때 쓰입니다. **쿼리**로 **`documentType`**, **`documentNumber`**, **`plate`** 를 보냅니다.
+**GET** `https://api.verifik.co/v2/co/runt/vehicle-by-plate-simplified`
 
-### 헤더(Headers)
+차량 이력 조회의 간편 버전으로, 보험·검사 이력보다 법적·물리적 핵심 지표를 빠르게 확인할 때 쓰입니다. 쿼리로 documentType, documentNumber, plate 를 보냅니다.
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+### Headers
 
-### 매개변수(Parameters)
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `documentType` | string | yes | 소유자 신분증 유형. `CC`, `CE`, `PA`, `NIT` 중 하나. |
-| `documentNumber` | string | yes | 소유자 문서 번호(공백·마침표 없음). |
-| `plate` | string | yes | 조회할 번호판(API 검증 규칙상 보통 5–9자). |
+### Query Parameters
 
-### 요청(Request)
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 소유자 신분증 유형. CC, CE, PA, NIT 중 하나. |
+| `documentNumber` | `string` | Yes | — | 소유자 문서 번호(공백·마침표 없음). Example: `123456789`. |
+| `plate` | `string` | Yes | — | 조회할 번호판(API 검증 규칙상 보통 5–9자). Example: `ABC123`. |
 
-#### Node.js
+### Example Query
 
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/runt/vehicle-by-plate-simplified", {
-	params: {
-		documentType: "CC",
-		documentNumber: "123456789",
-		plate: "ABC123",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789",
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/runt/vehicle-by-plate-simplified"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789", "plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### 응답(Response)
+### Sample Responses
 
 #### 200
 
 ```json
 {
-	"data": {
-		"documentNumber": "31527228",
-		"documentType": "CC",
-		"plate": "WHH662",
-		"vehicle": {
-			"capacidadCarga": "0 KILO",
-			"cilindraje": "4500",
-			"clasificacion": "AUTOMOVIL",
-			"color": "BLANCO VERDE",
-			"diasMatriculado": "6686",
-			"esRegrabadoChasis": "NO",
-			"esRegrabadoMotor": "NO",
-			"esRegrabadoSerie": "SI",
-			"esRegrabadoVin": "NO",
-			"homologaciones": [],
-			"idTipoServicio": "2",
-			"linea": "T 45",
-			"marca": "MAZDA",
-			"modelo": "1999",
-			"mostrarSolicitudes": "SI",
-			"noChasis": "T45LB00445",
-			"noPlaca": "WHH662",
-			"numRegraSerie": "T45LB9900385RG",
-			"organismoTransito": "STRIA DE TTOyTTE MEDELLIN",
-			"pasajerosSentados": "30",
-			"pesoBruto": null,
-			"prendas": "NO",
-			"puertas": "2",
-			"repotenciado": "NO",
-			"seguridadEstado": "NO",
-			"tarjetaServicio": "SI",
-			"tieneLTImportacion": true,
-			"tipoCarroceria": "CERRADA",
-			"tipoCombustible": "DIESEL",
-			"tipoServicio": "Público",
-			"toneladas": "0.00",
-			"validacionDIAN": "Exitoso",
-			"vehiculoEnsenanza": "NO",
-			"verValidaDIAN": false
-		}
-	},
-	"signature": {
-		"dateTime": "October 10, 2025 8:10 PM",
-		"message": "Certified by Verifik.co"
-	},
-	"id": "GVMFW"
+  "data": {
+    "documentNumber": "31527228",
+    "documentType": "CC",
+    "plate": "WHH662",
+    "vehicle": {
+      "capacidadCarga": "0 KILO",
+      "cilindraje": "4500",
+      "clasificacion": "AUTOMOVIL",
+      "color": "BLANCO VERDE",
+      "diasMatriculado": "6686",
+      "esRegrabadoChasis": "NO",
+      "esRegrabadoMotor": "NO",
+      "esRegrabadoSerie": "SI",
+      "esRegrabadoVin": "NO",
+      "homologaciones": [],
+      "idTipoServicio": "2",
+      "linea": "T 45",
+      "marca": "MAZDA",
+      "modelo": "1999",
+      "mostrarSolicitudes": "SI",
+      "noChasis": "T45LB00445",
+      "noPlaca": "WHH662",
+      "numRegraSerie": "T45LB9900385RG",
+      "organismoTransito": "STRIA DE TTOyTTE MEDELLIN",
+      "pasajerosSentados": "30",
+      "pesoBruto": null,
+      "prendas": "NO",
+      "puertas": "2",
+      "repotenciado": "NO",
+      "seguridadEstado": "NO",
+      "tarjetaServicio": "SI",
+      "tieneLTImportacion": true,
+      "tipoCarroceria": "CERRADA",
+      "tipoCombustible": "DIESEL",
+      "tipoServicio": "Público",
+      "toneladas": "0.00",
+      "validacionDIAN": "Exitoso",
+      "vehiculoEnsenanza": "NO",
+      "verValidaDIAN": false
+    }
+  },
+  "signature": {
+    "dateTime": "October 10, 2025 8:10 PM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "GVMFW"
 }
 ```
 
@@ -118,8 +93,8 @@ print(r.json())
 
 ```json
 {
-	"code": "NotFound",
-	"message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -127,45 +102,26 @@ print(r.json())
 
 ```json
 {
-	"code": "MissingParameter",
-	"message": "missing documentType. missing documentNumber. missing plate"
+  "code": "MissingParameter",
+  "message": "missing documentType. missing documentNumber. missing plate"
 }
 ```
 
+#### 409 (2)
+
 ```json
 {
-	"code": "MissingParameter",
-	"message": "documentType must be one of: [CC, CE, PA, NIT]"
+  "code": "MissingParameter",
+  "message": "documentType must be one of: [CC, CE, PA, NIT]"
 }
 ```
 
-```json
-{
-	"code": "MissingParameter",
-	"message": "missing documentNumber\n"
-}
-```
+#### 409 (3)
 
 ```json
 {
-	"code": "MissingParameter",
-	"message": "missing documentType\n"
-}
-```
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "missing plate\n"
-}
-```
-
-#### 500
-
-```json
-{
-	"code": "InternalServerError",
-	"message": "Server error."
+  "code": "MissingParameter",
+  "message": "missing documentNumber\n"
 }
 ```
 
@@ -175,3 +131,13 @@ print(r.json())
 - **ACTIVO** 는 등록이 유효하고 운행 가능한 상태의 예시입니다.
 - **VIN**·샤시 번호 등으로 차량을 식별할 수 있습니다.
 - 빠른 차량 확인·출입 통제에 적합합니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/runt/vehicle-by-plate-simplified
+```
+
+- Query params: `documentType`, `documentNumber`, `plate`

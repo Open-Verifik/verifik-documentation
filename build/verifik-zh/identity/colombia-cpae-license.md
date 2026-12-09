@@ -3,106 +3,36 @@
 > 按身份号码查询 CPAE 工商管理专业资格证。
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity/colombia-cpae-license/
 
-**CPAE 执照**查询读取 Consejo Profesional de Administración de Empresas。`documentNumber` 必填。可选 `documentType` 接受 `CC`、`CE`、`TI`、`PEP` 或 `PPT`。命中时返回姓名、专业以及证件是否已登记且有效。
-
-## 调用返回的内容
-
-- `fullName` 与 `profession`
-- `entity` — CPAE
-- `status`、`isRegistered` 与 `isActive`
-
-## 使用场景
-
-- 招聘时核验工商管理资格证。
-- 确认证件仍然有效。
-- 把 CPAE 的专业文字写入 KYC 档案。
-
----
-
-## API 参考
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/cpae
-```
+**GET** `https://api.verifik.co/v2/co/cpae`
 
-响应包含 `fullName`、`profession`、`entity`、`status`、`isRegistered` 和 `isActive`。未知号码为 404 `NotFound`。
+响应包含 fullName、profession、entity、status、isRegistered 和 isActive。未知号码为 404 NotFound。
 
 ### Headers
 
-| 名称 | 值 | 说明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | 请求格式 |
-| Accept | `application/json` | 响应格式 |
-| Authorization | `Bearer <token>` | 客户端 JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 名称 | 类型 | 必填 | 示例 | 说明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **是** | `80123456` | 哥伦比亚身份号码，5 到 15 个字符。`documentType` 可以是 `CC`、`CE`、`TI`、`PEP` 或 `PPT`。 |
+| `documentNumber` | `string` | Yes | — | 哥伦比亚身份号码，5 到 15 个字符。documentType 可以是 CC、CE、TI、PEP 或 PPT。 Example: `80123456`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/cpae",
-  params: {
-    documentType: "CC",
-    documentNumber: "52987654",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "52987654"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/cpae"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "CC",
-    "documentNumber": "52987654",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/cpae?documentType=CC&documentNumber=52987654" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200（找到记录）
 
@@ -161,7 +91,23 @@ curl -X GET "https://api.verifik.co/v2/co/cpae?documentType=CC&documentNumber=52
 }
 ```
 
+**CPAE 执照**查询读取 Consejo Profesional de Administración de Empresas。`documentNumber` 必填。可选 `documentType` 接受 `CC`、`CE`、`TI`、`PEP` 或 `PPT`。命中时返回姓名、专业以及证件是否已登记且有效。
+
+## 调用返回的内容
+
+- `fullName` 与 `profession`
+- `entity` — CPAE
+- `status`、`isRegistered` 与 `isActive`
+
+## 使用场景
+
+- 招聘时核验工商管理资格证。
+- 确认证件仍然有效。
+- 把 CPAE 的专业文字写入 KYC 档案。
+
 ---
+
+## API 参考
 
 ### 说明
 
@@ -183,3 +129,13 @@ curl -X GET "https://api.verifik.co/v2/co/cpae?documentType=CC&documentNumber=52
 | 未知的值 | `documentNumber: "000000000"` | CPAE 没有该证时为 404 NotFound。 |
 
 401 when the bearer token is missing or rejected.
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cpae
+```
+
+- Query params: `documentNumber`

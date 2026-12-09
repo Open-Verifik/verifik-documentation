@@ -1,65 +1,40 @@
 # 🇨🇴 보고타 — 차량세
 
 > 보고타 등록 차량의 세금 의무·체납 여부를 소유자 서류와 번호판으로 조회합니다.
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/bogota-taxes/
-### 엔드포인트
 
-```
-GET https://api.verifik.co/v2/co/bogota/vehicle/tax
-```
+### Endpoint
 
-보고타에 등록된 차량의 세금 의무 정보를 조회합니다. 소유자 **`documentType`**, **`documentNumber`** 와 차량 **`plate`** 를 **쿼리 문자열**로 보냅니다. 응답에는 차량 세부 정보와 과세 연도별 의무 상태가 포함됩니다.
+**GET** `https://api.verifik.co/v2/co/bogota/vehicle/tax`
 
-### 헤더(Headers)
+보고타에 등록된 차량의 세금 의무 정보를 조회합니다. 소유자 documentType, documentNumber 와 차량 plate 를 쿼리 문자열로 보냅니다. 응답에는 차량 세부 정보와 과세 연도별 의무 상태가 포함됩니다.
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+### Headers
 
-### 매개변수(Parameters)
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| name | type | required | description |
-| --- | --- | --- | --- |
-| `plate` | string | yes | 조회할 번호판. 5–6자. 공백·마침표 없음. |
-| `documentNumber` | string | yes | 조회할 신분/사업자 번호. 공백·마침표 없음. |
-| `documentType` | string | yes | 증명 유형. 허용: `CC`, `NIT`. |
+### Query Parameters
 
-### 요청(Request)
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 조회할 번호판. 5–6자. 공백·마침표 없음. Example: `ABC123`. |
+| `documentNumber` | `string` | Yes | — | 조회할 신분/사업자 번호. 공백·마침표 없음. Example: `123456789`. |
+| `documentType` | `string` | Yes | — | 증명 유형. 허용: CC, NIT. Values: `CC`, `NIT`. |
 
-#### Node.js
+### Example Query
 
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/bogota/vehicle/tax", {
-  params: {
-    plate: "ABC123",
-    documentType: "CC",
-    documentNumber: "123456789"
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123",
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/bogota/vehicle/tax"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123", "documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### 응답(Response)
+### Sample Responses
 
 #### 200
 
@@ -87,7 +62,10 @@ print(r.json())
     },
     "plate": "ABC123"
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "July 3, 2024 3:59 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "July 3, 2024 3:59 PM"
+  },
   "id": "5P20N"
 }
 ```
@@ -96,8 +74,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -114,3 +92,13 @@ print(r.json())
 
 - **`CC`** 는 콜롬비아 시민 신분증, **`NIT`** 은 납세자(사업자) 식별번호입니다.
 - **`obligationStatus`** 가 `Moroso` 이면 미납 세금이 있습니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/bogota/vehicle/tax
+```
+
+- Query params: `plate`, `documentNumber`, `documentType`

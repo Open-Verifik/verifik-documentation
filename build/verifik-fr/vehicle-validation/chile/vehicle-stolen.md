@@ -3,66 +3,34 @@
 > Vérifiez si un véhicule chilien a un signalement de vol actif (encargo por robo o hurto).
 > Canonical docs: https://docs.verifik.co/verifik-fr/vehicle-validation/chile/vehicle-stolen/
 
-Vérifiez si un véhicule chilien a un **signalement de vol actif** (*encargo por robo o hurto*).
-
-Charge utile signée lorsque la consultation répond :
-
-- **`plate`** — Plaque chilienne (Patente), **4–7** caractères alphanumériques
-- **`hasTheftReport`** — `true` s'il y a un encargo actif ; `false` sinon
-- **`description`** — texte de statut (ex. `NO REGISTRA ENCARGO Vigentes`)
-- **`theftReport`** — objet du signalement : **`typeCode`**, **`plateOriginal`**, **`plateFormatted`**, **`reportDate`**, **`partiallyResolved`**, **`items`**
-- **`items[]`** — pièces volées : **`name`**, **`description`**, **`serial`**, **`resolvedDate`**, **`delivered`**, **`deliveryDate`**, **`type`**
-- Réponse **signée** Verifik
-
-Utile pour la **souscription d'assurance**, l'**onboarding de flottes** et la **due diligence** avant d'enregistrer ou de financer un véhicule chilien.
-
 ### Endpoint
 
-```
-GET v2/cl/vehicle-stolen
-```
+**GET** `https://api.verifik.co/v2/cl/vehicle-stolen`
 
-Champs typiques : **`plate`**, **`hasTheftReport`**, **`description`** et **`theftReport`**. Un véhicule sans encargo actif renvoie quand même **HTTP 200**.
+Champs typiques : plate, hasTheftReport, description et theftReport. Un véhicule sans encargo actif renvoie quand même HTTP 200.
 
-### En-têtes
+### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Paramètres
+### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `plate` | string | **Yes** | Plaque chilienne (Patente), 4–7 caractères alphanumériques. | `PTKX93` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Plaque chilienne (Patente), 4–7 caractères alphanumériques. Example: `PTKX93`. |
 
-### Requête
+### Example Query
 
-#### Node.js
-
-```javascript
-const { data } = await axios.get("https://api.verifik.co/v2/cl/vehicle-stolen", {
-  params: { plate: "PTKX93" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "PTKX93"
+}
 ```
 
-#### Python
-
-```python
-url = "https://api.verifik.co/v2/cl/vehicle-stolen"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "PTKX93"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Réponse
+### Sample Responses
 
 #### 200 Aucun signalement
 
@@ -149,9 +117,32 @@ print(r.json())
 }
 ```
 
+Vérifiez si un véhicule chilien a un **signalement de vol actif** (*encargo por robo o hurto*).
+
+Charge utile signée lorsque la consultation répond :
+
+- **`plate`** — Plaque chilienne (Patente), **4–7** caractères alphanumériques
+- **`hasTheftReport`** — `true` s'il y a un encargo actif ; `false` sinon
+- **`description`** — texte de statut (ex. `NO REGISTRA ENCARGO Vigentes`)
+- **`theftReport`** — objet du signalement : **`typeCode`**, **`plateOriginal`**, **`plateFormatted`**, **`reportDate`**, **`partiallyResolved`**, **`items`**
+- **`items[]`** — pièces volées : **`name`**, **`description`**, **`serial`**, **`resolvedDate`**, **`delivered`**, **`deliveryDate`**, **`type`**
+- Réponse **signée** Verifik
+
+Utile pour la **souscription d'assurance**, l'**onboarding de flottes** et la **due diligence** avant d'enregistrer ou de financer un véhicule chilien.
+
 ### Notes
 
 - **Aucun signalement actif** renvoie **HTTP 200** avec **`hasTheftReport: false`** — ce n'est pas un 404.
 - **Mode sandbox :** la plaque **`PTKX93`** renvoie un profil sans encargo ; **`NG8245`** renvoie un signalement de vol.
 - Un format de plaque invalide renvoie **409** `invalid_plate_format`.
 - La **disponibilité** du registre dépend de l'environnement ; une panne peut renvoyer **409** timeout.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/vehicle-stolen
+```
+
+- Query params: `plate`

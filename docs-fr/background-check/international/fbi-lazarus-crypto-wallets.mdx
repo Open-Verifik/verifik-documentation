@@ -4,6 +4,7 @@ title: "Liste — Portefeuilles crypto Lazarus du FBI"
 description: "Filtrez une adresse de portefeuille sur la liste crypto du groupe Lazarus du FBI. Mettez l'adresse dans fullName."
 sidebar_label: "Liste — Portefeuilles crypto Lazarus du FBI"
 slug: "/background-check/international/fbi-lazarus-crypto-wallets"
+hide_table_of_contents: true
 keywords:
   - "v2/crypto/fbi-lazarus"
   - "/v2/crypto/fbi-lazarus"
@@ -13,10 +14,131 @@ keywords:
   - "world_api_crypto_fbi_lazarus"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Liste — Portefeuilles crypto Lazarus du FBI
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/crypto/fbi-lazarus"
+	title="Liste — Portefeuilles crypto Lazarus du FBI"
+	summary="Une correspondance met foundInCryptoFbiLazarus à true et remplit details. Un sujet absent de la liste est un HTTP 200 avec foundInCryptoFbiLazarus à false et details vide."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Format de la requête"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Format de la réponse"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <votretoken>",
+			"required": true,
+			"description": "JWT client"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "fullName",
+			"type": "string",
+			"required": "conditional",
+			"description": "Nom ou, pour une liste de portefeuilles, l'adresse. Il suffit seul.",
+			"example": "SAMPLE NAME"
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": "conditional",
+			"description": "Obligatoire avec documentNumber si fullName est omis. Un CPF sans nom exige aussi dateOfBirth.",
+			"example": "CPF"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "Identifiant d'au moins 5 caractères, avec documentType, si fullName est omis.",
+			"example": "12345678901"
+		},
+		{
+			"name": "dateOfBirth",
+			"type": "string",
+			"required": "conditional",
+			"description": "Obligatoire pour CPF, CI, CCPA, DUI ou CCUY si fullName est omis.",
+			"example": "1990-01-15"
+		}
+	]}
+	sampleQuery={{"fullName":"0x1111111111111111111111111111111111111111","documentType":"CPF","documentNumber":"12345678901","dateOfBirth":"1990-01-15"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Enregistrement trouvé)",
+			"body": {
+				"data": {
+					"fullName": "0x1111111111111111111111111111111111111111",
+					"foundInCryptoFbiLazarus": true,
+					"details": {
+						"listName": "Watchlist — FBI Lazarus crypto wallets"
+					}
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (Paramètre manquant)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing fullName or documentType|documentNumber"
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-2",
+			"label": "200 (Sans correspondance)",
+			"body": {
+				"data": {
+					"fullName": "CLEAN SAMPLE",
+					"foundInCryptoFbiLazarus": false,
+					"details": {}
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (Non autorisé)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (Source indisponible)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official source is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 Filtrez une adresse de portefeuille sur la liste crypto du groupe Lazarus du FBI. Mettez l'adresse dans fullName.
 
@@ -35,167 +157,6 @@ Filtrez une adresse de portefeuille sur la liste crypto du groupe Lazarus du FBI
 ---
 
 ## Référence de l'API
-
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/crypto/fbi-lazarus
-```
-
-Une correspondance met `foundInCryptoFbiLazarus` à true et remplit `details`. Un sujet absent de la liste est un HTTP 200 avec `foundInCryptoFbiLazarus` à false et `details` vide.
-
-### Headers
-
-| Nom | Valeur | Description |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | Format de la requête |
-| Accept | `application/json` | Format de la réponse |
-| Authorization | `Bearer <votre_token>` | JWT client |
-
-### Parameters
-
-| Nom | Type | Requis | Exemple | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `fullName` | string | **Conditionnel** | `SAMPLE NAME` | Nom ou, pour une liste de portefeuilles, l'adresse. Il suffit seul. |
-| `documentType` | string | **Conditionnel** | `CPF` | Obligatoire avec `documentNumber` si `fullName` est omis. Un CPF sans nom exige aussi `dateOfBirth`. |
-| `documentNumber` | string | **Conditionnel** | `12345678901` | Identifiant d'au moins 5 caractères, avec `documentType`, si `fullName` est omis. |
-| `dateOfBirth` | string | **Conditionnel** | `1990-01-15` | Obligatoire pour CPF, CI, CCPA, DUI ou CCUY si `fullName` est omis. |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/crypto/fbi-lazarus",
-  params: {
-    fullName: "0x1111111111111111111111111111111111111111",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/crypto/fbi-lazarus"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "fullName": "0x1111111111111111111111111111111111111111",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/crypto/fbi-lazarus?fullName=0x1111111111111111111111111111111111111111" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (Enregistrement trouvé)">
-
-```json
-{
-  "data": {
-    "fullName": "0x1111111111111111111111111111111111111111",
-    "foundInCryptoFbiLazarus": true,
-    "details": {
-      "listName": "Watchlist — FBI Lazarus crypto wallets"
-    }
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Paramètre manquant)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing fullName or documentType|documentNumber"
-}
-```
-
-</TabItem>
-<TabItem value="200-miss" label="200 (Sans correspondance)">
-
-```json
-{
-  "data": {
-    "fullName": "CLEAN SAMPLE",
-    "foundInCryptoFbiLazarus": false,
-    "details": {}
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (Non autorisé)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (Source indisponible)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official source is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### Notes
 
@@ -217,3 +178,16 @@ curl -X GET "https://api.verifik.co/v2/crypto/fbi-lazarus?fullName=0x11111111111
 | Valeur inconnue | `fullName: "CLEAN SAMPLE"` | 200 avec foundInCryptoFbiLazarus à false si le sujet n'est simplement pas listé. |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/crypto/fbi-lazarus
+```
+
+- Query params: `fullName`, `documentType`, `documentNumber`, `dateOfBirth`
+
+</details>

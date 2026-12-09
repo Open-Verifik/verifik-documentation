@@ -3,6 +3,7 @@ id: retrieve-an-app-login
 title: Retrieve an App Login
 description: Retrieve a single app login record by its ID with optional populated fields
 slug: /resources/retrieve-an-app-login
+hide_table_of_contents: true
 keywords:
   - 'v2/app-logins/{id}'
   - '/v2/app-logins/{id}'
@@ -21,8 +22,84 @@ keywords:
   - /app-logins
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Retrieve an App Login
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/app-logins/{id}"
+	title="Retrieve an App Login"
+	summary="Retrieve a single app login record by its ID with optional populated fields"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	pathParams={[
+		{
+			"name": "id",
+			"type": "string",
+			"required": true,
+			"description": "The unique ID of the app login record you want to retrieve"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "populates[]",
+			"type": "array",
+			"required": false,
+			"description": "An array specifying which validation fields to populate (e.g., biometricValidation)"
+		}
+	]}
+	sampleParams={{"id":"66e464acbad79f3a380d408f"}}
+	sampleQuery={{"populates[]":["biometricValidation"]}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"_id": "66e464acbad79f3a380d408f",
+					"client": "613375a1eab2fe08527f81e2",
+					"name": "",
+					"status": "pending",
+					"project": "6266193db77ccc8111730c90",
+					"projectFlow": "658ed28b0990f300134d7b78",
+					"type": "faceliveness",
+					"biometricValidation": "66e464acbad79f3a380d408d",
+					"accessControlLog": "66e464acbad79f3a380d4090",
+					"updatedAt": "2024-09-13T16:13:32.942Z",
+					"createdAt": "2024-09-13T16:13:32.942Z",
+					"__v": 0
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		}
+	]}
+/>
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
 
 ### Endpoint
 
@@ -30,157 +107,7 @@ import TabItem from '@theme/TabItem';
 GET https://api.verifik.co/v2/app-logins/{id}
 ```
 
-### Headers
+- Path params: `id`
+- Query params: `populates[]`
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parameters
-
-| Name | Type   | Required | Description                                                 |
-| ---- | ------ | -------- | ----------------------------------------------------------- |
-| `id` | string | Yes      | The unique ID of the app login record you want to retrieve |
-
-### Query Parameters
-
-| Name          | Type  | Required | Description                                                                            |
-| ------------- | ----- | -------- | -------------------------------------------------------------------------------------- |
-| `populates[]` | array | No       | An array specifying which validation fields to populate (e.g., `biometricValidation`) |
-
-### Request
-
-<Tabs>
-  <TabItem value="nodejs" label="Node.js">
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/app-logins/66e464acbad79f3a380d408f',
-  params: {
-    'populates[]': ['biometricValidation']
-  },
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-  'Content-Type': 'application/json',
-  'Authorization': 'Bearer <your_token>'
-}
-
-conn.request("GET", "/v2/app-logins/66e464acbad79f3a380d408f?populates[]=biometricValidation", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/app-logins/66e464acbad79f3a380d408f?populates[]=biometricValidation', [
-  'headers' => [
-    'Content-Type' => 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-	"fmt"
-	"io"
-	"net/http"
-)
-
-func main() {
-	url := "https://api.verifik.co/v2/app-logins/66e464acbad79f3a380d408f?populates[]=biometricValidation"
-	
-	req, _ := http.NewRequest("GET", url, nil)
-	
-	req.Header.Add("Content-Type", "application/json")
-	req.Header.Add("Authorization", "Bearer <your_token>")
-	
-	res, _ := http.DefaultClient.Do(req)
-	
-	defer res.Body.Close()
-	body, _ := io.ReadAll(res.Body)
-	
-	fmt.Println(string(body))
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "_id": "66e464acbad79f3a380d408f",
-    "client": "613375a1eab2fe08527f81e2",
-    "name": "",
-    "status": "pending",
-    "project": "6266193db77ccc8111730c90",
-    "projectFlow": "658ed28b0990f300134d7b78",
-    "type": "faceliveness",
-    "biometricValidation": "66e464acbad79f3a380d408d",
-    "accessControlLog": "66e464acbad79f3a380d4090",
-    "updatedAt": "2024-09-13T16:13:32.942Z",
-    "createdAt": "2024-09-13T16:13:32.942Z",
-    "__v": 0
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-  </TabItem>
-</Tabs>
+</details>

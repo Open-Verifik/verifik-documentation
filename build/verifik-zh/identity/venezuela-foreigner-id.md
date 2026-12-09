@@ -3,124 +3,34 @@
 > 委内瑞拉外国人 cédula（CEVE）核验 — 通过 GET /v2/ve/foreigner-id 按证件号查询，适用于 KYC 与合规。
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity/venezuela-foreigner-id/
 
-Verifik 的身份核验 API 可基于政府官方数据对在委内瑞拉的外国人进行身份核实。该接口旨在简化您的 KYC（了解您的客户）流程、防范欺诈，并轻松满足合规要求。
-
-我们专为需要快速、安全且自动化核验委内瑞拉外籍客户、员工或合作方身份的组织打造此集成。
-
-## 此 API 验证哪些内容？
-
-我们的 API 直接对接官方记录，验证以下内容：
-
--   **姓名全称与证件号码**：外国人识别证（**CEVE** — *Cédula de Identidad de Extranjero*）。
--   **身份匹配**：返回的姓名与官方登记一致。
--   **证件类型**：本路由响应中包含 `documentType: "CEVE"`。
-
-通过验证这些信息，您可以确信对接的外籍人士真实存在并持有有效证件，从而显著降低身份冒用与欺诈风险。
-
-## API 参考
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/ve/foreigner-id
-```
+**GET** `https://api.verifik.co/v2/ve/foreigner-id`
 
-请使用此接口核验持 **CEVE** cédula 的**外国国民**。请将证件号作为 **`documentNumber`** 传入；API 默认按 **CEVE** 处理并返回结构化身份字段。如需核验**委内瑞拉本国公民**（**CCVE**），请使用 [`GET /v2/ve/cedula`](/identity/venezuela)。
+请使用此接口核验持 CEVE cédula 的外国国民。请将证件号作为 documentNumber 传入；API 默认按 CEVE 处理并返回结构化身份字段。如需核验委内瑞拉本国公民（CCVE），请使用 GET /v2/ve/cedula。
 
-### 请求头（Headers）
+### Headers
 
-| 名称           | 取值                |
-| -------------- | ------------------- |
-| Accept         | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 参数（Parameters）
+### Query Parameters
 
-| 名称              | 类型    | 必填 | 描述                                                                                                |
-| ----------------- | ------- | ---- | --------------------------------------------------------------------------------------------------- |
-| `documentNumber`  | string  | 是   | 外国居民的 CEVE cédula 号码。无需传 `documentType`，本接口会自动按 **CEVE** 处理。                   |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | 外国居民的 CEVE cédula 号码。无需传 documentType，本接口会自动按 CEVE 处理。 Example: `123456789`. |
 
-### 请求（Request）
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ve/foreigner-id", {
-  params: { documentNumber: "123456789" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "Bearer <your_token>"
+```json
+{
+  "documentNumber": "123456789"
 }
-
-conn.request("GET", "/v2/ve/foreigner-id?documentNumber=123456789", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
 ```
 
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/ve/foreigner-id?documentNumber=123456789', [
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-#### Swift
-
-```swift
-import Foundation
-
-let headers = [
-  "Accept": "application/json",
-  "Authorization": "Bearer <your_token>"
-]
-
-let request = NSMutableURLRequest(url: NSURL(string: "https://api.verifik.co/v2/ve/foreigner-id?documentNumber=123456789")! as URL,
-                                        cachePolicy: .useProtocolCachePolicy,
-                                    timeoutInterval: 10.0)
-request.httpMethod = "GET"
-request.allHTTPHeaderFields = headers
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
-```
-
-### 响应（Response）
+### Sample Responses
 
 #### 200
 
@@ -168,8 +78,8 @@ dataTask.resume()
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -182,7 +92,19 @@ dataTask.resume()
 }
 ```
 
----
+Verifik 的身份核验 API 可基于政府官方数据对在委内瑞拉的外国人进行身份核实。该接口旨在简化您的 KYC（了解您的客户）流程、防范欺诈，并轻松满足合规要求。
+
+我们专为需要快速、安全且自动化核验委内瑞拉外籍客户、员工或合作方身份的组织打造此集成。
+
+## 此 API 验证哪些内容？
+
+我们的 API 直接对接官方记录，验证以下内容：
+
+-   **姓名全称与证件号码**：外国人识别证（**CEVE** — *Cédula de Identidad de Extranjero*）。
+-   **身份匹配**：返回的姓名与官方登记一致。
+-   **证件类型**：本路由响应中包含 `documentType: "CEVE"`。
+
+通过验证这些信息，您可以确信对接的外籍人士真实存在并持有有效证件，从而显著降低身份冒用与欺诈风险。
 
 ## 常见使用场景
 
@@ -212,3 +134,13 @@ dataTask.resume()
 
 Verifik 是拉丁美洲领先的身份核验、合规与反欺诈平台。
 我们的 API 自动化 KYC、KYB、AML 与生物识别验证流程，将企业与哥伦比亚、墨西哥、秘鲁、智利、乌拉圭、阿根廷、巴西、委内瑞拉及更多地区的官方数据源相连。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ve/foreigner-id
+```
+
+- Query params: `documentNumber`

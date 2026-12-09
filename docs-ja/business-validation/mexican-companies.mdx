@@ -3,7 +3,11 @@ id: business-validation-mexican-companies
 title: メキシコ — 法人検証
 description: Verifik の KYB API を使用してメキシコ企業を検証します。公式ソースに直接接続し、企業データを数秒で確認できます。
 slug: /business-validation/mexican-companies
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,12 +23,146 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # メキシコの法人検証
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/mx/company"
+	title="メキシコ — 法人検証"
+	summary="本エンドポイントでは、メキシコの法人を FME（*Folio Mercantil Electrónico*）識別子で照会します。documentType=FME と documentNumber を指定して GET リクエストを送信すると、政府の商業登記ソースから法人名や所在都市などの公式登録情報を取得できます。"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "文書タイプ。許可される値: FME。",
+			"example": "FME"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "FME 識別子（例: N-2021007002）。",
+			"example": "N-2021007002"
+		}
+	]}
+	sampleQuery={{"documentType":"FME","documentNumber":"N-2021007002"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"business": "AMASIJO INSUMOS",
+					"city": "CHIHUAHUA",
+					"detail": {
+						"acts": [
+							{
+								"act": "Constitución de Sociedad por Acciones Simplificada",
+								"documentNumber": "",
+								"entryDate": "09/02/2021",
+								"modality": "Inscripción vía web inmediata",
+								"nci": "202100022232",
+								"preCodedForm": "M47 - Constitución de Sociedad por Acciones Simplificada",
+								"registrationDate": "09/02/2021"
+							}
+						],
+						"businessLine": "",
+						"companyDuration": "INDEFINIDA",
+						"corporatePurpose": "Comercio al por mayor de pan y pasteles y otros productos de panadería",
+						"curp": "",
+						"federalEntity": "Chihuahua",
+						"fme": "N-2021007002",
+						"fmeStatus": "Open",
+						"legalName": "AMASIJO INSUMOS",
+						"legalRegime": "Sociedad por Acciones Simplificada",
+						"mainPartner": "LYDIA ESPARZA VARELA",
+						"municipality": "Chihuahua",
+						"nationality": "Mexican",
+						"personType": "Legal entity",
+						"registrationBackground": "",
+						"registrationDate": "09/02/2021",
+						"registrationOffice": "Chihuahua",
+						"rfc": "",
+						"socialAddress": "COLEGIO SAN MARCOS  1631,  , MISIONES UNIVERSIDAD, CHIHUAHUA, C. P. 31124"
+					},
+					"documentNumber": "N-2021007002",
+					"documentType": "FME"
+				},
+				"signature": {
+					"dateTime": "June 2, 2026 5:11 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "DG5PL"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of: [FME]"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 (2)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber\n"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409 (3)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentType\n"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-5",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 Verifik の法人検証 API は、公的な政府データを利用してメキシコの企業を認証します。KYB（Know Your Business）プロセスの効率化、不正防止、各種規制要件への対応を簡単に実現できるよう設計されています。
 
@@ -41,156 +179,6 @@ Verifik の法人検証 API は、公的な政府データを利用してメキ�
 これらを検証することで、取引相手の企業が正当に登記されていることを確認でき、不正リスクの大幅な低減と法令遵守を実現できます。
 
 ## API リファレンス
-
-### エンドポイント
-
-```
-https://api.verifik.co/v2/mx/company
-```
-
-本エンドポイントでは、メキシコの法人を **FME**（*Folio Mercantil Electrónico*）識別子で照会します。`documentType=FME` と `documentNumber` を指定して GET リクエストを送信すると、政府の商業登記ソースから法人名や所在都市などの公式登録情報を取得できます。
-
-### ヘッダー
-
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### パラメーター
-
-| 名前             | 型     | 必須 | 説明                                       |
-| ---------------- | ------ | ---- | ------------------------------------------ |
-| `documentType`   | string | はい | 文書タイプ。許可される値: `FME`。            |
-| `documentNumber` | string | はい | FME 識別子（例: `N-2021007002`）。           |
-
-### リクエスト
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/company", {
-  params: { documentType: "FME", documentNumber: "N-2021007002" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "FME", "documentNumber": "N-2021007002"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### レスポンス
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "business": "AMASIJO INSUMOS",
-    "city": "CHIHUAHUA",
-    "detail": {
-      "acts": [
-        {
-          "act": "Constitución de Sociedad por Acciones Simplificada",
-          "documentNumber": "",
-          "entryDate": "09/02/2021",
-          "modality": "Inscripción vía web inmediata",
-          "nci": "202100022232",
-          "preCodedForm": "M47 - Constitución de Sociedad por Acciones Simplificada",
-          "registrationDate": "09/02/2021"
-        }
-      ],
-      "businessLine": "",
-      "companyDuration": "INDEFINIDA",
-      "corporatePurpose": "Comercio al por mayor de pan y pasteles y otros productos de panadería",
-      "curp": "",
-      "federalEntity": "Chihuahua",
-      "fme": "N-2021007002",
-      "fmeStatus": "Open",
-      "legalName": "AMASIJO INSUMOS",
-      "legalRegime": "Sociedad por Acciones Simplificada",
-      "mainPartner": "LYDIA ESPARZA VARELA",
-      "municipality": "Chihuahua",
-      "nationality": "Mexican",
-      "personType": "Legal entity",
-      "registrationBackground": "",
-      "registrationDate": "09/02/2021",
-      "registrationOffice": "Chihuahua",
-      "rfc": "",
-      "socialAddress": "COLEGIO SAN MARCOS  1631,  , MISIONES UNIVERSIDAD, CHIHUAHUA, C. P. 31124"
-    },
-    "documentNumber": "N-2021007002",
-    "documentType": "FME"
-  },
-  "signature": {
-    "dateTime": "June 2, 2026 5:11 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "DG5PL"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [FME]"
-}
-```
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "Server error."
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### 注意事項
 
@@ -226,3 +214,16 @@ print(r.json())
 
 Verifik は、ラテンアメリカ全域における本人確認、コンプライアンス、不正防止のためのリーディングプラットフォームです。
 当社の API は KYC、KYB、AML、生体検証プロセスを自動化し、コロンビア、メキシコ、ペルー、チリ、ウルグアイ、アルゼンチン、ブラジルなどの公式データソースとビジネスを接続します。
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/company
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

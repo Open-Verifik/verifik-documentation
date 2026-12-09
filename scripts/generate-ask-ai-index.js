@@ -17,6 +17,17 @@ const DOCS_ROOT = path.join(ROOT, "docs");
 const SIDEBAR_PATH = path.join(ROOT, "sidebars.js");
 const COVERAGE_PATH = path.join(ROOT, "src", "data", "smartcheck-coverage.json");
 const OUT_PATH = path.join(ROOT, "src", "data", "ask-ai-index.json");
+const METHODS_OUT_PATH = path.join(ROOT, "src", "data", "endpoint-methods.json");
+
+const LOCALE_TREES = [
+	{ dir: "docs", prefix: "" },
+	{ dir: "docs-es", prefix: "/verifik-es" },
+	{ dir: "docs-fr", prefix: "/verifik-fr" },
+	{ dir: "docs-pt", prefix: "/verifik-pt" },
+	{ dir: "docs-ko", prefix: "/verifik-ko" },
+	{ dir: "docs-ja", prefix: "/verifik-ja" },
+	{ dir: "docs-zh", prefix: "/verifik-zh" },
+];
 
 const EXTS = [".mdx", ".md"];
 const SKIP_PATH_SUBSTRINGS = [
@@ -151,11 +162,15 @@ function extractMethodAndEndpoint(body, keywords) {
 	let method = "";
 	let endpoint = "";
 
-	// 1. Check ApiEndpointWorkbench props if present
-	const wbMethod = body.match(/<ApiEndpointWorkbench[\s\S]{0,600}?method=["'](GET|POST|PUT|DELETE|PATCH)["']/i);
-	const wbEndpoint = body.match(/<ApiEndpointWorkbench[\s\S]{0,600}?endpoint=["']([^"']+)["']/i);
-	if (wbMethod) method = wbMethod[1].toUpperCase();
-	if (wbEndpoint) endpoint = normalizeEndpointPath(wbEndpoint[1]);
+	// 1. Check ApiEndpointWorkbench props if present (supports path="...", url="...", endpoint="...")
+	const wbStart = body.indexOf("<ApiEndpointWorkbench");
+	if (wbStart !== -1) {
+		const wbSlice = body.slice(wbStart, wbStart + 1200);
+		const wbMethod = wbSlice.match(/\bmethod=["'](GET|POST|PUT|DELETE|PATCH)["']/i);
+		const wbPath = wbSlice.match(/\b(?:path|url|endpoint)=["']([^"']+)["']/i);
+		if (wbMethod) method = wbMethod[1].toUpperCase();
+		if (wbPath) endpoint = normalizeEndpointPath(wbPath[1]);
+	}
 
 	// 2. Check explicit markdown endpoint patterns
 	if (!endpoint) {
@@ -223,8 +238,11 @@ function extractParams(body) {
 		/^#{2,4}\s+(?:Query\s+|Body\s+|Path\s+|Request\s+)?Parameters[\s\S]*?(?=^#{2,3}\s+|\Z)/gim;
 	let sections = body.match(paramSectionRegex) || [];
 	if (!sections.length) {
-		// Also inspect ApiEndpointWorkbench params arrays if present
-		const nameMatches = body.matchAll(/name:\s*["']([a-zA-Z0-9_.\-\[\]]{2,40})["']/g);
+		// Also inspect ApiEndpointWorkbench pathParams / queryParams / bodyParams arrays
+		const paramPropsRegex = /\b(?:pathParams|queryParams|bodyParams)=\{\[([\s\S]*?)\]\}/g;
+		const paramBlocks = [...body.matchAll(paramPropsRegex)].map((m) => m[1]);
+		const searchTarget = paramBlocks.length ? paramBlocks.join("\n") : body;
+		const nameMatches = searchTarget.matchAll(/["']?name["']?\s*:\s*["']([a-zA-Z0-9_.\-\[\]]{2,40})["']/g);
 		for (const m of nameMatches) {
 			const name = m[1];
 			if (!HEADER_PARAM_NAMES.has(name.toLowerCase()) && !seen.has(name)) {
@@ -527,9 +545,47 @@ function main() {
 	const serialized = JSON.stringify(payload);
 	fs.writeFileSync(OUT_PATH, serialized, "utf8");
 
+	// Also build compact { "/normalized-path/": "GET"|"POST"|"PUT"|"DELETE"|"PATCH" } map.
+	// Stores canonical EN paths + any localized paths whose slug differs from EN (e.g. ES localized slugs)
+	// so DocSidebar stays lightweight (~40–60 KB) while resolving 100% of endpoints across all 7 locales
+	// via `map[href] || map[stripLocalePrefix(href)]`.
+	const NON_ENDPOINT_RE =
+		/(?:^|\/)(?:intro|overview|index|access|smartcheck|smartenroll|smartaccess|smart-batch|smart-reports|smart-scan|check-list|business-verification|vehicle-verification|identity-verification|background-check|webhooks|document-liveness|biometric-validations|document-validations|email-validations|phone-validations|app-logins|app-registrations|app-features|persons|collections|credits|cost-centers|projects|project-flows|support-tickets|usage|data-retention|data-retention-overview|mcp|skills|scoring-and-forensics|capture-pricing-and-reliability|face-image-requirements|humanauthn-vs-ur-codes|headless-api-guide|mcp-and-ai-agents|webhook-integration|supported-events|sla-ans-policy|sms-and-whatsapp-prices|the-[^/]+-object|.*-(?:guide|overview|companion|flow|resume|review|policy|roles|visibility|reference|webhooks|prices))$/;
+
+	const enMethods = {};
+	const endpointMethods = {};
+	for (const tree of LOCALE_TREES) {
+		const absDir = path.join(ROOT, tree.dir);
+		if (!fs.existsSync(absDir)) continue;
+		const localeDocs = scanAllDocs(absDir);
+		for (const doc of localeDocs.values()) {
+			const hasWorkbench = doc.body.includes("<ApiEndpointWorkbench");
+			if (!hasWorkbench && NON_ENDPOINT_RE.test(doc.docId)) continue;
+			const { method, endpoint } = extractMethodAndEndpoint(doc.body, doc.meta.keywords);
+			if (!method || !endpoint) continue;
+			const localPath = normalizeUrl(doc.meta.slug, doc.docId);
+			if (!tree.prefix) {
+				enMethods[localPath] = method;
+				endpointMethods[localPath] = method;
+			} else if (enMethods[localPath] !== method) {
+				// Only store locale-prefixed entry when slug/method differs from EN (e.g. /verifik-es/identidad/...)
+				endpointMethods[`${tree.prefix}${localPath}`] = method;
+			}
+		}
+	}
+	const sortedMethods = Object.fromEntries(
+		Object.entries(endpointMethods).sort(([a], [b]) => a.localeCompare(b))
+	);
+	const methodsSerialized = JSON.stringify(sortedMethods);
+	fs.writeFileSync(METHODS_OUT_PATH, methodsSerialized, "utf8");
+
 	const sizeKb = (Buffer.byteLength(serialized, "utf8") / 1024).toFixed(1);
+	const methodsKb = (Buffer.byteLength(methodsSerialized, "utf8") / 1024).toFixed(1);
 	console.log(
 		`Generated ${path.relative(ROOT, OUT_PATH)} (${docs.length} docs, ${countries.length} countries, ${sizeKb} KB)`
+	);
+	console.log(
+		`Generated ${path.relative(ROOT, METHODS_OUT_PATH)} (${Object.keys(sortedMethods).length} localized endpoint paths, ${methodsKb} KB)`
 	);
 }
 

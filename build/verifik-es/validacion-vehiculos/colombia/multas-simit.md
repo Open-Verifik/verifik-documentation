@@ -1,63 +1,38 @@
 # SIMIT - Multas
 
 > Servicio de comparendos y multas SIMIT
-
 > Canonical docs: https://docs.verifik.co/verifik-es/validacion-vehiculos/colombia/multas-simit/
+
 ### Endpoint
 
-```
-https://api.verifik.co/v2/co/simit/comparendos
-```
+**GET** `https://api.verifik.co/v2/co/simit/comparendos`
 
 El Servicio de Comparendos proporciona información detallada sobre comparendos asociados con un vehículo específico en Colombia. Al ingresar el número de placa de matrícula del vehículo, los usuarios pueden acceder a detalles completos sobre cada comparendo, incluyendo su estado, fecha, ubicación y el tipo de violación de tráfico.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Yes | Tipo de documento. Parámetros válidos: `CC`, `PA`, `CE`, `TI`, `RC`. |
-| `documentNumber` | string | Yes | Número de documento a consultar, sin espacios ni puntos. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Tipo de documento. Parámetros válidos: CC, PA, CE, TI, RC. |
+| `documentNumber` | `string` | Yes | — | Número de documento a consultar, sin espacios ni puntos. Example: `123456789`. |
 
-### Solicitud
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/simit/comparendos", {
-  params: {
-    documentType: "CC",
-    documentNumber: "123456789"
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/simit/comparendos"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -83,7 +58,10 @@ print(r.json())
       }
     ]
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "February 13, 2023 6:17 AM"}
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "February 13, 2023 6:17 AM"
+  }
 }
 ```
 
@@ -91,8 +69,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -112,3 +90,13 @@ print(r.json())
 - Las multas se proporcionan en Pesos Colombianos (COP).
 - El estado "Pendiente" indica que el comparendo está pendiente de pago.
 - Las violaciones por detección fotográfica se marcan con `fotodeteccion: true`.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/simit/comparendos
+```
+
+- Query params: `documentType`, `documentNumber`

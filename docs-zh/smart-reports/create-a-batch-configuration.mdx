@@ -3,6 +3,7 @@ id: create-a-batch-configuration
 title: 创建批处理配置
 description: 创建包含有序核验步骤、重试策略及可选通知的自定义批处理配置
 slug: /smart-reports/create-a-batch-configuration
+hide_table_of_contents: true
 keywords:
   - v2/batch-configurations
   - /v2/batch-configurations
@@ -20,47 +21,219 @@ keywords:
   - GET /v2/batch-configurations
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# 创建批处理配置
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/batch-configurations"
+	title="创建批处理配置"
+	summary="也可以通过 Smart-Agent 代理 https://ai.verifik.co/v2/batch-configurations 访问，并使用你自己的客户专属 Authorization: Bearer <VERIFIK_JWT> 请求头。共享 x402 执行会被拒绝并返回 403 Forbidden。"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <VERIFIKJWT>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	bodyParams={[
+		{
+			"name": "name",
+			"type": "string",
+			"required": true,
+			"description": "配置的显示名称。去除首尾空格，最多 150 个字符。",
+			"example": "Colombia KYC Workflow"
+		},
+		{
+			"name": "country",
+			"type": "string",
+			"required": true,
+			"description": "配置适用的国家范围。服务器会自动去除首尾空格并转为大写（例如 CO）。",
+			"example": "CO"
+		},
+		{
+			"name": "steps",
+			"type": "object[]",
+			"required": true,
+			"description": "有序的核验步骤对象数组（见下方 steps[] 字段）。"
+		},
+		{
+			"name": "description",
+			"type": "string",
+			"required": false,
+			"description": "可选的工作流摘要说明。最多 800 个字符。",
+			"example": "Validate citizen ID and run background checks"
+		},
+		{
+			"name": "executor",
+			"type": "string",
+			"required": false,
+			"description": "执行目标：queue、featureRunner 或 browser。默认为 featureRunner（持久化存储为 browser，而无头运行器通过 FeatureRunner 执行）。"
+		},
+		{
+			"name": "inputFormat",
+			"type": "string",
+			"required": false,
+			"description": "默认输入格式：csv、jsonl 或 xlsx。默认为 csv。",
+			"example": "csv"
+		},
+		{
+			"name": "outputFormat",
+			"type": "string",
+			"required": false,
+			"description": "默认输出格式：csv、jsonl 或 xlsx。默认为 csv。",
+			"example": "csv"
+		},
+		{
+			"name": "mergeStrategy",
+			"type": "string",
+			"required": false,
+			"description": "步骤执行策略：sequential、parallel-independent 或 parallel-with-fallback。默认为 sequential。",
+			"example": "sequential"
+		},
+		{
+			"name": "notification",
+			"type": "object",
+			"required": false,
+			"description": "完成通知设置（webhookUrl 和 emailOnCompletion）。见下方 notification 字段。"
+		},
+		{
+			"name": "scheduleExpression",
+			"type": "string",
+			"required": false,
+			"description": "用于自动运行的可选定时调度表达式。"
+		},
+		{
+			"name": "preferredReportTemplate",
+			"type": "string",
+			"required": false,
+			"description": "关联为该配置下批次默认报告模板的 SmartReportTemplate ObjectId。"
+		},
+		{
+			"name": "visitaFlow",
+			"type": "object",
+			"required": false,
+			"description": "定义步骤链的可视化节点图。任何 {{results.N.field}} 占位符都会从派生的输入模式（input schema）的手动输入字段中排除。"
+		},
+		{
+			"name": "isActive",
+			"type": "boolean",
+			"required": false,
+			"description": "配置是否处于启用状态。默认为 true。"
+		}
+	]}
+	sampleBody={{
+		"name": "Colombia KYC Workflow",
+		"description": "Validate citizen ID and run background checks",
+		"country": "CO",
+		"inputFormat": "csv",
+		"outputFormat": "csv",
+		"mergeStrategy": "sequential",
+		"steps": [
+			{
+				"appFeature": "65f0a1b2c3d4e5f607182901",
+				"sequence": 1,
+				"enabled": true,
+				"parameterDefaults": {
+					"documentType": "CC"
+				},
+				"maxRetries": 3,
+				"retryDelayBaseSeconds": 4,
+				"timeoutSeconds": 30
+			}
+		],
+		"notification": {
+			"webhookUrl": "https://example.com/webhooks/smart-reports",
+			"emailOnCompletion": [
+				"ops@example.com"
+			]
+		}
+	}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"_id": "67d1c100e4f5a60718293c01",
+					"name": "Colombia KYC Workflow",
+					"description": "Validate citizen ID and run background checks",
+					"country": "CO",
+					"executor": "browser",
+					"inputFormat": "csv",
+					"outputFormat": "csv",
+					"mergeStrategy": "sequential",
+					"steps": [
+						{
+							"_id": "67d1c100e4f5a60718293c02",
+							"appFeature": "65f0a1b2c3d4e5f607182901",
+							"sequence": 1,
+							"enabled": true,
+							"parameterDefaults": {
+								"documentType": "CC"
+							},
+							"inputFieldMapping": {},
+							"outputFieldsToKeep": [],
+							"maxRetries": 3,
+							"retryDelayBaseSeconds": 4,
+							"timeoutSeconds": 30
+						}
+					],
+					"notification": {
+						"webhookUrl": "https://example.com/webhooks/smart-reports",
+						"emailOnCompletion": [
+							"ops@example.com"
+						]
+					},
+					"isActive": true,
+					"createdAt": "2026-10-15T15:00:00.000Z",
+					"updatedAt": "2026-10-15T15:00:00.000Z"
+				}
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-1",
+			"label": "401",
+			"body": {
+				"message": "Unauthorized",
+				"code": "Unauthorized"
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-2",
+			"label": "403",
+			"body": {
+				"message": "Access forbidden",
+				"code": "Forbidden"
+			}
+		},
+		{
+			"status": 422,
+			"id": "422-3",
+			"label": "422",
+			"body": {
+				"message": "BatchConfiguration validation failed: name: Path `name` is required.",
+				"code": "UnprocessableEntity"
+			}
+		}
+	]}
+/>
 
 在你的已认证客户账户下创建一个自定义 `BatchConfiguration`。你可以定义目标 `country`、引用目录 `AppFeature` ID 的有序核验 `steps`、可选的输入/输出格式、重试参数、`visitaFlow` 可视化节点图以及完成通知。
 
 创建配置不会执行任何核验，也不会消耗积分。请注意，此接口成功时返回 HTTP `200`（而非 `201`），并在 `data` 中返回已保存的配置对象。模式校验由 Mongoose 直接处理，因此缺少字段或字段无效时将返回 `422 UnprocessableEntity`。
-
-### 接口
-
-```
-POST https://api.verifik.co/v2/batch-configurations
-```
-
-也可以通过 Smart-Agent 代理 `https://ai.verifik.co/v2/batch-configurations` 访问，并使用你自己的客户专属 `Authorization: Bearer <VERIFIK_JWT>` 请求头。共享 x402 执行会被拒绝并返回 `403 Forbidden`。
-
-### 请求头
-
-| 名称 | 值 |
-| ---- | -- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <VERIFIK_JWT>` |
-
-令牌必须是**客户 JWT**。缺少凭证或凭证无效将返回 `401 Unauthorized`。
-
-### 请求体
-
-| 名称 | 类型 | 必填 | 描述 |
-| ---- | ---- | ---- | ---- |
-| `name` | string | 是 | 配置的显示名称。去除首尾空格，最多 `150` 个字符。 |
-| `country` | string | 是 | 配置适用的国家范围。服务器会自动去除首尾空格并转为大写（例如 `CO`）。 |
-| `steps` | object[] | 是 | 有序的核验步骤对象数组（见下方 `steps[]` 字段）。 |
-| `description` | string | 否 | 可选的工作流摘要说明。最多 `800` 个字符。 |
-| `executor` | string | 否 | 执行目标：`queue`、`featureRunner` 或 `browser`。默认为 `featureRunner`（持久化存储为 `browser`，而无头运行器通过 `FeatureRunner` 执行）。 |
-| `inputFormat` | string | 否 | 默认输入格式：`csv`、`jsonl` 或 `xlsx`。默认为 `csv`。 |
-| `outputFormat` | string | 否 | 默认输出格式：`csv`、`jsonl` 或 `xlsx`。默认为 `csv`。 |
-| `mergeStrategy` | string | 否 | 步骤执行策略：`sequential`、`parallel-independent` 或 `parallel-with-fallback`。默认为 `sequential`。 |
-| `notification` | object | 否 | 完成通知设置（`webhookUrl` 和 `emailOnCompletion`）。见下方 `notification` 字段。 |
-| `scheduleExpression` | string | 否 | 用于自动运行的可选定时调度表达式。 |
-| `preferredReportTemplate` | string | 否 | 关联为该配置下批次默认报告模板的 `SmartReportTemplate` ObjectId。 |
-| `visitaFlow` | object | 否 | 定义步骤链的可视化节点图。任何 `{{results.N.field}}` 占位符都会从派生的输入模式（input schema）的手动输入字段中排除。 |
-| `isActive` | boolean | 否 | 配置是否处于启用状态。默认为 `true`。 |
 
 #### `steps[]` 对象字段
 
@@ -84,301 +257,6 @@ POST https://api.verifik.co/v2/batch-configurations
 | `webhookUrl` | string | 否 | 批次完成时接收通知的 HTTPS 端点。提供 `webhookUrl` 会自动为你的客户账户同步创建一个启用状态的 Verifik Webhook。 |
 | `emailOnCompletion` | string[] | 否 | 批次完成时接收通知的收件人邮箱地址列表。 |
 
-### 请求示例
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-    const res = await fetch("https://api.verifik.co/v2/batch-configurations", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-        },
-        body: JSON.stringify({
-            name: "Colombia KYC Workflow",
-            description: "Validate citizen ID and run background checks",
-            country: "CO",
-            inputFormat: "csv",
-            outputFormat: "csv",
-            mergeStrategy: "sequential",
-            steps: [
-                {
-                    appFeature: "65f0a1b2c3d4e5f607182901",
-                    sequence: 1,
-                    enabled: true,
-                    parameterDefaults: {
-                        documentType: "CC"
-                    },
-                    maxRetries: 3,
-                    retryDelayBaseSeconds: 4,
-                    timeoutSeconds: 30
-                }
-            ],
-            notification: {
-                webhookUrl: "https://example.com/webhooks/smart-reports",
-                emailOnCompletion: ["ops@example.com"]
-            }
-        }),
-    });
-    console.log(await res.json());
-}
-
-run();
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/batch-configurations");
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT")
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
-    "name" => "Colombia KYC Workflow",
-    "description" => "Validate citizen ID and run background checks",
-    "country" => "CO",
-    "inputFormat" => "csv",
-    "outputFormat" => "csv",
-    "mergeStrategy" => "sequential",
-    "steps" => [
-        [
-            "appFeature" => "65f0a1b2c3d4e5f607182901",
-            "sequence" => 1,
-            "enabled" => true,
-            "parameterDefaults" => [
-                "documentType" => "CC"
-            ],
-            "maxRetries" => 3,
-            "retryDelayBaseSeconds" => 4,
-            "timeoutSeconds" => 30
-        ]
-    ],
-    "notification" => [
-        "webhookUrl" => "https://example.com/webhooks/smart-reports",
-        "emailOnCompletion" => ["ops@example.com"]
-    ]
-]));
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/batch-configurations"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-payload = {
-    "name": "Colombia KYC Workflow",
-    "description": "Validate citizen ID and run background checks",
-    "country": "CO",
-    "inputFormat": "csv",
-    "outputFormat": "csv",
-    "mergeStrategy": "sequential",
-    "steps": [
-        {
-            "appFeature": "65f0a1b2c3d4e5f607182901",
-            "sequence": 1,
-            "enabled": True,
-            "parameterDefaults": {"documentType": "CC"},
-            "maxRetries": 3,
-            "retryDelayBaseSeconds": 4,
-            "timeoutSeconds": 30,
-        }
-    ],
-    "notification": {
-        "webhookUrl": "https://example.com/webhooks/smart-reports",
-        "emailOnCompletion": ["ops@example.com"],
-    },
-}
-
-r = requests.post(url, json=payload, headers=headers)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "bytes"
-    "encoding/json"
-    "fmt"
-    "net/http"
-    "os"
-)
-
-func main() {
-    payload := map[string]interface{}{
-        "name":          "Colombia KYC Workflow",
-        "description":   "Validate citizen ID and run background checks",
-        "country":       "CO",
-        "inputFormat":   "csv",
-        "outputFormat":  "csv",
-        "mergeStrategy": "sequential",
-        "steps": []map[string]interface{}{
-            {
-                "appFeature":            "65f0a1b2c3d4e5f607182901",
-                "sequence":              1,
-                "enabled":               true,
-                "parameterDefaults":     map[string]string{"documentType": "CC"},
-                "maxRetries":            3,
-                "retryDelayBaseSeconds": 4,
-                "timeoutSeconds":        30,
-            },
-        },
-        "notification": map[string]interface{}{
-            "webhookUrl":        "https://example.com/webhooks/smart-reports",
-            "emailOnCompletion": []string{"ops@example.com"},
-        },
-    }
-
-    body, _ := json.Marshal(payload)
-    req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/batch-configurations", bytes.NewReader(body))
-    req.Header.Set("Content-Type", "application/json")
-    req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-
-    var out map[string]interface{}
-    json.NewDecoder(resp.Body).Decode(&out)
-    fmt.Println(out)
-}
-```
-
-  </TabItem>
-  <TabItem value="curl" label="cURL">
-
-```bash
-curl -sS -X POST "https://api.verifik.co/v2/batch-configurations" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT" \
-  -d '{
-    "name": "Colombia KYC Workflow",
-    "description": "Validate citizen ID and run background checks",
-    "country": "CO",
-    "inputFormat": "csv",
-    "outputFormat": "csv",
-    "mergeStrategy": "sequential",
-    "steps": [
-      {
-        "appFeature": "65f0a1b2c3d4e5f607182901",
-        "sequence": 1,
-        "enabled": true,
-        "parameterDefaults": {
-          "documentType": "CC"
-        },
-        "maxRetries": 3,
-        "retryDelayBaseSeconds": 4,
-        "timeoutSeconds": 30
-      }
-    ],
-    "notification": {
-      "webhookUrl": "https://example.com/webhooks/smart-reports",
-      "emailOnCompletion": ["ops@example.com"]
-    }
-  }'
-```
-
-  </TabItem>
-</Tabs>
-
-### 响应示例
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-    "data": {
-        "_id": "67d1c100e4f5a60718293c01",
-        "name": "Colombia KYC Workflow",
-        "description": "Validate citizen ID and run background checks",
-        "country": "CO",
-        "executor": "browser",
-        "inputFormat": "csv",
-        "outputFormat": "csv",
-        "mergeStrategy": "sequential",
-        "steps": [
-            {
-                "_id": "67d1c100e4f5a60718293c02",
-                "appFeature": "65f0a1b2c3d4e5f607182901",
-                "sequence": 1,
-                "enabled": true,
-                "parameterDefaults": {
-                    "documentType": "CC"
-                },
-                "inputFieldMapping": {},
-                "outputFieldsToKeep": [],
-                "maxRetries": 3,
-                "retryDelayBaseSeconds": 4,
-                "timeoutSeconds": 30
-            }
-        ],
-        "notification": {
-            "webhookUrl": "https://example.com/webhooks/smart-reports",
-            "emailOnCompletion": ["ops@example.com"]
-        },
-        "isActive": true,
-        "createdAt": "2026-10-15T15:00:00.000Z",
-        "updatedAt": "2026-10-15T15:00:00.000Z"
-    }
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-    "message": "Unauthorized",
-    "code": "Unauthorized"
-}
-```
-
-  </TabItem>
-  <TabItem value="403" label="403">
-
-```json
-{
-    "message": "Access forbidden",
-    "code": "Forbidden"
-}
-```
-
-  </TabItem>
-  <TabItem value="422" label="422">
-
-```json
-{
-    "message": "BatchConfiguration validation failed: name: Path `name` is required.",
-    "code": "UnprocessableEntity"
-}
-```
-
-  </TabItem>
-</Tabs>
-
 ### 注意事项
 
 - 成功时返回 HTTP **`200`**（而非 `201`），并在 `data` 中包含已创建的文档。
@@ -396,3 +274,16 @@ curl -sS -X POST "https://api.verifik.co/v2/batch-configurations" \
 - [MCP 与 AI 智能体](/verifik-zh/smart-reports/mcp-and-ai-agents)
 - [SmartReports Webhook](/verifik-zh/resources/smart-reports-webhooks)
 - [运行 Smart Report](/verifik-zh/smart-reports/run-a-smart-report)
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/batch-configurations
+```
+
+- Body params: `name`, `country`, `steps`, `description`, `executor`, `inputFormat`, `outputFormat`, `mergeStrategy`, `notification`, `scheduleExpression`, `preferredReportTemplate`, `visitaFlow`, `isActive`
+
+</details>

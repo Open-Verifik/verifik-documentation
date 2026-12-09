@@ -3,7 +3,11 @@ id: argentina-extra
 title: アルゼンチン - アルゼンチン市民完全確認
 description: アルゼンチン DNI 保有者の生年月日、性別、生存状態などの追加フィールドを検証します。
 slug: /identity/argentina-extra
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -20,12 +24,124 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # アルゼンチンの本人確認（拡張）
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ar/cedula/extra"
+	title="アルゼンチン - アルゼンチン市民完全確認"
+	summary="アルゼンチン DNI 保有者の生年月日、性別、生存状態などの追加フィールドを検証します。"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "文書タイプ。許可値: DNIAR。",
+			"example": "DNIAR"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "照会する DNI 番号（スペースなし）。",
+			"example": "44768756"
+		}
+	]}
+	sampleQuery={{"documentType":"DNIAR","documentNumber":"44768756"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "DNIAR",
+					"documentNumber": "44768756",
+					"firstName": "MARIA LOURDES",
+					"lastName": "ARCE",
+					"fullName": "MARIA LOURDES ARCE",
+					"arrayName": [
+						"MARIA",
+						"LOURDES",
+						"ARCE"
+					],
+					"gender": "F",
+					"dateOfBirth": "2003-03-25",
+					"isAlive": true
+				},
+				"signature": {
+					"dateTime": "April 15, 2026 5:43 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "B7T6Y"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentType\n. missing documentNumber\n"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 (Invalid Type)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of: [DNIAR]"
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-4",
+			"label": "401",
+			"body": {
+				"message": "Authentication required",
+				"code": "UNAUTHORIZED"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-5",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 Verifik の本人確認 API は公的な政府データでアルゼンチン市民を認証します。本エンドポイントは標準 cédula 応答を超える拡張フィールド（**生年月日**、**性別**、構造化された姓名、**生存状態** `isAlive`）を返します。
 
@@ -40,217 +156,6 @@ Verifik の本人確認 API は公的な政府データでアルゼンチン市�
 これらを検証することで、相手が実在し有効な文書を保有していることを確認でき、なりすましや不正のリスクを大幅に低減できます。
 
 ## API リファレンス
-
-### エンドポイント
-
-```
-https://api.verifik.co/v2/ar/cedula/extra
-```
-
-### ヘッダー
-
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### パラメーター
-
-| 名前             | 型     | 必須 | 説明                                                                 |
-| ---------------- | ------ | -------- | --------------------------------------------------------------------------- |
-| `documentType`   | string | はい | 文書タイプ。許可値: `DNIAR`。                                      |
-| `documentNumber` | string | はい | 照会する DNI 番号（スペースなし）。                                        |
-
-### リクエスト
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/ar/cedula/extra',
-  params: { documentType: 'DNIAR', documentNumber: '44768756' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <token>',
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "Bearer <token>"
-}
-
-conn.request(
-    "GET",
-    "/v2/ar/cedula/extra?documentType=DNIAR&documentNumber=44768756",
-    headers=headers
-)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/ar/cedula/extra', [
-  'query' => [
-    'documentType' => 'DNIAR',
-    'documentNumber' => '44768756',
-  ],
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'Bearer <token>',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-  </TabItem>
-  <TabItem value="swift" label="Swift">
-
-```swift
-import Foundation
-
-let headers = [
-  "Accept": "application/json",
-  "Authorization": "Bearer <token>"
-]
-
-let request = NSMutableURLRequest(
-  url: NSURL(string: "https://api.verifik.co/v2/ar/cedula/extra?documentType=DNIAR&documentNumber=44768756")! as URL,
-  cachePolicy: .useProtocolCachePolicy,
-  timeoutInterval: 10.0
-)
-request.httpMethod = "GET"
-request.allHTTPHeaderFields = headers
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
-```
-
-  </TabItem>
-</Tabs>
-
-### レスポンス
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-    "data": {
-        "documentType": "DNIAR",
-        "documentNumber": "44768756",
-        "firstName": "MARIA LOURDES",
-        "lastName": "ARCE",
-        "fullName": "MARIA LOURDES ARCE",
-        "arrayName": [
-            "MARIA",
-            "LOURDES",
-            "ARCE"
-        ],
-        "gender": "F",
-        "dateOfBirth": "2003-03-25",
-        "isAlive": true
-    },
-    "signature": {
-        "dateTime": "April 15, 2026 5:43 PM",
-        "message": "Certified by Verifik.co"
-    },
-    "id": "B7T6Y"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-    "code": "MissingParameter",
-    "message": "missing documentType\n. missing documentNumber\n"
-}
-```
-
-  </TabItem>
-  <TabItem value="409-2" label="409 (Invalid Type)">
-
-```json
-{
-    "code": "MissingParameter",
-    "message": "documentType must be one of: [DNIAR]"
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-    "code": "InternalServerError",
-    "message": "Server error."
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### 注意
 
@@ -289,3 +194,16 @@ dataTask.resume()
 
 Verifik はラテンアメリカ全域の本人確認・コンプライアンス・不正防止のリーディングプラットフォームです。
 当社 API は KYC、KYB、AML、生体検証を自動化し、各国の公式データソースとビジネスを接続します。
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ar/cedula/extra
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

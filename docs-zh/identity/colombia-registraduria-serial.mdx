@@ -3,6 +3,7 @@ id: colombia-registraduria-serial
 title: 哥伦比亚 — 按序列号查询民事登记（SCCRC）
 description: 通过 GET /v2/co/registraduria/serial（Registraduría SCCRC），使用序列号定位哥伦比亚出生民事登记记录。
 slug: /identity/colombia-registraduria-serial
+hide_table_of_contents: true
 keywords:
   - v2/co/registraduria/serial
   - /v2/co/registraduria/serial
@@ -18,6 +19,9 @@ keywords:
   - registro civil serial
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -32,12 +36,94 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # 哥伦比亚 — 按序列号查询民事登记（SCCRC）
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/registraduria/serial"
+	title="哥伦比亚 — 按序列号查询民事登记（SCCRC）"
+	summary="当您拥有 民事登记序列号 并需要关联身份字段时使用此端点。同一集成也支持带 JSON 正文的 POST。GET 使用如下所示的查询参数。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "serial",
+			"type": "string",
+			"required": true,
+			"description": "民事登记序列号（最多 10 位数字；允许前导零）",
+			"example": "0031058170"
+		}
+	]}
+	sampleQuery={{"serial":"0031058170"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CC",
+					"documentNumber": "10000001",
+					"firstName": "ALIXON DAYANA",
+					"lastName": "TORRES MORA",
+					"fullName": "ALIXON DAYANA TORRES MORA",
+					"arrayName": [
+						"ALIXON",
+						"DAYANA",
+						"TORRES",
+						"MORA"
+					],
+					"sexo": "FEMENINO",
+					"serial": "0031058170",
+					"oficina": "NOTARIA UNICA - BOGOTA D.C.",
+					"expeditionPlace": "NOTARIA UNICA - BOGOTA D.C.",
+					"fecha": "15/03/1990",
+					"dateOfBirth": "15/03/1990",
+					"recordType": "REGISTRO CIVIL DE NACIMIENTO"
+				},
+				"signature": {
+					"dateTime": "July 20, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing serial"
+			}
+		}
+	]}
+/>
 
 使用登记文件上印制的 **序列号**，从 **Registraduría Nacional del Estado Civil**（**SCCRC**）定位 **出生民事登记** 记录（*registro civil de nacimiento*）。
 
@@ -51,117 +137,6 @@ import TabItem from '@theme/TabItem';
 - 可用时的 **`oficina`** / **`expeditionPlace`**、**`fecha`** / **`dateOfBirth`**
 - **`recordType`** — `REGISTRO CIVIL DE NACIMIENTO`
 - **已签名**的 Verifik 响应包装
-
-## API 参考
-
-### 端点
-
-```
-GET https://api.verifik.co/v2/co/registraduria/serial
-```
-
-当您拥有 **民事登记序列号** 并需要关联身份字段时使用此端点。同一集成也支持带 JSON 正文的 **`POST`**。**`GET`** 使用如下所示的**查询参数**。
-
-### 请求头（Headers）
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### 参数（Parameters）
-
-| name | type | required | description | Examples |
-| --- | --- | --- | --- | --- |
-| `serial` | string | yes | 民事登记序列号（最多 **10** 位数字；允许前导零） | `0031058170` |
-
-### 请求（Request）
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/registraduria/serial", {
-	params: {
-		serial: "0031058170",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/registraduria/serial"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"serial": "0031058170"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### 响应（Response）
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"documentType": "CC",
-		"documentNumber": "10000001",
-		"firstName": "ALIXON DAYANA",
-		"lastName": "TORRES MORA",
-		"fullName": "ALIXON DAYANA TORRES MORA",
-		"arrayName": ["ALIXON", "DAYANA", "TORRES", "MORA"],
-		"sexo": "FEMENINO",
-		"serial": "0031058170",
-		"oficina": "NOTARIA UNICA - BOGOTA D.C.",
-		"expeditionPlace": "NOTARIA UNICA - BOGOTA D.C.",
-		"fecha": "15/03/1990",
-		"dateOfBirth": "15/03/1990",
-		"recordType": "REGISTRO CIVIL DE NACIMIENTO"
-	},
-	"signature": {
-		"dateTime": "July 20, 2026 12:00 PM",
-		"message": "Certified by Verifik.co"
-	}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "missing serial"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ## 功能
 
@@ -181,3 +156,16 @@ print(r.json())
 - **沙箱示例序列号：** `0031058170`（映射到沙箱证件号 **`10000001`–`10000010`** 范围）。
 - 来源暂时不可用时可能表现为 **409**（`Endpoint_out_of_service`）。
 - 相关：[Registraduría 证明](/verifik-zh/identity/colombia-registraduria-certificate)、[按姓名查询公民](/verifik-zh/identity-validation/colombia/colombian-citizen-by-name)、[婚姻登记](/verifik-zh/identity/colombia-registraduria-matrimonio)。
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/registraduria/serial
+```
+
+- Query params: `serial`
+
+</details>

@@ -1,161 +1,70 @@
 # 删除批处理配置
 
 > 删除客户账户拥有的批处理配置并接收被移除的文档
-
 > Canonical docs: https://docs.verifik.co/verifik-zh/smart-reports/delete-a-batch-configuration/
-删除你客户账户拥有的 `BatchConfiguration`。此接口会移除该配置文档，并在 `data` 中返回被删除的文档。
 
-如果 `{id}` 不存在或属于另一个客户账户，接口将返回 `404`（`not_found`）。删除配置不会执行查询，也不会消耗积分。
+### Endpoint
 
-### 接口
+**DELETE** `https://api.verifik.co/v2/batch-configurations/{id}`
 
-```
-DELETE https://api.verifik.co/v2/batch-configurations/{id}
-```
+也可以通过 Smart-Agent 代理 https://ai.verifik.co/v2/batch-configurations/{id} 访问，并使用你自己的客户专属 Authorization: Bearer  请求头。共享 x402 执行会被拒绝并返回 403 Forbidden。
 
-也可以通过 Smart-Agent 代理 `https://ai.verifik.co/v2/batch-configurations/{id}` 访问，并使用你自己的客户专属 `Authorization: Bearer ` 请求头。共享 x402 执行会被拒绝并返回 `403 Forbidden`。
+### Headers
 
-### 请求头
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| 名称 | 值 |
-| ---- | -- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer ` |
+### Path Parameters
 
-令牌必须是**客户 JWT**。缺少凭证或凭证无效将返回 `401 Unauthorized`。
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | 要删除的 BatchConfiguration ObjectId。 |
 
-### 参数
+### Example Path Parameters
 
-| 名称 | 类型 | 必填 | 描述 |
-| ---- | ---- | ---- | ---- |
-| `id` | string | 是 | 要删除的 `BatchConfiguration` ObjectId。 |
-
-### 请求示例
-
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-    const id = "67d1b4a0e4f5a60718293b12";
-    const res = await fetch(`https://api.verifik.co/v2/batch-configurations/${id}`, {
-        method: "DELETE",
-        headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-        },
-    });
-    console.log(await res.json());
-}
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$id = "67d1b4a0e4f5a60718293b12";
-$ch = curl_init("https://api.verifik.co/v2/batch-configurations/" . $id);
-curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT")
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-config_id = "67d1b4a0e4f5a60718293b12"
-url = f"https://api.verifik.co/v2/batch-configurations/{config_id}"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-r = requests.delete(url, headers=headers)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "encoding/json"
-    "fmt"
-    "net/http"
-    "os"
-)
-
-func main() {
-    id := "67d1b4a0e4f5a60718293b12"
-    req, _ := http.NewRequest("DELETE", "https://api.verifik.co/v2/batch-configurations/"+id, nil)
-    req.Header.Set("Content-Type", "application/json")
-    req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-
-    var out map[string]interface{}
-    json.NewDecoder(resp.Body).Decode(&out)
-    fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
-
-```bash
-curl -sS -X DELETE "https://api.verifik.co/v2/batch-configurations/67d1b4a0e4f5a60718293b12" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### 响应示例
+### Sample Responses
 
 #### 200
 
 ```json
 {
-    "data": {
-        "_id": "67d1b4a0e4f5a60718293b12",
-        "name": "Colombia Citizen Essential",
-        "description": "Core Colombian identity and registry verification for citizens.",
-        "country": "CO",
-        "executor": "browser",
-        "inputFormat": "csv",
-        "outputFormat": "csv",
-        "mergeStrategy": "sequential",
-        "preferredReportTemplate": "67d1b4a1e4f5a60718293b15",
-        "isActive": true,
-        "steps": [
-            {
-                "_id": "67d1b4a0e4f5a60718293b13",
-                "appFeature": "65f0a1b2c3d4e5f607182901",
-                "sequence": 1,
-                "enabled": true,
-                "parameterDefaults": {},
-                "queryMode": "byDocument",
-                "inputFieldMapping": {},
-                "outputFieldsToKeep": [],
-                "maxRetries": 3,
-                "retryDelayBaseSeconds": 4,
-                "timeoutSeconds": 30
-            }
-        ],
-        "createdAt": "2026-10-15T14:20:00.000Z",
-        "updatedAt": "2026-10-15T14:20:00.000Z"
-    }
+  "data": {
+    "_id": "67d1b4a0e4f5a60718293b12",
+    "name": "Colombia Citizen Essential",
+    "description": "Core Colombian identity and registry verification for citizens.",
+    "country": "CO",
+    "executor": "browser",
+    "inputFormat": "csv",
+    "outputFormat": "csv",
+    "mergeStrategy": "sequential",
+    "preferredReportTemplate": "67d1b4a1e4f5a60718293b15",
+    "isActive": true,
+    "steps": [
+      {
+        "_id": "67d1b4a0e4f5a60718293b13",
+        "appFeature": "65f0a1b2c3d4e5f607182901",
+        "sequence": 1,
+        "enabled": true,
+        "parameterDefaults": {},
+        "queryMode": "byDocument",
+        "inputFieldMapping": {},
+        "outputFieldsToKeep": [],
+        "maxRetries": 3,
+        "retryDelayBaseSeconds": 4,
+        "timeoutSeconds": 30
+      }
+    ],
+    "createdAt": "2026-10-15T14:20:00.000Z",
+    "updatedAt": "2026-10-15T14:20:00.000Z"
+  }
 }
 ```
 
@@ -163,8 +72,8 @@ curl -sS -X DELETE "https://api.verifik.co/v2/batch-configurations/67d1b4a0e4f5a
 
 ```json
 {
-    "message": "Unauthorized",
-    "code": "Unauthorized"
+  "message": "Unauthorized",
+  "code": "Unauthorized"
 }
 ```
 
@@ -172,8 +81,8 @@ curl -sS -X DELETE "https://api.verifik.co/v2/batch-configurations/67d1b4a0e4f5a
 
 ```json
 {
-    "message": "Access forbidden",
-    "code": "Forbidden"
+  "message": "Access forbidden",
+  "code": "Forbidden"
 }
 ```
 
@@ -181,10 +90,14 @@ curl -sS -X DELETE "https://api.verifik.co/v2/batch-configurations/67d1b4a0e4f5a
 
 ```json
 {
-    "message": "not_found",
-    "code": "NotFound"
+  "message": "not_found",
+  "code": "NotFound"
 }
 ```
+
+删除你客户账户拥有的 `BatchConfiguration`。此接口会移除该配置文档，并在 `data` 中返回被删除的文档。
+
+如果 `{id}` 不存在或属于另一个客户账户，接口将返回 `404`（`not_found`）。删除配置不会执行查询，也不会消耗积分。
 
 ### 注意事项
 
@@ -201,3 +114,13 @@ curl -sS -X DELETE "https://api.verifik.co/v2/batch-configurations/67d1b4a0e4f5a
 - [MCP 与 AI 智能体](/verifik-zh/smart-reports/mcp-and-ai-agents)
 - [SmartReports Webhook](/verifik-zh/resources/smart-reports-webhooks)
 - [运行 Smart Report](/verifik-zh/smart-reports/run-a-smart-report)
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/batch-configurations/{id}
+```
+
+- Path params: `id`

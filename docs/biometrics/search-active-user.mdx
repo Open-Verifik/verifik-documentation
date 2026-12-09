@@ -2,23 +2,67 @@
 id: search-active-user
 title: 'Face Search 1:N (Active User)'
 description: '1:N search variant without liveness, for active sessions'
+hide_table_of_contents: true
 keywords:
   - v2/face-recognition/search-active-user
-  - /v2/face-recognition/search-active-user
-  - v2 face-recognition search-active-user
-  - api/face-recognition/search-active-user
-  - /api/face-recognition/search-active-user
-  - api face-recognition search-active-user
-  - api.verifik.co/v2/face-recognition/search-active-user
-  - 'https://api.verifik.co/v2/face-recognition/search-active-user'
-  - GET v2/face-recognition/search-active-user
-  - GET /v2/face-recognition/search-active-user
-  - face-recognition/search-active-user
-  - /face-recognition/search-active-user
+  - POST /v2/face-recognition/search-active-user
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Face Search 1:N (Active User)
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/face-recognition/search-active-user"
+	title="Face Search 1:N (Active User)"
+	summary="Fast 1:N face identification using a single probe image without liveness — designed for trusted active-user sessions and repeat authentication flows."
+	badges={[
+		{ label: "Fast 1:N Active-Session Search", tone: "info" },
+		{ label: "No liveness overhead", tone: "neutral" },
+	]}
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "Request body encoding." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+	]}
+	bodyParams={[
+		{ name: "image", type: "string", required: true, example: "<base64>", description: "Base64 face image string." },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "Capture origin (`ANDROID`, `IOS`, or `DESKTOP`)." },
+		{ name: "min_score", type: "number", required: true, example: 0.7, description: "Match threshold (`0.5`–`1.0`)." },
+		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "Search engine mode (`FAST` or `ACCURATE`)." },
+		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "Optional collection UUID `code` to scope the search." },
+	]}
+	sampleBody={{
+		image: "<base64>",
+		collection_id: "<collection_uuid_code>",
+		os: "DESKTOP",
+		min_score: 0.7,
+		search_mode: "FAST",
+	}}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Ranked active-user matches above min_score.",
+			body: {
+				id: "SAU01",
+				data: [{ id: "person_id", score: 0.93 }],
+				signature: { message: "Certified by Verifik.co", dateTime: "January 16, 2024 3:44 PM" },
+			},
+		},
+		{ status: 409, id: "409", label: "409 MissingParameter", body: { message: '"os" is required', code: "MissingParameter" } },
+	]}
+/>
+
+## Notes
+
+- No liveness check is performed; use when you already trust the capture context.
+- See [Face Image Requirements](/biometrics/face-image-requirements).
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
 
 ### Endpoint
 
@@ -26,175 +70,7 @@ import TabItem from '@theme/TabItem';
 POST https://api.verifik.co/v2/face-recognition/search-active-user
 ```
 
-Performs 1:N search using a single probe image without liveness. Intended for active-user verification flows.
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Required body: `image`, `os`, `min_score`, `search_mode`. Optional: `collection_id`.
 
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Params
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `image` | string | Yes | Base64 image string. |
-| `collection_id` | string | No | Restrict search to this collection. |
-| `os` | string | Yes | `ANDROID`, `IOS`, or `DESKTOP`. |
-| `min_score` | number | Yes | Match threshold (0.5–1.0). |
-| `search_mode` | string | Yes | One of `FAST` or `ACCURATE`. |
-
-### Image requirements
-
-Recall depends on the quality of the probe image: a face that is small, cropped, heavily rotated or occluded will match poorly even against a good enrolment.
-
-See [Face Image Requirements](/biometrics/face-image-requirements) for the capture rules and threshold reference shared by the search, liveness and comparison endpoints.
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const res = await fetch("https://api.verifik.co/v2/face-recognition/search-active-user", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-    body: JSON.stringify({
-      image: "<base64>",
-      collection_id: "<collection_id>",
-      os: "DESKTOP",
-      min_score: 0.7,
-      search_mode: "FAST"
-    }),
-  });
-  console.log(await res.json());
-}
-
-run();
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/face-recognition/search-active-user");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$body = json_encode([
-    "image" => "<base64>",
-    "collection_id" => "<collection_id>",
-    "os" => "DESKTOP",
-    "min_score" => 0.7,
-    "search_mode" => "ACCURATE"
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/face-recognition/search-active-user"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
-}
-payload = {
-    "image": "<base64>",
-    "collection_id": "<collection_id>",
-    "os": "DESKTOP",
-    "min_score": 0.7,
-    "search_mode": "FAST"
-}
-r = requests.post(url, json=payload, headers=headers)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "bytes"
-    "encoding/json"
-    "fmt"
-    "net/http"
-    "os"
-)
-
-func main() {
-    payload := map[string]interface{}{
-        "image": "<base64>",
-        "collection_id": "<collection_id>",
-        "os": "DESKTOP",
-        "min_score": 0.7,
-        "search_mode": "ACCURATE",
-    }
-    b, _ := json.Marshal(payload)
-    req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/face-recognition/search-active-user", bytes.NewBuffer(b))
-    req.Header.Set("Content-Type", "application/json")
-    req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    var out map[string]interface{}
-    json.NewDecoder(resp.Body).Decode(&out)
-    fmt.Println(out)
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "id": "SAU01",
-  "data": [
-    { "id": "person_id", "score": 0.93 }
-  ],
-  "signature": {
-    "message": "Certified by Verifik.co",
-    "dateTime": "January 16, 2024 3:44 PM"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "message": "\"os\" is required",
-  "code": "MissingParameter"
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Notes
-
-- No liveness is performed; use when you already trust the capture context.
-
+</details>

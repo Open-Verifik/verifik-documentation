@@ -3,6 +3,7 @@ id: colombia-dian-verification
 title: 🇨🇴 Colômbia — Verificação DIAN
 description: Valide o status DIAN de empresas colombianas com a API KYB da Verifik. Conecte-se a fontes oficiais e verifique dados fiscais em segundos.
 slug: /business-validation/colombia-dian-verification
+hide_table_of_contents: true
 keywords:
   - v2/co/company/dian
   - /v2/co/company/dian
@@ -20,6 +21,9 @@ keywords:
   - /company/dian
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -34,12 +38,144 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # 🇨🇴 Colômbia — Verificação DIAN
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/company/dian"
+	title="🇨🇴 Colômbia — Verificação DIAN"
+	summary="Mesmo caminho no app: GET https://verifik.app/v2/co/company/dian."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Deve ser NIT.",
+			"example": "NIT"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "NIT. Espaços são removidos no servidor; você pode incluir ou omitir o dígito verificador. Comprimento mínimo 5 caracteres (validação da API).",
+			"example": "901708460"
+		}
+	]}
+	sampleQuery={{"documentType":"NIT","documentNumber":"901708460"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 - Empresa",
+			"body": {
+				"data": {
+					"date": "2025-10-10T16:49:00Z",
+					"descripcion": "Los datos de la persona estan activos, es decir tiene vigentes sus responsabilidades ",
+					"estado": "REGISTRO ACTIVO",
+					"nombreRazon": "SAY SHANNON COLOMBIA SAS",
+					"nit": "901708460"
+				},
+				"signature": {
+					"dateTime": "October 10, 2025 4:49 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "5RCBO"
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200 - Pessoa natural",
+			"body": {
+				"data": {
+					"date": "2026-01-20T22:07:00Z",
+					"descripcion": "Los datos de la persona estan activos, es decir tiene vigentes sus responsabilidades ",
+					"estado": "REGISTRO ACTIVO",
+					"nombreRazon": "RODRIGUEZ MARTINEZ CARLOS ANDRES",
+					"nit": "1234567890",
+					"fullName": "CARLOS ANDRES RODRIGUEZ MARTINEZ",
+					"firstName": "CARLOS ANDRES",
+					"lastName": "RODRIGUEZ MARTINEZ",
+					"arrayName": [
+						"RODRIGUEZ",
+						"MARTINEZ",
+						"CARLOS",
+						"ANDRES"
+					]
+				},
+				"signature": {
+					"dateTime": "January 20, 2026 10:07 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "5SQEM"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of: [NIT]"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409 (2)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber\n"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-5",
+			"label": "409 (3)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentType\n"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-6",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 A API de Verificação DIAN da Verifik ajuda a autenticar o status fiscal de empresas colombianas usando dados governamentais oficiais. Foi projetada para automatizar seus processos KYB (*Know Your Business*), prevenir fraudes e garantir o cumprimento de todos os requisitos regulatórios sem esforço.
 
@@ -56,161 +192,6 @@ Nossa API conecta-se diretamente aos registros oficiais da DIAN (*Dirección de 
 Ao validar esses elementos, você pode confiar que a empresa com quem está negociando é legítima, está corretamente registrada na autoridade fiscal e possui obrigações fiscais ativas, reduzindo significativamente o risco de fraude e garantindo conformidade.
 
 ## Referência da API
-
-### Ponto de acesso
-
-```
-GET https://api.verifik.co/v2/co/company/dian
-```
-
-Mesmo caminho no app: `GET https://verifik.app/v2/co/company/dian`.
-
-### Cabeçalhos
-
-| Nome | Valor |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parâmetros
-
-| Nome | Tipo | Obrigatório | Descrição |
-| --- | --- | --- | --- |
-| `documentType` | string | Sim | Deve ser **`NIT`**. |
-| `documentNumber` | string | Sim | NIT. Espaços são removidos no servidor; você pode incluir ou omitir o dígito verificador. Comprimento mínimo **5** caracteres (validação da API). |
-
-### Requisição
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/company/dian", {
-  params: { documentType: "NIT", documentNumber: "901708460" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/company/dian"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "NIT", "documentNumber": "901708460"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Resposta
-
-A API pode retornar dois tipos de respostas bem-sucedidas (200):
-
-1. **Resposta de empresa**: informações padrão da empresa
-2. **Resposta de pessoa natural**: quando o NIT pertence a uma « persona natural » registrada na DIAN, a resposta inclui campos de nome adicionais divididos pelas funções internas da Verifik.
-
-<Tabs>
-  <TabItem value="200-company" label="200 - Empresa">
-
-```json
-{
-  "data": {
-    "date": "2025-10-10T16:49:00Z",
-    "descripcion": "Los datos de la persona estan activos, es decir tiene vigentes sus responsabilidades ",
-    "estado": "REGISTRO ACTIVO",
-    "nombreRazon": "SAY SHANNON COLOMBIA SAS",
-    "nit": "901708460"
-  },
-  "signature": {
-    "dateTime": "October 10, 2025 4:49 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "5RCBO"
-}
-```
-
-  </TabItem>
-  <TabItem value="200-person" label="200 - Pessoa natural">
-
-```json
-{
-  "data": {
-    "date": "2026-01-20T22:07:00Z",
-    "descripcion": "Los datos de la persona estan activos, es decir tiene vigentes sus responsabilidades ",
-    "estado": "REGISTRO ACTIVO",
-    "nombreRazon": "RODRIGUEZ MARTINEZ CARLOS ANDRES",
-    "nit": "1234567890",
-    "fullName": "CARLOS ANDRES RODRIGUEZ MARTINEZ",
-    "firstName": "CARLOS ANDRES",
-    "lastName": "RODRIGUEZ MARTINEZ",
-    "arrayName": [
-      "RODRIGUEZ",
-      "MARTINEZ",
-      "CARLOS",
-      "ANDRES"
-    ]
-  },
-  "signature": {
-    "dateTime": "January 20, 2026 10:07 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "5SQEM"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [NIT]"
-}
-```
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "Server error."
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notas
 
@@ -248,3 +229,16 @@ Nosso serviço é monitorado 24/7 quanto à disponibilidade e oferece controles 
 
 A Verifik é uma plataforma líder em verificação de identidade, conformidade e prevenção a fraudes na América Latina.
 Nossas APIs automatizam processos KYC, KYB, AML e validação biométrica, conectando empresas a fontes oficiais na Colômbia, México, Peru, Chile, Uruguai, Argentina, Brasil e além.
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/company/dian
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

@@ -9,6 +9,10 @@
 
 Detects whether a submitted face image comes from a live person or a spoof (printed photo, screen replay, video replay, or 3D mask). Returns a single-image liveness score and a pass/fail outcome based on liveness_min_score.
 
+- iBeta Level 2 Certified
+- ISO 30107 Level 1 & 2 PAD
+- Single-image passive check
+
 ### Headers
 
 | Name | Value | Required |
@@ -21,9 +25,9 @@ Detects whether a submitted face image comes from a live person or a spoof (prin
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `os` | `string` | Yes | — | Origin of capture. Suggested values: `DESKTOP`, `IOS`, `ANDROID`. Values: `DESKTOP`, `IOS`, `ANDROID`. |
-| `image` | `string` | Yes | — | Base64 image data (data URI or raw base64). If an `https` URL is provided, it will be downloaded and converted internally. |
+| `image` | `string` | Yes | — | Base64 image data (data URI or raw base64). If an `https` URL is provided, it will be downloaded and converted internally. Example: `<base64 or https url>`. |
 | `collection_id` | `string` | No | — | Optional collection ID (validated for the authenticated client) to associate with the liveness attempt. |
-| `liveness_min_score` | `number` | No | `0.6` | Threshold for pass/fail. Pass is determined by `liveness_score > min_score`. |
+| `liveness_min_score` | `number` | No | `0.6` | Threshold for pass/fail. Pass is determined by `liveness_score > min_score`. Example: `0.6`. |
 
 ### Example Request Body
 
@@ -75,6 +79,28 @@ Expired Bearer token.
 {
   "message": "token_expired",
   "code": "FORBIDDEN"
+}
+```
+
+#### 409 MissingParameter
+
+Required parameter omitted from request body.
+
+```json
+{
+  "message": "\"os\" is required",
+  "code": "MissingParameter"
+}
+```
+
+#### 500 Error
+
+Unexpected server error.
+
+```json
+{
+  "message": "internal_error",
+  "code": "ERROR"
 }
 ```
 

@@ -3,110 +3,37 @@
 > The Romania Citizen Identity & Sole Proprietor Verification checks a person or sole proprietor against the official source for this identifier (CUIRO). Send that number as `documentNumber`. Use it when onboarding needs the legal name, registration status, and the identity attributes the source publishes.
 > Canonical docs: https://docs.verifik.co/identity/romania-citizen/
 
-The **Romania Citizen Identity & Sole Proprietor Verification** checks a person or sole proprietor against the official source for this identifier (CUIRO). Send that number as `documentNumber`. Use it when onboarding needs the legal name, registration status, and the identity attributes the source publishes.
-
-`documentNumber` is required. `documentType` defaults to `CUIRO`. Omit it to keep that default, or send `CUIRO` explicitly.
-
-## What the registry returns
-
-- Legal name of the person or sole proprietor
-- Registration status
-- Identifier that was queried
-- Official identity attributes published by the source
-
-## Use cases
-
-- Confirm a sole proprietor or individual registrant in Romania during onboarding.
-- Match the legal name on file to the official identifier.
-- Store the registration status and the identity attributes the official source publishes.
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/ro/citizen
-```
+**GET** `https://api.verifik.co/v2/ro/citizen`
 
-Query the official identity and sole-proprietor source of Romania with `documentNumber`. `documentType` selects the identifier family (CUIRO). A successful payload includes the legal name, registration status, the identifier you sent, and the official identity attributes the source publishes. Use it for KYC onboarding of a person or sole proprietor. The sample below shows those fields. Live values come from the official source.
+Query the official identity and sole-proprietor source of Romania with documentNumber. documentType selects the identifier family (CUIRO). A successful payload includes the legal name, registration status, the identifier you sent, and the official identity attributes the source publishes. Use it for KYC onboarding of a person or sole p…
 
 ### Headers
 
-| Name | Value | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <your_token>` | Client JWT authentication token |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <yourtoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Example | Description |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Yes** | `12345678` | Official identity or taxpayer number for the person or sole proprietor (CUIRO). |
-| `documentType` | string | No | `CUIRO` | Document type identifier. Defaults to `CUIRO`. |
+| `documentNumber` | `string` | Yes | — | Official identity or taxpayer number for the person or sole proprietor (CUIRO). Example: `12345678`. |
+| `documentType` | `string` | No | `s` | Document type identifier. Defaults to CUIRO. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/ro/citizen",
-  params: {
-    documentType: "CUIRO",
-    documentNumber: "12345678",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "CUIRO",
+  "documentNumber": "12345678"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/ro/citizen"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "CUIRO",
-    "documentNumber": "12345678",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/ro/citizen?documentType=CUIRO&documentNumber=12345678" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Record found)
 
@@ -166,7 +93,26 @@ curl -X GET "https://api.verifik.co/v2/ro/citizen?documentType=CUIRO&documentNum
 }
 ```
 
+The **Romania Citizen Identity & Sole Proprietor Verification** checks a person or sole proprietor against the official source for this identifier (CUIRO). Send that number as `documentNumber`. Use it when onboarding needs the legal name, registration status, and the identity attributes the source publishes.
+
+`documentNumber` is required. `documentType` defaults to `CUIRO`. Omit it to keep that default, or send `CUIRO` explicitly.
+
+## What the registry returns
+
+- Legal name of the person or sole proprietor
+- Registration status
+- Identifier that was queried
+- Official identity attributes published by the source
+
+## Use cases
+
+- Confirm a sole proprietor or individual registrant in Romania during onboarding.
+- Match the legal name on file to the official identifier.
+- Store the registration status and the identity attributes the official source publishes.
+
 ---
+
+## API Reference
 
 ### Notes
 
@@ -189,3 +135,13 @@ With the account in sandbox mode, the same parameters exercise this route. The t
 | **Unknown number** | `documentNumber: "000000000"` | 404 `NotFound` when the registry has no record for that number. |
 
 401 when the bearer token is missing or rejected.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ro/citizen
+```
+
+- Query params: `documentNumber`, `documentType`

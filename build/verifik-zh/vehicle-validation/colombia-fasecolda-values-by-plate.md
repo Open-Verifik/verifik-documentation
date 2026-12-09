@@ -3,70 +3,34 @@
 > 通过哥伦比亚车牌查询 Fasecolda 商业估值、技术参数与分年价格。
 > Canonical docs: https://docs.verifik.co/verifik-zh/vehicle-validation/colombia-fasecolda-values-by-plate/
 
-Verifik 的 Fasecolda 按车牌查询车辆价值 API 仅需车牌即可获取哥伦比亚注册车辆的官方商业估值与技术规格。为了在乘用车、SUV、皮卡、重型商用车和摩托车上实现最高查询成功率，此端点**结合了两个互补的官方车辆数据源**：
-
-1. **主要解析（车牌-代码直接索引）**：当车牌在主要估值索引中直接关联了 Fasecolda 估值代码时，Verifik 会立即返回目录中的精确条目。
-2. **次要解析（跨源技术规格匹配）**：当车辆（尤其是大多数摩托车或新注册车辆）未按车牌直接编入估值索引时，Verifik 会自动从官方二级车辆登记记录中获取经核实的技术规格（`brand`、`line`、`cylinderCapacity`、`year` 和 `vehicleClass`），并与 Fasecolda 估值目录进行交叉匹配（`matchSource: "runt_fallback"`）。
-
-每当响应通过跨源技术规格匹配解析时，返回结果都会包含完整的溯源和评分明细（`matchSource`、`matchConfidence`、`matchNote`、`matchDetails` 和 `runtVehicle`），让您的核保或评估流程清楚了解估值代码是如何匹配的，以及哪些因素扣减了置信度得分。
-
-## 此 API 验证哪些内容？
-
-- **按车牌查询汽车与摩托车信息**：支持哥伦比亚轿车、SUV、皮卡、商用车和摩托车车牌（`ABC123`、`ABC12D`、`ABC12`）。输入的车牌会自动标准化（转为大写并去除空格、连字符和句点）。
-- **完整的技术与估值数据**：返回 Fasecolda 代码（`code` / `homoloCode`）、品牌（`marke`）、车型系列（`line1`、`line2`、`line3`）、车辆类别（`class`）、分类（`category`）、排量（`cylinderCapacity`）、燃料（`fuel`）、变速箱（`transmission`）、基准商业价格（`bcpp`）以及分年份历史价格（`valueModel`）。
-- **双源透明度与置信度评分明细**：在跨源匹配时提供加权置信度得分（`0.60` 至 `1.00`）以及每项扣分的详细说明（`matchDetails.penalties`）。
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/fasecolda/values-by-plate
-```
+**GET** `https://api.verifik.co/v2/co/fasecolda/values-by-plate`
 
-查询哥伦比亚注册车辆的官方估值与技术属性（`code`、`marke`、`line1`、`line2`、`line3`、`class`、`cylinderCapacity`、`bcpp`、`valueModel`），并在跨源规格匹配时返回 `matchSource`、`matchConfidence`、`matchNote`、`matchDetails` 和 `runtVehicle`。通过**查询参数** **`plate`** 传入**车牌**。
+查询哥伦比亚注册车辆的官方估值与技术属性（code、marke、line1、line2、line3、class、cylinderCapacity、bcpp、valueModel），并在跨源规格匹配时返回 matchSource、matchConfidence、matchNote、matchDetails 和 runtVehicle。通过查询参数 plate 传入车牌。
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `plate` | string | Yes | 哥伦比亚汽车或摩托车车牌（空格、连字符和句点会自动去除）。 | `ABC123` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 哥伦比亚汽车或摩托车车牌（空格、连字符和句点会自动去除）。 Example: `ABC123`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/fasecolda/values-by-plate", {
-  params: { plate: "ABC123" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/fasecolda/values-by-plate"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200 (Direct Match)
 
@@ -292,6 +256,19 @@ print(r.json())
 }
 ```
 
+Verifik 的 Fasecolda 按车牌查询车辆价值 API 仅需车牌即可获取哥伦比亚注册车辆的官方商业估值与技术规格。为了在乘用车、SUV、皮卡、重型商用车和摩托车上实现最高查询成功率，此端点**结合了两个互补的官方车辆数据源**：
+
+1. **主要解析（车牌-代码直接索引）**：当车牌在主要估值索引中直接关联了 Fasecolda 估值代码时，Verifik 会立即返回目录中的精确条目。
+2. **次要解析（跨源技术规格匹配）**：当车辆（尤其是大多数摩托车或新注册车辆）未按车牌直接编入估值索引时，Verifik 会自动从官方二级车辆登记记录中获取经核实的技术规格（`brand`、`line`、`cylinderCapacity`、`year` 和 `vehicleClass`），并与 Fasecolda 估值目录进行交叉匹配（`matchSource: "runt_fallback"`）。
+
+每当响应通过跨源技术规格匹配解析时，返回结果都会包含完整的溯源和评分明细（`matchSource`、`matchConfidence`、`matchNote`、`matchDetails` 和 `runtVehicle`），让您的核保或评估流程清楚了解估值代码是如何匹配的，以及哪些因素扣减了置信度得分。
+
+## 此 API 验证哪些内容？
+
+- **按车牌查询汽车与摩托车信息**：支持哥伦比亚轿车、SUV、皮卡、商用车和摩托车车牌（`ABC123`、`ABC12D`、`ABC12`）。输入的车牌会自动标准化（转为大写并去除空格、连字符和句点）。
+- **完整的技术与估值数据**：返回 Fasecolda 代码（`code` / `homoloCode`）、品牌（`marke`）、车型系列（`line1`、`line2`、`line3`）、车辆类别（`class`）、分类（`category`）、排量（`cylinderCapacity`）、燃料（`fuel`）、变速箱（`transmission`）、基准商业价格（`bcpp`）以及分年份历史价格（`valueModel`）。
+- **双源透明度与置信度评分明细**：在跨源匹配时提供加权置信度得分（`0.60` 至 `1.00`）以及每项扣分的详细说明（`matchDetails.penalties`）。
+
 ### Notes
 
 - **双源覆盖（汽车与摩托车）**：当车牌在主要估值索引中直接建有索引时，返回精确的 Fasecolda 记录（省略 `matchSource`）。当车牌未直接建有索引时（在摩托车及部分轻型车辆中尤为常见），Verifik 会从官方二级车辆登记记录核实技术规格并与 Fasecolda 估值目录匹配（`matchSource: "runt_fallback"`）。
@@ -301,3 +278,13 @@ print(r.json())
   - **公告型号代码与商业名称差异**：例如 `"FZN250 A"` 对应 `"FZ25 250"`，差异词元记录在 `unmatchedRuntTokens` 中。
   - **标称排量取整差异（`ccPoints`，满分 `0.25`）**：5% 以内的排量差异（如 `199cc` 与 `200cc`）得满分（`0.25/0.25`）；较大的目录标称排量差异（如 `373cc` 与 `400cc`）扣减 `-0.07` 并在 `penalties` 中说明。
 - **估值单位**：`valueModel` 为按车型年份的历史价格数组，`bcpp` 为基准商业基础价（单位为哥伦比亚比索 COP）。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/fasecolda/values-by-plate
+```
+
+- Query params: `plate`

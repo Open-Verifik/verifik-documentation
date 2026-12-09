@@ -1,77 +1,36 @@
 # 查询一个成本中心
 
 > 按 id 查询一个成本中心。
-
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/retrieve-a-cost-center/
-### 接口
+
+### Endpoint
 
 **GET** `https://api.verifik.co/v2/cost-centers/{id}`
 
 返回账户上的一个成本中心，包括代码、国家和是否启用。
 
-#### 请求头
+### Headers
 
-| 名称          | 值                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-#### 路径参数
+### Path Parameters
 
-#### `id`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Unique id path parameter. |
 
-**类型:** string
-**必填:** 是
+### Example Path Parameters
 
-创建时返回的成本中心 id。
-
-### 请求示例
-
-#### cURL
-
-```bash
-curl "https://api.verifik.co/v2/cost-centers/6acfbdda92451bac5d0a7ebe" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```json
+{
+  "id": "6acfbdda92451bac5d0a7ebe"
+}
 ```
 
-#### Node.js
-
-```javascript
-const axios = require("axios");
-
-const config = {
-  method: "get",
-  url: "https://api.verifik.co/v2/cost-centers/6acfbdda92451bac5d0a7ebe",
-  headers: {
-    "Content-Type": "application/json",
-    "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-  }
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-response = requests.get(
-    "https://api.verifik.co/v2/cost-centers/6acfbdda92451bac5d0a7ebe",
-    headers={"Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}"},
-)
-
-print(response.json())
-```
-
-### 响应示例
+### Sample Responses
 
 #### 200 OK
 
@@ -90,13 +49,12 @@ print(response.json())
 }
 ```
 
-`data` 是[成本中心对象](/verifik-zh/resources/the-cost-center-object)。
+纯文本 Markdown 参考
 
-## 错误响应
+### Endpoint
 
-```json
-{
-  "message": "cost_center_not_found",
-  "code": "NotFound"
-}
 ```
+GET https://api.verifik.co/v2/cost-centers/{id}
+```
+
+- Path params: `id`

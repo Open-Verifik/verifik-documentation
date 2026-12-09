@@ -3,87 +3,36 @@
 > Verify a Colombian cédula against Registraduría records with the Verifik ID verification API.
 > Canonical docs: https://docs.verifik.co/verifik-ko/identity/colombia/
 
-See the product page: [Colombia KYC API](https://verifik.co/en/colombia-kyc-api/).
-
-Verifik's Identity Verification API helps you authenticate Colombian citizens using official government data. It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
-
-We built this integration for businesses that need a fast, secure, and automated way to confirm the true identity of users, employees, or customers.
-
-## What does this API validate?
-
-Our API connects directly with official records to validate:
-
--   **Full Name & ID Number**: *Cédula de Ciudadanía* (**CC**) and *Permiso por Protección Temporal* (**PPT**) on this endpoint — not **CE** (use dedicated CE endpoints for foreign ID).
--   **Document Status**: Checks the current status in the *Registraduría Nacional del Estado Civil* database.
--   **Issuance & Validity**: Verifies the date of issuance and whether the document is currently valid.
--   **Identity Match**: Confirms that the name provided matches the ID number.
-
-By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
-
-## API Reference
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/cedula
-```
+**GET** `https://api.verifik.co/v2/co/cedula`
 
-Same path: `GET https://verifik.app/v2/co/cedula`. **`POST`** with the same fields is also supported.
+Same path: GET https://verifik.app/v2/co/cedula. POST with the same fields is also supported.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Yes | **`CC`** or **`PPT`** only (not `NIT`). |
-| `documentNumber` | string | Yes | **5–10** characters (API validation). Without spaces or periods. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | CC or PPT only (not NIT). |
+| `documentNumber` | `string` | Yes | — | 5–10 characters (API validation). Without spaces or periods. Example: `123456789`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/cedula",
-  params: { documentType: "CC", documentNumber: "123456789" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-};
-
-const { data } = await axios.request(options);
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/cedula"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
-}
-params = {
-    "documentType": "CC",
-    "documentNumber": "123456789"
-}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -146,6 +95,25 @@ print(r.json())
 }
 ```
 
+See the product page: [Colombia KYC API](https://verifik.co/en/colombia-kyc-api/).
+
+Verifik's Identity Verification API helps you authenticate Colombian citizens using official government data. It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
+
+We built this integration for businesses that need a fast, secure, and automated way to confirm the true identity of users, employees, or customers.
+
+## What does this API validate?
+
+Our API connects directly with official records to validate:
+
+-   **Full Name & ID Number**: *Cédula de Ciudadanía* (**CC**) and *Permiso por Protección Temporal* (**PPT**) on this endpoint — not **CE** (use dedicated CE endpoints for foreign ID).
+-   **Document Status**: Checks the current status in the *Registraduría Nacional del Estado Civil* database.
+-   **Issuance & Validity**: Verifies the date of issuance and whether the document is currently valid.
+-   **Identity Match**: Confirms that the name provided matches the ID number.
+
+By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
+
+## API Reference
+
 ### Notes
 
 - Use `documentType=CC` for citizenship card; `PPT` for Temporary Protection Permit.
@@ -205,3 +173,13 @@ Explore other verification services in the Colombian ecosystem:
   Is the data retrieved in real-time?
 
     Yes, our API connects directly to official government sources to provide **real-time** and up-to-date information, ensuring you always have the latest status of an identity.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cedula
+```
+
+- Query params: `documentType`, `documentNumber`

@@ -3,117 +3,36 @@
 > 콜롬비아 검찰총장(Procuraduría) 징계 기록 조회.
 > Canonical docs: https://docs.verifik.co/verifik-ko/background-check/colombia-disciplinary-records-attorneys-office/
 
-## API 레퍼런스
+### Endpoint
 
-### 엔드포인트
-
-```
-https://api.verifik.co/v2/co/procuraduria/antecedentes
-```
+**GET** `https://api.verifik.co/v2/co/procuraduria/antecedentes`
 
 본 서비스는 콜롬비아 검찰총장(Procuraduría)에 등록된 개인의 징계 기록을 조회합니다. 문서 종류와 번호를 입력하면 대상자의 이름과 징계 기록 보유 여부를 확인할 수 있으며, 응답에는 제재(sanciones), 심급(instancias), 범죄(delitos), 자격 결격(inhabilidades)에 대한 상세 정보가 포함됩니다.
 
-### 헤더(Headers)
+### Headers
 
-| 이름           | 값                  |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 매개변수(Parameters)
+### Query Parameters
 
-> **INFO**
-지원되는 **문서 종류**의 전체 목록과 각 종류별 필수 매개변수는 [Document Types](/background-check/document-types) 가이드를 참고해 주세요.
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 문서 종류. 허용 값: CC, PEP, CE. |
+| `documentNumber` | `string` | Yes | — | 조회 대상자의 문서 번호. 공백이나 점 없이 입력합니다. Example: `123456789`. |
 
-| 이름             | 형식    | 필수 | 설명                                                                       |
-| ---------------- | ------- | ---- | -------------------------------------------------------------------------- |
-| `documentType`   | string  | 예   | 문서 종류. 허용 값: CC, PEP, CE.                                           |
-| `documentNumber` | string  | 예   | 조회 대상자의 문서 번호. 공백이나 점 없이 입력합니다.                      |
+### Example Query
 
-### 요청(Request)
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/co/procuraduria/antecedentes',
-  params: {documentType: 'CC', documentNumber: '123456789'},
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {}
-conn.request("GET", "/v2/co/procuraduria/antecedentes?documentType=CC&documentNumber=", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/co/procuraduria/antecedentes?documentType=CC&documentNumber=")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-
-```
-
-#### PHP
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/co/procuraduria/antecedentes?documentType=CC&documentNumber=');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-```
-
-### 응답(Response)
+### Sample Responses
 
 #### 200 (기록 있음)
 
@@ -205,8 +124,8 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -214,8 +133,8 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-"code": "MissingParameter",
-"message": "missing documentType\n. missing documentNumber\n"
+  "code": "MissingParameter",
+  "message": "missing documentType\n. missing documentNumber\n"
 }
 ```
 
@@ -223,7 +142,20 @@ catch(HTTP_Request2_Exception $e) {
 
 ```json
 {
-"code": "Conflict",
-"message": "Server_Not_Response_From_Procuraduria"
+  "code": "Conflict",
+  "message": "Server_Not_Response_From_Procuraduria"
 }
 ```
+
+> **INFO**
+지원되는 **문서 종류**의 전체 목록과 각 종류별 필수 매개변수는 [Document Types](/background-check/document-types) 가이드를 참고해 주세요.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/procuraduria/antecedentes
+```
+
+- Query params: `documentType`, `documentNumber`

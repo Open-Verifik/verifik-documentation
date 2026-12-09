@@ -4,6 +4,7 @@ title: "哥伦比亚 — 互助部门处分"
 description: "读取合作社或个人的 Supersolidaria 处分。单纯未命中是 HTTP 200，且 isSanctioned 为 false。"
 sidebar_label: "🇨🇴 哥伦比亚 — 互助处分"
 slug: "/business-validation/colombia-solidarity-sanctions"
+hide_table_of_contents: true
 keywords:
   - "v2/co/supersolidaria/sanciones"
   - "/v2/co/supersolidaria/sanciones"
@@ -13,10 +14,126 @@ keywords:
   - "colombia_api_supersolidaria_sanciones"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # 哥伦比亚 — 互助部门处分
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/supersolidaria/sanciones"
+	title="哥伦比亚 — 互助部门处分"
+	summary="命中含 sanctionsCount 和 matches。单纯未命中是 HTTP 200，且 isSanctioned 为 false。"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "NIT 或号码。别名 nit。",
+			"example": "900123456"
+		},
+		{
+			"name": "businessName",
+			"type": "string",
+			"required": "conditional",
+			"description": "名称。别名 companyName 与 fullName。",
+			"example": "EJEMPLO SAS"
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "可选：NIT、CC、CE、PAS、TI。",
+			"example": "NIT"
+		}
+	]}
+	sampleQuery={{"documentNumber":"900555111","businessName":"EJEMPLO SAS","documentType":"NIT"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200（找到记录）",
+			"body": {
+				"data": {
+					"documentNumber": "900555111",
+					"businessName": "COOPERATIVA EJEMPLO",
+					"isSanctioned": true,
+					"status": "SANCIONADO",
+					"sanctionsCount": 1
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409（缺少参数）",
+			"body": {
+				"code": "MissingParameter",
+				"message": "Either documentNumber/nit or businessName/fullName must be provided."
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-2",
+			"label": "200（未命中）",
+			"body": {
+				"data": {
+					"documentNumber": "800000111",
+					"isSanctioned": false,
+					"status": "SIN SANCIONES REGISTRADAS",
+					"sanctionsCount": 0,
+					"matches": []
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401（未授权）",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500（数据源不可用）",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official source is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 **互助处分**查询读取 Supersolidaria 的受处分公告。发送号码或名称。仅当存在处分时 `isSanctioned` 为 true。单纯未命中是 HTTP 200，`isSanctioned` 为 false，`sanctionsCount` 为 0，状态为 `SIN SANCIONES REGISTRADAS`。本接口不对这种未命中返回 404。
 
@@ -35,168 +152,6 @@ import TabItem from "@theme/TabItem";
 ---
 
 ## API 参考
-
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/co/supersolidaria/sanciones
-```
-
-命中含 `sanctionsCount` 和 `matches`。单纯未命中是 HTTP 200，且 `isSanctioned` 为 false。
-
-### Headers
-
-| 名称 | 值 | 说明 |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | 请求格式 |
-| Accept | `application/json` | 响应格式 |
-| Authorization | `Bearer <token>` | 客户端 JWT |
-
-### Parameters
-
-| 名称 | 类型 | 必填 | 示例 | 说明 |
-| :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **条件必填** | `900123456` | NIT 或号码。别名 `nit`。 |
-| `businessName` | string | **条件必填** | `EJEMPLO SAS` | 名称。别名 `companyName` 与 `fullName`。 |
-| `documentType` | string | 否 | `NIT` | 可选：`NIT`、`CC`、`CE`、`PAS`、`TI`。 |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/supersolidaria/sanciones",
-  params: {
-    documentNumber: "900555111",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/supersolidaria/sanciones"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "900555111",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/supersolidaria/sanciones?documentNumber=900555111" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200（找到记录）">
-
-```json
-{
-  "data": {
-    "documentNumber": "900555111",
-    "businessName": "COOPERATIVA EJEMPLO",
-    "isSanctioned": true,
-    "status": "SANCIONADO",
-    "sanctionsCount": 1
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409（缺少参数）">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "Either documentNumber/nit or businessName/fullName must be provided."
-}
-```
-
-</TabItem>
-<TabItem value="200-miss" label="200（未命中）">
-
-```json
-{
-  "data": {
-    "documentNumber": "800000111",
-    "isSanctioned": false,
-    "status": "SIN SANCIONES REGISTRADAS",
-    "sanctionsCount": 0,
-    "matches": []
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401（未授权）">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500（数据源不可用）">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official source is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### 说明
 
@@ -218,3 +173,16 @@ curl -X GET "https://api.verifik.co/v2/co/supersolidaria/sanciones?documentNumbe
 | 未知的值 | `documentNumber: "800000111"` | isSanctioned 为 false 的 200。单纯未命中不是 404。 |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/supersolidaria/sanciones
+```
+
+- Query params: `documentNumber`, `businessName`, `documentType`
+
+</details>

@@ -3,124 +3,34 @@
 > Verificação CEVE (cédula de identidade de estrangeiro) na Venezuela — consulta por número de documento via GET /v2/ve/foreigner-id para KYC e conformidade.
 > Canonical docs: https://docs.verifik.co/verifik-pt/identity/venezuela-foreigner-id/
 
-A API de verificação de identidade da Verifik permite autenticar pessoas estrangeiras na Venezuela usando dados oficiais do governo. Foi projetada para automatizar seus processos de KYC (*Know Your Customer*), prevenir fraudes e garantir o cumprimento de todos os requisitos regulatórios sem esforço.
-
-Construímos esta integração para empresas que precisam de uma forma rápida, segura e automatizada de verificar a identidade de clientes, funcionários ou parceiros estrangeiros na Venezuela.
-
-## O que esta API valida?
-
-Nossa API conecta-se diretamente aos registros oficiais para validar:
-
--   **Nome completo e número do documento**: identificação de estrangeiro (**CEVE** — *Cédula de Identidad de Extranjero*).
--   **Correspondência de identidade**: os nomes retornados estão alinhados com o documento registrado.
--   **Tipo de documento**: as respostas incluem `documentType: "CEVE"` para esta rota.
-
-Ao validar esses elementos, você pode confiar que a pessoa estrangeira com quem está negociando é real e possui um documento válido, reduzindo significativamente os riscos de personificação e fraude.
-
-## Referência da API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/ve/foreigner-id
-```
+**GET** `https://api.verifik.co/v2/ve/foreigner-id`
 
-Use este endpoint para **estrangeiros** registrados com uma cédula **CEVE**. Envie o número do documento como **`documentNumber`**; a API aplica **CEVE** e retorna campos de identidade estruturados. Para **cidadãos venezuelanos** (cédula nacional **CCVE**), use [`GET /v2/ve/cedula`](/identity/venezuela).
+Use este endpoint para estrangeiros registrados com uma cédula CEVE. Envie o número do documento como documentNumber; a API aplica CEVE e retorna campos de identidade estruturados. Para cidadãos venezuelanos (cédula nacional CCVE), use GET /v2/ve/cedula.
 
-### Cabeçalhos
+### Headers
 
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parâmetros
+### Query Parameters
 
-| Nome           | Tipo    | Obrigatório | Descrição                                    |
-| -------------- | ------- | ----------- | -------------------------------------------- |
-| `documentNumber` | string | Sim        | Número da cédula CEVE do residente estrangeiro. Não é necessário enviar `documentType` — o serviço aplica **CEVE** para este endpoint. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | Número da cédula CEVE do residente estrangeiro. Não é necessário enviar documentType — o serviço aplica CEVE para este endpoint. Example: `123456789`. |
 
-### Requisição
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ve/foreigner-id", {
-  params: { documentNumber: "123456789" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "Bearer <seu_token>"
+```json
+{
+  "documentNumber": "123456789"
 }
-
-conn.request("GET", "/v2/ve/foreigner-id?documentNumber=123456789", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
 ```
 
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/ve/foreigner-id?documentNumber=123456789', [
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'Bearer <seu_token>',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-#### Swift
-
-```swift
-import Foundation
-
-let headers = [
-  "Accept": "application/json",
-  "Authorization": "Bearer <seu_token>"
-]
-
-let request = NSMutableURLRequest(url: NSURL(string: "https://api.verifik.co/v2/ve/foreigner-id?documentNumber=123456789")! as URL,
-                                        cachePolicy: .useProtocolCachePolicy,
-                                    timeoutInterval: 10.0)
-request.httpMethod = "GET"
-request.allHTTPHeaderFields = headers
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
-```
-
-### Resposta
+### Sample Responses
 
 #### 200
 
@@ -168,8 +78,8 @@ dataTask.resume()
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -182,7 +92,19 @@ dataTask.resume()
 }
 ```
 
----
+A API de verificação de identidade da Verifik permite autenticar pessoas estrangeiras na Venezuela usando dados oficiais do governo. Foi projetada para automatizar seus processos de KYC (*Know Your Customer*), prevenir fraudes e garantir o cumprimento de todos os requisitos regulatórios sem esforço.
+
+Construímos esta integração para empresas que precisam de uma forma rápida, segura e automatizada de verificar a identidade de clientes, funcionários ou parceiros estrangeiros na Venezuela.
+
+## O que esta API valida?
+
+Nossa API conecta-se diretamente aos registros oficiais para validar:
+
+-   **Nome completo e número do documento**: identificação de estrangeiro (**CEVE** — *Cédula de Identidad de Extranjero*).
+-   **Correspondência de identidade**: os nomes retornados estão alinhados com o documento registrado.
+-   **Tipo de documento**: as respostas incluem `documentType: "CEVE"` para esta rota.
+
+Ao validar esses elementos, você pode confiar que a pessoa estrangeira com quem está negociando é real e possui um documento válido, reduzindo significativamente os riscos de personificação e fraude.
 
 ## Casos de uso comuns
 
@@ -212,3 +134,13 @@ Nosso serviço é monitorado 24/7 quanto à disponibilidade e oferece controles 
 
 A Verifik é uma plataforma líder em verificação de identidade, conformidade e prevenção a fraudes em toda a América Latina.
 Nossas APIs automatizam processos de KYC, KYB, AML e validação biométrica, conectando empresas a fontes de dados oficiais na Colômbia, México, Peru, Chile, Uruguai, Argentina, Brasil, Venezuela e além.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ve/foreigner-id
+```
+
+- Query params: `documentNumber`

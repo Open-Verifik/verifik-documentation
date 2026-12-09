@@ -1,77 +1,36 @@
 # Deactivate a Cost Center
 
 > Deactivate a cost center so it cannot be assigned to new requests. Usage history is kept.
-
 > Canonical docs: https://docs.verifik.co/resources/delete-a-cost-center/
+
 ### Endpoint
 
 **DELETE** `https://api.verifik.co/v2/cost-centers/{id}`
 
-Deactivates a cost center. The record is not removed: `active` becomes `false`, and usage history stays attached to it. New requests can no longer use this center.
+Deactivates a cost center. The record is not removed: active becomes false, and usage history stays attached to it. New requests can no longer use this center.
 
-#### headers
+### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-#### path parameters
+### Path Parameters
 
-#### `id`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Unique id path parameter. |
 
-**Type:** string
-**Required:** Yes
+### Example Path Parameters
 
-The cost center id to deactivate.
-
-### Request Example
-
-#### cURL
-
-```bash
-curl -X DELETE "https://api.verifik.co/v2/cost-centers/6acfbdda92451bac5d0a7ebe" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```json
+{
+  "id": "6acfbdda92451bac5d0a7ebe"
+}
 ```
 
-#### Node.js
-
-```javascript
-const axios = require("axios");
-
-const config = {
-  method: "delete",
-  url: "https://api.verifik.co/v2/cost-centers/6acfbdda92451bac5d0a7ebe",
-  headers: {
-    "Content-Type": "application/json",
-    "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-  }
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-response = requests.delete(
-    "https://api.verifik.co/v2/cost-centers/6acfbdda92451bac5d0a7ebe",
-    headers={"Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}"},
-)
-
-print(response.json())
-```
-
-### Response Example
+### Sample Responses
 
 #### 200 OK
 
@@ -90,13 +49,12 @@ print(response.json())
 }
 ```
 
-Send `active: true` on [Update a cost center](/resources/update-a-cost-center) to turn it back on.
+Plaintext Markdown Reference
 
-## Error Responses
+### Endpoint
 
-```json
-{
-  "message": "cost_center_not_found",
-  "code": "NotFound"
-}
 ```
+DELETE https://api.verifik.co/v2/cost-centers/{id}
+```
+
+- Path params: `id`

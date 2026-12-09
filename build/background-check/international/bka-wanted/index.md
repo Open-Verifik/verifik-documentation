@@ -3,98 +3,37 @@
 > Screen a person or organization against the Germany BKA Wanted Fugitives published by the Bundeskriminalamt.
 > Canonical docs: https://docs.verifik.co/background-check/international/bka-wanted/
 
-Screen a person or organization against the **Germany BKA Wanted Fugitives**. The Bundeskriminalamt publishes this list for Germany.
-
-The Bundeskriminalamt publishes persons sought by German police. A match means the queried name appears on that public wanted list.
-
-Send `fullName`, `documentNumber`, or both. At least one of the two is required. The response sets `foundInBkaWanted` to `true` when the query matches a published record and to `false` when it does not. On a match, `details` includes the listed name, the publishing agency, the notice type, and remarks. Use the result in KYC, AML/CFT, vendor onboarding, and payment screening. Review every match before you rely on it. This call does not replace the official list and it is not a legal determination.
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/bka-wanted
-```
+**GET** `https://api.verifik.co/v2/bka-wanted`
 
-A successful response returns `data.fullName`, `data.firstName` and `data.lastName` when the source record splits the name, `data.documentNumber` when you sent one, `data.foundInBkaWanted`, and `data.details`. On a match, `details` includes the listed name, the publishing agency, the notice type, and remarks. The `signature` object includes `dateTime` and the message `Certified by Verifik.co`. When `foundInBkaWanted` is `false`, `details` is an empty object.
+A successful response returns data.fullName, data.firstName and data.lastName when the source record splits the name, data.documentNumber when you sent one, data.foundInBkaWanted, and data.details. On a match, details includes the listed name, the publishing agency, the notice type, and remarks. The signature object includes dateTime a…
 
 ### Headers
 
-| Name          | Value              | Description     |
-| ------------- | ------------------ | --------------- |
-| Content-Type  | `application/json` | Request format  |
-| Accept        | `application/json` | Response format |
-| Authorization | `Bearer <token>`   | Verifik JWT     |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Parameter        | Type   | Required    | Example                  | Description                                                                                                            |
-| ---------------- | ------ | ----------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| `fullName`       | string | Conditional | `SAMPLE DESIGNATED NAME` | Full legal name of the person, or the registered name of the organization. Required when `documentNumber` is not sent. |
-| `documentNumber` | string | Conditional | `A1234567`               | Identification number or corporate registration number, without spaces. Required when `fullName` is not sent.          |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `fullName` | `string` | Conditional | — | Full legal name of the person, or the registered name of the organization. Required when documentNumber is not sent. Example: `SAMPLE DESIGNATED NAME`. |
+| `documentNumber` | `string` | Conditional | — | Identification number or corporate registration number, without spaces. Required when fullName is not sent. Example: `A1234567`. |
 
-### Use Cases
+### Example Query
 
-- **Law-enforcement screening:** Check whether a subject is published as wanted by this authority.
-- **Enhanced due diligence:** Review a name that matches a public wanted notice before you proceed.
-- **Case records:** Store the certified response with the screening file.
-
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/bka-wanted",
-  params: {
-    fullName: "SAMPLE DESIGNATED NAME",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "fullName": "SAMPLE DESIGNATED NAME",
+  "documentNumber": "A1234567"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/bka-wanted"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "fullName": "SAMPLE DESIGNATED NAME",
-}
-
-response = requests.get(url, headers=headers, params=params)
-response.raise_for_status()
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/bka-wanted?fullName=SAMPLE%20DESIGNATED%20NAME" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-### Response
+### Sample Responses
 
 #### 200 (Match)
 
@@ -149,6 +88,20 @@ curl -X GET "https://api.verifik.co/v2/bka-wanted?fullName=SAMPLE%20DESIGNATED%2
 }
 ```
 
+Screen a person or organization against the **Germany BKA Wanted Fugitives**. The Bundeskriminalamt publishes this list for Germany.
+
+The Bundeskriminalamt publishes persons sought by German police. A match means the queried name appears on that public wanted list.
+
+Send `fullName`, `documentNumber`, or both. At least one of the two is required. The response sets `foundInBkaWanted` to `true` when the query matches a published record and to `false` when it does not. On a match, `details` includes the listed name, the publishing agency, the notice type, and remarks. Use the result in KYC, AML/CFT, vendor onboarding, and payment screening. Review every match before you rely on it. This call does not replace the official list and it is not a legal determination.
+
+## API Reference
+
+### Use Cases
+
+- **Law-enforcement screening:** Check whether a subject is published as wanted by this authority.
+- **Enhanced due diligence:** Review a name that matches a public wanted notice before you proceed.
+- **Case records:** Store the certified response with the screening file.
+
 ### Notes
 
 - Send `fullName` or `documentNumber`. At least one is required. If both are missing, the API returns HTTP 409 with code `MissingParameter` and the message `Either fullName or documentNumber must be provided`.
@@ -157,3 +110,13 @@ curl -X GET "https://api.verifik.co/v2/bka-wanted?fullName=SAMPLE%20DESIGNATED%2
 - A match is a screening result for compliance review. It is not a legal determination and it does not replace the official source.
 - Authenticate with a Bearer JWT in the `Authorization` header. Create or renew the JWT with the [authentication API](/authentication/renew-your-token-jwt).
 - The result reflects the list at the time of the call. Run a new request when you need a later result.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/bka-wanted
+```
+
+- Query params: `fullName`, `documentNumber`

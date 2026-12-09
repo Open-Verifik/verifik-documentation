@@ -3,71 +3,36 @@
 > 使用 Verifik 的 KYB API 核验墨西哥企业。直接对接官方数据源，在数秒内完成企业数据核验。
 > Canonical docs: https://docs.verifik.co/verifik-zh/business-validation/mexico/
 
-Verifik 的企业核验 API 可基于政府官方数据对墨西哥企业进行身份核实。该接口旨在简化您的 KYB（了解您的企业）流程、防范欺诈，并轻松满足合规要求。
-
-我们专为需要快速、安全且自动化确认企业、合作伙伴或供应商合法性的组织打造此集成。
-
-## 此 API 验证哪些内容？
-
-我们的 API 直接对接官方记录，验证以下内容：
-
--   **公司名称与 FME 编号**：支持 *Folio Mercantil Electrónico*（FME）。
--   **企业信息**：返回公司名称、所在城市及登记详情。
--   **企业匹配**：确认企业信息与 FME 编号相符。
-
-通过验证这些信息，您可以确信对接的企业真实合法且依法登记，从而显著降低欺诈风险并保障合规。
-
-## API 参考
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/mx/company
-```
+**GET** `https://api.verifik.co/v2/mx/company`
 
-该接口用于通过 **FME**（*Folio Mercantil Electrónico*）查询墨西哥法人实体。请使用 GET 方式，传入 `documentType=FME` 与 `documentNumber`，即可从政府工商登记数据源获取法定企业名称与所在城市等官方登记详情。
+该接口用于通过 FME（*Folio Mercantil Electrónico*）查询墨西哥法人实体。请使用 GET 方式，传入 documentType=FME 与 documentNumber，即可从政府工商登记数据源获取法定企业名称与所在城市等官方登记详情。
 
-### 请求头（Headers）
+### Headers
 
-| 名称           | 取值                |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 参数（Parameters）
+### Query Parameters
 
-| 名称              | 类型    | 必填 | 描述                                |
-| ----------------- | ------- | ---- | ----------------------------------- |
-| `documentType`    | string  | 是   | 证件类型。允许取值：`FME`。           |
-| `documentNumber`  | string  | 是   | FME 编号（例如 `N-2021007002`）。    |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 证件类型。允许取值：FME。 |
+| `documentNumber` | `string` | Yes | — | FME 编号（例如 N-2021007002）。 |
 
-### 请求（Request）
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/company", {
-  params: { documentType: "FME", documentNumber: "N-2021007002" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "documentType": "FME",
+  "documentNumber": "N-2021007002"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "FME", "documentNumber": "N-2021007002"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### 响应（Response）
+### Sample Responses
 
 #### 200
 
@@ -122,8 +87,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -135,12 +100,18 @@ print(r.json())
   "message": "documentType must be one of: [FME]"
 }
 ```
+
+#### 409 (2)
+
 ```json
 {
   "code": "MissingParameter",
   "message": "missing documentNumber\n"
 }
 ```
+
+#### 409 (3)
+
 ```json
 {
   "code": "MissingParameter",
@@ -148,14 +119,21 @@ print(r.json())
 }
 ```
 
-#### 500
+Verifik 的企业核验 API 可基于政府官方数据对墨西哥企业进行身份核实。该接口旨在简化您的 KYB（了解您的企业）流程、防范欺诈，并轻松满足合规要求。
 
-```json
-{
-  "code": "InternalServerError",
-  "message": "Server error."
-}
-```
+我们专为需要快速、安全且自动化确认企业、合作伙伴或供应商合法性的组织打造此集成。
+
+## 此 API 验证哪些内容？
+
+我们的 API 直接对接官方记录，验证以下内容：
+
+-   **公司名称与 FME 编号**：支持 *Folio Mercantil Electrónico*（FME）。
+-   **企业信息**：返回公司名称、所在城市及登记详情。
+-   **企业匹配**：确认企业信息与 FME 编号相符。
+
+通过验证这些信息，您可以确信对接的企业真实合法且依法登记，从而显著降低欺诈风险并保障合规。
+
+## API 参考
 
 ### 备注
 
@@ -191,3 +169,13 @@ print(r.json())
 
 Verifik 是拉丁美洲领先的身份核验、合规与反欺诈平台。
 我们的 API 自动化 KYC、KYB、AML 与生物识别验证流程，将企业与哥伦比亚、墨西哥、秘鲁、智利、乌拉圭、阿根廷、巴西及更多地区的官方数据源相连。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/company
+```
+
+- Query params: `documentType`, `documentNumber`

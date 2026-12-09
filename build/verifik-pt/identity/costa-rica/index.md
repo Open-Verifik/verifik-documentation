@@ -3,113 +3,36 @@
 > Verificação de identidade nacional (cédula CCCR) na Costa Rica via GET /v2/cr/cedula com documentType e documentNumber para KYC e prevenção a fraudes.
 > Canonical docs: https://docs.verifik.co/verifik-pt/identity/costa-rica/
 
-A API de verificação de identidade da Verifik permite autenticar cidadãos costarriquenses usando dados oficiais do governo. Foi projetada para automatizar seus processos de KYC (*Know Your Customer*), prevenir fraudes e garantir o cumprimento de todos os requisitos regulatórios sem esforço.
-
-Construímos esta integração para empresas que precisam de uma forma rápida, segura e automatizada de confirmar a verdadeira identidade de usuários, funcionários ou clientes.
-
-## O que esta API valida?
-
-Nossa API conecta-se diretamente aos registros oficiais para validar:
-
--   **Nome completo e número da CCCR**: suporta a *Cédula de Identidad Costarricense* (CCCR).
--   **Correspondência de identidade**: confirma que o nome informado corresponde ao número da CCCR.
-
-Ao validar esses elementos, você pode confiar que a pessoa com quem está negociando é real e possui um documento válido, reduzindo significativamente os riscos de personificação e fraude.
-
-## Referência da API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/cr/cedula
-```
+**GET** `https://api.verifik.co/v2/cr/cedula`
 
-Este endpoint verifica a **CCCR** (*Cédula de Identidad Costarricense*) contra fontes oficiais. Envie **`documentType`** como `CCCR` e o **`documentNumber`** (número da cédula sem espaços) em uma requisição GET; a resposta inclui campos de nome estruturados para **KYC**, onboarding e verificações de fraude.
+Este endpoint verifica a CCCR (*Cédula de Identidad Costarricense*) contra fontes oficiais. Envie documentType como CCCR e o documentNumber (número da cédula sem espaços) em uma requisição GET; a resposta inclui campos de nome estruturados para KYC, onboarding e verificações de fraude.
 
-### Cabeçalhos
+### Headers
 
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parâmetros
+### Query Parameters
 
-| Nome           | Tipo    | Obrigatório | Descrição                                    |
-| -------------- | ------- | ----------- | -------------------------------------------- |
-| `documentType` | string  | Sim         | Tipo de documento. Valor permitido: `CCCR`.  |
-| `documentNumber` | string | Sim        | Número da cédula sem espaços.                |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Tipo de documento. Valor permitido: CCCR. |
+| `documentNumber` | `string` | Yes | — | Número da cédula sem espaços. Example: `010000001`. |
 
-Clientes em sandbox podem usar os números de documento `010000001`–`010000010` (canônico `10000001`–`10000010`) para perfis de demonstração estáveis; `090040401` retorna 404; `090040402` retorna a resposta de "requer renovação" mostrada a seguir.
+### Example Query
 
-### Requisição
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/cr/cedula", {
-  params: { documentType: "CCCR", documentNumber: "010000001" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/cr/cedula");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentType" => "CCCR",
-    "documentNumber" => "010000001"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/cr/cedula?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/cr/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CCCR", "documentNumber": "010000001"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/cr/cedula?documentType=CCCR&documentNumber=010000001"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
+```json
+{
+  "documentType": "CCCR",
+  "documentNumber": "010000001"
 }
 ```
 
-### Resposta
+### Sample Responses
 
 #### 200
 
@@ -122,7 +45,10 @@ func main() {
     "lastName": "LOPEZ GARCIA",
     "fullName": "MARIA ELENA LOPEZ GARCIA"
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "July 27, 2026 3:00 PM"}
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "July 27, 2026 3:00 PM"
+  }
 }
 ```
 
@@ -140,7 +66,10 @@ func main() {
       "en": "The expiration date on file for this citizen's last request is less than twelve months away, so the document must be renewed in person at a TSE office."
     }
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "July 27, 2026 3:00 PM"}
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "July 27, 2026 3:00 PM"
+  }
 }
 ```
 
@@ -166,10 +95,25 @@ func main() {
 
 ```json
 {
-    "code": "InternalServerError",
-    "message": "Server error."
+  "code": "InternalServerError",
+  "message": "Server error."
 }
 ```
+
+A API de verificação de identidade da Verifik permite autenticar cidadãos costarriquenses usando dados oficiais do governo. Foi projetada para automatizar seus processos de KYC (*Know Your Customer*), prevenir fraudes e garantir o cumprimento de todos os requisitos regulatórios sem esforço.
+
+Construímos esta integração para empresas que precisam de uma forma rápida, segura e automatizada de confirmar a verdadeira identidade de usuários, funcionários ou clientes.
+
+## O que esta API valida?
+
+Nossa API conecta-se diretamente aos registros oficiais para validar:
+
+-   **Nome completo e número da CCCR**: suporta a *Cédula de Identidad Costarricense* (CCCR).
+-   **Correspondência de identidade**: confirma que o nome informado corresponde ao número da CCCR.
+
+Ao validar esses elementos, você pode confiar que a pessoa com quem está negociando é real e possui um documento válido, reduzindo significativamente os riscos de personificação e fraude.
+
+## Referência da API
 
 ### Observações
 
@@ -206,3 +150,13 @@ Nosso serviço é monitorado 24/7 quanto à disponibilidade e oferece controles 
 
 A Verifik é uma plataforma líder em verificação de identidade, conformidade e prevenção a fraudes em toda a América Latina.
 Nossas APIs automatizam processos de KYC, KYB, AML e validação biométrica, conectando empresas a fontes de dados oficiais na Colômbia, México, Peru, Chile, Uruguai, Argentina, Brasil, Costa Rica e além.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cr/cedula
+```
+
+- Query params: `documentType`, `documentNumber`

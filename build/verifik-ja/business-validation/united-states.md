@@ -3,64 +3,34 @@
 > SEC EDGAR を用いた米国企業の法人名検索。GET /v2/usa/company。
 > Canonical docs: https://docs.verifik.co/verifik-ja/business-validation/united-states/
 
-Verifik の法人検証 API は、**SEC EDGAR** の公的データを用いて米国企業を照会します。KYB（Know Your Business）の効率化、不正防止、コンプライアンス対応を目的としています。
+### Endpoint
 
-## この API で確認できること
+**GET** `https://api.verifik.co/v2/usa/company`
 
--   **企業名・基本情報**: 商号（全文または一部）による検索に対応します。
--   **企業属性**: 社名、CIK、EIN、住所、エンティティ種別、上場取引所、ティッカー、SIC などを返します。
--   **整合性**: SEC の公式記録と突合できる情報を返します。
+米国企業を 商号 で照会します。カタログ名は United States - United States Business Verification です。必須クエリ business を GET で送信します。カタログ価格は 1 回 $0.30 です。プランにより呼出単価は下がることがあります。
 
-## API リファレンス
+### Headers
 
-### エンドポイント
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-```
-GET https://api.verifik.co/v2/usa/company
-```
+### Query Parameters
 
-米国企業を **商号** で照会します。カタログ名は **United States - United States Business Verification** です。必須クエリ `business` を **`GET`** で送信します。カタログ価格は 1 回 **$0.30** です。プランにより呼出単価は下がることがあります。
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `business` | `string` | Yes | — | 企業名（全文または一部）。 Example: `APPLE INC`. |
 
-### ヘッダー
+### Example Query
 
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### パラメーター
-
-| 名前           | 型    | 必須 | 説明                         |
-| -------------- | ----- | ---- | ---------------------------- |
-| `business` | string | はい | 企業名（全文または一部）。 |
-
-### リクエスト
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/usa/company", {
-  params: { business: "APPLE INC" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "business": "APPLE INC"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/usa/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"business": "APPLE INC"}
-r = requests.get(url, params=params, headers=headers)
-print(r.json())
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200
 
@@ -145,8 +115,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -168,6 +138,26 @@ print(r.json())
 }
 ```
 
+Verifik の法人検証 API は、**SEC EDGAR** の公的データを用いて米国企業を照会します。KYB（Know Your Business）の効率化、不正防止、コンプライアンス対応を目的としています。
+
+## この API で確認できること
+
+-   **企業名・基本情報**: 商号（全文または一部）による検索に対応します。
+-   **企業属性**: 社名、CIK、EIN、住所、エンティティ種別、上場取引所、ティッカー、SIC などを返します。
+-   **整合性**: SEC の公式記録と突合できる情報を返します。
+
+## API リファレンス
+
 ### メモ
 
 - 商号は具体的であるほど照合精度が上がります。部分一致も可能ですが、候補が複数返る場合があります。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/usa/company
+```
+
+- Query params: `business`

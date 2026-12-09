@@ -3,108 +3,38 @@
 > Consulta empresas por RUC en Panamá—razón social, estado, representantes y datos registrales desde fuentes oficiales para KYB y debida diligencia.
 > Canonical docs: https://docs.verifik.co/verifik-es/validacion-empresarial/panama/
 
-La API de Verifik te permite validar sociedades y personas jurídicas panameñas usando el **RUC** (*Registro Único de Contribuyente*) y datos oficiales del registro mercantil. Está pensada para **KYB** (Conozca a su Negocio), onboarding de proveedores y controles de cumplimiento.
-
-## ¿Qué valida esta API?
-
-- **RUC y dígito verificador (`dv`)**: confirma que el identificador tiene el formato esperado antes de consultar.
-- **Datos registrales**: devuelve razón social, tipo de organización, estado, capital, vigencia y metadatos clave del folio.
-- **Representación**: incluye cargos y nombres de representantes cuando el registro los expone.
-
-## Referencia de API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/pa/company
-```
+**GET** `https://api.verifik.co/v2/pa/company`
 
-Consulta de empresa en **Panamá** por **RUC**. Envías **`documentType`** (`RUC`), el **`documentNumber`** del contribuyente y el **`dv`** (dígito verificador). Sirve para **KYB**, alta de proveedores y revisiones de cumplimiento cuando necesitas razón social, estado y representación en una sola respuesta HTTPS.
+Consulta de empresa en Panamá por RUC. Envías documentType (RUC), el documentNumber del contribuyente y el dv (dígito verificador). Sirve para KYB, alta de proveedores y revisiones de cumplimiento cuando necesitas razón social, estado y representación en una sola respuesta HTTPS.
 
-### Encabezados
+### Headers
 
-| Nombre          | Valor              |
-| --------------- | ------------------ |
-| Accept          | `application/json` |
-| Authorization   | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre           | Tipo   | Requerido | Descripción |
-| ---------------- | ------ | --------- | ----------- |
-| `documentType`   | string | Sí        | Tipo de documento. Valor permitido: `RUC`. |
-| `documentNumber` | string | Sí        | Número de registro del contribuyente (incluye el formato con guiones del RUC). |
-| `dv`             | string | Sí        | Dígito verificador asociado al RUC. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Tipo de documento. Valor permitido: RUC. |
+| `documentNumber` | `string` | Yes | — | Número de registro del contribuyente (incluye el formato con guiones del RUC). Example: `155703400-2-2021`. |
+| `dv` | `string` | Yes | — | Dígito verificador asociado al RUC. Example: `39`. |
 
-### Solicitud
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/pa/company", {
-  params: { documentType: "RUC", documentNumber: "155703400-2-2021", dv: "39" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### PHP
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/pa/company");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentType" => "RUC",
-    "documentNumber" => "155703400-2-2021",
-    "dv" => "39"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/pa/company?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/pa/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "RUC", "documentNumber": "155703400-2-2021", "dv": "39"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/pa/company?documentType=RUC&documentNumber=155703400-2-2021&dv=39"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
+```json
+{
+  "documentType": "RUC",
+  "documentNumber": "155703400-2-2021",
+  "dv": "39"
 }
 ```
 
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -151,8 +81,8 @@ func main() {
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -164,43 +94,45 @@ func main() {
   "message": "documentType must be one of: [RUC]"
 }
 ```
+
+#### 409 (2)
+
 ```json
 {
   "code": "MissingParameter",
   "message": "missing documentNumber\n"
 }
 ```
+
+#### 409 (3)
+
 ```json
 {
   "code": "MissingParameter",
   "message": "missing documentType\n"
 }
 ```
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing dv\n"
-}
-```
 
-#### 401
+La API de Verifik te permite validar sociedades y personas jurídicas panameñas usando el **RUC** (*Registro Único de Contribuyente*) y datos oficiales del registro mercantil. Está pensada para **KYB** (Conozca a su Negocio), onboarding de proveedores y controles de cumplimiento.
 
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
+## ¿Qué valida esta API?
 
-#### 500
+- **RUC y dígito verificador (`dv`)**: confirma que el identificador tiene el formato esperado antes de consultar.
+- **Datos registrales**: devuelve razón social, tipo de organización, estado, capital, vigencia y metadatos clave del folio.
+- **Representación**: incluye cargos y nombres de representantes cuando el registro los expone.
 
-```json
-{
-    "code": "InternalServerError",
-    "message": "Server error."
-}
-```
+## Referencia de API
 
 ### Notas
 
 - Contacta al soporte para campos completos del dataset.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pa/company
+```
+
+- Query params: `documentType`, `documentNumber`, `dv`

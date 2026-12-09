@@ -5,52 +5,34 @@
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/pe/driver-license
-```
+**GET** `https://api.verifik.co/v2/pe/driver-license`
 
-Consulta uma **carteira de motorista** peruana por **DNI** (categoria, status, validade, restrições, etc.).
+Consulta uma carteira de motorista peruana por DNI (categoria, status, validade, restrições, etc.).
 
-### Cabeçalhos (Headers)
+### Headers
 
-| Nome           | Valor              |
-| -------------- | ------------------ |
-| Accept         | `application/json` |
-| Authorization  | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parâmetros
+### Query Parameters
 
-| Nome              | Tipo   | Obrigatório | Descrição                         | Exemplo    |
-| ----------------- | ------ | ----------- | --------------------------------- | ---------- |
-| `documentType`    | string | **Sim**     | Tipo de documento. Valor: `DNI`.  | `DNI`      |
-| `documentNumber`  | string | **Sim**     | Número DNI (6–8 dígitos).         | `10000001` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Tipo de documento. Valor: DNI. |
+| `documentNumber` | `string` | Yes | — | Número DNI (6–8 dígitos). Example: `10000001`. |
 
-### Requisição (Request)
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v2/pe/driver-license', {
-  params: { documentType: 'DNI', documentNumber: '10000001' },
-  headers: { Accept: 'application/json', Authorization: 'Bearer <seu_token>' },
-});
-console.log(data);
+```json
+{
+  "documentType": "DNI",
+  "documentNumber": "10000001"
+}
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {"Accept": "application/json", "Authorization": "Bearer <seu_token>"}
-conn.request("GET", "/v2/pe/driver-license?documentType=DNI&documentNumber=10000001", headers=headers)
-print(conn.getresponse().read().decode("utf-8"))
-```
-
-### Resposta (Response)
+### Sample Responses
 
 #### 200
 
@@ -81,7 +63,11 @@ print(conn.getresponse().read().decode("utf-8"))
         "status": "Vigente"
       }
     ],
-    "regulatoryCourses": [{ "hours": 6 }],
+    "regulatoryCourses": [
+      {
+        "hours": 6
+      }
+    ],
     "tickets": [],
     "sanctions": null
   },
@@ -115,3 +101,13 @@ print(conn.getresponse().read().decode("utf-8"))
 - Apenas `documentType=DNI` é suportado.
 - `hasProcedureInProgress` é `true` quando `hasProcedureInProgressA` ou `hasProcedureInProgressB` indica um trâmite de habilitação em andamento.
 - Em **modo sandbox**: `documentNumber` **10000001**–**10000010**; `90040401` → **404**.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pe/driver-license
+```
+
+- Query params: `documentType`, `documentNumber`

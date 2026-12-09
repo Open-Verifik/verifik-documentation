@@ -3,83 +3,40 @@
 > Recherchez une licence professionnelle mexicaine par CURP, numéro de licence ou nom dans le registre officiel des professions.
 > Canonical docs: https://docs.verifik.co/verifik-fr/identity/mexico-cedula-profesional/
 
-Confirme qu'une personne détient une licence professionnelle (cédula profesional) dans le registre officiel des professions. Il s'agit d'une vérification de titre, pas d'une preuve d'identité.
-
-Envoyez **soit** un document **soit** un nom :
-
-- **CURP** (recommandé). Le registre est d'abord consulté pour les licences liées à ce CURP.
-- **Numéro de licence.** Correspondance exacte sur le numéro de cédula.
-- **Nom.** Correspondance exacte, insensible aux accents, sur les prénoms et les deux noms de famille.
-
-Une personne peut détenir plusieurs licences, donc `cedulas` est un tableau. Pour l'état civil du titulaire du CURP, voir [Citoyen mexicain (CURP)](/verifik-fr/identity/mexico). Pour une carte d'électeur, voir [Validation INE](/verifik-fr/identity/mexico-ine). Pour les licences de santé uniquement, voir [Mexique — Licence de professionnel de santé](/verifik-fr/identity/mexico-health-worker).
-
-## API reference
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/mx/cedula-profesional
-```
+**GET** `https://api.verifik.co/v2/mx/cedula-profesional`
 
-Une correspondance retourne `fullName`, `matchMethod`, `ambiguous` et `cedulas[]` avec `licenseNumber`, `title`, `profession`, `institution` et `registrationYear`.
+Une correspondance retourne fullName, matchMethod, ambiguous et cedulas[] avec licenseNumber, title, profession, institution et registrationYear.
 
 ### Headers
 
-| Nom | Valeur |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-Envoyez `documentType` + `documentNumber`, ou `firstName` + `lastName`. Ne mélangez pas les deux modes.
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | No | — | CURP ou CEDULA (insensible à la casse). |
+| `documentNumber` | `string` | No | — | Un CURP de 17 à 18 caractères (mis automatiquement en majuscules) ou un numéro de licence. Example: `LOPE900501HDFGRN01`. |
+| `firstName` | `string` | No | — | Prénoms. 2 à 80 caractères. Example: `ANA`. |
+| `lastName` | `string` | No | — | Les deux noms de famille, le paternel en premier. 2 à 80 caractères. Example: `LOPEZ RUIZ`. |
 
-| Nom | Type | Requis | Description | Exemple |
-| --- | --- | --- | --- | --- |
-| `documentType` | string | Mode document | `CURP` ou `CEDULA` (insensible à la casse). | `CURP` |
-| `documentNumber` | string | Avec `documentType` | Un CURP de 17 à 18 caractères (mis automatiquement en majuscules) ou un numéro de licence. | `LOPE900501HDFGRN01` |
-| `firstName` | string | Mode nom | Prénoms. 2 à 80 caractères. | `ANA` |
-| `lastName` | string | Mode nom | Les deux noms de famille, le paternel en premier. 2 à 80 caractères. | `LOPEZ RUIZ` |
+### Example Query
 
-### How matching works
-
-- **CURP.** Les licences liées à ce CURP sont retournées en premier (`matchMethod: "curp"`). Si aucune n'y est liée directement, Verifik résout le nom officiel du titulaire du CURP et recherche une correspondance exacte sur le nom complet. Cette étape n'a aucun coût supplémentaire (`matchMethod: "curp_to_name"`, avec `matchNote`). Les lignes qui portent le même CURP sont retenues. Sinon, les lignes sans CURP qui correspondent au nom exact sont retournées.
-- **`ambiguous: true`** signifie que ces lignes relèvent de plus d'un groupe institution et année d'enregistrement, donc un homonyme est possible. Vérifiez les lignes ou demandez le numéro de licence.
-- **CEDULA.** Correspondance exacte sur le numéro de licence (`matchMethod: "license"`).
-- **Nom.** Correspondance exacte du nom complet, insensible aux accents et à la casse (`matchMethod: "name"`). `ambiguous` suit la même règle institution et année. Privilégiez le CURP.
-
-### Request
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/cedula-profesional", {
-  params: {
-    documentType: "CURP",
-    documentNumber: "LOPE900501HDFGRN01",
-  },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "documentType": "CURP",
+  "documentNumber": "LOPE900501HDFGRN01",
+  "firstName": "ANA",
+  "lastName": "LOPEZ RUIZ"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/cedula-profesional"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CURP", "documentNumber": "LOPE900501HDFGRN01"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-Le mode nom utilise `firstName=ANA` et `lastName=LOPEZ RUIZ` et omet `documentType` et `documentNumber`.
-
-### Response
+### Sample Responses
 
 #### 200 (CURP)
 
@@ -87,7 +44,11 @@ Le mode nom utilise `firstName=ANA` et `lastName=LOPEZ RUIZ` et omet `documentTy
 {
   "data": {
     "ambiguous": false,
-    "arrayName": ["ANA", "LOPEZ", "RUIZ"],
+    "arrayName": [
+      "ANA",
+      "LOPEZ",
+      "RUIZ"
+    ],
     "cedulas": [
       {
         "curp": "LOPE900501HDFGRN01",
@@ -138,7 +99,11 @@ Le mode nom utilise `firstName=ANA` et `lastName=LOPEZ RUIZ` et omet `documentTy
 {
   "data": {
     "ambiguous": false,
-    "arrayName": ["ANA", "LOPEZ", "RUIZ"],
+    "arrayName": [
+      "ANA",
+      "LOPEZ",
+      "RUIZ"
+    ],
     "cedulas": [
       {
         "curp": null,
@@ -197,6 +162,25 @@ Le mode nom utilise `firstName=ANA` et `lastName=LOPEZ RUIZ` et omet `documentTy
 }
 ```
 
+Confirme qu'une personne détient une licence professionnelle (cédula profesional) dans le registre officiel des professions. Il s'agit d'une vérification de titre, pas d'une preuve d'identité.
+
+Envoyez **soit** un document **soit** un nom :
+
+- **CURP** (recommandé). Le registre est d'abord consulté pour les licences liées à ce CURP.
+- **Numéro de licence.** Correspondance exacte sur le numéro de cédula.
+- **Nom.** Correspondance exacte, insensible aux accents, sur les prénoms et les deux noms de famille.
+
+Une personne peut détenir plusieurs licences, donc `cedulas` est un tableau. Pour l'état civil du titulaire du CURP, voir [Citoyen mexicain (CURP)](/verifik-fr/identity/mexico). Pour une carte d'électeur, voir [Validation INE](/verifik-fr/identity/mexico-ine). Pour les licences de santé uniquement, voir [Mexique — Licence de professionnel de santé](/verifik-fr/identity/mexico-health-worker).
+
+## API reference
+
+### How matching works
+
+- **CURP.** Les licences liées à ce CURP sont retournées en premier (`matchMethod: "curp"`). Si aucune n'y est liée directement, Verifik résout le nom officiel du titulaire du CURP et recherche une correspondance exacte sur le nom complet. Cette étape n'a aucun coût supplémentaire (`matchMethod: "curp_to_name"`, avec `matchNote`). Les lignes qui portent le même CURP sont retenues. Sinon, les lignes sans CURP qui correspondent au nom exact sont retournées.
+- **`ambiguous: true`** signifie que ces lignes relèvent de plus d'un groupe institution et année d'enregistrement, donc un homonyme est possible. Vérifiez les lignes ou demandez le numéro de licence.
+- **CEDULA.** Correspondance exacte sur le numéro de licence (`matchMethod: "license"`).
+- **Nom.** Correspondance exacte du nom complet, insensible aux accents et à la casse (`matchMethod: "name"`). `ambiguous` suit la même règle institution et année. Privilégiez le CURP.
+
 ### Notes
 
 - Un CURP valide dont le titulaire n'a aucune licence retourne **404**, y compris en sandbox. Un tableau `cedulas` vide n'est pas une réponse de succès.
@@ -210,3 +194,13 @@ Le mode nom utilise `firstName=ANA` et `lastName=LOPEZ RUIZ` et omet `documentTy
 - Un CURP de moins de 17 caractères ou de plus de 18, ou un `documentType` invalide, retourne **409** `MissingParameter`.
 - Lorsque le registre est injoignable, la réponse est **409** `Endpoint_out_of_service`. Réessayez plus tard.
 - Voir aussi : [Citoyen mexicain (CURP)](/verifik-fr/identity/mexico), [Validation INE](/verifik-fr/identity/mexico-ine), [Mexique — Licence de professionnel de santé](/verifik-fr/identity/mexico-health-worker), [Mexique — Certificat d'études (folio)](/verifik-fr/identity/mexico-siged-certificado).
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/cedula-profesional
+```
+
+- Query params: `documentType`, `documentNumber`, `firstName`, `lastName`

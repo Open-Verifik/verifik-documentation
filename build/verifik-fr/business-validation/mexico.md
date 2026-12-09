@@ -3,71 +3,36 @@
 > Validez les entreprises mexicaines avec l'API KYB Verifik et les sources officielles.
 > Canonical docs: https://docs.verifik.co/verifik-fr/business-validation/mexico/
 
-L'API de vérification d'entreprise de Verifik vous permet d'authentifier les sociétés mexicaines à partir des données officielles du gouvernement. Elle est conçue pour fluidifier vos processus KYB (Know Your Business), prévenir la fraude et vous assurer de respecter sans effort toutes les exigences réglementaires.
-
-Nous avons construit cette intégration pour les entreprises qui ont besoin d'un moyen rapide, sécurisé et automatisé de confirmer la légitimité de sociétés, partenaires ou fournisseurs.
-
-## Que valide cette API ?
-
-Notre API se connecte directement aux registres officiels pour valider :
-
--   **Nom et numéro FME** : prend en charge le *Folio Mercantil Electrónico* (FME).
--   **Informations sur l'entreprise** : retourne la raison sociale, la ville et les détails d'enregistrement.
--   **Correspondance d'entreprise** : confirme que les informations correspondent au numéro FME.
-
-En vérifiant ces éléments, vous pouvez avoir la certitude que la société avec laquelle vous traitez est légitime et dûment enregistrée, ce qui réduit considérablement les risques de fraude et garantit votre conformité.
-
-## Référence de l'API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/mx/company
-```
+**GET** `https://api.verifik.co/v2/mx/company`
 
-Cet endpoint recherche une entité juridique mexicaine via son identifiant **FME** (*Folio Mercantil Electrónico*). Utilisez la méthode GET avec `documentType=FME` et `documentNumber` pour récupérer les détails d'enregistrement officiels — raison sociale et ville — issus des sources du registre du commerce.
+Cet endpoint recherche une entité juridique mexicaine via son identifiant FME (*Folio Mercantil Electrónico*). Utilisez la méthode GET avec documentType=FME et documentNumber pour récupérer les détails d'enregistrement officiels — raison sociale et ville — issus des sources du registre du commerce.
 
-### En-têtes (Headers)
+### Headers
 
-| Nom            | Valeur              |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Paramètres
+### Query Parameters
 
-| Nom              | Type   | Requis  | Description                                            |
-| ---------------- | ------ | ------- | ------------------------------------------------------ |
-| `documentType`   | string | **Oui** | Type de document. Valeur autorisée : `FME`.            |
-| `documentNumber` | string | **Oui** | Identifiant FME (ex. : `N-2021007002`).                |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Type de document. Valeur autorisée : FME. |
+| `documentNumber` | `string` | Yes | — | Identifiant FME (ex. : N-2021007002). |
 
-### Requête (Request)
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/company", {
-  params: { documentType: "FME", documentNumber: "N-2021007002" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "documentType": "FME",
+  "documentNumber": "N-2021007002"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "FME", "documentNumber": "N-2021007002"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Réponse (Response)
+### Sample Responses
 
 #### 200
 
@@ -122,8 +87,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -135,12 +100,18 @@ print(r.json())
   "message": "documentType must be one of: [FME]"
 }
 ```
+
+#### 409 (2)
+
 ```json
 {
   "code": "MissingParameter",
   "message": "missing documentNumber\n"
 }
 ```
+
+#### 409 (3)
+
 ```json
 {
   "code": "MissingParameter",
@@ -148,14 +119,21 @@ print(r.json())
 }
 ```
 
-#### 500
+L'API de vérification d'entreprise de Verifik vous permet d'authentifier les sociétés mexicaines à partir des données officielles du gouvernement. Elle est conçue pour fluidifier vos processus KYB (Know Your Business), prévenir la fraude et vous assurer de respecter sans effort toutes les exigences réglementaires.
 
-```json
-{
-  "code": "InternalServerError",
-  "message": "Server error."
-}
-```
+Nous avons construit cette intégration pour les entreprises qui ont besoin d'un moyen rapide, sécurisé et automatisé de confirmer la légitimité de sociétés, partenaires ou fournisseurs.
+
+## Que valide cette API ?
+
+Notre API se connecte directement aux registres officiels pour valider :
+
+-   **Nom et numéro FME** : prend en charge le *Folio Mercantil Electrónico* (FME).
+-   **Informations sur l'entreprise** : retourne la raison sociale, la ville et les détails d'enregistrement.
+-   **Correspondance d'entreprise** : confirme que les informations correspondent au numéro FME.
+
+En vérifiant ces éléments, vous pouvez avoir la certitude que la société avec laquelle vous traitez est légitime et dûment enregistrée, ce qui réduit considérablement les risques de fraude et garantit votre conformité.
+
+## Référence de l'API
 
 ### Notes
 
@@ -191,3 +169,13 @@ Notre service est surveillé 24h/24 et 7j/7 et offre des contrôles d'accès bas
 
 Verifik est une plateforme leader pour la vérification d'identité, la conformité et la prévention de la fraude en Amérique latine.
 Nos API automatisent les processus KYC, KYB, AML et de validation biométrique, en connectant les entreprises à des sources de données officielles en Colombie, au Mexique, au Pérou, au Chili, en Uruguay, en Argentine, au Brésil et au-delà.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/company
+```
+
+- Query params: `documentType`, `documentNumber`

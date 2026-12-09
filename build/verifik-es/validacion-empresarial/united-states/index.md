@@ -1,56 +1,36 @@
 # Verificación Empresarial de Estados Unidos
 
 > Verificar empresas estadounidenses usando búsqueda por nombre empresarial
-
 > Canonical docs: https://docs.verifik.co/verifik-es/validacion-empresarial/united-states/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/usa/company
-```
+**GET** `https://api.verifik.co/v2/usa/company`
 
-Devuelve información de una empresa estadounidense por nombre comercial (SEC EDGAR). Nombre en catálogo: **United States - Estados Unidos** (`usa_api_company`). Envía el parámetro de consulta obligatorio `business` en una solicitud **GET**. Precio de lista **$0,30** por consulta. Los planes pueden bajar el precio por llamada.
+Devuelve información de una empresa estadounidense por nombre comercial (SEC EDGAR). Nombre en catálogo: United States - Estados Unidos (usa_api_company). Envía el parámetro de consulta obligatorio business en una solicitud GET. Precio de lista $0,30 por consulta. Los planes pueden bajar el precio por llamada.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `business` | string | Yes | Nombre completo o parcial de la empresa. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `business` | `string` | Yes | — | Nombre completo o parcial de la empresa. Example: `APPLE INC`. |
 
-### Solicitud
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/usa/company", {
-  params: { business: "APPLE INC" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "business": "APPLE INC"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/usa/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"business": "APPLE INC"}
-r = requests.get(url, params=params, headers=headers)
-print(r.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -135,8 +115,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -161,3 +141,13 @@ print(r.json())
 ### Notas
 
 - Usa nombres precisos para mejor calidad de coincidencia; se aceptan nombres parciales pero pueden devolver múltiples resultados.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/usa/company
+```
+
+- Query params: `business`

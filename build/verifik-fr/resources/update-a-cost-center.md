@@ -1,117 +1,53 @@
 # Mettre à jour un centre de coût
 
 > Modifiez le nom, le code, le pays ou l'état actif d'un centre de coût.
-
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/update-a-cost-center/
+
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/cost-centers/{id}`
 
 Met à jour un centre de coût. Envoyez seulement les champs à changer. Les requêtes déjà enregistrées gardent le centre qu'elles avaient.
 
-#### en-têtes
+### Headers
 
-| Nom           | Valeur             |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-#### paramètres de chemin
+### Path Parameters
 
-#### `id`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Unique id path parameter. |
 
-**Type :** string
-**Requis :** Oui
+### Body Parameters
 
-L'id du centre de coût.
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `name` | `string` | No | — | Nom affiché, jusqu'à 120 caractères. Example: `Opérations Espagne`. |
+| `code` | `string` | No | — | Nouvelle valeur du header. Lettres, chiffres, ., - et _, jusqu'à 60 caractères. Unique par compte. |
+| `country` | `string` | No | — | Code pays ISO-2. |
 
-#### paramètres du corps
+### Example Path Parameters
 
-#### `name`
-
-**Type :** string
-**Requis :** Non
-
-Nom affiché, jusqu'à 120 caractères.
-
-#### `code`
-
-**Type :** string
-**Requis :** Non
-
-Nouvelle valeur du header. Lettres, chiffres, `.`, `-` et `_`, jusqu'à 60 caractères. Unique par compte.
-
-#### `country`
-
-**Type :** string
-**Requis :** Non
-
-Code pays ISO-2.
-
-#### `active`
-
-**Type :** boolean
-**Requis :** Non
-
-`true` pour réactiver, `false` pour ne plus l'assigner aux nouvelles requêtes.
-
-### Exemple de requête
-
-#### cURL
-
-```bash
-curl -X PUT "https://api.verifik.co/v2/cost-centers/6acfbdda92451bac5d0a7ebe" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Opérations Espagne","active":true}'
+```json
+{
+  "id": "6acfbdda92451bac5d0a7ebe"
+}
 ```
 
-#### Node.js
+### Example Request Body
 
-```javascript
-const axios = require("axios");
-
-const config = {
-  method: "put",
-  url: "https://api.verifik.co/v2/cost-centers/6acfbdda92451bac5d0a7ebe",
-  headers: {
-    "Content-Type": "application/json",
-    "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-  },
-  data: {
-    name: "Opérations Espagne",
-    active: true
-  }
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
+```json
+{
+  "name": "Opérations Espagne",
+  "active": true
+}
 ```
 
-#### Python
-
-```python
-import os
-import requests
-
-response = requests.put(
-    "https://api.verifik.co/v2/cost-centers/6acfbdda92451bac5d0a7ebe",
-    headers={
-        "Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}",
-        "Content-Type": "application/json",
-    },
-    json={"name": "Opérations Espagne", "active": True},
-)
-
-print(response.json())
-```
-
-### Exemple de réponse
+### Sample Responses
 
 #### 200 OK
 
@@ -130,24 +66,13 @@ print(response.json())
 }
 ```
 
-`data` est l'[objet centre de coût](/verifik-fr/resources/the-cost-center-object) mis à jour.
+Référence Markdown en texte brut
 
-## Réponses d'erreur
+### Endpoint
 
-Id inconnu :
-
-```json
-{
-  "message": "cost_center_not_found",
-  "code": "NotFound"
-}
+```
+PUT https://api.verifik.co/v2/cost-centers/{id}
 ```
 
-Un `code` déjà utilisé par un autre centre du compte :
-
-```json
-{
-  "message": "cost_center_code_taken",
-  "code": "Conflict"
-}
-```
+- Path params: `id`
+- Body params: `name`, `code`, `country`

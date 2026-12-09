@@ -1,128 +1,48 @@
 # List All App Logins
 
 > Retrieve a list of all app login attempts with detailed validation information
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/list-all-app-logins/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/app-logins
-```
+**GET** `https://api.verifik.co/v2/app-logins`
+
+Retrieve a list of all app login attempts with detailed validation information
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Parameter Name                     | Type   | Required | Description                                                                                                          |
-| ---------------------------------- | ------ | -------- | -------------------------------------------------------------------------------------------------------------------- |
-| `page`                             | number | No       | Specifies the page of the results to retrieve. Default is `1`                                                        |
-| `populates[]`                      | array  | No       | An array specifying which validations to include (e.g., `emailValidation`, `phoneValidation`, `biometricValidation`) |
-| `sort`                             | string | No       | Field by which to sort the results. Default is by creation date (`-createdAt`)                                       |
-| `where-exists_emailValidation`     | number | No       | Filter results where email validation exists (`1` to include)                                                        |
-| `where-exists_phoneValidation`     | number | No       | Filter results where phone validation exists (`1` to include)                                                        |
-| `where-exists_biometricValidation` | number | No       | Filter results where biometric validation exists (`1` to include)                                                    |
-| `like_name`                        | string | No       | Search results by name (supports partial matching)                                                                   |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `page` | `number` | No | `1` | Specifies the page of the results to retrieve. Default is 1 |
+| `populates[]` | `array` | No | — | An array specifying which validations to include (e.g., emailValidation, phoneValidation, biometricValidation) |
+| `sort` | `string` | No | `by` | Field by which to sort the results. Default is by creation date (-createdAt) |
+| `where-existsemailValidation` | `number` | No | — | Filter results where email validation exists (1 to include) |
+| `where-existsphoneValidation` | `number` | No | — | Filter results where phone validation exists (1 to include) |
+| `where-existsbiometricValidation` | `number` | No | — | Filter results where biometric validation exists (1 to include) |
+| `likename` | `string` | No | — | Search results by name (supports partial matching) |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/app-logins',
-  params: {
-    page: 1,
-    'populates[]': ['emailValidation', 'phoneValidation', 'biometricValidation'],
-    sort: '-createdAt'
-  },
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-  'Content-Type': 'application/json',
-  'Authorization': 'Bearer <your_token>'
-}
-
-conn.request("GET", "/v2/app-logins?page=1&populates[]=emailValidation&populates[]=phoneValidation&populates[]=biometricValidation&sort=-createdAt", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/app-logins?page=1&populates[]=emailValidation&populates[]=phoneValidation&populates[]=biometricValidation&sort=-createdAt', [
-  'headers' => [
-    'Content-Type' => 'application/json',
-    'Authorization' => 'Bearer <your_token>',
+```json
+{
+  "page": 1,
+  "populates[]": [
+    "emailValidation",
+    "phoneValidation",
+    "biometricValidation"
   ],
-]);
-
-echo $response->getBody();
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"fmt"
-	"io"
-	"net/http"
-)
-
-func main() {
-	url := "https://api.verifik.co/v2/app-logins?page=1&populates[]=emailValidation&populates[]=phoneValidation&populates[]=biometricValidation&sort=-createdAt"
-
-	req, _ := http.NewRequest("GET", url, nil)
-
-	req.Header.Add("Content-Type", "application/json")
-	req.Header.Add("Authorization", "Bearer <your_token>")
-
-	res, _ := http.DefaultClient.Do(req)
-
-	defer res.Body.Close()
-	body, _ := io.ReadAll(res.Body)
-
-	fmt.Println(string(body))
+  "sort": "-createdAt"
 }
 ```
 
-### Response
+### Sample Responses
 
 #### 200
 
@@ -170,3 +90,13 @@ func main() {
   ]
 }
 ```
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/app-logins
+```
+
+- Query params: `page`, `populates[]`, `sort`, `where-existsemailValidation`, `where-existsphoneValidation`, `where-existsbiometricValidation`, `likename`

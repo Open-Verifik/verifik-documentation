@@ -54,19 +54,9 @@ Document Liveness stops forged or replayed documents **before** you spend downst
 
 ## Deep-dive guides
 
-    }
-      title="Scoring, Calibrations & Forensic Analysis"
-      description="Understand 0–1 liveness probabilities, SOFT/REGULAR/HARD thresholds, decisionConfidence, and opt-in forensicAnalysis reports."
-      link="/resources/document-liveness/scoring-and-forensics"
-      cta="Read scoring guide"
-    />
+    - [Scoring, Calibrations & Forensic Analysis](/resources/document-liveness/scoring-and-forensics): Understand 0–1 liveness probabilities, SOFT/REGULAR/HARD thresholds, decisionConfidence, and opt-in forensicAnalysis reports.
 
-    }
-      title="Capture, Pricing, Sandbox & Reliability"
-      description="Image requirements (8 MB cap), quality warnings, per-plan pricing ($0.04–$0.24/pipeline), Sandbox Mode, 25s fail-fast guarantees, and retention."
-      link="/resources/document-liveness/capture-pricing-and-reliability"
-      cta="Read operational guide"
-    />
+    - [Capture, Pricing, Sandbox & Reliability](/resources/document-liveness/capture-pricing-and-reliability): Image requirements (8 MB cap), quality warnings, per-plan pricing ($0.04–$0.24/pipeline), Sandbox Mode, 25s fail-fast guarantees, and retention.
 
 ## API reference
 
@@ -77,47 +67,17 @@ Document Liveness stops forged or replayed documents **before** you spend downst
 | `https://api.verifik.co/v2/document-liveness` | `GET` | List and filter your tenant's Document Liveness validations with pagination |
 | `https://api.verifik.co/v2/document-liveness/{id}` | `DELETE` | Delete a Document Liveness record and purge its stored image from object storage |
 
-    }
-      title="The Document Liveness Object"
-      description="Complete field-by-field reference for scores, probabilities, calibrations, quality warnings, confidence, and forensicAnalysis."
-      link="/resources/the-document-liveness-object"
-      cta="View object schema"
-    />
+    - [The Document Liveness Object](/resources/the-document-liveness-object): Complete field-by-field reference for scores, probabilities, calibrations, quality warnings, confidence, and forensicAnalysis.
 
-    }
-      title="Create a Validation"
-      description="Run a live or sandbox liveness check with cURL, Node.js, Python, PHP, and Go examples plus full error codes."
-      link="/resources/create-a-document-liveness"
-      cta="Create a validation"
-    />
+    - [Create a Validation](/resources/create-a-document-liveness): Run a live or sandbox liveness check with cURL, Node.js, Python, PHP, and Go examples plus full error codes.
 
-    }
-      title="Retrieve a Validation"
-      description="Fetch an individual validation by 24-character ID with tenant scoping and time-limited presigned image URLs."
-      link="/resources/retrieve-a-document-liveness"
-      cta="Retrieve a validation"
-    />
+    - [Retrieve a Validation](/resources/retrieve-a-document-liveness): Fetch an individual validation by 24-character ID with tenant scoping and time-limited presigned image URLs.
 
-    }
-      title="List All Validations"
-      description="Query historical validations with pagination, status/verdict filters, and optional relationship population."
-      link="/resources/list-all-document-liveness"
-      cta="List validations"
-    />
+    - [List All Validations](/resources/list-all-document-liveness): Query historical validations with pagination, status/verdict filters, and optional relationship population.
 
-    }
-      title="Delete a Validation"
-      description="Permanently delete a record and automatically remove any saved document image from private storage."
-      link="/resources/delete-a-document-liveness"
-      cta="Delete a validation"
-    />
+    - [Delete a Validation](/resources/delete-a-document-liveness): Permanently delete a record and automatically remove any saved document image from private storage.
 
-    }
-      title="Use with Verifik MCP"
-      description="Inspect document-liveness inputs and your account-specific plan pricing safely via verifik_get_feature before calling."
-      link="/ai/mcp"
-      cta="Connect MCP"
-    />
+    - [Use with Verifik MCP](/ai/mcp): Inspect document-liveness inputs and your account-specific plan pricing safely via verifik_get_feature before calling.
 
 ## Real response snapshot
 

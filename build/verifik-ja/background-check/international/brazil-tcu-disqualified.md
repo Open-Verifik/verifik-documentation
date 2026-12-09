@@ -3,107 +3,41 @@
 > ブラジル TCU の公職欠格者一覧を照合します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/background-check/international/brazil-tcu-disqualified/
 
-ブラジル TCU の公職欠格者一覧を照合します。
-
-## 応答に含まれる項目
-
-- `foundInBrTcuDisqualified`
-- 一致時の `details`
-- `fullName`
-
-## 用途
-
-- 支払いや受付の前に照合します。
-- false のフラグをきれいな 200 として扱います。
-- 名前、または文書種別と番号を送ります。
-
----
-
-## API リファレンス
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/br/tcu-disqualified
-```
+**GET** `https://api.verifik.co/v2/br/tcu-disqualified`
 
-一致すると `foundInBrTcuDisqualified` は true で `details` が埋まります。一覧に無い対象は HTTP 200 で `foundInBrTcuDisqualified` は false、`details` は空です。
+一致すると foundInBrTcuDisqualified は true で details が埋まります。一覧に無い対象は HTTP 200 で foundInBrTcuDisqualified は false、details は空です。
 
 ### Headers
 
-| 名前 | 値 | 説明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | リクエスト形式 |
-| Accept | `application/json` | レスポンス形式 |
-| Authorization | `Bearer <token>` | クライアント JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 名前 | 型 | 必須 | 例 | 説明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | string | **条件付き** | `SAMPLE NAME` | 名前。ウォレット一覧なら住所。これだけで足ります。 |
-| `documentType` | string | **条件付き** | `CPF` | `fullName` を省くと `documentNumber` とセットで必須です。氏名のない CPF は `dateOfBirth` も必要です。 |
-| `documentNumber` | string | **条件付き** | `12345678901` | `fullName` を省くとき `documentType` と一緒に送る 5文字以上の識別子。 |
-| `dateOfBirth` | string | **条件付き** | `1990-01-15` | `fullName` を省き CPF、CI、CCPA、DUI、CCUY のとき必須です。 |
+| `fullName` | `string` | Conditional | — | 名前。ウォレット一覧なら住所。これだけで足ります。 Example: `SAMPLE NAME`. |
+| `documentType` | `string` | Conditional | — | fullName を省くと documentNumber とセットで必須です。氏名のない CPF は dateOfBirth も必要です。 |
+| `documentNumber` | `string` | Conditional | — | fullName を省くとき documentType と一緒に送る 5文字以上の識別子。 Example: `12345678901`. |
+| `dateOfBirth` | `string` | Conditional | — | fullName を省き CPF、CI、CCPA、DUI、CCUY のとき必須です。 Example: `1990-01-15`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/br/tcu-disqualified",
-  params: {
-    fullName: "SAMPLE NAME",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "fullName": "SAMPLE NAME",
+  "documentType": "CPF",
+  "documentNumber": "12345678901",
+  "dateOfBirth": "1990-01-15"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/br/tcu-disqualified"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "fullName": "SAMPLE NAME",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/br/tcu-disqualified?fullName=SAMPLE%20NAME" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (レコードあり)
 
@@ -166,7 +100,23 @@ curl -X GET "https://api.verifik.co/v2/br/tcu-disqualified?fullName=SAMPLE%20NAM
 }
 ```
 
+ブラジル TCU の公職欠格者一覧を照合します。
+
+## 応答に含まれる項目
+
+- `foundInBrTcuDisqualified`
+- 一致時の `details`
+- `fullName`
+
+## 用途
+
+- 支払いや受付の前に照合します。
+- false のフラグをきれいな 200 として扱います。
+- 名前、または文書種別と番号を送ります。
+
 ---
+
+## API リファレンス
 
 ### 注意
 
@@ -188,3 +138,13 @@ curl -X GET "https://api.verifik.co/v2/br/tcu-disqualified?fullName=SAMPLE%20NAM
 | 不明な値 | `fullName: "CLEAN SAMPLE"` | 単に無ければ foundInBrTcuDisqualified が false の 200。 |
 
 401 when the bearer token is missing or rejected.
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/br/tcu-disqualified
+```
+
+- Query params: `fullName`, `documentType`, `documentNumber`, `dateOfBirth`

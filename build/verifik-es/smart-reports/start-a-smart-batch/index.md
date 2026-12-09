@@ -1,134 +1,36 @@
 # Iniciar un Smart Batch
 
 > Valida permisos de cuenta y pasa un Smart Batch en estado draft, pending o cancelled a processing.
-
 > Canonical docs: https://docs.verifik.co/verifik-es/smart-reports/start-a-smart-batch/
-Inicia la ejecución de un `SmartBatch` existente. El lote debe encontrarse actualmente en estado `"draft"`, `"pending"` o `"cancelled"`; cualquier otro estado falla con `400 BadRequest` (`batch_not_in_startable_state`).
-
-Antes de iniciar, el servidor valida que cada paso habilitado en la `BatchConfiguration` vinculada esté autorizado en tu cuenta de cliente (`409 endpoints_not_in_account` si falta alguna funcionalidad), establece `status: "processing"` y `startedAt`, y devuelve el `SmartBatch` actualizado.
 
 ### Endpoint
 
-```text
-POST https://api.verifik.co/v2/smart-batches/{id}/start
-```
+**POST** `https://api.verifik.co/v2/smart-batches/{id}/start`
 
-Este endpoint también es accesible a través del proxy de Smart-Agent en `https://ai.verifik.co/v2/smart-batches/{id}/start` usando tu propio encabezado `Authorization: Bearer ` por cliente. La ejecución compartida x402 está bloqueada con `403 Forbidden`.
+Este endpoint también es accesible a través del proxy de Smart-Agent en https://ai.verifik.co/v2/smart-batches/{id}/start usando tu propio encabezado Authorization: Bearer  por cliente. La ejecución compartida x402 está bloqueada con 403 Forbidden.
 
-### Encabezados
+### Headers
 
-| Nombre          | Valor                  | Descripción                                         |
-| --------------- | ---------------------- | --------------------------------------------------- |
-| `Content-Type`  | `application/json`     | Formato de carga útil de la solicitud.              |
-| `Authorization` | `Bearer ` | JWT delimitado al cliente (`authUser.clientId`).    |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-### Parámetros
+### Path Parameters
 
-| Nombre | Tipo   | Requerido | Descripción                           |
-| ------ | ------ | --------- | ------------------------------------- |
-| `id`   | string | Sí        | ObjectId de `SmartBatch` a iniciar.   |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | ObjectId de SmartBatch a iniciar. |
 
-### Solicitud
+### Example Path Parameters
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-  const { data } = await axios.post(
-    `https://api.verifik.co/v2/smart-batches/${batchId}/start`,
-    {},
-    {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-    }
-  );
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches/" . $batchId . "/start");
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, "{}");
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-batch_id = "6801a2b3c4d5e6f7a8b9c0d3"
-url = f"https://api.verifik.co/v2/smart-batches/{batch_id}/start"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-response = requests.post(url, json={}, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	batchID := "6801a2b3c4d5e6f7a8b9c0d3"
-
-	req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/smart-batches/"+batchID+"/start", bytes.NewReader([]byte("{}")))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/start" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200 OK
 
@@ -203,32 +105,9 @@ curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/s
 }
 ```
 
-#### 409 (Permisos faltantes)
+Inicia la ejecución de un `SmartBatch` existente. El lote debe encontrarse actualmente en estado `"draft"`, `"pending"` o `"cancelled"`; cualquier otro estado falla con `400 BadRequest` (`batch_not_in_startable_state`).
 
-```json
-{
-  "message": "endpoints_not_in_account co-cedula",
-  "code": "Conflict"
-}
-```
-
-#### 409 (MissingParameter)
-
-```json
-{
-  "message": "\"id\" is required",
-  "code": "MissingParameter"
-}
-```
-
-#### 422
-
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+Antes de iniciar, el servidor valida que cada paso habilitado en la `BatchConfiguration` vinculada esté autorizado en tu cuenta de cliente (`409 endpoints_not_in_account` si falta alguna funcionalidad), establece `status: "processing"` y `startedAt`, y devuelve el `SmartBatch` actualizado.
 
 ### Notas
 
@@ -244,3 +123,13 @@ curl -X POST "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/s
 - [Ejecutar un Smart Report](/verifik-es/smart-reports/run-a-smart-report)
 - [Estimar costo de Smart Batch](/verifik-es/smart-reports/estimate-smart-batch-cost)
 - [Obtener progreso de Smart Batch](/verifik-es/smart-reports/get-smart-batch-progress)
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/smart-batches/{id}/start
+```
+
+- Path params: `id`

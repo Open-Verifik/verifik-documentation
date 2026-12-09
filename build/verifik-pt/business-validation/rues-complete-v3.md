@@ -3,32 +3,30 @@
 > Consulta completa ao RUES (Colômbia) por NIT e categoria. GET /v3/co/rues-complete.
 > Canonical docs: https://docs.verifik.co/verifik-pt/business-validation/rues-complete-v3/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v3/co/rues-complete`
+
+Mesmo caminho no app: GET https://verifik.app/v3/co/rues-complete
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Deve ser NIT. |
+| `documentNumber` | `string` | Yes | — | NIT; caracteres não alfanuméricos são removidos no servidor. |
+| `category` | `string` | Yes | — | Obrigatória. RM, PROP, RUNEOL, RNT, ESAL, RESAL, JUEGOS, EXTRANJERAS. |
+
 Este endpoint retorna o **dossiê completo** do registro **RUES** (*Registro Único Empresarial y Social*) para um **NIT** e uma **linha de registro** (`category`). Para um **resumo** mais leve, use **`GET /v3/co/rues`** (documentação em inglês: [Colombia RUES (v3)](https://docs.verifik.co/business-validation/colombia-rues-v3)).
 
 ## Referência da API
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v3/co/rues-complete
-```
-
-Mesmo caminho no app: `GET https://verifik.app/v3/co/rues-complete`
-
-### Cabeçalhos
-
-| Nome | Valor |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parâmetros
-
-| Nome | Tipo | Obrigatório | Descrição |
-| --- | --- | --- | --- |
-| `documentType` | string | Sim | Deve ser **`NIT`**. |
-| `documentNumber` | string | Sim | NIT; caracteres não alfanuméricos são removidos no servidor. |
-| `category` | string | Sim | Obrigatória. **`RM`**, **`PROP`**, **`RUNEOL`**, **`RNT`**, **`ESAL`**, **`RESAL`**, **`JUEGOS`**, **`EXTRANJERAS`**. |
 
 ### Notas
 
@@ -67,3 +65,13 @@ params = {"documentType": "NIT", "documentNumber": "1121329661", "category": "RM
 r = requests.get(url, headers=headers, params=params)
 print(r.json())
 ```
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/co/rues-complete
+```
+
+- Query params: `documentType`, `documentNumber`, `category`

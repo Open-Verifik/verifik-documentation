@@ -3,101 +3,73 @@
 > Lista procesos judiciales en Colombia por CC o NIT (Rama Judicial).
 > Canonical docs: https://docs.verifik.co/verifik-es/legal/procesos-judiciales-colombianos/
 
-Este endpoint devuelve un **listado de procesos judiciales** asociados a una persona (**CC**) o empresa (**NIT**). Incluye fechas, despacho, departamento, sujetos procesales y **paginación** cuando aplica.
-
-## Referencia de API
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/rama/procesos
-```
+**GET** `https://api.verifik.co/v2/co/rama/procesos`
 
-Envía **`documentType`** y **`documentNumber`** en la **query**.
+Envía documentType y documentNumber en la query.
 
-**Limitación:** la consulta en la Rama Judicial se basa en **coincidencia por nombre** vinculada al documento; no hay garantía del 100% de éxito en todos los casos.
+### Headers
 
-### Encabezados
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| Nombre        | Valor              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+### Query Parameters
 
-### Parámetros
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | CC o NIT. |
+| `documentNumber` | `string` | Yes | — | Número de documento o NIT. Example: `123456789`. |
 
-| Nombre             | Tipo   | Requerido | Descripción                                                                 |
-| ------------------ | ------ | --------- | --------------------------------------------------------------------------- |
-| `documentType`     | string | Sí        | `CC` o `NIT`.                                                               |
-| `documentNumber`   | string | Sí        | Número de documento o NIT.                                                    |
+### Example Query
 
-### Solicitud
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/rama/procesos", {
-	params: { documentType: "CC", documentNumber: "123456789" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/rama/procesos"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
 ```json
 {
-	"data": {
-		"consultedSubject": "MATEO VERIFIK",
-		"documentNumber": "123456789",
-		"documentType": "CC",
-		"list": [
-			{
-				"idProceso": "123456789",
-				"idConexion": "262",
-				"llaveProceso": "110014003XXXXXXXXX",
-				"fechaProceso": "2007-09-21T00:00:00",
-				"fechaUltimaActuacion": "2010-11-27T00:00:00",
-				"despacho": "JUZGADO XXX CIVIL MUNICIPAL DE BOGOTÁ ",
-				"departamento": "BOGOTÁ",
-				"sujetosProcesales": [
-					"Demandante: XXXXXX  XXXXX XXXX ",
-					"Demandado: XXXX XXXX XXXX XXXX "
-				],
-				"esPrivado": false
-			}
-		],
-		"pagination": {
-			"records": "21",
-			"recordsPerPage": "20",
-			"pages": "2",
-			"page": "1"
-		}
-	},
-	"signature": {
-		"dateTime": "March 3, 2022 3:55 PM",
-		"message": "Certified by Verifik.co"
-	},
-	"id": "ABC12"
+  "data": {
+    "consultedSubject": "MATEO VERIFIK",
+    "documentNumber": "123456789",
+    "documentType": "CC",
+    "list": [
+      {
+        "idProceso": "123456789",
+        "idConexion": "262",
+        "llaveProceso": "110014003XXXXXXXXX",
+        "fechaProceso": "2007-09-21T00:00:00",
+        "fechaUltimaActuacion": "2010-11-27T00:00:00",
+        "despacho": "JUZGADO XXX CIVIL MUNICIPAL DE BOGOTÁ ",
+        "departamento": "BOGOTÁ",
+        "sujetosProcesales": [
+          "Demandante: XXXXXX  XXXXX XXXX ",
+          "Demandado: XXXX XXXX XXXX XXXX "
+        ],
+        "esPrivado": false
+      }
+    ],
+    "pagination": {
+      "records": "21",
+      "recordsPerPage": "20",
+      "pages": "2",
+      "page": "1"
+    }
+  },
+  "signature": {
+    "dateTime": "March 3, 2022 3:55 PM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "ABC12"
 }
 ```
 
@@ -105,23 +77,23 @@ print(r.json())
 
 ```json
 {
-	"data": {
-		"consultedSubject": "MATEO VERIFIK",
-		"documentNumber": "123456789",
-		"documentType": "CC",
-		"list": [],
-		"pagination": {
-			"records": "0",
-			"recordsPerPage": "20",
-			"pages": "0",
-			"page": "1"
-		}
-	},
-	"signature": {
-		"dateTime": "August 31, 2022 3:31 PM",
-		"message": "Certified by Verifik.co"
-	},
-	"id": "XYZ99"
+  "data": {
+    "consultedSubject": "MATEO VERIFIK",
+    "documentNumber": "123456789",
+    "documentType": "CC",
+    "list": [],
+    "pagination": {
+      "records": "0",
+      "recordsPerPage": "20",
+      "pages": "0",
+      "page": "1"
+    }
+  },
+  "signature": {
+    "dateTime": "August 31, 2022 3:31 PM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "XYZ99"
 }
 ```
 
@@ -129,8 +101,8 @@ print(r.json())
 
 ```json
 {
-	"code": "NotFound",
-	"message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -138,10 +110,12 @@ print(r.json())
 
 ```json
 {
-	"code": "MissingParameter",
-	"message": "Error de validación (parámetro faltante o documentType distinto de CC o NIT)."
+  "code": "MissingParameter",
+  "message": "Error de validación (parámetro faltante o documentType distinto de CC o NIT)."
 }
 ```
+
+Este endpoint devuelve un **listado de procesos judiciales** asociados a una persona (**CC**) o empresa (**NIT**). Incluye fechas, despacho, departamento, sujetos procesales y **paginación** cuando aplica.
 
 ## Características
 
@@ -158,3 +132,13 @@ print(r.json())
 
 - Solo **`CC`** y **`NIT`** son válidos como **`documentType`**.
 - La fuente puede devolver **lista vacía** o no coincidencias pese a datos válidos.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/rama/procesos
+```
+
+- Query params: `documentType`, `documentNumber`

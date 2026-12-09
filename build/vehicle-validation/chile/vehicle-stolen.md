@@ -3,66 +3,34 @@
 > Query whether a Chilean vehicle has an active stolen or theft report (encargo por robo o hurto).
 > Canonical docs: https://docs.verifik.co/vehicle-validation/chile/vehicle-stolen/
 
-Check whether a Chilean vehicle has an active **stolen or theft report** (*encargo por robo o hurto*).
-
-Returns a signed payload when the lookup succeeds:
-
-- **`plate`** — Chilean license plate (Patente), **4–7** alphanumeric characters
-- **`hasTheftReport`** — `true` when there is an active theft report; `false` otherwise
-- **`description`** — status text (e.g. `NO REGISTRA ENCARGO Vigentes`)
-- **`theftReport`** — report object: **`typeCode`**, **`plateOriginal`**, **`plateFormatted`**, **`reportDate`**, **`partiallyResolved`**, **`items`**
-- **`items[]`** — stolen parts: **`name`**, **`description`**, **`serial`**, **`resolvedDate`**, **`delivered`**, **`deliveryDate`**, **`type`**
-- **Signed** Verifik response
-
-Use for **insurance underwriting**, **fleet onboarding**, and **asset due diligence** before registering or financing a Chilean vehicle.
-
 ### Endpoint
 
-```
-GET v2/cl/vehicle-stolen
-```
+**GET** `https://api.verifik.co/v2/cl/vehicle-stolen`
 
-Typical fields: **`plate`**, **`hasTheftReport`**, **`description`**, and nested **`theftReport`**. A vehicle with no active encargo still returns **HTTP 200**.
+Typical fields: plate, hasTheftReport, description, and nested theftReport. A vehicle with no active encargo still returns HTTP 200.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `plate` | string | **Yes** | Chilean license plate (Patente), 4–7 alphanumeric characters. | `PTKX93` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Chilean license plate (Patente), 4–7 alphanumeric characters. Example: `PTKX93`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-const { data } = await axios.get("https://api.verifik.co/v2/cl/vehicle-stolen", {
-  params: { plate: "PTKX93" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "PTKX93"
+}
 ```
 
-#### Python
-
-```python
-url = "https://api.verifik.co/v2/cl/vehicle-stolen"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "PTKX93"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200 No active report
 
@@ -149,9 +117,32 @@ print(r.json())
 }
 ```
 
+Check whether a Chilean vehicle has an active **stolen or theft report** (*encargo por robo o hurto*).
+
+Returns a signed payload when the lookup succeeds:
+
+- **`plate`** — Chilean license plate (Patente), **4–7** alphanumeric characters
+- **`hasTheftReport`** — `true` when there is an active theft report; `false` otherwise
+- **`description`** — status text (e.g. `NO REGISTRA ENCARGO Vigentes`)
+- **`theftReport`** — report object: **`typeCode`**, **`plateOriginal`**, **`plateFormatted`**, **`reportDate`**, **`partiallyResolved`**, **`items`**
+- **`items[]`** — stolen parts: **`name`**, **`description`**, **`serial`**, **`resolvedDate`**, **`delivered`**, **`deliveryDate`**, **`type`**
+- **Signed** Verifik response
+
+Use for **insurance underwriting**, **fleet onboarding**, and **asset due diligence** before registering or financing a Chilean vehicle.
+
 ### Notes
 
 - **No active theft report** returns **HTTP 200** with **`hasTheftReport: false`** — not a 404.
 - **Sandbox mode:** plate **`PTKX93`** returns a stable no-encargo profile; **`NG8245`** returns a stolen-report profile.
 - Invalid plate format returns **409** `invalid_plate_format`.
 - Registry **availability** is environment-dependent; outages may return **409** timeout errors.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/vehicle-stolen
+```
+
+- Query params: `plate`

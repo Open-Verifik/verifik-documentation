@@ -3,98 +3,37 @@
 > Screen a person or organization against the UK Proscribed Terrorist Groups or Organizations published by the UK Home Office.
 > Canonical docs: https://docs.verifik.co/background-check/international/uk-proscribed-terrorists/
 
-Screen a person or organization against the **UK Proscribed Terrorist Groups or Organizations**. The UK Home Office publishes this list for the United Kingdom.
-
-The Home Office publishes organizations proscribed under UK terrorism legislation. Membership of, and support for, a proscribed organization are criminal offences.
-
-Send `fullName`, `documentNumber`, or both. At least one of the two is required. The response sets `foundInUkProscribedTerrorists` to `true` when the query matches a published record and to `false` when it does not. On a match, `details` includes the designated name, the authority, the designation date, aliases when the source provides them, and remarks. Use the result in KYC, AML/CFT, vendor onboarding, and payment screening. Review every match before you rely on it. This call does not replace the official list and it is not a legal determination.
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/uk-proscribed-terrorists
-```
+**GET** `https://api.verifik.co/v2/uk-proscribed-terrorists`
 
-A successful response returns `data.fullName`, `data.firstName` and `data.lastName` when the source record splits the name, `data.documentNumber` when you sent one, `data.foundInUkProscribedTerrorists`, and `data.details`. On a match, `details` includes the designated name, the authority, the designation date, aliases when the source provides them, and remarks. The `signature` object includes `dateTime` and the message `Certified by Verifik.co`. When `foundInUkProscribedTerrorists` is `false`, `details` is an empty object.
+A successful response returns data.fullName, data.firstName and data.lastName when the source record splits the name, data.documentNumber when you sent one, data.foundInUkProscribedTerrorists, and data.details. On a match, details includes the designated name, the authority, the designation date, aliases when the source provides them,…
 
 ### Headers
 
-| Name          | Value              | Description     |
-| ------------- | ------------------ | --------------- |
-| Content-Type  | `application/json` | Request format  |
-| Accept        | `application/json` | Response format |
-| Authorization | `Bearer <token>`   | Verifik JWT     |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Parameter        | Type   | Required    | Example                  | Description                                                                                                            |
-| ---------------- | ------ | ----------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| `fullName`       | string | Conditional | `SAMPLE DESIGNATED NAME` | Full legal name of the person, or the registered name of the organization. Required when `documentNumber` is not sent. |
-| `documentNumber` | string | Conditional | `A1234567`               | Identification number or corporate registration number, without spaces. Required when `fullName` is not sent.          |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `fullName` | `string` | Conditional | — | Full legal name of the person, or the registered name of the organization. Required when documentNumber is not sent. Example: `SAMPLE DESIGNATED NAME`. |
+| `documentNumber` | `string` | Conditional | — | Identification number or corporate registration number, without spaces. Required when fullName is not sent. Example: `A1234567`. |
 
-### Use Cases
+### Example Query
 
-- **Terrorist-designation screening:** Check parties against this published designation list.
-- **CFT controls:** Use the result in payment screening and counter-terrorist financing reviews.
-- **Escalation:** Route a match to compliance review before you proceed.
-
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/uk-proscribed-terrorists",
-  params: {
-    fullName: "SAMPLE DESIGNATED NAME",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "fullName": "SAMPLE DESIGNATED NAME",
+  "documentNumber": "A1234567"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/uk-proscribed-terrorists"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "fullName": "SAMPLE DESIGNATED NAME",
-}
-
-response = requests.get(url, headers=headers, params=params)
-response.raise_for_status()
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/uk-proscribed-terrorists?fullName=SAMPLE%20DESIGNATED%20NAME" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-### Response
+### Sample Responses
 
 #### 200 (Match)
 
@@ -152,6 +91,20 @@ curl -X GET "https://api.verifik.co/v2/uk-proscribed-terrorists?fullName=SAMPLE%
 }
 ```
 
+Screen a person or organization against the **UK Proscribed Terrorist Groups or Organizations**. The UK Home Office publishes this list for the United Kingdom.
+
+The Home Office publishes organizations proscribed under UK terrorism legislation. Membership of, and support for, a proscribed organization are criminal offences.
+
+Send `fullName`, `documentNumber`, or both. At least one of the two is required. The response sets `foundInUkProscribedTerrorists` to `true` when the query matches a published record and to `false` when it does not. On a match, `details` includes the designated name, the authority, the designation date, aliases when the source provides them, and remarks. Use the result in KYC, AML/CFT, vendor onboarding, and payment screening. Review every match before you rely on it. This call does not replace the official list and it is not a legal determination.
+
+## API Reference
+
+### Use Cases
+
+- **Terrorist-designation screening:** Check parties against this published designation list.
+- **CFT controls:** Use the result in payment screening and counter-terrorist financing reviews.
+- **Escalation:** Route a match to compliance review before you proceed.
+
 ### Notes
 
 - Send `fullName` or `documentNumber`. At least one is required. If both are missing, the API returns HTTP 409 with code `MissingParameter` and the message `Either fullName or documentNumber must be provided`.
@@ -160,3 +113,13 @@ curl -X GET "https://api.verifik.co/v2/uk-proscribed-terrorists?fullName=SAMPLE%
 - A match is a screening result for compliance review. It is not a legal determination and it does not replace the official source.
 - Authenticate with a Bearer JWT in the `Authorization` header. Create or renew the JWT with the [authentication API](/authentication/renew-your-token-jwt).
 - The result reflects the list at the time of the call. Run a new request when you need a later result.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/uk-proscribed-terrorists
+```
+
+- Query params: `fullName`, `documentNumber`

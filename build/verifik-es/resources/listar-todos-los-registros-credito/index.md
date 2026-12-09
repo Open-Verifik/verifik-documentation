@@ -1,163 +1,46 @@
 # Listar Todos los Registros de Crédito
 
 > Recupera una lista de todos los registros de crédito con filtrado y paginación opcionales
-
 > Canonical docs: https://docs.verifik.co/verifik-es/resources/listar-todos-los-registros-credito/
+
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/credits`
 
 Recupera una lista de registros de Crédito en el sistema de Verifik. Este endpoint devuelve un array de objetos de crédito, cada uno conteniendo información detallada sobre transacciones de crédito, saldos y cuentas de cliente asociadas.
 
-### Encabezados
+### Headers
 
-#### Content-Type
-Tipo: String
-Requerido: Sí
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-`application/json`
+### Query Parameters
 
-#### Authorization
-Tipo: String
-Requerido: Sí
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `page` | `Number` | No | — | Requerido: No Especifica el número de página para la paginación, comenzando desde 1. |
+| `perPage` | `Number` | No | — | Requerido: No Define el número de elementos por página para la paginación. Example: `20`. |
+| `populates[]` | `String` | No | — | Requerido: No Rellena el campo especificado, transformando referencias por id en objetos completos. Opciones disponibles: client, superAdmin |
+| `wherestatus` | `String` | No | — | Requerido: No Condición where para filtrar por estado. Opciones: approved, pending, failed, postPaid Values: `approved`, `pending`, `failed`, `postPaid`. |
+| `wherecategory` | `String` | No | — | Requerido: No Condición where para filtrar por categoría. Opciones: purchase, usage Values: `purchase`, `usage`. |
 
-`Bearer <token>`
+### Example Query
 
-### Parámetros
-
-#### `page`
-Tipo: Number
-Requerido: No
-
-Especifica el número de página para la paginación, comenzando desde 1.
-
-#### `perPage`
-Tipo: Number
-Requerido: No
-
-Define el número de elementos por página para la paginación.
-
-#### `populates[]`
-Tipo: String
-Requerido: No
-
-Rellena el campo especificado, transformando referencias por id en objetos completos. Opciones disponibles: `client`, `superAdmin`
-
-#### `where_status`
-Tipo: String
-Requerido: No
-
-Condición where para filtrar por estado. Opciones: `approved`, `pending`, `failed`, `postPaid`
-
-#### `where_category`
-Tipo: String
-Requerido: No
-
-Condición where para filtrar por categoría. Opciones: `purchase`, `usage`
-
-#### `where_client`
-Tipo: String
-Requerido: No
-
-Filtrar por ID de cliente específico
-
-### Solicitud
-
-#### Node.js
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/credits',
-  params: {
-    page: 1,
-    perPage: 20,
-    "populates[]": ["client"],
-    where_status: "approved",
-    where_category: "purchase"
-  },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'jwt <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "JWT token"
-}
-
-conn.request("GET", "/v2/credits?page=1&perPage=20&populates[]=client&where_status=approved&where_category=purchase", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/credits?page=1&perPage=20&populates[]=client&where_status=approved&where_category=purchase', [
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'JWT token',
+```json
+{
+  "page": 1,
+  "perPage": 20,
+  "populates[]": [
+    "client"
   ],
-]);
-
-echo $response->getBody();
-```
-
-#### Go
-
-```go
-package main
-
-import (
-  "fmt"
-  "net/http"
-  "io/ioutil"
-)
-
-func main() {
-  url := "https://api.verifik.co/v2/credits?page=1&perPage=20&populates[]=client&where_status=approved&where_category=purchase"
-
-  req, _ := http.NewRequest("GET", url, nil)
-
-  req.Header.Add("Accept", "application/json")
-  req.Header.Add("Authorization", "JWT token")
-
-  res, _ := http.DefaultClient.Do(req)
-
-  defer res.Body.Close()
-  body, _ := ioutil.ReadAll(res.Body)
-
-  fmt.Println(string(body))
+  "where_status": "approved",
+  "where_category": "purchase"
 }
 ```
 
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -179,7 +62,7 @@ func main() {
       "transactionId": "txn_123456789",
       "paymentMethod": "credit_card",
       "currency": "USD",
-      "exchangeRate": 1.0,
+      "exchangeRate": 1,
       "createdAt": "2024-01-15T10:30:00Z",
       "updatedAt": "2024-01-15T10:30:00Z"
     }
@@ -202,3 +85,13 @@ func main() {
   "code": "INVALID_PARAMETERS"
 }
 ```
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/credits
+```
+
+- Query params: `page`, `perPage`, `populates[]`, `wherestatus`, `wherecategory`

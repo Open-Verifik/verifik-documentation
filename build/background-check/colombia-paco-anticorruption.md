@@ -3,107 +3,37 @@
 > Check consolidated integrity records, SIRI disciplinary sanctions, fiscal liabilities, and SECOP public contract penalties via the official Colombian anti-corruption portal.
 > Canonical docs: https://docs.verifik.co/background-check/colombia-paco-anticorruption/
 
-The **Portal Anticorrupción de Colombia (PACO)** is the national transparency observatory and integrity clearinghouse managed by the **Secretaría de Transparencia de la Presidencia de la República**.
-
-PACO unifies and cross-references data across Colombia's primary oversight bodies:
-1. **SIRI (Sistema de Información de Registro de Inhabilidades y Sanciones)**: Disciplinary disqualifications and sanctions registered by the competent disciplinary authority.
-2. **Boletín de Responsables Fiscales**: Unresolved fiscal liability rulings issued by the Contraloría General de la República.
-3. **SECOP I, SECOP II & Tienda Virtual**: Administrative contract breach fines, forfeiture declarations, and procurement disqualifications (*inhabilidades para contratar con el Estado*).
-4. **Historical Public Contracting History**: Volume and total contract values executed across municipal, departmental, and national public entities.
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/paco
-```
+**GET** `https://api.verifik.co/v2/co/paco`
 
-*Alias route:* `GET https://api.verifik.co/v2/co/anticorruption`
+*Alias route:* GET https://api.verifik.co/v2/co/anticorruption
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Parameter | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Yes** | Document or tax number (NIT or CC without spaces or hyphens). E.g. `900123456` or `75086330`. |
-| `documentType` | string | No | Document type: `CC` (default), `CE`, `NIT`, `TI`, `PAS`. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Yes | — | Document or tax number (NIT or CC without spaces or hyphens). E.g. 900123456 or 75086330. |
+| `documentType` | `string` | No | — | Document type: CC (default), CE, NIT, TI, PAS. |
 
-### Use Cases
+### Example Query
 
-- **Third-Party & Vendor Due Diligence:** Screen prospective suppliers and contractors against government-wide debarment lists before issuing contracts.
-- **M&A and Joint Ventures:** Perform statutory compliance audits on target entities and executive leadership in Colombia.
-- **Public Procurement Compliance:** Verify legal capacity (*habilidad contractual*) to avoid entering into legally void public contracts under Law 80 of 1993 and Law 1474 of 2011 (Anti-Corruption Statute).
-
----
-
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/paco",
-  params: {
-    documentType: "NIT",
-    documentNumber: "900123456",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "NIT",
+  "documentNumber": "900123456"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-import json
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>"
-}
-
-conn.request("GET", "/v2/co/paco?documentType=NIT&documentNumber=900123456", headers=headers)
-res = conn.getresponse()
-data = res.read()
-
-print(json.loads(data.decode("utf-8")))
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/paco?documentType=NIT&documentNumber=900123456" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Sanctions / Penalties Detected)
 
@@ -209,6 +139,24 @@ curl -X GET "https://api.verifik.co/v2/co/paco?documentType=NIT&documentNumber=9
 }
 ```
 
+The **Portal Anticorrupción de Colombia (PACO)** is the national transparency observatory and integrity clearinghouse managed by the **Secretaría de Transparencia de la Presidencia de la República**.
+
+PACO unifies and cross-references data across Colombia's primary oversight bodies:
+1. **SIRI (Sistema de Información de Registro de Inhabilidades y Sanciones)**: Disciplinary disqualifications and sanctions registered by the competent disciplinary authority.
+2. **Boletín de Responsables Fiscales**: Unresolved fiscal liability rulings issued by the Contraloría General de la República.
+3. **SECOP I, SECOP II & Tienda Virtual**: Administrative contract breach fines, forfeiture declarations, and procurement disqualifications (*inhabilidades para contratar con el Estado*).
+4. **Historical Public Contracting History**: Volume and total contract values executed across municipal, departmental, and national public entities.
+
+---
+
+## API Reference
+
+### Use Cases
+
+- **Third-Party & Vendor Due Diligence:** Screen prospective suppliers and contractors against government-wide debarment lists before issuing contracts.
+- **M&A and Joint Ventures:** Perform statutory compliance audits on target entities and executive leadership in Colombia.
+- **Public Procurement Compliance:** Verify legal capacity (*habilidad contractual*) to avoid entering into legally void public contracts under Law 80 of 1993 and Law 1474 of 2011 (Anti-Corruption Statute).
+
 ---
 
 ## Sandbox Probes
@@ -220,3 +168,13 @@ Test deterministic behaviors in sandbox environments using these profiles:
 | `900123456` | `NIT` | Corporate contractor profile with 1 fiscal liability and 1 SECOP penalty record (`hasSanctions: true`). |
 | `75086330` | `CC` | Individual contractor profile with active SIRI disciplinary sanction. |
 | `12345678` | `CC` | Clean integrity record (`hasSanctions: false`, `totalSanctions: 0`). |
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/paco
+```
+
+- Query params: `documentNumber`, `documentType`

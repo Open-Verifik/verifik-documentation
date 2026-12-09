@@ -1,56 +1,36 @@
 # Retrieve a Support Ticket
 
 > Retrieve a specific support ticket using its unique identifier
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/retrieve-a-support-ticket/
+
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/support-tickets/{id}`
 
 This endpoint allows you to retrieve a specific support ticket by its unique identifier, including all its threads and attachments.
 
-#### headers
+### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-#### path parameters
+### Path Parameters
 
-#### `id`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Unique id path parameter. |
 
-**Type:** string
-**Required:** Yes
+### Example Path Parameters
 
-The unique identifier of the support ticket to retrieve.
-
-### Request Example
-
-#### Node.js
-
-```javascript
-const axios = require("axios");
-
-const config = {
-  method: "get",
-  url: "https://api.verifik.co/v2/support-tickets/support_ticket_123456789",
-  headers: {
-    "Content-Type": "application/json",
-    "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-  }
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
+```json
+{
+  "id": "support_ticket_123456789"
+}
 ```
 
-### Response Example
+### Sample Responses
 
 #### 200 OK
 
@@ -88,7 +68,11 @@ axios.request(config)
         "type": "text/plain"
       }
     ],
-    "tags": ["api", "authentication", "biometric"],
+    "tags": [
+      "api",
+      "authentication",
+      "biometric"
+    ],
     "resolution": null,
     "createdAt": "2024-01-15T10:30:00Z",
     "updatedAt": "2024-01-15T11:00:00Z",
@@ -97,11 +81,12 @@ axios.request(config)
 }
 ```
 
-## Error Responses
+일반 텍스트 Markdown 레퍼런스
 
-```json
-{
-  "error": "Support ticket not found",
-  "message": "SUPPORT_TICKET_NOT_FOUND"
-}
+### Endpoint
+
 ```
+GET https://api.verifik.co/v2/support-tickets/{id}
+```
+
+- Path params: `id`

@@ -3,40 +3,67 @@ id: kansas-driver-license
 title: 美国 — 堪萨斯驾照
 description: GET /v2/usa/kansas/driver-license。查询堪萨斯驾照状态。
 slug: /driver-validation/kansas-driver-license
+hide_table_of_contents: true
 ---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # 堪萨斯驾照
 
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/usa/kansas/driver-license"
+	title="美国 — 堪萨斯驾照"
+	summary="GET /v2/usa/kansas/driver-license。查询堪萨斯驾照状态。"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "堪萨斯驾照号码。",
+			"example": "K12345678"
+		},
+		{
+			"name": "dateOfBirth",
+			"type": "string",
+			"required": true,
+			"description": "出生日期，格式为 DD/MM/YYYY。",
+			"example": "29/01/1974"
+		},
+		{
+			"name": "firstName",
+			"type": "string",
+			"required": true,
+			"description": "持证人名字。",
+			"example": "MATEO"
+		},
+		{
+			"name": "lastName",
+			"type": "string",
+			"required": true,
+			"description": "持证人姓氏。",
+			"example": "VERIFIK"
+		}
+	]}
+	sampleQuery={{"documentNumber":"K12345678","dateOfBirth":"29/01/1974","firstName":"MATEO","lastName":"VERIFIK"}}
+/>
+
 使用持证人的身份证明信息，查询堪萨斯州驾照的**状态、有效期、限制、背书和指定信息**。
-
-### 接口地址
-
-```
-GET https://api.verifik.co/v2/usa/kansas/driver-license
-```
-
-### 请求头
-
-| 名称 | 值 |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### 参数
-
-| 名称 | 类型 | 必填 | 说明 | 示例 |
-| --- | --- | --- | --- | --- |
-| `documentNumber` | string | 是 | 堪萨斯驾照号码。 | `K12345678` |
-| `dateOfBirth` | string | 是 | 出生日期，格式为 `DD/MM/YYYY`。 | `29/01/1974` |
-| `firstName` | string | 是 | 持证人名字。 | `MATEO` |
-| `lastName` | string | 是 | 持证人姓氏。 | `VERIFIK` |
-
-### 请求
-
-```bash
-curl "https://api.verifik.co/v2/usa/kansas/driver-license?documentNumber=K12345678&dateOfBirth=29/01/1974&firstName=MATEO&lastName=VERIFIK" \
-  -H "Authorization: Bearer <token>"
-```
 
 ### 200 响应
 
@@ -50,3 +77,16 @@ curl "https://api.verifik.co/v2/usa/kansas/driver-license?documentNumber=K123456
   }
 }
 ```
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/usa/kansas/driver-license
+```
+
+- Query params: `documentNumber`, `dateOfBirth`, `firstName`, `lastName`
+
+</details>

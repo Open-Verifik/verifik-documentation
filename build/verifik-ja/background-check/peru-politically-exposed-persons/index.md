@@ -3,122 +3,40 @@
 > Screen Peruvian DNI or CE numbers and full names against official Peruvian PEP directories under SBS Resolution 2660-2015, SBS Resolution 4349-2016 (modified by Res. SBS 00199-2025 & 02868-2025), and PLAFT regulations.
 > Canonical docs: https://docs.verifik.co/verifik-ja/background-check/peru-politically-exposed-persons/
 
-Screen Peruvian **DNI** (*Documento Nacional de Identidad*), **CE** (*Carné de Extranjería*), or **full names** against the consolidated Peruvian Politically Exposed Persons (PEP) directory for **PLAFT** (*Prevención del Lavado de Activos y del Financiamiento del Terrorismo*) compliance under:
-
-- **Resolución SBS N° 2660-2015** (*Reglamento de Gestión de Riesgos de Lavado de Activos y del Financiamiento del Terrorismo*)
-- **Resolución SBS N° 4349-2016** (modified by **Resolución SBS N° 00199-2025** and **Resolución SBS N° 02868-2025**), including the **Anexo Numeral 2** classification categories (`a` through `m`) and the mandatory **2-year post-cessation look-back window** (*ex-PEP*).
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/pe/politically-exposed-persons
-```
+**GET** `https://api.verifik.co/v2/pe/politically-exposed-persons`
+
+Screen Peruvian DNI or CE numbers and full names against official Peruvian PEP directories under SBS Resolution 2660-2015, SBS Resolution 4349-2016 (modified by Res. SBS 00199-2025 & 02868-2025), and PLAFT regulations.
 
 ### Headers
 
-| Name | Value |
-| :--- | :--- |
-| `Accept` | `application/json` |
-| `Authorization` | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `documentNumber` | string | Conditional | Peruvian DNI (8 digits) or CE (9–12 alphanumeric characters). Required if `fullName` is omitted. |
-| `documentType` | string | No | `DNI` (default) or `CE`. |
-| `fullName` | string | Conditional | Full name of the individual to screen (e.g., `DINA ERCILIA BOLUARTE ZEGARRA`). Required if `documentNumber` is omitted. |
-| `includeFormer` | boolean | No | Include former PEPs (*ex-PEP*) within the 2-year post-cessation look-back window established by Res. SBS 4349-2016 / 02868-2025. Defaults to `true`. Set to `false` to return only currently active roles. |
-| `force` | boolean | No | Bypass the recent lookup cache and force a fresh verification. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Conditional | — | Peruvian DNI (8 digits) or CE (9–12 alphanumeric characters). Required if fullName is omitted. Example: `06256217`. |
+| `documentType` | `string` | No | — | DNI (default) or CE. |
+| `fullName` | `string` | Conditional | — | Full name of the individual to screen (e.g., DINA ERCILIA BOLUARTE ZEGARRA). Required if documentNumber is omitted. |
+| `includeFormer` | `boolean` | No | `s` | Include former PEPs (*ex-PEP*) within the 2-year post-cessation look-back window established by Res. SBS 4349-2016 / 02868-2025. Defaults to true. Set to false to return only currently active roles. |
+| `force` | `boolean` | No | — | Bypass the recent lookup cache and force a fresh verification. |
 
----
+### Example Query
 
-## SBS Anexo Numeral 2 Categories (`a` – `m`)
-
-Each matched record is automatically classified into the corresponding **SBS Resolution 4349-2016 / 02868-2025 Anexo Numeral 2** category:
-
-| Category | Description (SBS Anexo Numeral 2) |
-| :--- | :--- |
-| `a` | President of the Republic, Vice Presidents, Members of Congress (*Congresistas*), and Andean Parliamentarians |
-| `b` | Ministers, Vice Ministers, Secretaries General, and Executive Heads of National Public Entities |
-| `c` | Regional Governors, Deputy Governors, Regional Councilors, Mayors (*Alcaldes*), and Municipal Councilors (*Regidores*) |
-| `d` | Supreme and Superior Court Judges, Constitutional Tribunal Magistrates, JNJ, and Supreme/Superior Prosecutors |
-| `e` | Heads and Board Members of Constitutional Autonomous Bodies (BCRP, SBS, JNE, ONPE, RENIEC, Contraloría, Defensoría) |
-| `f` | General and Flag Officers of the Armed Forces (*Fuerzas Armadas*) and National Police of Peru (*PNP*) |
-| `g` | Ambassadors, Consuls, and Senior Diplomatic Representatives |
-| `h` | Board Members, General Managers, and Senior Executives of State-Owned Enterprises (FONAFE, Petroperú, Banco de la Nación) |
-| `i` | Founders, National Executive Committee (CEN) Members, and Legal Representatives of Political Parties |
-| `j` | Senior Officials of International Organizations operating in Peru |
-| `k` | Public Officials responsible for Public Administration, Budget, Finance, Logistics, Treasury, and State Procurement |
-| `l` | Close Associates, Collaborators, and Relatives up to the second degree of consanguinity / affinity |
-| `m` | Other Senior Public Officials and Directors required to file Sworn Declarations (*DDJJ / DJI*) |
-
----
-
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/pe/politically-exposed-persons",
-  params: {
-    documentType: "DNI",
-    documentNumber: "06256217",
-    includeFormer: true,
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "DNI",
+  "documentNumber": "06256217",
+  "includeFormer": true
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/pe/politically-exposed-persons"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>"
-}
-params = {
-    "documentType": "DNI",
-    "documentNumber": "06256217",
-    "includeFormer": "true"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/pe/politically-exposed-persons?documentType=DNI&documentNumber=06256217&includeFormer=true" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (PEP Match Found)
 
@@ -132,7 +50,10 @@ curl -X GET "https://api.verifik.co/v2/pe/politically-exposed-persons?documentTy
     "isActivePep": true,
     "isFormerPep": true,
     "totalMatches": 2,
-    "categories": ["a", "b"],
+    "categories": [
+      "a",
+      "b"
+    ],
     "includeFormer": true,
     "matches": [
       {
@@ -210,6 +131,33 @@ curl -X GET "https://api.verifik.co/v2/pe/politically-exposed-persons?documentTy
 }
 ```
 
+Screen Peruvian **DNI** (*Documento Nacional de Identidad*), **CE** (*Carné de Extranjería*), or **full names** against the consolidated Peruvian Politically Exposed Persons (PEP) directory for **PLAFT** (*Prevención del Lavado de Activos y del Financiamiento del Terrorismo*) compliance under:
+
+- **Resolución SBS N° 2660-2015** (*Reglamento de Gestión de Riesgos de Lavado de Activos y del Financiamiento del Terrorismo*)
+- **Resolución SBS N° 4349-2016** (modified by **Resolución SBS N° 00199-2025** and **Resolución SBS N° 02868-2025**), including the **Anexo Numeral 2** classification categories (`a` through `m`) and the mandatory **2-year post-cessation look-back window** (*ex-PEP*).
+
+---
+
+## SBS Anexo Numeral 2 Categories (`a` – `m`)
+
+Each matched record is automatically classified into the corresponding **SBS Resolution 4349-2016 / 02868-2025 Anexo Numeral 2** category:
+
+| Category | Description (SBS Anexo Numeral 2) |
+| :--- | :--- |
+| `a` | President of the Republic, Vice Presidents, Members of Congress (*Congresistas*), and Andean Parliamentarians |
+| `b` | Ministers, Vice Ministers, Secretaries General, and Executive Heads of National Public Entities |
+| `c` | Regional Governors, Deputy Governors, Regional Councilors, Mayors (*Alcaldes*), and Municipal Councilors (*Regidores*) |
+| `d` | Supreme and Superior Court Judges, Constitutional Tribunal Magistrates, JNJ, and Supreme/Superior Prosecutors |
+| `e` | Heads and Board Members of Constitutional Autonomous Bodies (BCRP, SBS, JNE, ONPE, RENIEC, Contraloría, Defensoría) |
+| `f` | General and Flag Officers of the Armed Forces (*Fuerzas Armadas*) and National Police of Peru (*PNP*) |
+| `g` | Ambassadors, Consuls, and Senior Diplomatic Representatives |
+| `h` | Board Members, General Managers, and Senior Executives of State-Owned Enterprises (FONAFE, Petroperú, Banco de la Nación) |
+| `i` | Founders, National Executive Committee (CEN) Members, and Legal Representatives of Political Parties |
+| `j` | Senior Officials of International Organizations operating in Peru |
+| `k` | Public Officials responsible for Public Administration, Budget, Finance, Logistics, Treasury, and State Procurement |
+| `l` | Close Associates, Collaborators, and Relatives up to the second degree of consanguinity / affinity |
+| `m` | Other Senior Public Officials and Directors required to file Sworn Declarations (*DDJJ / DJI*) |
+
 ---
 
 ## Sandbox Probes
@@ -229,3 +177,13 @@ Use these deterministic test identifiers in sandbox environments (`isSandbox` en
 | `10000009` | `DNI` | `JUAN CARLOS QUISPE MAMANI` | Clean non-PEP record (`isPep: false`, `totalMatches: 0`) |
 | `001234567` | `CE` | `MARIA FERNANDA GOMEZ PEREZ` | Clean non-PEP Foreign Resident (`isPep: false`, `totalMatches: 0`) |
 | `90040401` | `DNI` | — | Returns `404 NotFound` |
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pe/politically-exposed-persons
+```
+
+- Query params: `documentNumber`, `documentType`, `fullName`, `includeFormer`, `force`

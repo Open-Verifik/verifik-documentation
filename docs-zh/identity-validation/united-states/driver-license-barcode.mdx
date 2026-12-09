@@ -3,6 +3,7 @@ id: identity-validation-usa-driver-license-barcode
 title: United States — Driver License Barcode (AAMVA PDF417)
 description: Parse and validate American driver license PDF417 barcodes conforming to AAMVA standards from raw barcode strings or rear document images.
 slug: /identity-validation/united-states/driver-license-barcode
+hide_table_of_contents: true
 keywords:
   - v2/usa/driver-license/barcode
   - /v2/usa/driver-license/barcode
@@ -14,10 +15,155 @@ keywords:
   - us real id barcode validation
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # United States — Driver License Barcode (AAMVA PDF417)
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/usa/driver-license/barcode"
+	title="United States — Driver License Barcode (AAMVA PDF417)"
+	summary="Parse and extract structured identity data from a rear US driver license barcode payload or image."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Request payload format"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Response format"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "Client JWT authentication token"
+		}
+	]}
+	bodyParams={[
+		{
+			"name": "rawBarcode",
+			"type": "string",
+			"required": "conditional",
+			"description": "Raw ANSI/AAMVA PDF417 text string obtained from a hardware 2D barcode scanner or client SDK. Required if backImage is omitted."
+		},
+		{
+			"name": "backImage",
+			"type": "string",
+			"required": "conditional",
+			"description": "Base64-encoded image string or public HTTPS URL of the rear side of the driver license. Required if rawBarcode is omitted.",
+			"example": "https://cdn.example.com/id-back-california.jpg"
+		},
+		{
+			"name": "licenseNumber",
+			"type": "string",
+			"required": false,
+			"description": "Expected driver license number to confirm matching during parsing."
+		},
+		{
+			"name": "state",
+			"type": "string",
+			"required": false,
+			"description": "Expected two-letter US state postal abbreviation (e.g., CA, FL, NY, TX).",
+			"example": "CA"
+		}
+	]}
+	sampleBody={{
+		"backImage": "https://cdn.example.com/id-back-california.jpg",
+		"state": "CA"
+	}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Barcode Decoded Successfully)",
+			"body": {
+				"data": {
+					"iin": "636014",
+					"issuerName": "California",
+					"state": "CA",
+					"licenseNumber": "D1234567",
+					"firstName": "JOHN",
+					"middleName": "QUINCY",
+					"lastName": "PUBLIC",
+					"dateOfBirth": "1990-01-15",
+					"age": 36,
+					"expirationDate": "2028-01-15",
+					"issueDate": "2023-01-15",
+					"isExpired": false,
+					"isRealIdCompliant": true,
+					"address": {
+						"street": "123 EL CAMINO REAL",
+						"city": "SACRAMENTO",
+						"state": "CA",
+						"postalCode": "95814"
+					},
+					"licenseClass": "C",
+					"endorsements": "NONE",
+					"restrictions": "NONE",
+					"sex": "M",
+					"height": "5-10",
+					"eyeColor": "BRO",
+					"rawAamva": {
+						"DCA": "C",
+						"DCB": "NONE",
+						"DCD": "NONE",
+						"DBA": "20280115",
+						"DCS": "PUBLIC",
+						"DAC": "JOHN",
+						"DAD": "QUINCY",
+						"DBD": "20230115",
+						"DBB": "19900115",
+						"DBC": "1",
+						"DAY": "BRO",
+						"DAU": "070 in",
+						"DAG": "123 EL CAMINO REAL",
+						"DAI": "SACRAMENTO",
+						"DAJ": "CA",
+						"DAK": "958140000",
+						"DAQ": "D1234567"
+					}
+				},
+				"signature": {
+					"dateTime": "October 31, 2026 12:00 AM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-1",
+			"label": "400 (Bad Request)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "Either rawBarcode or backImage must be provided."
+			}
+		},
+		{
+			"status": 422,
+			"id": "422-2",
+			"label": "422 (Unprocessable Entity)",
+			"body": {
+				"code": "UnreadableBarcode",
+				"message": "Could not detect or decode a valid AAMVA PDF417 barcode from the provided image. Please ensure sufficient lighting and focus."
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-3",
+			"label": "500 (Internal Server Error)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "An error occurred while processing the barcode data. Please retry."
+			}
+		}
+	]}
+/>
 
 The **United States Driver License Barcode API** decodes, standardizes, and validates the PDF417 two-dimensional barcode embedded on the reverse of driver licenses and identification cards issued by all 50 US states, the District of Columbia, and US territories.
 
@@ -26,198 +172,6 @@ Engineered to comply with the American Association of Motor Vehicle Administrato
 ---
 
 ## API Reference
-
-### Endpoint
-
-```http
-POST https://api.verifik.co/v2/usa/driver-license/barcode
-```
-
-Parse and extract structured identity data from a rear US driver license barcode payload or image.
-
-### Headers
-
-| Name | Value | Description |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <token>` | Client JWT authentication token |
-
-### Parameters
-
-| Parameter | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `rawBarcode` | string | **Conditional** | Raw ANSI/AAMVA PDF417 text string obtained from a hardware 2D barcode scanner or client SDK. Required if `backImage` is omitted. |
-| `backImage` | string | **Conditional** | Base64-encoded image string or public HTTPS URL of the rear side of the driver license. Required if `rawBarcode` is omitted. |
-| `licenseNumber` | string | No | Expected driver license number to confirm matching during parsing. |
-| `state` | string | No | Expected two-letter US state postal abbreviation (e.g., `CA`, `FL`, `NY`, `TX`). |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "POST",
-  url: "https://api.verifik.co/v2/usa/driver-license/barcode",
-  data: {
-    backImage: "https://cdn.example.com/id-back-california.jpg",
-    state: "CA",
-  },
-  headers: {
-    "Content-Type": "application/json",
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/usa/driver-license/barcode"
-headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>"
-}
-payload = {
-    "rawBarcode": "@\n\u001e\rANSI 636014080002DL00410278ZA03190014DLDAQD1234567\n...",
-    "state": "CA"
-}
-
-response = requests.post(url, headers=headers, json=payload)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X POST "https://api.verifik.co/v2/usa/driver-license/barcode" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>" \
-  -d '{
-    "backImage": "https://cdn.example.com/id-back-california.jpg",
-    "state": "CA"
-  }'
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (Barcode Decoded Successfully)">
-
-```json
-{
-  "data": {
-    "iin": "636014",
-    "issuerName": "California",
-    "state": "CA",
-    "licenseNumber": "D1234567",
-    "firstName": "JOHN",
-    "middleName": "QUINCY",
-    "lastName": "PUBLIC",
-    "dateOfBirth": "1990-01-15",
-    "age": 36,
-    "expirationDate": "2028-01-15",
-    "issueDate": "2023-01-15",
-    "isExpired": false,
-    "isRealIdCompliant": true,
-    "address": {
-      "street": "123 EL CAMINO REAL",
-      "city": "SACRAMENTO",
-      "state": "CA",
-      "postalCode": "95814"
-    },
-    "licenseClass": "C",
-    "endorsements": "NONE",
-    "restrictions": "NONE",
-    "sex": "M",
-    "height": "5-10",
-    "eyeColor": "BRO",
-    "rawAamva": {
-      "DCA": "C",
-      "DCB": "NONE",
-      "DCD": "NONE",
-      "DBA": "20280115",
-      "DCS": "PUBLIC",
-      "DAC": "JOHN",
-      "DAD": "QUINCY",
-      "DBD": "20230115",
-      "DBB": "19900115",
-      "DBC": "1",
-      "DAY": "BRO",
-      "DAU": "070 in",
-      "DAG": "123 EL CAMINO REAL",
-      "DAI": "SACRAMENTO",
-      "DAJ": "CA",
-      "DAK": "958140000",
-      "DAQ": "D1234567"
-    }
-  },
-  "signature": {
-    "dateTime": "October 31, 2026 12:00 AM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="400" label="400 (Bad Request)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "Either rawBarcode or backImage must be provided."
-}
-```
-
-</TabItem>
-<TabItem value="422" label="422 (Unprocessable Entity)">
-
-```json
-{
-  "code": "UnreadableBarcode",
-  "message": "Could not detect or decode a valid AAMVA PDF417 barcode from the provided image. Please ensure sufficient lighting and focus."
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (Internal Server Error)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "An error occurred while processing the barcode data. Please retry."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### Notes
 
@@ -236,3 +190,16 @@ Use the following test parameters in Sandbox mode to simulate each response scen
 | **Valid California REAL ID Barcode** | `licenseNumber: "D1234567"`, `state: "CA"` (or sample `rawBarcode`) | `200 OK` — `verdict: "decoded"`, `firstName: "JOHN"`, `lastName: "DOE"`, `iin: "636014"`, `issuerName: "California"`, `isRealIdCompliant: true` |
 | **Unreadable / Invalid Barcode** | `licenseNumber: "UNREADABLE"` or `rawBarcode: "INVALID"` | `404 Not Found` — `code: "NotFound"`, `message: "unreadable_barcode"` |
 | **Missing Parameters** | Omit `rawBarcode`, `backImage`, and `licenseNumber` | `409 Conflict` — `code: "MissingParameter"` |
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/usa/driver-license/barcode
+```
+
+- Body params: `rawBarcode`, `backImage`, `licenseNumber`, `state`
+
+</details>

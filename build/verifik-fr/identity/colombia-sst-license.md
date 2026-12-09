@@ -3,104 +3,35 @@
 > Lit les licences de sécurité et santé au travail et les cartes techniques de Colombie par numéro d'identité.
 > Canonical docs: https://docs.verifik.co/verifik-fr/identity/colombia-sst-license/
 
-La consultation de **licence SST** lit les licences de sécurité au travail et les cartes d'applicateur technique pour un numéro d'identité colombien. `documentNumber` est obligatoire. Un résultat liste chaque licence avec son type, sa résolution ou son numéro de carte et la date.
-
-## Ce que l'appel renvoie
-
-- `licenses[]` avec `licenseType`, résolution ou numéro de carte et `issueDate`
-- `totalLicenses`
-- `status` et `isRegistered`
-
-## Cas d'usage
-
-- Contrôlez la licence SST avant l'entrée d'un prestataire sur site.
-- Voyez la licence de personne physique et la carte technique.
-- Conservez le numéro de résolution dans le dossier fournisseur.
-
----
-
-## Référence de l'API
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/sst/licencia
-```
+**GET** `https://api.verifik.co/v2/co/sst/licencia`
 
-La réponse contient `fullName`, `profession`, `totalLicenses` et `licenses`. Sans licence ni carte, c'est un 404 `NotFound`.
+La réponse contient fullName, profession, totalLicenses et licenses. Sans licence ni carte, c'est un 404 NotFound.
 
 ### Headers
 
-| Nom | Valeur | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Format de la requête |
-| Accept | `application/json` | Format de la réponse |
-| Authorization | `Bearer <votre_token>` | JWT client |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <votretoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Nom | Type | Requis | Exemple | Description |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Oui** | `52111222` | Numéro d'identité colombien, 5 à 15 caractères, pour lire les licences SST et les cartes techniques. |
+| `documentNumber` | `string` | Yes | — | Numéro d'identité colombien, 5 à 15 caractères, pour lire les licences SST et les cartes techniques. Example: `52111222`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/sst/licencia",
-  params: {
-    documentNumber: "52111222",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentNumber": "52111222"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/sst/licencia"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "52111222",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/sst/licencia?documentNumber=52111222" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Enregistrement trouvé)
 
@@ -158,7 +89,23 @@ curl -X GET "https://api.verifik.co/v2/co/sst/licencia?documentNumber=52111222" 
 }
 ```
 
+La consultation de **licence SST** lit les licences de sécurité au travail et les cartes d'applicateur technique pour un numéro d'identité colombien. `documentNumber` est obligatoire. Un résultat liste chaque licence avec son type, sa résolution ou son numéro de carte et la date.
+
+## Ce que l'appel renvoie
+
+- `licenses[]` avec `licenseType`, résolution ou numéro de carte et `issueDate`
+- `totalLicenses`
+- `status` et `isRegistered`
+
+## Cas d'usage
+
+- Contrôlez la licence SST avant l'entrée d'un prestataire sur site.
+- Voyez la licence de personne physique et la carte technique.
+- Conservez le numéro de résolution dans le dossier fournisseur.
+
 ---
+
+## Référence de l'API
 
 ### Notes
 
@@ -180,3 +127,13 @@ curl -X GET "https://api.verifik.co/v2/co/sst/licencia?documentNumber=52111222" 
 | Valeur inconnue | `documentNumber: "000000000"` | 404 NotFound si aucune source n'a de ligne. |
 
 401 when the bearer token is missing or rejected.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/sst/licencia
+```
+
+- Query params: `documentNumber`

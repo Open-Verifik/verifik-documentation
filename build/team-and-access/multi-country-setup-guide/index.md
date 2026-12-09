@@ -201,7 +201,7 @@ Sample JSON output:
 }
 ```
 
-You can also view and export the Monthly CECO Statement visually under **Settings → Usage Report** in the Smart-Agent portal.
+You can also view and export the Monthly CECO Statement visually under [Settings → Usage Report](https://ai.verifik.co/settings/usage-report) in the Smart-Agent portal.
 
 ---
 

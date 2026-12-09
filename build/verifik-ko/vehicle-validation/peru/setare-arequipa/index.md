@@ -3,53 +3,34 @@
 > GET /v2/pe/vehiculo/setare-arequipa를 통해 페루 아레키파에서 차량이 유효한 SETARE 택시 운행 허가를 보유하고 있는지 확인합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/vehicle-validation/peru/setare-arequipa/
 
-### 엔드포인트
+### Endpoint
 
-```
-GET https://api.verifik.co/v2/pe/vehiculo/setare-arequipa
-```
+**GET** `https://api.verifik.co/v2/pe/vehiculo/setare-arequipa`
 
-페루 아레키파의 공식 시 기록에서 차량 번호판(**`plate`**)으로 **SETARE** 택시 운행 허가 여부를 확인하고 `hasActivePermit`, `latestPermit`, `permits`를 반환합니다.
+페루 아레키파의 공식 시 기록에서 차량 번호판(plate)으로 SETARE 택시 운행 허가 여부를 확인하고 hasActivePermit, latestPermit, permits를 반환합니다.
 
-### 헤더 (Headers)
+### Headers
 
-| 이름          | 값                 |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 매개변수
+### Query Parameters
 
-| 이름    | 형식   | 필수   | 설명                                                       | 예시     |
-| ------- | ------ | ------ | ---------------------------------------------------------- | -------- |
-| `plate` | string | **예** | 조회할 차량 번호판 (공백·하이픈 없는 6자리 영숫자, 예: `V3D236`). | `V3D236` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 조회할 차량 번호판 (공백·하이픈 없는 6자리 영숫자, 예: V3D236). |
 
-### 요청 (Request)
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v2/pe/vehiculo/setare-arequipa', {
-  params: { plate: 'V3D236' },
-  headers: { Accept: 'application/json', Authorization: 'Bearer <귀하의_토큰>' },
-});
-console.log(data);
+```json
+{
+  "plate": "V3D236"
+}
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {"Accept": "application/json", "Authorization": "Bearer <귀하의_토큰>"}
-conn.request("GET", "/v2/pe/vehiculo/setare-arequipa?plate=V3D236", headers=headers)
-print(conn.getresponse().read().decode("utf-8"))
-```
-
-### 응답 (Response)
+### Sample Responses
 
 #### 200
 
@@ -110,3 +91,13 @@ print(conn.getresponse().read().decode("utf-8"))
 
 - `plate`는 공백이나 하이픈 없이 6자리 영숫자로 전달하세요.
 - **샌드박스 모드**에서는 `ABC10001`이 유효 허가(`Vigente`), `ABC10002`가 만료 허가(`Vencido`) 예시를 반환합니다.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pe/vehiculo/setare-arequipa
+```
+
+- Query params: `plate`

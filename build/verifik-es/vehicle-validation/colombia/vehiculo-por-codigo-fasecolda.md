@@ -3,55 +3,34 @@
 > Obtén valores e información de vehículos Fasecolda por código con la API de Verifik. Accede a datos completos de vehículos para Colombia.
 > Canonical docs: https://docs.verifik.co/verifik-es/vehicle-validation/colombia/vehiculo-por-codigo-fasecolda/
 
-Este servicio te permite obtener valores e información de vehículos Fasecolda por código en Colombia.
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/fasecolda/values-by-code
-```
+**GET** `https://api.verifik.co/v2/co/fasecolda/values-by-code`
+
+Obtén valores e información de vehículos Fasecolda por código con la API de Verifik. Accede a datos completos de vehículos para Colombia.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| ---- | ---- | -------- | ----------- | ------- |
-| `codeFasecolda` | string | **Sí** | Código Fasecolda del vehículo. | `12345` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `codeFasecolda` | `string` | Yes | — | Código Fasecolda del vehículo. Example: `12345`. |
 
-### Solicitud
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/co/fasecolda/values-by-code',
-  params: {
-    codeFasecolda: '12345'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "codeFasecolda": "12345"
 }
 ```
 
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -70,3 +49,15 @@ try {
   }
 }
 ```
+
+Este servicio te permite obtener valores e información de vehículos Fasecolda por código en Colombia.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/fasecolda/values-by-code
+```
+
+- Query params: `codeFasecolda`

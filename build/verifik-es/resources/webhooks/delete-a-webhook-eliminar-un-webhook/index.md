@@ -1,124 +1,36 @@
 # Eliminar un Webhook
 
 > Elimina permanentemente un webhook específico
-
 > Canonical docs: https://docs.verifik.co/verifik-es/resources/webhooks/delete-a-webhook-eliminar-un-webhook/
+
 ### Endpoint
 
-```
-DELETE https://api.verifik.co/v2/webhooks/{id}
-```
+**DELETE** `https://api.verifik.co/v2/webhooks/{id}`
 
-Para eliminar un webhook específico, haz una solicitud DELETE al endpoint donde `{id}` debe reemplazarse con el identificador único del webhook que deseas eliminar.
+Para eliminar un webhook específico, haz una solicitud DELETE al endpoint donde {id} debe reemplazarse con el identificador único del webhook que deseas eliminar.
 
-### Encabezados
+### Headers
 
-| Nombre        | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros de Ruta
+### Path Parameters
 
-#### `id`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Unique id path parameter. |
 
-**Tipo:** string
-**Requerido:** Sí
+### Example Path Parameters
 
-ID del webhook que deseas eliminar.
-
-### Ejemplo de Solicitud
-
-#### Node.js
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'DELETE',
-  url: 'https://api.verifik.co/v2/webhooks/66df1c0ad08b9d244bd1c806',
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "id": "66df1c0ad08b9d244bd1c806"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-  'Content-Type': 'application/json',
-  'Authorization': 'Bearer <your_token>'
-}
-
-conn.request("DELETE", "/v2/webhooks/66df1c0ad08b9d244bd1c806", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('DELETE', 'https://api.verifik.co/v2/webhooks/66df1c0ad08b9d244bd1c806', [
-  'headers' => [
-    'Content-Type': 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"fmt"
-	"io"
-	"net/http"
-)
-
-func main() {
-	url := "https://api.verifik.co/v2/webhooks/66df1c0ad08b9d244bd1c806"
-
-	req, _ := http.NewRequest("DELETE", url, nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer <your_token>")
-
-	client := &http.Client{}
-	resp, err := client.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	body, _ := io.ReadAll(resp.Body)
-	fmt.Println(string(body))
-}
-```
-
-### Ejemplo de Respuesta
+### Sample Responses
 
 #### 200 OK
 
@@ -151,3 +63,13 @@ func main() {
   "message": "Record not found."
 }
 ```
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/webhooks/{id}
+```
+
+- Path params: `id`

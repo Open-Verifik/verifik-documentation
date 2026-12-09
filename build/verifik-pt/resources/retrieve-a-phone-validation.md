@@ -1,143 +1,48 @@
 # Recuperar uma Validação de Telefone
 
 > Recupere um registro específico de validação de telefone usando seu identificador único
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/retrieve-a-phone-validation/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/phone-validations/{id}
-```
+**GET** `https://api.verifik.co/v2/phone-validations/{id}`
 
-Este serviço recupera um registro específico de validação de telefone usando seu identificador único. A resposta inclui todos os detalhes sobre o processo de validação de telefone, incluindo status, informações do OTP e dados do projeto associado. Este endpoint é útil para verificar o status atual de uma validação de telefone ou recuperar detalhes para fins de auditoria.
+Este serviço recupera um registro específico de validação de telefone usando seu identificador único. A resposta inclui todos os detalhes sobre o processo de validação de telefone, incluindo status, informações do OTP e dados do projeto associado. Este endpoint é útil para verificar o status atual de uma validação de telefone ou recupe…
 
-#### Headers
+### Headers
 
-#### `Content-Type`
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+### Path Parameters
 
-#### `Authorization`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Unique id path parameter. |
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+### Example Path Parameters
 
-#### Path Parameters
-
-#### `id`
-
-**Type:** String
-**Required:** Yes
-
-O identificador único da Validação de Telefone que você deseja recuperar.
-
-#### Query Parameters
-
-#### `populates[]`
-
-**Type:** String
-**Required:** No
-
-Opcional. Uma lista de objetos relacionados a incluir na resposta. Opções disponíveis: `client`, `project`, `projectFlow`.
-
-### Request
-
-#### Node.js
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/phone-validations/phone_validation_123456789',
-  params: {
-    'populates[]': ['client', 'project', 'projectFlow']
-  },
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "id": "phone_validation_123456789"
 }
 ```
 
-#### Python
+### Example Query
 
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-}
-
-conn.request("GET", "/v2/phone-validations/phone_validation_123456789?populates[]=client&populates[]=project&populates[]=projectFlow", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/phone-validations/phone_validation_123456789', [
-  'headers' => [
-    'Content-Type' => 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ],
-  'query' => [
-    'populates[]' => ['client', 'project', 'projectFlow']
+```json
+{
+  "populates[]": [
+    "client",
+    "project",
+    "projectFlow"
   ]
-]);
-
-echo $response->getBody();
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"fmt"
-	"io"
-	"net/http"
-)
-
-func main() {
-	url := "https://api.verifik.co/v2/phone-validations/phone_validation_123456789?populates[]=client&populates[]=project&populates[]=projectFlow"
-
-	req, _ := http.NewRequest("GET", url, nil)
-	req.Header.Add("Content-Type", "application/json")
-	req.Header.Add("Authorization", "Bearer <your_token>")
-
-	client := &http.Client{}
-	res, _ := client.Do(req)
-	defer res.Body.Close()
-
-	body, _ := io.ReadAll(res.Body)
-	fmt.Println(string(body))
 }
 ```
 
-### Response
+### Sample Responses
 
 #### 200
 
@@ -195,6 +100,18 @@ func main() {
 }
 ```
 
+#### `Content-Type`
+
+**Type:** String
+**Required:** Required
+**Value:** `application/json`
+
+#### `Authorization`
+
+**Type:** String
+**Required:** Required
+**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+
 ## Recursos
 
 - **Recuperação por ID**: Obtenha uma validação de telefone específica usando seu ID único
@@ -205,3 +122,13 @@ func main() {
 - **Códigos de país**: Informações completas de código de país e número
 - **Vários idiomas**: Suporte a JavaScript, Python, PHP e Swift
 - **Tratamento de erros**: Respostas de erro detalhadas para diferentes cenários
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/phone-validations/{id}
+```
+
+- Path params: `id`

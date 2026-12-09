@@ -3,6 +3,7 @@ id: icij-offshore-leaks
 title: ICIJ Offshore Leaks Database
 description: Screen ultimate beneficial owners, secret offshore shell companies, directors, and trusts across the Panama Papers, Pandora Papers, and Paradise Papers.
 slug: /background-check/international/icij-offshore-leaks
+hide_table_of_contents: true
 keywords:
   - v2/offshore-leaks
   - /v2/offshore-leaks
@@ -14,10 +15,115 @@ keywords:
   - paraisos fiscales ubo
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # ICIJ Offshore Leaks Database
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/offshore-leaks"
+	title="ICIJ Offshore Leaks Database"
+	summary="Screen ultimate beneficial owners, secret offshore shell companies, directors, and trusts across the Panama Papers, Pandora Papers, and Paradise Papers."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "fullName",
+			"type": "string",
+			"required": "conditional",
+			"description": "Individual name (officer, shareholder, beneficiary) or offshore legal entity name (e.g. MOSSACK FONSECA).",
+			"example": "MOSSACK FONSECA"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "Tax identification number or national registration ID."
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "Document type (e.g., NIT, CC, PAS)."
+		}
+	]}
+	sampleQuery={{"fullName":"MOSSACK FONSECA"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Offshore Links Detected)",
+			"body": {
+				"data": {
+					"fullName": "MOSSACK FONSECA & CO.",
+					"foundInOffshoreLeaks": true,
+					"totalMatches": 1,
+					"details": [
+						{
+							"entityName": "MOSSACK FONSECA & CO. (BVI) LTD.",
+							"sourceLeak": "Panama Papers",
+							"role": "Intermediary / Corporate Service Provider",
+							"jurisdiction": "British Virgin Islands",
+							"linkedTo": "Over 14,000 offshore entities registered in Tortola and Panama",
+							"serviceProvider": "Mossack Fonseca",
+							"status": "Active / Historical records",
+							"nodeId": "10000001"
+						}
+					]
+				},
+				"signature": {
+					"dateTime": "2026-10-30 21:10:00",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200 (Clean / No Offshore Records)",
+			"body": {
+				"data": {
+					"fullName": "BOGOTA LOGISTICS S.A.S.",
+					"foundInOffshoreLeaks": false,
+					"totalMatches": 0,
+					"details": []
+				},
+				"signature": {
+					"dateTime": "2026-10-30 21:10:00",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409 (Missing Parameters)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "Either fullName or documentNumber must be provided"
+			}
+		}
+	]}
+/>
 
 Uncovering **Ultimate Beneficial Ownership (UBO)** and opaque corporate structures hidden within offshore secrecy jurisdictions is a regulatory requirement under 5th/6th EU AML Directives, FinCEN Corporate Transparency Act, and international tax transparency standards (FATCA / CRS).
 
@@ -33,161 +139,11 @@ The **International Consortium of Investigative Journalists (ICIJ) Offshore Leak
 
 ## API Reference
 
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/offshore-leaks
-```
-
-### Headers
-
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parameters
-
-| Parameter | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `fullName` | string | **Conditional** | Individual name (officer, shareholder, beneficiary) or offshore legal entity name (e.g. `MOSSACK FONSECA`). |
-| `documentNumber` | string | **Conditional** | Tax identification number or national registration ID. |
-| `documentType` | string | No | Document type (e.g., `NIT`, `CC`, `PAS`). |
-
 ### Use Cases
 
 - **Ultimate Beneficial Owner (UBO) Discovery:** Trace corporate layers back to true individual beneficial owners behind bearer shares and nominee directors.
 - **Tax Haven & Shell Company Exposure:** Uncover undisclosed offshore accounts and assets in British Virgin Islands (BVI), Panama, Bahamas, Samoa, and Cyprus.
 - **Enhanced Due Diligence (EDD):** Identify political figures, business executives, and commercial counterparties linked to tax avoidance investigations.
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/offshore-leaks",
-  params: {
-    fullName: "MOSSACK FONSECA",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import http.client
-import urllib.parse
-import json
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-params = urllib.parse.urlencode({"fullName": "MOSSACK FONSECA"})
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>"
-}
-
-conn.request("GET", f"/v2/offshore-leaks?{params}", headers=headers)
-res = conn.getresponse()
-data = res.read()
-
-print(json.loads(data.decode("utf-8")))
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/offshore-leaks?fullName=MOSSACK%20FONSECA" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200-found" label="200 (Offshore Links Detected)">
-
-```json
-{
-  "data": {
-    "fullName": "MOSSACK FONSECA & CO.",
-    "foundInOffshoreLeaks": true,
-    "totalMatches": 1,
-    "details": [
-      {
-        "entityName": "MOSSACK FONSECA & CO. (BVI) LTD.",
-        "sourceLeak": "Panama Papers",
-        "role": "Intermediary / Corporate Service Provider",
-        "jurisdiction": "British Virgin Islands",
-        "linkedTo": "Over 14,000 offshore entities registered in Tortola and Panama",
-        "serviceProvider": "Mossack Fonseca",
-        "status": "Active / Historical records",
-        "nodeId": "10000001"
-      }
-    ]
-  },
-  "signature": {
-    "dateTime": "2026-10-30 21:10:00",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="200-clean" label="200 (Clean / No Offshore Records)">
-
-```json
-{
-  "data": {
-    "fullName": "BOGOTA LOGISTICS S.A.S.",
-    "foundInOffshoreLeaks": false,
-    "totalMatches": 0,
-    "details": []
-  },
-  "signature": {
-    "dateTime": "2026-10-30 21:10:00",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Missing Parameters)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "Either fullName or documentNumber must be provided"
-}
-```
-
-</TabItem>
-</Tabs>
 
 ---
 
@@ -197,3 +153,16 @@ curl -X GET "https://api.verifik.co/v2/offshore-leaks?fullName=MOSSACK%20FONSECA
 | :--- | :--- |
 | `MOSSACK FONSECA` | Offshore intermediary record found (`foundInOffshoreLeaks: true`, Panama Papers). |
 | `BOGOTA LOGISTICS` | Clean record (`foundInOffshoreLeaks: false`). |
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/offshore-leaks
+```
+
+- Query params: `fullName`, `documentNumber`, `documentType`
+
+</details>

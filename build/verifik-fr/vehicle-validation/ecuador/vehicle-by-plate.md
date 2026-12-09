@@ -3,60 +3,34 @@
 > Consultez les détails d’immatriculation d’un véhicule équatorien par plaque, y compris les données de fiche technique lorsqu’elles sont disponibles via GET /v3/ec/vehiculo/placa.
 > Canonical docs: https://docs.verifik.co/verifik-fr/vehicle-validation/ecuador/vehicle-by-plate/
 
-Ce service renvoie les informations d’un véhicule immatriculé en Équateur à partir de la plaque (**`plate`**) : marque, modèle, année, type, VIN, numéro de moteur, métadonnées de révision et champs de fiche technique lorsqu’ils sont disponibles.
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v3/ec/vehiculo/placa
-```
+**GET** `https://api.verifik.co/v3/ec/vehiculo/placa`
 
-Interrogez un véhicule équatorien par **`plate`** (sans espaces ni points). La réponse peut inclure `brand`, `model`, `year`, `vin`, `engineNumber`, `vehicleClass`, `vehicleType`, `color`, `serviceType`, `revision` et `technicalSheet` (`engine`, `performance`, `dimensions`) lorsqu’ils sont disponibles. Utile pour la **vérification**, l’**assurance**, les **flottes** et la **conformité**.
+Interrogez un véhicule équatorien par plate (sans espaces ni points). La réponse peut inclure brand, model, year, vin, engineNumber, vehicleClass, vehicleType, color, serviceType, revision et technicalSheet (engine, performance, dimensions) lorsqu’ils sont disponibles. Utile pour la vérification, l’assurance, les flottes et la conformité.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| ---- | ---- | -------- | ----------- | ------- |
-| `plate` | string | **Yes** | Plaque à consulter, sans espaces ni points. | `PBB3239` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Plaque à consulter, sans espaces ni points. Example: `PBB3239`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v3/ec/vehiculo/placa', {
-  params: { plate: 'PBB3239' },
-  headers: {
-    Accept: 'application/json',
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "PBB3239"
+}
 ```
 
-#### Python
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v3/ec/vehiculo/placa"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "PBB3239"}
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -125,7 +99,19 @@ print(response.json())
 }
 ```
 
+Ce service renvoie les informations d’un véhicule immatriculé en Équateur à partir de la plaque (**`plate`**) : marque, modèle, année, type, VIN, numéro de moteur, métadonnées de révision et champs de fiche technique lorsqu’ils sont disponibles.
+
 ### Notes
 
 - `technicalSheet` peut être `null` ou partiellement renseigné lorsque les données techniques correspondantes ne sont pas disponibles.
 - `revision` peut être `null` ou partiellement renseigné selon la disponibilité.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/ec/vehiculo/placa
+```
+
+- Query params: `plate`

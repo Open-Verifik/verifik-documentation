@@ -3,85 +3,36 @@
 > API para validar una cédula de ciudadanía en Colombia contra la Registraduría Nacional del Estado Civil.
 > Canonical docs: https://docs.verifik.co/verifik-es/identidad/colombia/
 
-Consulta el producto en [API KYC Colombia](https://verifik.co/api-kyc-colombia/).
-
-La API de Verificación de Identidad de Verifik te ayuda a autenticar ciudadanos colombianos usando datos oficiales del gobierno. Está diseñada para agilizar tus procesos de KYC (Conozca a su Cliente), prevenir fraudes y asegurar el cumplimiento normativo sin complicaciones.
-
-Creamos esta integración para empresas que necesitan una forma rápida, segura y automatizada de confirmar la verdadera identidad de usuarios, empleados o clientes.
-
-## ¿Qué valida esta API?
-
-Nuestra API se conecta directamente con registros oficiales para validar:
-
--   **Nombre Completo y Número de ID**: Soporta *Cédula de Ciudadanía* y *Cédula de Extranjería*.
--   **Estado del Documento**: Verifica el estado actual en la base de datos de la *Registraduría Nacional del Estado Civil*.
--   **Expedición y Vigencia**: Confirma la fecha de expedición y si el documento está actualmente vigente.
--   **Coincidencia de Identidad**: Verifica que el nombre proporcionado coincida con el número de identificación.
-
-Al verificar estos detalles, puedes tener la certeza de que la persona con la que tratas es real y posee un documento válido, reduciendo significativamente el riesgo de suplantación y fraude.
-
-## Referencia de API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/co/cedula
-```
+**GET** `https://api.verifik.co/v2/co/cedula`
 
-### Encabezados
+API para validar una cédula de ciudadanía en Colombia contra la Registraduría Nacional del Estado Civil.
 
-| Nombre | Valor |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+### Headers
 
-### Parámetros
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| Nombre | Tipo | Requerido | Descripción |
-| --- | --- | --- | --- |
-| `documentType` | string | Sí | Uno de `CC`, `PPT`. |
-| `documentNumber` | string | Sí | Número de documento (sin espacios o puntos). |
+### Query Parameters
 
-### Solicitud
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Uno de CC, PPT. |
+| `documentNumber` | `string` | Yes | — | Número de documento (sin espacios o puntos). Example: `123456789`. |
 
-#### Node.js
+### Example Query
 
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/cedula",
-  params: { documentType: "CC", documentNumber: "123456789" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-};
-
-const { data } = await axios.request(options);
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/cedula"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
 }
-params = {
-    "documentType": "CC",
-    "documentNumber": "123456789"
-}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
 ```
 
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -144,6 +95,25 @@ print(r.json())
 }
 ```
 
+Consulta el producto en [API KYC Colombia](https://verifik.co/api-kyc-colombia/).
+
+La API de Verificación de Identidad de Verifik te ayuda a autenticar ciudadanos colombianos usando datos oficiales del gobierno. Está diseñada para agilizar tus procesos de KYC (Conozca a su Cliente), prevenir fraudes y asegurar el cumplimiento normativo sin complicaciones.
+
+Creamos esta integración para empresas que necesitan una forma rápida, segura y automatizada de confirmar la verdadera identidad de usuarios, empleados o clientes.
+
+## ¿Qué valida esta API?
+
+Nuestra API se conecta directamente con registros oficiales para validar:
+
+-   **Nombre Completo y Número de ID**: Soporta *Cédula de Ciudadanía* y *Cédula de Extranjería*.
+-   **Estado del Documento**: Verifica el estado actual en la base de datos de la *Registraduría Nacional del Estado Civil*.
+-   **Expedición y Vigencia**: Confirma la fecha de expedición y si el documento está actualmente vigente.
+-   **Coincidencia de Identidad**: Verifica que el nombre proporcionado coincida con el número de identificación.
+
+Al verificar estos detalles, puedes tener la certeza de que la persona con la que tratas es real y posee un documento válido, reduciendo significativamente el riesgo de suplantación y fraude.
+
+## Referencia de API
+
 ### Notas
 
 - Usa `documentType=CC` para cédula; `PPT` para Permiso por Protección Temporal.
@@ -201,3 +171,13 @@ Explora otros servicios de verificación en el ecosistema colombiano:
   ¿Los datos se obtienen en tiempo real?
 
     Sí, nuestra API se conecta directamente con fuentes oficiales del gobierno para proporcionar información **en tiempo real** y actualizada, asegurando que siempre tengas el estado más reciente de una identidad.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cedula
+```
+
+- Query params: `documentType`, `documentNumber`

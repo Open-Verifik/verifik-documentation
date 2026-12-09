@@ -3,6 +3,7 @@ id: colombia-procuraduria
 title: コロンビア — Procuraduría による市民照会
 description: GET/POST /v2/co/procuraduria でコロンビアの書類を検証し氏名を抽出します（Procuraduría のみ、懲戒記録なし）。
 slug: /identity/colombia-procuraduria
+hide_table_of_contents: true
 keywords:
   - v2/co/procuraduria
   - /v2/co/procuraduria
@@ -18,6 +19,9 @@ keywords:
   - cedula extranjeria
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -32,12 +36,94 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # コロンビア — Procuraduría による市民照会
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/procuraduria"
+	title="コロンビア — Procuraduría による市民照会"
+	summary="Procuraduría から氏名だけが必要な場合、/cedula の他ソースが扱わない書類種別を含める場合にこのエンドポイントを使います。同じ連携は JSON 本文の POST でも利用できます。GET はクエリパラメータを使います。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "CC、CE、PPT、NIT、PEP のいずれか",
+			"example": "CE"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "書類番号（数字のみ）",
+			"example": "688925"
+		}
+	]}
+	sampleQuery={{"documentType":"CE","documentNumber":"688925"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CE",
+					"documentNumber": "688925",
+					"firstName": "JUAN SEBASTIAN",
+					"lastName": "RAIGOSA GALLEGO",
+					"fullName": "JUAN SEBASTIAN RAIGOSA GALLEGO",
+					"arrayName": [
+						"JUAN",
+						"SEBASTIAN",
+						"RAIGOSA",
+						"GALLEGO"
+					]
+				},
+				"signature": {
+					"dateTime": "August 25, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of: [CC,CE,PPT,NIT,PEP]"
+			}
+		}
+	]}
+/>
 
 コロンビアの書類番号を検証し、**Procuraduría General de la Nación** から**氏名**を抽出します。この公式ソースは *Cédula de ciudadanía*（**CC**）、*Cédula de extranjería*（**CE**）、*Permiso Especial de Permanencia*（**PEP**）、*NIT*、*Permiso por Protección Temporal*（**PPT**）をサポートします。
 
@@ -48,114 +134,6 @@ import TabItem from '@theme/TabItem';
 - **`documentNumber`**、**`documentType`**
 - **`firstName`**、**`lastName`**、**`fullName`**、**`arrayName`**
 - **署名付き** Verifik レスポンス
-
-## API リファレンス
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/procuraduria
-```
-
-Procuraduría から**氏名だけ**が必要な場合、`/cedula` の他ソースが扱わない書類種別を含める場合にこのエンドポイントを使います。同じ連携は JSON 本文の **`POST`** でも利用できます。**`GET`** は**クエリパラメータ**を使います。
-
-典型的なフィールド: `documentType`、`documentNumber`、`firstName`、`lastName`、`fullName`、`arrayName`。複数の政府ソースを統合する場合は `/v2/co/cedula` を使います。懲戒履歴が必要な場合は `/v2/co/procuraduria/antecedentes` を使います。
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| name | type | required | description | Examples |
-| --- | --- | --- | --- | --- |
-| `documentType` | string | yes | **`CC`**、**`CE`**、**`PPT`**、**`NIT`**、**`PEP`** のいずれか | `CE` |
-| `documentNumber` | string | yes | 書類番号（数字のみ） | `688925` |
-
-### Request
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/procuraduria", {
-	params: {
-		documentType: "CE",
-		documentNumber: "688925",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/procuraduria"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CE", "documentNumber": "688925"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"documentType": "CE",
-		"documentNumber": "688925",
-		"firstName": "JUAN SEBASTIAN",
-		"lastName": "RAIGOSA GALLEGO",
-		"fullName": "JUAN SEBASTIAN RAIGOSA GALLEGO",
-		"arrayName": ["JUAN", "SEBASTIAN", "RAIGOSA", "GALLEGO"]
-	},
-	"signature": {
-		"dateTime": "August 25, 2026 12:00 PM",
-		"message": "Certified by Verifik.co"
-	}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "documentType must be one of: [CC,CE,PPT,NIT,PEP]"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ## 機能
 
@@ -177,3 +155,16 @@ print(r.json())
 - `/v2/co/cedula` は同じ書類種別について Procuraduría とその他ソースを引き続き統合します。
 - サンドボックス予約番号 `90040401` は **404** を返します。
 - 関連: [書類番号による市民照会](/identity-validation/colombia/colombian-citizen)。
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/procuraduria
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

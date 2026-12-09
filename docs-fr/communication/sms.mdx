@@ -4,6 +4,7 @@ title: "Messagerie SMS"
 description: "POST un code SMS à usage unique. La route fixe phoneGateway à sms."
 sidebar_label: "SMS"
 slug: "/communication/sms"
+hide_table_of_contents: true
 keywords:
   - "v2/communication/sms"
   - "/v2/communication/sms"
@@ -13,10 +14,126 @@ keywords:
   - "communication_messaging_sms"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Messagerie SMS
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/communication/sms"
+	title="Messagerie SMS"
+	summary="Un envoi réussi renvoie phoneGateway sms et le statut sent. Vous êtes facturé lorsque l'OTP est remis."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Format de la requête"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Format de la réponse"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <votretoken>",
+			"required": true,
+			"description": "JWT client"
+		}
+	]}
+	bodyParams={[
+		{
+			"name": "phone",
+			"type": "string",
+			"required": true,
+			"description": "Numéro national seulement. N'incluez pas l'indicatif.",
+			"example": "3001234567"
+		},
+		{
+			"name": "countryCode",
+			"type": "string",
+			"required": true,
+			"description": "Indicatif qui commence par +.",
+			"example": "+57"
+		},
+		{
+			"name": "title",
+			"type": "string",
+			"required": false,
+			"description": "Nom d'expéditeur facultatif, 1 à 15 caractères.",
+			"example": "ACME"
+		},
+		{
+			"name": "language",
+			"type": "string",
+			"required": false,
+			"description": "Langue facultative du modèle.",
+			"example": "es"
+		}
+	]}
+	sampleBody={{
+		"phone": "3001234567",
+		"countryCode": "+57"
+	}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Enregistrement trouvé)",
+			"body": {
+				"data": {
+					"phone": "3001234567",
+					"countryCode": "+57",
+					"phoneGateway": "sms",
+					"status": "sent"
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (Paramètre manquant)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "\"phone\" is required"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404 (Introuvable)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (Non autorisé)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (Source indisponible)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official source is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 **Messagerie SMS** est **POST** `https://api.verifik.co/v2/communication/sms`, pas GET. Le corps exige `phone` et `countryCode` (un indicatif qui commence par `+`). La route fixe `phoneGateway` à `sms`, donc n'envoyez pas ce champ. `title` facultatif compte 1 à 15 caractères et `language` choisit le texte. Les jetons du propriétaire du compte peuvent l'appeler. Un utilisateur staff a besoin du droit d'exécution Smart Tools.
 
@@ -35,165 +152,6 @@ import TabItem from "@theme/TabItem";
 ---
 
 ## Référence de l'API
-
-### Endpoint
-
-```http
-POST https://api.verifik.co/v2/communication/sms
-```
-
-Un envoi réussi renvoie `phoneGateway` `sms` et le statut `sent`. Vous êtes facturé lorsque l'OTP est remis.
-
-### Headers
-
-| Nom | Valeur | Description |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | Format de la requête |
-| Accept | `application/json` | Format de la réponse |
-| Authorization | `Bearer <votre_token>` | JWT client |
-
-### Parameters
-
-| Nom | Type | Requis | Exemple | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `phone` | string | **Oui** | `3001234567` | Numéro national seulement. N'incluez pas l'indicatif. |
-| `countryCode` | string | **Oui** | `+57` | Indicatif qui commence par `+`. |
-| `title` | string | Non | `ACME` | Nom d'expéditeur facultatif, 1 à 15 caractères. |
-| `language` | string | Non | `es` | Langue facultative du modèle. |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "POST",
-  url: "https://api.verifik.co/v2/communication/sms",
-  headers: {
-    "Content-Type": "application/json",
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-  data: {
-    "phone": "3001234567",
-    "countryCode": "+57"
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/communication/sms"
-headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-payload = {
-    "phone": "3001234567",
-    "countryCode": "+57",
-}
-
-response = requests.post(url, headers=headers, json=payload)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X POST "https://api.verifik.co/v2/communication/sms" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>" \
-  -d '{"phone":"3001234567","countryCode":"+57"}'
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (Enregistrement trouvé)">
-
-```json
-{
-  "data": {
-    "phone": "3001234567",
-    "countryCode": "+57",
-    "phoneGateway": "sms",
-    "status": "sent"
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Paramètre manquant)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "\"phone\" is required"
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404 (Introuvable)">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (Non autorisé)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (Source indisponible)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official source is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### Notes
 
@@ -215,3 +173,16 @@ curl -X POST "https://api.verifik.co/v2/communication/sms" \
 | Valeur inconnue | `countryCode: "57"` | 409 si countryCode ne commence pas par +. |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/communication/sms
+```
+
+- Body params: `phone`, `countryCode`, `title`, `language`
+
+</details>

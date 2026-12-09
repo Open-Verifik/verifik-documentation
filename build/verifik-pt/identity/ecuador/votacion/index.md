@@ -3,107 +3,37 @@
 > Lê o local CNE de uma cédula equatoriana de 10 dígitos com documentType CCEC.
 > Canonical docs: https://docs.verifik.co/verifik-pt/identity/ecuador/votacion/
 
-A consulta de **local de votação do Equador** lê o padrón do CNE. `documentType` deve ser `CCEC` e `documentNumber` deve ser uma cédula de 10 dígitos cuja província seja 01–24 ou 30 e cujo dígito verificador seja válido. A resposta inclui o nome mais província, cantão, paróquia e junta (`pollingTable`).
-
-## O que a chamada devolve
-
-- `province`, `canton` e `parish`
-- `pollingTable` — a junta
-- `fullName`
-
-## Casos de uso
-
-- Mostre ao eleitor o local.
-- Rejeite uma cédula cujo dígito falha.
-- Guarde a junta com o dossiê de identidade.
-
----
-
-## Referência da API
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/ec/votacion
-```
+**GET** `https://api.verifik.co/v2/ec/votacion`
 
-Os campos incluem `fullName`, `province`, `canton`, `parish` e `pollingTable`. Uma cédula desconhecida é 404 `NotFound`. Um dígito ruim é 409 `InvalidDocumentNumber`.
+Os campos incluem fullName, province, canton, parish e pollingTable. Uma cédula desconhecida é 404 NotFound. Um dígito ruim é 409 InvalidDocumentNumber.
 
 ### Headers
 
-| Nome | Valor | Descrição |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato da solicitação |
-| Accept | `application/json` | Formato da resposta |
-| Authorization | `Bearer <seu_token>` | JWT do cliente |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <seutoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Nome | Tipo | Obrigatório | Exemplo | Descrição |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | string | **Sim** | `CCEC` | Deve ser `CCEC`. |
-| `documentNumber` | string | **Sim** | `1700000019` | Cédula equatoriana de 10 dígitos, com o dígito verificador. A província deve ser 01–24 ou 30. Um número ruim responde 409 `InvalidDocumentNumber`. |
+| `documentType` | `string` | Yes | — | Deve ser CCEC. |
+| `documentNumber` | `string` | Yes | — | Cédula equatoriana de 10 dígitos, com o dígito verificador. A província deve ser 01–24 ou 30. Um número ruim responde 409 InvalidDocumentNumber. Example: `1700000019`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/ec/votacion",
-  params: {
-    documentType: "CCEC",
-    documentNumber: "1700000019",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentType": "CCEC",
+  "documentNumber": "1700000019"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/ec/votacion"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentType": "CCEC",
-    "documentNumber": "1700000019",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/ec/votacion?documentType=CCEC&documentNumber=1700000019" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Registro encontrado)
 
@@ -161,7 +91,23 @@ curl -X GET "https://api.verifik.co/v2/ec/votacion?documentType=CCEC&documentNum
 }
 ```
 
+A consulta de **local de votação do Equador** lê o padrón do CNE. `documentType` deve ser `CCEC` e `documentNumber` deve ser uma cédula de 10 dígitos cuja província seja 01–24 ou 30 e cujo dígito verificador seja válido. A resposta inclui o nome mais província, cantão, paróquia e junta (`pollingTable`).
+
+## O que a chamada devolve
+
+- `province`, `canton` e `parish`
+- `pollingTable` — a junta
+- `fullName`
+
+## Casos de uso
+
+- Mostre ao eleitor o local.
+- Rejeite uma cédula cujo dígito falha.
+- Guarde a junta com o dossiê de identidade.
+
 ---
+
+## Referência da API
 
 ### Notas
 
@@ -183,3 +129,13 @@ curl -X GET "https://api.verifik.co/v2/ec/votacion?documentType=CCEC&documentNum
 | Valor desconhecido | `documentNumber: "1700000092"` | 404 NotFound se o padrón não tiver linha. |
 
 401 when the bearer token is missing or rejected.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ec/votacion
+```
+
+- Query params: `documentType`, `documentNumber`

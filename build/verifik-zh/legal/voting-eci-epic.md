@@ -3,68 +3,36 @@
 > 通过 Verifik API 与面向 ECI 的来源，检索印度 EPIC（选民证）的议会选区、分区与投票站详情。
 > Canonical docs: https://docs.verifik.co/verifik-zh/legal/voting-eci-epic/
 
-此端点返回选民 **被分配到何处投票**：议会选区、地区、分区（part）、建筑名称及相关位置字段——基于有效的 **10 位 EPIC**（*Elector's Photo Identity Card*）。当您需要 **投票站上下文** 用于物流、支持或合规时，它可补充 [姓名查询 API](/verifik-zh/legal/epic-eci)。
-
-## 此 API 验证什么？
-
-API 返回给定 EPIC 的选举 **位置与分配** 数据，例如：
-
-- **选区与分区**：议会选区（AC）标识、分区编号与名称，以及适用时的序号。
-- **地理**：来源暴露时的地区、邦与议会关联信息。
-- **投票站**：为该 EPIC 返回的建筑名称、地址及房间/票亭详情。
-- **EPIC 匹配**：查询必须在 `documentNumber` 中使用完整有效的 **10 位** EPIC。
-
-## API 参考
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/in/epic/votacion
-```
+**GET** `https://api.verifik.co/v2/in/epic/votacion`
 
-在 `documentNumber` 中发送 EPIC，发起 **GET** 请求。响应面向 **投票地点** 数据（而非 `GET /v2/in/epic` 返回的仅姓名资料）。
+在 documentNumber 中发送 EPIC，发起 GET 请求。响应面向 投票地点 数据（而非 GET /v2/in/epic 返回的仅姓名资料）。
 
 ### Headers
 
-| 名称          | 值                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 名称             | 类型   | 必填     | 说明                                                                  | 示例        |
-| ---------------- | ------ | -------- | --------------------------------------------------------------------- | ----------- |
-| `documentType` | string | **是**   | 必须为 **`EPIC`**。 | `EPIC` |
-| `documentNumber` | string | **是**   | EPIC / 选民证。必须为 **恰好 10 个字符**（按签发的字母数字）。     | `IHM2796746` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 必须为 EPIC。 |
+| `documentNumber` | `string` | Yes | — | EPIC / 选民证。必须为 恰好 10 个字符（按签发的字母数字）。 Example: `IHM2796746`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/in/epic/votacion", {
-  params: { documentType: "EPIC", documentNumber: "IHM2796746" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "documentType": "EPIC",
+  "documentNumber": "IHM2796746"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/in/epic/votacion"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "EPIC", "documentNumber": "IHM2796746"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -128,6 +96,19 @@ print(r.json())
 }
 ```
 
+此端点返回选民 **被分配到何处投票**：议会选区、地区、分区（part）、建筑名称及相关位置字段——基于有效的 **10 位 EPIC**（*Elector's Photo Identity Card*）。当您需要 **投票站上下文** 用于物流、支持或合规时，它可补充 [姓名查询 API](/verifik-zh/legal/epic-eci)。
+
+## 此 API 验证什么？
+
+API 返回给定 EPIC 的选举 **位置与分配** 数据，例如：
+
+- **选区与分区**：议会选区（AC）标识、分区编号与名称，以及适用时的序号。
+- **地理**：来源暴露时的地区、邦与议会关联信息。
+- **投票站**：为该 EPIC 返回的建筑名称、地址及房间/票亭详情。
+- **EPIC 匹配**：查询必须在 `documentNumber` 中使用完整有效的 **10 位** EPIC。
+
+## API 参考
+
 ### Notes
 
 - `documentNumber` 必须为 **恰好 10 个字符**；长度或格式无效可能返回 `409`。
@@ -158,3 +139,13 @@ Verifik 规范化面向 ECI 的选举数据，提供单一 API 契约。结果�
 ## 关于 Verifik
 
 Verifik 在统一安全模型后整合全球身份、车辆与登记服务访问，使您能在现有 Verifik 端点旁添加印度选举检查。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/in/epic/votacion
+```
+
+- Query params: `documentType`, `documentNumber`

@@ -1,50 +1,39 @@
 # 비용 센터 목록
 
 > 계정의 비용 센터를 나열합니다. 활성 상태, 국가, 페이지로 거를 수 있습니다.
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/list-all-cost-centers/
-### 엔드포인트
+
+### Endpoint
 
 **GET** `https://api.verifik.co/v2/cost-centers`
 
 계정의 비용 센터를 반환합니다. 국가, 그다음 이름 순입니다.
 
-#### 헤더
+### Headers
 
-| 이름          | 값                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-#### 쿼리 매개변수
+### Query Parameters
 
-#### `active`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `active` | `string` | No | — | 타입: boolean true는 활성만, false는 비활성만 반환합니다. 생략하면 둘 다 반환합니다. |
+| `country` | `string` | No | — | 타입: string ISO-2 국가 코드. 예: ES. |
+| `page` | `string` | No | — | 타입: number 페이지 번호. 1부터. |
 
-**타입:** boolean
-**필수:** 아니요
+### Sample Responses
 
-`true`는 활성만, `false`는 비활성만 반환합니다. 생략하면 둘 다 반환합니다.
+#### 409
 
-#### `country`
-
-**타입:** string
-**필수:** 아니요
-
-ISO-2 국가 코드. 예: `ES`.
-
-#### `page`
-
-**타입:** number
-**필수:** 아니요
-
-페이지 번호. 1부터.
-
-#### `limit`
-
-**타입:** number
-**필수:** 아니요
-
-페이지당 개수. 기본 50, 최대 100.
+```json
+{
+  "message": "\"limit\" must be less than or equal to 100",
+  "code": "MissingParameter"
+}
+```
 
 ### 요청 예시
 
@@ -126,13 +115,12 @@ print(response.json())
 
 `data`의 각 항목은 [비용 센터 객체](/verifik-ko/resources/the-cost-center-object)입니다.
 
-## 오류 응답
+일반 텍스트 Markdown 레퍼런스
 
-잘못된 쿼리입니다. 예를 들어 `limit`이 100을 넘거나 `country`가 두 글자가 아닌 경우입니다.
+### Endpoint
 
-```json
-{
-  "message": "\"limit\" must be less than or equal to 100",
-  "code": "MissingParameter"
-}
 ```
+GET https://api.verifik.co/v2/cost-centers
+```
+
+- Query params: `active`, `country`, `page`

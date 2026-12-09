@@ -3,26 +3,79 @@ id: update-a-person
 title: Update a Person
 description: Update an existing person record in the facial recognition system
 slug: /resources/persons/update-a-person
+hide_table_of_contents: true
 keywords:
   - 'v2/face-recognition/persons/{id}'
-  - '/v2/face-recognition/persons/{id}'
-  - v2/face-recognition/persons
-  - /v2/face-recognition/persons
-  - v2 face-recognition persons
-  - 'v2 face-recognition persons {id}'
-  - api/face-recognition/persons
-  - /api/face-recognition/persons
-  - api face-recognition persons
-  - 'api.verifik.co/v2/face-recognition/persons/{id}'
-  - 'https://api.verifik.co/v2/face-recognition/persons/{id}'
-  - 'GET v2/face-recognition/persons/{id}'
-  - 'GET /v2/face-recognition/persons/{id}'
-  - face-recognition/persons
-  - /face-recognition/persons
+  - 'PUT /v2/face-recognition/persons/{id}'
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Update a Person
+
+<ApiEndpointWorkbench
+	method="PUT"
+	baseUrl="https://api.verifik.co"
+	path="/v2/face-recognition/persons/{id}"
+	title="Update a Person"
+	summary="Partially update an existing enrolled person by MongoDB _id. Send only the fields you want to change; sending images replaces the entire enrolled face set."
+	badges={[
+		{ label: "Partial updates supported", tone: "info" },
+		{ label: "images[] replaces enrolled poses", tone: "warning" },
+	]}
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "Request body encoding." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+	]}
+	pathParams={[
+		{ name: "id", type: "string", required: true, example: "person_123456789", description: "Person MongoDB `_id`." },
+	]}
+	bodyParams={[
+		{ name: "name", type: "string", required: false, example: "John Doe Updated", description: "Full name (digits may be stripped server-side)." },
+		{ name: "images", type: "string[]", required: false, description: "1–3 raw base64 face images. **Replaces** every enrolled face with this set (does not append)." },
+		{ name: "gender", type: "string", required: false, enum: ["M", "F"], example: "M", description: "Gender code (`M` or `F`)." },
+		{ name: "date_of_birth", type: "string", required: false, example: "1990-01-15", description: "ISO 8601 date (`YYYY-MM-DD`)." },
+		{ name: "nationality", type: "string", required: false, example: "US", description: "Nationality or country code." },
+		{ name: "collections", type: "string[]", required: false, description: "Collection IDs to associate with the person." },
+		{ name: "notes", type: "string", required: false, example: "Updated VIP customer", description: "Free-form notes." },
+	]}
+	sampleParams={{ id: "person_123456789" }}
+	sampleBody={{ name: "John Doe Updated", gender: "M", notes: "Updated VIP customer" }}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Updated person object.",
+			body: {
+				id: "PU4R2",
+				data: {
+					_id: "person_123456789",
+					name: "John Doe Updated",
+					gender: "M",
+					date_of_birth: { year: 1990, month: 1, day: 15 },
+					nationality: "US",
+					collections: ["collection_123456789"],
+					notes: "Updated VIP customer",
+					status: "active",
+					updatedAt: "2024-01-16T14:20:00.000Z",
+				},
+				signature: { message: "Certified by Verifik.co", dateTime: "December 9, 2026 3:00 PM" },
+			},
+		},
+		{ status: 404, id: "404", label: "404 Not Found", body: { error: "Person not found", message: "PERSON_NOT_FOUND" } },
+		{ status: 412, id: "412", label: "412 Base64 Required", body: { message: "only_images_in_base64", code: "ERROR" } },
+		{ status: 409, id: "409", label: "409 MissingParameter", body: { message: "Validation message or missing field", code: "MissingParameter" } },
+	]}
+/>
+
+## Notes
+
+- Partial updates are supported: omit fields to leave them unchanged.
+- Sending `images` **replaces** all enrolled poses; include existing poses alongside new ones if you want to keep both.
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
 
 ### Endpoint
 
@@ -30,231 +83,7 @@ import TabItem from '@theme/TabItem';
 PUT https://api.verifik.co/v2/face-recognition/persons/{id}
 ```
 
-Updates an existing person. Send only the fields you want to change (`name`, `images`, `gender`, `date_of_birth`, `nationality`, `collections`, `notes`). Omit fields to leave them unchanged.
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Path params: `id` (required). Optional body: `name`, `images`, `gender`, `date_of_birth`, `nationality`, `collections`, `notes`.
 
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Params
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `id` | string | Yes | Person ID in the URL path (`/persons/{id}`). |
-| `name` | string | No | Full name (digits may be stripped server-side). |
-| `images` | string[] | No | 1–3 raw base64 face images. **Replaces** every enrolled face with this set (does not append). |
-| `gender` | string | No | `M` or `F`. |
-| `date_of_birth` | string | No | ISO 8601 date (e.g. `1990-01-15`). |
-| `nationality` | string | No | Nationality or country code. |
-| `collections` | string[] | No | Collection IDs to associate with the person. |
-| `notes` | string | No | Free-form notes. |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const id = "person_123456789";
-  const res = await fetch(`https://api.verifik.co/v2/face-recognition/persons/${id}`, {
-    method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-    body: JSON.stringify({
-      name: "John Doe Updated",
-      gender: "M",
-      notes: "Updated VIP customer",
-    }),
-  });
-  console.log(await res.json());
-}
-
-run();
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$id = "person_123456789";
-$ch = curl_init("https://api.verifik.co/v2/face-recognition/persons/" . rawurlencode($id));
-curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "PUT");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN"),
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
-    "name" => "John Doe Updated",
-    "gender" => "M",
-    "notes" => "Updated VIP customer",
-]));
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-person_id = "person_123456789"
-url = f"https://api.verifik.co/v2/face-recognition/persons/{person_id}"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}",
-}
-payload = {
-    "name": "John Doe Updated",
-    "gender": "M",
-    "notes": "Updated VIP customer",
-}
-r = requests.put(url, json=payload, headers=headers)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "bytes"
-    "encoding/json"
-    "fmt"
-    "net/http"
-    "os"
-)
-
-func main() {
-    id := "person_123456789"
-    payload, _ := json.Marshal(map[string]interface{}{
-        "name": "John Doe Updated",
-        "gender": "M",
-        "notes": "Updated VIP customer",
-    })
-    url := "https://api.verifik.co/v2/face-recognition/persons/" + id
-    req, _ := http.NewRequest("PUT", url, bytes.NewBuffer(payload))
-    req.Header.Set("Content-Type", "application/json")
-    req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    var out map[string]interface{}
-    json.NewDecoder(resp.Body).Decode(&out)
-    fmt.Println(out)
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "id": "…",
-  "data": {
-    "_id": "person_123456789",
-    "name": "John Doe Updated",
-    "gender": "M",
-    "date_of_birth": { "year": 1990, "month": 1, "day": 15 },
-    "nationality": "US",
-    "images": ["<base64>", "<base64>"],
-    "collections": ["collection_123456789"],
-    "notes": "Updated VIP customer",
-    "client": "client_123456789",
-    "status": "active",
-    "faceEncodings": ["…", "…"],
-    "createdAt": "2024-01-15T10:30:00.000Z",
-    "updatedAt": "2024-01-16T14:20:00.000Z"
-  },
-  "signature": {
-    "message": "Certified by Verifik.co",
-    "dateTime": "…"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="401-403" label="401/403">
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-or
-
-```json
-{
-  "message": "token_expired",
-  "code": "FORBIDDEN"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "error": "Person not found",
-  "message": "PERSON_NOT_FOUND"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "message": "Validation message or missing field",
-  "code": "MissingParameter"
-}
-```
-
-  </TabItem>
-  <TabItem value="412" label="412">
-
-```json
-{
-  "message": "only_images_in_base64",
-  "code": "ERROR"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-  "message": "internal_error",
-  "code": "ERROR"
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Notes
-
-- Partial updates are supported: include only body fields you want to change.
-- If you send **`images`**, use 1–3 raw base64 strings. That set **replaces** the enrolled faces; it does not add on top of the old crop. Tiny payloads may return **412** `only_images_in_base64`. To keep an old pose and add a new one, send both images in the same request.
-- **404** means the `{id}` does not exist or is not visible for your client.
-- Updated records follow [The Person Object](/resources/the-person-object); field shapes may vary with API version.
+</details>

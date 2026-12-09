@@ -3,154 +3,96 @@ id: list-all-cost-centers
 title: Lister les centres de coût
 description: Listez les centres de coût du compte, avec des filtres pour l'état, le pays et la page.
 slug: /resources/list-all-cost-centers
+hide_table_of_contents: true
 keywords:
   - v2/cost-centers
   - GET /v2/cost-centers
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Lister les centres de coût
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/cost-centers"
+	title="Lister les centres de coût"
+	summary="Renvoie les centres de coût de votre compte, triés par pays puis par nom."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "active",
+			"type": "boolean",
+			"required": false,
+			"description": "true ne renvoie que les actifs. false ne renvoie que les inactifs. Omettez-le pour les deux.",
+			"example": "true"
+		},
+		{
+			"name": "country",
+			"type": "string",
+			"required": false,
+			"description": "Code pays ISO-2, par exemple ES.",
+			"example": "ES"
+		},
+		{
+			"name": "page",
+			"type": "number",
+			"required": false,
+			"description": "Numéro de page, à partir de 1.",
+			"example": "1"
+		}
+	]}
+	sampleQuery={{"active":true,"country":"ES","page":1,"limit":50}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 OK",
+			"body": {
+				"data": [
+					{
+						"_id": "6acfbdda92451bac5d0a7ebe",
+						"client": "69c2b824295cd7d276e478ad",
+						"name": "Opérations Espagne",
+						"code": "SPAIN-OPS",
+						"country": "ES",
+						"active": true,
+						"createdAt": "2026-10-14T17:37:30.469Z",
+						"updatedAt": "2026-10-14T17:37:30.469Z"
+					}
+				],
+				"total": 1,
+				"page": 1,
+				"pages": 1,
+				"limit": 50
+			}
+		}
+	]}
+/>
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
 
 ### Endpoint
 
-**GET** `https://api.verifik.co/v2/cost-centers`
-
-Renvoie les centres de coût de votre compte, triés par pays puis par nom.
-
-#### en-têtes
-
-| Nom           | Valeur             |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-#### paramètres de requête
-
-#### `active`
-
-**Type :** boolean  
-**Requis :** Non
-
-`true` ne renvoie que les actifs. `false` ne renvoie que les inactifs. Omettez-le pour les deux.
-
-#### `country`
-
-**Type :** string  
-**Requis :** Non
-
-Code pays ISO-2, par exemple `ES`.
-
-#### `page`
-
-**Type :** number  
-**Requis :** Non
-
-Numéro de page, à partir de 1.
-
-#### `limit`
-
-**Type :** number  
-**Requis :** Non
-
-Éléments par page. 50 par défaut, 100 au maximum.
-
-### Exemple de requête
-
-<Tabs groupId="language">
-<TabItem value="curl" label="cURL">
-
-```bash
-curl "https://api.verifik.co/v2/cost-centers?active=true&country=ES&page=1&limit=50" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+GET https://api.verifik.co/v2/cost-centers
 ```
 
-</TabItem>
-<TabItem value="node" label="Node.js">
+- Query params: `active`, `country`, `page`
 
-```javascript
-const axios = require("axios");
-
-const config = {
-  method: "get",
-  url: "https://api.verifik.co/v2/cost-centers",
-  headers: {
-    "Content-Type": "application/json",
-    "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-  },
-  params: {
-    active: true,
-    country: "ES",
-    page: 1,
-    limit: 50
-  }
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import os
-import requests
-
-response = requests.get(
-    "https://api.verifik.co/v2/cost-centers",
-    headers={"Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}"},
-    params={"active": "true", "country": "ES", "page": 1, "limit": 50},
-)
-
-print(response.json())
-```
-
-</TabItem>
-</Tabs>
-
-### Exemple de réponse
-
-<Tabs groupId="status">
-<TabItem value="200" label="200 OK">
-
-```json
-{
-  "data": [
-    {
-      "_id": "6acfbdda92451bac5d0a7ebe",
-      "client": "69c2b824295cd7d276e478ad",
-      "name": "Opérations Espagne",
-      "code": "SPAIN-OPS",
-      "country": "ES",
-      "active": true,
-      "createdAt": "2026-10-14T17:37:30.469Z",
-      "updatedAt": "2026-10-14T17:37:30.469Z"
-    }
-  ],
-  "total": 1,
-  "page": 1,
-  "pages": 1,
-  "limit": 50
-}
-```
-
-</TabItem>
-</Tabs>
-
-Chaque élément de `data` est un [objet centre de coût](/verifik-fr/resources/the-cost-center-object).
-
-## Réponses d'erreur
-
-Une requête invalide, par exemple un `limit` supérieur à 100 ou un `country` qui n'a pas deux lettres :
-
-```json
-{
-  "message": "\"limit\" must be less than or equal to 100",
-  "code": "MissingParameter"
-}
-```
+</details>

@@ -1,127 +1,36 @@
 # Smart Batch 비용 추정
 
 > 배치를 실행하기 전에 단계별 크레딧 비용, 대기 중인 행 수, 사용 가능한 잔액 및 부족분을 미리 확인합니다.
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/smart-reports/estimate-smart-batch-cost/
-`SmartBatch`에 남아 있는 종료되지 않은 모든 행에 대한 사전 크레딧 추정치를 계산합니다. 응답은 배치의 `BatchConfiguration`에서 활성화된 단계별로 가격을 세분화하고, 예상 비용을 클라이언트 계정의 사용 가능한 크레딧 잔액과 비교합니다.
 
-이 엔드포인트를 호출해도 카탈로그 조회가 실행되지 않으며 크레딧이 전혀 소비되지 않습니다.
+### Endpoint
 
-### 엔드포인트
+**GET** `https://api.verifik.co/v2/smart-batches/{id}/estimate`
 
-```text
-GET https://api.verifik.co/v2/smart-batches/{id}/estimate
-```
+클라이언트별 Authorization: Bearer 를 사용하여 Smart-Agent 프록시(https://ai.verifik.co/v2/smart-batches/{id}/estimate)를 통해서도 호출할 수 있습니다. 공유 x402 실행은 403 Forbidden으로 차단됩니다.
 
-클라이언트별 `Authorization: Bearer `를 사용하여 Smart-Agent 프록시(`https://ai.verifik.co/v2/smart-batches/{id}/estimate`)를 통해서도 호출할 수 있습니다. 공유 x402 실행은 `403 Forbidden`으로 차단됩니다.
+### Headers
 
-### 헤더
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| 이름 | 값 | 설명 |
-| ---- | -- | ---- |
-| `Content-Type` | `application/json` | 요청 페이로드 형식. |
-| `Authorization` | `Bearer ` | 클라이언트 범위 JWT (`authUser.clientId`). |
+### Path Parameters
 
-### 매개변수
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | 비용을 추정할 SmartBatch ObjectId. |
 
-| 이름 | 타입 | 필수 | 설명 |
-| ---- | ---- | ---- | ---- |
-| `id` | string | 예 | 비용을 추정할 `SmartBatch` ObjectId. |
+### Example Path Parameters
 
-### 요청
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-  const { data } = await axios.get(`https://api.verifik.co/v2/smart-batches/${batchId}/estimate`, {
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-    },
-  });
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$batchId = "6801a2b3c4d5e6f7a8b9c0d3";
-
-$ch = curl_init("https://api.verifik.co/v2/smart-batches/" . $batchId . "/estimate");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-batch_id = "6801a2b3c4d5e6f7a8b9c0d3"
-url = f"https://api.verifik.co/v2/smart-batches/{batch_id}/estimate"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-response = requests.get(url, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	batchID := "6801a2b3c4d5e6f7a8b9c0d3"
-
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/smart-batches/"+batchID+"/estimate", nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/estimate" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### 응답
+### Sample Responses
 
 #### 200 OK
 
@@ -190,14 +99,9 @@ curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/es
 }
 ```
 
-#### 422
+`SmartBatch`에 남아 있는 종료되지 않은 모든 행에 대한 사전 크레딧 추정치를 계산합니다. 응답은 배치의 `BatchConfiguration`에서 활성화된 단계별로 가격을 세분화하고, 예상 비용을 클라이언트 계정의 사용 가능한 크레딧 잔액과 비교합니다.
 
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+이 엔드포인트를 호출해도 카탈로그 조회가 실행되지 않으며 크레딧이 전혀 소비되지 않습니다.
 
 ### 참고
 
@@ -213,3 +117,13 @@ curl -X GET "https://api.verifik.co/v2/smart-batches/6801a2b3c4d5e6f7a8b9c0d3/es
 - [Smart Report 실행](/verifik-ko/smart-reports/run-a-smart-report)
 - [Smart Batch 시작](/verifik-ko/smart-reports/start-a-smart-batch)
 - [Smart Batch 진행률 조회](/verifik-ko/smart-reports/get-smart-batch-progress)
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-batches/{id}/estimate
+```
+
+- Path params: `id`

@@ -1,59 +1,36 @@
 # Pico y Placa
 
 > Servicio de restricción pico y placa de Bogotá
-
 > Canonical docs: https://docs.verifik.co/verifik-es/vehicle-validation/colombia/verifik-pico-y-placa-for-bogota/
-### Service URL
 
-```
-https://api.verifik.co/v2/co/vehiculo/pico-y-placa
-```
+### Endpoint
 
-Este servicio proporciona información en tiempo real sobre el horario de Pico y Placa para vehículos registrados en Bogotá, Colombia. Pico y Placa es una política de restricción de tráfico que limita la circulación de vehículos basándose en el último dígito de la placa de matrícula. La API recupera información sobre cualquier excepción o condición especial que pueda aplicar.
+**GET** `https://api.verifik.co/v2/co/vehiculo/pico-y-placa`
+
+Este servicio proporciona información en tiempo real sobre el horario de Pico y Placa para vehículos registrados en Bogotá, Colombia. Pico y Placa es una política de restricción de tráfico que limita la circulación de vehículos basándose en el último dígito de la placa de matrícula. La API recupera información sobre cualquier excepción…
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `plate` | string | Yes | Placa del vehículo a consultar. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Placa del vehículo a consultar. Example: `ABC123`. |
 
-### Solicitud
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/vehiculo/pico-y-placa", {
-  params: { plate: "ABC123" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/vehiculo/pico-y-placa"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -83,7 +60,10 @@ print(r.json())
       ]
     }
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "August 23, 2022 10:55 AM"}
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "August 23, 2022 10:55 AM"
+  }
 }
 ```
 
@@ -91,8 +71,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -111,3 +91,13 @@ print(r.json())
 - Las restricciones de Pico y Placa se basan en el último dígito de la placa de matrícula.
 - Pueden aplicar excepciones para vehículos con permisos especiales (discapacidad, emergencia, etc.).
 - El estado "ACTIVO" indica que la excepción está actualmente válida.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/vehiculo/pico-y-placa
+```
+
+- Query params: `plate`

@@ -147,7 +147,7 @@ Verifik REST API 支持**四种集成方式**：**托管流程**提供开箱即�
 | :--- | :--- | :--- |
 | **证件防伪 (Document Liveness)** | [`POST /v2/document-liveness`](/verifik-zh/resources/create-a-document-liveness) | 检测屏幕翻拍、打印复印、人像替换与数字篡改，并支持 AI 取证报告 |
 | **生物识别与人脸** | [`POST /v2/face-recognition/liveness`](/verifik-zh/biometrics/liveness)<br />[`POST /v2/face-recognition/compare`](/verifik-zh/biometrics/compare)<br />[`POST /v2/face-recognition/compare-with-liveness`](/verifik-zh/biometrics/compare-with-liveness)<br />[`POST /v2/face-recognition/search`](/verifik-zh/biometrics/search) | iBeta 2 级活体检测、1:1 人脸比对、1:N 检索与零知识 [HumanAuthn](/verifik-zh/biometrics/humanauthn) |
-| **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/verifik-zh/ocr-engines/scan-studio)<br />[`POST /v2/ocr/scan-gpt`](/verifik-zh/ocr-engines/scan-gpt)<br />[`POST /v2/ocr/scan-prompt`](/verifik-zh/ocr-engines/scan-prompt) | 结构化证件识别、双面扫描与自定义提示词提取 |
+| **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/verifik-zh/ocr-engines/scan-studio)<br />[`POST /v2/ocr/scan-agent`](/verifik-zh/ocr-engines/scan-agent)<br />[`POST /v2/ocr/scan-prompt`](/verifik-zh/ocr-engines/scan-prompt) | 结构化证件识别、双面扫描与自定义提示词提取 |
 | **通信验证码** | [`POST /v2/communication/email`](/verifik-zh/communication/email-otp)<br />[`POST /v2/communication/sms`](/verifik-zh/communication/sms)<br />[`POST /v2/communication/whatsapp`](/verifik-zh/communication/whatsapp) | 通过邮件、短信和 WhatsApp 发送一次性验证码 |
 
 ### 国家与专业核验目录（240+ 数据源）

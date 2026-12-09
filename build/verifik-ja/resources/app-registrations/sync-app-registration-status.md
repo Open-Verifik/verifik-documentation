@@ -1,33 +1,105 @@
 # Sync App Registration Status
 
 > Update the status and step of an app registration process
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/app-registrations/sync-app-registration-status/
+
 ### Endpoint
 
-```
-PUT https://api.verifik.co/v2/app-registrations/{id}/sync
-```
+**PUT** `https://api.verifik.co/v2/app-registrations/{id}/sync`
 
-The `App Registration Sync` endpoint updates the status and step of an app registration process. This endpoint is useful for syncing the registration status, especially when specific conditions or criteria have been met.
-
-> **WARNING**
-The JWT Token you should use when running the `Sync` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/resources/app-registrations/create-an-app-registration) to authenticate this request.
+The App Registration Sync endpoint updates the status and step of an app registration process. This endpoint is useful for syncing the registration status, especially when specific conditions or criteria have been met.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Params
+### Path Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `id` | string | Yes | The unique identifier of the App Registration record you would like to sync. This is the `_id` returned when creating the app registration |
-| `step` | string | Yes | Specifies the step to update. Valid values: `skipKYC`, `instructions`, `signUpForm`, `basicInformation`, `document`, `liveness`, `form`, `end` |
-| `status` | string | Yes | The new status of the registration. Valid values depend on the step: For `skipKYC`: `COMPLETED_WITHOUT_KYC`. For `instructions`, `signUpForm`, `basicInformation`, `document`, `liveness`, `form`: `ONGOING`. For `end`: `COMPLETED`, `FAILED`, or `NEEDS_MANUAL_VERIFICATION` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | The unique identifier of the App Registration record you would like to sync. This is the _id returned when creating the app registration |
+
+### Body Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `step` | `string` | Yes | — | Specifies the step to update. Valid values: skipKYC, instructions, signUpForm, basicInformation, document, liveness, form, end |
+| `status` | `string` | Yes | — | The new status of the registration. Valid values depend on the step: For skipKYC: COMPLETED_WITHOUT_KYC. For instructions, signUpForm, basicInformation, document, liveness, form: ONGOING. For end: COMPLETED, FAILED, or NEEDS_MANUAL_VERIFICATION |
+
+### Example Path Parameters
+
+```json
+{
+  "id": "id_123456"
+}
+```
+
+### Example Request Body
+
+```json
+{
+  "step": "end",
+  "status": "COMPLETED"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "firstName": "John",
+    "lastName": "Doe",
+    "fullName": "John Doe",
+    "step": "signUpForm",
+    "steps": {
+      "signUpForm": "mandatory",
+      "basicInformation": "skip",
+      "document": "mandatory",
+      "liveness": "mandatory",
+      "form": "skip"
+    },
+    "appRegistrationId": "507f1f77bcf86cd799439011",
+    "status": "ONGOING"
+  }
+}
+```
+
+#### 409
+
+```json
+{
+  "code": "Conflict",
+  "message": "signUpForm_validation_not_passed"
+}
+```
+
+#### 404
+
+```json
+{
+  "code": "AppRegistration_not_found",
+  "message": "404:AppRegistration_not_found"
+}
+```
+
+#### 500
+
+```json
+{
+  "code": "step_not_supported",
+  "message": "500:step_not_supported"
+}
+```
+
+> **WARNING**
+The JWT Token you should use when running the `Sync` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/resources/app-registrations/create-an-app-registration) to authenticate this request.
 
 ### Step Options and Status Combinations
 
@@ -125,157 +197,6 @@ The JWT Token you should use when running the `Sync` is provided from the `App R
 > **WARNING**
 **IMPORTANT**: The `end` step is crucial for `onboarding` type flows as it provides the authentication token that users need to login to your system. Without completing this step, users cannot access their accounts.
 
-### Request
-
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const appRegistrationId = "507f1f77bcf86cd799439011";
-  const res = await fetch(`https://api.verifik.co/v2/app-registrations/${appRegistrationId}/sync`, {
-    method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-    body: JSON.stringify({
-      step: "end",
-      status: "COMPLETED"
-    }),
-  });
-  console.log(await res.json());
-}
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$appRegistrationId = "507f1f77bcf86cd799439011";
-$ch = curl_init("https://api.verifik.co/v2/app-registrations/" . $appRegistrationId . "/sync");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$body = json_encode([
-    "step" => "end",
-    "status" => "COMPLETED"
-]);
-curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "PUT");
-curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os, requests
-
-app_registration_id = "507f1f77bcf86cd799439011"
-url = f"https://api.verifik.co/v2/app-registrations/{app_registration_id}/sync"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
-}
-payload = {
-    "step": "end",
-    "status": "COMPLETED"
-}
-r = requests.put(url, json=payload, headers=headers)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-    "bytes"
-    "encoding/json"
-    "fmt"
-    "net/http"
-    "os"
-)
-
-func main() {
-    appRegistrationId := "507f1f77bcf86cd799439011"
-    url := fmt.Sprintf("https://api.verifik.co/v2/app-registrations/%s/sync", appRegistrationId)
-    payload := map[string]interface{}{
-        "step": "end",
-        "status": "COMPLETED",
-    }
-    b, _ := json.Marshal(payload)
-    req, _ := http.NewRequest("PUT", url, bytes.NewBuffer(b))
-    req.Header.Set("Content-Type", "application/json")
-    req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    var out map[string]interface{}
-    json.NewDecoder(resp.Body).Decode(&out)
-    fmt.Println(out)
-}
-```
-
-### Response
-
-#### 200
-
-```json
-{
-    "data": {
-        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-        "firstName": "John",
-        "lastName": "Doe",
-        "fullName": "John Doe",
-        "step": "signUpForm",
-        "steps": {
-            "signUpForm": "mandatory",
-            "basicInformation": "skip",
-            "document": "mandatory",
-            "liveness": "mandatory",
-            "form": "skip"
-        },
-        "appRegistrationId": "507f1f77bcf86cd799439011",
-        "status": "ONGOING"
-    }
-}
-```
-
-#### 409
-
-```json
-{
-    "code": "Conflict",
-    "message": "signUpForm_validation_not_passed"
-}
-```
-
-#### 404
-
-```json
-{
-    "code": "AppRegistration_not_found",
-    "message": "404:AppRegistration_not_found"
-}
-```
-
-#### 500
-
-```json
-{
-    "code": "step_not_supported",
-    "message": "500:step_not_supported"
-}
-```
-
 ### Notes
 
 - **Not a hosted resume URL**: This endpoint updates step and status **inside** an active session. It does not mint `https://access.verifik.co/sign-up/{projectId}?token=...`. To send a user back into hosted SmartEnroll, use [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link).
@@ -297,3 +218,14 @@ func main() {
 - **Step Progression**: Use intermediate steps to move users through the registration flow
 
 This endpoint provides comprehensive control over the app registration process, allowing you to manage user progression, handle edge cases, and ensure proper authentication token generation for onboarding flows.
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+PUT https://api.verifik.co/v2/app-registrations/{id}/sync
+```
+
+- Path params: `id`
+- Body params: `step`, `status`

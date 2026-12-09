@@ -1,156 +1,44 @@
 # Validate an Email Validation
 
 > Validate an email validation by providing the verification code
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/validate-an-email-validation/
+
 ### Endpoint
 
-```
-POST https://api.verifik.co/v2/email-validations/{id}/validate
-```
+**POST** `https://api.verifik.co/v2/email-validations/{id}/validate`
 
 This service validates an email validation by providing the verification code. The system will check the code against the stored verification code and update the validation status accordingly.
 
-#### Headers
+### Headers
 
-#### `Content-Type`
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+### Path Parameters
 
-#### `Authorization`
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Unique id path parameter. |
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+### Example Path Parameters
 
-#### Path Parameters
-
-#### `id`
-
-**Type:** String
-**Required:** Yes
-
-The unique identifier of the email validation record you want to validate.
-
-#### Body Parameters
-
-#### `verificationCode`
-
-**Type:** String
-**Required:** Yes
-
-The verification code received via email.
-
-### Request
-
-#### Node.js
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'POST',
-  url: 'https://api.verifik.co/v2/email-validations/email_validation_123456789/validate',
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-  },
-  data: {
-    verificationCode: '123456'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "id": "email_validation_123456789"
 }
 ```
 
-#### Python
+### Example Request Body
 
-```python
-import http.client
-import json
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-payload = json.dumps({
+```json
+{
   "verificationCode": "123456"
-})
-
-headers = {
-  'Content-Type': 'application/json',
-  'Authorization': 'Bearer <your_token>'
-}
-
-conn.request("POST", "/v2/email-validations/email_validation_123456789/validate", payload, headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('POST', 'https://api.verifik.co/v2/email-validations/email_validation_123456789/validate', [
-  'headers' => [
-    'Content-Type': 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ],
-  'json' => [
-    'verificationCode' => '123456'
-  ]
-]);
-
-echo $response->getBody();
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"io"
-	"net/http"
-)
-
-func main() {
-	url := "https://api.verifik.co/v2/email-validations/email_validation_123456789/validate"
-
-	payload := map[string]interface{}{
-		"verificationCode": "123456",
-	}
-
-	jsonData, _ := json.Marshal(payload)
-
-	req, _ := http.NewRequest("POST", url, bytes.NewBuffer(jsonData))
-	req.Header.Add("Content-Type", "application/json")
-	req.Header.Add("Authorization", "Bearer <your_token>")
-
-	client := &http.Client{}
-	res, _ := client.Do(req)
-	defer res.Body.Close()
-
-	body, _ := io.ReadAll(res.Body)
-	fmt.Println(string(body))
 }
 ```
 
-### Response
+### Sample Responses
 
 #### 200
 
@@ -211,6 +99,18 @@ func main() {
 }
 ```
 
+#### `Content-Type`
+
+**Type:** String
+**Required:** Required
+**Value:** `application/json`
+
+#### `Authorization`
+
+**Type:** String
+**Required:** Required
+**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+
 ### Characteristics
 
 - **Code Validation**: Validates 6-digit OTP codes sent via email
@@ -220,3 +120,13 @@ func main() {
 - **Timestamps**: Records when validation was completed
 - **Multiple Languages**: Support for JavaScript, Python, PHP and Swift
 - **Error Handling**: Detailed error responses for different scenarios
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/email-validations/{id}/validate
+```
+
+- Path params: `id`

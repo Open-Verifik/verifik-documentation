@@ -3,61 +3,34 @@
 > Consulta SOAP vehicular chileno solo por patente. Devuelve objetos anidados soap y vehicle con estado, aseguradora, titular, vigencia y datos del vehículo.
 > Canonical docs: https://docs.verifik.co/verifik-es/validacion-vehiculos/chile/vehicle-soap-plate/
 
-Consulta el **SOAP** vehicular (*Seguro Obligatorio de Accidentes Personales*) usando **solo la patente**. El servicio consulta Boostr, enriquece con AACH cuando hay póliza y devuelve datos del vehículo desde Carvuk si no hay SOAP activo.
-
-- **`plate`** — Patente chilena, **4–6** caracteres alfanuméricos
-- **`message`** — vacío si hay SOAP; `No_active_SOAP_certificate_found_for_this_plate` si el vehículo existe sin SOAP activo
-- **`soap`** — **`status`**, **`policyNumber`**, **`insuranceCompany`**, **`validFrom`**, **`validTo`**, **`folioNumber`**, **`ownerName`**, **`ownerRut`**, **`premium`**
-- **`vehicle`** — **`brand`**, **`model`**, **`year`**, **`type`**, **`engineNumber`**
-- Respuesta firmada por Verifik
-
-Útil para **cumplimiento de seguros**, **onboarding de flotas** y **siniestros** cuando solo se conoce la patente.
-
 ### Endpoint
 
-```
-GET v2/cl/vehicle-soap-plate
-```
+**GET** `https://api.verifik.co/v2/cl/vehicle-soap-plate`
 
-### Encabezados
+Consulta SOAP vehicular chileno solo por patente. Devuelve objetos anidados soap y vehicle con estado, aseguradora, titular, vigencia y datos del vehículo.
 
-| Nombre | Valor |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+### Headers
 
-### Parámetros
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| Nombre | Tipo | Requerido | Descripción | Ejemplo |
-| --- | --- | --- | --- | --- |
-| `plate` | string | **Sí** | Patente chilena, 4–6 caracteres alfanuméricos. | `HTRT86` |
+### Query Parameters
 
-### Solicitud
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Patente chilena, 4–6 caracteres alfanuméricos. Example: `HTRT86`. |
 
-#### Node.js
+### Example Query
 
-```javascript
-const { data } = await axios.get("https://api.verifik.co/v2/cl/vehicle-soap-plate", {
-  params: { plate: "HTRT86" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "HTRT86"
+}
 ```
 
-#### Python
-
-```python
-url = "https://api.verifik.co/v2/cl/vehicle-soap-plate"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "HTRT86"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200 SOAP encontrado
 
@@ -133,9 +106,29 @@ print(r.json())
 }
 ```
 
+Consulta el **SOAP** vehicular (*Seguro Obligatorio de Accidentes Personales*) usando **solo la patente**. El servicio consulta Boostr, enriquece con AACH cuando hay póliza y devuelve datos del vehículo desde Carvuk si no hay SOAP activo.
+
+- **`plate`** — Patente chilena, **4–6** caracteres alfanuméricos
+- **`message`** — vacío si hay SOAP; `No_active_SOAP_certificate_found_for_this_plate` si el vehículo existe sin SOAP activo
+- **`soap`** — **`status`**, **`policyNumber`**, **`insuranceCompany`**, **`validFrom`**, **`validTo`**, **`folioNumber`**, **`ownerName`**, **`ownerRut`**, **`premium`**
+- **`vehicle`** — **`brand`**, **`model`**, **`year`**, **`type`**, **`engineNumber`**
+- Respuesta firmada por Verifik
+
+Útil para **cumplimiento de seguros**, **onboarding de flotas** y **siniestros** cuando solo se conoce la patente.
+
 ### Notas
 
 - **Sin SOAP activo** devuelve **HTTP 200** con **`soap` vacío** y **`message: No_active_SOAP_certificate_found_for_this_plate`** — no es un 404.
 - **Patentes de ejemplo (live):** `CLTK27`, `HTRT86`, `RRWX51`, `THHV64`, `CSXZ52`, `CSXZ57` devuelven SOAP activo; `CSXZ27` devuelve vehículo sin SOAP activo.
 - **Sandbox:** patente **`BBCC12`**–**`BBCC21`** y **`HTRT86`** devuelven perfiles anidados estables; **`ERR404`** devuelve **404**.
 - Para consulta por patente + póliza, ver [🇨🇱 Chile - SOAP vehicular](/verifik-es/validacion-vehiculos/chile/vehicle-soap).
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/vehicle-soap-plate
+```
+
+- Query params: `plate`

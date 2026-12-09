@@ -4,6 +4,7 @@ title: "LATAM — Score unifié d'éducation et de licence"
 description: "Note les diplômes et licences professionnelles de Colombie, Pérou, Panama, Mexique ou Chili. country est obligatoire plus une identité."
 sidebar_label: "LATAM — Score d'éducation"
 slug: "/identity/latam-education-score"
+hide_table_of_contents: true
 keywords:
   - "v2/score/education"
   - "/v2/score/education"
@@ -13,10 +14,126 @@ keywords:
   - "world_api_education_score"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # LATAM — Score unifié d'éducation et de licence
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/score/education"
+	title="LATAM — Score unifié d'éducation et de licence"
+	summary="La réponse contient educationScore de 0 à 100, educationTier, highestLevel, hasActiveLicense, hasSanctions et credentials."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Format de la requête"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Format de la réponse"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <votretoken>",
+			"required": true,
+			"description": "JWT client"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "country",
+			"type": "string",
+			"required": true,
+			"description": "Obligatoire. CO, PE, PA, MX, CL, ou le nom anglais COLOMBIA, PERU, PANAMA, MEXICO, CHILE.",
+			"example": "CO"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "Une identité est requise : ce numéro, licenseNumber, fullName, ou firstName et lastName ensemble.",
+			"example": "80123456"
+		},
+		{
+			"name": "licenseNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "Licence professionnelle. Compte comme l'identité obligatoire.",
+			"example": "AN205-27910"
+		},
+		{
+			"name": "fullName",
+			"type": "string",
+			"required": "conditional",
+			"description": "Nom complet. Compte comme l'identité obligatoire.",
+			"example": "ANA PEREZ"
+		}
+	]}
+	sampleQuery={{"country":"CO","documentNumber":"80123456","licenseNumber":"AN205-27910","fullName":"ANA PEREZ"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Enregistrement trouvé)",
+			"body": {
+				"data": {
+					"country": "CO",
+					"documentNumber": "80123456",
+					"educationScore": 70,
+					"educationTier": "LICENSED_PROFESSIONAL",
+					"highestLevel": "UNIVERSITY",
+					"hasActiveLicense": true,
+					"totalCredentials": 1,
+					"credentials": []
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (Paramètre manquant)",
+			"body": {
+				"validationError": "At least one of documentNumber, licenseNumber, fullName, or (firstName + lastName) is required"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404 (Introuvable)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (Non autorisé)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (Source indisponible)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official source is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 Le **score d'éducation** réunit diplômes et licences professionnelles en un score pour `CO`, `PE`, `PA`, `MX` ou `CL` (les noms de pays en anglais sont acceptés). `country` est obligatoire. Vous devez aussi envoyer une identité : `documentNumber`, `licenseNumber`, `fullName`, ou `firstName` et `lastName`. Un 409 porte `{ "validationError": "..." }`, pas `MissingParameter`. Un pays non pris en charge est aussi un 409.
 
@@ -35,164 +152,6 @@ Le **score d'éducation** réunit diplômes et licences professionnelles en un s
 ---
 
 ## Référence de l'API
-
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/score/education
-```
-
-La réponse contient `educationScore` de 0 à 100, `educationTier`, `highestLevel`, `hasActiveLicense`, `hasSanctions` et `credentials`.
-
-### Headers
-
-| Nom | Valeur | Description |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | Format de la requête |
-| Accept | `application/json` | Format de la réponse |
-| Authorization | `Bearer <votre_token>` | JWT client |
-
-### Parameters
-
-| Nom | Type | Requis | Exemple | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `country` | string | **Oui** | `CO` | Obligatoire. `CO`, `PE`, `PA`, `MX`, `CL`, ou le nom anglais `COLOMBIA`, `PERU`, `PANAMA`, `MEXICO`, `CHILE`. |
-| `documentNumber` | string | **Conditionnel** | `80123456` | Une identité est requise : ce numéro, `licenseNumber`, `fullName`, ou `firstName` et `lastName` ensemble. |
-| `licenseNumber` | string | **Conditionnel** | `AN205-27910` | Licence professionnelle. Compte comme l'identité obligatoire. |
-| `fullName` | string | **Conditionnel** | `ANA PEREZ` | Nom complet. Compte comme l'identité obligatoire. |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/score/education",
-  params: {
-    country: "CO",
-    documentNumber: "80123456",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/score/education"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "country": "CO",
-    "documentNumber": "80123456",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/score/education?country=CO&documentNumber=80123456" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (Enregistrement trouvé)">
-
-```json
-{
-  "data": {
-    "country": "CO",
-    "documentNumber": "80123456",
-    "educationScore": 70,
-    "educationTier": "LICENSED_PROFESSIONAL",
-    "highestLevel": "UNIVERSITY",
-    "hasActiveLicense": true,
-    "totalCredentials": 1,
-    "credentials": []
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Paramètre manquant)">
-
-```json
-{
-  "validationError": "At least one of documentNumber, licenseNumber, fullName, or (firstName + lastName) is required"
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404 (Introuvable)">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (Non autorisé)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (Source indisponible)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official source is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### Notes
 
@@ -214,3 +173,16 @@ curl -X GET "https://api.verifik.co/v2/score/education?country=CO&documentNumber
 | Valeur inconnue | `country: "US"`, `documentNumber: "1"` | 409 si le code pays n'est pas pris en charge. |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/score/education
+```
+
+- Query params: `country`, `documentNumber`, `licenseNumber`, `fullName`
+
+</details>

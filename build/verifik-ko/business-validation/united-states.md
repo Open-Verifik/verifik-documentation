@@ -3,70 +3,34 @@
 > Validate US companies with Verifik's KYB API. Connect with official sources and verify business data in seconds.
 > Canonical docs: https://docs.verifik.co/verifik-ko/business-validation/united-states/
 
-Verifik's Business Verification API helps you authenticate US companies using official government data from SEC EDGAR. It's designed to streamline your KYB (Know Your Business) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
-
-We built this integration for businesses that need a fast, secure, and automated way to confirm the legitimacy of companies, partners, or vendors.
-
-## What does this API validate?
-
-Our API connects directly with official SEC EDGAR records to validate:
-
--   **Company Name & Information**: Supports US company lookups by business name.
--   **Business Information**: Returns company name, CIK, EIN, addresses, entity type, exchanges, tickers, SIC codes, and more.
--   **Company Match**: Confirms that the company information matches official SEC records.
-
-By verifying these details, you can be confident that the company you're dealing with is legitimate and properly registered, significantly lowering the risk of fraud and ensuring compliance.
-
-## API Reference
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/usa/company
-```
+**GET** `https://api.verifik.co/v2/usa/company`
 
-Look up a U.S. company by full or partial business name using SEC EDGAR data. Catalog name: **United States - United States Business Verification** (`usa_api_company`). Send required query parameter `business` on a **GET** request. List price **$0.30** per call. Subscribed plans can be lower.
+Look up a U.S. company by full or partial business name using SEC EDGAR data. Catalog name: United States - United States Business Verification (usa_api_company). Send required query parameter business on a GET request. List price $0.30 per call. Subscribed plans can be lower.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name           | Type    | Required | Description                                    |
-| -------------- | ------- | -------- | ---------------------------------------------- |
-| `business` | string  | Yes      | Full or partial company name. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `business` | `string` | Yes | — | Full or partial company name. Example: `APPLE INC`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/usa/company", {
-  params: { business: "APPLE INC" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "business": "APPLE INC"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/usa/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"business": "APPLE INC"}
-r = requests.get(url, params=params, headers=headers)
-print(r.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -151,8 +115,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -173,6 +137,22 @@ print(r.json())
   "message": "Server error."
 }
 ```
+
+Verifik's Business Verification API helps you authenticate US companies using official government data from SEC EDGAR. It's designed to streamline your KYB (Know Your Business) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
+
+We built this integration for businesses that need a fast, secure, and automated way to confirm the legitimacy of companies, partners, or vendors.
+
+## What does this API validate?
+
+Our API connects directly with official SEC EDGAR records to validate:
+
+-   **Company Name & Information**: Supports US company lookups by business name.
+-   **Business Information**: Returns company name, CIK, EIN, addresses, entity type, exchanges, tickers, SIC codes, and more.
+-   **Company Match**: Confirms that the company information matches official SEC records.
+
+By verifying these details, you can be confident that the company you're dealing with is legitimate and properly registered, significantly lowering the risk of fraud and ensuring compliance.
+
+## API Reference
 
 ### Notes
 
@@ -208,3 +188,13 @@ Our service is monitored 24/7 for availability and offers role-based access cont
 
 Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America, North America, and beyond.
 Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, United States, and beyond.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/usa/company
+```
+
+- Query params: `business`

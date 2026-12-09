@@ -3,7 +3,11 @@ id: colombian-citizen
 title: Ciudadano Colombiano
 description: Valida la identidad de personas en Colombia con la API KYC de Verifik. Conecta con fuentes oficiales y verifica datos personales en segundos.
 slug: /validacion-identidad/colombia/ciudadano-colombiano
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -58,11 +62,94 @@ export const faqData = {
 	],
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }} />
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+	<script type="application/ld+json">{JSON.stringify(faqData)}</script>
+</Head>
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+# Ciudadano Colombiano
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/cedula"
+	title="Ciudadano Colombiano"
+	summary="Fotografía la cédula en SmartScan. El OCR lee el número, y un SmartCheck en ese tipo de documento puede llamar esta API /v2/co/cedula con lo que leyó. Cuando el escaneo pide CC o una licencia de conducción colombiana (DRCC), la respuesta incluye documentClassification. isMatch es false si la foto es el otro documento, así una licencia…"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Uno de CC, CE, PPT, NIT, PEP. Ver la guía de documentos.",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Número del documento, solo dígitos (sin espacios ni puntos). 5–10 caracteres (validación API). La CC suele tener 8 o 10 dígitos; el PPT suele tener hasta 7 en registros oficiales. Ejemplo: 1032386359.",
+			"example": "123456789"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"123456789"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CC",
+					"documentNumber": "123456789",
+					"firstName": "Juan",
+					"lastName": "Pérez",
+					"fullName": "Juan Pérez"
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "January 16, 2024 3:44 PM"
+				},
+				"id": "AB123"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"message": "Document not found",
+				"code": "DOCUMENT_NOT_FOUND"
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-2",
+			"label": "401",
+			"body": {
+				"message": "Authentication required",
+				"code": "UNAUTHORIZED"
+			}
+		}
+	]}
+/>
+
+:::tip Escanea la tarjeta en lugar de escribir el número
+Fotografía la cédula en [SmartScan](https://ai.verifik.co/smart-enroll/smart-scan). El OCR lee el número, y un SmartCheck en ese tipo de documento puede llamar esta API `/v2/co/cedula` con lo que leyó. Cuando el escaneo pide `CC` o una licencia de conducción colombiana (`DRCC`), la respuesta incluye `documentClassification`. `isMatch` es false si la foto es el otro documento, así una licencia no se trata como cédula. Consulta [Escaneo Prompt](/verifik-es/escaneo-prompt).
+:::
 
 ### Notas
 
@@ -158,23 +245,6 @@ Explora otros servicios de verificación en el ecosistema colombiano:
   </div>
 </details>
 
-### Endpoint
-
-```
-https://api.verifik.co/v2/co/cedula
-```
-
-:::tip Escanea la tarjeta en lugar de escribir el número
-Fotografía la cédula en [Smart Agent](https://ai.verifik.co). El OCR lee el número, y un SmartCheck en ese tipo de documento puede llamar esta API `/v2/co/cedula` con lo que leyó. Cuando el escaneo pide `CC` o una licencia de conducción colombiana (`DRCC`), la respuesta incluye `documentClassification`. `isMatch` es false si la foto es el otro documento, así una licencia no se trata como cédula. Consulta [Escaneo Prompt](/verifik-es/escaneo-prompt).
-:::
-
-### Headers
-
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
-
 ### Requisitos del documento
 
 **¿Para quién es?** Cualquier documento cuyos nombres se puedan resolver en fuentes oficiales. `/v2/co/cedula` consolida Procuraduría, DIAN, ADRES y Registraduría. **CE**, **PEP** y **NIT** suelen resolverse por Procuraduría.
@@ -196,13 +266,6 @@ Fotografía la cédula en [Smart Agent](https://ai.verifik.co). El OCR lee el n�
 - **Estado migratorio PEP** (15 dígitos Migración) → [Colombia PEP](/verifik-es/identidad/colombia-id-pep)
 
 Guía completa: [Guía de documentos de identidad](/verifik-es/validacion-identidad/colombia/guia-documentos-identidad-colombia).
-
-### Parámetros
-
-| Name             | Type   | Required | Description                                  |
-| ---------------- | ------ | -------- | -------------------------------------------- |
-| `documentType`   | string | Sí       | Uno de **`CC`**, **`CE`**, **`PPT`**, **`NIT`**, **`PEP`**. Ver la [guía de documentos](/verifik-es/validacion-identidad/colombia/guia-documentos-identidad-colombia). |
-| `documentNumber` | string | Sí       | Número del documento, **solo dígitos** (sin espacios ni puntos). **5–10** caracteres (validación API). La CC suele tener **8** o **10** dígitos; el PPT suele tener **hasta 7** en registros oficiales. Ejemplo: `1032386359`. |
 
 ### Precio dinámico {#dynamic-pricing}
 
@@ -243,96 +306,15 @@ Los montos son **ilustrativos**; los valores reales dependen de tu plan.
 - **Facturación:** [Precios dinámicos](/verifik-es/politica-de-facturacion#dynamic-pricing-billing)
 - **Ruta premium directa:** Contacta a soporte de Verifik para la documentación de la ruta premium explícita. Siempre usa tarificación premium.
 
-### Solicitud
+<details>
+<summary>Referencia Markdown en texto plano</summary>
 
-<Tabs>
-  <TabItem value="node" label="Node.js">
+### Endpoint
 
-```javascript
-import axios from "axios";
-
-const options = {
-	method: "GET",
-	url: "https://api.verifik.co/v2/co/cedula",
-	params: { documentType: "CC", documentNumber: "123456789" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-};
-
-const { data } = await axios.request(options);
-console.log(data);
+```
+GET https://api.verifik.co/v2/co/cedula
 ```
 
-  </TabItem>
-  <TabItem value="python" label="Python">
+- Query params: `documentType`, `documentNumber`
 
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/cedula"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
-}
-params = {
-    "documentType": "CC",
-    "documentNumber": "123456789"
-}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"documentType": "CC",
-		"documentNumber": "123456789",
-		"firstName": "Juan",
-		"lastName": "Pérez",
-		"fullName": "Juan Pérez"
-	},
-	"signature": {
-		"message": "Certified by Verifik.co",
-		"dateTime": "January 16, 2024 3:44 PM"
-	},
-	"id": "AB123"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"message": "Document not found",
-	"code": "DOCUMENT_NOT_FOUND"
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-	"message": "Authentication required",
-	"code": "UNAUTHORIZED"
-}
-```
-
-  </TabItem>
-</Tabs>
-
-
-
-
-
+</details>

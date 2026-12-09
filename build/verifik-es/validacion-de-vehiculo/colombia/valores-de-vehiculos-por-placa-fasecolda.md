@@ -3,72 +3,34 @@
 > Obtén valores e información de vehículos Fasecolda por placa con la API de Verifik. Accede a datos completos de vehículos y motocicletas para Colombia.
 > Canonical docs: https://docs.verifik.co/verifik-es/validacion-de-vehiculo/colombia/valores-de-vehiculos-por-placa-fasecolda/
 
-La API de Valores de Vehículos por Placa Fasecolda de Verifik permite obtener valoraciones comerciales oficiales y especificaciones técnicas de vehículos registrados en Colombia utilizando únicamente la placa. Para maximizar la tasa de éxito en automóviles, camionetas, camperos, vehículos pesados y motocicletas, este endpoint conecta **dos fuentes oficiales complementarias de datos vehiculares**:
-
-1. **Resolución Primaria (Índice Directo Placa-Código)**: Cuando la placa tiene un código de valoración Fasecolda directamente asociado en el índice principal, Verifik retorna de inmediato la referencia exacta del catálogo.
-2. **Resolución Secundaria (Cruce de Especificaciones Técnicas entre Fuentes)**: Cuando un vehículo (especialmente motocicletas o vehículos recién matriculados) no tiene un código directo asociado por placa en el índice de valoración, Verifik consulta automáticamente las especificaciones técnicas verificadas del vehículo (`brand`, `line`, `cylinderCapacity`, `year` y `vehicleClass`) en un registro oficial secundario y las cruza contra el catálogo de la Guía de Valores de Fasecolda.
-
-Siempre que una respuesta se resuelve mediante el cruce de especificaciones entre fuentes, el payload incluye metadatos completos de trazabilidad y puntaje (`matchSource`, `matchConfidence`, `matchNote`, `matchDetails` y `runtVehicle`) para que tu flujo de suscripción o avalúo conozca con total transparencia cómo se obtuvo el código y qué factores redujeron el puntaje de confianza.
-
-## ¿Qué valida esta API?
-
-- **Información de Vehículos y Motocicletas por Placa**: Soporta placas colombianas de automóviles, camionetas, camperos, vehículos pesados y motocicletas (`ABC123`, `ABC12D`, `ABC12`). La placa se normaliza automáticamente (conversión a mayúsculas y eliminación de espacios, guiones y puntos).
-- **Datos Técnicos y de Valoración Completos**: Retorna código Fasecolda (`code` / `homoloCode`), marca (`marke`), líneas (`line1`, `line2`, `line3`), clase (`class`), categoría (`category`), cilindraje (`cylinderCapacity`), combustible (`fuel`), transmisión (`transmission`), precio comercial base (`bcpp`) y valores históricos por modelo (`valueModel`).
-- **Transparencia Multi-Fuente y Desglose de Confianza**: Entrega un puntaje ponderado de confianza (`0.60` a `1.00`) junto con la explicación detallada de cada deducción (`matchDetails.penalties`) cuando se utiliza el cruce de especificaciones técnicas.
-
-## Referencia de API
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/fasecolda/values-by-plate
-```
+**GET** `https://api.verifik.co/v2/co/fasecolda/values-by-plate`
 
-El servicio de consulta de valor de vehículo Fasecolda ofrece información integral sobre vehículos registrados en Colombia (`code`, `marke`, `line1`, `line2`, `line3`, `class`, `cylinderCapacity`, `bcpp`, `valueModel`) e incluye `matchSource`, `matchConfidence`, `matchNote`, `matchDetails` y `runtVehicle` cuando se resuelve por cruce de especificaciones entre fuentes. Envía la **placa** como parámetro de **consulta** (`plate`).
+El servicio de consulta de valor de vehículo Fasecolda ofrece información integral sobre vehículos registrados en Colombia (code, marke, line1, line2, line3, class, cylinderCapacity, bcpp, valueModel) e incluye matchSource, matchConfidence, matchNote, matchDetails y runtVehicle cuando se resuelve por cruce de especificaciones entre fue…
 
-### Encabezados
+### Headers
 
-| Nombre | Valor |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre | Tipo | Requerido | Descripción | Ejemplo |
-| --- | --- | --- | --- | --- |
-| `plate` | string | Sí | Placa colombiana de vehículo o motocicleta. Los espacios, guiones y puntos se eliminan automáticamente. | `ABC123` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Placa colombiana de vehículo o motocicleta. Los espacios, guiones y puntos se eliminan automáticamente. Example: `ABC123`. |
 
-### Solicitud
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/fasecolda/values-by-plate", {
-  params: { plate: "ABC123" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/fasecolda/values-by-plate"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200 (Coincidencia Directa)
 
@@ -294,6 +256,21 @@ print(r.json())
 }
 ```
 
+La API de Valores de Vehículos por Placa Fasecolda de Verifik permite obtener valoraciones comerciales oficiales y especificaciones técnicas de vehículos registrados en Colombia utilizando únicamente la placa. Para maximizar la tasa de éxito en automóviles, camionetas, camperos, vehículos pesados y motocicletas, este endpoint conecta **dos fuentes oficiales complementarias de datos vehiculares**:
+
+1. **Resolución Primaria (Índice Directo Placa-Código)**: Cuando la placa tiene un código de valoración Fasecolda directamente asociado en el índice principal, Verifik retorna de inmediato la referencia exacta del catálogo.
+2. **Resolución Secundaria (Cruce de Especificaciones Técnicas entre Fuentes)**: Cuando un vehículo (especialmente motocicletas o vehículos recién matriculados) no tiene un código directo asociado por placa en el índice de valoración, Verifik consulta automáticamente las especificaciones técnicas verificadas del vehículo (`brand`, `line`, `cylinderCapacity`, `year` y `vehicleClass`) en un registro oficial secundario y las cruza contra el catálogo de la Guía de Valores de Fasecolda.
+
+Siempre que una respuesta se resuelve mediante el cruce de especificaciones entre fuentes, el payload incluye metadatos completos de trazabilidad y puntaje (`matchSource`, `matchConfidence`, `matchNote`, `matchDetails` y `runtVehicle`) para que tu flujo de suscripción o avalúo conozca con total transparencia cómo se obtuvo el código y qué factores redujeron el puntaje de confianza.
+
+## ¿Qué valida esta API?
+
+- **Información de Vehículos y Motocicletas por Placa**: Soporta placas colombianas de automóviles, camionetas, camperos, vehículos pesados y motocicletas (`ABC123`, `ABC12D`, `ABC12`). La placa se normaliza automáticamente (conversión a mayúsculas y eliminación de espacios, guiones y puntos).
+- **Datos Técnicos y de Valoración Completos**: Retorna código Fasecolda (`code` / `homoloCode`), marca (`marke`), líneas (`line1`, `line2`, `line3`), clase (`class`), categoría (`category`), cilindraje (`cylinderCapacity`), combustible (`fuel`), transmisión (`transmission`), precio comercial base (`bcpp`) y valores históricos por modelo (`valueModel`).
+- **Transparencia Multi-Fuente y Desglose de Confianza**: Entrega un puntaje ponderado de confianza (`0.60` a `1.00`) junto con la explicación detallada de cada deducción (`matchDetails.penalties`) cuando se utiliza el cruce de especificaciones técnicas.
+
+## Referencia de API
+
 ### Notas
 
 - **Cobertura de Doble Fuente (Automóviles y Motocicletas)**: Cuando la placa tiene un código directamente indexado en el registro primario de valoración, se retorna la referencia exacta de Fasecolda (`matchSource` no se incluye). Cuando la placa no está directamente indexada —lo cual ocurre con frecuencia en motocicletas y algunos vehículos livianos—, Verifik verifica las especificaciones técnicas en un registro vehicular oficial secundario y las cruza con el catálogo de Fasecolda (`matchSource: "runt_fallback"`).
@@ -315,3 +292,13 @@ Las secciones siguientes son documentación de producto general (no forman parte
 - **Valoración de Automóviles y Motocicletas**: Obtén valores comerciales confiables tanto para vehículos livianos/pesados como para motocicletas usando únicamente la placa.
 - **Suscripción y Cotización de Seguros**: Automatiza la cotización de pólizas con total visibilidad sobre si el código provino del índice directo por placa o de un cruce verificado de especificaciones técnicas.
 - **Avalúo de Flotas y Garantías**: Evalúa portafolios de vehículos usados y valida sus especificaciones técnicas (`cylinderCapacity`, `class`, `fuel`, `transmission`) en una sola consulta.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/fasecolda/values-by-plate
+```
+
+- Query params: `plate`

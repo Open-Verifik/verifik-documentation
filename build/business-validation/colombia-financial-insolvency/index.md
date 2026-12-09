@@ -3,106 +3,39 @@
 > Screen Superintendencia Financiera concordato and liquidation records. A clean miss is HTTP 200 with inConcordatoOrLiquidation false.
 > Canonical docs: https://docs.verifik.co/business-validation/colombia-financial-insolvency/
 
-The **financial insolvency** lookup reads Superintendencia Financiera concordato and liquidation rows. Send a NIT or a name. `inConcordatoOrLiquidation` is true only when a proceeding is on file. A company with no proceeding is still HTTP 200, with the flag false and a status that says there is no concordato or liquidation. This route does not use 404 for that clean miss.
-
-## What the call returns
-
-- `inConcordatoOrLiquidation`
-- `status` and `entityType`
-- `matches` — empty on a clean miss
-
-## Use cases
-
-- Stop onboarding a financial entity already in liquidation.
-- Keep a clean financial screen as 200.
-- Search by NIT or legal name.
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/superfinanciera/concordatos
-```
+**GET** `https://api.verifik.co/v2/co/superfinanciera/concordatos`
 
-A hit includes `status`, `entityType`, and `inConcordatoOrLiquidation` true. A clean miss keeps HTTP 200 and sets the flag false.
+A hit includes status, entityType, and inConcordatoOrLiquidation true. A clean miss keeps HTTP 200 and sets the flag false.
 
 ### Headers
 
-| Name | Value | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Request payload format |
-| Accept | `application/json` | Response format |
-| Authorization | `Bearer <your_token>` | Client JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <yourtoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Example | Description |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Conditional** | `900123456` | NIT or person number. Alias `nit`. Required if no name is sent. |
-| `businessName` | string | **Conditional** | `EJEMPLO SAS` | Name. Aliases `companyName` and `fullName`. Required if no number is sent. |
-| `documentType` | string | No | `NIT` | Optional: `NIT`, `CC`, `CE`, `PAS`, `TI`. |
+| `documentNumber` | `string` | Conditional | — | NIT or person number. Alias nit. Required if no name is sent. Example: `900123456`. |
+| `businessName` | `string` | Conditional | — | Name. Aliases companyName and fullName. Required if no number is sent. Example: `EJEMPLO SAS`. |
+| `documentType` | `string` | No | — | Optional: NIT, CC, CE, PAS, TI. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/superfinanciera/concordatos",
-  params: {
-    documentNumber: "860000001",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentNumber": "860000001",
+  "businessName": "EJEMPLO SAS",
+  "documentType": "NIT"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/superfinanciera/concordatos"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "860000001",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/superfinanciera/concordatos?documentNumber=860000001" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Record found)
 
@@ -166,7 +99,23 @@ curl -X GET "https://api.verifik.co/v2/co/superfinanciera/concordatos?documentNu
 }
 ```
 
+The **financial insolvency** lookup reads Superintendencia Financiera concordato and liquidation rows. Send a NIT or a name. `inConcordatoOrLiquidation` is true only when a proceeding is on file. A company with no proceeding is still HTTP 200, with the flag false and a status that says there is no concordato or liquidation. This route does not use 404 for that clean miss.
+
+## What the call returns
+
+- `inConcordatoOrLiquidation`
+- `status` and `entityType`
+- `matches` — empty on a clean miss
+
+## Use cases
+
+- Stop onboarding a financial entity already in liquidation.
+- Keep a clean financial screen as 200.
+- Search by NIT or legal name.
+
 ---
+
+## API Reference
 
 ### Notes
 
@@ -188,3 +137,13 @@ curl -X GET "https://api.verifik.co/v2/co/superfinanciera/concordatos?documentNu
 | Unknown value | `documentNumber: "800000111"` | 200 with inConcordatoOrLiquidation false. A clean miss is not 404. |
 
 401 when the bearer token is missing or rejected.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/superfinanciera/concordatos
+```
+
+- Query params: `documentNumber`, `businessName`, `documentType`

@@ -3,117 +3,96 @@ id: vehicle-validation-colombia-simit-resolutions
 title: SIMIT - Resoluções
 description: Serviço de resoluções de infrações de trânsito SIMIT
 slug: /vehicle-validation/colombia/simit-resolutions
+hide_table_of_contents: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### Endpoint
+# SIMIT - Resoluções
 
-```
-https://api.verifik.co/v2/co/simit/resoluciones
-```
-
-O serviço de Resoluções do SIMIT fornece acesso a informações detalhadas sobre resoluções de infrações de trânsito de uma pessoa ou empresa específica na Colômbia. Este serviço retorna dados como o nome do infrator, o status da resolução, a data da resolução e o valor devido.
-
-### Cabeçalhos
-
-| Nome | Valor |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parâmetros
-
-| Nome | Tipo | Obrigatório | Descrição |
-| --- | --- | --- | --- |
-| `documentType` | string | Sim | Tipo de documento. Parâmetros válidos: `CC`, `PA`, `CE`, `TI`, `RC`. |
-| `documentNumber` | string | Sim | Número do documento a ser consultado, sem espaços ou pontos. |
-
-### Requisição
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/simit/resoluciones", {
-  params: { 
-    documentType: "CC", 
-    documentNumber: "123456789" 
-  },
-  headers: { 
-    Accept: "application/json", 
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` 
-  },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/simit/resoluciones"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Resposta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "resoluciones": [
-      {
-        "estadosResoluciones": "Pendiente de pago",
-        "fechaComparendo": "20190503",
-        "fechaResolucion": "20191001",
-        "nombresInfractores": "PEPE SALGADO",
-        "NúmeroComparendo": "99999999000000000936",
-        "resoluciones": "S709332197",
-        "secretarias": "Barrancabermeja",
-        "total": "146770.0"
-      }
-    ]
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "March 3, 2022 4:09 PM"}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType. missing documentNumber"
-}
-```
-
-  </TabItem>
-</Tabs>
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/simit/resoluciones"
+	title="SIMIT - Resoluções"
+	summary="O serviço de Resoluções do SIMIT fornece acesso a informações detalhadas sobre resoluções de infrações de trânsito de uma pessoa ou empresa específica na Colômbia. Este serviço retorna dados como o nome do infrator, o status da resolução, a data da resolução e o valor devido."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Tipo de documento. Parâmetros válidos: CC, PA, CE, TI, RC.",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Número do documento a ser consultado, sem espaços ou pontos.",
+			"example": "123456789"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"123456789"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"resoluciones": [
+						{
+							"estadosResoluciones": "Pendiente de pago",
+							"fechaComparendo": "20190503",
+							"fechaResolucion": "20191001",
+							"nombresInfractores": "PEPE SALGADO",
+							"NúmeroComparendo": "99999999000000000936",
+							"resoluciones": "S709332197",
+							"secretarias": "Barrancabermeja",
+							"total": "146770.0"
+						}
+					]
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "March 3, 2022 4:09 PM"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentType. missing documentNumber"
+			}
+		}
+	]}
+/>
 
 ### Observações
 
@@ -121,3 +100,16 @@ print(r.json())
 - O status "Pendiente de pago" indica que a resolução está pendente de pagamento.
 - Os números de resolução são usados para rastrear decisões administrativas específicas.
 - Os valores são informados em pesos colombianos (COP).
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/simit/resoluciones
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

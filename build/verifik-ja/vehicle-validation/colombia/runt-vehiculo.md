@@ -1,89 +1,64 @@
 # RUNT — 車両（基本登録）
 
 > コロンビア RUNT でナンバーと名義人情報から車両の登録・基本情報を取得します。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/runt-vehiculo/
-### エンドポイント
 
-```
-GET https://api.verifik.co/v2/co/runt/vehiculo
-```
+### Endpoint
 
-**ナンバー**と名義人の **`documentType`** / **`documentNumber`** で **RUNT** の車両情報を取得します。**`/v2/co/runt/vehicle-by-plate`** より軽い用途向けです。必要に応じ **`audit`** クエリ（文字列の真偽）を使用できます。
+**GET** `https://api.verifik.co/v2/co/runt/vehiculo`
 
-### ヘッダー
+ナンバーと名義人の documentType / documentNumber で RUNT の車両情報を取得します。/v2/co/runt/vehicle-by-plate より軽い用途向けです。必要に応じ audit クエリ（文字列の真偽）を使用できます。
 
-| 名前 | 値 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+### Headers
 
-### パラメーター
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| 名前 | 型 | 必須 | 説明 |
-| --- | --- | --- | --- |
-| `documentType` | string | はい | 名義人の証明書種別。`CC`、`CE`、`PA`、`NIT` のいずれか。 |
-| `documentNumber` | string | はい | 証番号（スペース・句点なし）。 |
-| `plate` | string | はい | 照会するナンバー（API 検証上 **5〜9** 文字）。サーバーは大文字に正規化します。 |
+### Query Parameters
 
-### リクエスト
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 名義人の証明書種別。CC、CE、PA、NIT のいずれか。 |
+| `documentNumber` | `string` | Yes | — | 証番号（スペース・句点なし）。 Example: `123456789`. |
+| `plate` | `string` | Yes | — | 照会するナンバー（API 検証上 5〜9 文字）。サーバーは大文字に正規化します。 Example: `ABC123`. |
 
-#### Node.js
+### Example Query
 
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/runt/vehiculo", {
-	params: {
-		documentType: "CC",
-		documentNumber: "123456789",
-		plate: "ABC123",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789",
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/runt/vehiculo"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789", "plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200
 
 ```json
 {
-	"data": {
-		"documentNumber": "31527228",
-		"documentType": "CC",
-		"plate": "WHH662",
-		"vehicle": {
-			"marca": "MAZDA",
-			"linea": "T 45",
-			"modelo": "1999",
-			"noPlaca": "WHH662",
-			"estadoDelVehiculo": "ACTIVO",
-			"tipoServicio": "Público",
-			"organismoTransito": "STRIA DE TTOyTTE MEDELLIN"
-		}
-	},
-	"signature": {
-		"dateTime": "October 10, 2025 8:10 PM",
-		"message": "Certified by Verifik.co"
-	},
-	"id": "GVMFW"
+  "data": {
+    "documentNumber": "31527228",
+    "documentType": "CC",
+    "plate": "WHH662",
+    "vehicle": {
+      "marca": "MAZDA",
+      "linea": "T 45",
+      "modelo": "1999",
+      "noPlaca": "WHH662",
+      "estadoDelVehiculo": "ACTIVO",
+      "tipoServicio": "Público",
+      "organismoTransito": "STRIA DE TTOyTTE MEDELLIN"
+    }
+  },
+  "signature": {
+    "dateTime": "October 10, 2025 8:10 PM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "GVMFW"
 }
 ```
 
@@ -91,8 +66,8 @@ print(r.json())
 
 ```json
 {
-	"code": "NotFound",
-	"message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -100,8 +75,8 @@ print(r.json())
 
 ```json
 {
-	"code": "MissingParameter",
-	"message": "missing documentType. missing documentNumber. missing plate"
+  "code": "MissingParameter",
+  "message": "missing documentType. missing documentNumber. missing plate"
 }
 ```
 
@@ -109,3 +84,13 @@ print(r.json())
 
 - 包括的な履歴は **`GET /v2/co/runt/vehicle-by-plate`** を参照してください。
 - 簡易版は **`GET /v2/co/runt/vehicle-by-plate-simplified`** です。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/runt/vehiculo
+```
+
+- Query params: `documentType`, `documentNumber`, `plate`

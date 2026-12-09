@@ -3,78 +3,36 @@
 > Verifica un certificado del Registro Civil de Chile (SRCEI) usando folio y código verificador. Devuelve metadatos del PDF y detalles de registros de condenas cuando están disponibles.
 > Canonical docs: https://docs.verifik.co/verifik-es/verificacion-antecendentes/verificacion-antecendentes-chile-certificado-registro-civil/
 
-## Referencia de API
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/cl/registro-civil/certificado
-```
+**GET** `https://api.verifik.co/v2/cl/registro-civil/certificado`
 
-Verifica un certificado del **Registro Civil (SRCEI)** de Chile usando el **folio** y el **código verificador** (`Código Verificador`) impresos en el documento. Devuelve datos de identidad, **registros de condenas** y el **PDF del certificado en base64** cuando la verificación es exitosa.
+Verifica un certificado del Registro Civil (SRCEI) de Chile usando el folio y el código verificador (Código Verificador) impresos en el documento. Devuelve datos de identidad, registros de condenas y el PDF del certificado en base64 cuando la verificación es exitosa.
 
 ### Headers
 
-| Nombre        | Valor              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre               | Tipo   | Requerido | Descripción                                                           |
-| -------------------- | ------ | --------- | --------------------------------------------------------------------- |
-| `folio`              | string | Sí        | Folio del certificado (10–15 caracteres). Ejemplo: `50070080804`.     |
-| `verificationCode`   | string | Sí        | Código verificador del certificado. Ejemplo: `2aacbb9a636a`.         |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `folio` | `string` | Yes | — | Folio del certificado (10–15 caracteres). Ejemplo: 50070080804. |
+| `verificationCode` | `string` | Yes | — | Código verificador del certificado. Ejemplo: 2aacbb9a636a. |
 
-### Solicitud
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/cl/registro-civil/certificado',
-  params: {
-    folio: '50070080804',
-    verificationCode: '2aacbb9a636a',
-  },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <tu_token>',
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "folio": "50070080804",
+  "verificationCode": "2aacbb9a636a"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>",
-}
-conn.request(
-    "GET",
-    "/v2/cl/registro-civil/certificado?folio=50070080804&verificationCode=2aacbb9a636a",
-    headers=headers,
-)
-res = conn.getresponse()
-print(res.read().decode("utf-8"))
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -129,9 +87,21 @@ print(res.read().decode("utf-8"))
 }
 ```
 
+## Referencia de API
+
 ### Notas
 
 - `folio` debe tener entre **10 y 15** caracteres.
 - Timeouts del Registro Civil pueden devolver **409** `timeout_data_source`.
 - En **modo sandbox**, usa `folio=50070080804` y `verificationCode=2aacbb9a636a` para una respuesta de ejemplo estable; `folio=9004040100001` devuelve **404**.
 - Este es el endpoint del **Certificado de Antecedentes** en el onboarding de conductores. Consulta [Chile - Certificado de Antecedentes](/verifik-es/verificacion-antecendentes/verificacion-antecendentes-chile-antecedentes) y [Chile - Vehículo en el registro de transporte (D80)](/verifik-es/verificacion-antecendentes/verificacion-antecendentes-chile-d80).
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/registro-civil/certificado
+```
+
+- Query params: `folio`, `verificationCode`

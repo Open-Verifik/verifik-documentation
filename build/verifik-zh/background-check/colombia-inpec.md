@@ -3,132 +3,38 @@
 > 查询由 INPEC（哥伦比亚国家监狱与司法机构）羁押的被剥夺自由人员信息。
 > Canonical docs: https://docs.verifik.co/verifik-zh/background-check/colombia-inpec/
 
-## API 参考
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/co/inpec
-```
+**GET** `https://api.verifik.co/v2/co/inpec`
 
 INPEC 在押人员核查服务可用于核实当前在哥伦比亚国家监狱与司法机构（INPEC）所辖监所中的羁押状态。该接口可判断某人当前是否在 INPEC 管理的羁押场所中被剥夺自由，并提供其法律状态、入所类型、所在监狱、以及在监狱系统内的唯一识别编号等详细信息。
 
-本服务面向司法机关、执法部门、国家监督机构及具备授权资质的组织，用于在司法、安全或尽职调查目的下核实人员在哥伦比亚监狱系统中的当前状态。
+### Headers
 
-### 请求头（Headers）
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| 名称           | 取值                |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
+### Query Parameters
 
-### 参数（Parameters）
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 证件类型。允许取值：CC、CE。 |
+| `documentNumber` | `string` | Yes | — | 待查询人员的证件号码,不含空格或圆点。 Example: `80086615`. |
+| `firstSurname` | `string` | Yes | — | 待查询人员的第一姓氏。 Example: `MURCIA`. |
 
-> **INFO**
-有关支持的**证件类型**及其专属必填参数的完整清单,请参阅 [证件类型](/background-check/document-types) 指南。
+### Example Query
 
-| 名称              | 类型    | 必填 | 描述                                                       |
-| ----------------- | ------- | ---- | ---------------------------------------------------------- |
-| `documentType`    | string  | 是   | 证件类型。允许取值：CC、CE。                                |
-| `documentNumber`  | string  | 是   | 待查询人员的证件号码,不含空格或圆点。                       |
-| `firstSurname`    | string  | 是   | 待查询人员的第一姓氏。                                      |
-
-### 请求（Request）
-
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/co/inpec',
-  params: {
-    documentType: 'CC',
-    documentNumber: '80086615',
-    firstSurname: 'MURCIA'
-  },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "80086615",
+  "firstSurname": "MURCIA"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "Bearer <your_token>"
-}
-
-conn.request("GET", "/v2/co/inpec?documentType=CC&documentNumber=80086615&firstSurname=MURCIA", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### Swift
-
-```swift
-import Foundation
-
-let headers = [
-  "Accept": "application/json",
-  "Authorization": "Bearer <your_token>"
-]
-
-let request = NSMutableURLRequest(url: NSURL(string: "https://api.verifik.co/v2/co/inpec?documentType=CC&documentNumber=80086615&firstSurname=MURCIA")! as URL,
-                                        cachePolicy: .useProtocolCachePolicy,
-                                    timeoutInterval: 10.0)
-request.httpMethod = "GET"
-request.allHTTPHeaderFields = headers
-
-let session = URLSession.shared
-let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-  if (error != nil) {
-    print(error as Any)
-  } else {
-    let httpResponse = response as? HTTPURLResponse
-    print(httpResponse)
-  }
-})
-
-dataTask.resume()
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/co/inpec?documentType=CC&documentNumber=80086615&firstSurname=MURCIA', [
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-### 响应（Response）
+### Sample Responses
 
 #### 200 - 找到记录
 
@@ -205,6 +111,11 @@ echo $response->getBody();
 }
 ```
 
+> **INFO**
+有关支持的**证件类型**及其专属必填参数的完整清单,请参阅 [证件类型](/background-check/document-types) 指南。
+
+## API 参考
+
 ### 响应字段
 
 #### Data 对象
@@ -245,3 +156,13 @@ echo $response->getBody();
 - **安全筛查**：用于雇佣或安全许可的资格审核。
 - **亲属确认**：协助家属确认羁押状态。
 - **合规审查**：满足敏感岗位的合规审查要求。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/inpec
+```
+
+- Query params: `documentType`, `documentNumber`, `firstSurname`

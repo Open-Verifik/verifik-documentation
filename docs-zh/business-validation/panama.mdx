@@ -3,7 +3,11 @@ id: panama
 title: 巴拿马企业核验
 description: 通过 RUC 查询巴拿马企业 — 获取来自官方数据源的法定名称、状态、代表人及登记字段，适用于 KYB 与尽职调查。
 slug: /business-validation/panama
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,12 +23,163 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # 巴拿马企业核验
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/pa/company"
+	title="巴拿马企业核验"
+	summary="查询巴拿马 RUC（*Registro Único de Contribuyente*）登记数据。请传入 documentType（RUC）、企业 documentNumber 与 dv（校验位）。常见用途包括 KYB、供应商开通与合规审查，可在一次 HTTPS 响应中获取法定名称、状态、代表人及关键商业字段。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "证件类型。允许取值：RUC。",
+			"example": "RUC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "企业标识。",
+			"example": "155703400-2-2021"
+		},
+		{
+			"name": "dv",
+			"type": "string",
+			"required": true,
+			"description": "校验位。",
+			"example": "39"
+		}
+	]}
+	sampleQuery={{"documentType":"RUC","documentNumber":"155703400-2-2021","dv":"39"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"address": "PROVINCIA PANAMÁ",
+					"businessName": "MATA ENTERPRISES, S.A.",
+					"capital": "1,000.00",
+					"currencyType": "Dólares americanos",
+					"currentStatus": "DISUELTO",
+					"documentNumber": "155703400-2-2021",
+					"documentType": "RUC",
+					"dv": "39",
+					"folioOrFincaOrFicha": "(MERCANTIL) Folio Nº 126965 (S)",
+					"idFolio": "1183912",
+					"organizationType": "SOCIEDAD ANONIMA",
+					"recordType": "Mercantil",
+					"registrationDate": "13/03/1984",
+					"representatives": {
+						"director": "ABDIEL NU#EZ",
+						"president": "JOSE ALBERTO RUIZ",
+						"representative": "EL PRESIDENTE, EN SU AUSENCIA EL TESORERO O EL SECRETARIO.",
+						"residentAgent": "JURGEN MOSSACK",
+						"secretary": "LETICIA MONTOYA",
+						"subscriber": "DIVA ARGELIS PATINO DE DONADO",
+						"secretarioAsistente": "ABDIEL NU#EZ",
+						"tesoreroAsistente": "CORNELIO MCKAY",
+						"treasurer": "FRANCIS PEREZ",
+						"vicePresident": "ABDIEL NU#EZ"
+					},
+					"status": "",
+					"validity": "PERPETUA"
+				},
+				"signature": {
+					"dateTime": "October 10, 2025 5:25 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "1SPK4"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of: [RUC]"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 (2)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber\n"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409 (3)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentType\n"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-5",
+			"label": "409 (4)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing dv\n"
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-6",
+			"label": "401",
+			"body": {
+				"message": "Authentication required",
+				"code": "UNAUTHORIZED"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-7",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 Verifik 的企业核验 API 可基于政府官方数据对巴拿马企业进行身份核实。该接口旨在简化您的 KYB（了解您的企业）流程、防范欺诈，并轻松满足合规要求。
 
@@ -42,209 +197,6 @@ Verifik 的企业核验 API 可基于政府官方数据对巴拿马企业进行�
 通过验证这些信息，您可以确信对接的企业真实合法且依法登记，从而显著降低欺诈风险并保障合规。
 
 ## API 参考
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/pa/company
-```
-
-查询巴拿马 **RUC**（*Registro Único de Contribuyente*）登记数据。请传入 **`documentType`**（`RUC`）、企业 **`documentNumber`** 与 **`dv`**（校验位）。常见用途包括 **KYB**、供应商开通与合规审查，可在一次 HTTPS 响应中获取法定名称、状态、代表人及关键商业字段。
-
-### 请求头（Headers）
-
-| 名称           | 取值                |
-| -------------- | ------------------- |
-| Accept         | `application/json`  |
-| Authorization  | `Bearer <token>`    |
-
-### 参数（Parameters）
-
-| 名称              | 类型    | 必填 | 描述                              |
-| ----------------- | ------- | ---- | --------------------------------- |
-| `documentType`    | string  | 是   | 证件类型。允许取值：`RUC`。        |
-| `documentNumber`  | string  | 是   | 企业标识。                        |
-| `dv`              | string  | 是   | 校验位。                          |
-
-### 请求（Request）
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/pa/company", {
-  params: { documentType: "RUC", documentNumber: "155703400-2-2021", dv: "39" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/pa/company");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentType" => "RUC",
-    "documentNumber" => "155703400-2-2021",
-    "dv" => "39"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/pa/company?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/pa/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "RUC", "documentNumber": "155703400-2-2021", "dv": "39"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/pa/company?documentType=RUC&documentNumber=155703400-2-2021&dv=39"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### 响应（Response）
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "address": "PROVINCIA PANAMÁ",
-    "businessName": "MATA ENTERPRISES, S.A.",
-    "capital": "1,000.00",
-    "currencyType": "Dólares americanos",
-    "currentStatus": "DISUELTO",
-    "documentNumber": "155703400-2-2021",
-    "documentType": "RUC",
-    "dv": "39",
-    "folioOrFincaOrFicha": "(MERCANTIL) Folio Nº 126965 (S)",
-    "idFolio": "1183912",
-    "organizationType": "SOCIEDAD ANONIMA",
-    "recordType": "Mercantil",
-    "registrationDate": "13/03/1984",
-    "representatives": {
-      "director": "ABDIEL NU#EZ",
-      "president": "JOSE ALBERTO RUIZ",
-      "representative": "EL PRESIDENTE, EN SU AUSENCIA EL TESORERO O EL SECRETARIO.",
-      "residentAgent": "JURGEN MOSSACK",
-      "secretary": "LETICIA MONTOYA",
-      "subscriber": "DIVA ARGELIS PATINO DE DONADO",
-      "secretarioAsistente": "ABDIEL NU#EZ",
-      "tesoreroAsistente": "CORNELIO MCKAY",
-      "treasurer": "FRANCIS PEREZ",
-      "vicePresident": "ABDIEL NU#EZ"
-    },
-    "status": "",
-    "validity": "PERPETUA"
-  },
-  "signature": {
-    "dateTime": "October 10, 2025 5:25 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "1SPK4"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [RUC]"
-}
-```
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n"
-}
-```
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing dv\n"
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-    "code": "InternalServerError",
-    "message": "Server error."
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### 备注
 
@@ -280,3 +232,16 @@ func main() {
 
 Verifik 是拉丁美洲领先的身份核验、合规与反欺诈平台。
 我们的 API 自动化 KYC、KYB、AML 与生物识别验证流程，将企业与哥伦比亚、墨西哥、秘鲁、智利、乌拉圭、阿根廷、巴西、巴拿马及更多地区的官方数据源相连。
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pa/company
+```
+
+- Query params: `documentType`, `documentNumber`, `dv`
+
+</details>

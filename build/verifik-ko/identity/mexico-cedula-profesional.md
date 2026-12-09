@@ -3,83 +3,40 @@
 > CURP, 면허 번호 또는 이름으로 공식 전문 면허 등록부에서 멕시코 전문 면허를 조회합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/identity/mexico-cedula-profesional/
 
-공식 전문 면허 등록부에서 해당자가 전문 면허(cédula profesional)를 보유하고 있는지 확인합니다. 이것은 자격 검증이며, 신원 증명 자체는 아닙니다.
-
-**문서** 또는 **이름** 중 하나를 보내세요.
-
-- **CURP**(권장). 해당 CURP에 연결된 면허를 등록부에서 먼저 확인합니다.
-- **면허 번호.** cédula 번호와 정확히 일치하는 항목입니다.
-- **이름.** 이름과 두 성(부성·모성)에 대한 악센트 무시 완전 일치입니다.
-
-한 사람이 여러 면허를 보유할 수 있으므로 `cedulas`는 배열입니다. CURP 소지자의 민사 기록은 [멕시코 시민(CURP)](/verifik-ko/identity/mexico)을 참고하세요. 유권자 자격증은 [INE 검증](/verifik-ko/identity/mexico-ine)을 참고하세요. 보건 면허만 필요하면 [보건 전문가 면허](/verifik-ko/identity/mexico-health-worker)를 참고하세요.
-
-## API reference
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/mx/cedula-profesional
-```
+**GET** `https://api.verifik.co/v2/mx/cedula-profesional`
 
-일치하면 `fullName`, `matchMethod`, `ambiguous`, 그리고 `licenseNumber`, `title`, `profession`, `institution`, `registrationYear`를 담은 `cedulas[]`를 반환합니다.
+일치하면 fullName, matchMethod, ambiguous, 그리고 licenseNumber, title, profession, institution, registrationYear를 담은 cedulas[]를 반환합니다.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-`documentType` + `documentNumber`, 또는 `firstName` + `lastName`을 보내세요. 두 방식을 섞지 마세요.
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | No | — | CURP 또는 CEDULA(대소문자 무시). |
+| `documentNumber` | `string` | No | — | 17–18자의 CURP(자동으로 대문자 변환) 또는 면허 번호. Example: `LOPE900501HDFGRN01`. |
+| `firstName` | `string` | No | — | 이름. 2–80자. Example: `ANA`. |
+| `lastName` | `string` | No | — | 두 성, 부성 먼저. 2–80자. Example: `LOPEZ RUIZ`. |
 
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `documentType` | string | 문서 모드 | `CURP` 또는 `CEDULA`(대소문자 무시). | `CURP` |
-| `documentNumber` | string | `documentType`과 함께 | 17–18자의 CURP(자동으로 대문자 변환) 또는 면허 번호. | `LOPE900501HDFGRN01` |
-| `firstName` | string | 이름 모드 | 이름. 2–80자. | `ANA` |
-| `lastName` | string | 이름 모드 | 두 성, 부성 먼저. 2–80자. | `LOPEZ RUIZ` |
+### Example Query
 
-### How matching works
-
-- **CURP.** 해당 CURP에 연결된 면허를 먼저 반환합니다(`matchMethod: "curp"`). 직접 연결된 면허가 없으면 Verifik이 CURP 소지자의 공식 이름을 확인한 뒤 전체 이름이 정확히 일치하는 항목을 검색합니다. 이 단계는 추가 비용이 없습니다(`matchMethod: "curp_to_name"`, `matchNote` 포함). 같은 CURP를 가진 행이 우선합니다. 그렇지 않으면 CURP가 없고 이름이 정확히 일치하는 행을 반환합니다.
-- **`ambiguous: true`**는 해당 행이 둘 이상의 기관·등록 연도 그룹에 속해 동명이인일 수 있음을 뜻합니다. 행을 검토하거나 면허 번호를 요청하세요.
-- **CEDULA.** 면허 번호의 완전 일치입니다(`matchMethod: "license"`).
-- **이름.** 악센트와 대소문자를 무시한 전체 이름 완전 일치입니다(`matchMethod: "name"`). `ambiguous`는 같은 기관/연도 규칙을 사용합니다. CURP를 우선하세요.
-
-### Request
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/cedula-profesional", {
-  params: {
-    documentType: "CURP",
-    documentNumber: "LOPE900501HDFGRN01",
-  },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "documentType": "CURP",
+  "documentNumber": "LOPE900501HDFGRN01",
+  "firstName": "ANA",
+  "lastName": "LOPEZ RUIZ"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/cedula-profesional"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CURP", "documentNumber": "LOPE900501HDFGRN01"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-이름 모드는 `firstName=ANA`와 `lastName=LOPEZ RUIZ`를 사용하고 `documentType`과 `documentNumber`는 생략합니다.
-
-### Response
+### Sample Responses
 
 #### 200 (CURP)
 
@@ -87,7 +44,11 @@ print(r.json())
 {
   "data": {
     "ambiguous": false,
-    "arrayName": ["ANA", "LOPEZ", "RUIZ"],
+    "arrayName": [
+      "ANA",
+      "LOPEZ",
+      "RUIZ"
+    ],
     "cedulas": [
       {
         "curp": "LOPE900501HDFGRN01",
@@ -138,7 +99,11 @@ print(r.json())
 {
   "data": {
     "ambiguous": false,
-    "arrayName": ["ANA", "LOPEZ", "RUIZ"],
+    "arrayName": [
+      "ANA",
+      "LOPEZ",
+      "RUIZ"
+    ],
     "cedulas": [
       {
         "curp": null,
@@ -197,6 +162,25 @@ print(r.json())
 }
 ```
 
+공식 전문 면허 등록부에서 해당자가 전문 면허(cédula profesional)를 보유하고 있는지 확인합니다. 이것은 자격 검증이며, 신원 증명 자체는 아닙니다.
+
+**문서** 또는 **이름** 중 하나를 보내세요.
+
+- **CURP**(권장). 해당 CURP에 연결된 면허를 등록부에서 먼저 확인합니다.
+- **면허 번호.** cédula 번호와 정확히 일치하는 항목입니다.
+- **이름.** 이름과 두 성(부성·모성)에 대한 악센트 무시 완전 일치입니다.
+
+한 사람이 여러 면허를 보유할 수 있으므로 `cedulas`는 배열입니다. CURP 소지자의 민사 기록은 [멕시코 시민(CURP)](/verifik-ko/identity/mexico)을 참고하세요. 유권자 자격증은 [INE 검증](/verifik-ko/identity/mexico-ine)을 참고하세요. 보건 면허만 필요하면 [보건 전문가 면허](/verifik-ko/identity/mexico-health-worker)를 참고하세요.
+
+## API reference
+
+### How matching works
+
+- **CURP.** 해당 CURP에 연결된 면허를 먼저 반환합니다(`matchMethod: "curp"`). 직접 연결된 면허가 없으면 Verifik이 CURP 소지자의 공식 이름을 확인한 뒤 전체 이름이 정확히 일치하는 항목을 검색합니다. 이 단계는 추가 비용이 없습니다(`matchMethod: "curp_to_name"`, `matchNote` 포함). 같은 CURP를 가진 행이 우선합니다. 그렇지 않으면 CURP가 없고 이름이 정확히 일치하는 행을 반환합니다.
+- **`ambiguous: true`**는 해당 행이 둘 이상의 기관·등록 연도 그룹에 속해 동명이인일 수 있음을 뜻합니다. 행을 검토하거나 면허 번호를 요청하세요.
+- **CEDULA.** 면허 번호의 완전 일치입니다(`matchMethod: "license"`).
+- **이름.** 악센트와 대소문자를 무시한 전체 이름 완전 일치입니다(`matchMethod: "name"`). `ambiguous`는 같은 기관/연도 규칙을 사용합니다. CURP를 우선하세요.
+
 ### Notes
 
 - 유효한 CURP라도 소지자에게 면허가 없으면 **404**를 반환하며, 샌드박스에서도 같습니다. 빈 `cedulas` 배열은 성공 응답이 아닙니다.
@@ -210,3 +194,13 @@ print(r.json())
 - 17자보다 짧거나 18자보다 긴 CURP, 또는 유효하지 않은 `documentType`은 **409** `MissingParameter`를 반환합니다.
 - 등록부에 연결할 수 없으면 응답은 **409** `Endpoint_out_of_service`입니다. 나중에 다시 시도하세요.
 - 관련: [멕시코 시민(CURP)](/verifik-ko/identity/mexico), [INE 검증](/verifik-ko/identity/mexico-ine), [보건 전문가 면허](/verifik-ko/identity/mexico-health-worker), [학업 증명서 (folio)](/verifik-ko/identity/mexico-siged-certificado).
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/cedula-profesional
+```
+
+- Query params: `documentType`, `documentNumber`, `firstName`, `lastName`

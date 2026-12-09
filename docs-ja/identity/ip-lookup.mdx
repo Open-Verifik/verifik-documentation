@@ -4,93 +4,85 @@ title: 🌐 IP ジオロケーション
 description: GET /v2/ip-lookup で IPv4/IPv6 アドレスをジオロケーションします。
 sidebar_label: 🌐 IP ジオロケーション
 slug: /identity/ip-lookup
+hide_table_of_contents: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### エンドポイント
+# 🌐 IP ジオロケーション
 
-```
-https://api.verifik.co/v2/ip-lookup
-```
-
-**IPv4/IPv6 アドレス**をジオロケーションし、国、地域、都市、ISP/ASN、座標、タイムゾーンを返します。**不正検知**、**アクセス制御**、**リスクスコアリング**に利用できます。
-
-### ヘッダー
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### パラメーター
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `ip` | string | Yes | IPv4 または IPv6 アドレス。 |
-
-### リクエスト
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ip-lookup", {
-  params: { ip: "8.8.8.8" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/ip-lookup"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"ip": "8.8.8.8"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### レスポンス
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "country": "United States",
-    "countryCode": "US",
-    "city": "Mountain View",
-    "isp": "Google LLC"
-  },
-  "signature": { "message": "Certified by Verifik.co" }
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{ "code": "NotFound", "message": "Record not found." }
-```
-
-  </TabItem>
-</Tabs>
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ip-lookup"
+	title="🌐 IP ジオロケーション"
+	summary="IPv4/IPv6 アドレスをジオロケーションし、国、地域、都市、ISP/ASN、座標、タイムゾーンを返します。不正検知、アクセス制御、リスクスコアリングに利用できます。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "ip",
+			"type": "string",
+			"required": true,
+			"description": "IPv4 または IPv6 アドレス。",
+			"example": "8.8.8.8"
+		}
+	]}
+	sampleQuery={{"ip":"8.8.8.8"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"country": "United States",
+					"countryCode": "US",
+					"city": "Mountain View",
+					"isp": "Google LLC"
+				},
+				"signature": {
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		}
+	]}
+/>
 
 ### 備考
 
 - Sandbox: `8.8.8.8`; `192.168.100.1`–`192.168.100.10`; `192.168.100.99` → 404.
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ip-lookup
+```
+
+- Query params: `ip`
+
+</details>

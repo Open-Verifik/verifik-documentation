@@ -3,188 +3,92 @@ id: chile-licencia-conducir
 title: 🇨🇱 Chile - Licencia de Conducir
 description: "Consulta licencia de conducir chilena por número: clase, restricciones, fechas de control, RUT y domicilio desde registros oficiales para flotas y cumplimiento."
 slug: /validaciones-conductores/chile-licencia-conducir
+hide_table_of_contents: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # 🇨🇱 Chile - Licencia de Conducir
 
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/cl/driver-license"
+	title="🇨🇱 Chile - Licencia de Conducir"
+	summary="Consulta una licencia emitida en Santiago por documentNumber. Suele devolver RUT, clase, restricciones, fechas de control, comuna y dirección, según el registro—útil para flotas y RR.HH. donde importa la habilitación para conducir."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Cuerpo de 8 dígitos del RUN/licencia. Se eliminan puntos, comas, espacios y un dígito verificador opcional -K (12.345.678-K → 12345678).",
+			"example": "12345678"
+		}
+	]}
+	sampleQuery={{"documentNumber":"12345678"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"RUT": "12.345.678-9",
+					"address": "PEDRO LEON UGALDE 1825",
+					"class": "B",
+					"controlDate": "23/08/2009",
+					"documentNumber": "012345678",
+					"lastControlDate": "15/07/2003",
+					"lastName": "VERIFIK",
+					"license": "CA-12345678",
+					"municipality": "SANTIAGO",
+					"names": "MATEO",
+					"procedure": "DUPLICADO",
+					"restrictions": ".USAR LENTES O DE CONTACTO. "
+				},
+				"signature": {
+					"dateTime": "November 2, 2023 3:12 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "1tm6q"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber\n"
+			}
+		}
+	]}
+/>
+
 Este servicio consulta una licencia de conducir chilena por número (cuerpo del RUN). Hoy solo cubre **Municipalidad de Santiago** (`tramites.munistgo.cl`). Licencias de otras comunas (por ejemplo Ñuñoa) responden **404** aunque el número sea válido. Eso es cobertura, no una caída del servicio.
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/cl/driver-license
-```
-
-Consulta una licencia **emitida en Santiago** por **`documentNumber`**. Suele devolver **RUT**, **clase**, **restricciones**, **fechas de control**, **comuna** y **dirección**, según el registro—útil para **flotas** y **RR.HH.** donde importa la **habilitación para conducir**.
-
-### Headers
-
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parámetros
-
-| Name | Type | Required | Description | Example |
-| ---- | ---- | -------- | ----------- | ------- |
-| `documentNumber` | string | **Sí** | Cuerpo de 8 dígitos del RUN/licencia. Se eliminan puntos, comas, espacios y un dígito verificador opcional `-K` (`12.345.678-K` → `12345678`). | `12345678` |
-
-### Solicitud
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/cl/driver-license',
-  params: {
-    documentNumber: '12345678'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ''
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>",
-}
-conn.request("GET", "/v2/cl/driver-license?documentNumber=12345678", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-require_once 'HTTP/Request2.php';
-$request = new HTTP_Request2();
-$request->setUrl('https://api.verifik.co/v2/cl/driver-license?documentNumber=12345678');
-$request->setMethod(HTTP_Request2::METHOD_GET);
-$request->setHeader('Accept', 'application/json');
-$request->setHeader('Authorization', 'Bearer <tu_token>');
-$request->setConfig(array(
-  'follow_redirects' => TRUE
-));
-try {
-  $response = $request->send();
-  if ($response->getStatus() == 200) {
-    echo $response->getBody();
-  }
-  else {
-    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
-    $response->getReasonPhrase();
-  }
-}
-catch(HTTP_Request2_Exception $e) {
-  echo 'Error: ' . $e->getMessage();
-}
-?>
-```
-
-  </TabItem>
-  <TabItem value="swift" label="Swift">
-
-```swift
-var request = URLRequest(url: URL(string: "https://api.verifik.co/v2/cl/driver-license?documentNumber=12345678")!,timeoutInterval: Double.infinity)
-request.httpMethod = "GET"
-request.setValue("application/json", forHTTPHeaderField: "Accept")
-request.setValue("Bearer <tu_token>", forHTTPHeaderField: "Authorization")
-
-let task = URLSession.shared.dataTask(with: request) { data, response, error in 
-  guard let data = data else {
-    print(String(describing: error))
-    return
-  }
-  print(String(data: data, encoding: .utf8)!)
-}
-
-task.resume()
-```
-
-  </TabItem>
-</Tabs>
-
-### Respuesta
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "RUT": "12.345.678-9",
-    "address": "PEDRO LEON UGALDE 1825",
-    "class": "B",
-    "controlDate": "23/08/2009",
-    "documentNumber": "012345678",
-    "lastControlDate": "15/07/2003",
-    "lastName": "VERIFIK",
-    "license": "CA-12345678",
-    "municipality": "SANTIAGO",
-    "names": "MATEO",
-    "procedure": "DUPLICADO",
-    "restrictions": ".USAR LENTES O DE CONTACTO. "
-  },
-  "signature": {
-    "dateTime": "November 2, 2023 3:12 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "1tm6q"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-Un **404** significa que esta licencia no está en el portal municipal de Santiago. No es una caída del servicio. Licencias de otras comunas quedan fuera de alcance hasta que exista una fuente nacional o de esa comuna.
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ## Características
 
@@ -199,3 +103,16 @@ Un **404** significa que esta licencia no está en el portal municipal de Santia
 - **Manejo Completo de Errores**: Respuestas de error detalladas para varios escenarios
 - **Respuestas Estructuradas**: Respuestas JSON bien formateadas con verificación de firma
 - **Portal municipal de Santiago**: Resuelve licencias emitidas por Municipalidad de Santiago; otras comunas responden 404
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/driver-license
+```
+
+- Query params: `documentNumber`
+
+</details>

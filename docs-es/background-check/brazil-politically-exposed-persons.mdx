@@ -4,6 +4,7 @@ title: Brasil — Personas Expuestas Políticamente (PEP / COAF Resolução 40/2
 description: Consulta en tiempo real de Personas Expuestas Políticamente (PEP) en Brasil por CPF o nombre completo bajo la Resolución COAF N° 40/2021 y el Decreto N° 10.889/2021 (PLD/FT).
 sidebar_label: 🇧🇷 Brasil — Personas Expuestas Políticamente (PEP)
 slug: /background-check/brazil-politically-exposed-persons
+hide_table_of_contents: true
 keywords:
   - v2/br/politically-exposed-persons
   - /v2/br/politically-exposed-persons
@@ -16,10 +17,167 @@ keywords:
   - cgu pep brasil
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Brasil — Personas Expuestas Políticamente (PEP / COAF Resolução 40/2021)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/br/politically-exposed-persons"
+	title="Brasil — Personas Expuestas Políticamente (PEP / COAF Resolução 40/2021)"
+	summary="Consulta en tiempo real de Personas Expuestas Políticamente (PEP) en Brasil por CPF o nombre completo bajo la Resolución COAF N° 40/2021 y el Decreto N° 10.889/2021 (PLD/FT)."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato de respuesta JSON"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "Token JWT de autenticación en Verifik"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "cpf",
+			"type": "string",
+			"required": "conditional",
+			"description": "Número de CPF brasileño (11 dígitos, formateado 000.000.000-00 o solo dígitos numéricos). Requerido si no se envía fullName.",
+			"example": "00068093800"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "Alias de cpf para estandarización de consultas."
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "Tipo de documento: CPF (predeterminado)."
+		},
+		{
+			"name": "fullName",
+			"type": "string",
+			"required": "conditional",
+			"description": "Nombre legal completo de la persona a consultar (ej. LUIZ INACIO LULA DA SILVA). Requerido si no se envía cpf o documentNumber."
+		},
+		{
+			"name": "includeFormer",
+			"type": "boolean",
+			"required": false,
+			"description": "Incluye ex-funcionarios (*ex-PEP*) dentro de la ventana de 5 años posteriores al cese (*período de carência*) establecida por la Resolução COAF N° 40/2021. Valor predeterminado: true. Envíe false para filtrar únicamente cargos actualmente activos.",
+			"default": true,
+			"example": "true"
+		},
+		{
+			"name": "force",
+			"type": "boolean",
+			"required": false,
+			"description": "Si es true, omite el caché reciente y fuerza una consulta en tiempo real."
+		}
+	]}
+	sampleQuery={{"cpf":"00068093800","includeFormer":true}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Coincidencia PEP Encontrada)",
+			"body": {
+				"data": {
+					"documentType": "CPF",
+					"documentNumber": "00068093800",
+					"fullName": "LUIZ INACIO LULA DA SILVA",
+					"isPep": true,
+					"isActivePep": true,
+					"isFormerPep": false,
+					"totalMatches": 1,
+					"categories": [
+						"I"
+					],
+					"includeFormer": true,
+					"matches": [
+						{
+							"fullName": "LUIZ INACIO LULA DA SILVA",
+							"cpfMasked": "***.680.938-**",
+							"cpfMiddle": "680938",
+							"position": "PRESIDENTE DA REPUBLICA",
+							"entity": "PRESIDENCIA DA REPUBLICA",
+							"category": "I",
+							"categoryLabel": "President and Vice-President of the Republic, Ministers of State, and equivalent Executive Branch leadership",
+							"categoryLabelEs": "Presidente y Vicepresidente de la República, Ministros de Estado y cargos equivalentes del Poder Ejecutivo Federal",
+							"categoryLabelPt": "Presidente e Vice-Presidente da República, Ministros de Estado e cargos equivalentes do Poder Executivo Federal",
+							"roleLevel": "MINISTRO/PRESIDENTE",
+							"startDate": "2023-01-01",
+							"endDate": null,
+							"gracePeriodEnd": null,
+							"status": "ACTIVE",
+							"isPep": true,
+							"isActivePep": true,
+							"isFormerPep": false,
+							"withinLookbackWindow": false,
+							"source": "PORTAL DA TRANSPARÊNCIA / CONTROLADORIA-GERAL DA UNIÃO (CGU)",
+							"sourceUrl": "https://portaldatransparencia.gov.br/download-de-dados/pep"
+						}
+					],
+					"regulation": {
+						"framework": "COAF Resolução N° 40/2021 / Decreto N° 10.889/2021",
+						"lookbackYears": 5,
+						"authority": "Conselho de Controle de Atividades Financeiras (COAF) / CGU"
+					},
+					"valid": true
+				},
+				"signature": {
+					"dateTime": "November 4, 2026 7:30 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200 (Registro Limpio / No PEP)",
+			"body": {
+				"data": {
+					"documentType": "CPF",
+					"documentNumber": "10000000009",
+					"fullName": "JOAO SILVA OLIVEIRA",
+					"isPep": false,
+					"isActivePep": false,
+					"isFormerPep": false,
+					"totalMatches": 0,
+					"categories": [],
+					"includeFormer": true,
+					"matches": [],
+					"regulation": {
+						"framework": "COAF Resolução N° 40/2021 / Decreto N° 10.889/2021",
+						"lookbackYears": 5,
+						"authority": "Conselho de Controle de Atividades Financeiras (COAF) / CGU"
+					},
+					"valid": true
+				},
+				"signature": {
+					"dateTime": "November 4, 2026 7:30 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409 (Error de Validación)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing cpf or fullName\n.At least one of cpf (or documentNumber) or fullName is required"
+			}
+		}
+	]}
+/>
 
 Verifik ofrece acceso programático al directorio consolidado de **Personas Expuestas Políticamente (PEP)** en la República Federativa de Brasil, permitiendo a las instituciones financieras, fintechs, aseguradoras y sujetos obligados ante el **COAF / BACEN / CVM / SUSEP** realizar debida diligencia reforzada de contrapartes, clientes y directivos conforme a:
 
@@ -34,32 +192,6 @@ Verifik ofrece acceso programático al directorio consolidado de **Personas Expu
 - **Cumplimiento PLD/FT / COAF / BACEN:** Identificación inmediata de clientes o beneficiarios finales bajo régimen reforzado de debida diligencia según la normativa financiera brasileña.
 - **Onboarding Digital Fintech:** Verificación automática mediante el número de **CPF** o **nombre completo** durante el proceso de apertura de cuentas o emisión de crédito.
 - **Debida Diligencia Corporativa y Proveedores:** Detección de altos cargos del Poder Ejecutivo, Congreso Nacional, Gobernadores, Alcaldes (*Prefeitos*), Concejales (*Vereadores*), jueces y directivos de empresas públicas estatales (Petrobras, Banco do Brasil, BNDES, Caixa Econômica Federal).
-
----
-
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/br/politically-exposed-persons
-```
-
-### Headers
-
-| Nombre | Valor | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `Accept` | `application/json` | Sí | Formato de respuesta JSON |
-| `Authorization` | `Bearer <token>` | Sí | Token JWT de autenticación en Verifik |
-
-### Parámetros
-
-| Nombre | Tipo | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `cpf` | string | Condicional | Número de CPF brasileño (11 dígitos, formateado `000.000.000-00` o solo dígitos numéricos). Requerido si no se envía `fullName`. |
-| `documentNumber` | string | Condicional | Alias de `cpf` para estandarización de consultas. |
-| `documentType` | string | No | Tipo de documento: `CPF` (predeterminado). |
-| `fullName` | string | Condicional | Nombre legal completo de la persona a consultar (ej. `LUIZ INACIO LULA DA SILVA`). Requerido si no se envía `cpf` o `documentNumber`. |
-| `includeFormer` | boolean | No | Incluye ex-funcionarios (*ex-PEP*) dentro de la ventana de 5 años posteriores al cese (*período de carência*) establecida por la Resolução COAF N° 40/2021. Valor predeterminado: `true`. Envíe `false` para filtrar únicamente cargos actualmente activos. |
-| `force` | boolean | No | Si es `true`, omite el caché reciente y fuerza una consulta en tiempo real. |
 
 ---
 
@@ -81,169 +213,6 @@ Cada coincidencia es clasificada automáticamente según los numerales de la **R
 
 ---
 
-### Solicitud
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/br/politically-exposed-persons",
-  params: {
-    cpf: "00068093800",
-    includeFormer: true,
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/br/politically-exposed-persons"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>"
-}
-params = {
-    "cpf": "00068093800",
-    "includeFormer": "true"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/br/politically-exposed-persons?cpf=00068093800&includeFormer=true" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <tu_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Respuesta
-
-<Tabs>
-<TabItem value="200-hit" label="200 (Coincidencia PEP Encontrada)">
-
-```json
-{
-  "data": {
-    "documentType": "CPF",
-    "documentNumber": "00068093800",
-    "fullName": "LUIZ INACIO LULA DA SILVA",
-    "isPep": true,
-    "isActivePep": true,
-    "isFormerPep": false,
-    "totalMatches": 1,
-    "categories": ["I"],
-    "includeFormer": true,
-    "matches": [
-      {
-        "fullName": "LUIZ INACIO LULA DA SILVA",
-        "cpfMasked": "***.680.938-**",
-        "cpfMiddle": "680938",
-        "position": "PRESIDENTE DA REPUBLICA",
-        "entity": "PRESIDENCIA DA REPUBLICA",
-        "category": "I",
-        "categoryLabel": "President and Vice-President of the Republic, Ministers of State, and equivalent Executive Branch leadership",
-        "categoryLabelEs": "Presidente y Vicepresidente de la República, Ministros de Estado y cargos equivalentes del Poder Ejecutivo Federal",
-        "categoryLabelPt": "Presidente e Vice-Presidente da República, Ministros de Estado e cargos equivalentes do Poder Executivo Federal",
-        "roleLevel": "MINISTRO/PRESIDENTE",
-        "startDate": "2023-01-01",
-        "endDate": null,
-        "gracePeriodEnd": null,
-        "status": "ACTIVE",
-        "isPep": true,
-        "isActivePep": true,
-        "isFormerPep": false,
-        "withinLookbackWindow": false,
-        "source": "PORTAL DA TRANSPARÊNCIA / CONTROLADORIA-GERAL DA UNIÃO (CGU)",
-        "sourceUrl": "https://portaldatransparencia.gov.br/download-de-dados/pep"
-      }
-    ],
-    "regulation": {
-      "framework": "COAF Resolução N° 40/2021 / Decreto N° 10.889/2021",
-      "lookbackYears": 5,
-      "authority": "Conselho de Controle de Atividades Financeiras (COAF) / CGU"
-    },
-    "valid": true
-  },
-  "signature": {
-    "dateTime": "November 4, 2026 7:30 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="200-clean" label="200 (Registro Limpio / No PEP)">
-
-```json
-{
-  "data": {
-    "documentType": "CPF",
-    "documentNumber": "10000000009",
-    "fullName": "JOAO SILVA OLIVEIRA",
-    "isPep": false,
-    "isActivePep": false,
-    "isFormerPep": false,
-    "totalMatches": 0,
-    "categories": [],
-    "includeFormer": true,
-    "matches": [],
-    "regulation": {
-      "framework": "COAF Resolução N° 40/2021 / Decreto N° 10.889/2021",
-      "lookbackYears": 5,
-      "authority": "Conselho de Controle de Atividades Financeiras (COAF) / CGU"
-    },
-    "valid": true
-  },
-  "signature": {
-    "dateTime": "November 4, 2026 7:30 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Error de Validación)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing cpf or fullName\n.At least one of cpf (or documentNumber) or fullName is required"
-}
-```
-
-</TabItem>
-</Tabs>
-
----
-
 ## Pruebas de Sandbox
 
 Utilice los siguientes identificadores deterministas en entornos de pruebas (`isSandbox` activado):
@@ -255,3 +224,16 @@ Utilice los siguientes identificadores deterministas en entornos de pruebas (`is
 | `00076850800` | `CPF` | `MIGUEL MOUBADDA HADDAD` | Ex-PEP dentro de la ventana de gracia COAF de 5 años (`isPep: true`, `isFormerPep: true` con `includeFormer=true`; `isPep: false` con `includeFormer=false`) |
 | `10000000009` | `CPF` | `JOAO SILVA OLIVEIRA` | Registro limpio sin coincidencias (`isPep: false`, `totalMatches: 0`) |
 | `90040401` | `CPF` | — | Simulación de error `404 NotFound` |
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/br/politically-exposed-persons
+```
+
+- Query params: `cpf`, `documentNumber`, `documentType`, `fullName`, `includeFormer`, `force`
+
+</details>

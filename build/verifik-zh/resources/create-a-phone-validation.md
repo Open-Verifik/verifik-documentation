@@ -1,8 +1,83 @@
 # 创建手机验证
 
 > 创建新的手机验证请求
-
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/create-a-phone-validation/
+
+### Endpoint
+
+**POST** `https://api.verifik.co/v2/phone-validations`
+
+手机验证是 Verifik 系统中的一个实例，使您能够在身份验证与注册过程中处理并验证手机号码。该过程确保用户手机号码的真实性，并通过 SMS 或 WhatsApp 投递方式提供安全验证。
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Example Request Body
+
+```json
+{
+  "project": "project_123456789",
+  "validationMethod": "verificationCode",
+  "phone": "1234567890",
+  "countryCode": "+1",
+  "type": "validation",
+  "expiresAt": "2024-01-15T11:30:00Z",
+  "redirectUrl": "https://example.com/success",
+  "webhookUrl": "https://example.com/webhook",
+  "requires2FA": false,
+  "ipAddress": "192.168.1.1"
+}
+```
+
+### Sample Responses
+
+#### 200 OK
+
+```json
+{
+  "success": true,
+  "data": {
+    "_id": "phone_validation_123456789",
+    "client": "client_123456789",
+    "project": "project_123456789",
+    "projectFlow": "flow_123456789",
+    "status": "sent",
+    "countryCode": "+1",
+    "phone": "1234567890",
+    "type": "validation",
+    "validationMethod": "verificationCode",
+    "verificationCode": "123456",
+    "expiresAt": "2024-01-15T11:30:00Z",
+    "redirectUrl": "https://example.com/success",
+    "webhookUrl": "https://example.com/webhook",
+    "requires2FA": false,
+    "ipAddress": "192.168.1.1",
+    "attempts": 0,
+    "maxAttempts": 3,
+    "createdAt": "2024-01-15T10:30:00Z",
+    "updatedAt": "2024-01-15T10:30:00Z"
+  },
+  "signature": {
+    "dateTime": "April 11, 2023 12:25 PM",
+    "message": "Certified by Verifik.co"
+  }
+}
+```
+
+#### Error
+
+```json
+{
+  "success": false,
+  "error": "Invalid phone number",
+  "code": "INVALID_PHONE"
+}
+```
+
 > **CAUTION: 建议使用专用创建端点**
 对于 **Smart Tools / 独立 OTP**（无项目），请使用
 [`POST /v2/phone-validations/manual`](/verifik-zh/resources/create-a-manual-phone-validation)。
@@ -11,16 +86,6 @@
 [`POST /v2/phone-validations/app-registration`](/verifik-zh/resources/phone-validations/create-an-app-registration-phone-validation)。
 
 若不确定应使用哪条路径，请从 [手机验证概述](/verifik-zh/resources/phone-validations) 开始。
-
-### 端点
-
-```
-POST https://api.verifik.co/v2/phone-validations
-```
-
-手机验证是 Verifik 系统中的一个实例，使您能够在身份验证与注册过程中处理并验证手机号码。该过程确保用户手机号码的真实性，并通过 SMS 或 WhatsApp 投递方式提供安全验证。
-
-#### 请求头
 
 #### `Content-Type`
 
@@ -128,87 +193,10 @@ POST https://api.verifik.co/v2/phone-validations
 | `login`      | 用户登录期间的手机验证。                                                                                                                                                                                              |
 | `onboarding` | 用户注册期间的手机验证。对于 onboarding，您必须使用 create-an-app-registration-phone-validation |
 
-### 请求示例
+纯文本 Markdown 参考
 
-#### Node.js
+### Endpoint
 
-```javascript
-const axios = require("axios");
-
-const config = {
-  method: "post",
-  url: "https://api.verifik.co/v2/phone-validations",
-  headers: {
-    "Content-Type": "application/json",
-    "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-  },
-  data: {
-    project: "project_123456789",
-    validationMethod: "verificationCode",
-    phone: "1234567890",
-    countryCode: "+1",
-    type: "validation",
-    expiresAt: "2024-01-15T11:30:00Z",
-    redirectUrl: "https://example.com/success",
-    webhookUrl: "https://example.com/webhook",
-    requires2FA: false,
-    ipAddress: "192.168.1.1"
-  }
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
 ```
-
-### 响应示例
-
-#### 200 OK
-
-```json
-{
-  "success": true,
-  "data": {
-    "_id": "phone_validation_123456789",
-    "client": "client_123456789",
-    "project": "project_123456789",
-    "projectFlow": "flow_123456789",
-    "status": "sent",
-    "countryCode": "+1",
-    "phone": "1234567890",
-    "type": "validation",
-    "validationMethod": "verificationCode",
-    "verificationCode": "123456",
-    "expiresAt": "2024-01-15T11:30:00Z",
-    "redirectUrl": "https://example.com/success",
-    "webhookUrl": "https://example.com/webhook",
-    "requires2FA": false,
-    "ipAddress": "192.168.1.1",
-    "attempts": 0,
-    "maxAttempts": 3,
-    "createdAt": "2024-01-15T10:30:00Z",
-    "updatedAt": "2024-01-15T10:30:00Z"
-  },
-  "signature": {
-    "dateTime": "April 11, 2023 12:25 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
+POST https://api.verifik.co/v2/phone-validations
 ```
-
-#### Error
-
-```json
-{
-  "success": false,
-  "error": "Invalid phone number",
-  "code": "INVALID_PHONE"
-}
-```
-
-- **多语言**：支持 JavaScript、Python、PHP 和 Swift
-- **错误处理**：针对不同场景的详细错误响应

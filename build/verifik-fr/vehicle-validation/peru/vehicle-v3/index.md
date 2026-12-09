@@ -5,51 +5,32 @@
 
 ### Endpoint
 
-```
-GET https://api.verifik.co/v3/pe/vehiculo/placa
-```
+**GET** `https://api.verifik.co/v3/pe/vehiculo/placa`
 
-Le service v3 d'informations véhicule du Pérou retourne les données officielles d'immatriculation par **`plate`** ainsi que la fiche technique `technicalSheet` (`engine`, `performance` et `dimensions` : longueur, largeur, hauteur, empattement, poids à vide, réservoir, portes et places) lorsqu'elle est disponible.
+Le service v3 d'informations véhicule du Pérou retourne les données officielles d'immatriculation par plate ainsi que la fiche technique technicalSheet (engine, performance et dimensions : longueur, largeur, hauteur, empattement, poids à vide, réservoir, portes et places) lorsqu'elle est disponible.
 
-### En-têtes (Headers)
+### Headers
 
-| Nom           | Valeur             |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Paramètres
+### Query Parameters
 
-| Nom     | Type   | Requis  | Description                                                 | Exemple  |
-| ------- | ------ | ------- | ----------------------------------------------------------- | -------- |
-| `plate` | string | **Oui** | Numéro de plaque à interroger, sans espaces ni points.      | `ABC123` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Numéro de plaque à interroger, sans espaces ni points. Example: `ABC123`. |
 
-### Requête (Request)
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const { data } = await axios.get('https://api.verifik.co/v3/pe/vehiculo/placa', {
-  params: { plate: 'ABC123' },
-  headers: { Accept: 'application/json', Authorization: 'Bearer <votre_token>' },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-headers = {"Accept": "application/json", "Authorization": "Bearer <votre_token>"}
-conn.request("GET", "/v3/pe/vehiculo/placa?plate=ABC123", headers=headers)
-print(conn.getresponse().read().decode("utf-8"))
-```
-
-### Réponse (Response)
+### Sample Responses
 
 #### 200
 
@@ -62,7 +43,9 @@ print(conn.getresponse().read().decode("utf-8"))
     "engineSerial": "EN000001",
     "model": "COROLLA XLI",
     "office": "LIMA",
-    "owners": ["SANDBOX OWNER"],
+    "owners": [
+      "SANDBOX OWNER"
+    ],
     "plate": "ABC10001",
     "serial": "CH000001",
     "status": "EN CIRCULACION",
@@ -119,3 +102,13 @@ print(conn.getresponse().read().decode("utf-8"))
 
 - `technicalSheet` (dont `dimensions` : `length`, `width`, `height`, `wheelbase`, `curbWeight`, `fuelTank`, `doors`, `occupants`) peut être `null` ou partiel selon la disponibilité technique du modèle.
 - En **mode sandbox**, les plaques `ABC10001`–`ABC10010` retournent des profils stables.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/pe/vehiculo/placa
+```
+
+- Query params: `plate`

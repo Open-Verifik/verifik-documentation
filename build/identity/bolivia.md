@@ -3,6 +3,68 @@
 > Validate the identity of individuals in Bolivia with Verifik's KYC API. Connect with official sources and verify personal data in seconds.
 > Canonical docs: https://docs.verifik.co/identity/bolivia/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/bo/cedula`
+
+Verify a Bolivian citizen using documentType CI, documentNumber, and dateOfBirth (DD/MM/YYYY). Returns identity fields to support KYC and compliance.
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Document type. Allowed value: CI. Values: `CI`. |
+| `documentNumber` | `string` | Yes | — | CI document number. Example: `123456789`. |
+| `dateOfBirth` | `string` | Yes | — | Date of birth in DD/MM/YYYY format. Example: `15/03/1990`. |
+
+### Example Query
+
+```json
+{
+  "documentType": "CI",
+  "documentNumber": "123456789",
+  "dateOfBirth": "15/03/1990"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentType": "CI",
+    "documentNumber": "123456789",
+    "firstName": "María",
+    "lastName": "González",
+    "fullName": "María González",
+    "dateOfBirth": "1990-03-15"
+  },
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "January 16, 2024 3:44 PM"
+  },
+  "id": "BO001"
+}
+```
+
+#### 400
+
+```json
+{
+  "message": "Invalid document number",
+  "code": "INVALID_DOCUMENT"
+}
+```
+
 Verifik's Identity Verification API helps you authenticate Bolivian citizens using official government data. It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
 
 We built this integration for businesses that need a fast, secure, and automated way to confirm the true identity of users, employees, or customers.
@@ -18,83 +80,6 @@ Our API connects directly with official records to validate:
 By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
 
 ## API Reference
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/bo/cedula
-```
-
-Verify a Bolivian citizen using **`documentType`** `CI`, **`documentNumber`**, and **`dateOfBirth`** (`DD/MM/YYYY`). Returns identity fields to support **KYC** and **compliance**.
-
-### Headers
-
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parameters
-
-| Name           | Type    | Required | Description                                    |
-| -------------- | ------- | -------- | ---------------------------------------------- |
-| `documentType` | string  | Yes      | Document type. Allowed value: `CI`. |
-| `documentNumber` | string | Yes      | CI document number. |
-| `dateOfBirth` | string | Yes      | Date of birth in `DD/MM/YYYY` format. |
-
-### Request
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/bo/cedula", {
-  params: { documentType: "CI", documentNumber: "123456789", dateOfBirth: "15/03/1990" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/bo/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CI", "documentNumber": "123456789", "dateOfBirth": "15/03/1990"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Response
-
-#### 200
-
-```json
-{
-  "data": {
-    "documentType": "CI",
-    "documentNumber": "123456789",
-    "firstName": "María",
-    "lastName": "González",
-    "fullName": "María González",
-    "dateOfBirth": "1990-03-15"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "BO001"
-}
-```
-
-#### 400
-
-```json
-{
-  "message": "Invalid document number",
-  "code": "INVALID_DOCUMENT"
-}
-```
 
 ### Notes
 
@@ -130,3 +115,13 @@ Our service is monitored 24/7 for availability and offers role-based access cont
 
 Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
 Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, Bolivia, and beyond.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/bo/cedula
+```
+
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`

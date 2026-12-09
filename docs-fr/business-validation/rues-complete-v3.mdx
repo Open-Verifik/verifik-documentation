@@ -3,7 +3,11 @@ id: rues-complete-v3
 title: 🇨🇴 Colombie — RUES dossier complet (v3)
 description: "Dossier complet RUES (Colombie) par NIT et catégorie d'enregistrement. GET /v3/co/rues-complete."
 slug: /business-validation/rues-complete-v3
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,16 +23,69 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # 🇨🇴 Colombie — RUES dossier complet (v3)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v3/co/rues-complete"
+	title="🇨🇴 Colombie — RUES dossier complet (v3)"
+	summary="Même chemin sur l’application : GET https://verifik.app/v3/co/rues-complete"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Doit être NIT.",
+			"example": "NIT"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "NIF ; les caractères non alphanumériques sont supprimés côté serveur.",
+			"example": "1121329661"
+		},
+		{
+			"name": "category",
+			"type": "string",
+			"required": true,
+			"description": "Obligatoire. RM, PROP, RUNEOL, RNT, ESAL, RESAL, JUEGOS, EXTRANJERAS.",
+			"example": "RM"
+		}
+	]}
+	sampleQuery={{"documentType":"NIT","documentNumber":"1121329661","category":"RM"}}
+/>
 
 Cet endpoint renvoie un **dossier complet** depuis le registre **RUES** (*Registro Único Empresarial y Social*) pour un **NIT** et une **ligne de registre** (`category`). Pour un **résumé** plus léger, utilisez **`GET /v3/co/rues`** (documentation en anglais : [Colombia RUES (v3)](https://docs.verifik.co/business-validation/colombia-rues-v3)).
 
 ## Référence API
+
+### Notes
+
+- Seuls les paramètres ci-dessus sont acceptés. **`municipality`**, **`chamber`** et **`page`** ne font **pas** partie de **`GET /v3/co/rues-complete`**.
+- Exemples de réponses détaillées : [RUES Complete Business Validation (v3)](https://docs.verifik.co/business-validation/rues-complete-v3) (EN).
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
 
 ### Endpoint
 
@@ -36,62 +93,6 @@ Cet endpoint renvoie un **dossier complet** depuis le registre **RUES** (*Regist
 GET https://api.verifik.co/v3/co/rues-complete
 ```
 
-Même chemin sur l’application : `GET https://verifik.app/v3/co/rues-complete`
+- Query params: `documentType`, `documentNumber`, `category`
 
-### En-têtes
-
-| Nom | Valeur |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Paramètres
-
-| Nom | Type | Requis | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Oui | Doit être **`NIT`**. |
-| `documentNumber` | string | Oui | NIF ; les caractères non alphanumériques sont supprimés côté serveur. |
-| `category` | string | Oui | Obligatoire. **`RM`**, **`PROP`**, **`RUNEOL`**, **`RNT`**, **`ESAL`**, **`RESAL`**, **`JUEGOS`**, **`EXTRANJERAS`**. |
-
-### Notes
-
-- Seuls les paramètres ci-dessus sont acceptés. **`municipality`**, **`chamber`** et **`page`** ne font **pas** partie de **`GET /v3/co/rues-complete`**.
-- Exemples de réponses détaillées : [RUES Complete Business Validation (v3)](https://docs.verifik.co/business-validation/rues-complete-v3) (EN).
-
-### Requête
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v3/co/rues-complete", {
-	params: {
-		documentType: "NIT",
-		documentNumber: "1121329661",
-		category: "RM",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v3/co/rues-complete"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "NIT", "documentNumber": "1121329661", "category": "RM"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
+</details>

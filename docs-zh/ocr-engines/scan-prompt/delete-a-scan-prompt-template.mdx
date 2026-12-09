@@ -1,0 +1,98 @@
+---
+id: ocr-engines-scan-prompt-delete-a-scan-prompt-template
+title: Delete a Scan Prompt Template
+description: Delete a scan prompt template
+slug: /ocr-engines/scan-prompt/delete-a-scan-prompt-template
+hide_table_of_contents: true
+keywords:
+  - 'v2/ocr/scan-prompt/template/:id'
+  - '/v2/ocr/scan-prompt/template/:id'
+  - 'v2 ocr scan-prompt template :id'
+  - 'api/ocr/scan-prompt/template/:id'
+  - '/api/ocr/scan-prompt/template/:id'
+  - 'api ocr scan-prompt template :id'
+  - 'api.verifik.co/v2/ocr/scan-prompt/template/:id'
+  - 'https://api.verifik.co/v2/ocr/scan-prompt/template/:id'
+  - 'DELETE v2/ocr/scan-prompt/template/:id'
+  - 'DELETE /v2/ocr/scan-prompt/template/:id'
+  - 'ocr/scan-prompt/template/:id'
+  - '/ocr/scan-prompt/template/:id'
+  - 'scan-prompt/template/:id'
+  - '/scan-prompt/template/:id'
+  - 'template/:id'
+  - '/template/:id'
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Delete a Scan Prompt Template
+
+<ApiEndpointWorkbench
+	method="DELETE"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ocr/scan-prompt/template/{id}"
+	title="Delete a Scan Prompt Template"
+	summary="Permanently delete a client-owned scan prompt template. System templates cannot be deleted by client tokens."
+	badges={[
+		{ label: "Permanent Deletion", tone: "warning" },
+		{ label: "System Templates Protected", tone: "info" },
+	]}
+	headers={[
+		{ name: "Accept", value: "application/json", required: true, description: "Response format." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+	]}
+	pathParams={[
+		{ name: "id", type: "string", required: true, example: "template_id_123", description: "The unique ObjectId of the template to delete." },
+	]}
+	sampleParams={{ id: "template_id_123" }}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Deleted template confirmation.",
+			body: {
+				data: {
+					_id: "template_id_123",
+					name: "Custom CC Template",
+					deleted: true,
+				},
+			},
+		},
+		{
+			status: 403,
+			id: "403",
+			label: "403 Forbidden",
+			description: "Attempted to delete a system template.",
+			body: { code: "FORBIDDEN", message: "Clients cannot delete system templates" },
+		},
+		{
+			status: 404,
+			id: "404",
+			label: "404 Not Found",
+			description: "Template not found.",
+			body: { code: "NOT_FOUND", message: "Template not found" },
+		},
+	]}
+/>
+
+## Features
+
+- **Template Deletion**: Permanently delete templates
+- **Access Control**: Clients can only delete their own templates
+- **System Template Protection**: Clients cannot delete system templates
+- **Safe Deletion**: Verify template ownership before deletion
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/ocr/scan-prompt/template/{id}
+```
+
+- Headers: `Accept: application/json`, `Authorization: Bearer <token>`
+- Path params: `id` (required).
+
+</details>

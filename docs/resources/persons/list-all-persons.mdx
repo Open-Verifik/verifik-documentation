@@ -3,23 +3,75 @@ id: list-all-persons
 title: List All Persons
 description: Retrieve a list of all persons in the facial recognition system
 slug: /resources/list-all-persons
+hide_table_of_contents: true
 keywords:
   - v2/face-recognition/persons
-  - /v2/face-recognition/persons
-  - v2 face-recognition persons
-  - api/face-recognition/persons
-  - /api/face-recognition/persons
-  - api face-recognition persons
-  - api.verifik.co/v2/face-recognition/persons
-  - 'https://api.verifik.co/v2/face-recognition/persons'
-  - GET v2/face-recognition/persons
   - GET /v2/face-recognition/persons
-  - face-recognition/persons
-  - /face-recognition/persons
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# List All Persons
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/face-recognition/persons"
+	title="List All Persons"
+	summary="Returns enrolled persons stored for your client with pagination, collection/status filters, and optional relationship population."
+	badges={[
+		{ label: "Free read call (0 credits)", tone: "success" },
+		{ label: "Paginated (max 100/page)", tone: "info" },
+	]}
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "Request format." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+	]}
+	queryParams={[
+		{ name: "page", type: "number", required: false, default: 1, example: 1, description: "Page number." },
+		{ name: "limit", type: "number", required: false, default: 10, example: 10, description: "Page size (max `100`)." },
+		{ name: "collection", type: "string", required: false, description: "Filter by collection ID." },
+		{ name: "status", type: "string", required: false, enum: ["active", "inactive", "pending"], example: "active", description: "Filter by enrollment status." },
+		{ name: "populates[]", type: "string[]", required: false, enum: ["collections", "client"], description: "Related data to include (`collections`, `client`)." },
+	]}
+	sampleQuery={{ page: 1, limit: 10, status: "active", "populates[]": ["collections"] }}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Paginated array of enrolled persons.",
+			body: {
+				id: "PL7Q1",
+				data: [
+					{
+						_id: "person_123456789",
+						name: "John Doe",
+						gender: "M",
+						date_of_birth: { year: 1990, month: 1, day: 15 },
+						nationality: "US",
+						collections: [{ _id: "collection_123456789", name: "VIP Customers" }],
+						notes: "VIP customer",
+						status: "active",
+						createdAt: "2024-01-15T10:30:00.000Z",
+					},
+				],
+				pagination: { page: 1, limit: 10, total: 1, pages: 1 },
+				signature: { message: "Certified by Verifik.co", dateTime: "December 9, 2026 3:00 PM" },
+			},
+		},
+		{ status: 409, id: "409", label: "409 Invalid Params", body: { message: "Invalid query parameters", code: "INVALID_PARAMETERS" } },
+		{ status: 401, id: "401", label: "401 Unauthorized", body: { message: "Authentication required", code: "UNAUTHORIZED" } },
+	]}
+/>
+
+## Notes
+
+- `limit` is capped at **100**; use `page` to walk large result sets.
+- Use `populates[]` when you need embedded `collections` or `client` objects instead of raw IDs.
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
 
 ### Endpoint
 
@@ -27,205 +79,7 @@ import TabItem from '@theme/TabItem';
 GET https://api.verifik.co/v2/face-recognition/persons
 ```
 
-Returns persons stored in Verifik for your project. Supports pagination, filters, and optional population of related **collections** or **client** data.
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Query params: `page`, `limit`, `collection`, `status`, `populates[]`.
 
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Params
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `page` | number | No | Page number (default: `1`). |
-| `limit` | number | No | Page size (default: `10`, max: `100`). |
-| `collection` | string | No | Filter by collection ID. |
-| `status` | string | No | One of `active`, `inactive`, `pending`. |
-| `populates[]` | string[] | No | Related data to include: `collections`, `client`. Repeat the query key or pass an array per your HTTP client. |
-
-### Request
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const params = new URLSearchParams({ page: "1", limit: "10", status: "active" });
-  params.append("populates[]", "collections");
-
-  const res = await fetch(`https://api.verifik.co/v2/face-recognition/persons?${params}`, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    },
-  });
-  console.log(await res.json());
-}
-
-run();
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$base = http_build_query([
-    "page" => 1,
-    "limit" => 10,
-    "status" => "active",
-]);
-$url = "https://api.verifik.co/v2/face-recognition/persons?" . $base . "&populates[]=collections";
-$ch = curl_init($url);
-curl_setopt($ch, CURLOPT_HTTPGET, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/face-recognition/persons"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}",
-}
-params = {"page": 1, "limit": 10, "status": "active", "populates[]": "collections"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "fmt"
-    "io"
-    "net/http"
-    "os"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/face-recognition/persons?page=1&limit=10&status=active&populates[]=collections"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Content-Type", "application/json")
-    req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    body, _ := io.ReadAll(resp.Body)
-    fmt.Println(string(body))
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "id": "…",
-  "data": [
-    {
-      "_id": "person_123456789",
-      "name": "John Doe",
-      "gender": "M",
-      "date_of_birth": { "year": 1990, "month": 1, "day": 15 },
-      "nationality": "US",
-      "images": ["<base64>", "<base64>"],
-      "collections": [
-        {
-          "_id": "collection_123456789",
-          "name": "VIP Customers",
-          "description": "High-value customers"
-        }
-      ],
-      "notes": "VIP customer",
-      "client": "client_123456789",
-      "status": "active",
-      "createdAt": "2024-01-15T10:30:00.000Z",
-      "updatedAt": "2024-01-15T10:30:00.000Z"
-    }
-  ],
-  "pagination": {
-    "page": 1,
-    "limit": 10,
-    "total": 1,
-    "pages": 1
-  },
-  "signature": {
-    "message": "Certified by Verifik.co",
-    "dateTime": "…"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="401-403" label="401/403">
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-or
-
-```json
-{
-  "message": "token_expired",
-  "code": "FORBIDDEN"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "message": "Invalid query parameters",
-  "code": "INVALID_PARAMETERS"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-  "message": "internal_error",
-  "code": "ERROR"
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### Notes
-
-- Typical responses use the Verifik envelope (`id`, `data`, `signature`); list payloads may also include `pagination` at the top level—confirm the exact shape in your environment.
-- `limit` is capped at **100**; use `page` to walk large result sets.
-- Use `populates[]` when you need embedded **collections** or **client** instead of raw IDs only.
-- Each item in `data` follows [The Person Object](/resources/the-person-object) (fields may vary with population and API version).
+</details>

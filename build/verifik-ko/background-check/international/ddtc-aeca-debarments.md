@@ -3,98 +3,37 @@
 > 국방무역통제국(DDTC)가 공개한 미국 DDTC의 AECA 제재(디바먼트)에서 개인 또는 조직을 조회합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/background-check/international/ddtc-aeca-debarments/
 
-개인 또는 조직이 **미국 DDTC의 AECA 제재(디바먼트)**에 등재되어 있는지 조회합니다. 국방무역통제국(DDTC)가 미국 관련 목록으로 이 명단을 공개합니다.
-
-AECA 디바먼트는 무기수출통제법에 따른 해당 유죄 판결이나 그 밖의 법정 제재 이후 미국 방산 무역 참여를 금지합니다.
-
-`fullName`, `documentNumber` 또는 둘 다 보낼 수 있습니다. 둘 중 하나 이상은 필수입니다. 조회가 공개 기록과 일치하면 응답의 `foundInDdtcAecaDebarments`는 `true`이고, 일치하지 않으면 `false`입니다. 일치하면 `details`에 당사자 이름, 기관, 부적격 기간, 기재된 사유 포함됩니다. KYC, AML/CFT, 공급업체 온보딩, 지급 심사에 사용하십시오. 결과를 그대로 쓰기 전에 일치 건을 검토하십시오. 이 호출은 공식 명단을 대체하지 않으며 법적 판단이 아닙니다.
-
-## API 레퍼런스
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/ddtc-aeca-debarments
-```
+**GET** `https://api.verifik.co/v2/ddtc-aeca-debarments`
 
-성공 응답에는 `data.fullName`, 원천 기록이 이름을 나눌 때의 `data.firstName` 및 `data.lastName`, 요청에 포함한 경우 `data.documentNumber`, `data.foundInDdtcAecaDebarments`, `data.details`가 있습니다. 일치하면 `details`에는 당사자 이름, 기관, 부적격 기간, 기재된 사유이(가) 포함됩니다. `signature` 객체에는 `dateTime`과 메시지 `Certified by Verifik.co`가 있습니다. `foundInDdtcAecaDebarments`가 `false`이면 `details`는 빈 객체입니다.
+성공 응답에는 data.fullName, 원천 기록이 이름을 나눌 때의 data.firstName 및 data.lastName, 요청에 포함한 경우 data.documentNumber, data.foundInDdtcAecaDebarments, data.details가 있습니다. 일치하면 details에는 당사자 이름, 기관, 부적격 기간, 기재된 사유이(가) 포함됩니다. signature 객체에는 dateTime과 메시지 Certified by Verifik.co가 있습니다. foundInDdtcAecaDebarments가 false이면 details는 빈 객체입니다.
 
 ### Headers
 
-| 이름            | 값                  | 설명          |
-| ------------- | ------------------ | ----------- |
-| Content-Type  | `application/json` | 요청 형식       |
-| Accept        | `application/json` | 응답 형식       |
-| Authorization | `Bearer <token>`   | Verifik JWT |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 파라미터             | 유형     | 필수  | 예시                       | 설명                                                      |
-| ---------------- | ------ | --- | ------------------------ | ------------------------------------------------------- |
-| `fullName`       | string | 조건부 | `SAMPLE DESIGNATED NAME` | 개인 또는 조직의 법적 명칭입니다. `documentNumber`를 보내지 않을 때 필요합니다.   |
-| `documentNumber` | string | 조건부 | `A1234567`               | 공백 없는 신분증 번호 또는 법인 등록번호입니다. `fullName`을 보내지 않을 때 필요합니다. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `fullName` | `string` | Conditional | — | 개인 또는 조직의 법적 명칭입니다. documentNumber를 보내지 않을 때 필요합니다. Example: `SAMPLE DESIGNATED NAME`. |
+| `documentNumber` | `string` | Conditional | — | 공백 없는 신분증 번호 또는 법인 등록번호입니다. fullName을 보내지 않을 때 필요합니다. Example: `A1234567`. |
 
-### 사용 사례
+### Example Query
 
-- **조달 스크리닝:** 낙찰이나 지급 전에 공급업체와 계약자를 조회합니다.
-- **시장 참여:** 이 목록이 다루는 활동에서 배제되었는지 확인합니다.
-- **기록:** 인증된 응답을 조달 파일에 보관합니다.
-
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/ddtc-aeca-debarments",
-  params: {
-    fullName: "SAMPLE DESIGNATED NAME",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "fullName": "SAMPLE DESIGNATED NAME",
+  "documentNumber": "A1234567"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/ddtc-aeca-debarments"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <token>",
-}
-params = {
-    "fullName": "SAMPLE DESIGNATED NAME",
-}
-
-response = requests.get(url, headers=headers, params=params)
-response.raise_for_status()
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/ddtc-aeca-debarments?fullName=SAMPLE%20DESIGNATED%20NAME" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <token>"
-```
-
-### Response
+### Sample Responses
 
 #### 200 (일치)
 
@@ -150,6 +89,20 @@ curl -X GET "https://api.verifik.co/v2/ddtc-aeca-debarments?fullName=SAMPLE%20DE
 }
 ```
 
+개인 또는 조직이 **미국 DDTC의 AECA 제재(디바먼트)**에 등재되어 있는지 조회합니다. 국방무역통제국(DDTC)가 미국 관련 목록으로 이 명단을 공개합니다.
+
+AECA 디바먼트는 무기수출통제법에 따른 해당 유죄 판결이나 그 밖의 법정 제재 이후 미국 방산 무역 참여를 금지합니다.
+
+`fullName`, `documentNumber` 또는 둘 다 보낼 수 있습니다. 둘 중 하나 이상은 필수입니다. 조회가 공개 기록과 일치하면 응답의 `foundInDdtcAecaDebarments`는 `true`이고, 일치하지 않으면 `false`입니다. 일치하면 `details`에 당사자 이름, 기관, 부적격 기간, 기재된 사유 포함됩니다. KYC, AML/CFT, 공급업체 온보딩, 지급 심사에 사용하십시오. 결과를 그대로 쓰기 전에 일치 건을 검토하십시오. 이 호출은 공식 명단을 대체하지 않으며 법적 판단이 아닙니다.
+
+## API 레퍼런스
+
+### 사용 사례
+
+- **조달 스크리닝:** 낙찰이나 지급 전에 공급업체와 계약자를 조회합니다.
+- **시장 참여:** 이 목록이 다루는 활동에서 배제되었는지 확인합니다.
+- **기록:** 인증된 응답을 조달 파일에 보관합니다.
+
 ### Notes
 
 - `fullName` 또는 `documentNumber`를 보내십시오. 하나 이상은 필수입니다. 둘 다 없으면 API는 HTTP 409, 코드 `MissingParameter`, 메시지 `Either fullName or documentNumber must be provided`를 반환합니다.
@@ -158,3 +111,13 @@ curl -X GET "https://api.verifik.co/v2/ddtc-aeca-debarments?fullName=SAMPLE%20DE
 - 일치는 컴플라이언스 검토를 위한 스크리닝 결과입니다. 법적 판단이 아니며 공식 출처를 대체하지 않습니다.
 - `Authorization` 헤더에 Bearer JWT로 인증하십시오.
 - 결과는 호출 시점의 목록을 반영합니다. 이후 결과가 필요하면 새로 요청하십시오.
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ddtc-aeca-debarments
+```
+
+- Query params: `fullName`, `documentNumber`

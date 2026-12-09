@@ -3,9 +3,34 @@ id: estados-unidos
 title: 🇺🇸 Estados Unidos - Información de Vehículos
 description: Temporalmente no disponible — usa la consulta de vehículos de EE. UU. por VIN
 slug: /validacion-vehiculos/estados-unidos
+hide_table_of_contents: true
 ---
 
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 # 🇺🇸 Estados Unidos - Información de Vehículos
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/usa/vehicle"
+	title="🇺🇸 Estados Unidos - Información de Vehículos"
+	summary="Esta ruta aceptaba los parámetros de consulta plate y state. Prefiere el endpoint por VIN mientras la consulta por placa permanezca fuera de servicio."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Response format."
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "Your Verifik JWT Bearer token."
+		}
+	]}
+/>
 
 :::info Temporalmente no disponible
 La consulta de vehículos de EE. UU. por **placa y estado** (`GET /v2/usa/vehicle`) está temporalmente deshabilitada y no está disponible para nuevas integraciones.
@@ -15,10 +40,13 @@ Usa **Vehículo por VIN** en su lugar:
 - **[Estados Unidos - Vehículo por VIN](/verifik-es/validacion-vehiculos/estados-unidos-vin)** — `GET /v2/usa/vehicle-by-vin`
 :::
 
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
 ### Endpoint
 
 ```
 GET https://api.verifik.co/v2/usa/vehicle
 ```
 
-Esta ruta aceptaba los parámetros de consulta `plate` y `state`. Prefiere el endpoint por VIN mientras la consulta por placa permanezca fuera de servicio.
+</details>

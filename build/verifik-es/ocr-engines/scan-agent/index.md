@@ -1,30 +1,28 @@
-# Scan Agent (SmartScan)
+# Scan Agent
 
 > Endpoint OCR SmartScan (POST /v2/ocr/scan-agent) con validación opcional del código PDF417 de cédula colombiana.
 > Canonical docs: https://docs.verifik.co/verifik-es/ocr-engines/scan-agent/
 
-**Scan Agent** es el punto de entrada OCR de SmartScan usado por flujos de proyecto entrenados para extraer campos estructurados de documentos de identidad. Complementa [Escaneo Prompt](/verifik-es/escaneo-prompt) y [Escaneo Estudio](/verifik-es/ocr-engines/escaneo-estudio).
-
 ### Endpoint
 
-```
-POST https://api.verifik.co/v2/ocr/scan-agent
-```
+**POST** `https://api.verifik.co/v2/ocr/scan-agent`
+
+Endpoint OCR SmartScan (POST /v2/ocr/scan-agent) con validación opcional del código PDF417 de cédula colombiana.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Body Parameters
 
-Los campos exactos dependen de la configuración del **flujo de proyecto** (tipo de documento, lados a capturar y pasos de validación). Los payloads suelen incluir imágenes (`image`, `backImage` o claves del flujo) y un identificador de `projectFlow`.
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `colombianBarcodeValidation` | `boolean` | No | — | Con true, ejecuta la validación antifraude del código PDF417 de cédula colombiana sobre la captura del reverso para detectar documentos alterados o falsificados, adjuntando el resultado en OCRExtraction.barcodeValidation. Si se omite, aplica la opción colombianBarcodeValidation del flujo de proyecto. |
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `colombianBarcodeValidation` | boolean | No | Con `true`, ejecuta la validación antifraude del [código PDF417 de cédula colombiana](/verifik-es/validacion-identidad/colombia/cedula-codigo-barras) sobre la captura del reverso para detectar documentos alterados o falsificados, adjuntando el resultado en `OCRExtraction.barcodeValidation`. Si se omite, aplica la opción **`colombianBarcodeValidation`** del flujo de proyecto. |
+**Scan Agent** es el punto de entrada OCR de SmartScan usado por flujos de proyecto entrenados para extraer campos estructurados de documentos de identidad. Complementa [Escaneo Prompt](/verifik-es/escaneo-prompt) y [Escaneo Estudio](/verifik-es/ocr-engines/escaneo-estudio).
 
 ### Validación de código de barras colombiano {#validacion-codigo-barras-colombiano}
 
@@ -98,3 +96,13 @@ Los escaneos de SmartEnroll vinculados a un registro de aplicación usan las pol
 - La validación del código requiere un **reverso** nítido; solo el frente puede marcar el paso como **`unreadable`**.
 - El consumo de créditos sigue la configuración **SmartScan / smartENROLL** de tu cuenta. Consulta [Escaneo inteligente](/verifik-es/escaneo-inteligente).
 - La captura hospedada de documentos también puede ejecutar la validación cuando el proyecto la tiene activa — ver [Validación de documento en registro de aplicación](/verifik-es/resources/registros-aplicacion/crear-una-validacion-documento-registro-aplicacion#codigo-barras-cedula-colombiana).
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/ocr/scan-agent
+```
+
+- Body params: `colombianBarcodeValidation`

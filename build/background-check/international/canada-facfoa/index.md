@@ -3,98 +3,37 @@
 > Screen a person or organization against the Canadian Freezing Assets of Corrupt Foreign Officials Act published by Global Affairs Canada.
 > Canonical docs: https://docs.verifik.co/background-check/international/canada-facfoa/
 
-Screen a person or organization against the **Canadian Freezing Assets of Corrupt Foreign Officials Act**. Global Affairs Canada publishes this list for Canada.
-
-The Freezing Assets of Corrupt Foreign Officials Act list names foreign politically exposed persons whose property may be frozen under a Canadian order.
-
-Send `fullName`, `documentNumber`, or both. At least one of the two is required. The response sets `foundInCanadaFacfoa` to `true` when the query matches a published record and to `false` when it does not. On a match, `details` includes the listed name, entity type, regime or program, measures, country, identifiers, and remarks. Use the result in KYC, AML/CFT, vendor onboarding, and payment screening. Review every match before you rely on it. This call does not replace the official list and it is not a legal determination.
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/canada-facfoa
-```
+**GET** `https://api.verifik.co/v2/canada-facfoa`
 
-A successful response returns `data.fullName`, `data.firstName` and `data.lastName` when the source record splits the name, `data.documentNumber` when you sent one, `data.foundInCanadaFacfoa`, and `data.details`. On a match, `details` includes the listed name, entity type, regime or program, measures, country, identifiers, and remarks. The `signature` object includes `dateTime` and the message `Certified by Verifik.co`. When `foundInCanadaFacfoa` is `false`, `details` is an empty object.
+A successful response returns data.fullName, data.firstName and data.lastName when the source record splits the name, data.documentNumber when you sent one, data.foundInCanadaFacfoa, and data.details. On a match, details includes the listed name, entity type, regime or program, measures, country, identifiers, and remarks. The signature…
 
 ### Headers
 
-| Name          | Value              | Description     |
-| ------------- | ------------------ | --------------- |
-| Content-Type  | `application/json` | Request format  |
-| Accept        | `application/json` | Response format |
-| Authorization | `Bearer <token>`   | Verifik JWT     |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Parameter        | Type   | Required    | Example                  | Description                                                                                                            |
-| ---------------- | ------ | ----------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| `fullName`       | string | Conditional | `SAMPLE DESIGNATED NAME` | Full legal name of the person, or the registered name of the organization. Required when `documentNumber` is not sent. |
-| `documentNumber` | string | Conditional | `A1234567`               | Identification number or corporate registration number, without spaces. Required when `fullName` is not sent.          |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `fullName` | `string` | Conditional | — | Full legal name of the person, or the registered name of the organization. Required when documentNumber is not sent. Example: `SAMPLE DESIGNATED NAME`. |
+| `documentNumber` | `string` | Conditional | — | Identification number or corporate registration number, without spaces. Required when fullName is not sent. Example: `A1234567`. |
 
-### Use Cases
+### Example Query
 
-- **Sanctions screening:** Check customers, counterparties, and beneficiaries before onboarding or releasing a payment.
-- **AML/CFT reviews:** Record a screen against this jurisdiction's published measures.
-- **Audit trail:** Keep the certified response with the case file.
-
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/canada-facfoa",
-  params: {
-    fullName: "SAMPLE DESIGNATED NAME",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "fullName": "SAMPLE DESIGNATED NAME",
+  "documentNumber": "A1234567"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/canada-facfoa"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "fullName": "SAMPLE DESIGNATED NAME",
-}
-
-response = requests.get(url, headers=headers, params=params)
-response.raise_for_status()
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/canada-facfoa?fullName=SAMPLE%20DESIGNATED%20NAME" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-### Response
+### Sample Responses
 
 #### 200 (Match)
 
@@ -155,6 +94,20 @@ curl -X GET "https://api.verifik.co/v2/canada-facfoa?fullName=SAMPLE%20DESIGNATE
 }
 ```
 
+Screen a person or organization against the **Canadian Freezing Assets of Corrupt Foreign Officials Act**. Global Affairs Canada publishes this list for Canada.
+
+The Freezing Assets of Corrupt Foreign Officials Act list names foreign politically exposed persons whose property may be frozen under a Canadian order.
+
+Send `fullName`, `documentNumber`, or both. At least one of the two is required. The response sets `foundInCanadaFacfoa` to `true` when the query matches a published record and to `false` when it does not. On a match, `details` includes the listed name, entity type, regime or program, measures, country, identifiers, and remarks. Use the result in KYC, AML/CFT, vendor onboarding, and payment screening. Review every match before you rely on it. This call does not replace the official list and it is not a legal determination.
+
+## API Reference
+
+### Use Cases
+
+- **Sanctions screening:** Check customers, counterparties, and beneficiaries before onboarding or releasing a payment.
+- **AML/CFT reviews:** Record a screen against this jurisdiction's published measures.
+- **Audit trail:** Keep the certified response with the case file.
+
 ### Notes
 
 - Send `fullName` or `documentNumber`. At least one is required. If both are missing, the API returns HTTP 409 with code `MissingParameter` and the message `Either fullName or documentNumber must be provided`.
@@ -163,3 +116,13 @@ curl -X GET "https://api.verifik.co/v2/canada-facfoa?fullName=SAMPLE%20DESIGNATE
 - A match is a screening result for compliance review. It is not a legal determination and it does not replace the official source.
 - Authenticate with a Bearer JWT in the `Authorization` header. Create or renew the JWT with the [authentication API](/authentication/renew-your-token-jwt).
 - The result reflects the list at the time of the call. Run a new request when you need a later result.
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/canada-facfoa
+```
+
+- Query params: `fullName`, `documentNumber`

@@ -1,57 +1,28 @@
 # Bogotá Taxi Driver Information by Plate
 
 > Retrieve taxi driver and operation card information in Bogotá by vehicle plate.
-
 > Canonical docs: https://docs.verifik.co/vehicle-validation/colombia/vehicle-validation-colombia-bogota-taxi-drivers-by-plate/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/bogota/taxi-drivers/plate
-```
+**GET** `https://api.verifik.co/v2/co/bogota/taxi-drivers/plate`
 
-This service returns taxi driver and operation card details for a Bogotá taxi. Send the vehicle **plate** as the last **path** segment (for example `…/plate/WMN482`), not as a query string. The plate must be 5–6 characters, without spaces or periods.
+This service returns taxi driver and operation card details for a Bogotá taxi. Send the vehicle plate as the last path segment (for example …/plate/WMN482), not as a query string. The plate must be 5–6 characters, without spaces or periods.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `plate` | string | Yes | Path segment after `/plate/`. 5–6 characters; no spaces or periods. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Path segment after /plate/. 5–6 characters; no spaces or periods. |
 
-### Request
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/bogota/taxi-drivers/plate/WMN482", {
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/bogota/taxi-drivers/plate/WMN482"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-r = requests.get(url, headers=headers)
-print(r.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -164,3 +135,13 @@ print(r.json())
   "message": "missing plate\n"
 }
 ```
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/bogota/taxi-drivers/plate
+```
+
+- Query params: `plate`

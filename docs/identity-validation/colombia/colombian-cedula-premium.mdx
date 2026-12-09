@@ -4,6 +4,7 @@ title: Colombia — National ID premium lookup (CC)
 description: 'Verify a Colombian national ID (CC) with a full profile: you type only the number, Verifik finds the issue date for you, and you get the same rich identity record as cédula extra. Uses more credits than the basic cédula check.'
 slug: /identity-validation/colombia/colombian-cedula-premium
 unlisted: true
+hide_table_of_contents: true
 keywords:
   - v2/co/cedula/premium
   - /v2/co/cedula/premium
@@ -21,6 +22,9 @@ keywords:
   - /cedula/premium
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -35,37 +39,101 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Colombia — National ID premium lookup (CC)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/cedula/premium"
+	title="Colombia — National ID premium lookup (CC)"
+	summary="Response: Returns data (identity attributes returned for the submitted number), signature (certification metadata for the payload), and id (request identifier). HTTP 404 indicates that a complete identity record could not be assembled for the supplied number under this workflow. HTTP 409 indicates that the request failed validation (fo…"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "CC number, digits only after normalization (non-digits stripped). 5–10 characters (API validation).",
+			"example": "1234567890"
+		}
+	]}
+	sampleQuery={{"documentNumber":"1234567890"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"arrayName": [
+						"GIVEN",
+						"MIDDLE",
+						"PATERNAL",
+						"MATERNAL"
+					],
+					"dateOfBirth": "1990-05-20",
+					"documentNumber": "1234567890",
+					"documentType": "CC",
+					"expeditionDate": "2015-08-12",
+					"expeditionPlace": {
+						"municipio": "Example Municipality",
+						"departamento": "Example Department"
+					},
+					"firstName": "GIVEN MIDDLE",
+					"fullName": "GIVEN MIDDLE PATERNAL MATERNAL",
+					"gender": "HOMBRE",
+					"isAlive": true,
+					"lastName": "PATERNAL MATERNAL"
+				},
+				"signature": {
+					"dateTime": "April 21, 2026 9:34 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "XXXXX"
+			},
+			"description": "Example shape (illustrative placeholders, not real individuals):"
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentNumber maximum length: 10\n"
+			}
+		}
+	]}
+/>
 
 **Purpose:** confirm a **Colombian *Cédula de Ciudadanía* (CC)** against official sources and return a **structured identity record** suitable for KYC and compliance workflows—not a binary pass/fail on the number alone. The response reflects **how the name is recorded**, **date of birth**, **place and date of issue**, and—where provided by sources—**gender** and **alive status**, with a **signed certification** block in the response. **Submit only the document number**; the **issue date is resolved server-side** (no `documentType` or issue date in the request). Record depth matches [**cédula extra**](/identity/colombia-full-id). Credit consumption is **higher** than the [**basic cédula endpoint**](/identity-validation/colombia/colombian-citizen) because of additional resolution steps.
 
 ## API reference
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/cedula/premium
-```
-
-**Response:** Returns **`data`** (identity attributes returned for the submitted number), **`signature`** (certification metadata for the payload), and **`id`** (request identifier). **HTTP 404** indicates that a complete identity record could not be assembled for the supplied number under this workflow. **HTTP 409** indicates that the request failed validation (for example, `documentNumber` length) before upstream resolution. Per-request **credit cost** exceeds the basic `/v2/co/cedula` route because of the chained resolution.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `documentNumber` | string | Yes | CC number, **digits only** after normalization (non-digits stripped). **5–10** characters (API validation). |
 
 ### Notes
 
@@ -78,108 +146,6 @@ GET https://api.verifik.co/v2/co/cedula/premium
 This page documents the **explicit premium endpoint** (`/v2/co/cedula/premium`). Calling it directly always uses **premium pricing**.
 
 **Dynamic pricing** applies when you call the standard [**basic cédula endpoint**](/identity-validation/colombia/colombian-citizen#dynamic-pricing) (`/v2/co/cedula`) and Dynamic Query automatically escalates to an extended verification path. When that escalation returns **HTTP 200**, you are charged the same **premium tier** as this route—not the standard tier. See the [Billing and Credit Consumption Policy — dynamic pricing](/legal/billing-policy#dynamic-pricing-billing) for billing rules.
-
-### Request
-
-<Tabs>
-  <TabItem value="get" label="GET">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/cedula/premium", {
-	params: { documentNumber: "1234567890" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="post" label="POST">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.post(
-	"https://api.verifik.co/v2/co/cedula/premium",
-	{ documentNumber: "1234567890" },
-	{
-		headers: {
-			Accept: "application/json",
-			Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-		},
-	}
-);
-console.log(data);
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-Example shape (illustrative placeholders, not real individuals):
-
-```json
-{
-	"data": {
-		"arrayName": ["GIVEN", "MIDDLE", "PATERNAL", "MATERNAL"],
-		"dateOfBirth": "1990-05-20",
-		"documentNumber": "1234567890",
-		"documentType": "CC",
-		"expeditionDate": "2015-08-12",
-		"expeditionPlace": {
-			"municipio": "Example Municipality",
-			"departamento": "Example Department"
-		},
-		"firstName": "GIVEN MIDDLE",
-		"fullName": "GIVEN MIDDLE PATERNAL MATERNAL",
-		"gender": "HOMBRE",
-		"isAlive": true,
-		"lastName": "PATERNAL MATERNAL"
-	},
-	"signature": {
-		"dateTime": "April 21, 2026 9:34 PM",
-		"message": "Certified by Verifik.co"
-	},
-	"id": "XXXXX"
-}
-```
-
-Field names and presence may match upstream and official data availability.
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-Returned when upstream sources do not yield a match or required data (e.g. expedition resolution fails).
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "documentNumber maximum length: 10\n"
-}
-```
-
-Validation uses **5–10** characters for `documentNumber`; other Joi messages may appear for missing or invalid input.
-
-  </TabItem>
-</Tabs>
 
 ### Related
 
@@ -196,3 +162,16 @@ Same page is available under each localized site (same API, translated UI copy w
 - **한국어:** [/verifik-ko/identity-validation/colombia/colombian-cedula-premium/](/verifik-ko/identity-validation/colombia/colombian-cedula-premium/)
 - **日本語:** [/verifik-ja/identity-validation/colombia/colombian-cedula-premium/](/verifik-ja/identity-validation/colombia/colombian-cedula-premium/)
 - **中文:** [/verifik-zh/identity-validation/colombia/colombian-cedula-premium/](/verifik-zh/identity-validation/colombia/colombian-cedula-premium/)
+
+<details>
+<summary>Plaintext Markdown Reference</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cedula/premium
+```
+
+- Query params: `documentNumber`
+
+</details>

@@ -4,6 +4,7 @@ title: "노르웨이 중앙은행 관찰 및 배제"
 description: "노르웨이 중앙은행 투자운용가 공개한 노르웨이 중앙은행 관찰 및 배제에서 개인 또는 조직을 조회합니다."
 sidebar_label: "🇳🇴 노르웨이 중앙은행 관찰 및 배제"
 slug: /background-check/international/norges-bank-exclusions
+hide_table_of_contents: true
 keywords:
   - "v2/norges-bank-exclusions"
   - "/v2/norges-bank-exclusions"
@@ -21,10 +22,110 @@ keywords:
   - "norges bank exclusions"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # 노르웨이 중앙은행 관찰 및 배제
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/norges-bank-exclusions"
+	title="노르웨이 중앙은행 관찰 및 배제"
+	summary="성공 응답에는 data.fullName, 원천 기록이 이름을 나눌 때의 data.firstName 및 data.lastName, 요청에 포함한 경우 data.documentNumber, data.foundInNorgesBankExclusions, data.details가 있습니다. 일치하면 details에는 회사 이름, 기관, 배제 사유, 상태, 관련 날짜이(가) 포함됩니다. signature 객체에는 dateTime과 메시지 Certified by Verifik.co가 있습니다. foundInNorgesBankExclusions가 false이면 details는 빈 객체입니다."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "요청 형식"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "응답 형식"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "Verifik JWT"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "fullName",
+			"type": "string",
+			"required": "conditional",
+			"description": "개인 또는 조직의 법적 명칭입니다. documentNumber를 보내지 않을 때 필요합니다.",
+			"example": "SAMPLE DESIGNATED NAME"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "공백 없는 신분증 번호 또는 법인 등록번호입니다. fullName을 보내지 않을 때 필요합니다.",
+			"example": "A1234567"
+		}
+	]}
+	sampleQuery={{"fullName":"SAMPLE DESIGNATED NAME","documentNumber":"A1234567"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (일치)",
+			"body": {
+				"data": {
+					"fullName": "SAMPLE DESIGNATED NAME",
+					"firstName": "SAMPLE",
+					"lastName": "DESIGNATED NAME",
+					"foundInNorgesBankExclusions": true,
+					"details": {
+						"name": "SAMPLE DESIGNATED NAME",
+						"entityType": "Individual",
+						"listName": "Norges Bank Observation and Exclusion",
+						"sourceList": "norges-bank-exclusions",
+						"authority": "Norges Bank Investment Management",
+						"ground": "Exclusion",
+						"status": "Excluded",
+						"fromDate": "2024-01-01"
+					}
+				},
+				"signature": {
+					"dateTime": "2026-11-27 16:00:00",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200 (불일치)",
+			"body": {
+				"data": {
+					"fullName": "CLEAN SAMPLE NAME",
+					"firstName": "CLEAN",
+					"lastName": "SAMPLE NAME",
+					"foundInNorgesBankExclusions": false,
+					"details": {}
+				},
+				"signature": {
+					"dateTime": "2026-11-27 16:00:00",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409 (파라미터 누락)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "Either fullName or documentNumber must be provided"
+			}
+		}
+	]}
+/>
 
 개인 또는 조직이 **노르웨이 중앙은행 관찰 및 배제**에 등재되어 있는지 조회합니다. 노르웨이 중앙은행 투자운용가 노르웨이 관련 목록으로 이 명단을 공개합니다.
 
@@ -34,156 +135,11 @@ import TabItem from "@theme/TabItem";
 
 ## API 레퍼런스
 
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/norges-bank-exclusions
-```
-
-성공 응답에는 `data.fullName`, 원천 기록이 이름을 나눌 때의 `data.firstName` 및 `data.lastName`, 요청에 포함한 경우 `data.documentNumber`, `data.foundInNorgesBankExclusions`, `data.details`가 있습니다. 일치하면 `details`에는 회사 이름, 기관, 배제 사유, 상태, 관련 날짜이(가) 포함됩니다. `signature` 객체에는 `dateTime`과 메시지 `Certified by Verifik.co`가 있습니다. `foundInNorgesBankExclusions`가 `false`이면 `details`는 빈 객체입니다.
-
-### Headers
-
-| 이름            | 값                  | 설명          |
-| ------------- | ------------------ | ----------- |
-| Content-Type  | `application/json` | 요청 형식       |
-| Accept        | `application/json` | 응답 형식       |
-| Authorization | `Bearer <token>`   | Verifik JWT |
-
-### Parameters
-
-| 파라미터             | 유형     | 필수  | 예시                       | 설명                                                      |
-| ---------------- | ------ | --- | ------------------------ | ------------------------------------------------------- |
-| `fullName`       | string | 조건부 | `SAMPLE DESIGNATED NAME` | 개인 또는 조직의 법적 명칭입니다. `documentNumber`를 보내지 않을 때 필요합니다.   |
-| `documentNumber` | string | 조건부 | `A1234567`               | 공백 없는 신분증 번호 또는 법인 등록번호입니다. `fullName`을 보내지 않을 때 필요합니다. |
-
 ### 사용 사례
 
 - **배제 스크리닝:** 회사가 이 목록에서 배제, 관찰 또는 제한 상태인지 확인합니다.
 - **투자와 공급망:** 보유, 위임 또는 계약 전에 결과를 사용합니다.
 - **기록:** 인증된 응답을 투자 또는 공급업체 파일에 보관합니다.
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/norges-bank-exclusions",
-  params: {
-    fullName: "SAMPLE DESIGNATED NAME",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/norges-bank-exclusions"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <token>",
-}
-params = {
-    "fullName": "SAMPLE DESIGNATED NAME",
-}
-
-response = requests.get(url, headers=headers, params=params)
-response.raise_for_status()
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/norges-bank-exclusions?fullName=SAMPLE%20DESIGNATED%20NAME" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <token>"
-```
-
-</TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-<TabItem value="200-found" label="200 (일치)">
-
-```json
-{
-  "data": {
-    "fullName": "SAMPLE DESIGNATED NAME",
-    "firstName": "SAMPLE",
-    "lastName": "DESIGNATED NAME",
-    "foundInNorgesBankExclusions": true,
-    "details": {
-      "name": "SAMPLE DESIGNATED NAME",
-      "entityType": "Individual",
-      "listName": "Norges Bank Observation and Exclusion",
-      "sourceList": "norges-bank-exclusions",
-      "authority": "Norges Bank Investment Management",
-      "ground": "Exclusion",
-      "status": "Excluded",
-      "fromDate": "2024-01-01"
-    }
-  },
-  "signature": {
-    "dateTime": "2026-11-27 16:00:00",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="200-clean" label="200 (불일치)">
-
-```json
-{
-  "data": {
-    "fullName": "CLEAN SAMPLE NAME",
-    "firstName": "CLEAN",
-    "lastName": "SAMPLE NAME",
-    "foundInNorgesBankExclusions": false,
-    "details": {}
-  },
-  "signature": {
-    "dateTime": "2026-11-27 16:00:00",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (파라미터 누락)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "Either fullName or documentNumber must be provided"
-}
-```
-
-</TabItem>
-</Tabs>
 
 ### Notes
 
@@ -193,3 +149,16 @@ curl -X GET "https://api.verifik.co/v2/norges-bank-exclusions?fullName=SAMPLE%20
 - 일치는 컴플라이언스 검토를 위한 스크리닝 결과입니다. 법적 판단이 아니며 공식 출처를 대체하지 않습니다.
 - `Authorization` 헤더에 Bearer JWT로 인증하십시오.
 - 결과는 호출 시점의 목록을 반영합니다. 이후 결과가 필요하면 새로 요청하십시오.
+
+<details>
+<summary>일반 텍스트 Markdown 레퍼런스</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/norges-bank-exclusions
+```
+
+- Query params: `fullName`, `documentNumber`
+
+</details>

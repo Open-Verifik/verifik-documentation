@@ -1,20 +1,53 @@
 # Consultar um centro de custo
 
 > Consulte um centro de custo pelo id.
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/retrieve-a-cost-center/
+
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/cost-centers/{id}`
 
 Devolve um centro de custo da sua conta, com o código, o país e se está ativo.
 
-#### cabeçalhos
+### Headers
 
-| Nome          | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Path Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Unique id path parameter. |
+
+### Example Path Parameters
+
+```json
+{
+  "id": "id_123456"
+}
+```
+
+### Sample Responses
+
+#### 200 OK
+
+```json
+{
+  "data": {
+    "_id": "6acfbdda92451bac5d0a7ebe",
+    "client": "69c2b824295cd7d276e478ad",
+    "name": "Operação Espanha",
+    "code": "SPAIN-OPS",
+    "country": "ES",
+    "active": true,
+    "createdAt": "2026-10-14T17:37:30.469Z",
+    "updatedAt": "2026-10-14T17:37:30.469Z"
+  }
+}
+```
 
 #### parâmetros de rota
 
@@ -71,32 +104,12 @@ response = requests.get(
 print(response.json())
 ```
 
-### Exemplo de resposta
+Referência Markdown em texto simples
 
-#### 200 OK
+### Endpoint
 
-```json
-{
-  "data": {
-    "_id": "6acfbdda92451bac5d0a7ebe",
-    "client": "69c2b824295cd7d276e478ad",
-    "name": "Operação Espanha",
-    "code": "SPAIN-OPS",
-    "country": "ES",
-    "active": true,
-    "createdAt": "2026-10-14T17:37:30.469Z",
-    "updatedAt": "2026-10-14T17:37:30.469Z"
-  }
-}
+```
+GET https://api.verifik.co/v2/cost-centers/{id}
 ```
 
-`data` é o [objeto centro de custo](/verifik-pt/resources/the-cost-center-object).
-
-## Respostas de erro
-
-```json
-{
-  "message": "cost_center_not_found",
-  "code": "NotFound"
-}
-```
+- Path params: `id`

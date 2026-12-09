@@ -3,6 +3,7 @@ id: colombia-procuraduria
 title: Colômbia — Consulta de cidadão via Procuraduría
 description: Valide um documento colombiano e extraia nomes via GET/POST /v2/co/procuraduria (somente Procuraduría, sem antecedentes disciplinares).
 slug: /identity/colombia-procuraduria
+hide_table_of_contents: true
 keywords:
   - v2/co/procuraduria
   - /v2/co/procuraduria
@@ -18,6 +19,9 @@ keywords:
   - cedula extranjeria
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -32,12 +36,94 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Colômbia — Consulta de cidadão via Procuraduría
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/procuraduria"
+	title="Colômbia — Consulta de cidadão via Procuraduría"
+	summary="Use este endpoint para extração de nomes apenas na Procuraduría, incluindo tipos de documento que outras fontes de /cedula não cobrem. A mesma integração está disponível como POST com corpo JSON. GET usa parâmetros de consulta."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Um de CC, CE, PPT, NIT, PEP",
+			"example": "CE"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Número do documento, apenas dígitos",
+			"example": "688925"
+		}
+	]}
+	sampleQuery={{"documentType":"CE","documentNumber":"688925"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CE",
+					"documentNumber": "688925",
+					"firstName": "JUAN SEBASTIAN",
+					"lastName": "RAIGOSA GALLEGO",
+					"fullName": "JUAN SEBASTIAN RAIGOSA GALLEGO",
+					"arrayName": [
+						"JUAN",
+						"SEBASTIAN",
+						"RAIGOSA",
+						"GALLEGO"
+					]
+				},
+				"signature": {
+					"dateTime": "August 25, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of: [CC,CE,PPT,NIT,PEP]"
+			}
+		}
+	]}
+/>
 
 Valide um número de documento colombiano e extraia **nomes** da **Procuraduría General de la Nación**. Esta fonte oficial suporta *Cédula de ciudadanía* (**CC**), *Cédula de extranjería* (**CE**), *Permiso Especial de Permanencia* (**PEP**), *NIT* e *Permiso por Protección Temporal* (**PPT**).
 
@@ -48,114 +134,6 @@ Diferente de [cidadão por documento](/identity-validation/colombia/colombian-ci
 - **`documentNumber`**, **`documentType`**
 - **`firstName`**, **`lastName`**, **`fullName`**, **`arrayName`**
 - Resposta Verifik **assinada**
-
-## Referência da API
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/procuraduria
-```
-
-Use este endpoint para **extração de nomes apenas** na Procuraduría, incluindo tipos de documento que outras fontes de `/cedula` não cobrem. A mesma integração está disponível como **`POST`** com corpo JSON. **`GET`** usa **parâmetros de consulta**.
-
-Campos típicos: `documentType`, `documentNumber`, `firstName`, `lastName`, `fullName`, `arrayName`. Use `/v2/co/cedula` para consolidar várias fontes. Use `/v2/co/procuraduria/antecedentes` para histórico disciplinar.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| name | type | required | description | Examples |
-| --- | --- | --- | --- | --- |
-| `documentType` | string | yes | Um de **`CC`**, **`CE`**, **`PPT`**, **`NIT`**, **`PEP`** | `CE` |
-| `documentNumber` | string | yes | Número do documento, apenas dígitos | `688925` |
-
-### Request
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/procuraduria", {
-	params: {
-		documentType: "CE",
-		documentNumber: "688925",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/procuraduria"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CE", "documentNumber": "688925"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"documentType": "CE",
-		"documentNumber": "688925",
-		"firstName": "JUAN SEBASTIAN",
-		"lastName": "RAIGOSA GALLEGO",
-		"fullName": "JUAN SEBASTIAN RAIGOSA GALLEGO",
-		"arrayName": ["JUAN", "SEBASTIAN", "RAIGOSA", "GALLEGO"]
-	},
-	"signature": {
-		"dateTime": "August 25, 2026 12:00 PM",
-		"message": "Certified by Verifik.co"
-	}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "documentType must be one of: [CC,CE,PPT,NIT,PEP]"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ## Recursos
 
@@ -177,3 +155,16 @@ print(r.json())
 - `/v2/co/cedula` ainda consolida Procuraduría com outras fontes para os mesmos tipos de documento.
 - O documento sandbox reservado `90040401` retorna **404**.
 - Relacionado: [Cidadão por documento](/identity-validation/colombia/colombian-citizen).
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/procuraduria
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

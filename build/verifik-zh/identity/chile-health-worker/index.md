@@ -3,89 +3,39 @@
 > Verify Chilean physicians, surgeons, dentists, nurses, midwives, medical technologists, and specialists by RUT or full name against the official National Registry of Individual Health Providers (RNPI / Superintendencia de Salud).
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity/chile-health-worker/
 
-Validates and verifies medical professionals and individual health providers in the Republic of Chile by **RUT (`documentNumber` or `rut`)** or **Full Name (`fullName`)**.
-
-The service checks the official **Registro Nacional de Prestadores Individuales de Salud (RNPI)** maintained by the **Superintendencia de Salud (SIS)**, providing certified confirmation of medical degrees, recognized specialties, issuing institutions, and professional registration status.
-
-- **Certified Health Professions:** Validates physicians, surgeons (*médico cirujano*), dentists (*cirujano dentista*), nurses, midwives, medical technologists, and physical therapists.
-- **Accredited Medical Specialties:** Confirms medical specialties and sub-specialties certified by CONACEM or recognized universities.
-- **Official Compliance:** Essential for clinics, telemedicine platforms, health insurers (FONASA / ISAPRE), and pharmacies to verify provider credentials.
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/cl/health-worker
-```
+**GET** `https://api.verifik.co/v2/cl/health-worker`
 
-*(Also available via alias `https://api.verifik.co/v2/cl/medical-professional`)*
+*(Also available via alias https://api.verifik.co/v2/cl/medical-professional)*
 
 ### Headers
 
-| Name | Value |
-| :--- | :--- |
-| `Accept` | `application/json` |
-| `Authorization` | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `rut` | string | Conditional | Chilean RUT number (e.g. `4738039-1` or `12443604-4`). Required if `fullName` is omitted. |
-| `documentNumber` | string | Conditional | Alias for `rut`. |
-| `documentType` | string | No | Document type: `RUT` (default). |
-| `fullName` | string | Conditional | Full name of the medical professional (minimum 3 characters). Required if RUT is omitted. |
-| `force` | boolean | No | Bypass recent lookup cache and trigger fresh verification. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `rut` | `string` | Conditional | — | Chilean RUT number (e.g. 4738039-1 or 12443604-4). Required if fullName is omitted. |
+| `documentNumber` | `string` | Conditional | — | Alias for rut. Example: `4738039-1`. |
+| `documentType` | `string` | No | — | Document type: RUT (default). |
+| `fullName` | `string` | Conditional | — | Full name of the medical professional (minimum 3 characters). Required if RUT is omitted. |
+| `force` | `boolean` | No | — | Bypass recent lookup cache and trigger fresh verification. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/cl/health-worker",
-  params: {
-    documentNumber: "4738039-1",
-    documentType: "RUT"
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer YOUR_API_TOKEN"
-  }
-};
-
-const response = await axios.request(options);
-console.log(response.data);
+```json
+{
+  "documentNumber": "4738039-1",
+  "documentType": "RUT"
+}
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/cl/health-worker"
-params = {
-    "documentNumber": "4738039-1",
-    "documentType": "RUT"
-}
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer YOUR_API_TOKEN"
-}
-
-response = requests.get(url, params=params, headers=headers)
-print(response.json())
-```
-
-### Response
+### Sample Responses
 
 #### 200 (Success)
 
@@ -151,10 +101,30 @@ print(response.json())
 }
 ```
 
+Validates and verifies medical professionals and individual health providers in the Republic of Chile by **RUT (`documentNumber` or `rut`)** or **Full Name (`fullName`)**.
+
+The service checks the official **Registro Nacional de Prestadores Individuales de Salud (RNPI)** maintained by the **Superintendencia de Salud (SIS)**, providing certified confirmation of medical degrees, recognized specialties, issuing institutions, and professional registration status.
+
+- **Certified Health Professions:** Validates physicians, surgeons (*médico cirujano*), dentists (*cirujano dentista*), nurses, midwives, medical technologists, and physical therapists.
+- **Accredited Medical Specialties:** Confirms medical specialties and sub-specialties certified by CONACEM or recognized universities.
+- **Official Compliance:** Essential for clinics, telemedicine platforms, health insurers (FONASA / ISAPRE), and pharmacies to verify provider credentials.
+
 ---
+
+## API Reference
 
 ### Notes
 
 - Use either `rut` / `documentNumber` or `fullName`.
 - RUT numbers can be provided with or without dots and dash (e.g., `4.738.039-1` or `4738039-1`).
 - In sandbox mode, test RUTs include `4738039-1` (Médico Cirujano - Cirugía General) and `12443604-4` (Médico Cirujano - Traumatología).
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/health-worker
+```
+
+- Query params: `rut`, `documentNumber`, `documentType`, `fullName`, `force`

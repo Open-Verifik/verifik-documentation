@@ -4,109 +4,109 @@ title: 🇨🇴 SIMIT - 違反切符詳細
 description: GET /v2/co/simit/comparendo で単一 comparendo の詳細を取得します。
 sidebar_label: 🇨🇴 SIMIT - 違反切符詳細
 slug: /vehicle-validation/colombia/simit-comparendo-details
+hide_table_of_contents: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-### エンドポイント
+# 🇨🇴 SIMIT - 違反切符詳細
 
-```
-https://api.verifik.co/v2/co/simit/comparendo
-```
-
-書類・comparendo 番号・交通機関 ID を指定すると、**単一の SIMIT comparendo 詳細**を返します。**一覧**は [SIMIT - 違反切符](/vehicle-validation/colombia/simit-fines)（`GET /v2/co/simit/comparendos`）を使用してください。
-
-### ヘッダー
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### パラメーター
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `documentType` | string | Yes | `CC`、`CE`、`PA`、`PPT`、`NIT`、`RC`、`TI`。 |
-| `documentNumber` | string | Yes | スペースなしの書類番号。 |
-| `numeroComparendo` | string | Yes | SIMIT comparendo 番号。 |
-| `idOrganismoTransito` | string | Yes | 交通機関 ID。 |
-
-### リクエスト
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/simit/comparendo", {
-  params: {
-    documentType: "CC",
-    documentNumber: "10000001",
-    numeroComparendo: "2561200100010000000001",
-    idOrganismoTransito: "25612100",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/simit/comparendo"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {
-    "documentType": "CC",
-    "documentNumber": "10000001",
-    "numeroComparendo": "2561200100010000000001",
-    "idOrganismoTransito": "25612100",
-}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### レスポンス
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "numeroComparendo": "2561200100010000000001",
-    "idOrganismoTransito": "25612100",
-    "direccionComparendo": "CARRERA 43A CON CALLE 10 EL POBLADO",
-    "infractorComparendo": "ANDRES ACOSTA",
-    "tipoVehiculo": "AUTOMOVIL",
-    "servicioVehiculo": "Particular"
-  },
-  "signature": { "message": "Certified by Verifik.co" }
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{ "code": "NotFound", "message": "Record not found." }
-```
-
-  </TabItem>
-</Tabs>
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/simit/comparendo"
+	title="🇨🇴 SIMIT - 違反切符詳細"
+	summary="書類・comparendo 番号・交通機関 ID を指定すると、単一の SIMIT comparendo 詳細を返します。一覧は SIMIT - 違反切符（GET /v2/co/simit/comparendos）を使用してください。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "CC、CE、PA、PPT、NIT、RC、TI。",
+			"example": "CC"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "スペースなしの書類番号。",
+			"example": "10000001"
+		},
+		{
+			"name": "numeroComparendo",
+			"type": "string",
+			"required": true,
+			"description": "SIMIT comparendo 番号。",
+			"example": "2561200100010000000001"
+		},
+		{
+			"name": "idOrganismoTransito",
+			"type": "string",
+			"required": true,
+			"description": "交通機関 ID。",
+			"example": "25612100"
+		}
+	]}
+	sampleQuery={{"documentType":"CC","documentNumber":"10000001","numeroComparendo":"2561200100010000000001","idOrganismoTransito":"25612100"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"numeroComparendo": "2561200100010000000001",
+					"idOrganismoTransito": "25612100",
+					"direccionComparendo": "CARRERA 43A CON CALLE 10 EL POBLADO",
+					"infractorComparendo": "ANDRES ACOSTA",
+					"tipoVehiculo": "AUTOMOVIL",
+					"servicioVehiculo": "Particular"
+				},
+				"signature": {
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		}
+	]}
+/>
 
 ### 備考
 
 - **一覧**：[SIMIT - 違反切符](/vehicle-validation/colombia/simit-fines)。
 - Sandbox：CC `10000001`–`10000010`；`90040401` → 404。
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/simit/comparendo
+```
+
+- Query params: `documentType`, `documentNumber`, `numeroComparendo`, `idOrganismoTransito`
+
+</details>

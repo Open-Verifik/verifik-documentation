@@ -3,55 +3,34 @@
 > Servicio de impuestos de vehículos de Bogotá
 > Canonical docs: https://docs.verifik.co/verifik-es/vehicle-validation/colombia/taxes-in-bogota/
 
-Este servicio te permite consultar información sobre impuestos de vehículos en Bogotá, Colombia.
-
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/bogota/impuestos
-```
+**GET** `https://api.verifik.co/v2/co/bogota/impuestos`
+
+Servicio de impuestos de vehículos de Bogotá
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| ---- | ---- | -------- | ----------- | ------- |
-| `plate` | string | **Sí** | Placa del vehículo a consultar. | `ABC123` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | Placa del vehículo a consultar. Example: `ABC123`. |
 
-### Solicitud
+### Example Query
 
-#### JavaScript
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/co/bogota/impuestos',
-  params: {
-    plate: 'ABC123'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "plate": "ABC123"
 }
 ```
 
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -71,3 +50,15 @@ try {
   }
 }
 ```
+
+Este servicio te permite consultar información sobre impuestos de vehículos en Bogotá, Colombia.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/bogota/impuestos
+```
+
+- Query params: `plate`

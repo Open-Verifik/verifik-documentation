@@ -1,124 +1,36 @@
 # 获取 Smart Report
 
 > 按 ID 获取单份 SmartReport，包含已填充的 template、smartBatch、client 引用以及 PDF 下载和 HTML URL。
-
 > Canonical docs: https://docs.verifik.co/verifik-zh/smart-reports/retrieve-a-smart-report/
-按 ID 获取单个 `SmartReport`。响应会填充 `template`、`smartBatch` 与 `client` 引用，并附带可直接使用的 `downloadUrl`（`/v2/smart-reports/{id}/download`）和 `htmlUrl`（`/v2/smart-reports/{id}/html`）路径。
 
-当 `POST /v2/smart-reports/run` 以 `"async"` 模式执行或超过 90 秒同步截止时间回退为 `202 Accepted` 时，此端点也是返回的轮询目标（`pollUrl`）。如果报告 ID 不存在或属于其他客户，该端点会返回 HTTP `200 OK` 与 `{ "data": null }`。
+### Endpoint
 
-### 端点
+**GET** `https://api.verifik.co/v2/smart-reports/{id}`
 
-```
-GET https://api.verifik.co/v2/smart-reports/{id}
-```
+使用你自己的每客户 Authorization: Bearer ，也可通过 Smart-Agent 代理地址 https://ai.verifik.co/v2/smart-reports/{id} 访问此端点。共享 x402 执行会被拦截并返回 403 Forbidden。
 
-使用你自己的每客户 `Authorization: Bearer `，也可通过 Smart-Agent 代理地址 `https://ai.verifik.co/v2/smart-reports/{id}` 访问此端点。共享 x402 执行会被拦截并返回 `403 Forbidden`。
+### Headers
 
-### 请求头
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-| 名称 | 值 | 说明 |
-| --- | --- | --- |
-| `Content-Type` | `application/json` | 请求体负载格式。 |
-| `Authorization` | `Bearer ` | 客户作用域 JWT（`authUser.clientId`）。 |
+### Path Parameters
 
-### 参数
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | 由 POST /v2/smart-reports/run、POST /v2/smart-reports 或 GET /v2/smart-reports 返回的 SmartReport ObjectId。 |
 
-| 名称 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| `id` | string | **是** | 由 `POST /v2/smart-reports/run`、`POST /v2/smart-reports` 或 `GET /v2/smart-reports` 返回的 `SmartReport` ObjectId。 |
+### Example Path Parameters
 
-### 请求示例
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const run = async () => {
-  const id = "6801a2b3c4d5e6f7a8b9c0d1";
-  const { data } = await axios.get(`https://api.verifik.co/v2/smart-reports/${id}`, {
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-    },
-  });
-
-  console.log(data);
-};
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$id = "6801a2b3c4d5e6f7a8b9c0d1";
-$ch = curl_init("https://api.verifik.co/v2/smart-reports/" . $id);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-report_id = "6801a2b3c4d5e6f7a8b9c0d1"
-url = f"https://api.verifik.co/v2/smart-reports/{report_id}"
-headers = {
-    "Content-Type": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-
-response = requests.get(url, headers=headers)
-print(response.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	id := "6801a2b3c4d5e6f7a8b9c0d1"
-	req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/smart-reports/"+id, nil)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, _ := http.DefaultClient.Do(req)
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT"
-```
-
-### 响应示例
+### Sample Responses
 
 #### 200 OK
 
@@ -187,14 +99,9 @@ curl -X GET "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1" \
 }
 ```
 
-#### 422
+按 ID 获取单个 `SmartReport`。响应会填充 `template`、`smartBatch` 与 `client` 引用，并附带可直接使用的 `downloadUrl`（`/v2/smart-reports/{id}/download`）和 `htmlUrl`（`/v2/smart-reports/{id}/html`）路径。
 
-```json
-{
-  "message": "UnprocessableEntity",
-  "code": "UnprocessableEntity"
-}
-```
+当 `POST /v2/smart-reports/run` 以 `"async"` 模式执行或超过 90 秒同步截止时间回退为 `202 Accepted` 时，此端点也是返回的轮询目标（`pollUrl`）。如果报告 ID 不存在或属于其他客户，该端点会返回 HTTP `200 OK` 与 `{ "data": null }`。
 
 ### Webhooks 与 MCP 集成
 
@@ -214,3 +121,13 @@ curl -X GET "https://api.verifik.co/v2/smart-reports/6801a2b3c4d5e6f7a8b9c0d1" \
 - [SmartReports Webhooks](/verifik-zh/resources/smart-reports-webhooks)
 - [下载 Smart Report PDF](/verifik-zh/smart-reports/download-smart-report-pdf)
 - [获取 Smart Report HTML](/verifik-zh/smart-reports/retrieve-smart-report-html)
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/smart-reports/{id}
+```
+
+- Path params: `id`

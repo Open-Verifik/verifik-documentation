@@ -1,59 +1,36 @@
 # Fasecolda — コード別車両価格
 
 > Fasecolda の車両コードで商用価値・仕様・モデル年別価格を取得します。
-
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/fasecolda-vehicle-by-code/
-### エンドポイント
 
-```
-GET https://api.verifik.co/v2/co/fasecolda/values-by-code
-```
+### Endpoint
 
-Fasecolda の **`codeFasecolda`**（車種・グレード等のカタログコード）を **クエリ** で渡し、車両の属性と商用価格情報を取得します。
+**GET** `https://api.verifik.co/v2/co/fasecolda/values-by-code`
 
-### ヘッダー
+Fasecolda の codeFasecolda（車種・グレード等のカタログコード）を クエリ で渡し、車両の属性と商用価格情報を取得します。
 
-| 名前 | 値 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+### Headers
 
-### パラメーター
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-| 名前 | 型 | 必須 | 説明 |
-| --- | --- | --- | --- |
-| `codeFasecolda` | string | はい | Fasecolda が割り当てる車両構成のコード。 |
+### Query Parameters
 
-### リクエスト
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `codeFasecolda` | `string` | Yes | — | Fasecolda が割り当てる車両構成のコード。 Example: `08032036`. |
 
-#### Node.js
+### Example Query
 
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/fasecolda/values-by-code", {
-  params: { codeFasecolda: "08032036" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "codeFasecolda": "08032036"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/fasecolda/values-by-code"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"codeFasecolda": "08032036"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200
 
@@ -125,7 +102,10 @@ print(r.json())
     ],
     "weight": "1108"
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "October 12, 2023 7:38 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "October 12, 2023 7:38 PM"
+  },
   "id": "mhlt7"
 }
 ```
@@ -134,8 +114,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -155,3 +135,13 @@ print(r.json())
 - 金額はコロンビアペソ（COP）です。
 - **`bcpp`** は基準的な商業ベース価格の目安です。
 - **`estado: "USADO"`** は中古価格区分の例です。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/fasecolda/values-by-code
+```
+
+- Query params: `codeFasecolda`

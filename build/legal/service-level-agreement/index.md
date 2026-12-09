@@ -13,7 +13,7 @@ This SLA describes the support channels, service objectives, and availability co
 
 ## 1. Support channels and hours
 
-The customer opens incidents and follows up on them through support tickets in the [Client Panel](https://ai.verifik.co/). That panel is the official support channel.
+The customer opens incidents and follows up on them through support tickets in the [Support Center](https://ai.verifik.co/support). That panel is the official support channel.
 
 If the customer cannot access the Client Panel, the customer may write to [support@mg.verifik.co](mailto:support@mg.verifik.co) as a secondary contact.
 

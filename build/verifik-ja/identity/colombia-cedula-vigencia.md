@@ -3,106 +3,35 @@
 > コロンビア市民証の Registraduría 上の有効状態を読みます。番号の有無と生存記録を返します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/colombia-cedula-vigencia/
 
-**コロンビア市民証の状態**照会は Registraduría の有効状態を読みます。`documentNumber` を送ります。応答は番号の有無、生存記録、登録機関が公開する状態文言を含みます。より広い本人確認の前に現在の CC 状態が必要なときに使います。
-
-## 応答に含まれる項目
-
-- `documentType` — CC
-- `documentNumber` — 送った市民証番号
-- `exists` — 登録に番号があるか
-- `isAlive` — true、false、または null
-- `documentStatus` — 登録機関の有効状態文言
-
-## 用途
-
-- 口座開設の前に CC が登録にあることを確認します。
-- KYC で死亡記録と有効な市民証を分けます。
-- 文書番号の横に状態文言を保存します。
-
----
-
-## API リファレンス
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/cedula/vigencia
-```
+**GET** `https://api.verifik.co/v2/co/cedula/vigencia`
 
-成功時の応答には `documentType`（CC）、`documentNumber`、`exists`、`isAlive`、`documentStatus` があります。登録に番号が無いと `exists` は false です。情報源がその点を確定しないとき `isAlive` は true、false、または null です。現在の有効状態が必要な KYC ファイルで使います。
+成功時の応答には documentType（CC）、documentNumber、exists、isAlive、documentStatus があります。登録に番号が無いと exists は false です。情報源がその点を確定しないとき isAlive は true、false、または null です。現在の有効状態が必要な KYC ファイルで使います。
 
 ### Headers
 
-| 名前 | 値 | 説明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | リクエスト形式 |
-| Accept | `application/json` | レスポンス形式 |
-| Authorization | `Bearer <token>` | クライアント JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 名前 | 型 | 必須 | 例 | 説明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **はい** | `1121329661` | コロンビアの市民証番号。5桁から10桁の数字で、空白や記号は付けません。 |
+| `documentNumber` | `string` | Yes | — | コロンビアの市民証番号。5桁から10桁の数字で、空白や記号は付けません。 Example: `1121329661`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/cedula/vigencia",
-  params: {
-    documentNumber: "1121329661",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentNumber": "1121329661"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/cedula/vigencia"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "1121329661",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/cedula/vigencia?documentNumber=1121329661" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (レコードあり)
 
@@ -158,7 +87,25 @@ curl -X GET "https://api.verifik.co/v2/co/cedula/vigencia?documentNumber=1121329
 }
 ```
 
+**コロンビア市民証の状態**照会は Registraduría の有効状態を読みます。`documentNumber` を送ります。応答は番号の有無、生存記録、登録機関が公開する状態文言を含みます。より広い本人確認の前に現在の CC 状態が必要なときに使います。
+
+## 応答に含まれる項目
+
+- `documentType` — CC
+- `documentNumber` — 送った市民証番号
+- `exists` — 登録に番号があるか
+- `isAlive` — true、false、または null
+- `documentStatus` — 登録機関の有効状態文言
+
+## 用途
+
+- 口座開設の前に CC が登録にあることを確認します。
+- KYC で死亡記録と有効な市民証を分けます。
+- 文書番号の横に状態文言を保存します。
+
 ---
+
+## API リファレンス
 
 ### 注意
 
@@ -180,3 +127,13 @@ curl -X GET "https://api.verifik.co/v2/co/cedula/vigencia?documentNumber=1121329
 | 不明な値 | `documentNumber: "0000000000"` | 情報源に記録が無いと 404 NotFound。 |
 
 401 when the bearer token is missing or rejected.
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cedula/vigencia
+```
+
+- Query params: `documentNumber`

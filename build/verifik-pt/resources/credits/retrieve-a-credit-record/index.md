@@ -1,8 +1,8 @@
 # Retrieve a Credit Record
 
 > Retrieve a specific credit record using its unique identifier
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/credits/retrieve-a-credit-record/
+
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/credits/{id}`
@@ -11,125 +11,37 @@ Retrieve a specific credit record by its unique identifier. This endpoint return
 
 ### Headers
 
-#### Content-Type
-Type: String
-Required: Yes
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-`application/json`
+### Path Parameters
 
-#### Authorization
-Type: String
-Required: Yes
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `String` | Yes | — | The unique identifier of the credit record you want to retrieve. |
 
-`Bearer <token>`
+### Example Path Parameters
 
-### Parameters
-
-#### `id`
-Type: String
-Required: Yes
-
-The unique identifier of the credit record you want to retrieve.
-
-#### `populates[]`
-Type: Array
-Required: No
-
-Optional array of related data to include. Available options: `client`, `superAdmin`.
-
-### Request
-
-#### Node.js
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/credits/credit_123456789',
-  params: {
-    "populates[]": ["client", "superAdmin"]
-  },
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'jwt <tu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "id": "credit_123456789"
 }
 ```
 
-#### Python
+### Example Query
 
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-
-headers = {
-    'Accept': "application/json",
-    'Authorization': "JWT token"
-}
-
-conn.request("GET", "/v2/credits/credit_123456789?populates[]=client&populates[]=superAdmin", headers=headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('GET', 'https://api.verifik.co/v2/credits/credit_123456789?populates[]=client&populates[]=superAdmin', [
-  'headers' => [
-    'Accept' => 'application/json',
-    'Authorization' => 'JWT token',
-  ],
-]);
-
-echo $response->getBody();
-```
-
-#### Go
-
-```go
-package main
-
-import (
-  "fmt"
-  "net/http"
-  "io/ioutil"
-)
-
-func main() {
-  url := "https://api.verifik.co/v2/credits/credit_123456789?populates[]=client&populates[]=superAdmin"
-
-  req, _ := http.NewRequest("GET", url, nil)
-
-  req.Header.Add("Accept", "application/json")
-  req.Header.Add("Authorization", "JWT token")
-
-  res, _ := http.DefaultClient.Do(req)
-
-  defer res.Body.Close()
-  body, _ := ioutil.ReadAll(res.Body)
-
-  fmt.Println(string(body))
+```json
+{
+  "populates[]": [
+    "client",
+    "superAdmin"
+  ]
 }
 ```
 
-### Response
+### Sample Responses
 
 #### 200
 
@@ -155,7 +67,7 @@ func main() {
     "transactionId": "txn_123456789",
     "paymentMethod": "credit_card",
     "currency": "USD",
-    "exchangeRate": 1.0,
+    "exchangeRate": 1,
     "createdAt": "2024-01-15T10:30:00Z",
     "updatedAt": "2024-01-15T10:30:00Z"
   }
@@ -179,3 +91,13 @@ func main() {
   "message": "UNAUTHORIZED"
 }
 ```
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/credits/{id}
+```
+
+- Path params: `id`

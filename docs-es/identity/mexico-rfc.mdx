@@ -4,6 +4,7 @@ title: México — RFC y Cumplimiento Fiscal (CURP ↔ RFC)
 description: Consulta y valida la clave oficial del RFC (Registro Federal de Contribuyentes), homoclave, resolución inversa de CURP y listas negras del SAT (Art. 69 y 69-B) con la API KYC y KYB de Verifik.
 slug: /identity/mexico-rfc
 sidebar_label: 🇲🇽 México — RFC por CURP / RFC
+hide_table_of_contents: true
 keywords:
   - v2/mx/rfc
   - /v2/mx/rfc
@@ -28,6 +29,9 @@ keywords:
   - rfc del sat
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -42,12 +46,173 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # México — RFC y Cumplimiento Fiscal (`CURP ↔ RFC`)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/mx/rfc"
+	title="México — RFC y Cumplimiento Fiscal (CURP ↔ RFC)"
+	summary="*Endpoint alternativo (alias):*"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Formato de respuesta requerido."
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "Token JWT o API key de cliente Verifik."
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "CURP mexicana (18 caracteres) o RFC (12 caracteres *Persona Moral*, 13 caracteres *Persona Física*). Insensible a mayúsculas/minúsculas. Values: —",
+			"example": "LOPE900501HDFGRN01` o `LOPE9005011A8"
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "Tipo de documento: CURP o RFC. Se detecta automáticamente según la longitud de documentNumber si se omite. Values: Autodetectado",
+			"example": "CURP` / `RFC"
+		}
+	]}
+	sampleQuery={{"documentNumber":"LOPE900501HDFGRN01","documentType":"CURP"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Persona Física — Sin Alertas)",
+			"body": {
+				"data": {
+					"documentType": "CURP",
+					"documentNumber": "LOPE900501HDFGRN01",
+					"curp": "LOPE900501HDFGRN01",
+					"rfc": "LOPE9005011A8",
+					"homoclave": "1A8",
+					"personType": "FISICA",
+					"checkDigitValid": true,
+					"firstName": "ANA",
+					"lastName": "LOPEZ RUIZ",
+					"fullName": "ANA LOPEZ RUIZ",
+					"paternalSurname": "LOPEZ",
+					"maternalSurname": "RUIZ",
+					"dateOfBirth": "1990-05-01",
+					"gender": "FEMENINO",
+					"sex": "M",
+					"state": "CIUDAD DE MEXICO",
+					"stateCode": "DF",
+					"country": "Mexico",
+					"nationality": "Mexican",
+					"satCompliance": {
+						"isFlagged": false,
+						"in69B": false,
+						"status69B": null,
+						"inArt69": false,
+						"categoriesArt69": [],
+						"records": []
+					}
+				},
+				"signature": {
+					"dateTime": "October 29, 2026 2:30 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200 (Consulta por RFC — Con Alerta Art. 69 / 69-B)",
+			"body": {
+				"data": {
+					"documentType": "RFC",
+					"documentNumber": "AAA080808HL8",
+					"curp": null,
+					"rfc": "AAA080808HL8",
+					"homoclave": "HL8",
+					"personType": "MORAL",
+					"checkDigitValid": true,
+					"firstName": null,
+					"lastName": null,
+					"fullName": "AAA Y ASOCIADOS DISTRIBUIDORA, S.A. DE C.V.",
+					"paternalSurname": null,
+					"maternalSurname": null,
+					"dateOfBirth": null,
+					"incorporationDate": "2008-08-08",
+					"gender": null,
+					"sex": null,
+					"state": null,
+					"stateCode": null,
+					"country": "Mexico",
+					"nationality": "Mexican",
+					"satCompliance": {
+						"isFlagged": true,
+						"in69B": true,
+						"status69B": "Definitivo",
+						"inArt69": false,
+						"categoriesArt69": [],
+						"records": [
+							{
+								"listType": "69B",
+								"taxpayerName": "AAA Y ASOCIADOS DISTRIBUIDORA, S.A. DE C.V.",
+								"personType": "MORAL",
+								"situation": "Definitivo",
+								"presumptionSatNotice": "500-05-2016-39369 de fecha 01 de diciembre de 2016",
+								"presumptionSatDate": "03/01/2017",
+								"presumptionDofDate": "09/01/2017",
+								"definitiveSatNotice": "500-05-2017-16236 de fecha 22 de mayo de 2017",
+								"definitiveSatDate": "22/06/2017",
+								"definitiveDofDate": "10/07/2017"
+							}
+						]
+					}
+				},
+				"signature": {
+					"dateTime": "October 29, 2026 2:30 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-2",
+			"label": "404 (No Encontrado)",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 (Formato Inválido)",
+			"body": {
+				"code": "InvalidRfc",
+				"message": "Invalid RFC format. Must be a valid 12-character (Persona Moral) or 13-character (Persona Física) Mexican RFC."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-4",
+			"label": "409 (Parámetro Faltante)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "\"documentNumber\" is required"
+			}
+		}
+	]}
+/>
 
 La **API de RFC para México** de Verifik permite la resolución bidireccional y validación de cumplimiento tributario entre la **CURP** (*Clave Única de Registro de Población*) y el **RFC** (*Registro Federal de Contribuyentes*):
 
@@ -64,234 +229,6 @@ La **API de RFC para México** de Verifik permite la resolución bidireccional y
 - **Confirmación Demográfica y de Nombre**: Retorna el nombre legal registrado desglosado en `firstName`, `paternalSurname`, `maternalSurname`, `dateOfBirth` (o `incorporationDate` para personas morales), `gender` y `state`.
 - **Monitoreo de Cumplimiento Fiscal (`satCompliance`)**: Cruza el RFC contra los listados oficiales del Artículo 69-B (*Presuntos*, *Definitivos*, *Desvirtuados*, *Sentencia Favorable*) y Artículo 69 (*Créditos Firmes*, *Exigibles*, *No Localizados*, *Sentencias*, *Cancelados*).
 - **Firma Criptográfica**: Incluye una firma digital de Verifik con fecha y hora que certifica el origen y la integridad de los datos.
-
----
-
-## Referencia de API
-
-### Endpoints
-
-```
-GET https://api.verifik.co/v2/mx/rfc
-```
-
-*Endpoint alternativo (alias):*
-```
-GET https://api.verifik.co/v2/mx/sat/rfc
-```
-
-### Encabezados
-
-| Nombre | Valor | Descripción |
-| --- | --- | --- |
-| `Accept` | `application/json` | Formato de respuesta requerido. |
-| `Authorization` | `Bearer <token>` | Token JWT o API key de cliente Verifik. |
-
-### Parámetros
-
-| Nombre | Tipo | Requerido | Valor por defecto | Descripción | Ejemplo |
-| --- | --- | --- | --- | --- | --- |
-| `documentNumber` | string | **Sí** | — | **CURP** mexicana (18 caracteres) o **RFC** (12 caracteres *Persona Moral*, 13 caracteres *Persona Física*). Insensible a mayúsculas/minúsculas. | `LOPE900501HDFGRN01` o `LOPE9005011A8` |
-| `documentType` | string | No | Autodetectado | Tipo de documento: `CURP` o `RFC`. Se detecta automáticamente según la longitud de `documentNumber` si se omite. | `CURP` / `RFC` |
-
----
-
-### Ejemplos de Solicitud
-
-<Tabs>
-  <TabItem value="curl-curp" label="cURL (por CURP)">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/mx/rfc?documentNumber=LOPE900501HDFGRN01&documentType=CURP" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN"
-```
-
-  </TabItem>
-  <TabItem value="curl-rfc" label="cURL (por RFC)">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/mx/rfc?documentNumber=LOPE9005011A8&documentType=RFC" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN"
-```
-
-  </TabItem>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const response = await axios.get("https://api.verifik.co/v2/mx/rfc", {
-  params: {
-    documentNumber: "LOPE900501HDFGRN01",
-    documentType: "CURP", // o "RFC"
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-
-console.log(response.data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os
-import requests
-
-url = "https://api.verifik.co/v2/mx/rfc"
-headers = {
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"
-}
-params = {
-    "documentNumber": "LOPE900501HDFGRN01",
-    "documentType": "CURP"  # o "RFC"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-  </TabItem>
-</Tabs>
-
----
-
-### Respuestas
-
-<Tabs>
-  <TabItem value="200-clean" label="200 (Persona Física — Sin Alertas)">
-
-```json
-{
-  "data": {
-    "documentType": "CURP",
-    "documentNumber": "LOPE900501HDFGRN01",
-    "curp": "LOPE900501HDFGRN01",
-    "rfc": "LOPE9005011A8",
-    "homoclave": "1A8",
-    "personType": "FISICA",
-    "checkDigitValid": true,
-    "firstName": "ANA",
-    "lastName": "LOPEZ RUIZ",
-    "fullName": "ANA LOPEZ RUIZ",
-    "paternalSurname": "LOPEZ",
-    "maternalSurname": "RUIZ",
-    "dateOfBirth": "1990-05-01",
-    "gender": "FEMENINO",
-    "sex": "M",
-    "state": "CIUDAD DE MEXICO",
-    "stateCode": "DF",
-    "country": "Mexico",
-    "nationality": "Mexican",
-    "satCompliance": {
-      "isFlagged": false,
-      "in69B": false,
-      "status69B": null,
-      "inArt69": false,
-      "categoriesArt69": [],
-      "records": []
-    }
-  },
-  "signature": {
-    "dateTime": "October 29, 2026 2:30 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="200-flagged" label="200 (Consulta por RFC — Con Alerta Art. 69 / 69-B)">
-
-```json
-{
-  "data": {
-    "documentType": "RFC",
-    "documentNumber": "AAA080808HL8",
-    "curp": null,
-    "rfc": "AAA080808HL8",
-    "homoclave": "HL8",
-    "personType": "MORAL",
-    "checkDigitValid": true,
-    "firstName": null,
-    "lastName": null,
-    "fullName": "AAA Y ASOCIADOS DISTRIBUIDORA, S.A. DE C.V.",
-    "paternalSurname": null,
-    "maternalSurname": null,
-    "dateOfBirth": null,
-    "incorporationDate": "2008-08-08",
-    "gender": null,
-    "sex": null,
-    "state": null,
-    "stateCode": null,
-    "country": "Mexico",
-    "nationality": "Mexican",
-    "satCompliance": {
-      "isFlagged": true,
-      "in69B": true,
-      "status69B": "Definitivo",
-      "inArt69": false,
-      "categoriesArt69": [],
-      "records": [
-        {
-          "listType": "69B",
-          "taxpayerName": "AAA Y ASOCIADOS DISTRIBUIDORA, S.A. DE C.V.",
-          "personType": "MORAL",
-          "situation": "Definitivo",
-          "presumptionSatNotice": "500-05-2016-39369 de fecha 01 de diciembre de 2016",
-          "presumptionSatDate": "03/01/2017",
-          "presumptionDofDate": "09/01/2017",
-          "definitiveSatNotice": "500-05-2017-16236 de fecha 22 de mayo de 2017",
-          "definitiveSatDate": "22/06/2017",
-          "definitiveDofDate": "10/07/2017"
-        }
-      ]
-    }
-  },
-  "signature": {
-    "dateTime": "October 29, 2026 2:30 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404 (No Encontrado)">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409-invalid" label="409 (Formato Inválido)">
-
-```json
-{
-  "code": "InvalidRfc",
-  "message": "Invalid RFC format. Must be a valid 12-character (Persona Moral) or 13-character (Persona Física) Mexican RFC."
-}
-```
-
-  </TabItem>
-  <TabItem value="409-missing" label="409 (Parámetro Faltante)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "\"documentNumber\" is required"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ---
 
@@ -351,3 +288,16 @@ Al realizar consultas con credenciales en modo **Sandbox** (`mode: sandbox`), no
 - [🇲🇽 México — CURP](/identity/mexico): Validación demográfica y de estado civil mediante CURP.
 - [🇲🇽 México — Cédula profesional](/identity/mexico-cedula-profesional): Consulta de títulos universitarios y cédulas profesionales.
 - [🇲🇽 México — Validación INE](/identity/mexico-ine): Validación oficial de credencial de elector.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/rfc
+```
+
+- Query params: `documentNumber`, `documentType`
+
+</details>

@@ -3,6 +3,96 @@
 > GET /v2/co/registraduria/matrimonio（Registraduría SCCRC）で書類・氏名・シリアルによりコロンビアの婚姻民事登記記録を検索します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/colombia-registraduria-matrimonio/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/co/registraduria/matrimonio`
+
+婚姻登記 の検索にこのエンドポイントを使用します。同じ連携は JSON ボディの POST でも利用できます。GET は下記の クエリパラメーター を使用します。
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `string` | Conditional | — | NUIP/CC; sexo が必要 Example: `10000001`. |
+| `sexo` | `string` | Conditional | — | 書類または氏名検索で必須（MASCULINO / FEMENINO） |
+| `serial` | `string` | Conditional | — | 婚姻登記シリアル Example: `0042012345`. |
+| `primerNombre` | `string` | Conditional | — | 第一名（氏名モード） Example: `JUAN`. |
+| `primerApellido` | `string` | Conditional | — | 第一姓（氏名モード） Example: `PEREZ`. |
+| `fecha` | `string` | Conditional | — | 婚姻日 DD/MM/YYYY（氏名モード） Example: `20/06/2015`. |
+| `segundoNombre` | `string` | No | — | 第二名 Example: `CARLOS`. |
+| `segundoApellido` | `string` | No | — | 第二姓 Example: `GOMEZ`. |
+
+### Example Query
+
+```json
+{
+  "documentNumber": "10000001",
+  "sexo": "MASCULINO",
+  "serial": "0042012345",
+  "primerNombre": "JUAN",
+  "primerApellido": "PEREZ",
+  "fecha": "20/06/2015",
+  "segundoNombre": "CARLOS",
+  "segundoApellido": "GOMEZ"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "documentType": "CC",
+    "documentNumber": "10000001",
+    "firstName": "JUAN CARLOS",
+    "lastName": "PEREZ GOMEZ",
+    "fullName": "JUAN CARLOS PEREZ GOMEZ",
+    "arrayName": [
+      "JUAN",
+      "CARLOS",
+      "PEREZ",
+      "GOMEZ"
+    ],
+    "sexo": "MASCULINO",
+    "serial": "0042012345",
+    "oficina": "NOTARIA UNICA - BOGOTA D.C.",
+    "fecha": "20/06/2015",
+    "recordType": "REGISTRO CIVIL DE MATRIMONIO"
+  },
+  "signature": {
+    "dateTime": "July 20, 2026 12:00 PM",
+    "message": "Certified by Verifik.co"
+  }
+}
+```
+
+#### 404
+
+```json
+{
+  "code": "NotFound",
+  "message": "Record not found."
+}
+```
+
+#### 409
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "Provide serial, or documentNumber+sexo, or name fields with sexo and fecha"
+}
+```
+
 **Registraduría Nacional del Estado Civil**（**SCCRC**）の **婚姻民事登記簿**（*registro civil de matrimonio*）を照会します。
 
 検索モードは **いずれか 1 つ** を指定してください。
@@ -18,112 +108,6 @@
 - 利用可能な場合 **`oficina`** / **`expeditionPlace`**, **`fecha`**
 - **`recordType`** — `REGISTRO CIVIL DE MATRIMONIO`
 - **署名付き** Verifik レスポンスラッパー
-
-## API リファレンス
-
-### エンドポイント
-
-```
-GET https://api.verifik.co/v2/co/registraduria/matrimonio
-```
-
-**婚姻登記** の検索にこのエンドポイントを使用します。同じ連携は JSON ボディの **`POST`** でも利用できます。**`GET`** は下記の **クエリパラメーター** を使用します。
-
-### ヘッダー（Headers）
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### パラメーター（Parameters）
-
-| name | type | required | description | Examples |
-| --- | --- | --- | --- | --- |
-| `documentNumber` | string | conditional | NUIP/CC; **`sexo`** が必要 | `10000001` |
-| `sexo` | string | conditional | 書類または氏名検索で必須（`MASCULINO` / `FEMENINO`） | `MASCULINO` |
-| `serial` | string | conditional | 婚姻登記シリアル | `0042012345` |
-| `primerNombre` | string | conditional | 第一名（氏名モード） | `JUAN` |
-| `primerApellido` | string | conditional | 第一姓（氏名モード） | `PEREZ` |
-| `fecha` | string | conditional | 婚姻日 **`DD/MM/YYYY`**（氏名モード） | `20/06/2015` |
-| `segundoNombre` | string | no | 第二名 | `CARLOS` |
-| `segundoApellido` | string | no | 第二姓 | `GOMEZ` |
-
-### リクエスト（Request）
-
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/registraduria/matrimonio", {
-	params: {
-		documentNumber: "10000001",
-		sexo: "MASCULINO",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/registraduria/matrimonio"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "10000001", "sexo": "MASCULINO"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### レスポンス（Response）
-
-#### 200
-
-```json
-{
-	"data": {
-		"documentType": "CC",
-		"documentNumber": "10000001",
-		"firstName": "JUAN CARLOS",
-		"lastName": "PEREZ GOMEZ",
-		"fullName": "JUAN CARLOS PEREZ GOMEZ",
-		"arrayName": ["JUAN", "CARLOS", "PEREZ", "GOMEZ"],
-		"sexo": "MASCULINO",
-		"serial": "0042012345",
-		"oficina": "NOTARIA UNICA - BOGOTA D.C.",
-		"fecha": "20/06/2015",
-		"recordType": "REGISTRO CIVIL DE MATRIMONIO"
-	},
-	"signature": {
-		"dateTime": "July 20, 2026 12:00 PM",
-		"message": "Certified by Verifik.co"
-	}
-}
-```
-
-#### 404
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-#### 409
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "Provide serial, or documentNumber+sexo, or name fields with sexo and fecha"
-}
-```
 
 ## 機能
 
@@ -143,3 +127,13 @@ print(r.json())
 - **サンドボックス:** 文書番号 **`10000001`–`10000010`**; 氏名モードは [氏名検索](/verifik-ja/identity-validation/colombia/colombian-citizen-by-name) と同じサンドボックスプロファイルに従います。
 - ソースの一時的な可用性の問題は **409**（`Endpoint_out_of_service`）として現れることがあります。
 - 関連: [書類による市民検索](/identity-validation/colombia/colombian-citizen)、[氏名による市民検索](/verifik-ja/identity-validation/colombia/colombian-citizen-by-name)、[シリアルによる民事登記検索](/verifik-ja/identity/colombia-registraduria-serial)、[Registraduría 証明書](/verifik-ja/identity/colombia-registraduria-certificate)。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/registraduria/matrimonio
+```
+
+- Query params: `documentNumber`, `sexo`, `serial`, `primerNombre`, `primerApellido`, `fecha`, `segundoNombre`, `segundoApellido`

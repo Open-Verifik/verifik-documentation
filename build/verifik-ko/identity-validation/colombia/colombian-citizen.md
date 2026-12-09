@@ -1,24 +1,36 @@
 # 🇨🇴 콜롬비아 — 국민 신분증 확인 (CC·PPT)
 
 > 콜롬비아 국민 신분증(CC) 또는 PPT로 신원을 확인합니다. GET /v2/co/cedula.
-
 > Canonical docs: https://docs.verifik.co/verifik-ko/identity-validation/colombia/colombian-citizen/
-### 엔드포인트
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/co/cedula`
+
+동일 경로: GET https://verifik.app/v2/co/cedula
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | CC, CE, PPT, NIT, PEP 중 하나. 신분증 가이드 참고. |
+| `documentNumber` | `string` | Yes | — | 문서 번호, 숫자만(공백·마침표 없음). 5–10자(API 검증). CC는 보통 8 또는 10자리; PPT는 공식 기록에서 최대 7자리. 예: 1032386359. Example: `123456789`. |
+
+### Example Query
+
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
 ```
-GET https://api.verifik.co/v2/co/cedula
-```
-
-동일 경로: `GET https://verifik.app/v2/co/cedula`
-
-같은 필드로 **`POST`**도 지원합니다(본문에 `documentType`, `documentNumber`).
-
-### 헤더
-
-| 이름 | 값 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
 
 ### 서류 요건
 
@@ -41,13 +53,6 @@ GET https://api.verifik.co/v2/co/cedula
 - **이민 PEP** (*Permiso Especial de Permanencia*, 15자리) → [콜롬비아 PEP](/verifik-ko/identity/colombia-pep-id)
 
 전체 비교: [신분증 유형 가이드](/verifik-ko/identity-validation/colombia/colombia-identity-documents-guide).
-
-### 매개변수
-
-| 이름 | 형식 | 필수 | 설명 |
-| --- | --- | --- | --- |
-| `documentType` | string | 예 | **`CC`**, **`CE`**, **`PPT`**, **`NIT`**, **`PEP`** 중 하나. [신분증 가이드](/verifik-ko/identity-validation/colombia/colombia-identity-documents-guide) 참고. |
-| `documentNumber` | string | 예 | 문서 번호, **숫자만**(공백·마침표 없음). **5–10**자(API 검증). CC는 보통 **8** 또는 **10**자리; PPT는 공식 기록에서 **최대 7**자리. 예: `1032386359`. |
 
 ### 동적 가격 {#dynamic-pricing}
 
@@ -93,31 +98,12 @@ flowchart LR
 - **`documentType`**은 **`CC`**, **`CE`**, **`PPT`**, **`NIT`**, **`PEP`**입니다. 이름만 Procuraduría에서 조회하려면 [콜롬비아 Procuraduría](/verifik-ko/identity/colombia-procuraduria)를 사용하세요.
 - 응답 예시·FAQ는 영문 [Colombian Citizen](https://docs.verifik.co/identity-validation/colombia/colombian-citizen)를 참고하세요.
 
-### 요청
+일반 텍스트 Markdown 레퍼런스
 
-#### JavaScript
+### Endpoint
 
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/cedula", {
-	params: { documentType: "CC", documentNumber: "123456789" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
+```
+GET https://api.verifik.co/v2/co/cedula
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
+- Query params: `documentType`, `documentNumber`

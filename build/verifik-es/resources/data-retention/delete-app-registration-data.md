@@ -1,63 +1,36 @@
 # Eliminar Datos de Inscripción (Derecho de Supresión)
 
 > Elimina permanentemente imágenes KYC, selfies y datos personales (PII) en cumplimiento de GDPR y Ley 1581
-
 > Canonical docs: https://docs.verifik.co/verifik-es/resources/data-retention/delete-app-registration-data/
+
 ### Endpoint
 
-```http
-DELETE https://api.verifik.co/v2/app-registrations/{id}/data
-```
+**DELETE** `https://api.verifik.co/v2/app-registrations/{id}/data`
 
-Ejecuta una solicitud de **Derecho de Supresión (GDPR / Ley 1581)** sobre un registro de inscripción (`AppRegistration`). Todas las imágenes de documento, selfies faciales y datos personales (nombres, fechas, números de documento y OCR) se eliminan permanentemente del almacenamiento de archivos y la base de datos.
-
-Solo se conserva un registro mínimo de estado y facturación para auditoría de consumo.
+Ejecuta una solicitud de Derecho de Supresión (GDPR / Ley 1581) sobre un registro de inscripción (AppRegistration). Todas las imágenes de documento, selfies faciales y datos personales (nombres, fechas, números de documento y OCR) se eliminan permanentemente del almacenamiento de archivos y la base de datos.
 
 ### Headers
 
-| Nombre | Valor |
-| :--- | :--- |
-| `Content-Type` | `application/json` |
-| `Authorization` | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros de ruta
+### Path Parameters
 
-| Nombre | Tipo | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `id` | `string` | Sí | Identificador único del registro de aplicación |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Identificador único del registro de aplicación |
 
-### Solicitud
+### Example Path Parameters
 
-#### Node.js
-
-```javascript
-const regId = "6add0c680b29eb28766c82ce";
-const res = await fetch(`https://api.verifik.co/v2/app-registrations/${regId}/data`, {
-  method: "DELETE",
-  headers: {
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-    "Content-Type": "application/json",
-  },
-});
-console.log(await res.json());
-```
-
-#### Python
-
-```python
-import os, requests
-
-reg_id = "6add0c680b29eb28766c82ce"
-url = f"https://api.verifik.co/v2/app-registrations/{reg_id}/data"
-headers = {
-    "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}",
-    "Content-Type": "application/json",
+```json
+{
+  "id": "id_123456"
 }
-
-print(requests.delete(url, headers=headers).json())
 ```
 
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -93,3 +66,13 @@ print(requests.delete(url, headers=headers).json())
   "code": "NotFound"
 }
 ```
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/app-registrations/{id}/data
+```
+
+- Path params: `id`

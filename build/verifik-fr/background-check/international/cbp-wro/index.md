@@ -3,98 +3,37 @@
 > Vérifiez si une personne ou une organisation figure sur Withhold Release Orders et constats du CBP, liste publiée par les douanes et la protection des frontières des États-Unis (CBP).
 > Canonical docs: https://docs.verifik.co/verifik-fr/background-check/international/cbp-wro/
 
-Vérifiez si une personne ou une organisation figure sur **Withhold Release Orders et constats du CBP**. Les douanes et la protection des frontières des États-Unis (CBP) publie cette liste pour les États-Unis.
-
-Le CBP publie des withhold release orders et des constats qui empêchent l'entrée aux États-Unis de marchandises produites en tout ou partie par le travail forcé, jusqu'à ce que l'importateur démontre leur admissibilité.
-
-Envoyez `fullName`, `documentNumber`, ou les deux. Au moins l'un des deux est obligatoire. La réponse met `foundInCbpWro` à `true` lorsque la requête correspond à un enregistrement publié et à `false` dans le cas contraire. En cas de correspondance, `details` contient le nom de la partie, le régulateur, le type de décision, la date et un court résumé. Utilisez le résultat pour le KYC, la LCB-FT, l'intégration des fournisseurs et le filtrage des paiements. Examinez chaque correspondance avant de vous y fier. Cet appel ne remplace pas la liste officielle et ne constitue pas une décision juridique.
-
-## Référence de l'API
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/cbp-wro
-```
+**GET** `https://api.verifik.co/v2/cbp-wro`
 
-Une réponse réussie renvoie `data.fullName`, `data.firstName` et `data.lastName` lorsque la source sépare le nom, `data.documentNumber` si vous l'avez envoyé, `data.foundInCbpWro` et `data.details`. En cas de correspondance, `details` contient le nom de la partie, le régulateur, le type de décision, la date et un court résumé. L'objet `signature` contient `dateTime` et le message `Certified by Verifik.co`. Lorsque `foundInCbpWro` vaut `false`, `details` est un objet vide.
+Une réponse réussie renvoie data.fullName, data.firstName et data.lastName lorsque la source sépare le nom, data.documentNumber si vous l'avez envoyé, data.foundInCbpWro et data.details. En cas de correspondance, details contient le nom de la partie, le régulateur, le type de décision, la date et un court résumé. L'objet signature cont…
 
 ### Headers
 
-| Nom           | Valeur             | Description          |
-| ------------- | ------------------ | -------------------- |
-| Content-Type  | `application/json` | Format de la requête |
-| Accept        | `application/json` | Format de la réponse |
-| Authorization | `Bearer <token>`   | JWT Verifik          |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Paramètre        | Type   | Requis       | Exemple                  | Description                                                                                                           |
-| ---------------- | ------ | ------------ | ------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| `fullName`       | string | Conditionnel | `SAMPLE DESIGNATED NAME` | Nom légal complet de la personne ou dénomination de l'organisation. Obligatoire si `documentNumber` n'est pas envoyé. |
-| `documentNumber` | string | Conditionnel | `A1234567`               | Numéro d'identification ou d'immatriculation, sans espaces. Obligatoire si `fullName` n'est pas envoyé.               |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `fullName` | `string` | Conditional | — | Nom légal complet de la personne ou dénomination de l'organisation. Obligatoire si documentNumber n'est pas envoyé. Example: `SAMPLE DESIGNATED NAME`. |
+| `documentNumber` | `string` | Conditional | — | Numéro d'identification ou d'immatriculation, sans espaces. Obligatoire si fullName n'est pas envoyé. Example: `A1234567`. |
 
-### Cas d'usage
+### Example Query
 
-- **Criblage prudentiel :** Contrôlez sociétés, dirigeants et contreparties au regard des décisions publiées par ce régulateur.
-- **Diligence du secteur financier :** Utilisez le résultat lors de l'entrée en relation avec un correspondant, un courtier ou un fournisseur.
-- **Preuve de procédure :** Conservez la réponse certifiée lorsque votre procédure cite cette source.
-
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/cbp-wro",
-  params: {
-    fullName: "SAMPLE DESIGNATED NAME",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <votre_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "fullName": "SAMPLE DESIGNATED NAME",
+  "documentNumber": "A1234567"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/cbp-wro"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <votre_token>",
-}
-params = {
-    "fullName": "SAMPLE DESIGNATED NAME",
-}
-
-response = requests.get(url, headers=headers, params=params)
-response.raise_for_status()
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/cbp-wro?fullName=SAMPLE%20DESIGNATED%20NAME" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <votre_token>"
-```
-
-### Response
+### Sample Responses
 
 #### 200 (Correspondance)
 
@@ -150,6 +89,20 @@ curl -X GET "https://api.verifik.co/v2/cbp-wro?fullName=SAMPLE%20DESIGNATED%20NA
 }
 ```
 
+Vérifiez si une personne ou une organisation figure sur **Withhold Release Orders et constats du CBP**. Les douanes et la protection des frontières des États-Unis (CBP) publie cette liste pour les États-Unis.
+
+Le CBP publie des withhold release orders et des constats qui empêchent l'entrée aux États-Unis de marchandises produites en tout ou partie par le travail forcé, jusqu'à ce que l'importateur démontre leur admissibilité.
+
+Envoyez `fullName`, `documentNumber`, ou les deux. Au moins l'un des deux est obligatoire. La réponse met `foundInCbpWro` à `true` lorsque la requête correspond à un enregistrement publié et à `false` dans le cas contraire. En cas de correspondance, `details` contient le nom de la partie, le régulateur, le type de décision, la date et un court résumé. Utilisez le résultat pour le KYC, la LCB-FT, l'intégration des fournisseurs et le filtrage des paiements. Examinez chaque correspondance avant de vous y fier. Cet appel ne remplace pas la liste officielle et ne constitue pas une décision juridique.
+
+## Référence de l'API
+
+### Cas d'usage
+
+- **Criblage prudentiel :** Contrôlez sociétés, dirigeants et contreparties au regard des décisions publiées par ce régulateur.
+- **Diligence du secteur financier :** Utilisez le résultat lors de l'entrée en relation avec un correspondant, un courtier ou un fournisseur.
+- **Preuve de procédure :** Conservez la réponse certifiée lorsque votre procédure cite cette source.
+
 ### Notes
 
 - Envoyez `fullName` ou `documentNumber`. Au moins l'un des deux est obligatoire. S'ils manquent tous les deux, l'API renvoie HTTP 409 avec le code `MissingParameter` et le message `Either fullName or documentNumber must be provided`.
@@ -158,3 +111,13 @@ curl -X GET "https://api.verifik.co/v2/cbp-wro?fullName=SAMPLE%20DESIGNATED%20NA
 - Une correspondance est un résultat de criblage destiné à un examen de conformité. Ce n'est pas une décision juridique et cela ne remplace pas la source officielle.
 - Authentifiez-vous avec un JWT Bearer dans l'en-tête `Authorization`.
 - Le résultat reflète la liste au moment de l'appel. Relancez une requête lorsque vous avez besoin d'un résultat ultérieur.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cbp-wro
+```
+
+- Query params: `fullName`, `documentNumber`

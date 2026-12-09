@@ -3,107 +3,39 @@
 > Lit les dépôts SIIS de Supersociedades par NIT ou raison sociale. Une société absente du SIIS est un HTTP 200 avec found à false.
 > Canonical docs: https://docs.verifik.co/verifik-fr/business-validation/colombia-siis/
 
-La consultation **SIIS** lit les dépôts sociétaires supervisés par Supersociedades. Envoyez un NIT ou une raison sociale. `found` vaut true s'il existe un dépôt et false si la société n'est simplement pas dans le SIIS. Cette absence nette est un HTTP 200, avec le statut `NO REGISTRADA EN SIIS SUPERSOCIEDADES`. Utilisez `inLiquidationOrReorganization` pour une alerte de procédure collective.
-
-## Ce que l'appel renvoie
-
-- `found` et `inLiquidationOrReorganization`
-- `ciiu`, secteur et ville
-- `financialSummary` s'il y a un dépôt
-- `filings` — vide en cas d'absence nette
-
-## Cas d'usage
-
-- Récupérez le dernier dépôt SIIS avant d'accorder un crédit.
-- Signalez une société déjà en réorganisation.
-- Enregistrez un absent-du-SIIS comme 200, pas comme une page manquante.
-
----
-
-## Référence de l'API
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/supersociedades/siis
-```
+**GET** `https://api.verifik.co/v2/co/supersociedades/siis`
 
-Un dépôt contient `status`, `ciiu`, l'adresse, `financialSummary` et `filings`. `found` à false signifie que la société n'est pas dans le SIIS. Les deux sont des HTTP 200.
+Un dépôt contient status, ciiu, l'adresse, financialSummary et filings. found à false signifie que la société n'est pas dans le SIIS. Les deux sont des HTTP 200.
 
 ### Headers
 
-| Nom | Valeur | Description |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Format de la requête |
-| Accept | `application/json` | Format de la réponse |
-| Authorization | `Bearer <votre_token>` | JWT client |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <votretoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Nom | Type | Requis | Exemple | Description |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **Conditionnel** | `900123456` | NIT ou numéro. Alias `nit`. Obligatoire sans nom. |
-| `businessName` | string | **Conditionnel** | `INDUSTRIAS EJEMPLO SAS` | Nom, 2 à 200 caractères. Alias `companyName` et `fullName`. Obligatoire sans numéro. |
-| `documentType` | string | Non | `NIT` | Facultatif : `NIT`, `CC`, `CE`, `PAS` ou `TI`. |
+| `documentNumber` | `string` | Conditional | — | NIT ou numéro. Alias nit. Obligatoire sans nom. Example: `900123456`. |
+| `businessName` | `string` | Conditional | — | Nom, 2 à 200 caractères. Alias companyName et fullName. Obligatoire sans numéro. Example: `INDUSTRIAS EJEMPLO SAS`. |
+| `documentType` | `string` | No | — | Facultatif : NIT, CC, CE, PAS ou TI. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/supersociedades/siis",
-  params: {
-    documentNumber: "900673447",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentNumber": "900673447",
+  "businessName": "INDUSTRIAS EJEMPLO SAS",
+  "documentType": "NIT"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/supersociedades/siis"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "900673447",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/supersociedades/siis?documentNumber=900673447" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Enregistrement trouvé)
 
@@ -167,7 +99,24 @@ curl -X GET "https://api.verifik.co/v2/co/supersociedades/siis?documentNumber=90
 }
 ```
 
+La consultation **SIIS** lit les dépôts sociétaires supervisés par Supersociedades. Envoyez un NIT ou une raison sociale. `found` vaut true s'il existe un dépôt et false si la société n'est simplement pas dans le SIIS. Cette absence nette est un HTTP 200, avec le statut `NO REGISTRADA EN SIIS SUPERSOCIEDADES`. Utilisez `inLiquidationOrReorganization` pour une alerte de procédure collective.
+
+## Ce que l'appel renvoie
+
+- `found` et `inLiquidationOrReorganization`
+- `ciiu`, secteur et ville
+- `financialSummary` s'il y a un dépôt
+- `filings` — vide en cas d'absence nette
+
+## Cas d'usage
+
+- Récupérez le dernier dépôt SIIS avant d'accorder un crédit.
+- Signalez une société déjà en réorganisation.
+- Enregistrez un absent-du-SIIS comme 200, pas comme une page manquante.
+
 ---
+
+## Référence de l'API
 
 ### Notes
 
@@ -189,3 +138,13 @@ curl -X GET "https://api.verifik.co/v2/co/supersociedades/siis?documentNumber=90
 | Valeur inconnue | `documentNumber: "800000111"` | 200 et found vaut false en cas d'absence nette. Ce n'est pas un 404. |
 
 401 when the bearer token is missing or rejected.
+
+Référence Markdown en texte brut
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/supersociedades/siis
+```
+
+- Query params: `documentNumber`, `businessName`, `documentType`

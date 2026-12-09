@@ -3,7 +3,11 @@ id: venezuela
 title: 委内瑞拉公民（CCVE）
 description: 委内瑞拉国民身份查询 — 通过 GET /v2/ve/cedula 按证件号核验 cédula（CCVE）持有人，适用于 KYC 与反欺诈。
 slug: /identity/venezuela
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,12 +23,151 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # 委内瑞拉身份核验
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ve/cedula"
+	title="委内瑞拉公民（CCVE）"
+	summary="该接口面向委内瑞拉本国公民，使用 CCVE（*Cédula de Identidad*）证件类别返回身份数据。请将 cédula 号码作为 documentNumber 传入；API 会查询记录并返回结构化的姓名字段，适用于 KYC、客户开通与反欺诈核查。如需核验外国居民，请改用 GET /v2/ve/foreigner-id（CEVE）。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "国民 cédula 号码（CCVE）。无需传 documentType，本接口会自动按 CCVE 处理。",
+			"example": "10000001"
+		}
+	]}
+	sampleQuery={{"documentNumber":"10000001"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"arrayName": [
+						"CARLA",
+						"SARAI",
+						"PULIDO",
+						"RAMIREZ"
+					],
+					"documentNumber": "30246051",
+					"documentType": "CCVE",
+					"firstName": "CARLA SARAI",
+					"fullName": "CARLA SARAI PULIDO RAMIREZ",
+					"lastName": "PULIDO RAMIREZ"
+				},
+				"signature": {
+					"dateTime": "November 13, 2025 3:52 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "OHZC9"
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-1",
+			"label": "200（含可选字段）",
+			"body": {
+				"data": {
+					"arrayName": [
+						"NEIVIS",
+						"JOSEFINA",
+						"PEREZ",
+						"VARGAS"
+					],
+					"birthDate": "1998-03-01",
+					"documentNumber": "28055196",
+					"documentType": "CCVE",
+					"firstName": "NEIVIS JOSEFINA",
+					"fullName": "NEIVIS JOSEFINA PEREZ VARGAS",
+					"gender": "FEMENINO",
+					"lastName": "PEREZ VARGAS"
+				},
+				"signature": {
+					"dateTime": "November 13, 2025 8:12 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "GGLIK"
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-2",
+			"label": "401",
+			"body": {
+				"message": "Authentication required",
+				"code": "UNAUTHORIZED"
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-3",
+			"label": "403",
+			"body": {
+				"message": "Access forbidden",
+				"code": "FORBIDDEN"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-4",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-5",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentNumber"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-6",
+			"label": "409 (out of service)",
+			"body": {
+				"code": "Endpoint_out_of_service",
+				"message": "Endpoint_out_of_service"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-7",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 Verifik 的身份核验 API 可基于政府官方数据对委内瑞拉公民进行身份核实。该接口旨在简化您的 KYC（了解您的客户）流程、防范欺诈，并轻松满足合规要求。
 
@@ -41,219 +184,6 @@ Verifik 的身份核验 API 可基于政府官方数据对委内瑞拉公民进�
 通过验证这些信息，您可以确信对接的人员真实存在并持有有效证件，从而显著降低身份冒用与欺诈风险。
 
 ## API 参考
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/ve/cedula
-```
-
-该接口面向**委内瑞拉本国公民**，使用 **CCVE**（*Cédula de Identidad*）证件类别返回身份数据。请将 cédula 号码作为 **`documentNumber`** 传入；API 会查询记录并返回结构化的姓名字段，适用于 **KYC**、客户开通与反欺诈核查。如需核验**外国居民**，请改用 [`GET /v2/ve/foreigner-id`](/identity/venezuela-foreigner-id)（CEVE）。
-
-### 请求头（Headers）
-
-| 名称           | 取值                |
-| -------------- | ------------------- |
-| Accept         | `application/json`  |
-| Authorization  | `Bearer <token>`    |
-
-### 参数（Parameters）
-
-| 名称              | 类型    | 必填 | 描述                                                                                                |
-| ----------------- | ------- | ---- | --------------------------------------------------------------------------------------------------- |
-| `documentNumber`  | string  | 是   | 国民 cédula 号码（CCVE）。无需传 `documentType`，本接口会自动按 **CCVE** 处理。                       |
-
-### 请求（Request）
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ve/cedula", {
-  params: { documentNumber: "10000001" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/ve/cedula");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "documentNumber" => "10000001"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/ve/cedula?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/ve/cedula"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "10000001"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/ve/cedula?documentNumber=10000001"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### 响应（Response）
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "arrayName": [
-      "CARLA",
-      "SARAI",
-      "PULIDO",
-      "RAMIREZ"
-    ],
-    "documentNumber": "30246051",
-    "documentType": "CCVE",
-    "firstName": "CARLA SARAI",
-    "fullName": "CARLA SARAI PULIDO RAMIREZ",
-    "lastName": "PULIDO RAMIREZ"
-  },
-  "signature": {
-    "dateTime": "November 13, 2025 3:52 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "OHZC9"
-}
-```
-
-  </TabItem>
-  <TabItem value="200-optional" label="200（含可选字段）">
-
-```json
-{
-  "data": {
-    "arrayName": [
-      "NEIVIS",
-      "JOSEFINA",
-      "PEREZ",
-      "VARGAS"
-    ],
-    "birthDate": "1998-03-01",
-    "documentNumber": "28055196",
-    "documentType": "CCVE",
-    "firstName": "NEIVIS JOSEFINA",
-    "fullName": "NEIVIS JOSEFINA PEREZ VARGAS",
-    "gender": "FEMENINO",
-    "lastName": "PEREZ VARGAS"
-  },
-  "signature": {
-    "dateTime": "November 13, 2025 8:12 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "GGLIK"
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-  </TabItem>
-  <TabItem value="403" label="403">
-
-```json
-{
-  "message": "Access forbidden",
-  "code": "FORBIDDEN"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber"
-}
-```
-
-  </TabItem>
-  <TabItem value="409-out-of-service" label="409 (out of service)">
-
-```json
-{
-  "code": "Endpoint_out_of_service",
-  "message": "Endpoint_out_of_service"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-    "code": "InternalServerError",
-    "message": "Server error."
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### 备注
 
@@ -291,3 +221,16 @@ func main() {
 
 Verifik 是拉丁美洲领先的身份核验、合规与反欺诈平台。
 我们的 API 自动化 KYC、KYB、AML 与生物识别验证流程，将企业与哥伦比亚、墨西哥、秘鲁、智利、乌拉圭、阿根廷、巴西、委内瑞拉及更多地区的官方数据源相连。
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ve/cedula
+```
+
+- Query params: `documentNumber`
+
+</details>

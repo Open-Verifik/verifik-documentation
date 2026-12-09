@@ -3,66 +3,36 @@
 > Recupera asamblea, parte y detalles de centro de votación para un EPIC (Votante) de 10 caracteres vía la API de Verifik.
 > Canonical docs: https://docs.verifik.co/verifik-es/legal/votacion-eci-epic/
 
-Este endpoint devuelve **dónde vota** el elector: asignación a **asamblea (AC)**, **distrito**, **parte** (sección de votación), **edificio** y datos de ubicación asociados a un **EPIC** válido de **10 caracteres**. Complementa la [API de solo nombres](../epic-eci) cuando necesitas **logística, soporte o comprobación de padrón** por lugar de votación.
-
-## ¿Qué valida esta API?
-
-- **Constituency y sección**: Identificadores de asamblea, número y nombre de parte, número de sección/serie según el origen.
-- **Geografía**: Distrito, estado y vinculación parlamentaria si el origen la expone.
-- **Lugar de votación**: Nombre y dirección del edificio, detalle de sala o habitación cuando aplique.
-- **EPIC**: El cuerpo de la consulta exige un EPIC de **10 caracteres** en `documentNumber`.
-
-## Referencia de la API
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/in/epic/votacion
-```
+**GET** `https://api.verifik.co/v2/in/epic/votacion`
 
-**GET** con `documentType=EPIC` (obligatorio) y `documentNumber` (EPIC de 10 caracteres). La respuesta se orienta a **datos de mesa y ubicación** (no al perfil de nombres de `GET /v2/in/epic`).
+GET con documentType=EPIC (obligatorio) y documentNumber (EPIC de 10 caracteres). La respuesta se orienta a datos de mesa y ubicación (no al perfil de nombres de GET /v2/in/epic).
 
 ### Headers
 
-| Nombre        | Valor              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parámetros
+### Query Parameters
 
-| Nombre            | Tipo   | Requerido | Descripción                                                                 | Ejemplo     |
-| ----------------- | ------ | -------- | --------------------------------------------------------------------------- | ----------- |
-| `documentType`    | string | **Sí**   | Debe ser **`EPIC`**. | `EPIC` |
-| `documentNumber`  | string | **Sí**   | EPIC / Voter ID. **Exactamente 10 caracteres** (alfanumérico).              | `IHM2796746` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Debe ser EPIC. |
+| `documentNumber` | `string` | Yes | — | EPIC / Voter ID. Exactamente 10 caracteres (alfanumérico). Example: `IHM2796746`. |
 
-### Solicitud
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/in/epic/votacion", {
-  params: { documentType: "EPIC", documentNumber: "IHM2796746" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "documentType": "EPIC",
+  "documentNumber": "IHM2796746"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/in/epic/votacion"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "EPIC", "documentNumber": "IHM2796746"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Respuesta
+### Sample Responses
 
 #### 200
 
@@ -126,6 +96,17 @@ print(r.json())
 }
 ```
 
+Este endpoint devuelve **dónde vota** el elector: asignación a **asamblea (AC)**, **distrito**, **parte** (sección de votación), **edificio** y datos de ubicación asociados a un **EPIC** válido de **10 caracteres**. Complementa la [API de solo nombres](../epic-eci) cuando necesitas **logística, soporte o comprobación de padrón** por lugar de votación.
+
+## ¿Qué valida esta API?
+
+- **Constituency y sección**: Identificadores de asamblea, número y nombre de parte, número de sección/serie según el origen.
+- **Geografía**: Distrito, estado y vinculación parlamentaria si el origen la expone.
+- **Lugar de votación**: Nombre y dirección del edificio, detalle de sala o habitación cuando aplique.
+- **EPIC**: El cuerpo de la consulta exige un EPIC de **10 caracteres** en `documentNumber`.
+
+## Referencia de la API
+
 ### Notas
 
 - `documentNumber` debe ser un EPIC de **10 caracteres**; fallos de validación pueden devolver `409`.
@@ -155,3 +136,13 @@ Protege el token de `Authorization` y evita registrar EPICs en analítica públi
 ## Sobre Verifik
 
 Verifik unifica acceso a servicios de identidad y registro a nivel global, con un marco de seguridad coherente para tu stack.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/in/epic/votacion
+```
+
+- Query params: `documentType`, `documentNumber`

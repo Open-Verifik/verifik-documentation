@@ -3,67 +3,38 @@
 > 通过 folio，对照官方学历证书登记册验证墨西哥电子学历证书。
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity/mexico-siged-certificado/
 
-通过 folio，对照官方学历证书登记册验证墨西哥电子学历证书。可选发送 `fullName` 或 `curp`，以确认证书属于该人。两者都发送时，`curp` 优先。不匹配返回 **409** `name_mismatch`。
-
-这是核验证书记录。它本身不能证明身份。CURP 民事记录见 [墨西哥公民（CURP）](/verifik-zh/identity/mexico)。专业执照见 [专业执照](/verifik-zh/identity/mexico-cedula-profesional)。
-
-## API reference
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/mx/siged/certificado
-```
+**GET** `https://api.verifik.co/v2/mx/siged/certificado`
 
-匹配时返回 `folio`、`fullName`、`status`、`certificateType`、`career`、`institution`、`level`、`studyType`、`average`、`averageText`、`periodStart`、`periodEnd`、`registrationDate`、`laborTraining`、`federalEntity` 和 `issueDate`。空字段为 `null`。
+匹配时返回 folio、fullName、status、certificateType、career、institution、level、studyType、average、averageText、periodStart、periodEnd、registrationDate、laborTraining、federalEntity 和 issueDate。空字段为 null。
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `folio` | string | 是 | 印在电子证书上的 folio。4–64 个字符。 | `SIGED10000001` |
-| `fullName` | string | 否 | 预期全名。不匹配则返回 409 `name_mismatch`。同时发送 `curp` 时忽略此项。3–160 个字符。 | `Ana Lopez Ruiz` |
-| `curp` | string | 否 | 该人的 CURP。发送后优先于 `fullName`。17–18 个字符。 | `LOPE900501HDFGRN01` |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `folio` | `string` | Yes | — | 印在电子证书上的 folio。4–64 个字符。 Example: `SIGED10000001`. |
+| `fullName` | `string` | No | — | 预期全名。不匹配则返回 409 name_mismatch。同时发送 curp 时忽略此项。3–160 个字符。 Example: `Ana Lopez Ruiz`. |
+| `curp` | `string` | No | — | 该人的 CURP。发送后优先于 fullName。17–18 个字符。 Example: `LOPE900501HDFGRN01`. |
 
-### Request
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/siged/certificado", {
-  params: {
-    folio: "SIGED10000001",
-    fullName: "Ana Lopez Ruiz",
-  },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "folio": "SIGED10000001",
+  "fullName": "Ana Lopez Ruiz",
+  "curp": "LOPE900501HDFGRN01"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/siged/certificado"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"folio": "SIGED10000001", "fullName": "Ana Lopez Ruiz"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-按 CURP 核验持有人时，发送 `folio` 和 `curp`，并省略 `fullName`。
-
-### Response
+### Sample Responses
 
 #### 200
 
@@ -132,6 +103,12 @@ print(r.json())
 }
 ```
 
+通过 folio，对照官方学历证书登记册验证墨西哥电子学历证书。可选发送 `fullName` 或 `curp`，以确认证书属于该人。两者都发送时，`curp` 优先。不匹配返回 **409** `name_mismatch`。
+
+这是核验证书记录。它本身不能证明身份。CURP 民事记录见 [墨西哥公民（CURP）](/verifik-zh/identity/mexico)。专业执照见 [专业执照](/verifik-zh/identity/mexico-cedula-profesional)。
+
+## API reference
+
 ### Notes
 
 - `folio` 为必填。`fullName` 和 `curp` 是可选的持有人核验。两者都发送时使用 `curp`，并忽略 `fullName`。
@@ -144,3 +121,13 @@ print(r.json())
 - 缺少 `folio` 时返回 **409** `MissingParameter`。
 - 无法连接登记册时，响应为 **409** `Endpoint_out_of_service`。请稍后重试。
 - 相关：[墨西哥公民（CURP）](/verifik-zh/identity/mexico)、[专业执照](/verifik-zh/identity/mexico-cedula-profesional)、[卫生从业人员执照](/verifik-zh/identity/mexico-health-worker)。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/siged/certificado
+```
+
+- Query params: `folio`, `fullName`, `curp`

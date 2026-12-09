@@ -3,6 +3,7 @@ id: colombian-citizen-by-name
 title: Colombie — Recherche de citoyen par nom (SCCRC)
 description: Recherche inverse des actes de naissance civils colombiens par noms, sexe et date de naissance via GET /v2/co/cedula/by-name (Registraduría SCCRC).
 slug: /identity-validation/colombia/colombian-citizen-by-name
+hide_table_of_contents: true
 keywords:
   - v2/co/cedula/by-name
   - /v2/co/cedula/by-name
@@ -18,6 +19,9 @@ keywords:
   - registraduria sccrc by name
 ---
 
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 export const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "TechArticle",
@@ -32,12 +36,134 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # Colombie — Recherche de citoyen par nom (SCCRC)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/cedula/by-name"
+	title="Colombie — Recherche de citoyen par nom (SCCRC)"
+	summary="Utilisez cet endpoint lorsque vous devez trouver des candidats du registre de naissance par nom. La même intégration est disponible en POST avec un corps JSON. GET utilise des paramètres de requête comme indiqué ci-dessous."
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "primerNombre",
+			"type": "string",
+			"required": true,
+			"description": "Premier prénom",
+			"example": "MARIA"
+		},
+		{
+			"name": "primerApellido",
+			"type": "string",
+			"required": true,
+			"description": "Premier nom de famille",
+			"example": "LOPEZ"
+		},
+		{
+			"name": "sexo",
+			"type": "string",
+			"required": true,
+			"description": "Sexe tel qu’enregistré. Autorisés : MASCULINO, FEMENINO (aussi M / F)",
+			"example": "FEMENINO"
+		},
+		{
+			"name": "fecha",
+			"type": "string",
+			"required": true,
+			"description": "Date de naissance au format DD/MM/YYYY",
+			"example": "15/03/1990"
+		},
+		{
+			"name": "segundoNombre",
+			"type": "string",
+			"required": false,
+			"description": "Deuxième prénom",
+			"example": "ELENA"
+		},
+		{
+			"name": "segundoApellido",
+			"type": "string",
+			"required": false,
+			"description": "Deuxième nom de famille",
+			"example": "GARCIA"
+		}
+	]}
+	sampleQuery={{"primerNombre":"MARIA","primerApellido":"LOPEZ","sexo":"FEMENINO","fecha":"15/03/1990","segundoNombre":"ELENA","segundoApellido":"GARCIA"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"matches": [
+						{
+							"documentType": "CC",
+							"documentNumber": "10000001",
+							"firstName": "MARIA ELENA",
+							"lastName": "LOPEZ GARCIA",
+							"fullName": "MARIA ELENA LOPEZ GARCIA",
+							"arrayName": [
+								"MARIA",
+								"ELENA",
+								"LOPEZ",
+								"GARCIA"
+							],
+							"sexo": "FEMENINO",
+							"serial": "0031010001",
+							"oficina": "NOTARIA UNICA - BOGOTA D.C.",
+							"expeditionPlace": "NOTARIA UNICA - BOGOTA D.C.",
+							"fecha": "15/03/1990",
+							"dateOfBirth": "15/03/1990",
+							"recordType": "REGISTRO CIVIL DE NACIMIENTO"
+						}
+					],
+					"recordType": "REGISTRO CIVIL DE NACIMIENTO"
+				},
+				"signature": {
+					"dateTime": "July 20, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing primerNombre"
+			}
+		}
+	]}
+/>
 
 Interrogez le registre civil de naissance (**SCCRC**) de la **Registraduría Nacional del Estado Civil** à l’aide des **noms**, du **sexe** et de la **date de naissance**. Contrairement à [citoyen colombien par document](/identity-validation/colombia/colombian-citizen), cet endpoint est une **recherche inverse** et peut renvoyer **plusieurs correspondances**.
 
@@ -52,135 +178,6 @@ Utilisez-le lorsque vous connaissez des attributs d’identité personnelle mais
 - **`oficina`** / **`expeditionPlace`**, **`fecha`** / **`dateOfBirth`** — lorsque l’enrichissement Detalle est disponible
 - **`recordType`** — `REGISTRO CIVIL DE NACIMIENTO`
 - Un wrapper de réponse Verifik **signé**
-
-## Référence API
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v2/co/cedula/by-name
-```
-
-Utilisez cet endpoint lorsque vous devez **trouver des candidats du registre de naissance par nom**. La même intégration est disponible en **`POST`** avec un corps JSON. **`GET`** utilise des **paramètres de requête** comme indiqué ci-dessous.
-
-### Headers
-
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Parameters
-
-| name | type | required | description | Examples |
-| --- | --- | --- | --- | --- |
-| `primerNombre` | string | yes | Premier prénom | `MARIA` |
-| `primerApellido` | string | yes | Premier nom de famille | `LOPEZ` |
-| `sexo` | string | yes | Sexe tel qu’enregistré. Autorisés : `MASCULINO`, `FEMENINO` (aussi `M` / `F`) | `FEMENINO` |
-| `fecha` | string | yes | Date de naissance au format **`DD/MM/YYYY`** | `15/03/1990` |
-| `segundoNombre` | string | no | Deuxième prénom | `ELENA` |
-| `segundoApellido` | string | no | Deuxième nom de famille | `GARCIA` |
-
-### Request
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/cedula/by-name", {
-	params: {
-		primerNombre: "MARIA",
-		primerApellido: "LOPEZ",
-		sexo: "FEMENINO",
-		fecha: "15/03/1990",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/cedula/by-name"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {
-	"primerNombre": "MARIA",
-	"primerApellido": "LOPEZ",
-	"sexo": "FEMENINO",
-	"fecha": "15/03/1990",
-}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-	"data": {
-		"matches": [
-			{
-				"documentType": "CC",
-				"documentNumber": "10000001",
-				"firstName": "MARIA ELENA",
-				"lastName": "LOPEZ GARCIA",
-				"fullName": "MARIA ELENA LOPEZ GARCIA",
-				"arrayName": ["MARIA", "ELENA", "LOPEZ", "GARCIA"],
-				"sexo": "FEMENINO",
-				"serial": "0031010001",
-				"oficina": "NOTARIA UNICA - BOGOTA D.C.",
-				"expeditionPlace": "NOTARIA UNICA - BOGOTA D.C.",
-				"fecha": "15/03/1990",
-				"dateOfBirth": "15/03/1990",
-				"recordType": "REGISTRO CIVIL DE NACIMIENTO"
-			}
-		],
-		"recordType": "REGISTRO CIVIL DE NACIMIENTO"
-	},
-	"signature": {
-		"dateTime": "July 20, 2026 12:00 PM",
-		"message": "Certified by Verifik.co"
-	}
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "missing primerNombre"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ## Fonctionnalités
 
@@ -202,3 +199,16 @@ print(r.json())
 - **Sandbox :** les requêtes par nom correspondent à des profils fixes avec les numéros de document **`10000001`–`10000010`**. Valeurs d’exemple par défaut : `MARIA` / `LOPEZ` / `FEMENINO` / `15/03/1990`.
 - Des problèmes temporaires de disponibilité de la source peuvent apparaître en **409** (`Endpoint_out_of_service`).
 - Voir aussi : [Citoyen colombien par document](/identity-validation/colombia/colombian-citizen), [Registre civil par serial](/identity/colombia-registraduria-serial), [Registre civil de mariage](/identity/colombia-registraduria-matrimonio).
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/cedula/by-name
+```
+
+- Query params: `primerNombre`, `primerApellido`, `sexo`, `fecha`, `segundoNombre`, `segundoApellido`
+
+</details>

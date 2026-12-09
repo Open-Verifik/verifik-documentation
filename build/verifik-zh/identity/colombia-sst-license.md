@@ -3,104 +3,35 @@
 > 按身份号码读取哥伦比亚职业安全卫生执照和技术证。
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity/colombia-sst-license/
 
-**SST 执照**查询读取哥伦比亚身份号码对应的职业安全执照和技术施用证。`documentNumber` 必填。命中时列出每张证的类型、决议或证件号以及签发日期。
-
-## 调用返回的内容
-
-- 带 `licenseType`、决议或证件号和 `issueDate` 的 `licenses[]`
-- `totalLicenses`
-- `status` 与 `isRegistered`
-
-## 使用场景
-
-- 承包商进场前核验 SST 执照。
-- 同时查看自然人执照和技术证。
-- 把决议号留在供应商档案里。
-
----
-
-## API 参考
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/co/sst/licencia
-```
+**GET** `https://api.verifik.co/v2/co/sst/licencia`
 
-响应包含 `fullName`、`profession`、`totalLicenses` 和 `licenses`。既无执照也无技术证时为 404 `NotFound`。
+响应包含 fullName、profession、totalLicenses 和 licenses。既无执照也无技术证时为 404 NotFound。
 
 ### Headers
 
-| 名称 | 值 | 说明 |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | 请求格式 |
-| Accept | `application/json` | 响应格式 |
-| Authorization | `Bearer <token>` | 客户端 JWT |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| 名称 | 类型 | 必填 | 示例 | 说明 |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | string | **是** | `52111222` | 用于读取 SST 执照和技术证的哥伦比亚身份号码，5 到 15 个字符。 |
+| `documentNumber` | `string` | Yes | — | 用于读取 SST 执照和技术证的哥伦比亚身份号码，5 到 15 个字符。 Example: `52111222`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/sst/licencia",
-  params: {
-    documentNumber: "52111222",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "documentNumber": "52111222"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/sst/licencia"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "documentNumber": "52111222",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/sst/licencia?documentNumber=52111222" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200（找到记录）
 
@@ -158,7 +89,23 @@ curl -X GET "https://api.verifik.co/v2/co/sst/licencia?documentNumber=52111222" 
 }
 ```
 
+**SST 执照**查询读取哥伦比亚身份号码对应的职业安全执照和技术施用证。`documentNumber` 必填。命中时列出每张证的类型、决议或证件号以及签发日期。
+
+## 调用返回的内容
+
+- 带 `licenseType`、决议或证件号和 `issueDate` 的 `licenses[]`
+- `totalLicenses`
+- `status` 与 `isRegistered`
+
+## 使用场景
+
+- 承包商进场前核验 SST 执照。
+- 同时查看自然人执照和技术证。
+- 把决议号留在供应商档案里。
+
 ---
+
+## API 参考
 
 ### 说明
 
@@ -180,3 +127,13 @@ curl -X GET "https://api.verifik.co/v2/co/sst/licencia?documentNumber=52111222" 
 | 未知的值 | `documentNumber: "000000000"` | 两个数据源都没有记录时为 404 NotFound。 |
 
 401 when the bearer token is missing or rejected.
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/sst/licencia
+```
+
+- Query params: `documentNumber`

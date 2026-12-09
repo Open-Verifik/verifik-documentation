@@ -4,6 +4,7 @@ title: "Colombie — PEP responsables de partis politiques"
 description: "Filtrez les responsables des partis politiques de Colombie."
 sidebar_label: "Colombie — PEP responsables de partis politiques"
 slug: "/background-check/colombia-pep-political-parties"
+hide_table_of_contents: true
 keywords:
   - "v2/co/pep/partidos-politicos"
   - "/v2/co/pep/partidos-politicos"
@@ -13,10 +14,127 @@ keywords:
   - "colombia_api_pep_partidos_politicos"
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Colombie — PEP responsables de partis politiques
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/co/pep/partidos-politicos"
+	title="Colombie — PEP responsables de partis politiques"
+	summary="Une correspondance met isPEP à true. Une personne simplement absente de cet annuaire est un HTTP 200 avec isPEP à false et matches vide. Ce n'est pas un 404."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": "Format de la requête"
+		},
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": "Format de la réponse"
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <votretoken>",
+			"required": true,
+			"description": "JWT client"
+		}
+	]}
+	queryParams={[
+		{
+			"name": "fullName",
+			"type": "string",
+			"required": "conditional",
+			"description": "Nom. Il suffit seul. partyName, entityName ou country sont aussi acceptés quand l'annuaire les a.",
+			"example": "MARIA LOPEZ"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": "conditional",
+			"description": "Identifiant de 4 à 30 caractères.",
+			"example": "80123456"
+		},
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": false,
+			"description": "Facultatif : CC, NIT, CE, PAS, TI, CD.",
+			"example": "CC"
+		}
+	]}
+	sampleQuery={{"fullName":"MARIA LOPEZ","documentNumber":"80123456","documentType":"CC"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 (Enregistrement trouvé)",
+			"body": {
+				"data": {
+					"fullName": "MARIA LOPEZ",
+					"documentNumber": "80123456",
+					"isPEP": true,
+					"matches": [
+						{
+							"fullName": "MARIA LOPEZ"
+						}
+					]
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409 (Paramètre manquant)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "At least one search parameter (documentNumber, fullName, partyName, entityName, or country) must be provided."
+			}
+		},
+		{
+			"status": 200,
+			"id": "200-2",
+			"label": "200 (Sans correspondance)",
+			"body": {
+				"data": {
+					"fullName": "CLEAN NAME",
+					"isPEP": false,
+					"matches": []
+				},
+				"signature": {
+					"dateTime": "November 27, 2026 12:00 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-3",
+			"label": "401 (Non autorisé)",
+			"body": {
+				"code": "UNAUTHORIZED",
+				"message": "Authentication required"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-4",
+			"label": "500 (Source indisponible)",
+			"body": {
+				"code": "InternalServerError",
+				"message": "The official source is temporarily unavailable. Please retry shortly."
+			}
+		}
+	]}
+/>
 
 Filtrez les responsables des partis politiques de Colombie.
 
@@ -36,169 +154,6 @@ Filtrez les responsables des partis politiques de Colombie.
 ---
 
 ## Référence de l'API
-
-### Endpoint
-
-```http
-GET https://api.verifik.co/v2/co/pep/partidos-politicos
-```
-
-Une correspondance met `isPEP` à true. Une personne simplement absente de cet annuaire est un HTTP 200 avec `isPEP` à false et `matches` vide. Ce n'est pas un 404.
-
-### Headers
-
-| Nom | Valeur | Description |
-| :--- | :--- | :--- |
-| Content-Type | `application/json` | Format de la requête |
-| Accept | `application/json` | Format de la réponse |
-| Authorization | `Bearer <votre_token>` | JWT client |
-
-### Parameters
-
-| Nom | Type | Requis | Exemple | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `fullName` | string | **Conditionnel** | `MARIA LOPEZ` | Nom. Il suffit seul. `partyName`, `entityName` ou `country` sont aussi acceptés quand l'annuaire les a. |
-| `documentNumber` | string | **Conditionnel** | `80123456` | Identifiant de 4 à 30 caractères. |
-| `documentType` | string | Non | `CC` | Facultatif : `CC`, `NIT`, `CE`, `PAS`, `TI`, `CD`. |
-
----
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="Node.js / JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/co/pep/partidos-politicos",
-  params: {
-    fullName: "MARIA LOPEZ",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/co/pep/partidos-politicos"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "fullName": "MARIA LOPEZ",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-</TabItem>
-<TabItem value="curl" label="cURL">
-
-```bash
-curl -X GET "https://api.verifik.co/v2/co/pep/partidos-politicos?fullName=MARIA%20LOPEZ" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
-</TabItem>
-</Tabs>
-
----
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200 (Enregistrement trouvé)">
-
-```json
-{
-  "data": {
-    "fullName": "MARIA LOPEZ",
-    "documentNumber": "80123456",
-    "isPEP": true,
-    "matches": [
-      {
-        "fullName": "MARIA LOPEZ"
-      }
-    ]
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="409" label="409 (Paramètre manquant)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "At least one search parameter (documentNumber, fullName, partyName, entityName, or country) must be provided."
-}
-```
-
-</TabItem>
-<TabItem value="200-miss" label="200 (Sans correspondance)">
-
-```json
-{
-  "data": {
-    "fullName": "CLEAN NAME",
-    "isPEP": false,
-    "matches": []
-  },
-  "signature": {
-    "dateTime": "November 27, 2026 12:00 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="401" label="401 (Non autorisé)">
-
-```json
-{
-  "code": "UNAUTHORIZED",
-  "message": "Authentication required"
-}
-```
-
-</TabItem>
-<TabItem value="500" label="500 (Source indisponible)">
-
-```json
-{
-  "code": "InternalServerError",
-  "message": "The official source is temporarily unavailable. Please retry shortly."
-}
-```
-
-</TabItem>
-</Tabs>
-
----
 
 ### Notes
 
@@ -220,3 +175,16 @@ curl -X GET "https://api.verifik.co/v2/co/pep/partidos-politicos?fullName=MARIA%
 | Valeur inconnue | `fullName: "CLEAN NAME"` | 200 avec isPEP à false. L'absence nette n'est pas un 404. |
 
 401 when the bearer token is missing or rejected.
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/pep/partidos-politicos
+```
+
+- Query params: `fullName`, `documentNumber`, `documentType`
+
+</details>

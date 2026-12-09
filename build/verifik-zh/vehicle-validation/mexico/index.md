@@ -5,49 +5,34 @@
 
 ### Endpoint
 
-```
-https://api.verifik.co/v2/mx/vehiculo/placa
-```
+**GET** `https://api.verifik.co/v2/mx/vehiculo/placa`
 
 The Vehicle Information service provides detailed information about a vehicle in Mexico based on its license plate number. This service specifically returns information about a vehicle's make, model, year, VIN, and other related details.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
 ### Query Parameters
 
-| Name   | Type   | Required? | Description                                    | Example      |
-| ------ | ------ | --------- | ---------------------------------------------- | ------------ |
-| plate  | String | True      | Vehicle license plate to consult.             | `ABC1234`    |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `String` | Yes | — | Vehicle license plate to consult. Example: `ABC1234`. |
 
-### Request
+### Example Query
 
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/mx/vehiculo/placa',
-  params: {plate: 'ABC1234'},
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "plate": "ABC1234"
 }
 ```
 
-### Response
+### Sample Responses
+
+#### 200
 
 ```json
 {
@@ -70,7 +55,7 @@ try {
 }
 ```
 
-### Error Responses
+#### 400
 
 ```json
 {
@@ -87,3 +72,13 @@ try {
 - **Fleet Management**: Track company vehicle information
 - **Law Enforcement**: Verify vehicle registration and ownership
 - **Due Diligence**: Verify vehicle information for transactions
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/vehiculo/placa
+```
+
+- Query params: `plate`

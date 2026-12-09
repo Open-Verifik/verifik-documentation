@@ -3,72 +3,36 @@
 > 核验哥伦比亚企业在 DIAN 的税务登记状态。GET /v2/co/company/dian。
 > Canonical docs: https://docs.verifik.co/verifik-zh/business-validation/colombia/colombian-company-dian-verification/
 
-Verifik DIAN 税务核验 API 通过官方政府数据确认哥伦比亚企业的 **税务登记状态**，用于 KYB（Know Your Business）、防欺诈与合规流程。
+### Endpoint
 
-## 本接口核验什么？
+**GET** `https://api.verifik.co/v2/co/company/dian`
 
-对接 DIAN（*Dirección de Impuestos y Aduanas Nacionales*）官方记录：
+应用域名：GET https://verifik.app/v2/co/company/dian
 
-- **企业名称与 NIT**：支持 *Número de Identificación Tributaria*（NIT）
-- **税务状态**：返回企业在 DIAN 的登记状态
-- **信息匹配**：确认企业信息与 NIT 一致，并验证有效税务义务
+### Headers
 
-## API 参考
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 端点
+### Query Parameters
 
-```
-GET https://api.verifik.co/v2/co/company/dian
-```
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 必须为 NIT。 |
+| `documentNumber` | `string` | Yes | — | 税号 (NIT)。服务端去除空格；可含或省略校验位。API 校验最少 5 个字符。 Example: `901708460`. |
 
-应用域名：`GET https://verifik.app/v2/co/company/dian`
+### Example Query
 
-### 请求头
-
-| 名称 | 值 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### 参数
-
-| 名称 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| `documentType` | string | 是 | 必须为 **`NIT`**。 |
-| `documentNumber` | string | 是 | 税号 (NIT)。服务端去除空格；可含或省略校验位。API 校验最少 **5** 个字符。 |
-
-### 请求
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/company/dian", {
-  params: { documentType: "NIT", documentNumber: "901708460" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
+```json
+{
+  "documentType": "NIT",
+  "documentNumber": "901708460"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/company/dian"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "NIT", "documentNumber": "901708460"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### 响应
-
-成功时 (200) 可能返回两类响应：
-
-1. **企业响应**：标准企业信息
-2. **自然人响应**：当 NIT 属于 DIAN 登记的 *persona natural*（自然人）时，响应包含 Verifik 内部分拆的姓名字段
+### Sample Responses
 
 #### 200 - 企业
 
@@ -121,8 +85,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -134,30 +98,40 @@ print(r.json())
   "message": "documentType must be one of: [NIT]"
 }
 ```
+
+#### 409 (2)
+
 ```json
 {
   "code": "MissingParameter",
   "message": "missing documentNumber\n"
 }
 ```
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n"
-}
-```
 
-#### 500
+Verifik DIAN 税务核验 API 通过官方政府数据确认哥伦比亚企业的 **税务登记状态**，用于 KYB（Know Your Business）、防欺诈与合规流程。
 
-```json
-{
-  "code": "InternalServerError",
-  "message": "Server error."
-}
-```
+## 本接口核验什么？
+
+对接 DIAN（*Dirección de Impuestos y Aduanas Nacionales*）官方记录：
+
+- **企业名称与 NIT**：支持 *Número de Identificación Tributaria*（NIT）
+- **税务状态**：返回企业在 DIAN 的登记状态
+- **信息匹配**：确认企业信息与 NIT 一致，并验证有效税务义务
+
+## API 参考
 
 ### 说明
 
 - 仅 **`GET` 查询**，无请求体。JSON 响应请用 **`Accept`**（非 `Content-Type`）。
 - 请使用有效 NIT 字符串；集成按 DIAN 返回处理格式与校验位。
 - **自然人姓名拆分**：当响应为 *persona natural* 时，Verifik 会将 `nombreRazon` 拆分为 `firstName`、`lastName`、`fullName`、`arrayName`；因源数据为单字段，拆分可能不完全准确。`nombreRazon` 始终保留 DIAN 原始值。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/company/dian
+```
+
+- Query params: `documentType`, `documentNumber`

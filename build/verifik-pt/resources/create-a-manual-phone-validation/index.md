@@ -1,27 +1,35 @@
 # Criar uma Validação de Telefone Manual
 
 > Envie um OTP independente por SMS ou WhatsApp sem um projeto (Smart Tools / API)
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/create-a-manual-phone-validation/
+
 ### Endpoint
 
-```
-POST https://api.verifik.co/v2/phone-validations/manual
-```
+**POST** `https://api.verifik.co/v2/phone-validations/manual`
 
-Cria uma Validação de Telefone **independente** e envia um OTP por SMS ou WhatsApp. Não é necessário `project` ou `projectFlow`. Este é o mesmo endpoint usado por **Smart Tools → WhatsApp / SMS Messages**.
-
-Após um envio bem-sucedido, continue com [Validar uma Validação de Telefone](/verifik-pt/resources/validate-a-phone-validation).
-
-> **INFO: Cobrança**
-Os créditos são verificados **antes** do envio da mensagem, usando os preços de SMS/WhatsApp por país. Você é cobrado apenas quando o OTP é realmente entregue (`sent: true`).
+Cria uma Validação de Telefone independente e envia um OTP por SMS ou WhatsApp. Não é necessário project ou projectFlow. Este é o mesmo endpoint usado por Smart Tools → WhatsApp / SMS Messages.
 
 ### Headers
 
-| Name | Value |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer {YOUR_ACCESS_TOKEN}` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer {YOURACCESSTOKEN}` | Yes |
+
+### Example Request Body
+
+```json
+{
+  "phone": "3001234567",
+  "countryCode": "+57",
+  "phoneGateway": "whatsapp",
+  "title": "Company ABC",
+  "language": "en"
+}
+```
+
+> **INFO: Cobrança**
+Os créditos são verificados **antes** do envio da mensagem, usando os preços de SMS/WhatsApp por país. Você é cobrado apenas quando o OTP é realmente entregue (`sent: true`).
 
 ### Parâmetros do body
 
@@ -52,95 +60,6 @@ Os créditos são verificados **antes** do envio da mensagem, usando os preços 
   "language": "es",
   "whatsappTemplate": "flow2"
 }
-```
-
-### Exemplos de requisição
-
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/phone-validations/manual" \
-  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "phone": "3001234567",
-    "countryCode": "+57",
-    "phoneGateway": "whatsapp",
-    "title": "Company ABC",
-    "language": "en"
-  }'
-```
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.post(
-  "https://api.verifik.co/v2/phone-validations/manual",
-  {
-    phone: "3001234567",
-    countryCode: "+57",
-    phoneGateway: "whatsapp",
-    title: "Company ABC",
-    language: "en",
-  },
-  {
-    headers: {
-      Authorization: "Bearer YOUR_ACCESS_TOKEN",
-      "Content-Type": "application/json",
-    },
-  }
-);
-
-console.log(data);
-```
-
-#### Python
-
-```python
-import requests
-
-response = requests.post(
-    "https://api.verifik.co/v2/phone-validations/manual",
-    headers={
-        "Authorization": "Bearer YOUR_ACCESS_TOKEN",
-        "Content-Type": "application/json",
-    },
-    json={
-        "phone": "3001234567",
-        "countryCode": "+57",
-        "phoneGateway": "whatsapp",
-        "title": "Company ABC",
-        "language": "en",
-    },
-)
-
-print(response.json())
-```
-
-#### PHP
-
-```php
-<?php
-
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('POST', 'https://api.verifik.co/v2/phone-validations/manual', [
-  'headers' => [
-    'Authorization' => 'Bearer YOUR_ACCESS_TOKEN',
-    'Content-Type' => 'application/json',
-  ],
-  'json' => [
-    'phone' => '3001234567',
-    'countryCode' => '+57',
-    'phoneGateway' => 'whatsapp',
-    'title' => 'Company ABC',
-    'language' => 'en',
-  ],
-]);
-
-echo $response->getBody();
 ```
 
 ### Resposta de sucesso
@@ -193,3 +112,11 @@ Mostre o destino como **`countryCode` + `phone` nacional** (ex.: `+57 3001234567
 ### Próximo passo
 
 Verifique o código com [`PUT /v2/phone-validations`](/verifik-pt/resources/validate-a-phone-validation).
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/phone-validations/manual
+```

@@ -3,108 +3,39 @@
 > Screen foreign heads of state, cabinet ministers, and central bankers worldwide via the official Chiefs of State directory for Politically Exposed Persons (PEP) compliance.
 > Canonical docs: https://docs.verifik.co/verifik-ko/background-check/international/cia-world-leaders/
 
-Under **FATF Recommendation 12**, financial institutions, fintechs, and regulated entities must identify foreign **Politically Exposed Persons (PEPs)**, their immediate family members, and close associates.
-
-The **Central Intelligence Agency (CIA) Chiefs of State and Cabinet Members of Foreign Governments** directory provides authoritative global intelligence on senior governmental leadership across more than 190 nations, indexing heads of state, prime ministers, cabinet ministers, central bank governors, and diplomatic leaders.
-
----
-
-## API Reference
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/cia-world-leaders
-```
+**GET** `https://api.verifik.co/v2/cia-world-leaders`
+
+Screen foreign heads of state, cabinet ministers, and central bankers worldwide via the official Chiefs of State directory for Politically Exposed Persons (PEP) compliance.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Parameter | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `fullName` | string | **Conditional** | Full name of the subject to search (e.g., `GUSTAVO PETRO`). |
-| `documentNumber` | string | **Conditional** | Document number. When provided with `documentType`, Verifik resolves the citizen name prior to screening. |
-| `documentType` | string | No | Document type (e.g., `CC`, `PAS`). |
-| `country` | string | No | Filter by country name or ISO-2 code (e.g., `Colombia`, `CO`). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `fullName` | `string` | Conditional | — | Full name of the subject to search (e.g., GUSTAVO PETRO). |
+| `documentNumber` | `string` | Conditional | — | Document number. When provided with documentType, Verifik resolves the citizen name prior to screening. |
+| `documentType` | `string` | No | — | Document type (e.g., CC, PAS). |
+| `country` | `string` | No | — | Filter by country name or ISO-2 code (e.g., Colombia, CO). |
 
-### Use Cases
+### Example Query
 
-- **Foreign PEP Screening:** Identify high-risk government figures during customer onboarding to apply Enhanced Due Diligence (EDD) measures.
-- **Cross-Border Banking & Wealth Management:** Detect sovereign wealth managers, finance ministers, and central bank leadership in international transactions.
-- **Anti-Corruption Compliance (FCPA & UK Bribery Act):** Mitigate risk when interacting with state-owned enterprises (SOEs) and foreign government officials.
-
----
-
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/cia-world-leaders",
-  params: {
-    fullName: "GUSTAVO PETRO",
-    country: "Colombia",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "fullName": "GUSTAVO PETRO",
+  "country": "Colombia"
 }
 ```
 
-#### Python
-
-```python
-import http.client
-import urllib.parse
-import json
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-params = urllib.parse.urlencode({
-    "fullName": "GUSTAVO PETRO",
-    "country": "Colombia"
-})
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>"
-}
-
-conn.request("GET", f"/v2/cia-world-leaders?{params}", headers=headers)
-res = conn.getresponse()
-data = res.read()
-
-print(json.loads(data.decode("utf-8")))
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/cia-world-leaders?fullName=GUSTAVO%20PETRO&country=Colombia" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (PEP Detected)
 
@@ -161,6 +92,20 @@ curl -X GET "https://api.verifik.co/v2/cia-world-leaders?fullName=GUSTAVO%20PETR
 }
 ```
 
+Under **FATF Recommendation 12**, financial institutions, fintechs, and regulated entities must identify foreign **Politically Exposed Persons (PEPs)**, their immediate family members, and close associates.
+
+The **Central Intelligence Agency (CIA) Chiefs of State and Cabinet Members of Foreign Governments** directory provides authoritative global intelligence on senior governmental leadership across more than 190 nations, indexing heads of state, prime ministers, cabinet ministers, central bank governors, and diplomatic leaders.
+
+---
+
+## API Reference
+
+### Use Cases
+
+- **Foreign PEP Screening:** Identify high-risk government figures during customer onboarding to apply Enhanced Due Diligence (EDD) measures.
+- **Cross-Border Banking & Wealth Management:** Detect sovereign wealth managers, finance ministers, and central bank leadership in international transactions.
+- **Anti-Corruption Compliance (FCPA & UK Bribery Act):** Mitigate risk when interacting with state-owned enterprises (SOEs) and foreign government officials.
+
 ---
 
 ## Sandbox Probes
@@ -169,3 +114,13 @@ curl -X GET "https://api.verifik.co/v2/cia-world-leaders?fullName=GUSTAVO%20PETR
 | :--- | :--- | :--- |
 | `GUSTAVO PETRO` | `Colombia` | Foreign PEP Match (`foundInWorldLeaders: true`, Title: "President"). |
 | `JOHN DOE` | Any | Clean record (`foundInWorldLeaders: false`). |
+
+일반 텍스트 Markdown 레퍼런스
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cia-world-leaders
+```
+
+- Query params: `fullName`, `documentNumber`, `documentType`, `country`

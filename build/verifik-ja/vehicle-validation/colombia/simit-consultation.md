@@ -3,61 +3,36 @@
 > SIMIT の包括的データ照会サービス。
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/simit-consultation/
 
-SIMIT 照会サービスは、コロンビアの車両および運転者に関する包括的な交通違反情報へのアクセスを提供します。
+### Endpoint
 
-### エンドポイント
+**GET** `https://api.verifik.co/v2/co/simit/consultar`
 
-```
-https://api.verifik.co/v2/co/simit/consultar
-```
+SIMIT の包括的データ照会サービス。
 
-### ヘッダー
+### Headers
 
-| 名前 | 値 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### パラメーター
+### Query Parameters
 
-| 名前 | 型 | 必須 | 説明 |
-| --- | --- | --- | --- |
-| `documentType` | string | はい | 文書タイプ。許可される値: `CC`, `PA`, `CE`, `TI`, `RC`, `NIT`。                              |
-| `documentNumber` | string | はい | 照会する文書番号。スペースやドットを含めずに入力してください。                                |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | 文書タイプ。許可される値: CC, PA, CE, TI, RC, NIT。 |
+| `documentNumber` | `string` | Yes | — | 照会する文書番号。スペースやドットを含めずに入力してください。 Example: `123456789`. |
 
-### リクエスト
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/simit/consultar", {
-  params: {
-    documentType: "CC",
-    documentNumber: "123456789"
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/simit/consultar"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200
 
@@ -121,7 +96,10 @@ print(r.json())
         "totalAcuerdosPagar": 11,
         "cantAcuerdosPagar": 0
       },
-      "signature": {"message": "Certified by Verifik.co", "dateTime": "August 31, 2022 4:16 PM"}
+      "signature": {
+        "message": "Certified by Verifik.co",
+        "dateTime": "August 31, 2022 4:16 PM"
+      }
     }
   }
 }
@@ -131,8 +109,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -145,6 +123,8 @@ print(r.json())
 }
 ```
 
+SIMIT 照会サービスは、コロンビアの車両および運転者に関する包括的な交通違反情報へのアクセスを提供します。
+
 ### 注意事項
 
 - 本サービスは、罰金、講習、分割払い合意を含む、対象者の SIMIT データ全体を提供する包括的なサービスです。
@@ -152,3 +132,13 @@ print(r.json())
 - "Cursos" は、対象者が受講した交通教育講習を示します。
 - "AcuerdosPago" は、未払いの罰金に対する分割払い合意を表示します。
 - 金額はコロンビアペソ（COP）で表示されます。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/simit/consultar
+```
+
+- Query params: `documentType`, `documentNumber`

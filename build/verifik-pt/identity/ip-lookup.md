@@ -1,59 +1,36 @@
 # 🌐 Geolocalização IP
 
 > Geolocalize um endereço IPv4/IPv6 via GET /v2/ip-lookup.
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/identity/ip-lookup/
+
 ### Endpoint
 
-```
-https://api.verifik.co/v2/ip-lookup
-```
+**GET** `https://api.verifik.co/v2/ip-lookup`
 
-Este serviço geolocaliza um endereço **IPv4 ou IPv6** e retorna país, região, cidade, ISP/ASN, coordenadas e fuso horário. Use para **detecção de fraude**, **controle de acesso** e **pontuação de risco**.
+Este serviço geolocaliza um endereço IPv4 ou IPv6 e retorna país, região, cidade, ISP/ASN, coordenadas e fuso horário. Use para detecção de fraude, controle de acesso e pontuação de risco.
 
-### Cabeçalhos
+### Headers
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parâmetros
+### Query Parameters
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `ip` | string | Yes | Endereço IPv4 ou IPv6. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `ip` | `string` | Yes | — | Endereço IPv4 ou IPv6. Example: `8.8.8.8`. |
 
-### Requisição
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ip-lookup", {
-  params: { ip: "8.8.8.8" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "ip": "8.8.8.8"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/ip-lookup"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"ip": "8.8.8.8"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### Resposta
+### Sample Responses
 
 #### 200
 
@@ -65,16 +42,31 @@ print(r.json())
     "city": "Mountain View",
     "isp": "Google LLC"
   },
-  "signature": { "message": "Certified by Verifik.co" }
+  "signature": {
+    "message": "Certified by Verifik.co"
+  }
 }
 ```
 
 #### 404
 
 ```json
-{ "code": "NotFound", "message": "Record not found." }
+{
+  "code": "NotFound",
+  "message": "Record not found."
+}
 ```
 
 ### Notas
 
 - Sandbox: `8.8.8.8`; `192.168.100.1`–`192.168.100.10`; `192.168.100.99` → 404.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ip-lookup
+```
+
+- Query params: `ip`

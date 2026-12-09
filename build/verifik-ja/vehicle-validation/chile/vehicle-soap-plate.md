@@ -3,65 +3,34 @@
 > ナンバープレートのみでチリ車両 SOAP を照会します。ネストされた soap/vehicle オブジェクトとステータス、保険会社、所有者、有効期間を返します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/chile/vehicle-soap-plate/
 
-**ナンバープレートのみ**でチリの **SOAP**（*Seguro Obligatorio de Accidentes Personales*）を照会します。Boostr で SOAP を取得し、証券番号があれば AACH で enrich、SOAP がない場合は Carvuk から車両属性を返します。
+### Endpoint
 
-ソースが応答する場合の**ネスト**ペイロード：
+**GET** `https://api.verifik.co/v2/cl/vehicle-soap-plate`
 
-- **`plate`** — チリナンバー（Patente）、**4–6** 文字の英数字
-- **`message`** — SOAP あり時は空；車両のみでアクティブ SOAP なしは `No_active_SOAP_certificate_found_for_this_plate`
-- **`soap`** — 見つかった場合：**`status`**, **`policyNumber`**, **`insuranceCompany`**, **`validFrom`**, **`validTo`**, **`folioNumber`**, **`ownerName`**, **`ownerRut`**, **`premium`**
-- **`vehicle`** — **`brand`**, **`model`**, **`year`**, **`type`**, **`engineNumber`**
-- Verifik **署名**付きレスポンス
+ナンバー（plate）のみで照会。soap の status, insuranceCompany, ownerName, validFrom, validTo および vehicle の brand, model, year などが含まれます。
 
-ナンバーのみ判明時の**保険コンプライアンス**、**フリートオンボーディング**、**クレーム**に使用します。
+### Headers
 
-### エンドポイント
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-```
-GET v2/cl/vehicle-soap-plate
-```
+### Query Parameters
 
-**ナンバー**（`plate`）のみで照会。**`soap`** の **status**, **insuranceCompany**, **ownerName**, **validFrom**, **validTo** および **`vehicle`** の **brand**, **model**, **year** などが含まれます。
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | チリナンバー（Patente）、4–6 文字の英数字。 Example: `HTRT86`. |
 
-### ヘッダー
+### Example Query
 
-| Name | Value |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### パラメータ
-
-| Name | Type | Required | Description | Example |
-| --- | --- | --- | --- | --- |
-| `plate` | string | **Yes** | チリナンバー（Patente）、4–6 文字の英数字。 | `HTRT86` |
-
-### リクエスト
-
-#### Node.js
-
-```javascript
-const { data } = await axios.get("https://api.verifik.co/v2/cl/vehicle-soap-plate", {
-  params: { plate: "HTRT86" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "HTRT86"
+}
 ```
 
-#### Python
-
-```python
-url = "https://api.verifik.co/v2/cl/vehicle-soap-plate"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "HTRT86"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### レスポンス
+### Sample Responses
 
 #### 200 SOAP あり
 
@@ -137,6 +106,18 @@ print(r.json())
 }
 ```
 
+**ナンバープレートのみ**でチリの **SOAP**（*Seguro Obligatorio de Accidentes Personales*）を照会します。Boostr で SOAP を取得し、証券番号があれば AACH で enrich、SOAP がない場合は Carvuk から車両属性を返します。
+
+ソースが応答する場合の**ネスト**ペイロード：
+
+- **`plate`** — チリナンバー（Patente）、**4–6** 文字の英数字
+- **`message`** — SOAP あり時は空；車両のみでアクティブ SOAP なしは `No_active_SOAP_certificate_found_for_this_plate`
+- **`soap`** — 見つかった場合：**`status`**, **`policyNumber`**, **`insuranceCompany`**, **`validFrom`**, **`validTo`**, **`folioNumber`**, **`ownerName`**, **`ownerRut`**, **`premium`**
+- **`vehicle`** — **`brand`**, **`model`**, **`year`**, **`type`**, **`engineNumber`**
+- Verifik **署名**付きレスポンス
+
+ナンバーのみ判明時の**保険コンプライアンス**、**フリートオンボーディング**、**クレーム**に使用します。
+
 ### 注意
 
 - **アクティブ SOAP なし**は **HTTP 200**、空の **`soap`**、**`message: No_active_SOAP_certificate_found_for_this_plate`** — 404 ではありません。
@@ -144,3 +125,13 @@ print(r.json())
 - **サンドボックス:** **`BBCC12`**–**`BBCC21`**, **`HTRT86`** は安定ネストプロフィール；**`ERR404`** → **404**。
 - ナンバー+証券照会は [車両 SOAP（ナンバー+証券）](/verifik-ja/vehicle-validation/chile/vehicle-soap) を参照。
 - レジストリ**可用性**は環境依存；**409** タイムアウトの可能性あり。
+
+プレーンテキスト Markdown リファレンス
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/cl/vehicle-soap-plate
+```
+
+- Query params: `plate`

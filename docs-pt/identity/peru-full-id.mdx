@@ -3,7 +3,11 @@ id: peru-full-id
 title: 🇵🇪 Peru — DNI (dados estendidos)
 description: Verificação de identidade estendida para cidadãos peruanos com detalhes completos do DNI usando a API KYC da Verifik. Conecte-se a fontes oficiais e verifique dados detalhados de identidade em segundos.
 slug: /identity/peru-full-id
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,12 +23,119 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # 🇵🇪 Peru — DNI (dados estendidos)
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v3/pe/cedula/extra"
+	title="🇵🇪 Peru — DNI (dados estendidos)"
+	summary="Retorna dados DNI RENIEC estendidos para cidadãos peruanos: nome completo, estado civil, data de nascimento, endereço (departamento, província e distrito) e outros campos de identidade relacionados. Envie documentType=DNI e o documentNumber de 8 dígitos."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "Tipo de documento. Valor permitido: DNI.",
+			"example": "DNI"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "Número de DNI de 8 dígitos (sem espaços).",
+			"example": "44868598"
+		}
+	]}
+	sampleQuery={{"documentType":"DNI","documentNumber":"44868598"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"address": "SAN MARTIN-SAN MARTIN-SHAPAJA",
+					"arrayName": [
+						"JORGE",
+						"EDUARDO",
+						"VARGAS",
+						"RAMIREZ"
+					],
+					"civilStatus": "SOLTERO",
+					"dateOfBirth": "03-04-1986",
+					"documentNumber": "44868598",
+					"documentType": "DNI",
+					"expeditionDate": "not_available",
+					"expirationDate": "not_available",
+					"firstName": "JORGE EDUARDO",
+					"fullName": "JORGE EDUARDO VARGAS RAMIREZ",
+					"lastName": "VARGAS RAMIREZ",
+					"maternalLastName": "RAMIREZ",
+					"paternalLastName": "VARGAS",
+					"photo": "not_available",
+					"sex": "M",
+					"ubigeoReniec": "not_available",
+					"verificationDigit": "not_available",
+					"department": "SAN MARTIN",
+					"province": "SAN MARTIN",
+					"district": "SHAPAJA",
+					"homeDistrict": "SHAPAJA"
+				},
+				"signature": {
+					"dateTime": "October 5, 2026 7:00 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "G2ZOZ"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409 - Parâmetros ausentes",
+			"body": {
+				"code": "MissingParameter",
+				"message": "missing documentType\n. missing documentNumber\n"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 - documentType inválido",
+			"body": {
+				"code": "MissingParameter",
+				"message": "documentType must be one of: [DNI]"
+			}
+		}
+	]}
+/>
 
 A API de verificação de identidade da Verifik permite realizar verificação de identidade estendida para cidadãos peruanos usando o número do DNI (*Documento Nacional de Identidad*). Foi projetada para automatizar seus processos de KYC (Know Your Customer), prevenir fraudes e garantir o cumprimento de todos os requisitos regulatórios sem esforço.
 
@@ -45,185 +156,6 @@ Nossa API conecta-se diretamente aos registros oficiais peruanos para validar:
 Alguns campos estão sempre presentes na resposta, mas atualmente retornam a string `not_available` (não são omitidos): `photo`, `expeditionDate`, `expirationDate`, `ubigeoReniec` e `verificationDigit`. A foto não é oferecida atualmente neste endpoint.
 
 Ao validar esses elementos, você pode confiar que a pessoa com quem está negociando é real e possui um documento válido, reduzindo significativamente os riscos de personificação e fraude.
-
-### Endpoint
-
-```
-GET https://api.verifik.co/v3/pe/cedula/extra
-```
-
-Retorna **dados DNI RENIEC estendidos** para cidadãos peruanos: nome completo, estado civil, data de nascimento, endereço (departamento, província e distrito) e outros campos de identidade relacionados. Envie `documentType=DNI` e o `documentNumber` de 8 dígitos.
-
-`photo`, `expeditionDate`, `expirationDate`, `ubigeoReniec` e `verificationDigit` estão incluídos na estrutura da resposta, mas atualmente retornam `not_available`.
-
-Os campos de endereço seguem a hierarquia oficial: departamento, província e distrito. `department` é o departamento ou a região (por exemplo `ANCASH` ou `LA LIBERTAD`). `province` é a província (por exemplo `HUAYLAS` ou `TRUJILLO`). `district` é o distrito (por exemplo `CARAZ`). Neste endpoint, `homeDistrict` tem o mesmo valor de `district`. `area` não é retornado.
-
-### Cabeçalhos (Headers)
-
-| Nome           | Valor               |
-| -------------- | ------------------- |
-| Content-Type   | `application/json`  |
-| Authorization  | `Bearer <token>`    |
-
-### Parâmetros
-
-| Nome | Tipo | Obrigatório | Descrição | Exemplo |
-| ---- | ---- | ----------- | --------- | ------- |
-| `documentType` | string | **Sim** | Tipo de documento. Valor permitido: `DNI`. | `DNI` |
-| `documentNumber` | string | **Sim** | Número de DNI de 8 dígitos (sem espaços). | `44868598` |
-
-### Requisição (Request)
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v3/pe/cedula/extra',
-  params: {
-    documentType: 'DNI',
-    documentNumber: '44868598'
-  },
-  headers: {
-    'Accept': 'application/json',
-    'Authorization': 'Bearer <seu_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import requests
-
-url = "https://api.verifik.co/v3/pe/cedula/extra?documentType=DNI&documentNumber=44868598"
-
-payload = {}
-headers = {
-  'Authorization': 'Bearer <token>'
-}
-
-response = requests.request("GET", url, headers=headers, data=payload)
-
-print(response.text)
-```
-
-  </TabItem>
-  <TabItem value="ruby" label="Ruby">
-
-```ruby
-require "uri"
-require "net/http"
-
-url = URI("https://api.verifik.co/v3/pe/cedula/extra?documentType=DNI&documentNumber=44868598")
-
-https = Net::HTTP.new(url.host, url.port)
-https.use_ssl = true
-
-request = Net::HTTP::Get.new(url)
-request["Authorization"] = "Bearer <token>"
-
-response = https.request(request)
-puts response.read_body
-```
-
-  </TabItem>
-  <TabItem value="curl" label="cURL">
-
-```bash
-curl --location --request GET 'https://api.verifik.co/v3/pe/cedula/extra?documentType=DNI&documentNumber=44868598' \
---header 'Authorization: Bearer <token>'
-```
-
-  </TabItem>
-</Tabs>
-
-### Resposta (Response)
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "address": "SAN MARTIN-SAN MARTIN-SHAPAJA",
-    "arrayName": [
-      "JORGE",
-      "EDUARDO",
-      "VARGAS",
-      "RAMIREZ"
-    ],
-    "civilStatus": "SOLTERO",
-    "dateOfBirth": "03-04-1986",
-    "documentNumber": "44868598",
-    "documentType": "DNI",
-    "expeditionDate": "not_available",
-    "expirationDate": "not_available",
-    "firstName": "JORGE EDUARDO",
-    "fullName": "JORGE EDUARDO VARGAS RAMIREZ",
-    "lastName": "VARGAS RAMIREZ",
-    "maternalLastName": "RAMIREZ",
-    "paternalLastName": "VARGAS",
-    "photo": "not_available",
-    "sex": "M",
-    "ubigeoReniec": "not_available",
-    "verificationDigit": "not_available",
-    "department": "SAN MARTIN",
-    "province": "SAN MARTIN",
-    "district": "SHAPAJA",
-    "homeDistrict": "SHAPAJA"
-  },
-  "signature": {
-    "dateTime": "October 5, 2026 7:00 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "G2ZOZ"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409 - Parâmetros ausentes">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentType\n. missing documentNumber\n"
-}
-```
-
-  </TabItem>
-  <TabItem value="409b" label="409 - documentType inválido">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "documentType must be one of: [DNI]"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Campos da resposta
 
@@ -267,3 +199,16 @@ Nosso serviço é monitorado 24/7 quanto à disponibilidade e oferece controles 
 
 A Verifik é uma plataforma líder em verificação de identidade, conformidade e prevenção de fraude em toda a América Latina.
 Nossas APIs automatizam processos de KYC, KYB, AML e validação biométrica, conectando empresas a fontes de dados oficiais na Colômbia, México, Peru, Chile, Uruguai, Argentina, Brasil e além.
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v3/pe/cedula/extra
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

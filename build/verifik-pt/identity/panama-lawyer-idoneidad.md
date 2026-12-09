@@ -3,104 +3,37 @@
 > Verifique o número de idoneidade de um advogado no Panamá.
 > Canonical docs: https://docs.verifik.co/verifik-pt/identity/panama-lawyer-idoneidad/
 
-A consulta de **idoneidade de advogado** lê o certificado da ordem panamenha pelo número. Envie `idoneidad` ou o alias `licenseNumber` com 1 a 10 dígitos. `issueDate` opcional usa `DD-MM-YYYY`. Sem número é 409 `MissingParameter`.
-
-## O que a chamada devolve
-
-- Número de idoneidade e nome
-- `status`
-
-## Casos de uso
-
-- Confirme um advogado antes de uma petição.
-- Cruze a data de emissão se a tiver.
-- Rejeite uma idoneidade não numérica.
-
----
-
-## Referência da API
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/pa/lawyer/idoneidad
-```
+**GET** `https://api.verifik.co/v2/pa/lawyer/idoneidad`
 
-Um acerto inclui o nome, o número de idoneidade e o estado. Um número desconhecido é 404 `NotFound`.
+Um acerto inclui o nome, o número de idoneidade e o estado. Um número desconhecido é 404 NotFound.
 
 ### Headers
 
-| Nome | Valor | Descrição |
+| Name | Value | Required |
 | :--- | :--- | :--- |
-| Content-Type | `application/json` | Formato da solicitação |
-| Accept | `application/json` | Formato da resposta |
-| Authorization | `Bearer <seu_token>` | JWT do cliente |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <seutoken>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Nome | Tipo | Obrigatório | Exemplo | Descrição |
+| Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `idoneidad` | string | **Condicional** | `12345` | Número de idoneidade do advogado, de 1 a 10 dígitos. Alias: `licenseNumber`. Um dos dois é obrigatório. |
-| `issueDate` | string | Não | `01-02-2010` | Data de emissão opcional em `DD-MM-YYYY`. |
+| `idoneidad` | `string` | Conditional | — | Número de idoneidade do advogado, de 1 a 10 dígitos. Alias: licenseNumber. Um dos dois é obrigatório. Example: `12345`. |
+| `issueDate` | `string` | No | — | Data de emissão opcional em DD-MM-YYYY. Example: `01-02-2010`. |
 
----
+### Example Query
 
-### Request
-
-#### Node.js / JavaScript
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/pa/lawyer/idoneidad",
-  params: {
-    idoneidad: "12345",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error.response ? error.response.data : error.message);
+```json
+{
+  "idoneidad": "12345",
+  "issueDate": "01-02-2010"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/pa/lawyer/idoneidad"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <your_token>",
-}
-params = {
-    "idoneidad": "12345",
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/pa/lawyer/idoneidad?idoneidad=12345" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <your_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (Registro encontrado)
 
@@ -155,7 +88,22 @@ curl -X GET "https://api.verifik.co/v2/pa/lawyer/idoneidad?idoneidad=12345" \
 }
 ```
 
+A consulta de **idoneidade de advogado** lê o certificado da ordem panamenha pelo número. Envie `idoneidad` ou o alias `licenseNumber` com 1 a 10 dígitos. `issueDate` opcional usa `DD-MM-YYYY`. Sem número é 409 `MissingParameter`.
+
+## O que a chamada devolve
+
+- Número de idoneidade e nome
+- `status`
+
+## Casos de uso
+
+- Confirme um advogado antes de uma petição.
+- Cruze a data de emissão se a tiver.
+- Rejeite uma idoneidade não numérica.
+
 ---
+
+## Referência da API
 
 ### Notas
 
@@ -177,3 +125,13 @@ curl -X GET "https://api.verifik.co/v2/pa/lawyer/idoneidad?idoneidad=12345" \
 | Valor desconhecido | `idoneidad: "999999"` | 404 NotFound se o número for desconhecido. |
 
 401 when the bearer token is missing or rejected.
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/pa/lawyer/idoneidad
+```
+
+- Query params: `idoneidad`, `issueDate`

@@ -1,59 +1,36 @@
 # 波哥大 — 车辆罚单
 
 > 通过车牌查询哥伦比亚波哥大车辆的交通罚单与处罚信息。
-
 > Canonical docs: https://docs.verifik.co/verifik-zh/vehicle-validation/colombia/bogota-vehicle-fines/
+
 ### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/bogota/vehicle/fines
-```
+**GET** `https://api.verifik.co/v2/co/bogota/vehicle/fines`
 
-用于按 **车牌（plate）** 查询哥伦比亚波哥大登记车辆的罚单与处罚。响应包含类型、状态、编号、日期及付款相关信息。
+用于按 车牌（plate） 查询哥伦比亚波哥大登记车辆的罚单与处罚。响应包含类型、状态、编号、日期及付款相关信息。
 
-### 请求头（Headers）
+### Headers
 
-| 名称 | 取值 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### 参数（Parameters）
+### Query Parameters
 
-| 名称 | 类型 | 必填 | 描述 |
-| --- | --- | --- | --- |
-| `plate` | string | 是 | 待查询车牌，不含空格或圆点。 |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `plate` | `string` | Yes | — | 待查询车牌，不含空格或圆点。 Example: `ABC123`. |
 
-### 请求（Request）
+### Example Query
 
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/bogota/vehicle/fines", {
-  params: { plate: "ABC123" },
-  headers: {
-    Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`
-  },
-});
-console.log(data);
+```json
+{
+  "plate": "ABC123"
+}
 ```
 
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/bogota/vehicle/fines"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"plate": "ABC123"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-### 响应（Response）
+### Sample Responses
 
 #### 200
 
@@ -87,7 +64,10 @@ print(r.json())
     ],
     "plate": "ABC123"
   },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "July 3, 2024 4:03 PM"},
+  "signature": {
+    "message": "Certified by Verifik.co",
+    "dateTime": "July 3, 2024 4:03 PM"
+  },
   "id": "Y5GS6"
 }
 ```
@@ -96,8 +76,8 @@ print(r.json())
 
 ```json
 {
-    "code": "NotFound",
-    "message": "Record not found."
+  "code": "NotFound",
+  "message": "Record not found."
 }
 ```
 
@@ -115,3 +95,13 @@ print(r.json())
 - 状态 **vigente** 表示罚单仍有效，需要缴纳。
 - **`total`** 可能包含原始金额与累计利息。
 - 缴费或申诉时请用 **`number`** 引用具体罚单。
+
+纯文本 Markdown 参考
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/bogota/vehicle/fines
+```
+
+- Query params: `plate`

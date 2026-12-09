@@ -5,16 +5,16 @@
 
 A cost center is a label for part of your business, such as a country operation or a team. Every request your account makes can carry one, and the [Usage API](/resources/usage) can group totals and CSV exports by it. Managing cost centers does not spend credits.
 
-You can also manage them in the client panel under **Settings → Cost Centers**.
+You can also manage them in the client panel under [Settings → Cost Centers](https://ai.verifik.co/settings/cost-centers).
 
 ## Link cost centers to your consumption {#link-cost-centers-to-your-consumption}
 
 This applies to requests you make after you set it up. Requests already stored keep the cost center they had.
 
-1. **Create the cost center.** In the client panel, open **Settings → Cost Centers** and add one, or call [`POST /v2/cost-centers`](/resources/create-a-cost-center). Keep the `code`, for example `SPAIN-OPS`.
+1. **Create the cost center.** In the client panel, open [Settings → Cost Centers](https://ai.verifik.co/settings/cost-centers) and add one, or call [`POST /v2/cost-centers`](/resources/create-a-cost-center). Keep the `code`, for example `SPAIN-OPS`.
 2. **Choose how later calls get it.**
    - **On each call:** send the header `x-cost-center` with the code or the id.
-   - **On every call that uses a token:** open **Settings → API Key**, pick that project, and save a default. The same write is `PUT /v2/projects/{id}` with `{ "costCenter": "<id>" }`. Send `null` to clear it.
+   - **On every call that uses a token:** open [Settings → API Key](https://ai.verifik.co/settings/api-key), pick that project, and save a default. The same write is `PUT /v2/projects/{id}` with `{ "costCenter": "<id>" }`. Send `null` to clear it.
    - **By country:** keep exactly one active cost center for that ISO-2 code. A call to `/v2/es/...` then uses the Spain center, with no header.
 3. **Make a normal data call.** When you send the header, it wins over the project default and the country rule.
 
@@ -24,7 +24,7 @@ curl "https://api.verifik.co/v2/co/cedula?documentType=CC&documentNumber=1234567
   -H "x-cost-center: SPAIN-OPS"
 ```
 
-4. **Check the consumption.** In the panel, open **Settings → Usage Report** and group or filter by cost center. The same split is `GET /v2/usage?groupBy=costCenter` on the [Usage API](/resources/usage). Requests with no cost center are the empty group.
+4. **Check the consumption.** In the panel, open [Settings → Usage Report](https://ai.verifik.co/settings/usage-report) and group or filter by cost center. The same split is `GET /v2/usage?groupBy=costCenter` on the [Usage API](/resources/usage). Requests with no cost center are the empty group.
 5. **A later change does not rewrite older requests.** Updating the project default, or deactivating a center, only affects calls made after that. History already stamped stays as it was.
 
 ## How a request gets a cost center

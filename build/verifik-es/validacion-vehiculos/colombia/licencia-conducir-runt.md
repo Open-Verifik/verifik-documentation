@@ -3,6 +3,264 @@
 > Valida licencias de conducción en Colombia con GET /v2/co/runt/conductor. primerApellido es opcional, salvo para PA. TI sin apellido se cobra como el precio de lista del conductor más el precio de lista de RUI.
 > Canonical docs: https://docs.verifik.co/verifik-es/validacion-vehiculos/colombia/licencia-conducir-runt/
 
+### Endpoint
+
+**GET** `https://api.verifik.co/v2/co/runt/conductor`
+
+Valida licencias de conducción en Colombia con GET /v2/co/runt/conductor. primerApellido es opcional, salvo para PA. TI sin apellido se cobra como el precio de lista del conductor más el precio de lista de RUI.
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentType` | `string` | Yes | — | Uno de CC, TI, CE, PA, PPT. Vea la tabla — PA es pasaporte, PPT no lo es. |
+| `documentNumber` | `string` | Yes | — | Número de documento del conductor, sin espacios ni puntos. Example: `123456789`. |
+| `primerApellido` | `string` | Conditional | — | Primer apellido (mínimo 2 caracteres). Obligatorio para PA. Opcional para CC, TI, CE y PPT. Omítalo y Verifik encuentra el apellido (Premium). Envíelo para omitir esa búsqueda y pagar Básico, el mismo precio que v3. Para TI sin apellido, el cobro es el precio de lista del conductor más el de RUI. En un pasaporte no se resuelve el apellido: envíe primerApellido para PA. |
+
+### Example Query
+
+```json
+{
+  "documentType": "CC",
+  "documentNumber": "123456789"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "ANSVpayments": [],
+    "aptitudeCertificates": [
+      {
+        "categoria": "B1",
+        "descripcionTramite": "Trámite expedición licencia conducción",
+        "estadoDocumento": "UTILIZADO",
+        "fechaExpedicion": "16/09/2024",
+        "fechaSolicitud": "16/09/2024",
+        "fechaVencimiento": "16/09/4759",
+        "idPersona": "22526545",
+        "nombreCea": "CENTRO DE ENSEÑANZA AUTOMOVILISTICA EDWCAR AUTOPISTA NORTE ",
+        "tipoCertificado": "CERTIFICADO CONDUCTOR"
+      }
+    ],
+    "citizenStatus": "ACTIVA",
+    "consultationDateTime": "2025-10-10T19:29:01.599Z",
+    "documentNumber": "63535709",
+    "documentType": "CC",
+    "driverStatus": "ACTIVO",
+    "fullName": "ARLETH PATRICIA RUEDA CORREA",
+    "identityValidationAttempts": {
+      "estadoUsuario": "ACTIVO",
+      "fechaDesbloqueo": null,
+      "validaciones": []
+    },
+    "identityValidationRequests": {
+      "estadoUsuario": "ACTIVO",
+      "fechaDesbloqueo": null,
+      "validaciones": []
+    },
+    "infractions": {
+      "nroPazYSalvo": "840377030067",
+      "tieneMultas": "NO"
+    },
+    "inscriptionDate": "27/01/2023",
+    "inscriptionNumber": "22526545",
+    "licenses": [
+      {
+        "authorityTransit": null,
+        "category": "B1",
+        "dueDate": "19/09/2034",
+        "endDateSuspension": null,
+        "examExpirationDate": null,
+        "expeditionDate": "19/09/2024",
+        "licenceNumber": "63535709",
+        "otExpide": "SECRETARIA DISTRITAL DE MOVILIDAD DE BOGOTA ",
+        "resolutionNumber": null,
+        "restrictions": null,
+        "startDateSuspension": null,
+        "status": "ACTIVA",
+        "substratum": "63535709"
+      }
+    ],
+    "medicalCertificates": [],
+    "requests": [
+      {
+        "descripcionTipoValidacion": null,
+        "descripcionValidacion": null,
+        "entidad": "SECRETARIA DISTRITAL DE MOVILIDAD DE BOGOTA ",
+        "estadoSolicitud": "AUTORIZADA",
+        "estadoTramite": "APROBADO",
+        "fechaSolicitud": "19/09/2024",
+        "identificador": "C 63535709",
+        "nombreTramite": "Trámite expedición licencia conducción",
+        "numeroSolicitud": "249765412",
+        "registro": "RNC",
+        "tramitesRealizados": "29"
+      },
+      {
+        "descripcionTipoValidacion": null,
+        "descripcionValidacion": null,
+        "entidad": "CENTRO DE ENSEÑANZA AUTOMOVILISTICA EDWCAR AUTOPISTA NORTE ",
+        "estadoSolicitud": "AUTORIZADA",
+        "estadoTramite": "APROBADO",
+        "fechaSolicitud": "16/09/2024",
+        "identificador": "C 63535709",
+        "nombreTramite": "TRÁMITE CERTIFICADO APTITUD EN CONDUCCIÓN",
+        "numeroSolicitud": "249498842",
+        "registro": "RNC",
+        "tramitesRealizados": "35"
+      },
+      {
+        "descripcionTipoValidacion": null,
+        "descripcionValidacion": null,
+        "entidad": "SECRETARIA DISTRITAL DE MOVILIDAD DE BOGOTA ",
+        "estadoSolicitud": "AUTORIZADA",
+        "estadoTramite": "APROBADO",
+        "fechaSolicitud": "02/09/2024",
+        "identificador": "FNQ366",
+        "nombreTramite": "TRÁMITE LEVANTAMIENTO ALERTA",
+        "numeroSolicitud": "248089667",
+        "registro": "RNA",
+        "tramitesRealizados": "26"
+      },
+      {
+        "descripcionTipoValidacion": null,
+        "descripcionValidacion": null,
+        "entidad": "CENTRO DE RECONOCIMIENTO DE CONDUCTORES CERTIPASE SAS",
+        "estadoSolicitud": "APROBADA",
+        "estadoTramite": "APROBADO",
+        "fechaSolicitud": "08/08/2024",
+        "identificador": "C 63535709",
+        "nombreTramite": "Tramite certificado aptitud fisica mental motriz",
+        "numeroSolicitud": "245823594",
+        "registro": "RNC",
+        "tramitesRealizados": "38"
+      },
+      {
+        "descripcionTipoValidacion": null,
+        "descripcionValidacion": null,
+        "entidad": "SECRETARIA DISTRITAL DE MOVILIDAD DE BOGOTA ",
+        "estadoSolicitud": "REGISTRADA",
+        "estadoTramite": "SOLICITADO",
+        "fechaSolicitud": "29/03/2023",
+        "identificador": "FNQ366",
+        "nombreTramite": "TRÁMITE INSCRIPCIÓN ALERTA",
+        "numeroSolicitud": "207145814",
+        "registro": "RNA",
+        "tramitesRealizados": "11"
+      }
+    ],
+    "sicovRequests": [],
+    "totalLicenses": "1",
+    "transitTaxes": {},
+    "firstName": "ARLETH PATRICIA",
+    "lastName": "RUEDA CORREA",
+    "arrayName": [
+      "ARLETH",
+      "PATRICIA",
+      "RUEDA",
+      "CORREA"
+    ]
+  },
+  "signature": {
+    "dateTime": "October 10, 2025 7:29 PM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "3R2V0"
+}
+```
+
+#### 200 (TI, datos ficticios)
+
+Respuesta ilustrativa de una consulta `TI`. Todos los valores son ficticios. Una respuesta real usa los mismos campos que el ejemplo anterior.
+
+```json
+{
+  "data": {
+    "documentType": "TI",
+    "documentNumber": "1002003001",
+    "fullName": "ANA MARIA EJEMPLO FICTICIO",
+    "firstName": "ANA MARIA",
+    "lastName": "EJEMPLO FICTICIO",
+    "arrayName": [
+      "ANA",
+      "MARIA",
+      "EJEMPLO",
+      "FICTICIO"
+    ],
+    "driverStatus": "ACTIVO",
+    "citizenStatus": "ACTIVA",
+    "consultationDateTime": "2026-01-15T12:00:00.000Z",
+    "inscriptionDate": "01/01/2020",
+    "inscriptionNumber": "1002003001",
+    "totalLicenses": "1",
+    "licenses": [
+      {
+        "category": "A2",
+        "status": "ACTIVA",
+        "licenceNumber": "1002003001",
+        "expeditionDate": "01/06/2024",
+        "dueDate": "01/06/2034",
+        "substratum": "1002003001"
+      }
+    ],
+    "infractions": {
+      "nroPazYSalvo": "000000000000",
+      "tieneMultas": "NO"
+    },
+    "aptitudeCertificates": [],
+    "medicalCertificates": [],
+    "requests": [],
+    "sicovRequests": [],
+    "ANSVpayments": [],
+    "transitTaxes": {}
+  },
+  "signature": {
+    "dateTime": "January 15, 2026 12:00 PM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "EXAMP"
+}
+```
+
+#### 404
+
+```json
+{
+  "code": "NotFound",
+  "message": "Record not found."
+}
+```
+
+#### 409
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "missing documentType. missing documentNumber"
+}
+```
+
+#### 409 (2)
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "missing documentNumber\n"
+}
+```
+
 La API de validación de licencias de Verifik permite consultar información oficial registrada en el Registro Único Nacional de Tránsito (RUNT) de Colombia, utilizando el número de documento de identidad del conductor.
 
 Esta integración es esencial para empresas de transporte, agencias de alquiler de vehículos, aseguradoras y plataformas logísticas que necesitan verificar el estado legal y la idoneidad de los conductores antes de la contratación o autorización de uso de vehículos.
@@ -55,27 +313,6 @@ Estos datos permiten validar la capacidad y situación legal del conductor para 
 
 ## Referencia de API
 
-### Service URL
-
-```
-GET https://api.verifik.co/v2/co/runt/conductor
-```
-
-### Headers
-
-| Name          | Value              |
-| ------------- | ------------------ |
-| Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parámetros
-
-| Name             | Type   | Required | Description                                                            |
-| ---------------- | ------ | -------- | ---------------------------------------------------------------------- |
-| `documentType`   | string | Yes      | Uno de **`CC`**, **`TI`**, **`CE`**, **`PA`**, **`PPT`**. Vea la tabla — **`PA` es pasaporte, `PPT` no lo es**. |
-| `documentNumber` | string | Yes      | Número de documento del conductor, sin espacios ni puntos.             |
-| `primerApellido` | string | Condicional | Primer apellido (mínimo 2 caracteres). **Obligatorio para `PA`**. Opcional para `CC`, `TI`, `CE` y `PPT`. Omítalo y Verifik encuentra el apellido (**Premium**). Envíelo para omitir esa búsqueda y pagar **Básico**, el mismo precio que v3. Para `TI` sin apellido, el cobro es el precio de lista del conductor más el de RUI. En un pasaporte no se resuelve el apellido: envíe `primerApellido` para `PA`. |
-
 ### Tipos de documento
 
 No envíe `PPT` cuando RUNT muestra **`P.`** — eso es **pasaporte (`PA`)**. `PPT` es un permiso migratorio.
@@ -87,282 +324,6 @@ No envíe `PPT` cuando RUNT muestra **`P.`** — eso es **pasaporte (`PA`)**. `P
 | **`CE`** | *Cédula de Extranjería* | Extranjeros residentes en Colombia | `E.` | Opcional |
 | **`PA`** | *Pasaporte* | Titulares de pasaporte | `P.` | **Obligatorio** |
 | **`PPT`** | *Permiso por Protección Temporal* | Permiso temporal venezolano — **no es pasaporte** | `Y.` | Opcional |
-
-### Solicitud
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/runt/conductor", {
-	params: {
-		documentType: "CC",
-		documentNumber: "123456789",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/runt/conductor"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "CC", "documentNumber": "123456789"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-#### curl (TI)
-
-```bash
-curl -G "https://api.verifik.co/v2/co/runt/conductor" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN" \
-  --data-urlencode "documentType=TI" \
-  --data-urlencode "documentNumber=1002003001"
-```
-
-El `documentNumber` es ficticio. Si omite `primerApellido`, Verifik busca el apellido en los mismos datos que `GET /v2/co/rui` y después consulta al conductor. El cobro es el precio de lista del conductor + el precio de lista de RUI.
-
-### Respuesta
-
-#### 200
-
-```json
-{
-	"data": {
-		"ANSVpayments": [],
-		"aptitudeCertificates": [
-			{
-				"categoria": "B1",
-				"descripcionTramite": "Trámite expedición licencia conducción",
-				"estadoDocumento": "UTILIZADO",
-				"fechaExpedicion": "16/09/2024",
-				"fechaSolicitud": "16/09/2024",
-				"fechaVencimiento": "16/09/4759",
-				"idPersona": "22526545",
-				"nombreCea": "CENTRO DE ENSEÑANZA AUTOMOVILISTICA EDWCAR AUTOPISTA NORTE ",
-				"tipoCertificado": "CERTIFICADO CONDUCTOR"
-			}
-		],
-		"citizenStatus": "ACTIVA",
-		"consultationDateTime": "2025-10-10T19:29:01.599Z",
-		"documentNumber": "63535709",
-		"documentType": "CC",
-		"driverStatus": "ACTIVO",
-		"fullName": "ARLETH PATRICIA RUEDA CORREA",
-		"identityValidationAttempts": {
-			"estadoUsuario": "ACTIVO",
-			"fechaDesbloqueo": null,
-			"validaciones": []
-		},
-		"identityValidationRequests": {
-			"estadoUsuario": "ACTIVO",
-			"fechaDesbloqueo": null,
-			"validaciones": []
-		},
-		"infractions": {
-			"nroPazYSalvo": "840377030067",
-			"tieneMultas": "NO"
-		},
-		"inscriptionDate": "27/01/2023",
-		"inscriptionNumber": "22526545",
-		"licenses": [
-			{
-				"authorityTransit": null,
-				"category": "B1",
-				"dueDate": "19/09/2034",
-				"endDateSuspension": null,
-				"examExpirationDate": null,
-				"expeditionDate": "19/09/2024",
-				"licenceNumber": "63535709",
-				"otExpide": "SECRETARIA DISTRITAL DE MOVILIDAD DE BOGOTA ",
-				"resolutionNumber": null,
-				"restrictions": null,
-				"startDateSuspension": null,
-				"status": "ACTIVA",
-				"substratum": "63535709"
-			}
-		],
-		"medicalCertificates": [],
-		"requests": [
-			{
-				"descripcionTipoValidacion": null,
-				"descripcionValidacion": null,
-				"entidad": "SECRETARIA DISTRITAL DE MOVILIDAD DE BOGOTA ",
-				"estadoSolicitud": "AUTORIZADA",
-				"estadoTramite": "APROBADO",
-				"fechaSolicitud": "19/09/2024",
-				"identificador": "C 63535709",
-				"nombreTramite": "Trámite expedición licencia conducción",
-				"numeroSolicitud": "249765412",
-				"registro": "RNC",
-				"tramitesRealizados": "29"
-			},
-			{
-				"descripcionTipoValidacion": null,
-				"descripcionValidacion": null,
-				"entidad": "CENTRO DE ENSEÑANZA AUTOMOVILISTICA EDWCAR AUTOPISTA NORTE ",
-				"estadoSolicitud": "AUTORIZADA",
-				"estadoTramite": "APROBADO",
-				"fechaSolicitud": "16/09/2024",
-				"identificador": "C 63535709",
-				"nombreTramite": "TRÁMITE CERTIFICADO APTITUD EN CONDUCCIÓN",
-				"numeroSolicitud": "249498842",
-				"registro": "RNC",
-				"tramitesRealizados": "35"
-			},
-			{
-				"descripcionTipoValidacion": null,
-				"descripcionValidacion": null,
-				"entidad": "SECRETARIA DISTRITAL DE MOVILIDAD DE BOGOTA ",
-				"estadoSolicitud": "AUTORIZADA",
-				"estadoTramite": "APROBADO",
-				"fechaSolicitud": "02/09/2024",
-				"identificador": "FNQ366",
-				"nombreTramite": "TRÁMITE LEVANTAMIENTO ALERTA",
-				"numeroSolicitud": "248089667",
-				"registro": "RNA",
-				"tramitesRealizados": "26"
-			},
-			{
-				"descripcionTipoValidacion": null,
-				"descripcionValidacion": null,
-				"entidad": "CENTRO DE RECONOCIMIENTO DE CONDUCTORES CERTIPASE SAS",
-				"estadoSolicitud": "APROBADA",
-				"estadoTramite": "APROBADO",
-				"fechaSolicitud": "08/08/2024",
-				"identificador": "C 63535709",
-				"nombreTramite": "Tramite certificado aptitud fisica mental motriz",
-				"numeroSolicitud": "245823594",
-				"registro": "RNC",
-				"tramitesRealizados": "38"
-			},
-			{
-				"descripcionTipoValidacion": null,
-				"descripcionValidacion": null,
-				"entidad": "SECRETARIA DISTRITAL DE MOVILIDAD DE BOGOTA ",
-				"estadoSolicitud": "REGISTRADA",
-				"estadoTramite": "SOLICITADO",
-				"fechaSolicitud": "29/03/2023",
-				"identificador": "FNQ366",
-				"nombreTramite": "TRÁMITE INSCRIPCIÓN ALERTA",
-				"numeroSolicitud": "207145814",
-				"registro": "RNA",
-				"tramitesRealizados": "11"
-			}
-		],
-		"sicovRequests": [],
-		"totalLicenses": "1",
-		"transitTaxes": {},
-		"firstName": "ARLETH PATRICIA",
-		"lastName": "RUEDA CORREA",
-		"arrayName": ["ARLETH", "PATRICIA", "RUEDA", "CORREA"]
-	},
-	"signature": {
-		"dateTime": "October 10, 2025 7:29 PM",
-		"message": "Certified by Verifik.co"
-	},
-	"id": "3R2V0"
-}
-```
-
-#### 200 (TI, datos ficticios)
-
-Respuesta ilustrativa de una consulta `TI`. Todos los valores son ficticios. Una respuesta real usa los mismos campos que el ejemplo anterior.
-
-```json
-{
-	"data": {
-		"documentType": "TI",
-		"documentNumber": "1002003001",
-		"fullName": "ANA MARIA EJEMPLO FICTICIO",
-		"firstName": "ANA MARIA",
-		"lastName": "EJEMPLO FICTICIO",
-		"arrayName": ["ANA", "MARIA", "EJEMPLO", "FICTICIO"],
-		"driverStatus": "ACTIVO",
-		"citizenStatus": "ACTIVA",
-		"consultationDateTime": "2026-01-15T12:00:00.000Z",
-		"inscriptionDate": "01/01/2020",
-		"inscriptionNumber": "1002003001",
-		"totalLicenses": "1",
-		"licenses": [
-			{
-				"category": "A2",
-				"status": "ACTIVA",
-				"licenceNumber": "1002003001",
-				"expeditionDate": "01/06/2024",
-				"dueDate": "01/06/2034",
-				"substratum": "1002003001"
-			}
-		],
-		"infractions": {
-			"nroPazYSalvo": "000000000000",
-			"tieneMultas": "NO"
-		},
-		"aptitudeCertificates": [],
-		"medicalCertificates": [],
-		"requests": [],
-		"sicovRequests": [],
-		"ANSVpayments": [],
-		"transitTaxes": {}
-	},
-	"signature": {
-		"dateTime": "January 15, 2026 12:00 PM",
-		"message": "Certified by Verifik.co"
-	},
-	"id": "EXAMP"
-}
-```
-
-#### 404
-
-```json
-{
-	"code": "NotFound",
-	"message": "Record not found."
-}
-```
-
-#### 409
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "missing documentType. missing documentNumber"
-}
-```
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "missing documentNumber\n"
-}
-```
-
-```json
-{
-	"code": "MissingParameter",
-	"message": "missing documentType\n"
-}
-```
-
-#### 500
-
-```json
-{
-	"code": "InternalServerError",
-	"message": "Server error."
-}
-```
 
 ### Notas
 
@@ -409,3 +370,13 @@ La API se conecta directamente con fuentes oficiales como el RUNT, garantizando:
 
 Verifik es una plataforma de verificación de identidad y cumplimiento que conecta empresas con fuentes oficiales en toda América Latina.
 Sus soluciones API automatizan procesos de KYC, KYB, AML y validación de antecedentes, reduciendo el riesgo de fraude y fortaleciendo la confianza digital.
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/runt/conductor
+```
+
+- Query params: `documentType`, `documentNumber`, `primerApellido`

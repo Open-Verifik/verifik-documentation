@@ -3,7 +3,11 @@ id: canada
 title: カナダ — 法人検証
 description: Verifik の KYB API を使用してカナダ法人を検証します。公式ソースに直接接続し、企業データを数秒で確認できます。
 slug: /business-validation/canada
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,12 +23,103 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # カナダの法人検証
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ca/company"
+	title="カナダ — 法人検証"
+	summary="カナダの州別商業登記を、business（企業名）とprovince（州コード）で照会します。一致時には事業者番号、ステータス、登記情報、住所などが返ります。KYB、取引先審査、コンプライアンスに利用できます。"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "business",
+			"type": "string",
+			"required": true,
+			"description": "企業名。",
+			"example": "BAI HENG PACKAGING SUPPLIES INC"
+		},
+		{
+			"name": "province",
+			"type": "string",
+			"required": true,
+			"description": "カナダの州コード。",
+			"example": "ON"
+		}
+	]}
+	sampleQuery={{"business":"BAI HENG PACKAGING SUPPLIES INC","province":"ON"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"business": "BAI HENG PACKAGING SUPPLIES INC",
+					"businessNumber": "783439201",
+					"businessType": "ONTARIO BUSINESS CORP.",
+					"compayName": "BAI HENG PACKAGING SUPPLIES INC.",
+					"province": "ON",
+					"regOfficeCity": "Richmond Hill",
+					"regOfficeProvince": "Ontario",
+					"registryId": "2859292",
+					"status": "Active",
+					"statusDate": "2021-08-10"
+				},
+				"signature": {
+					"dateTime": "October 10, 2025 4:19 PM",
+					"message": "Certified by Verifik.co"
+				},
+				"id": "1J9CJ"
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 401,
+			"id": "401-2",
+			"label": "401",
+			"body": {
+				"message": "Authentication required",
+				"code": "UNAUTHORIZED"
+			}
+		},
+		{
+			"status": 500,
+			"id": "500-3",
+			"label": "500",
+			"body": {
+				"code": "InternalServerError",
+				"message": "Server error."
+			}
+		}
+	]}
+/>
 
 Verifik の法人検証 API は、公的な政府データを利用してカナダ企業を認証します。KYB（Know Your Business）プロセスの効率化、不正防止、各種規制要件への対応を簡単に実現できるよう設計されています。
 
@@ -41,162 +136,6 @@ Verifik の法人検証 API は、公的な政府データを利用してカナ�
 これらを検証することで、取引相手の企業が正当に登記されていることを確認でき、不正リスクの大幅な低減と法令遵守を実現できます。
 
 ## API リファレンス
-
-### エンドポイント
-
-```
-GET https://api.verifik.co/v2/ca/company
-```
-
-カナダの**州別商業登記**を、**`business`**（企業名）と**`province`**（州コード）で照会します。一致時には事業者番号、ステータス、登記情報、住所などが返ります。**KYB**、**取引先審査**、**コンプライアンス**に利用できます。
-
-### ヘッダー
-
-| 名前          | 値                 |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### パラメーター
-
-| 名前        | 型     | 必須 | 説明                       |
-| ----------- | ------ | ---- | -------------------------- |
-| `business`  | string | はい | 企業名。                   |
-| `province`  | string | はい | カナダの州コード。         |
-
-### リクエスト
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ca/company", {
-  params: { business: "BAI HENG PACKAGING SUPPLIES INC", province: "ON" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="php" label="PHP">
-
-```php
-<?php
-$ch = curl_init("https://api.verifik.co/v2/ca/company");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_TOKEN")
-]);
-$query = http_build_query([
-    "business" => "BAI HENG PACKAGING SUPPLIES INC",
-    "province" => "ON"
-]);
-curl_setopt($ch, CURLOPT_URL, "https://api.verifik.co/v2/ca/company?".$query);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/ca/company"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"business": "BAI HENG PACKAGING SUPPLIES INC", "province": "ON"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-  <TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    url := "https://api.verifik.co/v2/ca/company?business=BAI%20HENG%20PACKAGING%20SUPPLIES%20INC&province=ON"
-    req, _ := http.NewRequest("GET", url, nil)
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("Authorization", "Bearer "+getenv("VERIFIK_TOKEN"))
-    resp, _ := http.DefaultClient.Do(req)
-    defer resp.Body.Close()
-    fmt.Println(resp.Status)
-}
-```
-
-  </TabItem>
-</Tabs>
-
-### レスポンス
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-    "data": {
-        "business": "BAI HENG PACKAGING SUPPLIES INC",
-        "businessNumber": "783439201",
-        "businessType": "ONTARIO BUSINESS CORP.",
-        "compayName": "BAI HENG PACKAGING SUPPLIES INC.",
-        "province": "ON",
-        "regOfficeCity": "Richmond Hill",
-        "regOfficeProvince": "Ontario",
-        "registryId": "2859292",
-        "status": "Active",
-        "statusDate": "2021-08-10"
-    },
-    "signature": {
-        "dateTime": "October 10, 2025 4:19 PM",
-        "message": "Certified by Verifik.co"
-    },
-    "id": "1J9CJ"
-}
-```
-
-  </TabItem>
-  <TabItem value="404" label="404">
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-  </TabItem>
-  <TabItem value="401" label="401">
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-  </TabItem>
-  <TabItem value="500" label="500">
-
-```json
-{
-    "code": "InternalServerError",
-    "message": "Server error."
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### メモ
 
@@ -232,3 +171,16 @@ func main() {
 
 Verifik は、ラテンアメリカをはじめ世界各地で本人確認、コンプライアンス、不正防止を提供するリーディングプラットフォームです。
 当社の API は KYC、KYB、AML、生体検証プロセスを自動化し、コロンビア、メキシコ、ペルー、チリ、ウルグアイ、アルゼンチン、ブラジル、カナダなどの公式データソースとビジネスを接続します。
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ca/company
+```
+
+- Query params: `business`, `province`
+
+</details>

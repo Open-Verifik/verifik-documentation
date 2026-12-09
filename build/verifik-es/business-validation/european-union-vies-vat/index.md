@@ -3,100 +3,36 @@
 > Valida números de IVA (VAT) y consulta información legal de entidades jurídicas en los 27 Estados miembros de la Unión Europea a través de la fuente oficial europea VIES.
 > Canonical docs: https://docs.verifik.co/verifik-es/business-validation/european-union-vies-vat/
 
-La API de **Validación de IVA de la Unión Europea (VIES)** de Verifik permite autenticar en tiempo real el estatus de registro fiscal, razón social oficial y dirección de cualquier entidad comercial registrada a efectos de IVA (VAT) en los 27 Estados miembros de la Unión Europea e Irlanda del Norte.
-
-Esta solución se conecta de manera directa y transparente con la fuente oficial europea para certificar la validez tributaria de empresas antes de emitir facturas exentas de IVA transfronterizo o formalizar contratos B2B en el espacio europeo.
-
----
-
-## Casos de Uso
-
-- **Facturación Intracomunitaria B2B:** Verificación automática de la validez del NIF-IVA de clientes y proveedores antes de aplicar exenciones tributarias transfronterizas en la Unión Europea.
-- **Onboarding KYB y Debida Diligencia:** Comprobación instantánea de la vigencia legal, razón social y domicilio fiscal de empresas europeas.
-- **Prevención de Fraude Fiscal:** Detección preventiva de empresas fantasma y números de IVA ficticios o dados de baja en el registro oficial.
-
----
-
 ### Endpoint
 
-```http
-GET https://api.verifik.co/v2/eu/vat
-```
+**GET** `https://api.verifik.co/v2/eu/vat`
+
+Valida números de IVA (VAT) y consulta información legal de entidades jurídicas en los 27 Estados miembros de la Unión Europea a través de la fuente oficial europea VIES.
 
 ### Headers
 
-| Nombre | Valor | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `Accept` | `application/json` | Sí | Formato de respuesta JSON |
-| `Authorization` | `Bearer <token>` | Sí | Token JWT de autenticación en Verifik |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Query Parameters
 
-| Parámetro | Tipo | Requerido | Descripción |
-| :--- | :--- | :--- | :--- |
-| `countryCode` | string | Sí | Código de país ISO de 2 caracteres del Estado miembro de la UE (ej. `IE`, `FR`, `ES`, `DE`, `IT`, `NL`, o `XI` para Irlanda del Norte). |
-| `vatNumber` | string | Sí | Número de identificación fiscal o IVA sin el prefijo de país ni espacios (ej. `6388047V`, `81775670417`). |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `countryCode` | `string` | Yes | — | Código de país ISO de 2 caracteres del Estado miembro de la UE (ej. IE, FR, ES, DE, IT, NL, o XI para Irlanda del Norte). |
+| `vatNumber` | `string` | Yes | — | Número de identificación fiscal o IVA sin el prefijo de país ni espacios (ej. 6388047V, 81775670417). |
 
----
+### Example Query
 
-### Request
-
-#### Node.js (JavaScript)
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/eu/vat",
-  params: {
-    countryCode: "IE",
-    vatNumber: "6388047V",
-  },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <tu_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(JSON.stringify(data, null, 2));
-} catch (error) {
-  console.error("Error al consultar IVA UE:", error.response?.data || error.message);
+```json
+{
+  "countryCode": "IE",
+  "vatNumber": "6388047V"
 }
 ```
 
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/eu/vat"
-headers = {
-    "Accept": "application/json",
-    "Authorization": "Bearer <tu_token>"
-}
-params = {
-    "countryCode": "IE",
-    "vatNumber": "6388047V"
-}
-
-response = requests.get(url, headers=headers, params=params)
-print(response.json())
-```
-
-#### cURL
-
-```bash
-curl -X GET "https://api.verifik.co/v2/eu/vat?countryCode=IE&vatNumber=6388047V" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer <tu_token>"
-```
-
----
-
-### Response
+### Sample Responses
 
 #### 200 (IVA Válido y Activo)
 
@@ -149,6 +85,18 @@ curl -X GET "https://api.verifik.co/v2/eu/vat?countryCode=IE&vatNumber=6388047V"
 }
 ```
 
+La API de **Validación de IVA de la Unión Europea (VIES)** de Verifik permite autenticar en tiempo real el estatus de registro fiscal, razón social oficial y dirección de cualquier entidad comercial registrada a efectos de IVA (VAT) en los 27 Estados miembros de la Unión Europea e Irlanda del Norte.
+
+Esta solución se conecta de manera directa y transparente con la fuente oficial europea para certificar la validez tributaria de empresas antes de emitir facturas exentas de IVA transfronterizo o formalizar contratos B2B en el espacio europeo.
+
+---
+
+## Casos de Uso
+
+- **Facturación Intracomunitaria B2B:** Verificación automática de la validez del NIF-IVA de clientes y proveedores antes de aplicar exenciones tributarias transfronterizas en la Unión Europea.
+- **Onboarding KYB y Debida Diligencia:** Comprobación instantánea de la vigencia legal, razón social y domicilio fiscal de empresas europeas.
+- **Prevención de Fraude Fiscal:** Detección preventiva de empresas fantasma y números de IVA ficticios o dados de baja en el registro oficial.
+
 ---
 
 ## Perfiles de Prueba Sandbox
@@ -171,3 +119,13 @@ Utilice los siguientes parámetros de prueba en modo Sandbox para simular cada e
 | **IVA UE Activo (Francia)** | `countryCode: "FR"`, `vatNumber: "81775670417"` | `200 OK` — `valid: true`, `businessName: "SE LVMH MOET HENNESSY LOUIS VUITTON"`, `fullVatNumber: "FR81775670417"` |
 | **No Encontrado / IVA Inválido** | `countryCode: "IE"`, `vatNumber: "999999999"` | `404 Not Found` — `code: "NotFound"` |
 | **Parámetros Faltantes** | Omitir `countryCode` o `vatNumber` | `409 Conflict` — `code: "MissingParameter"` |
+
+Referencia Markdown en texto plano
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/eu/vat
+```
+
+- Query params: `countryCode`, `vatNumber`

@@ -4,6 +4,7 @@ title: "Global - Phone Identity Enrichment"
 description: "Owner identity for a phone number worldwide via GET or POST /v2/look-ups/id-enrichment: listed name, gender and known addresses. Fixed price per successful lookup."
 sidebar_label: "🌐 Global - Phone Identity Enrichment"
 slug: /identity/phone-identity-enrichment
+hide_table_of_contents: true
 keywords:
   - v2/look-ups/id-enrichment
   - /v2/look-ups/id-enrichment
@@ -13,20 +14,111 @@ keywords:
   - POST /v2/look-ups/id-enrichment
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Global - Phone Identity Enrichment
 
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/look-ups/id-enrichment"
+	title="Global - Phone Identity Enrichment"
+	summary="The Phone Identity Enrichment service returns the owner identity linked to a worldwide phone number: listed name, gender and known addresses. It does not return line details or online presence. Send countryCode (numeric calling code) and phone (national number, no country prefix) via GET (query) or POST (JSON body)."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "countryCode",
+			"type": "string",
+			"required": true,
+			"description": "Numeric calling code, not ISO2. Example: 57 for Colombia, 1 for the United States.",
+			"example": "57"
+		},
+		{
+			"name": "phone",
+			"type": "string",
+			"required": true,
+			"description": "National number of the line to look up, without the country prefix, spaces, or punctuation.",
+			"example": "3006094511"
+		}
+	]}
+	sampleQuery={{"countryCode":"57","phone":"3006094511"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"addresses": [
+						{
+							"address": "Calle 1 # 2-3, Bogota, CO",
+							"countryCode": "CO",
+							"type": "address"
+						}
+					],
+					"countryCode": "57",
+					"gender": "FEMALE",
+					"name": "JANE DOE",
+					"phone": "3006094511",
+					"phones": [
+						{
+							"countryCode": "CO",
+							"dialingCode": 57,
+							"e164Format": "+573006094511",
+							"nationalFormat": "3006094511"
+						}
+					]
+				},
+				"signature": {
+					"dateTime": "March 13, 2024 10:48 PM",
+					"message": "Certified by Verifik.co"
+				}
+			}
+		},
+		{
+			"status": 404,
+			"id": "404-1",
+			"label": "404",
+			"body": {
+				"code": "NotFound",
+				"message": "Record not found."
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-2",
+			"label": "409 (Missing Parameters)",
+			"body": {
+				"code": "MissingParameter",
+				"message": "countryCode|phone is missing"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-3",
+			"label": "409 (Upstream Unavailable)",
+			"body": {
+				"code": "Conflict",
+				"message": "Endpoint out of service."
+			}
+		}
+	]}
+/>
+
 ## API Reference
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/look-ups/id-enrichment
-```
-
-The Phone Identity Enrichment service returns the **owner identity** linked to a worldwide phone number: listed name, gender and known addresses. It does **not** return line details or online presence. Send **`countryCode`** (numeric calling code) and **`phone`** (national number, no country prefix) via **GET** (query) or **POST** (JSON body).
 
 #### Pricing
 
@@ -43,123 +135,6 @@ The Phone Identity Enrichment service returns the **owner identity** linked to a
 
 Per-plan prices are listed on your dashboard pricing page.
 
-### Headers
-
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parameters
-
-| Name           | Type   | Required | Description                                                                 |
-| -------------- | ------ | -------- | --------------------------------------------------------------------------- |
-| `countryCode`  | string | Yes      | Numeric calling code, not ISO2. Example: `57` for Colombia, `1` for the United States. |
-| `phone`        | string | Yes      | National number of the line to look up, without the country prefix, spaces, or punctuation. |
-
-### Request
-
-<Tabs>
-<TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const options = {
-  method: "GET",
-  url: "https://api.verifik.co/v2/look-ups/id-enrichment",
-  params: { countryCode: "57", phone: "3006094511" },
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer <your_token>",
-  },
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
-}
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import http.client
-
-conn = http.client.HTTPSConnection("api.verifik.co")
-payload = ""
-headers = {"Authorization": "Bearer <your_token>"}
-conn.request("GET", "/v2/look-ups/id-enrichment?countryCode=57&phone=3006094511", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
-
-</TabItem>
-</Tabs>
-
-### Response
-
-<Tabs>
-<TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "addresses": [
-      { "address": "Calle 1 # 2-3, Bogota, CO", "countryCode": "CO", "type": "address" }
-    ],
-    "countryCode": "57",
-    "gender": "FEMALE",
-    "name": "JANE DOE",
-    "phone": "3006094511",
-    "phones": [
-      { "countryCode": "CO", "dialingCode": 57, "e164Format": "+573006094511", "nationalFormat": "3006094511" }
-    ]
-  },
-  "signature": {
-    "dateTime": "March 13, 2024 10:48 PM",
-    "message": "Certified by Verifik.co"
-  }
-}
-```
-
-</TabItem>
-<TabItem value="404" label="404">
-
-```json
-{
-  "code": "NotFound",
-  "message": "Record not found."
-}
-```
-
-</TabItem>
-<TabItem value="409-1" label="409 (Missing Parameters)">
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "countryCode|phone is missing"
-}
-```
-
-</TabItem>
-<TabItem value="409-2" label="409 (Upstream Unavailable)">
-
-```json
-{
-  "code": "Conflict",
-  "message": "Endpoint out of service."
-}
-```
-
-</TabItem>
-</Tabs>
-
 ### Notes
 
 - **GET** and **POST** are both supported. POST accepts the same fields in a JSON body.
@@ -169,3 +144,16 @@ print(data.decode("utf-8"))
 - **Fixed price** per successful lookup. A **404** means nothing was found and is **never charged**.
 - The request answers within 55 seconds. A slow lookup returns **409** with `Endpoint timed out, try again later.` and is not charged.
 - This endpoint does **not** prove the caller owns the handset. For OTP verification, use [Phone Validations](/resources/phone-validations).
+
+<details>
+<summary>일반 텍스트 Markdown 레퍼런스</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/look-ups/id-enrichment
+```
+
+- Query params: `countryCode`, `phone`
+
+</details>

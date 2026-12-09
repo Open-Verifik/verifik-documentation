@@ -1,265 +1,99 @@
 # Atualizar um template de relatório
 
 > Atualize os metadados, seções, configuração de tema ou definições de PDF de um template de Smart Report personalizado
-
 > Canonical docs: https://docs.verifik.co/verifik-pt/smart-reports/update-a-report-template/
-Atualize um template de Smart Report personalizado pertencente à sua conta de cliente. Envie qualquer subconjunto de metadados atualizáveis, `sections` de layout, `reportTheme`, `sampleData` ou opções de renderização de PDF; os campos omitidos no payload mantêm seus valores atuais.
-
-Em pipelines headless e de IA, use este endpoint para iterar sobre layouts gerados por [Gerar layout do template](/verifik-pt/smart-reports/generate-template-layout), atualizar ativos da marca (`logo`, `primaryColor`, `customFonts`), atualizar vínculos do `SmartBatch` ou alternar `isActive`. Templates `"System"` integrados são somente leitura e retornam `403` (`system_template_readonly`) caso sejam alvo de atualização.
 
 ### Endpoint
 
-```
-PUT https://api.verifik.co/v2/smart-report-templates/{id}
-```
+**PUT** `https://api.verifik.co/v2/smart-report-templates/{id}`
 
-O proxy do Smart-Agent (`https://ai.verifik.co`) expõe os mesmos caminhos `/v2/...` e exige o seu próprio cabeçalho `Authorization: Bearer `.
+O proxy do Smart-Agent (https://ai.verifik.co) expõe os mesmos caminhos /v2/... e exige o seu próprio cabeçalho Authorization: Bearer .
 
-### Cabeçalhos
+### Headers
 
-| Nome          | Valor                  |
-| ------------- | ---------------------- |
-| Content-Type  | `application/json`     |
-| Accept        | `application/json`     |
-| Authorization | `Bearer ` |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Accept` | `application/json` | Yes |
+| `Authorization` | `Bearer ` | Yes |
 
-### Parâmetros
+### Path Parameters
 
-| Nome | Tipo   | Obrigatório | Descrição                             |
-| ---- | ------ | ----------- | ------------------------------------- |
-| `id` | string | Sim         | ObjectId do template de Smart Report. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | ObjectId do template de Smart Report. |
 
-### Corpo
+### Body Parameters
 
-Todos os campos do corpo são opcionais na atualização.
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `name` | `string` | No | — | Nome de exibição atualizado do template. Máximo de 150 caracteres. Example: `Colombia Driver Onboarding Report v2`. |
+| `description` | `string` | No | — | Descrição atualizada do template. Máximo de 500 caracteres. |
+| `batchConfiguration` | `string` | No | — | ObjectId de uma configuração SmartBatch associada. |
+| `country` | `string` | No | — | Identificador ou rótulo do país. Máximo de 60 caracteres. |
+| `category` | `string` | No | — | Domínio de verificação: "citizen", "company" ou "vehicle". |
+| `isActive` | `boolean` | No | — | Ativa ou desativa o template. Example: `true`. |
+| `logo` | `string` | No | — | URL do logotipo da marca ou data URI em base64. |
+| `primaryColor` | `string` | No | — | Cor hexadecimal de destaque principal da marca. Example: `#0F766E`. |
+| `identityColor` | `string` | No | — | Cor hexadecimal de destaque secundário/identidade. |
+| `pageBackgroundColor` | `string` | No | — | Cor hexadecimal do fundo da página. |
+| `header` | `object` | No | — | Configuração personalizada de layout e conteúdo do cabeçalho. |
+| `footer` | `object` | No | — | Configuração personalizada de layout e conteúdo do rodapé. |
+| `legend` | `string` | No | — | Texto de legenda no rodapé ou aviso de conformidade. Máximo de 2000 caracteres. |
+| `legendPosition` | `string` | No | — | Alinhamento da legenda: "left", "center" ou "right". |
+| `termsAndConditions` | `string` | No | — | Texto dos termos e condições legais. Máximo de 4000 caracteres. |
+| `termsPosition` | `string` | No | — | Alinhamento dos termos: "left", "center" ou "right". |
+| `sections` | `object[]` | No | — | Array de objetos ReportSection (id, type, order, dataPath, label, staticContent, columns, columnsPerRow, keyOverrides, valueRules, chartKind, style, condition, frame, etc.). |
+| `pageSize` | `string` | No | — | Tamanho do papel do PDF: "A4", "Letter" ou "Legal". |
+| `layoutVersion` | `integer` | No | — | Versão do renderizador de layout: 1 ou 2. |
+| `orientation` | `string` | No | — | Orientação da página: "portrait" ou "landscape". |
+| `margins` | `object` | No | — | Objeto de margens ` { "top": 40, "right": 40, "bottom": 40, "left": 40 } `. |
+| `pdfEngine` | `string` | No | — | Motor de renderização de PDF: "puppeteer" ou "pdfkit". |
+| `showPageNumbers` | `boolean` | No | — | Exibe números de página nos PDFs renderizados. |
+| `pageNumberPosition` | `string` | No | — | Posição do número de página: "top-left", "top-center", "top-right", "bottom-left", "bottom-center" ou "bottom-right". |
+| `pageNumberDivider` | `boolean / string` | No | — | Configuração do divisor do número de página. |
+| `watermark` | `object` | No | — | Configurações da camada de marca d'água. |
+| `security` | `object` | No | — | Configurações de proteção do PDF ` { "enabled": true, "password": "..." } . Enviar "******" ou omitir password` preserva a senha criptografada existente. |
+| `signature` | `object` | No | — | Configuração do bloco de assinatura. |
+| `logoSettings` | `object` | No | — | Configuração de tamanho e posicionamento do logotipo. |
+| `sheetImages` | `object[]` | No | — | Recursos de imagem incorporados ao template. Máximo de 12 itens. |
+| `customFonts` | `object[]` | No | — | Declarações de fontes personalizadas (Google Fonts, URL externa ou arquivo enviado). Máximo de 6 itens. |
+| `headerLogos` | `object[]` | No | — | Logotipos adicionais exibidos no cabeçalho. Máximo de 16 itens. |
+| `bodyTopPadding` | `number` | No | — | Espaçamento superior aplicado ao corpo do documento, de 0 a 600. |
+| `sampleData` | `object` | No | — | Payload de verificação de exemplo armazenado com o template para pré-visualizações e downloads de amostra. |
+| `endpointDesign` | `object` | No | — | Metadados de apresentação específicos do endpoint. |
+| `reportTheme` | `string / object` | No | — | ID da predefinição de tema ("premium_dark", "light_cards", "editorial", "dashboard") ou objeto (id, scoreScale, scoreEnabled, scoreProfile, locale, density, eyebrow, coverTitle, headlines, legalNote, showVerifiedBadge, showWeights, showDeductions, showFields, showHowItWorks, blocks, tokens). |
 
-| Nome                  | Tipo             | Obrigatório | Descrição                                                                                                                                        |
-| --------------------- | ---------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `name`                | string           | Não         | Nome de exibição atualizado do template. Máximo de `150` caracteres.                                                                             |
-| `description`         | string           | Não         | Descrição atualizada do template. Máximo de `500` caracteres.                                                                                    |
-| `batchConfiguration`  | string           | Não         | ObjectId de uma configuração `SmartBatch` associada.                                                                                             |
-| `country`             | string           | Não         | Identificador ou rótulo do país. Máximo de `60` caracteres.                                                                                      |
-| `category`            | string           | Não         | Domínio de verificação: `"citizen"`, `"company"` ou `"vehicle"`.                                                                                 |
-| `isActive`            | boolean          | Não         | Ativa ou desativa o template.                                                                                                                    |
-| `logo`                | string           | Não         | URL do logotipo da marca ou data URI em base64.                                                                                                  |
-| `primaryColor`        | string           | Não         | Cor hexadecimal de destaque principal da marca.                                                                                                  |
-| `identityColor`       | string           | Não         | Cor hexadecimal de destaque secundário/identidade.                                                                                               |
-| `pageBackgroundColor` | string           | Não         | Cor hexadecimal do fundo da página.                                                                                                              |
-| `header`              | object           | Não         | Configuração personalizada de layout e conteúdo do cabeçalho.                                                                                    |
-| `footer`              | object           | Não         | Configuração personalizada de layout e conteúdo do rodapé.                                                                                       |
-| `legend`              | string           | Não         | Texto de legenda no rodapé ou aviso de conformidade. Máximo de `2000` caracteres.                                                                |
-| `legendPosition`      | string           | Não         | Alinhamento da legenda: `"left"`, `"center"` ou `"right"`.                                                                                       |
-| `termsAndConditions`  | string           | Não         | Texto dos termos e condições legais. Máximo de `4000` caracteres.                                                                                |
-| `termsPosition`       | string           | Não         | Alinhamento dos termos: `"left"`, `"center"` ou `"right"`.                                                                                       |
-| `sections`            | object[]         | Não         | Array de objetos `ReportSection` (`id`, `type`, `order`, `dataPath`, `label`, `staticContent`, `columns`, `columnsPerRow`, `keyOverrides`, `valueRules`, `chartKind`, `style`, `condition`, `frame`, etc.). |
-| `pageSize`            | string           | Não         | Tamanho do papel do PDF: `"A4"`, `"Letter"` ou `"Legal"`.                                                                                        |
-| `layoutVersion`       | integer          | Não         | Versão do renderizador de layout: `1` ou `2`.                                                                                                    |
-| `orientation`         | string           | Não         | Orientação da página: `"portrait"` ou `"landscape"`.                                                                                             |
-| `margins`             | object           | Não         | Objeto de margens `` `{ "top": 40, "right": 40, "bottom": 40, "left": 40 }` ``.                                                                  |
-| `pdfEngine`           | string           | Não         | Motor de renderização de PDF: `"puppeteer"` ou `"pdfkit"`.                                                                                       |
-| `showPageNumbers`     | boolean          | Não         | Exibe números de página nos PDFs renderizados.                                                                                                   |
-| `pageNumberPosition`  | string           | Não         | Posição do número de página: `"top-left"`, `"top-center"`, `"top-right"`, `"bottom-left"`, `"bottom-center"` ou `"bottom-right"`.                |
-| `pageNumberDivider`   | boolean / string | Não         | Configuração do divisor do número de página.                                                                                                     |
-| `watermark`           | object           | Não         | Configurações da camada de marca d'água.                                                                                                         |
-| `security`            | object           | Não         | Configurações de proteção do PDF `` `{ "enabled": true, "password": "..." }` ``. Enviar `"******"` ou omitir `password` preserva a senha criptografada existente. |
-| `signature`           | object           | Não         | Configuração do bloco de assinatura.                                                                                                             |
-| `logoSettings`        | object           | Não         | Configuração de tamanho e posicionamento do logotipo.                                                                                            |
-| `sheetImages`         | object[]         | Não         | Recursos de imagem incorporados ao template. Máximo de `12` itens.                                                                               |
-| `customFonts`         | object[]         | Não         | Declarações de fontes personalizadas (Google Fonts, URL externa ou arquivo enviado). Máximo de `6` itens.                                        |
-| `headerLogos`         | object[]         | Não         | Logotipos adicionais exibidos no cabeçalho. Máximo de `16` itens.                                                                                |
-| `bodyTopPadding`      | number           | Não         | Espaçamento superior aplicado ao corpo do documento, de `0` a `600`.                                                                             |
-| `sampleData`          | object           | Não         | Payload de verificação de exemplo armazenado com o template para pré-visualizações e downloads de amostra.                                       |
-| `endpointDesign`      | object           | Não         | Metadados de apresentação específicos do endpoint.                                                                                               |
-| `reportTheme`         | string / object  | Não         | ID da predefinição de tema (`"premium_dark"`, `"light_cards"`, `"editorial"`, `"dashboard"`) ou objeto (`id`, `scoreScale`, `scoreEnabled`, `scoreProfile`, `locale`, `density`, `eyebrow`, `coverTitle`, `headlines`, `legalNote`, `showVerifiedBadge`, `showWeights`, `showDeductions`, `showFields`, `showHowItWorks`, `blocks`, `tokens`). |
+### Example Path Parameters
 
-### Requisição
-
-#### Node.js
-
-```javascript
-const fetch = require("node-fetch");
-
-async function run() {
-  const id = "67c1f94b2d8a1c0012a4b301";
-  const res = await fetch(
-    `https://api.verifik.co/v2/smart-report-templates/${id}`,
-    {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-        Authorization: `Bearer ${process.env.VERIFIK_JWT}`,
-      },
-      body: JSON.stringify({
-        name: "Colombia Driver Onboarding Report v2",
-        primaryColor: "#0F766E",
-        isActive: true,
-        security: {
-          enabled: true,
-          password: "******",
-        },
-        reportTheme: {
-          id: "light_cards",
-          scoreEnabled: true,
-          scoreProfile: "cabify_driver",
-          scoreScale: "percent",
-          density: "compact",
-        },
-      }),
-    }
-  );
-
-  console.log(await res.json());
-}
-
-run();
-```
-
-#### PHP
-
-```php
-<?php
-$id = "67c1f94b2d8a1c0012a4b301";
-$payload = [
-    "name" => "Colombia Driver Onboarding Report v2",
-    "primaryColor" => "#0F766E",
-    "isActive" => true,
-    "security" => [
-        "enabled" => true,
-        "password" => "******",
-    ],
-    "reportTheme" => [
-        "id" => "light_cards",
-        "scoreEnabled" => true,
-        "scoreProfile" => "cabify_driver",
-        "scoreScale" => "percent",
-        "density" => "compact",
-    ],
-];
-
-$ch = curl_init("https://api.verifik.co/v2/smart-report-templates/" . $id);
-curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "PUT");
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Content-Type: application/json",
-    "Accept: application/json",
-    "Authorization: Bearer " . getenv("VERIFIK_JWT"),
-]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-echo curl_exec($ch);
-curl_close($ch);
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-template_id = "67c1f94b2d8a1c0012a4b301"
-url = f"https://api.verifik.co/v2/smart-report-templates/{template_id}"
-headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-    "Authorization": f"Bearer {os.getenv('VERIFIK_JWT')}",
-}
-payload = {
-    "name": "Colombia Driver Onboarding Report v2",
-    "primaryColor": "#0F766E",
-    "isActive": True,
-    "security": {
-        "enabled": True,
-        "password": "******",
-    },
-    "reportTheme": {
-        "id": "light_cards",
-        "scoreEnabled": True,
-        "scoreProfile": "cabify_driver",
-        "scoreScale": "percent",
-        "density": "compact",
-    },
-}
-
-r = requests.put(url, json=payload, headers=headers)
-print(r.json())
-```
-
-#### Go
-
-```go
-package main
-
-import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"os"
-)
-
-func main() {
-	id := "67c1f94b2d8a1c0012a4b301"
-	body, _ := json.Marshal(map[string]interface{}{
-		"name":         "Colombia Driver Onboarding Report v2",
-		"primaryColor": "#0F766E",
-		"isActive":     true,
-		"security": map[string]interface{}{
-			"enabled":  true,
-			"password": "******",
-		},
-		"reportTheme": map[string]interface{}{
-			"id":           "light_cards",
-			"scoreEnabled": true,
-			"scoreProfile": "cabify_driver",
-			"scoreScale":   "percent",
-			"density":      "compact",
-		},
-	})
-
-	req, _ := http.NewRequest("PUT", "https://api.verifik.co/v2/smart-report-templates/"+id, bytes.NewReader(body))
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Accept", "application/json")
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_JWT"))
-
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	var out map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&out)
-	fmt.Println(out)
+```json
+{
+  "id": "id_123456"
 }
 ```
 
-#### cURL
+### Example Request Body
 
-```bash
-curl -X PUT "https://api.verifik.co/v2/smart-report-templates/67c1f94b2d8a1c0012a4b301" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_JWT" \
-  -d '{
-    "name": "Colombia Driver Onboarding Report v2",
-    "primaryColor": "#0F766E",
-    "isActive": true,
-    "security": {
-      "enabled": true,
-      "password": "******"
-    },
-    "reportTheme": {
-      "id": "light_cards",
-      "scoreEnabled": true,
-      "scoreProfile": "cabify_driver",
-      "scoreScale": "percent",
-      "density": "compact"
-    }
-  }'
+```json
+{
+  "name": "Colombia Driver Onboarding Report v2",
+  "primaryColor": "#0F766E",
+  "isActive": true,
+  "security": {
+    "enabled": true,
+    "password": "******"
+  },
+  "reportTheme": {
+    "id": "light_cards",
+    "scoreEnabled": true,
+    "scoreProfile": "cabify_driver",
+    "scoreScale": "percent",
+    "density": "compact"
+  }
+}
 ```
 
-### Resposta
+### Sample Responses
 
 #### 200
 
@@ -322,14 +156,9 @@ curl -X PUT "https://api.verifik.co/v2/smart-report-templates/67c1f94b2d8a1c0012
 }
 ```
 
-#### 422
+Atualize um template de Smart Report personalizado pertencente à sua conta de cliente. Envie qualquer subconjunto de metadados atualizáveis, `sections` de layout, `reportTheme`, `sampleData` ou opções de renderização de PDF; os campos omitidos no payload mantêm seus valores atuais.
 
-```json
-{
-  "message": "Validation failed",
-  "code": "UnprocessableEntity"
-}
-```
+Em pipelines headless e de IA, use este endpoint para iterar sobre layouts gerados por [Gerar layout do template](/verifik-pt/smart-reports/generate-template-layout), atualizar ativos da marca (`logo`, `primaryColor`, `customFonts`), atualizar vínculos do `SmartBatch` ou alternar `isActive`. Templates `"System"` integrados são somente leitura e retornam `403` (`system_template_readonly`) caso sejam alvo de atualização.
 
 ### Notas
 
@@ -347,3 +176,14 @@ curl -X PUT "https://api.verifik.co/v2/smart-report-templates/67c1f94b2d8a1c0012
 - [Gerar layout do template](/verifik-pt/smart-reports/generate-template-layout)
 - [Pré-visualizar HTML do template](/verifik-pt/smart-reports/preview-template-html)
 - [Excluir um template de relatório](/verifik-pt/smart-reports/delete-a-report-template)
+
+Referência Markdown em texto simples
+
+### Endpoint
+
+```
+PUT https://api.verifik.co/v2/smart-report-templates/{id}
+```
+
+- Path params: `id`
+- Body params: `name`, `description`, `batchConfiguration`, `country`, `category`, `isActive`, `logo`, `primaryColor`, `identityColor`, `pageBackgroundColor`, `header`, `footer`, `legend`, `legendPosition`, `termsAndConditions`, `termsPosition`, `sections`, `pageSize`, `layoutVersion`, `orientation`, `margins`, `pdfEngine`, `showPageNumbers`, `pageNumberPosition`, `pageNumberDivider`, `watermark`, `security`, `signature`, `logoSettings`, `sheetImages`, `customFonts`, `headerLogos`, `bodyTopPadding`, `sampleData`, `endpointDesign`, `reportTheme`

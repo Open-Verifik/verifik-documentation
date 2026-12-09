@@ -3,7 +3,11 @@ id: mexico
 title: 墨西哥公民
 description: 使用 Verifik 的 KYC API 通过 CURP 核验墨西哥个人身份。直接对接官方数据源，在数秒内完成个人数据核验。
 slug: /identity/mexico
+hide_table_of_contents: true
 ---
+
+import Head from '@docusaurus/Head';
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -19,12 +23,83 @@ export const structuredData = {
 	},
 };
 
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+<Head>
+	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+</Head>
 
 # 墨西哥身份核验
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/mx/curp"
+	title="墨西哥公民"
+	summary="该接口基于官方记录核验墨西哥公民的 CURP（*Clave Única de Registro de Población*）。请通过 GET 请求传入 documentType 与 documentNumber；当 CURP 被识别时，成功响应将确认身份记录并返回经过校验的姓名与传记字段。"
+	headers={[
+		{
+			"name": "Accept",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	queryParams={[
+		{
+			"name": "documentType",
+			"type": "string",
+			"required": true,
+			"description": "允许取值：CURP。",
+			"example": "CURP"
+		},
+		{
+			"name": "documentNumber",
+			"type": "string",
+			"required": true,
+			"description": "待核验的 CURP 数值。",
+			"example": "ABCD890513ABCDEF09"
+		}
+	]}
+	sampleQuery={{"documentNumber":"ABCD890513ABCDEF09","documentType":"CURP"}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"data": {
+					"documentType": "CURP",
+					"documentNumber": "ABCD890513ABCDEF09",
+					"firstName": "Juan",
+					"lastName": "Pérez",
+					"fullName": "Juan Pérez",
+					"dateOfBirth": "1989-05-13",
+					"nationality": "Mexican"
+				},
+				"signature": {
+					"message": "Certified by Verifik.co",
+					"dateTime": "January 16, 2024 3:44 PM"
+				},
+				"id": "MX001"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-1",
+			"label": "409",
+			"body": {
+				"code": "InvalidCurp",
+				"message": "CURP check digit is invalid. The last character should be 0.",
+				"documentation": "https://docs.verifik.co/identity/mexico#curp-format"
+			}
+		}
+	]}
+/>
 
 Verifik 的身份核验 API 可使用人口唯一登记编码（CURP）对墨西哥公民进行身份核实。该接口旨在简化您的 KYC（了解您的客户）流程、防范欺诈，并轻松满足合规要求。
 
@@ -41,59 +116,6 @@ Verifik 的身份核验 API 可使用人口唯一登记编码（CURP）对墨西
 通过验证这些信息，您可以确信对接的人员真实存在并持有有效证件，从而显著降低身份冒用与欺诈风险。
 
 ## API 参考
-
-### Endpoint
-
-```
-https://api.verifik.co/v2/mx/curp
-```
-
-该接口基于官方记录核验墨西哥公民的 **CURP**（*Clave Única de Registro de Población*）。请通过 GET 请求传入 `documentType` 与 `documentNumber`；当 CURP 被识别时，成功响应将确认身份记录并返回经过校验的姓名与传记字段。
-
-### 请求头（Headers）
-
-| 名称 | 取值 |
-| --- | --- |
-| Accept | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### 参数（Parameters）
-
-| 名称 | 类型 | 必填 | 描述 |
-| --- | --- | --- | --- |
-| `documentType` | string | 是 | 允许取值：`CURP`。 |
-| `documentNumber` | string | 是 | 待核验的 CURP 数值。 |
-
-### 请求（Request）
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/mx/curp", {
-  params: { documentNumber: "ABCD890513ABCDEF09", documentType: "CURP" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/mx/curp"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentNumber": "ABCD890513ABCDEF09", "documentType": "CURP"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
 
 ### CURP 格式 {#curp-format}
 
@@ -120,41 +142,6 @@ CURP 为 18 个字符。Verifik 在查询登记机关之前会检查结构和 RE
   "documentation": "https://docs.verifik.co/identity/mexico#curp-format"
 }
 ```
-
-### 响应（Response）
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "documentType": "CURP",
-    "documentNumber": "ABCD890513ABCDEF09",
-    "firstName": "Juan",
-    "lastName": "Pérez",
-    "fullName": "Juan Pérez",
-    "dateOfBirth": "1989-05-13",
-    "nationality": "Mexican"
-  },
-  "signature": {"message": "Certified by Verifik.co", "dateTime": "January 16, 2024 3:44 PM"},
-  "id": "MX001"
-}
-```
-
-  </TabItem>
-  <TabItem value="409" label="409">
-
-```json
-{
-  "code": "InvalidCurp",
-  "message": "CURP check digit is invalid. The last character should be 0.",
-  "documentation": "https://docs.verifik.co/identity/mexico#curp-format"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### 备注
 
@@ -190,3 +177,16 @@ CURP 为 18 个字符。Verifik 在查询登记机关之前会检查结构和 RE
 
 Verifik 是拉丁美洲领先的身份核验、合规与反欺诈平台。
 我们的 API 自动化 KYC、KYB、AML 与生物识别验证流程，将企业与哥伦比亚、墨西哥、秘鲁、智利、乌拉圭、阿根廷及更多地区的官方数据源相连。
+
+<details>
+<summary>纯文本 Markdown 参考</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/mx/curp
+```
+
+- Query params: `documentType`, `documentNumber`
+
+</details>

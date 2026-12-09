@@ -1,11 +1,11 @@
 # Docs i18n — canonical endpoint inventory
 
-Generated: 2026-12-09T21:13:23.455Z
+Generated: 2026-12-09T22:38:28.487Z
 
-- **Files scanned:** 810
-- **Unique endpoint URLs:** 514
-- **Duplicate URL groups (SEO / aliases):** 48
-- **Docs without `### Endpoint` block:** 232
+- **Files scanned:** 814
+- **Unique endpoint URLs:** 529
+- **Duplicate URL groups (SEO / aliases):** 59
+- **Docs without `### Endpoint` block:** 206
 
 ## Summary by priority (canonical primary path only)
 
@@ -13,7 +13,7 @@ Generated: 2026-12-09T21:13:23.455Z
 | --- | ---: | --- |
 | P0 | 27 | vehicle-validation/colombia |
 | P1 | 30 | vehicle-validation (other countries) |
-| P2 | 457 | identity, biometrics, resources, etc. |
+| P2 | 472 | identity, biometrics, resources, etc. |
 
 ## Duplicate URLs (keep one canonical; others are usually SEO)
 
@@ -36,6 +36,13 @@ Generated: 2026-12-09T21:13:23.455Z
   - `smart-reports/delete-a-batch-configuration.mdx`
   - `smart-reports/retrieve-a-batch-configuration.mdx`
   - `smart-reports/update-a-batch-configuration.mdx`
+- `v2/biometric-validations`
+  - `resources/biometric-validations/create-a-biometric-validation.mdx`
+  - `resources/biometric-validations/list-all-biometric-validations.mdx`
+- `v2/biometric-validations/{id}`
+  - `resources/biometric-validations/delete-a-biometric-validation.mdx`
+  - `resources/biometric-validations/retrieve-a-biometric-validation.mdx`
+  - `resources/biometric-validations/update-a-biometric-validation.mdx`
 - `v2/ca/ontario/driver-license`
   - `driver-validation/ontario-driver-license.md`
   - `identity/canada.mdx`
@@ -66,6 +73,26 @@ Generated: 2026-12-09T21:13:23.455Z
 - `v2/co/simit/consultar`
   - `vehicle-validation/colombia/simit-consultation.mdx`
   - `vehicle-validation/colombia/simit-general-query-by-document.mdx`
+- `v2/cost-centers`
+  - `resources/cost-centers/create-a-cost-center.mdx`
+  - `resources/cost-centers/list-all-cost-centers.mdx`
+- `v2/cost-centers/{id}`
+  - `resources/cost-centers/delete-a-cost-center.mdx`
+  - `resources/cost-centers/retrieve-a-cost-center.mdx`
+  - `resources/cost-centers/update-a-cost-center.mdx`
+- `v2/document-liveness`
+  - `resources/document-liveness/create-a-document-liveness.mdx`
+  - `resources/document-liveness/list-all-document-liveness.mdx`
+- `v2/document-liveness/{id}`
+  - `resources/document-liveness/delete-a-document-liveness.mdx`
+  - `resources/document-liveness/retrieve-a-document-liveness.mdx`
+- `v2/document-validations`
+  - `resources/document-validations/create-a-document-validation.mdx`
+  - `resources/document-validations/list-all-document-validations.mdx`
+- `v2/document-validations/{id}`
+  - `resources/document-validations/delete-a-document-validation.mdx`
+  - `resources/document-validations/retrieve-a-document-validation.mdx`
+  - `resources/document-validations/update-a-document-validation.mdx`
 - `v2/document-validations/app-registration`
   - `resources/app-registrations/create-an-app-registration-document-validation.mdx`
   - `resources/document-validations/create-an-app-registration-document-validation.mdx`
@@ -100,7 +127,7 @@ Generated: 2026-12-09T21:13:23.455Z
 - `v2/face-recognition/search`
   - `biometrics/search.mdx`
   - `verifik-biometrics-apis/search/search-1-n-or-crop.mdx`
-- `v2/ocr/scan-prompt/template/:id`
+- `v2/ocr/scan-prompt/template/{id}`
   - `ocr-engines/scan-prompt/delete-a-scan-prompt-template.mdx`
   - `ocr-engines/scan-prompt/update-a-scan-prompt-template.mdx`
 - `v2/pe/foreigner-id/ce`
@@ -135,6 +162,9 @@ Generated: 2026-12-09T21:13:23.455Z
   - `smart-reports/delete-a-smart-report.mdx`
   - `smart-reports/retrieve-a-smart-report.mdx`
   - `smart-reports/update-a-smart-report.mdx`
+- `v2/support-tickets`
+  - `resources/support-tickets/create-a-support-ticket.mdx`
+  - `resources/support-tickets/list-all-support-tickets.mdx`
 - `v2/usa/florida/driver-license`
   - `driver-validation/florida-driver-license.md`
   - `identity-validation/united-states/florida-driver-license-validation.mdx`
@@ -151,6 +181,13 @@ Generated: 2026-12-09T21:13:23.455Z
   - `identity-validation/venezuela.mdx`
   - `identity-validation/venezuela/venezuelan-citizen-information.mdx`
   - `identity/venezuela.mdx`
+- `v2/webhooks`
+  - `resources/webhooks/create-a-webhook.mdx`
+  - `resources/webhooks/list-all-webhooks.mdx`
+- `v2/webhooks/{id}`
+  - `resources/webhooks/delete-a-webhook.mdx`
+  - `resources/webhooks/retrieve-a-webhook.mdx`
+  - `resources/webhooks/update-a-webhook.mdx`
 - `v3/co/rues-complete`
   - `business-validation/colombia-rues-business-information.mdx`
   - `business-validation/colombia-rues-business-registry.mdx`
@@ -231,6 +268,8 @@ Generated: 2026-12-09T21:13:23.455Z
 | P2 | `v2/be/company` | `business-validation/belgium-company-lookup.mdx` |
 | P2 | `v2/be/politically-exposed-persons` | `background-check/belgium-politically-exposed-persons.mdx` |
 | P2 | `v2/belgium-sanctions` | `background-check/international/belgium-sanctions.mdx` |
+| P2 | `v2/biometric-validations` | `resources/biometric-validations/create-a-biometric-validation.mdx` |
+| P2 | `v2/biometric-validations/{id}` | `resources/biometric-validations/delete-a-biometric-validation.mdx` |
 | P2 | `v2/biometric-validations/app-login` | `resources/app-logins/create-an-app-login-biometric-validation.mdx` |
 | P2 | `v2/biometric-validations/app-registration` | `resources/app-registrations/create-an-app-registration-biometric-validation.mdx` |
 | P2 | `v2/biometric-validations/validate` | `resources/app-logins/validate-an-app-login-biometric-validation.mdx` |
@@ -372,12 +411,16 @@ Generated: 2026-12-09T21:13:23.455Z
 | P2 | `v2/communication/email` | `communication/email-otp.mdx` |
 | P2 | `v2/communication/sms` | `communication/sms.mdx` |
 | P2 | `v2/communication/whatsapp` | `communication/whatsapp.mdx` |
+| P2 | `v2/cost-centers` | `resources/cost-centers/create-a-cost-center.mdx` |
+| P2 | `v2/cost-centers/{id}` | `resources/cost-centers/delete-a-cost-center.mdx` |
 | P2 | `v2/cr/cedula` | `identity/costa-rica.mdx` |
 | P2 | `v2/cr/company` | `business-validation/costa-rica.mdx` |
 | P2 | `v2/cr/politically-exposed-persons` | `background-check/costa-rica-politically-exposed-persons.mdx` |
 | P1 | `v2/cr/traffic-infractions` | `vehicle-validation/costa-rica/traffic-infractions.mdx` |
 | P1 | `v2/cr/vehicle` | `vehicle-validation/costa-rica.mdx` |
 | P2 | `v2/cr/votacion` | `identity/costa-rica/votacion.mdx` |
+| P2 | `v2/credits` | `resources/credits/list-all-credit-records.mdx` |
+| P2 | `v2/credits/{id}` | `resources/credits/retrieve-a-credit-record.mdx` |
 | P2 | `v2/crypto/fbi-lazarus` | `background-check/international/fbi-lazarus-crypto-wallets.mdx` |
 | P2 | `v2/crypto/ransomwhere` | `background-check/international/ransomwhere-crypto-addresses.mdx` |
 | P2 | `v2/csl` | `background-check/international/us-consolidated-screening-list.mdx` |
@@ -397,7 +440,11 @@ Generated: 2026-12-09T21:13:23.455Z
 | P2 | `v2/do/cedula` | `identity/dominican-republic.mdx` |
 | P2 | `v2/do/company` | `business-validation/dominican-republic-company-lookup.mdx` |
 | P2 | `v2/document-liveness` | `resources/document-liveness/create-a-document-liveness.mdx` |
+| P2 | `v2/document-liveness/{id}` | `resources/document-liveness/delete-a-document-liveness.mdx` |
+| P2 | `v2/document-validations` | `resources/document-validations/create-a-document-validation.mdx` |
+| P2 | `v2/document-validations/{id}` | `resources/document-validations/delete-a-document-validation.mdx` |
 | P2 | `v2/document-validations/{id}/files` | `resources/data-retention/delete-document-validation-files.mdx` |
+| P2 | `v2/document-validations/{id}/validate` | `resources/document-validations/create-a-name-validation.mdx` |
 | P2 | `v2/document-validations/app-registration` | `resources/app-registrations/create-an-app-registration-document-validation.mdx` |
 | P2 | `v2/dod-chinese-military-companies` | `background-check/international/dod-chinese-military-companies.mdx` |
 | P2 | `v2/dss-most-wanted` | `background-check/international/dss-most-wanted.mdx` |
@@ -524,6 +571,7 @@ Generated: 2026-12-09T21:13:23.455Z
 | P2 | `v2/mx/ine/ocr` | `identity/mexico-ine-ocr.mdx` |
 | P2 | `v2/mx/issste/affiliation` | `identity/mexico-issste.mdx` |
 | P2 | `v2/mx/politically-exposed-persons` | `background-check/mexico-politically-exposed-persons.mdx` |
+| P2 | `v2/mx/rfc` | `identity/mexico-rfc.mdx` |
 | P2 | `v2/mx/siged/certificado` | `identity/mexico-siged-certificado.mdx` |
 | P1 | `v2/mx/vehiculo/placa` | `vehicle-validation/mexico.md` |
 | P2 | `v2/nca-most-wanted` | `background-check/international/nca-most-wanted.mdx` |
@@ -541,9 +589,9 @@ Generated: 2026-12-09T21:13:23.455Z
 | P2 | `v2/nz/company` | `business-validation/new-zealand-company-lookup.mdx` |
 | P2 | `v2/occ-actions` | `background-check/international/occ-actions.mdx` |
 | P2 | `v2/ocr/scan-agent` | `ocr-engines/scan-agent.mdx` |
-| P2 | `v2/ocr/scan-gpt` | `ocr-engines/scan-gpt.mdx` |
 | P2 | `v2/ocr/scan-prompt` | `ocr-engines/scan-prompt.mdx` |
-| P2 | `v2/ocr/scan-prompt/template/:id` | `ocr-engines/scan-prompt/delete-a-scan-prompt-template.mdx` |
+| P2 | `v2/ocr/scan-prompt/template` | `ocr-engines/scan-prompt/create-a-scan-prompt-template.mdx` |
+| P2 | `v2/ocr/scan-prompt/template/{id}` | `ocr-engines/scan-prompt/delete-a-scan-prompt-template.mdx` |
 | P2 | `v2/ocr/scan-prompt/templates` | `ocr-engines/scan-prompt/list-of-scan-prompt-templates.mdx` |
 | P2 | `v2/ofac` | `background-check/ofac-background-check.mdx` |
 | P2 | `v2/offshore-leaks` | `background-check/international/icij-offshore-leaks.mdx` |
@@ -643,6 +691,8 @@ Generated: 2026-12-09T21:13:23.455Z
 | P2 | `v2/south-africa-fic-tfs` | `background-check/international/south-africa-fic-tfs.mdx` |
 | P2 | `v2/south-africa-wanted` | `background-check/international/south-africa-wanted.mdx` |
 | P2 | `v2/spain-police-wanted` | `background-check/international/spain-police-wanted.mdx` |
+| P2 | `v2/support-tickets` | `resources/support-tickets/create-a-support-ticket.mdx` |
+| P2 | `v2/support-tickets/{id}` | `resources/support-tickets/retrieve-a-support-ticket.mdx` |
 | P2 | `v2/sv/dui` | `identity/el-salvador.mdx` |
 | P2 | `v2/sv/politically-exposed-persons` | `background-check/el-salvador-politically-exposed-persons.mdx` |
 | P2 | `v2/switzerland-finma-rulings` | `background-check/international/switzerland-finma-rulings.mdx` |
@@ -677,6 +727,8 @@ Generated: 2026-12-09T21:13:23.455Z
 | P2 | `v2/ve/company` | `business-validation/venezuela-company-lookup.mdx` |
 | P2 | `v2/ve/foreigner-id` | `identity/venezuela-foreigner-id.mdx` |
 | P2 | `v2/ve/politically-exposed-persons` | `background-check/venezuela-politically-exposed-persons.mdx` |
+| P2 | `v2/webhooks` | `resources/webhooks/create-a-webhook.mdx` |
+| P2 | `v2/webhooks/{id}` | `resources/webhooks/delete-a-webhook.mdx` |
 | P2 | `v2/world-bank` | `background-check/international/world-bank.mdx` |
 | P2 | `v2/world/lei` | `business-validation/world-gleif-lei.mdx` |
 | P2 | `v2/world/pep` | `background-check/world-politically-exposed-persons.mdx` |
@@ -726,6 +778,7 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `background-check/document-types.mdx`
 - `biometrics/face-image-requirements.mdx`
 - `biometrics/humanauthn-vs-ur-codes.md`
+- `biometrics/overview.mdx`
 - `biometrics/zero-knowledge-face-proofs-overview.mdx`
 - `business-validation/business-verification.mdx`
 - `business-validation/chile.mdx`
@@ -759,7 +812,6 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `identity-validation/peru.mdx`
 - `identity-validation/united-states.mdx`
 - `identity/identity-verification.mdx`
-- `identity/mexico-rfc.mdx`
 - `integrations/avalanche.md`
 - `integrations/blockdag-milestone-four.md`
 - `integrations/blockdag-milestone-one.md`
@@ -818,38 +870,20 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `resources/app-registrations/app-registrations.mdx`
 - `resources/app-registrations/the-app-registration-object.mdx`
 - `resources/biometric-validations/biometric-validations.mdx`
-- `resources/biometric-validations/create-a-biometric-validation.mdx`
-- `resources/biometric-validations/list-all-biometric-validations.mdx`
-- `resources/biometric-validations/retrieve-a-biometric-validation.mdx`
 - `resources/biometric-validations/the-biometric-validation-object.mdx`
 - `resources/collections/the-collection-object.mdx`
 - `resources/cost-centers/cost-centers.mdx`
-- `resources/cost-centers/create-a-cost-center.mdx`
-- `resources/cost-centers/delete-a-cost-center.mdx`
-- `resources/cost-centers/list-all-cost-centers.mdx`
-- `resources/cost-centers/retrieve-a-cost-center.mdx`
 - `resources/cost-centers/the-cost-center-object.mdx`
-- `resources/cost-centers/update-a-cost-center.mdx`
 - `resources/credits/credits.mdx`
-- `resources/credits/list-all-credit-records.mdx`
-- `resources/credits/retrieve-a-credit-record.mdx`
 - `resources/credits/the-credit-object.mdx`
 - `resources/data-retention/data-retention-overview.md`
 - `resources/data-retention/the-data-retention-policy-object.mdx`
 - `resources/document-liveness/capture-pricing-and-reliability.mdx`
-- `resources/document-liveness/delete-a-document-liveness.mdx`
 - `resources/document-liveness/document-liveness.mdx`
-- `resources/document-liveness/list-all-document-liveness.mdx`
-- `resources/document-liveness/retrieve-a-document-liveness.mdx`
 - `resources/document-liveness/scoring-and-forensics.mdx`
 - `resources/document-liveness/the-document-liveness-object.mdx`
-- `resources/document-validations/create-a-name-validation.mdx`
-- `resources/document-validations/delete-a-document-validation.mdx`
 - `resources/document-validations/document-validations.mdx`
-- `resources/document-validations/list-all-document-validations.mdx`
-- `resources/document-validations/retrieve-a-document-validation.mdx`
 - `resources/document-validations/the-document-validation-object.mdx`
-- `resources/document-validations/update-a-document-validation.mdx`
 - `resources/email-validations/email-validations.mdx`
 - `resources/email-validations/the-email-validation-object.mdx`
 - `resources/information-validations.mdx`
@@ -863,22 +897,14 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `resources/project-flows/the-project-flow-object.mdx`
 - `resources/projects/projects.mdx`
 - `resources/projects/the-project-object.mdx`
-- `resources/support-tickets/create-a-support-ticket.mdx`
-- `resources/support-tickets/list-all-support-tickets.mdx`
-- `resources/support-tickets/retrieve-a-support-ticket.mdx`
 - `resources/support-tickets/sla-ans-policy.mdx`
 - `resources/support-tickets/support-tickets.mdx`
 - `resources/support-tickets/the-support-ticket-object.mdx`
-- `resources/webhooks/create-a-webhook.mdx`
-- `resources/webhooks/delete-a-webhook.mdx`
-- `resources/webhooks/list-all-webhooks.mdx`
-- `resources/webhooks/retrieve-a-webhook.mdx`
 - `resources/webhooks/smart-enroll-kyc-webhooks.mdx`
 - `resources/webhooks/smart-fleet-webhooks.mdx`
 - `resources/webhooks/smart-reports-webhooks.mdx`
 - `resources/webhooks/supported-events.mdx`
 - `resources/webhooks/the-webhook-object.mdx`
-- `resources/webhooks/update-a-webhook.mdx`
 - `resources/webhooks/webhook-integration.mdx`
 - `resources/webhooks/webhooks.mdx`
 - `roadmap/q1-2025.md`
