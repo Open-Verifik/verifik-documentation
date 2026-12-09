@@ -1,186 +1,141 @@
 ---
 id: the-document-liveness-object
 title: The Document Liveness Object
-description: The Document Liveness object represents document authenticity validation results
+description: Complete field-by-field schema of the Document Liveness object returned by Verifik's Document Liveness API.
 slug: /resources/the-document-liveness-object
 ---
 
-### Overview
+# The Document Liveness Object
 
-The Document Liveness object represents the result of all validations performed on a document passed via a base64 image. This object contains information about various anti-spoofing checks including Screen Replay, Printed Copy, Portrait Substitution, and Digital Manipulation detection.
+The Document Liveness object represents the complete result of authenticity and tampering validations performed on an identity document image via [`POST /v2/document-liveness`](/resources/create-a-document-liveness). It includes per-pipeline liveness scores and calibrated probabilities (`1` = authentic physical document, `0` = presentation attack or tampering), calibration thresholds, advisory image-quality warnings, overall `isLive` verdict, `decisionConfidence`, `chargesCount`, and an optional AI `forensicAnalysis` report.
 
-### Attributes
+## Attributes
 
-#### `client`
+### Identifiers & storage
 
-Type: string (reference id)  
-Required: Yes
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `_id` | `string` | Unique 24-character MongoDB ObjectId of the Document Liveness record. |
+| `client` | `string \| object` | Owning client ID (or populated client object when requested via `populates[]=client`). |
+| `appRegistration` | `string \| object` | Optional reference to an associated SmartEnroll `AppRegistration`. |
+| `documentValidation` | `string` | Optional reference to a linked `DocumentValidation` record (set when `documentValidationId` is supplied). |
+| `imageSaved` | `boolean` | `true` when `saveImage: true` was requested and allowed by the client's Data Retention policy. |
+| `imageUrl` | `string \| null` | Time-limited presigned URL for the saved document image (when `imageSaved` is `true`); `null` otherwise. |
 
-Reference to the client who owns this document liveness record.
+### Overall verdict & billing
 
-#### `appRegistration`
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `isLive` | `boolean` | Overall authenticity verdict. `true` **only** when every enabled pipeline meets or exceeds its configured calibration threshold. |
+| `aggregatedScore` | `number` | Minimum liveness probability across all enabled pipelines (`0`–`1`, rounded to 4 decimals). |
+| `chargesCount` | `number` | Count of enabled detection pipelines billed for this check (`1`–`4`). Present on `POST` responses. |
+| `aggregateWarnings` | `string[]` | Deduplicated advisory warnings across the check: `DOCUMENT_CROPPED`, `COLORLESS_DOCUMENT`, and/or `FORENSIC_REPORT_UNAVAILABLE`. |
 
-Type: string (reference id)  
-Required: Yes
+### Per-pipeline configuration & scores
 
-Reference to the app registration associated with this document liveness validation.
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `validateScreenReplay` | `boolean` | Whether screen replay detection was enabled. |
+| `validatePrintedCopy` | `boolean` | Whether printed copy detection was enabled. |
+| `validatePortraitSubstitution` | `boolean` | Whether portrait substitution detection was enabled. |
+| `validateDigitalManipulation` | `boolean` | Whether digital manipulation detection was enabled. |
+| `sreenReplayCalibration` | `string` | Calibration applied to Screen Replay (`SOFT`, `REGULAR`, `HARD`). Stored under the legacy schema key; `POST` accepts canonical `screenReplayCalibration` as well as `sreenReplayCalibration`. |
+| `printedCopyCalibration` | `string` | Calibration applied to Printed Copy (`SOFT`, `REGULAR`, `HARD`). |
+| `portraitSubstitutionCalibration` | `string` | Calibration applied to Portrait Substitution (`SOFT`, `REGULAR`, `HARD`). |
+| `digitalManipulationCalibration` | `string` | Calibration applied to Digital Manipulation (`SOFT`, `REGULAR`, `HARD`). |
+| `ignoreDocumentCroppedValidation` | `boolean` | Whether `DOCUMENT_CROPPED` warnings were suppressed. |
+| `ignoreColourLessValidation` | `boolean` | Whether `COLORLESS_DOCUMENT` warnings were suppressed. |
+| `screenReplayScore` / `screenReplayProbability` | `number` | Liveness score/probability (`0`–`1`) for Screen Replay when enabled. |
+| `printedCopyScore` / `printedCopyProbability` | `number` | Liveness score/probability (`0`–`1`) for Printed Copy when enabled. |
+| `portraitSubstitutionScore` / `portraitSubstitutionProbability` | `number` | Liveness score/probability (`0`–`1`) for Portrait Substitution when enabled. |
+| `digitalManipulationScore` / `digitalManipulationProbability` | `number` | Liveness score/probability (`0`–`1`) for Digital Manipulation when enabled. |
+| `*Warnings` | `string[]` | Per-pipeline warning arrays (`screenReplayWarnings`, `printedCopyWarnings`, `portraitSubstitutionWarnings`, `digitalManipulationWarnings`). |
+| `*Errors` | `string[]` | Per-pipeline error arrays (`screenReplayErrors`, `printedCopyErrors`, `portraitSubstitutionErrors`, `digitalManipulationErrors`). |
 
-#### `imageSaved`
+### Confidence, forensic analysis & raw breakdown
 
-Type: Boolean  
-Required: No  
-Default: false
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `decisionConfidence` | `object` | Calibrated confidence (`0`–`1`) for each enabled pipeline (`screenReplay`, `printedCopy`, `portraitSubstitution`, `digitalManipulation`) plus `overall` (minimum confidence). |
+| `forensicAnalysis` | `object \| null` | Present when `includeForensicReport: true`: `{ summary, suspiciousRegions: [{ region, finding, severity }], visualIndicators: string[], recommendation: "APPROVE" \| "REVIEW" \| "REJECT" }`. Set to `null` if not requested or if soft-failed (`FORENSIC_REPORT_UNAVAILABLE`). |
+| `rawResponse` | `object` | Normalized per-pipeline breakdown returned on `POST` responses: `pipeline_results[]` (with `pipeline_name`, `liveness_score`, `liveness_probability`, `fraud_probability`, `confidence`, `calibration`, `threshold`, `is_live`, `image_quality_warnings`, `status`), `charges_count`, `aggregate_liveness_probability`, `aggregate_is_live`, `aggregate_image_quality_warnings`, and `sandbox: true` in Sandbox Mode. |
+| `createdAt` / `updatedAt` | `string` | ISO 8601 timestamps. |
 
-Indicates whether the processed document image has been saved to storage.
-
-#### `imageUrl`
-
-Type: String  
-Required: No  
-Default: ""
-
-URL where the processed document image is stored (when imageSaved is true).
-
-#### `status`
-
-Type: String  
-Required: Yes
-
-The current status of the document liveness validation. Can be:
-
-* `"new"` - Validation request created but not yet processed (default)
-* `"processing"` - Document is being analyzed
-* `"completed"` - Validation completed successfully
-* `"failed"` - Validation failed
-
-#### `validationResults`
-
-Type: Object  
-Required: No
-
-Contains the results of various validation checks:
-
-* `screenReplay` - Screen replay detection result
-* `printedCopy` - Printed copy detection result
-* `portraitSubstitution` - Portrait substitution detection result
-* `digitalManipulation` - Digital manipulation detection result
-
-#### `calibrationSettings`
-
-Type: Object  
-Required: No
-
-Contains the calibration settings used for validation:
-
-* `screenReplayCalibration` - Calibration level: `SOFT`, `REGULAR`, `HARD`
-* `printedCopyCalibration` - Calibration level: `SOFT`, `REGULAR`, `HARD`
-* `portraitSubstitutionCalibration` - Calibration level: `SOFT`, `REGULAR`, `HARD`
-
-#### `validationFlags`
-
-Type: Object  
-Required: No
-
-Contains validation configuration flags:
-
-* `ignoreDocumentCroppedValidation` - Boolean flag to ignore document cropping
-* `ignoreColourLessValidation` - Boolean flag to ignore lack of color
-
-#### `riskScore`
-
-Type: Number  
-Required: No
-
-Overall risk assessment score for the document.
-
-#### `confidence`
-
-Type: Number  
-Required: No
-
-Confidence score for the validation results.
-
-#### `createdAt`
-
-Type: Date  
-Required: Yes
-
-Timestamp when the document liveness validation was created.
-
-#### `updatedAt`
-
-Type: Date  
-Required: Yes
-
-Timestamp when the document liveness validation was last updated.
-
-#### `completedAt`
-
-Type: Date  
-Required: No
-
-Timestamp when the validation was completed successfully.
-
-### Example Object
+## Example object
 
 ```json
 {
-  "_id": "document_liveness_123456789",
-  "client": "client_123456789",
-  "appRegistration": "app_registration_123456789",
-  "imageSaved": true,
-  "imageUrl": "https://cdn.verifik.co/images/document_123456789.jpg",
-  "status": "completed",
-  "validationResults": {
-    "screenReplay": {
-      "passed": true,
-      "score": 0.95,
-      "details": "No screen replay detected"
-    },
-    "printedCopy": {
-      "passed": true,
-      "score": 0.90,
-      "details": "No printed copy detected"
-    },
-    "portraitSubstitution": {
-      "passed": true,
-      "score": 0.88,
-      "details": "No portrait substitution detected"
-    },
-    "digitalManipulation": {
-      "passed": true,
-      "score": 0.92,
-      "details": "No digital manipulation detected"
-    }
+  "_id": "69001b0d3440483cbaae2d68",
+  "client": "68f18d25aafc7dbd2a0bd416",
+  "imageSaved": false,
+  "imageUrl": null,
+  "validateScreenReplay": true,
+  "validatePrintedCopy": true,
+  "validatePortraitSubstitution": true,
+  "validateDigitalManipulation": true,
+  "sreenReplayCalibration": "REGULAR",
+  "printedCopyCalibration": "REGULAR",
+  "portraitSubstitutionCalibration": "REGULAR",
+  "digitalManipulationCalibration": "REGULAR",
+  "ignoreDocumentCroppedValidation": false,
+  "ignoreColourLessValidation": false,
+  "screenReplayScore": 0.9412,
+  "screenReplayProbability": 0.9412,
+  "screenReplayWarnings": [],
+  "screenReplayErrors": [],
+  "printedCopyScore": 0.7764,
+  "printedCopyProbability": 0.7764,
+  "printedCopyWarnings": [],
+  "printedCopyErrors": [],
+  "portraitSubstitutionScore": 0.9688,
+  "portraitSubstitutionProbability": 0.9688,
+  "portraitSubstitutionWarnings": [],
+  "portraitSubstitutionErrors": [],
+  "digitalManipulationScore": 0.9521,
+  "digitalManipulationProbability": 0.9521,
+  "digitalManipulationWarnings": [],
+  "digitalManipulationErrors": [],
+  "isLive": true,
+  "aggregatedScore": 0.7764,
+  "aggregateWarnings": [],
+  "chargesCount": 4,
+  "decisionConfidence": {
+    "screenReplay": 0.9412,
+    "printedCopy": 0.8841,
+    "portraitSubstitution": 0.9688,
+    "digitalManipulation": 0.9521,
+    "overall": 0.8841
   },
-  "calibrationSettings": {
-    "screenReplayCalibration": "REGULAR",
-    "printedCopyCalibration": "REGULAR",
-    "portraitSubstitutionCalibration": "REGULAR"
+  "forensicAnalysis": {
+    "summary": "Document shows natural physical surface texture and intact portrait edges with no screen moire or digital splice artifacts.",
+    "suspiciousRegions": [],
+    "visualIndicators": [
+      "Consistent typography and baseline alignment",
+      "Natural polycarbonate specular response"
+    ],
+    "recommendation": "APPROVE"
   },
-  "validationFlags": {
-    "ignoreDocumentCroppedValidation": false,
-    "ignoreColourLessValidation": false
+  "rawResponse": {
+    "pipeline_results": [
+      {
+        "pipeline_name": "screen_replay",
+        "liveness_score": 0.9412,
+        "liveness_probability": "0.9412",
+        "fraud_probability": "0.0588",
+        "confidence": 0.9412,
+        "calibration": "REGULAR",
+        "threshold": 0.5,
+        "is_live": true,
+        "image_quality_warnings": [],
+        "status": "success"
+      }
+    ],
+    "charges_count": 4,
+    "aggregate_liveness_probability": "0.7764",
+    "aggregate_is_live": true,
+    "aggregate_image_quality_warnings": []
   },
-  "riskScore": 0.05,
-  "confidence": 0.91,
-  "createdAt": "2024-01-15T10:30:00Z",
-  "updatedAt": "2024-01-15T10:32:00Z",
-    "completedAt": "2024-01-15T10:32:00Z"
+  "createdAt": "2026-12-08T17:30:00.000Z",
+  "updatedAt": "2026-12-08T17:30:00.000Z"
 }
 ```
-}
-```
-
-### Features
-
-- **Unique Identification**: Each validation has a unique ID for reference
-- **Multiple States**: Support for different validation process states
-- **Anti-Spoofing Validations**: Four types of attack detection
-- **Calibration Configuration**: SOFT, REGULAR, and HARD levels
-- **Validation Flags**: Settings to ignore cropping and lack of color
-- **Detailed Scores**: Confidence scores for each validation
-- **Image Storage**: Option to save images to CDN
-- **Risk Assessment**: Overall document risk score
-- **Complete Timestamps**: Record of creation, update, and completion
-- **Context Information**: Client and application registration data

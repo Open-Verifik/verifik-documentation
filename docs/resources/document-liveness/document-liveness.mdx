@@ -1,103 +1,227 @@
 ---
 id: document-liveness
 title: Document Liveness
-description: Advanced fraud detection system that ensures the authenticity of identity documents
+description: Real-time document presentation attack detection (PAD) and tampering analysis. Detect screen replays, printed copies, portrait substitutions, and digital edits in a single API call.
 slug: /resources/document-liveness
+keywords:
+  - document liveness
+  - document presentation attack detection
+  - document PAD
+  - screen replay detection
+  - printed copy detection
+  - portrait substitution detection
+  - digital manipulation detection
+  - ID fraud detection API
+  - POST /v2/document-liveness
 ---
 
-### Overview
+import { Card } from '@site/src/components/Card';
+import {
+  SlidersHorizontal,
+  ShieldCheck,
+  FileCode2,
+  Send,
+  Search,
+  List,
+  Trash2,
+  Bot,
+} from 'lucide-react';
 
-Document Liveness is Verifik's advanced fraud detection system that ensures the authenticity of identity documents by detecting various types of document manipulation and presentation attacks. It uses cutting-edge AI technology to identify fake, manipulated, or fraudulent documents in real-time, providing comprehensive protection against document fraud.
+# Document Liveness
 
-### How Document Liveness Works
+**Document Liveness verifies that a submitted identity document image comes from a real, unaltered physical document** — not a photograph of a screen, a photocopy or printout, a physical card with a pasted portrait, or a digitally edited template.
 
-Document Liveness analyzes uploaded document images through multiple specialized detection pipelines, each designed to identify specific types of fraud attempts. The system processes documents through AI-powered algorithms that examine various aspects of document authenticity, from screen replay attacks to sophisticated digital manipulations.
+In a single `POST /v2/document-liveness` request, you choose any combination of **four independent anti-spoofing pipelines**, tune each pipeline's sensitivity (`SOFT`, `REGULAR`, `HARD`), receive calibrated `0–1` probabilities and confidence scores, and optionally attach a structured AI **Forensic Analysis** report (`includeForensicReport: true`) at no extra cost.
 
-### What Document Liveness Detects
+<div className="docs-intro-highlight">
+  <div>
+    <strong>Ready to run your first check?</strong>
+    <span>Send a single base64 image or allowlisted URL to <code>POST /v2/document-liveness</code> — or discover the schema safely via Verifik MCP.</span>
+  </div>
+  <a href="/resources/create-a-document-liveness">Create a check <span aria-hidden="true">→</span></a>
+</div>
 
-Document Liveness provides comprehensive fraud detection across four critical areas of document security:
+## What Document Liveness detects
 
-#### Screen Replay Detection
+Each request evaluates one to four independent detection pipelines against the submitted document image. You pay **only for the pipelines you enable**.
 
-* Identifies documents displayed on screens or monitors
-* Detects attempts to present digital copies instead of physical documents
-* Recognizes screen glare, pixelation, and digital display artifacts
-* Prevents fraud from photos of documents on devices
+| Pipeline | Parameter | Attack Vector | What the Detector Examines |
+| :--- | :--- | :--- | :--- |
+| **Screen Replay** | `validateScreenReplay` | Photographing a document displayed on a phone, tablet, laptop, or monitor | Moiré interference patterns, RGB subpixel grids, LCD/OLED backlight glow, screen refresh banding, monitor bezels, and display surface reflections |
+| **Printed Copy** | `validatePrintedCopy` | Presenting a color/B&W photocopy or home-printed reproduction instead of the original card | Halftone dot matrices, paper fiber grain, inkjet/toner banding, flat non-laminated surface specular response, missing card thickness/edges, and scan artifacts |
+| **Portrait Substitution** | `validatePortraitSubstitution` | Physically gluing, overlaying, or digitally swapping the headshot on a genuine ID | Edge seams around the portrait box, mismatched noise/resolution/compression between face and background, broken watermarks/holograms across the photo boundary, and lighting direction mismatches |
+| **Digital Manipulation** | `validateDigitalManipulation` | Editing text fields (name, DOB, ID number, expiry) or generating synthetic ID templates | Font/kerning/baseline inconsistencies, copy-move/cloning smudges, unnatural background smoothing behind altered text, alignment shifts, and tampered security backgrounds |
 
-#### Printed Copy Detection
+:::tip Single-image, multi-attack inspection
+All enabled pipelines run together on a single submitted image in **~0.5–1.5 seconds** (or **~5–6.5 seconds** when `includeForensicReport: true` is requested). No video recording or active user challenge is required.
+:::
 
-* Identifies photocopied or printed versions of documents
-* Detects paper texture differences and print quality issues
-* Recognizes scanning artifacts and reproduction patterns
-* Prevents fraud from high-quality document reproductions
+## How it fits into an end-to-end KYC pipeline
 
-#### Portrait Substitution Detection
+Document Liveness stops forged or replayed documents **before** you spend downstream credits on government database lookups or manual compliance review:
 
-* Identifies when photos on documents have been replaced
-* Detects inconsistencies in photo placement and quality
-* Recognizes tampering and manipulation attempts
-* Prevents fraud from document photo replacement
+```text
+  [1. Capture ID Photo]
+            │
+            ▼
+  [2. Document Liveness] ──► Rejects screen replays, printouts, swapped portraits & edits
+            │                (optional Forensic Analysis for REVIEW / audit queues)
+            ▼
+  [3. SmartScan / OCR]   ──► Extracts structured fields (name, ID number, DOB, MRZ)
+            │
+            ▼
+  [4. Face Liveness &    ──► Confirms live selfie (iBeta Level 2) matches ID portrait
+      1:1 Comparison]
+            │
+            ▼
+  [5. SmartCheck / Gov   ──► Validates extracted identity against official registries
+      Registry Lookup]
+```
 
-#### Digital Manipulation Detection
+- Pair with **[SmartScan](/smart-scan)** for structured OCR extraction after authenticity passes.
+- Pair with **[Face Liveness](/biometrics/liveness)** and **[Face Comparison](/biometrics/compare-with-liveness)** to prove the person holding the ID matches the authentic document portrait.
+- Or run the entire journey out of the box with **[SmartEnroll](/smartenroll)**.
 
-* Identifies digitally altered or edited documents
-* Detects inconsistencies in document structure and formatting
-* Recognizes artificial elements and manipulation artifacts
-* Prevents fraud from sophisticated digital document fraud
+## Deep-dive guides
 
-### API Endpoints
+<div className="row">
+  <div className="col col--6">
+    <Card
+      eyebrow="Interpret results"
+      icon={<SlidersHorizontal />}
+      title="Scoring, Calibrations & Forensic Analysis"
+      description="Understand 0–1 liveness probabilities, SOFT/REGULAR/HARD thresholds, decisionConfidence, and opt-in forensicAnalysis reports."
+      link="/resources/document-liveness/scoring-and-forensics"
+      cta="Read scoring guide"
+    />
+  </div>
+  <div className="col col--6">
+    <Card
+      eyebrow="Operate in production"
+      icon={<ShieldCheck />}
+      title="Capture, Pricing, Sandbox & Reliability"
+      description="Image requirements (8 MB cap), quality warnings, per-plan pricing ($0.04–$0.24/pipeline), Sandbox Mode, 25s fail-fast guarantees, and retention."
+      link="/resources/document-liveness/capture-pricing-and-reliability"
+      cta="Read operational guide"
+    />
+  </div>
+</div>
 
-#### Create a Document Liveness
+## API reference
 
-`POST https://api.verifik.co/v2/document-liveness`
+| Endpoint | Method | Purpose |
+| :--- | :--- | :--- |
+| `https://api.verifik.co/v2/document-liveness` | `POST` | Run Document Liveness across 1–4 enabled pipelines with optional forensic report |
+| `https://api.verifik.co/v2/document-liveness/{id}` | `GET` | Retrieve a single stored Document Liveness record (with presigned image URL if saved) |
+| `https://api.verifik.co/v2/document-liveness` | `GET` | List and filter your tenant's Document Liveness validations with pagination |
+| `https://api.verifik.co/v2/document-liveness/{id}` | `DELETE` | Delete a Document Liveness record and purge its stored image from object storage |
 
-#### List All Document Liveness
+<div className="row">
+  <div className="col col--6">
+    <Card
+      eyebrow="Schema"
+      icon={<FileCode2 />}
+      title="The Document Liveness Object"
+      description="Complete field-by-field reference for scores, probabilities, calibrations, quality warnings, confidence, and forensicAnalysis."
+      link="/resources/the-document-liveness-object"
+      cta="View object schema"
+    />
+  </div>
+  <div className="col col--6">
+    <Card
+      eyebrow="POST /v2/document-liveness"
+      icon={<Send />}
+      title="Create a Validation"
+      description="Run a live or sandbox liveness check with cURL, Node.js, Python, PHP, and Go examples plus full error codes."
+      link="/resources/create-a-document-liveness"
+      cta="Create a validation"
+    />
+  </div>
+</div>
 
-`GET https://api.verifik.co/v2/document-liveness`
+<div className="row">
+  <div className="col col--6">
+    <Card
+      eyebrow="GET /v2/document-liveness/{id}"
+      icon={<Search />}
+      title="Retrieve a Validation"
+      description="Fetch an individual validation by 24-character ID with tenant scoping and time-limited presigned image URLs."
+      link="/resources/retrieve-a-document-liveness"
+      cta="Retrieve a validation"
+    />
+  </div>
+  <div className="col col--6">
+    <Card
+      eyebrow="GET /v2/document-liveness"
+      icon={<List />}
+      title="List All Validations"
+      description="Query historical validations with pagination, status/verdict filters, and optional relationship population."
+      link="/resources/list-all-document-liveness"
+      cta="List validations"
+    />
+  </div>
+</div>
 
-#### Retrieve a Document Liveness
+<div className="row">
+  <div className="col col--6">
+    <Card
+      eyebrow="DELETE /v2/document-liveness/{id}"
+      icon={<Trash2 />}
+      title="Delete a Validation"
+      description="Permanently delete a record and automatically remove any saved document image from private storage."
+      link="/resources/delete-a-document-liveness"
+      cta="Delete a validation"
+    />
+  </div>
+  <div className="col col--6">
+    <Card
+      eyebrow="Agent-native"
+      icon={<Bot />}
+      title="Use with Verifik MCP"
+      description="Inspect document-liveness inputs and your account-specific plan pricing safely via verifik_get_feature before calling."
+      link="/ai/mcp"
+      cta="Connect MCP"
+    />
+  </div>
+</div>
 
-`GET https://api.verifik.co/v2/document-liveness/{livenessId}`
+## Real response snapshot
 
-### Document Liveness Object Structure
+Below is a trimmed example of a real `200 OK` payload returned by `POST /v2/document-liveness` with all four pipelines enabled and `includeForensicReport: true`:
 
 ```json
 {
-  "id": "liveness_123456789",
-  "documentId": "doc_123456789",
-  "status": "completed",
-  "results": {
-    "screenReplay": {
-      "detected": false,
-      "confidence": 0.95,
-      "score": 0.05
+  "id": "DL9X2",
+  "data": {
+    "_id": "69001b0d3440483cbaae2d68",
+    "isLive": true,
+    "aggregatedScore": 0.7764,
+    "chargesCount": 4,
+    "screenReplayProbability": 0.9412,
+    "printedCopyProbability": 0.7764,
+    "portraitSubstitutionProbability": 0.9688,
+    "digitalManipulationProbability": 0.9521,
+    "aggregateWarnings": [],
+    "decisionConfidence": {
+      "screenReplay": 0.9412,
+      "printedCopy": 0.8841,
+      "portraitSubstitution": 0.9688,
+      "digitalManipulation": 0.9521,
+      "overall": 0.8841
     },
-    "printedCopy": {
-      "detected": false,
-      "confidence": 0.98,
-      "score": 0.02
-    },
-    "portraitSubstitution": {
-      "detected": false,
-      "confidence": 0.97,
-      "score": 0.03
-    },
-    "digitalManipulation": {
-      "detected": false,
-      "confidence": 0.96,
-      "score": 0.04
+    "forensicAnalysis": {
+      "summary": "Document surface exhibits natural physical card texture, consistent typography, and an intact portrait region with no signs of screen replay or digital tampering.",
+      "suspiciousRegions": [],
+      "visualIndicators": [
+        "Natural paper/polycarbonate specular reflections",
+        "Consistent typography and baseline alignment across fields"
+      ],
+      "recommendation": "APPROVE"
     }
   },
-  "overallScore": 0.96,
-  "riskLevel": "low",
-  "createdAt": "2024-01-15T10:30:00Z",
-  "completedAt": "2024-01-15T10:32:00Z"
+  "signature": {
+    "dateTime": "December 8, 2026 5:30 PM",
+    "message": "Certified by Verifik.co"
+  }
 }
 ```
-
-### Use Cases
-
-* Fraud Prevention - Detect and prevent document fraud attempts
-* Compliance - Meet regulatory requirements for document verification
-* Risk Management - Assess document authenticity risk levels
-* Security - Enhance overall system security through advanced detection

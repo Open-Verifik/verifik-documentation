@@ -10,6 +10,7 @@ const sidebars = {
 			label: "서비스",
 			collapsible: false,
 			items: [
+				{ type: "doc", id: "smartcheck/smartcheck", label: "SmartCheck" },
 				{
 					type: "category",
 					label: "SmartBatch",
@@ -121,6 +122,7 @@ const sidebars = {
 					],
 				},
 				{ type: "doc", id: "smartenroll/smartenroll-api-companion", label: "SmartEnroll API 가이드" },
+				{ type: "doc", id: "getting-started/data-retention", label: "데이터 보존" },
 			],
 		},
 		{
@@ -275,10 +277,19 @@ const sidebars = {
 		{
 			type: "category",
 			label: "운전면허",
-			collapsible: false,
+			link: {
+				type: "doc",
+				id: "driver-validation/driver-verification",
+			},
+			collapsible: true,
+			collapsed: true,
 			items: [
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 콜롬비아 — RUNT 운전면허 (Premium)" },
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 콜롬비아 — RUNT 운전면허 (Basic)" },
 				{ type: "doc", id: "driver-validation/chile-driver-license", label: "🇨🇱 칠레 — 운전면허" },
 				{ type: "doc", id: "driver-validation/peru-driver-license", label: "🇵🇪 페루 — 운전면허" },
+				{ type: "doc", id: "driver-validation/florida-driver-license", label: "🇺🇸 플로리다주 — 운전면허" },
+				{ type: "doc", id: "driver-validation/florida-driver-license", label: "🇺🇸 플로리다주 — 운전면허" },
 				{ type: "doc", id: "driver-validation/kansas-driver-license", label: "🇺🇸 캔자스주 — 운전면허" },
 				{ type: "doc", id: "driver-validation/ontario-driver-license", label: "🇨🇦 온타리오 — 운전면허" },
 			],
@@ -323,8 +334,6 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-values-by-plate", label: "🇨🇴 Fasecolda — 번호판 차량 가치" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-vehicle-by-code", label: "🇨🇴 Fasecolda — 코드별 차량 가치" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-claims-verification", label: "🇨🇴 Fasecolda — 보험 청구" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 RUNT — 운전면허 (Premium)" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 RUNT — 운전면허 (Basic)" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate", label: "🇨🇴 RUNT — 차량 확인" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate-only", label: "🇨🇴 RUNT — 번호판만 차량 조회" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-sibga-vehicle-valuation", label: "🇨🇴 SIBGA — 상업 평가액" },
@@ -359,6 +368,8 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-v3", label: "🇵🇪 페루 — 차량(번호판 v3)" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-insurance", label: "🇵🇪 페루 — SOAT 보험" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-setare-arequipa", label: "🇵🇪 페루 — SETARE 아레키파 허가" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-citv", label: "🇵🇪 페루 — 차량 기술검사 (CITV)" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-sat-captura", label: "🇵🇪 페루 — 차량 압류 명령 (SAT 리마)" },
 					],
 				},
 			],
@@ -366,6 +377,10 @@ const sidebars = {
 		{
 			type: "category",
 			label: "배경 조회",
+			link: {
+				type: "doc",
+				id: "background-check",
+			},
 			collapsible: false,
 			items: [
 				{ type: "doc", id: "background-check/brazil", label: "🇧🇷 브라질", key: "background-check-brazil" },
@@ -1213,10 +1228,18 @@ const sidebars = {
 		{
 			type: "category",
 			label: "운전면허",
-			collapsible: false,
+			link: {
+				type: "doc",
+				id: "driver-validation/driver-verification",
+			},
+			collapsible: true,
+			collapsed: true,
 			items: [
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 콜롬비아 — RUNT 운전면허 (Premium)" },
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 콜롬비아 — RUNT 운전면허 (Basic)" },
 				{ type: "doc", id: "driver-validation/chile-driver-license", label: "🇨🇱 칠레 — 운전면허" },
 				{ type: "doc", id: "driver-validation/peru-driver-license", label: "🇵🇪 페루 — 운전면허" },
+				{ type: "doc", id: "driver-validation/florida-driver-license", label: "🇺🇸 플로리다주 — 운전면허" },
 				{ type: "doc", id: "driver-validation/kansas-driver-license", label: "🇺🇸 캔자스주 — 운전면허" },
 				{ type: "doc", id: "driver-validation/ontario-driver-license", label: "🇨🇦 온타리오 — 운전면허" },
 			],
@@ -1261,8 +1284,6 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-values-by-plate", label: "🇨🇴 Fasecolda — 번호판 차량 가치" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-vehicle-by-code", label: "🇨🇴 Fasecolda — 코드별 차량 가치" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-claims-verification", label: "🇨🇴 Fasecolda — 보험 청구" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 RUNT — 운전면허 (Premium)" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 RUNT — 운전면허 (Basic)" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate", label: "🇨🇴 RUNT — 차량 확인" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate-only", label: "🇨🇴 RUNT — 번호판만 차량 조회" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-sibga-vehicle-valuation", label: "🇨🇴 SIBGA — 상업 평가액" },
@@ -1297,6 +1318,8 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-v3", label: "🇵🇪 페루 — 차량(번호판 v3)" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-insurance", label: "🇵🇪 페루 — SOAT 보험" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-setare-arequipa", label: "🇵🇪 페루 — SETARE 아레키파 허가" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-citv", label: "🇵🇪 페루 — 차량 기술검사 (CITV)" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-sat-captura", label: "🇵🇪 페루 — 차량 압류 명령 (SAT 리마)" },
 					],
 				},
 			],
@@ -1304,6 +1327,10 @@ const sidebars = {
 		{
 			type: "category",
 			label: "배경 조회",
+			link: {
+				type: "doc",
+				id: "background-check",
+			},
 			collapsible: false,
 			items: [
 				{ type: "doc", id: "background-check/brazil", label: "🇧🇷 브라질", key: "background-check-brazil" },
@@ -2142,8 +2169,15 @@ const sidebars = {
 		{
 			type: "category",
 			label: "운전면허",
-			collapsible: false,
+			link: {
+				type: "doc",
+				id: "driver-validation/driver-verification",
+			},
+			collapsible: true,
+			collapsed: true,
 			items: [
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 콜롬비아 — RUNT 운전면허 (Premium)" },
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 콜롬비아 — RUNT 운전면허 (Basic)" },
 				{ type: "doc", id: "driver-validation/chile-driver-license", label: "🇨🇱 칠레 — 운전면허" },
 				{ type: "doc", id: "driver-validation/chile-driver-license-block", label: "🇨🇱 칠레 — 운전면허 정지 및 차단 등록부 (Registro Civil)" },
 				{ type: "doc", id: "driver-validation/peru-driver-license", label: "🇵🇪 페루 — 운전면허" },
@@ -2191,8 +2225,6 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-values-by-plate", label: "🇨🇴 Fasecolda — 번호판 차량 가치" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-vehicle-by-code", label: "🇨🇴 Fasecolda — 코드별 차량 가치" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-claims-verification", label: "🇨🇴 Fasecolda — 보험 청구" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 RUNT — 운전면허 (Premium)" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 RUNT — 운전면허 (Basic)" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate", label: "🇨🇴 RUNT — 차량 확인" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate-only", label: "🇨🇴 RUNT — 번호판만 차량 조회" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-sibga-vehicle-valuation", label: "🇨🇴 SIBGA — 상업 평가액" },
@@ -2227,6 +2259,8 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-v3", label: "🇵🇪 페루 — 차량(번호판 v3)" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-insurance", label: "🇵🇪 페루 — SOAT 보험" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-setare-arequipa", label: "🇵🇪 페루 — SETARE 아레키파 허가" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-citv", label: "🇵🇪 페루 — 차량 기술검사 (CITV)" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-sat-captura", label: "🇵🇪 페루 — 차량 압류 명령 (SAT 리마)" },
 					],
 				},
 			],
@@ -2234,6 +2268,10 @@ const sidebars = {
 		{
 			type: "category",
 			label: "배경 조회",
+			link: {
+				type: "doc",
+				id: "background-check",
+			},
 			collapsible: false,
 			items: [
 				{ type: "doc", id: "background-check/brazil", label: "🇧🇷 브라질", key: "background-check-brazil" },

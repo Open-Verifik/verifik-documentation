@@ -1,0 +1,209 @@
+.catalog {
+  margin: 1.5rem 0 3rem;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.header h2 {
+  margin: 0;
+}
+
+.header p {
+  max-width: 62ch;
+  margin: 0.55rem 0 0;
+  color: var(--ifm-color-content-secondary);
+}
+
+.eyebrow {
+  color: var(--ifm-color-primary) !important;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mcpLink {
+  flex: 0 0 auto;
+  color: var(--ifm-color-primary);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.controls {
+  display: grid;
+  gap: 0.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  max-width: 520px;
+  padding: 0.68rem 0.8rem;
+  border: 1px solid var(--ifm-border-color);
+  border-radius: 12px;
+  background: var(--ifm-background-color);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.search:focus-within {
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ifm-color-primary) 12%, transparent);
+}
+
+.search svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: var(--ifm-color-content-tertiary);
+  stroke-width: 1.7;
+}
+
+.search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ifm-color-content);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.search input::placeholder {
+  color: var(--ifm-color-content-tertiary);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filters button {
+  padding: 0.38rem 0.65rem;
+  border: 1px solid var(--ifm-border-color);
+  border-radius: 999px;
+  background: var(--ifm-background-color);
+  color: var(--ifm-color-content-secondary);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.filters button:hover,
+.filters .filterActive {
+  border-color: color-mix(in srgb, var(--ifm-color-primary) 42%, var(--ifm-border-color));
+  background: color-mix(in srgb, var(--ifm-color-primary) 8%, var(--ifm-background-color));
+  color: var(--ifm-color-primary);
+}
+
+.resultsMeta {
+  margin: 0.2rem 0 0.75rem;
+  color: var(--ifm-color-content-tertiary);
+  font-size: 0.78rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.card {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--ifm-border-color);
+  border-radius: 15px;
+  background: var(--ifm-background-color);
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+}
+
+.country {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--ifm-border-color);
+}
+
+.flag {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--ifm-border-color);
+  border-radius: 9px;
+  background: var(--ifm-background-surface-color);
+  font-size: 1.1rem;
+}
+
+.country h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.3;
+}
+
+.country div > span {
+  color: var(--ifm-color-content-tertiary);
+  font-size: 0.74rem;
+}
+
+.capabilities {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.75rem;
+}
+
+.capabilities a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.38rem 0.5rem;
+  border-radius: 8px;
+  color: var(--ifm-color-content-secondary);
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.capabilities a:hover {
+  background: color-mix(in srgb, var(--ifm-color-primary) 7%, transparent);
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.capabilities a span:last-child {
+  min-width: 1.3rem;
+  padding: 0.05rem 0.28rem;
+  border-radius: 999px;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-color-content-tertiary);
+  font-size: 0.68rem;
+  text-align: center;
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -22,6 +22,11 @@ const sidebars = {
 			id: "intro",
 			label: "Home",
 		},
+		{
+			type: "doc",
+			id: "ai/mcp",
+			label: "AI & MCP",
+		},
 		// COMPENSAR - Hidden from sidebar, accessible only via direct URL
 		// {
 		// 	type: "category",
@@ -38,8 +43,9 @@ const sidebars = {
 		// },
 		{
 			type: "category",
-			label: "AUTHENTICATION",
-			collapsible: false,
+			label: "Authentication",
+			collapsible: true,
+			collapsed: true,
 			items: [
 				"authentication/api-key-access-via-email",
 				"authentication/api-key-access-via-phone",
@@ -49,30 +55,30 @@ const sidebars = {
 		},
 		{
 			type: "category",
-			label: "CLIENTS",
-			collapsible: false,
-			items: ["clients/account-information"],
+			label: "Clients",
+			collapsible: true,
+			collapsed: true,
+			items: ["clients/account-information", "getting-started/data-retention"],
 		},
 		{
 			type: "category",
-			label: "SERVICES",
-			collapsible: false,
+			label: "Smart products",
+			collapsible: true,
+			collapsed: true,
 			items: [
-				"services/identity-validation",
-				"services/background-check",
-				"services/vehicle-validation",
-				"services/business-validation",
 				"smartcheck/smartcheck",
 				{
 					type: "category",
 					label: "SmartBatch",
 					collapsible: true,
+					collapsed: true,
 					items: ["smart-batch/smart-batch", "smart-batch/async-queue"],
 				},
 				{
 					type: "category",
 					label: "SmartReports",
 					collapsible: true,
+					collapsed: true,
 					items: [
 						"smart-reports/smart-reports",
 						"smart-reports/headless-api-guide",
@@ -160,6 +166,7 @@ const sidebars = {
 					type: "category",
 					label: "Check List",
 					collapsible: true,
+					collapsed: true,
 					items: [
 						"check-list/check-list",
 						"check-list/check-list-api-companion",
@@ -170,23 +177,49 @@ const sidebars = {
 						"check-list/delete-a-check-list",
 					],
 				},
-				"smartaccess/smartaccess",
-				"access/access",
-				"smartenroll/smartenroll",
-				"smartenroll/smartenroll-kyc-flow",
-				"smartenroll/smartenroll-resume",
-				"smartenroll/smartenroll-admin-kyc-review",
-				"smartenroll/smartenroll-api-companion",
-				"smartenroll/data-retention",
-				"smart-enroll-self-hosted/smart-enroll-self-hosted",
+				{
+					type: "category",
+					label: "SmartAccess",
+					collapsible: true,
+					collapsed: true,
+					items: [
+						"smartaccess/smartaccess",
+						"access/access",
+						"access/oidc-and-jwks",
+						"access/passkeys-magic-links-mfa",
+						"access/users-sessions-webhooks",
+						"access/bot-protection-and-attack-mode",
+						"access/step-up-authentication",
+						"access/usage-mau-and-sandbox",
+					],
+				},
+				{
+					type: "category",
+					label: "SmartEnroll",
+					link: {
+						type: "doc",
+						id: "smartenroll/smartenroll",
+					},
+					collapsible: true,
+					collapsed: true,
+					items: [
+						"smartenroll/smartenroll-kyc-flow",
+						"smartenroll/smartenroll-resume",
+						"smartenroll/smartenroll-admin-kyc-review",
+						"smartenroll/smartenroll-api-companion",
+						"smartenroll/data-retention",
+						"smart-enroll-self-hosted/smart-enroll-self-hosted",
+					],
+				},
 				"smart-scan/smart-scan",
 			],
 		},
 
 		{
 			type: "category",
-			label: "BIOMETRICS API'S",
-			collapsible: false,
+			label: "Biometrics APIs",
+			collapsible: true,
+			collapsed: true,
 			items: [
 				"biometrics/face-image-requirements",
 				"biometrics/liveness",
@@ -220,24 +253,46 @@ const sidebars = {
 		},
 		{
 			type: "category",
-			label: "SCAN DOCS API'S",
-			collapsible: false,
+			label: "Document scanning",
+			collapsible: true,
+			collapsed: true,
 			items: ["ocr-engines/scan-studio", "ocr-engines/scan-prompt", "ocr-engines/scan-agent", "ocr-engines/scan-gpt"],
 		},
 		{
 			type: "category",
-			label: "COMMUNICATION",
-			collapsible: false,
+			label: "Document Liveness",
+			link: {
+				type: "doc",
+				id: "resources/document-liveness/document-liveness",
+			},
+			collapsible: true,
+			collapsed: true,
+			items: [
+				"resources/document-liveness/scoring-and-forensics",
+				"resources/document-liveness/capture-pricing-and-reliability",
+				"resources/document-liveness/the-document-liveness-object",
+				"resources/document-liveness/create-a-document-liveness",
+				"resources/document-liveness/retrieve-a-document-liveness",
+				"resources/document-liveness/list-all-document-liveness",
+				"resources/document-liveness/delete-a-document-liveness",
+			],
+		},
+		{
+			type: "category",
+			label: "Communication",
+			collapsible: true,
+			collapsed: true,
 			items: [{ type: "doc", id: "communication/email-otp", label: "Email OTP" }, { type: "doc", id: "communication/sms", label: "SMS" }, { type: "doc", id: "communication/whatsapp", label: "WhatsApp" }],
 		},
 		{
 			type: "category",
-			label: "IDENTITY VERIFICATION",
+			label: "Identity verification",
 			link: {
 				type: "doc",
 				id: "identity/identity-verification",
 			},
-			collapsible: false,
+			collapsible: true,
+			collapsed: true,
 			items: [
 				{
 					type: "doc",
@@ -566,16 +621,35 @@ const sidebars = {
 					label: "🌐 Global - Phone Lookup",
 					key: "identity-phone-lookup",
 				},
+				{
+					type: "doc",
+					id: "identity/identity-phone-basic",
+					label: "🌐 Global - Phone Basic",
+					key: "identity-phone-basic",
+				},
+				{
+					type: "doc",
+					id: "identity/identity-phone-social",
+					label: "🌐 Global - Phone Social",
+					key: "identity-phone-social",
+				},
+				{
+					type: "doc",
+					id: "identity/identity-phone-identity-enrichment",
+					label: "🌐 Global - Phone Identity Enrichment",
+					key: "identity-phone-identity-enrichment",
+				},
 			],
 		},
 		{
 			type: "category",
-			label: "BUSINESS VERIFICATION",
+			label: "Business verification",
 			link: {
 				type: "doc",
 				id: "business-validation/business-verification",
 			},
-			collapsible: false,
+			collapsible: true,
+			collapsed: true,
 			items: [
 				{
 					type: "doc",
@@ -731,12 +805,13 @@ const sidebars = {
 		},
 		{
 			type: "category",
-			label: "VEHICLE VERIFICATION",
+			label: "Vehicle verification",
 			link: {
 				type: "doc",
 				id: "vehicle-validation/vehicle-verification",
 			},
-			collapsible: false,
+			collapsible: true,
+			collapsed: true,
 			items: [
 				{
 					type: "category",
@@ -879,16 +954,6 @@ const sidebars = {
 							type: "doc",
 							id: "vehicle-validation/colombia/colombia-fasecolda-claims-verification",
 							label: "Claims Verification",
-						},
-						{
-							type: "doc",
-							id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license",
-							label: "RUNT - Driver's License (Premium)",
-						},
-						{
-							type: "doc",
-							id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic",
-							label: "RUNT - Driver's License (Basic)",
 						},
 						{
 							type: "doc",
@@ -1041,6 +1106,16 @@ const sidebars = {
 							id: "vehicle-validation/peru/peru-setare-arequipa",
 							label: "SETARE Arequipa Taxi Permit",
 						},
+						{
+							type: "doc",
+							id: "vehicle-validation/peru/peru-vehicle-citv",
+							label: "Vehicle Technical Inspection (CITV)",
+						},
+						{
+							type: "doc",
+							id: "vehicle-validation/peru/peru-vehicle-sat-captura",
+							label: "Vehicle Capture Order (SAT Lima)",
+						},
 					],
 				},
 				{
@@ -1065,9 +1140,24 @@ const sidebars = {
 		},
 		{
 			type: "category",
-			label: "DRIVER VALIDATION",
-			collapsible: false,
+			label: "Driver validation",
+			link: {
+				type: "doc",
+				id: "driver-validation/driver-verification",
+			},
+			collapsible: true,
+			collapsed: true,
 			items: [
+				{
+					type: "doc",
+					id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license",
+					label: "🇨🇴 Colombia — RUNT driver license (Premium)",
+				},
+				{
+					type: "doc",
+					id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic",
+					label: "🇨🇴 Colombia — RUNT driver license (Basic)",
+				},
 				{
 					type: "doc",
 					id: "driver-validation/chile-driver-license",
@@ -1102,8 +1192,13 @@ const sidebars = {
 		},
 		{
 			type: "category",
-			label: "BACKGROUND CHECK",
-			collapsible: false,
+			label: "Background checks",
+			link: {
+				type: "doc",
+				id: "background-check",
+			},
+			collapsible: true,
+			collapsed: true,
 			items: [
 				{
 					type: "doc",
@@ -2108,8 +2203,9 @@ const sidebars = {
 		},
 		{
 			type: "category",
-			label: "VOTING",
-			collapsible: false,
+			label: "Voting records",
+			collapsible: true,
+			collapsed: true,
 			items: [
 				{
 					type: "doc",
@@ -2130,8 +2226,9 @@ const sidebars = {
 		},
 		{
 			type: "category",
-			label: "HEALTH",
-			collapsible: false,
+			label: "Health",
+			collapsible: true,
+			collapsed: true,
 			items: [
 				{
 					type: "doc",
@@ -2157,8 +2254,9 @@ const sidebars = {
 		},
 		{
 			type: "category",
-			label: "LEGAL VERIFICATIONS",
-			collapsible: false,
+			label: "Legal verifications",
+			collapsible: true,
+			collapsed: true,
 			items: [
 				{
 					type: "doc",
@@ -2214,8 +2312,9 @@ const sidebars = {
 		},
 		{
 			type: "category",
-			label: "RESOURCES",
-			collapsible: false,
+			label: "Resources",
+			collapsible: true,
+			collapsed: true,
 			items: [
 				"resources/app-features/app-features",
 				{
@@ -2310,18 +2409,6 @@ const sidebars = {
 						"resources/credits/the-credit-object",
 						"resources/credits/list-all-credit-records",
 						"resources/credits/retrieve-a-credit-record",
-					],
-				},
-				{
-					type: "category",
-					label: "Document Liveness",
-					collapsible: true,
-					items: [
-						"resources/document-liveness/document-liveness",
-						"resources/document-liveness/the-document-liveness-object",
-						"resources/document-liveness/create-a-document-liveness",
-						"resources/document-liveness/retrieve-a-document-liveness",
-						"resources/document-liveness/list-all-document-liveness",
 					],
 				},
 				{
@@ -2460,8 +2547,9 @@ const sidebars = {
 		},
 		{
 			type: "category",
-			label: "VERIFIK LLC",
-			collapsible: false,
+			label: "Verifik LLC",
+			collapsible: true,
+			collapsed: true,
 			items: [
 				"legal/privacy-policy",
 				"legal/terms-and-conditions",
@@ -2473,13 +2561,14 @@ const sidebars = {
 		},
 		{
 			type: "category",
-			label: "ROADMAP",
-			collapsible: false,
+			label: "Roadmap",
+			collapsible: true,
+			collapsed: true,
 			items: ["roadmap/roadmap-2026"],
 		},
 		{
 			type: "category",
-			label: "REFERENCE",
+			label: "Reference",
 			collapsible: true,
 			items: ["reference/endpoint-doc-index"],
 		},

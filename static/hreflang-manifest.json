@@ -1,7 +1,15 @@
 {
-  "generatedAt": "2026-11-27T23:59:07.851Z",
+  "generatedAt": "2026-12-09T01:34:47.237Z",
   "siteUrl": "https://docs.verifik.co",
   "clusters": {
+    "background-check": {
+      "en": "https://docs.verifik.co/background-check/",
+      "fr": "https://docs.verifik.co/verifik-fr/background-check/",
+      "pt": "https://docs.verifik.co/verifik-pt/background-check/",
+      "ko": "https://docs.verifik.co/verifik-ko/background-check/",
+      "ja": "https://docs.verifik.co/verifik-ja/background-check/",
+      "zh": "https://docs.verifik.co/verifik-zh/background-check/"
+    },
     "intro": {
       "en": "https://docs.verifik.co/intro/",
       "es": "https://docs.verifik.co/verifik-es/intro/",
@@ -115,6 +123,22 @@
       "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/peru/setare-arequipa/",
       "zh": "https://docs.verifik.co/verifik-zh/vehicle-validation/peru/setare-arequipa/"
     },
+    "vehicle-validation/peru/peru-vehicle-citv": {
+      "en": "https://docs.verifik.co/vehicle-validation/peru/inspeccion-tecnica/",
+      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/peru/inspeccion-tecnica/",
+      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/peru/inspeccion-tecnica/",
+      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/peru/inspeccion-tecnica/",
+      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/peru/inspeccion-tecnica/",
+      "zh": "https://docs.verifik.co/verifik-zh/vehicle-validation/peru/inspeccion-tecnica/"
+    },
+    "vehicle-validation/peru/peru-vehicle-sat-captura": {
+      "en": "https://docs.verifik.co/vehicle-validation/peru/captura-lima/",
+      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/peru/captura-lima/",
+      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/peru/captura-lima/",
+      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/peru/captura-lima/",
+      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/peru/captura-lima/",
+      "zh": "https://docs.verifik.co/verifik-zh/vehicle-validation/peru/captura-lima/"
+    },
     "vehicle-validation/peru/peru-vehicle-v3": {
       "en": "https://docs.verifik.co/vehicle-validation/peru/vehicle-v3/",
       "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/peru/vehicle-v3/",
@@ -139,7 +163,11 @@
     "vehicle-validation/ecuador/vehicle-by-plate": {
       "en": "https://docs.verifik.co/vehicle-validation/ecuador/vehicle-by-plate/",
       "es": "https://docs.verifik.co/verifik-es/vehicle-validation/ecuador/vehicle-by-plate/",
-      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/ecuador/vehicle-by-plate/"
+      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/ecuador/vehicle-by-plate/",
+      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/ecuador/vehicle-by-plate/",
+      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/ecuador/vehicle-by-plate/",
+      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/ecuador/vehicle-by-plate/",
+      "zh": "https://docs.verifik.co/verifik-zh/vehicle-validation/ecuador/vehicle-by-plate/"
     },
     "vehicle-validation/ecuador/vehicle-information-lookup": {
       "en": "https://docs.verifik.co/vehicle-validation/ecuador/vehicle-information-lookup/",
@@ -624,7 +652,12 @@
     },
     "smartcheck/smartcheck": {
       "en": "https://docs.verifik.co/smartcheck/",
-      "es": "https://docs.verifik.co/verifik-es/verificacion-inteligente/"
+      "es": "https://docs.verifik.co/verifik-es/verificacion-inteligente/",
+      "fr": "https://docs.verifik.co/verifik-fr/smartcheck/",
+      "pt": "https://docs.verifik.co/verifik-pt/smartcheck/",
+      "ko": "https://docs.verifik.co/verifik-ko/smartcheck/",
+      "ja": "https://docs.verifik.co/verifik-ja/smartcheck/",
+      "zh": "https://docs.verifik.co/verifik-zh/smartcheck/"
     },
     "smartaccess/smartaccess": {
       "en": "https://docs.verifik.co/smartaccess/",
@@ -2142,6 +2175,14 @@
       "ja": "https://docs.verifik.co/verifik-ja/identity/peru/",
       "zh": "https://docs.verifik.co/verifik-zh/identity/peru/"
     },
+    "identity/phone-basic": {
+      "en": "https://docs.verifik.co/identity/phone-basic/",
+      "es": "https://docs.verifik.co/verifik-es/identity/phone-basic/"
+    },
+    "identity/phone-identity-enrichment": {
+      "en": "https://docs.verifik.co/identity/phone-identity-enrichment/",
+      "es": "https://docs.verifik.co/verifik-es/identity/phone-identity-enrichment/"
+    },
     "identity/phone-lookup": {
       "en": "https://docs.verifik.co/identity/phone-lookup/",
       "es": "https://docs.verifik.co/verifik-es/identity/phone-lookup/",
@@ -2150,6 +2191,10 @@
       "ko": "https://docs.verifik.co/verifik-ko/identity/phone-lookup/",
       "ja": "https://docs.verifik.co/verifik-ja/identity/phone-lookup/",
       "zh": "https://docs.verifik.co/verifik-zh/identity/phone-lookup/"
+    },
+    "identity/phone-social": {
+      "en": "https://docs.verifik.co/identity/phone-social/",
+      "es": "https://docs.verifik.co/verifik-es/identity/phone-social/"
     },
     "identity/poland-citizen": {
       "en": "https://docs.verifik.co/identity/poland-citizen/",
@@ -2259,6 +2304,15 @@
       "en": "https://docs.verifik.co/health/verify-colombian-affiliations/",
       "es": "https://docs.verifik.co/verifik-es/health/verify-colombian-affiliations/"
     },
+    "getting-started/data-retention": {
+      "en": "https://docs.verifik.co/getting-started/data-retention/",
+      "es": "https://docs.verifik.co/verifik-es/getting-started/data-retention/",
+      "fr": "https://docs.verifik.co/verifik-fr/getting-started/data-retention/",
+      "pt": "https://docs.verifik.co/verifik-pt/getting-started/data-retention/",
+      "ko": "https://docs.verifik.co/verifik-ko/getting-started/data-retention/",
+      "ja": "https://docs.verifik.co/verifik-ja/getting-started/data-retention/",
+      "zh": "https://docs.verifik.co/verifik-zh/getting-started/data-retention/"
+    },
     "finance/delinquent-debtors": {
       "en": "https://docs.verifik.co/finance/delinquent-debtors/",
       "es": "https://docs.verifik.co/verifik-es/finance/deudores-morosos/"
@@ -2279,16 +2333,30 @@
       "ja": "https://docs.verifik.co/verifik-ja/driver-validation/chile-driver-license/",
       "zh": "https://docs.verifik.co/verifik-zh/driver-validation/chile-driver-license/"
     },
+    "driver-validation/driver-verification": {
+      "en": "https://docs.verifik.co/driver-validation/",
+      "es": "https://docs.verifik.co/verifik-es/driver-validation/",
+      "fr": "https://docs.verifik.co/verifik-fr/driver-validation/",
+      "pt": "https://docs.verifik.co/verifik-pt/driver-validation/",
+      "ko": "https://docs.verifik.co/verifik-ko/driver-validation/",
+      "ja": "https://docs.verifik.co/verifik-ja/driver-validation/",
+      "zh": "https://docs.verifik.co/verifik-zh/driver-validation/"
+    },
     "driver-validation/florida-driver-license": {
       "en": "https://docs.verifik.co/driver-validation/florida-driver-license/",
+      "fr": "https://docs.verifik.co/verifik-fr/driver-validation/florida-driver-license/",
       "pt": "https://docs.verifik.co/verifik-pt/driver-validation/florida-driver-license/",
-      "ja": "https://docs.verifik.co/verifik-ja/driver-validation/florida-driver-license/"
+      "ko": "https://docs.verifik.co/verifik-ko/driver-validation/florida-driver-license/",
+      "ja": "https://docs.verifik.co/verifik-ja/driver-validation/florida-driver-license/",
+      "zh": "https://docs.verifik.co/verifik-zh/driver-validation/florida-driver-license/"
     },
     "driver-validation/kansas-driver-license": {
       "en": "https://docs.verifik.co/driver-validation/kansas-driver-license/",
+      "fr": "https://docs.verifik.co/verifik-fr/driver-validation/kansas-driver-license/",
       "pt": "https://docs.verifik.co/verifik-pt/driver-validation/kansas-driver-license/",
       "ko": "https://docs.verifik.co/verifik-ko/driver-validation/kansas-driver-license/",
-      "ja": "https://docs.verifik.co/verifik-ja/driver-validation/kansas-driver-license/"
+      "ja": "https://docs.verifik.co/verifik-ja/driver-validation/kansas-driver-license/",
+      "zh": "https://docs.verifik.co/verifik-zh/driver-validation/kansas-driver-license/"
     },
     "driver-validation/ontario-driver-license": {
       "en": "https://docs.verifik.co/driver-validation/ontario-driver-license/",
@@ -4382,16 +4450,20 @@
       "en": "https://docs.verifik.co/access/",
       "es": "https://docs.verifik.co/verifik-es/acceso/"
     },
+    "access/passkeys-magic-links-mfa": {
+      "en": "https://docs.verifik.co/access/passkeys-magic-links-mfa/",
+      "es": "https://docs.verifik.co/verifik-es/acceso/passkeys-magic-links-mfa/"
+    },
     "transito/bolivia/vehicle-soat": {
       "es": "https://docs.verifik.co/verifik-es/transito/bolivia/vehicle-soat/",
       "pt": "https://docs.verifik.co/verifik-pt/transito/bolivia/vehicle-soat/"
     },
     "vehicle-validation/peru/peru-vehicle-information": {
-      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/peru/vehicle-information/",
-      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/peru/vehicle-information/",
-      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/peru/vehicle-information/",
-      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/peru/vehicle-information/",
-      "zh": "https://docs.verifik.co/verifik-zh/vehicle-validation/peru/vehicle-information/"
+      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/peru/peruvian-vehicle/",
+      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/peru/peruvian-vehicle/",
+      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/peru/peruvian-vehicle/",
+      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/peru/peruvian-vehicle/",
+      "zh": "https://docs.verifik.co/verifik-zh/vehicle-validation/peru/peruvian-vehicle/"
     },
     "vehicle-validation/peru/peru-vehicle-insurance": {
       "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/peru/vehicle-insurance/",
@@ -4402,6 +4474,12 @@
     }
   },
   "permalinkToKey": {
+    "https://docs.verifik.co/background-check/": "background-check",
+    "https://docs.verifik.co/verifik-fr/background-check/": "background-check",
+    "https://docs.verifik.co/verifik-pt/background-check/": "background-check",
+    "https://docs.verifik.co/verifik-ko/background-check/": "background-check",
+    "https://docs.verifik.co/verifik-ja/background-check/": "background-check",
+    "https://docs.verifik.co/verifik-zh/background-check/": "background-check",
     "https://docs.verifik.co/intro/": "intro",
     "https://docs.verifik.co/verifik-es/intro/": "intro",
     "https://docs.verifik.co/verifik-fr/intro/": "intro",
@@ -4485,6 +4563,18 @@
     "https://docs.verifik.co/verifik-ko/vehicle-validation/peru/setare-arequipa/": "vehicle-validation/peru/peru-setare-arequipa",
     "https://docs.verifik.co/verifik-ja/vehicle-validation/peru/setare-arequipa/": "vehicle-validation/peru/peru-setare-arequipa",
     "https://docs.verifik.co/verifik-zh/vehicle-validation/peru/setare-arequipa/": "vehicle-validation/peru/peru-setare-arequipa",
+    "https://docs.verifik.co/vehicle-validation/peru/inspeccion-tecnica/": "vehicle-validation/peru/peru-vehicle-citv",
+    "https://docs.verifik.co/verifik-fr/vehicle-validation/peru/inspeccion-tecnica/": "vehicle-validation/peru/peru-vehicle-citv",
+    "https://docs.verifik.co/verifik-pt/vehicle-validation/peru/inspeccion-tecnica/": "vehicle-validation/peru/peru-vehicle-citv",
+    "https://docs.verifik.co/verifik-ko/vehicle-validation/peru/inspeccion-tecnica/": "vehicle-validation/peru/peru-vehicle-citv",
+    "https://docs.verifik.co/verifik-ja/vehicle-validation/peru/inspeccion-tecnica/": "vehicle-validation/peru/peru-vehicle-citv",
+    "https://docs.verifik.co/verifik-zh/vehicle-validation/peru/inspeccion-tecnica/": "vehicle-validation/peru/peru-vehicle-citv",
+    "https://docs.verifik.co/vehicle-validation/peru/captura-lima/": "vehicle-validation/peru/peru-vehicle-sat-captura",
+    "https://docs.verifik.co/verifik-fr/vehicle-validation/peru/captura-lima/": "vehicle-validation/peru/peru-vehicle-sat-captura",
+    "https://docs.verifik.co/verifik-pt/vehicle-validation/peru/captura-lima/": "vehicle-validation/peru/peru-vehicle-sat-captura",
+    "https://docs.verifik.co/verifik-ko/vehicle-validation/peru/captura-lima/": "vehicle-validation/peru/peru-vehicle-sat-captura",
+    "https://docs.verifik.co/verifik-ja/vehicle-validation/peru/captura-lima/": "vehicle-validation/peru/peru-vehicle-sat-captura",
+    "https://docs.verifik.co/verifik-zh/vehicle-validation/peru/captura-lima/": "vehicle-validation/peru/peru-vehicle-sat-captura",
     "https://docs.verifik.co/vehicle-validation/peru/vehicle-v3/": "vehicle-validation/peru/peru-vehicle-v3",
     "https://docs.verifik.co/verifik-fr/vehicle-validation/peru/vehicle-v3/": "vehicle-validation/peru/peru-vehicle-v3",
     "https://docs.verifik.co/verifik-pt/vehicle-validation/peru/vehicle-v3/": "vehicle-validation/peru/peru-vehicle-v3",
@@ -4502,7 +4592,11 @@
     "https://docs.verifik.co/verifik-zh/vehicle-validation/ecuador/vehicle-by-plate-v3/": "vehicle-validation/ecuador/vehicle-by-plate-v3",
     "https://docs.verifik.co/vehicle-validation/ecuador/vehicle-by-plate/": "vehicle-validation/ecuador/vehicle-by-plate",
     "https://docs.verifik.co/verifik-es/vehicle-validation/ecuador/vehicle-by-plate/": "vehicle-validation/ecuador/vehicle-by-plate",
+    "https://docs.verifik.co/verifik-fr/vehicle-validation/ecuador/vehicle-by-plate/": "vehicle-validation/ecuador/vehicle-by-plate",
+    "https://docs.verifik.co/verifik-pt/vehicle-validation/ecuador/vehicle-by-plate/": "vehicle-validation/ecuador/vehicle-by-plate",
+    "https://docs.verifik.co/verifik-ko/vehicle-validation/ecuador/vehicle-by-plate/": "vehicle-validation/ecuador/vehicle-by-plate",
     "https://docs.verifik.co/verifik-ja/vehicle-validation/ecuador/vehicle-by-plate/": "vehicle-validation/ecuador/vehicle-by-plate",
+    "https://docs.verifik.co/verifik-zh/vehicle-validation/ecuador/vehicle-by-plate/": "vehicle-validation/ecuador/vehicle-by-plate",
     "https://docs.verifik.co/vehicle-validation/ecuador/vehicle-information-lookup/": "vehicle-validation/ecuador/vehicle-information-lookup",
     "https://docs.verifik.co/verifik-es/vehicle-validation/ecuador/vehicle-information-lookup/": "vehicle-validation/ecuador/vehicle-information-lookup",
     "https://docs.verifik.co/vehicle-validation/costa-rica/traffic-infractions/": "vehicle-validation/costa-rica/traffic-infractions",
@@ -4854,6 +4948,11 @@
     "https://docs.verifik.co/verifik-es/smartenroll/smartenroll/": "smartenroll/smartenroll",
     "https://docs.verifik.co/smartcheck/": "smartcheck/smartcheck",
     "https://docs.verifik.co/verifik-es/verificacion-inteligente/": "smartcheck/smartcheck",
+    "https://docs.verifik.co/verifik-fr/smartcheck/": "smartcheck/smartcheck",
+    "https://docs.verifik.co/verifik-pt/smartcheck/": "smartcheck/smartcheck",
+    "https://docs.verifik.co/verifik-ko/smartcheck/": "smartcheck/smartcheck",
+    "https://docs.verifik.co/verifik-ja/smartcheck/": "smartcheck/smartcheck",
+    "https://docs.verifik.co/verifik-zh/smartcheck/": "smartcheck/smartcheck",
     "https://docs.verifik.co/smartaccess/": "smartaccess/smartaccess",
     "https://docs.verifik.co/verifik-es/acceso-inteligente/": "smartaccess/smartaccess",
     "https://docs.verifik.co/smart-scan/": "smart-scan/smart-scan",
@@ -5962,6 +6061,10 @@
     "https://docs.verifik.co/verifik-ko/identity/peru/": "identity/peru",
     "https://docs.verifik.co/verifik-ja/identity/peru/": "identity/peru",
     "https://docs.verifik.co/verifik-zh/identity/peru/": "identity/peru",
+    "https://docs.verifik.co/identity/phone-basic/": "identity/phone-basic",
+    "https://docs.verifik.co/verifik-es/identity/phone-basic/": "identity/phone-basic",
+    "https://docs.verifik.co/identity/phone-identity-enrichment/": "identity/phone-identity-enrichment",
+    "https://docs.verifik.co/verifik-es/identity/phone-identity-enrichment/": "identity/phone-identity-enrichment",
     "https://docs.verifik.co/identity/phone-lookup/": "identity/phone-lookup",
     "https://docs.verifik.co/verifik-es/identity/phone-lookup/": "identity/phone-lookup",
     "https://docs.verifik.co/verifik-fr/identity/phone-lookup/": "identity/phone-lookup",
@@ -5969,6 +6072,8 @@
     "https://docs.verifik.co/verifik-ko/identity/phone-lookup/": "identity/phone-lookup",
     "https://docs.verifik.co/verifik-ja/identity/phone-lookup/": "identity/phone-lookup",
     "https://docs.verifik.co/verifik-zh/identity/phone-lookup/": "identity/phone-lookup",
+    "https://docs.verifik.co/identity/phone-social/": "identity/phone-social",
+    "https://docs.verifik.co/verifik-es/identity/phone-social/": "identity/phone-social",
     "https://docs.verifik.co/identity/poland-citizen/": "identity/poland-citizen",
     "https://docs.verifik.co/verifik-es/identity/poland-citizen/": "identity/poland-citizen",
     "https://docs.verifik.co/verifik-fr/identity/poland-citizen/": "identity/poland-citizen",
@@ -6049,6 +6154,13 @@
     "https://docs.verifik.co/verifik-zh/identity/bolivia/votacion/": "identity/bolivia/votacion",
     "https://docs.verifik.co/health/verify-colombian-affiliations/": "health/verify-colombian-affiliations",
     "https://docs.verifik.co/verifik-es/health/verify-colombian-affiliations/": "health/verify-colombian-affiliations",
+    "https://docs.verifik.co/getting-started/data-retention/": "getting-started/data-retention",
+    "https://docs.verifik.co/verifik-es/getting-started/data-retention/": "getting-started/data-retention",
+    "https://docs.verifik.co/verifik-fr/getting-started/data-retention/": "getting-started/data-retention",
+    "https://docs.verifik.co/verifik-pt/getting-started/data-retention/": "getting-started/data-retention",
+    "https://docs.verifik.co/verifik-ko/getting-started/data-retention/": "getting-started/data-retention",
+    "https://docs.verifik.co/verifik-ja/getting-started/data-retention/": "getting-started/data-retention",
+    "https://docs.verifik.co/verifik-zh/getting-started/data-retention/": "getting-started/data-retention",
     "https://docs.verifik.co/finance/delinquent-debtors/": "finance/delinquent-debtors",
     "https://docs.verifik.co/verifik-es/finance/deudores-morosos/": "finance/delinquent-debtors",
     "https://docs.verifik.co/driver-validation/chile-driver-license-block/": "driver-validation/chile-driver-license-block",
@@ -6063,13 +6175,25 @@
     "https://docs.verifik.co/verifik-ko/driver-validation/chile-driver-license/": "driver-validation/chile-driver-license",
     "https://docs.verifik.co/verifik-ja/driver-validation/chile-driver-license/": "driver-validation/chile-driver-license",
     "https://docs.verifik.co/verifik-zh/driver-validation/chile-driver-license/": "driver-validation/chile-driver-license",
+    "https://docs.verifik.co/driver-validation/": "driver-validation/driver-verification",
+    "https://docs.verifik.co/verifik-es/driver-validation/": "driver-validation/driver-verification",
+    "https://docs.verifik.co/verifik-fr/driver-validation/": "driver-validation/driver-verification",
+    "https://docs.verifik.co/verifik-pt/driver-validation/": "driver-validation/driver-verification",
+    "https://docs.verifik.co/verifik-ko/driver-validation/": "driver-validation/driver-verification",
+    "https://docs.verifik.co/verifik-ja/driver-validation/": "driver-validation/driver-verification",
+    "https://docs.verifik.co/verifik-zh/driver-validation/": "driver-validation/driver-verification",
     "https://docs.verifik.co/driver-validation/florida-driver-license/": "driver-validation/florida-driver-license",
+    "https://docs.verifik.co/verifik-fr/driver-validation/florida-driver-license/": "driver-validation/florida-driver-license",
     "https://docs.verifik.co/verifik-pt/driver-validation/florida-driver-license/": "driver-validation/florida-driver-license",
+    "https://docs.verifik.co/verifik-ko/driver-validation/florida-driver-license/": "driver-validation/florida-driver-license",
     "https://docs.verifik.co/verifik-ja/driver-validation/florida-driver-license/": "driver-validation/florida-driver-license",
+    "https://docs.verifik.co/verifik-zh/driver-validation/florida-driver-license/": "driver-validation/florida-driver-license",
     "https://docs.verifik.co/driver-validation/kansas-driver-license/": "driver-validation/kansas-driver-license",
+    "https://docs.verifik.co/verifik-fr/driver-validation/kansas-driver-license/": "driver-validation/kansas-driver-license",
     "https://docs.verifik.co/verifik-pt/driver-validation/kansas-driver-license/": "driver-validation/kansas-driver-license",
     "https://docs.verifik.co/verifik-ko/driver-validation/kansas-driver-license/": "driver-validation/kansas-driver-license",
     "https://docs.verifik.co/verifik-ja/driver-validation/kansas-driver-license/": "driver-validation/kansas-driver-license",
+    "https://docs.verifik.co/verifik-zh/driver-validation/kansas-driver-license/": "driver-validation/kansas-driver-license",
     "https://docs.verifik.co/driver-validation/ontario-driver-license/": "driver-validation/ontario-driver-license",
     "https://docs.verifik.co/verifik-fr/driver-validation/ontario-driver-license/": "driver-validation/ontario-driver-license",
     "https://docs.verifik.co/verifik-pt/driver-validation/ontario-driver-license/": "driver-validation/ontario-driver-license",
@@ -7640,13 +7764,15 @@
     "https://docs.verifik.co/verifik-ja/background-check/colombia/verify-police-compliance-with-corrective-measures/": "background-check/colombia/verify-police-compliance-with-corrective-measures",
     "https://docs.verifik.co/access/": "access/access",
     "https://docs.verifik.co/verifik-es/acceso/": "access/access",
+    "https://docs.verifik.co/access/passkeys-magic-links-mfa/": "access/passkeys-magic-links-mfa",
+    "https://docs.verifik.co/verifik-es/acceso/passkeys-magic-links-mfa/": "access/passkeys-magic-links-mfa",
     "https://docs.verifik.co/verifik-es/transito/bolivia/vehicle-soat/": "transito/bolivia/vehicle-soat",
     "https://docs.verifik.co/verifik-pt/transito/bolivia/vehicle-soat/": "transito/bolivia/vehicle-soat",
-    "https://docs.verifik.co/verifik-fr/vehicle-validation/peru/vehicle-information/": "vehicle-validation/peru/peru-vehicle-information",
-    "https://docs.verifik.co/verifik-pt/vehicle-validation/peru/vehicle-information/": "vehicle-validation/peru/peru-vehicle-information",
-    "https://docs.verifik.co/verifik-ko/vehicle-validation/peru/vehicle-information/": "vehicle-validation/peru/peru-vehicle-information",
-    "https://docs.verifik.co/verifik-ja/vehicle-validation/peru/vehicle-information/": "vehicle-validation/peru/peru-vehicle-information",
-    "https://docs.verifik.co/verifik-zh/vehicle-validation/peru/vehicle-information/": "vehicle-validation/peru/peru-vehicle-information",
+    "https://docs.verifik.co/verifik-fr/vehicle-validation/peru/peruvian-vehicle/": "vehicle-validation/peru/peru-vehicle-information",
+    "https://docs.verifik.co/verifik-pt/vehicle-validation/peru/peruvian-vehicle/": "vehicle-validation/peru/peru-vehicle-information",
+    "https://docs.verifik.co/verifik-ko/vehicle-validation/peru/peruvian-vehicle/": "vehicle-validation/peru/peru-vehicle-information",
+    "https://docs.verifik.co/verifik-ja/vehicle-validation/peru/peruvian-vehicle/": "vehicle-validation/peru/peru-vehicle-information",
+    "https://docs.verifik.co/verifik-zh/vehicle-validation/peru/peruvian-vehicle/": "vehicle-validation/peru/peru-vehicle-information",
     "https://docs.verifik.co/verifik-fr/vehicle-validation/peru/vehicle-insurance/": "vehicle-validation/peru/peru-vehicle-insurance",
     "https://docs.verifik.co/verifik-pt/vehicle-validation/peru/vehicle-insurance/": "vehicle-validation/peru/peru-vehicle-insurance",
     "https://docs.verifik.co/verifik-ko/vehicle-validation/peru/vehicle-insurance/": "vehicle-validation/peru/peru-vehicle-insurance",

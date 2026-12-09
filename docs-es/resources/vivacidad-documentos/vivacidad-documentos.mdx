@@ -1,103 +1,226 @@
 ---
 id: vivacidad-documentos
 title: Vivacidad de Documentos
-description: Sistema avanzado de detección de fraude que garantiza la autenticidad de documentos de identidad
+description: Detección en tiempo real de ataques de presentación (PAD) y manipulación documental. Identifica reproducción en pantalla, copias impresas, sustitución de retrato y ediciones digitales en una sola llamada API.
 slug: /resources/vivacidad-documentos
+keywords:
+  - vivacidad de documentos
+  - document liveness
+  - detección de fraude documental
+  - reproducción en pantalla
+  - copia impresa
+  - sustitución de retrato
+  - manipulación digital
+  - POST /v2/document-liveness
 ---
 
-### Descripción
+import { Card } from '@site/src/components/Card';
+import {
+  SlidersHorizontal,
+  ShieldCheck,
+  FileCode2,
+  Send,
+  Search,
+  List,
+  Trash2,
+  Bot,
+} from 'lucide-react';
 
-La Vivacidad de Documentos es el sistema avanzado de detección de fraude de Verifik que garantiza la autenticidad de documentos de identidad mediante la detección de diversos tipos de manipulación de documentos y ataques de presentación. Utiliza tecnología de IA de vanguardia para identificar documentos falsos, manipulados o fraudulentos en tiempo real, proporcionando protección integral contra el fraude documental.
+# Vivacidad de Documentos
 
-### Cómo funciona la Vivacidad de Documentos
+**Vivacidad de Documentos verifica que la imagen enviada corresponda a un documento físico real y sin alteraciones** — no a una foto tomada a una pantalla, una fotocopia o impresión, una tarjeta con el retrato pegado o una plantilla editada digitalmente.
 
-La Vivacidad de Documentos analiza imágenes de documentos cargadas a través de múltiples pipelines de detección especializados, cada uno diseñado para identificar tipos específicos de intentos de fraude. El sistema procesa documentos mediante algoritmos potenciados por IA que examinan diversos aspectos de la autenticidad del documento, desde ataques de reproducción en pantalla hasta manipulaciones digitales sofisticadas.
+En una sola solicitud a `POST /v2/document-liveness`, puedes activar cualquier combinación de **cuatro pipelines independientes de anti-spoofing**, ajustar la sensibilidad de cada uno (`SOFT`, `REGULAR`, `HARD`), obtener probabilidades calibradas de `0` a `1` junto con niveles de confianza (`decisionConfidence`) y adjuntar un **Análisis Forense con IA** estructurado (`includeForensicReport: true`) sin costo adicional.
 
-### Qué detecta la Vivacidad de Documentos
+<div className="docs-intro-highlight">
+  <div>
+    <strong>¿Listo para tu primera verificación?</strong>
+    <span>Envía una imagen en Base64 o una URL permitida a <code>POST /v2/document-liveness</code> — o inspecciona el esquema de forma segura mediante Verifik MCP.</span>
+  </div>
+  <a href="/verifik-es/resources/crear-una-vivacidad-documento">Crear una verificación <span aria-hidden="true">→</span></a>
+</div>
 
-La Vivacidad de Documentos proporciona detección integral de fraude en cuatro áreas críticas de seguridad documental:
+## Qué detecta Vivacidad de Documentos
 
-#### Detección de Reproducción en Pantalla
+Cada solicitud evalúa de uno a cuatro pipelines independientes sobre la imagen enviada. Solo pagas **por los pipelines que habilites**.
 
-* Identifica documentos mostrados en pantallas o monitores
-* Detecta intentos de presentar copias digitales en lugar de documentos físicos
-* Reconoce reflejos de pantalla, pixelación y artefactos de pantalla digital
-* Previene fraude por fotos de documentos en dispositivos
+| Pipeline | Parámetro | Vector de ataque | Qué analiza el detector |
+| :--- | :--- | :--- | :--- |
+| **Reproducción en pantalla** | `validateScreenReplay` | Fotografiar un documento mostrado en un teléfono, tableta, portátil o monitor | Patrones de muaré (moiré), cuadrículas RGB de subpíxeles, brillo de retroiluminación LCD/OLED, bandas de refresco, marcos de pantalla y reflejos de superficie |
+| **Copia impresa** | `validatePrintedCopy` | Presentar una fotocopia a color o blanco y negro o una impresión doméstica en lugar del documento original | Tramas de semitono, textura de fibras de papel, bandas de tóner o tinta, ausencia de reflejo especular de laminado, falta de grosor físico de tarjeta y artefactos de escaneo |
+| **Sustitución de retrato** | `validatePortraitSubstitution` | Pegar físicamente, superponer o reemplazar digitalmente la fotografía del rostro en un documento real | Bordes o cortes alrededor del recuadro del retrato, diferencias de ruido/resolución/compresión entre rostro y fondo, marcas de agua u hologramas cortados y dirección de iluminación inconsistente |
+| **Manipulación digital** | `validateDigitalManipulation` | Alterar textos (nombre, fecha de nacimiento, número de documento, vencimiento) o crear plantillas sintéticas | Inconsistencias de tipografía, espaciado o línea base, artefactos de clonación, suavizado artificial del fondo detrás de textos alterados y fondos de seguridad manipulados |
 
-#### Detección de Copia Impresa
+:::tip Inspección multi-ataque con una sola imagen
+Todos los pipelines habilitados se evalúan en conjunto sobre una única imagen en **~0.5–1.5 segundos** (o **~5–6.5 segundos** cuando solicitas `includeForensicReport: true`). No requiere grabación de video ni retos activos del usuario.
+:::
 
-* Identifica versiones fotocopiadas o impresas de documentos
-* Detecta diferencias en textura de papel y problemas de calidad de impresión
-* Reconoce artefactos de escaneo y patrones de reproducción
-* Previene fraude por reproducciones de documentos de alta calidad
+## Cómo encaja en un flujo KYC de extremo a extremo
 
-#### Detección de Sustitución de Retrato
+Vivacidad de Documentos bloquea documentos falsificados o reproducidos **antes** de consumir créditos en consultas a registros gubernamentales o en revisión manual:
 
-* Identifica cuando las fotos en documentos han sido reemplazadas
-* Detecta inconsistencias en la colocación y calidad de la foto
-* Reconoce intentos de alteración y manipulación
-* Previene fraude por reemplazo de foto del documento
+```text
+  [1. Captura foto del documento]
+            │
+            ▼
+  [2. Vivacidad de Documentos] ──► Rechaza pantallas, impresiones, retratos cambiados y ediciones
+            │                      (Análisis Forense opcional para revisión manual y auditoría)
+            ▼
+  [3. SmartScan / OCR]         ──► Extrae campos estructurados (nombre, número, fecha, MRZ)
+            │
+            ▼
+  [4. Vivacidad Facial y       ──► Confirma que la selfie real (iBeta Nivel 2) coincide con el retrato
+      Comparación 1:1]
+            │
+            ▼
+  [5. SmartCheck / Registros   ──► Valida la identidad extraída contra fuentes oficiales
+      Gubernamentales]
+```
 
-#### Detección de Manipulación Digital
+- Combínalo con **[SmartScan](/verifik-es/ocr-engines/scan-gpt)** para extraer datos estructurados tras confirmar la autenticidad física.
+- Combínalo con **[Vivacidad Facial](/verifik-es/deteccion-vitalidad)** y **[Comparación con Vivacidad](/verifik-es/comparar-con-deteccion-vitalidad)** para validar que el titular en vivo coincide con el retrato del documento.
+- O ejecuta todo el flujo llave en mano con **[SmartEnroll](/verifik-es/smartenroll)**.
 
-* Identifica documentos alterados o editados digitalmente
-* Detecta inconsistencias en la estructura y formato del documento
-* Reconoce elementos artificiales y artefactos de manipulación
-* Previene fraude por manipulación digital sofisticada de documentos
+## Guías técnicas en profundidad
 
-### Endpoints de la API
+<div className="row">
+  <div className="col col--6">
+    <Card
+      eyebrow="Interpretar resultados"
+      icon={<SlidersHorizontal />}
+      title="Puntuación, Calibraciones y Análisis Forense"
+      description="Entiende probabilidades 0–1, umbrales SOFT/REGULAR/HARD, decisionConfidence y el reporte opcional forensicAnalysis."
+      link="/verifik-es/resources/vivacidad-documentos/puntuacion-y-analisis-forense"
+      cta="Leer guía de puntuación"
+    />
+  </div>
+  <div className="col col--6">
+    <Card
+      eyebrow="Operar en producción"
+      icon={<ShieldCheck />}
+      title="Captura, Precios, Sandbox y Confiabilidad"
+      description="Requisitos de imagen (límite 8 MB), advertencias de calidad, precios por plan ($0.04–$0.24/pipeline), Sandbox, límite de 25s y retención."
+      link="/verifik-es/resources/vivacidad-documentos/captura-precios-y-confiabilidad"
+      cta="Leer guía operativa"
+    />
+  </div>
+</div>
 
-#### Crear una Vivacidad de Documento
+## Referencia de la API
 
-`POST https://api.verifik.co/v2/document-liveness`
+| Endpoint | Método | Propósito |
+| :--- | :--- | :--- |
+| `https://api.verifik.co/v2/document-liveness` | `POST` | Ejecuta Vivacidad de Documentos sobre 1–4 pipelines habilitados con reporte forense opcional |
+| `https://api.verifik.co/v2/document-liveness/{id}` | `GET` | Recupera un registro específico (con URL prefirmada si se guardó la imagen) |
+| `https://api.verifik.co/v2/document-liveness` | `GET` | Lista y filtra las validaciones de tu cuenta con paginación |
+| `https://api.verifik.co/v2/document-liveness/{id}` | `DELETE` | Elimina un registro y borra automáticamente su imagen guardada en almacenamiento privado |
 
-#### Listar todas las Vivacidades de Documento
+<div className="row">
+  <div className="col col--6">
+    <Card
+      eyebrow="Esquema"
+      icon={<FileCode2 />}
+      title="El Objeto de Vivacidad de Documento"
+      description="Referencia campo por campo de puntuaciones, probabilidades, calibraciones, advertencias, confianza y forensicAnalysis."
+      link="/verifik-es/resources/el-objeto-vivacidad-documento"
+      cta="Ver esquema"
+    />
+  </div>
+  <div className="col col--6">
+    <Card
+      eyebrow="POST /v2/document-liveness"
+      icon={<Send />}
+      title="Crear una Validación"
+      description="Ejecuta una validación en vivo o en Sandbox con ejemplos en cURL, Node.js, Python, PHP y Go más tabla completa de errores."
+      link="/verifik-es/resources/crear-una-vivacidad-documento"
+      cta="Crear validación"
+    />
+  </div>
+</div>
 
-`GET https://api.verifik.co/v2/document-liveness`
+<div className="row">
+  <div className="col col--6">
+    <Card
+      eyebrow="GET /v2/document-liveness/{id}"
+      icon={<Search />}
+      title="Recuperar una Validación"
+      description="Consulta una validación individual por ID de 24 caracteres con aislamiento por cliente y URLs prefirmadas."
+      link="/verifik-es/resources/recuperar-una-vivacidad-documento"
+      cta="Recuperar validación"
+    />
+  </div>
+  <div className="col col--6">
+    <Card
+      eyebrow="GET /v2/document-liveness"
+      icon={<List />}
+      title="Listar Validaciones"
+      description="Consulta el historial de validaciones con paginación, filtros de resultado y población opcional de relaciones."
+      link="/verifik-es/resources/listar-todas-las-vivacidades-documentos"
+      cta="Listar validaciones"
+    />
+  </div>
+</div>
 
-#### Recuperar una Vivacidad de Documento
+<div className="row">
+  <div className="col col--6">
+    <Card
+      eyebrow="DELETE /v2/document-liveness/{id}"
+      icon={<Trash2 />}
+      title="Eliminar una Validación"
+      description="Elimina permanentemente un registro y purga cualquier imagen almacenada en almacenamiento privado."
+      link="/verifik-es/resources/eliminar-una-vivacidad-documento"
+      cta="Eliminar validación"
+    />
+  </div>
+  <div className="col col--6">
+    <Card
+      eyebrow="Agentes de IA"
+      icon={<Bot />}
+      title="Usar con Verifik MCP"
+      description="Inspecciona el esquema de document-liveness y el precio exacto de tu plan con verifik_get_feature antes de ejecutar."
+      link="/ai/mcp"
+      cta="Conectar MCP"
+    />
+  </div>
+</div>
 
-`GET https://api.verifik.co/v2/document-liveness/{livenessId}`
+## Ejemplo real de respuesta
 
-### Estructura del Objeto de Vivacidad de Documento
+Vista resumida de una respuesta real `200 OK` de `POST /v2/document-liveness` con los cuatro pipelines activos e `includeForensicReport: true`:
 
 ```json
 {
-  "id": "liveness_123456789",
-  "documentId": "doc_123456789",
-  "status": "completed",
-  "results": {
-    "screenReplay": {
-      "detected": false,
-      "confidence": 0.95,
-      "score": 0.05
+  "id": "DL9X2",
+  "data": {
+    "_id": "69001b0d3440483cbaae2d68",
+    "isLive": true,
+    "aggregatedScore": 0.7764,
+    "chargesCount": 4,
+    "screenReplayProbability": 0.9412,
+    "printedCopyProbability": 0.7764,
+    "portraitSubstitutionProbability": 0.9688,
+    "digitalManipulationProbability": 0.9521,
+    "aggregateWarnings": [],
+    "decisionConfidence": {
+      "screenReplay": 0.9412,
+      "printedCopy": 0.8841,
+      "portraitSubstitution": 0.9688,
+      "digitalManipulation": 0.9521,
+      "overall": 0.8841
     },
-    "printedCopy": {
-      "detected": false,
-      "confidence": 0.98,
-      "score": 0.02
-    },
-    "portraitSubstitution": {
-      "detected": false,
-      "confidence": 0.97,
-      "score": 0.03
-    },
-    "digitalManipulation": {
-      "detected": false,
-      "confidence": 0.96,
-      "score": 0.04
+    "forensicAnalysis": {
+      "summary": "La superficie del documento muestra textura física natural de tarjeta, tipografía coherente y región de retrato intacta sin indicios de pantalla ni manipulación digital.",
+      "suspiciousRegions": [],
+      "visualIndicators": [
+        "Reflejo especular natural sobre tarjeta física",
+        "Tipografía y alineación de línea base consistentes"
+      ],
+      "recommendation": "APPROVE"
     }
   },
-  "overallScore": 0.96,
-  "riskLevel": "low",
-  "createdAt": "2024-01-15T10:30:00Z",
-  "completedAt": "2024-01-15T10:32:00Z"
+  "signature": {
+    "dateTime": "December 8, 2026 5:30 PM",
+    "message": "Certified by Verifik.co"
+  }
 }
 ```
-
-### Casos de uso
-
-* **Prevención de fraude** - Detecta y previene intentos de fraude documental
-* **Cumplimiento normativo** - Cumple con requisitos regulatorios de verificación de documentos
-* **Gestión de riesgos** - Evalúa niveles de riesgo de autenticidad de documentos
-* **Seguridad** - Mejora la seguridad general del sistema mediante detección avanzada

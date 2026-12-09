@@ -13,6 +13,10 @@ slug: /smart-scan
 
 Smart Scan provides powerful OCR (Optical Character Recognition) solutions that transform documents into digital, searchable, and editable content. Our advanced technology supports global document types and offers flexible extraction methods to meet your specific needs.
 
+:::tip Pair OCR with Document Liveness
+Before extracting fields or running government database checks, validate that the submitted ID photo is a real physical document—not a screen replay, photocopy, swapped portrait, or digitally edited image—using [Document Liveness](/resources/document-liveness).
+:::
+
 ## Key Features
 
 <div className="row">

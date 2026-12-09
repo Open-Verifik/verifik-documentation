@@ -23,7 +23,7 @@ keywords:
 import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
 
-Gemini（temperature `0.2`）を使用して、自然言語の `prompt` から構造化された `ReportSection` 定義を生成、追加、または編集します。`previewData` にサンプルの検証データを渡すことで、モデルがセクションの `dataPath` バインディングや列レイアウトを実際のペイロード構造に合わせます。
+Verifikのレイアウトモデル（temperature `0.2`）を使用して、自然言語の `prompt` から構造化された `ReportSection` 定義を生成、追加、または編集します。`previewData` にサンプルの検証データを渡すことで、モデルがセクションの `dataPath` バインディングや列レイアウトを実際のペイロード構造に合わせます。
 
 ヘッドレスレポートビルダーや AI エージェントパイプラインでは、セクション JSON を手書きすることなく、完全なレイアウトのひな形作成（`"create"`）、既存テンプレートへの後続セクションの追加（`"append"`）、または単一セクションの調整（`"edit"`）にこのエンドポイントを使用します。この呼び出しと [テンプレート HTML をプレビューする](/verifik-ja/smart-reports/preview-template-html) を組み合わせてレンダリング出力を確認したうえで、[レポートテンプレートを作成する](/verifik-ja/smart-reports/create-a-report-template) または [レポートテンプレートを更新する](/verifik-ja/smart-reports/update-a-report-template) で永続化してください。
 

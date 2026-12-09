@@ -108,6 +108,17 @@ Standalone reference, fraud prevention guide, and billing rules: [Colombia — C
   </TabItem>
 </Tabs>
 
+### Data retention
+
+Scans that are not linked to a project use the account [data retention](/getting-started/data-retention) policy. The default policy is `store`.
+
+| | Immediate response | Saved scan row |
+| --- | --- | --- |
+| `url`, `backUrl` | `https` links that expire after one hour. They are never `data:` URIs. | The referenced image files remain only for as long as the selected policy retains them. |
+| Extracted fields | Full values, as read from the document. | Masked for stored records; after a purge, retained personal fields keep only the last four characters. |
+
+SmartEnroll scans linked to an app registration use the account, project, and flow policies. A stricter parent policy cannot be loosened by a child setting. Policy changes apply to newly created scans; older rows keep the retention stamp assigned when they were created.
+
 ### Notes
 
 - Barcode validation requires a clear **rear** image; front-only uploads skip or mark the barcode step **`unreadable`**.

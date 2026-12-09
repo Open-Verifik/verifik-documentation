@@ -120,7 +120,7 @@ Contactar a: soporte@verifik.co
 **Documentación:** https://docs.verifik.co/api/document-validations
 
 **Descripción:**  
-Extrae datos de documentos de identidad usando OCR con IA (Google Gemini) y valida su autenticidad.
+Extrae datos de documentos de identidad usando OCR con IA de Verifik y valida su autenticidad.
 
 **Request:**
 

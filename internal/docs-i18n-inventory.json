@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-27T23:59:07.914Z",
+  "generatedAt": "2026-12-09T01:34:47.300Z",
   "docsRoot": "docs/",
-  "totalFilesScanned": 843,
-  "filesWithEndpoint": 509,
-  "uniqueEndpointUrls": 509,
-  "duplicateUrlGroups": 67,
-  "noEndpointCount": 240,
+  "totalFilesScanned": 860,
+  "filesWithEndpoint": 513,
+  "uniqueEndpointUrls": 513,
+  "duplicateUrlGroups": 68,
+  "noEndpointCount": 252,
   "canonical": [
     {
       "endpointUrl": "api/clients",
@@ -1387,12 +1387,6 @@
       "priority": "P2"
     },
     {
-      "endpointUrl": "v2/ec/vehiculo/placa",
-      "primaryPath": "vehicle-validation/ecuador/vehicle-by-plate.mdx",
-      "duplicatePaths": [],
-      "priority": "P1"
-    },
-    {
       "endpointUrl": "v2/ec/vehiculo/placa/multas",
       "primaryPath": "vehicle-validation/ecuador.mdx",
       "duplicatePaths": [
@@ -2022,8 +2016,26 @@
       "priority": "P2"
     },
     {
+      "endpointUrl": "v2/look-ups/id-enrichment",
+      "primaryPath": "identity/phone-identity-enrichment.mdx",
+      "duplicatePaths": [],
+      "priority": "P2"
+    },
+    {
       "endpointUrl": "v2/look-ups/phone",
       "primaryPath": "identity/phone-lookup.mdx",
+      "duplicatePaths": [],
+      "priority": "P2"
+    },
+    {
+      "endpointUrl": "v2/look-ups/phone-basic",
+      "primaryPath": "identity/phone-basic.mdx",
+      "duplicatePaths": [],
+      "priority": "P2"
+    },
+    {
+      "endpointUrl": "v2/look-ups/phone-social",
+      "primaryPath": "identity/phone-social.mdx",
       "duplicatePaths": [],
       "priority": "P2"
     },
@@ -2386,11 +2398,21 @@
       "priority": "P2"
     },
     {
+      "endpointUrl": "v2/pe/vehiculo/captura-lima",
+      "primaryPath": "vehicle-validation/peru/peru-vehicle-sat-captura.mdx",
+      "duplicatePaths": [],
+      "priority": "P1"
+    },
+    {
+      "endpointUrl": "v2/pe/vehiculo/inspeccion-tecnica",
+      "primaryPath": "vehicle-validation/peru/peru-vehicle-citv.mdx",
+      "duplicatePaths": [],
+      "priority": "P1"
+    },
+    {
       "endpointUrl": "v2/pe/vehiculo/placa",
-      "primaryPath": "vehicle-validation/peru/peruvian-vehicle.mdx",
-      "duplicatePaths": [
-        "vehicle-validation/peru/vehicle-information.md"
-      ],
+      "primaryPath": "vehicle-validation/peru/vehicle-information.md",
+      "duplicatePaths": [],
       "priority": "P1"
     },
     {
@@ -3158,7 +3180,9 @@
     {
       "endpointUrl": "v3/ec/vehiculo/placa",
       "primaryPath": "vehicle-validation/ecuador/vehicle-by-plate-v3.mdx",
-      "duplicatePaths": [],
+      "duplicatePaths": [
+        "vehicle-validation/ecuador/vehicle-by-plate.mdx"
+      ],
       "priority": "P1"
     },
     {
@@ -3192,7 +3216,9 @@
     {
       "endpointUrl": "v3/pe/vehiculo/placa",
       "primaryPath": "vehicle-validation/peru/peru-vehicle-v3.mdx",
-      "duplicatePaths": [],
+      "duplicatePaths": [
+        "vehicle-validation/peru/peruvian-vehicle.mdx"
+      ],
       "priority": "P1"
     },
     {
@@ -3549,13 +3575,6 @@
       ]
     },
     {
-      "url": "v2/pe/vehiculo/placa",
-      "paths": [
-        "vehicle-validation/peru/peruvian-vehicle.mdx",
-        "vehicle-validation/peru/vehicle-information.md"
-      ]
-    },
-    {
       "url": "v2/pe/vehiculo/soat",
       "paths": [
         "vehicle-validation/peru/peruvian-vehicle-insurance.mdx",
@@ -3683,6 +3702,13 @@
       ]
     },
     {
+      "url": "v3/ec/vehiculo/placa",
+      "paths": [
+        "vehicle-validation/ecuador/vehicle-by-plate-v3.mdx",
+        "vehicle-validation/ecuador/vehicle-by-plate.mdx"
+      ]
+    },
+    {
       "url": "v3/pe/cedula",
       "paths": [
         "identity-validation/peru/peru-citizen.mdx",
@@ -3694,6 +3720,13 @@
       "paths": [
         "identity-validation/peru/v3-peruvian-citizen.mdx",
         "identity/peru-full-id.mdx"
+      ]
+    },
+    {
+      "url": "v3/pe/vehiculo/placa",
+      "paths": [
+        "vehicle-validation/peru/peru-vehicle-v3.mdx",
+        "vehicle-validation/peru/peruvian-vehicle.mdx"
       ]
     },
     {
@@ -3723,9 +3756,16 @@
   ],
   "filesWithoutEndpoint": [
     "access/access.md",
+    "access/bot-protection-and-attack-mode.md",
+    "access/oidc-and-jwks.md",
+    "access/passkeys-magic-links-mfa.md",
+    "access/step-up-authentication.md",
+    "access/usage-mau-and-sandbox.md",
+    "access/users-sessions-webhooks.md",
     "accounts/authentication.mdx",
     "accounts/authentication/api-key-access-via-phone.md",
     "accounts/authentication/create-new-token-and-revoke-previous-tokens.mdx",
+    "ai/mcp.mdx",
     "airdrop/airdrop-rules-es.md",
     "airdrop/airdrop-rules.md",
     "airdrop/pricing-per-domain.md",
@@ -3753,10 +3793,12 @@
     "compensar/COMPENSAR_FLOW_DIAGRAMS.md",
     "compensar/COMPENSAR_PROPOSAL.md",
     "compensar/COMPENSAR_README.md",
+    "driver-validation/driver-verification.md",
     "examples.mdx",
     "finance.mdx",
     "functions/authentication.md",
     "functions/create-zelfproof.md",
+    "getting-started/data-retention.md",
     "getting-started/downloads.md",
     "getting-started/how-it-works.md",
     "getting-started/lite-paper.md",
@@ -3856,10 +3898,13 @@
     "resources/credits/the-credit-object.mdx",
     "resources/data-retention/data-retention-overview.md",
     "resources/data-retention/the-data-retention-policy-object.mdx",
+    "resources/document-liveness/capture-pricing-and-reliability.mdx",
     "resources/document-liveness/create-a-document-liveness.mdx",
+    "resources/document-liveness/delete-a-document-liveness.mdx",
     "resources/document-liveness/document-liveness.mdx",
     "resources/document-liveness/list-all-document-liveness.mdx",
     "resources/document-liveness/retrieve-a-document-liveness.mdx",
+    "resources/document-liveness/scoring-and-forensics.mdx",
     "resources/document-liveness/the-document-liveness-object.mdx",
     "resources/document-liveness/the-documentliveness-object.mdx",
     "resources/document-validations/create-a-name-validation.mdx",
@@ -5215,8 +5260,26 @@
         "priority": "P2"
       },
       {
+        "endpointUrl": "v2/look-ups/id-enrichment",
+        "primaryPath": "identity/phone-identity-enrichment.mdx",
+        "duplicatePaths": [],
+        "priority": "P2"
+      },
+      {
         "endpointUrl": "v2/look-ups/phone",
         "primaryPath": "identity/phone-lookup.mdx",
+        "duplicatePaths": [],
+        "priority": "P2"
+      },
+      {
+        "endpointUrl": "v2/look-ups/phone-basic",
+        "primaryPath": "identity/phone-basic.mdx",
+        "duplicatePaths": [],
+        "priority": "P2"
+      },
+      {
+        "endpointUrl": "v2/look-ups/phone-social",
+        "primaryPath": "identity/phone-social.mdx",
         "duplicatePaths": [],
         "priority": "P2"
       },
@@ -6866,20 +6929,6 @@
         "priority": "P2"
       }
     ],
-    "vehicle-validation/ecuador": [
-      {
-        "endpointUrl": "v2/ec/vehiculo/placa",
-        "primaryPath": "vehicle-validation/ecuador/vehicle-by-plate.mdx",
-        "duplicatePaths": [],
-        "priority": "P1"
-      },
-      {
-        "endpointUrl": "v3/ec/vehiculo/placa",
-        "primaryPath": "vehicle-validation/ecuador/vehicle-by-plate-v3.mdx",
-        "duplicatePaths": [],
-        "priority": "P1"
-      }
-    ],
     "identity/ecuador": [
       {
         "endpointUrl": "v2/ec/votacion",
@@ -7146,11 +7195,21 @@
     ],
     "vehicle-validation/peru": [
       {
+        "endpointUrl": "v2/pe/vehiculo/captura-lima",
+        "primaryPath": "vehicle-validation/peru/peru-vehicle-sat-captura.mdx",
+        "duplicatePaths": [],
+        "priority": "P1"
+      },
+      {
+        "endpointUrl": "v2/pe/vehiculo/inspeccion-tecnica",
+        "primaryPath": "vehicle-validation/peru/peru-vehicle-citv.mdx",
+        "duplicatePaths": [],
+        "priority": "P1"
+      },
+      {
         "endpointUrl": "v2/pe/vehiculo/placa",
-        "primaryPath": "vehicle-validation/peru/peruvian-vehicle.mdx",
-        "duplicatePaths": [
-          "vehicle-validation/peru/vehicle-information.md"
-        ],
+        "primaryPath": "vehicle-validation/peru/vehicle-information.md",
+        "duplicatePaths": [],
         "priority": "P1"
       },
       {
@@ -7170,7 +7229,9 @@
       {
         "endpointUrl": "v3/pe/vehiculo/placa",
         "primaryPath": "vehicle-validation/peru/peru-vehicle-v3.mdx",
-        "duplicatePaths": [],
+        "duplicatePaths": [
+          "vehicle-validation/peru/peruvian-vehicle.mdx"
+        ],
         "priority": "P1"
       }
     ],
@@ -7248,6 +7309,16 @@
         "primaryPath": "resources/usage/usage.mdx",
         "duplicatePaths": [],
         "priority": "P2"
+      }
+    ],
+    "vehicle-validation/ecuador": [
+      {
+        "endpointUrl": "v3/ec/vehiculo/placa",
+        "primaryPath": "vehicle-validation/ecuador/vehicle-by-plate-v3.mdx",
+        "duplicatePaths": [
+          "vehicle-validation/ecuador/vehicle-by-plate.mdx"
+        ],
+        "priority": "P1"
       }
     ],
     "resources/project-flows": [

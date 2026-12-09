@@ -54,10 +54,10 @@ SmartEnroll provides a comprehensive KYC (Know Your Customer) solution that stre
   <div className="col col--4">
     <div className="card">
       <div className="card__header">
-        <h3><FileText size={20} style={{display: 'inline', marginRight: '8px'}} />Document Scanning</h3>
+        <h3><FileText size={20} style={{display: 'inline', marginRight: '8px'}} />Document Scanning &amp; Liveness</h3>
       </div>
       <div className="card__body">
-        <p>Scan and verify government-issued documents with tampering detection.</p>
+        <p>Scan government-issued documents and detect screen replays, printed copies, portrait swaps, and digital edits with <a href="/resources/document-liveness">Document Liveness</a>.</p>
       </div>
     </div>
   </div>

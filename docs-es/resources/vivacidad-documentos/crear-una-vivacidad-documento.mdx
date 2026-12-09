@@ -1,355 +1,373 @@
 ---
 id: crear-una-vivacidad-documento
 title: Crear una Validación de Vivacidad de Documento
-description: Crea una validación de vivacidad de documento para verificar la autenticidad del documento
+description: Ejecuta detección de ataques de presentación en documentos (reproducción en pantalla, copia impresa, sustitución de retrato, manipulación digital) y análisis forense opcional vía POST /v2/document-liveness.
 slug: /resources/crear-una-vivacidad-documento
+keywords:
+  - POST /v2/document-liveness
+  - crear vivacidad de documento
+  - document-liveness
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+# Crear una Validación de Vivacidad de Documento
+
 ### Endpoint
 
-```
-POST https://api.verifik.co/v2/document-liveness
-```
+**POST** `https://api.verifik.co/v2/document-liveness`
 
-Una Validación de Vivacidad de Documento es el resultado de todas las validaciones realizadas sobre un documento enviado como imagen en base64. Tenemos cuatro tipos de validaciones que ejecutamos sobre el documento: **Reproducción en Pantalla (Screen Replay), Copia Impresa (Printed Copy), Sustitución de Retrato (Portrait Substitution) y Manipulación Digital (Digital Manipulation).** También puedes decidir almacenar el base64 en nuestro CDN para poder recuperar la imagen que probaste.
+Evalúa una sola imagen de documento de identidad en cualquier combinación de **Reproducción en Pantalla**, **Copia Impresa**, **Sustitución de Retrato** y **Manipulación Digital**, con calibraciones independientes (`SOFT`, `REGULAR`, `HARD`) y un reporte opcional estructurado de **Análisis Forense con IA** (`forensicAnalysis`).
 
-### Encabezados
+- **Facturación**: Cobro por cada pipeline habilitado (`$0.24` lista, hasta `$0.04` en SmartEnterprise). `includeForensicReport: true` está incluido sin costo adicional (`$0.00`). Ver [Precios y Confiabilidad](/verifik-es/resources/vivacidad-documentos/captura-precios-y-confiabilidad).
+- **Cero cobro ante fallos**: Los errores de validación (`4xx`), indisponibilidad (`503`), timeouts (límite 25 s) y desconexiones del cliente nunca se guardan ni se facturan.
 
-#### Content-Type
-Tipo: String  
-Requerido: Sí
+### Cabeceras
 
-`application/json`
+| Nombre | Valor | Requerido |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Sí |
+| `Authorization` | `Bearer <token>` | Sí |
 
-#### Authorization
-Tipo: String  
-Requerido: Sí
+### Parámetros del Cuerpo
 
-`Bearer <token>`
+| Parámetro | Tipo | Predeterminado | Requerido | Descripción |
+| :--- | :--- | :--- | :--- | :--- |
+| `image` | `string` | — | **Sí** | Foto del documento en Base64, data URI (`data:image/...;base64,...`) o URL HTTPS permitida de Verifik (`cdn.verifik.co`, `storage.verifik.co`, Verifik Spaces). Máximo **`8 MB`** (`JPEG`, `PNG`, `WebP`, `HEIC`). |
+| `validateScreenReplay` | `boolean` | `false` | Condicional* | Detecta fotografías tomadas a pantallas, monitores, tabletas o celulares. |
+| `validatePrintedCopy` | `boolean` | `false` | Condicional* | Detecta fotocopias e impresiones domésticas o comerciales. |
+| `validatePortraitSubstitution` | `boolean` | `false` | Condicional* | Detecta fotos pegadas físicamente o sustituidas digitalmente sobre el documento. |
+| `validateDigitalManipulation` | `boolean` | `false` | Condicional* | Detecta textos alterados, fondos clonados y plantillas sintéticas. |
+| `screenReplayCalibration` | `"SOFT" \| "REGULAR" \| "HARD"` | `"REGULAR"` | No | Umbral para pantalla (`SOFT >= 0.35`, `REGULAR >= 0.50`, `HARD >= 0.70`). También se acepta el alias histórico `sreenReplayCalibration`. |
+| `printedCopyCalibration` | `"SOFT" \| "REGULAR" \| "HARD"` | `"REGULAR"` | No | Umbral para copia impresa (`0.35` / `0.50` / `0.70`). |
+| `portraitSubstitutionCalibration` | `"SOFT" \| "REGULAR" \| "HARD"` | `"REGULAR"` | No | Umbral para sustitución de retrato (`0.35` / `0.50` / `0.70`). |
+| `digitalManipulationCalibration` | `"SOFT" \| "REGULAR" \| "HARD"` | `"REGULAR"` | No | Umbral para manipulación digital (`0.35` / `0.50` / `0.70`). |
+| `ignoreDocumentCroppedValidation` | `boolean` | `false` | No | Omite advertencias informativas `DOCUMENT_CROPPED`. |
+| `ignoreColourLessValidation` | `boolean` | `false` | No | Omite advertencias informativas `COLORLESS_DOCUMENT`. |
+| `includeForensicReport` | `boolean` | `false` | No | Adjunta el objeto estructurado `forensicAnalysis` (`summary`, `suspiciousRegions`, `visualIndicators`, `recommendation`) sin costo adicional. Aumenta la latencia típica de `~1 s` a `~6 s`. |
+| `saveImage` | `boolean` | `false` | No | Guarda la imagen en almacenamiento privado (solo si la evaluación tiene éxito, sujeto a tu política de Retención de Datos). |
+| `documentValidationId` | `string` | — | No | ID ObjectId opcional de un `DocumentValidation` de tu cuenta para vincular esta verificación. |
 
-### Parámetros de Cuerpo
-
-#### `image`
-Tipo: Blob  
-Requerido: Sí
-
-El documento a probar en formato base64.
-
-#### `saveImage`
-Tipo: Boolean  
-Requerido: No
-
-Este booleano define si guardamos la imagen o no para futuras inspecciones.
-
-#### `validateScreenReplay`
-Tipo: Boolean  
-Requerido: No
-
-Realiza una validación para comprobar si el ataque provino de una reproducción en pantalla.
-
-#### `validatePrintedCopy`
-Tipo: Boolean  
-Requerido: No
-
-Realiza una validación para comprobar si el ataque provino de una copia impresa.
-
-#### `validatePortraitSubstitution`
-Tipo: Boolean  
-Requerido: No
-
-Realiza una validación para comprobar si el ataque provino de una sustitución de retrato.
-
-#### `validateDigitalManipulation`
-Tipo: Boolean  
-Requerido: No
-
-Realiza una validación para comprobar si el ataque provino de una manipulación digital.
-
-#### `screenReplayCalibration`
-Tipo: String  
-Requerido: No
-
-Puedes ajustar la calibración entre `SOFT`, `REGULAR` o `HARD`. El valor por defecto es `REGULAR`.
-
-#### `printedCopyCalibration`
-Tipo: String  
-Requerido: No
-
-Puedes ajustar la calibración entre `SOFT`, `REGULAR` o `HARD`. El valor por defecto es `REGULAR`.
-
-#### `portraitSubstitutionCalibration`
-Tipo: String  
-Requerido: No
-
-Puedes ajustar la calibración entre `SOFT`, `REGULAR` o `HARD`. El valor por defecto es `REGULAR`.
-
-#### `ignoreDocumentCroppedValidation`
-Tipo: Boolean  
-Requerido: No
-
-Ignora si el documento fue recortado.
-
-#### `ignoreColourLessValidation`
-Tipo: Boolean  
-Requerido: No
-
-Ignora la falta de color en el documento.
+*\*Debes activar al menos uno de los cuatro parámetros `validate*`; de lo contrario la API responde `409 Conflict`.*
 
 ### Solicitud
 
-<Tabs groupId="language">
-<TabItem value="nodejs" label="Node.js">
+<Tabs>
+  <TabItem value="curl" label="cURL" default>
+
+```bash
+curl -X POST "https://api.verifik.co/v2/document-liveness" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $VERIFIK_TOKEN" \
+  -d '{
+    "image": "<base64-o-url-https-permitida>",
+    "validateScreenReplay": true,
+    "validatePrintedCopy": true,
+    "validatePortraitSubstitution": true,
+    "validateDigitalManipulation": true,
+    "screenReplayCalibration": "REGULAR",
+    "printedCopyCalibration": "REGULAR",
+    "portraitSubstitutionCalibration": "HARD",
+    "digitalManipulationCalibration": "HARD",
+    "includeForensicReport": true,
+    "saveImage": false
+  }'
+```
+
+  </TabItem>
+  <TabItem value="nodejs" label="Node.js">
 
 ```javascript
-import axios from 'axios';
+const fs = require("fs");
 
-const options = {
-  method: 'POST',
-  url: 'https://api.verifik.co/v2/document-liveness',
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <your_token>'
-  },
-  data: {
-    image: 'base64_encoded_document_image',
-    saveImage: true,
-    validatePrintedCopy: true,
-    validateScreenReplay: true,
-    validatePortraitSubstitution: true,
-    validateDigitalManipulation: true,
-    screenReplayCalibration: 'REGULAR',
-    printedCopyCalibration: 'REGULAR',
-    portraitSubstitutionCalibration: 'REGULAR',
-    ignoreDocumentCroppedValidation: false,
-    ignoreColourLessValidation: false
+async function verificarVivacidadDocumento(rutaImagen) {
+  const imageBase64 = fs.readFileSync(rutaImagen).toString("base64");
+
+  const res = await fetch("https://api.verifik.co/v2/document-liveness", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
+    },
+    body: JSON.stringify({
+      image: imageBase64,
+      validateScreenReplay: true,
+      validatePrintedCopy: true,
+      validatePortraitSubstitution: true,
+      validateDigitalManipulation: true,
+      screenReplayCalibration: "REGULAR",
+      printedCopyCalibration: "REGULAR",
+      portraitSubstitutionCalibration: "HARD",
+      digitalManipulationCalibration: "HARD",
+      includeForensicReport: true,
+      saveImage: false,
+    }),
+    signal: AbortSignal.timeout(30_000),
+  });
+
+  if (!res.ok) {
+    const err = await res.json();
+    throw new Error(`HTTP ${res.status}: ${err.code} - ${err.message}`);
   }
-};
 
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+  return res.json();
 }
+
+verificarVivacidadDocumento("./cedula-frente.jpg").then(console.log).catch(console.error);
 ```
 
-</TabItem>
-<TabItem value="python" label="Python">
+  </TabItem>
+  <TabItem value="python" label="Python">
 
 ```python
-import http.client
-import json
+import base64
+import os
+import requests
 
-conn = http.client.HTTPSConnection("api.verifik.co")
+with open("cedula-frente.jpg", "rb") as f:
+    image_b64 = base64.b64encode(f.read()).decode("utf-8")
 
-payload = json.dumps({
-  "image": "base64_encoded_document_image",
-  "saveImage": True,
-  "validatePrintedCopy": True,
-  "validateScreenReplay": True,
-  "validatePortraitSubstitution": True,
-  "validateDigitalManipulation": True,
-  "screenReplayCalibration": "REGULAR",
-  "printedCopyCalibration": "REGULAR",
-  "portraitSubstitutionCalibration": "REGULAR",
-  "ignoreDocumentCroppedValidation": False,
-  "ignoreColourLessValidation": False
-})
-
-headers = {
-  'Content-Type': 'application/json',
-  'Authorization': 'Bearer <your_token>'
-}
-
-conn.request("POST", "/v2/document-liveness", payload, headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
+response = requests.post(
+    "https://api.verifik.co/v2/document-liveness",
+    headers={
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}",
+    },
+    json={
+        "image": image_b64,
+        "validateScreenReplay": True,
+        "validatePrintedCopy": True,
+        "validatePortraitSubstitution": True,
+        "validateDigitalManipulation": True,
+        "screenReplayCalibration": "REGULAR",
+        "printedCopyCalibration": "REGULAR",
+        "portraitSubstitutionCalibration": "HARD",
+        "digitalManipulationCalibration": "HARD",
+        "includeForensicReport": True,
+        "saveImage": False,
+    },
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
 ```
 
-</TabItem>
-<TabItem value="php" label="PHP">
+  </TabItem>
+  <TabItem value="php" label="PHP">
 
 ```php
 <?php
+$imageBase64 = base64_encode(file_get_contents('cedula-frente.jpg'));
 
-$client = new \GuzzleHttp\Client();
-
-$response = $client->request('POST', 'https://api.verifik.co/v2/document-liveness', [
-  'headers' => [
-    'Content-Type' => 'application/json',
-    'Authorization' => 'Bearer <your_token>',
-  ],
-  'json' => [
-    'image' => 'base64_encoded_document_image',
-    'saveImage' => true,
-    'validatePrintedCopy' => true,
-    'validateScreenReplay' => true,
-    'validatePortraitSubstitution' => true,
-    'validateDigitalManipulation' => true,
-    'screenReplayCalibration' => 'REGULAR',
-    'printedCopyCalibration' => 'REGULAR',
-    'portraitSubstitutionCalibration' => 'REGULAR',
-    'ignoreDocumentCroppedValidation' => false,
-    'ignoreColourLessValidation' => false
-  ]
+$ch = curl_init('https://api.verifik.co/v2/document-liveness');
+curl_setopt_array($ch, [
+    CURLOPT_POST => true,
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_TIMEOUT => 30,
+    CURLOPT_HTTPHEADER => [
+        'Content-Type: application/json',
+        'Authorization: Bearer ' . getenv('VERIFIK_TOKEN'),
+    ],
+    CURLOPT_POSTFIELDS => json_encode([
+        'image' => $imageBase64,
+        'validateScreenReplay' => true,
+        'validatePrintedCopy' => true,
+        'validatePortraitSubstitution' => true,
+        'validateDigitalManipulation' => true,
+        'screenReplayCalibration' => 'REGULAR',
+        'printedCopyCalibration' => 'REGULAR',
+        'portraitSubstitutionCalibration' => 'HARD',
+        'digitalManipulationCalibration' => 'HARD',
+        'includeForensicReport' => true,
+        'saveImage' => false,
+    ]),
 ]);
 
-echo $response->getBody();
+$response = curl_exec($ch);
+curl_close($ch);
+echo $response;
 ```
 
-</TabItem>
-<TabItem value="go" label="Go">
+  </TabItem>
+  <TabItem value="go" label="Go">
 
 ```go
 package main
 
 import (
-  "bytes"
-  "encoding/json"
-  "fmt"
-  "net/http"
-  "io/ioutil"
+	"bytes"
+	"encoding/base64"
+	"encoding/json"
+	"fmt"
+	"io"
+	"net/http"
+	"os"
+	"time"
 )
 
 func main() {
-  url := "https://api.verifik.co/v2/document-liveness"
+	imgBytes, err := os.ReadFile("cedula-frente.jpg")
+	if err != nil {
+		panic(err)
+	}
 
-  payload := map[string]interface{}{
-    "image": "base64_encoded_document_image",
-    "saveImage": true,
-    "validatePrintedCopy": true,
-    "validateScreenReplay": true,
-    "validatePortraitSubstitution": true,
-    "validateDigitalManipulation": true,
-    "screenReplayCalibration": "REGULAR",
-    "printedCopyCalibration": "REGULAR",
-    "portraitSubstitutionCalibration": "REGULAR",
-    "ignoreDocumentCroppedValidation": false,
-    "ignoreColourLessValidation": false,
-  }
+	payload := map[string]any{
+		"image":                           base64.StdEncoding.EncodeToString(imgBytes),
+		"validateScreenReplay":            true,
+		"validatePrintedCopy":             true,
+		"validatePortraitSubstitution":    true,
+		"validateDigitalManipulation":     true,
+		"screenReplayCalibration":         "REGULAR",
+		"printedCopyCalibration":          "REGULAR",
+		"portraitSubstitutionCalibration": "HARD",
+		"digitalManipulationCalibration":  "HARD",
+		"includeForensicReport":           true,
+		"saveImage":                       false,
+	}
 
-  jsonData, _ := json.Marshal(payload)
+	body, _ := json.Marshal(payload)
+	req, _ := http.NewRequest("POST", "https://api.verifik.co/v2/document-liveness", bytes.NewReader(body))
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
 
-  req, _ := http.NewRequest("POST", url, bytes.NewBuffer(jsonData))
+	client := &http.Client{Timeout: 30 * time.Second}
+	resp, err := client.Do(req)
+	if err != nil {
+		panic(err)
+	}
+	defer resp.Body.Close()
 
-  req.Header.Add("Content-Type", "application/json")
-  req.Header.Add("Authorization", "Bearer <your_token>")
-
-  res, _ := http.DefaultClient.Do(req)
-
-  defer res.Body.Close()
-  body, _ := ioutil.ReadAll(res.Body)
-
-  fmt.Println(string(body))
+	out, _ := io.ReadAll(resp.Body)
+	fmt.Println(string(out))
 }
 ```
 
-</TabItem>
+  </TabItem>
 </Tabs>
 
-### Respuesta
+### Respuestas
 
-<Tabs groupId="status">
-<TabItem value="200" label="200">
+<Tabs>
+  <TabItem value="200-live" label="200 OK (Auténtico)" default>
 
 ```json
 {
+  "id": "DL9X2",
   "data": {
+    "_id": "69001b0d3440483cbaae2d68",
     "client": "68f18d25aafc7dbd2a0bd416",
-    "imageSaved": true,
-    "imageUrl": "https://cdn.verifik.co/document-liveness/document-liveness-1761614605009",
+    "imageSaved": false,
+    "imageUrl": null,
     "validateScreenReplay": true,
     "validatePrintedCopy": true,
-    "validatePortraitSubstitution": false,
-    "validateDigitalManipulation": false,
-    "sreenReplayScore": 0.20818532,
-    "printedCopyScore": 2.725058,
-    "portraitSubstitutionScore": 0,
-    "digitalManipulationScore": 0,
-    "screenReplayProbability": 0.0008,
-    "printedCopyProbability": 0.0001,
-    "portraitSubstitutionProbability": 0,
-    "digitalManipulationProbability": 0,
-    "sreenReplayCalibration": "REGULAR",
-    "printedCopyCalibration": "REGULAR",
-    "portraitSubstitutionCalibration": "REGULAR",
-    "digitalManipulationCalibration": "REGULAR",
-    "ignoreDocumentCroppedValidation": false,
-    "ignoreColourLessValidation": false,
-    "screenReplayWarnings": ["GLARE_ON_IMAGE", "IMAGE_IS_TOO_COMPRESSED", "IMAGE_TOO_BLURRY"],
-    "printedCopyWarnings": ["GLARE_ON_IMAGE", "IMAGE_IS_TOO_COMPRESSED", "IMAGE_TOO_BLURRY"],
-    "portraitSubstitutionWarnings": [],
-    "digitalManipulationWarnings": [],
-    "screenReplayErrors": [],
-    "printedCopyErrors": [],
-    "portraitSubstitutionErrors": [],
-    "digitalManipulationErrors": [],
-    "aggregatedScore": 0.0004,
-    "isLive": false,
-    "aggregateWarnings": ["GLARE_ON_IMAGE", "IMAGE_IS_TOO_COMPRESSED", "IMAGE_TOO_BLURRY"],
-    "_id": "69001b0d3440483cbaae2d68",
-    "updatedAt": "2025-10-28T01:23:59.928Z",
-    "createdAt": "2025-10-28T01:23:59.928Z",
-    "__v": 0,
-    "chargesCount": 2,
-    "rawResponse": {
-      "pipeline_results": [
-        {
-          "pipeline_name": "screen-replay_2024-09",
-          "liveness_score": 0.20818532,
-          "liveness_probability": "0.0008",
-          "is_live": false,
-          "image_quality_warnings": ["GLARE_ON_IMAGE", "IMAGE_IS_TOO_COMPRESSED", "IMAGE_TOO_BLURRY"],
-          "status": "success"
-        },
-        {
-          "pipeline_name": "printed-copy_2024-09",
-          "liveness_score": 2.725058,
-          "liveness_probability": "0.0001",
-          "is_live": false,
-          "image_quality_warnings": ["GLARE_ON_IMAGE", "IMAGE_IS_TOO_COMPRESSED", "IMAGE_TOO_BLURRY"],
-          "status": "success"
-        }
+    "validatePortraitSubstitution": true,
+    "validateDigitalManipulation": true,
+    "screenReplayProbability": 0.9412,
+    "printedCopyProbability": 0.7764,
+    "portraitSubstitutionProbability": 0.9688,
+    "digitalManipulationProbability": 0.9521,
+    "isLive": true,
+    "aggregatedScore": 0.7764,
+    "aggregateWarnings": [],
+    "chargesCount": 4,
+    "decisionConfidence": {
+      "screenReplay": 0.9412,
+      "printedCopy": 0.8841,
+      "portraitSubstitution": 0.9688,
+      "digitalManipulation": 0.9521,
+      "overall": 0.8841
+    },
+    "forensicAnalysis": {
+      "summary": "El documento presenta textura física natural, tipografía consistente y retrato intacto sin señales de pantalla ni manipulación digital.",
+      "suspiciousRegions": [],
+      "visualIndicators": [
+        "Respuesta especular natural sobre tarjeta física",
+        "Tipografía y alineación uniformes"
       ],
-      "charges_count": 2,
-      "aggregate_liveness_probability": "0.0004",
-      "aggregate_is_live": false,
-      "aggregate_image_quality_warnings": ["GLARE_ON_IMAGE", "IMAGE_IS_TOO_COMPRESSED", "IMAGE_TOO_BLURRY"]
+      "recommendation": "APPROVE"
     }
   },
   "signature": {
-    "dateTime": "October 28, 2025 1:24 AM",
+    "dateTime": "December 8, 2026 5:30 PM",
     "message": "Certified by Verifik.co"
+  }
+}
+```
+
+  </TabItem>
+  <TabItem value="200-spoof" label="200 OK (Fraude detectado)">
+
+```json
+{
+  "id": "DL9X3",
+  "data": {
+    "_id": "69001b0d3440483cbaae2d69",
+    "client": "68f18d25aafc7dbd2a0bd416",
+    "imageSaved": false,
+    "imageUrl": null,
+    "screenReplayProbability": 0.085,
+    "printedCopyProbability": 0.842,
+    "portraitSubstitutionProbability": 0.911,
+    "digitalManipulationProbability": 0.887,
+    "isLive": false,
+    "aggregatedScore": 0.085,
+    "aggregateWarnings": [],
+    "chargesCount": 4,
+    "forensicAnalysis": {
+      "summary": "Se observa patrón de muaré RGB y marco oscuro de pantalla en el borde superior, indicativos de una fotografía tomada a un monitor.",
+      "suspiciousRegions": [
+        {
+          "region": "Borde superior",
+          "finding": "Marco de pantalla LCD visible y brillo de retroiluminación",
+          "severity": "HIGH"
+        }
+      ],
+      "visualIndicators": [
+        "Cuadrícula de muaré de subpíxeles LCD",
+        "Marco de monitor visible"
+      ],
+      "recommendation": "REJECT"
+    }
   },
-  "id": "8YISP"
+  "signature": {
+    "dateTime": "December 8, 2026 5:31 PM",
+    "message": "Certified by Verifik.co"
+  }
 }
 ```
 
-</TabItem>
-<TabItem value="400" label="400">
+  </TabItem>
+  <TabItem value="400-422" label="400 / 409 / 413 / 422">
 
 ```json
 {
-  "error": "Invalid image format",
-  "message": "INVALID_IMAGE_FORMAT"
-}
-```
-
-</TabItem>
-<TabItem value="413" label="413">
-
-```json
-{
-  "error": "Image too large",
+  "code": "PayloadTooLarge",
   "message": "IMAGE_TOO_LARGE"
 }
 ```
 
-</TabItem>
+  </TabItem>
+  <TabItem value="503" label="503 No disponible">
+
+```json
+{
+  "code": "ServiceUnavailable",
+  "message": "document_liveness_unavailable"
+}
+```
+
+  </TabItem>
 </Tabs>
+
+### Referencia de Errores
+
+| HTTP | `code` | `message` típico | Significado y acción | ¿Se cobra? |
+| :--- | :--- | :--- | :--- | :--- |
+| `400` | `BadRequest` | `INVALID_IMAGE_FORMAT` / `invalid_image_url` / `image_fetch_failed` | Formato no soportado, URL fuera de lista permitida o descarga > 10 s. | No |
+| `401` | `Unauthorized` | `Authentication required` | Token Bearer ausente o inválido. | No |
+| `403` | `Forbidden` | `forbidden` | La cuenta o miembro del equipo no tiene permisos para este servicio. | No |
+| `409` | `Conflict` | `At least one validation must be selected` / `insufficient_credits` | Activa al menos un `validate*` o recarga saldo de créditos/equipo. | No |
+| `413` | `PayloadTooLarge` | `IMAGE_TOO_LARGE` | La imagen decodificada supera el límite de `8 MB`. | No |
+| `422` | `UnprocessableEntity` | `document_liveness_input_blocked` | La imagen enviada no pudo procesarse por restricciones de contenido. | No |
+| `503` | `ServiceUnavailable` | `document_liveness_unavailable` | Indisponibilidad transitoria o plazo máximo de 25 s alcanzado. Reintentar con backoff es seguro. | No |

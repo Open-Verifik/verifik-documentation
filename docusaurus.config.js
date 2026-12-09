@@ -512,11 +512,11 @@ const config = {
 				darkTheme: prismThemes.dracula,
 			},
 			sidebar: {
-				hideable: true,
+				hideable: false,
 			},
 			docs: {
 				sidebar: {
-					hideable: true,
+					hideable: false,
 				},
 			},
 		}),

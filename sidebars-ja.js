@@ -10,6 +10,7 @@ const sidebars = {
 			label: "サービス",
 			collapsible: false,
 			items: [
+				{ type: "doc", id: "smartcheck/smartcheck", label: "SmartCheck" },
 				{
 					type: "category",
 					label: "SmartBatch",
@@ -121,6 +122,7 @@ const sidebars = {
 					],
 				},
 				{ type: "doc", id: "smartenroll/smartenroll-api-companion", label: "SmartEnroll API コンパニオン" },
+				{ type: "doc", id: "getting-started/data-retention", label: "データ保持" },
 			],
 		},
 		{
@@ -278,8 +280,15 @@ const sidebars = {
 		{
 			type: "category",
 			label: "運転免許",
-			collapsible: false,
+			link: {
+				type: "doc",
+				id: "driver-validation/driver-verification",
+			},
+			collapsible: true,
+			collapsed: true,
 			items: [
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 コロンビア — RUNT 運転免許 (Premium)" },
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 コロンビア — RUNT 運転免許 (Basic)" },
 				{ type: "doc", id: "driver-validation/chile-driver-license", label: "🇨🇱 チリ — 運転免許" },
 				{ type: "doc", id: "driver-validation/peru-driver-license", label: "🇵🇪 ペルー — 運転免許" },
 				{ type: "doc", id: "driver-validation/florida-driver-license", label: "🇺🇸 フロリダ州 — 運転免許" },
@@ -327,8 +336,6 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-values-by-plate", label: "🇨🇴 Fasecolda — ナンバー別車両価格" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-vehicle-by-code", label: "🇨🇴 Fasecolda — コード別車両価格" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-claims-verification", label: "🇨🇴 Fasecolda — 保険請求履歴" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 RUNT — 運転免許 (Premium)" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 RUNT — 運転免許 (Basic)" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate", label: "🇨🇴 RUNT — 車両（ナンバー・詳細）" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate-only", label: "🇨🇴 RUNT — ナンバーのみの車両" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-sibga-vehicle-valuation", label: "🇨🇴 SIBGA — 商業評価額" },
@@ -363,6 +370,8 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-v3", label: "🇵🇪 ペルー — 車両（ナンバー v3）" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-insurance", label: "🇵🇪 ペルー — SOAT保険" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-setare-arequipa", label: "🇵🇪 ペルー — SETARE アレキパ許可" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-citv", label: "🇵🇪 ペルー — 車両技術検査 (CITV)" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-sat-captura", label: "🇵🇪 ペルー — 車両差押命令（SATリマ）" },
 					],
 				},
 				{
@@ -378,6 +387,10 @@ const sidebars = {
 		{
 			type: "category",
 			label: "背景調査",
+			link: {
+				type: "doc",
+				id: "background-check",
+			},
 			collapsible: false,
 			items: [
 				{ type: "doc", id: "background-check/brazil", label: "🇧🇷 ブラジル", key: "background-check-brazil" },
@@ -1229,8 +1242,15 @@ const sidebars = {
 		{
 			type: "category",
 			label: "運転免許",
-			collapsible: false,
+			link: {
+				type: "doc",
+				id: "driver-validation/driver-verification",
+			},
+			collapsible: true,
+			collapsed: true,
 			items: [
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 コロンビア — RUNT 運転免許 (Premium)" },
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 コロンビア — RUNT 運転免許 (Basic)" },
 				{ type: "doc", id: "driver-validation/chile-driver-license", label: "🇨🇱 チリ — 運転免許" },
 				{ type: "doc", id: "driver-validation/peru-driver-license", label: "🇵🇪 ペルー — 運転免許" },
 				{ type: "doc", id: "driver-validation/florida-driver-license", label: "🇺🇸 フロリダ州 — 運転免許" },
@@ -1278,8 +1298,6 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-values-by-plate", label: "🇨🇴 Fasecolda — ナンバー別車両価格" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-vehicle-by-code", label: "🇨🇴 Fasecolda — コード別車両価格" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-claims-verification", label: "🇨🇴 Fasecolda — 保険請求履歴" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 RUNT — 運転免許 (Premium)" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 RUNT — 運転免許 (Basic)" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate", label: "🇨🇴 RUNT — 車両（ナンバー・詳細）" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate-only", label: "🇨🇴 RUNT — ナンバーのみの車両" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-sibga-vehicle-valuation", label: "🇨🇴 SIBGA — 商業評価額" },
@@ -1314,6 +1332,8 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-v3", label: "🇵🇪 ペルー — 車両（ナンバー v3）" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-insurance", label: "🇵🇪 ペルー — SOAT保険" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-setare-arequipa", label: "🇵🇪 ペルー — SETARE アレキパ許可" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-citv", label: "🇵🇪 ペルー — 車両技術検査 (CITV)" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-sat-captura", label: "🇵🇪 ペルー — 車両差押命令（SATリマ）" },
 					],
 				},
 				{
@@ -1329,6 +1349,10 @@ const sidebars = {
 		{
 			type: "category",
 			label: "背景調査",
+			link: {
+				type: "doc",
+				id: "background-check",
+			},
 			collapsible: false,
 			items: [
 				{ type: "doc", id: "background-check/brazil", label: "🇧🇷 ブラジル", key: "background-check-brazil" },
@@ -2171,8 +2195,15 @@ const sidebars = {
 		{
 			type: "category",
 			label: "運転免許",
-			collapsible: false,
+			link: {
+				type: "doc",
+				id: "driver-validation/driver-verification",
+			},
+			collapsible: true,
+			collapsed: true,
 			items: [
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 コロンビア — RUNT 運転免許 (Premium)" },
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 コロンビア — RUNT 運転免許 (Basic)" },
 				{ type: "doc", id: "driver-validation/chile-driver-license", label: "🇨🇱 チリ — 運転免許" },
 				{ type: "doc", id: "driver-validation/chile-driver-license-block", label: "🇨🇱 チリ — 運転免許停止・失効登録簿 (Registro Civil)" },
 				{ type: "doc", id: "driver-validation/peru-driver-license", label: "🇵🇪 ペルー — 運転免許" },
@@ -2221,8 +2252,6 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-values-by-plate", label: "🇨🇴 Fasecolda — ナンバー別車両価格" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-vehicle-by-code", label: "🇨🇴 Fasecolda — コード別車両価格" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-claims-verification", label: "🇨🇴 Fasecolda — 保険請求履歴" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 RUNT — 運転免許 (Premium)" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 RUNT — 運転免許 (Basic)" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate", label: "🇨🇴 RUNT — 車両（ナンバー・詳細）" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate-only", label: "🇨🇴 RUNT — ナンバーのみの車両" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-sibga-vehicle-valuation", label: "🇨🇴 SIBGA — 商業評価額" },
@@ -2257,6 +2286,8 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-v3", label: "🇵🇪 ペルー — 車両（ナンバー v3）" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-insurance", label: "🇵🇪 ペルー — SOAT保険" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-setare-arequipa", label: "🇵🇪 ペルー — SETARE アレキパ許可" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-citv", label: "🇵🇪 ペルー — 車両技術検査 (CITV)" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-sat-captura", label: "🇵🇪 ペルー — 車両差押命令（SATリマ）" },
 					],
 				},
 				{
@@ -2272,6 +2303,10 @@ const sidebars = {
 		{
 			type: "category",
 			label: "背景調査",
+			link: {
+				type: "doc",
+				id: "background-check",
+			},
 			collapsible: false,
 			items: [
 				{ type: "doc", id: "background-check/brazil", label: "🇧🇷 ブラジル", key: "background-check-brazil" },

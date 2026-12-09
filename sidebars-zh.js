@@ -10,6 +10,7 @@ const sidebars = {
 			label: "服务",
 			collapsible: false,
 			items: [
+				{ type: "doc", id: "smartcheck/smartcheck", label: "SmartCheck" },
 				{
 					type: "category",
 					label: "SmartBatch",
@@ -121,6 +122,7 @@ const sidebars = {
 					],
 				},
 				{ type: "doc", id: "smartenroll/smartenroll-api-companion", label: "SmartEnroll API 指南" },
+				{ type: "doc", id: "getting-started/data-retention", label: "数据保留" },
 			],
 		},
 		{
@@ -276,10 +278,19 @@ const sidebars = {
 		{
 			type: "category",
 			label: "驾驶证",
-			collapsible: false,
+			link: {
+				type: "doc",
+				id: "driver-validation/driver-verification",
+			},
+			collapsible: true,
+			collapsed: true,
 			items: [
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 哥伦比亚 — RUNT 驾驶证 (Premium)" },
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 哥伦比亚 — RUNT 驾驶证 (Basic)" },
 				{ type: "doc", id: "driver-validation/chile-driver-license", label: "🇨🇱 智利 — 驾驶证" },
 				{ type: "doc", id: "driver-validation/peru-driver-license", label: "🇵🇪 秘鲁 — 驾驶证" },
+				{ type: "doc", id: "driver-validation/florida-driver-license", label: "🇺🇸 佛罗里达 — 驾驶证" },
+				{ type: "doc", id: "driver-validation/kansas-driver-license", label: "🇺🇸 堪萨斯 — 驾驶证" },
 				{ type: "doc", id: "driver-validation/ontario-driver-license", label: "🇨🇦 安大略 — 驾驶证" },
 			],
 		},
@@ -323,8 +334,6 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-values-by-plate", label: "🇨🇴 Fasecolda — 按车牌车辆价值" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-vehicle-by-code", label: "🇨🇴 Fasecolda — 按代码车辆价值" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-claims-verification", label: "🇨🇴 Fasecolda — 理赔记录" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 RUNT — 驾驶证 (Premium)" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 RUNT — 驾驶证 (Basic)" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate", label: "🇨🇴 RUNT — 按车牌车辆(完整)" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate-only", label: "🇨🇴 RUNT — 仅凭车牌查询车辆" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-sibga-vehicle-valuation", label: "🇨🇴 SIBGA — 商业估价" },
@@ -359,6 +368,8 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-v3", label: "🇵🇪 秘鲁 — 车辆（号牌 v3）" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-insurance", label: "🇵🇪 秘鲁 — SOAT 保险" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-setare-arequipa", label: "🇵🇪 秘鲁 — 阿雷基帕 SETARE 许可" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-citv", label: "🇵🇪 秘鲁 — 车辆技术检验 (CITV)" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-sat-captura", label: "🇵🇪 秘鲁 — 车辆扣押令（利马 SAT）" },
 					],
 				},
 			],
@@ -366,6 +377,10 @@ const sidebars = {
 		{
 			type: "category",
 			label: "背景调查",
+			link: {
+				type: "doc",
+				id: "background-check",
+			},
 			collapsible: false,
 			items: [
 				{ type: "doc", id: "background-check/brazil", label: "🇧🇷 巴西", key: "background-check-brazil" },
@@ -1214,8 +1229,15 @@ const sidebars = {
 		{
 			type: "category",
 			label: "驾驶证",
-			collapsible: false,
+			link: {
+				type: "doc",
+				id: "driver-validation/driver-verification",
+			},
+			collapsible: true,
+			collapsed: true,
 			items: [
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 哥伦比亚 — RUNT 驾驶证 (Premium)" },
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 哥伦比亚 — RUNT 驾驶证 (Basic)" },
 				{ type: "doc", id: "driver-validation/chile-driver-license", label: "🇨🇱 智利 — 驾驶证" },
 				{ type: "doc", id: "driver-validation/peru-driver-license", label: "🇵🇪 秘鲁 — 驾驶证" },
 				{ type: "doc", id: "driver-validation/ontario-driver-license", label: "🇨🇦 安大略 — 驾驶证" },
@@ -1261,8 +1283,6 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-values-by-plate", label: "🇨🇴 Fasecolda — 按车牌车辆价值" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-vehicle-by-code", label: "🇨🇴 Fasecolda — 按代码车辆价值" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-claims-verification", label: "🇨🇴 Fasecolda — 理赔记录" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 RUNT — 驾驶证 (Premium)" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 RUNT — 驾驶证 (Basic)" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate", label: "🇨🇴 RUNT — 按车牌车辆(完整)" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate-only", label: "🇨🇴 RUNT — 仅凭车牌查询车辆" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-sibga-vehicle-valuation", label: "🇨🇴 SIBGA — 商业估价" },
@@ -1297,6 +1317,8 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-v3", label: "🇵🇪 秘鲁 — 车辆（号牌 v3）" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-insurance", label: "🇵🇪 秘鲁 — SOAT 保险" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-setare-arequipa", label: "🇵🇪 秘鲁 — 阿雷基帕 SETARE 许可" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-citv", label: "🇵🇪 秘鲁 — 车辆技术检验 (CITV)" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-sat-captura", label: "🇵🇪 秘鲁 — 车辆扣押令（利马 SAT）" },
 					],
 				},
 			],
@@ -1304,6 +1326,10 @@ const sidebars = {
 		{
 			type: "category",
 			label: "背景调查",
+			link: {
+				type: "doc",
+				id: "background-check",
+			},
 			collapsible: false,
 			items: [
 				{ type: "doc", id: "background-check/brazil", label: "🇧🇷 巴西", key: "background-check-brazil" },
@@ -2143,8 +2169,15 @@ const sidebars = {
 		{
 			type: "category",
 			label: "驾驶证",
-			collapsible: false,
+			link: {
+				type: "doc",
+				id: "driver-validation/driver-verification",
+			},
+			collapsible: true,
+			collapsed: true,
 			items: [
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 哥伦比亚 — RUNT 驾驶证 (Premium)" },
+				{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 哥伦比亚 — RUNT 驾驶证 (Basic)" },
 				{ type: "doc", id: "driver-validation/chile-driver-license", label: "🇨🇱 智利 — 驾驶证" },
 				{ type: "doc", id: "driver-validation/chile-driver-license-block", label: "🇨🇱 智利 — 驾驶证冻结记录 (Registro Civil)" },
 				{ type: "doc", id: "driver-validation/peru-driver-license", label: "🇵🇪 秘鲁 — 驾驶证" },
@@ -2191,8 +2224,6 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-values-by-plate", label: "🇨🇴 Fasecolda — 按车牌车辆价值" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-vehicle-by-code", label: "🇨🇴 Fasecolda — 按代码车辆价值" },
 						{ type: "doc", id: "vehicle-validation/colombia/colombia-fasecolda-claims-verification", label: "🇨🇴 Fasecolda — 理赔记录" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license", label: "🇨🇴 RUNT — 驾驶证 (Premium)" },
-						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-drivers-license-basic", label: "🇨🇴 RUNT — 驾驶证 (Basic)" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate", label: "🇨🇴 RUNT — 按车牌车辆(完整)" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-runt-vehicle-by-plate-only", label: "🇨🇴 RUNT — 仅凭车牌查询车辆" },
 						{ type: "doc", id: "vehicle-validation/colombia/vehicle-validation-colombia-sibga-vehicle-valuation", label: "🇨🇴 SIBGA — 商业估价" },
@@ -2227,6 +2258,8 @@ const sidebars = {
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-v3", label: "🇵🇪 秘鲁 — 车辆（号牌 v3）" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-insurance", label: "🇵🇪 秘鲁 — SOAT 保险" },
 						{ type: "doc", id: "vehicle-validation/peru/peru-setare-arequipa", label: "🇵🇪 秘鲁 — 阿雷基帕 SETARE 许可" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-citv", label: "🇵🇪 秘鲁 — 车辆技术检验 (CITV)" },
+						{ type: "doc", id: "vehicle-validation/peru/peru-vehicle-sat-captura", label: "🇵🇪 秘鲁 — 车辆扣押令（利马 SAT）" },
 					],
 				},
 			],
@@ -2234,6 +2267,10 @@ const sidebars = {
 		{
 			type: "category",
 			label: "背景调查",
+			link: {
+				type: "doc",
+				id: "background-check",
+			},
 			collapsible: false,
 			items: [
 				{ type: "doc", id: "background-check/brazil", label: "🇧🇷 巴西", key: "background-check-brazil" },

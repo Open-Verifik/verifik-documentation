@@ -42,7 +42,7 @@ import TabItem from '@theme/TabItem';
 https://api.verifik.co/v2/mx/ine/ocr
 ```
 
-Submit front (and optional back) images. Verifik runs Gemini OCR, then Nexcar number validation, and returns nested `ocr` + `validation` + `validateParamsUsed`.
+Submit front (and optional back) images. Verifik runs OCR, then the INE nominal list validation on the extracted numbers, and returns nested `ocr` + `validation` + `validateParamsUsed`. A validation can take around 50 seconds, so set the client request timeout to at least 60 seconds.
 
 ### Headers
 
@@ -73,6 +73,7 @@ const { data } = await axios.post(
     back: "https://example.com/ine-back.jpg",
   },
   {
+    timeout: 60000,
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
@@ -97,7 +98,7 @@ payload = {
     "front": "https://example.com/ine-front.jpg",
     "back": "https://example.com/ine-back.jpg",
 }
-r = requests.post(url, headers=headers, json=payload)
+r = requests.post(url, headers=headers, json=payload, timeout=60)
 print(r.json())
 ```
 
@@ -166,12 +167,25 @@ print(r.json())
 ```
 
   </TabItem>
+  <TabItem value="409-timeout" label="409 - Timeout">
+
+```json
+{
+  "code": "Conflict",
+  "message": "Endpoint timed out, try again later."
+}
+```
+
+  </TabItem>
 </Tabs>
 
 ### Notes
 
 - `front` is required; `back` is optional but recommended for CIC, OCR, citizen identifier, and MRZ fields.
 - Images may be public URLs or base64 (with or without `data:` prefix). Supported formats: JPG, JPEG, PNG, GIF, PDF.
-- Allow client timeouts of at least 60 seconds; upstream OCR jobs typically finish in 5–30 seconds.
+- Identifiers sent to the INE nominal list validation use these formats: `cic` and `citizen_identifier` are 9 digits, `ocr` is 13 digits, `elector_key` is 18 alphanumeric uppercase characters, and `emission_number` is 1–2 digits. Invalid formats are rejected before any charge.
+- The INE nominal list validation can take around 50 seconds. Set the client request timeout to at least 60 seconds.
+- Billed as **`mexico_api_ine_ocr`** once for the combined Verifik OCR and INE nominal list validation, and only on a successful **200** (including a negative electoral verdict). **4xx** and **5xx** responses are not charged.
+- If the lookup cannot finish in time, or the service is temporarily unavailable, the API returns a retryable **409** with message `Endpoint timed out, try again later.` Retrying later is safe and will not double-charge.
 - Sandbox: any valid `front` string returns a fixture; a `front` value containing `404` returns **404**.
 - Related: [Mexico — INE Validation](/verifik-ja/identity/mexico-ine), [Mexican Citizen (CURP)](/verifik-ja/identity/mexico).
