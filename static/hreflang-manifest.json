@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T06:14:53.331Z",
+  "generatedAt": "2026-12-09T17:03:27.506Z",
   "siteUrl": "https://docs.verifik.co",
   "clusters": {
     "background-check": {
@@ -18,6 +18,15 @@
       "ko": "https://docs.verifik.co/verifik-ko/intro/",
       "ja": "https://docs.verifik.co/verifik-ja/intro/",
       "zh": "https://docs.verifik.co/verifik-zh/intro/"
+    },
+    "voting-records/voting-records": {
+      "en": "https://docs.verifik.co/voting-records/",
+      "es": "https://docs.verifik.co/verifik-es/voting-records/",
+      "fr": "https://docs.verifik.co/verifik-fr/voting-records/",
+      "pt": "https://docs.verifik.co/verifik-pt/voting-records/",
+      "ko": "https://docs.verifik.co/verifik-ko/voting-records/",
+      "ja": "https://docs.verifik.co/verifik-ja/voting-records/",
+      "zh": "https://docs.verifik.co/verifik-zh/voting-records/"
     },
     "vehicle-validation/argentina": {
       "en": "https://docs.verifik.co/vehicle-validation/argentina/",
@@ -1915,7 +1924,12 @@
     },
     "legal/colombia-adres": {
       "en": "https://docs.verifik.co/legal/colombia-adres/",
-      "fr": "https://docs.verifik.co/verifik-fr/legal/colombia-adres/"
+      "es": "https://docs.verifik.co/verifik-es/legal/colombia-adres/",
+      "fr": "https://docs.verifik.co/verifik-fr/legal/colombia-adres/",
+      "pt": "https://docs.verifik.co/verifik-pt/legal/colombia-adres/",
+      "ko": "https://docs.verifik.co/verifik-ko/legal/colombia-adres/",
+      "ja": "https://docs.verifik.co/verifik-ja/legal/colombia-adres/",
+      "zh": "https://docs.verifik.co/verifik-zh/legal/colombia-adres/"
     },
     "legal/colombia-copnia-license": {
       "en": "https://docs.verifik.co/legal/colombia-copnia-license/",
@@ -1947,7 +1961,11 @@
     "legal/colombia-rethus": {
       "en": "https://docs.verifik.co/legal/colombia-rethus/",
       "es": "https://docs.verifik.co/verifik-es/legal/colombia-rethus/",
-      "fr": "https://docs.verifik.co/verifik-fr/legal/colombia-rethus/"
+      "fr": "https://docs.verifik.co/verifik-fr/legal/colombia-rethus/",
+      "pt": "https://docs.verifik.co/verifik-pt/legal/colombia-rethus/",
+      "ko": "https://docs.verifik.co/verifik-ko/legal/colombia-rethus/",
+      "ja": "https://docs.verifik.co/verifik-ja/legal/colombia-rethus/",
+      "zh": "https://docs.verifik.co/verifik-zh/legal/colombia-rethus/"
     },
     "legal/colombia-sicaac-cases": {
       "en": "https://docs.verifik.co/legal/colombia-sicaac-cases/",
@@ -1974,7 +1992,11 @@
     },
     "legal/health": {
       "en": "https://docs.verifik.co/legal/health/",
-      "fr": "https://docs.verifik.co/verifik-fr/legal/health/"
+      "fr": "https://docs.verifik.co/verifik-fr/legal/health/",
+      "pt": "https://docs.verifik.co/verifik-pt/legal/health/",
+      "ko": "https://docs.verifik.co/verifik-ko/legal/health/",
+      "ja": "https://docs.verifik.co/verifik-ja/legal/health/",
+      "zh": "https://docs.verifik.co/verifik-zh/legal/health/"
     },
     "legal/lawyer-verification": {
       "en": "https://docs.verifik.co/legal/lawyer-verification/",
@@ -2054,7 +2076,11 @@
     },
     "legal/verify-colombian-affiliations": {
       "en": "https://docs.verifik.co/legal/verify-colombian-affiliations/",
-      "fr": "https://docs.verifik.co/verifik-fr/legal/verify-colombian-affiliations/"
+      "fr": "https://docs.verifik.co/verifik-fr/legal/verify-colombian-affiliations/",
+      "pt": "https://docs.verifik.co/verifik-pt/legal/verify-colombian-affiliations/",
+      "ko": "https://docs.verifik.co/verifik-ko/legal/verify-colombian-affiliations/",
+      "ja": "https://docs.verifik.co/verifik-ja/legal/verify-colombian-affiliations/",
+      "zh": "https://docs.verifik.co/verifik-zh/legal/verify-colombian-affiliations/"
     },
     "legal/voting-eci-epic": {
       "en": "https://docs.verifik.co/legal/voting-eci-epic/",
@@ -2154,7 +2180,11 @@
     "identity/argentina-health-worker": {
       "en": "https://docs.verifik.co/identity/argentina-health-worker/",
       "es": "https://docs.verifik.co/verifik-es/identity/argentina-health-worker/",
-      "fr": "https://docs.verifik.co/verifik-fr/identity/argentina-health-worker/"
+      "fr": "https://docs.verifik.co/verifik-fr/identity/argentina-health-worker/",
+      "pt": "https://docs.verifik.co/verifik-pt/identity/argentina-health-worker/",
+      "ko": "https://docs.verifik.co/verifik-ko/identity/argentina-health-worker/",
+      "ja": "https://docs.verifik.co/verifik-ja/identity/argentina-health-worker/",
+      "zh": "https://docs.verifik.co/verifik-zh/identity/argentina-health-worker/"
     },
     "identity/argentina": {
       "en": "https://docs.verifik.co/identity/argentina/",
@@ -2186,7 +2216,11 @@
     "identity/brazil-medical-professional": {
       "en": "https://docs.verifik.co/identity/brazil-medical-professional/",
       "es": "https://docs.verifik.co/verifik-es/identity/brazil-medical-professional/",
-      "fr": "https://docs.verifik.co/verifik-fr/identity/brazil-medical-professional/"
+      "fr": "https://docs.verifik.co/verifik-fr/identity/brazil-medical-professional/",
+      "pt": "https://docs.verifik.co/verifik-pt/identity/brazil-medical-professional/",
+      "ko": "https://docs.verifik.co/verifik-ko/identity/brazil-medical-professional/",
+      "ja": "https://docs.verifik.co/verifik-ja/identity/brazil-medical-professional/",
+      "zh": "https://docs.verifik.co/verifik-zh/identity/brazil-medical-professional/"
     },
     "identity/brazil": {
       "en": "https://docs.verifik.co/identity/brazil/",
@@ -2209,7 +2243,11 @@
     "identity/chile-health-worker": {
       "en": "https://docs.verifik.co/identity/chile-health-worker/",
       "es": "https://docs.verifik.co/verifik-es/identity/chile-health-worker/",
-      "fr": "https://docs.verifik.co/verifik-fr/identity/chile-health-worker/"
+      "fr": "https://docs.verifik.co/verifik-fr/identity/chile-health-worker/",
+      "pt": "https://docs.verifik.co/verifik-pt/identity/chile-health-worker/",
+      "ko": "https://docs.verifik.co/verifik-ko/identity/chile-health-worker/",
+      "ja": "https://docs.verifik.co/verifik-ja/identity/chile-health-worker/",
+      "zh": "https://docs.verifik.co/verifik-zh/identity/chile-health-worker/"
     },
     "identity/chile-taxpayer": {
       "en": "https://docs.verifik.co/identity/chile-taxpayer/",
@@ -2557,7 +2595,11 @@
     "identity/panama-health-worker": {
       "en": "https://docs.verifik.co/identity/panama-health-worker/",
       "es": "https://docs.verifik.co/verifik-es/identity/panama-health-worker/",
-      "fr": "https://docs.verifik.co/verifik-fr/identity/panama-health-worker/"
+      "fr": "https://docs.verifik.co/verifik-fr/identity/panama-health-worker/",
+      "pt": "https://docs.verifik.co/verifik-pt/identity/panama-health-worker/",
+      "ko": "https://docs.verifik.co/verifik-ko/identity/panama-health-worker/",
+      "ja": "https://docs.verifik.co/verifik-ja/identity/panama-health-worker/",
+      "zh": "https://docs.verifik.co/verifik-zh/identity/panama-health-worker/"
     },
     "identity/panama-jtia-license": {
       "en": "https://docs.verifik.co/identity/panama-jtia-license/",
@@ -2760,6 +2802,15 @@
       "ko": "https://docs.verifik.co/verifik-ko/identity/bolivia/votacion/",
       "ja": "https://docs.verifik.co/verifik-ja/identity/bolivia/votacion/",
       "zh": "https://docs.verifik.co/verifik-zh/identity/bolivia/votacion/"
+    },
+    "health/health": {
+      "en": "https://docs.verifik.co/health/",
+      "es": "https://docs.verifik.co/verifik-es/health/",
+      "fr": "https://docs.verifik.co/verifik-fr/health/",
+      "pt": "https://docs.verifik.co/verifik-pt/health/",
+      "ko": "https://docs.verifik.co/verifik-ko/health/",
+      "ja": "https://docs.verifik.co/verifik-ja/health/",
+      "zh": "https://docs.verifik.co/verifik-zh/health/"
     },
     "health/verify-colombian-affiliations": {
       "en": "https://docs.verifik.co/health/verify-colombian-affiliations/",
@@ -4351,7 +4402,11 @@
     "background-check/international/health-exclusions": {
       "en": "https://docs.verifik.co/background-check/international/health-exclusions/",
       "es": "https://docs.verifik.co/verifik-es/background-check/international/health-exclusions/",
-      "fr": "https://docs.verifik.co/verifik-fr/background-check/international/health-exclusions/"
+      "fr": "https://docs.verifik.co/verifik-fr/background-check/international/health-exclusions/",
+      "pt": "https://docs.verifik.co/verifik-pt/background-check/international/health-exclusions/",
+      "ko": "https://docs.verifik.co/verifik-ko/background-check/international/health-exclusions/",
+      "ja": "https://docs.verifik.co/verifik-ja/background-check/international/health-exclusions/",
+      "zh": "https://docs.verifik.co/verifik-zh/background-check/international/health-exclusions/"
     },
     "background-check/international/iadb-sanctions": {
       "en": "https://docs.verifik.co/background-check/international/iadb-sanctions/",
@@ -5068,6 +5123,13 @@
     "https://docs.verifik.co/verifik-ko/intro/": "intro",
     "https://docs.verifik.co/verifik-ja/intro/": "intro",
     "https://docs.verifik.co/verifik-zh/intro/": "intro",
+    "https://docs.verifik.co/voting-records/": "voting-records/voting-records",
+    "https://docs.verifik.co/verifik-es/voting-records/": "voting-records/voting-records",
+    "https://docs.verifik.co/verifik-fr/voting-records/": "voting-records/voting-records",
+    "https://docs.verifik.co/verifik-pt/voting-records/": "voting-records/voting-records",
+    "https://docs.verifik.co/verifik-ko/voting-records/": "voting-records/voting-records",
+    "https://docs.verifik.co/verifik-ja/voting-records/": "voting-records/voting-records",
+    "https://docs.verifik.co/verifik-zh/voting-records/": "voting-records/voting-records",
     "https://docs.verifik.co/vehicle-validation/argentina/": "vehicle-validation/argentina",
     "https://docs.verifik.co/verifik-fr/vehicle-validation/argentina/": "vehicle-validation/argentina",
     "https://docs.verifik.co/verifik-pt/vehicle-validation/argentina/": "vehicle-validation/argentina",
@@ -6357,7 +6419,12 @@
     "https://docs.verifik.co/verifik-ja/legal/certificate-of-validity-for-legal-professionals/": "legal/certificate-of-validity-for-legal-professionals",
     "https://docs.verifik.co/verifik-zh/legal/certificate-of-validity-for-legal-professionals/": "legal/certificate-of-validity-for-legal-professionals",
     "https://docs.verifik.co/legal/colombia-adres/": "legal/colombia-adres",
+    "https://docs.verifik.co/verifik-es/legal/colombia-adres/": "legal/colombia-adres",
     "https://docs.verifik.co/verifik-fr/legal/colombia-adres/": "legal/colombia-adres",
+    "https://docs.verifik.co/verifik-pt/legal/colombia-adres/": "legal/colombia-adres",
+    "https://docs.verifik.co/verifik-ko/legal/colombia-adres/": "legal/colombia-adres",
+    "https://docs.verifik.co/verifik-ja/legal/colombia-adres/": "legal/colombia-adres",
+    "https://docs.verifik.co/verifik-zh/legal/colombia-adres/": "legal/colombia-adres",
     "https://docs.verifik.co/legal/colombia-copnia-license/": "legal/colombia-copnia-license",
     "https://docs.verifik.co/verifik-es/legal/colombia-copnia-license/": "legal/colombia-copnia-license",
     "https://docs.verifik.co/verifik-fr/legal/colombia-copnia-license/": "legal/colombia-copnia-license",
@@ -6382,6 +6449,10 @@
     "https://docs.verifik.co/legal/colombia-rethus/": "legal/colombia-rethus",
     "https://docs.verifik.co/verifik-es/legal/colombia-rethus/": "legal/colombia-rethus",
     "https://docs.verifik.co/verifik-fr/legal/colombia-rethus/": "legal/colombia-rethus",
+    "https://docs.verifik.co/verifik-pt/legal/colombia-rethus/": "legal/colombia-rethus",
+    "https://docs.verifik.co/verifik-ko/legal/colombia-rethus/": "legal/colombia-rethus",
+    "https://docs.verifik.co/verifik-ja/legal/colombia-rethus/": "legal/colombia-rethus",
+    "https://docs.verifik.co/verifik-zh/legal/colombia-rethus/": "legal/colombia-rethus",
     "https://docs.verifik.co/legal/colombia-sicaac-cases/": "legal/colombia-sicaac-cases",
     "https://docs.verifik.co/verifik-es/legal/colombia-sicaac-cases/": "legal/colombia-sicaac-cases",
     "https://docs.verifik.co/verifik-fr/legal/colombia-sicaac-cases/": "legal/colombia-sicaac-cases",
@@ -6401,6 +6472,10 @@
     "https://docs.verifik.co/verifik-zh/legal/epic-eci/": "legal/epic-eci",
     "https://docs.verifik.co/legal/health/": "legal/health",
     "https://docs.verifik.co/verifik-fr/legal/health/": "legal/health",
+    "https://docs.verifik.co/verifik-pt/legal/health/": "legal/health",
+    "https://docs.verifik.co/verifik-ko/legal/health/": "legal/health",
+    "https://docs.verifik.co/verifik-ja/legal/health/": "legal/health",
+    "https://docs.verifik.co/verifik-zh/legal/health/": "legal/health",
     "https://docs.verifik.co/legal/lawyer-verification/": "legal/lawyer-verification",
     "https://docs.verifik.co/verifik-es/legal/verificacion-abogados/": "legal/lawyer-verification",
     "https://docs.verifik.co/verifik-fr/legal/lawyer-verification/": "legal/lawyer-verification",
@@ -6461,6 +6536,10 @@
     "https://docs.verifik.co/verifik-zh/verifik-for-enterprises-hub/": "legal/verifik-for-enterprises-hub-eng",
     "https://docs.verifik.co/legal/verify-colombian-affiliations/": "legal/verify-colombian-affiliations",
     "https://docs.verifik.co/verifik-fr/legal/verify-colombian-affiliations/": "legal/verify-colombian-affiliations",
+    "https://docs.verifik.co/verifik-pt/legal/verify-colombian-affiliations/": "legal/verify-colombian-affiliations",
+    "https://docs.verifik.co/verifik-ko/legal/verify-colombian-affiliations/": "legal/verify-colombian-affiliations",
+    "https://docs.verifik.co/verifik-ja/legal/verify-colombian-affiliations/": "legal/verify-colombian-affiliations",
+    "https://docs.verifik.co/verifik-zh/legal/verify-colombian-affiliations/": "legal/verify-colombian-affiliations",
     "https://docs.verifik.co/legal/voting-eci-epic/": "legal/voting-eci-epic",
     "https://docs.verifik.co/verifik-fr/legal/voting-eci-epic/": "legal/voting-eci-epic",
     "https://docs.verifik.co/verifik-pt/legal/voting-eci-epic/": "legal/voting-eci-epic",
@@ -6529,6 +6608,10 @@
     "https://docs.verifik.co/identity/argentina-health-worker/": "identity/argentina-health-worker",
     "https://docs.verifik.co/verifik-es/identity/argentina-health-worker/": "identity/argentina-health-worker",
     "https://docs.verifik.co/verifik-fr/identity/argentina-health-worker/": "identity/argentina-health-worker",
+    "https://docs.verifik.co/verifik-pt/identity/argentina-health-worker/": "identity/argentina-health-worker",
+    "https://docs.verifik.co/verifik-ko/identity/argentina-health-worker/": "identity/argentina-health-worker",
+    "https://docs.verifik.co/verifik-ja/identity/argentina-health-worker/": "identity/argentina-health-worker",
+    "https://docs.verifik.co/verifik-zh/identity/argentina-health-worker/": "identity/argentina-health-worker",
     "https://docs.verifik.co/identity/argentina/": "identity/argentina",
     "https://docs.verifik.co/verifik-es/identidad/argentina/": "identity/argentina",
     "https://docs.verifik.co/verifik-fr/identity/argentina/": "identity/argentina",
@@ -6553,6 +6636,10 @@
     "https://docs.verifik.co/identity/brazil-medical-professional/": "identity/brazil-medical-professional",
     "https://docs.verifik.co/verifik-es/identity/brazil-medical-professional/": "identity/brazil-medical-professional",
     "https://docs.verifik.co/verifik-fr/identity/brazil-medical-professional/": "identity/brazil-medical-professional",
+    "https://docs.verifik.co/verifik-pt/identity/brazil-medical-professional/": "identity/brazil-medical-professional",
+    "https://docs.verifik.co/verifik-ko/identity/brazil-medical-professional/": "identity/brazil-medical-professional",
+    "https://docs.verifik.co/verifik-ja/identity/brazil-medical-professional/": "identity/brazil-medical-professional",
+    "https://docs.verifik.co/verifik-zh/identity/brazil-medical-professional/": "identity/brazil-medical-professional",
     "https://docs.verifik.co/identity/brazil/": "identity/brazil",
     "https://docs.verifik.co/verifik-es/identidad/brasil/": "identity/brazil",
     "https://docs.verifik.co/verifik-fr/identity/brazil/": "identity/brazil",
@@ -6570,6 +6657,10 @@
     "https://docs.verifik.co/identity/chile-health-worker/": "identity/chile-health-worker",
     "https://docs.verifik.co/verifik-es/identity/chile-health-worker/": "identity/chile-health-worker",
     "https://docs.verifik.co/verifik-fr/identity/chile-health-worker/": "identity/chile-health-worker",
+    "https://docs.verifik.co/verifik-pt/identity/chile-health-worker/": "identity/chile-health-worker",
+    "https://docs.verifik.co/verifik-ko/identity/chile-health-worker/": "identity/chile-health-worker",
+    "https://docs.verifik.co/verifik-ja/identity/chile-health-worker/": "identity/chile-health-worker",
+    "https://docs.verifik.co/verifik-zh/identity/chile-health-worker/": "identity/chile-health-worker",
     "https://docs.verifik.co/identity/chile-taxpayer/": "identity/chile-taxpayer",
     "https://docs.verifik.co/verifik-es/identidad/chile-taxpayer/": "identity/chile-taxpayer",
     "https://docs.verifik.co/verifik-fr/identity/chile-taxpayer/": "identity/chile-taxpayer",
@@ -6832,6 +6923,10 @@
     "https://docs.verifik.co/identity/panama-health-worker/": "identity/panama-health-worker",
     "https://docs.verifik.co/verifik-es/identity/panama-health-worker/": "identity/panama-health-worker",
     "https://docs.verifik.co/verifik-fr/identity/panama-health-worker/": "identity/panama-health-worker",
+    "https://docs.verifik.co/verifik-pt/identity/panama-health-worker/": "identity/panama-health-worker",
+    "https://docs.verifik.co/verifik-ko/identity/panama-health-worker/": "identity/panama-health-worker",
+    "https://docs.verifik.co/verifik-ja/identity/panama-health-worker/": "identity/panama-health-worker",
+    "https://docs.verifik.co/verifik-zh/identity/panama-health-worker/": "identity/panama-health-worker",
     "https://docs.verifik.co/identity/panama-jtia-license/": "identity/panama-jtia-license",
     "https://docs.verifik.co/verifik-es/identity/panama-jtia-license/": "identity/panama-jtia-license",
     "https://docs.verifik.co/verifik-fr/identity/panama-jtia-license/": "identity/panama-jtia-license",
@@ -6984,6 +7079,13 @@
     "https://docs.verifik.co/verifik-ko/identity/bolivia/votacion/": "identity/bolivia/votacion",
     "https://docs.verifik.co/verifik-ja/identity/bolivia/votacion/": "identity/bolivia/votacion",
     "https://docs.verifik.co/verifik-zh/identity/bolivia/votacion/": "identity/bolivia/votacion",
+    "https://docs.verifik.co/health/": "health/health",
+    "https://docs.verifik.co/verifik-es/health/": "health/health",
+    "https://docs.verifik.co/verifik-fr/health/": "health/health",
+    "https://docs.verifik.co/verifik-pt/health/": "health/health",
+    "https://docs.verifik.co/verifik-ko/health/": "health/health",
+    "https://docs.verifik.co/verifik-ja/health/": "health/health",
+    "https://docs.verifik.co/verifik-zh/health/": "health/health",
     "https://docs.verifik.co/health/verify-colombian-affiliations/": "health/verify-colombian-affiliations",
     "https://docs.verifik.co/verifik-es/health/verify-colombian-affiliations/": "health/verify-colombian-affiliations",
     "https://docs.verifik.co/getting-started/data-retention/": "getting-started/data-retention",
@@ -8170,6 +8272,10 @@
     "https://docs.verifik.co/background-check/international/health-exclusions/": "background-check/international/health-exclusions",
     "https://docs.verifik.co/verifik-es/background-check/international/health-exclusions/": "background-check/international/health-exclusions",
     "https://docs.verifik.co/verifik-fr/background-check/international/health-exclusions/": "background-check/international/health-exclusions",
+    "https://docs.verifik.co/verifik-pt/background-check/international/health-exclusions/": "background-check/international/health-exclusions",
+    "https://docs.verifik.co/verifik-ko/background-check/international/health-exclusions/": "background-check/international/health-exclusions",
+    "https://docs.verifik.co/verifik-ja/background-check/international/health-exclusions/": "background-check/international/health-exclusions",
+    "https://docs.verifik.co/verifik-zh/background-check/international/health-exclusions/": "background-check/international/health-exclusions",
     "https://docs.verifik.co/background-check/international/iadb-sanctions/": "background-check/international/iadb-sanctions",
     "https://docs.verifik.co/verifik-es/background-check/international/iadb-sanctions/": "background-check/international/iadb-sanctions",
     "https://docs.verifik.co/verifik-fr/background-check/international/iadb-sanctions/": "background-check/international/iadb-sanctions",

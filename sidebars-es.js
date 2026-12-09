@@ -254,15 +254,12 @@ const sidebars = {
 			items: [
 				{ type: "doc", id: "identity/argentina", label: "🇦🇷 Argentina", key: "identity-argentina" },
 				{ type: "doc", id: "identity/argentina-extra", label: "🇦🇷 Argentina - Extra" },
-				{ type: "doc", id: "identity/argentina-health-worker", label: "🇦🇷 Argentina — Profesional de la Salud (SISA)" },
 				{ type: "doc", id: "identity/bolivia", label: "🇧🇴 Bolivia", key: "identity-bolivia" },
 				{ type: "doc", id: "identity/brazil", label: "🇧🇷 Brasil", key: "identity-brazil" },
-				{ type: "doc", id: "identity/brazil-medical-professional", label: "🇧🇷 Brasil — Profesional Médico (CRM)" },
 				{ type: "doc", id: "identity/canada", label: "🇨🇦 Canadá", key: "identity-canada" },
 				{ type: "doc", id: "identity/chile", label: "🇨🇱 Chile", key: "identity-chile" },
 				{ type: "doc", id: "identity/chile-taxpayer", label: "🇨🇱 Chile — Contribuyente (RUT)", key: "identity-chile-taxpayer" },
 				{ type: "doc", id: "identity/chile-validate-documents", label: "🇨🇱 Chile — Validación de documento", key: "identity-chile-validate-documents" },
-				{ type: "doc", id: "identity/chile-health-worker", label: "🇨🇱 Chile — Profesional de la Salud (RNPI)" },
 				{ type: "doc", id: "identity/colombia", label: "🇨🇴 Ciudadano Colombiano" },
 				{
 					type: "doc",
@@ -319,10 +316,8 @@ const sidebars = {
 				{ type: "doc", id: "identity/mexico-ine", label: "🇲🇽 México — Validación INE" },
 				{ type: "doc", id: "identity/mexico-ine-ocr", label: "🇲🇽 México — OCR INE" },
 				{ type: "doc", id: "identity/mexico-cedula-profesional", label: "🇲🇽 México — Cédula profesional" },
-				{ type: "doc", id: "identity/mexico-health-worker", label: "🇲🇽 México — Profesionista de salud" },
 				{ type: "doc", id: "identity/mexico-siged-certificado", label: "🇲🇽 México — Certificado de estudios (folio)" },
 				{ type: "doc", id: "identity/panama", label: "🇵🇦 Panamá", key: "identity-panama" },
-				{ type: "doc", id: "identity/panama-health-worker", label: "🇵🇦 Panamá — Profesional de la Salud (MINSA)" },
 				{ type: "doc", id: "identity/panama-lawyer-idoneidad", label: "🇵🇦 Panamá — Idoneidad de abogado" },
 				{ type: "doc", id: "identity/panama-jtia-license", label: "🇵🇦 Panamá — Licencia JTIA" },
 				{ type: "doc", id: "identity/paraguay", label: "🇵🇾 Paraguay", key: "identity-paraguay" },
@@ -1223,11 +1218,6 @@ const sidebars = {
 				},
 				{
 					type: "doc",
-					id: "background-check/international/health-exclusions",
-					label: "🇺🇸 EE. UU. — Exclusiones Salud HHS OIG",
-				},
-				{
-					type: "doc",
 					id: "background-check/international/eu-terrorists",
 					label: "🇪🇺 Unión Europea — Terroristas (CP931)",
 				},
@@ -1909,6 +1899,10 @@ const sidebars = {
 		{
 			type: "category",
 			label: "VOTACIÓN",
+			link: {
+				type: "doc",
+				id: "voting-records/voting-records",
+			},
 			collapsible: false,
 			items: [
 				{
@@ -1931,8 +1925,27 @@ const sidebars = {
 		{
 			type: "category",
 			label: "SALUD",
+			link: {
+				type: "doc",
+				id: "health/health",
+			},
 			collapsible: false,
 			items: [
+				{
+					type: "doc",
+					id: "identity/argentina-health-worker",
+					label: "🇦🇷 Argentina — Profesional de la Salud (SISA)",
+				},
+				{
+					type: "doc",
+					id: "identity/brazil-medical-professional",
+					label: "🇧🇷 Brasil — Profesional Médico (CRM)",
+				},
+				{
+					type: "doc",
+					id: "identity/chile-health-worker",
+					label: "🇨🇱 Chile — Profesional de la Salud (RNPI)",
+				},
 				{
 					type: "doc",
 					id: "legal/salud",
@@ -1947,6 +1960,26 @@ const sidebars = {
 					type: "doc",
 					id: "legal/verificar-afiliaciones-colombianas",
 					label: "🇨🇴 Colombia — Salud y seguridad social",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-adres",
+					label: "🇨🇴 Colombia — ADRES",
+				},
+				{
+					type: "doc",
+					id: "identity/mexico-health-worker",
+					label: "🇲🇽 México — Profesionista de salud",
+				},
+				{
+					type: "doc",
+					id: "identity/panama-health-worker",
+					label: "🇵🇦 Panamá — Profesional de la Salud (MINSA)",
+				},
+				{
+					type: "doc",
+					id: "background-check/international/health-exclusions",
+					label: "🌐 Exclusiones sanitarias HHS OIG (LEIE)",
 				},
 			],
 		},
