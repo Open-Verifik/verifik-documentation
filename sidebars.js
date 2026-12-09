@@ -307,11 +307,6 @@ const sidebars = {
 				},
 				{
 					type: "doc",
-					id: "identity/argentina-health-worker",
-					label: "🇦🇷 Argentina — Health Worker & Medical Professional (SISA)",
-				},
-				{
-					type: "doc",
 					id: "identity/bolivia",
 					label: "🇧🇴 Bolivia",
 					key: "identity-bolivia",
@@ -321,11 +316,6 @@ const sidebars = {
 					id: "identity/brazil",
 					label: "🇧🇷 Brazil",
 					key: "identity-brazil",
-				},
-				{
-					type: "doc",
-					id: "identity/brazil-medical-professional",
-					label: "🇧🇷 Brazil — Medical Professional (CRM)",
 				},
 				{
 					type: "doc",
@@ -350,11 +340,6 @@ const sidebars = {
 					id: "identity/chile-validate-documents",
 					label: "🇨🇱 Chile — Document validation",
 					key: "identity-chile-validate-documents",
-				},
-				{
-					type: "doc",
-					id: "identity/chile-health-worker",
-					label: "🇨🇱 Chile — Health Worker & Medical Professional (RNPI)",
 				},
 				{
 					type: "doc",
@@ -518,11 +503,6 @@ const sidebars = {
 				},
 				{
 					type: "doc",
-					id: "identity/mexico-health-worker",
-					label: "🇲🇽 Mexico — Health Worker License",
-				},
-				{
-					type: "doc",
 					id: "identity/mexico-siged-certificado",
 					label: "🇲🇽 Mexico — Education Certificate (folio)",
 				},
@@ -531,11 +511,6 @@ const sidebars = {
 					id: "identity/panama",
 					label: "🇵🇦 Panama",
 					key: "identity-panama",
-				},
-				{
-					type: "doc",
-					id: "identity/panama-health-worker",
-					label: "🇵🇦 Panama — Health Worker & Medical Professional (MINSA)",
 				},
 				{ type: "doc", id: "identity/panama-lawyer-idoneidad", label: "🇵🇦 Panama — Lawyer idoneidad" },
 				{ type: "doc", id: "identity/panama-jtia-license", label: "🇵🇦 Panama — JTIA license" },
@@ -1518,11 +1493,6 @@ const sidebars = {
 				},
 				{
 					type: "doc",
-					id: "background-check/international/health-exclusions",
-					label: "🌐 HHS OIG Health Exclusions (LEIE)",
-				},
-				{
-					type: "doc",
 					id: "background-check/international/eu-terrorists",
 					label: "🇪🇺 EU Terrorists (CP931)",
 				},
@@ -2204,6 +2174,10 @@ const sidebars = {
 		{
 			type: "category",
 			label: "Voting records",
+			link: {
+				type: "doc",
+				id: "voting-records/voting-records",
+			},
 			collapsible: true,
 			collapsed: true,
 			items: [
@@ -2227,9 +2201,28 @@ const sidebars = {
 		{
 			type: "category",
 			label: "Health",
+			link: {
+				type: "doc",
+				id: "health/health",
+			},
 			collapsible: true,
 			collapsed: true,
 			items: [
+				{
+					type: "doc",
+					id: "identity/argentina-health-worker",
+					label: "🇦🇷 Argentina — Health Worker & Medical Professional (SISA)",
+				},
+				{
+					type: "doc",
+					id: "identity/brazil-medical-professional",
+					label: "🇧🇷 Brazil — Medical Professional (CRM)",
+				},
+				{
+					type: "doc",
+					id: "identity/chile-health-worker",
+					label: "🇨🇱 Chile — Health Worker & Medical Professional (RNPI)",
+				},
 				{
 					type: "doc",
 					id: "legal/health",
@@ -2249,6 +2242,21 @@ const sidebars = {
 					type: "doc",
 					id: "legal/verify-colombian-affiliations",
 					label: "🇨🇴 Colombia — Health & Social Security",
+				},
+				{
+					type: "doc",
+					id: "identity/mexico-health-worker",
+					label: "🇲🇽 Mexico — Health Worker License",
+				},
+				{
+					type: "doc",
+					id: "identity/panama-health-worker",
+					label: "🇵🇦 Panama — Health Worker & Medical Professional (MINSA)",
+				},
+				{
+					type: "doc",
+					id: "background-check/international/health-exclusions",
+					label: "🌐 HHS OIG Health Exclusions (LEIE)",
 				},
 			],
 		},

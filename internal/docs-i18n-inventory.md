@@ -1,11 +1,11 @@
 # Docs i18n — canonical endpoint inventory
 
-Generated: 2026-12-09T01:34:47.301Z
+Generated: 2026-12-09T17:03:27.570Z
 
-- **Files scanned:** 860
+- **Files scanned:** 862
 - **Unique endpoint URLs:** 513
 - **Duplicate URL groups (SEO / aliases):** 68
-- **Docs without `### Endpoint` block:** 252
+- **Docs without `### Endpoint` block:** 254
 
 ## Summary by priority (canonical primary path only)
 
@@ -822,6 +822,7 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `getting-started/use-cases.md`
 - `getting-started/zelf-proofs-vs-others.md`
 - `health/colombia-adres.mdx`
+- `health/health.mdx`
 - `health/verify-colombian-affiliations.mdx`
 - `identity-validation.mdx`
 - `identity-validation/brazil.mdx`
@@ -1023,3 +1024,4 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `verifik-llc/verifik-for-enterprises-hub-eng.md`
 - `verifik-llc/verifik-for-enterprises-hub-esp.md`
 - `verify-partners.md`
+- `voting-records/voting-records.mdx`

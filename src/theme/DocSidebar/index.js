@@ -27,6 +27,7 @@ const ISO_BY_FLAG = {
 	"🇭🇳": "HN",
 	"🇮🇸": "IS",
 	"🇮🇱": "IL",
+	"🇮🇳": "IN",
 	"🇯🇵": "JP",
 	"🇱🇻": "LV",
 	"🇱🇹": "LT",
@@ -111,6 +112,24 @@ const PRIMARY_LABELS = {
 		ja: "身元調査概要",
 		"zh-CN": "背景调查概览",
 	},
+	voting: {
+		en: "Voting information",
+		es: "Información electoral",
+		fr: "Informations électorales",
+		pt: "Informações eleitorais",
+		ko: "선거 정보",
+		ja: "選挙情報",
+		"zh-CN": "选举信息",
+	},
+	health: {
+		en: "Health verification",
+		es: "Verificación de salud",
+		fr: "Vérification santé",
+		pt: "Verificação de saúde",
+		ko: "보건 검증",
+		ja: "医療検証",
+		"zh-CN": "医疗验证",
+	},
 };
 
 function localeForPath(pathname) {
@@ -158,7 +177,7 @@ function activeChildCategory(root, pathname) {
 }
 
 function flagForLabel(label = "") {
-	const match = label.match(/(🇦🇷|🇦🇺|🇧🇪|🇧🇾|🇧🇴|🇧🇷|🇨🇦|🇨🇱|🇨🇴|🇨🇷|🇨🇺|🇨🇿|🇩🇰|🇩🇴|🇪🇨|🇸🇻|🇪🇪|🇪🇺|🇫🇮|🇫🇷|🇩🇪|🇬🇹|🇭🇳|🇮🇸|🇮🇱|🇯🇵|🇱🇻|🇱🇹|🇲🇽|🇳🇱|🇳🇿|🇳🇮|🇳🇴|🇵🇦|🇵🇾|🇵🇪|🇵🇱|🇵🇹|🇵🇷|🇷🇴|🇸🇬|🇸🇰|🇰🇷|🇪🇸|🇸🇪|🇨🇭|🇹🇼|🇹🇹|🇬🇧|🇺🇸|🇺🇾|🇻🇪)/);
+	const match = label.match(/(🇦🇷|🇦🇺|🇧🇪|🇧🇾|🇧🇴|🇧🇷|🇨🇦|🇨🇱|🇨🇴|🇨🇷|🇨🇺|🇨🇿|🇩🇰|🇩🇴|🇪🇨|🇸🇻|🇪🇪|🇪🇺|🇫🇮|🇫🇷|🇩🇪|🇬🇹|🇭🇳|🇮🇸|🇮🇱|🇮🇳|🇯🇵|🇱🇻|🇱🇹|🇲🇽|🇳🇱|🇳🇿|🇳🇮|🇳🇴|🇵🇦|🇵🇾|🇵🇪|🇵🇱|🇵🇹|🇵🇷|🇷🇴|🇸🇬|🇸🇰|🇰🇷|🇪🇸|🇸🇪|🇨🇭|🇹🇼|🇹🇹|🇬🇧|🇺🇸|🇺🇾|🇻🇪)/);
 	return match?.[1] || null;
 }
 
@@ -212,6 +231,8 @@ function flagForItem(item) {
 
 function categoryKind(category) {
 	const ownHref = itemHref(category);
+	if (/voting-records|\/voting|\/votacion|epic-eci/.test(ownHref)) return "voting";
+	if (/\/health|salud|health-worker|medical-professional|rethus|adres|affiliations/.test(ownHref)) return "health";
 	if (/background-check|antecedentes|background|watchlist|sanction/.test(ownHref)) return "background";
 	if (/driver-validation|driver-license|conducir|permiso-conducir/.test(ownHref)) return "driver";
 	if (/vehicle-validation|validacion-de-vehiculo|vehiculo|vehicle/.test(ownHref)) return "vehicle";
@@ -225,6 +246,8 @@ function categoryKind(category) {
 	};
 	collect(category);
 	const scores = [
+		["voting", hrefs.filter((href) => /voting-records|\/voting|\/votacion|epic-eci/.test(href)).length],
+		["health", hrefs.filter((href) => /\/health|salud|health-worker|medical-professional|rethus|adres|affiliations/.test(href)).length],
 		["background", hrefs.filter((href) => /background-check|antecedentes|background|watchlist|sanction/.test(href)).length],
 		["driver", hrefs.filter((href) => /driver-validation|driver-license|conducir|permiso-conducir/.test(href)).length],
 		["vehicle", hrefs.filter((href) => /vehicle-validation|validacion-de-vehiculo|vehiculo|vehicle/.test(href)).length],
@@ -289,7 +312,17 @@ function countryName(flag, locale) {
 	}
 	if (flag === "🌎") return "LATAM";
 	const iso = ISO_BY_FLAG[flag];
-	if (!iso || iso === "EU") return flag === "🇪🇺" ? "European Union" : "Global";
+	if (flag === "🇪🇺") {
+		return {
+			es: "Unión Europea",
+			fr: "Union européenne",
+			pt: "União Europeia",
+			ko: "유럽 연합",
+			ja: "欧州連合",
+			"zh-CN": "欧盟",
+		}[locale] || "European Union";
+	}
+	if (!iso) return "Global";
 	try {
 		return new Intl.DisplayNames([locale], { type: "region" }).of(iso);
 	} catch {
@@ -373,7 +406,9 @@ function driverEndpointLabel(item, locale, fallback) {
 
 function childEndpointLabel(kind, entry, locale, flag, fallback) {
 	if (kind === "driver") return driverEndpointLabel(entry, locale, fallback);
-	if (kind === "background") return endpointLabel(entry.label, locale, flag);
+	if (kind === "background" || kind === "voting" || kind === "health") {
+		return endpointLabel(entry.label, locale, flag);
+	}
 	return fallback;
 }
 

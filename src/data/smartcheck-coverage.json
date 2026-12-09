@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T01:34:47.493Z",
+  "generatedAt": "2026-12-09T17:03:27.786Z",
   "source": "English docs sidebar",
   "countryCount": 51,
   "documentedEndpointCount": 240,
@@ -30,8 +30,17 @@
           }
         },
         {
+          "name": "Health",
+          "endpointCount": 1,
+          "docId": "identity/argentina-health-worker",
+          "href": "/identity/argentina-health-worker/",
+          "hrefs": {
+            "en": "/identity/argentina-health-worker/"
+          }
+        },
+        {
           "name": "Identity",
-          "endpointCount": 3,
+          "endpointCount": 2,
           "docId": "identity/argentina",
           "href": "/identity/argentina/",
           "hrefs": {
@@ -178,8 +187,17 @@
           }
         },
         {
+          "name": "Health",
+          "endpointCount": 1,
+          "docId": "identity/brazil-medical-professional",
+          "href": "/identity/brazil-medical-professional/",
+          "hrefs": {
+            "en": "/identity/brazil-medical-professional/"
+          }
+        },
+        {
           "name": "Identity",
-          "endpointCount": 2,
+          "endpointCount": 1,
           "docId": "identity/brazil",
           "href": "/identity/brazil/",
           "hrefs": {
@@ -284,8 +302,17 @@
           }
         },
         {
+          "name": "Health",
+          "endpointCount": 1,
+          "docId": "identity/chile-health-worker",
+          "href": "/identity/chile-health-worker/",
+          "hrefs": {
+            "en": "/identity/chile-health-worker/"
+          }
+        },
+        {
           "name": "Identity",
-          "endpointCount": 4,
+          "endpointCount": 3,
           "docId": "identity/chile",
           "href": "/identity/chile/",
           "hrefs": {
@@ -898,8 +925,17 @@
           }
         },
         {
+          "name": "Health",
+          "endpointCount": 1,
+          "docId": "identity/mexico-health-worker",
+          "href": "/identity/mexico-health-worker/",
+          "hrefs": {
+            "en": "/identity/mexico-health-worker/"
+          }
+        },
+        {
           "name": "Identity",
-          "endpointCount": 8,
+          "endpointCount": 7,
           "docId": "identity/mexico",
           "href": "/identity/mexico/",
           "hrefs": {
@@ -1037,8 +1073,17 @@
           }
         },
         {
+          "name": "Health",
+          "endpointCount": 1,
+          "docId": "identity/panama-health-worker",
+          "href": "/identity/panama-health-worker/",
+          "hrefs": {
+            "en": "/identity/panama-health-worker/"
+          }
+        },
+        {
           "name": "Identity",
-          "endpointCount": 4,
+          "endpointCount": 3,
           "docId": "identity/panama",
           "href": "/identity/panama/",
           "hrefs": {

@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-09T01:34:47.300Z",
+  "generatedAt": "2026-12-09T17:03:27.569Z",
   "docsRoot": "docs/",
-  "totalFilesScanned": 860,
+  "totalFilesScanned": 862,
   "filesWithEndpoint": 513,
   "uniqueEndpointUrls": 513,
   "duplicateUrlGroups": 68,
-  "noEndpointCount": 252,
+  "noEndpointCount": 254,
   "canonical": [
     {
       "endpointUrl": "api/clients",
@@ -3806,6 +3806,7 @@
     "getting-started/use-cases.md",
     "getting-started/zelf-proofs-vs-others.md",
     "health/colombia-adres.mdx",
+    "health/health.mdx",
     "health/verify-colombian-affiliations.mdx",
     "identity-validation.mdx",
     "identity-validation/brazil.mdx",
@@ -4006,7 +4007,8 @@
     "verifik-llc/terms-and-conditions.md",
     "verifik-llc/verifik-for-enterprises-hub-eng.md",
     "verifik-llc/verifik-for-enterprises-hub-esp.md",
-    "verify-partners.md"
+    "verify-partners.md",
+    "voting-records/voting-records.mdx"
   ],
   "byFolder": {
     "api/accounts": [
