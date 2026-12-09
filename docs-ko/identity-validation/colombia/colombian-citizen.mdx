@@ -61,7 +61,7 @@ export const structuredData = {
 			"name": "documentNumber",
 			"type": "string",
 			"required": true,
-			"description": "문서 번호, 숫자만(공백·마침표 없음). 5–10자(API 검증). CC는 보통 8 또는 10자리; PPT는 공식 기록에서 최대 7자리. 예: 1032386359.",
+			"description": "문서 번호, 숫자만(공백·마침표 없음). 5–10자(API 검증). CC는 보통 8 또는 10자리; PPT는 공식 기록에서 최대 7자리. 예: 123456789.",
 			"example": "123456789"
 		}
 	]}
@@ -80,7 +80,7 @@ export const structuredData = {
 | **PEP** | Permiso Especial de Permanencia (이름 조회) | `PEP` | 이 경로에서 보통 **7–10**자리 | **5–10**자리, 숫자만 |
 | **NIT** | 세금 ID | `NIT` | **9–10**자리 | **5–10**자리, 숫자만 |
 
-**`documentNumber` 입력:** 숫자만 — 점, 공백, 하이픈 없음. CC 예: `1032386359`.
+**`documentNumber` 입력:** 숫자만 — 점, 공백, 하이픈 없음. CC 예: `123456789`.
 
 **다른 엔드포인트 사용:**
 - **Procuraduría 이름만** → [콜롬비아 Procuraduría](/verifik-ko/identity/colombia-procuraduria) (`/v2/co/procuraduria`)

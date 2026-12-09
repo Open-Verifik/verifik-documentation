@@ -22,14 +22,14 @@ const SCENARIOS = [
   -H "Accept: application/json" \\
   -H "Authorization: Bearer $VERIFIK_TOKEN" \\
   --data-urlencode "documentType=CC" \\
-  --data-urlencode "documentNumber=1121329662"`,
+  --data-urlencode "documentNumber=123456789"`,
 			},
 			{
 				id: "node",
 				label: "Node.js",
 				code: `const params = new URLSearchParams({
   documentType: "CC",
-  documentNumber: "1121329662",
+  documentNumber: "123456789",
 });
 
 const res = await fetch(\`https://api.verifik.co/v2/co/cedula?\${params}\`, {
@@ -48,7 +48,7 @@ const result = await res.json();`,
 res = requests.get(
     "https://api.verifik.co/v2/co/cedula",
     headers={"Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}"},
-    params={"documentType": "CC", "documentNumber": "1121329662"},
+    params={"documentType": "CC", "documentNumber": "123456789"},
     timeout=15,
 )
 print(res.json())`,
@@ -58,10 +58,10 @@ print(res.json())`,
 			id: "I70IL",
 			data: {
 				documentType: "CC",
-				documentNumber: "1121329662",
-				firstName: "JULIO CESAR",
-				lastName: "CABANA CONTRERAS",
-				fullName: "JULIO CESAR CABANA CONTRERAS",
+				documentNumber: "123456789",
+				firstName: "MARIA ELENA",
+				lastName: "LOPEZ GARCIA",
+				fullName: "MARIA ELENA LOPEZ GARCIA",
 			},
 			signature: {
 				dateTime: "October 8, 2025 8:21 PM",
@@ -247,7 +247,7 @@ res = requests.post(
   -H "Authorization: Bearer $VERIFIK_JWT" \\
   -d '{
     "systemKey": "co-full-kyc-background",
-    "inputs": { "documentType": "CC", "documentNumber": "1032386359" },
+    "inputs": { "documentType": "CC", "documentNumber": "123456789" },
     "mode": "sync",
     "generatePdf": true,
     "score": true,
@@ -265,7 +265,7 @@ res = requests.post(
   },
   body: JSON.stringify({
     systemKey: "co-full-kyc-background",
-    inputs: { documentType: "CC", documentNumber: "1032386359" },
+    inputs: { documentType: "CC", documentNumber: "123456789" },
     mode: "sync",
     generatePdf: true,
     score: true,
@@ -283,7 +283,7 @@ res = requests.post(
     headers={"Authorization": f"Bearer {os.environ['VERIFIK_JWT']}"},
     json={
         "systemKey": "co-full-kyc-background",
-        "inputs": {"documentType": "CC", "documentNumber": "1032386359"},
+        "inputs": {"documentType": "CC", "documentNumber": "123456789"},
         "mode": "sync",
         "generatePdf": True,
         "score": True,

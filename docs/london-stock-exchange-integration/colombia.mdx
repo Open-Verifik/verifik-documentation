@@ -165,7 +165,7 @@ To use this service, you must provide the identification number and type of iden
 **Example full address** (with example values):
 
 ```
-https://api.verifik.co/v2/co/cedula?documentType=cc&documentNumber=1121329662
+https://api.verifik.co/v2/co/cedula?documentType=cc&documentNumber=123456789
 ```
 
 **Parameters in the address (after the `?`):**
@@ -173,7 +173,7 @@ https://api.verifik.co/v2/co/cedula?documentType=cc&documentNumber=1121329662
 | Name | Example value | Notes |
 | --- | --- | --- |
 | documentType | cc | (Required) Document type. Allowed values: CC, CE, PPT, PEP, NIT. |
-| documentNumber | 1121329662 |  |
+| documentNumber | 123456789 |  |
 
 **Common headers:**
 
@@ -184,7 +184,7 @@ https://api.verifik.co/v2/co/cedula?documentType=cc&documentNumber=1121329662
 **Example with the `curl` tool (for those who request it from your technical team):**
 
 ```bash
-curl -X GET "https://api.verifik.co/v2/co/cedula?documentType=cc&documentNumber=1121329662" \
+curl -X GET "https://api.verifik.co/v2/co/cedula?documentType=cc&documentNumber=123456789" \
   -H "Accept: application/json"
 ```
 
@@ -199,25 +199,25 @@ curl -X GET "https://api.verifik.co/v2/co/cedula?documentType=cc&documentNumber=
 
         "arrayName": [
 
-            "JULIO",
+            "MARIA",
 
-            "CESAR",
+            "ELENA",
 
-            "CABANA",
+            "LOPEZ",
 
-            "CONTRERAS"
+            "GARCIA"
 
         ],
 
-        "documentNumber": "1121329662",
+        "documentNumber": "123456789",
 
         "documentType": "CC",
 
-        "firstName": "JULIO CESAR",
+        "firstName": "MARIA ELENA",
 
-        "fullName": "JULIO CESAR CABANA CONTRERAS",
+        "fullName": "MARIA ELENA LOPEZ GARCIA",
 
-        "lastName": "CABANA CONTRERAS"
+        "lastName": "LOPEZ GARCIA"
 
     },
 
@@ -1935,7 +1935,7 @@ The API response is certified by Verifik.co to ensure the authenticity of the da
 **Example full address** (with example values):
 
 ```
-https://api.verifik.co/v2/co/contraloria/certificado?documentType=CC&documentNumber=1121329662
+https://api.verifik.co/v2/co/contraloria/certificado?documentType=CC&documentNumber=123456789
 ```
 
 **Parameters in the address (after the `?`):**
@@ -1943,7 +1943,7 @@ https://api.verifik.co/v2/co/contraloria/certificado?documentType=CC&documentNum
 | Name | Example value | Notes |
 | --- | --- | --- |
 | documentType | CC | (Required) Document type. Valid parameters: CC, CE, PA, PEP.  |
-| documentNumber | 1121329662 | (Required) Document number of the person to be consulted, without spaces or periods. |
+| documentNumber | 123456789 | (Required) Document number of the person to be consulted, without spaces or periods. |
 
 **Common headers:**
 
@@ -1954,7 +1954,7 @@ https://api.verifik.co/v2/co/contraloria/certificado?documentType=CC&documentNum
 **Example with the `curl` tool (for those who request it from your technical team):**
 
 ```bash
-curl -X GET "https://api.verifik.co/v2/co/contraloria/certificado?documentType=CC&documentNumber=1121329662" \
+curl -X GET "https://api.verifik.co/v2/co/contraloria/certificado?documentType=CC&documentNumber=123456789" \
   -H "Accept: application/json"
 ```
 
@@ -1969,7 +1969,7 @@ curl -X GET "https://api.verifik.co/v2/co/contraloria/certificado?documentType=C
 
         "documentType": "CC",
 
-        "documentNumber": "1121329662",
+        "documentNumber": "123456789",
 
         "searchDate": "2026-04-09T15:18:28.537Z",
 
@@ -5212,7 +5212,7 @@ This API is especially useful for companies and organizations that need to verif
 **Example full address** (with example values):
 
 ```
-https://api.verifik.co/v2/co/afiliaciones?documentType=CC&documentNumber=1121329662&date=16/07/2007
+https://api.verifik.co/v2/co/afiliaciones?documentType=CC&documentNumber=123456789&date=16/07/2007
 ```
 
 **Parameters in the address (after the `?`):**
@@ -5220,7 +5220,7 @@ https://api.verifik.co/v2/co/afiliaciones?documentType=CC&documentNumber=1121329
 | Name | Example value | Notes |
 | --- | --- | --- |
 | documentType | CC | (Required) Document type. Valid parameters: CC, PA, CE, PEP, . |
-| documentNumber | 1121329662 | (Required) Document number of the person to be consulted, without spaces or periods. |
+| documentNumber | 123456789 | (Required) Document number of the person to be consulted, without spaces or periods. |
 | date | 16/07/2007 | (Required) Date of issue of the document. Format DD/MM/YYYY (day/month/year). |
 
 **Common headers:**
@@ -5232,7 +5232,7 @@ https://api.verifik.co/v2/co/afiliaciones?documentType=CC&documentNumber=1121329
 **Example with the `curl` tool (for those who request it from your technical team):**
 
 ```bash
-curl -X GET "https://api.verifik.co/v2/co/afiliaciones?documentType=CC&documentNumber=1121329662&date=16/07/2007" \
+curl -X GET "https://api.verifik.co/v2/co/afiliaciones?documentType=CC&documentNumber=123456789&date=16/07/2007" \
   -H "Accept: application/json"
 ```
 
@@ -5255,7 +5255,7 @@ curl -X GET "https://api.verifik.co/v2/co/afiliaciones?documentType=CC&documentN
 
         ],
 
-        "documentNumber": "1121329662",
+        "documentNumber": "123456789",
 
         "documentType": "CC",
 
@@ -6780,7 +6780,7 @@ This API allows you to verify the authenticity of a Colombian identity card (ID)
 **Example full address** (with example values):
 
 ```
-https://api.verifik.co/v2/co/cedula/rethus?documentType=CC&documentNumber=1032386359
+https://api.verifik.co/v2/co/cedula/rethus?documentType=CC&documentNumber=123456789
 ```
 
 **Parameters in the address (after the `?`):**
@@ -6788,7 +6788,7 @@ https://api.verifik.co/v2/co/cedula/rethus?documentType=CC&documentNumber=103238
 | Name | Example value | Notes |
 | --- | --- | --- |
 | documentType | CC | (Required) Document type. Valid parameter: CC. |
-| documentNumber | 1032386359 | 1032386359 |
+| documentNumber | 123456789 | 123456789 |
 
 **Common headers:**
 
@@ -6799,7 +6799,7 @@ https://api.verifik.co/v2/co/cedula/rethus?documentType=CC&documentNumber=103238
 **Example with the `curl` tool (for those who request it from your technical team):**
 
 ```bash
-curl -X GET "https://api.verifik.co/v2/co/cedula/rethus?documentType=CC&documentNumber=1032386359" \
+curl -X GET "https://api.verifik.co/v2/co/cedula/rethus?documentType=CC&documentNumber=123456789" \
   -H "Accept: application/json"
 ```
 
@@ -6822,7 +6822,7 @@ curl -X GET "https://api.verifik.co/v2/co/cedula/rethus?documentType=CC&document
 
         ],
 
-        "documentNumber": "1032386359",
+        "documentNumber": "123456789",
 
         "documentType": "CC",
 

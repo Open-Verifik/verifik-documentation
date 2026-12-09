@@ -67,7 +67,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"type": "string",
 			"required": true,
 			"description": "Texte brut CSV/JSONL ou URL de données en base64 (data:<mime>;base64,<payload>).",
-			"example": "Document Type,Document Number\nCC,1032386359\nCC,1007463534\n"
+			"example": "Document Type,Document Number\nCC,123456789\nCC,1007463534\n"
 		},
 		{
 			"name": "format",
@@ -89,7 +89,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		"batchConfiguration": "6801a2b3c4d5e6f7a8b9c0d4",
 		"name": "November CSV Import",
 		"format": "csv",
-		"content": "Document Type,Document Number\nCC,1032386359\nCC,1007463534\n",
+		"content": "Document Type,Document Number\nCC,123456789\nCC,1007463534\n",
 		"autoStart": false
 	}}
 	responses={[
@@ -115,8 +115,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 								"inputData": {
 									"Document Type": "CC",
 									"documentType": "CC",
-									"Document Number": "1032386359",
-									"documentNumber": "1032386359"
+									"Document Number": "123456789",
+									"documentNumber": "123456789"
 								},
 								"status": "pending",
 								"results": {},
