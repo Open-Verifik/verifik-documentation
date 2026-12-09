@@ -365,7 +365,7 @@ For technical support and API documentation assistance:
 
 -   **Documentation**: Visit our [developer portal](https://docs.verifik.co)
 -   **Support**: Contact our support team
--   **Status**: Check our [API status page](https://verifik.app/smart-monitor/status-check)
+-   **Status**: Check our [API status page](https://ai.verifik.co/smart-monitor/status-check)
 
 > **TIP: Getting Help**
 When contacting support, include your project ID, API endpoint, and request/response details for faster assistance.
