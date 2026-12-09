@@ -116,7 +116,7 @@ Every standard REST response uses a signed JSON wrapper:
 | `403` | Forbidden | Missing feature permission, policy restriction, or OTP mismatch |
 | `404` | Not Found | No record found in the underlying registry or resource ID does not exist |
 | `409` | Conflict | Missing required parameter (`MissingParameter`), duplicate email/phone registration, or sync row limit exceeded |
-| `429` | Too Many Requests | Rate limit or OTP resend cooldown reached (check `Retry-After`) |
+| `429` | Too Many Requests | Rate limit or OTP resend cooldown reached (check `Retry-After` when it is present) |
 | `504` | Gateway Timeout | Upstream government or external registry timed out |
 
 ---
@@ -265,7 +265,7 @@ Passwordless sign-in, OIDC/JWKS, Passkeys, Magic Links, and Step-Up Authenticati
 
 ## Getting Started
 
-    - [Authentication & Tokens](/authentication/api-key-access-via-email): Obtain your Bearer JWT via email/phone login or create scoped API keys in Smart-Agent.
+    - [Authentication & Tokens](/authentication/api-key-access-via-email): Obtain your Bearer JWT via email/phone login or create an API key in Smart-Agent (Settings → API Keys).
 
     - [Browse SmartCheck Catalog](/smartcheck): Filter 51 countries and 240+ documented endpoints for identity, KYB, vehicles, and AML.
 

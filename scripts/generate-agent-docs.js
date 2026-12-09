@@ -1286,7 +1286,7 @@ Confirm exact fields and credit costs via \`verifik_get_feature\` or the endpoin
   - \`402\`: Insufficient credits — stop immediately.
   - \`404\`: Record not found in registry (not a transport error).
   - \`409\`: Missing parameter (\`MissingParameter\`), duplicate enrollment, or validation conflict — fix input.
-  - \`429\`: Rate limit / OTP cooldown — respect \`Retry-After\` and back off.
+  - \`429\`: Rate limit / OTP cooldown — back off and respect \`Retry-After\` when it is present.
   - \`5xx\` / \`504\`: Upstream registry timeout — retry with exponential backoff or enqueue via \`https://async.verifik.co/...?type=queue\`.
 
 ## 5. Modular Domain Skills
