@@ -2717,6 +2717,18 @@ keywords:
   - "https://api.verifik.co/v2/do/company"
   - "GET v2/do/company"
   - "GET /v2/do/company"
+  - "v2/document-liveness"
+  - "/v2/document-liveness"
+  - "v2 document-liveness"
+  - "document-liveness"
+  - "/document-liveness"
+  - "api/document-liveness"
+  - "/api/document-liveness"
+  - "api document-liveness"
+  - "api.verifik.co/v2/document-liveness"
+  - "https://api.verifik.co/v2/document-liveness"
+  - "GET v2/document-liveness"
+  - "GET /v2/document-liveness"
   - "v2/document-validations/{id}/files"
   - "/v2/document-validations/{id}/files"
   - "v2/document-validations/files"
@@ -6362,12 +6374,12 @@ keywords:
 
 # Endpoint URL → documentation page
 
-This page lists every Verifik API endpoint that has a canonical doc page (513 entries),
+This page lists every Verifik API endpoint that has a canonical doc page (514 entries),
 grouped by country or topic. Use it when you have a raw URL fragment (e.g. `v2/co/cedula`) and want to jump to the documentation.
 
 If the search bar didn't find your endpoint, this page lists every API path along with whitespace-tokenized aliases so it shows up regardless of how you typed the URL.
 
-_Last regenerated: 2026-12-09T18:22:06.084Z_
+_Last regenerated: 2026-12-09T20:35:07.127Z_
 
 ## Argentina
 
@@ -6375,7 +6387,7 @@ _Last regenerated: 2026-12-09T18:22:06.084Z_
 | --- | --- | --- |
 | `v2/ar/buenos-aires/technical-inspection` | v2 ar buenos-aires technical-inspection ar/buenos-aires/technical-inspection /ar/buenos-aires/technical-inspection api/ar/buenos-aires/technical-inspection /api/ar/buenos-aires/technical-inspection api ar buenos-aires technical-inspection buenos-aires/technical-inspection /buenos-aires/technical-inspection api.verifik.co/v2/ar/buenos-aires/technical-inspection https://api.verifik.co/v2/ar/buenos-aires/technical-inspection GET v2/ar/buenos-aires/technical-inspection GET /v2/ar/buenos-aires/technical-inspection | [Buenos Aires Technical Inspection](/vehicle-validation/argentina/buenos-aires-technical-inspection) |
 | `v2/ar/buenos-aires/traffic-infractions` | v2 ar buenos-aires traffic-infractions ar/buenos-aires/traffic-infractions /ar/buenos-aires/traffic-infractions api/ar/buenos-aires/traffic-infractions /api/ar/buenos-aires/traffic-infractions api ar buenos-aires traffic-infractions buenos-aires/traffic-infractions /buenos-aires/traffic-infractions api.verifik.co/v2/ar/buenos-aires/traffic-infractions https://api.verifik.co/v2/ar/buenos-aires/traffic-infractions GET v2/ar/buenos-aires/traffic-infractions GET /v2/ar/buenos-aires/traffic-infractions | [Buenos Aires Traffic Infractions](/vehicle-validation/argentina/buenos-aires-traffic-infractions) |
-| `v2/ar/cedula` | v2 ar cedula ar/cedula /ar/cedula api/ar/cedula /api/ar/cedula api ar cedula api.verifik.co/v2/ar/cedula https://api.verifik.co/v2/ar/cedula GET v2/ar/cedula GET /v2/ar/cedula | [Argentine Citizen](/identity-validation/argentina) |
+| `v2/ar/cedula` | v2 ar cedula ar/cedula /ar/cedula api/ar/cedula /api/ar/cedula api ar cedula api.verifik.co/v2/ar/cedula https://api.verifik.co/v2/ar/cedula GET v2/ar/cedula GET /v2/ar/cedula | [Argentine Citizen](/identity/argentina) |
 | `v2/ar/cedula/extra` | v2 ar cedula extra ar/cedula/extra /ar/cedula/extra api/ar/cedula/extra /api/ar/cedula/extra api ar cedula extra cedula/extra /cedula/extra api.verifik.co/v2/ar/cedula/extra https://api.verifik.co/v2/ar/cedula/extra GET v2/ar/cedula/extra GET /v2/ar/cedula/extra | [Argentina - Complete Argentine Citizen](/identity/argentina-extra) |
 | `v2/ar/company` | v2 ar company ar/company /ar/company api/ar/company /api/ar/company api ar company api.verifik.co/v2/ar/company https://api.verifik.co/v2/ar/company GET v2/ar/company GET /v2/ar/company | [Argentine Business Verification](/business-validation/argentina) |
 | `v2/ar/dnrec/antecedentes` | v2 ar dnrec antecedentes ar/dnrec/antecedentes /ar/dnrec/antecedentes api/ar/dnrec/antecedentes /api/ar/dnrec/antecedentes api ar dnrec antecedentes dnrec/antecedentes /dnrec/antecedentes api.verifik.co/v2/ar/dnrec/antecedentes https://api.verifik.co/v2/ar/dnrec/antecedentes GET v2/ar/dnrec/antecedentes GET /v2/ar/dnrec/antecedentes | [Argentina - Criminal Record Certificate](/background-check/argentina-certificate-verify) |
@@ -6527,8 +6539,8 @@ _Last regenerated: 2026-12-09T18:22:06.084Z_
 | `v2/co/simit/acuerdos` | v2 co simit acuerdos co/simit/acuerdos /co/simit/acuerdos api/co/simit/acuerdos /api/co/simit/acuerdos api co simit acuerdos simit/acuerdos /simit/acuerdos api.verifik.co/v2/co/simit/acuerdos https://api.verifik.co/v2/co/simit/acuerdos GET v2/co/simit/acuerdos GET /v2/co/simit/acuerdos | [SIMIT - Agreements](/vehicle-validation/colombia/simit-agreements) |
 | `v2/co/simit/comparendo` | v2 co simit comparendo co/simit/comparendo /co/simit/comparendo api/co/simit/comparendo /api/co/simit/comparendo api co simit comparendo simit/comparendo /simit/comparendo api.verifik.co/v2/co/simit/comparendo https://api.verifik.co/v2/co/simit/comparendo GET v2/co/simit/comparendo GET /v2/co/simit/comparendo | [SIMIT - Subpoena Details](/vehicle-validation/colombia/simit-comparendo-details) |
 | `v2/co/simit/comparendos` | v2 co simit comparendos co/simit/comparendos /co/simit/comparendos api/co/simit/comparendos /api/co/simit/comparendos api co simit comparendos simit/comparendos /simit/comparendos api.verifik.co/v2/co/simit/comparendos https://api.verifik.co/v2/co/simit/comparendos GET v2/co/simit/comparendos GET /v2/co/simit/comparendos | [SIMIT - Fines](/vehicle-validation/colombia/simit-fines) |
-| `v2/co/simit/consultar` | v2 co simit consultar co/simit/consultar /co/simit/consultar api/co/simit/consultar /api/co/simit/consultar api co simit consultar simit/consultar /simit/consultar api.verifik.co/v2/co/simit/consultar https://api.verifik.co/v2/co/simit/consultar GET v2/co/simit/consultar GET /v2/co/simit/consultar | [SIMIT - General query by identification document](/vehicle-validation/colombia/general-query-of-simit-by-identification-document) |
-| `v2/co/simit/consultar/placa` | v2 co simit consultar placa co/simit/consultar/placa /co/simit/consultar/placa api/co/simit/consultar/placa /api/co/simit/consultar/placa api co simit consultar placa simit/consultar/placa /simit/consultar/placa consultar/placa /consultar/placa api.verifik.co/v2/co/simit/consultar/placa https://api.verifik.co/v2/co/simit/consultar/placa GET v2/co/simit/consultar/placa GET /v2/co/simit/consultar/placa | [SIMIT - General query by plate number](/vehicle-validation/colombia/general-query-of-simit-by-license-plate) |
+| `v2/co/simit/consultar` | v2 co simit consultar co/simit/consultar /co/simit/consultar api/co/simit/consultar /api/co/simit/consultar api co simit consultar simit/consultar /simit/consultar api.verifik.co/v2/co/simit/consultar https://api.verifik.co/v2/co/simit/consultar GET v2/co/simit/consultar GET /v2/co/simit/consultar | [SIMIT - Consultation](/vehicle-validation/colombia/simit-consultation) |
+| `v2/co/simit/consultar/placa` | v2 co simit consultar placa co/simit/consultar/placa /co/simit/consultar/placa api/co/simit/consultar/placa /api/co/simit/consultar/placa api co simit consultar placa simit/consultar/placa /simit/consultar/placa consultar/placa /consultar/placa api.verifik.co/v2/co/simit/consultar/placa https://api.verifik.co/v2/co/simit/consultar/placa GET v2/co/simit/consultar/placa GET /v2/co/simit/consultar/placa | [SIMIT - General query by plate number](/vehicle-validation/colombia/simit-general-query-by-plate) |
 | `v2/co/simit/resoluciones` | v2 co simit resoluciones co/simit/resoluciones /co/simit/resoluciones api/co/simit/resoluciones /api/co/simit/resoluciones api co simit resoluciones simit/resoluciones /simit/resoluciones api.verifik.co/v2/co/simit/resoluciones https://api.verifik.co/v2/co/simit/resoluciones GET v2/co/simit/resoluciones GET /v2/co/simit/resoluciones | [SIMIT - Resolutions](/vehicle-validation/colombia/simit-resolutions) |
 | `v2/co/simit/suspensiones` | v2 co simit suspensiones co/simit/suspensiones /co/simit/suspensiones api/co/simit/suspensiones /api/co/simit/suspensiones api co simit suspensiones simit/suspensiones /simit/suspensiones api.verifik.co/v2/co/simit/suspensiones https://api.verifik.co/v2/co/simit/suspensiones GET v2/co/simit/suspensiones GET /v2/co/simit/suspensiones | [SIMIT - License suspensions](/vehicle-validation/colombia/simit-suspensiones) |
 | `v2/co/sisconmp/trainings` | v2 co sisconmp trainings co/sisconmp/trainings /co/sisconmp/trainings api/co/sisconmp/trainings /api/co/sisconmp/trainings api co sisconmp trainings sisconmp/trainings /sisconmp/trainings api.verifik.co/v2/co/sisconmp/trainings https://api.verifik.co/v2/co/sisconmp/trainings GET v2/co/sisconmp/trainings GET /v2/co/sisconmp/trainings | [SISCONMP Training Records](/vehicle-validation/colombia/sisconmp-trainings) |
@@ -6575,7 +6587,7 @@ _Last regenerated: 2026-12-09T18:22:06.084Z_
 
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
-| `v2/ec/cedula` | v2 ec cedula ec/cedula /ec/cedula api/ec/cedula /api/ec/cedula api ec cedula api.verifik.co/v2/ec/cedula https://api.verifik.co/v2/ec/cedula GET v2/ec/cedula GET /v2/ec/cedula | [Ecuadorian Citizen](/identity-validation/ecuador) |
+| `v2/ec/cedula` | v2 ec cedula ec/cedula /ec/cedula api/ec/cedula /api/ec/cedula api ec cedula api.verifik.co/v2/ec/cedula https://api.verifik.co/v2/ec/cedula GET v2/ec/cedula GET /v2/ec/cedula | [Ecuadorian Citizen](/identity/ecuador) |
 | `v2/ec/politically-exposed-persons` | v2 ec politically-exposed-persons ec/politically-exposed-persons /ec/politically-exposed-persons api/ec/politically-exposed-persons /api/ec/politically-exposed-persons api ec politically-exposed-persons api.verifik.co/v2/ec/politically-exposed-persons https://api.verifik.co/v2/ec/politically-exposed-persons GET v2/ec/politically-exposed-persons GET /v2/ec/politically-exposed-persons | [Ecuador — Politically Exposed Persons (PEP)](/background-check/ecuador-politically-exposed-persons) |
 | `v2/ec/vehiculo/placa/multas` | v2 ec vehiculo placa multas ec/vehiculo/placa/multas /ec/vehiculo/placa/multas api/ec/vehiculo/placa/multas /api/ec/vehiculo/placa/multas api ec vehiculo placa multas vehiculo/placa/multas /vehiculo/placa/multas placa/multas /placa/multas api.verifik.co/v2/ec/vehiculo/placa/multas https://api.verifik.co/v2/ec/vehiculo/placa/multas GET v2/ec/vehiculo/placa/multas GET /v2/ec/vehiculo/placa/multas | [\U0001F1EA\U0001F1E8 Ecuador - Vehicle Fines](/vehicle-validation/ecuador) |
 | `v2/ec/votacion` | v2 ec votacion ec/votacion /ec/votacion api/ec/votacion /api/ec/votacion api ec votacion api.verifik.co/v2/ec/votacion https://api.verifik.co/v2/ec/votacion GET v2/ec/votacion GET /v2/ec/votacion | [Ecuador — Voting location](/identity/ecuador/votacion) |
@@ -6592,7 +6604,7 @@ _Last regenerated: 2026-12-09T18:22:06.084Z_
 
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
-| `v2/es/cedula` | v2 es cedula es/cedula /es/cedula api/es/cedula /api/es/cedula api es cedula api.verifik.co/v2/es/cedula https://api.verifik.co/v2/es/cedula GET v2/es/cedula GET /v2/es/cedula | [Spanish Citizen](/identity-validation/spain-citizen) |
+| `v2/es/cedula` | v2 es cedula es/cedula /es/cedula api/es/cedula /api/es/cedula api es cedula api.verifik.co/v2/es/cedula https://api.verifik.co/v2/es/cedula GET v2/es/cedula GET /v2/es/cedula | [Spanish Citizen](/identity/spain-citizen) |
 | `v2/es/company` | v2 es company es/company /es/company api/es/company /api/es/company api es company api.verifik.co/v2/es/company https://api.verifik.co/v2/es/company GET v2/es/company GET /v2/es/company | [Spanish Business Verification](/business-validation/spain) |
 | `v2/es/politically-exposed-persons` | v2 es politically-exposed-persons es/politically-exposed-persons /es/politically-exposed-persons api/es/politically-exposed-persons /api/es/politically-exposed-persons api es politically-exposed-persons api.verifik.co/v2/es/politically-exposed-persons https://api.verifik.co/v2/es/politically-exposed-persons GET v2/es/politically-exposed-persons GET /v2/es/politically-exposed-persons | [Spain — Politically Exposed Persons (PEP)](/background-check/spain-politically-exposed-persons) |
 | `v2/es/tax-id/validate` | v2 es tax-id validate es/tax-id/validate /es/tax-id/validate api/es/tax-id/validate /api/es/tax-id/validate api es tax-id validate tax-id/validate /tax-id/validate api.verifik.co/v2/es/tax-id/validate https://api.verifik.co/v2/es/tax-id/validate GET v2/es/tax-id/validate GET /v2/es/tax-id/validate | [Spain — Tax ID Validation (NIF / NIE / CIF)](/business-validation/spain-tax-id-validation) |
@@ -6623,7 +6635,7 @@ _Last regenerated: 2026-12-09T18:22:06.084Z_
 
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
-| `v2/gt/cedula` | v2 gt cedula gt/cedula /gt/cedula api/gt/cedula /api/gt/cedula api gt cedula api.verifik.co/v2/gt/cedula https://api.verifik.co/v2/gt/cedula GET v2/gt/cedula GET /v2/gt/cedula | [Guatemalan Citizen](/identity-validation/guatemala) |
+| `v2/gt/cedula` | v2 gt cedula gt/cedula /gt/cedula api/gt/cedula /api/gt/cedula api gt cedula api.verifik.co/v2/gt/cedula https://api.verifik.co/v2/gt/cedula GET v2/gt/cedula GET /v2/gt/cedula | [Guatemalan Citizen](/identity/guatemala) |
 | `v2/gt/cedula/extra` | v2 gt cedula extra gt/cedula/extra /gt/cedula/extra api/gt/cedula/extra /api/gt/cedula/extra api gt cedula extra cedula/extra /cedula/extra api.verifik.co/v2/gt/cedula/extra https://api.verifik.co/v2/gt/cedula/extra GET v2/gt/cedula/extra GET /v2/gt/cedula/extra | [Guatemala Extra](/identity/guatemala-extra) |
 | `v2/gt/politically-exposed-persons` | v2 gt politically-exposed-persons gt/politically-exposed-persons /gt/politically-exposed-persons api/gt/politically-exposed-persons /api/gt/politically-exposed-persons api gt politically-exposed-persons api.verifik.co/v2/gt/politically-exposed-persons https://api.verifik.co/v2/gt/politically-exposed-persons GET v2/gt/politically-exposed-persons GET /v2/gt/politically-exposed-persons | [Guatemala — Politically Exposed Persons (PEP)](/background-check/guatemala-politically-exposed-persons) |
 
@@ -6666,7 +6678,7 @@ _Last regenerated: 2026-12-09T18:22:06.084Z_
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
 | `v2/mx/cedula-profesional` | v2 mx cedula-profesional mx/cedula-profesional /mx/cedula-profesional api/mx/cedula-profesional /api/mx/cedula-profesional api mx cedula-profesional api.verifik.co/v2/mx/cedula-profesional https://api.verifik.co/v2/mx/cedula-profesional GET v2/mx/cedula-profesional GET /v2/mx/cedula-profesional | [Mexico — Professional License](/identity/mexico-cedula-profesional) |
-| `v2/mx/company` | v2 mx company mx/company /mx/company api/mx/company /api/mx/company api mx company api.verifik.co/v2/mx/company https://api.verifik.co/v2/mx/company GET v2/mx/company GET /v2/mx/company | [Mexico - Mexican Business Verification](/business-validation/mexican-companies) |
+| `v2/mx/company` | v2 mx company mx/company /mx/company api/mx/company /api/mx/company api mx company api.verifik.co/v2/mx/company https://api.verifik.co/v2/mx/company GET v2/mx/company GET /v2/mx/company | [Mexico - Mexican Business Verification](/business-validation/mexico) |
 | `v2/mx/curp` | v2 mx curp mx/curp /mx/curp api/mx/curp /api/mx/curp api mx curp api.verifik.co/v2/mx/curp https://api.verifik.co/v2/mx/curp GET v2/mx/curp GET /v2/mx/curp | [Mexico — CURP](/identity/mexico) |
 | `v2/mx/health-worker` | v2 mx health-worker mx/health-worker /mx/health-worker api/mx/health-worker /api/mx/health-worker api mx health-worker api.verifik.co/v2/mx/health-worker https://api.verifik.co/v2/mx/health-worker GET v2/mx/health-worker GET /v2/mx/health-worker | [Mexico — Health Worker License](/identity/mexico-health-worker) |
 | `v2/mx/ine` | v2 mx ine mx/ine /mx/ine api/mx/ine /api/mx/ine api mx ine api.verifik.co/v2/mx/ine https://api.verifik.co/v2/mx/ine GET v2/mx/ine GET /v2/mx/ine | [Mexico INE Verification API (lista nominal)](/identity/mexico-ine) |
@@ -6719,7 +6731,7 @@ _Last regenerated: 2026-12-09T18:22:06.084Z_
 | `v2/pe/vehiculo/inspeccion-tecnica` | v2 pe vehiculo inspeccion-tecnica pe/vehiculo/inspeccion-tecnica /pe/vehiculo/inspeccion-tecnica api/pe/vehiculo/inspeccion-tecnica /api/pe/vehiculo/inspeccion-tecnica api pe vehiculo inspeccion-tecnica vehiculo/inspeccion-tecnica /vehiculo/inspeccion-tecnica api.verifik.co/v2/pe/vehiculo/inspeccion-tecnica https://api.verifik.co/v2/pe/vehiculo/inspeccion-tecnica GET v2/pe/vehiculo/inspeccion-tecnica GET /v2/pe/vehiculo/inspeccion-tecnica | [Peru - Vehicle Technical Inspection (CITV)](/vehicle-validation/peru/inspeccion-tecnica) |
 | `v2/pe/vehiculo/placa` | v2 pe vehiculo placa pe/vehiculo/placa /pe/vehiculo/placa api/pe/vehiculo/placa /api/pe/vehiculo/placa api pe vehiculo placa vehiculo/placa /vehiculo/placa api.verifik.co/v2/pe/vehiculo/placa https://api.verifik.co/v2/pe/vehiculo/placa GET v2/pe/vehiculo/placa GET /v2/pe/vehiculo/placa | [Peru - Vehicle Information](/vehicle-validation/peru/vehicle-information) |
 | `v2/pe/vehiculo/setare-arequipa` | v2 pe vehiculo setare-arequipa pe/vehiculo/setare-arequipa /pe/vehiculo/setare-arequipa api/pe/vehiculo/setare-arequipa /api/pe/vehiculo/setare-arequipa api pe vehiculo setare-arequipa vehiculo/setare-arequipa /vehiculo/setare-arequipa api.verifik.co/v2/pe/vehiculo/setare-arequipa https://api.verifik.co/v2/pe/vehiculo/setare-arequipa GET v2/pe/vehiculo/setare-arequipa GET /v2/pe/vehiculo/setare-arequipa | [Peru - SETARE Arequipa Taxi Permit](/vehicle-validation/peru/setare-arequipa) |
-| `v2/pe/vehiculo/soat` | v2 pe vehiculo soat pe/vehiculo/soat /pe/vehiculo/soat api/pe/vehiculo/soat /api/pe/vehiculo/soat api pe vehiculo soat vehiculo/soat /vehiculo/soat api.verifik.co/v2/pe/vehiculo/soat https://api.verifik.co/v2/pe/vehiculo/soat GET v2/pe/vehiculo/soat GET /v2/pe/vehiculo/soat | [Peru - Vehicle Insurance](/vehicle-validation/peru/peruvian-vehicle-insurance) |
+| `v2/pe/vehiculo/soat` | v2 pe vehiculo soat pe/vehiculo/soat /pe/vehiculo/soat api/pe/vehiculo/soat /api/pe/vehiculo/soat api pe vehiculo soat vehiculo/soat /vehiculo/soat api.verifik.co/v2/pe/vehiculo/soat https://api.verifik.co/v2/pe/vehiculo/soat GET v2/pe/vehiculo/soat GET /v2/pe/vehiculo/soat | [Peru - Vehicle Insurance](/vehicle-validation/peru/vehicle-insurance) |
 
 ## Poland
 
@@ -6799,7 +6811,7 @@ _Last regenerated: 2026-12-09T18:22:06.084Z_
 
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
-| `v2/uy/cedula` | v2 uy cedula uy/cedula /uy/cedula api/uy/cedula /api/uy/cedula api uy cedula api.verifik.co/v2/uy/cedula https://api.verifik.co/v2/uy/cedula GET v2/uy/cedula GET /v2/uy/cedula | [Uruguayan Citizen](/identity-validation/uruguay-citizen) |
+| `v2/uy/cedula` | v2 uy cedula uy/cedula /uy/cedula api/uy/cedula /api/uy/cedula api uy cedula api.verifik.co/v2/uy/cedula https://api.verifik.co/v2/uy/cedula GET v2/uy/cedula GET /v2/uy/cedula | [Uruguayan Citizen](/identity/uruguay) |
 | `v2/uy/company` | v2 uy company uy/company /uy/company api/uy/company /api/uy/company api uy company api.verifik.co/v2/uy/company https://api.verifik.co/v2/uy/company GET v2/uy/company GET /v2/uy/company | [Uruguay — Business & Corporate Registry Lookup (KYB)](/business-validation/uruguay-company-lookup) |
 | `v2/uy/politically-exposed-persons` | v2 uy politically-exposed-persons uy/politically-exposed-persons /uy/politically-exposed-persons api/uy/politically-exposed-persons /api/uy/politically-exposed-persons api uy politically-exposed-persons api.verifik.co/v2/uy/politically-exposed-persons https://api.verifik.co/v2/uy/politically-exposed-persons GET v2/uy/politically-exposed-persons GET /v2/uy/politically-exposed-persons | [Uruguay — Politically Exposed Persons (PEP)](/background-check/uruguay-politically-exposed-persons) |
 
@@ -6979,7 +6991,7 @@ _Last regenerated: 2026-12-09T18:22:06.084Z_
 
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
-| `v2/clients/me` | v2 clients me clients/me /clients/me api/clients/me /api/clients/me api clients me api.verifik.co/v2/clients/me https://api.verifik.co/v2/clients/me GET v2/clients/me GET /v2/clients/me | [Account Information](/accounts/clients/account-information) |
+| `v2/clients/me` | v2 clients me clients/me /clients/me api/clients/me /api/clients/me api clients me api.verifik.co/v2/clients/me https://api.verifik.co/v2/clients/me GET v2/clients/me GET /v2/clients/me | [Account Information](/clients/account-information) |
 
 ## Communication
 
@@ -7050,6 +7062,12 @@ _Last regenerated: 2026-12-09T18:22:06.084Z_
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
 | `v2/dea` | v2 dea dea /dea api/dea /api/dea api dea api.verifik.co/v2/dea https://api.verifik.co/v2/dea GET v2/dea GET /v2/dea | [DEA Background Check](/background-check/international/dea-background-check) |
+
+## Document Liveness
+
+| Endpoint | Aliases | Page |
+| --- | --- | --- |
+| `v2/document-liveness` | v2 document-liveness document-liveness /document-liveness api/document-liveness /api/document-liveness api document-liveness api.verifik.co/v2/document-liveness https://api.verifik.co/v2/document-liveness GET v2/document-liveness GET /v2/document-liveness | [Create a Document Liveness Validation](/resources/create-a-document-liveness) |
 
 ## Document Validations
 
@@ -7618,7 +7636,7 @@ _Last regenerated: 2026-12-09T18:22:06.084Z_
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
 | `v2/projects/{id}/data-retention` | v2/projects/data-retention /v2/projects/data-retention v2 projects data-retention projects/data-retention /projects/data-retention api/projects/data-retention /api/projects/data-retention api projects data-retention | [Update Project Retention Policy](/resources/data-retention/update-project-retention-policy) |
-| `v2/projects/email-login` | v2 projects email-login projects/email-login /projects/email-login api/projects/email-login /api/projects/email-login api projects email-login api.verifik.co/v2/projects/email-login https://api.verifik.co/v2/projects/email-login GET v2/projects/email-login GET /v2/projects/email-login | [API Key Access via Email](/accounts/authentication/api-key-access-via-email) |
+| `v2/projects/email-login` | v2 projects email-login projects/email-login /projects/email-login api/projects/email-login /api/projects/email-login api projects email-login api.verifik.co/v2/projects/email-login https://api.verifik.co/v2/projects/email-login GET v2/projects/email-login GET /v2/projects/email-login | [API Key Access via Email](/authentication/api-key-access-via-email) |
 | `v2/projects/phone-login` | v2 projects phone-login projects/phone-login /projects/phone-login api/projects/phone-login /api/projects/phone-login api projects phone-login api.verifik.co/v2/projects/phone-login https://api.verifik.co/v2/projects/phone-login GET v2/projects/phone-login GET /v2/projects/phone-login | [API Key Access via Phone](/authentication/api-key-access-via-phone) |
 
 ## Qatar Natc Sanctions
@@ -7899,6 +7917,6 @@ _Last regenerated: 2026-12-09T18:22:06.084Z_
 | `v3/pe/company` | v3 pe company pe/company /pe/company api/pe/company /api/pe/company api pe company api.verifik.co/v3/pe/company https://api.verifik.co/v3/pe/company GET v3/pe/company GET /v3/pe/company | [Peruvian Business Verification](/business-validation/peru) |
 | `v3/pe/vehiculo/placa` | v3 pe vehiculo placa pe/vehiculo/placa /pe/vehiculo/placa api/pe/vehiculo/placa /api/pe/vehiculo/placa api pe vehiculo placa vehiculo/placa /vehiculo/placa api.verifik.co/v3/pe/vehiculo/placa https://api.verifik.co/v3/pe/vehiculo/placa GET v3/pe/vehiculo/placa GET /v3/pe/vehiculo/placa | [Peru - Vehicle Information](/vehicle-validation/peru/vehicle-v3) |
 | `v3/project-flows/{id}` | v3/project-flows /v3/project-flows v3 project-flows project-flows /project-flows api/project-flows /api/project-flows api project-flows | [Delete Project Flow](/resources/project-flows/project-flows-delete) |
-| `v3/projects` | v3 projects projects /projects api/projects /api/projects api projects api.verifik.co/v3/projects https://api.verifik.co/v3/projects GET v3/projects GET /v3/projects | [Create Project](/api/projects/projects-create) |
+| `v3/projects` | v3 projects projects /projects api/projects /api/projects api projects api.verifik.co/v3/projects https://api.verifik.co/v3/projects GET v3/projects GET /v3/projects | [Create Project](/resources/projects/projects-create) |
 | `v3/projects/{id}` | v3/projects /v3/projects v3 projects projects /projects api/projects /api/projects api projects | [Delete Project](/resources/projects/projects-delete) |
 

@@ -18,6 +18,7 @@ const ROOT = path.join(__dirname, "..");
 const INVENTORY_PATH = path.join(ROOT, "internal", "docs-i18n-inventory.json");
 const DOCS_ROOT = path.join(ROOT, "docs");
 const OUT_PATH = path.join(DOCS_ROOT, "reference", "endpoint-doc-index.md");
+const LOCALIZED_DOC_DIRS = ["docs-es", "docs-fr", "docs-ja", "docs-ko", "docs-pt", "docs-zh"];
 const SYNONYMS_PATH = path.join(ROOT, "internal", "search-synonyms.json");
 
 const COUNTRY_SEGMENTS = new Map([
@@ -188,7 +189,18 @@ const main = () => {
 
 	if (!fs.existsSync(path.dirname(OUT_PATH))) fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
 	fs.writeFileSync(OUT_PATH, md, "utf8");
-	console.log(`Wrote ${path.relative(ROOT, OUT_PATH)} with ${sortedGroups.reduce((n, g) => n + g.rows.length, 0)} rows in ${sortedGroups.length} groups`);
+	const totalRows = sortedGroups.reduce((n, g) => n + g.rows.length, 0);
+	let syncedLocales = 0;
+	for (const localeDir of LOCALIZED_DOC_DIRS) {
+		const localeOut = path.join(ROOT, localeDir, "reference", "endpoint-doc-index.md");
+		if (fs.existsSync(path.dirname(localeOut))) {
+			fs.writeFileSync(localeOut, md, "utf8");
+			syncedLocales += 1;
+		}
+	}
+	console.log(
+		`Wrote ${path.relative(ROOT, OUT_PATH)} (synced ${syncedLocales} localized copies) with ${totalRows} rows in ${sortedGroups.length} groups`
+	);
 };
 
 main();

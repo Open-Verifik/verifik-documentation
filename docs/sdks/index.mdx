@@ -1,0 +1,231 @@
+---
+id: index
+title: SDKs & Integration Methods
+description: Choose the right way to integrate Verifik—Hosted Web Redirect & Iframe flows, Self-Hosted REST APIs, Biometrics capture patterns, SmartAccess OIDC/Passkeys, or Verifik MCP.
+slug: /sdks
+keywords:
+  - verifik sdk
+  - rest api integration
+  - smartenroll iframe
+  - smartaccess oidc
+  - biometrics capture
+  - verifik mcp package
+---
+
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+import { Card } from "@site/src/components/Card";
+import { KeyRound, Smartphone } from "lucide-react";
+
+# SDKs & Integration Methods
+
+Verifik is engineered so you never get locked into a bloated proprietary SDK. Choose between **hosted no-code flows**, **standard REST APIs** across any language, **standards-based OIDC / WebAuthn**, or **native AI agent integration via `@verifik/mcp`**.
+
+## Integration Comparison Matrix
+
+| Integration Method | Best For | Effort | Frontend Required | Key Docs |
+| :--- | :--- | :--- | :--- | :--- |
+| **Hosted Web Redirect / Iframe** | Fastest KYC/KYB onboarding (`SmartEnroll`) & passwordless login (`SmartAccess`) | Minutes | Redirect link or `<iframe>` | [SmartEnroll](/smartenroll/), [SmartAccess](/smartaccess/) |
+| **Self-Hosted REST APIs** | Full UX control over 240+ ID, KYB, Vehicle, Liveness & Background checks | Hours | Custom or backend-only | [API Reference](/api-reference/overview/) |
+| **Biometrics Web / Mobile Capture** | Custom camera capture for Face PAD (`iBeta L2`) & Document Liveness | 1–2 days | WebRTC / iOS / Android camera | [Face Image Requirements](/biometrics/face-image-requirements/), [Document Liveness](/resources/document-liveness/) |
+| **SmartAccess OIDC & Passkeys** | Drop-in auth with standard OAuth 2.0 / OIDC, PKCE (`S256`), Passkeys & TOTP | Hours | Any OIDC client library | [OIDC & JWKS](/access/oidc-and-jwks/), [Passkeys & MFA](/access/passkeys-magic-links-mfa/) |
+| **Verifik MCP (`@verifik/mcp`)** | Autonomous discovery & integration in Cursor, Claude Code, VS Code, Codex | 2 minutes | None (Agent-driven) | [AI & MCP](/ai/mcp/), [Agent Skills](/ai/skills/) |
+
+---
+
+## 1. Hosted Web Flows (Redirect & Iframe)
+
+Launch a complete verification or authentication journey without building camera overlays, OTP retry logic, or document cropping UI.
+
+- **SmartEnroll** handles signup forms, email/SMS/WhatsApp OTP, ID scanning, Document Liveness, Face Liveness, and registry checks, then redirects back to your `redirectUrl` and fires signed webhooks to your backend.
+- **SmartAccess** delivers hosted passwordless authentication with Passkeys, Magic Links, TOTP MFA, and biometric step-up.
+- **Companion APIs** let you pre-create sessions and inspect verification results server-side: see [SmartEnroll API Companion](/smartenroll/api-companion/).
+
+```html
+<!-- Embed a hosted SmartEnroll or SmartAccess flow with camera permissions -->
+<iframe
+  src="https://access.verifik.co/sign-in/YOUR_PROJECT_ID"
+  allow="camera; microphone; publickey-credentials-get"
+  style="width: 100%; min-height: 680px; border: 0; border-radius: 14px;"
+  title="Verifik Verification Flow"
+></iframe>
+```
+
+:::info Keep tokens server-side
+Hosted project URLs use public project identifiers. Never expose your `VERIFIK_TOKEN` or `VERIFIK_API_TOKEN` JWT in browser JavaScript or mobile app binaries.
+:::
+
+---
+
+## 2. Self-Hosted REST APIs
+
+All Verifik endpoints live under `https://api.verifik.co/v2/` and authenticate with a standard `Authorization: Bearer <VERIFIK_TOKEN>` header. Use the native HTTP client in your stack—no heavy wrapper library required.
+
+<Tabs>
+  <TabItem value="node" label="Node.js (fetch)" default>
+
+```javascript
+export async function verifikGet(path, params = {}) {
+  const url = new URL(path, "https://api.verifik.co");
+  for (const [k, v] of Object.entries(params)) {
+    url.searchParams.set(k, String(v));
+  }
+
+  const res = await fetch(url, {
+    headers: {
+      Accept: "application/json",
+      Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
+    },
+    signal: AbortSignal.timeout(25_000),
+  });
+
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(`Verifik ${res.status}: ${err.code || "ERROR"} - ${err.message || res.statusText}`);
+  }
+  return res.json();
+}
+
+// Example: Colombia Cédula verification
+const person = await verifikGet("/v2/co/cedula", {
+  documentType: "CC",
+  documentNumber: "1121329662",
+});
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python (requests)">
+
+```python
+import os
+import requests
+
+SESSION = requests.Session()
+SESSION.headers.update({
+    "Accept": "application/json",
+    "Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}",
+})
+
+def verifik_get(path: str, params: dict) -> dict:
+    resp = SESSION.get(f"https://api.verifik.co{path}", params=params, timeout=25)
+    resp.raise_for_status()
+    return resp.json()
+
+person = verifik_get("/v2/co/cedula", {"documentType": "CC", "documentNumber": "1121329662"})
+```
+
+  </TabItem>
+  <TabItem value="go" label="Go (net/http)">
+
+```go
+req, err := http.NewRequest("GET", "https://api.verifik.co/v2/co/cedula?documentType=CC&documentNumber=1121329662", nil)
+if err != nil {
+	return err
+}
+req.Header.Set("Accept", "application/json")
+req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
+
+client := &http.Client{Timeout: 25 * time.Second}
+resp, err := client.Do(req)
+```
+
+  </TabItem>
+  <TabItem value="php" label="PHP (cURL)">
+
+```php
+<?php
+$ch = curl_init("https://api.verifik.co/v2/co/cedula?documentType=CC&documentNumber=1121329662");
+curl_setopt_array($ch, [
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_TIMEOUT => 25,
+    CURLOPT_HTTPHEADER => [
+        "Accept: application/json",
+        "Authorization: Bearer " . getenv("VERIFIK_TOKEN"),
+    ],
+]);
+$result = json_decode(curl_exec($ch), true);
+curl_close($ch);
+```
+
+  </TabItem>
+</Tabs>
+
+---
+
+## 3. Biometrics Web & Mobile Capture Patterns
+
+When building a custom camera UI on Web (WebRTC `getUserMedia`), iOS (`AVFoundation`), or Android (`CameraX`) to feed Verifik's biometric and document anti-spoofing APIs:
+
+### Face Liveness & Comparison (`POST /v2/face-recognition/liveness`)
+- **Single-frame iBeta Level 2 PAD**—no awkward head-turn or blink challenges required.
+- Capture a well-lit portrait with a face bounding box of at least **`224×224` px**, at least **`25` px** border padding, **`≥ 80` px** inter-pupillary distance, and **`±30°`** max pitch/yaw.
+- Pass `os: "IOS" | "ANDROID" | "DESKTOP"` accurately so quality thresholds match the capture platform.
+- Review rejection reason codes and user guidance in [Face Image Requirements](/biometrics/face-image-requirements/).
+
+### Document Liveness (`POST /v2/document-liveness`)
+- Capture the full ID card on a matte, high-contrast surface without harsh flash glare.
+- Send raw Base64, `data:image/...;base64,...`, or an allowlisted Verifik HTTPS URL (`JPEG`, `PNG`, `WebP`, `HEIC`, max **`8 MB`**).
+- Tune independent `SOFT` / `REGULAR` / `HARD` calibrations per check—test interactively in the [Document Liveness Simulator](/demos/).
+
+---
+
+## 4. SmartAccess Standards-Based Auth (OIDC & Passkeys)
+
+Because SmartAccess implements standard **OAuth 2.0 / OpenID Connect** with rotating **ES256 JWKS**, you can plug in any off-the-shelf OIDC library (`next-auth`, `openid-client`, `passport-openidconnect`, `AppAuth` for iOS/Android):
+
+- **Discovery endpoint**: `/.well-known/openid-configuration`
+- **Public signing keys**: `/.well-known/jwks.json`
+- **Security**: Authorization Code + PKCE (`S256`), refresh token rotation with reuse detection, FIDO2/WebAuthn Passkeys (`acr: "aal2"`), and HMAC-SHA256 signed `auth.*` webhooks.
+
+<div className="row" style={{ rowGap: "1rem", marginTop: "1rem", marginBottom: "1.5rem" }}>
+  <div className="col col--6">
+    <Card
+      eyebrow="Standards Auth"
+      icon={<KeyRound size={20} />}
+      title="OIDC Provider & ES256 JWKS"
+      description="Configure Authorization Code + PKCE, verify ID tokens with rotating JWKS, and rotate refresh tokens safely."
+      link="/access/oidc-and-jwks/"
+      cta="Read OIDC guide"
+    />
+  </div>
+  <div className="col col--6">
+    <Card
+      eyebrow="MFA & Passwordless"
+      icon={<Smartphone size={20} />}
+      title="Passkeys, Magic Links & TOTP"
+      description="Add hardware-backed WebAuthn Passkeys, single-use magic links, and RFC 6238 authenticator MFA."
+      link="/access/passkeys-magic-links-mfa/"
+      cta="Read Passkeys guide"
+    />
+  </div>
+</div>
+
+---
+
+## 5. AI Agents & `@verifik/mcp`
+
+Equip Cursor, Claude Code, VS Code Copilot, or OpenAI Codex with live, schema-accurate Verifik tools via our official MCP server and npm package:
+
+<Tabs>
+  <TabItem value="hosted-mcp" label="Hosted MCP (HTTP)" default>
+
+```bash
+# Claude Code — Streamable HTTP transport
+claude mcp add --transport http verifik https://mcp.verifik.co/mcp \
+  --header "Authorization: Bearer $VERIFIK_API_TOKEN"
+```
+
+  </TabItem>
+  <TabItem value="local-mcp" label="Local CLI (@verifik/mcp)">
+
+```bash
+# Local stdio transport via npx
+VERIFIK_API_TOKEN="YOUR_TOKEN" npx -y @verifik/mcp
+```
+
+  </TabItem>
+</Tabs>
+
+- **Full MCP Guide**: [AI & MCP Setup](/ai/mcp/)
+- **Modular Agent Skills**: [Agent Skills](/ai/skills/) · <a href="/skill.md" target="_blank" rel="noreferrer">Raw `skill.md` ↗</a>
+- **Machine-Readable Docs**: <a href="/llms.txt" target="_blank" rel="noreferrer">`llms.txt` ↗</a> · <a href="/openapi.json" target="_blank" rel="noreferrer">`openapi.json` ↗</a>

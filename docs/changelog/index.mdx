@@ -1,0 +1,117 @@
+---
+id: index
+title: API & MCP Changelog
+description: Release timeline for Verifik APIs, Document Liveness, Biometrics, SmartReports, SmartAccess OIDC/Passkeys, Verifik MCP, and global country coverage.
+slug: /changelog
+keywords:
+  - verifik changelog
+  - api updates
+  - mcp releases
+  - document liveness updates
+  - smartreports changelog
+---
+
+export const Tag = ({ kind, children }) => {
+  const palettes = {
+    api: { accent: "#3b82f6", bg: "rgba(59, 130, 246, 0.14)", border: "rgba(59, 130, 246, 0.34)" },
+    biometrics: { accent: "#10b981", bg: "rgba(16, 185, 129, 0.14)", border: "rgba(16, 185, 129, 0.34)" },
+    liveness: { accent: "#8b5cf6", bg: "rgba(139, 92, 246, 0.15)", border: "rgba(139, 92, 246, 0.36)" },
+    mcp: { accent: "#f59e0b", bg: "rgba(245, 158, 11, 0.14)", border: "rgba(245, 158, 11, 0.36)" },
+    coverage: { accent: "#0ea5e9", bg: "rgba(14, 165, 233, 0.14)", border: "rgba(14, 165, 233, 0.34)" },
+  };
+  const p = palettes[kind] || palettes.api;
+  return (
+    <span
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        padding: "0.14rem 0.55rem",
+        marginRight: "0.4rem",
+        marginBottom: "0.35rem",
+        borderRadius: "999px",
+        border: `1px solid ${p.border}`,
+        background: p.bg,
+        color: `color-mix(in srgb, ${p.accent} 70%, var(--ifm-heading-color))`,
+        fontSize: "0.72rem",
+        fontWeight: 750,
+        letterSpacing: "0.03em",
+        textTransform: "uppercase",
+        verticalAlign: "middle",
+      }}
+    >
+      {children}
+    </span>
+  );
+};
+
+# API & MCP Changelog
+
+Track new verification endpoints, biometric anti-spoofing upgrades, SmartReports orchestration features, and AI agent tooling shipped across the Verifik platform.
+
+---
+
+## December 2026 — Agent-Native Docs, Skills & Interactive Calibration Lab
+
+<Tag kind="mcp">MCP</Tag>
+<Tag kind="liveness">Document Liveness</Tag>
+<Tag kind="api">API</Tag>
+
+- **Agent-Native Documentation Infrastructure**: Published <a href="/skill.md" target="_blank" rel="noreferrer">`skill.md`</a>, <a href="/llms.txt" target="_blank" rel="noreferrer">`llms.txt`</a>, <a href="/openapi.json" target="_blank" rel="noreferrer">`openapi.json`</a>, and modular [Agent Skills](/ai/skills/) so AI coding agents can read clean Markdown mirrors and exact endpoint schemas without HTML noise.
+- **Interactive Document Liveness Simulator**: Added the browser-based [Document Liveness Calibration Lab](/demos/) to test `SOFT` / `REGULAR` / `HARD` thresholds and `$0.00` AI forensic responses before sending live requests.
+- **Country-Scoped MCP Prompts**: Added 1-click country-scoped MCP prompt copy buttons across all 51 countries and 2 regional/global scopes in [SmartCheck](/smartcheck/).
+
+---
+
+## December 2026 — Document Liveness v2 & Free AI Forensic Analysis
+
+<Tag kind="liveness">Document Liveness</Tag>
+<Tag kind="biometrics">Biometrics</Tag>
+<Tag kind="api">API</Tag>
+
+- **Four Independent Anti-Spoofing Pipelines**: Launched `POST /v2/document-liveness` covering **Screen Replay**, **Printed Copy**, **Portrait Substitution**, and **Digital Manipulation** in a single request ([Create a Document Liveness Validation](/resources/create-a-document-liveness/)).
+- **Per-Pipeline Calibration (`SOFT` / `REGULAR` / `HARD`)**: Configure independent thresholds (`0.35` / `0.50` / `0.70`) per check, plus advisory crop and grayscale warning controls (`ignoreDocumentCroppedValidation`, `ignoreColourLessValidation`).
+- **`includeForensicReport` at `$0.00` Extra Cost**: Opt in to structured AI `forensicAnalysis` (`summary`, `suspiciousRegions`, `visualIndicators`, `recommendation`) included at no additional pipeline charge.
+- **Zero-Charge Failure Guarantee**: `4xx` validation errors, `503` transient errors, and timeouts are never saved or billed.
+
+---
+
+## November 2026 — SmartReports Headless Run API & Puppeteer PDF Engine
+
+<Tag kind="api">API</Tag>
+<Tag kind="coverage">Country Coverage</Tag>
+
+- **All-in-One Headless Execution (`POST /v2/smart-reports/run`)**: Execute multi-step verification presets (`systemKey` or `batchConfigurationId`), compute `verificationScore`, render HTML/PDF dossiers via Puppeteer or PDFKit, email recipients, and dispatch webhooks in one request ([Run a Smart Report](/smart-reports/run-a-smart-report/)).
+- **Automatic Sync-to-Async Fallback**: Small runs (`≤ 5` rows) settle synchronously within 90s (`200 OK`), while larger or longer-running batches seamlessly transition to `202 Accepted` with polling URLs and webhook delivery.
+- **Expanded Colombia Professional & Registry Endpoints**: Added dedicated verification docs for CPAE, SST, Chemical Engineering, Electrical/Mechanical licenses, and Registraduría validity/certificates.
+
+---
+
+## October 2026 — Verifik Public MCP Server (`mcp.verifik.co`) & `@verifik/mcp`
+
+<Tag kind="mcp">MCP</Tag>
+<Tag kind="api">API</Tag>
+
+- **Hosted Streamable HTTP MCP**: Launched `https://mcp.verifik.co/mcp` with per-request Bearer token isolation for Claude Code, Cursor, VS Code, and custom MCP clients ([AI & MCP Guide](/ai/mcp/)).
+- **Local Stdio Package (`@verifik/mcp`)**: Run `npx -y @verifik/mcp` locally with automatic live catalog discovery at startup.
+- **Zero-Cost Discovery Tools**: Introduced `verifik_list_catalog` and `verifik_get_feature` so agents inspect exact input parameters, allowed document types, and credit costs before requesting human approval for live calls.
+
+---
+
+## September 2026 — SmartAccess OIDC Provider, FIDO2 Passkeys & TOTP MFA
+
+<Tag kind="api">API</Tag>
+<Tag kind="biometrics">Biometrics</Tag>
+
+- **Standards-Based OAuth 2.0 / OIDC**: Added `/.well-known/openid-configuration`, rotating ES256 JWKS (`/.well-known/jwks.json`), Authorization Code + PKCE (`S256`), and refresh token rotation with reuse detection ([OIDC & JWKS](/access/oidc-and-jwks/)).
+- **FIDO2 / WebAuthn Passkeys & RFC 6238 TOTP**: Added hardware-backed Face ID / Touch ID / Windows Hello passkeys (`acr: "aal2"`), single-use Magic Links, and authenticator-app MFA with 10 recovery codes ([Passkeys, Magic Links & TOTP MFA](/access/passkeys-magic-links-mfa/)).
+- **Unified Auth Directory & Signed Webhooks**: Added per-project user lifecycle APIs, GDPR erasure, session policies, and HMAC-SHA256 signed `auth.*` webhooks ([Users, Sessions & Webhooks](/access/users-sessions-webhooks/)).
+
+---
+
+## August 2026 — 51-Country Catalog Expansion & Face Liveness Guidance
+
+<Tag kind="coverage">Country Coverage</Tag>
+<Tag kind="biometrics">Biometrics</Tag>
+
+- **Global & LATAM Coverage Milestone**: Expanded canonical English documentation to **51 countries & territories** plus **2 regional/global scopes (LATAM & Global)** across **240+ documented verification pages** in Identity, Business (KYB), Vehicles, Drivers, Background, Health, Legal, and Voting ([SmartCheck Catalog](/smartcheck/)).
+- **iBeta Level 2 Face PAD Requirements Guide**: Published detailed capture quality rules (`224×224` face box, `≥ 80px` inter-pupillary distance, `±30°` pose tolerance) and rejection reason codes ([Face Image Requirements](/biometrics/face-image-requirements/)).

@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkverifik_documentation=self.webpackChunkverifik_documentation||[]).push([["40497"],{213192(e,c,i){i.d(c,{createArchitectureServices:()=>t.S});var t=i(484549);i(180184)}}]);

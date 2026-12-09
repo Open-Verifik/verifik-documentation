@@ -1,245 +1,257 @@
-import React, { useEffect, useState } from "react";
+import React, { useMemo } from "react";
 import CodeBlock from "@theme/CodeBlock";
 import { useLanguage } from "@site/src/contexts/CodeLanguageContext";
 
-const CodeExamples = ({ url, method = "GET", headers = {}, body = null, params = {}, query = {}, baseUrl = "https://api.verifik.co/v3" }) => {
-	const { selectedLanguage, updateLanguage, isInitialized } = useLanguage();
-	const [forceUpdate, setForceUpdate] = useState(0);
+const LANGUAGES = [
+	{ value: "curl", label: "cURL", prism: "bash" },
+	{ value: "node", label: "Node.js (fetch)", prism: "javascript" },
+	{ value: "python", label: "Python", prism: "python" },
+	{ value: "go", label: "Go", prism: "go" },
+	{ value: "php", label: "PHP", prism: "php" },
+	{ value: "java", label: "Java", prism: "java" },
+	{ value: "csharp", label: "C#", prism: "csharp" },
+];
 
-	// Force re-render when selectedLanguage changes
-	useEffect(() => {
-		setForceUpdate((prev) => prev + 1);
-	}, [selectedLanguage]);
+const PRISM_BY_LANGUAGE = new Map(LANGUAGES.map((lang) => [lang.value, lang.prism]));
 
-	// Available languages
-	const languages = [
-		{ value: "curl", label: "cURL" },
-		{ value: "node", label: "Node.js" },
-		{ value: "python", label: "Python" },
-		{ value: "java", label: "Java" },
-		{ value: "csharp", label: "C#" },
-	];
-
-	// Handle language change - this will update the global preference
-	const handleLanguageChange = (language) => {
-		updateLanguage(language);
-	};
-
-	// Don't render until context is initialized
-	if (!isInitialized) {
-		return <div>Loading...</div>;
+function buildFullUrl(baseUrl, url, params, query) {
+	let finalUrl = url || "";
+	if (params && typeof params === "object") {
+		for (const [key, val] of Object.entries(params)) {
+			finalUrl = finalUrl.replace(`{${key}}`, String(val));
+		}
 	}
 
-	// Replace path parameters in URL
-	let finalUrl = url;
-	Object.keys(params).forEach((key) => {
-		finalUrl = finalUrl.replace(`{${key}}`, params[key]);
-	});
+	if (query && typeof query === "object") {
+		const queryString = Object.entries(query)
+			.filter(([, val]) => val !== undefined && val !== null)
+			.map(([key, val]) => `${encodeURIComponent(key)}=${encodeURIComponent(String(val))}`)
+			.join("&");
 
-	// Add query parameters
-	const queryString = Object.keys(query)
-		.filter((key) => query[key] !== undefined && query[key] !== null)
-		.map((key) => `${key}=${encodeURIComponent(query[key])}`)
-		.join("&");
-
-	if (queryString) {
-		finalUrl += `?${queryString}`;
+		if (queryString) {
+			finalUrl += finalUrl.includes("?") ? `&${queryString}` : `?${queryString}`;
+		}
 	}
 
-	const fullUrl = `${baseUrl}${finalUrl}`;
+	return `${baseUrl}${finalUrl}`;
+}
 
-	// Default headers
-	const defaultHeaders = {
-		"Content-Type": "application/json",
-		Authorization: "Bearer <your_jwt_token>",
-		...headers,
-	};
+function generateCurl(fullUrl, upperMethod, headers, body) {
+	let curl = `curl -X ${upperMethod} "${fullUrl}"`;
+	for (const [key, value] of Object.entries(headers)) {
+		curl += ` \\\n  -H "${key}: ${value}"`;
+	}
+	if (body && upperMethod !== "GET") {
+		const bodyString = typeof body === "string" ? body : JSON.stringify(body, null, 2);
+		curl += ` \\\n  -d '${bodyString}'`;
+	}
+	return curl;
+}
 
-	// Generate cURL command
-	const generateCurl = () => {
-		let curl = `curl -X ${method.toUpperCase()} "${fullUrl}"`;
+function generateNode(fullUrl, upperMethod, headers, body) {
+	const headersString = Object.entries(headers)
+		.map(([key, value]) => `    "${key}": "${value}"`)
+		.join(",\n");
 
-		Object.keys(defaultHeaders).forEach((key) => {
-			curl += ` \\\n  -H "${key}: ${defaultHeaders[key]}"`;
-		});
+	let code = `const response = await fetch("${fullUrl}", {\n`;
+	code += `  method: "${upperMethod}",\n`;
+	code += `  headers: {\n${headersString}\n  }`;
 
-		if (body && method !== "GET") {
-			const bodyString = typeof body === "string" ? body : JSON.stringify(body, null, 2);
-			curl += ` \\\n  -d '${bodyString}'`;
-		}
+	if (body && upperMethod !== "GET") {
+		const payload = typeof body === "string" ? body : JSON.stringify(body, null, 2);
+		code += `,\n  body: JSON.stringify(${payload})`;
+	}
 
-		return curl;
-	};
+	code += `\n});\n\n`;
+	code += `const data = await response.json();\n`;
+	code += `console.log(data);`;
+	return code;
+}
 
-	// Generate Node.js example
-	const generateNode = () => {
-		const headersString = Object.keys(defaultHeaders)
-			.map((key) => `    '${key}': '${defaultHeaders[key]}'`)
-			.join(",\n");
+function generatePython(fullUrl, upperMethod, headers, body) {
+	let code = `import requests\n\n`;
+	code += `url = "${fullUrl}"\n`;
+	code += `headers = {\n`;
+	for (const [key, value] of Object.entries(headers)) {
+		code += `    "${key}": "${value}",\n`;
+	}
+	code += `}\n\n`;
 
-		let code = `const response = await fetch('${fullUrl}', {\n`;
-		code += `  method: '${method.toUpperCase()}',\n`;
-		code += `  headers: {\n${headersString}\n  }`;
+	if (body && upperMethod !== "GET") {
+		const payload = typeof body === "string" ? body : JSON.stringify(body, null, 4);
+		code += `payload = ${payload}\n\n`;
+		code += `response = requests.${upperMethod.toLowerCase()}(url, headers=headers, json=payload)\n`;
+	} else {
+		code += `response = requests.${upperMethod.toLowerCase()}(url, headers=headers)\n`;
+	}
 
-		if (body && method !== "GET") {
-			const bodyString = typeof body === "string" ? body : JSON.stringify(body, null, 4);
-			code += `,\n  body: JSON.stringify(${JSON.stringify(body, null, 2)})`;
-		}
+	code += `print(response.json())`;
+	return code;
+}
 
-		code += `\n});\n\n`;
-		code += `const data = await response.json();\n`;
-		code += `console.log(data);`;
+function generateGo(fullUrl, upperMethod, headers, body) {
+	const hasBody = Boolean(body && upperMethod !== "GET");
+	const imports = hasBody
+		? `\t"bytes"\n\t"fmt"\n\t"io"\n\t"net/http"`
+		: `\t"fmt"\n\t"io"\n\t"net/http"`;
 
-		return code;
-	};
+	let code = `package main\n\nimport (\n${imports}\n)\n\nfunc main() {\n`;
+	if (hasBody) {
+		const bodyString = typeof body === "string" ? body : JSON.stringify(body, null, 2);
+		code += `\tpayload := []byte(\`${bodyString}\`)\n`;
+		code += `\treq, err := http.NewRequest("${upperMethod}", "${fullUrl}", bytes.NewBuffer(payload))\n`;
+	} else {
+		code += `\treq, err := http.NewRequest("${upperMethod}", "${fullUrl}", nil)\n`;
+	}
+	code += `\tif err != nil {\n\t\tpanic(err)\n\t}\n`;
+	for (const [key, value] of Object.entries(headers)) {
+		code += `\treq.Header.Set("${key}", "${value}")\n`;
+	}
+	code += `\n\tresp, err := http.DefaultClient.Do(req)\n`;
+	code += `\tif err != nil {\n\t\tpanic(err)\n\t}\n`;
+	code += `\tdefer resp.Body.Close()\n\n`;
+	code += `\tbody, _ := io.ReadAll(resp.Body)\n`;
+	code += `\tfmt.Println(string(body))\n}`;
+	return code;
+}
 
-	// Generate Python example
-	const generatePython = () => {
-		let code = `import requests\nimport json\n\n`;
-		code += `url = "${fullUrl}"\n`;
-		code += `headers = {\n`;
+function generatePhp(fullUrl, upperMethod, headers, body) {
+	const headerLines = Object.entries(headers)
+		.map(([key, value]) => `    "${key}: ${value}"`)
+		.join(",\n");
 
-		Object.keys(defaultHeaders).forEach((key) => {
-			code += `    "${key}": "${defaultHeaders[key]}",\n`;
-		});
+	let code = `<?php\n\n$ch = curl_init("${fullUrl}");\n`;
+	code += `curl_setopt_array($ch, [\n`;
+	code += `  CURLOPT_RETURNTRANSFER => true,\n`;
+	code += `  CURLOPT_CUSTOMREQUEST => "${upperMethod}",\n`;
+	code += `  CURLOPT_HTTPHEADER => [\n${headerLines}\n  ],\n`;
 
-		code += `}\n\n`;
+	if (body && upperMethod !== "GET") {
+		const bodyString = typeof body === "string" ? body : JSON.stringify(body);
+		code += `  CURLOPT_POSTFIELDS => '${bodyString.replace(/'/g, "\\'")}',\n`;
+	}
 
-		if (body && method !== "GET") {
-			const bodyString = JSON.stringify(body, null, 4);
-			code += `payload = ${bodyString}\n\n`;
-			code += `response = requests.${method.toLowerCase()}(url, headers=headers, json=payload)\n`;
-		} else {
-			code += `response = requests.${method.toLowerCase()}(url, headers=headers)\n`;
-		}
+	code += `]);\n\n`;
+	code += `$response = curl_exec($ch);\ncurl_close($ch);\necho $response;\n`;
+	return code;
+}
 
-		code += `\nprint(response.json())`;
+function generateJava(fullUrl, upperMethod, headers, body) {
+	const hasBody = Boolean(body && upperMethod !== "GET");
+	let code = `import java.net.URI;\n`;
+	code += `import java.net.http.HttpClient;\n`;
+	code += `import java.net.http.HttpRequest;\n`;
+	code += `import java.net.http.HttpResponse;\n\n`;
+	code += `HttpClient client = HttpClient.newHttpClient();\n\n`;
 
-		return code;
-	};
+	if (hasBody) {
+		const bodyString = typeof body === "string" ? body : JSON.stringify(body);
+		code += `String requestBody = ${JSON.stringify(bodyString)};\n\n`;
+	}
 
-	// Generate Java example
-	const generateJava = () => {
-		let code = `import java.net.http.HttpClient;\n`;
-		code += `import java.net.http.HttpRequest;\n`;
-		code += `import java.net.http.HttpResponse;\n`;
-		code += `import java.net.URI;\n`;
-		code += `import java.net.http.HttpRequest.BodyPublishers;\n`;
-		code += `import java.net.http.HttpRequest.BodyHandlers;\n\n`;
+	code += `HttpRequest request = HttpRequest.newBuilder()\n`;
+	code += `    .uri(URI.create("${fullUrl}"))\n`;
+	code += `    .method("${upperMethod}", ${hasBody ? "HttpRequest.BodyPublishers.ofString(requestBody)" : "HttpRequest.BodyPublishers.noBody()"})\n`;
 
-		code += `HttpClient client = HttpClient.newHttpClient();\n\n`;
+	for (const [key, value] of Object.entries(headers)) {
+		code += `    .header("${key}", "${value}")\n`;
+	}
 
-		if (body && method !== "GET") {
-			const bodyString = JSON.stringify(body, null, 4);
-			code += `String requestBody = ${JSON.stringify(bodyString)};\n\n`;
-		}
+	code += `    .build();\n\n`;
+	code += `HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());\n`;
+	code += `System.out.println(response.body());`;
+	return code;
+}
 
-		code += `HttpRequest request = HttpRequest.newBuilder()\n`;
-		code += `    .uri(URI.create("${fullUrl}"))\n`;
-		code += `    .${method.toLowerCase()}(`;
+function generateCSharp(fullUrl, upperMethod, headers, body) {
+	const hasBody = Boolean(body && upperMethod !== "GET");
+	let code = `using System;\nusing System.Net.Http;\nusing System.Text;\n\n`;
+	code += `using var client = new HttpClient();\n`;
+	code += `using var request = new HttpRequestMessage(new HttpMethod("${upperMethod}"), "${fullUrl}");\n`;
 
-		if (body && method !== "GET") {
-			code += `BodyPublishers.ofString(requestBody)`;
-		} else {
-			code += `BodyPublishers.noBody()`;
-		}
+	for (const [key, value] of Object.entries(headers)) {
+		if (key.toLowerCase() === "content-type") continue;
+		code += `request.Headers.TryAddWithoutValidation("${key}", "${value}");\n`;
+	}
 
-		code += `)\n`;
+	if (hasBody) {
+		const bodyString = typeof body === "string" ? body : JSON.stringify(body);
+		code += `request.Content = new StringContent(${JSON.stringify(bodyString)}, Encoding.UTF8, "application/json");\n`;
+	}
 
-		Object.keys(defaultHeaders).forEach((key) => {
-			code += `    .header("${key}", "${defaultHeaders[key]}")\n`;
-		});
+	code += `\nusing var response = await client.SendAsync(request);\n`;
+	code += `var responseBody = await response.Content.ReadAsStringAsync();\n`;
+	code += `Console.WriteLine(responseBody);`;
+	return code;
+}
 
-		code += `    .build();\n\n`;
+function generateSnippet(language, fullUrl, method, headers, body) {
+	const upperMethod = (method || "GET").toUpperCase();
+	switch (language) {
+		case "node":
+			return generateNode(fullUrl, upperMethod, headers, body);
+		case "python":
+			return generatePython(fullUrl, upperMethod, headers, body);
+		case "go":
+			return generateGo(fullUrl, upperMethod, headers, body);
+		case "php":
+			return generatePhp(fullUrl, upperMethod, headers, body);
+		case "java":
+			return generateJava(fullUrl, upperMethod, headers, body);
+		case "csharp":
+			return generateCSharp(fullUrl, upperMethod, headers, body);
+		case "curl":
+		default:
+			return generateCurl(fullUrl, upperMethod, headers, body);
+	}
+}
 
-		code += `HttpResponse<String> response = client.send(request, BodyHandlers.ofString());\n`;
-		code += `System.out.println(response.body());`;
+const CodeExamples = ({
+	url,
+	method = "GET",
+	headers = {},
+	body = null,
+	params = {},
+	query = {},
+	baseUrl = "https://api.verifik.co/v3",
+}) => {
+	const { selectedLanguage, updateLanguage } = useLanguage();
+	const activeLanguage = PRISM_BY_LANGUAGE.has(selectedLanguage) ? selectedLanguage : "curl";
 
-		return code;
-	};
-
-	// Generate C# example
-	const generateCSharp = () => {
-		let code = `using System;\n`;
-		code += `using System.Net.Http;\n`;
-		code += `using System.Text;\n`;
-		code += `using System.Threading.Tasks;\n`;
-		code += `using Newtonsoft.Json;\n\n`;
-
-		code += `var client = new HttpClient();\n`;
-		code += `client.DefaultRequestHeaders.Add("Authorization", "Bearer <your_jwt_token>");\n\n`;
-
-		if (body && method !== "GET") {
-			const bodyString = JSON.stringify(body, null, 4);
-			code += `var json = JsonConvert.SerializeObject(${JSON.stringify(body, null, 2)});\n`;
-			code += `var content = new StringContent(json, Encoding.UTF8, "application/json");\n\n`;
-		}
-
-		code += `var response = await client.${method.toLowerCase()}Async("${fullUrl}"`;
-
-		if (body && method !== "GET") {
-			code += `, content`;
-		}
-
-		code += `);\n`;
-		code += `var responseContent = await response.Content.ReadAsStringAsync();\n`;
-		code += `Console.WriteLine(responseContent);`;
-
-		return code;
-	};
-
-	// Get the current code based on selected language
-	const getCurrentCode = () => {
-		switch (selectedLanguage) {
-			case "curl":
-				return generateCurl();
-			case "node":
-				return generateNode();
-			case "python":
-				return generatePython();
-			case "java":
-				return generateJava();
-			case "csharp":
-				return generateCSharp();
-			default:
-				return generateCurl();
-		}
-	};
-
-	const getCurrentLanguage = () => {
-		switch (selectedLanguage) {
-			case "curl":
-				return "bash";
-			case "node":
-				return "javascript";
-			case "python":
-				return "python";
-			case "java":
-				return "java";
-			case "csharp":
-				return "csharp";
-			default:
-				return "bash";
-		}
-	};
+	const { code, prismLanguage } = useMemo(() => {
+		const fullUrl = buildFullUrl(baseUrl, url, params, query);
+		const mergedHeaders = {
+			"Content-Type": "application/json",
+			Authorization: "Bearer <your_jwt_token>",
+			...headers,
+		};
+		return {
+			code: generateSnippet(activeLanguage, fullUrl, method, mergedHeaders, body),
+			prismLanguage: PRISM_BY_LANGUAGE.get(activeLanguage) || "bash",
+		};
+	}, [activeLanguage, baseUrl, url, method, headers, body, params, query]);
 
 	return (
 		<div className="code-examples-container">
-			{/* Custom Tab Headers */}
-			<div className="code-examples-tabs-container">
-				{languages.map((lang) => (
-					<button
-						key={lang.value}
-						onClick={() => handleLanguageChange(lang.value)}
-						className={`code-examples-tab-button ${selectedLanguage === lang.value ? "active" : ""}`}
-					>
-						{lang.label}
-					</button>
-				))}
+			<div className="code-examples-tabs-container" role="tablist" aria-label="Code example language">
+				{LANGUAGES.map((lang) => {
+					const isActive = activeLanguage === lang.value;
+					return (
+						<button
+							key={lang.value}
+							type="button"
+							role="tab"
+							aria-selected={isActive}
+							onClick={() => updateLanguage(lang.value)}
+							className={`code-examples-tab-button ${isActive ? "active" : ""}`}
+						>
+							{lang.label}
+						</button>
+					);
+				})}
 			</div>
 
-			{/* Code Content */}
-			<CodeBlock language={getCurrentLanguage()}>{getCurrentCode()}</CodeBlock>
+			<CodeBlock language={prismLanguage}>{code}</CodeBlock>
 		</div>
 	);
 };

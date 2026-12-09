@@ -1,0 +1,112 @@
+---
+id: index
+title: Interactive Demos & Simulators
+description: Experiment with Verifik Document Liveness calibration thresholds, explore SmartCheck country coverage, and preview hosted SmartEnroll, SmartAccess, and SmartReports workflows.
+slug: /demos
+keywords:
+  - verifik demos
+  - document liveness simulator
+  - kyc playground
+  - smartcheck coverage
+  - smartenroll demo
+  - smartaccess demo
+---
+
+import { Card } from "@site/src/components/Card";
+import DocumentLivenessSimulator from "@site/src/components/DocumentLivenessSimulator";
+import SmartCheckCatalog from "@site/src/components/SmartCheckCatalog";
+import {
+  FileBarChart2,
+  KeyRound,
+  ScanFace,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+
+# Interactive Demos & Simulators
+
+Test Verifik's verification logic, calibration thresholds, and certified JSON payloads right in the browser before writing a single line of integration code.
+
+## Document Liveness Calibration Lab
+
+Toggle individual anti-spoofing pipelines, test how `SOFT` (`0.35`), `REGULAR` (`0.50`), and `HARD` (`0.70`) thresholds respond to screen replays, photocopies, and swapped portraits, and inspect the `$0.00` AI forensic analysis payload.
+
+<DocumentLivenessSimulator />
+
+:::tip Try switching scenarios & thresholds
+Select **Printed Photocopy** (`0.421`) or **Swapped Portrait** (`0.612`) above and switch its calibration between `SOFT`, `REGULAR`, and `HARD` to see how Verifik's decision engine flips `isLive` and updates `forensicAnalysis.recommendation` in real time.
+:::
+
+---
+
+## Product Walkthroughs
+
+Explore end-to-end architecture blueprints and hosted product flows across onboarding, authentication, and automated compliance reporting.
+
+<div className="row" style={{ rowGap: "1rem", marginBottom: "1.5rem" }}>
+  <div className="col col--4">
+    <Card
+      eyebrow="No-Code KYC Onboarding"
+      icon={<ScanFace size={20} />}
+      title="SmartEnroll"
+      description="Combine email/phone OTP, ID OCR, Document Liveness, iBeta Level 2 Face PAD, and official registry checks in a branded hosted flow with signed webhooks."
+      link="/smartenroll/"
+      cta="Explore SmartEnroll"
+    />
+  </div>
+  <div className="col col--4">
+    <Card
+      eyebrow="Passwordless & OIDC Auth"
+      icon={<KeyRound size={20} />}
+      title="SmartAccess"
+      description="Drop in FIDO2/WebAuthn Passkeys, OAuth 2.0 / OIDC with ES256 JWKS, TOTP MFA, biometric step-up, and zero-knowledge HumanID login."
+      link="/smartaccess/"
+      cta="Explore SmartAccess"
+    />
+  </div>
+  <div className="col col--4">
+    <Card
+      eyebrow="Headless Compliance Dossiers"
+      icon={<FileBarChart2 size={20} />}
+      title="SmartReports"
+      description="Execute multi-step verification presets, compute risk scores, render Puppeteer PDF dossiers, and email recipients in a single POST /v2/smart-reports/run call."
+      link="/smart-reports/run-a-smart-report/"
+      cta="Inspect SmartReports API"
+    />
+  </div>
+</div>
+
+### Live Testing in Smart-Agent & MCP
+
+Want to run live requests against official government registries or let your AI coding agent inspect real schemas?
+
+<div className="row" style={{ rowGap: "1rem", marginBottom: "1.5rem" }}>
+  <div className="col col--6">
+    <Card
+      eyebrow="Interactive Web Console"
+      icon={<ShieldCheck size={20} />}
+      title="Smart-Agent Portal"
+      description="Sign in to ai.verifik.co to test individual SmartCheck endpoints, inspect billing credits, configure SmartEnroll flows, and mint scoped JWT tokens."
+      link="https://ai.verifik.co"
+      cta="Open Smart-Agent"
+    />
+  </div>
+  <div className="col col--6">
+    <Card
+      eyebrow="AI Agent Sandbox Discovery"
+      icon={<Sparkles size={20} />}
+      title="Verifik MCP Server"
+      description="Connect Cursor, Claude Code, or VS Code to https://mcp.verifik.co/mcp and inspect live endpoint schemas and credit costs with zero spend."
+      link="/ai/mcp/"
+      cta="Connect Verifik MCP"
+    />
+  </div>
+</div>
+
+---
+
+## SmartCheck Live Coverage Launchpad
+
+Filter every documented country, regional scope, and verification capability below—or copy a country-scoped MCP prompt straight into your AI coding agent.
+
+<SmartCheckCatalog />

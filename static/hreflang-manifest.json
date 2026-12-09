@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T18:22:05.973Z",
+  "generatedAt": "2026-12-09T20:35:07.011Z",
   "siteUrl": "https://docs.verifik.co",
   "clusters": {
     "background-check": {
@@ -180,10 +180,6 @@
       "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/peru/vehicle-v3/",
       "zh": "https://docs.verifik.co/verifik-zh/vehicle-validation/peru/vehicle-v3/"
     },
-    "vehicle-validation/peru/peruvian-vehicle-insurance": {
-      "en": "https://docs.verifik.co/vehicle-validation/peru/peruvian-vehicle-insurance/",
-      "es": "https://docs.verifik.co/verifik-es/vehicle-validation/peru/peruvian-vehicle-insurance/"
-    },
     "vehicle-validation/ecuador/vehicle-by-plate-v3": {
       "en": "https://docs.verifik.co/vehicle-validation/ecuador/vehicle-by-plate-v3/",
       "es": "https://docs.verifik.co/verifik-es/vehicle-validation/ecuador/vehicle-by-plate-v3/",
@@ -201,10 +197,6 @@
       "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/ecuador/vehicle-by-plate/",
       "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/ecuador/vehicle-by-plate/",
       "zh": "https://docs.verifik.co/verifik-zh/vehicle-validation/ecuador/vehicle-by-plate/"
-    },
-    "vehicle-validation/ecuador/vehicle-information-lookup": {
-      "en": "https://docs.verifik.co/vehicle-validation/ecuador/vehicle-information-lookup/",
-      "es": "https://docs.verifik.co/verifik-es/vehicle-validation/ecuador/vehicle-information-lookup/"
     },
     "vehicle-validation/costa-rica/traffic-infractions": {
       "en": "https://docs.verifik.co/vehicle-validation/costa-rica/traffic-infractions/",
@@ -263,20 +255,6 @@
       "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/bogota-vehicle-fines/",
       "zh": "https://docs.verifik.co/verifik-zh/vehicle-validation/colombia/bogota-vehicle-fines/"
     },
-    "vehicle-validation/colombia/colombian-vehicle-information-service": {
-      "en": "https://docs.verifik.co/vehicle-validation/colombia/colombian-vehicle-information-service/",
-      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/colombian-vehicle-information-service/",
-      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/colombian-vehicle-information-service/",
-      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/colombian-vehicle-information-service/",
-      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/colombian-vehicle-information-service/"
-    },
-    "vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card": {
-      "en": "https://docs.verifik.co/vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card/",
-      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card/",
-      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card/",
-      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card/",
-      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card/"
-    },
     "vehicle-validation/colombia/driver-s-license": {
       "en": "https://docs.verifik.co/vehicle-validation/colombia/driver-s-license/",
       "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/driver-s-license/",
@@ -322,27 +300,6 @@
       "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/fasecolda-vehicle-by-code/",
       "zh": "https://docs.verifik.co/verifik-zh/vehicle-validation/colombia/fasecolda-vehicle-by-code/"
     },
-    "vehicle-validation/colombia/general-query-of-simit-by-identification-document": {
-      "en": "https://docs.verifik.co/vehicle-validation/colombia/general-query-of-simit-by-identification-document/",
-      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/general-query-of-simit-by-identification-document/",
-      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/general-query-of-simit-by-identification-document/",
-      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/general-query-of-simit-by-identification-document/",
-      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/general-query-of-simit-by-identification-document/"
-    },
-    "vehicle-validation/colombia/general-query-of-simit-by-license-plate": {
-      "en": "https://docs.verifik.co/vehicle-validation/colombia/general-query-of-simit-by-license-plate/",
-      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/general-query-of-simit-by-license-plate/",
-      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/general-query-of-simit-by-license-plate/",
-      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/general-query-of-simit-by-license-plate/",
-      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/general-query-of-simit-by-license-plate/"
-    },
-    "vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods": {
-      "en": "https://docs.verifik.co/vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods/",
-      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods/",
-      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods/",
-      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods/",
-      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods/"
-    },
     "vehicle-validation/colombia/medellin-vehicle-fines": {
       "en": "https://docs.verifik.co/vehicle-validation/colombia/medellin-vehicle-fines/",
       "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/medellin-vehicle-fines/",
@@ -350,13 +307,6 @@
       "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/medellin-vehicle-fines/",
       "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/medellin-vehicle-fines/",
       "zh": "https://docs.verifik.co/verifik-zh/vehicle-validation/colombia/medellin-vehicle-fines/"
-    },
-    "vehicle-validation/colombia/runt-colombian-vehicle": {
-      "en": "https://docs.verifik.co/vehicle-validation/colombia/runt-colombian-vehicle/",
-      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/runt-colombian-vehicle/",
-      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/runt-colombian-vehicle/",
-      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/runt-colombian-vehicle/",
-      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/runt-colombian-vehicle/"
     },
     "vehicle-validation/colombia/runt-drivers-license-basic": {
       "en": "https://docs.verifik.co/vehicle-validation/colombia/runt-drivers-license-basic/",
@@ -414,13 +364,6 @@
       "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/runt-vehicle-owners/",
       "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/runt-vehicle-owners/",
       "zh": "https://docs.verifik.co/verifik-zh/vehicle-validation/colombia/runt-vehicle-owners/"
-    },
-    "vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified": {
-      "en": "https://docs.verifik.co/vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified/",
-      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified/",
-      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified/",
-      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified/",
-      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified/"
     },
     "vehicle-validation/colombia/runt-vehicle-soat-rtm": {
       "en": "https://docs.verifik.co/vehicle-validation/colombia/runt-vehicle-soat-rtm/",
@@ -511,13 +454,6 @@
       "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/simit-suspensiones/",
       "zh": "https://docs.verifik.co/verifik-zh/vehicle-validation/colombia/simit-suspensiones/"
     },
-    "vehicle-validation/colombia/sinister-verification-fasecolda": {
-      "en": "https://docs.verifik.co/vehicle-validation/colombia/sinister-verification-fasecolda/",
-      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/sinister-verification-fasecolda/",
-      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/sinister-verification-fasecolda/",
-      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/sinister-verification-fasecolda/",
-      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/sinister-verification-fasecolda/"
-    },
     "vehicle-validation/colombia/sisconmp-trainings": {
       "en": "https://docs.verifik.co/vehicle-validation/colombia/sisconmp-trainings/",
       "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/sisconmp-trainings/",
@@ -532,42 +468,6 @@
       "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/vehicle-by-plate-and-identification-card-only/",
       "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/vehicle-by-plate-and-identification-card-only/",
       "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/vehicle-by-plate-and-identification-card-only/"
-    },
-    "vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia": {
-      "en": "https://docs.verifik.co/vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia/",
-      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia/",
-      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia/",
-      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia/",
-      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia/"
-    },
-    "vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia": {
-      "en": "https://docs.verifik.co/vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia/",
-      "es": "https://docs.verifik.co/verifik-es/vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia/",
-      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia/",
-      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia/",
-      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia/",
-      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia/"
-    },
-    "vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document": {
-      "en": "https://docs.verifik.co/vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document/",
-      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document/",
-      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document/",
-      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document/",
-      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document/"
-    },
-    "vehicle-validation/colombia/vehicle-values-by-code-fasecolda": {
-      "en": "https://docs.verifik.co/vehicle-validation/colombia/vehicle-values-by-code-fasecolda/",
-      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/vehicle-values-by-code-fasecolda/",
-      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/vehicle-values-by-code-fasecolda/",
-      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/vehicle-values-by-code-fasecolda/",
-      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/vehicle-values-by-code-fasecolda/"
-    },
-    "vehicle-validation/colombia/vehicle-values-by-plate-fasecolda": {
-      "en": "https://docs.verifik.co/vehicle-validation/colombia/vehicle-values-by-plate-fasecolda/",
-      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/vehicle-values-by-plate-fasecolda/",
-      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/vehicle-values-by-plate-fasecolda/",
-      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/vehicle-values-by-plate-fasecolda/",
-      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/vehicle-values-by-plate-fasecolda/"
     },
     "vehicle-validation/chile/driver-license": {
       "en": "https://docs.verifik.co/vehicle-validation/chile/driver-license/",
@@ -1600,14 +1500,6 @@
       "ja": "https://docs.verifik.co/verifik-ja/resources/validate-a-phone-validation/",
       "zh": "https://docs.verifik.co/verifik-zh/resources/validate-a-phone-validation/"
     },
-    "resources/phone-validations/validate-an-app-registration-phone-validation": {
-      "en": "https://docs.verifik.co/resources/phone-validations/validate-an-app-registration-phone-validation/",
-      "fr": "https://docs.verifik.co/verifik-fr/resources/phone-validations/validate-an-app-registration-phone-validation/",
-      "pt": "https://docs.verifik.co/verifik-pt/resources/phone-validations/validate-an-app-registration-phone-validation/",
-      "ko": "https://docs.verifik.co/verifik-ko/resources/phone-validations/validate-an-app-registration-phone-validation/",
-      "ja": "https://docs.verifik.co/verifik-ja/resources/phone-validations/validate-an-app-registration-phone-validation/",
-      "zh": "https://docs.verifik.co/verifik-zh/resources/phone-validations/validate-an-app-registration-phone-validation/"
-    },
     "resources/persons/create-a-person": {
       "en": "https://docs.verifik.co/resources/create-a-person/",
       "fr": "https://docs.verifik.co/verifik-fr/resources/create-a-person/",
@@ -2596,14 +2488,6 @@
     "identity-validation/colombia": {
       "en": "https://docs.verifik.co/identity-validation/colombia/",
       "es": "https://docs.verifik.co/verifik-es/identity-validation/colombia/"
-    },
-    "identity-validation/ecuador": {
-      "en": "https://docs.verifik.co/identity-validation/ecuador/",
-      "es": "https://docs.verifik.co/verifik-es/identity-validation/ecuador/"
-    },
-    "identity-validation/guatemala": {
-      "en": "https://docs.verifik.co/identity-validation/guatemala/",
-      "es": "https://docs.verifik.co/verifik-es/identity-validation/guatemala/"
     },
     "identity-validation/united-states/driver-license-barcode": {
       "en": "https://docs.verifik.co/identity-validation/united-states/driver-license-barcode/",
@@ -3805,14 +3689,6 @@
       "ja": "https://docs.verifik.co/verifik-ja/business-validation/latvia-company-lookup/",
       "zh": "https://docs.verifik.co/verifik-zh/business-validation/latvia-company-lookup/"
     },
-    "business-validation/mexican-companies": {
-      "en": "https://docs.verifik.co/business-validation/mexican-companies/",
-      "fr": "https://docs.verifik.co/verifik-fr/business-validation/mexican-companies/",
-      "pt": "https://docs.verifik.co/verifik-pt/business-validation/mexican-companies/",
-      "ko": "https://docs.verifik.co/verifik-ko/business-validation/mexican-companies/",
-      "ja": "https://docs.verifik.co/verifik-ja/business-validation/mexican-companies/",
-      "zh": "https://docs.verifik.co/verifik-zh/business-validation/mexican-companies/"
-    },
     "business-validation/mexico": {
       "en": "https://docs.verifik.co/business-validation/mexico/",
       "fr": "https://docs.verifik.co/verifik-fr/business-validation/mexico/",
@@ -4014,14 +3890,6 @@
       "ko": "https://docs.verifik.co/verifik-ko/business-validation/world-gleif-lei/",
       "ja": "https://docs.verifik.co/verifik-ja/business-validation/world-gleif-lei/",
       "zh": "https://docs.verifik.co/verifik-zh/business-validation/world-gleif-lei/"
-    },
-    "business-validation/colombia/colombian-company-dian-verification": {
-      "en": "https://docs.verifik.co/business-validation/colombia/colombian-company-dian-verification/",
-      "zh": "https://docs.verifik.co/verifik-zh/business-validation/colombia/colombian-company-dian-verification/"
-    },
-    "business-validation/colombia/verify-legal-invoicer-in-dian-for-colombian-companies": {
-      "en": "https://docs.verifik.co/business-validation/colombia/verify-legal-invoicer-in-dian-for-colombian-companies/",
-      "zh": "https://docs.verifik.co/verifik-zh/business-validation/colombia/verify-legal-invoicer-in-dian-for-colombian-companies/"
     },
     "biometrics/compare-live": {
       "en": "https://docs.verifik.co/biometrics/compare-live/",
@@ -5899,6 +5767,13 @@
       "ja": "https://docs.verifik.co/verifik-ja/access/users-sessions-webhooks/",
       "zh": "https://docs.verifik.co/verifik-zh/access/users-sessions-webhooks/"
     },
+    "vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia": {
+      "es": "https://docs.verifik.co/verifik-es/vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia/",
+      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia/",
+      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia/",
+      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia/",
+      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia/"
+    },
     "transito/bolivia/vehicle-soat": {
       "es": "https://docs.verifik.co/verifik-es/transito/bolivia/vehicle-soat/",
       "pt": "https://docs.verifik.co/verifik-pt/transito/bolivia/vehicle-soat/"
@@ -5916,6 +5791,92 @@
       "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/peru/vehicle-insurance/",
       "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/peru/vehicle-insurance/",
       "zh": "https://docs.verifik.co/verifik-zh/vehicle-validation/peru/vehicle-insurance/"
+    },
+    "vehicle-validation/colombia/colombian-vehicle-information-service": {
+      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/colombian-vehicle-information-service/",
+      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/colombian-vehicle-information-service/",
+      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/colombian-vehicle-information-service/",
+      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/colombian-vehicle-information-service/"
+    },
+    "vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card": {
+      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card/",
+      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card/",
+      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card/",
+      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card/"
+    },
+    "vehicle-validation/colombia/general-query-of-simit-by-identification-document": {
+      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/general-query-of-simit-by-identification-document/",
+      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/general-query-of-simit-by-identification-document/",
+      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/general-query-of-simit-by-identification-document/",
+      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/general-query-of-simit-by-identification-document/"
+    },
+    "vehicle-validation/colombia/general-query-of-simit-by-license-plate": {
+      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/general-query-of-simit-by-license-plate/",
+      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/general-query-of-simit-by-license-plate/",
+      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/general-query-of-simit-by-license-plate/",
+      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/general-query-of-simit-by-license-plate/"
+    },
+    "vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods": {
+      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods/",
+      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods/",
+      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods/",
+      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods/"
+    },
+    "vehicle-validation/colombia/runt-colombian-vehicle": {
+      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/runt-colombian-vehicle/",
+      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/runt-colombian-vehicle/",
+      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/runt-colombian-vehicle/",
+      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/runt-colombian-vehicle/"
+    },
+    "vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified": {
+      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified/",
+      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified/",
+      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified/",
+      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified/"
+    },
+    "vehicle-validation/colombia/sinister-verification-fasecolda": {
+      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/sinister-verification-fasecolda/",
+      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/sinister-verification-fasecolda/",
+      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/sinister-verification-fasecolda/",
+      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/sinister-verification-fasecolda/"
+    },
+    "vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia": {
+      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia/",
+      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia/",
+      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia/",
+      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia/"
+    },
+    "vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document": {
+      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document/",
+      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document/",
+      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document/",
+      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document/"
+    },
+    "vehicle-validation/colombia/vehicle-values-by-code-fasecolda": {
+      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/vehicle-values-by-code-fasecolda/",
+      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/vehicle-values-by-code-fasecolda/",
+      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/vehicle-values-by-code-fasecolda/",
+      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/vehicle-values-by-code-fasecolda/"
+    },
+    "vehicle-validation/colombia/vehicle-values-by-plate-fasecolda": {
+      "fr": "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/vehicle-values-by-plate-fasecolda/",
+      "pt": "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/vehicle-values-by-plate-fasecolda/",
+      "ko": "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/vehicle-values-by-plate-fasecolda/",
+      "ja": "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/vehicle-values-by-plate-fasecolda/"
+    },
+    "resources/phone-validations/validate-an-app-registration-phone-validation": {
+      "fr": "https://docs.verifik.co/verifik-fr/resources/phone-validations/validate-an-app-registration-phone-validation/",
+      "pt": "https://docs.verifik.co/verifik-pt/resources/phone-validations/validate-an-app-registration-phone-validation/",
+      "ko": "https://docs.verifik.co/verifik-ko/resources/phone-validations/validate-an-app-registration-phone-validation/",
+      "ja": "https://docs.verifik.co/verifik-ja/resources/phone-validations/validate-an-app-registration-phone-validation/",
+      "zh": "https://docs.verifik.co/verifik-zh/resources/phone-validations/validate-an-app-registration-phone-validation/"
+    },
+    "business-validation/mexican-companies": {
+      "fr": "https://docs.verifik.co/verifik-fr/business-validation/mexican-companies/",
+      "pt": "https://docs.verifik.co/verifik-pt/business-validation/mexican-companies/",
+      "ko": "https://docs.verifik.co/verifik-ko/business-validation/mexican-companies/",
+      "ja": "https://docs.verifik.co/verifik-ja/business-validation/mexican-companies/",
+      "zh": "https://docs.verifik.co/verifik-zh/business-validation/mexican-companies/"
     }
   },
   "permalinkToKey": {
@@ -6053,8 +6014,6 @@
     "https://docs.verifik.co/verifik-ko/vehicle-validation/peru/vehicle-v3/": "vehicle-validation/peru/peru-vehicle-v3",
     "https://docs.verifik.co/verifik-ja/vehicle-validation/peru/vehicle-v3/": "vehicle-validation/peru/peru-vehicle-v3",
     "https://docs.verifik.co/verifik-zh/vehicle-validation/peru/vehicle-v3/": "vehicle-validation/peru/peru-vehicle-v3",
-    "https://docs.verifik.co/vehicle-validation/peru/peruvian-vehicle-insurance/": "vehicle-validation/peru/peruvian-vehicle-insurance",
-    "https://docs.verifik.co/verifik-es/vehicle-validation/peru/peruvian-vehicle-insurance/": "vehicle-validation/peru/peruvian-vehicle-insurance",
     "https://docs.verifik.co/vehicle-validation/ecuador/vehicle-by-plate-v3/": "vehicle-validation/ecuador/vehicle-by-plate-v3",
     "https://docs.verifik.co/verifik-es/vehicle-validation/ecuador/vehicle-by-plate-v3/": "vehicle-validation/ecuador/vehicle-by-plate-v3",
     "https://docs.verifik.co/verifik-fr/vehicle-validation/ecuador/vehicle-by-plate-v3/": "vehicle-validation/ecuador/vehicle-by-plate-v3",
@@ -6069,8 +6028,6 @@
     "https://docs.verifik.co/verifik-ko/vehicle-validation/ecuador/vehicle-by-plate/": "vehicle-validation/ecuador/vehicle-by-plate",
     "https://docs.verifik.co/verifik-ja/vehicle-validation/ecuador/vehicle-by-plate/": "vehicle-validation/ecuador/vehicle-by-plate",
     "https://docs.verifik.co/verifik-zh/vehicle-validation/ecuador/vehicle-by-plate/": "vehicle-validation/ecuador/vehicle-by-plate",
-    "https://docs.verifik.co/vehicle-validation/ecuador/vehicle-information-lookup/": "vehicle-validation/ecuador/vehicle-information-lookup",
-    "https://docs.verifik.co/verifik-es/vehicle-validation/ecuador/vehicle-information-lookup/": "vehicle-validation/ecuador/vehicle-information-lookup",
     "https://docs.verifik.co/vehicle-validation/costa-rica/traffic-infractions/": "vehicle-validation/costa-rica/traffic-infractions",
     "https://docs.verifik.co/verifik-es/vehicle-validation/costa-rica/traffic-infractions/": "vehicle-validation/costa-rica/traffic-infractions",
     "https://docs.verifik.co/verifik-fr/vehicle-validation/costa-rica/traffic-infractions/": "vehicle-validation/costa-rica/traffic-infractions",
@@ -6114,16 +6071,6 @@
     "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/bogota-vehicle-fines/": "vehicle-validation/colombia/bogota-vehicle-fines",
     "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/bogota-vehicle-fines/": "vehicle-validation/colombia/bogota-vehicle-fines",
     "https://docs.verifik.co/verifik-zh/vehicle-validation/colombia/bogota-vehicle-fines/": "vehicle-validation/colombia/bogota-vehicle-fines",
-    "https://docs.verifik.co/vehicle-validation/colombia/colombian-vehicle-information-service/": "vehicle-validation/colombia/colombian-vehicle-information-service",
-    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/colombian-vehicle-information-service/": "vehicle-validation/colombia/colombian-vehicle-information-service",
-    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/colombian-vehicle-information-service/": "vehicle-validation/colombia/colombian-vehicle-information-service",
-    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/colombian-vehicle-information-service/": "vehicle-validation/colombia/colombian-vehicle-information-service",
-    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/colombian-vehicle-information-service/": "vehicle-validation/colombia/colombian-vehicle-information-service",
-    "https://docs.verifik.co/vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card/": "vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card",
-    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card/": "vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card",
-    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card/": "vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card",
-    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card/": "vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card",
-    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card/": "vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card",
     "https://docs.verifik.co/vehicle-validation/colombia/driver-s-license/": "vehicle-validation/colombia/driver-s-license",
     "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/driver-s-license/": "vehicle-validation/colombia/driver-s-license",
     "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/driver-s-license/": "vehicle-validation/colombia/driver-s-license",
@@ -6157,32 +6104,12 @@
     "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/fasecolda-vehicle-by-code/": "vehicle-validation/colombia/fasecolda-vehicle-by-code",
     "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/fasecolda-vehicle-by-code/": "vehicle-validation/colombia/fasecolda-vehicle-by-code",
     "https://docs.verifik.co/verifik-zh/vehicle-validation/colombia/fasecolda-vehicle-by-code/": "vehicle-validation/colombia/fasecolda-vehicle-by-code",
-    "https://docs.verifik.co/vehicle-validation/colombia/general-query-of-simit-by-identification-document/": "vehicle-validation/colombia/general-query-of-simit-by-identification-document",
-    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/general-query-of-simit-by-identification-document/": "vehicle-validation/colombia/general-query-of-simit-by-identification-document",
-    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/general-query-of-simit-by-identification-document/": "vehicle-validation/colombia/general-query-of-simit-by-identification-document",
-    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/general-query-of-simit-by-identification-document/": "vehicle-validation/colombia/general-query-of-simit-by-identification-document",
-    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/general-query-of-simit-by-identification-document/": "vehicle-validation/colombia/general-query-of-simit-by-identification-document",
-    "https://docs.verifik.co/vehicle-validation/colombia/general-query-of-simit-by-license-plate/": "vehicle-validation/colombia/general-query-of-simit-by-license-plate",
-    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/general-query-of-simit-by-license-plate/": "vehicle-validation/colombia/general-query-of-simit-by-license-plate",
-    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/general-query-of-simit-by-license-plate/": "vehicle-validation/colombia/general-query-of-simit-by-license-plate",
-    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/general-query-of-simit-by-license-plate/": "vehicle-validation/colombia/general-query-of-simit-by-license-plate",
-    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/general-query-of-simit-by-license-plate/": "vehicle-validation/colombia/general-query-of-simit-by-license-plate",
-    "https://docs.verifik.co/vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods/": "vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods",
-    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods/": "vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods",
-    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods/": "vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods",
-    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods/": "vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods",
-    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods/": "vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods",
     "https://docs.verifik.co/vehicle-validation/colombia/medellin-vehicle-fines/": "vehicle-validation/colombia/medellin-vehicle-fines",
     "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/medellin-vehicle-fines/": "vehicle-validation/colombia/medellin-vehicle-fines",
     "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/medellin-vehicle-fines/": "vehicle-validation/colombia/medellin-vehicle-fines",
     "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/medellin-vehicle-fines/": "vehicle-validation/colombia/medellin-vehicle-fines",
     "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/medellin-vehicle-fines/": "vehicle-validation/colombia/medellin-vehicle-fines",
     "https://docs.verifik.co/verifik-zh/vehicle-validation/colombia/medellin-vehicle-fines/": "vehicle-validation/colombia/medellin-vehicle-fines",
-    "https://docs.verifik.co/vehicle-validation/colombia/runt-colombian-vehicle/": "vehicle-validation/colombia/runt-colombian-vehicle",
-    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/runt-colombian-vehicle/": "vehicle-validation/colombia/runt-colombian-vehicle",
-    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/runt-colombian-vehicle/": "vehicle-validation/colombia/runt-colombian-vehicle",
-    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/runt-colombian-vehicle/": "vehicle-validation/colombia/runt-colombian-vehicle",
-    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/runt-colombian-vehicle/": "vehicle-validation/colombia/runt-colombian-vehicle",
     "https://docs.verifik.co/vehicle-validation/colombia/runt-drivers-license-basic/": "vehicle-validation/colombia/runt-drivers-license-basic",
     "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/runt-drivers-license-basic/": "vehicle-validation/colombia/runt-drivers-license-basic",
     "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/runt-drivers-license-basic/": "vehicle-validation/colombia/runt-drivers-license-basic",
@@ -6226,11 +6153,6 @@
     "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/runt-vehicle-owners/": "vehicle-validation/colombia/runt-vehicle-owners",
     "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/runt-vehicle-owners/": "vehicle-validation/colombia/runt-vehicle-owners",
     "https://docs.verifik.co/verifik-zh/vehicle-validation/colombia/runt-vehicle-owners/": "vehicle-validation/colombia/runt-vehicle-owners",
-    "https://docs.verifik.co/vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified/": "vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified",
-    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified/": "vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified",
-    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified/": "vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified",
-    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified/": "vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified",
-    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified/": "vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified",
     "https://docs.verifik.co/vehicle-validation/colombia/runt-vehicle-soat-rtm/": "vehicle-validation/colombia/runt-vehicle-soat-rtm",
     "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/runt-vehicle-soat-rtm/": "vehicle-validation/colombia/runt-vehicle-soat-rtm",
     "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/runt-vehicle-soat-rtm/": "vehicle-validation/colombia/runt-vehicle-soat-rtm",
@@ -6298,11 +6220,6 @@
     "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/simit-suspensiones/": "vehicle-validation/colombia/simit-suspensiones",
     "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/simit-suspensiones/": "vehicle-validation/colombia/simit-suspensiones",
     "https://docs.verifik.co/verifik-zh/vehicle-validation/colombia/simit-suspensiones/": "vehicle-validation/colombia/simit-suspensiones",
-    "https://docs.verifik.co/vehicle-validation/colombia/sinister-verification-fasecolda/": "vehicle-validation/colombia/sinister-verification-fasecolda",
-    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/sinister-verification-fasecolda/": "vehicle-validation/colombia/sinister-verification-fasecolda",
-    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/sinister-verification-fasecolda/": "vehicle-validation/colombia/sinister-verification-fasecolda",
-    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/sinister-verification-fasecolda/": "vehicle-validation/colombia/sinister-verification-fasecolda",
-    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/sinister-verification-fasecolda/": "vehicle-validation/colombia/sinister-verification-fasecolda",
     "https://docs.verifik.co/vehicle-validation/colombia/sisconmp-trainings/": "vehicle-validation/colombia/sisconmp-trainings",
     "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/sisconmp-trainings/": "vehicle-validation/colombia/sisconmp-trainings",
     "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/sisconmp-trainings/": "vehicle-validation/colombia/sisconmp-trainings",
@@ -6314,32 +6231,6 @@
     "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/vehicle-by-plate-and-identification-card-only/": "vehicle-validation/colombia/vehicle-by-plate-and-identification-card-only",
     "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/vehicle-by-plate-and-identification-card-only/": "vehicle-validation/colombia/vehicle-by-plate-and-identification-card-only",
     "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/vehicle-by-plate-and-identification-card-only/": "vehicle-validation/colombia/vehicle-by-plate-and-identification-card-only",
-    "https://docs.verifik.co/vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia/": "vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia",
-    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia/": "vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia",
-    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia/": "vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia",
-    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia/": "vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia",
-    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia/": "vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia",
-    "https://docs.verifik.co/vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia/": "vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia",
-    "https://docs.verifik.co/verifik-es/vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia/": "vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia",
-    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia/": "vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia",
-    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia/": "vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia",
-    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia/": "vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia",
-    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia/": "vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia",
-    "https://docs.verifik.co/vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document/": "vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document",
-    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document/": "vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document",
-    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document/": "vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document",
-    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document/": "vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document",
-    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document/": "vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document",
-    "https://docs.verifik.co/vehicle-validation/colombia/vehicle-values-by-code-fasecolda/": "vehicle-validation/colombia/vehicle-values-by-code-fasecolda",
-    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/vehicle-values-by-code-fasecolda/": "vehicle-validation/colombia/vehicle-values-by-code-fasecolda",
-    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/vehicle-values-by-code-fasecolda/": "vehicle-validation/colombia/vehicle-values-by-code-fasecolda",
-    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/vehicle-values-by-code-fasecolda/": "vehicle-validation/colombia/vehicle-values-by-code-fasecolda",
-    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/vehicle-values-by-code-fasecolda/": "vehicle-validation/colombia/vehicle-values-by-code-fasecolda",
-    "https://docs.verifik.co/vehicle-validation/colombia/vehicle-values-by-plate-fasecolda/": "vehicle-validation/colombia/vehicle-values-by-plate-fasecolda",
-    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/vehicle-values-by-plate-fasecolda/": "vehicle-validation/colombia/vehicle-values-by-plate-fasecolda",
-    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/vehicle-values-by-plate-fasecolda/": "vehicle-validation/colombia/vehicle-values-by-plate-fasecolda",
-    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/vehicle-values-by-plate-fasecolda/": "vehicle-validation/colombia/vehicle-values-by-plate-fasecolda",
-    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/vehicle-values-by-plate-fasecolda/": "vehicle-validation/colombia/vehicle-values-by-plate-fasecolda",
     "https://docs.verifik.co/vehicle-validation/chile/driver-license/": "vehicle-validation/chile/driver-license",
     "https://docs.verifik.co/verifik-es/vehicle-validation/chile/driver-license/": "vehicle-validation/chile/driver-license",
     "https://docs.verifik.co/vehicle-validation/chile/transport-vehicle/": "vehicle-validation/chile/transport-vehicle",
@@ -7125,12 +7016,6 @@
     "https://docs.verifik.co/verifik-ko/resources/validate-a-phone-validation/": "resources/phone-validations/validate-a-phone-validation",
     "https://docs.verifik.co/verifik-ja/resources/validate-a-phone-validation/": "resources/phone-validations/validate-a-phone-validation",
     "https://docs.verifik.co/verifik-zh/resources/validate-a-phone-validation/": "resources/phone-validations/validate-a-phone-validation",
-    "https://docs.verifik.co/resources/phone-validations/validate-an-app-registration-phone-validation/": "resources/phone-validations/validate-an-app-registration-phone-validation",
-    "https://docs.verifik.co/verifik-fr/resources/phone-validations/validate-an-app-registration-phone-validation/": "resources/phone-validations/validate-an-app-registration-phone-validation",
-    "https://docs.verifik.co/verifik-pt/resources/phone-validations/validate-an-app-registration-phone-validation/": "resources/phone-validations/validate-an-app-registration-phone-validation",
-    "https://docs.verifik.co/verifik-ko/resources/phone-validations/validate-an-app-registration-phone-validation/": "resources/phone-validations/validate-an-app-registration-phone-validation",
-    "https://docs.verifik.co/verifik-ja/resources/phone-validations/validate-an-app-registration-phone-validation/": "resources/phone-validations/validate-an-app-registration-phone-validation",
-    "https://docs.verifik.co/verifik-zh/resources/phone-validations/validate-an-app-registration-phone-validation/": "resources/phone-validations/validate-an-app-registration-phone-validation",
     "https://docs.verifik.co/resources/create-a-person/": "resources/persons/create-a-person",
     "https://docs.verifik.co/verifik-fr/resources/create-a-person/": "resources/persons/create-a-person",
     "https://docs.verifik.co/verifik-pt/resources/create-a-person/": "resources/persons/create-a-person",
@@ -7856,10 +7741,6 @@
     "https://docs.verifik.co/verifik-es/identity-validation/canada/": "identity-validation/canada",
     "https://docs.verifik.co/identity-validation/colombia/": "identity-validation/colombia",
     "https://docs.verifik.co/verifik-es/identity-validation/colombia/": "identity-validation/colombia",
-    "https://docs.verifik.co/identity-validation/ecuador/": "identity-validation/ecuador",
-    "https://docs.verifik.co/verifik-es/identity-validation/ecuador/": "identity-validation/ecuador",
-    "https://docs.verifik.co/identity-validation/guatemala/": "identity-validation/guatemala",
-    "https://docs.verifik.co/verifik-es/identity-validation/guatemala/": "identity-validation/guatemala",
     "https://docs.verifik.co/identity-validation/united-states/driver-license-barcode/": "identity-validation/united-states/driver-license-barcode",
     "https://docs.verifik.co/verifik-es/identity-validation/united-states/driver-license-barcode/": "identity-validation/united-states/driver-license-barcode",
     "https://docs.verifik.co/verifik-fr/identity-validation/united-states/driver-license-barcode/": "identity-validation/united-states/driver-license-barcode",
@@ -8782,12 +8663,6 @@
     "https://docs.verifik.co/verifik-ko/business-validation/latvia-company-lookup/": "business-validation/latvia-company-lookup",
     "https://docs.verifik.co/verifik-ja/business-validation/latvia-company-lookup/": "business-validation/latvia-company-lookup",
     "https://docs.verifik.co/verifik-zh/business-validation/latvia-company-lookup/": "business-validation/latvia-company-lookup",
-    "https://docs.verifik.co/business-validation/mexican-companies/": "business-validation/mexican-companies",
-    "https://docs.verifik.co/verifik-fr/business-validation/mexican-companies/": "business-validation/mexican-companies",
-    "https://docs.verifik.co/verifik-pt/business-validation/mexican-companies/": "business-validation/mexican-companies",
-    "https://docs.verifik.co/verifik-ko/business-validation/mexican-companies/": "business-validation/mexican-companies",
-    "https://docs.verifik.co/verifik-ja/business-validation/mexican-companies/": "business-validation/mexican-companies",
-    "https://docs.verifik.co/verifik-zh/business-validation/mexican-companies/": "business-validation/mexican-companies",
     "https://docs.verifik.co/business-validation/mexico/": "business-validation/mexico",
     "https://docs.verifik.co/verifik-fr/business-validation/mexico/": "business-validation/mexico",
     "https://docs.verifik.co/verifik-pt/business-validation/mexico/": "business-validation/mexico",
@@ -8944,10 +8819,6 @@
     "https://docs.verifik.co/verifik-ko/business-validation/world-gleif-lei/": "business-validation/world-gleif-lei",
     "https://docs.verifik.co/verifik-ja/business-validation/world-gleif-lei/": "business-validation/world-gleif-lei",
     "https://docs.verifik.co/verifik-zh/business-validation/world-gleif-lei/": "business-validation/world-gleif-lei",
-    "https://docs.verifik.co/business-validation/colombia/colombian-company-dian-verification/": "business-validation/colombia/colombian-company-dian-verification",
-    "https://docs.verifik.co/verifik-zh/business-validation/colombia/colombian-company-dian-verification/": "business-validation/colombia/colombian-company-dian-verification",
-    "https://docs.verifik.co/business-validation/colombia/verify-legal-invoicer-in-dian-for-colombian-companies/": "business-validation/colombia/verify-legal-invoicer-in-dian-for-colombian-companies",
-    "https://docs.verifik.co/verifik-zh/business-validation/colombia/verify-legal-invoicer-in-dian-for-colombian-companies/": "business-validation/colombia/verify-legal-invoicer-in-dian-for-colombian-companies",
     "https://docs.verifik.co/biometrics/compare-live/": "biometrics/compare-live",
     "https://docs.verifik.co/verifik-es/comparar-en-vivo/": "biometrics/compare-live",
     "https://docs.verifik.co/verifik-fr/biometrics/compare-live/": "biometrics/compare-live",
@@ -10402,6 +10273,11 @@
     "https://docs.verifik.co/verifik-ko/access/users-sessions-webhooks/": "access/users-sessions-webhooks",
     "https://docs.verifik.co/verifik-ja/access/users-sessions-webhooks/": "access/users-sessions-webhooks",
     "https://docs.verifik.co/verifik-zh/access/users-sessions-webhooks/": "access/users-sessions-webhooks",
+    "https://docs.verifik.co/verifik-es/vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia/": "vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia",
+    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia/": "vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia",
+    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia/": "vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia",
+    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia/": "vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia",
+    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia/": "vehicle-validation/colombia/vehicle-fines-check-in-bogota-colombia",
     "https://docs.verifik.co/verifik-es/transito/bolivia/vehicle-soat/": "transito/bolivia/vehicle-soat",
     "https://docs.verifik.co/verifik-pt/transito/bolivia/vehicle-soat/": "transito/bolivia/vehicle-soat",
     "https://docs.verifik.co/verifik-fr/vehicle-validation/peru/peruvian-vehicle/": "vehicle-validation/peru/peru-vehicle-information",
@@ -10413,6 +10289,64 @@
     "https://docs.verifik.co/verifik-pt/vehicle-validation/peru/vehicle-insurance/": "vehicle-validation/peru/peru-vehicle-insurance",
     "https://docs.verifik.co/verifik-ko/vehicle-validation/peru/vehicle-insurance/": "vehicle-validation/peru/peru-vehicle-insurance",
     "https://docs.verifik.co/verifik-ja/vehicle-validation/peru/vehicle-insurance/": "vehicle-validation/peru/peru-vehicle-insurance",
-    "https://docs.verifik.co/verifik-zh/vehicle-validation/peru/vehicle-insurance/": "vehicle-validation/peru/peru-vehicle-insurance"
+    "https://docs.verifik.co/verifik-zh/vehicle-validation/peru/vehicle-insurance/": "vehicle-validation/peru/peru-vehicle-insurance",
+    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/colombian-vehicle-information-service/": "vehicle-validation/colombia/colombian-vehicle-information-service",
+    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/colombian-vehicle-information-service/": "vehicle-validation/colombia/colombian-vehicle-information-service",
+    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/colombian-vehicle-information-service/": "vehicle-validation/colombia/colombian-vehicle-information-service",
+    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/colombian-vehicle-information-service/": "vehicle-validation/colombia/colombian-vehicle-information-service",
+    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card/": "vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card",
+    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card/": "vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card",
+    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card/": "vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card",
+    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card/": "vehicle-validation/colombia/complete-vehicle-with-historical-records-by-license-plate-and-identification-card",
+    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/general-query-of-simit-by-identification-document/": "vehicle-validation/colombia/general-query-of-simit-by-identification-document",
+    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/general-query-of-simit-by-identification-document/": "vehicle-validation/colombia/general-query-of-simit-by-identification-document",
+    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/general-query-of-simit-by-identification-document/": "vehicle-validation/colombia/general-query-of-simit-by-identification-document",
+    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/general-query-of-simit-by-identification-document/": "vehicle-validation/colombia/general-query-of-simit-by-identification-document",
+    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/general-query-of-simit-by-license-plate/": "vehicle-validation/colombia/general-query-of-simit-by-license-plate",
+    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/general-query-of-simit-by-license-plate/": "vehicle-validation/colombia/general-query-of-simit-by-license-plate",
+    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/general-query-of-simit-by-license-plate/": "vehicle-validation/colombia/general-query-of-simit-by-license-plate",
+    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/general-query-of-simit-by-license-plate/": "vehicle-validation/colombia/general-query-of-simit-by-license-plate",
+    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods/": "vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods",
+    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods/": "vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods",
+    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods/": "vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods",
+    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods/": "vehicle-validation/colombia/information-system-for-drivers-transporting-dangerous-goods",
+    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/runt-colombian-vehicle/": "vehicle-validation/colombia/runt-colombian-vehicle",
+    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/runt-colombian-vehicle/": "vehicle-validation/colombia/runt-colombian-vehicle",
+    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/runt-colombian-vehicle/": "vehicle-validation/colombia/runt-colombian-vehicle",
+    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/runt-colombian-vehicle/": "vehicle-validation/colombia/runt-colombian-vehicle",
+    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified/": "vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified",
+    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified/": "vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified",
+    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified/": "vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified",
+    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified/": "vehicle-validation/colombia/runt-vehicle-records-by-plate-number-simplified",
+    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/sinister-verification-fasecolda/": "vehicle-validation/colombia/sinister-verification-fasecolda",
+    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/sinister-verification-fasecolda/": "vehicle-validation/colombia/sinister-verification-fasecolda",
+    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/sinister-verification-fasecolda/": "vehicle-validation/colombia/sinister-verification-fasecolda",
+    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/sinister-verification-fasecolda/": "vehicle-validation/colombia/sinister-verification-fasecolda",
+    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia/": "vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia",
+    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia/": "vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia",
+    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia/": "vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia",
+    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia/": "vehicle-validation/colombia/vehicle-fines-check-in-bogot-tta-colombia",
+    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document/": "vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document",
+    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document/": "vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document",
+    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document/": "vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document",
+    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document/": "vehicle-validation/colombia/vehicle-s-soat-and-rtm-by-plate-and-identification-document",
+    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/vehicle-values-by-code-fasecolda/": "vehicle-validation/colombia/vehicle-values-by-code-fasecolda",
+    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/vehicle-values-by-code-fasecolda/": "vehicle-validation/colombia/vehicle-values-by-code-fasecolda",
+    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/vehicle-values-by-code-fasecolda/": "vehicle-validation/colombia/vehicle-values-by-code-fasecolda",
+    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/vehicle-values-by-code-fasecolda/": "vehicle-validation/colombia/vehicle-values-by-code-fasecolda",
+    "https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/vehicle-values-by-plate-fasecolda/": "vehicle-validation/colombia/vehicle-values-by-plate-fasecolda",
+    "https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/vehicle-values-by-plate-fasecolda/": "vehicle-validation/colombia/vehicle-values-by-plate-fasecolda",
+    "https://docs.verifik.co/verifik-ko/vehicle-validation/colombia/vehicle-values-by-plate-fasecolda/": "vehicle-validation/colombia/vehicle-values-by-plate-fasecolda",
+    "https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/vehicle-values-by-plate-fasecolda/": "vehicle-validation/colombia/vehicle-values-by-plate-fasecolda",
+    "https://docs.verifik.co/verifik-fr/resources/phone-validations/validate-an-app-registration-phone-validation/": "resources/phone-validations/validate-an-app-registration-phone-validation",
+    "https://docs.verifik.co/verifik-pt/resources/phone-validations/validate-an-app-registration-phone-validation/": "resources/phone-validations/validate-an-app-registration-phone-validation",
+    "https://docs.verifik.co/verifik-ko/resources/phone-validations/validate-an-app-registration-phone-validation/": "resources/phone-validations/validate-an-app-registration-phone-validation",
+    "https://docs.verifik.co/verifik-ja/resources/phone-validations/validate-an-app-registration-phone-validation/": "resources/phone-validations/validate-an-app-registration-phone-validation",
+    "https://docs.verifik.co/verifik-zh/resources/phone-validations/validate-an-app-registration-phone-validation/": "resources/phone-validations/validate-an-app-registration-phone-validation",
+    "https://docs.verifik.co/verifik-fr/business-validation/mexican-companies/": "business-validation/mexican-companies",
+    "https://docs.verifik.co/verifik-pt/business-validation/mexican-companies/": "business-validation/mexican-companies",
+    "https://docs.verifik.co/verifik-ko/business-validation/mexican-companies/": "business-validation/mexican-companies",
+    "https://docs.verifik.co/verifik-ja/business-validation/mexican-companies/": "business-validation/mexican-companies",
+    "https://docs.verifik.co/verifik-zh/business-validation/mexican-companies/": "business-validation/mexican-companies"
   }
 }
