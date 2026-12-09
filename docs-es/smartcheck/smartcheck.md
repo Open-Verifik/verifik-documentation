@@ -27,7 +27,7 @@ import { Card } from '@site/src/components/Card';
     <Card eyebrow="Explora" title="SmartCheck" description="Busca, filtra y prueba APIs de verificación individuales en Smart-Agent." link="https://ai.verifik.co/postman" cta="Abrir SmartCheck" />
   </div>
   <div className="col col--6">
-    <Card eyebrow="Integra" title="API REST" description="Explora Flujos Alojados, 240+ APIs independientes, SmartBatch y gestión." link="/verifik-es/api-reference/overview" cta="Ver Referencia API" />
+    <Card eyebrow="Integra" title="API REST" description="Explora Flujos Alojados, 240+ endpoints documentados por país, SmartBatch y gestión." link="/verifik-es/api-reference/overview" cta="Ver Referencia API" />
   </div>
 </div>
 

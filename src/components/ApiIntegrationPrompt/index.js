@@ -15,7 +15,7 @@ const VERIFIK_API_PROMPT = `Integrate Verifik APIs into my backend for server-to
 - Environment variable: VERIFIK_TOKEN (server-side only; never expose in browser code)
 
 ## Safety & Schema Discovery Rule (Important)
-- Do not guess country query parameters or body fields across 240+ local government registries.
+- Do not guess country query parameters or body fields across the 240+ documented country endpoints.
 - Before calling any paid country endpoint, inspect its documentation (.md mirror) or call MCP tools:
   1. verifik_list_catalog (free metadata)
   2. verifik_get_feature (free schema, method, fields, and credit cost)
@@ -31,7 +31,7 @@ const VERIFIK_API_PROMPT = `Integrate Verifik APIs into my backend for server-to
 - POST /v3/auth/step-up — Create an action-bound AAL2 challenge (Passkey/TOTP) with ES256 JWKS proof tokens.
 
 ### 2. Standalone Server-to-Server APIs
-- Country & Global Lookups (240+ endpoints): GET /v2/{country}/... (e.g. GET /v2/co/cedula?documentType=CC&documentNumber=..., GET /v2/ofac, GET /v3/co/rues-complete)
+- Country & Global Lookups (240+ documented country endpoints): GET /v2/{country}/... (e.g. GET /v2/co/cedula?documentType=CC&documentNumber=..., GET /v2/ofac, GET /v3/co/rues-complete)
 - Document Liveness (anti-spoofing): POST /v2/document-liveness — JSON: { image, validateScreenReplay, validatePrintedCopy, validatePortraitSubstitution, validateDigitalManipulation, includeForensicReport }
 - Biometrics & Face:
   - POST /v2/face-recognition/liveness — JSON: { os: "DESKTOP"|"IOS"|"ANDROID", image, liveness_min_score }

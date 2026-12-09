@@ -1,14 +1,14 @@
 ---
 name: verifik
 version: "2.0.0"
-description: Canonical Verifik Agent Skill for integrating identity (KYC), business (KYB), vehicle, document liveness, iBeta Level 2 biometrics, SmartAccess auth, SmartBatch, SmartReports, and Verifik MCP across 51 countries/regions (240+ sources).
+description: Canonical Verifik Agent Skill for integrating identity (KYC), business (KYB), vehicle, document liveness, iBeta Level 2 biometrics, SmartAccess auth, SmartBatch, SmartReports, and Verifik MCP across 51 countries/regions (240+ documented country endpoints).
 homepage: https://docs.verifik.co
 docs: https://docs.verifik.co/llms.txt
 ---
 
 # Verifik — Canonical Agent Skill
 
-Verifik is a unified identity, business, vehicle, biometric, and compliance verification platform covering **240+ official government and compliance sources across 51 countries/regions**.
+Verifik is a unified identity, business, vehicle, biometric, and compliance verification platform covering **240+ documented country endpoints across 51 countries/regions**.
 
 Every successful verification response returns a signed envelope (`{ id, data, signature }`), and MCP calls return `creditsCharged` when `includeCost` is enabled. Invalid inputs are rejected before hitting paid upstream registries.
 

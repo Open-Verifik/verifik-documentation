@@ -3,8 +3,8 @@
   "info": {
     "title": "Verifik Platform API",
     "version": "3.0.0",
-    "summary": "Flagship REST API specification for Verifik (240+ sources across 51 countries/regions)",
-    "description": "Verifik unifies hosted KYC onboarding (SmartEnroll), passwordless & action-bound step-up authentication (SmartAccess), Document Liveness anti-spoofing, iBeta Level 2 Biometrics, SmartScan OCR, SmartReports/SmartBatch orchestration, and 240+ government identity, business, vehicle, and compliance APIs. Use `https://mcp.verifik.co/mcp` or `/llms-api.txt` to inspect the full live account catalog.",
+    "summary": "Flagship REST API specification for Verifik (240+ documented country endpoints across 51 countries/regions)",
+    "description": "Verifik unifies hosted KYC onboarding (SmartEnroll), passwordless & action-bound step-up authentication (SmartAccess), Document Liveness anti-spoofing, iBeta Level 2 Biometrics, SmartScan OCR, SmartReports/SmartBatch orchestration, and 240+ documented country endpoints for identity, business, vehicle, and compliance checks. Use `https://mcp.verifik.co/mcp` or `/llms-api.txt` to inspect the full live account catalog.",
     "contact": {
       "name": "Verifik Developer Support",
       "url": "https://docs.verifik.co",

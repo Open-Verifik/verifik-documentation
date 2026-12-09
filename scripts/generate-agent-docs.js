@@ -796,7 +796,7 @@ function generateLlmsTxt(enIndex, sidebar, coverage) {
 	const lines = [
 		"# Verifik — Identity, Business, Vehicle, Biometrics & Background Verification",
 		"",
-		`> Verifik unifies ${endpointCount}+ official government and compliance verification sources across ${countryCount} countries/regions with hosted KYC (SmartEnroll), passwordless & OIDC authentication (SmartAccess), anti-spoofing (Document Liveness & iBeta Level 2 Biometrics), OCR (SmartScan), chained bulk orchestration (SmartBatch), scored HTML/PDF dossiers (SmartReports), and live account-scoped AI tooling (Verifik MCP).`,
+		`> Verifik unifies ${endpointCount}+ documented country verification endpoints across ${countryCount} countries/regions with hosted KYC (SmartEnroll), passwordless & OIDC authentication (SmartAccess), anti-spoofing (Document Liveness & iBeta Level 2 Biometrics), OCR (SmartScan), chained bulk orchestration (SmartBatch), scored HTML/PDF dossiers (SmartReports), and live account-scoped AI tooling (Verifik MCP).`,
 		"",
 		"## Machine-Readable Documentation & Agent Entrypoints",
 		"",
@@ -939,7 +939,7 @@ function generateLlmsFullTxt(enIndex, coverage) {
 	const sections = [
 		"# Verifik — Complete Core Platform Documentation (llms-full.txt)",
 		"",
-		`> Auto-generated single-file Markdown bundle of Verifik's core platform documentation (${coverage.documentedEndpointCount}+ documented endpoints across ${coverage.countryCount} countries/regions).`,
+		`> Auto-generated single-file Markdown bundle of Verifik's core platform documentation (${coverage.documentedEndpointCount}+ documented country endpoints across ${coverage.countryCount} countries/regions).`,
 		`> Index: ${SITE}/llms.txt | Endpoint cheat-sheet: ${SITE}/llms-api.txt | Root Skill: ${SITE}/skill.md | OpenAPI: ${SITE}/openapi.json`,
 		"",
 		"---",
@@ -971,7 +971,7 @@ function generateLlmsFullTxt(enIndex, coverage) {
 function generateLlmsApiTxt(enIndex, coverage) {
 	const lines = [
 		"# Verifik API Endpoint Cheat-Sheet (llms-api.txt)",
-		`# ${coverage.documentedEndpointCount}+ documented endpoints across ${coverage.countryCount} countries/regions`,
+		`# ${coverage.documentedEndpointCount}+ documented country endpoints across ${coverage.countryCount} countries/regions`,
 		"# Format: METHOD | PATH | TITLE | COUNTRY | MD_URL",
 		"# Base URL: https://api.verifik.co (Async Queue: https://async.verifik.co with ?type=queue)",
 		"# Auth: Authorization: Bearer <VERIFIK_TOKEN>",
@@ -1198,7 +1198,7 @@ docs: https://docs.verifik.co/llms.txt
 
 # Verifik — Canonical Agent Skill
 
-Verifik is a unified identity, business, vehicle, biometric, and compliance verification platform covering **${endpointCount}+ official government and compliance sources across ${countryCount} countries/regions**.
+Verifik is a unified identity, business, vehicle, biometric, and compliance verification platform covering **${endpointCount}+ documented country endpoints across ${countryCount} countries/regions**.
 
 Every successful verification response returns a signed envelope (\`{ id, data, signature }\`), and MCP calls return \`creditsCharged\` when \`includeCost\` is enabled. Invalid inputs are rejected before hitting paid upstream registries.
 
@@ -1698,9 +1698,9 @@ function generateOpenApiSpec(coverage) {
 		info: {
 			title: "Verifik Platform API",
 			version: "3.0.0",
-			summary: `Flagship REST API specification for Verifik (${coverage.documentedEndpointCount}+ sources across ${coverage.countryCount} countries/regions)`,
+			summary: `Flagship REST API specification for Verifik (${coverage.documentedEndpointCount}+ documented country endpoints across ${coverage.countryCount} countries/regions)`,
 			description:
-				"Verifik unifies hosted KYC onboarding (SmartEnroll), passwordless & action-bound step-up authentication (SmartAccess), Document Liveness anti-spoofing, iBeta Level 2 Biometrics, SmartScan OCR, SmartReports/SmartBatch orchestration, and 240+ government identity, business, vehicle, and compliance APIs. Use `https://mcp.verifik.co/mcp` or `/llms-api.txt` to inspect the full live account catalog.",
+				"Verifik unifies hosted KYC onboarding (SmartEnroll), passwordless & action-bound step-up authentication (SmartAccess), Document Liveness anti-spoofing, iBeta Level 2 Biometrics, SmartScan OCR, SmartReports/SmartBatch orchestration, and 240+ documented country endpoints for identity, business, vehicle, and compliance checks. Use `https://mcp.verifik.co/mcp` or `/llms-api.txt` to inspect the full live account catalog.",
 			contact: {
 				name: "Verifik Developer Support",
 				url: "https://docs.verifik.co",

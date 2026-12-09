@@ -36,7 +36,7 @@ import { Card } from '@site/src/components/Card';
     <Card
       eyebrow="Automate"
       title="REST API"
-      description="Explore Hosted Flows, 240+ Standalone endpoints, SmartBatch, and Management APIs."
+      description="Explore Hosted Flows, 240+ documented country endpoints, SmartBatch, and Management APIs."
       link="/api-reference/overview"
       cta="View API Reference"
     />
