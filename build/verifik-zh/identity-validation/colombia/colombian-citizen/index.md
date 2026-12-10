@@ -21,7 +21,7 @@ GET https://verifik.app/v2/co/cedula 为同一路径。亦支持 POST 提交相�
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `documentType` | `string` | Yes | — | CC、CE、PPT、NIT、PEP 之一。见 证件指南。 |
-| `documentNumber` | `string` | Yes | — | 证件号码，仅数字（无空格或句点）。5–10 位（API 校验）。CC 常见 8 或 10 位；PPT 在官方记录中常为最多 7 位。示例：1032386359。 Example: `123456789`. |
+| `documentNumber` | `string` | Yes | — | 证件号码，仅数字（无空格或句点）。5–10 位（API 校验）。CC 常见 8 或 10 位；PPT 在官方记录中常为最多 7 位。示例：123456789。 |
 
 ### Example Query
 
@@ -74,7 +74,7 @@ GET https://verifik.app/v2/co/cedula 为同一路径。亦支持 POST 提交相�
 | **PEP** | Permiso Especial de Permanencia（姓名查询） | `PEP` | 本路径通常 **7–10** 位 | **5–10** 位，仅数字 |
 | **NIT** | 税号 | `NIT` | **9–10** 位 | **5–10** 位，仅数字 |
 
-**填写 `documentNumber`：** 仅数字 — 无点、空格或连字符。CC 示例：`1032386359`。
+**填写 `documentNumber`：** 仅数字 — 无点、空格或连字符。CC 示例：`123456789`。
 
 **请使用其他端点：**
 - **仅 Procuraduría 姓名** → [哥伦比亚 Procuraduría](/verifik-zh/identity/colombia-procuraduria)（`/v2/co/procuraduria`）

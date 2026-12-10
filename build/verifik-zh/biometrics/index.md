@@ -21,7 +21,7 @@ const palettes = {
 
 - Base URL: https://api.verifik.co | Header: Authorization: Bearer  (server-side only)
 - Layer 1 (HumanID & Face): POST /v2/face-recognition/liveness, /compare-with-liveness, /search, /v2/human-id/encrypt|decrypt, Persons/Collections/Biometric Validations CRUD
-- Layer 2 (Document Liveness): POST /v2/document-liveness (SOFT 0.35 / REGULAR 0.50 / HARD 0.70, includeForensicReport at $0.00 extra, 0 charge on 4xx/503/timeout) + GET/DELETE
+- Layer 2 (Document Liveness): POST /v2/document-liveness (SOFT 0.35 / REGULAR 0.50 / HARD 0.70, includeForensicReport with no separate charge, credits returned if the source can't be reached (4xx/503/timeout)) + GET/DELETE
 - Layer 3 (OCR): POST /v3/ocr/scan-studio, POST /v2/ocr/scan-agent, POST /v2/ocr/scan-prompt (+ template CRUD) + Document Validations CRUD
 - Inspect schemas & credit costs free via Verifik MCP (verifik_list_catalog -> verifik_get_feature at https://mcp.verifik.co/mcp) before live calls.`;
 
@@ -31,7 +31,7 @@ const palettes = {
 
     - [HumanID 与人脸生物识别](/verifik-zh/biometrics/humanauthn/): 零知识 HumanAuthn 人脸证明（不存储生物模板）、iBeta Level 2 静默人脸活体、1:1 比对、1:N 去重检索，以及 Persons、Collections 与 Biometric Validations 完整 CRUD。
 
-    - [证件防伪检测 (Document Liveness)](/verifik-zh/resources/document-liveness/): 通过 SOFT/REGULAR/HARD 独立阈值、$0.00 附加费 AI 取证报告及错误零计费保障，精准识别屏幕翻拍、纸质复印件、人像替换与数字篡改。
+    - [证件防伪检测 (Document Liveness)](/verifik-zh/resources/document-liveness/): 通过 SOFT/REGULAR/HARD 独立阈值、可选 AI 取证报告（无额外费用）及无法查询数据源时退还额度，精准识别屏幕翻拍、纸质复印件、人像替换与数字篡改。
 
     - [证件扫描与 OCR (SmartScan)](/verifik-zh/ocr-engines/scan-studio/): 通过 Scan Studio v3、Scan Agent 与 Scan Prompt 提取标准化证件字段、MRZ 与哥伦比亚 PDF417 防伪条码，并配套完整 Document Validations CRUD。
 
@@ -44,7 +44,7 @@ const palettes = {
 | 防御层 | 拦截的攻击向量 | 核心保障 |
 | :--- | :--- | :--- |
 | **1. HumanID 与人脸生物识别** | 自拍翻拍、打印面具、视频回放、冒名顶替、批量养号以及生物特征库泄露风险 | **iBeta Level 2** 单帧静默 PAD (`ISO 30107 L1/L2`)、1:1/1:N 比对，以及零中心化模板存储的 **零知识 HumanID** |
-| **2. 证件防伪检测 (Document Liveness)** | 手机/显示器翻拍、彩色复印件、物理贴换或 PS 替换人像、文字数字篡改 | 独立 `SOFT` (`0.35`) / `REGULAR` (`0.50`) / `HARD` (`0.70`) 阈值、**`$0.00` AI 取证报告**，`4xx`/`503`/超时 **零扣费** |
+| **2. 证件防伪检测 (Document Liveness)** | 手机/显示器翻拍、彩色复印件、物理贴换或 PS 替换人像、文字数字篡改 | 独立 `SOFT` (`0.35`) / `REGULAR` (`0.50`) / `HARD` (`0.70`) 阈值、**AI 取证报告**（无额外费用），无法查询数据源时（`4xx`/`503`/超时）**退还额度** |
 | **3. 证件扫描与 OCR** | 手动录入错误、正面文字与背面条码不一致、日期与证件类型不规范 | 精调 **Scan Studio v3**、带 PDF417 条码核验的 **Scan Agent**、灵活 **Scan Prompt** 模板及完整 `DocumentValidation` CRUD |
 
 ### 端到端反欺诈验证流水线
@@ -177,7 +177,7 @@ flowchart LR
 
 将下方提示词复制到 **Cursor**、**Claude Code**、**VS Code Copilot** 或 **Codex**，即可零幻觉脚手架式集成 3 层生物识别 + 证件防伪 + OCR 流水线。
 
-    - [证件防伪检测校准实验室](/verifik-zh/demos/): 切换 4 个防伪检测通道与 SOFT/REGULAR/HARD 阈值，即时查看 $0.00 AI 取证 JSON 响应。
+    - [证件防伪检测校准实验室](/verifik-zh/demos/): 切换 4 个防伪检测通道与 SOFT/REGULAR/HARD 阈值，即时查看 AI 取证 JSON 响应。
 
     - [在线生物识别与 HumanID 演示](https://ai.verifik.co/smart-enroll/demos): 在 Smart-Agent 中实时体验 iBeta Level 2 静默人脸活体、1:1 比对、1:N 搜索与零知识 HumanID。
 

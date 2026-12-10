@@ -42,7 +42,7 @@ Consultaremos por ID cualquier webhook que esté almacenado en nuestra Base de D
     "projectFlow": [],
     "isActive": true,
     "name": "Postman sample",
-    "url": "https://sandbox.verifik.co/v2/webhooks/logs",
+    "url": "https://your-app.example.com/webhooks/verifik",
     "notification": {
       "success": false,
       "fail": true,

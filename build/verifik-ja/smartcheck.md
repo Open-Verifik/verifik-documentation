@@ -12,4 +12,4 @@ SmartCheck は Verifik の検証カタログです。公式データソースを
 
     - [SmartCheck](https://ai.verifik.co/postman): SmartCheck API プレイグラウンドでエンドポイントを選び、アカウントの認証情報でそのままテストできます。
 
-    - [API Reference](/verifik-ja/api-reference/overview/): 240+ Standalone APIs, SmartEnroll, SmartAccess, SmartBatch & SmartReports.
+    - [API Reference](/verifik-ja/api-reference/overview/): 240+ documented country endpoints, SmartEnroll, SmartAccess, SmartBatch & SmartReports.

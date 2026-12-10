@@ -14,7 +14,7 @@
       "status": "completed",
       "inputData": {
         "documentType": "CC",
-        "documentNumber": "1032386359"
+        "documentNumber": "123456789"
       },
       "results": {},
       "errors": []

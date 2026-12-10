@@ -58,9 +58,9 @@ Document Liveness is billed **per enabled validation pipeline** (`chargesCount` 
 
 ### Billing rules
 
-- **`includeForensicReport: true` is included** in your per-pipeline rate (`$0.00` extra charge).
+- **`includeForensicReport: true` has no separate charge**: you pay for the pipelines you enable.
 - **Pre-flight balance check**: Before evaluation runs, the API verifies that your account credits (and Sub-Team budget cap, if applicable) cover `chargesCount × unitPrice`. If insufficient, it rejects immediately with `409:insufficient_credits` (`$0` charged).
-- **Zero billing on failures or disconnects**: Validation errors (`400`, `409`, `413`, `422`), transient service unavailability (`503`), deadline timeouts, and client disconnections before response completion are **never saved and never billed**.
+- **Credits returned when the check can't run**: if Verifik can't query the main source (for example a `503` or the 25s timeout), or the request is rejected before it reaches the source (`400`, `409`, `413`, `422`), the credits are returned, so the call costs `$0`. Once the check has been requested from the source, the credits are charged.
 - **At least one pipeline required**: Calling the endpoint with all four `validate*` booleans set to `false` returns `409:At least one validation must be selected`.
 
 ---

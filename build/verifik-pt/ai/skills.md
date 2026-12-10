@@ -25,7 +25,7 @@ Carregue apenas a skill do domínio necessário para manter a janela de contexto
 
     - [verifik-kyb-business.md](https://docs.verifik.co/skills/verifik-kyb-business.md): Colômbia RUES v3, México SAT/RFC, Brasil CNPJ, Peru SUNAT, Chile SII, UK Companies House, UE VIES e triagem OFAC.
 
-    - [verifik-document-liveness.md](https://docs.verifik.co/skills/verifik-document-liveness.md): Foto de tela, cópia impressa, substituição de retrato, manipulação digital, calibrações SOFT/REGULAR/HARD e laudos forenses IA por $0.00.
+    - [verifik-document-liveness.md](https://docs.verifik.co/skills/verifik-document-liveness.md): Foto de tela, cópia impressa, substituição de retrato, manipulação digital, calibrações SOFT/REGULAR/HARD e laudos forenses IA opcionais.
 
     - [verifik-biometrics-liveness.md](https://docs.verifik.co/skills/verifik-biometrics-liveness.md): Prova de vida facial passiva, comparação 1:1, compare-with-liveness, busca facial 1:N, coleções e HumanAuthn de conhecimento zero.
 

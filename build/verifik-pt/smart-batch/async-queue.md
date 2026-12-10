@@ -62,7 +62,7 @@ Adicione `type=queue` à mesma query (GET) ou body (POST) que você já envia.
 
 ```bash
 curl -sS -H "Authorization: Bearer $JWT" \
-  "https://async.verifik.co/v2/co/cedula?documentType=CC&documentNumber=1032386359&type=queue"
+  "https://async.verifik.co/v2/co/cedula?documentType=CC&documentNumber=123456789&type=queue"
 ```
 
 #### Node.js
@@ -75,7 +75,7 @@ const { data, status } = await axios.get(
   {
     params: {
       documentType: 'CC',
-      documentNumber: '1032386359',
+      documentNumber: '123456789',
       type: 'queue',
     },
     headers: {
@@ -97,7 +97,7 @@ response = requests.get(
     "https://async.verifik.co/v2/co/cedula",
     params={
         "documentType": "CC",
-        "documentNumber": "1032386359",
+        "documentNumber": "123456789",
         "type": "queue",
     },
     headers={"Authorization": f"Bearer {os.environ['JWT']}"},

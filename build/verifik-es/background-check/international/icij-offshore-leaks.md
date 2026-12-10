@@ -126,7 +126,7 @@ Esta base de datos integra las mayores filtraciones documentales financieras de 
 
 ## Perfiles de Prueba Sandbox
 
-En ambiente Sandbox (`sandbox.verifik.co` o modo sandbox activo), puedes utilizar los siguientes perfiles de prueba:
+Con el modo sandbox activo en `api.verifik.co`, puedes utilizar los siguientes perfiles de prueba:
 
 | Nombre | Comportamiento en Sandbox |
 | :--- | :--- |

@@ -14,7 +14,7 @@
 
     - [SmartCheck](https://ai.verifik.co/postman): Busca, filtra y prueba APIs de verificación individuales en Smart-Agent.
 
-    - [API REST](/verifik-es/api-reference/overview): Explora Flujos Alojados, 240+ APIs independientes, SmartBatch y gestión.
+    - [API REST](/verifik-es/api-reference/overview): Explora Flujos Alojados, 240+ endpoints documentados por país, SmartBatch y gestión.
 
     - [SmartBatch](/verifik-es/smart-batch): Ejecuta verificaciones repetidas por archivo o API y procesa lotes de forma asíncrona.
 

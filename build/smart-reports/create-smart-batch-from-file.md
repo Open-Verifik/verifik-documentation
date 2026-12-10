@@ -23,7 +23,7 @@ This endpoint is also reachable through the Smart-Agent proxy at https://ai.veri
 | `batchConfiguration` | `string` | Yes | — | BatchConfiguration ObjectId owned by the authenticated client. Example: `6801a2b3c4d5e6f7a8b9c0d4`. |
 | `name` | `string` | Yes | — | Batch display name. Maximum 150 characters. Example: `November CSV Import`. |
 | `content` | `string` | Yes | — | Raw CSV/JSONL text or a base64 data URL (data:<mime>;base64,<payload>). Example: `Document Type,Document Number
-CC,1032386359
+CC,123456789
 CC,1007463534
 `. |
 | `format` | `string` | No | `s` | Input format: "csv", "xlsx", or "jsonl". Defaults to batchConfiguration.inputFormat or "csv". |
@@ -36,7 +36,7 @@ CC,1007463534
   "batchConfiguration": "6801a2b3c4d5e6f7a8b9c0d4",
   "name": "November CSV Import",
   "format": "csv",
-  "content": "Document Type,Document Number\nCC,1032386359\nCC,1007463534\n",
+  "content": "Document Type,Document Number\nCC,123456789\nCC,1007463534\n",
   "autoStart": false
 }
 ```
@@ -64,8 +64,8 @@ CC,1007463534
           "inputData": {
             "Document Type": "CC",
             "documentType": "CC",
-            "Document Number": "1032386359",
-            "documentNumber": "1032386359"
+            "Document Number": "123456789",
+            "documentNumber": "123456789"
           },
           "status": "pending",
           "results": {},

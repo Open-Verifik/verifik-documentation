@@ -21,14 +21,14 @@ Também disponível como POST. GET usa query parameters abaixo.
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `documentType` | `string` | Yes | — | Deve ser CC |
-| `documentNumber` | `string` | Yes | — | Número da cédula colombiana Example: `1032386359`. |
+| `documentNumber` | `string` | Yes | — | Número da cédula colombiana Example: `123456789`. |
 
 ### Example Query
 
 ```json
 {
   "documentType": "CC",
-  "documentNumber": "1032386359"
+  "documentNumber": "123456789"
 }
 ```
 
@@ -40,15 +40,15 @@ Também disponível como POST. GET usa query parameters abaixo.
 {
   "data": {
     "documentType": "CC",
-    "documentNumber": "1032386359",
-    "firstName": "LILIA MANUELA",
-    "lastName": "LESPORT FERNANDEZ",
-    "fullName": "LILIA MANUELA LESPORT FERNANDEZ",
+    "documentNumber": "123456789",
+    "firstName": "MARIA ELENA",
+    "lastName": "LOPEZ GARCIA",
+    "fullName": "MARIA ELENA LOPEZ GARCIA",
     "arrayName": [
-      "LILIA",
-      "MANUELA",
-      "LESPORT",
-      "FERNANDEZ"
+      "MARIA",
+      "ELENA",
+      "LOPEZ",
+      "GARCIA"
     ],
     "sexo": "FEMENINO",
     "serial": "0043721066",

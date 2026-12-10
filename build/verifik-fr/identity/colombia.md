@@ -40,16 +40,16 @@ Same path: GET https://verifik.app/v2/co/cedula. POST with the same fields is al
 {
   "data": {
     "arrayName": [
-      "JULIO",
-      "CESAR",
-      "CABANA",
-      "CONTRERAS"
+      "MARIA",
+      "ELENA",
+      "LOPEZ",
+      "GARCIA"
     ],
-    "documentNumber": "1121329662",
+    "documentNumber": "123456789",
     "documentType": "CC",
-    "firstName": "JULIO CESAR",
-    "fullName": "JULIO CESAR CABANA CONTRERAS",
-    "lastName": "CABANA CONTRERAS"
+    "firstName": "MARIA ELENA",
+    "fullName": "MARIA ELENA LOPEZ GARCIA",
+    "lastName": "LOPEZ GARCIA"
   },
   "signature": {
     "dateTime": "October 8, 2025 8:21 PM",

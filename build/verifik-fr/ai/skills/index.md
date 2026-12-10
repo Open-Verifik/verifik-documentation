@@ -25,7 +25,7 @@ Chargez uniquement le skill métier nécessaire à votre tâche afin de garder l
 
     - [verifik-kyb-business.md](https://docs.verifik.co/skills/verifik-kyb-business.md): Colombie RUES v3, Mexique SAT/RFC, Brésil CNPJ, Pérou SUNAT, Chili SII, UK Companies House, UE VIES et filtrage OFAC.
 
-    - [verifik-document-liveness.md](https://docs.verifik.co/skills/verifik-document-liveness.md): Relecture d'écran, photocopie, substitution de portrait, manipulation numérique, calibrations SOFT/REGULAR/HARD et rapports forensiques IA à 0,00 $.
+    - [verifik-document-liveness.md](https://docs.verifik.co/skills/verifik-document-liveness.md): Relecture d'écran, photocopie, substitution de portrait, manipulation numérique, calibrations SOFT/REGULAR/HARD et rapports forensiques IA optionnels.
 
     - [verifik-biometrics-liveness.md](https://docs.verifik.co/skills/verifik-biometrics-liveness.md): Vivacité faciale passive, comparaison 1:1, compare-with-liveness, recherche faciale 1:N, collections et HumanAuthn zéro-connaissance.
 

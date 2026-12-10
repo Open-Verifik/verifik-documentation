@@ -1,11 +1,11 @@
 # Docs i18n — canonical endpoint inventory
 
-Generated: 2026-12-09T22:38:28.487Z
+Generated: 2026-12-10T03:23:59.356Z
 
-- **Files scanned:** 814
+- **Files scanned:** 815
 - **Unique endpoint URLs:** 529
 - **Duplicate URL groups (SEO / aliases):** 59
-- **Docs without `### Endpoint` block:** 206
+- **Docs without `### Endpoint` block:** 207
 
 ## Summary by priority (canonical primary path only)
 
@@ -861,6 +861,7 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `london-stock-exchange-integration/venezuela.mdx`
 - `military.mdx`
 - `phone-validations/sms-and-whatsapp-prices.mdx`
+- `quickstart.mdx`
 - `reference/endpoint-doc-index.md`
 - `resources/app-features/app-features.mdx`
 - `resources/app-logins/app-logins.mdx`

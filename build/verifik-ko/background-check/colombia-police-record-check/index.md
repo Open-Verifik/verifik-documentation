@@ -21,14 +21,14 @@
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `documentType` | `string` | Yes | — | 문서 종류. 허용 값: CC, CE, PPT, PA, DP. DP는 Documento Diplomático(외교 문서)입니다. PPT는 허용되며, 경찰 포털에서 여권처럼 매핑됩니다. |
-| `documentNumber` | `string` | Yes | — | 조회 대상자의 문서 번호. 공백이나 점 없이 입력합니다. Example: `1032386359`. |
+| `documentNumber` | `string` | Yes | — | 조회 대상자의 문서 번호. 공백이나 점 없이 입력합니다. Example: `123456789`. |
 
 ### Example Query
 
 ```json
 {
   "documentType": "CC",
-  "documentNumber": "1032386359"
+  "documentNumber": "123456789"
 }
 ```
 
@@ -40,15 +40,15 @@
 {
   "data": {
     "documentType": "CC",
-    "documentNumber": "1032386359",
-    "firstName": "LILIA MANUELA",
-    "lastName": "LESPORT FERNANDEZ",
-    "fullName": "LILIA MANUELA LESPORT FERNANDEZ",
+    "documentNumber": "123456789",
+    "firstName": "MARIA ELENA",
+    "lastName": "LOPEZ GARCIA",
+    "fullName": "MARIA ELENA LOPEZ GARCIA",
     "arrayName": [
-      "LILIA",
-      "MANUELA",
-      "LESPORT",
-      "FERNANDEZ"
+      "MARIA",
+      "ELENA",
+      "LOPEZ",
+      "GARCIA"
     ],
     "details": "NO TIENE ASUNTOS PENDIENTES CON LAS AUTORIDADES JUDICIALES de conformidad con lo establecido en el artículo 248 de la Constitución Política de Colombia."
   },
@@ -104,7 +104,7 @@
 ### 참고 (Notes)
 
 - **GET**과 **POST**를 모두 지원합니다. POST는 동일한 필드를 JSON 본문으로 보냅니다.
-- 경찰 포털은 **성(apellidos) 다음 이름(nombres)** 순으로 표시합니다. Verifik는 이름을 먼저 반환합니다: `firstName` `LILIA MANUELA`, `lastName` `LESPORT FERNANDEZ`, `fullName` `LILIA MANUELA LESPORT FERNANDEZ`, `arrayName`은 이름 다음 성입니다.
+- 경찰 포털은 **성(apellidos) 다음 이름(nombres)** 순으로 표시합니다. Verifik는 이름을 먼저 반환합니다: `firstName` `MARIA ELENA`, `lastName` `LOPEZ GARCIA`, `fullName` `MARIA ELENA LOPEZ GARCIA`, `arrayName`은 이름 다음 성입니다.
 - 프로덕션 `data.details`는 **NO TIENE** / **REGISTRA ASUNTOS** 문장만 포함합니다. 헌법 설명 문구는 제거됩니다.
 - 샌드박스는 `legend`를 포함할 수 있습니다. `legend`를 프로덕션 보장 필드로 취급하지 마세요.
 - 허용 `documentType`은 **CC**, **CE**, **PPT**, **PA**, **DP**(Documento Diplomático)입니다. **PPT**는 허용되며 포털에서 여권처럼 매핑됩니다.

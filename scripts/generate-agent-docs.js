@@ -1191,7 +1191,7 @@ function generateSkills(coverage) {
 	const rootSkill = `---
 name: verifik
 version: "2.0.0"
-description: Canonical Verifik Agent Skill for integrating identity (KYC), business (KYB), vehicle, document liveness, iBeta Level 2 biometrics, SmartAccess auth, SmartBatch, SmartReports, and Verifik MCP across ${countryCount} countries/regions (${endpointCount}+ sources).
+description: Canonical Verifik Agent Skill for integrating identity (KYC), business (KYB), vehicle, document liveness, iBeta Level 2 biometrics, SmartAccess auth, SmartBatch, SmartReports, and Verifik MCP across ${countryCount} countries/regions (${endpointCount}+ documented country endpoints).
 homepage: https://docs.verifik.co
 docs: https://docs.verifik.co/llms.txt
 ---

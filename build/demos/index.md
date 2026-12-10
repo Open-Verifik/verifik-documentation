@@ -7,7 +7,7 @@ Test Verifik's verification logic, calibration thresholds, and certified JSON pa
 
 ## Document Liveness Calibration Lab
 
-Toggle individual anti-spoofing pipelines, test how `SOFT` (`0.35`), `REGULAR` (`0.50`), and `HARD` (`0.70`) thresholds respond to screen replays, photocopies, and swapped portraits, and inspect the `$0.00` AI forensic analysis payload.
+Toggle individual anti-spoofing pipelines, test how `SOFT` (`0.35`), `REGULAR` (`0.50`), and `HARD` (`0.70`) thresholds respond to screen replays, photocopies, and swapped portraits, and inspect the AI forensic analysis payload.
 
 > **TIP: Try switching scenarios & thresholds**
 Select **Printed Photocopy** (`0.421`) or **Swapped Portrait** (`0.612`) above and switch its calibration between `SOFT`, `REGULAR`, and `HARD` to see how Verifik's decision engine flips `isLive` and updates `forensicAnalysis.recommendation` in real time.

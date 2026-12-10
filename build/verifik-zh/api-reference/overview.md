@@ -1,6 +1,6 @@
 # Verifik API 参考概览
 
-> Verifik REST API 完整概览 — SmartEnroll 与 SmartAccess 托管流程、240+ 独立核验接口、SmartBatch、SmartReports 以及管理与隐私 API。
+> Verifik REST API 完整概览 — SmartEnroll 与 SmartAccess 托管流程、240+ 个已文档化的国家核验接口、SmartBatch、SmartReports 以及管理与隐私 API。
 > Canonical docs: https://docs.verifik.co/verifik-zh/api-reference/overview/
 
 > **INFO: AI 与自动发现**
@@ -12,7 +12,7 @@ Verifik REST API 支持**四种集成方式**：**托管流程**提供开箱即�
 
     - [托管流程（SmartEnroll 与 SmartAccess）](#hosted-flows): 创建 AppRegistration 或登录流程，引导用户完成采集并接收评分和 Webhook。
 
-    - [独立 API](#standalone-apis): 直接调用 240+ 国家官方数据源，以及证件防伪（Document Liveness）、iBeta 2 级人脸活体和 SmartScan OCR。
+    - [独立 API](#standalone-apis): 直接调用 240+ 个已文档化的国家核验接口，以及证件防伪（Document Liveness）、iBeta 2 级人脸活体和 SmartScan OCR。
 
     - [SmartBatch 与 SmartReports](#orchestration-and-dossiers): 串联目录步骤，通过 async.verifik.co 异步排队并生成带评分的 HTML/PDF 报告。
 
@@ -82,7 +82,7 @@ Verifik REST API 支持**四种集成方式**：**托管流程**提供开箱即�
 | **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/verifik-zh/ocr-engines/scan-studio) [`POST /v2/ocr/scan-agent`](/verifik-zh/ocr-engines/scan-agent) [`POST /v2/ocr/scan-prompt`](/verifik-zh/ocr-engines/scan-prompt) | 结构化证件识别、双面扫描与自定义提示词提取 |
 | **通信验证码** | [`POST /v2/communication/email`](/verifik-zh/communication/email-otp) [`POST /v2/communication/sms`](/verifik-zh/communication/sms) [`POST /v2/communication/whatsapp`](/verifik-zh/communication/whatsapp) | 通过邮件、短信和 WhatsApp 发送一次性验证码 |
 
-### 国家与专业核验目录（240+ 数据源）
+### 国家与专业核验目录（240+ 个已文档化的国家接口）
 
 | 产品方向 | 覆盖范围 | 浏览 |
 | :--- | :--- | :--- |
@@ -140,7 +140,7 @@ Verifik REST API 支持**四种集成方式**：**托管流程**提供开箱即�
 
     - [认证与令牌](/verifik-zh/authentication/api-key-access-via-email): 通过邮箱/手机获取 Bearer JWT，或在 Smart-Agent 中创建 API 令牌。
 
-    - [SmartCheck 目录](/verifik-zh/smartcheck): 按国家筛选 51 个国家和地区、240+ 身份、企业、车辆和制裁接口。
+    - [SmartCheck 目录](/verifik-zh/smartcheck): 按国家筛选 51 个国家和地区、240+ 个已文档化的国家接口（身份、企业、车辆和制裁）。
 
     - [配置 Webhooks](/verifik-zh/resources/webhooks): 实时接收 SmartEnroll、SmartBatch 和 SmartAccess 的 HMAC 签名通知。
 

@@ -23,7 +23,7 @@ Este endpoint também é acessível pelo proxy do Smart-Agent em https://ai.veri
 | `batchConfiguration` | `string` | Yes | — | ObjectId da BatchConfiguration pertencente ao cliente autenticado. Example: `6801a2b3c4d5e6f7a8b9c0d4`. |
 | `name` | `string` | Yes | — | Nome de exibição do lote. Máximo de 150 caracteres. Example: `November CSV Import`. |
 | `content` | `string` | Yes | — | Texto CSV/JSONL bruto ou URL de dados em base64 (data:<mime>;base64,<payload>). Example: `Document Type,Document Number
-CC,1032386359
+CC,123456789
 CC,1007463534
 `. |
 | `format` | `string` | No | `batchConfiguration.inputFormat` | Formato de entrada: "csv", "xlsx" ou "jsonl". Assume o padrão batchConfiguration.inputFormat ou "csv". |
@@ -36,7 +36,7 @@ CC,1007463534
   "batchConfiguration": "6801a2b3c4d5e6f7a8b9c0d4",
   "name": "November CSV Import",
   "format": "csv",
-  "content": "Document Type,Document Number\nCC,1032386359\nCC,1007463534\n",
+  "content": "Document Type,Document Number\nCC,123456789\nCC,1007463534\n",
   "autoStart": false
 }
 ```
@@ -64,8 +64,8 @@ CC,1007463534
           "inputData": {
             "Document Type": "CC",
             "documentType": "CC",
-            "Document Number": "1032386359",
-            "documentNumber": "1032386359"
+            "Document Number": "123456789",
+            "documentNumber": "123456789"
           },
           "status": "pending",
           "results": {},

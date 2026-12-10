@@ -7,7 +7,7 @@ Teste a lógica de verificação da Verifik, os limiares de calibração e os pa
 
 ## Laboratório de calibração Document Liveness
 
-Ative pipelines antifraude individualmente, veja como os limiares `SOFT` (`0.35`), `REGULAR` (`0.50`) e `HARD` (`0.70`) reagem a fotos de telas, fotocópias e retratos substituídos, e inspecione a análise forense por IA a `$0.00`.
+Ative pipelines antifraude individualmente, veja como os limiares `SOFT` (`0.35`), `REGULAR` (`0.50`) e `HARD` (`0.70`) reagem a fotos de telas, fotocópias e retratos substituídos, e inspecione a análise forense por IA.
 
 > **TIP: Experimente alternar cenários e limiares**
 Selecione **Printed Photocopy** (`0.421`) ou **Swapped Portrait** (`0.612`) acima e alterne sua calibração entre `SOFT`, `REGULAR` e `HARD` para observar como o motor de decisão da Verifik muda `isLive` e atualiza `forensicAnalysis.recommendation` em tempo real.

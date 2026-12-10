@@ -187,7 +187,7 @@ La última fila agrupa las solicitudes sin centro de costo. Sin `groupBy`, el CS
 
 ### Headers de límite
 
-Cada respuesta incluye `X-RateLimit-Limit`, `X-RateLimit-Remaining` y `X-RateLimit-Reset` (segundos Unix). Una respuesta `429` incluye además `Retry-After` en segundos.
+Cada respuesta de los endpoints de Uso de esta página (`/v2/usage…`) incluye `X-RateLimit-Limit`, `X-RateLimit-Remaining` y `X-RateLimit-Reset` (segundos Unix). Un `429` de estos endpoints incluye además `Retry-After` en segundos. Los demás endpoints de Verifik no envían estos headers en cada respuesta.
 
 ## Consultar la disponibilidad mensual
 

@@ -25,7 +25,7 @@ Carga solo el skill del dominio que necesita tu tarea para mantener la ventana d
 
     - [verifik-kyb-business.md](https://docs.verifik.co/skills/verifik-kyb-business.md): Colombia RUES v3, México SAT/RFC, Brasil CNPJ, Perú SUNAT, Chile SII, UK Companies House, EU VIES y listas OFAC.
 
-    - [verifik-document-liveness.md](https://docs.verifik.co/skills/verifik-document-liveness.md): Foto de pantalla, fotocopia impresa, sustitución de retrato, edición digital, calibraciones SOFT/REGULAR/HARD e informes forenses IA por $0.00.
+    - [verifik-document-liveness.md](https://docs.verifik.co/skills/verifik-document-liveness.md): Foto de pantalla, fotocopia impresa, sustitución de retrato, edición digital, calibraciones SOFT/REGULAR/HARD e informes forenses IA opcionales.
 
     - [verifik-biometrics-liveness.md](https://docs.verifik.co/skills/verifik-biometrics-liveness.md): Vitalidad facial pasiva, comparación 1:1, comparación con vitalidad, búsqueda 1:N, colecciones, HumanAuthn y OCR SmartScan.
 

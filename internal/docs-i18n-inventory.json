@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-09T22:38:28.485Z",
+  "generatedAt": "2026-12-10T03:23:59.355Z",
   "docsRoot": "docs/",
-  "totalFilesScanned": 814,
+  "totalFilesScanned": 815,
   "filesWithEndpoint": 529,
   "uniqueEndpointUrls": 529,
   "duplicateUrlGroups": 59,
-  "noEndpointCount": 206,
+  "noEndpointCount": 207,
   "canonical": [
     {
       "endpointUrl": "api/clients",
@@ -3864,6 +3864,7 @@
     "london-stock-exchange-integration/venezuela.mdx",
     "military.mdx",
     "phone-validations/sms-and-whatsapp-prices.mdx",
+    "quickstart.mdx",
     "reference/endpoint-doc-index.md",
     "resources/app-features/app-features.mdx",
     "resources/app-logins/app-logins.mdx",

@@ -48,7 +48,7 @@ Este endpoint também pode ser acessado pelo proxy do Smart-Agent em https://ai.
   "name": "Background Check - Applicant 42",
   "inputs": {
     "documentType": "CC",
-    "documentNumber": "1032386359"
+    "documentNumber": "123456789"
   },
   "mode": "sync",
   "generatePdf": true,
@@ -100,7 +100,7 @@ Este endpoint também pode ser acessado pelo proxy do Smart-Agent em https://ai.
           "status": "completed",
           "inputData": {
             "documentType": "CC",
-            "documentNumber": "1032386359"
+            "documentNumber": "123456789"
           },
           "results": {},
           "errors": []

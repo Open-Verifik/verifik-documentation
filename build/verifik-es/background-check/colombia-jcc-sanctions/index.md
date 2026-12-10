@@ -115,7 +115,7 @@ Permite a entidades financieras, firmas de auditoría, departamentos de talento 
 
 ## Perfiles de Prueba Sandbox
 
-En ambiente Sandbox (`sandbox.verifik.co` o modo sandbox activo), puedes utilizar los siguientes números de documento para validar las respuestas de forma determinista y sin consumo de créditos:
+Con el modo sandbox activo en `api.verifik.co`, puedes utilizar los siguientes números de documento para validar las respuestas de forma determinista y sin consumo de créditos:
 
 | Documento | Tipo | Comportamiento en Sandbox |
 | :--- | :--- | :--- |

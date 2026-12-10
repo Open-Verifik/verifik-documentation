@@ -55,8 +55,8 @@ const palettes = {
     includeForensicReport: true
   }
 - Calibration thresholds: SOFT >= 0.35, REGULAR >= 0.50, HARD >= 0.70.
-- includeForensicReport adds structured AI forensicAnalysis at $0.00 extra cost (~6s vs ~1s).
-- Zero charge on 4xx, 503, or timeouts.
+- includeForensicReport adds structured AI forensicAnalysis with no separate charge (~6s vs ~1s).
+- If Verifik can't query the main source (4xx, 503, timeout), the credits are returned ($0); once the check is requested, the credits are charged.
 - Immutable forensic CRUD: POST /v2/document-liveness, GET /v2/document-liveness/{id}, GET /v2/document-liveness, DELETE /v2/document-liveness/{id}.
 
 ### Layer 3: Document Scanning & OCR (SmartScan)
@@ -75,7 +75,7 @@ Stop presentation attacks, deepfakes, screen replays, swapped portraits, and syn
 
     - [HumanID & Face Biometrics](/biometrics/humanauthn/): Zero-knowledge HumanAuthn face proofs (zero stored templates), iBeta Level 2 passive face liveness, 1:1 comparison, 1:N deduplication, plus Persons, Collections & Biometric Validations CRUD.
 
-    - [Document Liveness](/resources/document-liveness/): Detect screen replays, printed photocopies, portrait substitutions, and digital edits with SOFT/REGULAR/HARD calibration, $0.00 AI forensic reports, and zero charge on errors.
+    - [Document Liveness](/resources/document-liveness/): Detect screen replays, printed photocopies, portrait substitutions, and digital edits with SOFT/REGULAR/HARD calibration, optional AI forensic reports, and credits returned when the source can't be reached.
 
     - [Document Scanning & OCR](/ocr-engines/scan-studio/): Extract normalized identity fields, MRZ, and Colombian PDF417 anti-fraud barcodes via Scan Studio v3, Scan Agent, and Scan Prompt—backed by full Document Validations CRUD.
 
@@ -88,7 +88,7 @@ Fraud rings rarely rely on a single vector. Running OCR, Document Liveness, and 
 | Defense Layer | Attack Vectors Blocked | Key Guarantees |
 | :--- | :--- | :--- |
 | **1. HumanID & Face Biometrics** | Selfie spoofs, printed masks, video replays, impostors, multi-account farming, and biometric database breaches | **iBeta Level 2** single-frame passive PAD (`ISO 30107 L1/L2`), 1:1 & 1:N matching, and **zero-knowledge HumanID** with zero central biometric template storage |
-| **2. Document Liveness** | Photographs of phone/monitor screens, color photocopies, physically pasted or Photoshopped portraits, edited text fields | Independent `SOFT` (`0.35`) / `REGULAR` (`0.50`) / `HARD` (`0.70`) thresholds, **`$0.00` AI forensic report**, and **zero billing** on `4xx`/`503`/timeout |
+| **2. Document Liveness** | Photographs of phone/monitor screens, color photocopies, physically pasted or Photoshopped portraits, edited text fields | Independent `SOFT` (`0.35`) / `REGULAR` (`0.50`) / `HARD` (`0.70`) thresholds, an optional **AI forensic report** (no separate charge), and **credits returned** when the source can't be reached (`4xx`/`503`/timeout) |
 | **3. Document Scanning & OCR** | Manual typo friction, doctored front text mismatched against rear barcodes, unnormalized dates & document types | Fine-tuned **Scan Studio v3**, **Scan Agent** with PDF417 barcode cross-check, flexible **Scan Prompt** templates, and full `DocumentValidation` audit records |
 
 ### End-to-End Anti-Fraud Pipeline
@@ -190,7 +190,7 @@ Verify that a submitted ID photo was captured from a **genuine physical document
 | :--- | :--- | :--- |
 |  | Product overview & capabilities | [Document Liveness Overview](/resources/document-liveness/) |
 |  | `SOFT` / `REGULAR` / `HARD` thresholds & AI forensics | [Scoring & Forensics](/resources/document-liveness/scoring-and-forensics/) |
-|  | Per-pipeline pricing, `$0.00` forensics & zero-charge errors | [Capture, Pricing & Reliability](/resources/document-liveness/capture-pricing-and-reliability/) |
+|  | Per-pipeline pricing, forensic report & when credits are returned | [Capture, Pricing & Reliability](/resources/document-liveness/capture-pricing-and-reliability/) |
 |  | Schema reference | [The Document Liveness Object](/resources/the-document-liveness-object/) |
 |  | `POST /v2/document-liveness` | [Create a Document Liveness Validation](/resources/create-a-document-liveness/) |
 |  | `GET /v2/document-liveness/{id}` | [Retrieve a Document Liveness Validation](/resources/retrieve-a-document-liveness/) |
@@ -237,7 +237,7 @@ Store, update, cross-validate extracted names/fields, and clean up document vali
 
 Copy the tailored prompt below straight into **Cursor**, **Claude Code**, **VS Code Copilot**, or **Codex** to scaffold the 3-layer Biometrics + Document Liveness + OCR pipeline safely with zero invented routes:
 
-    - [Document Liveness Calibration Lab](/demos/): Toggle all 4 anti-spoofing pipelines, adjust SOFT/REGULAR/HARD thresholds, and inspect live $0.00 AI forensic JSON payloads.
+    - [Document Liveness Calibration Lab](/demos/): Toggle all 4 anti-spoofing pipelines, adjust SOFT/REGULAR/HARD thresholds, and inspect sample AI forensic JSON payloads.
 
     - [Live Biometrics & HumanID Demos](https://ai.verifik.co/smart-enroll/demos): Test passive iBeta Level 2 face liveness, 1:1 comparison, 1:N search, and zero-knowledge HumanID proofs interactively in Smart-Agent.
 

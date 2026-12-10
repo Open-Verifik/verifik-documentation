@@ -20,7 +20,7 @@ Esta API te permite crear un nuevo webhook dentro de tu cuenta. Puedes asociar u
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `url` | `string` | No | — | Requerido: Sí La URL donde enviaremos la información vía POST. Example: `https://sandbox.verifik.co/v2/webhooks/logs`. |
+| `url` | `string` | No | — | Requerido: Sí La URL donde enviaremos la información vía POST. Example: `https://your-app.example.com/webhooks/verifik`. |
 | `name` | `string` | No | — | Requerido: Sí El nombre de tu webhook para identificarlo fácilmente. Example: `Postman sample`. |
 | `isActive` | `boolean` | No | — | Requerido: Sí Este booleano habilitará/deshabilitará el webhook cuando lo requieras. Example: `true`. |
 | `description` | `string` | No | — | Requerido: No Descripción para saber qué información estarás enviando allí. Example: `This is an example`. |
@@ -29,7 +29,7 @@ Esta API te permite crear un nuevo webhook dentro de tu cuenta. Puedes asociar u
 
 ```json
 {
-  "url": "https://sandbox.verifik.co/v2/webhooks/logs",
+  "url": "https://your-app.example.com/webhooks/verifik",
   "name": "Postman sample",
   "isActive": true,
   "description": "This is an example",
@@ -52,7 +52,7 @@ Esta API te permite crear un nuevo webhook dentro de tu cuenta. Puedes asociar u
     ],
     "isActive": true,
     "name": "Postman sample",
-    "url": "https://sandbox.verifik.co/v2/webhooks/logs",
+    "url": "https://your-app.example.com/webhooks/verifik",
     "notification": {
       "success": false,
       "fail": true,

@@ -38,7 +38,7 @@ This endpoint is also reachable through the Smart-Agent proxy at https://ai.veri
       "rowIndex": 0,
       "inputData": {
         "documentType": "CC",
-        "documentNumber": "1032386359"
+        "documentNumber": "123456789"
       }
     },
     {
@@ -70,7 +70,7 @@ This endpoint is also reachable through the Smart-Agent proxy at https://ai.veri
         "rowIndex": 0,
         "inputData": {
           "documentType": "CC",
-          "documentNumber": "1032386359"
+          "documentNumber": "123456789"
         },
         "status": "pending",
         "results": {},

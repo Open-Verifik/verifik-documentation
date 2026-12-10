@@ -50,7 +50,7 @@ Ce point de terminaison est également accessible via le proxy Smart-Agent à l'
       "rowIndex": 0,
       "inputData": {
         "documentType": "CC",
-        "documentNumber": "1032386359"
+        "documentNumber": "123456789"
       },
       "status": "pending"
     }
@@ -79,7 +79,7 @@ Ce point de terminaison est également accessible via le proxy Smart-Agent à l'
         "rowIndex": 0,
         "inputData": {
           "documentType": "CC",
-          "documentNumber": "1032386359"
+          "documentNumber": "123456789"
         },
         "status": "pending",
         "results": {},

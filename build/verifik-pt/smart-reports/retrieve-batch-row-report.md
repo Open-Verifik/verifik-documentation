@@ -59,7 +59,7 @@ Este endpoint também é acessível pelo proxy do Smart-Agent em https://ai.veri
     "meta": {
       "plate": "ABC123",
       "documentType": "CC",
-      "documentNumber": "1032386359",
+      "documentNumber": "123456789",
       "vin": "9FB4SRAC2NM123456",
       "batchName": "Colombia Fleet Inspection",
       "rowIndex": 0,

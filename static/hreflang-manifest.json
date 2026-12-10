@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T22:38:28.424Z",
+  "generatedAt": "2026-12-10T03:23:59.297Z",
   "siteUrl": "https://docs.verifik.co",
   "clusters": {
     "background-check": {
@@ -18,6 +18,10 @@
       "ko": "https://docs.verifik.co/verifik-ko/intro/",
       "ja": "https://docs.verifik.co/verifik-ja/intro/",
       "zh": "https://docs.verifik.co/verifik-zh/intro/"
+    },
+    "quickstart": {
+      "en": "https://docs.verifik.co/quickstart/",
+      "es": "https://docs.verifik.co/verifik-es/quickstart/"
     },
     "voting-records/voting-records": {
       "en": "https://docs.verifik.co/voting-records/",
@@ -6012,6 +6016,8 @@
     "https://docs.verifik.co/verifik-ko/intro/": "intro",
     "https://docs.verifik.co/verifik-ja/intro/": "intro",
     "https://docs.verifik.co/verifik-zh/intro/": "intro",
+    "https://docs.verifik.co/quickstart/": "quickstart",
+    "https://docs.verifik.co/verifik-es/quickstart/": "quickstart",
     "https://docs.verifik.co/voting-records/": "voting-records/voting-records",
     "https://docs.verifik.co/verifik-es/voting-records/": "voting-records/voting-records",
     "https://docs.verifik.co/verifik-fr/voting-records/": "voting-records/voting-records",

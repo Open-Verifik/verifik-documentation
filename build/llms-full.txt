@@ -1,6 +1,6 @@
 # Verifik — Complete Core Platform Documentation (llms-full.txt)
 
-> Auto-generated single-file Markdown bundle of Verifik's core platform documentation (240+ documented endpoints across 51 countries/regions).
+> Auto-generated single-file Markdown bundle of Verifik's core platform documentation (240+ documented country endpoints across 51 countries/regions).
 > Index: https://docs.verifik.co/llms.txt | Endpoint cheat-sheet: https://docs.verifik.co/llms-api.txt | Root Skill: https://docs.verifik.co/skill.md | OpenAPI: https://docs.verifik.co/openapi.json
 
 ---
@@ -43,7 +43,7 @@ Use the guided product route when you want a configured experience. Use API and 
 
 ## Developer surfaces
 
-    - [REST API Reference](/api-reference/overview): Explore Hosted Flows, 240+ Standalone APIs, SmartBatch & SmartReports orchestration, Management APIs, and an AI-ready integration prompt.
+    - [REST API Reference](/api-reference/overview): Explore Hosted Flows, 240+ documented country endpoints, SmartBatch & SmartReports orchestration, Management APIs, and an AI-ready integration prompt.
 
     - [MCP and AI agents](/ai/mcp): Give Claude, Cursor, VS Code, and other MCP clients a live, account-scoped catalog with safe schema discovery before any credit-consuming call.
 
@@ -64,7 +64,7 @@ If you are onboarding a person or business, begin with [SmartEnroll](/smartenrol
 
 # Verifik API Reference Overview
 
-> Complete REST API overview for Verifik — Hosted SmartEnroll & SmartAccess flows, 240+ standalone verification APIs, SmartBatch & SmartReports orchestration, and Management APIs.
+> Complete REST API overview for Verifik — Hosted SmartEnroll & SmartAccess flows, 240+ documented country verification endpoints, SmartBatch & SmartReports orchestration, and Management APIs.
 > Canonical docs: https://docs.verifik.co/api-reference/overview/
 
 > **INFO: AI & Machine Discovery**
@@ -76,7 +76,7 @@ All four share a single client token (`Authorization: Bearer `) and return a uni
 
     - [Hosted Flows (SmartEnroll & SmartAccess)](#hosted-flows): Create an AppRegistration or login flow, redirect or embed the guided UI, and retrieve verified scores and webhooks.
 
-    - [Standalone APIs](#standalone-apis): Call 240+ direct country registries plus Document Liveness, iBeta Level 2 Biometrics, and SmartScan OCR directly.
+    - [Standalone APIs](#standalone-apis): Call 240+ documented country verification endpoints plus Document Liveness, iBeta Level 2 Biometrics, and SmartScan OCR directly.
 
     - [SmartBatch & SmartReports](#orchestration-and-dossiers): Chain catalog steps, run async queues on async.verifik.co, and render scored HTML/PDF compliance dossiers.
 
@@ -116,7 +116,7 @@ Every standard REST response uses a signed JSON wrapper:
 | `403` | Forbidden | Missing feature permission, policy restriction, or OTP mismatch |
 | `404` | Not Found | No record found in the underlying registry or resource ID does not exist |
 | `409` | Conflict | Missing required parameter (`MissingParameter`), duplicate email/phone registration, or sync row limit exceeded |
-| `429` | Too Many Requests | Rate limit or OTP resend cooldown reached (check `Retry-After`) |
+| `429` | Too Many Requests | Rate limit or OTP resend cooldown reached (check `Retry-After` when it is present) |
 | `504` | Gateway Timeout | Upstream government or external registry timed out |
 
 ---
@@ -178,9 +178,9 @@ Standalone APIs let your backend verify a document image, selfie, person, compan
 | **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/ocr-engines/scan-studio) [`POST /v2/ocr/scan-agent`](/ocr-engines/scan-agent) [`POST /v2/ocr/scan-prompt`](/ocr-engines/scan-prompt) | Structured document field extraction, multi-side ID scanning, and prompt-driven extraction |
 | **Communication OTP** | [`POST /v2/communication/email`](/communication/email-otp) [`POST /v2/communication/sms`](/communication/sms) [`POST /v2/communication/whatsapp`](/communication/whatsapp) | Send one-time verification codes via Email, SMS, or WhatsApp (`authentication` / `flow2`) |
 
-### Country & Specialist Verification Catalog (240+ Sources)
+### Country & Specialist Verification Catalog (240+ documented country endpoints)
 
-Verifik organizes 240+ direct government, transit, judicial, health, and sanctions APIs by product and country:
+Verifik organizes its documented country endpoints (240+ in the SmartCheck catalog), covering government, transit, judicial, health, and sanctions sources, by product and country:
 
 | Product Area | What It Covers | Browse Endpoints |
 | :--- | :--- | :--- |
@@ -259,15 +259,15 @@ Operate your Verifik workspace programmatically without opening Smart-Agent:
 | **Nightly compliance & billing** | `async.verifik.co` (`type=queue`) + `GET /v2/usage` | Re-screen records asynchronously and allocate cost by `x-cost-center` |
 
 > **NOTE: Dedicated Auth & Catalog Tools**
-Passwordless sign-in, OIDC/JWKS, Passkeys, Magic Links, and Step-Up Authentication keep their dedicated reference under the [Access API](/access). For exploring all 240+ country checks interactively, open [SmartCheck](/smartcheck) or [AI & MCP](/ai/mcp).
+Passwordless sign-in, OIDC/JWKS, Passkeys, Magic Links, and Step-Up Authentication keep their dedicated reference under the [Access API](/access). For exploring all 240+ documented country endpoints interactively, open [SmartCheck](/smartcheck) or [AI & MCP](/ai/mcp).
 
 ---
 
 ## Getting Started
 
-    - [Authentication & Tokens](/authentication/api-key-access-via-email): Obtain your Bearer JWT via email/phone login or create scoped API keys in Smart-Agent.
+    - [Authentication & Tokens](/authentication/api-key-access-via-email): Obtain your Bearer JWT via email/phone login or create an API key in Smart-Agent (Settings → API Keys).
 
-    - [Browse SmartCheck Catalog](/smartcheck): Filter 51 countries and 240+ documented endpoints for identity, KYB, vehicles, and AML.
+    - [Browse SmartCheck Catalog](/smartcheck): Filter 51 countries and 240+ documented country endpoints for identity, KYB, vehicles, and AML.
 
     - [Configure Webhooks](/resources/webhooks): Receive HMAC-signed real-time events for SmartEnroll, SmartBatch, and SmartAccess.
 
@@ -605,7 +605,7 @@ GET https://api.verifik.co/v2/auth/session
 > Connect Claude Code, Cursor, VS Code Copilot, Claude Desktop, Windsurf, Codex, and ChatGPT to Verifik's public API catalog via Hosted Streamable HTTP or local stdio MCP.
 > Canonical docs: https://docs.verifik.co/ai/mcp/
 
-Verifik exposes its live verification catalog (240+ official identity, business, vehicle, biometric, document liveness, and background-check sources across 51 countries/regions) as **Model Context Protocol (MCP)** tools. The server discovers the exact APIs enabled on your account, validates tool arguments locally, and sends authenticated requests to Verifik without duplicating endpoint definitions in your agent.
+Verifik exposes its live verification catalog (240+ documented country endpoints for identity, business, vehicle, and background checks across 51 countries, plus biometrics and document liveness) as **Model Context Protocol (MCP)** tools. The server discovers the exact APIs enabled on your account, validates tool arguments locally, and sends authenticated requests to Verifik without duplicating endpoint definitions in your agent.
 
 > **TIP: Want portable Agent Skills & raw Markdown docs too?**
 Read the [Agent Skills Guide](/ai/skills) (`https://docs.verifik.co/skill.md`) or fetch [`/llms.txt`](https://docs.verifik.co/llms.txt), [`/llms-api.txt`](https://docs.verifik.co/llms-api.txt), and [`/openapi.json`](https://docs.verifik.co/openapi.json). Every documentation page also has a raw `.md` mirror (for example [`/ai/mcp.md`](https://docs.verifik.co/ai/mcp.md)).
@@ -854,7 +854,7 @@ Load only the domain skill your task requires to keep your agent's context windo
 
     - [verifik-kyb-business.md](https://docs.verifik.co/skills/verifik-kyb-business.md): Colombia RUES v3, Mexico SAT/RFC, Brazil CNPJ, Peru SUNAT, Chile SII, UK Companies House, EU VIES, and OFAC screening.
 
-    - [verifik-document-liveness.md](https://docs.verifik.co/skills/verifik-document-liveness.md): Screen Replay, Printed Copy, Portrait Substitution, Digital Manipulation, SOFT/REGULAR/HARD calibrations, and $0.00 AI forensic reports.
+    - [verifik-document-liveness.md](https://docs.verifik.co/skills/verifik-document-liveness.md): Screen Replay, Printed Copy, Portrait Substitution, Digital Manipulation, SOFT/REGULAR/HARD calibrations, and optional AI forensic reports.
 
     - [verifik-biometrics-liveness.md](https://docs.verifik.co/skills/verifik-biometrics-liveness.md): Passive face liveness, 1:1 compare, combined compare-with-liveness, 1:N face search, collections, and ZK HumanAuthn.
 
@@ -1685,8 +1685,8 @@ const palettes = {
     includeForensicReport: true
   }
 - Calibration thresholds: SOFT >= 0.35, REGULAR >= 0.50, HARD >= 0.70.
-- includeForensicReport adds structured AI forensicAnalysis at $0.00 extra cost (~6s vs ~1s).
-- Zero charge on 4xx, 503, or timeouts.
+- includeForensicReport adds structured AI forensicAnalysis with no separate charge (~6s vs ~1s).
+- If Verifik can't query the main source (4xx, 503, timeout), the credits are returned ($0); once the check is requested, the credits are charged.
 - Immutable forensic CRUD: POST /v2/document-liveness, GET /v2/document-liveness/{id}, GET /v2/document-liveness, DELETE /v2/document-liveness/{id}.
 
 ### Layer 3: Document Scanning & OCR (SmartScan)
@@ -1705,7 +1705,7 @@ Stop presentation attacks, deepfakes, screen replays, swapped portraits, and syn
 
     - [HumanID & Face Biometrics](/biometrics/humanauthn/): Zero-knowledge HumanAuthn face proofs (zero stored templates), iBeta Level 2 passive face liveness, 1:1 comparison, 1:N deduplication, plus Persons, Collections & Biometric Validations CRUD.
 
-    - [Document Liveness](/resources/document-liveness/): Detect screen replays, printed photocopies, portrait substitutions, and digital edits with SOFT/REGULAR/HARD calibration, $0.00 AI forensic reports, and zero charge on errors.
+    - [Document Liveness](/resources/document-liveness/): Detect screen replays, printed photocopies, portrait substitutions, and digital edits with SOFT/REGULAR/HARD calibration, optional AI forensic reports, and credits returned when the source can't be reached.
 
     - [Document Scanning & OCR](/ocr-engines/scan-studio/): Extract normalized identity fields, MRZ, and Colombian PDF417 anti-fraud barcodes via Scan Studio v3, Scan Agent, and Scan Prompt—backed by full Document Validations CRUD.
 
@@ -1718,7 +1718,7 @@ Fraud rings rarely rely on a single vector. Running OCR, Document Liveness, and 
 | Defense Layer | Attack Vectors Blocked | Key Guarantees |
 | :--- | :--- | :--- |
 | **1. HumanID & Face Biometrics** | Selfie spoofs, printed masks, video replays, impostors, multi-account farming, and biometric database breaches | **iBeta Level 2** single-frame passive PAD (`ISO 30107 L1/L2`), 1:1 & 1:N matching, and **zero-knowledge HumanID** with zero central biometric template storage |
-| **2. Document Liveness** | Photographs of phone/monitor screens, color photocopies, physically pasted or Photoshopped portraits, edited text fields | Independent `SOFT` (`0.35`) / `REGULAR` (`0.50`) / `HARD` (`0.70`) thresholds, **`$0.00` AI forensic report**, and **zero billing** on `4xx`/`503`/timeout |
+| **2. Document Liveness** | Photographs of phone/monitor screens, color photocopies, physically pasted or Photoshopped portraits, edited text fields | Independent `SOFT` (`0.35`) / `REGULAR` (`0.50`) / `HARD` (`0.70`) thresholds, an optional **AI forensic report** (no separate charge), and **credits returned** when the source can't be reached (`4xx`/`503`/timeout) |
 | **3. Document Scanning & OCR** | Manual typo friction, doctored front text mismatched against rear barcodes, unnormalized dates & document types | Fine-tuned **Scan Studio v3**, **Scan Agent** with PDF417 barcode cross-check, flexible **Scan Prompt** templates, and full `DocumentValidation` audit records |
 
 ### End-to-End Anti-Fraud Pipeline
@@ -1820,7 +1820,7 @@ Verify that a submitted ID photo was captured from a **genuine physical document
 | :--- | :--- | :--- |
 |  | Product overview & capabilities | [Document Liveness Overview](/resources/document-liveness/) |
 |  | `SOFT` / `REGULAR` / `HARD` thresholds & AI forensics | [Scoring & Forensics](/resources/document-liveness/scoring-and-forensics/) |
-|  | Per-pipeline pricing, `$0.00` forensics & zero-charge errors | [Capture, Pricing & Reliability](/resources/document-liveness/capture-pricing-and-reliability/) |
+|  | Per-pipeline pricing, forensic report & when credits are returned | [Capture, Pricing & Reliability](/resources/document-liveness/capture-pricing-and-reliability/) |
 |  | Schema reference | [The Document Liveness Object](/resources/the-document-liveness-object/) |
 |  | `POST /v2/document-liveness` | [Create a Document Liveness Validation](/resources/create-a-document-liveness/) |
 |  | `GET /v2/document-liveness/{id}` | [Retrieve a Document Liveness Validation](/resources/retrieve-a-document-liveness/) |
@@ -1867,7 +1867,7 @@ Store, update, cross-validate extracted names/fields, and clean up document vali
 
 Copy the tailored prompt below straight into **Cursor**, **Claude Code**, **VS Code Copilot**, or **Codex** to scaffold the 3-layer Biometrics + Document Liveness + OCR pipeline safely with zero invented routes:
 
-    - [Document Liveness Calibration Lab](/demos/): Toggle all 4 anti-spoofing pipelines, adjust SOFT/REGULAR/HARD thresholds, and inspect live $0.00 AI forensic JSON payloads.
+    - [Document Liveness Calibration Lab](/demos/): Toggle all 4 anti-spoofing pipelines, adjust SOFT/REGULAR/HARD thresholds, and inspect sample AI forensic JSON payloads.
 
     - [Live Biometrics & HumanID Demos](https://ai.verifik.co/smart-enroll/demos): Test passive iBeta Level 2 face liveness, 1:1 comparison, 1:N search, and zero-knowledge HumanID proofs interactively in Smart-Agent.
 
@@ -1888,8 +1888,8 @@ Copy the tailored prompt below straight into **Cursor**, **Claude Code**, **VS C
 
 Evaluates a single identity document image across any combination of Screen Replay, Printed Copy, Portrait Substitution, and Digital Manipulation pipelines, with independent SOFT / REGULAR / HARD thresholds and an optional structured AI forensicAnalysis report.
 
-- Zero charge on 4xx / 503 / timeout
-- Forensic report $0.00 extra
+- Credits returned if the source can't be reached
+- Forensic report: no separate charge
 - Charged per enabled pipeline ($0.24 list → $0.04 enterprise)
 
 ### Headers
@@ -2075,8 +2075,8 @@ Transient upstream unavailability or 25s deadline exceeded (never billed).
 
 ## Pricing & Reliability
 
-- **Billing**: Charged per enabled pipeline (`$0.24` list, scaling down to `$0.04` on SmartEnterprise). `includeForensicReport: true` is included at `$0.00` extra cost. See [Pricing & Reliability](/resources/document-liveness/capture-pricing-and-reliability).
-- **Zero charge on failure**: Validation errors (`4xx`), `503` service unavailability, timeouts (25s ceiling), and client disconnects are never saved or billed.
+- **Billing**: Charged per enabled pipeline (`$0.24` list, scaling down to `$0.04` on SmartEnterprise). `includeForensicReport: true` has no separate charge. See [Pricing & Reliability](/resources/document-liveness/capture-pricing-and-reliability).
+- **Credits returned when the check can't run**: if Verifik can't query the main source (validation errors `4xx`, `503`, or the 25s timeout), the credits are returned, so the call costs `$0`. Once the check has been requested from the source, the credits are charged.
 
 ## Error Reference
 
@@ -3817,7 +3817,7 @@ Execute a complete verification and report pipeline in a single request: resolve
 | `name` | `string` | No | — | Custom display name for the generated report and batch. Max `150` characters. Example: `Background Check - Applicant 42`. |
 | `inputs` | `object | object[]` | Conditional | — | Single input object or array of input objects (`min 1`, `max 500`). At least one of `inputs` or `rows` is required; `inputs` takes precedence if both are sent. |
 | `inputs.documentType` | `string` | No | — | Document type required by the target preset or batch configuration schema. Example: `CC`. |
-| `inputs.documentNumber` | `string` | No | — | Document number required by the target preset or batch configuration schema. Example: `1032386359`. |
+| `inputs.documentNumber` | `string` | No | — | Document number required by the target preset or batch configuration schema. Example: `123456789`. |
 | `rows` | `object[]` | Conditional | — | Array of `1` to `500` row entries, formatted either as flat objects (`{ ... }`) or structured row objects (`{ rowIndex, inputData }`). At least one of `inputs` or `rows` is required. |
 | `rows.rowIndex` | `integer` | No | — | Zero-based index identifying this row in the batch. |
 | `rows.inputData` | `object` | Yes | — | Key-value map matching the preset or batch configuration input schema. |
@@ -3845,7 +3845,7 @@ Also reachable via the Smart-Agent proxy at `https://ai.verifik.co/v2/smart-repo
   "name": "Background Check - Applicant 42",
   "inputs": {
     "documentType": "CC",
-    "documentNumber": "1032386359"
+    "documentNumber": "123456789"
   },
   "mode": "sync",
   "generatePdf": true,
@@ -3899,7 +3899,7 @@ Settled synchronously within the 90-second sync window with report, batch, PDF, 
           "status": "completed",
           "inputData": {
             "documentType": "CC",
-            "documentNumber": "1032386359"
+            "documentNumber": "123456789"
           },
           "results": {},
           "errors": []
@@ -4547,16 +4547,16 @@ Verified identity returned from Registraduría records.
 {
   "data": {
     "arrayName": [
-      "JULIO",
-      "CESAR",
-      "CABANA",
-      "CONTRERAS"
+      "MARIA",
+      "ELENA",
+      "LOPEZ",
+      "GARCIA"
     ],
-    "documentNumber": "1121329662",
+    "documentNumber": "123456789",
     "documentType": "CC",
-    "firstName": "JULIO CESAR",
-    "fullName": "JULIO CESAR CABANA CONTRERAS",
-    "lastName": "CABANA CONTRERAS"
+    "firstName": "MARIA ELENA",
+    "fullName": "MARIA ELENA LOPEZ GARCIA",
+    "lastName": "LOPEZ GARCIA"
   },
   "signature": {
     "dateTime": "October 8, 2025 8:21 PM",
@@ -6431,13 +6431,13 @@ Retrieve complete Colombian business information from RUES with Verifik's KYB AP
       "lastRenewedYear": "2022",
       "lastUpdatedDate": "2025-06-03",
       "legalRepresentatives": {
-        "faculty": "REPRESENTACION LEGAL (PRINCIPALES) ****1116870475 - PICO SANTAMARIA DAVINSON ANDRESFACULTADES ****GERENTE. ACTUARA COMO REPRESENTANTE LEGAL DE LA SOCIEDAD EL GERENTE GENERAL EN EJERCICIO DEL CARGO. EL GERENTE TENDRÁ LA ADMINISTRACIÓN Y GESTIÓN DE LOS NEGOCIOS SOCIALES CON SUJECIÓN A LA LEY, LOS ESTATUTOS SOCIALES, LOS REGLAMENTOS Y RESOLUCIONES DE LA ASAMBLEA GENERAL DE ACCIONISTAS. FUNCIONES Y ATRIBUCIONES DEL GERENTE GENERAL: EL GERENTE TENDRÁ LAS FUNCIONES DE SU CARGO Y LAS SIGUIENTES: 1. REPRESENTAR LEGALMENTE A LA SOCIEDAD, JUDICIAL O EXTRAJUDICIALMENTE, ANTE LOS ASOCIADOS, ANTE TERCEROS, Y ANTE CUALQUIER CLASE DE AUTORIDADES JUDICIALES Y ADMINISTRATIVAS, PERSONAS NATURALES O JURÍDICAS ETC. 2. EJECUTAR LOS ACUERDOS Y RESOLUCIONES DE LA ASAMBLEA GENERAL DE ACCIONISTAS. 3. REALIZAR LOS ACTOS Y CELEBRAR LOS CONTRATOS QUE TIENDAN A CUMPLIR LOS FINES DE LA SOCIEDAD. EN EJERCICIO DE ESTA FACULTAD PODRÁ: ENAJENAR, ADQUIRIR, MUDAR, GRAVAR, LIMITAR EN CUALQUIER FORMA Y A CUALQUIER TÍTULO LOS BIENES MUEBLES E INMUEBLES DE LA SOCIEDAD; TRANSIGIR, COMPROMETER, ARBITRAR, DESISTIR, NOVAR, RECIBIR E INTERPONER ACCIONES Y RECURSOS DE CUALQUIER GÉNERO DE TODOS LOS NEGOCIOS O ASUNTOS DE CUALQUIER ÍNDOLE QUE TENGA PENDIENTE LA SOCIEDAD; CONTRAER OBLIGACIONES CON GARANTÍA PERSONAL, PRENDARÍA O HIPOTECARIA; DAR O RECIBIR DINERO MUTUO, HACER DEPÓSITOS BANCARIOS; FIRMAR TODA CLASE DE TÍTULOS VALORES Y NEGOCIAR ESTA CLASE INSTRUMENTOS, FIRMARLOS, ACEPTARLOS, ENDOSARLOS, NEGOCIARLOS, PAGARLOS, PROTESTARLOS, DESCARGARLOS, TENERLOS O CANCELARLOS; INTERPONER TODA CLASE DE RECURSOS, COMPARECER EN JUICIOS E QUE SE DISCUTE EL DOMINIO DE LOS BIENES SOCIALES DE CUALQUIER CLASE; FORMAR NUEVAS SOCIEDADES O ENTRAR A FORMAR PARTE DE OTROS BIENES SOCIALES DE CUALQUIER CLASE; FORMAR NUEVAS SOCIEDADES O ENTRAR A FORMAR PARTE DE OTRAS YA EXISTENTES. 4. CONSTITUIR LOS APODERADOS JUDICIALES Y EXTRAJUDICIALES QUE JUZGUE NECESARIO PARA LA ADECUADA REPRESENTACIÓN DE LA SOCIEDAD DELEGÁNDOLES LAS FACULTADES QUE ESTIME CONVENIENTES, DE AQUELLAS QUE EL MISMO GOZA. 5. PRESENTAR LOS INFORMES Y DOCUMENTOS DE QUE TRATA EL ARTÍCULO 446 DE CÓDIGO DE COMERCIO A LA ASAMBLEA GENERAL. 6. DESIGNAR, PROMOVER Y REMOVER LOS EMPLEADOS DE LA SOCIEDAD SIEMPRE Y CUANDO ELLO NO DEPENDA DE OTRO ÓRGANO SOCIAL Y SEÑALAR EL GÉNERO DE SUS LABORES, REMUNERACIONES, ETC., Y HACER LOS RETIROS DE PERSONAL. 7. CONVOCAR A LA ASAMBLEA GENERAL DE ACCIONISTAS A SUS REUNIONES DE CUALQUIER ÍNDOLE. 8. DELEGAR DETERMINADAS FUNCIONES PROPIAS DE SU CARGO DENTRO DE LOS LÍMITES SEÑALADOS EN ESTOS ESTATUTOS. 9. CUIDAR LA RECAUDACIÓN E INVERSIÓN DE LOS FONDOS DE LA EMPRESA. 10. VELAR PORQUE TODOS LOS EMPLEADOS DE LA SOCIEDAD, CUMPLAN ESTRICTAMENTE SUS DEBERES Y PONER EN CONOCIMIENTO DE LA ASAMBLEA GENERAL DE ACCIONISTAS O FALTAS GRAVES QUE OCURRAN SOBRE ESTE EN PARTICULAR. 11. TODAS LAS DEMÁS FUNCIONES NO ATRIBUIDAS A LA ASAMBLEA GENERAL ACCIONISTAS Y TODAS LAS DEMÁS QUE LE DELEGUE LA LEY. 12. CONSTITUIR UNIONES TEMPORALES Y/O CONSORCIOS PREVIA AUTORIZACIÓN DE LA ASAMBLEA GENERAL DE ACCIONISTAS.",
+        "faculty": "REPRESENTACION LEGAL (PRINCIPALES) ****123456789 - LOPEZ GARCIA MARIA ELENAFACULTADES ****GERENTE. ACTUARA COMO REPRESENTANTE LEGAL DE LA SOCIEDAD EL GERENTE GENERAL EN EJERCICIO DEL CARGO. EL GERENTE TENDRÁ LA ADMINISTRACIÓN Y GESTIÓN DE LOS NEGOCIOS SOCIALES CON SUJECIÓN A LA LEY, LOS ESTATUTOS SOCIALES, LOS REGLAMENTOS Y RESOLUCIONES DE LA ASAMBLEA GENERAL DE ACCIONISTAS. FUNCIONES Y ATRIBUCIONES DEL GERENTE GENERAL: EL GERENTE TENDRÁ LAS FUNCIONES DE SU CARGO Y LAS SIGUIENTES: 1. REPRESENTAR LEGALMENTE A LA SOCIEDAD, JUDICIAL O EXTRAJUDICIALMENTE, ANTE LOS ASOCIADOS, ANTE TERCEROS, Y ANTE CUALQUIER CLASE DE AUTORIDADES JUDICIALES Y ADMINISTRATIVAS, PERSONAS NATURALES O JURÍDICAS ETC. 2. EJECUTAR LOS ACUERDOS Y RESOLUCIONES DE LA ASAMBLEA GENERAL DE ACCIONISTAS. 3. REALIZAR LOS ACTOS Y CELEBRAR LOS CONTRATOS QUE TIENDAN A CUMPLIR LOS FINES DE LA SOCIEDAD. EN EJERCICIO DE ESTA FACULTAD PODRÁ: ENAJENAR, ADQUIRIR, MUDAR, GRAVAR, LIMITAR EN CUALQUIER FORMA Y A CUALQUIER TÍTULO LOS BIENES MUEBLES E INMUEBLES DE LA SOCIEDAD; TRANSIGIR, COMPROMETER, ARBITRAR, DESISTIR, NOVAR, RECIBIR E INTERPONER ACCIONES Y RECURSOS DE CUALQUIER GÉNERO DE TODOS LOS NEGOCIOS O ASUNTOS DE CUALQUIER ÍNDOLE QUE TENGA PENDIENTE LA SOCIEDAD; CONTRAER OBLIGACIONES CON GARANTÍA PERSONAL, PRENDARÍA O HIPOTECARIA; DAR O RECIBIR DINERO MUTUO, HACER DEPÓSITOS BANCARIOS; FIRMAR TODA CLASE DE TÍTULOS VALORES Y NEGOCIAR ESTA CLASE INSTRUMENTOS, FIRMARLOS, ACEPTARLOS, ENDOSARLOS, NEGOCIARLOS, PAGARLOS, PROTESTARLOS, DESCARGARLOS, TENERLOS O CANCELARLOS; INTERPONER TODA CLASE DE RECURSOS, COMPARECER EN JUICIOS E QUE SE DISCUTE EL DOMINIO DE LOS BIENES SOCIALES DE CUALQUIER CLASE; FORMAR NUEVAS SOCIEDADES O ENTRAR A FORMAR PARTE DE OTROS BIENES SOCIALES DE CUALQUIER CLASE; FORMAR NUEVAS SOCIEDADES O ENTRAR A FORMAR PARTE DE OTRAS YA EXISTENTES. 4. CONSTITUIR LOS APODERADOS JUDICIALES Y EXTRAJUDICIALES QUE JUZGUE NECESARIO PARA LA ADECUADA REPRESENTACIÓN DE LA SOCIEDAD DELEGÁNDOLES LAS FACULTADES QUE ESTIME CONVENIENTES, DE AQUELLAS QUE EL MISMO GOZA. 5. PRESENTAR LOS INFORMES Y DOCUMENTOS DE QUE TRATA EL ARTÍCULO 446 DE CÓDIGO DE COMERCIO A LA ASAMBLEA GENERAL. 6. DESIGNAR, PROMOVER Y REMOVER LOS EMPLEADOS DE LA SOCIEDAD SIEMPRE Y CUANDO ELLO NO DEPENDA DE OTRO ÓRGANO SOCIAL Y SEÑALAR EL GÉNERO DE SUS LABORES, REMUNERACIONES, ETC., Y HACER LOS RETIROS DE PERSONAL. 7. CONVOCAR A LA ASAMBLEA GENERAL DE ACCIONISTAS A SUS REUNIONES DE CUALQUIER ÍNDOLE. 8. DELEGAR DETERMINADAS FUNCIONES PROPIAS DE SU CARGO DENTRO DE LOS LÍMITES SEÑALADOS EN ESTOS ESTATUTOS. 9. CUIDAR LA RECAUDACIÓN E INVERSIÓN DE LOS FONDOS DE LA EMPRESA. 10. VELAR PORQUE TODOS LOS EMPLEADOS DE LA SOCIEDAD, CUMPLAN ESTRICTAMENTE SUS DEBERES Y PONER EN CONOCIMIENTO DE LA ASAMBLEA GENERAL DE ACCIONISTAS O FALTAS GRAVES QUE OCURRAN SOBRE ESTE EN PARTICULAR. 11. TODAS LAS DEMÁS FUNCIONES NO ATRIBUIDAS A LA ASAMBLEA GENERAL ACCIONISTAS Y TODAS LAS DEMÁS QUE LE DELEGUE LA LEY. 12. CONSTITUIR UNIONES TEMPORALES Y/O CONSORCIOS PREVIA AUTORIZACIÓN DE LA ASAMBLEA GENERAL DE ACCIONISTAS.",
         "legalRepresentatives": [
           [
             {
-              "documentNumber": "1116870475",
+              "documentNumber": "123456789",
               "documentType": "CC",
-              "name": "Davinson Andres Pico Santamaria",
+              "name": "Maria Elena Lopez Garcia",
               "role": "Representante Legal"
             }
           ]

@@ -30,7 +30,7 @@ Execute a complete verification and report pipeline in a single request: resolve
 | `name` | `string` | No | — | Custom display name for the generated report and batch. Max `150` characters. Example: `Background Check - Applicant 42`. |
 | `inputs` | `object | object[]` | Conditional | — | Single input object or array of input objects (`min 1`, `max 500`). At least one of `inputs` or `rows` is required; `inputs` takes precedence if both are sent. |
 | `inputs.documentType` | `string` | No | — | Document type required by the target preset or batch configuration schema. Example: `CC`. |
-| `inputs.documentNumber` | `string` | No | — | Document number required by the target preset or batch configuration schema. Example: `1032386359`. |
+| `inputs.documentNumber` | `string` | No | — | Document number required by the target preset or batch configuration schema. Example: `123456789`. |
 | `rows` | `object[]` | Conditional | — | Array of `1` to `500` row entries, formatted either as flat objects (`{ ... }`) or structured row objects (`{ rowIndex, inputData }`). At least one of `inputs` or `rows` is required. |
 | `rows.rowIndex` | `integer` | No | — | Zero-based index identifying this row in the batch. |
 | `rows.inputData` | `object` | Yes | — | Key-value map matching the preset or batch configuration input schema. |
@@ -58,7 +58,7 @@ Also reachable via the Smart-Agent proxy at `https://ai.verifik.co/v2/smart-repo
   "name": "Background Check - Applicant 42",
   "inputs": {
     "documentType": "CC",
-    "documentNumber": "1032386359"
+    "documentNumber": "123456789"
   },
   "mode": "sync",
   "generatePdf": true,
@@ -112,7 +112,7 @@ Settled synchronously within the 90-second sync window with report, batch, PDF, 
           "status": "completed",
           "inputData": {
             "documentType": "CC",
-            "documentNumber": "1032386359"
+            "documentNumber": "123456789"
           },
           "results": {},
           "errors": []

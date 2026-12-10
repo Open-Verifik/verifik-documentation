@@ -38,7 +38,7 @@ Este endpoint también es accesible a través del proxy de Smart-Agent en https:
       "rowIndex": 0,
       "inputData": {
         "documentType": "CC",
-        "documentNumber": "1032386359"
+        "documentNumber": "123456789"
       }
     },
     {
@@ -70,7 +70,7 @@ Este endpoint también es accesible a través del proxy de Smart-Agent en https:
         "rowIndex": 0,
         "inputData": {
           "documentType": "CC",
-          "documentNumber": "1032386359"
+          "documentNumber": "123456789"
         },
         "status": "pending",
         "results": {},
