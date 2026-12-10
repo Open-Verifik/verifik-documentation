@@ -1,13 +1,13 @@
 ---
 id: uso-mau-y-sandbox
-title: Medición MAU y Modo Sandbox sin Costo
-description: Rastrea Usuarios Activos Mensuales (MAU) deduplicados, consumo adicional de biometría/step-up y Modo Sandbox sin costo en SmartAccess
+title: Medición MAU y Modo Sandbox
+description: Rastrea Usuarios Activos Mensuales (MAU) deduplicados, consumo adicional de biometría/step-up y cómo funciona el modo sandbox en api.verifik.co
 slug: /acceso/uso-mau-y-sandbox
 ---
 
-# Medición MAU y Modo Sandbox sin Costo
+# Medición MAU y Modo Sandbox
 
-SmartAccess mide el consumo utilizando un motor escalable de **Usuarios Activos Mensuales (MAU)** deduplicados por `AuthUser._id` por mes UTC (`YYYY-MM`), junto con un **Modo Sandbox** sin costo para que los equipos puedan integrar y probar cada método de autenticación antes de salir a producción.
+SmartAccess mide el consumo utilizando un motor escalable de **Usuarios Activos Mensuales (MAU)** deduplicados por `AuthUser._id` por mes UTC (`YYYY-MM`). La sección 2 explica qué hace, y qué no hace, el modo sandbox en `https://api.verifik.co`.
 
 ---
 
@@ -61,26 +61,18 @@ Authorization: Bearer <OPERATOR_JWT>
 
 ---
 
-## 2. Modo Sandbox sin Costo
+## 2. Modo sandbox
 
-El Modo Sandbox existe solo en el **entorno sandbox** (`https://sandbox-api.verifik.co`). La API de producción (`https://api.verifik.co`) nunca trata un espacio de trabajo como Sandbox: en producción siempre se entregan códigos y enlaces reales y se factura normalmente, y el endpoint de activación responde `403 sandbox_mode_not_available_in_production`.
+### Inicios de sesión SmartAccess
 
-Activa el Modo Sandbox en tu espacio de trabajo desde la tarjeta de Detalle de Proyecto SmartAccess o vía API (`ClientSettings.sandboxMode: true`):
+En `https://api.verifik.co`, los inicios de sesión y las pruebas Step-Up de SmartAccess siempre entregan códigos y enlaces reales y cuentan como MAU reales. El interruptor de sandbox de SmartAccess (`POST /v3/auth/usage/sandbox-mode`) no está disponible en la API pública: responde `403 sandbox_mode_not_available_in_production`. Los contadores `sandbox.*` de la respuesta de uso de arriba se quedan en `0`.
 
-```http
-POST https://sandbox-api.verifik.co/v3/auth/usage/sandbox-mode
-Authorization: Bearer <OPERATOR_JWT>
-Content-Type: application/json
-```
+### APIs de verificación
 
-```json
-{
-  "enabled": true
-}
-```
+Para probar las APIs de verificación sin gastar créditos, pon tu cuenta en **modo sandbox** en `https://api.verifik.co`. No hay un host aparte.
 
-Cuando el **Modo Sandbox** está activo:
+- El modo sandbox es el indicador `sandboxMode` de la configuración de tu cuenta (`/v2/client-settings`). Solo el dueño de la cuenta o un miembro del equipo con permiso para gestionar llaves API puede cambiarlo. Tu token actual sigue el indicador desde la siguiente solicitud.
+- Mientras está activo, los endpoints con soporte de sandbox devuelven datos sintéticos en vez de consultar la fuente oficial y **no se descuentan créditos**. La excepción son OCR Scan Studio, Scan Pro y Scan Agent, que se cobran normalmente.
+- Números de prueba: `10000001` a `10000010` devuelven personas sintéticas fijas (por ejemplo, `10000001` es MARIA ELENA LOPEZ GARCIA en el endpoint de cédula de Colombia). `90040401` devuelve `404 Record not found.` y `90050001` devuelve `500 Server error.`. Algunos endpoints indican sus propios valores de prueba en su página.
+- Desactiva el modo sandbox antes de salir a producción. Las solicitudes reales consultan las fuentes oficiales y se cobran.
 
-1. **Cero MAU facturables:** Los inicios de sesión y pruebas Step-Up incrementan únicamente los contadores `sandbox.*` y nunca incrementan `live.uniqueMau` ni `estimatedOverageUsd`.
-2. **OTP fijo, sin entrega real:** El OTP por correo y el OTP por teléfono usan el OTP fijo configurado en el proyecto y nunca envían correo, SMS ni WhatsApp. Un proyecto sandbox sin OTP fijo configurado recibe `412 sandbox_otp_not_configured` (sin envío de respaldo). Los Magic Links no se envían por correo en Modo Sandbox (`sent: false`, `deliverySkipped: "sandbox_mode"`). Las respuestas se marcan con `sandbox: true` y nunca se devuelven OTPs ni URLs de verificación en las respuestas HTTP.
-3. **Etiquetado explícito de Sandbox:** Los JWTs de sesión y JWTs de Prueba ES256 Step-Up emitidos incluyen `"sandbox": true` para que los servicios consumidores nunca confundan tokens de sandbox con sesiones reales de producción.
