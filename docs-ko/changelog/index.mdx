@@ -42,6 +42,8 @@ export const Tag = ({ kind, children }) => {
 
 Verifik 플랫폼 전반에 배포된 신규 검증 엔드포인트, 생체 위변조 방지 업그레이드, SmartReports 오케스트레이션 및 AI 에이전트 도구를 확인하세요.
 
+날짜는 각 페이지가 이 문서에 처음 게시된 시점을 기준으로 합니다.
+
 ---
 
 ## 2026-12 — Agent-Native Docs, Skills, 7-Locale Workbench & Calibration Lab
@@ -57,14 +59,32 @@ Verifik 플랫폼 전반에 배포된 신규 검증 엔드포인트, 생체 위�
 
 ---
 
-## 2026-12 — Document Liveness v2 & Free AI Forensic Analysis
+## 2026-12 — Document Liveness v2 & AI Forensic Report
 
 <Tag kind="liveness">Document Liveness</Tag>
 <Tag kind="biometrics">Biometrics</Tag>
 <Tag kind="api">API</Tag>
 
-- `POST /v2/document-liveness` (Screen Replay, Printed Copy, Portrait Substitution, Digital Manipulation): [Create a Document Liveness Validation](/verifik-ko/resources/create-a-document-liveness/).
-- `SOFT` (`0.35`) / `REGULAR` (`0.50`) / `HARD` (`0.70`) calibrations + `includeForensicReport` (`$0.00` extra) + zero billing on `4xx`/`503`/timeout.
+- `POST /v2/document-liveness`, documented since November 2025 (Screen Replay, Printed Copy, Portrait Substitution, Digital Manipulation): [Create a Document Liveness Validation](/verifik-ko/resources/create-a-document-liveness/).
+- `SOFT` (`0.35`) / `REGULAR` (`0.50`) / `HARD` (`0.70`) calibrations + optional `includeForensicReport` (no separate charge). If Verifik can't query the main source (`4xx`/`503`/timeout), the credits are returned ($0); once the check is requested, the credits are charged.
+
+---
+
+## 2026-12 — Verifik Public MCP Server (`mcp.verifik.co`) & `@verifik/mcp`
+
+<Tag kind="mcp">MCP</Tag>
+<Tag kind="api">API</Tag>
+
+- Hosted Streamable HTTP (`https://mcp.verifik.co/mcp`) & local stdio (`npx -y @verifik/mcp`): [AI & MCP](/verifik-ko/ai/mcp/).
+
+---
+
+## 2026-11 — SmartAccess OIDC Provider, FIDO2 Passkeys & TOTP MFA
+
+<Tag kind="api">API</Tag>
+<Tag kind="biometrics">Biometrics</Tag>
+
+- [OIDC & JWKS](/verifik-ko/access/oidc-and-jwks/) · [Passkeys, Magic Links & TOTP MFA](/verifik-ko/access/passkeys-magic-links-mfa/) · [Users, Sessions & Webhooks](/verifik-ko/access/users-sessions-webhooks/).
 
 ---
 
@@ -74,21 +94,3 @@ Verifik 플랫폼 전반에 배포된 신규 검증 엔드포인트, 생체 위�
 <Tag kind="coverage">Country Coverage</Tag>
 
 - `POST /v2/smart-reports/run`: [Run a Smart Report](/verifik-ko/smart-reports/run-a-smart-report/).
-
----
-
-## 2026-10 — Verifik Public MCP Server (`mcp.verifik.co`) & `@verifik/mcp`
-
-<Tag kind="mcp">MCP</Tag>
-<Tag kind="api">API</Tag>
-
-- Hosted Streamable HTTP (`https://mcp.verifik.co/mcp`) & local stdio (`npx -y @verifik/mcp`): [AI & MCP](/verifik-ko/ai/mcp/).
-
----
-
-## 2026-09 — SmartAccess OIDC Provider, FIDO2 Passkeys & TOTP MFA
-
-<Tag kind="api">API</Tag>
-<Tag kind="biometrics">Biometrics</Tag>
-
-- [OIDC & JWKS](/verifik-ko/access/oidc-and-jwks/) · [Passkeys, Magic Links & TOTP MFA](/verifik-ko/access/passkeys-magic-links-mfa/) · [Users, Sessions & Webhooks](/verifik-ko/access/users-sessions-webhooks/).

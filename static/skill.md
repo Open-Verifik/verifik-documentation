@@ -58,7 +58,7 @@ Read the unified overview hub at `https://docs.verifik.co/biometrics.md`:
    - **Collections CRUD**: `POST /v2/face-recognition/collections`, `GET /v2/face-recognition/collections`, `GET /v2/face-recognition/collections/{id}`, `PUT /v2/face-recognition/collections/{id}`, `DELETE /v2/face-recognition/collections/{id}`
    - **Biometric Validations CRUD**: `POST /v2/biometric-validations`, `GET /v2/biometric-validations`, `GET /v2/biometric-validations/{id}`, `PUT /v2/biometric-validations/{id}`, `DELETE /v2/biometric-validations/{id}`
 2. **Layer 2 — Document Liveness (Anti-Spoofing)**:
-   - **Create**: `POST /v2/document-liveness` — pipelines (at least one `true` required): `validateScreenReplay`, `validatePrintedCopy`, `validatePortraitSubstitution`, `validateDigitalManipulation`; calibrations `SOFT` (>=0.35) / `REGULAR` (>=0.50) / `HARD` (>=0.70); `includeForensicReport: true` is **$0.00 extra cost** (~1s -> ~6s); zero charge on `4xx`, `503`, timeouts, or disconnects.
+   - **Create**: `POST /v2/document-liveness` — pipelines (at least one `true` required): `validateScreenReplay`, `validatePrintedCopy`, `validatePortraitSubstitution`, `validateDigitalManipulation`; calibrations `SOFT` (>=0.35) / `REGULAR` (>=0.50) / `HARD` (>=0.70); `includeForensicReport: true` has no separate charge (~1s -> ~6s); if Verifik can't query the main source (`4xx`, `503`, timeouts) the credits are returned, and once the check is requested they are charged.
    - **CRUD (immutable forensic records — no `PUT`)**: `GET /v2/document-liveness`, `GET /v2/document-liveness/{id}`, `DELETE /v2/document-liveness/{id}`.
 3. **Layer 3 — Document Scanning & OCR (SmartScan)**:
    - **OCR Engines**: `POST /v3/ocr/scan-studio`, `POST /v2/ocr/scan-agent` (canonical Scan Agent; legacy `/v2/ocr/scan-gpt` alias), `POST /v2/ocr/scan-prompt`
@@ -96,7 +96,7 @@ Confirm exact fields and credit costs via `verifik_get_feature` or the endpoint'
   - `402`: Insufficient credits — stop immediately.
   - `404`: Record not found in registry (not a transport error).
   - `409`: Missing parameter (`MissingParameter`), duplicate enrollment, or validation conflict — fix input.
-  - `429`: Rate limit / OTP cooldown — respect `Retry-After` and back off.
+  - `429`: Rate limit / OTP cooldown — back off and respect `Retry-After` when it is present.
   - `5xx` / `504`: Upstream registry timeout — retry with exponential backoff or enqueue via `https://async.verifik.co/...?type=queue`.
 
 ## 5. Modular Domain Skills

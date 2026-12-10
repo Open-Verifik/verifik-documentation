@@ -122,7 +122,7 @@ Every standard REST response uses a signed JSON wrapper:
 | `403` | Forbidden | Missing feature permission, policy restriction, or OTP mismatch |
 | `404` | Not Found | No record found in the underlying registry or resource ID does not exist |
 | `409` | Conflict | Missing required parameter (`MissingParameter`), duplicate email/phone registration, or sync row limit exceeded |
-| `429` | Too Many Requests | Rate limit or OTP resend cooldown reached (check `Retry-After`) |
+| `429` | Too Many Requests | Rate limit or OTP resend cooldown reached (check `Retry-After` when it is present) |
 | `504` | Gateway Timeout | Upstream government or external registry timed out |
 
 ---
@@ -278,7 +278,7 @@ Passwordless sign-in, OIDC/JWKS, Passkeys, Magic Links, and Step-Up Authenticati
       eyebrow="Step 1"
       icon={<KeyRound />}
       title="Authentication & Tokens"
-      description="Obtain your Bearer JWT via email/phone login or create scoped API keys in Smart-Agent."
+      description="Obtain your Bearer JWT via email/phone login or create an API key in Smart-Agent (Settings → API Keys)."
       link="/authentication/api-key-access-via-email"
       cta="Get your token"
     />

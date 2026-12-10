@@ -120,7 +120,7 @@ Todas las respuestas estándar usan la envoltura firmada:
 | `403` | Prohibido | Falta permiso de función, restricción de política o código OTP incorrecto |
 | `404` | No encontrado | Sin registros en la fuente oficial o ID de recurso inexistente |
 | `409` | Conflicto | Parámetro faltante (`MissingParameter`), correo/teléfono ya inscrito o límite síncrono excedido |
-| `429` | Demasiadas solicitudes | Límite de tasa o espera entre reenvíos de OTP alcanzado (`Retry-After`) |
+| `429` | Demasiadas solicitudes | Límite de tasa o espera entre reenvíos de OTP alcanzado (revisa `Retry-After` si viene en la respuesta) |
 | `504` | Tiempo agotado | La fuente oficial externa tardó demasiado en responder |
 
 ---
