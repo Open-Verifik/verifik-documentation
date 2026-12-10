@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v2/br/medical-professional`
 
-*(Also available at alias https://api.verifik.co/v2/br/health-worker)*
+Validate and consult Brazilian medical professionals by CRM registration number and State (UF) or by full name, with optional CPF and date of birth cross-validation. Also available via alias GET /v2/br/health-worker.
 
 ### Headers
 

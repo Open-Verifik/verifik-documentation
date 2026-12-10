@@ -47,9 +47,9 @@ Public metadata and security configuration of the HumanID.
   "data": {
     "passwordLayer": "WithPassword",
     "publicData": {
-      "a": "1",
-      "vida": "true",
-      "b": "2"
+      "role": "verified_member",
+      "country": "CO",
+      "kycTier": "level_2"
     },
     "requireLiveness": true
   }

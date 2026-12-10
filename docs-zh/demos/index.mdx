@@ -1,11 +1,12 @@
 ---
 id: index
 title: "交互式演示与模拟器"
-description: "在浏览器中体验 Verifik 证件防伪检测阈值校准、探索 SmartCheck 国家覆盖目录，并预览 SmartEnroll、SmartAccess 与 SmartReports 工作流。"
+description: "在浏览器中直接运行真实 Verifik API 请求、校准证件防伪检测阈值、探索 SmartCheck 国家覆盖目录，并预览 SmartEnroll、SmartAccess 与 SmartReports 工作流。"
 slug: /demos
 ---
 
 import { Card } from "@site/src/components/Card";
+import LiveDemosRunner from "@site/src/components/LiveDemosRunner";
 import DocumentLivenessSimulator from "@site/src/components/DocumentLivenessSimulator";
 import SmartCheckCatalog from "@site/src/components/SmartCheckCatalog";
 import {
@@ -18,9 +19,15 @@ import {
 
 # 交互式演示与模拟器
 
-在编写第一行集成代码前，直接在浏览器中测试 Verifik 的验证逻辑、校准阈值与签名认证 JSON 响应。
+在编写第一行集成代码前，直接在浏览器中运行 **真实 Verifik API 请求**。只需连接一次 `ai.verifik.co` 会话（或免令牌免费体验哥伦比亚身份证脱敏预览），即可同时在模拟与实时模式下测试证件防伪检测与认证 JSON 响应。
 
-## 证件防伪检测校准实验室
+<LiveDemosRunner />
+
+---
+
+## 证件防伪检测校准实验室（模拟 & 实时）
+
+在 **模拟实验室 (0 额度)** 中体验 `SOFT`（`0.35`）、`REGULAR`（`0.50`）、`HARD`（`0.70`）阈值变化，或切换至 **实时 API (真实调用)** 上传证件照片直接运行 `POST /v2/document-liveness`。
 
 <DocumentLivenessSimulator />
 
@@ -30,13 +37,13 @@ import {
 
 <div className="row" style={{ rowGap: "1rem", marginBottom: "1.5rem" }}>
   <div className="col col--4">
-    <Card eyebrow="KYC Onboarding" icon={<ScanFace size={20} />} title="SmartEnroll" description="Email/phone OTP, ID OCR, Document Liveness, iBeta Level 2 Face PAD, and official registry checks in one hosted flow." link="/verifik-zh/smartenroll/" cta="SmartEnroll" />
+    <Card eyebrow="无代码 KYC" icon={<ScanFace size={20} />} title="SmartEnroll" description="在单一托管流程中整合邮箱/短信 OTP、证件 OCR、证件防伪检测、iBeta Level 2 人脸活体与官方数据源核验。" link="/verifik-zh/smartenroll/" cta="了解 SmartEnroll" />
   </div>
   <div className="col col--4">
-    <Card eyebrow="OIDC & Passkeys" icon={<KeyRound size={20} />} title="SmartAccess" description="FIDO2/WebAuthn Passkeys, OAuth 2.0 / OIDC with ES256 JWKS, TOTP MFA, biometric step-up, and HumanID login." link="/verifik-zh/smartaccess/" cta="SmartAccess" />
+    <Card eyebrow="OIDC 与通行密钥" icon={<KeyRound size={20} />} title="SmartAccess" description="提供 FIDO2/WebAuthn 通行密钥、ES256 JWKS 标准 OAuth 2.0/OIDC、TOTP MFA、生物识别阶梯验证与 HumanID 登录。" link="/verifik-zh/smartaccess/" cta="了解 SmartAccess" />
   </div>
   <div className="col col--4">
-    <Card eyebrow="Compliance PDF" icon={<FileBarChart2 size={20} />} title="SmartReports" description="Multi-step verification presets, risk scoring, HTML/PDF dossiers, and email delivery via POST /v2/smart-reports/run." link="/verifik-zh/smart-reports/run-a-smart-report/" cta="SmartReports" />
+    <Card eyebrow="合规 PDF 报告" icon={<FileBarChart2 size={20} />} title="SmartReports" description="通过一次 POST /v2/smart-reports/run 调用完成多步核验、风险评分、HTML/PDF 报告渲染及邮件投递。" link="/verifik-zh/smart-reports/run-a-smart-report/" cta="查看 SmartReports API" />
   </div>
 </div>
 
@@ -44,13 +51,13 @@ import {
 
 <div className="row" style={{ rowGap: "1rem", marginBottom: "1.5rem" }}>
   <div className="col col--4">
-    <Card eyebrow="API Playground" icon={<ShieldCheck size={20} />} title="SmartCheck API Playground" description="Test live SmartCheck endpoints and inspect real registry payloads in Smart-Agent." link="https://ai.verifik.co/postman" cta="SmartCheck Playground" />
+    <Card eyebrow="API 演练场" icon={<ShieldCheck size={20} />} title="SmartCheck API Playground" description="在 Smart-Agent 中在线测试单个 SmartCheck 接口并查看真实官方数据响应。" link="https://ai.verifik.co/postman" cta="打开 SmartCheck" />
   </div>
   <div className="col col--4">
-    <Card eyebrow="Live Camera" icon={<ScanFace size={20} />} title="在线生物识别与 HumanID 演示" description="在 Smart-Agent 中实时体验 iBeta Level 2 静默人脸活体、1:1 比对、1:N 搜索与零知识 HumanID。" link="https://ai.verifik.co/smart-enroll/demos" cta="打开在线演示" />
+    <Card eyebrow="在线摄像头" icon={<ScanFace size={20} />} title="在线生物识别与 HumanID 演示" description="在 Smart-Agent 中实时体验 iBeta Level 2 静默人脸活体、1:1 比对、1:N 搜索与零知识 HumanID。" link="https://ai.verifik.co/smart-enroll/demos" cta="打开在线演示" />
   </div>
   <div className="col col--4">
-    <Card eyebrow="MCP" icon={<Sparkles size={20} />} title="Verifik MCP" description="Connect Cursor, Claude Code, or VS Code to https://mcp.verifik.co/mcp with zero-cost schema discovery." link="/verifik-zh/ai/mcp/" cta="MCP" />
+    <Card eyebrow="MCP" icon={<Sparkles size={20} />} title="Verifik MCP" description="将 Cursor、Claude Code 或 VS Code 连接至 https://mcp.verifik.co/mcp，零额度消耗探索接口架构。" link="/verifik-zh/ai/mcp/" cta="查看 MCP 指南" />
   </div>
 </div>
 

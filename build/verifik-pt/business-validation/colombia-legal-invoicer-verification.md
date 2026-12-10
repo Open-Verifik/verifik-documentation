@@ -41,7 +41,7 @@ Mesmo caminho no app: GET https://verifik.app/v2/co/company/dian/invoicer.
   "data": {
     "documentNumber": "901708460",
     "documentType": "NIT",
-    "email": "info@sayshannon.com",
+    "email": "billing@example-company.com",
     "nit": "901708460"
   },
   "signature": {

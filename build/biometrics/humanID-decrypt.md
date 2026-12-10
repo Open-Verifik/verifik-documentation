@@ -26,7 +26,7 @@ Verify a Zero-Knowledge HumanID proof against a fresh live facial capture and de
 | `faceBase64` | `string` | Yes | — | Base64-encoded facial image of the HumanID owner. Example: `<base64_image>`. |
 | `os` | `string` | Yes | — | Capture operating system (`DESKTOP`, `ANDROID`, `IOS`). Values: `DESKTOP`, `ANDROID`, `IOS`. |
 | `humanID` | `string` | Yes | — | Encrypted HumanID token returned by `POST /v2/human-id/encrypt`. Example: `A39T6XGv2ld+/lwCeB11tcXKFUE2+4Lk...`. |
-| `password` | `string` | No | — | Password if one was set at encrypt time. Example: `1234`. |
+| `password` | `string` | No | — | Password if one was set at encrypt time. Example: `StrongPass#2026`. |
 | `verifierKey` | `string` | No | — | Optional verifier key. |
 
 ### Example Request Body
@@ -34,7 +34,7 @@ Verify a Zero-Knowledge HumanID proof against a fresh live facial capture and de
 ```json
 {
   "faceBase64": "<base64_image>",
-  "password": "1234",
+  "password": "StrongPass#2026",
   "os": "DESKTOP",
   "humanID": "A39T6XGv2ld+/lwCeB11tcXKFUE2+4LkYwr2BfVwko8OvAqFCavD2S5o62IsxIH8..."
 }
@@ -49,15 +49,15 @@ Verified owner and decrypted private metadata.
 ```json
 {
   "data": {
-    "identifier": "613375a1eab2fe08527f81e2_zk_randomid_93558",
+    "identifier": "613375a1eab2fe08527f81e2_zk_usr88421_93558",
     "metadata": {
-      "secretB": "4",
-      "secretA": "3"
+      "documentNumber": "1020304050",
+      "recoveryPhrase": "example-encrypted-payload"
     },
     "publicData": {
-      "b": "2",
-      "a": "1",
-      "vida": "true"
+      "role": "verified_member",
+      "country": "CO",
+      "kycTier": "level_2"
     },
     "faceCropBase64": "/9j/4AAQSkZJRgABAgAAAQABAAD...",
     "difficulty": "EASY"

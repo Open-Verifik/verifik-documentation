@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v2/mx/company`
 
-Catalog name: Mexico - Mexican Business Verification (mexico_api_company). This endpoint looks up a Mexican legal entity by its FME (*Folio Mercantil Electrónico*) identifier. documentType must be FME (not RFC). Send documentType=FME and documentNumber on GET to retrieve official registration details such as legal business name and cit…
+Look up a Mexican legal entity by its FME (Folio Mercantil Electrónico) identifier. Send documentType=FME (not RFC) and documentNumber to retrieve official commercial registration details, legal business name, and location.
 
 ### Headers
 

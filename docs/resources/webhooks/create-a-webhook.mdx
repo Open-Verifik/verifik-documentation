@@ -43,7 +43,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"type": "string",
 			"required": true,
 			"description": "The name of your webhook to identify it easily.",
-			"example": "Postman sample"
+			"example": "KYC Onboarding Events"
 		},
 		{
 			"name": "isActive",
@@ -57,14 +57,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"type": "string",
 			"required": false,
 			"description": "Description to know what information you will be sending there.",
-			"example": "This is an example"
+			"example": "Receives signed KYC verification completion events"
 		}
 	]}
 	sampleBody={{
 		"url": "https://your-app.example.com/webhooks/verifik",
-		"name": "Postman sample",
+		"name": "KYC Onboarding Events",
 		"isActive": true,
-		"description": "This is an example",
+		"description": "Receives signed KYC verification completion events",
 		"link": [
 			"66df24f4c80823e06a348019"
 		]
@@ -81,7 +81,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 						"66df24f4c80823e06a348019"
 					],
 					"isActive": true,
-					"name": "Postman sample",
+					"name": "KYC Onboarding Events",
 					"url": "https://your-app.example.com/webhooks/verifik",
 					"notification": {
 						"success": false,

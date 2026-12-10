@@ -27,7 +27,7 @@ Create a Zero-Knowledge HumanID verifiable credential and return it encapsulated
 | `metadata` | `object` | Yes | — | Private string key-value map encrypted into the HumanID. |
 | `faceBase64` | `string` | Yes | — | Base64-encoded facial image. Example: `<base64_image>`. |
 | `os` | `string` | Yes | — | Capture operating system (`DESKTOP`, `ANDROID`, `IOS`). Values: `DESKTOP`, `ANDROID`, `IOS`. |
-| `identifier` | `string` | Yes | — | Unique alphanumeric identifier (no spaces or special characters). Example: `random`. |
+| `identifier` | `string` | Yes | — | Unique alphanumeric identifier (no spaces or special characters). Example: `usr88421`. |
 | `requireLiveness` | `boolean` | Yes | `false` | Require a live face when decrypting later. |
 | `livenessDetectionPriorCreation` | `boolean` | No | — | Require a live face during HumanID creation. |
 | `tolerance` | `string` | No | `HARDENED` | Liveness anti-spoof strictness. Values: `SOFT`, `REGULAR`, `HARDENED`, `REGULAR_HARD`, `REGULAR_SOFT`. |
@@ -41,13 +41,13 @@ Create a Zero-Knowledge HumanID verifiable credential and return it encapsulated
   "faceBase64": "<base64_image>",
   "tolerance": "HARDENED",
   "os": "DESKTOP",
-  "identifier": "random",
+  "identifier": "usr88421",
   "publicData": {
-    "a": "1",
-    "b": "2"
+    "role": "verified_member",
+    "country": "CO"
   },
   "metadata": {
-    "c": "3"
+    "documentNumber": "1020304050"
   },
   "requireLiveness": false
 }
@@ -64,13 +64,13 @@ Base64 PNG QR code data URI (humanIDQR) plus IPFS metadata.
   "data": {
     "humanIDQR": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAI...",
     "ipfs": {
-      "url": "https://blush-selective-earwig-920.mypinata.cloud/ipfs/bafkreih4rrrtpqszm66srlxnbesbwt2sxks2hpqaoovrmgz4vwsvtdtfta",
+      "url": "https://ipfs.verifik.co/ipfs/bafkreih4rrrtpqszm66srlxnbesbwt2sxks2hpqaoovrmgz4vwsvtdtfta",
       "IpfsHash": "bafkreih4rrrtpqszm66srlxnbesbwt2sxks2hpqaoovrmgz4vwsvtdtfta",
       "PinSize": 14231,
       "pinned": true,
       "metadata": [
-        "a",
-        "b"
+        "role",
+        "country"
       ]
     }
   },

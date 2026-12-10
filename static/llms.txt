@@ -64,7 +64,7 @@
 ### Authentication
 
 - [API Key Access via Email](https://docs.verifik.co/authentication/api-key-access-via-email.md): Request and confirm an email OTP to obtain your JWT access token
-- [API Key Access via Phone](https://docs.verifik.co/authentication/api-key-access-via-phone.md): Get your API Key to access Verifik services via phone authentication. Methods used for logging in with an already generated account in Verifik. This procedure is important because all queries require an Access Token, which is only generated upon login to the Verifik page.
+- [API Key Access via Phone](https://docs.verifik.co/authentication/api-key-access-via-phone.md): Obtain a Verifik JWT access token programmatically via SMS or WhatsApp Phone OTP verification.
 - [Renew your token (JWT)](https://docs.verifik.co/authentication/renew-your-token-jwt.md): Renew your access token to extend its validity period. This method is responsible for renewing the access token generated using other login endpoints, which has a validity period of 30 days.
 - [Create new token & revoke previous tokens](https://docs.verifik.co/authentication/create-new-token-and-revoke-previous-tokens.md): Create a new token and revoke all previous tokens for security
 
@@ -145,7 +145,7 @@
 - [Bot & Fraud Protection & Attack Mode](https://docs.verifik.co/access/bot-protection-and-attack-mode.md): Configure SmartAccess 6-policy bot/fraud shield, persistent device blocklist, and One-Click Attack Mode
 - [GA Step-Up Authentication API](https://docs.verifik.co/access/step-up-authentication.md): Gate high-risk user actions (wire transfers, payouts, role changes) with fail-closed AAL2 challenges and ES256 JWKS proof tokens
 - [MAU Metering & Sandbox Mode](https://docs.verifik.co/access/usage-mau-and-sandbox.md): Track deduplicated Monthly Active Users (MAU), biometric/step-up add-on usage, and how sandbox mode works on api.verifik.co
-- [SmartEnroll](https://docs.verifik.co/smartenroll.md): A no-code solution designed to provide secure and seamless onboardings for users
+- [SmartEnroll](https://docs.verifik.co/smartenroll.md): A no-code solution designed to provide secure and seamless user onboarding
 - [SmartEnroll KYC Flow - End User Guide](https://docs.verifik.co/smartenroll/smartenroll-kyc-flow.md): Complete step-by-step guide to the SmartEnroll KYC verification process from the end-user perspective
 - [Resume an Incomplete Enrollment](https://docs.verifik.co/smartenroll/resume.md): Send someone back into SmartEnroll when they started verification and left before finishing
 - [SmartEnroll Admin - KYC Review & Management](https://docs.verifik.co/smartenroll/smartenroll-admin-kyc-review.md): Complete guide to reviewing and managing KYC verifications for registered users in SmartEnroll projects

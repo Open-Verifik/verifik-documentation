@@ -7,13 +7,13 @@
 
 **GET** `https://api.verifik.co/v2/auth/session`
 
-This method is responsible for renewing the access token generated using other login endpoints, which has a validity period of 30 days. After this period, it is necessary to generate a new Access Token. The only parameter required for renewal is the previous access token, as long as it has not expired. This service only renews tokens t…
+Extend the validity period of an active Verifik JWT access token before its 30-day expiration. Pass your current valid token in the Authorization header along with origin=refresh and an optional expiresIn duration in months.
 
 ### Headers
 
 | Name | Value | Required |
 | :--- | :--- | :--- |
-| `Authorization` | `<token>` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
 ### Query Parameters
 

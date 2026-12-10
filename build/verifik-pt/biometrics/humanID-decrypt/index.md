@@ -45,7 +45,7 @@ Verifies a HumanID by comparing it against a new facial image. This endpoint per
 ```json
 {
   "data": {
-    "identifier": "613375a1eab2fe08527f81e2_zk_randomid_93558",
+    "identifier": "client_zk_user_example_001",
     "metadata": {
       "secretB": "4",
       "secretA": "3"

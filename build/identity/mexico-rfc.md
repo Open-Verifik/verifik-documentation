@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v2/mx/rfc`
 
-*Alias endpoint:*
+Retrieve and validate official Mexican SAT RFC (Registro Federal de Contribuyentes), homoclave, reverse CURP resolution, and SAT Art. 69 / 69-B compliance screening. Also available via alias GET /v2/mx/sat/rfc.
 
 ### Headers
 

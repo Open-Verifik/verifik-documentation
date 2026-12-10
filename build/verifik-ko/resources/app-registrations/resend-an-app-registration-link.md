@@ -57,7 +57,7 @@ Mint a new hosted SmartEnroll continuation URL for an existing, incomplete App R
     "firstName": "Robert",
     "lastName": "Sánchez",
     "fullName": "Robert Sánchez",
-    "email": "robert_196@verifik.co",
+    "email": "alex.rivera@example.com",
     "step": "signUpForm",
     "steps": {
       "signUpForm": "mandatory",
@@ -81,7 +81,7 @@ Mint a new hosted SmartEnroll continuation URL for an existing, incomplete App R
 ```json
 {
   "sent": true,
-  "email": "robert_196@verifik.co",
+  "email": "alex.rivera@example.com",
   "mailgunId": "<message-id>"
 }
 ```

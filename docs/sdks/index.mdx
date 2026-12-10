@@ -38,13 +38,23 @@ Verifik is engineered so you never get locked into a bloated proprietary SDK. Ch
 Launch a complete verification or authentication journey without building camera overlays, OTP retry logic, or document cropping UI.
 
 - **SmartEnroll** handles signup forms, email/SMS/WhatsApp OTP, ID scanning, Document Liveness, Face Liveness, and registry checks, then redirects back to your `redirectUrl` and fires signed webhooks to your backend.
-- **SmartAccess** delivers hosted passwordless authentication with Passkeys, Magic Links, TOTP MFA, and biometric step-up.
+- **SmartAccess** delivers hosted passwordless authentication with Passkeys, Magic Links, TOTP MFA, and action-bound Step-Up Auth.
+- **Open-Source Hosted Web SDK**: All hosted `access.verifik.co` flows are powered by [`Open-Verifik/web-sdk`](https://github.com/Open-Verifik/web-sdk) (10-language UI with camera capture, WebAuthn, and PDF417 barcode scanning).
 - **Companion APIs** let you pre-create sessions and inspect verification results server-side: see [SmartEnroll API Companion](/smartenroll/api-companion/).
 
+| Hosted Flow (`access.verifik.co`) | URL Pattern | Use Case |
+| :--- | :--- | :--- |
+| **SmartAccess Sign-In** | `https://access.verifik.co/sign-in/{projectId}` | Passwordless OTP, Passkeys, Magic Links, TOTP MFA, OIDC |
+| **SmartEnroll Sign-Up (KYC)** | `https://access.verifik.co/sign-up/{projectId}` | End-user identity onboarding (form, OCR, Document Liveness, Face Liveness) |
+| **Session Handoff / Resume** | `https://access.verifik.co/s/{code}` | Short-code continuation link for resumable enrollments |
+| **Action-Bound Step-Up Auth** | `https://access.verifik.co/step-up/{challengeId}` | Fail-closed AAL2 Passkey/TOTP challenge returning ES256 JWKS proofs |
+| **Business Verification (KYB)** | `https://access.verifik.co/verify-business` · `/k/{code}` | Corporate dossier, documents, and legal representative KYC |
+| **SmartLink v3** | `https://access.verifik.co/l/{code}` | Shareable one-click hosted verification link |
+
 ```html
-<!-- Embed a hosted SmartEnroll or SmartAccess flow with camera permissions -->
+<!-- Embed a hosted SmartEnroll (sign-up) or SmartAccess (sign-in) flow with camera & Passkey permissions -->
 <iframe
-  src="https://access.verifik.co/sign-in/YOUR_PROJECT_ID"
+  src="https://access.verifik.co/sign-up/YOUR_PROJECT_ID"
   allow="camera; microphone; publickey-credentials-get"
   style="width: 100%; min-height: 680px; border: 0; border-radius: 14px;"
   title="Verifik Verification Flow"
@@ -59,7 +69,7 @@ Hosted project URLs use public project identifiers. Never expose your `VERIFIK_T
 
 ## 2. Self-Hosted REST APIs
 
-All Verifik endpoints live under `https://api.verifik.co/v2/` and authenticate with a standard `Authorization: Bearer <VERIFIK_TOKEN>` header. Use the native HTTP client in your stack—no heavy wrapper library required.
+All Verifik endpoints live under `https://api.verifik.co` (`/v2/...` and `/v3/...`) and authenticate with a standard `Authorization: Bearer <VERIFIK_TOKEN>` header. Use the native HTTP client in your stack—no heavy wrapper library required.
 
 <Tabs>
   <TabItem value="node" label="Node.js (fetch)" default>

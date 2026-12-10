@@ -57,7 +57,7 @@ Genera una URL de continuación de SmartEnroll hospedado para un App Registratio
     "firstName": "Robert",
     "lastName": "Sánchez",
     "fullName": "Robert Sánchez",
-    "email": "robert_196@verifik.co",
+    "email": "alex.rivera@example.com",
     "step": "signUpForm",
     "steps": {
       "signUpForm": "mandatory",
@@ -81,7 +81,7 @@ Genera una URL de continuación de SmartEnroll hospedado para un App Registratio
 ```json
 {
   "sent": true,
-  "email": "robert_196@verifik.co",
+  "email": "alex.rivera@example.com",
   "mailgunId": "<message-id>"
 }
 ```

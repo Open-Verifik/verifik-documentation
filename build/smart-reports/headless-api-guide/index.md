@@ -138,7 +138,7 @@ Send `POST /v2/smart-reports/run` with `systemKey`, `inputs`, and `mode: "sync"`
       "success": true,
       "recipients": ["compliance@yourcompany.com"],
       "subject": "SmartReport: Colombia Citizen Comprehensive — 2026-11-24",
-      "messageId": "<msg-123@mailgun>"
+      "messageId": "<msg-123@verifik.co>"
     }
   }
 }

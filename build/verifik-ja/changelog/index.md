@@ -26,7 +26,7 @@ Verifik プラットフォームで公開された新しい検証エンドポイ
 
 ---
 
-## 2026-12 — Agent-Native Docs, Skills, 7-Locale Workbench & Calibration Lab
+## 2026-12 — エージェントネイティブ文書・スキル・7 言語ワークベンチ・キャリブレーションラボ
 
 MCP
 Document Liveness
@@ -50,7 +50,7 @@ API
 
 ---
 
-## 2026-12 — Verifik Public MCP Server (`mcp.verifik.co`) & `@verifik/mcp`
+## 2026-12 — Verifik 公開 MCP サーバー (`mcp.verifik.co`) & `@verifik/mcp`
 
 MCP
 API
@@ -59,7 +59,7 @@ API
 
 ---
 
-## 2026-11 — SmartAccess OIDC Provider, FIDO2 Passkeys & TOTP MFA
+## 2026-11 — SmartAccess OIDC プロバイダー・FIDO2 パスキー・TOTP MFA
 
 API
 Biometrics
@@ -68,7 +68,7 @@ Biometrics
 
 ---
 
-## 2026-11 — SmartReports Headless Run API & Puppeteer PDF Engine
+## 2026-11 — SmartReports ヘッドレス実行 API & Puppeteer PDF エンジン
 
 API
 Country Coverage

@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v2/ve/cedula`
 
-This route returns identity data for Venezuelan nationals using the CCVE (*Cédula de Identidad*) document class. Send the cédula number as documentNumber; the API resolves the record and returns structured name fields for KYC, onboarding, and fraud checks. For foreign residents, use GET /v2/ve/foreigner-id (CEVE) instead.
+Retrieve identity data for Venezuelan nationals using the CCVE (Cédula de Identidad) document class. Send documentNumber to return structured name fields for KYC and onboarding. For foreign residents, use GET /v2/ve/foreigner-id (CEVE) instead.
 
 ### Headers
 

@@ -58,7 +58,7 @@ Una Validación de Teléfono es una instancia dentro del sistema de Verifik que 
     "countryCode": "+507",
     "phone": "62647737",
     "phoneGateway": "whatsapp",
-    "otp": "$2a$10$/v55.1QmwlCdX6zD1jy51OF87POIDZzj30.UmTtp13pZv6uKm.a.m",
+    "otp": "<bcrypt_hashed_otp>",
     "expiresAt": "2024-12-02T17:15:35.000Z",
     "phoneData": {},
     "type": "validation",

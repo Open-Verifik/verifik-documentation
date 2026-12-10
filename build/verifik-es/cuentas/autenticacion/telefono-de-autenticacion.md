@@ -48,7 +48,7 @@ Métodos usados para iniciar sesión con una cuenta ya generada en Verifik. Este
     "countryCode": "+1",
     "phone": "1234566663",
     "phoneGateway": "whatsapp",
-    "otp": "$2a$10$fdoxDgtv6J7E4nnZoCORSOiUbpCGOOE5JWghrvAUNZIoX5h81zJLq",
+    "otp": "<bcrypt_hashed_otp>",
     "expiresAt": "2024-05-29T03:51:26.000Z",
     "type": "login"
   },

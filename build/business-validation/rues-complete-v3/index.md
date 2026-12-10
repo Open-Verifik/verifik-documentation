@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v3/co/rues-complete`
 
-Also available at GET https://verifik.app/v3/co/rues-complete (same path on the app host).
+Retrieve a complete Colombian KYB dossier from the official RUES registry by NIT and category — including commercial registry details, economic activities, establishments, and legal representatives.
 
 ### Headers
 

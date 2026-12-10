@@ -1098,6 +1098,7 @@
 
 .fieldLabel {
 	display: inline-flex;
+	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.4rem;
 	font-family: var(--ifm-font-family-monospace);
@@ -1140,6 +1141,15 @@
 	resize: vertical;
 }
 
+.objectTextarea {
+	min-height: 96px;
+	line-height: 1.5;
+	resize: vertical;
+	white-space: pre;
+	overflow-x: auto;
+	tab-size: 2;
+}
+
 .jsonError {
 	margin-top: 0.4rem;
 	padding: 0.45rem 0.65rem;
@@ -1155,16 +1165,25 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 0.75rem;
-	padding: 0.5rem 0.7rem;
+	padding: 0.55rem 0.75rem;
 	border-radius: 8px;
 	border: 1px solid var(--wb-border);
 	background: var(--wb-bg-subtle);
 	cursor: pointer;
 }
 
+.boolInfo {
+	min-width: 0;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
+}
+
 .boolCheckbox {
 	width: 17px;
 	height: 17px;
+	flex-shrink: 0;
 	accent-color: #2563eb;
 	cursor: pointer;
 }
@@ -1294,9 +1313,14 @@
 .emptyResponse {
 	padding: 1.6rem 1.2rem;
 	text-align: center;
-	color: var(--wb-code-muted);
+	color: var(--wb-term-muted);
 	font-size: 0.84rem;
 	line-height: 1.5;
+}
+
+.emptyResponse strong {
+	color: #f8fafc;
+	font-weight: 700;
 }
 
 .corsGuide {
@@ -1305,6 +1329,10 @@
 	line-height: 1.55;
 	color: #fcd34d;
 	background: rgba(245, 158, 11, 0.08);
+}
+
+.corsGuide strong {
+	color: #fef3c7;
 }
 
 .corsGuide p {

@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v3/co/rues`
 
-GET with query parameters only on this route. For the full extract, use GET /v3/co/rues-complete (same parameters).
+Query Colombia’s RUES commercial registry by NIT and category for a fast KYB summary. For the full dossier (economic activities, establishments, legal representatives), use GET /v3/co/rues-complete.
 
 ### Headers
 

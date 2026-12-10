@@ -46,7 +46,7 @@ With this service, you can bring all Webhooks that you have created.
       "client": "613375a1eab2fe08527f81e2",
       "projectFlow": [],
       "isActive": true,
-      "name": "Postman sample",
+      "name": "KYC Onboarding Events",
       "url": "https://your-app.example.com/webhooks/verifik",
       "notification": {
         "success": false,
@@ -62,7 +62,7 @@ With this service, you can bring all Webhooks that you have created.
       "client": "613375a1eab2fe08527f81e2",
       "projectFlow": [],
       "isActive": true,
-      "name": "Postman sample",
+      "name": "KYC Onboarding Events",
       "url": "https://your-app.example.com/webhooks/verifik",
       "notification": {
         "success": false,

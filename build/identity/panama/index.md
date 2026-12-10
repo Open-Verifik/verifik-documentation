@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v2/pa/cedula`
 
-Verify Panamanian CCPA (*Cédula de Identidad Personal*) data. Send documentType (CCPA) and a normalized documentNumber; the response confirms that the identity record is consistent for KYC, customer onboarding, and fraud controls.
+Verify Panamanian CCPA (Cédula de Identidad Personal) data. Send documentType=CCPA and a normalized documentNumber to confirm identity records for KYC, customer onboarding, and fraud controls.
 
 ### Headers
 

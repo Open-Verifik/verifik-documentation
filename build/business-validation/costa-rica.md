@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v2/cr/company`
 
-Use this endpoint to confirm NITE (*Número de Identificación Tributaria de Empresas*) records for Costa Rican legal entities. Pass documentType NITE and the company documentNumber; the response returns registered business identifiers and related fields for KYB and onboarding.
+Confirm NITE (Número de Identificación Tributaria de Empresas) records for Costa Rican legal entities. Pass documentType=NITE and documentNumber to retrieve registered business identifiers for KYB and onboarding.
 
 ### Headers
 

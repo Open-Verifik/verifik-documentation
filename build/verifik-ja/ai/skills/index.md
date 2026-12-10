@@ -61,13 +61,13 @@ curl -fsSL https://docs.verifik.co/skill.md -o ~/.agents/skills/verifik/SKILL.md
 
 ## 機械可読ドキュメント エンドポイント
 
-| Artifact | URL |
+| アーティファクト | URL |
 | :--- | :--- |
-| **Root Agent Skill** | [`https://docs.verifik.co/skill.md`](https://docs.verifik.co/skill.md) |
-| **Documentation Index** | [`https://docs.verifik.co/llms.txt`](https://docs.verifik.co/llms.txt) |
-| **Complete Core Bundle** | [`https://docs.verifik.co/llms-full.txt`](https://docs.verifik.co/llms-full.txt) |
-| **Compact Endpoint Index** | [`https://docs.verifik.co/llms-api.txt`](https://docs.verifik.co/llms-api.txt) |
-| **OpenAPI 3.1.0 Spec** | [`https://docs.verifik.co/openapi.json`](https://docs.verifik.co/openapi.json) |
+| **ルートエージェントスキル** | [`https://docs.verifik.co/skill.md`](https://docs.verifik.co/skill.md) |
+| **ドキュメントインデックス** | [`https://docs.verifik.co/llms.txt`](https://docs.verifik.co/llms.txt) |
+| **コアガイド統合バンドル** | [`https://docs.verifik.co/llms-full.txt`](https://docs.verifik.co/llms-full.txt) |
+| **コンパクト エンドポイント索引** | [`https://docs.verifik.co/llms-api.txt`](https://docs.verifik.co/llms-api.txt) |
+| **OpenAPI 3.1.0 仕様** | [`https://docs.verifik.co/openapi.json`](https://docs.verifik.co/openapi.json) |
 
 ## 次のステップ
 

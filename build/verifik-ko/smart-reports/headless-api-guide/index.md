@@ -138,7 +138,7 @@ Authorization: Bearer <VERIFIK_JWT>
       "success": true,
       "recipients": ["compliance@yourcompany.com"],
       "subject": "SmartReport: Colombia Citizen Comprehensive — 2026-11-24",
-      "messageId": "<msg-123@mailgun>"
+      "messageId": "<msg-123@verifik.co>"
     }
   }
 }

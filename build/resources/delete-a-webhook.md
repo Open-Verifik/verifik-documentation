@@ -41,7 +41,7 @@ To delete a specific webhook, make a DELETE request to the endpoint where {id} s
     "client": "613375a1eab2fe08527f81e2",
     "projectFlow": [],
     "isActive": true,
-    "name": "Postman sample",
+    "name": "KYC Onboarding Events",
     "url": "https://your-app.example.com/webhooks/verifik",
     "notification": {
       "success": false,

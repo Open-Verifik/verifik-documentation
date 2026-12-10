@@ -1,7 +1,7 @@
 ---
 id: smartenroll
 title: SmartEnroll
-description: A no-code solution designed to provide secure and seamless onboardings for users
+description: A no-code solution designed to provide secure and seamless user onboarding
 slug: /smartenroll
 ---
 
@@ -9,7 +9,11 @@ import { Mail, Phone, ScanFace, FileText, Database, Palette } from 'lucide-react
 
 # SmartEnroll
 
-**SmartEnroll** is a no-code solution designed to provide secure and seamless onboardings for users. This platform enables businesses to offer various onboarding checks, including email, phone, and biometric verification, document validations, AML checks, tempering checks and more. All those features are integrated into our project ensuring a user-friendly and secure experience. With SmartEnroll, companies can easily integrate these KYC solutions without the need for complex coding or infrastructure development.
+**SmartEnroll** is a no-code solution designed to provide secure and seamless user onboarding. The platform enables businesses to combine email, phone, and biometric verification, document validation, AML screening, document tampering checks, and more in one branded flow—without complex custom UI development.
+
+:::tip Hosted vs. Self-Hosted
+Use this guide to configure a **hosted SmartEnroll flow** in [Smart-Agent](https://ai.verifik.co/smart-enroll/projects). Need full backend control or custom frontend UI? See [SmartEnroll API Companion](/smartenroll/api-companion) and [SmartEnroll Self-Hosted](/smart-enroll-self-hosted).
+:::
 
 ## Overview
 

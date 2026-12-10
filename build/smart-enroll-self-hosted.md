@@ -49,14 +49,12 @@ All API requests require a valid JWT token. Include the token in the Authorizati
 Authorization: Bearer <your_jwt_token>
 ```
 
-### Base URLs
+### Base URL
 
--   **Production**: `https://api.verifik.co`
--   **Staging**: `https://staging-api.verifik.co`
--   **Development**: `https://dev-api.verifik.co`
+-   **Production & Sandbox Mode**: `https://api.verifik.co`
 
-> **TIP: Environment Selection**
-Use the appropriate base URL based on your environment. All examples in this documentation use the production URL.
+> **TIP: Sandbox Mode**
+There is no separate staging or sandbox host. All SmartEnroll API calls target `https://api.verifik.co`—toggle **Sandbox Mode** on your account in Smart-Agent to test without spending credits. See [MAU Metering & Sandbox Mode](/access/usage-mau-and-sandbox).
 
 ### Quick Start Example
 

@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v2/mx/curp`
 
-This endpoint verifies a Mexican national’s CURP (*Clave Única de Registro de Población*) against official records. Send documentType and documentNumber on a GET request; a successful response confirms the identity record and returns validated name and biographical fields when the CURP is recognized.
+Verify a Mexican national’s CURP (Clave Única de Registro de Población) against official RENAPO records. Send documentType and documentNumber to retrieve validated name and biographical fields.
 
 ### Headers
 

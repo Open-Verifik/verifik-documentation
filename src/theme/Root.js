@@ -2,13 +2,16 @@ import React, { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import Head from "@docusaurus/Head";
 import { useLocation } from "@docusaurus/router";
 import { LanguageProvider } from "@site/src/contexts/CodeLanguageContext";
+import { VerifikAuthProvider } from "@site/src/context/VerifikAuthContext";
 
 const AskAiDrawer = lazy(() => import("@site/src/components/AskAiDrawer"));
+const VerifikConnectModal = lazy(() => import("@site/src/components/VerifikConnectModal"));
 
 /**
- * Wraps the app with {@link LanguageProvider} so MDX components such as
- * `CodeExamples` and `ApiEndpointWorkbench` can call `useLanguage` during SSG,
- * and mounts the global `AskAiDrawer` bound to Cmd/Ctrl+I and `verifik:open-ask-ai`.
+ * Wraps the app with {@link LanguageProvider} and {@link VerifikAuthProvider}
+ * so MDX components such as `CodeExamples`, `ApiEndpointWorkbench`,
+ * `TryItPlayground`, `DocumentLivenessSimulator`, and `LiveDemosRunner` share
+ * code-language and in-memory Verifik session state cleanly during SSG & CSR.
  *
  * Default `robots` / `googlebot` tags were removed from `headTags` so unlisted
  * LSE pages are not followed by a conflicting `index, follow` meta.
@@ -61,22 +64,29 @@ export default function Root({ children }) {
 
 	return (
 		<LanguageProvider>
-			{!isLseIntegrationGuide ? (
-				<Head>
-					<meta name="robots" content="index, follow" />
-					<meta name="googlebot" content="index, follow" />
-				</Head>
-			) : null}
-			{children}
-			{isBrowser ? (
-				<Suspense fallback={null}>
-					<AskAiDrawer
-						open={askAiOpen}
-						onClose={handleCloseAskAi}
-						onOpen={handleOpenAskAi}
-					/>
-				</Suspense>
-			) : null}
+			<VerifikAuthProvider>
+				{!isLseIntegrationGuide ? (
+					<Head>
+						<meta name="robots" content="index, follow" />
+						<meta name="googlebot" content="index, follow" />
+					</Head>
+				) : null}
+				{children}
+				{isBrowser ? (
+					<>
+						<Suspense fallback={null}>
+							<AskAiDrawer
+								open={askAiOpen}
+								onClose={handleCloseAskAi}
+								onOpen={handleOpenAskAi}
+							/>
+						</Suspense>
+						<Suspense fallback={null}>
+							<VerifikConnectModal />
+						</Suspense>
+					</>
+				) : null}
+			</VerifikAuthProvider>
 		</LanguageProvider>
 	);
 }

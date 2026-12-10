@@ -13,6 +13,7 @@ keywords:
 ---
 
 import { Card } from "@site/src/components/Card";
+import LiveDemosRunner from "@site/src/components/LiveDemosRunner";
 import DocumentLivenessSimulator from "@site/src/components/DocumentLivenessSimulator";
 import SmartCheckCatalog from "@site/src/components/SmartCheckCatalog";
 import {
@@ -25,11 +26,15 @@ import {
 
 # Démos interactives et simulateurs
 
-Expérimentez la logique de vérification Verifik, les seuils de calibration et les payloads JSON certifiés directement dans le navigateur avant d'écrire une seule ligne de code.
+Exécutez de **vraies requêtes API Verifik** directement depuis votre navigateur : connectez votre session `ai.verifik.co` une seule fois (ou essayez gratuitement l'aperçu masqué Cédula Colombie sans jeton), testez Document Liveness en mode simulé ou réel et inspectez les réponses JSON certifiées.
 
-## Laboratoire de calibration Document Liveness
+<LiveDemosRunner />
 
-Activez individuellement les 4 pipelines anti-usurpation, observez comment les seuils `SOFT` (`0.35`), `REGULAR` (`0.50`) et `HARD` (`0.70`) réagissent aux relectures d'écran, photocopies et substitutions de portrait, et inspectez le rapport forensique IA.
+---
+
+## Laboratoire de calibration Document Liveness (Simulé et Direct)
+
+Basculez entre **Labo simulé (0 crédit)** pour tester les seuils `SOFT` (`0.35`), `REGULAR` (`0.50`) et `HARD` (`0.70`), ou **API en direct (Test réel)** pour importer la photo d'une pièce d'identité et lancer `POST /v2/document-liveness` avec rapport forensique IA.
 
 <DocumentLivenessSimulator />
 

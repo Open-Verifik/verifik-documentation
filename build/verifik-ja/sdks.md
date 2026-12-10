@@ -7,7 +7,7 @@ Verifik は肥大化した独自 SDK に縛られない設計です。**ホス�
 
 ## 統合方式の比較
 
-| Integration Method | Best For | Key Docs |
+| 統合方式 | 最適な用途 | 主なドキュメント |
 | :--- | :--- | :--- |
 | **Hosted Web Redirect / Iframe** | SmartEnroll KYC & SmartAccess login | [SmartEnroll](/verifik-ja/smartenroll/), [SmartAccess](/verifik-ja/smartaccess/) |
 | **Self-Hosted REST APIs** | 240+ documented country endpoints (ID, KYB, vehicle, background) plus liveness | [API Reference](/verifik-ja/api-reference/overview/) |
@@ -17,7 +17,7 @@ Verifik は肥大化した独自 SDK に縛られない設計です。**ホス�
 
 ---
 
-## 1. Hosted Web Flows (Redirect & Iframe)
+## 1. ホステッド Web フロー（リダイレクト & Iframe）
 
 ```html
 <iframe
@@ -30,7 +30,7 @@ Verifik は肥大化した独自 SDK に縛られない設計です。**ホス�
 
 ---
 
-## 2. Self-Hosted REST APIs (`https://api.verifik.co`)
+## 2. セルフホスト REST API (`https://api.verifik.co`)
 
 #### Node.js (fetch)
 
@@ -68,7 +68,7 @@ resp, _ := (&http.Client{Timeout: 25 * time.Second}).Do(req)
 
 ---
 
-## 3. SmartAccess OIDC & Passkeys
+## 3. SmartAccess OIDC & パスキー
 
     - [OIDC Provider & ES256 JWKS](/verifik-ja/access/oidc-and-jwks/): Authorization Code + PKCE (S256), rotating ES256 JWKS, and refresh token rotation.
 
@@ -76,7 +76,7 @@ resp, _ := (&http.Client{Timeout: 25 * time.Second}).Do(req)
 
 ---
 
-## 4. AI Agents & `@verifik/mcp`
+## 4. AI エージェント & `@verifik/mcp`
 
 ```bash
 claude mcp add --transport http verifik https://mcp.verifik.co/mcp \

@@ -16,7 +16,7 @@ Verifik은 무거운 전용 SDK에 종속되지 않도록 설계되었습니다.
 
 ## 연동 방식 비교
 
-| Integration Method | Best For | Key Docs |
+| 연동 방식 | 추천 용도 | 핵심 문서 |
 | :--- | :--- | :--- |
 | **Hosted Web Redirect / Iframe** | SmartEnroll KYC & SmartAccess login | [SmartEnroll](/verifik-ko/smartenroll/), [SmartAccess](/verifik-ko/smartaccess/) |
 | **Self-Hosted REST APIs** | 240+ documented country endpoints (ID, KYB, vehicle, background) plus liveness | [API Reference](/verifik-ko/api-reference/overview/) |
@@ -26,7 +26,7 @@ Verifik은 무거운 전용 SDK에 종속되지 않도록 설계되었습니다.
 
 ---
 
-## 1. Hosted Web Flows (Redirect & Iframe)
+## 1. 호스팅 웹 플로우 (리디렉션 및 Iframe)
 
 ```html
 <iframe
@@ -39,7 +39,7 @@ Verifik은 무거운 전용 SDK에 종속되지 않도록 설계되었습니다.
 
 ---
 
-## 2. Self-Hosted REST APIs (`https://api.verifik.co`)
+## 2. 셀프 호스팅 REST API (`https://api.verifik.co`)
 
 <Tabs>
   <TabItem value="node" label="Node.js (fetch)" default>
@@ -83,7 +83,7 @@ resp, _ := (&http.Client{Timeout: 25 * time.Second}).Do(req)
 
 ---
 
-## 3. SmartAccess OIDC & Passkeys
+## 3. SmartAccess OIDC 및 패스키
 
 <div className="row" style={{ rowGap: "1rem", marginTop: "1rem", marginBottom: "1.5rem" }}>
   <div className="col col--6">
@@ -96,7 +96,7 @@ resp, _ := (&http.Client{Timeout: 25 * time.Second}).Do(req)
 
 ---
 
-## 4. AI Agents & `@verifik/mcp`
+## 4. AI 에이전트 및 `@verifik/mcp`
 
 ```bash
 claude mcp add --transport http verifik https://mcp.verifik.co/mcp \

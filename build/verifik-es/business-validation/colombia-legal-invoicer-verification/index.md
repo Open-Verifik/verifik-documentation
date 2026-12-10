@@ -41,7 +41,7 @@ Misma ruta en el host de la aplicación: GET https://verifik.app/v2/co/company/d
   "data": {
     "documentNumber": "901708460",
     "documentType": "NIT",
-    "email": "info@sayshannon.com",
+    "email": "billing@example-company.com",
     "nit": "901708460"
   },
   "signature": {

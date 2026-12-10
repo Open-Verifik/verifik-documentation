@@ -1,11 +1,12 @@
 ---
 id: index
 title: "インタラクティブデモ & シミュレーター"
-description: "ブラウザ上で書類真贋判定の閾値を試し、SmartCheck の国別カバレッジを検索し、SmartEnroll・SmartAccess・SmartReports フローを体験できます。"
+description: "ブラウザから実際の Verifik API を実行し、書類真贋判定の閾値テスト、SmartCheck の国別カバレッジ検索、SmartEnroll・SmartAccess・SmartReports フローを体験できます。"
 slug: /demos
 ---
 
 import { Card } from "@site/src/components/Card";
+import LiveDemosRunner from "@site/src/components/LiveDemosRunner";
 import DocumentLivenessSimulator from "@site/src/components/DocumentLivenessSimulator";
 import SmartCheckCatalog from "@site/src/components/SmartCheckCatalog";
 import {
@@ -18,9 +19,15 @@ import {
 
 # インタラクティブデモ & シミュレーター
 
-実装コードを 1 行も書く前に、Verifik の判定ロジック、キャリブレーション閾値、署名付き JSON レスポンスをブラウザ上で体験できます。
+実装コードを書く前に、ブラウザから **実際の Verifik API リクエスト** を実行できます。`ai.verifik.co` セッションを一度接続するか、トークン不要のコロンビア ID 無料マスクプレビューを今すぐ試し、書類真贋判定のシミュレーターと実リクエストを比較できます。
 
-## 書類真贋判定キャリブレーションラボ
+<LiveDemosRunner />
+
+---
+
+## 書類真贋判定キャリブレーションラボ（シミュレーター & ライブ）
+
+**シミュレーター (0 クレジット)** で `SOFT`（`0.35`）・`REGULAR`（`0.50`）・`HARD`（`0.70`）の挙動を確認するか、**ライブ API (実リクエスト)** に切り替えて身分証画像をアップロードし、`POST /v2/document-liveness` を直接実行できます。
 
 <DocumentLivenessSimulator />
 
@@ -30,13 +37,13 @@ import {
 
 <div className="row" style={{ rowGap: "1rem", marginBottom: "1.5rem" }}>
   <div className="col col--4">
-    <Card eyebrow="KYC Onboarding" icon={<ScanFace size={20} />} title="SmartEnroll" description="Email/phone OTP, ID OCR, Document Liveness, iBeta Level 2 Face PAD, and official registry checks in one hosted flow." link="/verifik-ja/smartenroll/" cta="SmartEnroll" />
+    <Card eyebrow="ノーコード KYC" icon={<ScanFace size={20} />} title="SmartEnroll" description="メール/SMS OTP、身分証 OCR、書類真贋判定、iBeta Level 2 顔ライブネス、公的データベース照会を 1 つのホスト型フローに統合します。" link="/verifik-ja/smartenroll/" cta="SmartEnroll を見る" />
   </div>
   <div className="col col--4">
-    <Card eyebrow="OIDC & Passkeys" icon={<KeyRound size={20} />} title="SmartAccess" description="FIDO2/WebAuthn Passkeys, OAuth 2.0 / OIDC with ES256 JWKS, TOTP MFA, biometric step-up, and HumanID login." link="/verifik-ja/smartaccess/" cta="SmartAccess" />
+    <Card eyebrow="OIDC & パスキー" icon={<KeyRound size={20} />} title="SmartAccess" description="FIDO2/WebAuthn パスキー、ES256 JWKS 対応 OAuth 2.0/OIDC、TOTP MFA、生体ステップアップ認証、HumanID ログインを提供します。" link="/verifik-ja/smartaccess/" cta="SmartAccess を見る" />
   </div>
   <div className="col col--4">
-    <Card eyebrow="Compliance PDF" icon={<FileBarChart2 size={20} />} title="SmartReports" description="Multi-step verification presets, risk scoring, HTML/PDF dossiers, and email delivery via POST /v2/smart-reports/run." link="/verifik-ja/smart-reports/run-a-smart-report/" cta="SmartReports" />
+    <Card eyebrow="コンプライアンス PDF" icon={<FileBarChart2 size={20} />} title="SmartReports" description="POST /v2/smart-reports/run の 1 リクエストで複数検証、リスクスコアリング、HTML/PDF レポート生成、メール配信を完了します。" link="/verifik-ja/smart-reports/run-a-smart-report/" cta="SmartReports API" />
   </div>
 </div>
 
@@ -44,13 +51,13 @@ import {
 
 <div className="row" style={{ rowGap: "1rem", marginBottom: "1.5rem" }}>
   <div className="col col--4">
-    <Card eyebrow="API Playground" icon={<ShieldCheck size={20} />} title="SmartCheck API Playground" description="Test live SmartCheck endpoints and inspect real registry payloads in Smart-Agent." link="https://ai.verifik.co/postman" cta="SmartCheck Playground" />
+    <Card eyebrow="API プレイグラウンド" icon={<ShieldCheck size={20} />} title="SmartCheck API Playground" description="Smart-Agent 上で個別の SmartCheck エンドポイントを試し、実際の公的レスポンスを確認できます。" link="https://ai.verifik.co/postman" cta="SmartCheck を開く" />
   </div>
   <div className="col col--4">
-    <Card eyebrow="Live Camera" icon={<ScanFace size={20} />} title="生体認証 & HumanID ライブデモ" description="Smart-Agent でパッシブ iBeta Level 2 顔ライブネス、1:1 照合、1:N 検索、ゼロ知識 HumanID をライブテストできます。" link="https://ai.verifik.co/smart-enroll/demos" cta="ライブデモを開く" />
+    <Card eyebrow="ライブカメラ" icon={<ScanFace size={20} />} title="生体認証 & HumanID ライブデモ" description="Smart-Agent でパッシブ iBeta Level 2 顔ライブネス、1:1 照合、1:N 検索、ゼロ知識 HumanID をライブテストできます。" link="https://ai.verifik.co/smart-enroll/demos" cta="ライブデモを開く" />
   </div>
   <div className="col col--4">
-    <Card eyebrow="MCP" icon={<Sparkles size={20} />} title="Verifik MCP" description="Connect Cursor, Claude Code, or VS Code to https://mcp.verifik.co/mcp with zero-cost schema discovery." link="/verifik-ja/ai/mcp/" cta="MCP" />
+    <Card eyebrow="MCP" icon={<Sparkles size={20} />} title="Verifik MCP" description="Cursor・Claude Code・VS Code を https://mcp.verifik.co/mcp に接続し、無料のスキーマ探索を行えます。" link="/verifik-ja/ai/mcp/" cta="MCP ガイドを見る" />
   </div>
 </div>
 
