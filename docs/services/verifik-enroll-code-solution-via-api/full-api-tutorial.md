@@ -139,8 +139,8 @@ All API endpoints return standardized error responses:
 
 ## Testing
 
-Use our sandbox environment for testing:
-- **Base URL**: `https://sandbox-api.verifik.co/v2/`
+Turn on sandbox mode on your account to test (see [how sandbox mode works](/access/usage-mau-and-sandbox#verification-apis)):
+- **Base URL**: `https://api.verifik.co/v2/` (the same URL as production; there is no separate sandbox host)
 - **Test Data**: Use provided test phone numbers and emails
 - **No Charges**: Sandbox usage doesn't count against your credits
 

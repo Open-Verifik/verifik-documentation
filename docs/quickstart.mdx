@@ -23,7 +23,7 @@ Make your first Verifik API call: create an account, get a token, try a free loo
 
 ## 1. Create an account and get your API key {#create-account}
 
-[Create a free Verifik account](https://access.verifik.co/sign-up/6332941ccde4f719d9c00f9e). New accounts get **$10 in welcome credit**, and the sandbox never uses credit (see [pricing](https://verifik.co/en/pricing/)). You manage the account in the dashboard at [app.verifik.co](https://app.verifik.co/).
+[Create a free Verifik account](https://access.verifik.co/sign-up/6332941ccde4f719d9c00f9e). New accounts get **$10 in welcome credit**, and most APIs use no credit in sandbox mode (see [pricing](https://verifik.co/en/pricing/)). You manage the account in the dashboard at [app.verifik.co](https://app.verifik.co/).
 
 Your API key is a bearer token (JWT). Request a one-time code by email, then confirm it to receive the token. Both calls are documented in [API Key Access via Email](/authentication/api-key-access-via-email); there is a [phone version](/authentication/api-key-access-via-phone) too.
 
@@ -58,9 +58,7 @@ export VERIFIK_TOKEN="<paste data.accessToken here>"
 Use the token from your server only. Never put it in a browser bundle, a mobile app or a public repository.
 :::
 
-:::caution[To confirm]
-Where a user copies an existing token inside app.verifik.co (screen and label), and whether the email-code flow is the recommended first step for a new account.
-:::
+Already signed in? You can also create or copy an API token in Smart-Agent under [**Settings → API Tokens**](https://ai.verifik.co/settings/api-key), the same place the [MCP setup](/ai/mcp) uses.
 
 ## 2. Try it free, no key {#try-free}
 
@@ -97,11 +95,12 @@ Each word of the name keeps its first two and last two letters; the letters in b
 | --- | --- |
 | `documentNumber`, `documentType` | Echo of what you sent. |
 | `firstName`, `lastName`, `fullName` | Given names, surnames and full name, masked. |
-| `gender`, `nameSplitConfidence` | Values seen: `"M"` and `"high"`. |
+| `gender` | `"M"` or `"F"`. When the source does not return gender, Verifik infers it from the first given name (for example CARLOS → `"M"`, CARLA → `"F"`). |
+| `nameSplitConfidence` | `"high"` or `"low"`. When the source returns the name as one string, Verifik splits it into given names and surnames itself; this says how sure that split is. Treat `"low"` as a hint to check `names`, `firstLastName` and `secondLastName`. |
 | `names`, `firstLastName`, `secondLastName` | Shown as `…` here. |
 
 :::caution[To confirm — blocker]
-Today the live endpoint returns `names`, `firstLastName` and `secondLastName` **unmasked**. They must be masked or removed in the API before this page is published. Also confirm the meaning and allowed values of `gender` and `nameSplitConfidence`.
+Today the live endpoint returns `names`, `firstLastName` and `secondLastName` **unmasked**. They must be masked or removed in the API before this page is published.
 :::
 
 A free response is **not certified**: unlike the authenticated API it has no `signature` and no `id`. Use it to explore the format, not as proof of identity.
@@ -111,14 +110,16 @@ A free response is **not certified**: unlike the authenticated API it has no `si
 | Endpoint | Coverage | Parameters |
 | --- | --- | --- |
 | `GET /v2/co/public/cedula` | 🇨🇴 Colombia | `documentType`, `documentNumber` |
-| `GET /v2/br/public/cedula` | 🇧🇷 Brazil | `documentType` (`CPF`), `documentNumber`, `dateOfBirth` (DD/MM/YYYY) |
+| `GET /v2/br/public/cedula` | 🇧🇷 Brazil | `documentType`, `documentNumber`, `dateOfBirth` (DD/MM/YYYY) |
 | `GET /v2/pe/public/cedula`, `/v2/ar/public/cedula`, `/v2/cl/public/cedula` | 🇵🇪 Peru · 🇦🇷 Argentina · 🇨🇱 Chile | `documentType`, `documentNumber` |
 | `GET /v2/ve/public/cedula` | 🇻🇪 Venezuela | `documentNumber` |
 | `GET /v2/{co,br,pe,ar,cl}/public/vehicle` | Vehicles | `plate` |
 | `GET /v2/co/public/registraduria/votacion` | 🇨🇴 Colombia · voting place | `documentNumber` |
 
+Accepted `documentType` values change with the country and the endpoint. Check the page for each one before you call it: [Colombia](/identity/colombia), [Brazil](/identity/brazil), [Peru](/identity/peru), [Argentina](/identity/argentina), [Chile](/identity/chile), [Venezuela](/identity/venezuela) and the [vehicle pages](/vehicle-validation/colombia).
+
 :::caution[To confirm]
-Which of these Verifik wants listed publicly, accepted `documentType` values per country, rate limits (no limit headers are returned today), and the masked output of each (only the Colombia cédula call was checked end to end).
+Which of these Verifik wants listed publicly, rate limits (no limit headers are returned today), and the masked output of each (only the Colombia cédula call was checked end to end).
 :::
 
 ## 3. Make your first call: cédula Colombia {#first-call}
@@ -127,14 +128,14 @@ Look up a Colombian citizen with `GET /v2/co/cedula`. Send the token from step 1
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| `documentType` | string | Yes | `CC` (cédula de ciudadanía) or `PPT` (temporary protection permit). |
+| `documentType` | string | Yes | For this endpoint, `CC` (cédula de ciudadanía) or `PPT` (temporary protection permit). Other endpoints accept other values; see [Colombia ID Verification API](/identity/colombia). |
 | `documentNumber` | string | Yes | 5 to 10 characters, without spaces or periods. |
 
 <Tabs groupId="quickstart-lang">
 <TabItem value="curl" label="cURL" default>
 
 ```bash
-curl -G "https://sandbox-api.verifik.co/v2/co/cedula" \
+curl -G "https://api.verifik.co/v2/co/cedula" \
   --data-urlencode "documentType=CC" \
   --data-urlencode "documentNumber=10000001" \
   -H "Accept: application/json" \
@@ -150,7 +151,7 @@ const params = new URLSearchParams({
   documentNumber: "10000001",
 });
 
-const res = await fetch(`https://sandbox-api.verifik.co/v2/co/cedula?${params}`, {
+const res = await fetch(`https://api.verifik.co/v2/co/cedula?${params}`, {
   headers: {
     Accept: "application/json",
     Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
@@ -171,7 +172,7 @@ import os
 import requests
 
 res = requests.get(
-    "https://sandbox-api.verifik.co/v2/co/cedula",
+    "https://api.verifik.co/v2/co/cedula",
     params={"documentType": "CC", "documentNumber": "10000001"},
     headers={
         "Accept": "application/json",
@@ -190,19 +191,19 @@ print(body["data"]["fullName"])
 </TabItem>
 </Tabs>
 
-:::caution[To confirm — sandbox]
-The examples use the sandbox host `https://sandbox-api.verifik.co` and test number `10000001` (test numbers `10000001`–`10000010` come from the service source). Confirm with a live call that a token from step 1 is accepted on the sandbox host and the exact fixture response.
+:::info Sandbox mode
+There is no separate sandbox host: sandbox mode is a setting on your account at `https://api.verifik.co`. While it is on, calls return synthetic test data and spend no credit (OCR Scan Studio, Scan Pro and Scan Agent are still billed). Test number `10000001` returns the person below; `10000001`–`10000010` are fixed test people, `90040401` returns `404` and `90050001` returns `500`. See [how sandbox mode works](/access/usage-mau-and-sandbox#verification-apis).
 :::
 
 :::info Production
-For real records, call `https://api.verifik.co` with a real number. This lookup is billed per call (list price $0.30; see [pricing](https://verifik.co/en/pricing/)). Reference: [Colombia ID Verification API](/identity/colombia).
+For real records, turn sandbox mode off and send a real number to the same URL. This lookup is billed per call (list price $0.30; see [pricing](https://verifik.co/en/pricing/)). Reference: [Colombia ID Verification API](/identity/colombia).
 :::
 
 ## 4. Read the response {#read-response}
 
 The authenticated API wraps the record in a signed envelope: `data` holds the person, `signature` certifies the response and `id` identifies it. Names come back in full.
 
-```json title="200 · response (shape from the docs; values are the sandbox test person)"
+```json title="200 · response (shape from the docs; values are the sandbox mode test person)"
 {
   "data": {
     "arrayName": ["MARIA", "ELENA", "LOPEZ", "GARCIA"],
@@ -235,7 +236,7 @@ The authenticated API wraps the record in a signed envelope: `data` holds the pe
 | Token needed | No | Yes, bearer token |
 | Name | Masked with `*` | Full |
 | `signature` and `id` | Not present | Present |
-| Cost | Free | Billed per call; sandbox is free |
+| Cost | Free | Billed per call; free in sandbox mode |
 
 ## 5. Handle errors {#errors}
 
@@ -252,7 +253,7 @@ The authenticated API wraps the record in a signed envelope: `data` holds the pe
 See the [API Reference status codes](/api-reference/overview) for the full list.
 
 :::caution[To confirm]
-Out-of-credit error, `429` behavior for these endpoints (the API Reference says to check `Retry-After`, but no such header was seen on the free endpoint), and which `documentType` list is right (the free endpoint accepts `[CC,CE,PPT,NIT,PEP]`).
+Out-of-credit error (per the backend source, not yet observed live: `403` with `{"message":"You don't have enough credits to perform this action","code":"FORBIDDEN"}`), `429` behavior for these endpoints (the API Reference says to check `Retry-After`, but no such header was seen on the free endpoint).
 :::
 
 ## 6. Next steps {#next-steps}
