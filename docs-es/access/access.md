@@ -24,7 +24,7 @@ Empecemos diciendo que el camino **óptimo** es: Configurar todo en nuestra [apl
 - **[Usuarios Auth, Sesiones y Webhooks Firmados](/verifik-es/acceso/usuarios-sesiones-webhooks)** — Directorio unificado `AuthUser`, borrado GDPR, políticas de sesión en servidor `AuthSession` y webhooks `auth.*` firmados con HMAC-SHA256 (`X-Verifik-Signature`).
 - **[Protección contra Bots, Fraude y Modo Ataque](/verifik-es/acceso/proteccion-bots-y-modo-ataque)** — Escudo de riesgo de 6 políticas, lista de bloqueo persistente de dispositivos y Modo Ataque en un clic (`1h / 6h / 24h`).
 - **[API GA de Autenticación Step-Up](/verifik-es/acceso/autenticacion-step-up)** — Desafíos fail-closed vinculados a la acción con JWTs de Prueba JWKS ES256 (`POST /v3/auth/step-up`).
-- **[Medición MAU y Modo Sandbox sin Costo](/verifik-es/acceso/uso-mau-y-sandbox)** — Medición mensual deduplicada de MAU (`GET /v3/auth/usage`) y Modo Sandbox sin cuota (`POST /v3/auth/usage/sandbox-mode`).
+- **[Medición MAU y Modo Sandbox](/verifik-es/acceso/uso-mau-y-sandbox)** — Medición mensual deduplicada de MAU (`GET /v3/auth/usage`) y cómo funciona el modo sandbox en `api.verifik.co`.
 
 ### Pasos de Configuración
 

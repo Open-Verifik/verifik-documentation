@@ -144,7 +144,7 @@
 - [Auth Users, Sessions & Signed Webhooks](https://docs.verifik.co/access/users-sessions-webhooks.md): Manage unified SmartAccess end-user identities, server-side sessions, GDPR erasure, and HMAC-SHA256 signed auth.* webhooks
 - [Bot & Fraud Protection & Attack Mode](https://docs.verifik.co/access/bot-protection-and-attack-mode.md): Configure SmartAccess 6-policy bot/fraud shield, persistent device blocklist, and One-Click Attack Mode
 - [GA Step-Up Authentication API](https://docs.verifik.co/access/step-up-authentication.md): Gate high-risk user actions (wire transfers, payouts, role changes) with fail-closed AAL2 challenges and ES256 JWKS proof tokens
-- [MAU Metering & Zero-Cost Sandbox Mode](https://docs.verifik.co/access/usage-mau-and-sandbox.md): Track deduplicated Monthly Active Users (MAU), biometric/step-up add-on usage, and zero-cost Sandbox Mode across SmartAccess
+- [MAU Metering & Sandbox Mode](https://docs.verifik.co/access/usage-mau-and-sandbox.md): Track deduplicated Monthly Active Users (MAU), biometric/step-up add-on usage, and how sandbox mode works on api.verifik.co
 - [SmartEnroll](https://docs.verifik.co/smartenroll.md): A no-code solution designed to provide secure and seamless onboardings for users
 - [SmartEnroll KYC Flow - End User Guide](https://docs.verifik.co/smartenroll/smartenroll-kyc-flow.md): Complete step-by-step guide to the SmartEnroll KYC verification process from the end-user perspective
 - [Resume an Incomplete Enrollment](https://docs.verifik.co/smartenroll/resume.md): Send someone back into SmartEnroll when they started verification and left before finishing
