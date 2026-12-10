@@ -1,5 +1,5 @@
 # Verifik API Endpoint Cheat-Sheet (llms-api.txt)
-# 240+ documented endpoints across 51 countries/regions
+# 240+ documented country endpoints across 51 countries/regions
 # Format: METHOD | PATH | TITLE | COUNTRY | MD_URL
 # Base URL: https://api.verifik.co (Async Queue: https://async.verifik.co with ?type=queue)
 # Auth: Authorization: Bearer <VERIFIK_TOKEN>

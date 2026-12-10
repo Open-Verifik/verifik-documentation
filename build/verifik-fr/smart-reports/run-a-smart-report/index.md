@@ -48,7 +48,7 @@ Ce point de terminaison est également accessible via le proxy Smart-Agent à l'
   "name": "Background Check - Applicant 42",
   "inputs": {
     "documentType": "CC",
-    "documentNumber": "1032386359"
+    "documentNumber": "123456789"
   },
   "mode": "sync",
   "generatePdf": true,
@@ -100,7 +100,7 @@ Ce point de terminaison est également accessible via le proxy Smart-Agent à l'
           "status": "completed",
           "inputData": {
             "documentType": "CC",
-            "documentNumber": "1032386359"
+            "documentNumber": "123456789"
           },
           "results": {},
           "errors": []

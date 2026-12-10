@@ -21,14 +21,14 @@ O serviço de consulta de antecedentes na Polícia Nacional da Colômbia verific
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `documentType` | `string` | Yes | — | Tipo de documento. Valores válidos: CC, CE, PPT, PA, DP. DP é Documento Diplomático. PPT é aceito; o portal da Policía o trata como passaporte. |
-| `documentNumber` | `string` | Yes | — | Número do documento da pessoa a ser consultada, sem espaços ou pontos. Example: `1032386359`. |
+| `documentNumber` | `string` | Yes | — | Número do documento da pessoa a ser consultada, sem espaços ou pontos. Example: `123456789`. |
 
 ### Example Query
 
 ```json
 {
   "documentType": "CC",
-  "documentNumber": "1032386359"
+  "documentNumber": "123456789"
 }
 ```
 
@@ -40,15 +40,15 @@ O serviço de consulta de antecedentes na Polícia Nacional da Colômbia verific
 {
   "data": {
     "documentType": "CC",
-    "documentNumber": "1032386359",
-    "firstName": "LILIA MANUELA",
-    "lastName": "LESPORT FERNANDEZ",
-    "fullName": "LILIA MANUELA LESPORT FERNANDEZ",
+    "documentNumber": "123456789",
+    "firstName": "MARIA ELENA",
+    "lastName": "LOPEZ GARCIA",
+    "fullName": "MARIA ELENA LOPEZ GARCIA",
     "arrayName": [
-      "LILIA",
-      "MANUELA",
-      "LESPORT",
-      "FERNANDEZ"
+      "MARIA",
+      "ELENA",
+      "LOPEZ",
+      "GARCIA"
     ],
     "details": "NO TIENE ASUNTOS PENDIENTES CON LAS AUTORIDADES JUDICIALES de conformidad con lo establecido en el artículo 248 de la Constitución Política de Colombia."
   },
@@ -104,7 +104,7 @@ Para a lista completa de **tipos de documento** suportados e seus parâmetros ob
 ### Observações (Notes)
 
 - **GET** e **POST** são suportados. O POST envia os mesmos campos no corpo JSON.
-- O portal da Policía imprime **apellidos e depois nombres**. A Verifik devolve primeiro os prenomes: `firstName` `LILIA MANUELA`, `lastName` `LESPORT FERNANDEZ`, `fullName` `LILIA MANUELA LESPORT FERNANDEZ` e `arrayName` com prenomes e depois sobrenomes.
+- O portal da Policía imprime **apellidos e depois nombres**. A Verifik devolve primeiro os prenomes: `firstName` `MARIA ELENA`, `lastName` `LOPEZ GARCIA`, `fullName` `MARIA ELENA LOPEZ GARCIA` e `arrayName` com prenomes e depois sobrenomes.
 - Em produção, `data.details` é apenas a frase **NO TIENE** / **REGISTRA ASUNTOS**. A legenda constitucional é removida.
 - O sandbox pode incluir também `legend`. Não trate `legend` como campo garantido em produção.
 - Os `documentType` permitidos são **CC**, **CE**, **PPT**, **PA** e **DP** (Documento Diplomático). **PPT** é aceito; o portal o trata como passaporte.

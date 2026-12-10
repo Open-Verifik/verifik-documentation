@@ -21,14 +21,14 @@
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `documentType` | `string` | Yes | — | 证件类型。有效值：CC、CE、PPT、PA、DP。DP 为 Documento Diplomático（外交证件）。PPT 可接受；警方门户将其按护照映射。 |
-| `documentNumber` | `string` | Yes | — | 待查询人员的证件号码，不含空格或圆点。 Example: `1032386359`. |
+| `documentNumber` | `string` | Yes | — | 待查询人员的证件号码，不含空格或圆点。 Example: `123456789`. |
 
 ### Example Query
 
 ```json
 {
   "documentType": "CC",
-  "documentNumber": "1032386359"
+  "documentNumber": "123456789"
 }
 ```
 
@@ -40,15 +40,15 @@
 {
   "data": {
     "documentType": "CC",
-    "documentNumber": "1032386359",
-    "firstName": "LILIA MANUELA",
-    "lastName": "LESPORT FERNANDEZ",
-    "fullName": "LILIA MANUELA LESPORT FERNANDEZ",
+    "documentNumber": "123456789",
+    "firstName": "MARIA ELENA",
+    "lastName": "LOPEZ GARCIA",
+    "fullName": "MARIA ELENA LOPEZ GARCIA",
     "arrayName": [
-      "LILIA",
-      "MANUELA",
-      "LESPORT",
-      "FERNANDEZ"
+      "MARIA",
+      "ELENA",
+      "LOPEZ",
+      "GARCIA"
     ],
     "details": "NO TIENE ASUNTOS PENDIENTES CON LAS AUTORIDADES JUDICIALES de conformidad con lo establecido en el artículo 248 de la Constitución Política de Colombia."
   },
@@ -104,7 +104,7 @@
 ### 备注（Notes）
 
 - 同时支持 **GET** 和 **POST**。POST 在 JSON 正文中发送相同字段。
-- 警方门户按 **姓（apellidos）在前、名（nombres）在后** 显示。Verifik 先返回名：`firstName` 为 `LILIA MANUELA`，`lastName` 为 `LESPORT FERNANDEZ`，`fullName` 为 `LILIA MANUELA LESPORT FERNANDEZ`，`arrayName` 为名在前、姓在后。
+- 警方门户按 **姓（apellidos）在前、名（nombres）在后** 显示。Verifik 先返回名：`firstName` 为 `MARIA ELENA`，`lastName` 为 `LOPEZ GARCIA`，`fullName` 为 `MARIA ELENA LOPEZ GARCIA`，`arrayName` 为名在前、姓在后。
 - 生产环境的 `data.details` 仅包含 **NO TIENE** / **REGISTRA ASUNTOS** 那一句。宪法说明文字会被去除。
 - 沙箱响应可能还包含 `legend`。不要将 `legend` 视为生产环境保证字段。
 - 允许的 `documentType` 为 **CC**、**CE**、**PPT**、**PA**、**DP**（Documento Diplomático）。**PPT** 可接受；门户按护照映射。

@@ -117,7 +117,7 @@ Constituye una herramienta imprescindible para cumplir con las directrices inter
 
 ## Perfiles de Prueba Sandbox
 
-En ambiente Sandbox (`sandbox.verifik.co` o modo sandbox activo), puedes utilizar los siguientes nombres de prueba:
+Con el modo sandbox activo en `api.verifik.co`, puedes utilizar los siguientes nombres de prueba:
 
 | Nombre | País | Comportamiento en Sandbox |
 | :--- | :--- | :--- |

@@ -20,7 +20,7 @@ This API allows you to create a new webhook within your account. You can associa
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `url` | `string` | Yes | — | The url where we will send the information via POST. Example: `https://sandbox.verifik.co/v2/webhooks/logs`. |
+| `url` | `string` | Yes | — | The url where we will send the information via POST. Example: `https://your-app.example.com/webhooks/verifik`. |
 | `name` | `string` | Yes | — | The name of your webhook to identify it easily. Example: `Postman sample`. |
 | `isActive` | `boolean` | Yes | — | This boolean will enable/disable it whenever you require it. Example: `true`. |
 | `description` | `string` | No | — | Description to know what information you will be sending there. Example: `This is an example`. |
@@ -29,7 +29,7 @@ This API allows you to create a new webhook within your account. You can associa
 
 ```json
 {
-  "url": "https://sandbox.verifik.co/v2/webhooks/logs",
+  "url": "https://your-app.example.com/webhooks/verifik",
   "name": "Postman sample",
   "isActive": true,
   "description": "This is an example",
@@ -52,7 +52,7 @@ This API allows you to create a new webhook within your account. You can associa
     ],
     "isActive": true,
     "name": "Postman sample",
-    "url": "https://sandbox.verifik.co/v2/webhooks/logs",
+    "url": "https://your-app.example.com/webhooks/verifik",
     "notification": {
       "success": false,
       "fail": true,

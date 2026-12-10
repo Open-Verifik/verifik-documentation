@@ -14,7 +14,7 @@ Este endpoint também pode ser acessado pelo proxy do Smart-Agent em https://ai.
       "status": "completed",
       "inputData": {
         "documentType": "CC",
-        "documentNumber": "1032386359"
+        "documentNumber": "123456789"
       },
       "results": {},
       "errors": []

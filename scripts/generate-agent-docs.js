@@ -796,7 +796,7 @@ function generateLlmsTxt(enIndex, sidebar, coverage) {
 	const lines = [
 		"# Verifik — Identity, Business, Vehicle, Biometrics & Background Verification",
 		"",
-		`> Verifik unifies ${endpointCount}+ official government and compliance verification sources across ${countryCount} countries/regions with hosted KYC (SmartEnroll), passwordless & OIDC authentication (SmartAccess), anti-spoofing (Document Liveness & iBeta Level 2 Biometrics), OCR (SmartScan), chained bulk orchestration (SmartBatch), scored HTML/PDF dossiers (SmartReports), and live account-scoped AI tooling (Verifik MCP).`,
+		`> Verifik unifies ${endpointCount}+ documented country verification endpoints across ${countryCount} countries/regions with hosted KYC (SmartEnroll), passwordless & OIDC authentication (SmartAccess), anti-spoofing (Document Liveness & iBeta Level 2 Biometrics), OCR (SmartScan), chained bulk orchestration (SmartBatch), scored HTML/PDF dossiers (SmartReports), and live account-scoped AI tooling (Verifik MCP).`,
 		"",
 		"## Machine-Readable Documentation & Agent Entrypoints",
 		"",
@@ -939,7 +939,7 @@ function generateLlmsFullTxt(enIndex, coverage) {
 	const sections = [
 		"# Verifik — Complete Core Platform Documentation (llms-full.txt)",
 		"",
-		`> Auto-generated single-file Markdown bundle of Verifik's core platform documentation (${coverage.documentedEndpointCount}+ documented endpoints across ${coverage.countryCount} countries/regions).`,
+		`> Auto-generated single-file Markdown bundle of Verifik's core platform documentation (${coverage.documentedEndpointCount}+ documented country endpoints across ${coverage.countryCount} countries/regions).`,
 		`> Index: ${SITE}/llms.txt | Endpoint cheat-sheet: ${SITE}/llms-api.txt | Root Skill: ${SITE}/skill.md | OpenAPI: ${SITE}/openapi.json`,
 		"",
 		"---",
@@ -971,7 +971,7 @@ function generateLlmsFullTxt(enIndex, coverage) {
 function generateLlmsApiTxt(enIndex, coverage) {
 	const lines = [
 		"# Verifik API Endpoint Cheat-Sheet (llms-api.txt)",
-		`# ${coverage.documentedEndpointCount}+ documented endpoints across ${coverage.countryCount} countries/regions`,
+		`# ${coverage.documentedEndpointCount}+ documented country endpoints across ${coverage.countryCount} countries/regions`,
 		"# Format: METHOD | PATH | TITLE | COUNTRY | MD_URL",
 		"# Base URL: https://api.verifik.co (Async Queue: https://async.verifik.co with ?type=queue)",
 		"# Auth: Authorization: Bearer <VERIFIK_TOKEN>",
@@ -1191,14 +1191,14 @@ function generateSkills(coverage) {
 	const rootSkill = `---
 name: verifik
 version: "2.0.0"
-description: Canonical Verifik Agent Skill for integrating identity (KYC), business (KYB), vehicle, document liveness, iBeta Level 2 biometrics, SmartAccess auth, SmartBatch, SmartReports, and Verifik MCP across ${countryCount} countries/regions (${endpointCount}+ sources).
+description: Canonical Verifik Agent Skill for integrating identity (KYC), business (KYB), vehicle, document liveness, iBeta Level 2 biometrics, SmartAccess auth, SmartBatch, SmartReports, and Verifik MCP across ${countryCount} countries/regions (${endpointCount}+ documented country endpoints).
 homepage: https://docs.verifik.co
 docs: https://docs.verifik.co/llms.txt
 ---
 
 # Verifik — Canonical Agent Skill
 
-Verifik is a unified identity, business, vehicle, biometric, and compliance verification platform covering **${endpointCount}+ official government and compliance sources across ${countryCount} countries/regions**.
+Verifik is a unified identity, business, vehicle, biometric, and compliance verification platform covering **${endpointCount}+ documented country endpoints across ${countryCount} countries/regions**.
 
 Every successful verification response returns a signed envelope (\`{ id, data, signature }\`), and MCP calls return \`creditsCharged\` when \`includeCost\` is enabled. Invalid inputs are rejected before hitting paid upstream registries.
 
@@ -1248,7 +1248,7 @@ Read the unified overview hub at \`${SITE}/biometrics.md\`:
    - **Collections CRUD**: \`POST /v2/face-recognition/collections\`, \`GET /v2/face-recognition/collections\`, \`GET /v2/face-recognition/collections/{id}\`, \`PUT /v2/face-recognition/collections/{id}\`, \`DELETE /v2/face-recognition/collections/{id}\`
    - **Biometric Validations CRUD**: \`POST /v2/biometric-validations\`, \`GET /v2/biometric-validations\`, \`GET /v2/biometric-validations/{id}\`, \`PUT /v2/biometric-validations/{id}\`, \`DELETE /v2/biometric-validations/{id}\`
 2. **Layer 2 — Document Liveness (Anti-Spoofing)**:
-   - **Create**: \`POST /v2/document-liveness\` — pipelines (at least one \`true\` required): \`validateScreenReplay\`, \`validatePrintedCopy\`, \`validatePortraitSubstitution\`, \`validateDigitalManipulation\`; calibrations \`SOFT\` (>=0.35) / \`REGULAR\` (>=0.50) / \`HARD\` (>=0.70); \`includeForensicReport: true\` is **$0.00 extra cost** (~1s -> ~6s); zero charge on \`4xx\`, \`503\`, timeouts, or disconnects.
+   - **Create**: \`POST /v2/document-liveness\` — pipelines (at least one \`true\` required): \`validateScreenReplay\`, \`validatePrintedCopy\`, \`validatePortraitSubstitution\`, \`validateDigitalManipulation\`; calibrations \`SOFT\` (>=0.35) / \`REGULAR\` (>=0.50) / \`HARD\` (>=0.70); \`includeForensicReport: true\` has no separate charge (~1s -> ~6s); if Verifik can't query the main source (\`4xx\`, \`503\`, timeouts) the credits are returned, and once the check is requested they are charged.
    - **CRUD (immutable forensic records — no \`PUT\`)**: \`GET /v2/document-liveness\`, \`GET /v2/document-liveness/{id}\`, \`DELETE /v2/document-liveness/{id}\`.
 3. **Layer 3 — Document Scanning & OCR (SmartScan)**:
    - **OCR Engines**: \`POST /v3/ocr/scan-studio\`, \`POST /v2/ocr/scan-agent\` (canonical Scan Agent; legacy \`/v2/ocr/scan-gpt\` alias), \`POST /v2/ocr/scan-prompt\`
@@ -1286,7 +1286,7 @@ Confirm exact fields and credit costs via \`verifik_get_feature\` or the endpoin
   - \`402\`: Insufficient credits — stop immediately.
   - \`404\`: Record not found in registry (not a transport error).
   - \`409\`: Missing parameter (\`MissingParameter\`), duplicate enrollment, or validation conflict — fix input.
-  - \`429\`: Rate limit / OTP cooldown — respect \`Retry-After\` and back off.
+  - \`429\`: Rate limit / OTP cooldown — back off and respect \`Retry-After\` when it is present.
   - \`5xx\` / \`504\`: Upstream registry timeout — retry with exponential backoff or enqueue via \`https://async.verifik.co/...?type=queue\`.
 
 ## 5. Modular Domain Skills
@@ -1415,7 +1415,7 @@ Headers:
 | \`printedCopyCalibration\` | \`"SOFT" \\| "REGULAR" \\| "HARD"\` | \`"REGULAR"\` | Threshold for printed copy detection. |
 | \`portraitSubstitutionCalibration\` | \`"SOFT" \\| "REGULAR" \\| "HARD"\` | \`"REGULAR"\` | Threshold for portrait substitution detection. |
 | \`digitalManipulationCalibration\` | \`"SOFT" \\| "REGULAR" \\| "HARD"\` | \`"REGULAR"\` | Threshold for digital manipulation detection. |
-| \`includeForensicReport\` | \`boolean\` | \`false\` | Adds structured AI \`forensicAnalysis\` (\`summary\`, \`suspiciousRegions\`, \`visualIndicators\`, \`recommendation\`) at **$0.00 extra cost** (~1s -> ~6s latency). |
+| \`includeForensicReport\` | \`boolean\` | \`false\` | Adds structured AI \`forensicAnalysis\` (\`summary\`, \`suspiciousRegions\`, \`visualIndicators\`, \`recommendation\`) with no separate charge (~1s -> ~6s latency). |
 | \`saveImage\` | \`boolean\` | \`false\` | Persist submitted image in private storage (governed by Data Retention policy). |
 
 **Important:** At least one \`validate*\` boolean must be \`true\`, or the API returns \`409 Conflict\`.
@@ -1433,8 +1433,8 @@ Document Liveness records are immutable audit proofs (no \`PUT\` endpoint in bac
 
 ## Billing & Reliability Guarantees
 
-- Billed per enabled pipeline. \`includeForensicReport: true\` is **$0.00 extra**.
-- **Zero charge on failure:** \`4xx\`, \`503\`, timeouts (25s ceiling), and client disconnects are never billed.
+- Billed per enabled pipeline. \`includeForensicReport: true\` has no separate charge.
+- **Credits returned when the source can't be reached:** if Verifik can't query the main source (\`4xx\`, \`503\`, the 25s timeout), the credits are returned, so the call costs $0. Once the check is requested, the credits are charged.
 - Set HTTP client timeouts to at least \`30_000 ms\` when \`includeForensicReport: true\`.
 
 ## Reference Docs (Markdown Mirrors)
@@ -1698,9 +1698,9 @@ function generateOpenApiSpec(coverage) {
 		info: {
 			title: "Verifik Platform API",
 			version: "3.0.0",
-			summary: `Flagship REST API specification for Verifik (${coverage.documentedEndpointCount}+ sources across ${coverage.countryCount} countries/regions)`,
+			summary: `Flagship REST API specification for Verifik (${coverage.documentedEndpointCount}+ documented country endpoints across ${coverage.countryCount} countries/regions)`,
 			description:
-				"Verifik unifies hosted KYC onboarding (SmartEnroll), passwordless & action-bound step-up authentication (SmartAccess), Document Liveness anti-spoofing, iBeta Level 2 Biometrics, SmartScan OCR, SmartReports/SmartBatch orchestration, and 240+ government identity, business, vehicle, and compliance APIs. Use `https://mcp.verifik.co/mcp` or `/llms-api.txt` to inspect the full live account catalog.",
+				"Verifik unifies hosted KYC onboarding (SmartEnroll), passwordless & action-bound step-up authentication (SmartAccess), Document Liveness anti-spoofing, iBeta Level 2 Biometrics, SmartScan OCR, SmartReports/SmartBatch orchestration, and 240+ documented country endpoints for identity, business, vehicle, and compliance checks. Use `https://mcp.verifik.co/mcp` or `/llms-api.txt` to inspect the full live account catalog.",
 			contact: {
 				name: "Verifik Developer Support",
 				url: "https://docs.verifik.co",
@@ -1833,7 +1833,7 @@ function generateOpenApiSpec(coverage) {
 					operationId: "createDocumentLiveness",
 					summary: "Run Document Liveness anti-spoofing & optional AI forensic analysis",
 					description:
-						"Detects Screen Replay, Printed Copy, Portrait Substitution, and Digital Manipulation with independent SOFT/REGULAR/HARD thresholds. At least one validate* boolean must be true. includeForensicReport is $0.00 extra.",
+						"Detects Screen Replay, Printed Copy, Portrait Substitution, and Digital Manipulation with independent SOFT/REGULAR/HARD thresholds. At least one validate* boolean must be true. includeForensicReport has no separate charge.",
 					parameters: [costCenterParam],
 					requestBody: {
 						required: true,

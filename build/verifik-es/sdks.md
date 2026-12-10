@@ -10,7 +10,7 @@ Verifik está diseñado para que nunca quedes atado a un SDK propietario pesado.
 | Método de Integración | Ideal Para | Esfuerzo | Frontend Requerido | Guías Clave |
 | :--- | :--- | :--- | :--- | :--- |
 | **Flujos Hospedados (Redirección / Iframe)** | Onboarding KYC/KYB más rápido (`SmartEnroll`) y login sin contraseña (`SmartAccess`) | Minutos | Enlace de redirección o `<iframe>` | [SmartEnroll](/verifik-es/smartenroll/), [SmartAccess](/verifik-es/acceso-inteligente/) |
-| **APIs REST Autoalojadas** | Control total de UX sobre 240+ APIs de identidad, KYB, vehículos, vivacidad y antecedentes | Horas | Propio o solo backend | [Referencia de API](/verifik-es/api-reference/overview/) |
+| **APIs REST Autoalojadas** | Control total de UX sobre 240+ endpoints documentados por país (identidad, KYB, vehículos, antecedentes) más vivacidad | Horas | Propio o solo backend | [Referencia de API](/verifik-es/api-reference/overview/) |
 | **Captura Biométrica Web / Móvil** | Cámara propia para vitalidad facial (`iBeta L2`) y Vivacidad de Documentos | 1–2 días | Cámara WebRTC / iOS / Android | [Requisitos Faciales](/verifik-es/requisitos-imagen-facial/), [Vivacidad de Documentos](/verifik-es/resources/vivacidad-documentos/) |
 | **SmartAccess OIDC y Passkeys** | Autenticación estándar OAuth 2.0 / OIDC, PKCE (`S256`), Passkeys y TOTP | Horas | Cualquier cliente OIDC | [OIDC y JWKS](/verifik-es/acceso/oidc-y-jwks/), [Passkeys y MFA](/verifik-es/acceso/passkeys-magic-links-mfa/) |
 | **Verifik MCP (`@verifik/mcp`)** | Descubrimiento e integración autónoma en Cursor, Claude Code, VS Code y Codex | 2 minutos | Ninguno (guiado por agente) | [IA y MCP](/verifik-es/ai/mcp/), [Agent Skills](/verifik-es/ai/skills/) |
@@ -71,7 +71,7 @@ export async function verifikGet(path, params = {}) {
 // Ejemplo: verificación de cédula en Colombia
 const person = await verifikGet("/v2/co/cedula", {
   documentType: "CC",
-  documentNumber: "1121329662",
+  documentNumber: "123456789",
 });
 ```
 
@@ -92,13 +92,13 @@ def verifik_get(path: str, params: dict) -> dict:
     resp.raise_for_status()
     return resp.json()
 
-person = verifik_get("/v2/co/cedula", {"documentType": "CC", "documentNumber": "1121329662"})
+person = verifik_get("/v2/co/cedula", {"documentType": "CC", "documentNumber": "123456789"})
 ```
 
 #### Go (net/http)
 
 ```go
-req, err := http.NewRequest("GET", "https://api.verifik.co/v2/co/cedula?documentType=CC&documentNumber=1121329662", nil)
+req, err := http.NewRequest("GET", "https://api.verifik.co/v2/co/cedula?documentType=CC&documentNumber=123456789", nil)
 if err != nil {
 	return err
 }
@@ -113,7 +113,7 @@ resp, err := client.Do(req)
 
 ```php
 <?php
-$ch = curl_init("https://api.verifik.co/v2/co/cedula?documentType=CC&documentNumber=1121329662");
+$ch = curl_init("https://api.verifik.co/v2/co/cedula?documentType=CC&documentNumber=123456789");
 curl_setopt_array($ch, [
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_TIMEOUT => 25,

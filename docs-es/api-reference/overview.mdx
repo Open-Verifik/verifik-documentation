@@ -120,7 +120,7 @@ Todas las respuestas estándar usan la envoltura firmada:
 | `403` | Prohibido | Falta permiso de función, restricción de política o código OTP incorrecto |
 | `404` | No encontrado | Sin registros en la fuente oficial o ID de recurso inexistente |
 | `409` | Conflicto | Parámetro faltante (`MissingParameter`), correo/teléfono ya inscrito o límite síncrono excedido |
-| `429` | Demasiadas solicitudes | Límite de tasa o espera entre reenvíos de OTP alcanzado (`Retry-After`) |
+| `429` | Demasiadas solicitudes | Límite de tasa o espera entre reenvíos de OTP alcanzado (revisa `Retry-After` si viene en la respuesta) |
 | `504` | Tiempo agotado | La fuente oficial externa tardó demasiado en responder |
 
 ---
@@ -162,7 +162,7 @@ Las APIs independientes verifican una imagen de documento, selfie, ciudadano, em
 | **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/verifik-es/ocr-engines/escaneo-estudio)<br />[`POST /v2/ocr/scan-agent`](/verifik-es/ocr-engines/scan-agent)<br />[`POST /v2/ocr/scan-prompt`](/verifik-es/escaneo-prompt) | Extracción estructurada de documentos, lectura frente/reverso y extracción guiada por prompt |
 | **Comunicación OTP** | [`POST /v2/communication/email`](/verifik-es/communication/email-otp)<br />[`POST /v2/communication/sms`](/verifik-es/communication/sms)<br />[`POST /v2/communication/whatsapp`](/verifik-es/communication/whatsapp) | Envío de códigos OTP por Email, SMS o WhatsApp (`authentication` / `flow2`) |
 
-### Catálogo por País y Especialidad (240+ fuentes)
+### Catálogo por País y Especialidad (240+ endpoints documentados por país)
 
 | Área | Cobertura principal | Explorar |
 | :--- | :--- | :--- |
@@ -214,7 +214,7 @@ Cuando necesitas combinar múltiples fuentes oficiales o generar reportes listos
 **¿Puedo combinar varios enfoques?** Sí. El patrón habitual en producción combina **SmartEnroll** en el registro inicial, **Document Liveness** y **Face Search (1:N)** para prevenir fraude y duplicados, **SmartReports** para expedientes KYC/KYB completos en PDF, y **Data Retention + Usage API** para cumplimiento de Ley 1581 / GDPR y control presupuestario.
 
 :::note Autenticación y Catálogo
-La referencia dedicada de acceso sin contraseña, OIDC/JWKS, Passkeys, Magic Links y Step-Up vive en [Access API](/verifik-es/acceso). Para explorar las 240+ fuentes por país de forma interactiva, abre [SmartCheck](/verifik-es/verificacion-inteligente) o [IA y MCP](/verifik-es/ai/mcp).
+La referencia dedicada de acceso sin contraseña, OIDC/JWKS, Passkeys, Magic Links y Step-Up vive en [Access API](/verifik-es/acceso). Para explorar los 240+ endpoints documentados por país de forma interactiva, abre [SmartCheck](/verifik-es/verificacion-inteligente) o [IA y MCP](/verifik-es/ai/mcp).
 :::
 
 ---

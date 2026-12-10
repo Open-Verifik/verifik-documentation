@@ -55,8 +55,8 @@ const palettes = {
     includeForensicReport: true
   }
 - Seuils de calibration : SOFT >= 0.35, REGULAR >= 0.50, HARD >= 0.70.
-- includeForensicReport ajoute une analyse forensique IA structurée à 0,00 $ de surcoût (~6 s contre ~1 s).
-- Zéro facturation sur les erreurs 4xx, 503 ou timeouts.
+- includeForensicReport ajoute une analyse forensique IA structurée sans frais supplémentaires (~6 s contre ~1 s).
+- Si Verifik ne peut pas interroger la source principale (4xx, 503, timeout), les crédits sont restitués (0 $) ; une fois la vérification demandée, les crédits sont facturés.
 - CRUD forensique immuable : POST /v2/document-liveness, GET /v2/document-liveness/{id}, GET /v2/document-liveness, DELETE /v2/document-liveness/{id}.
 
 ### Couche 3 : Numérisation de documents et OCR (SmartScan)
@@ -75,7 +75,7 @@ Bloquez les attaques par présentation, les deepfakes, les relectures d'écran, 
 
     - [HumanID et biométrie faciale](/verifik-fr/biometrics/humanauthn/): Preuves faciales HumanAuthn sans stockage de gabarits, vivacité passive iBeta Niveau 2, comparaison 1:1, déduplication 1:N, et CRUD Persons, Collections et Biometric Validations.
 
-    - [Document Liveness](/verifik-fr/resources/document-liveness/): Détectez relectures d'écran, photocopies, substitutions de portrait et retouches numériques avec calibrations SOFT/REGULAR/HARD, rapport forensique IA à 0,00 $ et zéro facturation sur erreur.
+    - [Document Liveness](/verifik-fr/resources/document-liveness/): Détectez relectures d'écran, photocopies, substitutions de portrait et retouches numériques avec calibrations SOFT/REGULAR/HARD, rapport forensique IA optionnel et crédits restitués lorsque la source ne répond pas.
 
     - [Numérisation et OCR](/verifik-fr/ocr-engines/scan-studio/): Extrayez champs d'identité normalisés, MRZ et codes-barres anti-fraude PDF417 via Scan Studio v3, Scan Agent et Scan Prompt — adossés au CRUD Document Validations.
 
@@ -88,7 +88,7 @@ Les réseaux de fraude combinent rarement un seul vecteur. Associer OCR, Documen
 | Couche de défense | Vecteurs d'attaque bloqués | Garanties clés |
 | :--- | :--- | :--- |
 | **1. HumanID et biométrie faciale** | Usurpation de selfie, masques imprimés, vidéos rejouées, imposteurs, multi-comptes et fuites de bases biométriques | PAD passif **iBeta Niveau 2** en une seule image (`ISO 30107 L1/L2`), correspondance 1:1 et 1:N, et **HumanID zéro-connaissance** sans stockage central de gabarits |
-| **2. Document Liveness** | Photos d'écrans de téléphone/moniteur, photocopies couleur, portraits collés ou retouchés, champs textuels modifiés | Seuils indépendants `SOFT` (`0.35`) / `REGULAR` (`0.50`) / `HARD` (`0.70`), **rapport forensique IA à `0,00 $`** et **zéro facturation** en cas de `4xx`/`503`/timeout |
+| **2. Document Liveness** | Photos d'écrans de téléphone/moniteur, photocopies couleur, portraits collés ou retouchés, champs textuels modifiés | Seuils indépendants `SOFT` (`0.35`) / `REGULAR` (`0.50`) / `HARD` (`0.70`), **rapport forensique IA** optionnel sans frais supplémentaires et **crédits restitués** lorsque la source ne répond pas (`4xx`/`503`/timeout) |
 | **3. Numérisation et OCR** | Erreurs de saisie manuelle, recto falsifié incohérent avec le code-barres verso, dates et types non normalisés | **Scan Studio v3** spécialisé, **Scan Agent** avec recoupement PDF417, modèles flexibles **Scan Prompt** et journaux d'audit `DocumentValidation` |
 
 ### Pipeline anti-fraude de bout en bout
@@ -184,7 +184,7 @@ Vérifiez qu'une photo de pièce d'identité provient d'un **document physique a
 | :--- | :--- | :--- |
 |  | Vue d'ensemble et capacités | [Vue d'ensemble Document Liveness](/verifik-fr/resources/document-liveness/) |
 |  | Seuils `SOFT` / `REGULAR` / `HARD` et forensique IA | [Scoring et forensique](/verifik-fr/resources/document-liveness/scoring-and-forensics/) |
-|  | Tarification par pipeline, forensique `0,00 $` et zéro facturation sur erreur | [Capture, tarification et fiabilité](/verifik-fr/resources/document-liveness/capture-pricing-and-reliability/) |
+|  | Tarification par pipeline, rapport forensique et restitution des crédits | [Capture, tarification et fiabilité](/verifik-fr/resources/document-liveness/capture-pricing-and-reliability/) |
 |  | Référence du schéma | [L'objet Document Liveness](/verifik-fr/resources/the-document-liveness-object/) |
 |  | `POST /v2/document-liveness` | [Créer une validation Document Liveness](/verifik-fr/resources/create-a-document-liveness/) |
 |  | `GET /v2/document-liveness/{id}` | [Récupérer une validation Document Liveness](/verifik-fr/resources/retrieve-a-document-liveness/) |
@@ -227,7 +227,7 @@ Créez, mettez à jour, croisez les noms/champs extraits et supprimez les enregi
 
 Copiez le prompt ci-dessous directement dans **Cursor**, **Claude Code**, **VS Code Copilot** ou **Codex** pour assembler le pipeline en 3 couches sans inventer d'endpoints :
 
-    - [Laboratoire de calibration Document Liveness](/verifik-fr/demos/): Activez les 4 pipelines anti-usurpation, ajustez les seuils SOFT/REGULAR/HARD et inspectez les payloads JSON forensiques IA à 0,00 $.
+    - [Laboratoire de calibration Document Liveness](/verifik-fr/demos/): Activez les 4 pipelines anti-usurpation, ajustez les seuils SOFT/REGULAR/HARD et inspectez des payloads JSON forensiques IA d'exemple.
 
     - [Démos Biométrie et HumanID en direct](https://ai.verifik.co/smart-enroll/demos): Testez la vivacité faciale iBeta Niveau 2, la comparaison 1:1, la recherche 1:N et les preuves HumanID zéro-connaissance dans Smart-Agent.
 

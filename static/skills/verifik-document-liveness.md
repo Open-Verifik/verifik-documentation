@@ -29,7 +29,7 @@ Headers:
 | `printedCopyCalibration` | `"SOFT" \| "REGULAR" \| "HARD"` | `"REGULAR"` | Threshold for printed copy detection. |
 | `portraitSubstitutionCalibration` | `"SOFT" \| "REGULAR" \| "HARD"` | `"REGULAR"` | Threshold for portrait substitution detection. |
 | `digitalManipulationCalibration` | `"SOFT" \| "REGULAR" \| "HARD"` | `"REGULAR"` | Threshold for digital manipulation detection. |
-| `includeForensicReport` | `boolean` | `false` | Adds structured AI `forensicAnalysis` (`summary`, `suspiciousRegions`, `visualIndicators`, `recommendation`) at **$0.00 extra cost** (~1s -> ~6s latency). |
+| `includeForensicReport` | `boolean` | `false` | Adds structured AI `forensicAnalysis` (`summary`, `suspiciousRegions`, `visualIndicators`, `recommendation`) with no separate charge (~1s -> ~6s latency). |
 | `saveImage` | `boolean` | `false` | Persist submitted image in private storage (governed by Data Retention policy). |
 
 **Important:** At least one `validate*` boolean must be `true`, or the API returns `409 Conflict`.
@@ -47,8 +47,8 @@ Document Liveness records are immutable audit proofs (no `PUT` endpoint in backe
 
 ## Billing & Reliability Guarantees
 
-- Billed per enabled pipeline. `includeForensicReport: true` is **$0.00 extra**.
-- **Zero charge on failure:** `4xx`, `503`, timeouts (25s ceiling), and client disconnects are never billed.
+- Billed per enabled pipeline. `includeForensicReport: true` has no separate charge.
+- **Credits returned when the source can't be reached:** if Verifik can't query the main source (`4xx`, `503`, the 25s timeout), the credits are returned, so the call costs $0. Once the check is requested, the credits are charged.
 - Set HTTP client timeouts to at least `30_000 ms` when `includeForensicReport: true`.
 
 ## Reference Docs (Markdown Mirrors)

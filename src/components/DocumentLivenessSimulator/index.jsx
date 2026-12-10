@@ -432,7 +432,7 @@ export default function DocumentLivenessSimulator() {
 					</span>
 					<span className={styles.metricPill}>
 						<span>Forensic add-on:</span>
-						<strong>$0.00</strong>
+						<strong>No extra charge</strong>
 					</span>
 					<span className={`${styles.verdict} ${verdictClass}`} aria-live="polite">
 						{evaluation.httpStatus === 409 ? (
@@ -561,7 +561,7 @@ export default function DocumentLivenessSimulator() {
 							<div className={styles.forensicTitleRow}>
 								<Sparkles size={14} aria-hidden="true" />
 								<span className={styles.forensicTitle}>includeForensicReport</span>
-								<span className={styles.freeBadge}>$0.00 extra cost</span>
+								<span className={styles.freeBadge}>No extra charge</span>
 							</div>
 							<p className={styles.forensicSub}>
 								Attaches structured AI <code>forensicAnalysis</code> (summary, suspicious regions, recommendation). Typical latency: <strong>~1.1s</strong> off vs <strong>~6.0s</strong> on.
@@ -658,7 +658,7 @@ export default function DocumentLivenessSimulator() {
 					</pre>
 
 					<div className={styles.outputFooter}>
-						<span>Zero charge on 4xx/503 errors · Max 8 MB image</span>
+						<span>Credits returned if the source can't be reached · Max 8 MB image</span>
 						<Link to="/resources/create-a-document-liveness/">
 							Full endpoint reference →
 						</Link>

@@ -100,8 +100,8 @@ export const BIOMETRICS_PIPELINE_PROMPT = `Integrate Verifik's 3-layer Biometric
     includeForensicReport: true
   }
 - Calibration thresholds: SOFT >= 0.35, REGULAR >= 0.50, HARD >= 0.70.
-- includeForensicReport adds structured AI forensicAnalysis at $0.00 extra cost (~6s vs ~1s).
-- Zero charge on 4xx, 503, or timeouts.
+- includeForensicReport adds structured AI forensicAnalysis with no separate charge (~6s vs ~1s).
+- If Verifik can't query the main source (4xx, 503, timeout), the credits are returned ($0); once the check is requested, the credits are charged.
 - Immutable forensic CRUD: POST /v2/document-liveness, GET /v2/document-liveness/{id}, GET /v2/document-liveness, DELETE /v2/document-liveness/{id}.
 
 ### Layer 3: Document Scanning & OCR (SmartScan)
@@ -134,7 +134,7 @@ Stop presentation attacks, deepfakes, screen replays, swapped portraits, and syn
       eyebrow="Layer 2 · Anti-Spoofing"
       icon={<FileCheck2 size={20} />}
       title="Document Liveness"
-      description="Detect screen replays, printed photocopies, portrait substitutions, and digital edits with SOFT/REGULAR/HARD calibration, $0.00 AI forensic reports, and zero charge on errors."
+      description="Detect screen replays, printed photocopies, portrait substitutions, and digital edits with SOFT/REGULAR/HARD calibration, optional AI forensic reports, and credits returned when the source can't be reached."
       link="/resources/document-liveness/"
       cta="Explore Document Liveness"
     />
@@ -160,7 +160,7 @@ Fraud rings rarely rely on a single vector. Running OCR, Document Liveness, and 
 | Defense Layer | Attack Vectors Blocked | Key Guarantees |
 | :--- | :--- | :--- |
 | **1. HumanID & Face Biometrics** | Selfie spoofs, printed masks, video replays, impostors, multi-account farming, and biometric database breaches | **iBeta Level 2** single-frame passive PAD (`ISO 30107 L1/L2`), 1:1 & 1:N matching, and **zero-knowledge HumanID** with zero central biometric template storage |
-| **2. Document Liveness** | Photographs of phone/monitor screens, color photocopies, physically pasted or Photoshopped portraits, edited text fields | Independent `SOFT` (`0.35`) / `REGULAR` (`0.50`) / `HARD` (`0.70`) thresholds, **`$0.00` AI forensic report**, and **zero billing** on `4xx`/`503`/timeout |
+| **2. Document Liveness** | Photographs of phone/monitor screens, color photocopies, physically pasted or Photoshopped portraits, edited text fields | Independent `SOFT` (`0.35`) / `REGULAR` (`0.50`) / `HARD` (`0.70`) thresholds, an optional **AI forensic report** (no separate charge), and **credits returned** when the source can't be reached (`4xx`/`503`/timeout) |
 | **3. Document Scanning & OCR** | Manual typo friction, doctored front text mismatched against rear barcodes, unnormalized dates & document types | Fine-tuned **Scan Studio v3**, **Scan Agent** with PDF417 barcode cross-check, flexible **Scan Prompt** templates, and full `DocumentValidation` audit records |
 
 ### End-to-End Anti-Fraud Pipeline
@@ -262,7 +262,7 @@ Verify that a submitted ID photo was captured from a **genuine physical document
 | :--- | :--- | :--- |
 | <Method kind="GUIDE" /> | Product overview & capabilities | [Document Liveness Overview](/resources/document-liveness/) |
 | <Method kind="GUIDE" /> | `SOFT` / `REGULAR` / `HARD` thresholds & AI forensics | [Scoring & Forensics](/resources/document-liveness/scoring-and-forensics/) |
-| <Method kind="GUIDE" /> | Per-pipeline pricing, `$0.00` forensics & zero-charge errors | [Capture, Pricing & Reliability](/resources/document-liveness/capture-pricing-and-reliability/) |
+| <Method kind="GUIDE" /> | Per-pipeline pricing, forensic report & when credits are returned | [Capture, Pricing & Reliability](/resources/document-liveness/capture-pricing-and-reliability/) |
 | <Method kind="OBJECT" /> | Schema reference | [The Document Liveness Object](/resources/the-document-liveness-object/) |
 | <Method kind="POST" /> | `POST /v2/document-liveness` | [Create a Document Liveness Validation](/resources/create-a-document-liveness/) |
 | <Method kind="GET" /> | `GET /v2/document-liveness/{id}` | [Retrieve a Document Liveness Validation](/resources/retrieve-a-document-liveness/) |
@@ -322,7 +322,7 @@ Copy the tailored prompt below straight into **Cursor**, **Claude Code**, **VS C
       eyebrow="Browser Simulator"
       icon={<FlaskConical size={20} />}
       title="Document Liveness Calibration Lab"
-      description="Toggle all 4 anti-spoofing pipelines, adjust SOFT/REGULAR/HARD thresholds, and inspect live $0.00 AI forensic JSON payloads."
+      description="Toggle all 4 anti-spoofing pipelines, adjust SOFT/REGULAR/HARD thresholds, and inspect sample AI forensic JSON payloads."
       link="/demos/"
       cta="Launch Simulator"
     />

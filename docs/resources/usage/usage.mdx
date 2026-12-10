@@ -214,7 +214,7 @@ The last row holds requests without a cost center. Without `groupBy`, the CSV ha
 
 ### Rate limit headers
 
-Every response includes `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` (Unix seconds). A `429` response also includes `Retry-After` in seconds.
+Every response from the Usage endpoints on this page (`/v2/usage…`) includes `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` (Unix seconds). A `429` from these endpoints also includes `Retry-After` in seconds. Other Verifik endpoints do not send these headers on every response.
 
 ## Get monthly availability
 

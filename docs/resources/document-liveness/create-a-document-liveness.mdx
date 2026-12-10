@@ -23,8 +23,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	title="Create a Document Liveness Validation"
 	summary="Evaluates a single identity document image across any combination of Screen Replay, Printed Copy, Portrait Substitution, and Digital Manipulation pipelines, with independent SOFT / REGULAR / HARD thresholds and an optional structured AI forensicAnalysis report."
 	badges={[
-		{ label: "Zero charge on 4xx / 503 / timeout", tone: "success" },
-		{ label: "Forensic report $0.00 extra", tone: "info" },
+		{ label: "Credits returned if the source can't be reached", tone: "success" },
+		{ label: "Forensic report: no separate charge", tone: "info" },
 		{ label: "Charged per enabled pipeline ($0.24 list → $0.04 enterprise)", tone: "neutral" },
 	]}
 	timeoutMs={30000}
@@ -294,16 +294,16 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		},
 	]}
 	aiNotes={[
-		"Charged per enabled pipeline ($0.24 list, scaling down to $0.04 on SmartEnterprise); includeForensicReport: true is $0.00 extra.",
+		"Charged per enabled pipeline ($0.24 list, scaling down to $0.04 on SmartEnterprise); includeForensicReport: true has no separate charge.",
 		"At least one of validateScreenReplay, validatePrintedCopy, validatePortraitSubstitution, or validateDigitalManipulation must be true.",
-		"Validation errors (4xx), 503 service unavailability, timeouts (25s ceiling), and disconnects are never saved or billed.",
+		"If Verifik can't query the main source (validation errors, 503, or the 25s timeout), the credits are returned, so the call costs $0. Once the check has been requested from the source, the credits are charged.",
 	]}
 />
 
 ## Pricing & Reliability
 
-- **Billing**: Charged per enabled pipeline (`$0.24` list, scaling down to `$0.04` on SmartEnterprise). `includeForensicReport: true` is included at `$0.00` extra cost. See [Pricing & Reliability](/resources/document-liveness/capture-pricing-and-reliability).
-- **Zero charge on failure**: Validation errors (`4xx`), `503` service unavailability, timeouts (25s ceiling), and client disconnects are never saved or billed.
+- **Billing**: Charged per enabled pipeline (`$0.24` list, scaling down to `$0.04` on SmartEnterprise). `includeForensicReport: true` has no separate charge. See [Pricing & Reliability](/resources/document-liveness/capture-pricing-and-reliability).
+- **Credits returned when the check can't run**: if Verifik can't query the main source (validation errors `4xx`, `503`, or the 25s timeout), the credits are returned, so the call costs `$0`. Once the check has been requested from the source, the credits are charged.
 
 ## Error Reference
 

@@ -21,14 +21,14 @@ The Colombian Police Record Check verifies whether a person has pending matters 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `documentType` | `string` | Yes | — | Document type. Valid values: CC, CE, PPT, PA, DP. DP is Documento Diplomático. PPT is accepted; the Policía portal maps it like a passport. |
-| `documentNumber` | `string` | Yes | — | Document number of the person to consult, without spaces or points. Example: `1032386359`. |
+| `documentNumber` | `string` | Yes | — | Document number of the person to consult, without spaces or points. Example: `123456789`. |
 
 ### Example Query
 
 ```json
 {
   "documentType": "CC",
-  "documentNumber": "1032386359"
+  "documentNumber": "123456789"
 }
 ```
 
@@ -40,15 +40,15 @@ The Colombian Police Record Check verifies whether a person has pending matters 
 {
   "data": {
     "documentType": "CC",
-    "documentNumber": "1032386359",
-    "firstName": "LILIA MANUELA",
-    "lastName": "LESPORT FERNANDEZ",
-    "fullName": "LILIA MANUELA LESPORT FERNANDEZ",
+    "documentNumber": "123456789",
+    "firstName": "MARIA ELENA",
+    "lastName": "LOPEZ GARCIA",
+    "fullName": "MARIA ELENA LOPEZ GARCIA",
     "arrayName": [
-      "LILIA",
-      "MANUELA",
-      "LESPORT",
-      "FERNANDEZ"
+      "MARIA",
+      "ELENA",
+      "LOPEZ",
+      "GARCIA"
     ],
     "details": "NO TIENE ASUNTOS PENDIENTES CON LAS AUTORIDADES JUDICIALES de conformidad con lo establecido en el artículo 248 de la Constitución Política de Colombia."
   },
@@ -106,7 +106,7 @@ See the product page: [Colombia KYC API](https://verifik.co/en/colombia-kyc-api/
 ### Notes
 
 - **GET** and **POST** are both supported. POST accepts the same fields in a JSON body.
-- The Policía portal prints **apellidos then nombres**. Verifik returns given names first: `firstName` `LILIA MANUELA`, `lastName` `LESPORT FERNANDEZ`, `fullName` `LILIA MANUELA LESPORT FERNANDEZ`, and `arrayName` as given names then surnames.
+- The Policía portal prints **apellidos then nombres**. Verifik returns given names first: `firstName` `MARIA ELENA`, `lastName` `LOPEZ GARCIA`, `fullName` `MARIA ELENA LOPEZ GARCIA`, and `arrayName` as given names then surnames.
 - Production `data.details` is only the **NO TIENE** / **REGISTRA ASUNTOS** sentence. The constitutional legend is stripped.
 - When the Policía portal cannot print the certificate online, the API still returns **200**. `data.details` is the official in-person sentence (“El resultado de su consulta no puede ser generado…”). That page is not a **404**. Name fields are included only when Verifik already has them cached.
 - Sandbox responses may also include `legend`. Do not treat `legend` as a guaranteed production field.

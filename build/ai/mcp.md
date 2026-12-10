@@ -3,7 +3,7 @@
 > Connect Claude Code, Cursor, VS Code Copilot, Claude Desktop, Windsurf, Codex, and ChatGPT to Verifik's public API catalog via Hosted Streamable HTTP or local stdio MCP.
 > Canonical docs: https://docs.verifik.co/ai/mcp/
 
-Verifik exposes its live verification catalog (240+ official identity, business, vehicle, biometric, document liveness, and background-check sources across 51 countries/regions) as **Model Context Protocol (MCP)** tools. The server discovers the exact APIs enabled on your account, validates tool arguments locally, and sends authenticated requests to Verifik without duplicating endpoint definitions in your agent.
+Verifik exposes its live verification catalog (240+ documented country endpoints for identity, business, vehicle, and background checks across 51 countries, plus biometrics and document liveness) as **Model Context Protocol (MCP)** tools. The server discovers the exact APIs enabled on your account, validates tool arguments locally, and sends authenticated requests to Verifik without duplicating endpoint definitions in your agent.
 
 > **TIP: Want portable Agent Skills & raw Markdown docs too?**
 Read the [Agent Skills Guide](/ai/skills) (`https://docs.verifik.co/skill.md`) or fetch [`/llms.txt`](https://docs.verifik.co/llms.txt), [`/llms-api.txt`](https://docs.verifik.co/llms-api.txt), and [`/openapi.json`](https://docs.verifik.co/openapi.json). Every documentation page also has a raw `.md` mirror (for example [`/ai/mcp.md`](https://docs.verifik.co/ai/mcp.md)).

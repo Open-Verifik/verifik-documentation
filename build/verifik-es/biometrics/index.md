@@ -55,8 +55,8 @@ const palettes = {
     includeForensicReport: true
   }
 - Umbrales de calibración: SOFT >= 0.35, REGULAR >= 0.50, HARD >= 0.70.
-- includeForensicReport agrega forensicAnalysis por $0.00 extra (~6s vs ~1s).
-- Cero cobro ante errores 4xx, 503 o timeouts.
+- includeForensicReport agrega forensicAnalysis sin cargo adicional (~6s vs ~1s).
+- Si Verifik no puede consultar la fuente principal (4xx, 503, timeout), los créditos se devuelven ($0); una vez solicitada la verificación, los créditos se cobran.
 - CRUD forense inmutable: POST /v2/document-liveness, GET /v2/document-liveness/{id}, GET /v2/document-liveness, DELETE /v2/document-liveness/{id}.
 
 ### Capa 3: Escaneo de Documentos y OCR (SmartScan)
@@ -75,7 +75,7 @@ Detén ataques de presentación, deepfakes, fotos de pantalla, retratos reemplaz
 
     - [HumanID y Biometría Facial](/verifik-es/biometrics/humanauthn/): Pruebas faciales HumanAuthn de conocimiento cero (sin guardar plantillas), vitalidad facial pasiva iBeta Nivel 2, comparación 1:1, búsqueda 1:N y CRUD de Personas, Colecciones y Validaciones Biométricas.
 
-    - [Vivacidad de Documentos](/verifik-es/resources/vivacidad-documentos/): Detecta fotos de pantalla, fotocopias impresas, sustitución de retrato y edición digital con calibraciones SOFT/REGULAR/HARD, informe forense IA por $0.00 y cero cobro en fallos.
+    - [Vivacidad de Documentos](/verifik-es/resources/vivacidad-documentos/): Detecta fotos de pantalla, fotocopias impresas, sustitución de retrato y edición digital con calibraciones SOFT/REGULAR/HARD, informe forense IA opcional y devolución de créditos cuando la fuente no responde.
 
     - [Escaneo de Documentos y OCR](/verifik-es/ocr-engines/escaneo-estudio/): Extrae campos normalizados, MRZ y códigos de barras PDF417 de cédulas colombianas con Escaneo Estudio v3, Scan Agent y Escaneo Prompt, respaldado por CRUD de Validaciones de Documentos.
 
@@ -88,7 +88,7 @@ El fraude de identidad rara vez usa un solo vector. Combinar OCR, Vivacidad de D
 | Capa de Defensa | Vectores Bloqueados | Garantías Clave |
 | :--- | :--- | :--- |
 | **1. HumanID y Biometría Facial** | Selfies falsas, máscaras impresas, videos en pantalla, impostores, multicuentas y fugas de bases biométricas | PAD pasivo **iBeta Nivel 2** (`ISO 30107 L1/L2`) con una sola imagen, matching 1:1 y 1:N, y **HumanID de conocimiento cero** sin almacenamiento central de plantillas |
-| **2. Vivacidad de Documentos** | Fotos de celulares o monitores, fotocopias a color, retratos pegados o editados en Photoshop, textos alterados | Umbrales independientes `SOFT` (`0.35`) / `REGULAR` (`0.50`) / `HARD` (`0.70`), **informe forense IA por `$0.00`** y **cero cobro** en errores `4xx`/`503`/timeout |
+| **2. Vivacidad de Documentos** | Fotos de celulares o monitores, fotocopias a color, retratos pegados o editados en Photoshop, textos alterados | Umbrales independientes `SOFT` (`0.35`) / `REGULAR` (`0.50`) / `HARD` (`0.70`), **informe forense IA** opcional sin cargo adicional y **devolución de créditos** cuando la fuente no responde (`4xx`/`503`/timeout) |
 | **3. Escaneo de Documentos y OCR** | Errores de digitación, anversos adulterados que no coinciden con el código de barras del reverso, fechas sin normalizar | Modelos entrenados **Escaneo Estudio v3**, **Scan Agent** con cruce antifraude PDF417, **Escaneo Prompt** personalizable y registros auditables de `DocumentValidation` |
 
 ### Flujo Antifraude de Extremo a Extremo
@@ -187,7 +187,7 @@ Verifica que la foto del documento corresponda a una **tarjeta física genuina**
 | :--- | :--- | :--- |
 |  | Resumen del producto y capacidades | [Vivacidad de Documentos](/verifik-es/resources/vivacidad-documentos/) |
 |  | Umbrales `SOFT` / `REGULAR` / `HARD` y forense IA | [Puntuación y Análisis Forense](/verifik-es/resources/vivacidad-documentos/puntuacion-y-analisis-forense/) |
-|  | Precios por pipeline, forense `$0.00` y cero cobro en fallos | [Captura, Precios y Confiabilidad](/verifik-es/resources/vivacidad-documentos/captura-precios-y-confiabilidad/) |
+|  | Precios por pipeline, informe forense y cuándo se devuelven los créditos | [Captura, Precios y Confiabilidad](/verifik-es/resources/vivacidad-documentos/captura-precios-y-confiabilidad/) |
 |  | Referencia de esquema | [El Objeto de Vivacidad de Documento](/verifik-es/resources/el-objeto-vivacidad-documento/) |
 |  | `POST /v2/document-liveness` | [Crear una Validación de Vivacidad de Documento](/verifik-es/resources/crear-una-vivacidad-documento/) |
 |  | `GET /v2/document-liveness/{id}` | [Recuperar una Validación de Vivacidad de Documento](/verifik-es/resources/recuperar-una-vivacidad-documento/) |
@@ -231,7 +231,7 @@ Crea, consulta, actualiza, valida contra registros oficiales y elimina validacio
 
 Copia el prompt a continuación en **Cursor**, **Claude Code**, **VS Code Copilot** o **Codex** para integrar el pipeline de 3 capas sin rutas inventadas:
 
-    - [Laboratorio de Vivacidad de Documentos](/verifik-es/demos/): Activa los 4 pipelines antisuplantación, ajusta umbrales SOFT/REGULAR/HARD e inspecciona respuestas forenses IA por $0.00 en tiempo real.
+    - [Laboratorio de Vivacidad de Documentos](/verifik-es/demos/): Activa los 4 pipelines antisuplantación, ajusta umbrales SOFT/REGULAR/HARD e inspecciona respuestas forenses IA de ejemplo.
 
     - [Demos en Vivo de Biometría y HumanID](https://ai.verifik.co/smart-enroll/demos): Prueba vitalidad facial pasiva iBeta Nivel 2, comparación 1:1, búsqueda 1:N y pruebas HumanID directamente en Smart-Agent.
 

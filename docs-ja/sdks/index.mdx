@@ -19,7 +19,7 @@ Verifik は肥大化した独自 SDK に縛られない設計です。**ホス�
 | Integration Method | Best For | Key Docs |
 | :--- | :--- | :--- |
 | **Hosted Web Redirect / Iframe** | SmartEnroll KYC & SmartAccess login | [SmartEnroll](/verifik-ja/smartenroll/), [SmartAccess](/verifik-ja/smartaccess/) |
-| **Self-Hosted REST APIs** | 240+ Identity, KYB, Vehicle, Liveness & Background APIs | [API Reference](/verifik-ja/api-reference/overview/) |
+| **Self-Hosted REST APIs** | 240+ documented country endpoints (ID, KYB, vehicle, background) plus liveness | [API Reference](/verifik-ja/api-reference/overview/) |
 | **Biometrics Web / Mobile Capture** | Face PAD (`iBeta L2`) & Document Liveness | [Biometrics Hub](/verifik-ja/biometrics/), [Document Liveness](/verifik-ja/resources/document-liveness/) |
 | **SmartAccess OIDC & Passkeys** | OAuth 2.0 / OIDC, PKCE (`S256`), Passkeys & TOTP | [OIDC & JWKS](/verifik-ja/access/oidc-and-jwks/), [Passkeys & MFA](/verifik-ja/access/passkeys-magic-links-mfa/) |
 | **Verifik MCP (`@verifik/mcp`)** | Cursor, Claude Code, VS Code Copilot, Codex | [AI & MCP](/verifik-ja/ai/mcp/), [Agent Skills](/verifik-ja/ai/skills/) |
@@ -45,7 +45,7 @@ Verifik は肥大化した独自 SDK に縛られない設計です。**ホス�
   <TabItem value="node" label="Node.js (fetch)" default>
 
 ```javascript
-const res = await fetch("https://api.verifik.co/v2/co/cedula?documentType=CC&documentNumber=1121329662", {
+const res = await fetch("https://api.verifik.co/v2/co/cedula?documentType=CC&documentNumber=123456789", {
   headers: {
     Accept: "application/json",
     Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
@@ -61,7 +61,7 @@ const data = await res.json();
 import os, requests
 resp = requests.get(
     "https://api.verifik.co/v2/co/cedula",
-    params={"documentType": "CC", "documentNumber": "1121329662"},
+    params={"documentType": "CC", "documentNumber": "123456789"},
     headers={"Accept": "application/json", "Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}"},
     timeout=25,
 )
@@ -72,7 +72,7 @@ print(resp.json())
   <TabItem value="go" label="Go (net/http)">
 
 ```go
-req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/co/cedula?documentType=CC&documentNumber=1121329662", nil)
+req, _ := http.NewRequest("GET", "https://api.verifik.co/v2/co/cedula?documentType=CC&documentNumber=123456789", nil)
 req.Header.Set("Accept", "application/json")
 req.Header.Set("Authorization", "Bearer "+os.Getenv("VERIFIK_TOKEN"))
 resp, _ := (&http.Client{Timeout: 25 * time.Second}).Do(req)

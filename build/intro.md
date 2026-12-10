@@ -34,7 +34,7 @@ Use the guided product route when you want a configured experience. Use API and 
 
 ## Developer surfaces
 
-    - [REST API Reference](/api-reference/overview): Explore Hosted Flows, 240+ Standalone APIs, SmartBatch & SmartReports orchestration, Management APIs, and an AI-ready integration prompt.
+    - [REST API Reference](/api-reference/overview): Explore Hosted Flows, 240+ documented country endpoints, SmartBatch & SmartReports orchestration, Management APIs, and an AI-ready integration prompt.
 
     - [MCP and AI agents](/ai/mcp): Give Claude, Cursor, VS Code, and other MCP clients a live, account-scoped catalog with safe schema discovery before any credit-consuming call.
 

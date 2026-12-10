@@ -27,7 +27,7 @@ Método para actualizar un webhook existente. Para que el servicio funcione, se 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `name` | `string` | No | — | Requerido: No El nuevo nombre que quieres que tenga este webhook. Example: `Updated webhook name`. |
-| `url` | `string` | No | — | Requerido: No Puedes actualizar la URL a donde quieres recibir las llamadas POST. Example: `https://sandbox.verifik.co/v2/webhooks/logs`. |
+| `url` | `string` | No | — | Requerido: No Puedes actualizar la URL a donde quieres recibir las llamadas POST. Example: `https://your-app.example.com/webhooks/verifik`. |
 | `description` | `string` | No | — | Requerido: No La nueva descripción que quieres que tenga este webhook. Example: `Updated description`. |
 | `link` | `array` | No | — | Requerido: No Arreglo de projectFlows que quieres vincular a este webhook. |
 
@@ -43,7 +43,7 @@ Método para actualizar un webhook existente. Para que el servicio funcione, se 
 
 ```json
 {
-  "url": "https://sandbox.verifik.co/v2/webhooks/logs",
+  "url": "https://your-app.example.com/webhooks/verifik",
   "name": "Updated webhook name",
   "description": "Updated description"
 }
@@ -61,7 +61,7 @@ Método para actualizar un webhook existente. Para que el servicio funcione, se 
     "projectFlow": [],
     "isActive": true,
     "name": "Updated webhook name",
-    "url": "https://sandbox.verifik.co/v2/webhooks/logs",
+    "url": "https://your-app.example.com/webhooks/verifik",
     "notification": {
       "success": false,
       "fail": true,

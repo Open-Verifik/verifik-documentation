@@ -487,8 +487,8 @@ function scoreAndSynthesize(query, index) {
 		bullets = [
 			"Pricing per enabled pipeline (1–4): $0.24 Pay-as-you-go, $0.19 SmartBasic, $0.14 SmartPlus, $0.09 SmartBusiness, $0.04 SmartEnterprise.",
 			"Calibration thresholds per check: SOFT (>= 0.35), REGULAR (>= 0.50, default), HARD (>= 0.70).",
-			"AI Forensic Report (includeForensicReport: true) is $0.00 extra (~1s decision-only vs ~6s with forensic analysis).",
-			"Zero billing on errors (4xx, 503, 25s fail-fast timeout, or disconnects), plus free Sandbox Mode testing.",
+			"AI Forensic Report (includeForensicReport: true) has no separate charge (~1s decision-only vs ~6s with forensic analysis).",
+			"Credits are returned when Verifik can't query the main source (4xx, 503, 25s fail-fast timeout); once the check is requested, the credits are charged. Sandbox mode testing is free.",
 		];
 		const livenessEndpointDoc =
 			index.docs.find((d) => d.e === "/v2/document-liveness" && d.m === "POST") || primaryEndpointDoc;

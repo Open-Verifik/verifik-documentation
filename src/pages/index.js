@@ -77,7 +77,7 @@ const INTEGRATE_METHODS = [
 		],
 	},
 	{
-		tag: `${coverage.documentedEndpointCount}+ Endpoints`,
+		tag: `${coverage.documentedEndpointCount}+ Country Endpoints`,
 		title: "Standalone APIs",
 		text: "Call direct REST endpoints for government IDs, Document Liveness, iBeta Level 2 Face PAD, KYB, and vehicle records.",
 		Icon: Code2,
@@ -258,7 +258,7 @@ export default function Home() {
 								<p className={styles.eyebrowPill}>
 									<span className={styles.liveDot} aria-hidden="true" />
 									<span>
-										{coverage.countryCount}+ Countries · {coverage.documentedEndpointCount}+ Documented APIs · Live MCP
+										{coverage.countryCount}+ Countries · {coverage.documentedEndpointCount}+ Country Endpoints · Live MCP
 									</span>
 								</p>
 
@@ -522,7 +522,7 @@ export default function Home() {
 									Connect Verifik&apos;s public MCP catalog to Cursor, Claude, VS Code, or Claude Code. Inspect exact input schemas and credit costs before any paid request.
 								</p>
 								<div className={styles.aiFacts} aria-label="MCP capabilities">
-									<span>{coverage.documentedEndpointCount}+ documented APIs</span>
+									<span>{coverage.documentedEndpointCount}+ documented country endpoints</span>
 									<span>
 										{coverage.countryCount} countries + {regionalScopeCount} regional scopes
 									</span>

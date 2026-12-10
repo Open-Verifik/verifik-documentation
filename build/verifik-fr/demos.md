@@ -7,7 +7,7 @@ Expérimentez la logique de vérification Verifik, les seuils de calibration et 
 
 ## Laboratoire de calibration Document Liveness
 
-Activez individuellement les 4 pipelines anti-usurpation, observez comment les seuils `SOFT` (`0.35`), `REGULAR` (`0.50`) et `HARD` (`0.70`) réagissent aux relectures d'écran, photocopies et substitutions de portrait, et inspectez le rapport forensique IA à `0,00 $`.
+Activez individuellement les 4 pipelines anti-usurpation, observez comment les seuils `SOFT` (`0.35`), `REGULAR` (`0.50`) et `HARD` (`0.70`) réagissent aux relectures d'écran, photocopies et substitutions de portrait, et inspectez le rapport forensique IA.
 
 > **TIP: Essayez de changer de scénario et de seuil**
 Sélectionnez **Printed Photocopy** (`0.421`) ou **Swapped Portrait** (`0.612`) ci-dessus, puis basculez sa calibration entre `SOFT`, `REGULAR` et `HARD` pour voir le moteur de décision Verifik basculer `isLive` et actualiser `forensicAnalysis.recommendation` en temps réel.

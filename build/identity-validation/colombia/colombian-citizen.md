@@ -21,7 +21,7 @@ Same path on the app host: GET https://verifik.app/v2/co/cedula.
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `documentType` | `string` | Yes | — | One of CC, CE, PPT, NIT, PEP. See the documents guide. |
-| `documentNumber` | `string` | Yes | — | Document number, digits only (no spaces or periods). 5–10 characters (API validation). CC is commonly 8 or 10 digits; PPT is often up to 7 digits in official records. Example: 1032386359. Example: `123456789`. |
+| `documentNumber` | `string` | Yes | — | Document number, digits only (no spaces or periods). 5–10 characters (API validation). CC is commonly 8 or 10 digits; PPT is often up to 7 digits in official records. Example: 123456789. |
 
 ### Example Query
 
@@ -86,7 +86,7 @@ Photograph the cédula in [SmartScan (Smart-Agent)](https://ai.verifik.co/smart-
 | **PEP** | Permiso Especial de Permanencia (name lookup) | `PEP` | Typically **7–10** digits on this path | **5–10** digits, digits only |
 | **NIT** | Tax ID (person or company name) | `NIT` | **9–10** digits | **5–10** digits, digits only |
 
-**How to enter `documentNumber`:** digits only — no dots, spaces, or dashes. Example CC: `1032386359`.
+**How to enter `documentNumber`:** digits only — no dots, spaces, or dashes. Example CC: `123456789`.
 
 **Use a different endpoint for:**
 - **Procuraduría names only** → [Colombia Procuraduría](/identity/colombia-procuraduria) (`/v2/co/procuraduria`)

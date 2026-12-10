@@ -42,7 +42,7 @@ Para eliminar un webhook específico, haz una solicitud DELETE al endpoint donde
     "projectFlow": [],
     "isActive": true,
     "name": "Postman sample",
-    "url": "https://sandbox.verifik.co/v2/webhooks/logs",
+    "url": "https://your-app.example.com/webhooks/verifik",
     "notification": {
       "success": false,
       "fail": true,

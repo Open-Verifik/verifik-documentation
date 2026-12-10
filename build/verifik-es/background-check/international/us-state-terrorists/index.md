@@ -125,7 +125,7 @@ Este registro es el pilar central del cumplimiento internacional contra la **Fin
 
 ## Perfiles de Prueba Sandbox
 
-En ambiente Sandbox (`sandbox.verifik.co` o modo sandbox activo), puedes utilizar los siguientes perfiles de prueba:
+Con el modo sandbox activo en `api.verifik.co`, puedes utilizar los siguientes perfiles de prueba:
 
 | Nombre | Comportamiento en Sandbox |
 | :--- | :--- |

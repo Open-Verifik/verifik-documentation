@@ -14,7 +14,7 @@
 
     - [SmartCheck](https://ai.verifik.co/postman): Search, filter, test, and inspect individual verification APIs in the SmartCheck API Playground.
 
-    - [REST API](/api-reference/overview): Explore Hosted Flows, 240+ Standalone endpoints, SmartBatch, and Management APIs.
+    - [REST API](/api-reference/overview): Explore Hosted Flows, 240+ documented country endpoints, SmartBatch, and Management APIs.
 
     - [SmartBatch](/smart-batch): Run repeated checks from a file or API, chain dependent lookups, and process asynchronously.
 

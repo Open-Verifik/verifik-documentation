@@ -21,7 +21,7 @@ const palettes = {
 
 - Base URL: https://api.verifik.co | Header: Authorization: Bearer  (server-side only)
 - Layer 1 (HumanID & Face): POST /v2/face-recognition/liveness, /compare-with-liveness, /search, /v2/human-id/encrypt|decrypt, Persons/Collections/Biometric Validations CRUD
-- Layer 2 (Document Liveness): POST /v2/document-liveness (SOFT 0.35 / REGULAR 0.50 / HARD 0.70, includeForensicReport at $0.00 extra, 0 charge on 4xx/503/timeout) + GET/DELETE
+- Layer 2 (Document Liveness): POST /v2/document-liveness (SOFT 0.35 / REGULAR 0.50 / HARD 0.70, includeForensicReport with no separate charge, credits returned if the source can't be reached (4xx/503/timeout)) + GET/DELETE
 - Layer 3 (OCR): POST /v3/ocr/scan-studio, POST /v2/ocr/scan-agent, POST /v2/ocr/scan-prompt (+ template CRUD) + Document Validations CRUD
 - Inspect schemas & credit costs free via Verifik MCP (verifik_list_catalog -> verifik_get_feature at https://mcp.verifik.co/mcp) before live calls.`;
 
@@ -31,7 +31,7 @@ const palettes = {
 
     - [HumanID 및 얼굴 생체인식](/verifik-ko/biometrics/humanauthn/): 영지식 HumanAuthn 얼굴 증명(생체 템플릿 미저장), iBeta Level 2 패시브 얼굴 라이브니스, 1:1 비교, 1:N 중복 탐지 및 Persons, Collections, Biometric Validations CRUD.
 
-    - [문서 진위 검증 (Document Liveness)](/verifik-ko/resources/document-liveness/): SOFT/REGULAR/HARD 임계값, $0.00 AI 포렌식 리포트, 오류 시 미과금 보장으로 화면 재촬영, 출력 복사본, 얼굴 교체, 디지털 조작을 탐지합니다.
+    - [문서 진위 검증 (Document Liveness)](/verifik-ko/resources/document-liveness/): SOFT/REGULAR/HARD 임계값, 선택형 AI 포렌식 리포트(추가 요금 없음), 소스에 연결할 수 없을 때의 크레딧 반환으로 화면 재촬영, 출력 복사본, 얼굴 교체, 디지털 조작을 탐지합니다.
 
     - [문서 스캔 및 OCR (SmartScan)](/verifik-ko/ocr-engines/scan-studio/): Scan Studio v3, Scan Agent, Scan Prompt를 통해 신분증 필드, MRZ, 콜롬비아 PDF417 바코드를 추출하고 Document Validations CRUD로 관리합니다.
 
@@ -44,7 +44,7 @@ const palettes = {
 | 방어 레이어 | 차단하는 공격 벡터 | 핵심 보장 사항 |
 | :--- | :--- | :--- |
 | **1. HumanID 및 얼굴 생체인식** | 셀카 스푸핑, 출력 마스크, 동영상 재재생, 사칭자, 다중 계정 어뷰징 및 생체 DB 유출 | **iBeta Level 2** 단일 프레임 패시브 PAD (`ISO 30107 L1/L2`), 1:1·1:N 매칭 및 중앙 템플릿 저장 없는 **영지식 HumanID** |
-| **2. 문서 진위 검증 (Document Liveness)** | 스마트폰·모니터 화면 재촬영, 컬러 복사본, 얼굴 오려 붙이기/합성, 텍스트 디지털 변조 | 독립형 `SOFT` (`0.35`) / `REGULAR` (`0.50`) / `HARD` (`0.70`) 임계값, **`$0.00` AI 포렌식 리포트**, `4xx`/`503`/타임아웃 시 **과금 0원** |
+| **2. 문서 진위 검증 (Document Liveness)** | 스마트폰·모니터 화면 재촬영, 컬러 복사본, 얼굴 오려 붙이기/합성, 텍스트 디지털 변조 | 독립형 `SOFT` (`0.35`) / `REGULAR` (`0.50`) / `HARD` (`0.70`) 임계값, **AI 포렌식 리포트**(추가 요금 없음), 소스에 연결할 수 없을 때(`4xx`/`503`/타임아웃) **크레딧 반환** |
 | **3. 문서 스캔 및 OCR** | 수동 입력 오류, 앞면 텍스트와 뒷면 바코드 불일치, 비정규화 날짜 및 문서 유형 | 사전 학습 **Scan Studio v3**, PDF417 바코드 교차 검증 **Scan Agent**, 유연한 **Scan Prompt** 템플릿 및 전체 `DocumentValidation` CRUD |
 
 ### 엔드투엔드 위변조 방지 파이프라인
@@ -177,7 +177,7 @@ flowchart LR
 
 아래 프롬프트를 **Cursor**, **Claude Code**, **VS Code Copilot**, **Codex**에 붙여 넣어 3단계 생체인식 + 문서 진위 검증 + OCR 파이프라인을 정확하게 스캐폴딩하세요.
 
-    - [문서 진위 검증 캘리브레이션 랩](/verifik-ko/demos/): 4개 위변조 방지 파이프라인과 SOFT/REGULAR/HARD 임계값을 전환하며 $0.00 AI 포렌식 JSON 응답을 미리 확인하세요.
+    - [문서 진위 검증 캘리브레이션 랩](/verifik-ko/demos/): 4개 위변조 방지 파이프라인과 SOFT/REGULAR/HARD 임계값을 전환하며 AI 포렌식 JSON 응답을 미리 확인하세요.
 
     - [실시간 생체인식 및 HumanID 데모](https://ai.verifik.co/smart-enroll/demos): Smart-Agent에서 패시브 iBeta Level 2 얼굴 라이브니스, 1:1 비교, 1:N 검색 및 영지식 HumanID를 직접 테스트하세요.
 

@@ -1,6 +1,6 @@
 # Verifik API Reference Overview
 
-> Complete REST API overview for Verifik — Hosted SmartEnroll & SmartAccess flows, 240+ standalone verification APIs, SmartBatch & SmartReports orchestration, and Management APIs.
+> Complete REST API overview for Verifik — Hosted SmartEnroll & SmartAccess flows, 240+ documented country verification endpoints, SmartBatch & SmartReports orchestration, and Management APIs.
 > Canonical docs: https://docs.verifik.co/api-reference/overview/
 
 > **INFO: AI & Machine Discovery**
@@ -12,7 +12,7 @@ All four share a single client token (`Authorization: Bearer `) and return a uni
 
     - [Hosted Flows (SmartEnroll & SmartAccess)](#hosted-flows): Create an AppRegistration or login flow, redirect or embed the guided UI, and retrieve verified scores and webhooks.
 
-    - [Standalone APIs](#standalone-apis): Call 240+ direct country registries plus Document Liveness, iBeta Level 2 Biometrics, and SmartScan OCR directly.
+    - [Standalone APIs](#standalone-apis): Call 240+ documented country verification endpoints plus Document Liveness, iBeta Level 2 Biometrics, and SmartScan OCR directly.
 
     - [SmartBatch & SmartReports](#orchestration-and-dossiers): Chain catalog steps, run async queues on async.verifik.co, and render scored HTML/PDF compliance dossiers.
 
@@ -52,7 +52,7 @@ Every standard REST response uses a signed JSON wrapper:
 | `403` | Forbidden | Missing feature permission, policy restriction, or OTP mismatch |
 | `404` | Not Found | No record found in the underlying registry or resource ID does not exist |
 | `409` | Conflict | Missing required parameter (`MissingParameter`), duplicate email/phone registration, or sync row limit exceeded |
-| `429` | Too Many Requests | Rate limit or OTP resend cooldown reached (check `Retry-After`) |
+| `429` | Too Many Requests | Rate limit or OTP resend cooldown reached (check `Retry-After` when it is present) |
 | `504` | Gateway Timeout | Upstream government or external registry timed out |
 
 ---
@@ -114,9 +114,9 @@ Standalone APIs let your backend verify a document image, selfie, person, compan
 | **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/ocr-engines/scan-studio) [`POST /v2/ocr/scan-agent`](/ocr-engines/scan-agent) [`POST /v2/ocr/scan-prompt`](/ocr-engines/scan-prompt) | Structured document field extraction, multi-side ID scanning, and prompt-driven extraction |
 | **Communication OTP** | [`POST /v2/communication/email`](/communication/email-otp) [`POST /v2/communication/sms`](/communication/sms) [`POST /v2/communication/whatsapp`](/communication/whatsapp) | Send one-time verification codes via Email, SMS, or WhatsApp (`authentication` / `flow2`) |
 
-### Country & Specialist Verification Catalog (240+ Sources)
+### Country & Specialist Verification Catalog (240+ documented country endpoints)
 
-Verifik organizes 240+ direct government, transit, judicial, health, and sanctions APIs by product and country:
+Verifik organizes its documented country endpoints (240+ in the SmartCheck catalog), covering government, transit, judicial, health, and sanctions sources, by product and country:
 
 | Product Area | What It Covers | Browse Endpoints |
 | :--- | :--- | :--- |
@@ -195,15 +195,15 @@ Operate your Verifik workspace programmatically without opening Smart-Agent:
 | **Nightly compliance & billing** | `async.verifik.co` (`type=queue`) + `GET /v2/usage` | Re-screen records asynchronously and allocate cost by `x-cost-center` |
 
 > **NOTE: Dedicated Auth & Catalog Tools**
-Passwordless sign-in, OIDC/JWKS, Passkeys, Magic Links, and Step-Up Authentication keep their dedicated reference under the [Access API](/access). For exploring all 240+ country checks interactively, open [SmartCheck](/smartcheck) or [AI & MCP](/ai/mcp).
+Passwordless sign-in, OIDC/JWKS, Passkeys, Magic Links, and Step-Up Authentication keep their dedicated reference under the [Access API](/access). For exploring all 240+ documented country endpoints interactively, open [SmartCheck](/smartcheck) or [AI & MCP](/ai/mcp).
 
 ---
 
 ## Getting Started
 
-    - [Authentication & Tokens](/authentication/api-key-access-via-email): Obtain your Bearer JWT via email/phone login or create scoped API keys in Smart-Agent.
+    - [Authentication & Tokens](/authentication/api-key-access-via-email): Obtain your Bearer JWT via email/phone login or create an API key in Smart-Agent (Settings → API Keys).
 
-    - [Browse SmartCheck Catalog](/smartcheck): Filter 51 countries and 240+ documented endpoints for identity, KYB, vehicles, and AML.
+    - [Browse SmartCheck Catalog](/smartcheck): Filter 51 countries and 240+ documented country endpoints for identity, KYB, vehicles, and AML.
 
     - [Configure Webhooks](/resources/webhooks): Receive HMAC-signed real-time events for SmartEnroll, SmartBatch, and SmartAccess.
 

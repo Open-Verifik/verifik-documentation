@@ -71,7 +71,7 @@ export async function verifikGet(path, params = {}) {
 // Exemple : vérification de cédula colombienne
 const person = await verifikGet("/v2/co/cedula", {
   documentType: "CC",
-  documentNumber: "1121329662",
+  documentNumber: "123456789",
 });
 ```
 
@@ -92,13 +92,13 @@ def verifik_get(path: str, params: dict) -> dict:
     resp.raise_for_status()
     return resp.json()
 
-person = verifik_get("/v2/co/cedula", {"documentType": "CC", "documentNumber": "1121329662"})
+person = verifik_get("/v2/co/cedula", {"documentType": "CC", "documentNumber": "123456789"})
 ```
 
 #### Go (net/http)
 
 ```go
-req, err := http.NewRequest("GET", "https://api.verifik.co/v2/co/cedula?documentType=CC&documentNumber=1121329662", nil)
+req, err := http.NewRequest("GET", "https://api.verifik.co/v2/co/cedula?documentType=CC&documentNumber=123456789", nil)
 if err != nil {
 	return err
 }
@@ -113,7 +113,7 @@ resp, err := client.Do(req)
 
 ```php
 <?php
-$ch = curl_init("https://api.verifik.co/v2/co/cedula?documentType=CC&documentNumber=1121329662");
+$ch = curl_init("https://api.verifik.co/v2/co/cedula?documentType=CC&documentNumber=123456789");
 curl_setopt_array($ch, [
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_TIMEOUT => 25,

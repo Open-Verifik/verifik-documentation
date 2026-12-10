@@ -12,4 +12,4 @@ SmartCheck는 Verifik의 검증 카탈로그입니다. 공식 데이터 소스�
 
     - [SmartCheck](https://ai.verifik.co/postman): SmartCheck API 플레이그라운드에서 엔드포인트를 선택하고 계정 토큰으로 바로 테스트하세요.
 
-    - [API Reference](/verifik-ko/api-reference/overview/): 240+ Standalone APIs, SmartEnroll, SmartAccess, SmartBatch & SmartReports.
+    - [API Reference](/verifik-ko/api-reference/overview/): 240+ documented country endpoints, SmartEnroll, SmartAccess, SmartBatch & SmartReports.

@@ -23,7 +23,7 @@
 | `batchConfiguration` | `string` | Yes | — | 已认证客户拥有的 BatchConfiguration ObjectId。 Example: `6801a2b3c4d5e6f7a8b9c0d4`. |
 | `name` | `string` | Yes | — | 批次显示名称。最多 150 个字符。 Example: `November CSV Import`. |
 | `content` | `string` | Yes | — | 原始 CSV/JSONL 文本或 base64 数据 URL（data:<mime>;base64,<payload>）。 Example: `Document Type,Document Number
-CC,1032386359
+CC,123456789
 CC,1007463534
 `. |
 | `format` | `string` | No | — | 输入格式："csv"、"xlsx" 或 "jsonl"。默认为 batchConfiguration.inputFormat 或 "csv"。 |
@@ -36,7 +36,7 @@ CC,1007463534
   "batchConfiguration": "6801a2b3c4d5e6f7a8b9c0d4",
   "name": "November CSV Import",
   "format": "csv",
-  "content": "Document Type,Document Number\nCC,1032386359\nCC,1007463534\n",
+  "content": "Document Type,Document Number\nCC,123456789\nCC,1007463534\n",
   "autoStart": false
 }
 ```
@@ -64,8 +64,8 @@ CC,1007463534
           "inputData": {
             "Document Type": "CC",
             "documentType": "CC",
-            "Document Number": "1032386359",
-            "documentNumber": "1032386359"
+            "Document Number": "123456789",
+            "documentNumber": "123456789"
           },
           "status": "pending",
           "results": {},

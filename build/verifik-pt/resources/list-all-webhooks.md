@@ -47,7 +47,7 @@ With this service, you can bring all Webhooks that you have created.
       "projectFlow": [],
       "isActive": true,
       "name": "Postman sample",
-      "url": "https://sandbox.verifik.co/v2/webhooks/logs",
+      "url": "https://your-app.example.com/webhooks/verifik",
       "notification": {
         "success": false,
         "fail": true,
@@ -63,7 +63,7 @@ With this service, you can bring all Webhooks that you have created.
       "projectFlow": [],
       "isActive": true,
       "name": "Postman sample",
-      "url": "https://sandbox.verifik.co/v2/webhooks/logs",
+      "url": "https://your-app.example.com/webhooks/verifik",
       "notification": {
         "success": false,
         "fail": true,

@@ -21,7 +21,7 @@ const palettes = {
 
 - Base URL: https://api.verifik.co | Header: Authorization: Bearer  (server-side only)
 - Layer 1 (HumanID & Face): POST /v2/face-recognition/liveness, /compare-with-liveness, /search, /v2/human-id/encrypt|decrypt, Persons/Collections/Biometric Validations CRUD
-- Layer 2 (Document Liveness): POST /v2/document-liveness (SOFT 0.35 / REGULAR 0.50 / HARD 0.70, includeForensicReport at $0.00 extra, 0 charge on 4xx/503/timeout) + GET/DELETE
+- Layer 2 (Document Liveness): POST /v2/document-liveness (SOFT 0.35 / REGULAR 0.50 / HARD 0.70, includeForensicReport with no separate charge, credits returned if the source can't be reached (4xx/503/timeout)) + GET/DELETE
 - Layer 3 (OCR): POST /v3/ocr/scan-studio, POST /v2/ocr/scan-agent, POST /v2/ocr/scan-prompt (+ template CRUD) + Document Validations CRUD
 - Inspect schemas & credit costs free via Verifik MCP (verifik_list_catalog -> verifik_get_feature at https://mcp.verifik.co/mcp) before live calls.`;
 
@@ -31,7 +31,7 @@ const palettes = {
 
     - [HumanID & 顔生体認証](/verifik-ja/biometrics/humanauthn/): テンプレート非保存のゼロ知識 HumanAuthn 証明、iBeta Level 2 パッシブ顔ライブネス、1:1 照合、1:N 重複検索、Persons / Collections / Biometric Validations CRUD。
 
-    - [書類真贋判定 (Document Liveness)](/verifik-ja/resources/document-liveness/): SOFT / REGULAR / HARD 閾値、追加料金 $0.00 の AI フォレンジックレポート、エラー時非課金保証で画面再撮影・コピー・顔写真差し替え・改ざんを検出します。
+    - [書類真贋判定 (Document Liveness)](/verifik-ja/resources/document-liveness/): SOFT / REGULAR / HARD 閾値、オプションの AI フォレンジックレポート（追加料金なし）、ソースに接続できない場合のクレジット返却で画面再撮影・コピー・顔写真差し替え・改ざんを検出します。
 
     - [書類スキャン & OCR (SmartScan)](/verifik-ja/ocr-engines/scan-studio/): Scan Studio v3、Scan Agent、Scan Prompt で正規化済み本人確認フィールド、MRZ、コロンビア PDF417 バーコードを抽出し Document Validations CRUD で管理します。
 
@@ -44,7 +44,7 @@ const palettes = {
 | 防御レイヤー | 阻止する攻撃ベクトル | 主な保証 |
 | :--- | :--- | :--- |
 | **1. HumanID & 顔生体認証** | セルフィーなりすまし、印刷マスク、動画リプレイ、複数アカウント不正作成、生体 DB 漏洩 | **iBeta Level 2** 単一フレーム パッシブ PAD (`ISO 30107 L1/L2`)、1:1・1:N 照合、中央テンプレート非保存の **ゼロ知識 HumanID** |
-| **2. 書類真贋判定 (Document Liveness)** | スマホ・モニター画面の撮影、カラーコピー、顔写真の貼り替え・合成、テキスト改ざん | 独立した `SOFT` (`0.35`) / `REGULAR` (`0.50`) / `HARD` (`0.70`) 閾値、**`$0.00` AI フォレンジック**、`4xx`/`503`/タイムアウト時 **課金なし** |
+| **2. 書類真贋判定 (Document Liveness)** | スマホ・モニター画面の撮影、カラーコピー、顔写真の貼り替え・合成、テキスト改ざん | 独立した `SOFT` (`0.35`) / `REGULAR` (`0.50`) / `HARD` (`0.70`) 閾値、**AI フォレンジック**（追加料金なし）、ソースに接続できない場合（`4xx`/`503`/タイムアウト）は **クレジット返却** |
 | **3. 書類スキャン & OCR** | 手入力ミス、表面テキストと裏面バーコードの不一致、日付・書類種別の表記ゆれ | 高精度 **Scan Studio v3**、PDF417 照合付き **Scan Agent**、柔軟な **Scan Prompt** テンプレートと完全な `DocumentValidation` CRUD |
 
 ### エンドツーエンド不正対策パイプライン
@@ -177,7 +177,7 @@ flowchart LR
 
 以下のプロンプトを **Cursor**、**Claude Code**、**VS Code Copilot**、または **Codex** に貼り付けて、3 層生体認証 + 書類真贋判定 + OCR パイプラインを正確に実装できます。
 
-    - [書類真贋判定キャリブレーションラボ](/verifik-ja/demos/): 4 つのなりすまし防止パイプラインと SOFT/REGULAR/HARD 閾値を切り替え、$0.00 AI フォレンジック JSON レスポンスをブラウザで確認できます。
+    - [書類真贋判定キャリブレーションラボ](/verifik-ja/demos/): 4 つのなりすまし防止パイプラインと SOFT/REGULAR/HARD 閾値を切り替え、AI フォレンジック JSON レスポンスをブラウザで確認できます。
 
     - [生体認証 & HumanID ライブデモ](https://ai.verifik.co/smart-enroll/demos): Smart-Agent でパッシブ iBeta Level 2 顔ライブネス、1:1 照合、1:N 検索、ゼロ知識 HumanID をライブテストできます。
 

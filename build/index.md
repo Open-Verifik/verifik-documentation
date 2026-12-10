@@ -1,6 +1,6 @@
 # Verifik — Identity, Business, Vehicle, Biometrics & Background Verification
 
-> Verifik unifies 240+ official government and compliance verification sources across 51 countries/regions with hosted KYC (SmartEnroll), passwordless & OIDC authentication (SmartAccess), anti-spoofing (Document Liveness & iBeta Level 2 Biometrics), OCR (SmartScan), chained bulk orchestration (SmartBatch), scored HTML/PDF dossiers (SmartReports), and live account-scoped AI tooling (Verifik MCP).
+> Verifik unifies 240+ documented country verification endpoints across 51 countries/regions with hosted KYC (SmartEnroll), passwordless & OIDC authentication (SmartAccess), anti-spoofing (Document Liveness & iBeta Level 2 Biometrics), OCR (SmartScan), chained bulk orchestration (SmartBatch), scored HTML/PDF dossiers (SmartReports), and live account-scoped AI tooling (Verifik MCP).
 
 ## Machine-Readable Documentation & Agent Entrypoints
 
@@ -54,7 +54,7 @@
 ## Core Documentation Map by Product (Markdown Mirrors)
 
 - [Home](https://docs.verifik.co/intro.md): Verifik offers no-code identity verification solutions with KYC/KYB, biometric authentication, facial recognition, and database screening. Fast, secure user onboarding with API and UI options.
-- [API Reference](https://docs.verifik.co/api-reference/overview.md): Complete REST API overview for Verifik — Hosted SmartEnroll & SmartAccess flows, 240+ standalone verification APIs, SmartBatch & SmartReports orchestration, and Management APIs.
+- [API Reference](https://docs.verifik.co/api-reference/overview.md): Complete REST API overview for Verifik — Hosted SmartEnroll & SmartAccess flows, 240+ documented country verification endpoints, SmartBatch & SmartReports orchestration, and Management APIs.
 - [AI & MCP](https://docs.verifik.co/ai/mcp.md): Connect Claude Code, Cursor, VS Code Copilot, Claude Desktop, Windsurf, Codex, and ChatGPT to Verifik's public API catalog via Hosted Streamable HTTP or local stdio MCP.
 - [Agent Skills](https://docs.verifik.co/ai/skills.md): Give Claude Code, Cursor, Codex, and Antigravity instant mastery of Verifik APIs and MCP safety rules using docs.verifik.co/skill.md, modular domain skills, llms.txt, raw .md mirrors, and OpenAPI 3.1.
 - [Interactive Demos](https://docs.verifik.co/demos.md): Experiment with Verifik Document Liveness calibration thresholds, explore SmartCheck country coverage, and preview hosted SmartEnroll, SmartAccess, and SmartReports workflows.
@@ -144,7 +144,7 @@
 - [Auth Users, Sessions & Signed Webhooks](https://docs.verifik.co/access/users-sessions-webhooks.md): Manage unified SmartAccess end-user identities, server-side sessions, GDPR erasure, and HMAC-SHA256 signed auth.* webhooks
 - [Bot & Fraud Protection & Attack Mode](https://docs.verifik.co/access/bot-protection-and-attack-mode.md): Configure SmartAccess 6-policy bot/fraud shield, persistent device blocklist, and One-Click Attack Mode
 - [GA Step-Up Authentication API](https://docs.verifik.co/access/step-up-authentication.md): Gate high-risk user actions (wire transfers, payouts, role changes) with fail-closed AAL2 challenges and ES256 JWKS proof tokens
-- [MAU Metering & Zero-Cost Sandbox Mode](https://docs.verifik.co/access/usage-mau-and-sandbox.md): Track deduplicated Monthly Active Users (MAU), biometric/step-up add-on usage, and zero-cost Sandbox Mode across SmartAccess
+- [MAU Metering & Sandbox Mode](https://docs.verifik.co/access/usage-mau-and-sandbox.md): Track deduplicated Monthly Active Users (MAU), biometric/step-up add-on usage, and how sandbox mode works on api.verifik.co
 - [SmartEnroll](https://docs.verifik.co/smartenroll.md): A no-code solution designed to provide secure and seamless onboardings for users
 - [SmartEnroll KYC Flow - End User Guide](https://docs.verifik.co/smartenroll/smartenroll-kyc-flow.md): Complete step-by-step guide to the SmartEnroll KYC verification process from the end-user perspective
 - [Resume an Incomplete Enrollment](https://docs.verifik.co/smartenroll/resume.md): Send someone back into SmartEnroll when they started verification and left before finishing

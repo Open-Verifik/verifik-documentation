@@ -137,7 +137,7 @@ Set `"includeForensicReport": true` to attach a structured, reviewer-ready **`fo
 
 ### Cost, privacy, latency, and soft-fail behavior
 
-- **Cost**: Included in your standard per-pipeline price (**$0.00** additional fee).
+- **Cost**: No separate charge; you pay for the pipelines you enable.
 - **Privacy**: Processed with zero server-side retention of your document image or forensic prompt.
 - **Latency**: Standard checks complete in **~0.5–1.5s**; adding `includeForensicReport: true` runs a second sequential inspection step, bringing total latency to **~5–6.5s**.
   - If your mobile UX enforces a strict `< 3s` capture timeout, run `includeForensicReport: false` inline during capture, or use a `>= 15s` client timeout when requesting forensic reports.

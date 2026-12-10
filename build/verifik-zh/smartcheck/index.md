@@ -12,4 +12,4 @@ SmartCheck 是 Verifik 的验证目录。搜索官方数据源、查看必填字
 
     - [SmartCheck](https://ai.verifik.co/postman): 打开 SmartCheck API 调试台，选择接口并使用你的账户凭据即时测试。
 
-    - [API Reference](/verifik-zh/api-reference/overview/): 240+ Standalone APIs, SmartEnroll, SmartAccess, SmartBatch & SmartReports.
+    - [API Reference](/verifik-zh/api-reference/overview/): 240+ documented country endpoints, SmartEnroll, SmartAccess, SmartBatch & SmartReports.

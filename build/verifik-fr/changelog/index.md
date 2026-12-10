@@ -22,6 +22,8 @@ const palettes = {
 
 Suivez les nouveaux endpoints de vérification, les avancées anti-usurpation biométrique, l'orchestration SmartReports et les outils pour agents IA déployés sur la plateforme Verifik.
 
+Les dates correspondent à la première publication de chaque page dans cette documentation.
+
 ---
 
 ## Décembre 2026 — Documentation native agents IA, Skills et laboratoire de calibration
@@ -31,36 +33,25 @@ Document Liveness
 API
 
 - **Infrastructure de documentation native IA** : Publication de [`skill.md`](/skill.md), [`llms.txt`](/llms.txt), [`openapi.json`](/openapi.json) et des [Agent Skills](/verifik-fr/ai/skills/) modulaires pour que les agents IA lisent des miroirs Markdown propres et des schémas exacts sans bruit HTML.
-- **Simulateur interactif Document Liveness** : Lancement du [Laboratoire de calibration Document Liveness](/verifik-fr/demos/) dans le navigateur pour tester les seuils `SOFT` / `REGULAR` / `HARD` et les réponses forensiques IA à `0,00 $` avant tout appel en production.
+- **Simulateur interactif Document Liveness** : Lancement du [Laboratoire de calibration Document Liveness](/verifik-fr/demos/) dans le navigateur pour tester les seuils `SOFT` / `REGULAR` / `HARD` et les réponses forensiques IA avant tout appel en production.
 - **Prompts MCP ciblés par pays** : Ajout de boutons de copie de prompts MCP en un clic pour 51 pays et 2 portées régionales/mondiales dans [SmartCheck](/verifik-fr/smartcheck/).
 
 ---
 
-## Décembre 2026 — Document Liveness v2 et analyse forensique IA gratuite
+## Décembre 2026 — Document Liveness v2 et rapport forensique IA
 
 Document Liveness
 Biométrie
 API
 
-- **Quatre pipelines anti-usurpation indépendants** : Lancement de `POST /v2/document-liveness` couvrant **relecture d'écran**, **photocopie imprimée**, **substitution de portrait** et **manipulation numérique** en une seule requête ([Créer une validation Document Liveness](/verifik-fr/resources/create-a-document-liveness/)).
+- **Quatre pipelines anti-usurpation indépendants** : `POST /v2/document-liveness` (documenté depuis novembre 2025) couvre **relecture d'écran**, **photocopie imprimée**, **substitution de portrait** et **manipulation numérique** en une seule requête ([Créer une validation Document Liveness](/verifik-fr/resources/create-a-document-liveness/)).
 - **Calibration par pipeline (`SOFT` / `REGULAR` / `HARD`)** : Seuils configurables indépendamment (`0.35` / `0.50` / `0.70`) et contrôles d'avertissement de recadrage et de niveaux de gris (`ignoreDocumentCroppedValidation`, `ignoreColourLessValidation`).
-- **`includeForensicReport` à `0,00 $` de surcoût** : Activez l'objet structuré `forensicAnalysis` (`summary`, `suspiciousRegions`, `visualIndicators`, `recommendation`) sans facturation supplémentaire.
-- **Garantie zéro facturation sur erreur** : Les erreurs `4xx`, les erreurs transitoires `503` et les timeouts ne sont jamais enregistrés ni facturés.
+- **`includeForensicReport` optionnel** : Activez l'objet structuré `forensicAnalysis` (`summary`, `suspiciousRegions`, `visualIndicators`, `recommendation`) sans frais supplémentaires ; vous payez les pipelines activés.
+- **Crédits restitués si la source ne répond pas** : si Verifik ne peut pas interroger la source principale (erreurs de validation, `503`, timeouts), les crédits sont restitués et l'appel coûte `0 $`. Une fois la vérification demandée à la source, les crédits sont facturés.
 
 ---
 
-## Novembre 2026 — API SmartReports Headless et moteur PDF Puppeteer
-
-API
-Couverture pays
-
-- **Exécution tout-en-un (`POST /v2/smart-reports/run`)** : Exécutez des préréglages multi-étapes (`systemKey` ou `batchConfigurationId`), calculez `verificationScore`, générez des dossiers HTML/PDF via Puppeteer ou PDFKit, envoyez des e-mails et déclenchez des webhooks en un appel ([Exécuter un Smart Report](/verifik-fr/smart-reports/run-a-smart-report/)).
-- **Bascule synchrone-asynchrone automatique** : Les petits lots (`≤ 5` lignes) répondent en synchrone sous 90 s (`200 OK`), tandis que les lots plus volumineux basculent automatiquement en `202 Accepted` avec suivi et webhook.
-- **Extension des registres professionnels de Colombie** : Ajout de la documentation dédiée pour CPAE, SST, génie chimique, licences électriques/mécaniques et certificats Registraduría.
-
----
-
-## Octobre 2026 — Serveur MCP public (`mcp.verifik.co`) et `@verifik/mcp`
+## Décembre 2026 — Serveur MCP public (`mcp.verifik.co`) et `@verifik/mcp`
 
 MCP
 API
@@ -71,7 +62,15 @@ API
 
 ---
 
-## Septembre 2026 — Fournisseur OIDC SmartAccess, Passkeys FIDO2 et MFA TOTP
+## Décembre 2026 — Couverture 51 pays
+
+Couverture pays
+
+- **Couverture mondiale et LATAM** : Extension de la documentation à **51 pays et territoires** plus **2 portées régionales/mondiales (LATAM et Global)** répartis sur **240+ pages de vérification** en Identité, Entreprises (KYB), Véhicules, Conducteurs, Antécédents, Santé, Juridique et Élections ([Catalogue SmartCheck](/verifik-fr/smartcheck/)).
+
+---
+
+## Novembre 2026 — Fournisseur OIDC SmartAccess, Passkeys FIDO2 et MFA TOTP
 
 API
 Biométrie
@@ -82,10 +81,19 @@ Biométrie
 
 ---
 
-## Août 2026 — Couverture 51 pays et guide de vivacité faciale
+## Novembre 2026 — API SmartReports Headless et moteur PDF Puppeteer
 
+API
 Couverture pays
+
+- **Exécution tout-en-un (`POST /v2/smart-reports/run`)** : Exécutez des préréglages multi-étapes (`systemKey` ou `batchConfigurationId`), calculez `verificationScore`, générez des dossiers HTML/PDF via Puppeteer ou PDFKit, envoyez des e-mails et déclenchez des webhooks en un appel ([Exécuter un Smart Report](/verifik-fr/smart-reports/run-a-smart-report/)).
+- **Bascule synchrone-asynchrone automatique** : Les petits lots (`≤ 5` lignes) répondent en synchrone sous 90 s (`200 OK`), tandis que les lots plus volumineux basculent automatiquement en `202 Accepted` avec suivi et webhook.
+- **Extension des registres professionnels de Colombie** : Ajout de la documentation dédiée pour CPAE, SST, génie chimique, licences électriques/mécaniques et la vigence de la cédula (Registraduría).
+
+---
+
+## Août 2026 — Guide des exigences d'image faciale
+
 Biométrie
 
-- **Couverture mondiale et LATAM** : Extension de la documentation à **51 pays et territoires** plus **2 portées régionales/mondiales (LATAM et Global)** répartis sur **240+ pages de vérification** en Identité, Entreprises (KYB), Véhicules, Conducteurs, Antécédents, Santé, Juridique et Élections ([Catalogue SmartCheck](/verifik-fr/smartcheck/)).
 - **Guide d'exigences PAD facial iBeta Niveau 2** : Publication des règles détaillées de qualité de capture (`224×224` px, distance interpupillaire `≥ 80 px`, tolérance de pose `±30°`) et des codes de rejet ([Exigences d'image faciale](/verifik-fr/biometrics/face-image-requirements/)).

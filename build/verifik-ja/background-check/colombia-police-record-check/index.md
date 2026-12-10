@@ -21,14 +21,14 @@
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `documentType` | `string` | Yes | — | 文書タイプ。許可値: CC、CE、PPT、PA、DP。DP は Documento Diplomático（外交文書）です。PPT は受け付けられ、警察ポータルではパスポートと同様に扱われます。 |
-| `documentNumber` | `string` | Yes | — | 照会対象者の文書番号。スペースやドットを含めずに入力してください。 Example: `1032386359`. |
+| `documentNumber` | `string` | Yes | — | 照会対象者の文書番号。スペースやドットを含めずに入力してください。 Example: `123456789`. |
 
 ### Example Query
 
 ```json
 {
   "documentType": "CC",
-  "documentNumber": "1032386359"
+  "documentNumber": "123456789"
 }
 ```
 
@@ -40,15 +40,15 @@
 {
   "data": {
     "documentType": "CC",
-    "documentNumber": "1032386359",
-    "firstName": "LILIA MANUELA",
-    "lastName": "LESPORT FERNANDEZ",
-    "fullName": "LILIA MANUELA LESPORT FERNANDEZ",
+    "documentNumber": "123456789",
+    "firstName": "MARIA ELENA",
+    "lastName": "LOPEZ GARCIA",
+    "fullName": "MARIA ELENA LOPEZ GARCIA",
     "arrayName": [
-      "LILIA",
-      "MANUELA",
-      "LESPORT",
-      "FERNANDEZ"
+      "MARIA",
+      "ELENA",
+      "LOPEZ",
+      "GARCIA"
     ],
     "details": "NO TIENE ASUNTOS PENDIENTES CON LAS AUTORIDADES JUDICIALES de conformidad con lo establecido en el artículo 248 de la Constitución Política de Colombia."
   },
@@ -104,7 +104,7 @@
 ### 注意事項 (Notes)
 
 - **GET** と **POST** の両方に対応しています。POST は同じフィールドを JSON 本文で送ります。
-- 警察ポータルは **apellidos（姓）の後に nombres（名）** を表示します。Verifik は名を先に返します: `firstName` `LILIA MANUELA`、`lastName` `LESPORT FERNANDEZ`、`fullName` `LILIA MANUELA LESPORT FERNANDEZ`、`arrayName` は名の後に姓です。
+- 警察ポータルは **apellidos（姓）の後に nombres（名）** を表示します。Verifik は名を先に返します: `firstName` `MARIA ELENA`、`lastName` `LOPEZ GARCIA`、`fullName` `MARIA ELENA LOPEZ GARCIA`、`arrayName` は名の後に姓です。
 - 本番の `data.details` は **NO TIENE** / **REGISTRA ASUNTOS** の一文のみです。憲法上の説明文は除去されます。
 - サンドボックスは `legend` を含む場合があります。`legend` を本番の保証フィールドとして扱わないでください。
 - 許可される `documentType` は **CC**、**CE**、**PPT**、**PA**、**DP**（Documento Diplomático）です。**PPT** は受け付けられ、ポータルではパスポートと同様に扱われます。

@@ -10,7 +10,7 @@ Verifik is engineered so you never get locked into a bloated proprietary SDK. Ch
 | Integration Method | Best For | Effort | Frontend Required | Key Docs |
 | :--- | :--- | :--- | :--- | :--- |
 | **Hosted Web Redirect / Iframe** | Fastest KYC/KYB onboarding (`SmartEnroll`) & passwordless login (`SmartAccess`) | Minutes | Redirect link or `<iframe>` | [SmartEnroll](/smartenroll/), [SmartAccess](/smartaccess/) |
-| **Self-Hosted REST APIs** | Full UX control over 240+ ID, KYB, Vehicle, Liveness & Background checks | Hours | Custom or backend-only | [API Reference](/api-reference/overview/) |
+| **Self-Hosted REST APIs** | Full UX control over 240+ documented country endpoints (ID, KYB, vehicle, background) plus liveness | Hours | Custom or backend-only | [API Reference](/api-reference/overview/) |
 | **Biometrics Web / Mobile Capture** | Custom camera capture for Face PAD (`iBeta L2`) & Document Liveness | 1–2 days | WebRTC / iOS / Android camera | [Face Image Requirements](/biometrics/face-image-requirements/), [Document Liveness](/resources/document-liveness/) |
 | **SmartAccess OIDC & Passkeys** | Drop-in auth with standard OAuth 2.0 / OIDC, PKCE (`S256`), Passkeys & TOTP | Hours | Any OIDC client library | [OIDC & JWKS](/access/oidc-and-jwks/), [Passkeys & MFA](/access/passkeys-magic-links-mfa/) |
 | **Verifik MCP (`@verifik/mcp`)** | Autonomous discovery & integration in Cursor, Claude Code, VS Code, Codex | 2 minutes | None (Agent-driven) | [AI & MCP](/ai/mcp/), [Agent Skills](/ai/skills/) |
@@ -71,7 +71,7 @@ export async function verifikGet(path, params = {}) {
 // Example: Colombia Cédula verification
 const person = await verifikGet("/v2/co/cedula", {
   documentType: "CC",
-  documentNumber: "1121329662",
+  documentNumber: "123456789",
 });
 ```
 
@@ -92,13 +92,13 @@ def verifik_get(path: str, params: dict) -> dict:
     resp.raise_for_status()
     return resp.json()
 
-person = verifik_get("/v2/co/cedula", {"documentType": "CC", "documentNumber": "1121329662"})
+person = verifik_get("/v2/co/cedula", {"documentType": "CC", "documentNumber": "123456789"})
 ```
 
 #### Go (net/http)
 
 ```go
-req, err := http.NewRequest("GET", "https://api.verifik.co/v2/co/cedula?documentType=CC&documentNumber=1121329662", nil)
+req, err := http.NewRequest("GET", "https://api.verifik.co/v2/co/cedula?documentType=CC&documentNumber=123456789", nil)
 if err != nil {
 	return err
 }
@@ -113,7 +113,7 @@ resp, err := client.Do(req)
 
 ```php
 <?php
-$ch = curl_init("https://api.verifik.co/v2/co/cedula?documentType=CC&documentNumber=1121329662");
+$ch = curl_init("https://api.verifik.co/v2/co/cedula?documentType=CC&documentNumber=123456789");
 curl_setopt_array($ch, [
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_TIMEOUT => 25,

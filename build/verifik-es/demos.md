@@ -7,7 +7,7 @@ Prueba la lógica de verificación de Verifik, los umbrales de calibración y la
 
 ## Laboratorio de Calibración de Vivacidad de Documentos
 
-Activa o desactiva pipelines individuales de antisuplantación, evalúa cómo responden los umbrales `SOFT` (`0.35`), `REGULAR` (`0.50`) y `HARD` (`0.70`) ante fotos de pantalla, fotocopias y retratos sustituidos, e inspecciona el informe forense IA por `$0.00`.
+Activa o desactiva pipelines individuales de antisuplantación, evalúa cómo responden los umbrales `SOFT` (`0.35`), `REGULAR` (`0.50`) y `HARD` (`0.70`) ante fotos de pantalla, fotocopias y retratos sustituidos, e inspecciona el informe forense IA.
 
 > **TIP: Prueba cambiar escenarios y umbrales**
 Selecciona **Printed Photocopy** (`0.421`) o **Swapped Portrait** (`0.612`) arriba y cambia su calibración entre `SOFT`, `REGULAR` y `HARD` para ver cómo el motor de Verifik actualiza `isLive` y `forensicAnalysis.recommendation` en tiempo real.

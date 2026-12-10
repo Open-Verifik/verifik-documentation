@@ -24,6 +24,11 @@ const sidebars = {
 		},
 		{
 			type: "doc",
+			id: "quickstart",
+			label: "Quickstart",
+		},
+		{
+			type: "doc",
 			id: "api-reference/overview",
 			label: "API Reference",
 		},

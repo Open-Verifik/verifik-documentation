@@ -21,14 +21,14 @@ El servicio de Verificación de Antecedentes Policiales de Colombia permite veri
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `documentType` | `string` | Yes | — | Tipo de documento. Valores válidos: CC, CE, PPT, PA, DP. DP es Documento Diplomático. PPT se acepta; el portal de la Policía lo trata como un pasaporte. |
-| `documentNumber` | `string` | Yes | — | Número de documento de la persona a consultar, sin espacios ni puntos. Example: `1032386359`. |
+| `documentNumber` | `string` | Yes | — | Número de documento de la persona a consultar, sin espacios ni puntos. Example: `123456789`. |
 
 ### Example Query
 
 ```json
 {
   "documentType": "CC",
-  "documentNumber": "1032386359"
+  "documentNumber": "123456789"
 }
 ```
 
@@ -40,15 +40,15 @@ El servicio de Verificación de Antecedentes Policiales de Colombia permite veri
 {
   "data": {
     "documentType": "CC",
-    "documentNumber": "1032386359",
-    "firstName": "LILIA MANUELA",
-    "lastName": "LESPORT FERNANDEZ",
-    "fullName": "LILIA MANUELA LESPORT FERNANDEZ",
+    "documentNumber": "123456789",
+    "firstName": "MARIA ELENA",
+    "lastName": "LOPEZ GARCIA",
+    "fullName": "MARIA ELENA LOPEZ GARCIA",
     "arrayName": [
-      "LILIA",
-      "MANUELA",
-      "LESPORT",
-      "FERNANDEZ"
+      "MARIA",
+      "ELENA",
+      "LOPEZ",
+      "GARCIA"
     ],
     "details": "NO TIENE ASUNTOS PENDIENTES CON LAS AUTORIDADES JUDICIALES de conformidad con lo establecido en el artículo 248 de la Constitución Política de Colombia."
   },
@@ -106,7 +106,7 @@ Consulta el producto en [API KYC Colombia](https://verifik.co/api-kyc-colombia/)
 ### Notas
 
 - Se admiten **GET** y **POST**. POST envía los mismos campos en el cuerpo JSON.
-- El portal de la Policía imprime **apellidos y luego nombres**. Verifik devuelve primero los nombres de pila: `firstName` `LILIA MANUELA`, `lastName` `LESPORT FERNANDEZ`, `fullName` `LILIA MANUELA LESPORT FERNANDEZ` y `arrayName` con nombres y luego apellidos.
+- El portal de la Policía imprime **apellidos y luego nombres**. Verifik devuelve primero los nombres de pila: `firstName` `MARIA ELENA`, `lastName` `LOPEZ GARCIA`, `fullName` `MARIA ELENA LOPEZ GARCIA` y `arrayName` con nombres y luego apellidos.
 - En producción, `data.details` es solo la oración **NO TIENE** / **REGISTRA ASUNTOS**. La leyenda constitucional se elimina.
 - Cuando el portal de la Policía no puede generar el certificado en línea, la API igual responde **200**. `data.details` es la frase oficial de atención presencial (“El resultado de su consulta no puede ser generado…”). Esa página no es un **404**. Los campos de nombre se incluyen solo si Verifik ya los tiene en caché.
 - El sandbox puede incluir también `legend`. No trate `legend` como un campo garantizado en producción.

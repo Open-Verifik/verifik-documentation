@@ -51,7 +51,7 @@ The Peruvian Vehicle Information service provides detailed data about registered
   },
   "signature": {
     "dateTime": "August 1, 2022 5:23 PM",
-    "message": "Certified by [Verifik.co](<http://verifik.co/>)"
+    "message": "Certified by Verifik.co"
   }
 }
 ```
