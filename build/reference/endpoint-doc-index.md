@@ -8,7 +8,7 @@ grouped by country or topic. Use it when you have a raw URL fragment (e.g. `v2/c
 
 If the search bar didn't find your endpoint, this page lists every API path along with whitespace-tokenized aliases so it shows up regardless of how you typed the URL.
 
-_Last regenerated: 2026-12-10T20:11:47.379Z_
+_Last regenerated: 2026-12-10T20:51:58.922Z_
 
 ## Argentina
 

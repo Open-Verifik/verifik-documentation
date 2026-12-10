@@ -13,6 +13,7 @@ import {
 	ShieldCheck,
 	Sparkles,
 	X,
+	Zap,
 } from "lucide-react";
 import { useVerifikAuth } from "@site/src/context/VerifikAuthContext";
 import styles from "./styles.module.css";
@@ -554,7 +555,7 @@ export function VerifikAuthBar({ compact = false, className = "" }) {
 			) : null}
 
 			<div className={styles.barNotice}>
-				<AlertTriangle size={13} aria-hidden="true" />
+				<Zap size={13} aria-hidden="true" />
 				<span>{t.liveWarning}</span>
 			</div>
 		</div>
@@ -729,9 +730,16 @@ export default function VerifikConnectModal() {
 		>
 			<div className={styles.modalShell}>
 				<div className={styles.modalHeader}>
-					<div>
-						<h2 className={styles.modalTitle}>{t.modalTitle}</h2>
-						<p className={styles.modalSubtitle}>{t.modalSubtitle}</p>
+					<div className={styles.modalHeaderBrand}>
+						<span className={styles.brandMark} aria-hidden="true">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+								<path d="M4 6l8 14L20 6" />
+							</svg>
+						</span>
+						<div>
+							<h2 className={styles.modalTitle}>{t.modalTitle}</h2>
+							<p className={styles.modalSubtitle}>{t.modalSubtitle}</p>
+						</div>
 					</div>
 					<button
 						type="button"
@@ -973,7 +981,7 @@ export default function VerifikConnectModal() {
 				</div>
 
 				<div className={styles.modalFooter}>
-					<AlertTriangle size={13} aria-hidden="true" />
+					<Zap size={13} aria-hidden="true" />
 					<span>{t.liveWarning}</span>
 				</div>
 			</div>
