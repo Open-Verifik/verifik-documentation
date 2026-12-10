@@ -149,6 +149,32 @@
 	border-color: var(--verifik-brand, #2563eb);
 }
 
+.maskedTokenInput {
+	-webkit-text-security: disc;
+	text-security: disc;
+}
+
+.applyTokenBtn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.36rem 0.62rem;
+	flex-shrink: 0;
+	border-radius: var(--verifik-radius-sm, 6px);
+	border: 1px solid transparent;
+	background: var(--verifik-brand, #2563eb);
+	color: #ffffff;
+	font-size: 0.75rem;
+	font-weight: 650;
+	line-height: 1.2;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.applyTokenBtn:hover {
+	background: var(--verifik-brand-dark, #1d4ed8);
+}
+
 .iconBtn {
 	display: inline-flex;
 	align-items: center;
