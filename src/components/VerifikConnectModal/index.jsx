@@ -88,6 +88,7 @@ const I18N = {
 		barConnectBtn: "Connect ai.verifik.co",
 		barSignInBtn: "Sign in",
 		barPastePlaceholder: "Or paste VERIFIK_TOKEN (Bearer JWT)…",
+		applyTokenBtn: "Use",
 		genericNetworkError: "Could not reach api.verifik.co. Check your connection or try Connect with ai.verifik.co.",
 		missingTokenResponse: "Verification succeeded, but no access token was returned.",
 	},
@@ -136,6 +137,7 @@ const I18N = {
 		barConnectBtn: "Conectar ai.verifik.co",
 		barSignInBtn: "Iniciar sesión",
 		barPastePlaceholder: "O pega VERIFIK_TOKEN (Bearer JWT)…",
+		applyTokenBtn: "Usar",
 		genericNetworkError: "No se pudo conectar con api.verifik.co. Verifica tu red o usa Conectar con ai.verifik.co.",
 		missingTokenResponse: "La verificación se completó, pero no se devolvió ningún token.",
 	},
@@ -184,6 +186,7 @@ const I18N = {
 		barConnectBtn: "Connecter ai.verifik.co",
 		barSignInBtn: "Se connecter",
 		barPastePlaceholder: "Ou collez VERIFIK_TOKEN (Bearer JWT)…",
+		applyTokenBtn: "Utiliser",
 		genericNetworkError: "Impossible de joindre api.verifik.co. Vérifiez votre connexion ou utilisez ai.verifik.co.",
 		missingTokenResponse: "Vérification réussie, mais aucun jeton d'accès n'a été retourné.",
 	},
@@ -232,6 +235,7 @@ const I18N = {
 		barConnectBtn: "Conectar ai.verifik.co",
 		barSignInBtn: "Entrar",
 		barPastePlaceholder: "Ou cole VERIFIK_TOKEN (Bearer JWT)…",
+		applyTokenBtn: "Usar",
 		genericNetworkError: "Não foi possível acessar api.verifik.co. Verifique sua rede ou use ai.verifik.co.",
 		missingTokenResponse: "Verificação concluída, mas nenhum token de acesso foi retornado.",
 	},
@@ -280,6 +284,7 @@ const I18N = {
 		barConnectBtn: "ai.verifik.co 연결",
 		barSignInBtn: "로그인",
 		barPastePlaceholder: "또는 VERIFIK_TOKEN (Bearer JWT) 붙여넣기…",
+		applyTokenBtn: "적용",
 		genericNetworkError: "api.verifik.co에 연결할 수 없습니다. 네트워크를 확인하거나 ai.verifik.co로 연결하세요.",
 		missingTokenResponse: "인증에 성공했지만 액세스 토큰이 반환되지 않았습니다.",
 	},
@@ -328,6 +333,7 @@ const I18N = {
 		barConnectBtn: "ai.verifik.co 接続",
 		barSignInBtn: "サインイン",
 		barPastePlaceholder: "または VERIFIK_TOKEN (Bearer JWT) を貼り付け…",
+		applyTokenBtn: "適用",
 		genericNetworkError: "api.verifik.co に接続できませんでした。ネットワークを確認するか ai.verifik.co で接続してください。",
 		missingTokenResponse: "確認は成功しましたが、アクセストークンが返されませんでした。",
 	},
@@ -376,6 +382,7 @@ const I18N = {
 		barConnectBtn: "连接 ai.verifik.co",
 		barSignInBtn: "登录",
 		barPastePlaceholder: "或直接粘贴 VERIFIK_TOKEN (Bearer JWT)…",
+		applyTokenBtn: "使用",
 		genericNetworkError: "无法连接 api.verifik.co，请检查网络或使用 ai.verifik.co 连接。",
 		missingTokenResponse: "验证成功，但未返回访问令牌。",
 	},
@@ -401,7 +408,6 @@ export function VerifikAuthBar({ compact = false, className = "" }) {
 	const t = useMemo(() => getStrings(locale), [locale]);
 
 	const {
-		token,
 		email,
 		authSource,
 		isConnected,
@@ -414,6 +420,23 @@ export function VerifikAuthBar({ compact = false, className = "" }) {
 	} = useVerifikAuth();
 
 	const [showToken, setShowToken] = useState(false);
+	const [draftToken, setDraftToken] = useState("");
+
+	const handleDisconnect = useCallback(() => {
+		setDraftToken("");
+		disconnect();
+	}, [disconnect]);
+
+	const handleInlineApply = useCallback(
+		(e) => {
+			e?.preventDefault?.();
+			const trimmed = draftToken.trim();
+			if (!trimmed) return;
+			setManualToken(trimmed);
+			setDraftToken("");
+		},
+		[draftToken, setManualToken],
+	);
 
 	const resolvedError =
 		connectError === "popup-blocked"
@@ -446,7 +469,7 @@ export function VerifikAuthBar({ compact = false, className = "" }) {
 					<button
 						type="button"
 						className={styles.disconnectBtn}
-						onClick={disconnect}
+						onClick={handleDisconnect}
 					>
 						<LogOut size={13} aria-hidden="true" />
 						<span>{t.disconnectBtn}</span>
@@ -479,17 +502,29 @@ export function VerifikAuthBar({ compact = false, className = "" }) {
 					</button>
 				</div>
 
-				<div className={styles.inlineTokenWrap}>
+				<form className={styles.inlineTokenWrap} onSubmit={handleInlineApply} autoComplete="off">
 					<input
-						type={showToken ? "text" : "password"}
-						className={styles.inlineTokenInput}
-						value={token}
-						onChange={(e) => setManualToken(e.target.value)}
+						type="text"
+						name="verifik-bearer-jwt-inline"
+						className={`${styles.inlineTokenInput} ${!showToken && draftToken ? styles.maskedTokenInput : ""}`}
+						value={draftToken}
+						onChange={(e) => setDraftToken(e.target.value)}
 						placeholder={t.barPastePlaceholder}
 						autoComplete="off"
+						autoCorrect="off"
+						autoCapitalize="off"
 						spellCheck={false}
+						data-1p-ignore="true"
+						data-lpignore="true"
+						data-bwignore="true"
+						data-form-type="other"
 						aria-label={t.tokenLabel}
 					/>
+					{draftToken.trim() ? (
+						<button type="submit" className={styles.applyTokenBtn}>
+							{t.applyTokenBtn}
+						</button>
+					) : null}
 					<button
 						type="button"
 						className={styles.iconBtn}
@@ -508,7 +543,7 @@ export function VerifikAuthBar({ compact = false, className = "" }) {
 					>
 						<KeyRound size={14} aria-hidden="true" />
 					</a>
-				</div>
+				</form>
 			</div>
 
 			{resolvedError ? (
@@ -891,13 +926,20 @@ export default function VerifikConnectModal() {
 								<div className={styles.inputWithIcon}>
 									<input
 										id="verifik-manual-jwt"
-										type={showManual ? "text" : "password"}
-										className={styles.input}
+										type="text"
+										name="verifik-bearer-jwt-modal"
+										className={`${styles.input} ${!showManual && manualInput ? styles.maskedTokenInput : ""}`}
 										value={manualInput}
 										onChange={(e) => setManualInput(e.target.value)}
 										placeholder={t.tokenPlaceholder}
 										autoComplete="off"
+										autoCorrect="off"
+										autoCapitalize="off"
 										spellCheck={false}
+										data-1p-ignore="true"
+										data-lpignore="true"
+										data-bwignore="true"
+										data-form-type="other"
 									/>
 									<button
 										type="button"
