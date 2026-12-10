@@ -1,30 +1,21 @@
 ---
 id: authentication
 title: Authentication
-description: Verifik offers solutions via API's that are accessible with a token using JWT
+description: Authenticate with Verifik REST APIs using JWT Bearer tokens obtained via Email OTP, Phone OTP, or Smart-Agent Settings.
 slug: /authentication/authentication
 ---
 
 # Authentication
 
-Verifik offers solutions via API's that are accessible with **a token using JWT.**
+Verifik APIs authenticate requests using **JSON Web Tokens (JWT)** passed in the `Authorization: Bearer <VERIFIK_TOKEN>` header.
 
-JSON Web Tokens are an open, industry standard [RFC 7519](https://tools.ietf.org/html/rfc7519) method for representing claims securely between two parties.
+JSON Web Tokens follow the open [RFC 7519](https://tools.ietf.org/html/rfc7519) standard for representing claims securely between two parties. You can decode and inspect token claims at [JWT.IO](https://jwt.io).
 
-> [JWT.IO ](https://jwt.io)allows you to decode & verify the token we provide to you.
-
-Since we offer solutions of password less logins, our token generation uses the same technology we sell to you as our customer, for that reason we only generate tokens that are valid for certain time that can be obtained via email / phone **one-time passwords (OTPs).**
+Because Verifik uses passwordless authentication, API tokens can either be created directly in [Smart-Agent → Settings → API Keys](https://ai.verifik.co/settings/api-key) or requested programmatically via Email or Phone **one-time passwords (OTPs)**.
 
 ## Authentication Methods
 
-### API KEY ACCESS VIA EMAIL
-Request your token via Email OTP's.
-
-### API KEY ACCESS VIA PHONE
-Request your token via Phone OTP's.
-
-### RENEW YOUR API ACCESS TOKEN
-Renew your token before it expires.
-
-### CREATE A NEW API ACCESS TOKEN & REVOKE PREVIOUS TOKENS
-For security reasons, you should always renew and revoke tokens.
+- **[API Key Access via Email](/authentication/api-key-access-via-email)** — Request and confirm an Email OTP to receive a JWT access token.
+- **[API Key Access via Phone](/authentication/api-key-access-via-phone)** — Request and confirm an SMS/WhatsApp Phone OTP to receive a JWT access token.
+- **[Renew your token (JWT)](/authentication/renew-your-token-jwt)** — Refresh an active token before its 30-day expiration.
+- **[Create new token & revoke previous tokens](/authentication/create-new-token-and-revoke-previous-tokens)** — Rotate credentials immediately and invalidate all previously issued tokens.

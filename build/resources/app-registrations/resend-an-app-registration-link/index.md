@@ -54,10 +54,10 @@ Mint a new hosted SmartEnroll continuation URL for an existing, incomplete App R
   "data": {
     "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
     "link": "https://access.verifik.co/sign-up/6266193db77ccc8111730c90?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-    "firstName": "Robert",
-    "lastName": "Sánchez",
-    "fullName": "Robert Sánchez",
-    "email": "robert_196@verifik.co",
+    "firstName": "Alex",
+    "lastName": "Rivera",
+    "fullName": "Alex Rivera",
+    "email": "alex.rivera@example.com",
     "step": "signUpForm",
     "steps": {
       "signUpForm": "mandatory",
@@ -81,7 +81,7 @@ Mint a new hosted SmartEnroll continuation URL for an existing, incomplete App R
 ```json
 {
   "sent": true,
-  "email": "robert_196@verifik.co",
+  "email": "alex.rivera@example.com",
   "mailgunId": "<message-id>"
 }
 ```

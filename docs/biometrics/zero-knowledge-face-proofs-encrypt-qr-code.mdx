@@ -32,7 +32,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{ name: "metadata", type: "object", required: true, description: "Private string key-value map encrypted into the HumanID." },
 		{ name: "faceBase64", type: "string", required: true, example: "<base64_image>", description: "Base64-encoded facial image." },
 		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "ANDROID", "IOS"], example: "DESKTOP", description: "Capture operating system (`DESKTOP`, `ANDROID`, `IOS`)." },
-		{ name: "identifier", type: "string", required: true, example: "random", description: "Unique alphanumeric identifier (no spaces or special characters)." },
+		{ name: "identifier", type: "string", required: true, example: "usr88421", description: "Unique alphanumeric identifier (no spaces or special characters)." },
 		{ name: "requireLiveness", type: "boolean", required: true, default: false, description: "Require a live face when decrypting later." },
 		{ name: "livenessDetectionPriorCreation", type: "boolean", required: false, description: "Require a live face during HumanID creation." },
 		{ name: "tolerance", type: "string", required: false, default: "HARDENED", enum: ["SOFT", "REGULAR", "HARDENED", "REGULAR_HARD", "REGULAR_SOFT"], description: "Liveness anti-spoof strictness." },
@@ -43,9 +43,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		faceBase64: "<base64_image>",
 		tolerance: "HARDENED",
 		os: "DESKTOP",
-		identifier: "random",
-		publicData: { a: "1", b: "2" },
-		metadata: { c: "3" },
+		identifier: "usr88421",
+		publicData: {
+			role: "verified_member",
+			country: "CO",
+		},
+		metadata: {
+			documentNumber: "1020304050",
+		},
 		requireLiveness: false,
 	}}
 	responses={[
@@ -58,11 +63,11 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 				data: {
 					humanIDQR: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAI...",
 					ipfs: {
-						url: "https://blush-selective-earwig-920.mypinata.cloud/ipfs/bafkreih4rrrtpqszm66srlxnbesbwt2sxks2hpqaoovrmgz4vwsvtdtfta",
+						url: "https://ipfs.verifik.co/ipfs/bafkreih4rrrtpqszm66srlxnbesbwt2sxks2hpqaoovrmgz4vwsvtdtfta",
 						IpfsHash: "bafkreih4rrrtpqszm66srlxnbesbwt2sxks2hpqaoovrmgz4vwsvtdtfta",
 						PinSize: 14231,
 						pinned: true,
-						metadata: ["a", "b"],
+						metadata: ["role", "country"],
 					},
 				},
 				credits: { amount: -0.84, status: "approved", product: "humanAuthn" },

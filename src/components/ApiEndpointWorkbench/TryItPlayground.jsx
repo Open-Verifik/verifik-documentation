@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import {
-	AlertTriangle,
 	Check,
 	Copy,
 	Play,
@@ -10,6 +9,8 @@ import {
 	X,
 	Zap,
 } from "lucide-react";
+import { useVerifikAuth } from "@site/src/context/VerifikAuthContext";
+import { VerifikAuthBar } from "@site/src/components/VerifikConnectModal";
 import { buildRequestUrl, generateCodeSnippet, getWorkbenchStrings } from "./SchemaTree";
 import styles from "./styles.module.css";
 
@@ -130,8 +131,8 @@ export default function TryItPlayground({
 	const [editorMode, setEditorMode] = useState("form"); // "form" | "json"
 	const [snippetLang, setSnippetLang] = useState("curl");
 
-	// Strictly React state only — NEVER persisted to localStorage/sessionStorage
-	const [liveToken, setLiveToken] = useState("");
+	// Shared in-memory JWT across all TryItPlayground modals & /demos/ (NEVER localStorage/sessionStorage)
+	const { token: liveToken = "" } = useVerifikAuth();
 
 	const [pathValues, setPathValues] = useState(() => buildInitialObject(safePathParams, sampleParams));
 	const [queryValues, setQueryValues] = useState(() => buildInitialObject(safeQueryParams, sampleQuery));
@@ -435,15 +436,19 @@ export default function TryItPlayground({
 		if (isBool) {
 			return (
 				<label key={`${group}-${param.name}-${idx}`} className={styles.boolToggleRow}>
-					<div>
+					<div className={styles.boolInfo}>
 						<div className={styles.fieldLabel}>
 							<span>{param.name}</span>
+							<span className={styles.paramType}>boolean</span>
 							{param.required === true && (
-								<span className={`${styles.reqPill} ${styles.reqRequired}`}>{strings.requiredShort}</span>
+								<span className={`${styles.reqPill} ${styles.reqRequired}`}>{strings.required}</span>
+							)}
+							{param.required === "conditional" && (
+								<span className={`${styles.reqPill} ${styles.reqConditional}`}>{strings.conditional}</span>
 							)}
 						</div>
 						{param.description && (
-							<div className={styles.fieldHint}>{param.description.replace(/[*`]/g, "").slice(0, 110)}</div>
+							<div className={styles.fieldHint}>{param.description.replace(/[*`]/g, "").slice(0, 140)}</div>
 						)}
 					</div>
 					<input
@@ -455,6 +460,15 @@ export default function TryItPlayground({
 				</label>
 			);
 		}
+
+		const complexText = isComplex
+			? typeof val === "string"
+				? val
+				: val !== undefined
+					? JSON.stringify(val, null, 2)
+					: ""
+			: "";
+		const complexRows = isComplex ? Math.min(12, Math.max(4, complexText.split("\n").length + 1)) : 4;
 
 		return (
 			<div key={`${group}-${param.name}-${idx}`} className={styles.fieldGroup}>
@@ -488,9 +502,10 @@ export default function TryItPlayground({
 				) : isComplex ? (
 					<textarea
 						id={`wb-field-${group}-${param.name}`}
-						className={styles.textInput}
-						rows={3}
-						value={typeof val === "string" ? val : val !== undefined ? JSON.stringify(val, null, 2) : ""}
+						className={`${styles.textInput} ${styles.objectTextarea}`}
+						rows={complexRows}
+						spellCheck={false}
+						value={complexText}
 						onChange={(e) => {
 							const txt = e.target.value;
 							try {
@@ -596,27 +611,8 @@ export default function TryItPlayground({
 					</button>
 				</div>
 
-				{/* Live Mode Token Bar (In-Memory Only) */}
-				{execMode === "live" && (
-					<div className={styles.liveBanner}>
-						<div className={styles.tokenInputWrap}>
-							<input
-								type="password"
-								className={styles.tokenInput}
-								value={liveToken}
-								onChange={(e) => setLiveToken(e.target.value)}
-								placeholder={strings.tokenPlaceholder}
-								autoComplete="off"
-								spellCheck={false}
-								aria-label={strings.tokenAria}
-							/>
-						</div>
-						<span className={styles.liveWarningText}>
-							<AlertTriangle size={14} aria-hidden="true" />
-							<span>{strings.liveApiNotice}</span>
-						</span>
-					</div>
-				)}
+				{/* Live Mode Shared Auth Bar (In-Memory Only: ai.verifik.co / Email OTP / Direct JWT) */}
+				{execMode === "live" && <VerifikAuthBar compact={true} />}
 
 				{/* Modal Body */}
 				<div className={styles.dialogBody}>

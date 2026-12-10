@@ -61,13 +61,13 @@ curl -fsSL https://docs.verifik.co/skill.md -o ~/.agents/skills/verifik/SKILL.md
 
 ## 机器可读文档端点
 
-| Artifact | URL |
+| 机器可读产物 | URL |
 | :--- | :--- |
-| **Root Agent Skill** | [`https://docs.verifik.co/skill.md`](https://docs.verifik.co/skill.md) |
-| **Documentation Index** | [`https://docs.verifik.co/llms.txt`](https://docs.verifik.co/llms.txt) |
-| **Complete Core Bundle** | [`https://docs.verifik.co/llms-full.txt`](https://docs.verifik.co/llms-full.txt) |
-| **Compact Endpoint Index** | [`https://docs.verifik.co/llms-api.txt`](https://docs.verifik.co/llms-api.txt) |
-| **OpenAPI 3.1.0 Spec** | [`https://docs.verifik.co/openapi.json`](https://docs.verifik.co/openapi.json) |
+| **根代理技能** | [`https://docs.verifik.co/skill.md`](https://docs.verifik.co/skill.md) |
+| **文档索引** | [`https://docs.verifik.co/llms.txt`](https://docs.verifik.co/llms.txt) |
+| **核心指南完整合集** | [`https://docs.verifik.co/llms-full.txt`](https://docs.verifik.co/llms-full.txt) |
+| **精简接口索引** | [`https://docs.verifik.co/llms-api.txt`](https://docs.verifik.co/llms-api.txt) |
+| **OpenAPI 3.1.0 规范** | [`https://docs.verifik.co/openapi.json`](https://docs.verifik.co/openapi.json) |
 
 ## 下一步
 

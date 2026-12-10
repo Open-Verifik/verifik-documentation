@@ -13,6 +13,7 @@ keywords:
 ---
 
 import { Card } from "@site/src/components/Card";
+import LiveDemosRunner from "@site/src/components/LiveDemosRunner";
 import DocumentLivenessSimulator from "@site/src/components/DocumentLivenessSimulator";
 import SmartCheckCatalog from "@site/src/components/SmartCheckCatalog";
 import {
@@ -25,11 +26,15 @@ import {
 
 # Interactive Demos & Simulators
 
-Test Verifik's verification logic, calibration thresholds, and certified JSON payloads right in the browser before writing a single line of integration code.
+Run **real API requests** against Verifik right from your browser—connect your `ai.verifik.co` session once (or try the free no-token Colombia ID preview), test Document Liveness thresholds in simulated or live mode, and inspect certified JSON responses before writing integration code.
 
-## Document Liveness Calibration Lab
+<LiveDemosRunner />
 
-Toggle individual anti-spoofing pipelines, test how `SOFT` (`0.35`), `REGULAR` (`0.50`), and `HARD` (`0.70`) thresholds respond to screen replays, photocopies, and swapped portraits, and inspect the AI forensic analysis payload.
+---
+
+## Document Liveness Calibration Lab (Simulated & Live)
+
+Switch between **Simulated Lab (0 credits)** to explore `SOFT` (`0.35`), `REGULAR` (`0.50`), and `HARD` (`0.70`) thresholds against common attacks, or **Live API (Real Check)** to upload an ID card photo and run a real `POST /v2/document-liveness` check with AI forensic analysis.
 
 <DocumentLivenessSimulator />
 

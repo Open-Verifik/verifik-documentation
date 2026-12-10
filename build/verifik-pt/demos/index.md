@@ -3,11 +3,13 @@
 > Experimente os limiares de calibração do Verifik Document Liveness, explore a cobertura por país do SmartCheck e conheça os fluxos hospedados SmartEnroll, SmartAccess e SmartReports.
 > Canonical docs: https://docs.verifik.co/verifik-pt/demos/
 
-Teste a lógica de verificação da Verifik, os limiares de calibração e os payloads JSON certificados diretamente no navegador antes de escrever uma única linha de código.
+Execute **chamadas reais à API da Verifik** diretamente no navegador: conecte sua sessão `ai.verifik.co` uma vez (ou teste gratuitamente a prévia mascarada de ID Colômbia sem token), calibre Document Liveness em modo simulado ou ao vivo e inspecione respostas JSON certificadas.
 
-## Laboratório de calibração Document Liveness
+---
 
-Ative pipelines antifraude individualmente, veja como os limiares `SOFT` (`0.35`), `REGULAR` (`0.50`) e `HARD` (`0.70`) reagem a fotos de telas, fotocópias e retratos substituídos, e inspecione a análise forense por IA.
+## Laboratório de calibração Document Liveness (Simulado e Ao Vivo)
+
+Alterne entre **Lab Simulado (0 créditos)** para explorar os limiares `SOFT` (`0.35`), `REGULAR` (`0.50`) e `HARD` (`0.70`) ou **API ao Vivo (Teste Real)** para enviar a foto de um documento e rodar `POST /v2/document-liveness` com análise forense por IA.
 
 > **TIP: Experimente alternar cenários e limiares**
 Selecione **Printed Photocopy** (`0.421`) ou **Swapped Portrait** (`0.612`) acima e alterne sua calibração entre `SOFT`, `REGULAR` e `HARD` para observar como o motor de decisão da Verifik muda `isLive` e atualiza `forensicAnalysis.recommendation` em tempo real.

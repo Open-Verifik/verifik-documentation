@@ -3,11 +3,13 @@
 > Experimenta con los umbrales de calibración de Vivacidad de Documentos de Verifik, explora la cobertura de SmartCheck y prueba flujos de SmartEnroll, SmartAccess y SmartReports.
 > Canonical docs: https://docs.verifik.co/verifik-es/demos/
 
-Prueba la lógica de verificación de Verifik, los umbrales de calibración y las respuestas JSON certificadas directamente en el navegador antes de escribir una sola línea de código.
+Ejecuta **solicitudes reales a la API de Verifik** directamente desde tu navegador: conecta tu sesión de `ai.verifik.co` una sola vez (o prueba gratis la consulta enmascarada de Cédula Colombia sin token), calibra Vivacidad de Documentos en modo simulado o real e inspecciona respuestas JSON certificadas.
 
-## Laboratorio de Calibración de Vivacidad de Documentos
+---
 
-Activa o desactiva pipelines individuales de antisuplantación, evalúa cómo responden los umbrales `SOFT` (`0.35`), `REGULAR` (`0.50`) y `HARD` (`0.70`) ante fotos de pantalla, fotocopias y retratos sustituidos, e inspecciona el informe forense IA.
+## Laboratorio de Calibración de Vivacidad de Documentos (Simulado y Real)
+
+Alterna entre **Laboratorio Simulado (0 créditos)** para evaluar los umbrales `SOFT` (`0.35`), `REGULAR` (`0.50`) y `HARD` (`0.70`) o **API en Vivo (Verificación Real)** para subir la foto de un documento y ejecutar `POST /v2/document-liveness` con análisis forense IA.
 
 > **TIP: Prueba cambiar escenarios y umbrales**
 Selecciona **Printed Photocopy** (`0.421`) o **Swapped Portrait** (`0.612`) arriba y cambia su calibración entre `SOFT`, `REGULAR` y `HARD` para ver cómo el motor de Verifik actualiza `isLive` y `forensicAnalysis.recommendation` en tiempo real.

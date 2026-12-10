@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v2/pa/health-worker`
 
-*(Also available via alias https://api.verifik.co/v2/pa/medical-professional)*
+Verify Panamanian physicians, specialists, dentists, nurses, pharmacists, and medical technologists by Cédula or full name against official Ministry of Health (MINSA) registries. Also available via alias GET /v2/pa/medical-professional.
 
 ### Headers
 

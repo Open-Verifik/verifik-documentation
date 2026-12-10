@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v2/cl/health-worker`
 
-*(Also available via alias https://api.verifik.co/v2/cl/medical-professional)*
+Verify Chilean physicians, surgeons, dentists, nurses, midwives, medical technologists, and specialists by RUT or full name against the official National Registry of Individual Health Providers (RNPI). Also available via alias GET /v2/cl/medical-professional.
 
 ### Headers
 

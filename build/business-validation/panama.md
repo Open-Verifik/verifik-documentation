@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v2/pa/company`
 
-Query Panama’s RUC (*Registro Único de Contribuyente*) registry. Send documentType (RUC), the company documentNumber, and the dv (verification digit). Typical uses include KYB, vendor onboarding, and compliance reviews when you need legal name, status, representatives, and key commercial fields in one HTTPS response.
+Query Panama’s RUC (Registro Único de Contribuyente) registry with documentType=RUC, documentNumber, and dv (verification digit) to retrieve legal name, status, representatives, and commercial registration fields for KYB.
 
 ### Headers
 

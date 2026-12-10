@@ -13,6 +13,7 @@ keywords:
 ---
 
 import { Card } from "@site/src/components/Card";
+import LiveDemosRunner from "@site/src/components/LiveDemosRunner";
 import DocumentLivenessSimulator from "@site/src/components/DocumentLivenessSimulator";
 import SmartCheckCatalog from "@site/src/components/SmartCheckCatalog";
 import {
@@ -25,11 +26,15 @@ import {
 
 # Demos interativas e simuladores
 
-Teste a lógica de verificação da Verifik, os limiares de calibração e os payloads JSON certificados diretamente no navegador antes de escrever uma única linha de código.
+Execute **chamadas reais à API da Verifik** diretamente no navegador: conecte sua sessão `ai.verifik.co` uma vez (ou teste gratuitamente a prévia mascarada de ID Colômbia sem token), calibre Document Liveness em modo simulado ou ao vivo e inspecione respostas JSON certificadas.
 
-## Laboratório de calibração Document Liveness
+<LiveDemosRunner />
 
-Ative pipelines antifraude individualmente, veja como os limiares `SOFT` (`0.35`), `REGULAR` (`0.50`) e `HARD` (`0.70`) reagem a fotos de telas, fotocópias e retratos substituídos, e inspecione a análise forense por IA.
+---
+
+## Laboratório de calibração Document Liveness (Simulado e Ao Vivo)
+
+Alterne entre **Lab Simulado (0 créditos)** para explorar os limiares `SOFT` (`0.35`), `REGULAR` (`0.50`) e `HARD` (`0.70`) ou **API ao Vivo (Teste Real)** para enviar a foto de um documento e rodar `POST /v2/document-liveness` com análise forense por IA.
 
 <DocumentLivenessSimulator />
 

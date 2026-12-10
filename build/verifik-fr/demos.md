@@ -3,11 +3,13 @@
 > Testez les seuils de calibration Verifik Document Liveness, explorez la couverture pays SmartCheck et découvrez les parcours hébergés SmartEnroll, SmartAccess et SmartReports.
 > Canonical docs: https://docs.verifik.co/verifik-fr/demos/
 
-Expérimentez la logique de vérification Verifik, les seuils de calibration et les payloads JSON certifiés directement dans le navigateur avant d'écrire une seule ligne de code.
+Exécutez de **vraies requêtes API Verifik** directement depuis votre navigateur : connectez votre session `ai.verifik.co` une seule fois (ou essayez gratuitement l'aperçu masqué Cédula Colombie sans jeton), testez Document Liveness en mode simulé ou réel et inspectez les réponses JSON certifiées.
 
-## Laboratoire de calibration Document Liveness
+---
 
-Activez individuellement les 4 pipelines anti-usurpation, observez comment les seuils `SOFT` (`0.35`), `REGULAR` (`0.50`) et `HARD` (`0.70`) réagissent aux relectures d'écran, photocopies et substitutions de portrait, et inspectez le rapport forensique IA.
+## Laboratoire de calibration Document Liveness (Simulé et Direct)
+
+Basculez entre **Labo simulé (0 crédit)** pour tester les seuils `SOFT` (`0.35`), `REGULAR` (`0.50`) et `HARD` (`0.70`), ou **API en direct (Test réel)** pour importer la photo d'une pièce d'identité et lancer `POST /v2/document-liveness` avec rapport forensique IA.
 
 > **TIP: Essayez de changer de scénario et de seuil**
 Sélectionnez **Printed Photocopy** (`0.421`) ou **Swapped Portrait** (`0.612`) ci-dessus, puis basculez sa calibration entre `SOFT`, `REGULAR` et `HARD` pour voir le moteur de décision Verifik basculer `isLive` et actualiser `forensicAnalysis.recommendation` en temps réel.

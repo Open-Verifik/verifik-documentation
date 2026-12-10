@@ -28,11 +28,11 @@ Create a Zero-Knowledge HumanID verifiable credential by encrypting private meta
 | `metadata` | `object` | Yes | — | Private key-value map (string values only) encrypted into the HumanID. |
 | `faceBase64` | `string` | Yes | — | Base64-encoded facial image of the owner. Example: `<base64_image>`. |
 | `os` | `string` | Yes | — | Capture operating system (`DESKTOP`, `ANDROID`, `IOS`). Values: `DESKTOP`, `ANDROID`, `IOS`. |
-| `identifier` | `string` | Yes | — | Unique alphanumeric identifier (no spaces or special characters). Example: `randomid`. |
+| `identifier` | `string` | Yes | — | Unique alphanumeric identifier (no spaces or special characters). Example: `usr88421`. |
 | `requireLiveness` | `boolean` | Yes | `false` | Require a live face when decrypting this HumanID later. |
 | `livenessDetectionPriorCreation` | `boolean` | No | — | Require a live face check during HumanID creation. |
 | `tolerance` | `string` | No | `HARDENED` | Liveness anti-spoof strictness. Defaults to `HARDENED` when `requireLiveness` is `true`. Values: `SOFT`, `REGULAR`, `HARDENED`, `REGULAR_HARD`, `REGULAR_SOFT`. |
-| `password` | `string` | No | — | Optional password layer for additional security. Example: `1234`. |
+| `password` | `string` | No | — | Optional password layer for additional security. Example: `StrongPass#2026`. |
 | `referenceFaceBase64` | `string` | No | — | Optional reference face image. |
 | `verifierKey` | `string` | No | — | Optional verifier key. |
 | `storageProvider` | `string` | No | `ipfs` | Store in IPFS (`ipfs`) or return without Verifik persistence (`none`). Values: `ipfs`, `none`. |
@@ -44,17 +44,17 @@ Create a Zero-Knowledge HumanID verifiable credential by encrypting private meta
   "faceBase64": "<base64_image>",
   "requireLiveness": false,
   "tolerance": "HARDENED",
-  "password": "1234",
+  "password": "StrongPass#2026",
   "os": "DESKTOP",
-  "identifier": "randomid",
+  "identifier": "usr88421",
   "publicData": {
-    "a": "1",
-    "b": "2",
-    "vida": "true"
+    "role": "verified_member",
+    "country": "CO",
+    "kycTier": "level_2"
   },
   "metadata": {
-    "secretA": "3",
-    "secretB": "sijfoidjfijdifj"
+    "documentNumber": "1020304050",
+    "recoveryPhrase": "example-encrypted-payload"
   }
 }
 ```
@@ -70,14 +70,14 @@ Encrypted HumanID token, IPFS pinning metadata, and credit usage record.
   "data": {
     "humanID": "A39T6XGv2ld+/lwCeB11tcXKFUE2+4LkYwr2BfVwko8OvAqFCavD2S5o62IsxIH8...",
     "ipfs": {
-      "url": "https://blush-selective-earwig-920.mypinata.cloud/ipfs/bafkreibu6ouy66tv7mmqbf4rxjd2tywdhfad2vri2sk562bltuz663imwu",
+      "url": "https://ipfs.verifik.co/ipfs/bafkreibu6ouy66tv7mmqbf4rxjd2tywdhfad2vri2sk562bltuz663imwu",
       "IpfsHash": "bafkreibu6ouy66tv7mmqbf4rxjd2tywdhfad2vri2sk562bltuz663imwu",
       "PinSize": 965,
       "pinned": true,
       "metadata": [
-        "a",
-        "b",
-        "vida"
+        "role",
+        "country",
+        "kycTier"
       ]
     }
   },

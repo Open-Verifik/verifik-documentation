@@ -16,7 +16,7 @@ Verifik 的架构设计让你无需被臃肿的专有 SDK 锁定。可在 **托�
 
 ## 集成方式对比矩阵
 
-| Integration Method | Best For | Key Docs |
+| 集成方式 | 适用场景 | 核心文档 |
 | :--- | :--- | :--- |
 | **Hosted Web Redirect / Iframe** | SmartEnroll KYC & SmartAccess login | [SmartEnroll](/verifik-zh/smartenroll/), [SmartAccess](/verifik-zh/smartaccess/) |
 | **Self-Hosted REST APIs** | 240+ documented country endpoints (ID, KYB, vehicle, background) plus liveness | [API Reference](/verifik-zh/api-reference/overview/) |
@@ -26,7 +26,7 @@ Verifik 的架构设计让你无需被臃肿的专有 SDK 锁定。可在 **托�
 
 ---
 
-## 1. Hosted Web Flows (Redirect & Iframe)
+## 1. 托管 Web 流程（重定向与 Iframe）
 
 ```html
 <iframe
@@ -39,7 +39,7 @@ Verifik 的架构设计让你无需被臃肿的专有 SDK 锁定。可在 **托�
 
 ---
 
-## 2. Self-Hosted REST APIs (`https://api.verifik.co`)
+## 2. 自托管 REST API (`https://api.verifik.co`)
 
 <Tabs>
   <TabItem value="node" label="Node.js (fetch)" default>
@@ -83,7 +83,7 @@ resp, _ := (&http.Client{Timeout: 25 * time.Second}).Do(req)
 
 ---
 
-## 3. SmartAccess OIDC & Passkeys
+## 3. SmartAccess OIDC 与通行密钥
 
 <div className="row" style={{ rowGap: "1rem", marginTop: "1rem", marginBottom: "1.5rem" }}>
   <div className="col col--6">
@@ -96,7 +96,7 @@ resp, _ := (&http.Client{Timeout: 25 * time.Second}).Do(req)
 
 ---
 
-## 4. AI Agents & `@verifik/mcp`
+## 4. AI 代理与 `@verifik/mcp`
 
 ```bash
 claude mcp add --transport http verifik https://mcp.verifik.co/mcp \

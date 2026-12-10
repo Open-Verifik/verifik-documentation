@@ -1,12 +1,19 @@
 # API Key Access via Email
 
 > Request and confirm an email OTP to obtain your JWT access token
-
 > Canonical docs: https://docs.verifik.co/authentication/api-key-access-via-email/
+
+Obtain a Verifik JWT access token programmatically in two steps: request a one-time password (OTP) to your registered account email, then confirm the OTP to receive your `accessToken`.
+
+> **TIP: Faster option via dashboard**
+Already signed in to Smart-Agent? You can create or copy an API token directly under [**Settings → API Keys**](https://ai.verifik.co/settings/api-key).
+
+## Step 1: Request an Email OTP
+
 ### Endpoint
 
 ```
-https://api.verifik.co/v2/projects/email-login
+POST https://api.verifik.co/v2/projects/email-login
 ```
 
 Request an OTP to be sent to a registered client email.
@@ -24,6 +31,13 @@ Request an OTP to be sent to a registered client email.
 | `email` | string | Yes | Client email to receive the OTP. |
 
 ### Request
+
+#### cURL
+
+```bash
+curl -X POST "https://api.verifik.co/v2/projects/email-login?email=user@example.com" \
+  -H "Accept: application/json"
+```
 
 #### Node.js
 
@@ -103,10 +117,12 @@ func main() {
 
 ---
 
+## Step 2: Confirm OTP & Receive JWT
+
 ### Endpoint
 
 ```
-https://api.verifik.co/v2/projects/email-login/confirm
+POST https://api.verifik.co/v2/projects/email-login/confirm
 ```
 
 Confirm the OTP and obtain a JWT access token.
@@ -125,6 +141,15 @@ Confirm the OTP and obtain a JWT access token.
 | `otp` | string | Yes | OTP received by email. |
 
 ### Request
+
+#### cURL
+
+```bash
+curl -X POST "https://api.verifik.co/v2/projects/email-login/confirm" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"user@example.com","otp":"123456"}'
+```
 
 #### Node.js
 

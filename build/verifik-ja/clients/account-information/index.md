@@ -63,7 +63,7 @@ With this service, you can obtain your client information along with more inform
     "emailOTPCount": 0,
     "isBiometricVerified": false,
     "language": "es",
-    "otp": "$2a$10$Q3wDasZgVWLuhEoYatVun.RBdItctOPNZ5lnXNWisZI0L.cFqM5b.",
+    "otp": "<bcrypt_hashed_otp>",
     "phoneOTPCount": 0,
     "emailOTPSentAt": "2023-08-03T05:21:42.000Z",
     "status": "joined",

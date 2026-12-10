@@ -39,7 +39,7 @@ API
 
 ---
 
-## Diciembre 2026 — Vivacidad de Documentos v2 y Informe Forense IA
+## Diciembre 2026 — Vivacidad de Documentos v2 e Informe Forense IA
 
 Vivacidad de Documentos
 Biometría

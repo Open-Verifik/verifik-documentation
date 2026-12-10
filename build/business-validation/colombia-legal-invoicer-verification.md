@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v2/co/company/dian/invoicer`
 
-Same path on the app host: GET https://verifik.app/v2/co/company/dian/invoicer.
+Verify whether a Colombian company is registered as an authorized electronic invoicer (facturador electrónico) with DIAN by NIT.
 
 ### Headers
 
@@ -41,7 +41,7 @@ Same path on the app host: GET https://verifik.app/v2/co/company/dian/invoicer.
   "data": {
     "documentNumber": "901708460",
     "documentType": "NIT",
-    "email": "info@sayshannon.com",
+    "email": "billing@example-company.com",
     "nit": "901708460"
   },
   "signature": {

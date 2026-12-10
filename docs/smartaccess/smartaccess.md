@@ -34,7 +34,7 @@ SmartAccess includes a full standards-based identity layer out of the box:
 
 ### 2. Flexible Configuration
 
-SmartAccess allows businesses to configure the authentication process to their specific needs. Configure the minimum liveness and search scores for biometric verification, choose between fast or accurate search options, and can also suggest end users to do **Biometric Authentication** for a smoother experience.
+SmartAccess allows businesses to configure the authentication process to their specific needs. Configure the minimum liveness and search scores for biometric verification, choose between fast or accurate search options, and prompt end users to enroll in **Biometric Authentication** for a smoother experience.
 
 ### 3. Database Integration
 
@@ -76,7 +76,7 @@ This initial setup provides a solid base, ensuring that all subsequent steps ali
 
 The **Login Methods** step is where you define how your users will authenticate themselves. SmartAccess offers a robust range of options that you can customize extensively to meet your business requirements:
 
-* **Email Verification:** Enable or disable Mailgun-backed email OTP authentication and customize per-language OTP email templates (copy, colors, or custom HTML) to match your brand.
+* **Email Verification:** Enable or disable email OTP authentication and customize per-language OTP email templates (copy, colors, or custom HTML) to match your brand.
 * **Phone Verification:** SmartAccess supports phone-based verification via SMS and WhatsApp. Choose SMS, WhatsApp, or both depending on your user base, with automatic WhatsApp-to-SMS fallback when enabled on your project.
 * **Zero-Knowledge HumanID / HumanAuthn:** Link a HumanAuthn project to authenticate users via 1:1 cryptographic face verification without storing central biometric templates (supports `cloud`, `ipfs`, or zero-storage `none` QR/proof modes).
 * **Biometric Step-Up:** Enable `requireBiometricStepUp` to require a live facial liveness verification after Email or Phone OTP before a full session is unlocked.
@@ -88,7 +88,7 @@ The **Login Methods** step is where you define how your users will authenticate 
 
 * **Biometric Authentication:** The platform's biometric capabilities allow users to log in using facial recognition. You have significant control over how this process works:
   * **Liveness Score:** Customize the threshold for liveness detection. This score determines how stringent the system is in verifying that the biometric input is from a live person, not a static image or video.
-  * **Search Score:** This score sets the accuracy in search criteria (1:N) of facial recognition. A higher score means an more security, stricter matching criteria, and demands a higher resemblance to the user in order to gain access. The recommended score for optimal performance is 85%.
+  * **Search Score:** This score sets the accuracy in search criteria (1:N) of facial recognition. A higher score means higher security, stricter matching criteria, and demands a higher resemblance to the user in order to gain access. The recommended score for optimal performance is 85%.
 
 <img src="/img/smartaccess/biometric-scores.png" alt="Biometric Scores Configuration" />
 

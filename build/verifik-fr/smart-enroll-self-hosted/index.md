@@ -51,9 +51,7 @@ Authorization: Bearer <your_jwt_token>
 
 ### Base URLs
 
--   **Production**: `https://api.verifik.co`
--   **Staging**: `https://staging-api.verifik.co`
--   **Development**: `https://dev-api.verifik.co`
+-   **Production & Mode Sandbox**: `https://api.verifik.co`
 
 > **TIP: Environment Selection**
 Use the appropriate base URL based on your environment. All examples in this documentation use the production URL.

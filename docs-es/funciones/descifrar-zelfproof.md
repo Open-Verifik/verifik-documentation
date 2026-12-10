@@ -221,7 +221,7 @@ func main() {
     "identifier": "133445",
     "metadata": {
         "secret": "238289372983",
-        "email": "miguel@verifik.co",
+        "email": "alex.rivera@example.com",
         "zelfName": "randomtext982.zelf",
         "name": "Miguel"
     },

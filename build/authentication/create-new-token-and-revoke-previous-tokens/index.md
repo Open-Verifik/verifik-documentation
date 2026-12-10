@@ -22,12 +22,18 @@ You only need to provide a valid token, and the service will do the rest. Note t
 
 #### Headers
 
-You must provide a token that is still valid, meaning it can still be used to make queries.
+You must provide a currently valid JWT Bearer token:
 
-```json
-{
-    "Authorization": "<token>"
-}
+```http
+Authorization: Bearer <token>
+```
+
+#### Example Request (cURL)
+
+```bash
+curl -X POST "https://api.verifik.co/v2/auth/renew-and-revoke" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer $VERIFIK_TOKEN"
 ```
 
 #### Successful Response (All tokens will expire, and a new token is generated)

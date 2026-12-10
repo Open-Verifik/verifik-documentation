@@ -21,18 +21,18 @@ This API allows you to create a new webhook within your account. You can associa
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `url` | `string` | Yes | — | The url where we will send the information via POST. Example: `https://your-app.example.com/webhooks/verifik`. |
-| `name` | `string` | Yes | — | The name of your webhook to identify it easily. Example: `Postman sample`. |
+| `name` | `string` | Yes | — | The name of your webhook to identify it easily. Example: `KYC Onboarding Events`. |
 | `isActive` | `boolean` | Yes | — | This boolean will enable/disable it whenever you require it. Example: `true`. |
-| `description` | `string` | No | — | Description to know what information you will be sending there. Example: `This is an example`. |
+| `description` | `string` | No | — | Description to know what information you will be sending there. Example: `Receives signed KYC verification completion events`. |
 
 ### Example Request Body
 
 ```json
 {
   "url": "https://your-app.example.com/webhooks/verifik",
-  "name": "Postman sample",
+  "name": "KYC Onboarding Events",
   "isActive": true,
-  "description": "This is an example",
+  "description": "Receives signed KYC verification completion events",
   "link": [
     "66df24f4c80823e06a348019"
   ]
@@ -51,7 +51,7 @@ This API allows you to create a new webhook within your account. You can associa
       "66df24f4c80823e06a348019"
     ],
     "isActive": true,
-    "name": "Postman sample",
+    "name": "KYC Onboarding Events",
     "url": "https://your-app.example.com/webhooks/verifik",
     "notification": {
       "success": false,

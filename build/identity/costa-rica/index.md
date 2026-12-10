@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v2/cr/cedula`
 
-This endpoint verifies the CCCR (*Cédula de Identidad Costarricense*) against official sources. Send documentType as CCCR and the documentNumber (cédula number without spaces) on a GET request; the response includes structured name fields for KYC, onboarding, and fraud checks.
+Verify a Costa Rican national ID (CCCR — Cédula de Identidad Costarricense) against official sources. Send documentType=CCCR and documentNumber (without spaces) to retrieve structured name fields for KYC, onboarding, and fraud checks.
 
 ### Headers
 

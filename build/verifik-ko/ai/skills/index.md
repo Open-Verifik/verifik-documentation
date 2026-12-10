@@ -61,13 +61,13 @@ curl -fsSL https://docs.verifik.co/skill.md -o ~/.agents/skills/verifik/SKILL.md
 
 ## 머신 리더블 문서 엔드포인트
 
-| Artifact | URL |
+| 산출물 | URL |
 | :--- | :--- |
-| **Root Agent Skill** | [`https://docs.verifik.co/skill.md`](https://docs.verifik.co/skill.md) |
-| **Documentation Index** | [`https://docs.verifik.co/llms.txt`](https://docs.verifik.co/llms.txt) |
-| **Complete Core Bundle** | [`https://docs.verifik.co/llms-full.txt`](https://docs.verifik.co/llms-full.txt) |
-| **Compact Endpoint Index** | [`https://docs.verifik.co/llms-api.txt`](https://docs.verifik.co/llms-api.txt) |
-| **OpenAPI 3.1.0 Spec** | [`https://docs.verifik.co/openapi.json`](https://docs.verifik.co/openapi.json) |
+| **루트 에이전트 스킬** | [`https://docs.verifik.co/skill.md`](https://docs.verifik.co/skill.md) |
+| **문서 인덱스** | [`https://docs.verifik.co/llms.txt`](https://docs.verifik.co/llms.txt) |
+| **전체 핵심 문서 번들** | [`https://docs.verifik.co/llms-full.txt`](https://docs.verifik.co/llms-full.txt) |
+| **컴팩트 엔드포인트 인덱스** | [`https://docs.verifik.co/llms-api.txt`](https://docs.verifik.co/llms-api.txt) |
+| **OpenAPI 3.1.0 스펙** | [`https://docs.verifik.co/openapi.json`](https://docs.verifik.co/openapi.json) |
 
 ## 다음 단계
 

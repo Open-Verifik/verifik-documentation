@@ -3,11 +3,13 @@
 > Experiment with Verifik Document Liveness calibration thresholds, explore SmartCheck country coverage, and preview hosted SmartEnroll, SmartAccess, and SmartReports workflows.
 > Canonical docs: https://docs.verifik.co/demos/
 
-Test Verifik's verification logic, calibration thresholds, and certified JSON payloads right in the browser before writing a single line of integration code.
+Run **real API requests** against Verifik right from your browser—connect your `ai.verifik.co` session once (or try the free no-token Colombia ID preview), test Document Liveness thresholds in simulated or live mode, and inspect certified JSON responses before writing integration code.
 
-## Document Liveness Calibration Lab
+---
 
-Toggle individual anti-spoofing pipelines, test how `SOFT` (`0.35`), `REGULAR` (`0.50`), and `HARD` (`0.70`) thresholds respond to screen replays, photocopies, and swapped portraits, and inspect the AI forensic analysis payload.
+## Document Liveness Calibration Lab (Simulated & Live)
+
+Switch between **Simulated Lab (0 credits)** to explore `SOFT` (`0.35`), `REGULAR` (`0.50`), and `HARD` (`0.70`) thresholds against common attacks, or **Live API (Real Check)** to upload an ID card photo and run a real `POST /v2/document-liveness` check with AI forensic analysis.
 
 > **TIP: Try switching scenarios & thresholds**
 Select **Printed Photocopy** (`0.421`) or **Swapped Portrait** (`0.612`) above and switch its calibration between `SOFT`, `REGULAR`, and `HARD` to see how Verifik's decision engine flips `isLive` and updates `forensicAnalysis.recommendation` in real time.

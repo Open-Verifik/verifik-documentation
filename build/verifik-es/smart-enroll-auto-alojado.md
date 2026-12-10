@@ -51,9 +51,7 @@ Authorization: Bearer <your_jwt_token>
 
 ### URLs Base
 
--   **Producción**: `https://api.verifik.co/v3`
--   **Staging**: `https://staging-api.verifik.co/v3`
--   **Desarrollo**: `https://dev-api.verifik.co/v3`
+-   **Producción y Modo Sandbox**: `https://api.verifik.co`
 
 > **TIP: Mejores Prácticas de Webhook**
 Para conectar webhooks, primero crea objetos de webhook a través del endpoint de Webhooks, luego vincula sus IDs al flujo de tu proyecto. Esto te permite reutilizar configuraciones de webhook en múltiples proyectos.

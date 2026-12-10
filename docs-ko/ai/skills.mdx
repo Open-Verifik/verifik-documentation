@@ -34,7 +34,7 @@ https://docs.verifik.co/skill.md
 
 <ApiIntegrationPrompt
   locale="ko"
-  title="Verifik Agent Onboarding Prompt"
+  title="Verifik 에이전트 온보딩 프롬프트"
   badge="skill.md"
   endpointPrompt={`Read https://docs.verifik.co/skill.md first, then use https://docs.verifik.co/llms-api.txt or Verifik MCP (https://mcp.verifik.co/mcp) with verifik_list_catalog and verifik_get_feature (both free) to discover the exact schema and credit cost before writing or executing any Verifik integration code. Never invent test keys (no vk_test_) and ask for explicit human approval (AWAITING_HUMAN) before any credit-consuming API call.`}
 />
@@ -43,34 +43,34 @@ https://docs.verifik.co/skill.md
 
 <div className="row">
   <div className="col col--6">
-    <Card eyebrow="KYC · SmartEnroll" icon={<ShieldCheck />} title="verifik-kyc-smartenroll.md" description="App Registrations, resumable continuation links, webhooks, and GDPR/Habeas Data erasure." link="pathname:///skills/verifik-kyc-smartenroll.md" cta="Open skill (.md)" />
+    <Card eyebrow="KYC · SmartEnroll" icon={<ShieldCheck />} title="verifik-kyc-smartenroll.md" description="App Registrations, resumable continuation links, webhooks, and GDPR/Habeas Data erasure." link="pathname:///skills/verifik-kyc-smartenroll.md" cta="스킬 열기 (.md)" />
   </div>
   <div className="col col--6">
-    <Card eyebrow="KYB · Business" icon={<Building2 />} title="verifik-kyb-business.md" description="Colombia RUES v3, Mexico SAT/RFC, Brazil CNPJ, Peru SUNAT, Chile SII, UK Companies House, EU VIES, and OFAC." link="pathname:///skills/verifik-kyb-business.md" cta="Open skill (.md)" />
-  </div>
-</div>
-
-<div className="row">
-  <div className="col col--6">
-    <Card eyebrow="Anti-Spoofing" icon={<FileScan />} title="verifik-document-liveness.md" description="Screen Replay, Printed Copy, Portrait Substitution, Digital Manipulation, SOFT/REGULAR/HARD calibrations, and optional AI forensic reports." link="pathname:///skills/verifik-document-liveness.md" cta="Open skill (.md)" />
-  </div>
-  <div className="col col--6">
-    <Card eyebrow="iBeta Level 2" icon={<ScanFace />} title="verifik-biometrics-liveness.md" description="Passive face liveness, 1:1 compare, compare-with-liveness, 1:N face search, collections, persons, and ZK HumanID." link="pathname:///skills/verifik-biometrics-liveness.md" cta="Open skill (.md)" />
+    <Card eyebrow="KYB · Business" icon={<Building2 />} title="verifik-kyb-business.md" description="Colombia RUES v3, Mexico SAT/RFC, Brazil CNPJ, Peru SUNAT, Chile SII, UK Companies House, EU VIES, and OFAC." link="pathname:///skills/verifik-kyb-business.md" cta="스킬 열기 (.md)" />
   </div>
 </div>
 
 <div className="row">
   <div className="col col--6">
-    <Card eyebrow="Auth · AAL2" icon={<KeyRound />} title="verifik-smartaccess-auth.md" description="Passwordless OTP, Passkeys, Magic Links, TOTP MFA, OIDC/JWKS, and action-bound Step-Up Authentication." link="pathname:///skills/verifik-smartaccess-auth.md" cta="Open skill (.md)" />
+    <Card eyebrow="Anti-Spoofing" icon={<FileScan />} title="verifik-document-liveness.md" description="Screen Replay, Printed Copy, Portrait Substitution, Digital Manipulation, SOFT/REGULAR/HARD calibrations, and optional AI forensic reports." link="pathname:///skills/verifik-document-liveness.md" cta="스킬 열기 (.md)" />
   </div>
   <div className="col col--6">
-    <Card eyebrow="Orchestration · PDF" icon={<FileChartColumn />} title="verifik-smartreports-batch.md" description="Chained SmartBatch presets, async.verifik.co queue gateway, and scored HTML/PDF SmartReports." link="pathname:///skills/verifik-smartreports-batch.md" cta="Open skill (.md)" />
+    <Card eyebrow="iBeta Level 2" icon={<ScanFace />} title="verifik-biometrics-liveness.md" description="Passive face liveness, 1:1 compare, compare-with-liveness, 1:N face search, collections, persons, and ZK HumanID." link="pathname:///skills/verifik-biometrics-liveness.md" cta="스킬 열기 (.md)" />
   </div>
 </div>
 
 <div className="row">
   <div className="col col--6">
-    <Card eyebrow="Model Context Protocol" icon={<PlugZap />} title="verifik-mcp.md" description="Hosted Streamable HTTP vs local stdio setup, read-only & country filters, and free-discovery safety rules." link="pathname:///skills/verifik-mcp.md" cta="Open skill (.md)" />
+    <Card eyebrow="Auth · AAL2" icon={<KeyRound />} title="verifik-smartaccess-auth.md" description="Passwordless OTP, Passkeys, Magic Links, TOTP MFA, OIDC/JWKS, and action-bound Step-Up Authentication." link="pathname:///skills/verifik-smartaccess-auth.md" cta="스킬 열기 (.md)" />
+  </div>
+  <div className="col col--6">
+    <Card eyebrow="Orchestration · PDF" icon={<FileChartColumn />} title="verifik-smartreports-batch.md" description="Chained SmartBatch presets, async.verifik.co queue gateway, and scored HTML/PDF SmartReports." link="pathname:///skills/verifik-smartreports-batch.md" cta="스킬 열기 (.md)" />
+  </div>
+</div>
+
+<div className="row">
+  <div className="col col--6">
+    <Card eyebrow="Model Context Protocol" icon={<PlugZap />} title="verifik-mcp.md" description="Hosted Streamable HTTP vs local stdio setup, read-only & country filters, and free-discovery safety rules." link="pathname:///skills/verifik-mcp.md" cta="스킬 열기 (.md)" />
   </div>
 </div>
 
@@ -113,13 +113,13 @@ curl -fsSL https://docs.verifik.co/skill.md -o ~/.agents/skills/verifik/SKILL.md
 
 ## 머신 리더블 문서 엔드포인트
 
-| Artifact | URL |
+| 산출물 | URL |
 | :--- | :--- |
-| **Root Agent Skill** | [`https://docs.verifik.co/skill.md`](pathname:///skill.md) |
-| **Documentation Index** | [`https://docs.verifik.co/llms.txt`](pathname:///llms.txt) |
-| **Complete Core Bundle** | [`https://docs.verifik.co/llms-full.txt`](pathname:///llms-full.txt) |
-| **Compact Endpoint Index** | [`https://docs.verifik.co/llms-api.txt`](pathname:///llms-api.txt) |
-| **OpenAPI 3.1.0 Spec** | [`https://docs.verifik.co/openapi.json`](pathname:///openapi.json) |
+| **루트 에이전트 스킬** | [`https://docs.verifik.co/skill.md`](pathname:///skill.md) |
+| **문서 인덱스** | [`https://docs.verifik.co/llms.txt`](pathname:///llms.txt) |
+| **전체 핵심 문서 번들** | [`https://docs.verifik.co/llms-full.txt`](pathname:///llms-full.txt) |
+| **컴팩트 엔드포인트 인덱스** | [`https://docs.verifik.co/llms-api.txt`](pathname:///llms-api.txt) |
+| **OpenAPI 3.1.0 스펙** | [`https://docs.verifik.co/openapi.json`](pathname:///openapi.json) |
 
 ## 다음 단계
 

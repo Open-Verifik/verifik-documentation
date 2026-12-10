@@ -34,11 +34,11 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{ name: "metadata", type: "object", required: true, description: "Private key-value map (string values only) encrypted into the HumanID." },
 		{ name: "faceBase64", type: "string", required: true, example: "<base64_image>", description: "Base64-encoded facial image of the owner." },
 		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "ANDROID", "IOS"], example: "DESKTOP", description: "Capture operating system (`DESKTOP`, `ANDROID`, `IOS`)." },
-		{ name: "identifier", type: "string", required: true, example: "randomid", description: "Unique alphanumeric identifier (no spaces or special characters)." },
+		{ name: "identifier", type: "string", required: true, example: "usr88421", description: "Unique alphanumeric identifier (no spaces or special characters)." },
 		{ name: "requireLiveness", type: "boolean", required: true, default: false, description: "Require a live face when decrypting this HumanID later." },
 		{ name: "livenessDetectionPriorCreation", type: "boolean", required: false, description: "Require a live face check during HumanID creation." },
 		{ name: "tolerance", type: "string", required: false, default: "HARDENED", enum: ["SOFT", "REGULAR", "HARDENED", "REGULAR_HARD", "REGULAR_SOFT"], description: "Liveness anti-spoof strictness. Defaults to `HARDENED` when `requireLiveness` is `true`." },
-		{ name: "password", type: "string", required: false, example: "1234", description: "Optional password layer for additional security." },
+		{ name: "password", type: "string", required: false, example: "StrongPass#2026", description: "Optional password layer for additional security." },
 		{ name: "referenceFaceBase64", type: "string", required: false, description: "Optional reference face image." },
 		{ name: "verifierKey", type: "string", required: false, description: "Optional verifier key." },
 		{ name: "storageProvider", type: "string", required: false, default: "ipfs", enum: ["ipfs", "none"], description: "Store in IPFS (`ipfs`) or return without Verifik persistence (`none`)." },
@@ -47,11 +47,18 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		faceBase64: "<base64_image>",
 		requireLiveness: false,
 		tolerance: "HARDENED",
-		password: "1234",
+		password: "StrongPass#2026",
 		os: "DESKTOP",
-		identifier: "randomid",
-		publicData: { a: "1", b: "2", vida: "true" },
-		metadata: { secretA: "3", secretB: "sijfoidjfijdifj" },
+		identifier: "usr88421",
+		publicData: {
+			role: "verified_member",
+			country: "CO",
+			kycTier: "level_2",
+		},
+		metadata: {
+			documentNumber: "1020304050",
+			recoveryPhrase: "example-encrypted-payload",
+		},
 	}}
 	responses={[
 		{
@@ -63,11 +70,11 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 				data: {
 					humanID: "A39T6XGv2ld+/lwCeB11tcXKFUE2+4LkYwr2BfVwko8OvAqFCavD2S5o62IsxIH8...",
 					ipfs: {
-						url: "https://blush-selective-earwig-920.mypinata.cloud/ipfs/bafkreibu6ouy66tv7mmqbf4rxjd2tywdhfad2vri2sk562bltuz663imwu",
+						url: "https://ipfs.verifik.co/ipfs/bafkreibu6ouy66tv7mmqbf4rxjd2tywdhfad2vri2sk562bltuz663imwu",
 						IpfsHash: "bafkreibu6ouy66tv7mmqbf4rxjd2tywdhfad2vri2sk562bltuz663imwu",
 						PinSize: 965,
 						pinned: true,
-						metadata: ["a", "b", "vida"],
+						metadata: ["role", "country", "kycTier"],
 					},
 				},
 				credits: { amount: -0.84, status: "approved", product: "humanAuthn" },

@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v2/ar/health-worker`
 
-*(Also available via alias https://api.verifik.co/v2/ar/cedula/medico-profesional)*
+Validate Argentine physicians, dentists, psychologists, nurses, and healthcare professionals across national and provincial jurisdictions via the Federal Health Professionals Registry (REFEPS / SISA). Also available via alias GET /v2/ar/cedula/medico-profesional.
 
 ### Headers
 

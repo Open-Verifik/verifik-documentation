@@ -279,30 +279,21 @@ Passwordless sign-in, OIDC/JWKS, Passkeys, Magic Links, and Step-Up Authenticati
 
 # Authentication
 
-> Verifik offers solutions via API's that are accessible with a token using JWT
+> Authenticate with Verifik REST APIs using JWT Bearer tokens obtained via Email OTP, Phone OTP, or Smart-Agent Settings.
 > Canonical docs: https://docs.verifik.co/authentication/authentication/
 
-Verifik offers solutions via API's that are accessible with **a token using JWT.**
+Verifik APIs authenticate requests using **JSON Web Tokens (JWT)** passed in the `Authorization: Bearer ` header.
 
-JSON Web Tokens are an open, industry standard [RFC 7519](https://tools.ietf.org/html/rfc7519) method for representing claims securely between two parties.
+JSON Web Tokens follow the open [RFC 7519](https://tools.ietf.org/html/rfc7519) standard for representing claims securely between two parties. You can decode and inspect token claims at [JWT.IO](https://jwt.io).
 
-> [JWT.IO ](https://jwt.io)allows you to decode & verify the token we provide to you.
-
-Since we offer solutions of password less logins, our token generation uses the same technology we sell to you as our customer, for that reason we only generate tokens that are valid for certain time that can be obtained via email / phone **one-time passwords (OTPs).**
+Because Verifik uses passwordless authentication, API tokens can either be created directly in [Smart-Agent → Settings → API Keys](https://ai.verifik.co/settings/api-key) or requested programmatically via Email or Phone **one-time passwords (OTPs)**.
 
 ## Authentication Methods
 
-### API KEY ACCESS VIA EMAIL
-Request your token via Email OTP's.
-
-### API KEY ACCESS VIA PHONE
-Request your token via Phone OTP's.
-
-### RENEW YOUR API ACCESS TOKEN
-Renew your token before it expires.
-
-### CREATE A NEW API ACCESS TOKEN & REVOKE PREVIOUS TOKENS
-For security reasons, you should always renew and revoke tokens.
+- **[API Key Access via Email](/authentication/api-key-access-via-email)** — Request and confirm an Email OTP to receive a JWT access token.
+- **[API Key Access via Phone](/authentication/api-key-access-via-phone)** — Request and confirm an SMS/WhatsApp Phone OTP to receive a JWT access token.
+- **[Renew your token (JWT)](/authentication/renew-your-token-jwt)** — Refresh an active token before its 30-day expiration.
+- **[Create new token & revoke previous tokens](/authentication/create-new-token-and-revoke-previous-tokens)** — Rotate credentials immediately and invalidate all previously issued tokens.
 
 ---
 
@@ -311,12 +302,19 @@ For security reasons, you should always renew and revoke tokens.
 # API Key Access via Email
 
 > Request and confirm an email OTP to obtain your JWT access token
-
 > Canonical docs: https://docs.verifik.co/authentication/api-key-access-via-email/
+
+Obtain a Verifik JWT access token programmatically in two steps: request a one-time password (OTP) to your registered account email, then confirm the OTP to receive your `accessToken`.
+
+> **TIP: Faster option via dashboard**
+Already signed in to Smart-Agent? You can create or copy an API token directly under [**Settings → API Keys**](https://ai.verifik.co/settings/api-key).
+
+## Step 1: Request an Email OTP
+
 ### Endpoint
 
 ```
-https://api.verifik.co/v2/projects/email-login
+POST https://api.verifik.co/v2/projects/email-login
 ```
 
 Request an OTP to be sent to a registered client email.
@@ -334,6 +332,13 @@ Request an OTP to be sent to a registered client email.
 | `email` | string | Yes | Client email to receive the OTP. |
 
 ### Request
+
+#### cURL
+
+```bash
+curl -X POST "https://api.verifik.co/v2/projects/email-login?email=user@example.com" \
+  -H "Accept: application/json"
+```
 
 #### Node.js
 
@@ -413,10 +418,12 @@ func main() {
 
 ---
 
+## Step 2: Confirm OTP & Receive JWT
+
 ### Endpoint
 
 ```
-https://api.verifik.co/v2/projects/email-login/confirm
+POST https://api.verifik.co/v2/projects/email-login/confirm
 ```
 
 Confirm the OTP and obtain a JWT access token.
@@ -435,6 +442,15 @@ Confirm the OTP and obtain a JWT access token.
 | `otp` | string | Yes | OTP received by email. |
 
 ### Request
+
+#### cURL
+
+```bash
+curl -X POST "https://api.verifik.co/v2/projects/email-login/confirm" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"user@example.com","otp":"123456"}'
+```
 
 #### Node.js
 
@@ -520,13 +536,13 @@ func main() {
 
 **GET** `https://api.verifik.co/v2/auth/session`
 
-This method is responsible for renewing the access token generated using other login endpoints, which has a validity period of 30 days. After this period, it is necessary to generate a new Access Token. The only parameter required for renewal is the previous access token, as long as it has not expired. This service only renews tokens t…
+Extend the validity period of an active Verifik JWT access token before its 30-day expiration. Pass your current valid token in the Authorization header along with origin=refresh and an optional expiresIn duration in months.
 
 ### Headers
 
 | Name | Value | Required |
 | :--- | :--- | :--- |
-| `Authorization` | `<token>` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
 ### Query Parameters
 
@@ -941,10 +957,13 @@ Every documentation artifact is served with clean `text/markdown; charset=utf-8`
 
 # SmartEnroll
 
-> A no-code solution designed to provide secure and seamless onboardings for users
+> A no-code solution designed to provide secure and seamless user onboarding
 > Canonical docs: https://docs.verifik.co/smartenroll/
 
-**SmartEnroll** is a no-code solution designed to provide secure and seamless onboardings for users. This platform enables businesses to offer various onboarding checks, including email, phone, and biometric verification, document validations, AML checks, tempering checks and more. All those features are integrated into our project ensuring a user-friendly and secure experience. With SmartEnroll, companies can easily integrate these KYC solutions without the need for complex coding or infrastructure development.
+**SmartEnroll** is a no-code solution designed to provide secure and seamless user onboarding. The platform enables businesses to combine email, phone, and biometric verification, document validation, AML screening, document tampering checks, and more in one branded flow—without complex custom UI development.
+
+> **TIP: Hosted vs. Self-Hosted**
+Use this guide to configure a **hosted SmartEnroll flow** in [Smart-Agent](https://ai.verifik.co/smart-enroll/projects). Need full backend control or custom frontend UI? See [SmartEnroll API Companion](/smartenroll/api-companion) and [SmartEnroll Self-Hosted](/smart-enroll-self-hosted).
 
 ## Overview
 
@@ -1396,7 +1415,7 @@ SmartAccess includes a full standards-based identity layer out of the box:
 
 ### 2. Flexible Configuration
 
-SmartAccess allows businesses to configure the authentication process to their specific needs. Configure the minimum liveness and search scores for biometric verification, choose between fast or accurate search options, and can also suggest end users to do **Biometric Authentication** for a smoother experience.
+SmartAccess allows businesses to configure the authentication process to their specific needs. Configure the minimum liveness and search scores for biometric verification, choose between fast or accurate search options, and prompt end users to enroll in **Biometric Authentication** for a smoother experience.
 
 ### 3. Database Integration
 
@@ -1438,7 +1457,7 @@ This initial setup provides a solid base, ensuring that all subsequent steps ali
 
 The **Login Methods** step is where you define how your users will authenticate themselves. SmartAccess offers a robust range of options that you can customize extensively to meet your business requirements:
 
-* **Email Verification:** Enable or disable Mailgun-backed email OTP authentication and customize per-language OTP email templates (copy, colors, or custom HTML) to match your brand.
+* **Email Verification:** Enable or disable email OTP authentication and customize per-language OTP email templates (copy, colors, or custom HTML) to match your brand.
 * **Phone Verification:** SmartAccess supports phone-based verification via SMS and WhatsApp. Choose SMS, WhatsApp, or both depending on your user base, with automatic WhatsApp-to-SMS fallback when enabled on your project.
 * **Zero-Knowledge HumanID / HumanAuthn:** Link a HumanAuthn project to authenticate users via 1:1 cryptographic face verification without storing central biometric templates (supports `cloud`, `ipfs`, or zero-storage `none` QR/proof modes).
 * **Biometric Step-Up:** Enable `requireBiometricStepUp` to require a live facial liveness verification after Email or Phone OTP before a full session is unlocked.
@@ -1450,7 +1469,7 @@ The **Login Methods** step is where you define how your users will authenticate 
 
 * **Biometric Authentication:** The platform's biometric capabilities allow users to log in using facial recognition. You have significant control over how this process works:
   * **Liveness Score:** Customize the threshold for liveness detection. This score determines how stringent the system is in verifying that the biometric input is from a live person, not a static image or video.
-  * **Search Score:** This score sets the accuracy in search criteria (1:N) of facial recognition. A higher score means an more security, stricter matching criteria, and demands a higher resemblance to the user in order to gain access. The recommended score for optimal performance is 85%.
+  * **Search Score:** This score sets the accuracy in search criteria (1:N) of facial recognition. A higher score means higher security, stricter matching criteria, and demands a higher resemblance to the user in order to gain access. The recommended score for optimal performance is 85%.
 
 ![Biometric Scores Configuration](/img/smartaccess/biometric-scores.png)
 
@@ -4712,7 +4731,7 @@ GET https://api.verifik.co/v2/co/cedula
 
 **GET** `https://api.verifik.co/v2/mx/curp`
 
-This endpoint verifies a Mexican national’s CURP (*Clave Única de Registro de Población*) against official records. Send documentType and documentNumber on a GET request; a successful response confirms the identity record and returns validated name and biographical fields when the CURP is recognized.
+Verify a Mexican national’s CURP (Clave Única de Registro de Población) against official RENAPO records. Send documentType and documentNumber to retrieve validated name and biographical fields.
 
 ### Headers
 

@@ -98,9 +98,7 @@ Authorization: Bearer <your_jwt_token>
 
 ### Base URLs
 
--   **Production**: `https://api.verifik.co`
--   **Staging**: `https://staging-api.verifik.co`
--   **Development**: `https://dev-api.verifik.co`
+-   **Produção e Modo Sandbox**: `https://api.verifik.co`
 
 :::tip Environment Selection
 Use the appropriate base URL based on your environment. All examples in this documentation use the production URL.
@@ -111,7 +109,7 @@ Use the appropriate base URL based on your environment. All examples in this doc
 Here's a simple example of how to list all projects using the API:
 
 <CodeExamples
-url="/projects"
+url="/v3/projects"
 method="GET"
 query={{
   page: 1,
@@ -211,7 +209,7 @@ The first step establishes the foundation of your KYC project. This includes bas
 ### Example: Create a Basic Project
 
 <CodeExamples
-url="/projects"
+url="/v3/projects"
 method="POST"
 body={{
     name: "Customer Onboarding - North America",
@@ -534,7 +532,7 @@ body={{
 Here's a complete example showing how to create a fully configured KYC project in a single request:
 
 <CodeExamples
-url="/projects"
+url="/v3/projects"
 method="POST"
 body={{
     name: "Customer Onboarding - North America",

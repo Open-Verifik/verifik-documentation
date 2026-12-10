@@ -26,7 +26,7 @@ const palettes = {
 
 ---
 
-## 2026-12 — Agent-Native Docs, Skills, 7-Locale Workbench & Calibration Lab
+## 2026-12 — 代理原生文档、技能、7 语言工作台与校准实验室
 
 MCP
 Document Liveness
@@ -50,7 +50,7 @@ API
 
 ---
 
-## 2026-12 — Verifik Public MCP Server (`mcp.verifik.co`) & `@verifik/mcp`
+## 2026-12 — Verifik 公共 MCP 服务器 (`mcp.verifik.co`) 与 `@verifik/mcp`
 
 MCP
 API
@@ -59,7 +59,7 @@ API
 
 ---
 
-## 2026-11 — SmartAccess OIDC Provider, FIDO2 Passkeys & TOTP MFA
+## 2026-11 — SmartAccess OIDC 提供商、FIDO2 通行密钥与 TOTP MFA
 
 API
 Biometrics
@@ -68,7 +68,7 @@ Biometrics
 
 ---
 
-## 2026-11 — SmartReports Headless Run API & Puppeteer PDF Engine
+## 2026-11 — SmartReports 无头执行 API 与 Puppeteer PDF 引擎
 
 API
 Country Coverage

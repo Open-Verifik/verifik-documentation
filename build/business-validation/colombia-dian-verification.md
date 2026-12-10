@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v2/co/company/dian`
 
-Same path on the app host: GET https://verifik.app/v2/co/company/dian.
+Validate a Colombian company’s DIAN tax registration status, legal name, verification digit, and active fiscal responsibilities by NIT.
 
 ### Headers
 

@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v2/co/simit/comparendo`
 
-The SIMIT Subpoena Details service returns detailed information for one traffic citation (*comparendo*) when you provide the document, subpoena number, and transit authority ID. It complements the list endpoint SIMIT - Fines (GET /v2/co/simit/comparendos), which returns all citations for a person.
+Retrieve detailed information for a specific Colombian SIMIT traffic citation (comparendo) using document number, subpoena number, and transit authority ID. Complements GET /v2/co/simit/comparendos.
 
 ### Headers
 
