@@ -7,7 +7,7 @@ slug: /access/usage-mau-and-sandbox
 
 # MAU Metering & Sandbox Mode
 
-SmartAccess meters usage using a scalable, deduplicated **Monthly Active User (MAU)** engine keyed by `AuthUser._id` per UTC month (`YYYY-MM`), Section 2 explains what sandbox mode does, and does not do, on `https://api.verifik.co`.
+SmartAccess meters usage using a scalable, deduplicated **Monthly Active User (MAU)** engine keyed by `AuthUser._id` per UTC month (`YYYY-MM`). Section 2 explains what sandbox mode does, and does not do, on `https://api.verifik.co`.
 
 ---
 

@@ -7,7 +7,7 @@ slug: /acceso/uso-mau-y-sandbox
 
 # Medición MAU y Modo Sandbox
 
-SmartAccess mide el consumo utilizando un motor escalable de **Usuarios Activos Mensuales (MAU)** deduplicados por `AuthUser._id` por mes UTC (`YYYY-MM`), La sección 2 explica qué hace, y qué no hace, el modo sandbox en `https://api.verifik.co`.
+SmartAccess mide el consumo utilizando un motor escalable de **Usuarios Activos Mensuales (MAU)** deduplicados por `AuthUser._id` por mes UTC (`YYYY-MM`). La sección 2 explica qué hace, y qué no hace, el modo sandbox en `https://api.verifik.co`.
 
 ---
 

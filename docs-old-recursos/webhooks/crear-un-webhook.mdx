@@ -76,7 +76,7 @@ const options = {
     'Authorization': 'Bearer <your_token>'
   },
   data: {
-    url: 'https://sandbox.verifik.co/v2/webhooks/logs',
+    url: 'https://your-app.example.com/webhooks/verifik',
     name: 'Postman sample',
     isActive: true,
     description: 'This is an example',
@@ -102,7 +102,7 @@ import json
 conn = http.client.HTTPSConnection("api.verifik.co")
 
 payload = json.dumps({
-  "url": "https://sandbox.verifik.co/v2/webhooks/logs",
+  "url": "https://your-app.example.com/webhooks/verifik",
   "name": "Postman sample",
   "isActive": True,
   "description": "This is an example",
@@ -136,7 +136,7 @@ $response = $client->request('POST', 'https://api.verifik.co/v2/webhooks', [
     'Authorization' => 'Bearer <your_token>',
   ],
   'json' => [
-    'url' => 'https://sandbox.verifik.co/v2/webhooks/logs',
+    'url' => 'https://your-app.example.com/webhooks/verifik',
     'name' => 'Postman sample',
     'isActive' => true,
     'description' => 'This is an example',
@@ -165,7 +165,7 @@ func main() {
 	url := "https://api.verifik.co/v2/webhooks"
 
 	payload := map[string]interface{}{
-		"url":         "https://sandbox.verifik.co/v2/webhooks/logs",
+		"url":         "https://your-app.example.com/webhooks/verifik",
 		"name":        "Postman sample",
 		"isActive":    true,
 		"description": "This is an example",
@@ -207,7 +207,7 @@ func main() {
     ],
     "isActive": true,
     "name": "Postman sample",
-    "url": "https://sandbox.verifik.co/v2/webhooks/logs",
+    "url": "https://your-app.example.com/webhooks/verifik",
     "notification": {
       "success": false,
       "fail": true,
