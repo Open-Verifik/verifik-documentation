@@ -150,7 +150,7 @@ Envía `"includeForensicReport": true` para adjuntar el objeto estructurado **`f
 
 ### Costo, privacidad, latencia y tolerancia a fallos
 
-- **Costo**: Incluido en tu tarifa estándar por pipeline (**$0.00** adicional).
+- **Costo**: Sin cargo adicional; pagas los pipelines que activas.
 - **Privacidad**: Se procesa sin retención en el servidor de la imagen ni del análisis.
 - **Latencia**: Una evaluación estándar toma **~0.5–1.5 s**; activar `includeForensicReport: true` añade una segunda etapa secuencial llevando el tiempo total a **~5–6.5 s**. Configura un timeout cliente de al menos `15–30 s` cuando lo actives.
 - **Fallo suave controlado**: Si la decisión de vivacidad tiene éxito pero la generación del reporte forense sufre un error transitorio (sin exceder el límite de 25 s), la API **responde `200 OK`** con todas las puntuaciones, asigna `forensicAnalysis: null` y añade `"FORENSIC_REPORT_UNAVAILABLE"` en `aggregateWarnings`.

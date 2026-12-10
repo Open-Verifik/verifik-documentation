@@ -1,7 +1,7 @@
 ---
 id: captura-precios-y-confiabilidad
 title: Captura, Precios, Sandbox y Confiabilidad
-description: Requisitos de imagen, buenas prácticas de captura, advertencias de calidad, tabla de precios por plan, Modo Sandbox, garantías de 25s sin cobro ante fallos y retención de datos.
+description: Requisitos de imagen, buenas prácticas de captura, advertencias de calidad, tabla de precios por plan, Modo Sandbox, límite de 25 s, devolución de créditos cuando la fuente no responde y retención de datos.
 slug: /resources/vivacidad-documentos/captura-precios-y-confiabilidad
 keywords:
   - precios vivacidad de documentos
@@ -66,9 +66,9 @@ Vivacidad de Documentos se cobra **por cada pipeline de detección habilitado** 
 
 ### Reglas de facturación
 
-- **`includeForensicReport: true` está incluido** en la tarifa por pipeline (`$0.00` extra).
+- **`includeForensicReport: true` no tiene cargo adicional**: pagas los pipelines que activas.
 - **Verificación previa de saldo**: Antes de ejecutar la evaluación, la API valida que tus créditos (y el presupuesto de sub-equipo si aplica) cubran `chargesCount × precioUnitario`. Si no alcanza, rechaza de inmediato con `409:insufficient_credits` (`$0` cobrado).
-- **Cero cobro ante fallos o desconexiones**: Errores de validación (`400`, `409`, `413`, `422`), indisponibilidad transitoria (`503`), expiración del límite de 25 s o desconexión del cliente antes de recibir la respuesta **nunca se guardan ni se facturan**.
+- **Devolución de créditos cuando la verificación no puede ejecutarse**: si Verifik no puede consultar la fuente principal (por ejemplo `503` o el límite de 25 s), o la solicitud se rechaza antes de llegar a la fuente (`400`, `409`, `413`, `422`), los créditos se devuelven y la llamada cuesta `$0`. Una vez solicitada la verificación a la fuente, los créditos se cobran.
 - **Mínimo un pipeline activo**: Enviar los cuatro `validate*` en `false` devuelve `409:At least one validation must be selected`.
 
 ---

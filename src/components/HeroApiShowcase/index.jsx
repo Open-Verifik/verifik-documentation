@@ -78,7 +78,7 @@ print(res.json())`,
 		status: "200 OK",
 		docsHref: "/resources/create-a-document-liveness/",
 		docsLabel: "Document Liveness docs",
-		note: "4 PAD pipelines + optional $0.00 AI forensic report",
+		note: "4 PAD pipelines + optional AI forensic report",
 		languages: [
 			{
 				id: "curl",

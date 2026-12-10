@@ -1248,7 +1248,7 @@ Read the unified overview hub at \`${SITE}/biometrics.md\`:
    - **Collections CRUD**: \`POST /v2/face-recognition/collections\`, \`GET /v2/face-recognition/collections\`, \`GET /v2/face-recognition/collections/{id}\`, \`PUT /v2/face-recognition/collections/{id}\`, \`DELETE /v2/face-recognition/collections/{id}\`
    - **Biometric Validations CRUD**: \`POST /v2/biometric-validations\`, \`GET /v2/biometric-validations\`, \`GET /v2/biometric-validations/{id}\`, \`PUT /v2/biometric-validations/{id}\`, \`DELETE /v2/biometric-validations/{id}\`
 2. **Layer 2 — Document Liveness (Anti-Spoofing)**:
-   - **Create**: \`POST /v2/document-liveness\` — pipelines (at least one \`true\` required): \`validateScreenReplay\`, \`validatePrintedCopy\`, \`validatePortraitSubstitution\`, \`validateDigitalManipulation\`; calibrations \`SOFT\` (>=0.35) / \`REGULAR\` (>=0.50) / \`HARD\` (>=0.70); \`includeForensicReport: true\` is **$0.00 extra cost** (~1s -> ~6s); zero charge on \`4xx\`, \`503\`, timeouts, or disconnects.
+   - **Create**: \`POST /v2/document-liveness\` — pipelines (at least one \`true\` required): \`validateScreenReplay\`, \`validatePrintedCopy\`, \`validatePortraitSubstitution\`, \`validateDigitalManipulation\`; calibrations \`SOFT\` (>=0.35) / \`REGULAR\` (>=0.50) / \`HARD\` (>=0.70); \`includeForensicReport: true\` has no separate charge (~1s -> ~6s); if Verifik can't query the main source (\`4xx\`, \`503\`, timeouts) the credits are returned, and once the check is requested they are charged.
    - **CRUD (immutable forensic records — no \`PUT\`)**: \`GET /v2/document-liveness\`, \`GET /v2/document-liveness/{id}\`, \`DELETE /v2/document-liveness/{id}\`.
 3. **Layer 3 — Document Scanning & OCR (SmartScan)**:
    - **OCR Engines**: \`POST /v3/ocr/scan-studio\`, \`POST /v2/ocr/scan-agent\` (canonical Scan Agent; legacy \`/v2/ocr/scan-gpt\` alias), \`POST /v2/ocr/scan-prompt\`
@@ -1415,7 +1415,7 @@ Headers:
 | \`printedCopyCalibration\` | \`"SOFT" \\| "REGULAR" \\| "HARD"\` | \`"REGULAR"\` | Threshold for printed copy detection. |
 | \`portraitSubstitutionCalibration\` | \`"SOFT" \\| "REGULAR" \\| "HARD"\` | \`"REGULAR"\` | Threshold for portrait substitution detection. |
 | \`digitalManipulationCalibration\` | \`"SOFT" \\| "REGULAR" \\| "HARD"\` | \`"REGULAR"\` | Threshold for digital manipulation detection. |
-| \`includeForensicReport\` | \`boolean\` | \`false\` | Adds structured AI \`forensicAnalysis\` (\`summary\`, \`suspiciousRegions\`, \`visualIndicators\`, \`recommendation\`) at **$0.00 extra cost** (~1s -> ~6s latency). |
+| \`includeForensicReport\` | \`boolean\` | \`false\` | Adds structured AI \`forensicAnalysis\` (\`summary\`, \`suspiciousRegions\`, \`visualIndicators\`, \`recommendation\`) with no separate charge (~1s -> ~6s latency). |
 | \`saveImage\` | \`boolean\` | \`false\` | Persist submitted image in private storage (governed by Data Retention policy). |
 
 **Important:** At least one \`validate*\` boolean must be \`true\`, or the API returns \`409 Conflict\`.
@@ -1433,8 +1433,8 @@ Document Liveness records are immutable audit proofs (no \`PUT\` endpoint in bac
 
 ## Billing & Reliability Guarantees
 
-- Billed per enabled pipeline. \`includeForensicReport: true\` is **$0.00 extra**.
-- **Zero charge on failure:** \`4xx\`, \`503\`, timeouts (25s ceiling), and client disconnects are never billed.
+- Billed per enabled pipeline. \`includeForensicReport: true\` has no separate charge.
+- **Credits returned when the source can't be reached:** if Verifik can't query the main source (\`4xx\`, \`503\`, the 25s timeout), the credits are returned, so the call costs $0. Once the check is requested, the credits are charged.
 - Set HTTP client timeouts to at least \`30_000 ms\` when \`includeForensicReport: true\`.
 
 ## Reference Docs (Markdown Mirrors)
@@ -1833,7 +1833,7 @@ function generateOpenApiSpec(coverage) {
 					operationId: "createDocumentLiveness",
 					summary: "Run Document Liveness anti-spoofing & optional AI forensic analysis",
 					description:
-						"Detects Screen Replay, Printed Copy, Portrait Substitution, and Digital Manipulation with independent SOFT/REGULAR/HARD thresholds. At least one validate* boolean must be true. includeForensicReport is $0.00 extra.",
+						"Detects Screen Replay, Printed Copy, Portrait Substitution, and Digital Manipulation with independent SOFT/REGULAR/HARD thresholds. At least one validate* boolean must be true. includeForensicReport has no separate charge.",
 					parameters: [costCenterParam],
 					requestBody: {
 						required: true,

@@ -570,7 +570,7 @@
         ],
         "operationId": "createDocumentLiveness",
         "summary": "Run Document Liveness anti-spoofing & optional AI forensic analysis",
-        "description": "Detects Screen Replay, Printed Copy, Portrait Substitution, and Digital Manipulation with independent SOFT/REGULAR/HARD thresholds. At least one validate* boolean must be true. includeForensicReport is $0.00 extra.",
+        "description": "Detects Screen Replay, Printed Copy, Portrait Substitution, and Digital Manipulation with independent SOFT/REGULAR/HARD thresholds. At least one validate* boolean must be true. includeForensicReport has no separate charge.",
         "parameters": [
           {
             "$ref": "#/components/parameters/CostCenterHeader"
