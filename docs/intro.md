@@ -148,7 +148,7 @@ Use the guided product route when you want a configured experience. Use API and 
       eyebrow="Build your own flow"
       icon={<Braces />}
       title="REST API Reference"
-      description="Explore Hosted Flows, 240+ Standalone APIs, SmartBatch & SmartReports orchestration, Management APIs, and an AI-ready integration prompt."
+      description="Explore Hosted Flows, 240+ documented country endpoints, SmartBatch & SmartReports orchestration, Management APIs, and an AI-ready integration prompt."
       link="/api-reference/overview"
       cta="Explore API Reference"
     />

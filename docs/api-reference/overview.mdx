@@ -2,7 +2,7 @@
 id: overview
 title: API Reference Overview
 sidebar_label: API Reference
-description: Complete REST API overview for Verifik — Hosted SmartEnroll & SmartAccess flows, 240+ standalone verification APIs, SmartBatch & SmartReports orchestration, and Management APIs.
+description: Complete REST API overview for Verifik — Hosted SmartEnroll & SmartAccess flows, 240+ documented country verification endpoints, SmartBatch & SmartReports orchestration, and Management APIs.
 slug: /api-reference/overview
 keywords:
   - Verifik API reference
@@ -58,7 +58,7 @@ All four share a single client token (`Authorization: Bearer <VERIFIK_TOKEN>`) a
       eyebrow="2 · Server-to-server"
       icon={<Braces />}
       title="Standalone APIs"
-      description="Call 240+ direct country registries plus Document Liveness, iBeta Level 2 Biometrics, and SmartScan OCR directly."
+      description="Call 240+ documented country verification endpoints plus Document Liveness, iBeta Level 2 Biometrics, and SmartScan OCR directly."
       link="#standalone-apis"
       cta="Explore standalone APIs"
     />
@@ -184,9 +184,9 @@ Standalone APIs let your backend verify a document image, selfie, person, compan
 | **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/ocr-engines/scan-studio)<br />[`POST /v2/ocr/scan-agent`](/ocr-engines/scan-agent)<br />[`POST /v2/ocr/scan-prompt`](/ocr-engines/scan-prompt) | Structured document field extraction, multi-side ID scanning, and prompt-driven extraction |
 | **Communication OTP** | [`POST /v2/communication/email`](/communication/email-otp)<br />[`POST /v2/communication/sms`](/communication/sms)<br />[`POST /v2/communication/whatsapp`](/communication/whatsapp) | Send one-time verification codes via Email, SMS, or WhatsApp (`authentication` / `flow2`) |
 
-### Country & Specialist Verification Catalog (240+ Sources)
+### Country & Specialist Verification Catalog (240+ documented country endpoints)
 
-Verifik organizes 240+ direct government, transit, judicial, health, and sanctions APIs by product and country:
+Verifik organizes its documented country endpoints (240+ in the SmartCheck catalog), covering government, transit, judicial, health, and sanctions sources, by product and country:
 
 | Product Area | What It Covers | Browse Endpoints |
 | :--- | :--- | :--- |
@@ -265,7 +265,7 @@ Operate your Verifik workspace programmatically without opening Smart-Agent:
 | **Nightly compliance & billing** | `async.verifik.co` (`type=queue`) + `GET /v2/usage` | Re-screen records asynchronously and allocate cost by `x-cost-center` |
 
 :::note Dedicated Auth & Catalog Tools
-Passwordless sign-in, OIDC/JWKS, Passkeys, Magic Links, and Step-Up Authentication keep their dedicated reference under the [Access API](/access). For exploring all 240+ country checks interactively, open [SmartCheck](/smartcheck) or [AI & MCP](/ai/mcp).
+Passwordless sign-in, OIDC/JWKS, Passkeys, Magic Links, and Step-Up Authentication keep their dedicated reference under the [Access API](/access). For exploring all 240+ documented country endpoints interactively, open [SmartCheck](/smartcheck) or [AI & MCP](/ai/mcp).
 :::
 
 ---
@@ -288,7 +288,7 @@ Passwordless sign-in, OIDC/JWKS, Passkeys, Magic Links, and Step-Up Authenticati
       eyebrow="Step 2"
       icon={<ScanSearch />}
       title="Browse SmartCheck Catalog"
-      description="Filter 51 countries and 240+ documented endpoints for identity, KYB, vehicles, and AML."
+      description="Filter 51 countries and 240+ documented country endpoints for identity, KYB, vehicles, and AML."
       link="/smartcheck"
       cta="Explore SmartCheck"
     />

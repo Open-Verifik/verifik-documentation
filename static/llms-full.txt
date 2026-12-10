@@ -1,6 +1,6 @@
 # Verifik — Complete Core Platform Documentation (llms-full.txt)
 
-> Auto-generated single-file Markdown bundle of Verifik's core platform documentation (240+ documented endpoints across 51 countries/regions).
+> Auto-generated single-file Markdown bundle of Verifik's core platform documentation (240+ documented country endpoints across 51 countries/regions).
 > Index: https://docs.verifik.co/llms.txt | Endpoint cheat-sheet: https://docs.verifik.co/llms-api.txt | Root Skill: https://docs.verifik.co/skill.md | OpenAPI: https://docs.verifik.co/openapi.json
 
 ---
@@ -43,7 +43,7 @@ Use the guided product route when you want a configured experience. Use API and 
 
 ## Developer surfaces
 
-    - [REST API Reference](/api-reference/overview): Explore Hosted Flows, 240+ Standalone APIs, SmartBatch & SmartReports orchestration, Management APIs, and an AI-ready integration prompt.
+    - [REST API Reference](/api-reference/overview): Explore Hosted Flows, 240+ documented country endpoints, SmartBatch & SmartReports orchestration, Management APIs, and an AI-ready integration prompt.
 
     - [MCP and AI agents](/ai/mcp): Give Claude, Cursor, VS Code, and other MCP clients a live, account-scoped catalog with safe schema discovery before any credit-consuming call.
 
@@ -64,7 +64,7 @@ If you are onboarding a person or business, begin with [SmartEnroll](/smartenrol
 
 # Verifik API Reference Overview
 
-> Complete REST API overview for Verifik — Hosted SmartEnroll & SmartAccess flows, 240+ standalone verification APIs, SmartBatch & SmartReports orchestration, and Management APIs.
+> Complete REST API overview for Verifik — Hosted SmartEnroll & SmartAccess flows, 240+ documented country verification endpoints, SmartBatch & SmartReports orchestration, and Management APIs.
 > Canonical docs: https://docs.verifik.co/api-reference/overview/
 
 > **INFO: AI & Machine Discovery**
@@ -76,7 +76,7 @@ All four share a single client token (`Authorization: Bearer `) and return a uni
 
     - [Hosted Flows (SmartEnroll & SmartAccess)](#hosted-flows): Create an AppRegistration or login flow, redirect or embed the guided UI, and retrieve verified scores and webhooks.
 
-    - [Standalone APIs](#standalone-apis): Call 240+ direct country registries plus Document Liveness, iBeta Level 2 Biometrics, and SmartScan OCR directly.
+    - [Standalone APIs](#standalone-apis): Call 240+ documented country verification endpoints plus Document Liveness, iBeta Level 2 Biometrics, and SmartScan OCR directly.
 
     - [SmartBatch & SmartReports](#orchestration-and-dossiers): Chain catalog steps, run async queues on async.verifik.co, and render scored HTML/PDF compliance dossiers.
 
@@ -178,9 +178,9 @@ Standalone APIs let your backend verify a document image, selfie, person, compan
 | **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/ocr-engines/scan-studio) [`POST /v2/ocr/scan-agent`](/ocr-engines/scan-agent) [`POST /v2/ocr/scan-prompt`](/ocr-engines/scan-prompt) | Structured document field extraction, multi-side ID scanning, and prompt-driven extraction |
 | **Communication OTP** | [`POST /v2/communication/email`](/communication/email-otp) [`POST /v2/communication/sms`](/communication/sms) [`POST /v2/communication/whatsapp`](/communication/whatsapp) | Send one-time verification codes via Email, SMS, or WhatsApp (`authentication` / `flow2`) |
 
-### Country & Specialist Verification Catalog (240+ Sources)
+### Country & Specialist Verification Catalog (240+ documented country endpoints)
 
-Verifik organizes 240+ direct government, transit, judicial, health, and sanctions APIs by product and country:
+Verifik organizes its documented country endpoints (240+ in the SmartCheck catalog), covering government, transit, judicial, health, and sanctions sources, by product and country:
 
 | Product Area | What It Covers | Browse Endpoints |
 | :--- | :--- | :--- |
@@ -259,7 +259,7 @@ Operate your Verifik workspace programmatically without opening Smart-Agent:
 | **Nightly compliance & billing** | `async.verifik.co` (`type=queue`) + `GET /v2/usage` | Re-screen records asynchronously and allocate cost by `x-cost-center` |
 
 > **NOTE: Dedicated Auth & Catalog Tools**
-Passwordless sign-in, OIDC/JWKS, Passkeys, Magic Links, and Step-Up Authentication keep their dedicated reference under the [Access API](/access). For exploring all 240+ country checks interactively, open [SmartCheck](/smartcheck) or [AI & MCP](/ai/mcp).
+Passwordless sign-in, OIDC/JWKS, Passkeys, Magic Links, and Step-Up Authentication keep their dedicated reference under the [Access API](/access). For exploring all 240+ documented country endpoints interactively, open [SmartCheck](/smartcheck) or [AI & MCP](/ai/mcp).
 
 ---
 
@@ -267,7 +267,7 @@ Passwordless sign-in, OIDC/JWKS, Passkeys, Magic Links, and Step-Up Authenticati
 
     - [Authentication & Tokens](/authentication/api-key-access-via-email): Obtain your Bearer JWT via email/phone login or create scoped API keys in Smart-Agent.
 
-    - [Browse SmartCheck Catalog](/smartcheck): Filter 51 countries and 240+ documented endpoints for identity, KYB, vehicles, and AML.
+    - [Browse SmartCheck Catalog](/smartcheck): Filter 51 countries and 240+ documented country endpoints for identity, KYB, vehicles, and AML.
 
     - [Configure Webhooks](/resources/webhooks): Receive HMAC-signed real-time events for SmartEnroll, SmartBatch, and SmartAccess.
 
@@ -605,7 +605,7 @@ GET https://api.verifik.co/v2/auth/session
 > Connect Claude Code, Cursor, VS Code Copilot, Claude Desktop, Windsurf, Codex, and ChatGPT to Verifik's public API catalog via Hosted Streamable HTTP or local stdio MCP.
 > Canonical docs: https://docs.verifik.co/ai/mcp/
 
-Verifik exposes its live verification catalog (240+ official identity, business, vehicle, biometric, document liveness, and background-check sources across 51 countries/regions) as **Model Context Protocol (MCP)** tools. The server discovers the exact APIs enabled on your account, validates tool arguments locally, and sends authenticated requests to Verifik without duplicating endpoint definitions in your agent.
+Verifik exposes its live verification catalog (240+ documented country endpoints for identity, business, vehicle, and background checks across 51 countries, plus biometrics and document liveness) as **Model Context Protocol (MCP)** tools. The server discovers the exact APIs enabled on your account, validates tool arguments locally, and sends authenticated requests to Verifik without duplicating endpoint definitions in your agent.
 
 > **TIP: Want portable Agent Skills & raw Markdown docs too?**
 Read the [Agent Skills Guide](/ai/skills) (`https://docs.verifik.co/skill.md`) or fetch [`/llms.txt`](https://docs.verifik.co/llms.txt), [`/llms-api.txt`](https://docs.verifik.co/llms-api.txt), and [`/openapi.json`](https://docs.verifik.co/openapi.json). Every documentation page also has a raw `.md` mirror (for example [`/ai/mcp.md`](https://docs.verifik.co/ai/mcp.md)).
