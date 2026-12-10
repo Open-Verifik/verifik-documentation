@@ -48,7 +48,7 @@
 	"devDependencies": {
 		"@docusaurus/module-type-aliases": "^3.10.1",
 		"@docusaurus/types": "^3.10.1",
-		"puppeteer": "^24.28.0",
+		"puppeteer": "^26.1.0",
 		"sharp": "^0.34.4"
 	},
 	"browserslist": {
