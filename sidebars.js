@@ -39,6 +39,11 @@ const sidebars = {
 		},
 		{
 			type: "doc",
+			id: "ai/antigravity-plugin",
+			label: "Antigravity Plugin & OAuth",
+		},
+		{
+			type: "doc",
 			id: "ai/skills",
 			label: "Agent Skills",
 		},
@@ -99,6 +104,7 @@ const sidebars = {
 						"smart-reports/smart-reports",
 						"smart-reports/headless-api-guide",
 						"smart-reports/mcp-and-ai-agents",
+						"smart-reports/compliance-executive-brief",
 						{
 							type: "category",
 							label: "Reports",
@@ -1548,7 +1554,7 @@ const sidebars = {
 				{
 					type: "doc",
 					id: "background-check/adverse-media-google-rss",
-					label: "🌐 Adverse Media & Google News RSS",
+					label: "🌐 Adverse Media & AI Triage",
 				},
 				{
 					type: "doc",
