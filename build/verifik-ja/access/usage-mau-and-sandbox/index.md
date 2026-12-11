@@ -1,26 +1,26 @@
-# MAU Metering & Sandbox Mode
+# MAU 計測 & サンドボックスモード
 
-> Track deduplicated Monthly Active Users (MAU), biometric/step-up add-on usage, and how sandbox mode works on api.verifik.co
+> 重複排除された月間アクティブユーザー（MAU）、生体認証/Step-Up アドオン利用量の追跡、および api.verifik.co におけるサンドボックスモードの仕様を説明します
 > Canonical docs: https://docs.verifik.co/verifik-ja/access/usage-mau-and-sandbox/
 
-SmartAccess meters usage using a scalable, deduplicated **Monthly Active User (MAU)** engine keyed by `AuthUser._id` per UTC month (`YYYY-MM`). Section 2 explains what sandbox mode does, and does not do, on `https://api.verifik.co`.
+SmartAccess は、UTC 月（`YYYY-MM`）単位で `AuthUser._id` をキーとしたスケーラブルな重複排除 **月間アクティブユーザー（MAU）** エンジンを用いて利用量を計測します。セクション 2 では、`https://api.verifik.co` においてサンドボックスモードが対象とする範囲と対象外となる範囲を説明します。
 
 ---
 
-## 1. Deduplicated MAU Metering
+## 1. 重複排除 MAU 計測
 
-- **Zero double-counting:** Whether an end user signs in via Email OTP, Phone OTP, Magic Link, FIDO2 Passkey, OIDC, Face Liveness, or Zero-Knowledge HumanID in the same billing month, they are counted as **1 unique MAU** (`AuthActiveUserPeriod`).
-- **Returning MAU tracking:** SmartAccess separately tracks **Returning MAU** (users who return on a later UTC calendar day after account creation) alongside total unique MAU.
-- **Biometric & Step-Up add-on counters:** Face Liveness / HumanID authentications and GA Step-Up proofs are metered transparently in `live.biometricAddOnUses` and `live.stepUpCompleted`.
+- **二重カウントなし:** 同一の課金月内に、エンドユーザーがメール OTP、電話 OTP、マジックリンク、FIDO2 パスキー、OIDC、顔ライブネス、ゼロ知識 HumanID の複数の手段でサインインしても、**1 名のユニーク MAU**（`AuthActiveUserPeriod`）としてのみ計上されます。
+- **リターン MAU の追跡:** SmartAccess は全体のユニーク MAU とあわせて、**リターン MAU（Returning MAU）**（アカウント作成日とは別の UTC カレンダー日に再訪したユーザー）を個別に追跡します。
+- **生体認証 & Step-Up アドオンカウンター:** 顔ライブネス / HumanID 認証および GA Step-Up 証明は、`live.biometricAddOnUses` と `live.stepUpCompleted` に明確に計測されます。
 
-### Retrieve Usage Summary
+### 利用状況サマリーの取得
 
 ```http
 GET https://api.verifik.co/v3/auth/usage?project=YOUR_PROJECT_ID&period=2026-11
 Authorization: Bearer <OPERATOR_JWT>
 ```
 
-**Response:**
+**レスポンス:**
 
 ```json
 {
@@ -57,17 +57,19 @@ Authorization: Bearer <OPERATOR_JWT>
 
 ---
 
-## 2. Sandbox mode
+## 2. サンドボックスモード
 
-### SmartAccess logins
+### SmartAccess ログインとデモプロジェクト (`project.demoMode`)
 
-On `https://api.verifik.co`, SmartAccess logins and Step-Up proofs always deliver real codes and links and count toward live MAU. The SmartAccess sandbox toggle (`POST /v3/auth/usage/sandbox-mode`) is not available on the public API: it returns `403 sandbox_mode_not_available_in_production`. Expect the `sandbox.*` counters in the usage response above to stay at `0`.
+`https://api.verifik.co` では、SmartAccess のログインと Step-Up 証明は常に実際のコードやリンクを配信し、本番の MAU に計上されます。SmartAccess のサンドボックストグル（`POST /v3/auth/usage/sandbox-mode`）は公開 API では利用できず、`403 sandbox_mode_not_available_in_production` を返します。そのため上記の利用状況レスポンスにおける `sandbox.*` カウンターは `0` のままとなります。
 
-### Verification APIs
+> **デモプロジェクトと `sandbox: true` Step-Up 証明:** 本番環境で `project.demoMode: true` が設定されたデモプロジェクトは、Step-Up チャレンジ、証明 JWT、`verify` レスポンス、および `auth.step_up_completed` Webhook ペイロードに **`sandbox: true`** を出力し、**ライブ顔照合および KYC 鮮度チェックをスキップ**します。本番バックエンドはデモ/サンドボックス証明が本番アクションで受理されないよう、必ず **`sandbox !== true`** を強制する必要があります（`@verifik/access` および `@verifik/access-nextjs` のフェイルクローズなデフォルト値 `allowSandbox: false`）。
 
-To test verification APIs without spending credits, put your account in **sandbox mode** on `https://api.verifik.co`. There is no separate host.
+### 本人確認（Verification）API
 
-- Sandbox mode is the `sandboxMode` flag in your account settings (`/v2/client-settings`). Only the account owner or a team member allowed to manage API keys can change it. Your existing token follows the flag on the next request.
-- While it is on, endpoints with sandbox support return synthetic data instead of querying the official source, and **no credits are deducted**. OCR Scan Studio, Scan Pro and Scan Agent are the exception and are billed normally.
-- Test document numbers: `10000001` to `10000010` return fixed synthetic people (for example `10000001` is MARIA ELENA LOPEZ GARCIA on the Colombia cédula endpoint). `90040401` returns `404 Record not found.` and `90050001` returns `500 Server error.`. Some endpoints list their own test values on their page.
-- Turn sandbox mode off before going live. Live requests query the official sources and are billed.
+クレジットを消費せずに本人確認 API をテストしたい場合は、`https://api.verifik.co` でアカウントを **サンドボックスモード** に切り替えてください。別のホストは存在しません。
+
+- サンドボックスモードはアカウント設定（`/v2/client-settings`）の `sandboxMode` フラグで制御されます。アカウント所有者または API キー管理権限を持つチームメンバーのみが変更でき、既存のトークンも次のリクエストからそのフラグに従います。
+- 有効な間、サンドボックス対応エンドポイントは公的機関へ照会する代わりに合成データを返し、**クレジットは消費されません**。ただし OCR Scan Studio、Scan Pro、Scan Agent は例外として通常どおり課金されます。
+- テスト用書類番号: `10000001`〜`10000010` は固定の合成人物データを返します（例: コロンビア cédula エンドポイントでは `10000001` が MARIA ELENA LOPEZ GARCIA）。`90040401` は `404 Record not found.`、`90050001` は `500 Server error.` を返します。一部のエンドポイントでは各ドキュメントページに独自のテスト値が記載されています。
+- 本番運用を開始する前に必ずサンドボックスモードをオフにしてください。本番リクエストは公的データソースへ照会し、通常どおり課金されます。

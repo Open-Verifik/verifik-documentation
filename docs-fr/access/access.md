@@ -1,49 +1,52 @@
 ---
 id: access
 title: Access API
-description: Programmatic passwordless authentication using Email OTP, Phone OTP (SMS/WhatsApp), Face Liveness, and Zero-Knowledge HumanID
+description: Authentification programmatique sans mot de passe par OTP e-mail, OTP téléphone (SMS/WhatsApp), Passkeys, liens magiques, vivacité faciale, HumanID Zero-Knowledge, outils Console DX et SDKs npm officiels
 slug: /access
 ---
 
 # Access API
 
-The **Access API** exposes SmartAccess authentication programmatically so you can build custom login experiences or verify sessions issued by hosted SmartAccess flows.
+L'**Access API** expose l'authentification SmartAccess par programmation afin que vous puissiez concevoir des écrans de connexion sur mesure, vérifier les sessions émises par les flux hébergés SmartAccess ou intégrer nos SDKs TypeScript et frameworks sans dépendance.
 
-## Base URL & Authentication
+## URL de base et authentification
 
-```
+```text
 https://api.verifik.co
 ```
 
-Public login-initiation and OTP/biometric validation endpoints operate on a **Project** and **ProjectFlow** (`type: "login"`) configured in [Verifik](https://ai.verifik.co/smart-access/projects). Protected endpoints (such as session verification and server-initiated step-up) require:
+Les endpoints publics d'initiation de connexion et de validation OTP/biométrique s'exécutent sur un **Project** et un **ProjectFlow** (`type: "login"`) configurés dans [Verifik SmartAccess](https://ai.verifik.co/smart-access/projects). Les endpoints protégés (vérification de session, API du portail libre-service et step-up déclenché côté serveur) nécessitent :
 
-```
+```text
 Authorization: Bearer <your_token>
 ```
 
-## Quick Start Setup
+## Démarrage rapide et Console DX
 
-You can configure your project visually in [ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects) or manage resources via API:
+Configurez visuellement votre projet sur [ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects) en moins de 30 secondes (sans DPO obligatoire à l'étape 0, activation unifiée **HumanAuthn**, test callback `/smart-access-callback` en un clic, **Step-Up Playground interactif** et **inspecteur des journaux de connexion**) :
 
-1. **Create a Project** — [Create Project](/resources/projects/projects-create)
-2. **Configure a Login Flow (`type: "login"`)** — [Update Project Flow](/resources/project-flows/project-flows-update)
-3. **Configure Webhooks** — [Webhook Integration](/resources/webhook-integration)
-4. **Explore App Logins** — [App Logins Overview](/resources/app-logins)
+- **[Assistant de configuration Console et Playground](/verifik-fr/access/console-setup-and-playground)** — Présentation de l'assistant 30 secondes, du callback de test, du Step-Up Playground et de l'inspecteur `AppLogin`.
+- **Créer un projet (API)** — [Créer un projet](/verifik-fr/resources/projects/projects-create)
+- **Configurer un flux de connexion (`type: "login"`)** — [Mettre à jour un Project Flow](/verifik-fr/resources/project-flows/project-flows-update)
+- **Configurer les webhooks** — [Intégration Webhook](/verifik-fr/resources/webhook-integration)
+- **Explorer les App Logins** — [Présentation des App Logins](/verifik-fr/resources/app-logins)
 
-### Standards-Based Auth Guides (SmartAccess v3)
+### Guides et SDKs SmartAccess v3
 
-- **[OAuth 2.0 / OIDC & ES256 JWKS](/access/oidc-and-jwks)** — Authorization Code + PKCE (`S256`), rotating ES256 JWKS, refresh token rotation with reuse detection, UserInfo, Revoke, Introspect, and RP-Initiated Logout.
-- **[Passkeys, Magic Links & TOTP MFA](/access/passkeys-magic-links-mfa)** — FIDO2/WebAuthn Passkeys, single-use same-browser Magic Links, and RFC 6238 Authenticator App MFA with 10 single-use recovery codes.
-- **[Auth Users, Sessions & Signed Webhooks](/access/users-sessions-webhooks)** — Unified `AuthUser` directory, GDPR erasure, server-side `AuthSession` policies, and HMAC-SHA256 signed `auth.*` webhooks (`X-Verifik-Signature`).
-- **[Bot & Fraud Protection & Attack Mode](/access/bot-protection-and-attack-mode)** — 6-policy auth risk shield, persistent device blocklist, and One-Click Attack Mode (`1h / 6h / 24h`).
-- **[GA Step-Up Authentication API](/access/step-up-authentication)** — Fail-closed action-bound challenges with ES256 JWKS Proof JWTs (`POST /v3/auth/step-up`).
-- **[MAU Metering & Sandbox Mode](/access/usage-mau-and-sandbox)** — Deduplicated monthly MAU tracking (`GET /v3/auth/usage`) and how sandbox mode works on `api.verifik.co`.
+- **[SDKs SmartAccess (`/access/sdks`)](/verifik-fr/access/sdks)** — Guides modulaires pour [`@verifik/access`](/verifik-fr/access/sdks/core), [`@verifik/access-react`](/verifik-fr/access/sdks/react), [`@verifik/access-nextjs`](/verifik-fr/access/sdks/nextjs) et [`@verifik/access-angular`](/verifik-fr/access/sdks/angular).
+- **[OAuth 2.0 / OIDC et JWKS ES256](/verifik-fr/access/oidc-and-jwks)** — Authorization Code + PKCE (`S256`), JWKS ES256 tournants, rotation des jetons de rafraîchissement avec détection de réutilisation, UserInfo, Revoke, Introspect et déconnexion initiée par le RP.
+- **[Passkeys, liens magiques et MFA TOTP](/verifik-fr/access/passkeys-magic-links-mfa)** — Passkeys FIDO2/WebAuthn, liens magiques à usage unique liés au même navigateur et MFA via application RFC 6238.
+- **[Portail de sécurité hébergé et API libre-service](/verifik-fr/access/security-portal)** — Portail utilisateur hébergé `/account/security`, gestion autonome des Passkeys et AuthSessions, gestion TOTP et isolation par frontière de jeton utilisateur.
+- **[Utilisateurs Auth, sessions et webhooks signés](/verifik-fr/access/users-sessions-webhooks)** — Annuaire `AuthUser` unifié, effacement RGPD, politiques `AuthSession` côté serveur et webhooks `auth.*` signés HMAC-SHA256 (`X-Verifik-Signature`).
+- **[Protection anti-bots/fraude et Mode Attaque](/verifik-fr/access/bot-protection-and-attack-mode)** — Bouclier de risque à 6 politiques, liste noire persistante d'appareils et Mode Attaque en un clic (`1h / 6h / 24h`).
+- **[API d'authentification Step-Up GA](/verifik-fr/access/step-up-authentication)** et **[Méthodes de vérification Step-Up](/verifik-fr/access/step-up-methods)** — Défis liés à l'action à sécurité intégrée (fail-closed) sur 5 facteurs (`passkey`, `totp`, `face_liveness`, `human_id`, `kyc`) avec jetons de preuve ES256 JWKS.
+- **[Comptage MAU et Mode Sandbox](/verifik-fr/access/usage-mau-and-sandbox)** — Suivi mensuel dédupliqué des MAU (`GET /v3/auth/usage`) et fonctionnement du mode sandbox sur `api.verifik.co`.
 
 ---
 
-## Response Envelope & Error Semantics
+## Enveloppe de réponse et sémantique d'erreur
 
-Verifik API responses return a standard envelope containing `data`, `signature`, and `id`:
+Les réponses de l'API Verifik renvoient une enveloppe standard contenant `data`, `signature` et `id` :
 
 ```json
 {
@@ -56,22 +59,22 @@ Verifik API responses return a standard envelope containing `data`, `signature`,
 }
 ```
 
-### Rate Limits & Brute-Force Protection
+### Limitation de débit et protection contre la force brute
 
-Public authentication endpoints enforce sliding-window rate limits and OTP attempt lockouts:
+Les endpoints publics d'authentification appliquent des limites de débit par fenêtre glissante et un verrouillage après échecs OTP :
 
-- **HTTP `403` (`otp_does_not_match`)**: Invalid OTP code submitted (attempts 1–4).
-- **HTTP `429` (`Too many requests. Try again later.`)**: Validation record locked (`status: "failed"`) and identifier locked for 1 hour after 5 consecutive incorrect OTP attempts.
-- **HTTP `429` (`otp_resend_cooldown`)**: Email OTP resend requested before the 60-second cooldown elapses.
-- **HTTP `429` (`RATE_LIMIT_EXCEEDED`)**: Request rate threshold exceeded; check the `Retry-After` response header.
+- **HTTP `403` (`otp_does_not_match`)** : Code OTP invalide soumis (tentatives 1 à 4).
+- **HTTP `429` (`Too many requests. Try again later.`)** : Enregistrement de validation verrouillé (`status: "failed"`) et identifiant bloqué pendant 1 heure après 5 tentatives OTP erronées consécutives.
+- **HTTP `429` (`otp_resend_cooldown`)** : Renvoi d'OTP e-mail demandé avant la fin du délai de carence de 60 secondes.
+- **HTTP `429` (`RATE_LIMIT_EXCEEDED`)** : Seuil de requêtes dépassé ; consultez l'en-tête de réponse `Retry-After`.
 
 ---
 
-## 1. Email OTP Authentication
+## 1. Authentification par OTP e-mail
 
-Full step-by-step tutorial: [Email Access Example](/resources/email-access-example).
+Tutoriel complet étape par étape : [Exemple d'accès par e-mail](/verifik-fr/resources/email-access-example).
 
-### Send Email OTP
+### Envoyer un OTP e-mail
 
 ```http
 POST https://api.verifik.co/v2/email-validations
@@ -82,14 +85,14 @@ Content-Type: application/json
 {
   "project": "YOUR_PROJECT_ID",
   "projectFlow": "YOUR_PROJECT_FLOW_ID",
-  "email": "user@example.com",
+  "email": "alex@example.com",
   "type": "login",
   "validationMethod": "verificationCode",
-  "language": "en"
+  "language": "fr"
 }
 ```
 
-### Validate Email OTP
+### Valider un OTP e-mail
 
 ```http
 POST https://api.verifik.co/v2/email-validations/validate
@@ -100,18 +103,18 @@ Content-Type: application/json
 {
   "project": "YOUR_PROJECT_ID",
   "projectFlow": "YOUR_PROJECT_FLOW_ID",
-  "email": "user@example.com",
+  "email": "alex@example.com",
   "otp": "123456"
 }
 ```
 
-On success, `data` returns `{ emailValidation, appLogin, token, showFaceLivenessRecommendation }`. If `requireBiometricStepUp` is enabled on the flow, `data.stepUpRequired` is `true` and `data.token` is scoped exclusively to completing biometric step-up via `POST /v2/biometric-validations/app-login`.
+En cas de succès, `data` renvoie `{ emailValidation, appLogin, token, showFaceLivenessRecommendation }`. Si `requireBiometricStepUp` est activé sur le flux, `data.stepUpRequired` vaut `true` et `data.token` est strictement limité à la finalisation du step-up biométrique via `POST /v2/biometric-validations/app-login`.
 
 ---
 
-## 2. Phone OTP Authentication (SMS & WhatsApp)
+## 2. Authentification par OTP téléphone (SMS et WhatsApp)
 
-### Send Phone OTP
+### Envoyer un OTP téléphone
 
 ```http
 POST https://api.verifik.co/v2/phone-validations
@@ -122,18 +125,18 @@ Content-Type: application/json
 {
   "project": "YOUR_PROJECT_ID",
   "projectFlow": "YOUR_PROJECT_FLOW_ID",
-  "countryCode": "+57",
-  "phone": "3001234567",
+  "countryCode": "+1",
+  "phone": "5550100",
   "type": "login",
   "validationMethod": "verificationCode",
   "phoneGateway": "whatsapp",
-  "language": "en"
+  "language": "fr"
 }
 ```
 
-`phoneGateway` accepts `"sms"`, `"whatsapp"`, or `"both"` (depending on your project flow configuration).
+`phoneGateway` accepte `"sms"`, `"whatsapp"` ou `"both"` (selon la configuration de votre flux de projet).
 
-### Validate Phone OTP
+### Valider un OTP téléphone
 
 ```http
 POST https://api.verifik.co/v2/phone-validations/validate
@@ -144,22 +147,22 @@ Content-Type: application/json
 {
   "project": "YOUR_PROJECT_ID",
   "projectFlow": "YOUR_PROJECT_FLOW_ID",
-  "countryCode": "+57",
-  "phone": "3001234567",
+  "countryCode": "+1",
+  "phone": "5550100",
   "otp": "123456"
 }
 ```
 
 ---
 
-## 3. Biometric Face Liveness Authentication
+## 3. Authentification biométrique par vivacité faciale
 
-Face Liveness login performs passive liveness detection and 1:N facial recognition across the project's linked collections.
+La connexion par vivacité faciale effectue une détection passive de vivacité et une reconnaissance faciale 1:N sur les collections liées au projet.
 
-### Step 1: Create Liveness Session
+### Étape 1 : Créer une session de vivacité
 
-- **Standalone biometric login (public):** `POST https://api.verifik.co/v2/biometric-validations`
-- **Biometric step-up after OTP (requires step-up/login JWT):** `POST https://api.verifik.co/v2/biometric-validations/app-login` — [Create App Login Biometric Validation](/resources/create-an-app-login-biometric-validation)
+- **Connexion biométrique autonome (publique) :** `POST https://api.verifik.co/v2/biometric-validations`
+- **Step-up biométrique après OTP (nécessite le JWT step-up/login) :** `POST https://api.verifik.co/v2/biometric-validations/app-login` — [Créer une validation biométrique App Login](/verifik-fr/resources/create-an-app-login-biometric-validation)
 
 ```json
 {
@@ -169,11 +172,11 @@ Face Liveness login performs passive liveness detection and 1:N facial recogniti
 }
 ```
 
-Returns a short-lived liveness session `token` used in Step 2.
+Renvoie un `token` de session de vivacité de courte durée utilisé à l'étape 2.
 
-### Step 2: Validate Live Selfie
+### Étape 2 : Valider le selfie en direct
 
-`POST https://api.verifik.co/v2/biometric-validations/validate` (with `Authorization: Bearer <liveness_session_token>`) — [Validate App Login Biometric Validation](/resources/validate-an-app-login-biometric-validation).
+`POST https://api.verifik.co/v2/biometric-validations/validate` (avec `Authorization: Bearer <liveness_session_token>`) — [Valider une validation biométrique App Login](/verifik-fr/resources/validate-an-app-login-biometric-validation).
 
 ```json
 {
@@ -184,11 +187,11 @@ Returns a short-lived liveness session `token` used in Step 2.
 
 ---
 
-## 4. Zero-Knowledge HumanID Login (1:1 Cryptographic Biometrics)
+## 4. Connexion HumanID Zero-Knowledge (biométrie cryptographique 1:1)
 
-When your SmartAccess flow links a **HumanAuthn** project, users can sign in with 1:1 biometric proof decryption without central biometric template storage.
+Lorsque votre flux SmartAccess associe un projet **HumanAuthn** (ou active `loginSettings.allowDirectHumanIdInput` dans l'assistant de configuration), les utilisateurs peuvent se connecter via un déchiffrement de preuve biométrique 1:1 sans stockage central de modèles biométriques.
 
-### Optional Pre-Auth Session Bootstrap
+### Amorçage optionnel de session pré-authentification
 
 ```http
 POST https://api.verifik.co/v2/app-logins/human-id/session
@@ -198,13 +201,13 @@ Content-Type: application/json
 ```json
 {
   "projectId": "YOUR_SMARTACCESS_PROJECT_ID",
-  "identifier": "user@example.com"
+  "identifier": "alex@example.com"
 }
 ```
 
-Returns a single-use 5-minute `sessionCode` for host-app handoff.
+Renvoie un `sessionCode` à usage unique valable 5 minutes pour le transfert vers l'application hôte.
 
-### Authenticate with HumanID Proof + Live Selfie
+### S'authentifier avec la preuve HumanID + selfie en direct
 
 ```http
 POST https://api.verifik.co/v2/app-logins/human-id
@@ -215,21 +218,21 @@ Content-Type: application/json
 {
   "projectId": "YOUR_SMARTACCESS_PROJECT_ID",
   "faceBase64": "<BASE64_SELFIE_IMAGE>",
-  "identifier": "user@example.com"
+  "identifier": "alex@example.com"
 }
 ```
 
-For zero-storage (`storage: "none"`) flows with `allowDirectHumanIdInput: true`, supply `humanId` or `qrImageBase64` (or `sessionCode` from `/human-id/session`) instead of `identifier`.
+Pour les flux sans stockage (`storage: "none"`) avec `allowDirectHumanIdInput: true`, fournissez `humanId` ou `qrImageBase64` (ou `sessionCode` issu de `/human-id/session`) à la place de `identifier`.
 
 ---
 
-## 5. Verify an Active AppLogin Session
+## 5. Vérifier une session AppLogin active
 
-Always verify the returned `token` on your backend before granting user access:
+Vérifiez toujours le `token` renvoyé sur votre backend avant d'accorder l'accès utilisateur :
 
 ```bash
 curl -X GET "https://api.verifik.co/v2/app-logins/session" \
   -H "Authorization: Bearer <APP_LOGIN_TOKEN>"
 ```
 
-Returns the full `AppLogin` record, provenance (`sourceType`, `sourceProject`, `appRegistration`), and linked validation details. Tokens with `stepUpPending: true` (`status: "pending_biometric"`) are rejected with `403:biometric_step_up_required` until biometric step-up completes.
+Renvoie l'enregistrement complet `AppLogin`, la provenance (`sourceType`, `sourceProject`, `appRegistration`) et les détails de validation liés. Les jetons avec `stepUpPending: true` (`status: "pending_biometric"`) sont rejetés avec `403:biometric_step_up_required` tant que le step-up biométrique n'est pas finalisé.

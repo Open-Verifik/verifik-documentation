@@ -1,30 +1,30 @@
 ---
 id: usage-mau-and-sandbox
-title: MAU Metering & Sandbox Mode
-description: Track deduplicated Monthly Active Users (MAU), biometric/step-up add-on usage, and how sandbox mode works on api.verifik.co
+title: MAU 计量与沙盒模式
+description: 统计去重后的月活跃用户数（MAU）、生物识别/阶跃认证附加用量，以及沙盒模式在 api.verifik.co 上的工作方式
 slug: /access/usage-mau-and-sandbox
 ---
 
-# MAU Metering & Sandbox Mode
+# MAU 计量与沙盒模式
 
-SmartAccess meters usage using a scalable, deduplicated **Monthly Active User (MAU)** engine keyed by `AuthUser._id` per UTC month (`YYYY-MM`). Section 2 explains what sandbox mode does, and does not do, on `https://api.verifik.co`.
+SmartAccess 采用可扩展的去重**月活跃用户（MAU）**计量引擎统计用量，按每个 UTC 自然月（`YYYY-MM`）内的 `AuthUser._id` 唯一键计算。第 2 节说明了沙盒模式在 `https://api.verifik.co` 上的具体行为与边界。
 
 ---
 
-## 1. Deduplicated MAU Metering
+## 1. 去重 MAU 计量
 
-- **Zero double-counting:** Whether an end user signs in via Email OTP, Phone OTP, Magic Link, FIDO2 Passkey, OIDC, Face Liveness, or Zero-Knowledge HumanID in the same billing month, they are counted as **1 unique MAU** (`AuthActiveUserPeriod`).
-- **Returning MAU tracking:** SmartAccess separately tracks **Returning MAU** (users who return on a later UTC calendar day after account creation) alongside total unique MAU.
-- **Biometric & Step-Up add-on counters:** Face Liveness / HumanID authentications and GA Step-Up proofs are metered transparently in `live.biometricAddOnUses` and `live.stepUpCompleted`.
+- **绝不重复计费：** 在同一个计费月份内，无论终端用户通过邮件 OTP、手机 OTP、魔法链接、FIDO2 通行密钥、OIDC、人脸活体检测还是零知识 HumanID 登录，都仅按 **1 个独立 MAU**（`AuthActiveUserPeriod`）计算。
+- **回访 MAU 追踪：** SmartAccess 在统计总独立 MAU 的同时，还会单独统计**回访 MAU**（在账号创建后的其他 UTC 日历日再次登录的用户）。
+- **生物识别与阶跃附加用量计数器：** 人脸活体 / HumanID 登录以及 GA 阶跃认证证明均透明地计量在 `live.biometricAddOnUses` 与 `live.stepUpCompleted` 中。
 
-### Retrieve Usage Summary
+### 查询用量摘要
 
 ```http
 GET https://api.verifik.co/v3/auth/usage?project=YOUR_PROJECT_ID&period=2026-11
 Authorization: Bearer <OPERATOR_JWT>
 ```
 
-**Response:**
+**响应：**
 
 ```json
 {
@@ -61,18 +61,19 @@ Authorization: Bearer <OPERATOR_JWT>
 
 ---
 
-## 2. Sandbox mode
+## 2. 沙盒模式（Sandbox mode）
 
-### SmartAccess logins
+### SmartAccess 登录与演示项目（`project.demoMode`）
 
-On `https://api.verifik.co`, SmartAccess logins and Step-Up proofs always deliver real codes and links and count toward live MAU. The SmartAccess sandbox toggle (`POST /v3/auth/usage/sandbox-mode`) is not available on the public API: it returns `403 sandbox_mode_not_available_in_production`. Expect the `sandbox.*` counters in the usage response above to stay at `0`.
+在 `https://api.verifik.co` 上，SmartAccess 登录与阶跃认证证明始终发送真实的验证码和链接，并计入正式环境 MAU。公共 API 上不提供 SmartAccess 沙盒切换开关（`POST /v3/auth/usage/sandbox-mode` 会返回 `403 sandbox_mode_not_available_in_production`）。因此，上方用量响应中的 `sandbox.*` 计数器将始终保持为 `0`。
 
-### Verification APIs
+> **演示项目与 `sandbox: true` 阶跃认证证明：** 在生产环境中开启了 `project.demoMode: true` 的演示项目会在阶跃认证质询、证明 JWT、`verify` 响应及 `auth.step_up_completed` Webhook 负载中输出 **`sandbox: true`**，并**跳过实时人脸比对与 KYC 时效性检查**。生产环境后端必须强制检查 **`sandbox !== true`**（使用 `@verifik/access` 与 `@verifik/access-nextjs` 中默认失败关闭的 `allowSandbox: false`），以确保演示/沙盒证明绝不会被用于真实生产操作。
 
-To test verification APIs without spending credits, put your account in **sandbox mode** on `https://api.verifik.co`. There is no separate host.
+### 身份核验 API（Verification APIs）
 
-- Sandbox mode is the `sandboxMode` flag in your account settings (`/v2/client-settings`). Only the account owner or a team member allowed to manage API keys can change it. Your existing token follows the flag on the next request.
-- While it is on, endpoints with sandbox support return synthetic data instead of querying the official source, and **no credits are deducted**. OCR Scan Studio, Scan Pro and Scan Agent are the exception and are billed normally.
-- Test document numbers: `10000001` to `10000010` return fixed synthetic people (for example `10000001` is MARIA ELENA LOPEZ GARCIA on the Colombia cédula endpoint). `90040401` returns `404 Record not found.` and `90050001` returns `500 Server error.`. Some endpoints list their own test values on their page.
-- Turn sandbox mode off before going live. Live requests query the official sources and are billed.
+若需在不消耗额度的情况下测试身份核验 API，请在 `https://api.verifik.co` 上将您的账号切换至**沙盒模式**。沙盒模式与正式环境共用同一主机域名，不存在独立域名。
 
+- 沙盒模式对应账号设置（`/v2/client-settings`）中的 `sandboxMode` 开关。仅账号所有者或拥有 API 密钥管理权限的团队成员可以修改此配置。您现有的令牌将在下一次请求时立即遵循最新开关状态。
+- 开启期间，支持沙盒的端点将返回合成测试数据而不会查询官方数据源，且**不会扣除账户额度**。OCR Scan Studio、Scan Pro 与 Scan Agent 除外，这些服务仍按正常标准计费。
+- 测试证件号码：`10000001` 至 `10000010` 返回固定的合成人员数据（例如在哥伦比亚身份证端点上，`10000001` 对应 `MARIA ELENA LOPEZ GARCIA`）。`90040401` 返回 `404 Record not found.`，`90050001` 返回 `500 Server error.`。部分端点在其文档页面上还列有专属测试值。
+- 正式上线前请务必关闭沙盒模式。正式环境请求将查询官方数据源并按规则计费。

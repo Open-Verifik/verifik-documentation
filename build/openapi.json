@@ -5781,7 +5781,10 @@
                       "type": "string",
                       "enum": [
                         "passkey",
-                        "totp"
+                        "totp",
+                        "face_liveness",
+                        "human_id",
+                        "kyc"
                       ]
                     }
                   },
@@ -5797,6 +5800,100 @@
         "responses": {
           "200": {
             "description": "Challenge created with challengeId, actionHash, and challengeUrl",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignedEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized — missing, expired, or invalid Bearer token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden — missing permission, policy restriction, or OTP mismatch",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found — no matching record or resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict — missing required parameter or duplicate resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests — rate limit or cooldown reached",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/auth/step-up/self": {
+      "post": {
+        "tags": [
+          "SmartAccess"
+        ],
+        "operationId": "createSelfServiceStepUpChallenge",
+        "summary": "Create a self-service AAL2 Step-Up challenge for end-user account mutations",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "actionType"
+                ],
+                "properties": {
+                  "actionType": {
+                    "type": "string",
+                    "enum": [
+                      "account.sessions.revoke_all",
+                      "account.passkey.register",
+                      "account.passkey.delete"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Self-service challenge created",
             "content": {
               "application/json": {
                 "schema": {
@@ -5890,6 +5987,10 @@
                   },
                   "expectedSub": {
                     "type": "string"
+                  },
+                  "allowSandbox": {
+                    "type": "boolean",
+                    "default": false
                   }
                 }
               }
@@ -5898,7 +5999,7 @@
         },
         "responses": {
           "200": {
-            "description": "Step-up proof verified",
+            "description": "Step-up proof verified (includes sandbox: true | false)",
             "content": {
               "application/json": {
                 "schema": {

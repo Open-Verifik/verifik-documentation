@@ -1,32 +1,36 @@
-# Passkeys, Magic Links & TOTP MFA
+# パスキー、マジックリンク & TOTP MFA
 
-> Passwordless FIDO2/WebAuthn Passkeys, same-browser Magic Links, and RFC 6238 Authenticator App MFA with single-use recovery codes
+> パスワードレス FIDO2/WebAuthn パスキー、同一ブラウザマジックリンク、RFC 6238 認証アプリ MFA、およびホステッド /account/security エンドユーザーセキュリティポータル
 > Canonical docs: https://docs.verifik.co/verifik-ja/access/passkeys-magic-links-mfa/
 
-SmartAccess Phase 1 expands passwordless authentication beyond Email/Phone OTP and Biometric Face Liveness with three standards-based methods:
+SmartAccess はメール・電話 OTP や生体顔ライブネスに加え、3 つの標準準拠方式とホステッド型セルフサービスセキュリティポータルを提供します。
 
-1. **FIDO2 / WebAuthn Passkeys** (`amr: ["hwk", "uv"]`, `acr: "aal2"`)
-2. **Real Magic Links** (`amr: ["ema", "mlk"]`, single-use cryptographic tokens with optional same-browser binding)
-3. **RFC 6238 TOTP Authenticator MFA** (`amr: [..., "otp"]`, `acr: "aal2"`, plus 10 single-use recovery codes)
+1. **FIDO2 / WebAuthn パスキー**（`amr: ["hwk", "uv"]`、`acr: "aal2"`）
+2. **リアルマジックリンク（Real Magic Links）**（`amr: ["ema", "mlk"]`、任意の同一ブラウザバインディング付き使い捨て暗号化トークン）
+3. **RFC 6238 TOTP 認証アプリ MFA**（`amr: [..., "otp"]`、`acr: "aal2"`、使い捨てリカバリーコード 10 個付き）
+4. **ホステッドエンドユーザーセキュリティポータル**（`https://access.verifik.co/account/security`）— セッション、パスキー、TOTP MFA のセルフサービス管理
 
 ---
 
-## 1. FIDO2 / WebAuthn Passkeys
+## 1. FIDO2 / WebAuthn パスキー
 
-Enable `loginSettings.allowPasskeys: true` on your SmartAccess `ProjectFlow` to let end users register and sign in with platform authenticators (Face ID, Touch ID, Windows Hello, Android Passkeys) or roaming security keys.
+SmartAccess の `ProjectFlow` で `loginSettings.allowPasskeys: true` を有効にすると、エンドユーザーはプラットフォーム認証器（Face ID、Touch ID、Windows Hello、Android Passkeys）やローミングセキュリティキーを登録してサインインできるようになります。
 
-### Endpoints
+### エンドポイント
 
-| Endpoint | Method | Auth | Purpose |
+保護されたパスキー登録・管理エンドポイント（`register/{options,verify}`、`GET`、`PATCH`、`DELETE`）は `/v3/passkeys/*` と `/v3/auth/passkeys/*` の両方にマウントされており、公開アサーションルート（`authenticate/{options,verify}`）は `/v3/passkeys/*` にマウントされています。
+
+| エンドポイント | メソッド | 認証 | 用途 |
 | --- | --- | --- | --- |
-| `/v3/passkeys/register/options` | `POST` | End-user JWT | Generate WebAuthn registration options (`PublicKeyCredentialCreationOptions`) and a single-use `challengeId` |
-| `/v3/passkeys/register/verify` | `POST` | End-user JWT | Verify attestation, store credential public key & sign counter on the `AuthUser` |
-| `/v3/passkeys/authenticate/options` | `POST` | Public | Generate WebAuthn assertion options (`projectId`, optional `email`/`phone` hint or discoverable resident key) |
-| `/v3/passkeys/authenticate/verify` | `POST` | Public | Verify WebAuthn assertion, enforce sign-counter clone protection, and issue an `acr: "aal2"` session JWT |
-| `/v3/passkeys` | `GET` | End-user or Operator JWT | List registered passkeys (scoped to the user or tenant project) |
-| `/v3/passkeys/:id` | `DELETE` | End-user or Operator JWT | Revoke a passkey credential |
+| `/v3/passkeys/register/options` · `/v3/auth/passkeys/register/options` | `POST` | エンドユーザー JWT | WebAuthn 登録オプション（`PublicKeyCredentialCreationOptions`）と使い捨て `challengeId` を生成。`account.passkey.register` Step-Up が必要な場合は `stepUpProof` / `x-step-up-proof` をバインド |
+| `/v3/passkeys/register/verify` · `/v3/auth/passkeys/register/verify` | `POST` | エンドユーザー JWT | アテステーションとバインドされた使い捨て `stepUpProof` / `x-step-up-proof` を検証し、認証資格情報の公開鍵、`aaguid`、署名カウンターを `AuthUser` に保存 |
+| `/v3/passkeys/authenticate/options` | `POST` | 公開（Step-Up 時はエンドユーザー JWT） | WebAuthn アサーションオプションを生成（`projectId`、任意の `email`/`phone` ヒント、または有効なアクティブセッショントークン時のユーザー限定 `allowCredentials`。無効・失効・他プロジェクト・`mfaPending`・`stepUpPending` の Bearer トークンは無視され、匿名のディスカバラブルサインインへ安全にフォールバック） |
+| `/v3/passkeys/authenticate/verify` | `POST` | 公開 | WebAuthn アサーションを検証し、署名カウンターのクローン対策を適用して `acr: "aal2"` セッション JWT を発行 |
+| `/v3/passkeys` · `/v3/auth/passkeys` | `GET` | エンドユーザーまたはオペレーター JWT | 登録済みパスキー一覧を `{ rpId, userId, credentials }` 形式で取得（`userId` と `credentialId` はパディングなし Base64URL） |
+| `/v3/passkeys/:id` · `/v3/auth/passkeys/:id` | `PATCH` | エンドユーザーまたはオペレーター JWT | パスキーの名前を変更（`{ "deviceName": "..." }` または `{ "nickname": "..." }`、`1`–`120` 文字） |
+| `/v3/passkeys/:id` · `/v3/auth/passkeys/:id` | `DELETE` | エンドユーザーまたはオペレーター JWT | パスキー資格情報を失効（`action_type: "account.passkey.delete"` の `403:step_up_required`、`409:last_factor_cannot_be_removed`、`401:session_invalid`） |
 
-### Sign-In Flow Example
+### サインインフローの例
 
 ```http
 POST https://api.verifik.co/v3/passkeys/authenticate/options
@@ -36,11 +40,11 @@ Content-Type: application/json
 ```json
 {
   "projectId": "YOUR_PROJECT_ID",
-  "email": "user@example.com"
+  "email": "alex@example.com"
 }
 ```
 
-Pass the returned `data.options` to `navigator.credentials.get(...)` (or `@simplewebauthn/browser`), then submit the assertion to `/v3/passkeys/authenticate/verify`:
+返却された `data.options`（常にサーバー提供の `options.rpId` を使用）を `navigator.credentials.get(...)` に渡し、得られたアサーションを `/v3/passkeys/authenticate/verify` に送信します。
 
 ```json
 {
@@ -50,16 +54,51 @@ Pass the returned `data.options` to `navigator.credentials.get(...)` (or `@simpl
 }
 ```
 
+- **`authenticate/options` における安全な匿名フォールバック:** `POST /v3/passkeys/authenticate/options` が無効・期限切れ・失効済み・他プロジェクト・`mfaPending`・または `stepUpPending` の `Authorization: Bearer` トークンを受け取った場合、エラーやユーザー限定資格情報の漏洩を起こさずトークンを無視して匿名のディスカバラブル（discoverable）サインインオプションへ安全にフォールバックします。
+- **セルフサービスパスキー Step-Up ガード:** パスキーの登録または削除では `action_type`（`account.passkey.register` または `account.passkey.delete`）付きの **`403` (`step_up_required`)** が返される場合があります。`POST /v3/auth/step-up/self` でセルフサービスチャレンジを作成・完了し、`x-step-up-proof` または `stepUpProof` で証明を送信してください。登録時は `register/options` と `register/verify` が双方の呼び出し間で同一の使い捨て `stepUpProof` をバインドします（再利用時は `409:step_up_proof_replayed`）。最後に残った認証要素を削除すると `409:last_factor_cannot_be_removed`、無効・失効済みセッションは `401:session_invalid` を返します。
+
+### セルフサービスパスキー一覧 & 名前変更レスポンス
+
+`GET /v3/auth/passkeys` は `{ data: { rpId, userId, credentials }, rpId, userId, credentials, total, limit, page, pages }` を返します（一方 `GET /v3/passkeys` はトップレベルの `rpId`、`userId`、`credentials` に加え `data` を配列として維持します）。生の `publicKey` バイト列は一切公開されず、サニタイズされた資格情報レコードには以下が含まれます。
+
+```json
+{
+  "data": {
+    "rpId": "access.verifik.co",
+    "userId": "NjZmY...",
+    "credentials": [
+      {
+        "_id": "PASSKEY_RECORD_ID",
+        "credentialId": "eHl6...",
+        "deviceName": "Chrome on macOS",
+        "nickname": "Chrome on macOS",
+        "aaguid": "fbfc3007-154e-4ecc-8c0b-6e02055707bd",
+        "deviceType": "multiDevice",
+        "backedUp": true,
+        "transports": ["internal", "hybrid"],
+        "rpId": "access.verifik.co",
+        "status": "active",
+        "createdAt": "2026-12-01T14:22:00.000Z",
+        "lastUsedAt": "2026-12-10T18:10:00.000Z"
+      }
+    ]
+  }
+}
+```
+
+- `userId` およびすべての `credentials[].credentialId` は検証済みの **パディングなし Base64URL** 文字列（`^[A-Za-z0-9_-]+$`）であり、`PublicKeyCredential.signalAllAcceptedCredentials({ rpId, userId, allAcceptedCredentialIds })` によるパスワードマネージャー同期にそのまま渡せます。
+- 名前を変更するには `PATCH https://api.verifik.co/v3/auth/passkeys/:id` に `{ "deviceName": "Work MacBook Pro" }`（または `{ "nickname": "Work MacBook Pro" }`）を送信します。
+
 ---
 
-## 2. Real Magic Links
+## 2. リアルマジックリンク（Real Magic Links）
 
-Enable `loginSettings.magicLink: true` on your SmartAccess `ProjectFlow`. Optional settings:
+SmartAccess の `ProjectFlow` で `loginSettings.magicLink: true` を有効にします。任意設定:
 
-- `loginSettings.magicLinkTtlSeconds`: Token expiry in seconds (`120`–`3600`, default `600`).
-- `loginSettings.magicLinkSameBrowser`: Default `true`. When enabled, `/send` sets a signed `HttpOnly; SameSite=Lax` cookie (`verifik_ml_bind`) so links opened in a different browser require confirmation or fail cross-browser verification.
+- `loginSettings.magicLinkTtlSeconds`: トークン有効期限（秒、`120`–`3600`、デフォルト `600`）。
+- `loginSettings.magicLinkSameBrowser`: デフォルト `true`。有効にすると `/send` が署名付き `HttpOnly; SameSite=Lax` Cookie（`verifik_ml_bind`）を設定し、別ブラウザでリンクを開いた場合に確認を求めるかクロスブラウザ検証を失敗させます。
 
-### Send Magic Link
+### マジックリンクの送信
 
 ```http
 POST https://api.verifik.co/v3/auth/magic-link/send
@@ -70,16 +109,16 @@ Content-Type: application/json
 {
   "project": "YOUR_PROJECT_ID",
   "projectFlow": "YOUR_PROJECT_FLOW_ID",
-  "email": "user@example.com",
+  "email": "alex@example.com",
   "language": "en"
 }
 ```
 
-- Generates a 256-bit cryptographically random token and stores **only its SHA-256 hash** in MongoDB.
-- Sends a branded email linking to `https://access.verifik.co/magic-link/verify?token=`.
-- Enforces per-email resend cooldown (`429:magic_link_cooldown`) and project whitelist rules.
+- 256 ビットの暗号論的ランダムトークンを生成し、MongoDB には **SHA-256 ハッシュのみ** を保存します。
+- `https://access.verifik.co/magic-link/verify?token=` へのブランド付きメールを送信します。
+- メールアドレス単位の再送クールダウン（`429:magic_link_cooldown`）およびプロジェクトのホワイトリスト規則を適用します。
 
-### Inspect & Verify Magic Link
+### マジックリンクの検査と検証
 
 ```http
 POST https://api.verifik.co/v3/auth/magic-link/inspect
@@ -92,9 +131,9 @@ Content-Type: application/json
 }
 ```
 
-Returns project branding, masked email, expiration, and `sameBrowserMatch` without consuming the token (so email security scanners prefetching the URL do not burn the link).
+トークンを消費することなく、プロジェクトブランディング、マスクされたメールアドレス、有効期限、`sameBrowserMatch` を返します（メールセキュリティスキャナーのプリフェッチによってリンクが消費されるのを防ぎます）。
 
-When the user clicks **Continue** (or auto-verifies in the same browser):
+ユーザーが **続行（Continue）** をクリックする（または同一ブラウザで自動検証される）と次を呼び出します。
 
 ```http
 POST https://api.verifik.co/v3/auth/magic-link/verify
@@ -107,46 +146,54 @@ Content-Type: application/json
 }
 ```
 
-Atomically consumes the token (single-use; replay returns `409:magic_link_already_used`), creates/updates the `AuthUser` + `AuthSession`, and returns `{ token, appLogin, authUser, redirectUrl }`.
+トークンをアトミックに消費し（使い捨て。リプレイ時は `409:magic_link_already_used`）、`AuthUser` + `AuthSession` を作成・更新して `{ token, appLogin, authUser, redirectUrl }` を返します。
 
 ---
 
-## 3. RFC 6238 TOTP Authenticator MFA & Recovery Codes
+## 3. RFC 6238 TOTP 認証アプリ MFA & リカバリーコード
 
-Configure per-project MFA enforcement in `ProjectFlow.loginSettings`:
+`ProjectFlow.loginSettings` でプロジェクト単位の MFA 適用レベルを設定します。
 
-| Field | Values | Description |
+| フィールド | 値 | 説明 |
 | --- | --- | --- |
-| `loginSettings.mfaPolicy` | `"off"` (default), `"optional"`, `"required"` | Controls whether AAL1 logins (Email OTP, Phone OTP, Magic Link) prompt for optional setup or require TOTP verification before unlocking OIDC / app access |
-| `loginSettings.mfaIssuer` | String (max 64 chars) | Issuer label shown in Google Authenticator, 1Password, Authy, or Microsoft Authenticator (defaults to project name) |
+| `loginSettings.mfaPolicy` | `"off"`（デフォルト）、`"optional"`、`"required"` | AAL1 ログイン（メール OTP、電話 OTP、マジックリンク）時に任意セットアップを促すか、OIDC / アプリアクセス前に TOTP 検証を必須にするかを制御します |
+| `loginSettings.mfaIssuer` | 文字列（最大 64 文字） | Google Authenticator、1Password、Authy、Microsoft Authenticator に表示される発行者名（デフォルトはプロジェクト名） |
 
-> **AAL2 Enforcement:** When `mfaPolicy` is `"required"` or the user already has TOTP enrolled, AAL1 login tokens include `mfaPending: true` (`mfaAction: "enroll" | "challenge"`). Both `/oauth2/authorize/complete` and `/v2/auth/project-login` reject `mfaPending` tokens with **`403` (`mfa_required`)** until TOTP verification upgrades the `AuthSession` to `acr: "aal2"`.
+> **AAL2 強制:** `mfaPolicy` が `"required"` の場合、またはユーザーがすでに TOTP を登録している場合、AAL1 ログイントークンには `mfaPending: true`（`mfaAction: "enroll" | "challenge"`）が付与されます。`/oauth2/authorize/complete` と `/v2/auth/project-login` はいずれも、TOTP 検証で `AuthSession` が `acr: "aal2"` にアップグレードされるまで `mfaPending` トークンを **`403` (`mfa_required`)** で拒否します。
 
-### End-User MFA Endpoints
+### エンドユーザー MFA エンドポイント
 
-All end-user MFA routes require `Authorization: Bearer `:
+すべてのエンドユーザー MFA ルートには `Authorization: Bearer ` が必要です。
 
-| Endpoint | Method | Body | Description |
+| エンドポイント | メソッド | ボディ | 説明 |
 | --- | --- | --- | --- |
-| `/v3/auth/mfa/status` | `GET` | — | Returns `{ mfaPolicy, enrolled, mfaPending, recoveryCodesRemaining, issuer }` |
-| `/v3/auth/mfa/totp/enroll` | `POST` | — | Generates a 20-byte RFC 4648 Base32 secret (encrypted with AES-256-GCM at rest) and `otpauth://totp/...` URI for QR rendering |
-| `/v3/auth/mfa/totp/confirm` | `POST` | `{ "code": "123456" }` | Verifies the first 6-digit code, activates TOTP, upgrades the session to `aal2`, returns a refreshed `token` and **10 one-time recovery codes** (`XXXX-XXXX`, stored SHA-256 hashed) |
-| `/v3/auth/mfa/totp/verify` | `POST` | `{ "code": "123456" }` or `{ "code": "ABCD-EFGH" }` | Verifies a 6-digit TOTP code (±30s window, atomic step anti-replay) or a single-use recovery code; returns upgraded `aal2` `token` |
-| `/v3/auth/mfa/recovery-codes/regenerate` | `POST` | `{ "code": "123456" }` | Replaces existing recovery codes with 10 fresh codes after verifying a current TOTP code |
-| `/v3/auth/mfa/totp/disable` | `POST` | `{ "code": "123456" }` | Disables TOTP for the user (rejected with `403:mfa_required_by_policy` when `mfaPolicy === "required"`) |
+| `/v3/auth/mfa/status` | `GET` | — | `{ mfaPolicy, mfaEnabled, mfaVerifiedInSession, requiresEnrollment, requiresChallenge, canOptionalEnroll, recoveryCodesRemaining, enrolledAt, lastUsedAt }` を返却 |
+| `/v3/auth/mfa/totp/enroll` | `POST` | — | 20 バイトの RFC 4648 Base32 シークレット（保存時は AES-256-GCM 暗号化）と QR 描画用 `otpauth://totp/...` URI を生成 |
+| `/v3/auth/mfa/totp/confirm` | `POST` | `{ "code": "123456" }` | 最初の 6 桁コードを検証し、TOTP を有効化してセッションを `aal2` にアップグレード、更新済み `token` と **10 個の使い捨てリカバリーコード**（`XXXX-XXXX`、SHA-256 ハッシュ保存）を返却 |
+| `/v3/auth/mfa/totp/verify` | `POST` | `{ "code": "123456" }` または `{ "code": "ABCD-EFGH" }` | 6 桁の TOTP コード（±30 秒ウィンドウ、アトミックステップリプレイ防止）または使い捨てリカバリーコードを検証し、`aal2` へアップグレードされた `token` を返却 |
+| `/v3/auth/mfa/recovery-codes/regenerate` | `POST` | `{ "code": "123456" }` | 現在の TOTP コードを検証したうえで既存のリカバリーコードを新しい 10 個のコードに置き換え |
+| `/v3/auth/mfa/totp/disable` | `POST` | `{ "code": "123456" }` | ユーザーの TOTP を無効化（`mfaPolicy === "required"` の場合は `403:mfa_required_by_policy` で拒否） |
 
-### Lockout & Replay Protection
+### ロックアウトとリプレイ防止
 
-- **Replay protection:** Every verified 30-second TOTP time step is atomically recorded (`lastUsedStep`); reusing the same code within the step returns **`403` (`totp_code_replayed`)**.
-- **Brute-force lockout:** 5 consecutive invalid codes lock the factor for 5 minutes and return **`429` (`mfa_locked_out`)**.
+- **リプレイ防止:** 検証済みの 30 秒 TOTP タイムステップはすべてアトミックに記録され（`lastUsedStep`）、同一ステップ内で同じコードを再利用すると **`403` (`totp_code_replayed`)** が返されます。
+- **ブルートフォースロックアウト:** 5 回連続で無効なコードが送信されると要素が 5 分間ロックされ、**`429` (`mfa_locked_out`)** が返されます。
 
-### Operator MFA Reset
+### オペレーターによる MFA リセット
 
-If a user loses both their authenticator device and recovery codes, an authorized workspace operator (`smartAccess:update`) can reset their MFA factor:
+ユーザーが認証アプリ端末とリカバリーコードの双方を紛失した場合、権限を持つワークスペースオペレーター（`smartAccess:update`）が MFA 要素をリセットできます。
 
 ```http
 DELETE https://api.verifik.co/v3/auth/users/:userId/mfa
 Authorization: Bearer <OPERATOR_JWT>
 ```
 
-Deletes the user's `MfaFactor` records, clears `mfaEnabled: false`, and emits an `auth.mfa.reset` signed webhook.
+ユーザーの `MfaFactor` レコードを削除し、`mfaEnabled: false` に戻したうえで、`auth.mfa.reset` 署名付き Webhook を送信します。
+
+---
+
+## 4. ホステッドエンドユーザーセキュリティポータル (`/account/security`)
+
+認証済みユーザーを `https://access.verifik.co/account/security?token=` へ案内することで、アクティブセッションの管理、パスキーの名前変更・失効（`aaguid` プロバイダー認識およびパスワードマネージャー同期対応）、TOTP MFA の登録・管理をそのまま利用できます。
+
+クエリパラメータ、トークン衛生、エンドユーザートークン境界分離、セルフサービス Step-Up ガード（`POST /v3/auth/step-up/self`）、管理の詳細については **[ホステッドセキュリティポータル & セルフサービス API](/verifik-ja/access/security-portal)** をご覧ください。

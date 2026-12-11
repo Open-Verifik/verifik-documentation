@@ -470,33 +470,87 @@ const sidebars = {
 					},
 					{
 						"type": "doc",
+						"id": "access/console-setup-and-playground",
+						"label": "Assistant Console et Playground"
+					},
+					{
+						"type": "category",
+						"label": "SDKs",
+						"collapsible": true,
+						"collapsed": false,
+						"link": {
+							"type": "doc",
+							"id": "access/sdks/index"
+						},
+						"items": [
+							{
+								"type": "doc",
+								"id": "access/sdks/core",
+								"label": "Core SDK (@verifik/access)"
+							},
+							{
+								"type": "doc",
+								"id": "access/sdks/react",
+								"label": "React SDK (@verifik/access-react)"
+							},
+							{
+								"type": "doc",
+								"id": "access/sdks/nextjs",
+								"label": "Next.js SDK (@verifik/access-nextjs)"
+							},
+							{
+								"type": "doc",
+								"id": "access/sdks/angular",
+								"label": "Angular SDK (@verifik/access-angular)"
+							}
+						]
+					},
+					{
+						"type": "doc",
 						"id": "access/oidc-and-jwks",
-						"label": "OAuth 2.0 / OIDC & ES256 JWKS"
+						"label": "OAuth 2.0 / OIDC et JWKS ES256"
 					},
 					{
 						"type": "doc",
 						"id": "access/passkeys-magic-links-mfa",
-						"label": "Passkeys, Magic Links & TOTP MFA"
+						"label": "Passkeys, liens magiques et MFA TOTP"
+					},
+					{
+						"type": "doc",
+						"id": "access/security-portal",
+						"label": "Portail de sécurité hébergé"
 					},
 					{
 						"type": "doc",
 						"id": "access/users-sessions-webhooks",
-						"label": "Auth Users, Sessions & Signed Webhooks"
+						"label": "Utilisateurs Auth, sessions et webhooks"
 					},
 					{
 						"type": "doc",
 						"id": "access/bot-protection-and-attack-mode",
-						"label": "Bot & Fraud Protection & Attack Mode"
+						"label": "Protection anti-bots et Mode Attaque"
 					},
 					{
-						"type": "doc",
-						"id": "access/step-up-authentication",
-						"label": "GA Step-Up Authentication API"
+						"type": "category",
+						"label": "Authentification Step-Up",
+						"collapsible": true,
+						"collapsed": false,
+						"link": {
+							"type": "doc",
+							"id": "access/step-up-authentication"
+						},
+						"items": [
+							{
+								"type": "doc",
+								"id": "access/step-up-methods",
+								"label": "Méthodes de vérification Step-Up"
+							}
+						]
 					},
 					{
 						"type": "doc",
 						"id": "access/usage-mau-and-sandbox",
-						"label": "MAU Metering & Zero-Cost Sandbox Mode"
+						"label": "Comptage MAU et Mode Sandbox"
 					}
 				]
 			},

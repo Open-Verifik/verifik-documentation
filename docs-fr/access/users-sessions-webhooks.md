@@ -1,84 +1,91 @@
 ---
 id: users-sessions-webhooks
-title: Auth Users, Sessions & Signed Webhooks
-description: Manage unified SmartAccess end-user identities, server-side sessions, GDPR erasure, and HMAC-SHA256 signed auth.* webhooks
+title: Utilisateurs Auth, sessions et webhooks signés
+description: Gérez les identités utilisateurs unifiées SmartAccess, les AuthSessions côté serveur et en libre-service, le cloisonnement des jetons utilisateur, l'effacement RGPD et les webhooks auth.* signés HMAC-SHA256
 slug: /access/users-sessions-webhooks
 ---
 
-# Auth Users, Sessions & Signed Webhooks
+# Utilisateurs Auth, sessions et webhooks signés
 
-SmartAccess maintains a unified, per-project **`AuthUser`** directory, server-side **`AuthSession`** lifecycle tracking, and **HMAC-SHA256 signed `auth.*` webhooks** for real-time backend synchronization.
+SmartAccess maintient un annuaire unifié **`AuthUser`** par projet, un suivi du cycle de vie **`AuthSession`** côté serveur (avec gestion opérateur et libre-service utilisateur), une **isolation stricte par frontière de jeton utilisateur** et des **webhooks `auth.*` signés HMAC-SHA256** pour la synchronisation backend en temps réel.
 
 ---
 
-## 1. Unified Auth Users Directory (`/v3/auth/users`)
+## 1. Annuaire unifié des utilisateurs Auth (`/v3/auth/users`)
 
-Every successful SmartAccess authentication (Email OTP, Phone OTP, Magic Link, Passkey, Face Liveness, or HumanID) automatically creates or updates an `AuthUser` record keyed to the project and links its verified `identities`.
+Chaque authentification SmartAccess réussie (OTP e-mail, OTP téléphone, lien magique, Passkey, vivacité faciale ou HumanID) crée ou met à jour automatiquement un enregistrement `AuthUser` rattaché au projet et associe ses `identities` vérifiées.
 
-All endpoints below require an operator JWT (`Authorization: Bearer <OPERATOR_JWT>`) with `smartAccess` permissions.
+Tous les endpoints ci-dessous exigent un JWT opérateur (`Authorization: Bearer <OPERATOR_JWT>`) disposant des permissions `smartAccess`.
 
-| Endpoint | Method | Description |
+| Endpoint | Méthode | Description |
 | --- | --- | --- |
-| `/v3/auth/users` | `GET` | Paginated directory (`project`, `search`, `status=active\|blocked\|all`, `page`, `perPage`, `sort`) |
-| `/v3/auth/users/:id` | `GET` | Detailed user profile including `identities`, `mfaEnabled`, `activeSessionCount`, and `recentSessions` |
-| `/v3/auth/users/:id/block` | `POST` | Block a user (`{ "reason": "fraud_check" }`), immediately revoking all active `AuthSession`s and pending magic links |
-| `/v3/auth/users/:id/unblock` | `POST` | Restore a blocked user to `active` |
-| `/v3/auth/users/:id` | `DELETE` | **GDPR Erase** — permanently deletes the `AuthUser`, all `AuthSession`s, `PasskeyCredential`s, `MfaFactor`s, and pending `MagicLinkToken`s |
+| `/v3/auth/users` | `GET` | Annuaire paginé (`project`, `search`, `status=active\|blocked\|all`, `page`, `perPage`, `sort`) |
+| `/v3/auth/users/:id` | `GET` | Profil utilisateur détaillé incluant `identities`, `mfaEnabled`, `activeSessionCount` et `recentSessions` |
+| `/v3/auth/users/:id/block` | `POST` | Bloque un utilisateur (`{ "reason": "fraud_check" }`), révoquant immédiatement toutes ses `AuthSession` actives et liens magiques en attente |
+| `/v3/auth/users/:id/unblock` | `POST` | Rétablit un utilisateur bloqué au statut `active` |
+| `/v3/auth/users/:id` | `DELETE` | **Effacement RGPD** — supprime définitivement `AuthUser`, toutes les `AuthSession`, `PasskeyCredential`, `MfaFactor` et `MagicLinkToken` en attente |
 
 ---
 
-## 2. Server-Side Session Engine (`/v3/auth/sessions`)
+## 2. Moteur de sessions côté serveur (`/v3/auth/sessions`)
 
-Configure per-project session policies on `ProjectFlow.sessionSettings`:
+Configurez les politiques de session par projet dans `ProjectFlow.sessionSettings` :
 
-| Setting | Default | Range | Description |
+| Paramètre | Défaut | Plage | Description |
 | --- | --- | --- | --- |
-| `accessTokenTtlSeconds` | `900` (15 min) | `60`–`86400` | Lifetime of issued access JWTs |
-| `sessionTtlSeconds` | `86400` (24 hr) | `300`–`2592000` | Absolute server-side session lifetime |
-| `idleTimeoutSeconds` | `0` (disabled) | `0`–`86400` | Sliding inactivity timeout |
-| `maxActiveSessions` | `10` | `1`–`100` | Maximum concurrent active sessions per user (oldest evicted automatically) |
-| `singleSessionOnly` | `false` | boolean | Revokes all existing sessions whenever the user signs in on a new device |
+| `accessTokenTtlSeconds` | `900` (15 min) | `60`–`86400` | Durée de vie des JWT d'accès émis |
+| `sessionTtlSeconds` | `86400` (24 h) | `300`–`2592000` | Durée de vie absolue de la session côté serveur |
+| `idleTimeoutSeconds` | `0` (désactivé) | `0`–`86400` | Délai d'inactivité glissant |
+| `maxActiveSessions` | `10` | `1`–`100` | Nombre maximal de sessions actives simultanées par utilisateur (la plus ancienne est automatiquement révoquée) |
+| `singleSessionOnly` | `false` | booléen | Révoque toutes les sessions existantes dès que l'utilisateur se connecte depuis un nouvel appareil |
 
-### Session Management Endpoints
+### Endpoints de gestion des sessions (opérateur et libre-service utilisateur)
 
-| Endpoint | Method | Description |
-| --- | --- | --- |
-| `/v3/auth/sessions` | `GET` | List sessions (`project`, `authUser`, `status=active\|revoked\|expired\|all`, `page`, `perPage`) |
-| `/v3/auth/sessions/:id/revoke` | `POST` | Immediately revoke a single session (`{ "reason": "admin_revoked" }`) |
-| `/v3/auth/sessions/revoke-all` | `POST` | Bulk revoke active sessions for `{ "authUser": "..." }` or `{ "project": "..." }` |
+| Endpoint | Méthode | Auth | Description |
+| --- | --- | --- | --- |
+| `/v3/auth/sessions` | `GET` | JWT opérateur ou utilisateur final | Liste les sessions (`status=active\|revoked\|expired\|all`, `page`, `perPage`). Les jetons opérateur peuvent filtrer par `project` / `authUser` ; les jetons utilisateur sont strictement liés à leur propre `{ authUser, project }` et renvoient `isCurrent: true` sur la session active |
+| `/v3/auth/sessions/:id/revoke` | `POST` | JWT opérateur ou utilisateur final | Révoque immédiatement une session (`{ "reason": "user_revoked" }`). Les appels utilisateur échouent par sécurité (`404:not_found`) pour toute session d'un autre utilisateur ou projet |
+| `/v3/auth/sessions/revoke-all` | `POST` | JWT opérateur ou utilisateur final | Révoque en masse les sessions actives. Les opérateurs transmettent `{ "authUser": "..." }` ou `{ "project": "..." }` ; les utilisateurs révoquent uniquement leurs propres sessions et peuvent conserver la session appelante avec `{ "excludeCurrent": true }` (`true` par défaut, `excludeSessionId` optionnel). Les appels libre-service peuvent exiger `stepUpProof` / `x-step-up-proof` (`403:step_up_required` avec `action_type: "account.sessions.revoke_all"`, `409:step_up_proof_replayed`, `401:session_invalid`) |
+
+### Portail libre-service utilisateur et frontière de jeton
+
+Les utilisateurs finaux peuvent consulter leurs sessions actives, gérer leurs Passkeys et configurer la MFA TOTP dans le portail hébergé `/account/security` ou via les API libre-service `/v3/auth/sessions*` et `/v3/auth/passkeys*` (isolées par une liste blanche explicite de refus par défaut). Lorsqu'une mutation renvoie `403:step_up_required` (`action_type` : `account.sessions.revoke_all`, `account.passkey.register`, `account.passkey.delete`), les clients lancent la vérification via `POST /v3/auth/step-up/self` et réessaient avec `x-step-up-proof` ou `stepUpProof` (avec liaison de preuve unique entre `register/options` + `register/verify` et protection `409:last_factor_cannot_be_removed`). Consultez **[Portail de sécurité hébergé et API libre-service](/verifik-fr/access/security-portal)** pour la liste des endpoints libre-service, le cloisonnement sujet/tenant et la liste blanche complète de la frontière de jeton utilisateur.
 
 ---
 
-## 3. HMAC-SHA256 Signed `auth.*` Webhooks
+## 3. Webhooks `auth.*` signés HMAC-SHA256
 
-When your SmartAccess `ProjectFlow` links a Webhook and has a signing secret configured, Verifik emits standardized, signed JSON events over HTTPS (protected against SSRF) on every auth lifecycle action.
+Lorsque votre `ProjectFlow` SmartAccess est associé à un Webhook muni d'un secret de signature, Verifik émet des événements JSON normalisés et signés en HTTPS (protégés contre le SSRF) à chaque action du cycle de vie d'authentification.
 
-### Webhook Signing Endpoints (Operator)
+### Endpoints de signature des webhooks (opérateur)
 
-| Endpoint | Method | Description |
+| Endpoint | Méthode | Description |
 | --- | --- | --- |
-| `/v3/auth/webhooks/:projectFlowId/signing` | `GET` | View webhook URL, signing secret preview (`whsec_••••xxxx`), and available `auth.*` event types |
-| `/v3/auth/webhooks/:projectFlowId/signing/rotate` | `POST` | Generate or rotate the `whsec_...` signing secret (plaintext shown once; stored AES-256-GCM encrypted at rest) |
-| `/v3/auth/webhooks/:projectFlowId/test` | `POST` | Send a signed `auth.webhook.test` delivery to the linked webhook URL and return delivery status |
+| `/v3/auth/webhooks/:projectFlowId/signing` | `GET` | Affiche l'URL du webhook, l'aperçu du secret (`whsec_••••xxxx`) et les types d'événements `auth.*` disponibles |
+| `/v3/auth/webhooks/:projectFlowId/signing/rotate` | `POST` | Génère ou fait tourner le secret de signature `whsec_...` (affiché en clair une seule fois ; stocké chiffré AES-256-GCM au repos) |
+| `/v3/auth/webhooks/:projectFlowId/test` | `POST` | Envoie un événement test signé `auth.webhook.test` vers l'URL liée et renvoie le statut de livraison |
 
-### Event Catalog
+### Catalogue d'événements
 
-| Event Type | Trigger |
+| Type d'événement | Déclencheur |
 | --- | --- |
-| `auth.login.succeeded` | End-user session and JWT issued after authentication |
-| `auth.session.revoked` | Single session or bulk user sessions revoked |
-| `auth.user.blocked` | Operator blocked an `AuthUser` |
-| `auth.user.unblocked` | Operator unblocked an `AuthUser` |
-| `auth.user.erased` | Operator performed GDPR erasure of an `AuthUser` |
-| `auth.passkey.registered` | End user registered a new FIDO2 Passkey |
-| `auth.passkey.revoked` | Passkey credential revoked by user or operator |
-| `auth.mfa.enrolled` | End user confirmed TOTP authenticator enrollment |
-| `auth.mfa.reset` | Operator reset a user's MFA factors |
-| `auth.webhook.test` | Operator triggered a test webhook delivery |
+| `auth.login.succeeded` | Session utilisateur et JWT émis après authentification |
+| `auth.session.revoked` | Session unique ou sessions utilisateur révoquées en masse |
+| `auth.user.blocked` | Opérateur a bloqué un `AuthUser` |
+| `auth.user.unblocked` | Opérateur a débloqué un `AuthUser` |
+| `auth.user.erased` | Opérateur a effectué l'effacement RGPD d'un `AuthUser` |
+| `auth.passkey.registered` | Utilisateur final a enregistré un nouveau Passkey FIDO2 |
+| `auth.passkey.revoked` | Identifiant Passkey révoqué par l'utilisateur ou l'opérateur |
+| `auth.mfa.enrolled` | Utilisateur final a confirmé l'inscription de son application TOTP |
+| `auth.mfa.reset` | Opérateur a réinitialisé les facteurs MFA d'un utilisateur |
+| `auth.account_locked` | Le bouclier de risque ou le verrouillage OTP a temporairement bloqué un compte |
+| `auth.new_device` | Connexion détectée depuis une empreinte d'appareil inconnue |
+| `auth.step_up_completed` | Utilisateur final a complété un défi Step-Up lié à l'action (inclut `sandbox: true \| false`) |
+| `auth.webhook.test` | Opérateur a déclenché un envoi de webhook de test |
 
-### Request Headers & Payload Envelope
+### En-têtes de requête et enveloppe de charge utile
 
-Every delivery includes:
+Chaque livraison inclut :
 
 ```http
 POST https://your-backend.example.com/webhooks/verifik
@@ -99,7 +106,7 @@ X-Verifik-Signature: t=1796070000,v1=9e8f...64_hex_chars...
   "data": {
     "authUserId": "USER_ID",
     "sessionId": "SESSION_ID",
-    "email": "user@example.com",
+    "email": "alex@example.com",
     "method": "magicLink",
     "amr": ["ema", "mlk"],
     "acr": "aal1",
@@ -108,9 +115,9 @@ X-Verifik-Signature: t=1796070000,v1=9e8f...64_hex_chars...
 }
 ```
 
-### Signature Verification (Node.js)
+### Vérification de signature (Node.js)
 
-Always verify `X-Verifik-Signature` against the **exact raw request body bytes** (before JSON parsing) and reject timestamps older than 5 minutes (`300` seconds) to prevent replay attacks:
+Vérifiez toujours `X-Verifik-Signature` sur les **octets bruts exacts du corps de requête** (avant l'analyse JSON) et rejetez les horodatages de plus de 5 minutes (`300` secondes) pour prévenir les attaques par rejeu :
 
 ```js
 import crypto from "crypto";
@@ -141,7 +148,7 @@ export function verifyVerifikWebhook(rawBody, signatureHeader, signingSecret, to
 }
 ```
 
-### Signature Verification (Python)
+### Vérification de signature (Python)
 
 ```python
 import hashlib

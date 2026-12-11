@@ -1,49 +1,52 @@
 ---
 id: access
 title: Access API
-description: Programmatic passwordless authentication using Email OTP, Phone OTP (SMS/WhatsApp), Face Liveness, and Zero-Knowledge HumanID
+description: 通过邮件 OTP、手机 OTP（SMS/WhatsApp）、通行密钥、魔法链接、人脸活体检测、零知识 HumanID、控制台开发体验工具与官方 npm SDK 实现可编程无密码认证
 slug: /access
 ---
 
 # Access API
 
-The **Access API** exposes SmartAccess authentication programmatically so you can build custom login experiences or verify sessions issued by hosted SmartAccess flows.
+**Access API** 以可编程方式开放 SmartAccess 身份认证能力，助您构建自定义登录体验、校验托管 SmartAccess 流程签发的会话，或直接集成我们的零依赖 TypeScript 与主流框架 SDK。
 
-## Base URL & Authentication
+## 基础 URL 与认证方式
 
-```
+```text
 https://api.verifik.co
 ```
 
-Public login-initiation and OTP/biometric validation endpoints operate on a **Project** and **ProjectFlow** (`type: "login"`) configured in [Verifik](https://ai.verifik.co/smart-access/projects). Protected endpoints (such as session verification and server-initiated step-up) require:
+公开的登录发起与 OTP/生物识别验证端点基于在 [Verifik SmartAccess](https://ai.verifik.co/smart-access/projects) 中配置的 **Project** 和 **ProjectFlow**（`type: "login"`）运行。受保护端点（例如会话校验、自助门户 API 与服务端发起的阶跃认证）需携带以下请求头：
 
-```
+```text
 Authorization: Bearer <your_token>
 ```
 
-## Quick Start Setup
+## 快速配置与控制台开发体验（Console DX）
 
-You can configure your project visually in [ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects) or manage resources via API:
+在 [ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects) 中不到 30 秒即可可视化完成项目配置（第 0 步无需强制填写 DPO、统一 **HumanAuthn** 登录开关、一键 `/smart-access-callback` 测试回调、**交互式阶跃认证演练场**及**登录记录检查器**）：
 
-1. **Create a Project** — [Create Project](/resources/projects/projects-create)
-2. **Configure a Login Flow (`type: "login"`)** — [Update Project Flow](/resources/project-flows/project-flows-update)
-3. **Configure Webhooks** — [Webhook Integration](/resources/webhook-integration)
-4. **Explore App Logins** — [App Logins Overview](/resources/app-logins)
+- **[控制台配置向导与演练场](/verifik-zh/access/console-setup-and-playground/)** — 30 秒配置向导、测试回调、阶跃认证演练场与 `AppLogin` 记录检查器完整指南。
+- **创建项目（API）** — [创建项目](/verifik-zh/resources/projects/projects-create/)
+- **配置登录流程（`type: "login"`）** — [更新项目流程](/verifik-zh/resources/project-flows/project-flows-update/)
+- **配置 Webhook** — [Webhook 集成](/verifik-zh/resources/webhook-integration/)
+- **了解 App 登录** — [App 登录概述](/verifik-zh/resources/app-logins/)
 
-### Standards-Based Auth Guides (SmartAccess v3)
+### SmartAccess v3 指南与 SDK
 
-- **[OAuth 2.0 / OIDC & ES256 JWKS](/access/oidc-and-jwks)** — Authorization Code + PKCE (`S256`), rotating ES256 JWKS, refresh token rotation with reuse detection, UserInfo, Revoke, Introspect, and RP-Initiated Logout.
-- **[Passkeys, Magic Links & TOTP MFA](/access/passkeys-magic-links-mfa)** — FIDO2/WebAuthn Passkeys, single-use same-browser Magic Links, and RFC 6238 Authenticator App MFA with 10 single-use recovery codes.
-- **[Auth Users, Sessions & Signed Webhooks](/access/users-sessions-webhooks)** — Unified `AuthUser` directory, GDPR erasure, server-side `AuthSession` policies, and HMAC-SHA256 signed `auth.*` webhooks (`X-Verifik-Signature`).
-- **[Bot & Fraud Protection & Attack Mode](/access/bot-protection-and-attack-mode)** — 6-policy auth risk shield, persistent device blocklist, and One-Click Attack Mode (`1h / 6h / 24h`).
-- **[GA Step-Up Authentication API](/access/step-up-authentication)** — Fail-closed action-bound challenges with ES256 JWKS Proof JWTs (`POST /v3/auth/step-up`).
-- **[MAU Metering & Sandbox Mode](/access/usage-mau-and-sandbox)** — Deduplicated monthly MAU tracking (`GET /v3/auth/usage`) and how sandbox mode works on `api.verifik.co`.
+- **[SmartAccess SDK（`/access/sdks`）](/verifik-zh/access/sdks/)** — [`@verifik/access`](/verifik-zh/access/sdks/core/)、[`@verifik/access-react`](/verifik-zh/access/sdks/react/)、[`@verifik/access-nextjs`](/verifik-zh/access/sdks/nextjs/) 与 [`@verifik/access-angular`](/verifik-zh/access/sdks/angular/) 模块化开发指南。
+- **[OAuth 2.0 / OIDC 与 ES256 JWKS](/verifik-zh/access/oidc-and-jwks/)** — 授权码 + PKCE（`S256`）、轮换 ES256 JWKS、带重用检测的刷新令牌轮换、UserInfo、Revoke、Introspect 与 RP 发起的登出。
+- **[通行密钥、魔法链接与 TOTP MFA](/verifik-zh/access/passkeys-magic-links-mfa/)** — FIDO2/WebAuthn 通行密钥、单次有效同浏览器魔法链接与 RFC 6238 验证器应用 MFA。
+- **[托管安全门户与自助 API](/verifik-zh/access/security-portal/)** — 托管 `/account/security` 终端用户门户、自助通行密钥与 AuthSession 管理、TOTP 管理以及终端用户令牌边界隔离。
+- **[认证用户、会话与签名 Webhook](/verifik-zh/access/users-sessions-webhooks/)** — 统一 `AuthUser` 目录、GDPR 擦除、服务端 `AuthSession` 策略及 HMAC-SHA256 签名的 `auth.*` Webhook（`X-Verifik-Signature`）。
+- **[机器人与欺诈防护及攻击模式](/verifik-zh/access/bot-protection-and-attack-mode/)** — 6 项策略认证风险防护盾、持久化设备黑名单与一键攻击模式（`1h / 6h / 24h`）。
+- **[GA 阶跃认证 API](/verifik-zh/access/step-up-authentication/)** 与 **[阶跃验证方式](/verifik-zh/access/step-up-methods/)** — 覆盖 5 种验证因素（`passkey`、`totp`、`face_liveness`、`human_id`、`kyc`）的失败关闭操作绑定质询及 ES256 JWKS 证明 JWT。
+- **[MAU 计量与沙盒模式](/verifik-zh/access/usage-mau-and-sandbox/)** — 去重月活跃用户（MAU）统计（`GET /v3/auth/usage`）以及沙盒模式在 `api.verifik.co` 上的行为说明。
 
 ---
 
-## Response Envelope & Error Semantics
+## 响应信封与错误语义
 
-Verifik API responses return a standard envelope containing `data`, `signature`, and `id`:
+Verifik API 返回包含 `data`、`signature` 和 `id` 字段的标准响应信封：
 
 ```json
 {
@@ -56,22 +59,22 @@ Verifik API responses return a standard envelope containing `data`, `signature`,
 }
 ```
 
-### Rate Limits & Brute-Force Protection
+### 速率限制与防暴力破解保护
 
-Public authentication endpoints enforce sliding-window rate limits and OTP attempt lockouts:
+公开认证端点强制实施滑动窗口速率限制与 OTP 尝试次数锁定机制：
 
-- **HTTP `403` (`otp_does_not_match`)**: Invalid OTP code submitted (attempts 1–4).
-- **HTTP `429` (`Too many requests. Try again later.`)**: Validation record locked (`status: "failed"`) and identifier locked for 1 hour after 5 consecutive incorrect OTP attempts.
-- **HTTP `429` (`otp_resend_cooldown`)**: Email OTP resend requested before the 60-second cooldown elapses.
-- **HTTP `429` (`RATE_LIMIT_EXCEEDED`)**: Request rate threshold exceeded; check the `Retry-After` response header.
+- **HTTP `403`（`otp_does_not_match`）**：提交了无效的 OTP 验证码（第 1–4 次尝试）。
+- **HTTP `429`（`Too many requests. Try again later.`）**：连续 5 次输入错误 OTP 后，验证记录被锁定（`status: "failed"`），且对应标识将被锁定 1 小时。
+- **HTTP `429`（`otp_resend_cooldown`）**：在 60 秒冷却时间结束前再次请求重发邮件 OTP。
+- **HTTP `429`（`RATE_LIMIT_EXCEEDED`）**：超出请求速率阈值；请检查响应头 `Retry-After`。
 
 ---
 
-## 1. Email OTP Authentication
+## 1. 邮件 OTP 认证
 
-Full step-by-step tutorial: [Email Access Example](/resources/email-access-example).
+完整分步教程请参阅：[邮件登录示例](/verifik-zh/resources/email-access-example/)。
 
-### Send Email OTP
+### 发送邮件 OTP
 
 ```http
 POST https://api.verifik.co/v2/email-validations
@@ -82,14 +85,14 @@ Content-Type: application/json
 {
   "project": "YOUR_PROJECT_ID",
   "projectFlow": "YOUR_PROJECT_FLOW_ID",
-  "email": "user@example.com",
+  "email": "alex@example.com",
   "type": "login",
   "validationMethod": "verificationCode",
-  "language": "en"
+  "language": "zh"
 }
 ```
 
-### Validate Email OTP
+### 校验邮件 OTP
 
 ```http
 POST https://api.verifik.co/v2/email-validations/validate
@@ -100,18 +103,18 @@ Content-Type: application/json
 {
   "project": "YOUR_PROJECT_ID",
   "projectFlow": "YOUR_PROJECT_FLOW_ID",
-  "email": "user@example.com",
+  "email": "alex@example.com",
   "otp": "123456"
 }
 ```
 
-On success, `data` returns `{ emailValidation, appLogin, token, showFaceLivenessRecommendation }`. If `requireBiometricStepUp` is enabled on the flow, `data.stepUpRequired` is `true` and `data.token` is scoped exclusively to completing biometric step-up via `POST /v2/biometric-validations/app-login`.
+成功后，`data` 将返回 `{ emailValidation, appLogin, token, showFaceLivenessRecommendation }`。若流程启用了 `requireBiometricStepUp`，则 `data.stepUpRequired` 为 `true`，且 `data.token` 的作用域仅限于通过 `POST /v2/biometric-validations/app-login` 完成生物识别阶跃验证。
 
 ---
 
-## 2. Phone OTP Authentication (SMS & WhatsApp)
+## 2. 手机 OTP 认证（SMS 与 WhatsApp）
 
-### Send Phone OTP
+### 发送手机 OTP
 
 ```http
 POST https://api.verifik.co/v2/phone-validations
@@ -122,18 +125,18 @@ Content-Type: application/json
 {
   "project": "YOUR_PROJECT_ID",
   "projectFlow": "YOUR_PROJECT_FLOW_ID",
-  "countryCode": "+57",
-  "phone": "3001234567",
+  "countryCode": "+1",
+  "phone": "5550100",
   "type": "login",
   "validationMethod": "verificationCode",
   "phoneGateway": "whatsapp",
-  "language": "en"
+  "language": "zh"
 }
 ```
 
-`phoneGateway` accepts `"sms"`, `"whatsapp"`, or `"both"` (depending on your project flow configuration).
+`phoneGateway` 支持 `"sms"`、`"whatsapp"` 或 `"both"`（取决于您的项目流程配置）。
 
-### Validate Phone OTP
+### 校验手机 OTP
 
 ```http
 POST https://api.verifik.co/v2/phone-validations/validate
@@ -144,22 +147,22 @@ Content-Type: application/json
 {
   "project": "YOUR_PROJECT_ID",
   "projectFlow": "YOUR_PROJECT_FLOW_ID",
-  "countryCode": "+57",
-  "phone": "3001234567",
+  "countryCode": "+1",
+  "phone": "5550100",
   "otp": "123456"
 }
 ```
 
 ---
 
-## 3. Biometric Face Liveness Authentication
+## 3. 生物识别人脸活体认证
 
-Face Liveness login performs passive liveness detection and 1:N facial recognition across the project's linked collections.
+人脸活体登录会在项目关联的人脸集合中执行被动活体检测与 1:N 人脸识别。
 
-### Step 1: Create Liveness Session
+### 第 1 步：创建活体检测会话
 
-- **Standalone biometric login (public):** `POST https://api.verifik.co/v2/biometric-validations`
-- **Biometric step-up after OTP (requires step-up/login JWT):** `POST https://api.verifik.co/v2/biometric-validations/app-login` — [Create App Login Biometric Validation](/resources/create-an-app-login-biometric-validation)
+- **独立生物识别登录（公开）：** `POST https://api.verifik.co/v2/biometric-validations`
+- **OTP 后的生物识别阶跃认证（需携带阶跃/登录 JWT）：** `POST https://api.verifik.co/v2/biometric-validations/app-login` — [创建 App 登录生物识别验证](/verifik-zh/resources/create-an-app-login-biometric-validation/)
 
 ```json
 {
@@ -169,11 +172,11 @@ Face Liveness login performs passive liveness detection and 1:N facial recogniti
 }
 ```
 
-Returns a short-lived liveness session `token` used in Step 2.
+返回供第 2 步使用的短期活体会话 `token`。
 
-### Step 2: Validate Live Selfie
+### 第 2 步：校验实时自拍
 
-`POST https://api.verifik.co/v2/biometric-validations/validate` (with `Authorization: Bearer <liveness_session_token>`) — [Validate App Login Biometric Validation](/resources/validate-an-app-login-biometric-validation).
+`POST https://api.verifik.co/v2/biometric-validations/validate`（需携带 `Authorization: Bearer <liveness_session_token>`）— [校验 App 登录生物识别验证](/verifik-zh/resources/validate-an-app-login-biometric-validation/)。
 
 ```json
 {
@@ -184,11 +187,11 @@ Returns a short-lived liveness session `token` used in Step 2.
 
 ---
 
-## 4. Zero-Knowledge HumanID Login (1:1 Cryptographic Biometrics)
+## 4. 零知识 HumanID 登录（1:1 加密生物识别）
 
-When your SmartAccess flow links a **HumanAuthn** project, users can sign in with 1:1 biometric proof decryption without central biometric template storage.
+当您的 SmartAccess 流程关联了 **HumanAuthn** 项目（或在配置向导中启用了 `loginSettings.allowDirectHumanIdInput`）时，用户即可通过 1:1 生物识别证明解密完成登录，无需集中存储生物特征模板。
 
-### Optional Pre-Auth Session Bootstrap
+### 可选预认证会话引导
 
 ```http
 POST https://api.verifik.co/v2/app-logins/human-id/session
@@ -198,13 +201,13 @@ Content-Type: application/json
 ```json
 {
   "projectId": "YOUR_SMARTACCESS_PROJECT_ID",
-  "identifier": "user@example.com"
+  "identifier": "alex@example.com"
 }
 ```
 
-Returns a single-use 5-minute `sessionCode` for host-app handoff.
+返回单次有效、有效期 5 分钟的 `sessionCode`，用于宿主应用与认证流程交接。
 
-### Authenticate with HumanID Proof + Live Selfie
+### 使用 HumanID 证明 + 实时自拍进行认证
 
 ```http
 POST https://api.verifik.co/v2/app-logins/human-id
@@ -215,21 +218,21 @@ Content-Type: application/json
 {
   "projectId": "YOUR_SMARTACCESS_PROJECT_ID",
   "faceBase64": "<BASE64_SELFIE_IMAGE>",
-  "identifier": "user@example.com"
+  "identifier": "alex@example.com"
 }
 ```
 
-For zero-storage (`storage: "none"`) flows with `allowDirectHumanIdInput: true`, supply `humanId` or `qrImageBase64` (or `sessionCode` from `/human-id/session`) instead of `identifier`.
+对于启用了 `allowDirectHumanIdInput: true` 的零存储（`storage: "none"`）流程，请传入 `humanId` 或 `qrImageBase64`（或由 `/human-id/session` 返回的 `sessionCode`）替代 `identifier`。
 
 ---
 
-## 5. Verify an Active AppLogin Session
+## 5. 校验活跃的 AppLogin 会话
 
-Always verify the returned `token` on your backend before granting user access:
+在授予用户访问权限前，请务必在服务端校验返回的 `token`：
 
 ```bash
 curl -X GET "https://api.verifik.co/v2/app-logins/session" \
   -H "Authorization: Bearer <APP_LOGIN_TOKEN>"
 ```
 
-Returns the full `AppLogin` record, provenance (`sourceType`, `sourceProject`, `appRegistration`), and linked validation details. Tokens with `stepUpPending: true` (`status: "pending_biometric"`) are rejected with `403:biometric_step_up_required` until biometric step-up completes.
+该接口将返回完整的 `AppLogin` 记录、来源信息（`sourceType`、`sourceProject`、`appRegistration`）以及关联验证详情。带有 `stepUpPending: true`（`status: "pending_biometric"`）的令牌在完成生物识别阶跃验证前将被拒绝并返回 `403:biometric_step_up_required`。

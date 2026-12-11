@@ -51,7 +51,7 @@ Create a project flow specifically configured for Smart Enroll onboarding
     "name": "Smart Enroll Project Flow",
     "target": "personal",
     "status": "draft",
-    "version": 1,
+    "version": 3,
     "signUpForm": {
       "fullName": true,
       "fullNameStyle": "separate",

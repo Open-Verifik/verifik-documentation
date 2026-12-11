@@ -110,7 +110,7 @@ OTP email layout variant (for example `standard` or `custom`). Applies to how te
   "project": "project_123456789",
   "type": "onboarding",
   "status": "active",
-  "version": 1,
+  "version": 3,
   "name": "Complete Onboarding Flow",
   "description": "Full onboarding flow with email, phone, and biometric verification",
   "configuration": {

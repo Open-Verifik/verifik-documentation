@@ -28,7 +28,7 @@ A Verifik foi projetada para evitar aprisionamento em SDKs proprietários pesado
 | **Fluxos Web hospedados (Redirect / Iframe)** | Onboarding KYC/KYB mais rápido (`SmartEnroll`) e login sem senha (`SmartAccess`) | Minutos | Link de redirecionamento ou `<iframe>` | [SmartEnroll](/verifik-pt/smartenroll/), [SmartAccess](/verifik-pt/smartaccess/) |
 | **APIs REST próprias** | Controle total de UX sobre mais de 240 consultas de ID, KYB, Veículos, Liveness e Antecedentes | Horas | Personalizado ou apenas backend | [Referência da API](/verifik-pt/api-reference/overview/) |
 | **Captura biométrica Web / Mobile** | Interface de câmera personalizada para PAD facial (`iBeta N2`) e Document Liveness | 1–2 dias | Câmera WebRTC / iOS / Android | [Requisitos de imagem facial](/verifik-pt/biometrics/face-image-requirements/), [Document Liveness](/verifik-pt/resources/document-liveness/) |
-| **SmartAccess OIDC e Passkeys** | Autenticação pronta com OAuth 2.0 / OIDC, PKCE (`S256`), Passkeys e TOTP | Horas | Qualquer biblioteca OIDC | [OIDC e JWKS](/verifik-pt/access/oidc-and-jwks/), [Passkeys e MFA](/verifik-pt/access/passkeys-magic-links-mfa/) |
+| **SmartAccess OIDC e Passkeys** | Autenticação pronta com OAuth 2.0 / OIDC, PKCE (`S256`), Passkeys e TOTP | Horas | Qualquer biblioteca OIDC ou `@verifik/access*` | [SDKs do SmartAccess](/verifik-pt/access/sdks/), [OIDC e JWKS](/verifik-pt/access/oidc-and-jwks/) |
 | **Verifik MCP (`@verifik/mcp`)** | Descoberta e integração autônomas no Cursor, Claude Code, VS Code e Codex | 2 minutos | Nenhum (orientado por agente) | [IA e MCP](/verifik-pt/ai/mcp/), [Agent Skills](/verifik-pt/ai/skills/) |
 
 ---
@@ -41,10 +41,20 @@ Inicie jornadas completas de verificação ou autenticação sem precisar constr
 - **SmartAccess** entrega autenticação sem senha hospedada com Passkeys, Magic Links, MFA TOTP e step-up biométrico.
 - **APIs complementares** permitem pré-criar sessões e consultar resultados no servidor: veja [API Companion do SmartEnroll](/verifik-pt/smartenroll/smartenroll-api-companion/).
 
+| Fluxo hospedado (`access.verifik.co`) | Padrão de URL | Caso de uso |
+| :--- | :--- | :--- |
+| **SmartAccess Sign-In** | `https://access.verifik.co/sign-in/{projectId}` | OTP sem senha, Passkeys, Magic Links, MFA TOTP, OIDC |
+| **SmartEnroll (KYC v2)** | `https://access.verifik.co/verify/{projectId}` | Onboarding de identidade (formulário, OCR, Document Liveness, prova de vida facial) |
+| **Retomada de sessão** | `https://access.verifik.co/s/{code}` | Link curto de continuação para cadastros em andamento |
+| **Step-Up Auth vinculado à ação** | `https://access.verifik.co/step-up/{challengeId}` | Desafio AAL2 fail-closed (Passkey, TOTP, prova de vida facial, HumanID, KYC) com provas JWKS ES256 |
+| **Portal de segurança hospedado** | `https://access.verifik.co/account/security` | Autoatendimento de Passkeys, sessões ativas e MFA TOTP |
+| **Verificação empresarial (KYB)** | `https://access.verifik.co/verify-business` · `/k/{code}` | Dossiê corporativo, documentos e KYC do representante legal |
+| **SmartLink v3** | `https://access.verifik.co/l/{code}` | Link compartilhável de verificação hospedada em um clique |
+
 ```html
-<!-- Incorporar um fluxo hospedado SmartEnroll ou SmartAccess com permissões de câmera -->
+<!-- Incorporar um fluxo hospedado SmartEnroll v2 (verify) ou SmartAccess (sign-in) com permissões de câmera e Passkey -->
 <iframe
-  src="https://access.verifik.co/sign-in/YOUR_PROJECT_ID"
+  src="https://access.verifik.co/verify/YOUR_PROJECT_ID"
   allow="camera; microphone; publickey-credentials-get"
   style="width: 100%; min-height: 680px; border: 0; border-radius: 14px;"
   title="Fluxo de verificação Verifik"
@@ -174,13 +184,19 @@ Ao construir sua própria interface de câmera na Web (WebRTC `getUserMedia`), i
 
 ---
 
-## 4. Autenticação baseada em padrões SmartAccess (OIDC e Passkeys)
+## 4. SDKs do SmartAccess e autenticação baseada em padrões (OIDC e Passkeys)
 
-Como o SmartAccess implementa **OAuth 2.0 / OpenID Connect** com rotação de chaves **JWKS ES256**, você pode conectar qualquer biblioteca OIDC padrão (`next-auth`, `openid-client`, `passport-openidconnect`, `AppAuth` em iOS/Android):
+Use nossos SDKs oficiais sem dependências (`@verifik/access`, `@verifik/access-react`, `@verifik/access-nextjs`, `@verifik/access-angular`) ou conecte qualquer biblioteca OIDC padrão (`next-auth`, `openid-client`, `passport-openidconnect`, `AppAuth` em iOS/Android):
 
+- **Pacotes npm oficiais**:
+  - [`@verifik/access`](/verifik-pt/access/sdks/core/) — Core SDK em TypeScript sem dependências (~9,2 KB gzipped; Navegador, Node.js 18+, Edge)
+  - [`@verifik/access-react`](/verifik-pt/access/sdks/react/) — React 18+/19+ Context, Hooks, `SignInButton` e `StepUpGuard`
+  - [`@verifik/access-nextjs`](/verifik-pt/access/sdks/nextjs/) — Route Handlers BFF no Next.js App Router, Edge Middleware e cookies selados AES-GCM `__Host-`
+  - [`@verifik/access-angular`](/verifik-pt/access/sdks/angular/) — Provedor Standalone Angular 17+, Signals, guards funcionais e interceptor restrito por origem
+  - Veja a **[visão geral completa dos SDKs do SmartAccess](/verifik-pt/access/sdks/)**
 - **Endpoint de descoberta**: `/.well-known/openid-configuration`
 - **Chaves públicas de assinatura**: `/.well-known/jwks.json`
-- **Segurança**: Authorization Code + PKCE (`S256`), rotação de refresh tokens com detecção de reutilização, Passkeys FIDO2/WebAuthn (`acr: "aal2"`) e webhooks `auth.*` assinados com HMAC-SHA256.
+- **Segurança**: Authorization Code + PKCE (`S256`), rotação de refresh tokens com detecção de reutilização, Passkeys FIDO2/WebAuthn (`acr: "aal2"`), Step-Up Auth em 5 fatores, [portal hospedado `/account/security`](/verifik-pt/access/security-portal/) e webhooks `auth.*` assinados com HMAC-SHA256.
 
 <div className="row" style={{ rowGap: "1rem", marginTop: "1rem", marginBottom: "1.5rem" }}>
   <div className="col col--6">

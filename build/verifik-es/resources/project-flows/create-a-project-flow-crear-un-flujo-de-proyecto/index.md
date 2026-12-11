@@ -51,7 +51,7 @@ Crea un nuevo flujo de proyecto con configuración personalizada.
     "project": "64a1b2c3d4e5f6789012345",
     "type": "onboarding",
     "status": "draft",
-    "version": 1,
+    "version": 3,
     "name": "Onboarding Estándar",
     "description": "Flujo con documentos y vitalidad",
     "createdAt": "2023-07-01T10:00:00.000Z",

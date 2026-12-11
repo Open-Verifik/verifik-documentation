@@ -1,9 +1,9 @@
 # Usuarios Auth, Sesiones y Webhooks Firmados
 
-> Administra identidades unificadas de usuarios finales SmartAccess, sesiones en servidor, borrado GDPR y webhooks auth.* firmados con HMAC-SHA256
+> Administra identidades unificadas de usuarios finales SmartAccess, sesiones en servidor y autoservicio, alcance de frontera de tokens de usuario final, borrado GDPR y webhooks auth.* firmados con HMAC-SHA256
 > Canonical docs: https://docs.verifik.co/verifik-es/acceso/usuarios-sesiones-webhooks/
 
-SmartAccess mantiene un directorio unificado por proyecto **`AuthUser`**, seguimiento del ciclo de vida de **`AuthSession`** en servidor y **webhooks `auth.*` firmados con HMAC-SHA256** para sincronización en tiempo real con tu backend.
+SmartAccess mantiene un directorio unificado por proyecto **`AuthUser`**, seguimiento del ciclo de vida de **`AuthSession`** en servidor (con gestión por operador y autoservicio para usuario final), aislamiento estricto por **frontera de tokens de usuario final** y **webhooks `auth.*` firmados con HMAC-SHA256** para sincronización en tiempo real con tu backend.
 
 ---
 
@@ -35,13 +35,17 @@ Configura políticas de sesión por proyecto en `ProjectFlow.sessionSettings`:
 | `maxActiveSessions` | `10` | `1`–`100` | Máximo de sesiones activas simultáneas por usuario (la más antigua se expulsa automáticamente) |
 | `singleSessionOnly` | `false` | booleano | Revoca todas las sesiones existentes cada vez que el usuario inicia sesión en un nuevo dispositivo |
 
-### Endpoints de Gestión de Sesiones
+### Endpoints de Gestión de Sesiones (Operador y Autoservicio de Usuario Final)
 
-| Endpoint | Método | Descripción |
-| --- | --- | --- |
-| `/v3/auth/sessions` | `GET` | Lista sesiones (`project`, `authUser`, `status=active\|revoked\|expired\|all`, `page`, `perPage`) |
-| `/v3/auth/sessions/:id/revoke` | `POST` | Revoca inmediatamente una sesión (`{ "reason": "admin_revoked" }`) |
-| `/v3/auth/sessions/revoke-all` | `POST` | Revocación masiva de sesiones activas para `{ "authUser": "..." }` o `{ "project": "..." }` |
+| Endpoint | Método | Auth | Descripción |
+| --- | --- | --- | --- |
+| `/v3/auth/sessions` | `GET` | JWT de Operador o Usuario Final | Lista sesiones (`status=active\|revoked\|expired\|all`, `page`, `perPage`). Los operadores pueden filtrar por `project` / `authUser`; los tokens de usuario final quedan estrictamente acotados a su propio `{ authUser, project }` y devuelven `isCurrent: true` en la sesión activa |
+| `/v3/auth/sessions/:id/revoke` | `POST` | JWT de Operador o Usuario Final | Revoca inmediatamente una sesión (`{ "reason": "user_revoked" }`). Las llamadas de usuario final fallan de forma segura (`404:not_found`) ante sesiones de otro usuario o proyecto |
+| `/v3/auth/sessions/revoke-all` | `POST` | JWT de Operador o Usuario Final | Revocación masiva de sesiones activas. Operadores envían `{ "authUser": "..." }` o `{ "project": "..." }`; los usuarios finales solo revocan sus propias sesiones activas y conservan la sesión actual con `{ "excludeCurrent": true }` (por defecto `true`, opcional `excludeSessionId`). Las llamadas de autoservicio pueden requerir `stepUpProof` / `x-step-up-proof` (`403:step_up_required` con `action_type: "account.sessions.revoke_all"`, `409:step_up_proof_replayed`, `401:session_invalid`) |
+
+### Portal de Autoservicio y Frontera de Tokens para Usuario Final
+
+Los usuarios finales pueden inspeccionar sesiones activas, administrar passkeys y configurar MFA TOTP desde el portal alojado `/account/security` o mediante las APIs de autoservicio `/v3/auth/sessions*` y `/v3/auth/passkeys*` (aisladas por una lista blanca explícita de denegación por defecto). Cuando una mutación devuelve `403:step_up_required` (`action_type`: `account.sessions.revoke_all`, `account.passkey.register`, `account.passkey.delete`), los clientes inician la verificación mediante `POST /v3/auth/step-up/self` y reintentan con `x-step-up-proof` o `stepUpProof` (con vinculación de prueba única entre `register/options` + `register/verify` y protección `409:last_factor_cannot_be_removed`). Consulta **[Portal de Seguridad Alojado y APIs de Autoservicio](/verifik-es/acceso/portal-de-seguridad)** para ver los endpoints de autoservicio, el anclaje de tenant/sujeto y la lista blanca completa de frontera de tokens.
 
 ---
 
@@ -70,6 +74,9 @@ Cuando el `ProjectFlow` de SmartAccess vincula un Webhook y tiene configurado un
 | `auth.passkey.revoked` | Credencial de passkey revocada por usuario u operador |
 | `auth.mfa.enrolled` | Usuario final confirmó el registro del autenticador TOTP |
 | `auth.mfa.reset` | Operador restableció los factores MFA de un usuario |
+| `auth.account_locked` | El escudo de riesgo o bloqueo OTP suspendió temporalmente una cuenta |
+| `auth.new_device` | Inicio de sesión detectado desde una huella de dispositivo no vista previamente |
+| `auth.step_up_completed` | Usuario final completó un desafío Step-Up vinculado a la acción (incluye `sandbox: true \| false`) |
 | `auth.webhook.test` | Operador disparó una entrega de prueba |
 
 ### Headers de Solicitud y Envoltura del Payload
@@ -95,7 +102,7 @@ X-Verifik-Signature: t=1796070000,v1=9e8f...64_hex_chars...
   "data": {
     "authUserId": "USER_ID",
     "sessionId": "SESSION_ID",
-    "email": "user@example.com",
+    "email": "alex@example.com",
     "method": "magicLink",
     "amr": ["ema", "mlk"],
     "acr": "aal1",

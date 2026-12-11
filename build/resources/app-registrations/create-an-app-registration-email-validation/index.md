@@ -66,7 +66,7 @@ This endpoint creates an email validation process specifically for users who are
       "projectName": "Verifik Client App",
       "contactEmail": "support@verifik.co",
       "logo": "https://cdn.verifik.co/access/verifikprojectlogo.png",
-      "authLink": "https://access.verifik.co/sign-up/6266193db77ccc8111730c90?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...&otp="
+      "authLink": "https://access.verifik.co/verify/6266193db77ccc8111730c90?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...&otp="
     },
     "otp": "<bcrypt_hashed_otp>",
     "expiresAt": "2024-02-06T19:59:58.000Z",
