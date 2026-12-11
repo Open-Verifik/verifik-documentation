@@ -1,26 +1,26 @@
-# MAU Metering & Sandbox Mode
+# MAU 과금 측정 및 샌드박스 모드
 
-> Track deduplicated Monthly Active Users (MAU), biometric/step-up add-on usage, and how sandbox mode works on api.verifik.co
+> 중복 제거된 월간 활성 사용자(MAU), 생체인식/Step-Up 부가 기능 사용량 추적 및 api.verifik.co에서의 샌드박스 모드 동작 방식을 확인하세요
 > Canonical docs: https://docs.verifik.co/verifik-ko/access/usage-mau-and-sandbox/
 
-SmartAccess meters usage using a scalable, deduplicated **Monthly Active User (MAU)** engine keyed by `AuthUser._id` per UTC month (`YYYY-MM`). Section 2 explains what sandbox mode does, and does not do, on `https://api.verifik.co`.
+SmartAccess는 UTC 월(`YYYY-MM`) 기준으로 `AuthUser._id`를 키로 삼는 확장 가능한 중복 제거 **월간 활성 사용자(MAU)** 엔진을 통해 사용량을 측정합니다. 섹션 2에서는 `https://api.verifik.co`에서 샌드박스 모드가 수행하는 작업과 수행하지 않는 작업을 설명합니다.
 
 ---
 
-## 1. Deduplicated MAU Metering
+## 1. 중복 제거 MAU 과금 측정
 
-- **Zero double-counting:** Whether an end user signs in via Email OTP, Phone OTP, Magic Link, FIDO2 Passkey, OIDC, Face Liveness, or Zero-Knowledge HumanID in the same billing month, they are counted as **1 unique MAU** (`AuthActiveUserPeriod`).
-- **Returning MAU tracking:** SmartAccess separately tracks **Returning MAU** (users who return on a later UTC calendar day after account creation) alongside total unique MAU.
-- **Biometric & Step-Up add-on counters:** Face Liveness / HumanID authentications and GA Step-Up proofs are metered transparently in `live.biometricAddOnUses` and `live.stepUpCompleted`.
+- **이중 과금 없음:** 동일한 과금 월 내에 최종 사용자가 이메일 OTP, 전화번호 OTP, 매직 링크, FIDO2 패스키, OIDC, 얼굴 라이브니스 또는 영지식 HumanID 중 여러 수단으로 로그인하더라도 **1명의 고유 MAU**(`AuthActiveUserPeriod`)로만 집계됩니다.
+- **재방문 MAU 추적:** SmartAccess는 전체 고유 MAU와 함께 **재방문 MAU(Returning MAU)**(계정 생성 이후 다른 UTC 달력 날짜에 다시 방문한 사용자)를 별도로 추적합니다.
+- **생체인식 및 Step-Up 부가 기능 카운터:** 얼굴 라이브니스 / HumanID 인증과 GA Step-Up 증명은 `live.biometricAddOnUses` 및 `live.stepUpCompleted`에 투명하게 집계됩니다.
 
-### Retrieve Usage Summary
+### 사용량 요약 조회
 
 ```http
 GET https://api.verifik.co/v3/auth/usage?project=YOUR_PROJECT_ID&period=2026-11
 Authorization: Bearer <OPERATOR_JWT>
 ```
 
-**Response:**
+**응답:**
 
 ```json
 {
@@ -57,17 +57,19 @@ Authorization: Bearer <OPERATOR_JWT>
 
 ---
 
-## 2. Sandbox mode
+## 2. 샌드박스 모드
 
-### SmartAccess logins
+### SmartAccess 로그인 및 데모 프로젝트 (`project.demoMode`)
 
-On `https://api.verifik.co`, SmartAccess logins and Step-Up proofs always deliver real codes and links and count toward live MAU. The SmartAccess sandbox toggle (`POST /v3/auth/usage/sandbox-mode`) is not available on the public API: it returns `403 sandbox_mode_not_available_in_production`. Expect the `sandbox.*` counters in the usage response above to stay at `0`.
+`https://api.verifik.co`에서 SmartAccess 로그인과 Step-Up 증명은 항상 실제 코드와 링크를 발송하며 라이브 MAU에 집계됩니다. SmartAccess 샌드박스 토글(`POST /v3/auth/usage/sandbox-mode`)은 공개 API에서 사용할 수 없으며 `403 sandbox_mode_not_available_in_production`을 반환합니다. 따라서 위 사용량 응답의 `sandbox.*` 카운터는 `0`으로 유지됩니다.
 
-### Verification APIs
+> **데모 프로젝트 및 `sandbox: true` Step-Up 증명:** 프로덕션에서 `project.demoMode: true`로 설정된 데모 프로젝트는 Step-Up 챌린지, 증명 JWT, `verify` 응답 및 `auth.step_up_completed` 웹훅 페이로드에 **`sandbox: true`**를 반환하며 **실시간 얼굴 대조 및 KYC 유효 기간 검사를 건너뜁니다**. 프로덕션 백엔드는 라이브 프로덕션 작업에서 데모/샌드박스 증명이 수락되지 않도록 반드시 **`sandbox !== true`**를 강제해야 합니다(`@verifik/access` 및 `@verifik/access-nextjs`의 fail-closed 기본값 `allowSandbox: false`).
 
-To test verification APIs without spending credits, put your account in **sandbox mode** on `https://api.verifik.co`. There is no separate host.
+### 검증(Verification) API
 
-- Sandbox mode is the `sandboxMode` flag in your account settings (`/v2/client-settings`). Only the account owner or a team member allowed to manage API keys can change it. Your existing token follows the flag on the next request.
-- While it is on, endpoints with sandbox support return synthetic data instead of querying the official source, and **no credits are deducted**. OCR Scan Studio, Scan Pro and Scan Agent are the exception and are billed normally.
-- Test document numbers: `10000001` to `10000010` return fixed synthetic people (for example `10000001` is MARIA ELENA LOPEZ GARCIA on the Colombia cédula endpoint). `90040401` returns `404 Record not found.` and `90050001` returns `500 Server error.`. Some endpoints list their own test values on their page.
-- Turn sandbox mode off before going live. Live requests query the official sources and are billed.
+크레딧을 차감하지 않고 검증 API를 테스트하려면 `https://api.verifik.co`에서 계정을 **샌드박스 모드**로 전환하세요. 별도의 호스트는 없습니다.
+
+- 샌드박스 모드는 계정 설정(`/v2/client-settings`)의 `sandboxMode` 플래그입니다. 계정 소유자 또는 API 키 관리 권한이 있는 팀원만 변경할 수 있으며, 기존 토큰도 다음 요청부터 해당 플래그를 따릅니다.
+- 활성화되어 있는 동안 샌드박스를 지원하는 엔드포인트는 공식 기관을 조회하는 대신 합성 데이터를 반환하며 **크레딧이 차감되지 않습니다**. 단, OCR Scan Studio, Scan Pro 및 Scan Agent는 예외적으로 정상 과금됩니다.
+- 테스트 문서 번호: `10000001`~`10000010`은 고정된 합성 인물 데이터를 반환합니다(예: 콜롬비아 cédula 엔드포인트에서 `10000001`은 MARIA ELENA LOPEZ GARCIA). `90040401`은 `404 Record not found.`를, `90050001`은 `500 Server error.`를 반환합니다. 일부 엔드포인트는 해당 문서 페이지에 자체 테스트 값을 안내하고 있습니다.
+- 실제 서비스로 전환하기 전에 반드시 샌드박스 모드를 끄세요. 라이브 요청은 공식 데이터 소스를 조회하며 정상 과금됩니다.

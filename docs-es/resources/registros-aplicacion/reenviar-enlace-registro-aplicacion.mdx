@@ -71,7 +71,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"body": {
 				"data": {
 					"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-					"link": "https://access.verifik.co/sign-up/6266193db77ccc8111730c90?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+					"link": "https://access.verifik.co/verify/6266193db77ccc8111730c90?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
 					"firstName": "Robert",
 					"lastName": "Sánchez",
 					"fullName": "Robert Sánchez",
@@ -135,7 +135,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ### Notes
 
--   **URL hospedada**: `data.link` es `{accessAppUrl}/sign-up/{projectId}?token={token}`. En producción el host es `https://access.verifik.co`.
+-   **URL hospedada**: `data.link` es `{accessAppUrl}/verify/{projectId}?token={token}`. En producción el host es `https://access.verifik.co`.
 -   **Reanudar, no recrear**: No vuelvas a llamar `POST /v2/app-registrations` con el mismo email o teléfono. Eso responde `409:email_is_registered_already` o `409:phone_is_registered_already`.
 -   **Ventana del token de creación**: El JWT de create es válido **120 minutos**. Cuando caduca, genera un enlace nuevo aquí en lugar de reutilizar la URL original.
 -   **No es una URL de resume**: [`GET /v2/app-registrations/{id}`](/verifik-es/resources/registros-aplicacion/recuperar-un-registro-aplicacion) y [`PUT /{id}/sync`](/verifik-es/resources/registros-aplicacion/sincronizar-estado-registro-aplicacion) no generan una URL de continuación hospedada. `smartLink` en el objeto App Registration es el producto OneTimeLink (`link.verifik.co`), no este flujo.

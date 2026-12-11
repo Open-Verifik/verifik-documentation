@@ -1,34 +1,34 @@
-# Bot & Fraud Protection & Attack Mode
+# ボット・不正対策 & アタックモード
 
-> Configure SmartAccess 6-policy bot/fraud shield, persistent device blocklist, and One-Click Attack Mode
+> SmartAccess の 6 ポリシーによるボット/不正対策シールド、永続デバイスブロックリスト、ワンクリックアタックモードを設定します
 > Canonical docs: https://docs.verifik.co/verifik-ja/access/bot-protection-and-attack-mode/
 
-SmartAccess Phase 2 includes a configurable **6-Policy Auth Risk Shield**, persistent **Device Fingerprinting & Blocklist**, and **One-Click Attack Mode** to protect login, OTP, and magic-link endpoints against automated abuse and account takeover.
+SmartAccess Phase 2 には、ログイン・OTP・マジックリンクの各エンドポイントを自動化された不正利用やアカウント乗っ取りから保護するため、設定可能な **6 ポリシー認証リスクシールド**、永続的な **デバイスフィンガープリント & ブロックリスト**、および **ワンクリックアタックモード（One-Click Attack Mode）** が含まれています。
 
 ---
 
-## 1. The 6 Security Policies
+## 1. 6 つのセキュリティポリシー
 
-Each policy can be independently set to `"off"`, `"log"`, `"challenge"`, `"verify"` (step-up), or `"block"`:
+各ポリシーは個別に `"off"`、`"log"`、`"challenge"`、`"verify"`（Step-Up）、または `"block"` に設定できます。
 
-| Policy | Key | Default Trigger |
+| ポリシー | キー | デフォルトトリガー |
 | --- | --- | --- |
-| **Bot Detection** | `policies.botDetection` | Normalized automation score `>= 0.8` (headless/WebDriver/software rasterizer/UA/telemetry signals) |
-| **Credential Stuffing** | `policies.credentialStuffing` | `>= 10` distinct accounts attempted from the same IP or device within `15` minutes |
-| **Brute Force Lockout** | `policies.bruteForce` | `>= 5` consecutive failed attempts → progressive lockouts (`15m → 1h → 24h`) + `auth.account_locked` signed webhook |
-| **Disposable Email Blocking** | `policies.disposableEmail` | Blocks burner / temporary email domains (e.g., `mailinator.com`, `yopmail.com`, `10minutemail.com`) |
-| **Risky Network Detection** | `policies.riskyNetwork` | Detects Tor exit nodes, VPNs, proxies, and cloud datacenter ASNs |
-| **Impossible Travel** | `policies.impossibleTravel` | Flags logins `> 500 km` from the user's last known device location at `> 1,000 km/h` |
+| **ボット検知 (Bot Detection)** | `policies.botDetection` | 正規化自動化スコア `>= 0.8`（ヘッドレス / WebDriver / ソフトウェアラスタライザー / UA / テレメトリ信号） |
+| **クレデンシャルスタッフィング (Credential Stuffing)** | `policies.credentialStuffing` | `15` 分以内に同一 IP またはデバイスから `>= 10` 個の異なるアカウントへの試行 |
+| **ブルートフォースロックアウト (Brute Force Lockout)** | `policies.bruteForce` | `>= 5` 回連続失敗 → 段階的ロックアウト（`15m → 1h → 24h`）+ `auth.account_locked` 署名付き Webhook |
+| **使い捨てメールブロック (Disposable Email Blocking)** | `policies.disposableEmail` | 一時メール・捨てアドドメインをブロック（例: `mailinator.com`、`yopmail.com`、`10minutemail.com`） |
+| **危険ネットワーク検知 (Risky Network Detection)** | `policies.riskyNetwork` | Tor 出口ノード、VPN、プロキシ、クラウドデータセンター ASN を検知 |
+| **不可能な移動 (Impossible Travel)** | `policies.impossibleTravel` | ユーザーの既知の最終デバイス位置から `> 500 km` 離れた場所へ `> 1,000 km/h` の速度でのログインをフラグ検知 |
 
 ---
 
-## 2. One-Click Attack Mode
+## 2. ワンクリックアタックモード（One-Click Attack Mode）
 
-Activate Attack Mode during an active credential-stuffing or OTP-pumping incident for **`1h`**, **`6h`**, or **`24h`** (auto-expires automatically):
+クレデンシャルスタッフィングや OTP 乱用（OTP-pumping）攻撃の発生時に、**`1h`**、**`6h`**、または **`24h`** の間アタックモードを有効化できます（期間経過後に自動解除）。
 
-- Requires **Passkeys / Biometrics / HumanID** (rejects OTP & magic-link requests with `403:attack_mode_active`)
-- Pauses new sign-ups (`pauseNewSignups: true`)
-- Blocks risky networks (`blockRiskyNetworks: true`)
+- **パスキー / 生体認証 / HumanID** の使用を必須化します（OTP およびマジックリンクのリクエストは `403:attack_mode_active` で拒否）。
+- 新規サインアップを一時停止します（`pauseNewSignups: true`）。
+- 危険なネットワークをブロックします（`blockRiskyNetworks: true`）。
 
 ```http
 POST https://api.verifik.co/v3/auth/protection/:projectFlowId/attack-mode
@@ -45,16 +45,16 @@ Content-Type: application/json
 
 ---
 
-## 3. Operator Protection & Device Blocklist API
+## 3. オペレーター保護ポリシー & デバイスブロックリスト API
 
-| Endpoint | Method | Description |
+| エンドポイント | メソッド | 説明 |
 | --- | --- | --- |
-| `/v3/auth/protection/:projectFlowId` | `GET` | Fetch current 6-policy config, Attack Mode state, and 24h stats |
-| `/v3/auth/protection/:projectFlowId` | `PUT` | Update any subset of the 6 policies or thresholds |
-| `/v3/auth/protection/:projectFlowId/attack-mode` | `POST` | Enable (`durationHours: 1 \| 6 \| 24`) or disable Attack Mode |
-| `/v3/auth/protection/:projectFlowId/devices` | `GET` | List tracked `AuthDevice` fingerprints (`?status=blocked`, `?duplicatedOnly=true`) |
-| `/v3/auth/protection/:projectFlowId/devices/:deviceId/block` | `POST` | Block a device fingerprint (`403:device_blocked` on future attempts) |
-| `/v3/auth/protection/:projectFlowId/devices/:deviceId/unblock` | `POST` | Restore a blocked device to `trusted` |
-| `/v3/auth/protection/:projectFlowId/events` | `GET` | Paginated `AuthRiskEvent` audit log (`?decision=block\|challenge\|verify\|log`) |
+| `/v3/auth/protection/:projectFlowId` | `GET` | 現在の 6 ポリシー構成、アタックモード状態、24 時間統計を取得 |
+| `/v3/auth/protection/:projectFlowId` | `PUT` | 6 ポリシーや各しきい値の任意の組み合わせを更新 |
+| `/v3/auth/protection/:projectFlowId/attack-mode` | `POST` | アタックモードを有効化（`durationHours: 1 \| 6 \| 24`）または無効化 |
+| `/v3/auth/protection/:projectFlowId/devices` | `GET` | 追跡対象の `AuthDevice` フィンガープリント一覧を取得（`?status=blocked`、`?duplicatedOnly=true`） |
+| `/v3/auth/protection/:projectFlowId/devices/:deviceId/block` | `POST` | デバイスフィンガープリントをブロック（以降の試行では `403:device_blocked` を返却） |
+| `/v3/auth/protection/:projectFlowId/devices/:deviceId/unblock` | `POST` | ブロック済みデバイスを `trusted` に復元 |
+| `/v3/auth/protection/:projectFlowId/events` | `GET` | ページネーション対応の `AuthRiskEvent` 監査ログ（`?decision=block\|challenge\|verify\|log`） |
 
-Every newly seen user device emits a signed **`auth.new_device`** webhook and automatically flags `duplicatedDevice: true` when multiple accounts share the same device fingerprint.
+新しく観測されたすべてのユーザーデバイスは署名付き **`auth.new_device`** Webhook を発火し、複数アカウントで同一のデバイスフィンガープリントが共有された場合は自動的に `duplicatedDevice: true` フラグが付与されます。

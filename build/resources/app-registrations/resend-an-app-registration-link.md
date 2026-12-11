@@ -53,7 +53,7 @@ Mint a new hosted SmartEnroll continuation URL for an existing, incomplete App R
 {
   "data": {
     "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-    "link": "https://access.verifik.co/sign-up/6266193db77ccc8111730c90?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "link": "https://access.verifik.co/verify/6266193db77ccc8111730c90?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
     "firstName": "Alex",
     "lastName": "Rivera",
     "fullName": "Alex Rivera",
@@ -115,7 +115,7 @@ Mint a new hosted SmartEnroll continuation URL for an existing, incomplete App R
 
 ### Notes
 
-- **Hosted URL**: `data.link` is `{accessAppUrl}/sign-up/{projectId}?token={token}`. Production host is `https://access.verifik.co`.
+- **Hosted URL**: `data.link` is `{accessAppUrl}/verify/{projectId}?token={token}`. Production host is `https://access.verifik.co`.
 - **Resume, do not recreate**: Do not call `POST /v2/app-registrations` again with the same email or phone. That returns `409:email_is_registered_already` or `409:phone_is_registered_already`.
 - **Create token window**: The JWT from create is valid for **120 minutes**. After it expires, mint a new link here instead of reusing the original URL.
 - **Not a resume URL**: [`GET /v2/app-registrations/{id}`](/resources/app-registrations/retrieve-an-app-registration) and [`PUT /{id}/sync`](/resources/app-registrations/sync-app-registration-status) do not generate a hosted continuation URL. `smartLink` on the App Registration object is the OneTimeLink product (`link.verifik.co`), not this flow.

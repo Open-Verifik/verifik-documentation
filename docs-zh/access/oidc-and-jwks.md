@@ -1,30 +1,30 @@
 ---
 id: oidc-and-jwks
-title: OAuth 2.0 / OIDC & ES256 JWKS
-description: Integrate SmartAccess as a standards-compliant OpenID Connect Provider with ES256 asymmetric JWT signing, PKCE S256, and refresh token rotation
+title: OAuth 2.0 / OIDC 与 ES256 JWKS
+description: 将 SmartAccess 作为符合标准的 OpenID Connect 提供商进行集成，支持 ES256 非对称 JWT 签名、PKCE S256 与刷新令牌轮换
 slug: /access/oidc-and-jwks
 ---
 
-# OAuth 2.0 / OIDC & ES256 JWKS
+# OAuth 2.0 / OIDC 与 ES256 JWKS
 
-SmartAccess functions as a standards-compliant **OAuth 2.0 / OpenID Connect (OIDC) Provider**, enabling any web, mobile, or backend application (NextAuth, Auth.js, Auth0/Okta federation, Passport, Spring Security, or custom clients) to authenticate users with Verifik and verify asymmetric **ES256** (`P-256`) ID tokens offline via JWKS.
+SmartAccess 可作为完全符合标准的 **OAuth 2.0 / OpenID Connect（OIDC）提供商**运行，使任意 Web、移动端或后端应用（NextAuth、Auth.js、Auth0/Okta 联邦、Passport、Spring Security 或自定义客户端）都能通过 Verifik 完成用户认证，并使用 JWKS 离线校验非对称 **ES256**（`P-256`）ID 令牌。
 
 ---
 
-## Discovery & Public Keys (JWKS)
+## 发现端点与公钥集（JWKS）
 
-Every SmartAccess OIDC integration starts from the standard OpenID discovery document and rotating ES256 JSON Web Key Set:
+所有 SmartAccess OIDC 集成均从标准 OpenID 发现文档与轮换的 ES256 JSON Web 密钥集开始：
 
-| Endpoint | Method | Description |
+| 端点 | 方法 | 说明 |
 | --- | --- | --- |
-| `/.well-known/openid-configuration` | `GET` | Standard OIDC discovery metadata (also available at `/v3/oidc/.well-known/openid-configuration`) |
-| `/.well-known/jwks.json` | `GET` | Public EC (`P-256`, `alg: "ES256"`) signing keys (also available at `/v3/oidc/.well-known/jwks.json`) |
+| `/.well-known/openid-configuration` | `GET` | 标准 OIDC 发现元数据（亦可通过 `/v3/oidc/.well-known/openid-configuration` 访问） |
+| `/.well-known/jwks.json` | `GET` | 公开的 EC（`P-256`，`alg: "ES256"`）签名公钥（亦可通过 `/v3/oidc/.well-known/jwks.json` 访问） |
 
 ```bash
 curl -s https://api.verifik.co/.well-known/openid-configuration | jq .
 ```
 
-### Verifying ID Tokens with JWKS (Node.js)
+### 使用 JWKS 校验 ID 令牌（Node.js）
 
 ```js
 import { createRemoteJWKSet, jwtVerify } from "jose";
@@ -39,19 +39,19 @@ export async function verifySmartAccessIdToken(idToken, expectedClientId) {
   });
 
   // payload.sub -> AuthUser ID
-  // payload.amr -> e.g. ["ema", "otp"] or ["hwk", "uv"]
-  // payload.acr -> "aal1" or "aal2"
+  // payload.amr -> 例如 ["ema", "otp"] 或 ["hwk", "uv"]
+  // payload.acr -> "aal1" 或 "aal2"
   return payload;
 }
 ```
 
 ---
 
-## Authorization Code Flow with PKCE (`S256`)
+## 授权码 + PKCE（`S256`）流程
 
-PKCE (`code_challenge_method=S256`) is **enforced by default** (`requirePkce: true`) for both public SPAs/mobile apps and confidential server clients.
+无论对于公开的 SPA/移动应用，还是机密的服务端客户端，系统**默认强制启用** PKCE（`code_challenge_method=S256`，`requirePkce: true`）。
 
-### 1. Redirect User to `/oauth2/authorize`
+### 1. 将用户重定向至 `/oauth2/authorize`
 
 ```http
 GET https://api.verifik.co/oauth2/authorize
@@ -65,7 +65,7 @@ GET https://api.verifik.co/oauth2/authorize
   &code_challenge_method=S256
 ```
 
-SmartAccess redirects the user to the hosted SmartAccess login UI (`access.verifik.co/sign-in/<projectId>?oidc_req=<requestId>`). After the user completes authentication (and any required TOTP MFA or biometric step-up), the login UI completes authorization via:
+SmartAccess 会将用户重定向至托管登录界面（`access.verifik.co/sign-in/<projectId>?oidc_req=<requestId>`）。用户完成认证（以及任何必需的 TOTP MFA 或生物识别阶跃验证）后，登录界面会通过以下端点完成授权：
 
 ```http
 POST https://api.verifik.co/oauth2/authorize/complete
@@ -79,13 +79,13 @@ Content-Type: application/json
 }
 ```
 
-> If `mfaPolicy` is `"required"` or the user has enrolled TOTP MFA and has not yet completed the second factor (`mfaPending: true`), `/oauth2/authorize/complete` rejects with **`403` (`mfa_required`)** until TOTP verification upgrades the session to `acr: "aal2"`.
+> 若 `mfaPolicy` 设为 `"required"`，或用户已注册 TOTP MFA 但尚未完成第二认证因素（`mfaPending: true`），`/oauth2/authorize/complete` 将拒绝请求并返回 **`403`（`mfa_required`）**，直到 TOTP 验证将会话升级为 `acr: "aal2"`。
 
-On success, the browser redirects back to `redirect_uri?code=<AUTH_CODE>&state=<STATE>`.
+成功后，浏览器将重定向回 `redirect_uri?code=<AUTH_CODE>&state=<STATE>`。
 
 ---
 
-### 2. Exchange Authorization Code for Tokens
+### 2. 使用授权码换取令牌
 
 ```http
 POST https://api.verifik.co/oauth2/token
@@ -103,7 +103,7 @@ Content-Type: application/json
 }
 ```
 
-**Response:**
+**响应：**
 
 ```json
 {
@@ -118,9 +118,9 @@ Content-Type: application/json
 
 ---
 
-### 3. Refresh Tokens & Reuse Detection
+### 3. 刷新令牌与重用检测
 
-When `offline_access` is granted, exchange a refresh token for a fresh token pair:
+当授予了 `offline_access` 权限范围时，可使用刷新令牌换取一组全新的令牌对：
 
 ```http
 POST https://api.verifik.co/oauth2/token
@@ -135,30 +135,30 @@ Content-Type: application/json
 }
 ```
 
-Every refresh call **rotates** the refresh token and marks the previous token consumed. If a previously rotated refresh token is replayed, SmartAccess automatically **revokes the entire refresh token family and associated `AuthSession`** to contain token theft.
+每次刷新调用都会**轮换**刷新令牌，并将上一个令牌标记为已消费。若检测到已被轮换的旧刷新令牌遭重放使用，SmartAccess 将自动**吊销整个刷新令牌家族及其关联的 `AuthSession`**，以遏制令牌窃取风险。
 
 ---
 
-## Standard OIDC Supporting Endpoints
+## 标准 OIDC 配套端点
 
-| Endpoint | Method | Auth | Purpose |
+| 端点 | 方法 | 认证方式 | 用途 |
 | --- | --- | --- | --- |
-| `/oauth2/userinfo` | `GET`, `POST` | `Authorization: Bearer <access_token>` | Returns standard OIDC claims (`sub`, `email`, `email_verified`, `phone_number`, `phone_number_verified`, `name`) scoped to the token |
-| `/oauth2/introspect` | `POST` | Client credentials | RFC 7662 token introspection (`{ active, sub, scope, exp, sid, amr, acr }`) |
-| `/oauth2/revoke` | `POST` | Client credentials | RFC 7009 token revocation (revokes refresh token family and bound `AuthSession`) |
-| `/oauth2/logout` | `GET`, `POST` | `id_token_hint` + `post_logout_redirect_uri` | RP-Initiated Logout — revokes the `AuthSession` and redirects to a registered `postLogoutRedirectUris` entry |
+| `/oauth2/userinfo` | `GET`、`POST` | `Authorization: Bearer <access_token>` | 返回受令牌作用域限制的标准 OIDC 声明（`sub`、`email`、`email_verified`、`phone_number`、`phone_number_verified`、`name`） |
+| `/oauth2/introspect` | `POST` | 客户端凭据 | RFC 7662 令牌自省（`{ active, sub, scope, exp, sid, amr, acr }`） |
+| `/oauth2/revoke` | `POST` | 客户端凭据 | RFC 7009 令牌吊销（吊销刷新令牌家族及绑定的 `AuthSession`） |
+| `/oauth2/logout` | `GET`、`POST` | `id_token_hint` + `post_logout_redirect_uri` | RP 发起的登出 —— 吊销 `AuthSession` 并重定向至已注册的 `postLogoutRedirectUris` 地址之一 |
 
-All `/oauth2/*` routes also have `/v3/oauth2/*` aliases.
+所有 `/oauth2/*` 路由均同时提供 `/v3/oauth2/*` 别名。
 
 ---
 
-## Operator OAuth Client & JWKS Management
+## 管理员 OAuth 客户端与 JWKS 管理
 
-Manage per-project OIDC settings visually in the **SmartAccess Project Detail** page or programmatically using an operator JWT (`smartAccess:read` / `smartAccess:update`):
+您可以在 **SmartAccess 项目详情**页面中可视化管理各项目的 OIDC 设置，或使用具有 `smartAccess:read` / `smartAccess:update` 权限的管理员 JWT 以编程方式管理：
 
-| Endpoint | Method | Description |
+| 端点 | 方法 | 说明 |
 | --- | --- | --- |
-| `/v3/oidc/clients/:projectFlowId` | `GET` | Retrieve OIDC configuration (`clientId`, `redirectUris`, `postLogoutRedirectUris`, `allowedScopes`, `requirePkce`, discovery & JWKS URLs) |
-| `/v3/oidc/clients/:projectFlowId` | `PUT` | Enable/disable OIDC, update `redirectUris`, `postLogoutRedirectUris`, `allowedScopes`, `requirePkce`, `idTokenTtlSeconds`, `refreshTokenTtlSeconds` |
-| `/v3/oidc/clients/:projectFlowId/rotate-secret` | `POST` | Generate or rotate the confidential `client_secret` (returned once; stored SHA-256 hashed at rest) |
-| `/v3/oidc/jwks/rotate` | `POST` | Generate a new active ES256 signing key while keeping prior keys published in `/.well-known/jwks.json` during the overlap window |
+| `/v3/oidc/clients/:projectFlowId` | `GET` | 获取 OIDC 配置（`clientId`、`redirectUris`、`postLogoutRedirectUris`、`allowedScopes`、`requirePkce`、发现端点与 JWKS URL） |
+| `/v3/oidc/clients/:projectFlowId` | `PUT` | 启用/停用 OIDC，更新 `redirectUris`、`postLogoutRedirectUris`、`allowedScopes`、`requirePkce`、`idTokenTtlSeconds`、`refreshTokenTtlSeconds` |
+| `/v3/oidc/clients/:projectFlowId/rotate-secret` | `POST` | 生成或轮换机密客户端的 `client_secret`（明文仅返回一次；静态存储时使用 SHA-256 哈希） |
+| `/v3/oidc/jwks/rotate` | `POST` | 生成新的活跃 ES256 签名密钥，并在过渡重叠窗口期内继续在 `/.well-known/jwks.json` 中保留旧公钥 |

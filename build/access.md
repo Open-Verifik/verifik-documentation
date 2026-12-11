@@ -1,38 +1,41 @@
 # Access API
 
-> Programmatic passwordless authentication using Email OTP, Phone OTP (SMS/WhatsApp), Face Liveness, and Zero-Knowledge HumanID
+> Programmatic passwordless authentication using Email OTP, Phone OTP (SMS/WhatsApp), Passkeys, Magic Links, Face Liveness, Zero-Knowledge HumanID, Console DX tools, and official npm SDKs
 > Canonical docs: https://docs.verifik.co/access/
 
-The **Access API** exposes SmartAccess authentication programmatically so you can build custom login experiences or verify sessions issued by hosted SmartAccess flows.
+The **Access API** exposes SmartAccess authentication programmatically so you can build custom login experiences, verify sessions issued by hosted SmartAccess flows, or integrate using our zero-dependency TypeScript and framework SDKs.
 
 ## Base URL & Authentication
 
-```
+```text
 https://api.verifik.co
 ```
 
-Public login-initiation and OTP/biometric validation endpoints operate on a **Project** and **ProjectFlow** (`type: "login"`) configured in [Verifik SmartAccess](https://ai.verifik.co/smart-access/projects). Protected endpoints (such as session verification and server-initiated step-up) require:
+Public login-initiation and OTP/biometric validation endpoints operate on a **Project** and **ProjectFlow** (`type: "login"`) configured in [Verifik SmartAccess](https://ai.verifik.co/smart-access/projects). Protected endpoints (such as session verification, self-service portal APIs, and server-initiated step-up) require:
 
-```
+```text
 Authorization: Bearer <your_token>
 ```
 
-## Quick Start Setup
+## Quick Start Setup & Console DX
 
-You can configure your project visually in [ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects) or manage resources via API:
+Configure your project visually in [ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects) in under 30 seconds (no mandatory DPO on Step 0, unified **HumanAuthn** login toggle, one-click `/smart-access-callback` Test Callback, **Interactive Step-Up Playground**, and **Login Records Inspector**):
 
-1. **Create a Project** — [Create Project](/resources/projects/projects-create)
-2. **Configure a Login Flow (`type: "login"`)** — [Update Project Flow](/resources/project-flows/project-flows-update)
-3. **Configure Webhooks** — [Webhook Integration](/resources/webhook-integration)
-4. **Explore App Logins** — [App Logins Overview](/resources/app-logins)
+- **[Console Setup Wizard & Playground](/access/console-setup-and-playground)** — Walkthrough of the 30-second setup wizard, test callback, Step-Up Playground, and `AppLogin` record inspector.
+- **Create a Project (API)** — [Create Project](/resources/projects/projects-create)
+- **Configure a Login Flow (`type: "login"`)** — [Update Project Flow](/resources/project-flows/project-flows-update)
+- **Configure Webhooks** — [Webhook Integration](/resources/webhook-integration)
+- **Explore App Logins** — [App Logins Overview](/resources/app-logins)
 
-### Standards-Based Auth Guides (SmartAccess v3)
+### SmartAccess v3 Guides & SDKs
 
+- **[SmartAccess SDKs (`/access/sdks`)](/access/sdks)** — Modular guides for [`@verifik/access`](/access/sdks/core), [`@verifik/access-react`](/access/sdks/react), [`@verifik/access-nextjs`](/access/sdks/nextjs), and [`@verifik/access-angular`](/access/sdks/angular).
 - **[OAuth 2.0 / OIDC & ES256 JWKS](/access/oidc-and-jwks)** — Authorization Code + PKCE (`S256`), rotating ES256 JWKS, refresh token rotation with reuse detection, UserInfo, Revoke, Introspect, and RP-Initiated Logout.
-- **[Passkeys, Magic Links & TOTP MFA](/access/passkeys-magic-links-mfa)** — FIDO2/WebAuthn Passkeys, single-use same-browser Magic Links, and RFC 6238 Authenticator App MFA with 10 single-use recovery codes.
+- **[Passkeys, Magic Links & TOTP MFA](/access/passkeys-magic-links-mfa)** — FIDO2/WebAuthn Passkeys, single-use same-browser Magic Links, and RFC 6238 Authenticator App MFA.
+- **[Hosted Security Portal & Self-Service APIs](/access/security-portal)** — Hosted `/account/security` end-user portal, self-service Passkeys & AuthSessions, TOTP management, and end-user token boundary isolation.
 - **[Auth Users, Sessions & Signed Webhooks](/access/users-sessions-webhooks)** — Unified `AuthUser` directory, GDPR erasure, server-side `AuthSession` policies, and HMAC-SHA256 signed `auth.*` webhooks (`X-Verifik-Signature`).
 - **[Bot & Fraud Protection & Attack Mode](/access/bot-protection-and-attack-mode)** — 6-policy auth risk shield, persistent device blocklist, and One-Click Attack Mode (`1h / 6h / 24h`).
-- **[GA Step-Up Authentication API](/access/step-up-authentication)** — Fail-closed action-bound challenges with ES256 JWKS Proof JWTs (`POST /v3/auth/step-up`).
+- **[GA Step-Up Authentication API](/access/step-up-authentication)** & **[Step-Up Verification Methods](/access/step-up-methods)** — Fail-closed action-bound challenges across 5 factors (`passkey`, `totp`, `face_liveness`, `human_id`, `kyc`) with ES256 JWKS Proof JWTs.
 - **[MAU Metering & Sandbox Mode](/access/usage-mau-and-sandbox)** — Deduplicated monthly MAU tracking (`GET /v3/auth/usage`) and how sandbox mode works on `api.verifik.co`.
 
 ---
@@ -78,7 +81,7 @@ Content-Type: application/json
 {
   "project": "YOUR_PROJECT_ID",
   "projectFlow": "YOUR_PROJECT_FLOW_ID",
-  "email": "user@example.com",
+  "email": "alex@example.com",
   "type": "login",
   "validationMethod": "verificationCode",
   "language": "en"
@@ -96,7 +99,7 @@ Content-Type: application/json
 {
   "project": "YOUR_PROJECT_ID",
   "projectFlow": "YOUR_PROJECT_FLOW_ID",
-  "email": "user@example.com",
+  "email": "alex@example.com",
   "otp": "123456"
 }
 ```
@@ -118,8 +121,8 @@ Content-Type: application/json
 {
   "project": "YOUR_PROJECT_ID",
   "projectFlow": "YOUR_PROJECT_FLOW_ID",
-  "countryCode": "+57",
-  "phone": "3001234567",
+  "countryCode": "+1",
+  "phone": "5550100",
   "type": "login",
   "validationMethod": "verificationCode",
   "phoneGateway": "whatsapp",
@@ -140,8 +143,8 @@ Content-Type: application/json
 {
   "project": "YOUR_PROJECT_ID",
   "projectFlow": "YOUR_PROJECT_FLOW_ID",
-  "countryCode": "+57",
-  "phone": "3001234567",
+  "countryCode": "+1",
+  "phone": "5550100",
   "otp": "123456"
 }
 ```
@@ -182,7 +185,7 @@ Returns a short-lived liveness session `token` used in Step 2.
 
 ## 4. Zero-Knowledge HumanID Login (1:1 Cryptographic Biometrics)
 
-When your SmartAccess flow links a **HumanAuthn** project, users can sign in with 1:1 biometric proof decryption without central biometric template storage.
+When your SmartAccess flow links a **HumanAuthn** project (or enables `loginSettings.allowDirectHumanIdInput` in the Setup Wizard), users can sign in with 1:1 biometric proof decryption without central biometric template storage.
 
 ### Optional Pre-Auth Session Bootstrap
 
@@ -194,7 +197,7 @@ Content-Type: application/json
 ```json
 {
   "projectId": "YOUR_SMARTACCESS_PROJECT_ID",
-  "identifier": "user@example.com"
+  "identifier": "alex@example.com"
 }
 ```
 
@@ -211,7 +214,7 @@ Content-Type: application/json
 {
   "projectId": "YOUR_SMARTACCESS_PROJECT_ID",
   "faceBase64": "<BASE64_SELFIE_IMAGE>",
-  "identifier": "user@example.com"
+  "identifier": "alex@example.com"
 }
 ```
 

@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-10T20:51:58.866Z",
+  "generatedAt": "2026-12-11T05:19:06.473Z",
   "docsRoot": "docs/",
-  "totalFilesScanned": 815,
+  "totalFilesScanned": 823,
   "filesWithEndpoint": 529,
   "uniqueEndpointUrls": 529,
   "duplicateUrlGroups": 59,
-  "noEndpointCount": 207,
+  "noEndpointCount": 215,
   "canonical": [
     {
       "endpointUrl": "api/clients",
@@ -3758,9 +3758,17 @@
   "filesWithoutEndpoint": [
     "access/access.md",
     "access/bot-protection-and-attack-mode.md",
+    "access/console-setup-and-playground.md",
     "access/oidc-and-jwks.md",
     "access/passkeys-magic-links-mfa.md",
+    "access/sdks/angular.md",
+    "access/sdks/core.md",
+    "access/sdks/index.md",
+    "access/sdks/nextjs.md",
+    "access/sdks/react.md",
+    "access/security-portal.md",
     "access/step-up-authentication.md",
+    "access/step-up-methods.md",
     "access/usage-mau-and-sandbox.md",
     "access/users-sessions-webhooks.md",
     "accounts/authentication.mdx",
