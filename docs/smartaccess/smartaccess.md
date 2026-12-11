@@ -24,12 +24,16 @@ SmartAccess supports multiple methods of passwordless authentication to enhance 
 * **RFC 6238 TOTP Authenticator MFA:** Optional or required authenticator-app second factor (Google Authenticator, 1Password, Authy) with 10 single-use recovery codes and operator MFA reset.
 * **Biometric Authentication:** By combining facial recognition (FR) and liveness detection (LD), users can safely verify their identity and give proof of humanity.
 
-### Standards-Based Auth Engine
+### Standards-Based Auth Engine & Developer Guides
 
-SmartAccess includes a full standards-based identity layer out of the box:
+SmartAccess includes a full standards-based identity layer and modular SDKs out of the box:
 
+* **[SmartAccess SDKs (`@verifik/access*`)](/access/sdks):** Official packages for [Core JS/TS (`/access/sdks/core`)](/access/sdks/core), [React (`/access/sdks/react`)](/access/sdks/react), [Next.js (`/access/sdks/nextjs`)](/access/sdks/nextjs), and [Angular (`/access/sdks/angular`)](/access/sdks/angular).
+* **[Console Setup Wizard & Playground](/access/console-setup-and-playground):** Launch in under 30 seconds with optional DPO, one-click `/smart-access-callback` testing, Step-Up Playground, and expanded Login Records Inspector.
 * **[OAuth 2.0 / OIDC Provider & ES256 JWKS](/access/oidc-and-jwks):** Standard discovery (`/.well-known/openid-configuration`), rotating ES256 keys (`/.well-known/jwks.json`), Authorization Code + PKCE (`S256`), and refresh token rotation with automatic reuse detection.
 * **[Passkeys, Magic Links & TOTP MFA](/access/passkeys-magic-links-mfa):** End-to-end APIs for WebAuthn passkeys, magic links, and AAL2 TOTP MFA enforcement.
+* **[Hosted Security Portal & Self-Service APIs](/access/security-portal):** End-user `/account/security` portal for self-service sessions, passkeys, and TOTP MFA.
+* **[GA Step-Up Authentication API](/access/step-up-authentication)** & **[Step-Up Verification Methods](/access/step-up-methods):** Action-bound AAL2 challenges across 5 factors (`passkey`, `totp`, `face_liveness`, `human_id`, `kyc`).
 * **[Unified Auth Users, Sessions & Signed Webhooks](/access/users-sessions-webhooks):** Per-project user directory with block/unblock and GDPR erasure, configurable session policies, and HMAC-SHA256 signed `auth.*` webhooks.
 
 ### 2. Flexible Configuration
@@ -65,7 +69,7 @@ In the **Basic Configuration** step, you will lay the foundation for your SmartA
 
 * **Project Name:** Start by giving your project a unique and descriptive name. This will help you identify and manage your projects easily, especially if you plan to run multiple projects through SmartAccess.
 * **Allowed Countries:** SmartAccess allows you to specify which countries your project will support. You can choose from a wide range of countries, ensuring that your authentication services are tailored to the geographical regions where your users are located. This feature is particularly useful for businesses with an international presence, as it allows you to comply with local regulations and standards.
-* **Contact Information:** Enter the details of your Data Protection Officer (DPO). This includes the name, email, and address. This information is critical for maintaining compliance with data protection regulations, such as GDPR, and ensures that your users have a point of contact for privacy-related inquiries.
+* **Contact Information (Optional):** Open the collapsible **Compliance / DPO (Optional)** section if you want to enter your Data Protection Officer (DPO) name, email, and address. DPO fields are optional on new projects so you can complete Step 0 in under 30 seconds and fill compliance details later.
 * **Privacy Policy & Terms and Conditions URLs:** SmartAccess gives you the flexibility to link to your existing Privacy Policy and Terms and Conditions. This step ensures that users are fully informed about how their data will be used and the terms under which they can use your services. You can update these links at any time, providing agility to adapt to evolving legal requirements or company policies.
 
 This initial setup provides a solid base, ensuring that all subsequent steps align with your project's specific needs and regulatory obligations.
@@ -78,7 +82,7 @@ The **Login Methods** step is where you define how your users will authenticate 
 
 * **Email Verification:** Enable or disable email OTP authentication and customize per-language OTP email templates (copy, colors, or custom HTML) to match your brand.
 * **Phone Verification:** SmartAccess supports phone-based verification via SMS and WhatsApp. Choose SMS, WhatsApp, or both depending on your user base, with automatic WhatsApp-to-SMS fallback when enabled on your project.
-* **Zero-Knowledge HumanID / HumanAuthn:** Link a HumanAuthn project to authenticate users via 1:1 cryptographic face verification without storing central biometric templates (supports `cloud`, `ipfs`, or zero-storage `none` QR/proof modes).
+* **Zero-Knowledge HumanID / HumanAuthn:** Enable **HumanAuthn (Zero-Knowledge HumanID)** directly from the unified Login Methods grid (`loginSettings.allowDirectHumanIdInput`) or link a HumanAuthn project to authenticate users via 1:1 cryptographic face verification without storing central biometric templates (supports `cloud`, `ipfs`, or zero-storage `none` QR/proof modes).
 * **Biometric Step-Up:** Enable `requireBiometricStepUp` to require a live facial liveness verification after Email or Phone OTP before a full session is unlocked.
 * **Linked SmartEnroll KYC/KYB Projects:** Resolve identities directly against completed SmartEnroll onboarding or business registrations across linked projects.
 
@@ -115,7 +119,7 @@ The **Connect Database** step is crucial for integrating SmartAccess with your e
 
 <img src="/img/smartaccess/webhook-configuration.png" alt="Webhook Configuration" />
 
-* **Redirect URL:** Set a redirection URL for your project that will guide users to the appropriate landing page after they complete the authentication process. Whether you want users to go to a dashboard, homepage, or a specific application page, this feature ensures a smooth transition and enhances user experience.
+* **Redirect URL & One-Click Test Callback:** Set a redirection URL (and OAuth Redirect URIs) for your project to guide users back to your app after authentication. For instant testing, click **Use Verifik Test Callback** to populate `${origin}/smart-access-callback` (for example `https://verifik.app/smart-access-callback`) with one click.
 
 <img src="/img/smartaccess/redirect-url.png" alt="Redirect URL Configuration" />
 

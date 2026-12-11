@@ -29,7 +29,7 @@ Configuración de flujo específica para este registro.
 **Type:** String
 **Required:** No
 
-Referencia a un **OneTimeLink** (`link.verifik.co`) cuando el registro se creó con ese producto. **No** es la URL de continuación de SmartEnroll hospedado. Para reanudar una sesión incompleta de `/sign-up/{projectId}`, llama [Reenviar enlace de registro de aplicación](/verifik-es/resources/registros-aplicacion/reenviar-enlace-registro-aplicacion).
+Referencia a un **OneTimeLink** (`link.verifik.co`) cuando el registro se creó con ese producto. **No** es la URL de continuación de SmartEnroll hospedado. Para reanudar una sesión incompleta de `/verify/{projectId}`, llama [Reenviar enlace de registro de aplicación](/verifik-es/resources/registros-aplicacion/reenviar-enlace-registro-aplicacion).
 
 #### `status`
 **Type:** String

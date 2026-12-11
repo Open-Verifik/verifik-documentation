@@ -63,9 +63,11 @@ Authorization: Bearer <OPERATOR_JWT>
 
 ## 2. Modo sandbox
 
-### Inicios de sesión SmartAccess
+### Inicios de sesión SmartAccess y Proyectos Demo (`project.demoMode`)
 
 En `https://api.verifik.co`, los inicios de sesión y las pruebas Step-Up de SmartAccess siempre entregan códigos y enlaces reales y cuentan como MAU reales. El interruptor de sandbox de SmartAccess (`POST /v3/auth/usage/sandbox-mode`) no está disponible en la API pública: responde `403 sandbox_mode_not_available_in_production`. Los contadores `sandbox.*` de la respuesta de uso de arriba se quedan en `0`.
+
+> **Proyectos Demo y Pruebas Step-Up `sandbox: true`:** Los proyectos configurados con `project.demoMode: true` en producción emiten **`sandbox: true`** en desafíos Step-Up, JWTs de prueba, respuestas de `verify` y webhooks `auth.step_up_completed`, y **omiten la comparación facial en vivo y las comprobaciones de vigencia KYC**. Los backends en producción deben exigir **`sandbox !== true`** (usando el valor por defecto `allowSandbox: false` en `@verifik/access` y `@verifik/access-nextjs`) para que nunca se acepten pruebas de demo/sandbox en acciones reales de producción.
 
 ### APIs de verificación
 

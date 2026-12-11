@@ -470,33 +470,87 @@ const sidebars = {
 					},
 					{
 						"type": "doc",
+						"id": "access/console-setup-and-playground",
+						"label": "コンソール設定ウィザード & プレイグラウンド"
+					},
+					{
+						"type": "category",
+						"label": "SDK",
+						"collapsible": true,
+						"collapsed": false,
+						"link": {
+							"type": "doc",
+							"id": "access/sdks/index"
+						},
+						"items": [
+							{
+								"type": "doc",
+								"id": "access/sdks/core",
+								"label": "Core SDK (@verifik/access)"
+							},
+							{
+								"type": "doc",
+								"id": "access/sdks/react",
+								"label": "React SDK (@verifik/access-react)"
+							},
+							{
+								"type": "doc",
+								"id": "access/sdks/nextjs",
+								"label": "Next.js SDK (@verifik/access-nextjs)"
+							},
+							{
+								"type": "doc",
+								"id": "access/sdks/angular",
+								"label": "Angular SDK (@verifik/access-angular)"
+							}
+						]
+					},
+					{
+						"type": "doc",
 						"id": "access/oidc-and-jwks",
 						"label": "OAuth 2.0 / OIDC & ES256 JWKS"
 					},
 					{
 						"type": "doc",
 						"id": "access/passkeys-magic-links-mfa",
-						"label": "Passkeys, Magic Links & TOTP MFA"
+						"label": "パスキー、マジックリンク & TOTP MFA"
+					},
+					{
+						"type": "doc",
+						"id": "access/security-portal",
+						"label": "ホステッドセキュリティポータル & セルフサービス API"
 					},
 					{
 						"type": "doc",
 						"id": "access/users-sessions-webhooks",
-						"label": "Auth Users, Sessions & Signed Webhooks"
+						"label": "認証ユーザー、セッション & 署名付き Webhook"
 					},
 					{
 						"type": "doc",
 						"id": "access/bot-protection-and-attack-mode",
-						"label": "Bot & Fraud Protection & Attack Mode"
+						"label": "ボット・不正対策 & アタックモード"
 					},
 					{
-						"type": "doc",
-						"id": "access/step-up-authentication",
-						"label": "GA Step-Up Authentication API"
+						"type": "category",
+						"label": "Step-Up 認証",
+						"collapsible": true,
+						"collapsed": false,
+						"link": {
+							"type": "doc",
+							"id": "access/step-up-authentication"
+						},
+						"items": [
+							{
+								"type": "doc",
+								"id": "access/step-up-methods",
+								"label": "Step-Up 検証方式"
+							}
+						]
 					},
 					{
 						"type": "doc",
 						"id": "access/usage-mau-and-sandbox",
-						"label": "MAU Metering & Zero-Cost Sandbox Mode"
+						"label": "MAU 計測 & サンドボックスモード"
 					}
 				]
 			},

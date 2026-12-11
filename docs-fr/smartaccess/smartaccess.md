@@ -1,159 +1,161 @@
 ---
 id: smartaccess
 title: SmartAccess
-description: A no-code solution to manage access to your platform securely and efficiently
+description: Une solution sans code pour gérer les accès à votre plateforme de manière sécurisée et efficace
 slug: /smartaccess
 ---
 
 # SmartAccess
 
-**SmartAccess** is a no-code solution designed to provide secure and seamless passwordless logins for users. This platform enables businesses to offer various authentication methods, including email, phone, and biometric verification, ensuring a user-friendly and secure experience. With SmartAccess, companies can easily integrate these authentication methods without the need for complex coding or infrastructure development.
+**SmartAccess** est une solution sans code conçue pour offrir des connexions sans mot de passe sécurisées et fluides à vos utilisateurs. Cette plateforme permet aux entreprises de proposer plusieurs méthodes d'authentification, notamment la vérification par e-mail, téléphone et biométrie, tout en garantissant une expérience simple et fiable. Avec SmartAccess, les équipes intègrent facilement ces parcours sans développer d'infrastructure complexe.
 
-<img src="/img/smartaccess/smartaccess-overview.png" alt="SmartAccess Overview" />
+<img src="/img/smartaccess/smartaccess-overview.png" alt="Aperçu de SmartAccess" />
 
-## Key Features
+## Fonctionnalités clés
 
-### 1. Passwordless Authentication
+### 1. Authentification sans mot de passe
 
-SmartAccess supports multiple methods of passwordless authentication to enhance security and user experience:
+SmartAccess prend en charge plusieurs méthodes d'authentification sans mot de passe pour renforcer la sécurité et l'expérience utilisateur :
 
-* **Email Verification:** Once an email address is provided, a one-time password (OTP) is sent to the email provider to authenticate the end user.
-* **Phone Verification:** Once a phone number is provided, a one-time password (OTP) is sent via SMS or WhatsApp to authenticate the end user.
-* **FIDO2 / WebAuthn Passkeys:** Hardware-backed Face ID, Touch ID, Windows Hello, and security key authentication (`acr: "aal2"`).
-* **Real Magic Links:** Single-use cryptographic email sign-in links with optional same-browser cookie binding and configurable TTL.
-* **RFC 6238 TOTP Authenticator MFA:** Optional or required authenticator-app second factor (Google Authenticator, 1Password, Authy) with 10 single-use recovery codes and operator MFA reset.
-* **Biometric Authentication:** By combining facial recognition (FR) and liveness detection (LD), users can safely verify their identity and give proof of humanity.
+* **Vérification par e-mail :** Dès qu'une adresse e-mail est saisie, un mot de passe à usage unique (OTP) est envoyé pour authentifier l'utilisateur final.
+* **Vérification par téléphone :** Dès qu'un numéro de téléphone est saisi, un code OTP est envoyé par SMS ou WhatsApp pour authentifier l'utilisateur final.
+* **Passkeys FIDO2 / WebAuthn :** Authentification matérielle via Face ID, Touch ID, Windows Hello et clés de sécurité (`acr: "aal2"`).
+* **Liens magiques authentiques (Magic Links) :** Liens de connexion cryptographiques à usage unique par e-mail, avec liaison optionnelle au même navigateur par cookie et durée de vie (TTL) configurable.
+* **MFA par application TOTP RFC 6238 :** Second facteur optionnel ou obligatoire via application d'authentification (Google Authenticator, 1Password, Authy) avec 10 codes de récupération à usage unique et réinitialisation MFA opérateur.
+* **Authentification biométrique :** En combinant reconnaissance faciale (FR) et détection de vivacité (LD), les utilisateurs prouvent leur identité et leur présence réelle en toute sécurité.
 
-### Standards-Based Auth Engine
+### Moteur d'authentification basé sur les standards et guides développeurs
 
-SmartAccess includes a full standards-based identity layer out of the box:
+SmartAccess inclut nativement une couche d'identité complète basée sur les standards et des SDK modulaires :
 
-* **[OAuth 2.0 / OIDC Provider & ES256 JWKS](/access/oidc-and-jwks):** Standard discovery (`/.well-known/openid-configuration`), rotating ES256 keys (`/.well-known/jwks.json`), Authorization Code + PKCE (`S256`), and refresh token rotation with automatic reuse detection.
-* **[Passkeys, Magic Links & TOTP MFA](/access/passkeys-magic-links-mfa):** End-to-end APIs for WebAuthn passkeys, magic links, and AAL2 TOTP MFA enforcement.
-* **[Unified Auth Users, Sessions & Signed Webhooks](/access/users-sessions-webhooks):** Per-project user directory with block/unblock and GDPR erasure, configurable session policies, and HMAC-SHA256 signed `auth.*` webhooks.
+* **[SDKs SmartAccess (`@verifik/access*`)](/verifik-fr/access/sdks) :** Packages officiels pour [Core JS/TS (`/access/sdks/core`)](/verifik-fr/access/sdks/core), [React (`/access/sdks/react`)](/verifik-fr/access/sdks/react), [Next.js (`/access/sdks/nextjs`)](/verifik-fr/access/sdks/nextjs) et [Angular (`/access/sdks/angular`)](/verifik-fr/access/sdks/angular).
+* **[Assistant de configuration Console et Playground](/verifik-fr/access/console-setup-and-playground) :** Démarrez en moins de 30 secondes avec DPO optionnel, test en un clic `/smart-access-callback`, Step-Up Playground interactif et inspecteur détaillé des journaux de connexion.
+* **[Fournisseur OAuth 2.0 / OIDC et JWKS ES256](/verifik-fr/access/oidc-and-jwks) :** Découverte standard (`/.well-known/openid-configuration`), clés ES256 tournantes (`/.well-known/jwks.json`), Authorization Code + PKCE (`S256`) et rotation des jetons de rafraîchissement avec détection automatique de réutilisation.
+* **[Passkeys, liens magiques et MFA TOTP](/verifik-fr/access/passkeys-magic-links-mfa) :** API complètes pour Passkeys WebAuthn, liens magiques et application de la MFA TOTP AAL2.
+* **[Portail de sécurité hébergé et API libre-service](/verifik-fr/access/security-portal) :** Portail utilisateur final `/account/security` pour gérer les sessions, Passkeys et MFA TOTP en autonomie.
+* **[API d'authentification Step-Up GA](/verifik-fr/access/step-up-authentication)** et **[Méthodes de vérification Step-Up](/verifik-fr/access/step-up-methods) :** Défis AAL2 liés à l'action sur 5 facteurs (`passkey`, `totp`, `face_liveness`, `human_id`, `kyc`).
+* **[Utilisateurs Auth, sessions et webhooks signés](/verifik-fr/access/users-sessions-webhooks) :** Annuaire utilisateurs par projet avec blocage/déblocage et effacement RGPD, politiques de session configurables et webhooks `auth.*` signés HMAC-SHA256.
 
-### 2. Flexible Configuration
+### 2. Configuration flexible
 
-SmartAccess allows businesses to configure the authentication process to their specific needs. Configure the minimum liveness and search scores for biometric verification, choose between fast or accurate search options, and prompt end users to enroll in **Biometric Authentication** for a smoother experience.
+SmartAccess permet aux entreprises d'adapter le processus d'authentification à leurs besoins exacts. Définissez les seuils minimaux de vivacité et de recherche pour la vérification biométrique, choisissez entre recherche rapide ou haute précision, et invitez les utilisateurs finaux à s'inscrire à l'**Authentification biométrique** pour une expérience plus fluide.
 
-### 3. Database Integration
+### 3. Intégration de base de données
 
-Integrating your existing customer database with SmartAccess is straightforward. Businesses can connect their databases through APIs or upload customer data using CSV files. The platform also provides a testing feature to ensure the API connection is correctly configured.
+Connecter votre base clients existante à SmartAccess est simple. Les entreprises peuvent relier leurs bases via API ou importer des données clients par fichiers CSV. La plateforme intègre également une fonction de test pour vérifier la bonne configuration de la connexion API.
 
-### 4. Customization Options
+### 4. Options de personnalisation
 
-SmartAccess offers extensive customization options to match your branding requirements:
+SmartAccess offre de nombreuses options de personnalisation pour refléter votre image de marque :
 
-* **Logo and Image Upload:** Personalize the project by uploading your company's logo and relevant images.
-* **Color Customization:** Adjust the color scheme of the authentication interface to align with your brand's identity.
+* **Importation de logo et d'images :** Personnalisez le projet avec le logo et les visuels de votre entreprise.
+* **Personnalisation des couleurs :** Adaptez la palette de l'interface d'authentification à l'identité visuelle de votre marque.
 
-### 5. Team Management
+### 5. Gestion d'équipe
 
-SmartAccess includes a simple yet effective team management system, allowing project owners to invite and assign roles to team members within the platform. This ensures that the right people have the right access levels to manage and monitor the authentication process.
+SmartAccess intègre un système de gestion d'équipe simple et efficace permettant aux propriétaires de projet d'inviter des collaborateurs et de leur attribuer des rôles précis pour administrer et superviser le processus d'authentification.
 
-### 6. Real-time Preview
+### 6. Aperçu en temps réel
 
-Businesses can preview how their authentication process will look to end-users before finalizing the setup, ensuring that all configurations and customizations meet their expectations.
+Les équipes peuvent prévisualiser le rendu exact du parcours d'authentification pour les utilisateurs finaux avant de finaliser la configuration, afin de valider chaque réglage et personnalisation.
 
-## Getting Started
+## Bien démarrer
 
-### 1. Basic Configuration
+### 1. Configuration de base
 
-<img src="/img/smartaccess/basic-configuration.png" alt="Basic Configuration" />
+<img src="/img/smartaccess/basic-configuration.png" alt="Configuration de base" />
 
-In the **Basic Configuration** step, you will lay the foundation for your SmartAccess project. This step involves entering crucial project information that will dictate how your authentication processes are managed and what users can expect. Here's what you can customize:
+À l'étape **Configuration de base**, vous posez les fondations de votre projet SmartAccess. Vous renseignez les informations essentielles qui régissent vos parcours d'authentification :
 
-* **Project Name:** Start by giving your project a unique and descriptive name. This will help you identify and manage your projects easily, especially if you plan to run multiple projects through SmartAccess.
-* **Allowed Countries:** SmartAccess allows you to specify which countries your project will support. You can choose from a wide range of countries, ensuring that your authentication services are tailored to the geographical regions where your users are located. This feature is particularly useful for businesses with an international presence, as it allows you to comply with local regulations and standards.
-* **Contact Information:** Enter the details of your Data Protection Officer (DPO). This includes the name, email, and address. This information is critical for maintaining compliance with data protection regulations, such as GDPR, and ensures that your users have a point of contact for privacy-related inquiries.
-* **Privacy Policy & Terms and Conditions URLs:** SmartAccess gives you the flexibility to link to your existing Privacy Policy and Terms and Conditions. This step ensures that users are fully informed about how their data will be used and the terms under which they can use your services. You can update these links at any time, providing agility to adapt to evolving legal requirements or company policies.
+* **Nom du projet :** Donnez à votre projet un nom unique et descriptif pour l'identifier et le gérer facilement, notamment si vous exploitez plusieurs projets SmartAccess.
+* **Pays autorisés :** Indiquez les pays pris en charge par votre projet afin d'adapter l'authentification aux zones géographiques de vos utilisateurs et aux exigences réglementaires locales.
+* **Coordonnées (Optionnel) :** Ouvrez la section repliable **Conformité / DPO (Optionnel)** si vous souhaitez saisir le nom, l'e-mail et l'adresse de votre Délégué à la protection des données (DPO). Les champs DPO sont optionnels sur les nouveaux projets afin de terminer l'étape 0 en moins de 30 secondes et de les compléter plus tard.
+* **URL de Politique de confidentialité et Conditions générales :** Associez vos pages légales afin que les utilisateurs soient pleinement informés du traitement de leurs données et des conditions d'utilisation. Ces liens sont modifiables à tout moment.
 
-This initial setup provides a solid base, ensuring that all subsequent steps align with your project's specific needs and regulatory obligations.
+Cette configuration initiale fournit une base solide et conforme pour les étapes suivantes.
 
-### 2. Configure Login Methods
+### 2. Configurer les méthodes de connexion
 
-<img src="/img/smartaccess/login-methods.png" alt="Configure Login Methods" />
+<img src="/img/smartaccess/login-methods.png" alt="Configurer les méthodes de connexion" />
 
-The **Login Methods** step is where you define how your users will authenticate themselves. SmartAccess offers a robust range of options that you can customize extensively to meet your business requirements:
+L'étape **Méthodes de connexion** définit comment vos utilisateurs s'authentifient. SmartAccess propose un éventail complet d'options personnalisables :
 
-* **Email Verification:** Enable or disable email OTP authentication and customize per-language OTP email templates (copy, colors, or custom HTML) to match your brand.
-* **Phone Verification:** SmartAccess supports phone-based verification via SMS and WhatsApp. Choose SMS, WhatsApp, or both depending on your user base, with automatic WhatsApp-to-SMS fallback when enabled on your project.
-* **Zero-Knowledge HumanID / HumanAuthn:** Link a HumanAuthn project to authenticate users via 1:1 cryptographic face verification without storing central biometric templates (supports `cloud`, `ipfs`, or zero-storage `none` QR/proof modes).
-* **Biometric Step-Up:** Enable `requireBiometricStepUp` to require a live facial liveness verification after Email or Phone OTP before a full session is unlocked.
-* **Linked SmartEnroll KYC/KYB Projects:** Resolve identities directly against completed SmartEnroll onboarding or business registrations across linked projects.
+* **Vérification par e-mail :** Activez ou désactivez l'OTP par e-mail et personnalisez les modèles d'e-mail par langue (textes, couleurs ou HTML personnalisé) aux couleurs de votre marque.
+* **Vérification par téléphone :** Prend en charge la vérification par SMS et WhatsApp. Choisissez SMS, WhatsApp ou les deux, avec bascule automatique de WhatsApp vers SMS lorsqu'elle est activée sur le projet.
+* **HumanID / HumanAuthn à divulgation nulle (Zero-Knowledge) :** Activez **HumanAuthn (Zero-Knowledge HumanID)** directement depuis la grille unifiée des méthodes de connexion (`loginSettings.allowDirectHumanIdInput`) ou liez un projet HumanAuthn pour authentifier les utilisateurs via un déchiffrement biométrique 1:1 sans stocker de modèles biométriques centraux (modes `cloud`, `ipfs` ou `none` sans stockage via QR/preuve).
+* **Step-Up biométrique :** Activez `requireBiometricStepUp` pour exiger une vérification de vivacité faciale après un OTP e-mail ou téléphone avant d'ouvrir une session complète.
+* **Projets SmartEnroll KYC/KYB liés :** Vérifiez directement l'identité par rapport aux dossiers SmartEnroll (particuliers ou entreprises) finalisés sur des projets liés.
 
-#### Biometric Authentication
+#### Authentification biométrique
 
-<img src="/img/smartaccess/biometric-authentication.png" alt="Biometric Authentication" />
+<img src="/img/smartaccess/biometric-authentication.png" alt="Authentification biométrique" />
 
-* **Biometric Authentication:** The platform's biometric capabilities allow users to log in using facial recognition. You have significant control over how this process works:
-  * **Liveness Score:** Customize the threshold for liveness detection. This score determines how stringent the system is in verifying that the biometric input is from a live person, not a static image or video.
-  * **Search Score:** This score sets the accuracy in search criteria (1:N) of facial recognition. A higher score means higher security, stricter matching criteria, and demands a higher resemblance to the user in order to gain access. The recommended score for optimal performance is 85%.
+* **Authentification biométrique :** Permet aux utilisateurs de se connecter par reconnaissance faciale tout en gardant le contrôle sur les seuils :
+  * **Score de vivacité (Liveness Score) :** Définit l'exigence de contrôle pour vérifier que la capture provient d'une personne réelle et non d'une image ou vidéo statique.
+  * **Score de recherche (Search Score) :** Définit la précision d'appariement 1:N en reconnaissance faciale. Un seuil plus élevé renforce la sécurité en exigeant une correspondance plus stricte. La valeur recommandée est de 85 %.
 
-<img src="/img/smartaccess/biometric-scores.png" alt="Biometric Scores Configuration" />
+<img src="/img/smartaccess/biometric-scores.png" alt="Configuration des scores biométriques" />
 
-SmartAccess also includes an option to **Recommend Face Registration** every time a user accesses the project without prior biometric registration. This ensures that users are consistently encouraged to enroll in the most secure authentication method available.
+SmartAccess permet également d'activer **Recommander l'enregistrement facial** chaque fois qu'un utilisateur accède au projet sans inscription biométrique préalable, afin d'encourager l'adoption de la méthode la plus sûre.
 
-### 3. Connect to Your Database
+### 3. Connecter votre base de données
 
-<img src="/img/smartaccess/connect-database.png" alt="Connect to Your Database" />
+<img src="/img/smartaccess/connect-database.png" alt="Connecter votre base de données" />
 
-The **Connect Database** step is crucial for integrating SmartAccess with your existing user data. This step offers considerable flexibility, allowing you to connect your project to different data sources and ensure seamless operation:
+L'étape **Connecter la base de données** relie SmartAccess à vos données utilisateurs existantes avec plusieurs options souples :
 
-* **API Integration:** Link your customer database with SmartAccess via an API. You'll need to provide the API URL and specify the data type you wish to query (e.g. email, phone number). SmartAccess offers a built-in test feature that allows you to check if the API is correctly linked. This test function is highly customizable—you can simulate different data queries to ensure your system is prepared for real-world use.
-* **CSV Upload:** For those who prefer or require it, SmartAccess also supports the bulk upload of customer data through CSV files. This method is ideal for companies transitioning from older systems or those without a readily available API. Once uploaded, the system processes the CSV data, making it instantly accessible for authentication purposes.
+* **Intégration API :** Reliez votre base clients via une API en fournissant l'URL et le type de donnée interrogée (par ex. e-mail ou téléphone). SmartAccess inclut un outil de test intégré pour simuler des requêtes et valider l'intégration.
+* **Import CSV :** Importez vos données clients en masse via fichier CSV — idéal lors d'une migration ou en l'absence d'API disponible. Une fois importées, les données sont immédiatement exploitables pour l'authentification.
 
-<img src="/img/smartaccess/csv-template.png" alt="CSV Template Download" />
+<img src="/img/smartaccess/csv-template.png" alt="Téléchargement du modèle CSV" />
 
-**Download/Upload Template.** After downloading the template, fill out the CSV file with the correct criteria and then upload and make final edits.
+**Télécharger / importer le modèle.** Téléchargez le modèle CSV, renseignez les colonnes requises, puis importez-le et effectuez les derniers ajustements.
 
-<img src="/img/smartaccess/csv-upload.png" alt="CSV Upload Process" />
+<img src="/img/smartaccess/csv-upload.png" alt="Processus d'import CSV" />
 
-<img src="/img/smartaccess/csv-data.png" alt="CSV Data Processing" />
+<img src="/img/smartaccess/csv-data.png" alt="Traitement des données CSV" />
 
-* **Webhook Configuration:** Establish a webhook that will handle real-time communication between SmartAccess and your backend. This step is customizable based on the specific events you want to monitor (e.g. successful logins, failed attempts, etc.). You can link the webhook to your alert system, enabling immediate responses to critical security events.
+* **Configuration des webhooks :** Paramétrez un webhook pour les échanges temps réel entre SmartAccess et votre backend selon les événements choisis (connexions réussies, tentatives échouées, etc.) afin de déclencher des alertes immédiates.
 
-<img src="/img/smartaccess/webhook-configuration.png" alt="Webhook Configuration" />
+<img src="/img/smartaccess/webhook-configuration.png" alt="Configuration du webhook" />
 
-* **Redirect URL:** Set a redirection URL for your project that will guide users to the appropriate landing page after they complete the authentication process. Whether you want users to go to a dashboard, homepage, or a specific application page, this feature ensures a smooth transition and enhances user experience.
+* **URL de redirection et test de callback en un clic :** Définissez une URL de redirection (et vos URI de redirection OAuth) pour ramener l'utilisateur vers votre application après connexion. Pour tester immédiatement, cliquez sur **Use Verifik Test Callback** afin de préremplir `${origin}/smart-access-callback` (par exemple `https://verifik.app/smart-access-callback`) en un clic.
 
-<img src="/img/smartaccess/redirect-url.png" alt="Redirect URL Configuration" />
+<img src="/img/smartaccess/redirect-url.png" alt="Configuration de l'URL de redirection" />
 
-### 4. Customize the Interface
+### 4. Personnaliser l'interface
 
-In the **Customize** step, you can fine-tune the appearance of your SmartAccess project to ensure it aligns perfectly with your brand's identity. This step offers a wide range of customization options:
+À l'étape **Personnaliser**, ajustez l'apparence de votre projet SmartAccess pour qu'il reflète fidèlement votre marque :
 
-* **Logo Upload:** Upload your company's logo to personalize the project interface. This logo will be prominently displayed across all user-facing pages, reinforcing brand recognition. SmartAccess accepts various image formats, ensuring compatibility with your branding assets.
+* **Importation du logo :** Importez le logo de votre entreprise afin qu'il apparaisse sur toutes les pages destinées aux utilisateurs finaux.
 
-<img src="/img/smartaccess/logo-upload.png" alt="Logo Upload" />
+<img src="/img/smartaccess/logo-upload.png" alt="Importation du logo" />
 
-* **Image Customization:** Besides the logo, you can upload additional images to further enhance the visual appeal of your authentication pages. These images can be used to provide contextual information, showcase your products, or create a more engaging user experience.
+* **Personnalisation des images :** Ajoutez des visuels complémentaires pour contextualiser le parcours et enrichir l'expérience utilisateur.
 
-<img src="/img/smartaccess/image-customization.png" alt="Image Customization" />
+<img src="/img/smartaccess/image-customization.png" alt="Personnalisation des images" />
 
-* **Color Scheme & Visual Presets:** Tailor the color scheme of your project (logo, cover image, background, buttons, title, and body colors with custom HEX codes) and choose from 6 hosted visual layout presets (`a`–`f`).
+* **Palette de couleurs et préréglages visuels :** Ajustez les couleurs du projet (logo, image de couverture, arrière-plan, boutons, titres et corps de texte avec codes HEX) et choisissez parmi 6 mises en page hébergées (`a`–`f`).
 
-<img src="/img/smartaccess/color-scheme.png" alt="Color Scheme Customization" />
+<img src="/img/smartaccess/color-scheme.png" alt="Personnalisation de la palette de couleurs" />
 
-This step ensures that your authentication process is not only secure and efficient but also visually appealing and consistent with your overall brand presentation.
+Votre parcours d'authentification reste ainsi à la fois sécurisé, efficace et parfaitement aligné avec votre charte graphique.
 
-### 5. Team Management
+### 5. Gestion d'équipe
 
-In the **Team Management** step, SmartAccess provides a user-friendly interface for managing who can access and control various aspects of your project. This step is particularly important for ensuring that your team is aligned with their roles and responsibilities:
+À l'étape **Gestion d'équipe**, gérez facilement les personnes autorisées à configurer et consulter votre projet :
 
-* **Invite Team Members:** You can easily invite team members to join the project. SmartAccess allows you to assign specific roles to each team member, such as Admin, Viewer, or Editor. Each role comes with its own set of permissions, ensuring that users only have access to the functionalities they need.
-* **Manage Roles:** SmartAccess provides granular control over role assignments. For example, you can grant viewing rights to certain users who only need to monitor project performance, while giving full administrative rights to those who will manage configurations and integrations.
-* **Project Ownership:** Define the project owner, who will have the highest level of control over the project. This person can make critical decisions, including adding or removing team members and changing fundamental project settings.
+* **Inviter des membres :** Invitez vos collaborateurs et attribuez-leur des rôles adaptés (Admin, Lecteur ou Éditeur) avec des permissions précises.
+* **Gérer les rôles :** Accordez un accès en lecture seule pour le suivi ou des droits complets d'administration pour gérer les configurations et intégrations.
+* **Propriété du projet :** Désignez le propriétaire du projet disposant du niveau de contrôle le plus élevé (gestion des membres et paramètres critiques).
 
-<img src="/img/smartaccess/team-management.png" alt="Team Management" />
+<img src="/img/smartaccess/team-management.png" alt="Gestion d'équipe" />
 
-This step ensures that your team is empowered to manage the authentication process effectively, while also maintaining strict control over who has access to sensitive project configurations.
+### 6. Finaliser et publier
 
-### 6. Finalize and Publish
+L'étape **Finaliser et publier** rassemble toutes vos configurations avant mise en ligne :
 
-The **Finalize and Publish** step is where all your configurations and customizations come together. SmartAccess provides a final preview feature, allowing you to see exactly how the project will look and function from the user's perspective:
+* **Aperçu du projet :** Parcourez l'ensemble du flux d'authentification exactement tel que le verra l'utilisateur final afin de procéder aux derniers ajustements.
+* **Publication :** Cliquez sur « Publish » pour activer immédiatement le projet et le rendre disponible à vos utilisateurs. Vous pouvez le dépublier à tout moment pour modifier la configuration.
 
-* **Project Preview:** Before publishing, you can walk through the entire authentication process as an end-user would experience it. This helps identify any last-minute changes or adjustments needed to optimize the user experience.
-* **Publishing:** Once satisfied with the setup, simply click the "Publish" button to make the project live. SmartAccess immediately deploys your configurations, making the authentication services available to your users. If needed, you can unpublish the project later for additional adjustments.
-
-This final step emphasizes the ease of use and flexibility that SmartAccess offers, allowing you to launch a fully customized, secure, and brand-consistent authentication solution with confidence.
+Cette dernière étape vous permet de lancer en toute confiance une solution d'authentification sur mesure, sécurisée et fidèle à votre marque.

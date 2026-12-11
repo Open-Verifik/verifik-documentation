@@ -1,11 +1,11 @@
 # Docs i18n — canonical endpoint inventory
 
-Generated: 2026-12-10T20:51:58.868Z
+Generated: 2026-12-11T05:19:06.475Z
 
-- **Files scanned:** 815
+- **Files scanned:** 823
 - **Unique endpoint URLs:** 529
 - **Duplicate URL groups (SEO / aliases):** 59
-- **Docs without `### Endpoint` block:** 207
+- **Docs without `### Endpoint` block:** 215
 
 ## Summary by priority (canonical primary path only)
 
@@ -755,9 +755,17 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 
 - `access/access.md`
 - `access/bot-protection-and-attack-mode.md`
+- `access/console-setup-and-playground.md`
 - `access/oidc-and-jwks.md`
 - `access/passkeys-magic-links-mfa.md`
+- `access/sdks/angular.md`
+- `access/sdks/core.md`
+- `access/sdks/index.md`
+- `access/sdks/nextjs.md`
+- `access/sdks/react.md`
+- `access/security-portal.md`
 - `access/step-up-authentication.md`
+- `access/step-up-methods.md`
 - `access/usage-mau-and-sandbox.md`
 - `access/users-sessions-webhooks.md`
 - `accounts/authentication.mdx`

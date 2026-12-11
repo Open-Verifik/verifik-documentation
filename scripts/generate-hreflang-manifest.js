@@ -75,6 +75,16 @@ const ES_REL_PATH_TO_CANONICAL = {
 	"resources/centros-de-costo/listar-centros-de-costo": "resources/cost-centers/list-all-cost-centers",
 	"resources/centros-de-costo/actualizar-un-centro-de-costo": "resources/cost-centers/update-a-cost-center",
 	"resources/centros-de-costo/desactivar-un-centro-de-costo": "resources/cost-centers/delete-a-cost-center",
+	"smartaccess/acceso-inteligente": "smartaccess/smartaccess",
+	"access/acceso": "access/access",
+	"access/consola-configuracion-y-playground": "access/console-setup-and-playground",
+	"access/oidc-y-jwks": "access/oidc-and-jwks",
+	"access/portal-de-seguridad": "access/security-portal",
+	"access/usuarios-sesiones-webhooks": "access/users-sessions-webhooks",
+	"access/proteccion-bots-y-modo-ataque": "access/bot-protection-and-attack-mode",
+	"access/autenticacion-step-up": "access/step-up-authentication",
+	"access/metodos-step-up": "access/step-up-methods",
+	"access/uso-mau-y-sandbox": "access/usage-mau-and-sandbox",
 };
 
 /**

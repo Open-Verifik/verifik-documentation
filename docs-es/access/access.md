@@ -1,368 +1,195 @@
 ---
 id: acceso
-title: Access
-description: Todo lo que Acceso Inteligente tiene para ofrecer pero a nivel de API
+title: Access API
+description: Autenticación sin contraseñas programática con OTP de correo/teléfono, Passkeys, Magic Links, Prueba de Vida Facial, HumanID Zero-Knowledge, herramientas de consola y SDKs oficiales npm
 slug: /acceso
 ---
 
-# Access
+# Access API
 
-Todo lo que Acceso Inteligente tiene para ofrecer pero a nivel de API, dando la flexibilidad de codificar una solución personalizada basada en las necesidades de tu empresa.
+La **API de Access** expone la autenticación de SmartAccess de forma programática para que construyas experiencias de inicio de sesión personalizadas, verifiques sesiones emitidas por flujos alojados o integres mediante nuestros SDKs oficiales de TypeScript y frameworks.
 
-## Resumen
+## URL Base y Autenticación
 
-La API de Acceso proporciona acceso programático a toda la funcionalidad de Acceso Inteligente, permitiéndote construir flujos de autenticación personalizados que se integren perfectamente con tus sistemas existentes. Esta solución es perfecta para empresas que necesitan más control sobre la experiencia del usuario o quieren integrar autenticación en sus aplicaciones existentes.
+```text
+https://api.verifik.co
+```
 
-## Guía de Inicio Rápido
+Los endpoints públicos de inicio de sesión y validación OTP/biométrica operan sobre un **Project** y **ProjectFlow** (`type: "login"`) configurados en [Verifik SmartAccess](https://ai.verifik.co/smart-access/projects). Los endpoints protegidos (verificación de sesión, portal de autoservicio y Step-Up desde servidor) requieren:
 
-Empecemos diciendo que el camino **óptimo** es: Configurar todo en nuestra [aplicación web](https://app.verifik.co) (usando nuestra UI para guardar todo lo relacionado con la configuración ya que no hay necesidad de guardar todo vía API). Si aún quieres seguir todo vía API, listaré todos los endpoints que necesitan ser llamados para configurarlo manualmente o cambiar la información vía API también.
+```text
+Authorization: Bearer <your_token>
+```
 
-### Guías de Autenticación Basadas en Estándares (SmartAccess v3)
+## Inicio Rápido y Experiencia en Consola
 
+Configura tu proyecto visualmente en [ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects) en menos de 30 segundos (sin DPO obligatorio en el Paso 0, selector unificado de **HumanAuthn**, Callback de Prueba `/smart-access-callback` en un clic, **Playground Interactivo Step-Up** e **Inspector de Registros de Login**):
+
+- **[Asistente de Configuración en Consola y Playground](/verifik-es/acceso/consola-configuracion-y-playground)** — Recorrido por el asistente en 30 segundos, callback de prueba, Playground Step-Up e inspector de registros `AppLogin`.
+- **Crear un Proyecto (API)** — [Crear Proyecto](/verifik-es/resources/proyectos/crear-un-proyecto)
+- **Configurar un Flujo de Login (`type: "login"`)** — [Crear Flujo de Proyecto](/verifik-es/resources/project-flows/create-a-project-flow)
+- **Configurar Webhooks** — [Integración de Webhook](/verifik-es/resources/integracion-webhook)
+- **Explorar Inicios de Sesión de Aplicación** — [Inicios de Sesión de App](/verifik-es/resources/app-logins-inicios-de-sesion-de-app)
+
+### Guías y SDKs de SmartAccess v3
+
+- **[SDKs de SmartAccess (`/acceso/sdks`)](/verifik-es/acceso/sdks)** — Guías modulares para [`@verifik/access`](/verifik-es/acceso/sdks/core), [`@verifik/access-react`](/verifik-es/acceso/sdks/react), [`@verifik/access-nextjs`](/verifik-es/acceso/sdks/nextjs) y [`@verifik/access-angular`](/verifik-es/acceso/sdks/angular).
 - **[OAuth 2.0 / OIDC y JWKS ES256](/verifik-es/acceso/oidc-y-jwks)** — Authorization Code + PKCE (`S256`), JWKS ES256 rotativo, rotación de refresh tokens con detección de reutilización, UserInfo, Revoke, Introspect y cierre de sesión iniciado por RP.
-- **[Passkeys, Magic Links y MFA TOTP](/verifik-es/acceso/passkeys-magic-links-mfa)** — Passkeys FIDO2/WebAuthn, Magic Links de un solo uso vinculados al mismo navegador y MFA con autenticador RFC 6238 con 10 códigos de recuperación únicos.
-- **[Usuarios Auth, Sesiones y Webhooks Firmados](/verifik-es/acceso/usuarios-sesiones-webhooks)** — Directorio unificado `AuthUser`, borrado GDPR, políticas de sesión en servidor `AuthSession` y webhooks `auth.*` firmados con HMAC-SHA256 (`X-Verifik-Signature`).
+- **[Passkeys, Magic Links y MFA TOTP](/verifik-es/acceso/passkeys-magic-links-mfa)** — Passkeys FIDO2/WebAuthn, Magic Links de un solo uso vinculados al mismo navegador y MFA con app autenticadora RFC 6238.
+- **[Portal de Seguridad Alojado y APIs de Autoservicio](/verifik-es/acceso/portal-de-seguridad)** — Portal alojado `/account/security` para usuario final, Passkeys y `AuthSession` de autoservicio, gestión TOTP y aislamiento por frontera de tokens de usuario final.
+- **[Usuarios Auth, Sesiones y Webhooks Firmados](/verifik-es/acceso/usuarios-sesiones-webhooks)** — Directorio unificado `AuthUser`, borrado GDPR, políticas de `AuthSession` en servidor y webhooks `auth.*` firmados con HMAC-SHA256 (`X-Verifik-Signature`).
 - **[Protección contra Bots, Fraude y Modo Ataque](/verifik-es/acceso/proteccion-bots-y-modo-ataque)** — Escudo de riesgo de 6 políticas, lista de bloqueo persistente de dispositivos y Modo Ataque en un clic (`1h / 6h / 24h`).
-- **[API GA de Autenticación Step-Up](/verifik-es/acceso/autenticacion-step-up)** — Desafíos fail-closed vinculados a la acción con JWTs de Prueba JWKS ES256 (`POST /v3/auth/step-up`).
+- **[API GA de Autenticación Step-Up](/verifik-es/acceso/autenticacion-step-up)** y **[Métodos de Verificación Step-Up](/verifik-es/acceso/metodos-step-up)** — Desafíos fail-closed vinculados a la acción en 5 factores (`passkey`, `totp`, `face_liveness`, `human_id`, `kyc`) con JWTs de prueba JWKS ES256.
 - **[Medición MAU y Modo Sandbox](/verifik-es/acceso/uso-mau-y-sandbox)** — Medición mensual deduplicada de MAU (`GET /v3/auth/usage`) y cómo funciona el modo sandbox en `api.verifik.co`.
 
-### Pasos de Configuración
+---
 
-<div className="row">
-  <div className="col col--6">
-    <div className="card">
-      <div className="card__header">
-        <h3>1. Crear un Proyecto</h3>
-      </div>
-      <div className="card__body">
-        <p>Comienza creando un nuevo proyecto en la plataforma Verifik para organizar tus flujos de autenticación.</p>
-        <a href="#" className="button button--primary">Crear Proyecto</a>
-      </div>
-    </div>
-  </div>
-  <div className="col col--6">
-    <div className="card">
-      <div className="card__header">
-        <h3>2. Crear un Flujo de Proyecto</h3>
-      </div>
-      <div className="card__body">
-        <p>Define el flujo de autenticación con type = "login" para tu proyecto.</p>
-        <a href="#" className="button button--primary">Crear Flujo</a>
-      </div>
-    </div>
-  </div>
-</div>
+## Formato de Respuesta y Semántica de Errores
 
-<div className="row">
-  <div className="col col--6">
-    <div className="card">
-      <div className="card__header">
-        <h3>3. Configurar Métodos de Inicio de Sesión</h3>
-      </div>
-      <div className="card__body">
-        <p>Configura los métodos de autenticación que quieres soportar.</p>
-        <a href="#" className="button button--primary">Configurar Métodos</a>
-      </div>
-    </div>
-  </div>
-  <div className="col col--6">
-    <div className="card">
-      <div className="card__header">
-        <h3>4. Conexión de Base de Datos</h3>
-      </div>
-      <div className="card__body">
-        <p>Conecta tu base de datos de usuarios existente al sistema de autenticación.</p>
-        <a href="#" className="button button--primary">Conectar BD</a>
-      </div>
-    </div>
-  </div>
-</div>
+Las respuestas de la API de Verifik devuelven una envoltura estándar con `data`, `signature` e `id`:
 
-<div className="row">
-  <div className="col col--12">
-    <div className="card">
-      <div className="card__header">
-        <h3>5. Configurar Webhooks</h3>
-      </div>
-      <div className="card__body">
-        <p>Configura webhooks para recibir notificaciones en tiempo real para eventos de autenticación.</p>
-        <a href="#" className="button button--primary">Configurar Webhooks</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-## Métodos de Autenticación
-
-Elige entre tres métodos de autenticación poderosos, cada uno con soporte API integral:
-
-<div className="row">
-  <div className="col col--4">
-    <div className="card">
-      <div className="card__header">
-        <h3>📧 Acceso por Correo</h3>
-      </div>
-      <div className="card__body">
-        <p>Envía y verifica códigos OTP vía correo electrónico para autenticación segura.</p>
-        <a href="#email-access-example" className="button button--primary">Ver Ejemplo</a>
-      </div>
-    </div>
-  </div>
-  <div className="col col--4">
-    <div className="card">
-      <div className="card__header">
-        <h3>📱 Acceso por Teléfono</h3>
-      </div>
-      <div className="card__body">
-        <p>Envía y verifica códigos OTP vía SMS y WhatsApp.</p>
-        <a href="#phone-access-example" className="button button--primary">Ver Ejemplo</a>
-      </div>
-    </div>
-  </div>
-  <div className="col col--4">
-    <div className="card">
-      <div className="card__header">
-        <h3>👤 Acceso Biométrico</h3>
-      </div>
-      <div className="card__body">
-        <p>Reconocimiento facial y detección de vida para autenticación segura.</p>
-        <a href="#biometric-access-example" className="button button--primary">Ver Ejemplo</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-## Referencia de API
-
-### Autenticación
-
-Todas las solicitudes de API requieren un token JWT válido. Incluye el token en el header de Authorization:
-
-```bash
-Authorization: Bearer <your_jwt_token>
+```json
+{
+  "id": "VERIFIK_REQUEST_ID",
+  "data": { "...": "..." },
+  "signature": {
+    "dateTime": "November 29, 2026 8:00 PM",
+    "message": "Certified by Verifik.com"
+  }
+}
 ```
 
-### URL Base
+### Límites de Velocidad y Protección contra Fuerza Bruta
 
-```bash
-https://api.verifik.co/v2/access
+Los endpoints públicos de autenticación aplican límites de velocidad por ventana deslizante y bloqueos progresivos por intentos fallidos de OTP:
+
+- **HTTP `403` (`otp_does_not_match`)**: Código OTP inválido enviado (intentos 1–4).
+- **HTTP `429` (`Too many requests. Try again later.`)**: Registro de validación bloqueado (`status: "failed"`) e identificador bloqueado por 1 hora tras 5 intentos OTP incorrectos consecutivos.
+- **HTTP `429` (`otp_resend_cooldown`)**: Reenvío de OTP por correo solicitado antes de cumplir el enfriamiento de 60 segundos.
+- **HTTP `429` (`RATE_LIMIT_EXCEEDED`)**: Umbral de tasa de solicitudes excedido; revisa el header de respuesta `Retry-After`.
+
+---
+
+## 1. Autenticación OTP por Correo
+
+Tutorial completo paso a paso: [Ejemplo de Acceso por Correo](/verifik-es/resources/ejemplo-acceso-por-email).
+
+### Enviar OTP por Correo
+
+```http
+POST https://api.verifik.co/v2/email-validations
+Content-Type: application/json
+```
+
+```json
+{
+  "project": "YOUR_PROJECT_ID",
+  "projectFlow": "YOUR_PROJECT_FLOW_ID",
+  "email": "alex@example.com",
+  "type": "login",
+  "validationMethod": "verificationCode",
+  "language": "es"
+}
+```
+
+### Validar OTP por Correo
+
+```http
+POST https://api.verifik.co/v2/email-validations/validate
+Content-Type: application/json
+```
+
+```json
+{
+  "project": "YOUR_PROJECT_ID",
+  "projectFlow": "YOUR_PROJECT_FLOW_ID",
+  "email": "alex@example.com",
+  "otp": "123456"
+}
+```
+
+En caso exitoso, `data` devuelve `{ emailValidation, appLogin, token, showFaceLivenessRecommendation }`. Si `requireBiometricStepUp` está activo en el flujo, `data.stepUpRequired` es `true` y `data.token` queda limitado exclusivamente a completar la verificación biométrica en `POST /v2/biometric-validations/app-login`.
+
+---
+
+## 2. Autenticación OTP por Teléfono (SMS y WhatsApp)
+
+### Enviar OTP por Teléfono
+
+```http
+POST https://api.verifik.co/v2/phone-validations
+Content-Type: application/json
+```
+
+```json
+{
+  "project": "YOUR_PROJECT_ID",
+  "projectFlow": "YOUR_PROJECT_FLOW_ID",
+  "countryCode": "+1",
+  "phone": "5550100",
+  "type": "login",
+  "validationMethod": "verificationCode",
+  "phoneGateway": "whatsapp",
+  "language": "es"
+}
+```
+
+`phoneGateway` acepta `"sms"`, `"whatsapp"` o `"both"` (según la configuración del flujo de tu proyecto).
+
+### Validar OTP por Teléfono
+
+```http
+POST https://api.verifik.co/v2/phone-validations/validate
+Content-Type: application/json
+```
+
+```json
+{
+  "project": "YOUR_PROJECT_ID",
+  "projectFlow": "YOUR_PROJECT_FLOW_ID",
+  "countryCode": "+1",
+  "phone": "5550100",
+  "otp": "123456"
+}
 ```
 
 ---
 
-## Ejemplo de Acceso por Correo
+## 3. Autenticación Biométrica por Prueba de Vida Facial
 
-### Configuración
+El inicio de sesión con Face Liveness realiza detección de vida pasiva y reconocimiento facial 1:N en las colecciones vinculadas del proyecto.
 
-Si no has creado un proyecto y un projectFlow con la propiedad type = **login**, entonces aquí están los enlaces para eso:
+### Paso 1: Crear Sesión de Prueba de Vida
 
-- [Crear un Proyecto](#)
-- [Crear un Flujo de Proyecto](#)
+- **Login biométrico independiente (público):** `POST https://api.verifik.co/v2/biometric-validations`
+- **Step-up biométrico tras OTP (requiere JWT de step-up/login):** `POST https://api.verifik.co/v2/biometric-validations/app-login` — [Crear Validación Biométrica de Inicio de Sesión](/verifik-es/resources/crear-una-validacion-biometrica-inicio-sesion-aplicacion)
 
-### Empecemos
-
-El flujo principalmente comienza con la creación de la validación de correo electrónico, luego procedemos con la validación de esa validación de correo electrónico que tiene una condición de tiempo y también ingresando la contraseña de un solo uso que pertenece a esa validación de correo electrónico.
-
-#### Paso 1: Crear Validación de Correo
-
-```http
-POST /email/send-otp
-Content-Type: application/json
-Authorization: Bearer <your_jwt_token>
-
+```json
 {
-  "email": "user@example.com",
-  "project_id": "your_project_id"
+  "project": "YOUR_PROJECT_ID",
+  "projectFlow": "YOUR_PROJECT_FLOW_ID",
+  "type": "login"
 }
 ```
 
-#### Paso 2: Validar OTP de Correo
+Devuelve un `token` de sesión de vida corta para el Paso 2.
 
-```http
-POST /email/verify-otp
-Content-Type: application/json
-Authorization: Bearer <your_jwt_token>
+### Paso 2: Validar Selfie en Vivo
 
+`POST https://api.verifik.co/v2/biometric-validations/validate` (con `Authorization: Bearer <liveness_session_token>`) — [Validar Validación Biométrica de Inicio de Sesión](/verifik-es/resources/validar-una-validacion-biometrica-inicio-sesion-aplicacion).
+
+```json
 {
-  "email": "user@example.com",
-  "otp": "123456",
-  "validation_id": "validation_id_from_step_1"
+  "image": "<BASE64_SELFIE_IMAGE>",
+  "os": "WEB"
 }
 ```
-
-### Video Tutorial
-
-<div className="video-container">
-  <iframe 
-    width="100%" 
-    height="400" 
-    src="https://www.youtube.com/embed/wYJcFnMhtKg" 
-    title="Email Access Example Tutorial" 
-    frameBorder="0" 
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-    allowFullScreen>
-  </iframe>
-</div>
-
-### Endpoints de API
-
-- [Crear una Validación de Correo](#)
-- [Validar una Validación de Correo](#)
 
 ---
 
-## Ejemplo de Acceso por Teléfono
+## 4. Autenticación Zero-Knowledge HumanID (Biometría Criptográfica 1:1)
 
-### Configuración
-
-Si no has creado un proyecto y un projectFlow con la propiedad type = **login**, entonces aquí están los enlaces para eso:
-
-- [Crear un Proyecto](#)
-- [Crear un Flujo de Proyecto](#)
-
-### Empecemos
-
-El flujo principalmente comienza con la creación de la validación de teléfono, luego procedemos con la validación de esa validación de teléfono que tiene una condición de tiempo y también ingresando la contraseña de un solo uso que pertenece a esa validación de teléfono.
-
-#### Paso 1: Crear Validación de Teléfono (SMS)
-
-```http
-POST /phone/send-sms
-Content-Type: application/json
-Authorization: Bearer <your_jwt_token>
-
-{
-  "phone": "+1234567890",
-  "project_id": "your_project_id"
-}
-```
-
-#### Paso 2: Crear Validación de Teléfono (WhatsApp)
-
-```http
-POST /phone/send-whatsapp
-Content-Type: application/json
-Authorization: Bearer <your_jwt_token>
-
-{
-  "phone": "+1234567890",
-  "project_id": "your_project_id"
-}
-```
-
-#### Paso 3: Validar OTP de Teléfono
-
-```http
-POST /phone/verify-otp
-Content-Type: application/json
-Authorization: Bearer <your_jwt_token>
-
-{
-  "phone": "+1234567890",
-  "otp": "123456",
-  "validation_id": "validation_id_from_step_1_or_2"
-}
-```
-
-### Video Tutorial
-
-<div className="video-container">
-  <iframe 
-    width="100%" 
-    height="400" 
-    src="https://www.youtube.com/embed/QEdQzUL7PpE" 
-    title="Phone Access Example Tutorial" 
-    frameBorder="0" 
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-    allowFullScreen>
-  </iframe>
-</div>
-
-### Endpoints de API
-
-- [Crear una Validación de Teléfono de Registro de App](#)
-- [Validar una Validación de Teléfono](#)
-
----
-
-## Ejemplo de Acceso Biométrico
-
-### Configuración
-
-Si no has creado un proyecto y un projectFlow con la propiedad type = **login**, entonces aquí están los enlaces para eso:
-
-- [Crear un Proyecto](#)
-- [Crear un Flujo de Proyecto](#)
-
-### Empecemos
-
-El flujo principalmente comienza con la creación de la validación biométrica, luego procedemos con la validación de esa validación biométrica que tiene una condición de tiempo y también ingresando el token JWT en los headers > Authorization una vez que la Validación Biométrica es creada para autorizar la **validación**.
-
-#### Paso 1: Registrar Rostro
-
-```http
-POST /biometric/register-face
-Content-Type: application/json
-Authorization: Bearer <your_jwt_token>
-
-{
-  "user_id": "user123",
-  "project_id": "your_project_id",
-  "face_image": "base64_encoded_image"
-}
-```
-
-#### Paso 2: Verificar Rostro
-
-```http
-POST /biometric/verify-face
-Content-Type: application/json
-Authorization: Bearer <your_jwt_token>
-
-{
-  "user_id": "user123",
-  "face_image": "base64_encoded_image",
-  "validation_id": "validation_id_from_step_1"
-}
-```
-
-#### Paso 3: Verificación de Vida
-
-```http
-POST /biometric/liveness-check
-Content-Type: application/json
-Authorization: Bearer <your_jwt_token>
-
-{
-  "face_image": "base64_encoded_image",
-  "validation_id": "validation_id_from_step_1"
-}
-```
-
-### Video Tutorial
-
-<div className="video-container">
-  <iframe 
-    width="100%" 
-    height="400" 
-    src="https://www.youtube.com/embed/0vgyvnFg5QY" 
-    title="Biometric Access Example Tutorial" 
-    frameBorder="0" 
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-    allowFullScreen>
-  </iframe>
-</div>
-
-### Endpoints de API
-
-- [Crear una Validación Biométrica](#)
-- [Validar una Validación Biométrica de Inicio de Sesión de App](#)
-
----
-
-## Autenticación Zero-Knowledge HumanID (Biometría Criptográfica 1:1)
-
-Cuando tu flujo de SmartAccess vincula un proyecto de **HumanAuthn**, los usuarios pueden iniciar sesión con descifrado de prueba biométrica 1:1 sin almacenamiento centralizado de plantillas biométricas.
+Cuando tu flujo de SmartAccess vincula un proyecto de **HumanAuthn** (o activa `loginSettings.allowDirectHumanIdInput` en el asistente), los usuarios pueden iniciar sesión con descifrado de prueba biométrica 1:1 sin almacenamiento centralizado de plantillas biométricas.
 
 ### Preparación Opcional de Sesión Pre-Auth
 
@@ -374,7 +201,7 @@ Content-Type: application/json
 ```json
 {
   "projectId": "YOUR_SMARTACCESS_PROJECT_ID",
-  "identifier": "user@example.com"
+  "identifier": "alex@example.com"
 }
 ```
 
@@ -391,7 +218,7 @@ Content-Type: application/json
 {
   "projectId": "YOUR_SMARTACCESS_PROJECT_ID",
   "faceBase64": "<BASE64_SELFIE_IMAGE>",
-  "identifier": "user@example.com"
+  "identifier": "alex@example.com"
 }
 ```
 
@@ -399,7 +226,7 @@ Para flujos sin almacenamiento (`storage: "none"`) con `allowDirectHumanIdInput:
 
 ---
 
-## Verificar una Sesión Activa de AppLogin
+## 5. Verificar una Sesión Activa de AppLogin
 
 Verifica siempre el `token` devuelto en tu backend antes de otorgar acceso al usuario:
 
@@ -409,78 +236,3 @@ curl -X GET "https://api.verifik.co/v2/app-logins/session" \
 ```
 
 Devuelve el registro completo de `AppLogin`, su procedencia (`sourceType`, `sourceProject`, `appRegistration`) y los detalles de validación asociados. Los tokens con `stepUpPending: true` (`status: "pending_biometric"`) se rechazan con `403:biometric_step_up_required` hasta completar la verificación biométrica adicional.
-
----
-
-## Formato de Respuesta y Semántica de Errores
-
-Todas las respuestas de API siguen un formato consistente:
-
-### Respuesta de Éxito
-
-```json
-{
-  "success": true,
-  "data": {
-    "validation_id": "val_123456789",
-    "expires_at": "2024-01-01T12:00:00Z",
-    "status": "pending"
-  },
-  "message": "Operación completada exitosamente"
-}
-```
-
-### Respuesta de Error
-
-```json
-{
-  "success": false,
-  "error": "Código OTP inválido",
-  "code": "INVALID_OTP",
-  "details": {
-    "attempts_remaining": 2
-  }
-}
-```
-
-## Límites de Velocidad y Protección contra Fuerza Bruta
-
-Los endpoints públicos de autenticación aplican límites de velocidad por ventana deslizante y bloqueos progresivos por intentos fallidos de OTP:
-
-- **HTTP `403` (`otp_does_not_match`)**: Código OTP inválido enviado (intentos 1–4).
-- **HTTP `429` (`Too many requests. Try again later.`)**: Registro de validación bloqueado (`status: "failed"`) e identificador bloqueado por 1 hora tras 5 intentos OTP incorrectos consecutivos.
-- **HTTP `429` (`otp_resend_cooldown`)**: Reenvío de OTP por correo solicitado antes de cumplir el enfriamiento de 60 segundos.
-- **HTTP `429` (`RATE_LIMIT_EXCEEDED`)**: Umbral de tasa de solicitudes excedido; revisa el header de respuesta `Retry-After`.
-- **OTP de Correo**: 5 solicitudes por minuto por correo electrónico
-- **OTP de Teléfono**: 3 solicitudes por minuto por número de teléfono
-- **Biométrico**: 10 solicitudes por minuto por usuario
-
-## Características de Seguridad
-
-- **Autenticación de Token JWT**: Acceso seguro a API con tokens de tiempo limitado
-- **Limitación de Velocidad**: Protección contra ataques de fuerza bruta
-- **Expiración de OTP**: Contraseñas de un solo uso de tiempo limitado
-- **Detección de Vida**: Previene ataques de suplantación en autenticación biométrica
-- **Notificaciones de Webhook**: Monitoreo de eventos de seguridad en tiempo real
-
-## Mejores Prácticas
-
-1. **Siempre valida respuestas**: Verifica el campo `success` antes de procesar datos
-2. **Maneja errores elegantemente**: Implementa manejo de errores apropiado para todas las llamadas de API
-3. **Almacena tokens de forma segura**: Nunca expongas tokens JWT en código del lado del cliente
-4. **Implementa lógica de reintento**: Maneja fallas temporales con retroceso exponencial
-5. **Monitorea límites de velocidad**: Rastrea el uso de API para evitar alcanzar límites de velocidad
-
-## Soporte
-
-Para soporte técnico y documentación de API, contacta a nuestro equipo de soporte o visita nuestro portal de desarrolladores.
-
----
-
-:::tip Consejo Pro
-Comienza con la configuración de la aplicación web para la implementación más rápida, luego usa la API para integraciones personalizadas y características avanzadas.
-:::
-
-:::warning Aviso de Seguridad
-Siempre usa HTTPS en producción y nunca expongas credenciales sensibles en código del lado del cliente.
-:::

@@ -1,36 +1,40 @@
 ---
 id: passkeys-magic-links-mfa
-title: Passkeys, Magic Links & TOTP MFA
-description: Passwordless FIDO2/WebAuthn Passkeys, same-browser Magic Links, and RFC 6238 Authenticator App MFA with single-use recovery codes
+title: Passkeys, liens magiques et MFA TOTP
+description: Passkeys FIDO2/WebAuthn sans mot de passe, liens magiques liés au même navigateur, MFA par application RFC 6238 et portail de sécurité utilisateur hébergé /account/security
 slug: /access/passkeys-magic-links-mfa
 ---
 
-# Passkeys, Magic Links & TOTP MFA
+# Passkeys, liens magiques et MFA TOTP
 
-SmartAccess Phase 1 expands passwordless authentication beyond Email/Phone OTP and Biometric Face Liveness with three standards-based methods:
+SmartAccess étend l'authentification sans mot de passe au-delà de l'OTP e-mail/téléphone et de la vivacité faciale biométrique grâce à trois méthodes conformes aux standards et à un portail de sécurité libre-service hébergé :
 
-1. **FIDO2 / WebAuthn Passkeys** (`amr: ["hwk", "uv"]`, `acr: "aal2"`)
-2. **Real Magic Links** (`amr: ["ema", "mlk"]`, single-use cryptographic tokens with optional same-browser binding)
-3. **RFC 6238 TOTP Authenticator MFA** (`amr: [..., "otp"]`, `acr: "aal2"`, plus 10 single-use recovery codes)
+1. **Passkeys FIDO2 / WebAuthn** (`amr: ["hwk", "uv"]`, `acr: "aal2"`)
+2. **Liens magiques authentiques (Magic Links)** (`amr: ["ema", "mlk"]`, jetons cryptographiques à usage unique avec liaison optionnelle au même navigateur)
+3. **MFA par application TOTP RFC 6238** (`amr: [..., "otp"]`, `acr: "aal2"`, plus 10 codes de récupération à usage unique)
+4. **Portail de sécurité utilisateur hébergé** (`https://access.verifik.co/account/security`) pour la gestion autonome des sessions, Passkeys et MFA TOTP
 
 ---
 
-## 1. FIDO2 / WebAuthn Passkeys
+## 1. Passkeys FIDO2 / WebAuthn
 
-Enable `loginSettings.allowPasskeys: true` on your SmartAccess `ProjectFlow` to let end users register and sign in with platform authenticators (Face ID, Touch ID, Windows Hello, Android Passkeys) or roaming security keys.
+Activez `loginSettings.allowPasskeys: true` sur votre `ProjectFlow` SmartAccess afin de permettre aux utilisateurs finaux d'enregistrer et d'utiliser des authenticateurs de plateforme (Face ID, Touch ID, Windows Hello, Android Passkeys) ou des clés de sécurité externes.
 
 ### Endpoints
 
-| Endpoint | Method | Auth | Purpose |
-| --- | --- | --- | --- |
-| `/v3/passkeys/register/options` | `POST` | End-user JWT | Generate WebAuthn registration options (`PublicKeyCredentialCreationOptions`) and a single-use `challengeId` |
-| `/v3/passkeys/register/verify` | `POST` | End-user JWT | Verify attestation, store credential public key & sign counter on the `AuthUser` |
-| `/v3/passkeys/authenticate/options` | `POST` | Public | Generate WebAuthn assertion options (`projectId`, optional `email`/`phone` hint or discoverable resident key) |
-| `/v3/passkeys/authenticate/verify` | `POST` | Public | Verify WebAuthn assertion, enforce sign-counter clone protection, and issue an `acr: "aal2"` session JWT |
-| `/v3/passkeys` | `GET` | End-user or Operator JWT | List registered passkeys (scoped to the user or tenant project) |
-| `/v3/passkeys/:id` | `DELETE` | End-user or Operator JWT | Revoke a passkey credential |
+Les endpoints protégés d'enregistrement et de gestion de Passkeys (`register/{options,verify}`, `GET`, `PATCH`, `DELETE`) sont montés à la fois sous `/v3/passkeys/*` et `/v3/auth/passkeys/*`. Les routes publiques d'assertion (`authenticate/{options,verify}`) sont montées sous `/v3/passkeys/*` :
 
-### Sign-In Flow Example
+| Endpoint | Méthode | Auth | Objectif |
+| --- | --- | --- | --- |
+| `/v3/passkeys/register/options` · `/v3/auth/passkeys/register/options` | `POST` | JWT utilisateur final | Génère les options d'enregistrement WebAuthn (`PublicKeyCredentialCreationOptions`) et un `challengeId` à usage unique ; lie `stepUpProof` / `x-step-up-proof` lorsque le Step-Up `account.passkey.register` est requis |
+| `/v3/passkeys/register/verify` · `/v3/auth/passkeys/register/verify` | `POST` | JWT utilisateur final | Vérifie l'attestation, valide le `stepUpProof` / `x-step-up-proof` à usage unique lié et stocke la clé publique d'authentification, l'`aaguid` et le compteur de signatures sur `AuthUser` |
+| `/v3/passkeys/authenticate/options` | `POST` | Public (ou JWT utilisateur final pour step-up) | Génère les options d'assertion WebAuthn (`projectId`, indice optionnel `email`/`phone` ou `allowCredentials` restreint à l'utilisateur pour les sessions actives valides ; les jetons bearer invalides, révoqués, d'un autre projet, `mfaPending` ou `stepUpPending` sont ignorés et basculent en sécurité vers la connexion anonyme découvrable) |
+| `/v3/passkeys/authenticate/verify` | `POST` | Public | Vérifie l'assertion WebAuthn, contrôle le compteur anti-clonage et émet un JWT de session `acr: "aal2"` |
+| `/v3/passkeys` · `/v3/auth/passkeys` | `GET` | JWT utilisateur final ou opérateur | Liste les Passkeys enregistrés avec `{ rpId, userId, credentials }` (`userId` et `credentialId` au format Base64URL sans remplissage) |
+| `/v3/passkeys/:id` · `/v3/auth/passkeys/:id` | `PATCH` | JWT utilisateur final ou opérateur | Renomme un Passkey (`{ "deviceName": "..." }` ou `{ "nickname": "..." }`, `1`–`120` caractères) |
+| `/v3/passkeys/:id` · `/v3/auth/passkeys/:id` | `DELETE` | JWT utilisateur final ou opérateur | Révoque un identifiant Passkey (`403:step_up_required` avec `action_type: "account.passkey.delete"`, `409:last_factor_cannot_be_removed`, `401:session_invalid`) |
+
+### Exemple de flux de connexion
 
 ```http
 POST https://api.verifik.co/v3/passkeys/authenticate/options
@@ -40,11 +44,11 @@ Content-Type: application/json
 ```json
 {
   "projectId": "YOUR_PROJECT_ID",
-  "email": "user@example.com"
+  "email": "alex@example.com"
 }
 ```
 
-Pass the returned `data.options` to `navigator.credentials.get(...)` (or `@simplewebauthn/browser`), then submit the assertion to `/v3/passkeys/authenticate/verify`:
+Transmettez le champ `data.options` renvoyé (en utilisant toujours le `options.rpId` fourni par le serveur) à `navigator.credentials.get(...)`, puis envoyez l'assertion à `/v3/passkeys/authenticate/verify` :
 
 ```json
 {
@@ -54,16 +58,51 @@ Pass the returned `data.options` to `navigator.credentials.get(...)` (or `@simpl
 }
 ```
 
+- **Repli anonyme sécurisé sur `authenticate/options` :** Si `POST /v3/passkeys/authenticate/options` reçoit un jeton `Authorization: Bearer` invalide, expiré, révoqué, d'un autre projet, `mfaPending` ou `stepUpPending`, l'endpoint ignore le jeton et bascule en sécurité vers des options anonymes de connexion découvrable au lieu d'échouer ou d'exposer les identifiants de l'utilisateur.
+- **Gardes Step-Up Passkeys en libre-service :** L'enregistrement ou la suppression d'un Passkey peut renvoyer **`403` (`step_up_required`)** avec `action_type` (`account.passkey.register` ou `account.passkey.delete`). Créez un défi libre-service via `POST /v3/auth/step-up/self`, complétez-le et transmettez la preuve dans `x-step-up-proof` ou `stepUpProof`. Pour l'enregistrement, `register/options` et `register/verify` lient le même `stepUpProof` à usage unique entre les deux appels (`409:step_up_proof_replayed` en cas de réutilisation). La suppression du dernier facteur restant renvoie `409:last_factor_cannot_be_removed`, et les sessions invalides ou révoquées renvoient `401:session_invalid`.
+
+### Liste libre-service et réponse de renommage
+
+`GET /v3/auth/passkeys` renvoie `{ data: { rpId, userId, credentials }, rpId, userId, credentials, total, limit, page, pages }` (tandis que `GET /v3/passkeys` conserve `data` comme tableau d'identifiants aux côtés des champs racine `rpId`, `userId` et `credentials`). Les octets bruts `publicKey` ne sont jamais exposés ; les enregistrements assainis incluent :
+
+```json
+{
+  "data": {
+    "rpId": "access.verifik.co",
+    "userId": "NjZmY...",
+    "credentials": [
+      {
+        "_id": "PASSKEY_RECORD_ID",
+        "credentialId": "eHl6...",
+        "deviceName": "Chrome on macOS",
+        "nickname": "Chrome on macOS",
+        "aaguid": "fbfc3007-154e-4ecc-8c0b-6e02055707bd",
+        "deviceType": "multiDevice",
+        "backedUp": true,
+        "transports": ["internal", "hybrid"],
+        "rpId": "access.verifik.co",
+        "status": "active",
+        "createdAt": "2026-12-01T14:22:00.000Z",
+        "lastUsedAt": "2026-12-10T18:10:00.000Z"
+      }
+    ]
+  }
+}
+```
+
+- `userId` et chaque `credentials[].credentialId` sont des chaînes **Base64URL sans remplissage** validées (`^[A-Za-z0-9_-]+$`), prêtes pour la synchronisation des gestionnaires de mots de passe via `PublicKeyCredential.signalAllAcceptedCredentials({ rpId, userId, allAcceptedCredentialIds })`.
+- Renommez via `PATCH https://api.verifik.co/v3/auth/passkeys/:id` avec `{ "deviceName": "Work MacBook Pro" }` (ou `{ "nickname": "Work MacBook Pro" }`).
+
 ---
 
-## 2. Real Magic Links
+## 2. Liens magiques authentiques (Magic Links)
 
-Enable `loginSettings.magicLink: true` on your SmartAccess `ProjectFlow`. Optional settings:
+Activez `loginSettings.magicLink: true` sur votre `ProjectFlow` SmartAccess. Paramètres optionnels :
 
-- `loginSettings.magicLinkTtlSeconds`: Token expiry in seconds (`120`–`3600`, default `600`).
-- `loginSettings.magicLinkSameBrowser`: Default `true`. When enabled, `/send` sets a signed `HttpOnly; SameSite=Lax` cookie (`verifik_ml_bind`) so links opened in a different browser require confirmation or fail cross-browser verification.
+- `loginSettings.magicLinkTtlSeconds` : Expiration du jeton en secondes (`120`–`3600`, `600` par défaut).
+- `loginSettings.magicLinkSameBrowser` : `true` par défaut. Lorsqu'il est activé, `/send` dépose un cookie signé `HttpOnly; SameSite=Lax` (`verifik_ml_bind`) afin que les liens ouverts dans un autre navigateur exigent confirmation ou échouent à la vérification inter-navigateurs.
 
-### Send Magic Link
+### Envoyer un lien magique
 
 ```http
 POST https://api.verifik.co/v3/auth/magic-link/send
@@ -74,16 +113,16 @@ Content-Type: application/json
 {
   "project": "YOUR_PROJECT_ID",
   "projectFlow": "YOUR_PROJECT_FLOW_ID",
-  "email": "user@example.com",
-  "language": "en"
+  "email": "alex@example.com",
+  "language": "fr"
 }
 ```
 
-- Generates a 256-bit cryptographically random token and stores **only its SHA-256 hash** in MongoDB.
-- Sends a branded email linking to `https://access.verifik.co/magic-link/verify?token=<RAW_TOKEN>`.
-- Enforces per-email resend cooldown (`429:magic_link_cooldown`) and project whitelist rules.
+- Génère un jeton aléatoire cryptographique de 256 bits et stocke **uniquement son empreinte SHA-256** dans MongoDB.
+- Envoie un e-mail personnalisé pointant vers `https://access.verifik.co/magic-link/verify?token=<RAW_TOKEN>`.
+- Applique un délai de carence entre renvois par e-mail (`429:magic_link_cooldown`) et les règles de liste blanche du projet.
 
-### Inspect & Verify Magic Link
+### Inspecter et vérifier un lien magique
 
 ```http
 POST https://api.verifik.co/v3/auth/magic-link/inspect
@@ -96,9 +135,9 @@ Content-Type: application/json
 }
 ```
 
-Returns project branding, masked email, expiration, and `sameBrowserMatch` without consuming the token (so email security scanners prefetching the URL do not burn the link).
+Renvoie l'identité visuelle du projet, l'e-mail masqué, l'expiration et `sameBrowserMatch` sans consommer le jeton (empêchant ainsi les analyseurs de liens d'e-mails d'invalider le lien par préchargement).
 
-When the user clicks **Continue** (or auto-verifies in the same browser):
+Lorsque l'utilisateur clique sur **Continuer** (ou lors de la vérification automatique dans le même navigateur) :
 
 ```http
 POST https://api.verifik.co/v3/auth/magic-link/verify
@@ -111,46 +150,54 @@ Content-Type: application/json
 }
 ```
 
-Atomically consumes the token (single-use; replay returns `409:magic_link_already_used`), creates/updates the `AuthUser` + `AuthSession`, and returns `{ token, appLogin, authUser, redirectUrl }`.
+Consomme atomiquement le jeton (usage unique ; toute réutilisation renvoie `409:magic_link_already_used`), crée ou met à jour l'`AuthUser` + `AuthSession` et renvoie `{ token, appLogin, authUser, redirectUrl }`.
 
 ---
 
-## 3. RFC 6238 TOTP Authenticator MFA & Recovery Codes
+## 3. MFA TOTP RFC 6238 et codes de récupération
 
-Configure per-project MFA enforcement in `ProjectFlow.loginSettings`:
+Configurez l'application de la MFA par projet dans `ProjectFlow.loginSettings` :
 
-| Field | Values | Description |
+| Champ | Valeurs | Description |
 | --- | --- | --- |
-| `loginSettings.mfaPolicy` | `"off"` (default), `"optional"`, `"required"` | Controls whether AAL1 logins (Email OTP, Phone OTP, Magic Link) prompt for optional setup or require TOTP verification before unlocking OIDC / app access |
-| `loginSettings.mfaIssuer` | String (max 64 chars) | Issuer label shown in Google Authenticator, 1Password, Authy, or Microsoft Authenticator (defaults to project name) |
+| `loginSettings.mfaPolicy` | `"off"` (défaut), `"optional"`, `"required"` | Détermine si les connexions AAL1 (OTP e-mail, OTP téléphone, lien magique) proposent une configuration optionnelle ou exigent la vérification TOTP avant de débloquer l'accès OIDC / applicatif |
+| `loginSettings.mfaIssuer` | Chaîne (max 64 caractères) | Libellé d'émetteur affiché dans Google Authenticator, 1Password, Authy ou Microsoft Authenticator (nom du projet par défaut) |
 
-> **AAL2 Enforcement:** When `mfaPolicy` is `"required"` or the user already has TOTP enrolled, AAL1 login tokens include `mfaPending: true` (`mfaAction: "enroll" | "challenge"`). Both `/oauth2/authorize/complete` and `/v2/auth/project-login` reject `mfaPending` tokens with **`403` (`mfa_required`)** until TOTP verification upgrades the `AuthSession` to `acr: "aal2"`.
+> **Application AAL2 :** Lorsque `mfaPolicy` vaut `"required"` ou que l'utilisateur a déjà activé le TOTP, les jetons de connexion AAL1 contiennent `mfaPending: true` (`mfaAction: "enroll" | "challenge"`). `/oauth2/authorize/complete` comme `/v2/auth/project-login` rejettent les jetons `mfaPending` avec **`403` (`mfa_required`)** tant que la vérification TOTP n'a pas élevé l'`AuthSession` à `acr: "aal2"`.
 
-### End-User MFA Endpoints
+### Endpoints MFA utilisateur final
 
-All end-user MFA routes require `Authorization: Bearer <END_USER_SESSION_JWT>`:
+Toutes les routes MFA utilisateur exigent `Authorization: Bearer <END_USER_SESSION_JWT>` :
 
-| Endpoint | Method | Body | Description |
+| Endpoint | Méthode | Corps | Description |
 | --- | --- | --- | --- |
-| `/v3/auth/mfa/status` | `GET` | — | Returns `{ mfaPolicy, enrolled, mfaPending, recoveryCodesRemaining, issuer }` |
-| `/v3/auth/mfa/totp/enroll` | `POST` | — | Generates a 20-byte RFC 4648 Base32 secret (encrypted with AES-256-GCM at rest) and `otpauth://totp/...` URI for QR rendering |
-| `/v3/auth/mfa/totp/confirm` | `POST` | `{ "code": "123456" }` | Verifies the first 6-digit code, activates TOTP, upgrades the session to `aal2`, returns a refreshed `token` and **10 one-time recovery codes** (`XXXX-XXXX`, stored SHA-256 hashed) |
-| `/v3/auth/mfa/totp/verify` | `POST` | `{ "code": "123456" }` or `{ "code": "ABCD-EFGH" }` | Verifies a 6-digit TOTP code (±30s window, atomic step anti-replay) or a single-use recovery code; returns upgraded `aal2` `token` |
-| `/v3/auth/mfa/recovery-codes/regenerate` | `POST` | `{ "code": "123456" }` | Replaces existing recovery codes with 10 fresh codes after verifying a current TOTP code |
-| `/v3/auth/mfa/totp/disable` | `POST` | `{ "code": "123456" }` | Disables TOTP for the user (rejected with `403:mfa_required_by_policy` when `mfaPolicy === "required"`) |
+| `/v3/auth/mfa/status` | `GET` | — | Renvoie `{ mfaPolicy, mfaEnabled, mfaVerifiedInSession, requiresEnrollment, requiresChallenge, canOptionalEnroll, recoveryCodesRemaining, enrolledAt, lastUsedAt }` |
+| `/v3/auth/mfa/totp/enroll` | `POST` | — | Génère un secret RFC 4648 Base32 de 20 octets (chiffré AES-256-GCM au repos) et une URI `otpauth://totp/...` pour le QR code |
+| `/v3/auth/mfa/totp/confirm` | `POST` | `{ "code": "123456" }` | Vérifie le premier code à 6 chiffres, active TOTP, élève la session à `aal2`, renvoie un `token` rafraîchi et **10 codes de récupération à usage unique** (`XXXX-XXXX`, stockés hachés SHA-256) |
+| `/v3/auth/mfa/totp/verify` | `POST` | `{ "code": "123456" }` ou `{ "code": "ABCD-EFGH" }` | Vérifie un code TOTP à 6 chiffres (fenêtre ±30 s, anti-rejeu atomique par pas) ou un code de récupération à usage unique ; renvoie le `token` élevé à `aal2` |
+| `/v3/auth/mfa/recovery-codes/regenerate` | `POST` | `{ "code": "123456" }` | Remplace les codes de récupération existants par 10 nouveaux codes après vérification d'un code TOTP valide |
+| `/v3/auth/mfa/totp/disable` | `POST` | `{ "code": "123456" }` | Désactive le TOTP pour l'utilisateur (rejeté avec `403:mfa_required_by_policy` si `mfaPolicy === "required"`) |
 
-### Lockout & Replay Protection
+### Protection contre le verrouillage et le rejeu
 
-- **Replay protection:** Every verified 30-second TOTP time step is atomically recorded (`lastUsedStep`); reusing the same code within the step returns **`403` (`totp_code_replayed`)**.
-- **Brute-force lockout:** 5 consecutive invalid codes lock the factor for 5 minutes and return **`429` (`mfa_locked_out`)**.
+- **Protection anti-rejeu :** Chaque créneau TOTP de 30 secondes vérifié est enregistré atomiquement (`lastUsedStep`) ; réutiliser le même code dans le même créneau renvoie **`403` (`totp_code_replayed`)**.
+- **Verrouillage anti-force brute :** 5 codes invalides consécutifs verrouillent le facteur pendant 5 minutes et renvoient **`429` (`mfa_locked_out`)**.
 
-### Operator MFA Reset
+### Réinitialisation MFA opérateur
 
-If a user loses both their authenticator device and recovery codes, an authorized workspace operator (`smartAccess:update`) can reset their MFA factor:
+Si un utilisateur perd à la fois son application d'authentification et ses codes de récupération, un opérateur autorisé de l'espace (`smartAccess:update`) peut réinitialiser son facteur MFA :
 
 ```http
 DELETE https://api.verifik.co/v3/auth/users/:userId/mfa
 Authorization: Bearer <OPERATOR_JWT>
 ```
 
-Deletes the user's `MfaFactor` records, clears `mfaEnabled: false`, and emits an `auth.mfa.reset` signed webhook.
+Supprime les enregistrements `MfaFactor` de l'utilisateur, réinitialise `mfaEnabled: false` et émet un webhook signé `auth.mfa.reset`.
+
+---
+
+## 4. Portail de sécurité utilisateur hébergé (`/account/security`)
+
+Redirigez les utilisateurs authentifiés vers `https://access.verifik.co/account/security?token=<END_USER_SESSION_JWT>` pour qu'ils puissent gérer leurs sessions actives, renommer ou révoquer leurs Passkeys (avec reconnaissance du fournisseur via `aaguid` et synchronisation des gestionnaires de mots de passe) et configurer leur MFA TOTP clé en main.
+
+Consultez **[Portail de sécurité hébergé et API libre-service](/verifik-fr/access/security-portal)** pour les paramètres de requête, l'hygiène des jetons, l'isolation par frontière de jeton utilisateur, les gardes Step-Up libre-service (`POST /v3/auth/step-up/self`) et les détails de gestion.

@@ -1,49 +1,52 @@
 ---
 id: access
 title: Access API
-description: Programmatic passwordless authentication using Email OTP, Phone OTP (SMS/WhatsApp), Face Liveness, and Zero-Knowledge HumanID
+description: 이메일 OTP, 전화번호 OTP(SMS/WhatsApp), 패스키, 매직 링크, 얼굴 라이브니스, 영지식 HumanID, 콘솔 DX 도구 및 공식 npm SDK를 활용한 프로그래밍 방식 비밀번호 없는 인증
 slug: /access
 ---
 
 # Access API
 
-The **Access API** exposes SmartAccess authentication programmatically so you can build custom login experiences or verify sessions issued by hosted SmartAccess flows.
+**Access API**는 SmartAccess 인증을 프로그래밍 방식으로 제공하여, 맞춤형 로그인 화면을 구축하거나 호스팅 SmartAccess 플로우에서 발급된 세션을 검증하고, 무의존성(zero-dependency) TypeScript 및 프레임워크 SDK를 통해 손쉽게 연동할 수 있도록 지원합니다.
 
-## Base URL & Authentication
+## 기본 URL 및 인증
 
-```
+```text
 https://api.verifik.co
 ```
 
-Public login-initiation and OTP/biometric validation endpoints operate on a **Project** and **ProjectFlow** (`type: "login"`) configured in [Verifik](https://ai.verifik.co/smart-access/projects). Protected endpoints (such as session verification and server-initiated step-up) require:
+공개 로그인 시작 및 OTP/생체인식 검증 엔드포인트는 [Verifik SmartAccess](https://ai.verifik.co/smart-access/projects)에서 구성한 **Project**와 **ProjectFlow**(`type: "login"`)를 기준으로 동작합니다. 세션 검증, 셀프 서비스 포털 API, 서버 측 Step-Up 시작과 같은 보호된 엔드포인트에는 다음 헤더가 필요합니다.
 
-```
+```text
 Authorization: Bearer <your_token>
 ```
 
-## Quick Start Setup
+## 빠른 시작 설정 및 콘솔 DX
 
-You can configure your project visually in [ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects) or manage resources via API:
+[ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects)에서 30초 이내에 프로젝트를 시각적으로 구성할 수 있습니다(Step 0 필수 DPO 없음, 통합 **HumanAuthn** 로그인 토글, 원클릭 `/smart-access-callback` 테스트 콜백, **인터랙티브 Step-Up 플레이그라운드**, **로그인 기록 검사기** 포함).
 
-1. **Create a Project** — [Create Project](/resources/projects/projects-create)
-2. **Configure a Login Flow (`type: "login"`)** — [Update Project Flow](/resources/project-flows/project-flows-update)
-3. **Configure Webhooks** — [Webhook Integration](/resources/webhook-integration)
-4. **Explore App Logins** — [App Logins Overview](/resources/app-logins)
+- **[콘솔 설정 마법사 및 플레이그라운드](/verifik-ko/access/console-setup-and-playground)** — 30초 설정 마법사, 테스트 콜백, Step-Up 플레이그라운드 및 `AppLogin` 기록 검사기 안내
+- **프로젝트 생성 (API)** — [Create Project](/verifik-ko/resources/projects/projects-create)
+- **로그인 플로우 구성 (`type: "login"`)** — [Update Project Flow](/verifik-ko/resources/project-flows/project-flows-update)
+- **웹훅 구성** — [Webhook Integration](/verifik-ko/resources/webhook-integration)
+- **App Login 탐색** — [App Logins Overview](/verifik-ko/resources/app-logins)
 
-### Standards-Based Auth Guides (SmartAccess v3)
+### SmartAccess v3 가이드 및 SDK
 
-- **[OAuth 2.0 / OIDC & ES256 JWKS](/access/oidc-and-jwks)** — Authorization Code + PKCE (`S256`), rotating ES256 JWKS, refresh token rotation with reuse detection, UserInfo, Revoke, Introspect, and RP-Initiated Logout.
-- **[Passkeys, Magic Links & TOTP MFA](/access/passkeys-magic-links-mfa)** — FIDO2/WebAuthn Passkeys, single-use same-browser Magic Links, and RFC 6238 Authenticator App MFA with 10 single-use recovery codes.
-- **[Auth Users, Sessions & Signed Webhooks](/access/users-sessions-webhooks)** — Unified `AuthUser` directory, GDPR erasure, server-side `AuthSession` policies, and HMAC-SHA256 signed `auth.*` webhooks (`X-Verifik-Signature`).
-- **[Bot & Fraud Protection & Attack Mode](/access/bot-protection-and-attack-mode)** — 6-policy auth risk shield, persistent device blocklist, and One-Click Attack Mode (`1h / 6h / 24h`).
-- **[GA Step-Up Authentication API](/access/step-up-authentication)** — Fail-closed action-bound challenges with ES256 JWKS Proof JWTs (`POST /v3/auth/step-up`).
-- **[MAU Metering & Sandbox Mode](/access/usage-mau-and-sandbox)** — Deduplicated monthly MAU tracking (`GET /v3/auth/usage`) and how sandbox mode works on `api.verifik.co`.
+- **[SmartAccess SDK (`/access/sdks`)](/verifik-ko/access/sdks)** — [`@verifik/access`](/verifik-ko/access/sdks/core), [`@verifik/access-react`](/verifik-ko/access/sdks/react), [`@verifik/access-nextjs`](/verifik-ko/access/sdks/nextjs), [`@verifik/access-angular`](/verifik-ko/access/sdks/angular)용 모듈형 가이드
+- **[OAuth 2.0 / OIDC 및 ES256 JWKS](/verifik-ko/access/oidc-and-jwks)** — Authorization Code + PKCE(`S256`), 순환형 ES256 JWKS, 재사용 탐지 기능이 포함된 리프레시 토큰 순환, UserInfo, Revoke, Introspect 및 RP-Initiated Logout
+- **[패스키, 매직 링크 및 TOTP MFA](/verifik-ko/access/passkeys-magic-links-mfa)** — FIDO2/WebAuthn 패스키, 동일 브라우저 일회용 매직 링크, RFC 6238 인증 앱 MFA
+- **[호스팅 보안 포털 및 셀프 서비스 API](/verifik-ko/access/security-portal)** — 호스팅 `/account/security` 최종 사용자 포털, 셀프 서비스 패스키 및 AuthSession, TOTP 관리, 최종 사용자 토큰 경계 격리
+- **[인증 사용자, 세션 및 서명된 웹훅](/verifik-ko/access/users-sessions-webhooks)** — 통합 `AuthUser` 디렉터리, GDPR 삭제, 서버 측 `AuthSession` 정책 및 HMAC-SHA256 서명된 `auth.*` 웹훅(`X-Verifik-Signature`)
+- **[봇·부정행위 방지 및 공격 모드](/verifik-ko/access/bot-protection-and-attack-mode)** — 6가지 인증 위험 차단 정책, 영구 디바이스 차단 목록, 원클릭 공격 모드(`1h / 6h / 24h`)
+- **[GA Step-Up 인증 API](/verifik-ko/access/step-up-authentication)** 및 **[Step-Up 인증 수단](/verifik-ko/access/step-up-methods)** — 5가지 수단(`passkey`, `totp`, `face_liveness`, `human_id`, `kyc`)과 ES256 JWKS Proof JWT를 사용하는 fail-closed 작업 바인딩 챌린지
+- **[MAU 과금 측정 및 샌드박스 모드](/verifik-ko/access/usage-mau-and-sandbox)** — 중복 제거 월간 MAU 추적(`GET /v3/auth/usage`) 및 `api.verifik.co`에서의 샌드박스 모드 동작 방식
 
 ---
 
-## Response Envelope & Error Semantics
+## 응답 구조 및 오류 처리 규칙
 
-Verifik API responses return a standard envelope containing `data`, `signature`, and `id`:
+Verifik API 응답은 `data`, `signature`, `id`를 포함하는 표준 엔벨로프(envelope) 형식으로 반환됩니다.
 
 ```json
 {
@@ -56,22 +59,22 @@ Verifik API responses return a standard envelope containing `data`, `signature`,
 }
 ```
 
-### Rate Limits & Brute-Force Protection
+### 속도 제한 및 무차별 대입(Brute-Force) 방어
 
-Public authentication endpoints enforce sliding-window rate limits and OTP attempt lockouts:
+공개 인증 엔드포인트는 슬라이딩 윈도우 속도 제한과 OTP 시도 횟수 잠금을 적용합니다.
 
-- **HTTP `403` (`otp_does_not_match`)**: Invalid OTP code submitted (attempts 1–4).
-- **HTTP `429` (`Too many requests. Try again later.`)**: Validation record locked (`status: "failed"`) and identifier locked for 1 hour after 5 consecutive incorrect OTP attempts.
-- **HTTP `429` (`otp_resend_cooldown`)**: Email OTP resend requested before the 60-second cooldown elapses.
-- **HTTP `429` (`RATE_LIMIT_EXCEEDED`)**: Request rate threshold exceeded; check the `Retry-After` response header.
+- **HTTP `403` (`otp_does_not_match`)**: 잘못된 OTP 코드 제출(1~4회 시도)
+- **HTTP `429` (`Too many requests. Try again later.`)**: 5회 연속 잘못된 OTP 시도 시 검증 레코드가 잠기고(`status: "failed"`) 해당 식별자가 1시간 동안 잠금 처리됩니다.
+- **HTTP `429` (`otp_resend_cooldown`)**: 60초 쿨다운이 경과하기 전에 이메일 OTP 재전송을 요청한 경우
+- **HTTP `429` (`RATE_LIMIT_EXCEEDED`)**: 요청 속도 임계값 초과 — `Retry-After` 응답 헤더를 확인하세요.
 
 ---
 
-## 1. Email OTP Authentication
+## 1. 이메일 OTP 인증
 
-Full step-by-step tutorial: [Email Access Example](/resources/email-access-example).
+전체 단계별 튜토리얼: [Email Access Example](/verifik-ko/resources/email-access-example).
 
-### Send Email OTP
+### 이메일 OTP 전송
 
 ```http
 POST https://api.verifik.co/v2/email-validations
@@ -82,14 +85,14 @@ Content-Type: application/json
 {
   "project": "YOUR_PROJECT_ID",
   "projectFlow": "YOUR_PROJECT_FLOW_ID",
-  "email": "user@example.com",
+  "email": "alex@example.com",
   "type": "login",
   "validationMethod": "verificationCode",
   "language": "en"
 }
 ```
 
-### Validate Email OTP
+### 이메일 OTP 검증
 
 ```http
 POST https://api.verifik.co/v2/email-validations/validate
@@ -100,18 +103,18 @@ Content-Type: application/json
 {
   "project": "YOUR_PROJECT_ID",
   "projectFlow": "YOUR_PROJECT_FLOW_ID",
-  "email": "user@example.com",
+  "email": "alex@example.com",
   "otp": "123456"
 }
 ```
 
-On success, `data` returns `{ emailValidation, appLogin, token, showFaceLivenessRecommendation }`. If `requireBiometricStepUp` is enabled on the flow, `data.stepUpRequired` is `true` and `data.token` is scoped exclusively to completing biometric step-up via `POST /v2/biometric-validations/app-login`.
+성공 시 `data`에는 `{ emailValidation, appLogin, token, showFaceLivenessRecommendation }`이 반환됩니다. 플로우에서 `requireBiometricStepUp`이 활성화된 경우 `data.stepUpRequired`는 `true`가 되며, `data.token`은 `POST /v2/biometric-validations/app-login`을 통한 생체인식 Step-Up 완료 전용으로 범위가 제한됩니다.
 
 ---
 
-## 2. Phone OTP Authentication (SMS & WhatsApp)
+## 2. 전화번호 OTP 인증 (SMS 및 WhatsApp)
 
-### Send Phone OTP
+### 전화번호 OTP 전송
 
 ```http
 POST https://api.verifik.co/v2/phone-validations
@@ -122,8 +125,8 @@ Content-Type: application/json
 {
   "project": "YOUR_PROJECT_ID",
   "projectFlow": "YOUR_PROJECT_FLOW_ID",
-  "countryCode": "+57",
-  "phone": "3001234567",
+  "countryCode": "+1",
+  "phone": "5550100",
   "type": "login",
   "validationMethod": "verificationCode",
   "phoneGateway": "whatsapp",
@@ -131,9 +134,9 @@ Content-Type: application/json
 }
 ```
 
-`phoneGateway` accepts `"sms"`, `"whatsapp"`, or `"both"` (depending on your project flow configuration).
+`phoneGateway`는 프로젝트 플로우 설정에 따라 `"sms"`, `"whatsapp"` 또는 `"both"`를 허용합니다.
 
-### Validate Phone OTP
+### 전화번호 OTP 검증
 
 ```http
 POST https://api.verifik.co/v2/phone-validations/validate
@@ -144,22 +147,22 @@ Content-Type: application/json
 {
   "project": "YOUR_PROJECT_ID",
   "projectFlow": "YOUR_PROJECT_FLOW_ID",
-  "countryCode": "+57",
-  "phone": "3001234567",
+  "countryCode": "+1",
+  "phone": "5550100",
   "otp": "123456"
 }
 ```
 
 ---
 
-## 3. Biometric Face Liveness Authentication
+## 3. 생체인식 얼굴 라이브니스 인증
 
-Face Liveness login performs passive liveness detection and 1:N facial recognition across the project's linked collections.
+얼굴 라이브니스 로그인은 패시브 라이브니스 탐지와 프로젝트에 연결된 컬렉션 전반에 걸친 1:N 얼굴 인식을 수행합니다.
 
-### Step 1: Create Liveness Session
+### 1단계: 라이브니스 세션 생성
 
-- **Standalone biometric login (public):** `POST https://api.verifik.co/v2/biometric-validations`
-- **Biometric step-up after OTP (requires step-up/login JWT):** `POST https://api.verifik.co/v2/biometric-validations/app-login` — [Create App Login Biometric Validation](/resources/create-an-app-login-biometric-validation)
+- **단독 생체인식 로그인 (공개):** `POST https://api.verifik.co/v2/biometric-validations`
+- **OTP 이후 생체인식 Step-Up (step-up/login JWT 필요):** `POST https://api.verifik.co/v2/biometric-validations/app-login` — [Create App Login Biometric Validation](/verifik-ko/resources/create-an-app-login-biometric-validation)
 
 ```json
 {
@@ -169,11 +172,11 @@ Face Liveness login performs passive liveness detection and 1:N facial recogniti
 }
 ```
 
-Returns a short-lived liveness session `token` used in Step 2.
+2단계에서 사용할 단기 라이브니스 세션 `token`을 반환합니다.
 
-### Step 2: Validate Live Selfie
+### 2단계: 실시간 셀카 검증
 
-`POST https://api.verifik.co/v2/biometric-validations/validate` (with `Authorization: Bearer <liveness_session_token>`) — [Validate App Login Biometric Validation](/resources/validate-an-app-login-biometric-validation).
+`POST https://api.verifik.co/v2/biometric-validations/validate` (`Authorization: Bearer <liveness_session_token>` 포함) — [Validate App Login Biometric Validation](/verifik-ko/resources/validate-an-app-login-biometric-validation).
 
 ```json
 {
@@ -184,11 +187,11 @@ Returns a short-lived liveness session `token` used in Step 2.
 
 ---
 
-## 4. Zero-Knowledge HumanID Login (1:1 Cryptographic Biometrics)
+## 4. 영지식 HumanID 로그인 (1:1 암호화 생체인식)
 
-When your SmartAccess flow links a **HumanAuthn** project, users can sign in with 1:1 biometric proof decryption without central biometric template storage.
+SmartAccess 플로우에 **HumanAuthn** 프로젝트가 연결되어 있거나 설정 마법사에서 `loginSettings.allowDirectHumanIdInput`을 활성화하면, 중앙 생체인식 템플릿을 저장하지 않고 1:1 생체인식 증명 복호화를 통해 로그인할 수 있습니다.
 
-### Optional Pre-Auth Session Bootstrap
+### 선택적 사전 인증 세션 부트스트랩
 
 ```http
 POST https://api.verifik.co/v2/app-logins/human-id/session
@@ -198,13 +201,13 @@ Content-Type: application/json
 ```json
 {
   "projectId": "YOUR_SMARTACCESS_PROJECT_ID",
-  "identifier": "user@example.com"
+  "identifier": "alex@example.com"
 }
 ```
 
-Returns a single-use 5-minute `sessionCode` for host-app handoff.
+호스트 앱 전달용 5분 만료 일회용 `sessionCode`를 반환합니다.
 
-### Authenticate with HumanID Proof + Live Selfie
+### HumanID 증명 + 실시간 셀카로 인증
 
 ```http
 POST https://api.verifik.co/v2/app-logins/human-id
@@ -215,21 +218,21 @@ Content-Type: application/json
 {
   "projectId": "YOUR_SMARTACCESS_PROJECT_ID",
   "faceBase64": "<BASE64_SELFIE_IMAGE>",
-  "identifier": "user@example.com"
+  "identifier": "alex@example.com"
 }
 ```
 
-For zero-storage (`storage: "none"`) flows with `allowDirectHumanIdInput: true`, supply `humanId` or `qrImageBase64` (or `sessionCode` from `/human-id/session`) instead of `identifier`.
+`allowDirectHumanIdInput: true`가 설정된 무저장(`storage: "none"`) 플로우에서는 `identifier` 대신 `humanId` 또는 `qrImageBase64`(또는 `/human-id/session`에서 받은 `sessionCode`)를 전달하세요.
 
 ---
 
-## 5. Verify an Active AppLogin Session
+## 5. 활성 AppLogin 세션 검증
 
-Always verify the returned `token` on your backend before granting user access:
+사용자에게 접근 권한을 부여하기 전에 항상 백엔드에서 반환된 `token`을 검증하세요.
 
 ```bash
 curl -X GET "https://api.verifik.co/v2/app-logins/session" \
   -H "Authorization: Bearer <APP_LOGIN_TOKEN>"
 ```
 
-Returns the full `AppLogin` record, provenance (`sourceType`, `sourceProject`, `appRegistration`), and linked validation details. Tokens with `stepUpPending: true` (`status: "pending_biometric"`) are rejected with `403:biometric_step_up_required` until biometric step-up completes.
+전체 `AppLogin` 레코드, 출처 정보(`sourceType`, `sourceProject`, `appRegistration`) 및 연결된 검증 세부 정보를 반환합니다. `stepUpPending: true`(`status: "pending_biometric"`)인 토큰은 생체인식 Step-Up이 완료될 때까지 `403:biometric_step_up_required`로 거부됩니다.

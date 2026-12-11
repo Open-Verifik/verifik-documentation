@@ -1,38 +1,38 @@
 ---
 id: bot-protection-and-attack-mode
-title: Bot & Fraud Protection & Attack Mode
-description: Configure SmartAccess 6-policy bot/fraud shield, persistent device blocklist, and One-Click Attack Mode
+title: Protection anti-bots/fraude et Mode Attaque
+description: Configurez le bouclier anti-bots et anti-fraude à 6 politiques de SmartAccess, la liste noire persistante d'appareils et le Mode Attaque en un clic
 slug: /access/bot-protection-and-attack-mode
 ---
 
-# Bot & Fraud Protection & Attack Mode
+# Protection anti-bots/fraude et Mode Attaque
 
-SmartAccess Phase 2 includes a configurable **6-Policy Auth Risk Shield**, persistent **Device Fingerprinting & Blocklist**, and **One-Click Attack Mode** to protect login, OTP, and magic-link endpoints against automated abuse and account takeover.
+SmartAccess Phase 2 intègre un **bouclier de risque d'authentification à 6 politiques**, une **prise d'empreinte et liste noire persistante d'appareils**, ainsi qu'un **Mode Attaque en un clic** pour protéger les endpoints de connexion, d'OTP et de liens magiques contre les abus automatisés et les prises de contrôle de comptes.
 
 ---
 
-## 1. The 6 Security Policies
+## 1. Les 6 politiques de sécurité
 
-Each policy can be independently set to `"off"`, `"log"`, `"challenge"`, `"verify"` (step-up), or `"block"`:
+Chaque politique peut être configurée indépendamment sur `"off"`, `"log"`, `"challenge"`, `"verify"` (step-up) ou `"block"` :
 
-| Policy | Key | Default Trigger |
+| Politique | Clé | Déclencheur par défaut |
 | --- | --- | --- |
-| **Bot Detection** | `policies.botDetection` | Normalized automation score `>= 0.8` (headless/WebDriver/software rasterizer/UA/telemetry signals) |
-| **Credential Stuffing** | `policies.credentialStuffing` | `>= 10` distinct accounts attempted from the same IP or device within `15` minutes |
-| **Brute Force Lockout** | `policies.bruteForce` | `>= 5` consecutive failed attempts → progressive lockouts (`15m → 1h → 24h`) + `auth.account_locked` signed webhook |
-| **Disposable Email Blocking** | `policies.disposableEmail` | Blocks burner / temporary email domains (e.g., `mailinator.com`, `yopmail.com`, `10minutemail.com`) |
-| **Risky Network Detection** | `policies.riskyNetwork` | Detects Tor exit nodes, VPNs, proxies, and cloud datacenter ASNs |
-| **Impossible Travel** | `policies.impossibleTravel` | Flags logins `> 500 km` from the user's last known device location at `> 1,000 km/h` |
+| **Détection de bots** | `policies.botDetection` | Score d'automatisation normalisé `>= 0.8` (signaux headless/WebDriver/rastériseur logiciel/UA/télémétrie) |
+| **Credential Stuffing** | `policies.credentialStuffing` | `>= 10` comptes distincts ciblés depuis la même IP ou le même appareil en `15` minutes |
+| **Verrouillage force brute** | `policies.bruteForce` | `>= 5` tentatives échouées consécutives → verrouillages progressifs (`15m → 1h → 24h`) + webhook signé `auth.account_locked` |
+| **Blocage des e-mails jetables** | `policies.disposableEmail` | Bloque les domaines de messagerie temporaires (par ex. `mailinator.com`, `yopmail.com`, `10minutemail.com`) |
+| **Détection de réseaux à risque** | `policies.riskyNetwork` | Détecte les nœuds de sortie Tor, VPN, proxys et ASN de datacenters cloud |
+| **Déplacement impossible** | `policies.impossibleTravel` | Signale les connexions à `> 500 km` de la dernière localisation connue de l'appareil à `> 1 000 km/h` |
 
 ---
 
-## 2. One-Click Attack Mode
+## 2. Mode Attaque en un clic
 
-Activate Attack Mode during an active credential-stuffing or OTP-pumping incident for **`1h`**, **`6h`**, or **`24h`** (auto-expires automatically):
+Activez le Mode Attaque lors d'une vague de credential stuffing ou d'OTP pumping pendant **`1h`**, **`6h`** ou **`24h`** (expiration automatique) :
 
-- Requires **Passkeys / Biometrics / HumanID** (rejects OTP & magic-link requests with `403:attack_mode_active`)
-- Pauses new sign-ups (`pauseNewSignups: true`)
-- Blocks risky networks (`blockRiskyNetworks: true`)
+- Exige **Passkeys / Biométrie / HumanID** (rejette les requêtes OTP et liens magiques avec `403:attack_mode_active`)
+- Met en pause les nouvelles inscriptions (`pauseNewSignups: true`)
+- Bloque les réseaux à risque (`blockRiskyNetworks: true`)
 
 ```http
 POST https://api.verifik.co/v3/auth/protection/:projectFlowId/attack-mode
@@ -49,16 +49,16 @@ Content-Type: application/json
 
 ---
 
-## 3. Operator Protection & Device Blocklist API
+## 3. API opérateur de protection et liste noire d'appareils
 
-| Endpoint | Method | Description |
+| Endpoint | Méthode | Description |
 | --- | --- | --- |
-| `/v3/auth/protection/:projectFlowId` | `GET` | Fetch current 6-policy config, Attack Mode state, and 24h stats |
-| `/v3/auth/protection/:projectFlowId` | `PUT` | Update any subset of the 6 policies or thresholds |
-| `/v3/auth/protection/:projectFlowId/attack-mode` | `POST` | Enable (`durationHours: 1 \| 6 \| 24`) or disable Attack Mode |
-| `/v3/auth/protection/:projectFlowId/devices` | `GET` | List tracked `AuthDevice` fingerprints (`?status=blocked`, `?duplicatedOnly=true`) |
-| `/v3/auth/protection/:projectFlowId/devices/:deviceId/block` | `POST` | Block a device fingerprint (`403:device_blocked` on future attempts) |
-| `/v3/auth/protection/:projectFlowId/devices/:deviceId/unblock` | `POST` | Restore a blocked device to `trusted` |
-| `/v3/auth/protection/:projectFlowId/events` | `GET` | Paginated `AuthRiskEvent` audit log (`?decision=block\|challenge\|verify\|log`) |
+| `/v3/auth/protection/:projectFlowId` | `GET` | Récupère la configuration des 6 politiques, l'état du Mode Attaque et les statistiques sur 24 h |
+| `/v3/auth/protection/:projectFlowId` | `PUT` | Met à jour n'importe quel sous-ensemble des 6 politiques ou seuils |
+| `/v3/auth/protection/:projectFlowId/attack-mode` | `POST` | Active (`durationHours: 1 \| 6 \| 24`) ou désactive le Mode Attaque |
+| `/v3/auth/protection/:projectFlowId/devices` | `GET` | Liste les empreintes `AuthDevice` suivies (`?status=blocked`, `?duplicatedOnly=true`) |
+| `/v3/auth/protection/:projectFlowId/devices/:deviceId/block` | `POST` | Bloque une empreinte d'appareil (`403:device_blocked` aux prochaines tentatives) |
+| `/v3/auth/protection/:projectFlowId/devices/:deviceId/unblock` | `POST` | Rétablit un appareil bloqué au statut `trusted` |
+| `/v3/auth/protection/:projectFlowId/events` | `GET` | Journal d'audit paginé `AuthRiskEvent` (`?decision=block\|challenge\|verify\|log`) |
 
-Every newly seen user device emits a signed **`auth.new_device`** webhook and automatically flags `duplicatedDevice: true` when multiple accounts share the same device fingerprint.
+Tout nouvel appareil utilisateur émet un webhook signé **`auth.new_device`** et renseigne automatiquement `duplicatedDevice: true` lorsque plusieurs comptes partagent la même empreinte d'appareil.

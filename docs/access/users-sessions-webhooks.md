@@ -1,13 +1,13 @@
 ---
 id: users-sessions-webhooks
 title: Auth Users, Sessions & Signed Webhooks
-description: Manage unified SmartAccess end-user identities, server-side sessions, GDPR erasure, and HMAC-SHA256 signed auth.* webhooks
+description: Manage unified SmartAccess end-user identities, server-side and self-service AuthSessions, end-user token boundary scoping, GDPR erasure, and HMAC-SHA256 signed auth.* webhooks
 slug: /access/users-sessions-webhooks
 ---
 
 # Auth Users, Sessions & Signed Webhooks
 
-SmartAccess maintains a unified, per-project **`AuthUser`** directory, server-side **`AuthSession`** lifecycle tracking, and **HMAC-SHA256 signed `auth.*` webhooks** for real-time backend synchronization.
+SmartAccess maintains a unified, per-project **`AuthUser`** directory, server-side **`AuthSession`** lifecycle tracking (with both operator management and end-user self-service), strict **end-user token boundary isolation**, and **HMAC-SHA256 signed `auth.*` webhooks** for real-time backend synchronization.
 
 ---
 
@@ -39,13 +39,17 @@ Configure per-project session policies on `ProjectFlow.sessionSettings`:
 | `maxActiveSessions` | `10` | `1`–`100` | Maximum concurrent active sessions per user (oldest evicted automatically) |
 | `singleSessionOnly` | `false` | boolean | Revokes all existing sessions whenever the user signs in on a new device |
 
-### Session Management Endpoints
+### Session Management Endpoints (Operator & End-User Self-Service)
 
-| Endpoint | Method | Description |
-| --- | --- | --- |
-| `/v3/auth/sessions` | `GET` | List sessions (`project`, `authUser`, `status=active\|revoked\|expired\|all`, `page`, `perPage`) |
-| `/v3/auth/sessions/:id/revoke` | `POST` | Immediately revoke a single session (`{ "reason": "admin_revoked" }`) |
-| `/v3/auth/sessions/revoke-all` | `POST` | Bulk revoke active sessions for `{ "authUser": "..." }` or `{ "project": "..." }` |
+| Endpoint | Method | Auth | Description |
+| --- | --- | --- | --- |
+| `/v3/auth/sessions` | `GET` | Operator JWT or End-user JWT | List sessions (`status=active\|revoked\|expired\|all`, `page`, `perPage`). Operator tokens may filter by `project` / `authUser`; end-user tokens are strictly pinned to their own `{ authUser, project }` and return `isCurrent: true` on the active session |
+| `/v3/auth/sessions/:id/revoke` | `POST` | Operator JWT or End-user JWT | Immediately revoke a single session (`{ "reason": "user_revoked" }`). End-user calls fail closed (`404:not_found`) for sessions belonging to any other user or project |
+| `/v3/auth/sessions/revoke-all` | `POST` | Operator JWT or End-user JWT | Bulk revoke active sessions. Operators pass `{ "authUser": "..." }` or `{ "project": "..." }`; end users revoke only their own active sessions and can keep the caller session active with `{ "excludeCurrent": true }` (default `true`, optional `excludeSessionId`). Self-service calls may require `stepUpProof` / `x-step-up-proof` (`403:step_up_required` with `action_type: "account.sessions.revoke_all"`, `409:step_up_proof_replayed`, `401:session_invalid`) |
+
+### End-User Self-Service Portal & Token Boundary
+
+End users can inspect active sessions, manage passkeys, and configure TOTP MFA in the hosted `/account/security` portal or via self-service `/v3/auth/sessions*` and `/v3/auth/passkeys*` APIs (isolated by an explicit default-deny end-user route allowlist). When a mutation returns `403:step_up_required` (`action_type`: `account.sessions.revoke_all`, `account.passkey.register`, `account.passkey.delete`), clients initiate verification via `POST /v3/auth/step-up/self` and retry with `x-step-up-proof` or `stepUpProof` (with single-proof `register/options` + `register/verify` binding and `409:last_factor_cannot_be_removed` protection). See **[Hosted Security Portal & Self-Service APIs](/access/security-portal)** for self-service endpoints, tenant/subject pinning, and the full end-user token boundary allowlist.
 
 ---
 
@@ -74,6 +78,9 @@ When your SmartAccess `ProjectFlow` links a Webhook and has a signing secret con
 | `auth.passkey.revoked` | Passkey credential revoked by user or operator |
 | `auth.mfa.enrolled` | End user confirmed TOTP authenticator enrollment |
 | `auth.mfa.reset` | Operator reset a user's MFA factors |
+| `auth.account_locked` | Risk shield or OTP lockout temporarily locked an account |
+| `auth.new_device` | Login detected from a previously unseen device fingerprint |
+| `auth.step_up_completed` | End user completed an action-bound Step-Up challenge (includes `sandbox: true \| false`) |
 | `auth.webhook.test` | Operator triggered a test webhook delivery |
 
 ### Request Headers & Payload Envelope
@@ -99,7 +106,7 @@ X-Verifik-Signature: t=1796070000,v1=9e8f...64_hex_chars...
   "data": {
     "authUserId": "USER_ID",
     "sessionId": "SESSION_ID",
-    "email": "user@example.com",
+    "email": "alex@example.com",
     "method": "magicLink",
     "amr": ["ema", "mlk"],
     "acr": "aal1",

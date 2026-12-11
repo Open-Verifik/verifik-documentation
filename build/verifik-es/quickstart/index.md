@@ -9,7 +9,7 @@ Haz tu primera llamada a la API de Verifik: crea una cuenta, obtén un token, pr
 
 ## 1. Crea una cuenta y obtén tu llave de API {#create-account}
 
-[Crea una cuenta gratuita de Verifik](https://access.verifik.co/sign-up/6332941ccde4f719d9c00f9e). Las cuentas nuevas reciben **$10 de crédito de bienvenida** y la mayoría de las APIs no consumen crédito en modo sandbox (consulta los [precios](https://verifik.co/precios/)). Administras la cuenta desde el panel en [app.verifik.co](https://app.verifik.co/).
+[Crea una cuenta gratuita de Verifik](https://access.verifik.co/verify/6332941ccde4f719d9c00f9e). Las cuentas nuevas reciben **$10 de crédito de bienvenida** y la mayoría de las APIs no consumen crédito en modo sandbox (consulta los [precios](https://verifik.co/precios/)). Administras la cuenta desde el panel en [app.verifik.co](https://app.verifik.co/).
 
 Tu llave de API es un token bearer (JWT). Solicita un código de un solo uso por correo y confírmalo para recibir el token. Ambas llamadas están documentadas en [Acceso con API Key vía Email](./autenticacion/api-key-acceso-por-email.mdx); también existe la [versión por teléfono](./autenticacion/api-key-acceso-por-telefono.mdx).
 

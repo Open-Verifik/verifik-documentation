@@ -470,33 +470,87 @@ const sidebars = {
 					},
 					{
 						"type": "doc",
+						"id": "access/console-setup-and-playground",
+						"label": "콘솔 설정 마법사 및 플레이그라운드"
+					},
+					{
+						"type": "category",
+						"label": "SDK",
+						"collapsible": true,
+						"collapsed": false,
+						"link": {
+							"type": "doc",
+							"id": "access/sdks/index"
+						},
+						"items": [
+							{
+								"type": "doc",
+								"id": "access/sdks/core",
+								"label": "Core SDK (@verifik/access)"
+							},
+							{
+								"type": "doc",
+								"id": "access/sdks/react",
+								"label": "React SDK (@verifik/access-react)"
+							},
+							{
+								"type": "doc",
+								"id": "access/sdks/nextjs",
+								"label": "Next.js SDK (@verifik/access-nextjs)"
+							},
+							{
+								"type": "doc",
+								"id": "access/sdks/angular",
+								"label": "Angular SDK (@verifik/access-angular)"
+							}
+						]
+					},
+					{
+						"type": "doc",
 						"id": "access/oidc-and-jwks",
-						"label": "OAuth 2.0 / OIDC & ES256 JWKS"
+						"label": "OAuth 2.0 / OIDC 및 ES256 JWKS"
 					},
 					{
 						"type": "doc",
 						"id": "access/passkeys-magic-links-mfa",
-						"label": "Passkeys, Magic Links & TOTP MFA"
+						"label": "패스키, 매직 링크 및 TOTP MFA"
+					},
+					{
+						"type": "doc",
+						"id": "access/security-portal",
+						"label": "호스팅 보안 포털 및 셀프 서비스 API"
 					},
 					{
 						"type": "doc",
 						"id": "access/users-sessions-webhooks",
-						"label": "Auth Users, Sessions & Signed Webhooks"
+						"label": "인증 사용자, 세션 및 서명된 웹훅"
 					},
 					{
 						"type": "doc",
 						"id": "access/bot-protection-and-attack-mode",
-						"label": "Bot & Fraud Protection & Attack Mode"
+						"label": "봇·부정행위 방지 및 공격 모드"
 					},
 					{
-						"type": "doc",
-						"id": "access/step-up-authentication",
-						"label": "GA Step-Up Authentication API"
+						"type": "category",
+						"label": "Step-Up 인증",
+						"collapsible": true,
+						"collapsed": false,
+						"link": {
+							"type": "doc",
+							"id": "access/step-up-authentication"
+						},
+						"items": [
+							{
+								"type": "doc",
+								"id": "access/step-up-methods",
+								"label": "Step-Up 인증 수단"
+							}
+						]
 					},
 					{
 						"type": "doc",
 						"id": "access/usage-mau-and-sandbox",
-						"label": "MAU Metering & Zero-Cost Sandbox Mode"
+						"label": "MAU 과금 측정 및 샌드박스 모드"
 					}
 				]
 			},

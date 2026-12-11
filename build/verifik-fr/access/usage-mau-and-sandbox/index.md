@@ -1,26 +1,26 @@
-# MAU Metering & Sandbox Mode
+# Comptage MAU et Mode Sandbox
 
-> Track deduplicated Monthly Active Users (MAU), biometric/step-up add-on usage, and how sandbox mode works on api.verifik.co
+> Suivez les utilisateurs actifs mensuels (MAU) dédupliqués, la consommation biométrique/step-up et le fonctionnement du mode sandbox sur api.verifik.co
 > Canonical docs: https://docs.verifik.co/verifik-fr/access/usage-mau-and-sandbox/
 
-SmartAccess meters usage using a scalable, deduplicated **Monthly Active User (MAU)** engine keyed by `AuthUser._id` per UTC month (`YYYY-MM`). Section 2 explains what sandbox mode does, and does not do, on `https://api.verifik.co`.
+SmartAccess mesure l'utilisation via un moteur évolutif d'**utilisateurs actifs mensuels (MAU)** dédupliqués par `AuthUser._id` et par mois UTC (`YYYY-MM`). La section 2 explique précisément ce que fait — et ne fait pas — le mode sandbox sur `https://api.verifik.co`.
 
 ---
 
-## 1. Deduplicated MAU Metering
+## 1. Comptage MAU dédupliqué
 
-- **Zero double-counting:** Whether an end user signs in via Email OTP, Phone OTP, Magic Link, FIDO2 Passkey, OIDC, Face Liveness, or Zero-Knowledge HumanID in the same billing month, they are counted as **1 unique MAU** (`AuthActiveUserPeriod`).
-- **Returning MAU tracking:** SmartAccess separately tracks **Returning MAU** (users who return on a later UTC calendar day after account creation) alongside total unique MAU.
-- **Biometric & Step-Up add-on counters:** Face Liveness / HumanID authentications and GA Step-Up proofs are metered transparently in `live.biometricAddOnUses` and `live.stepUpCompleted`.
+- **Aucun double comptage :** Qu'un utilisateur final se connecte par OTP e-mail, OTP téléphone, lien magique, Passkey FIDO2, OIDC, vivacité faciale ou HumanID Zero-Knowledge au cours du même mois de facturation, il est comptabilisé comme **1 MAU unique** (`AuthActiveUserPeriod`).
+- **Suivi des MAU récurrents :** SmartAccess mesure séparément les **Returning MAU** (utilisateurs qui reviennent un jour calendaire UTC ultérieur après la création du compte) en plus du total de MAU uniques.
+- **Compteurs additionnels biométrie et Step-Up :** Les authentifications par vivacité faciale / HumanID et les preuves Step-Up GA sont mesurées en toute transparence dans `live.biometricAddOnUses` et `live.stepUpCompleted`.
 
-### Retrieve Usage Summary
+### Récupérer le résumé d'utilisation
 
 ```http
 GET https://api.verifik.co/v3/auth/usage?project=YOUR_PROJECT_ID&period=2026-11
 Authorization: Bearer <OPERATOR_JWT>
 ```
 
-**Response:**
+**Réponse :**
 
 ```json
 {
@@ -57,17 +57,19 @@ Authorization: Bearer <OPERATOR_JWT>
 
 ---
 
-## 2. Sandbox mode
+## 2. Mode Sandbox
 
-### SmartAccess logins
+### Connexions SmartAccess et projets de démonstration (`project.demoMode`)
 
-On `https://api.verifik.co`, SmartAccess logins and Step-Up proofs always deliver real codes and links and count toward live MAU. The SmartAccess sandbox toggle (`POST /v3/auth/usage/sandbox-mode`) is not available on the public API: it returns `403 sandbox_mode_not_available_in_production`. Expect the `sandbox.*` counters in the usage response above to stay at `0`.
+Sur `https://api.verifik.co`, les connexions SmartAccess et les preuves Step-Up délivrent toujours de véritables codes et liens et comptent dans les MAU en direct. L'interrupteur sandbox SmartAccess (`POST /v3/auth/usage/sandbox-mode`) n'est pas disponible sur l'API publique : il renvoie `403 sandbox_mode_not_available_in_production`. Attendez-vous à ce que les compteurs `sandbox.*` de la réponse ci-dessus restent à `0`.
 
-### Verification APIs
+> **Projets démo et preuves Step-Up `sandbox: true` :** Les projets configurés avec `project.demoMode: true` en production émettent **`sandbox: true`** sur les défis Step-Up, les JWT de preuve, les réponses `verify` et les webhooks `auth.step_up_completed`, et **ignorent la correspondance faciale en direct et les contrôles de fraîcheur KYC**. Les backends de production doivent imposer **`sandbox !== true`** (via la valeur par défaut `allowSandbox: false` dans `@verifik/access` et `@verifik/access-nextjs`) afin de ne jamais accepter de preuves démo/sandbox pour des actions réelles en production.
 
-To test verification APIs without spending credits, put your account in **sandbox mode** on `https://api.verifik.co`. There is no separate host.
+### API de vérification
 
-- Sandbox mode is the `sandboxMode` flag in your account settings (`/v2/client-settings`). Only the account owner or a team member allowed to manage API keys can change it. Your existing token follows the flag on the next request.
-- While it is on, endpoints with sandbox support return synthetic data instead of querying the official source, and **no credits are deducted**. OCR Scan Studio, Scan Pro and Scan Agent are the exception and are billed normally.
-- Test document numbers: `10000001` to `10000010` return fixed synthetic people (for example `10000001` is MARIA ELENA LOPEZ GARCIA on the Colombia cédula endpoint). `90040401` returns `404 Record not found.` and `90050001` returns `500 Server error.`. Some endpoints list their own test values on their page.
-- Turn sandbox mode off before going live. Live requests query the official sources and are billed.
+Pour tester les API de vérification sans consommer de crédits, passez votre compte en **mode sandbox** sur `https://api.verifik.co`. Il n'existe pas d'hôte distinct.
+
+- Le mode sandbox correspond au drapeau `sandboxMode` dans les paramètres de votre compte (`/v2/client-settings`). Seul le propriétaire du compte ou un membre autorisé à gérer les clés API peut le modifier. Votre jeton existant suit cet état dès la requête suivante.
+- Lorsqu'il est activé, les endpoints compatibles sandbox renvoient des données synthétiques au lieu d'interroger la source officielle, et **aucun crédit n'est déduit**. OCR Scan Studio, Scan Pro et Scan Agent font exception et restent facturés normalement.
+- Numéros de documents de test : `10000001` à `10000010` renvoient des personnes synthétiques fixes (par exemple `10000001` correspond à MARIA ELENA LOPEZ GARCIA sur l'endpoint cédula Colombie). `90040401` renvoie `404 Record not found.` et `90050001` renvoie `500 Server error.`. Certains endpoints indiquent leurs propres valeurs de test sur leur page dédiée.
+- Désactivez le mode sandbox avant la mise en production. Les requêtes en direct interrogent les sources officielles et sont facturées.

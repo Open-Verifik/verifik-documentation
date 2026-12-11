@@ -1,26 +1,26 @@
 # OAuth 2.0 / OIDC & ES256 JWKS
 
-> Integrate SmartAccess as a standards-compliant OpenID Connect Provider with ES256 asymmetric JWT signing, PKCE S256, and refresh token rotation
+> ES256 非対称 JWT 署名、PKCE S256、リフレッシュトークンローテーションに対応した標準準拠の OpenID Connect プロバイダーとして SmartAccess を統合します
 > Canonical docs: https://docs.verifik.co/verifik-ja/access/oidc-and-jwks/
 
-SmartAccess functions as a standards-compliant **OAuth 2.0 / OpenID Connect (OIDC) Provider**, enabling any web, mobile, or backend application (NextAuth, Auth.js, Auth0/Okta federation, Passport, Spring Security, or custom clients) to authenticate users with Verifik and verify asymmetric **ES256** (`P-256`) ID tokens offline via JWKS.
+SmartAccess は標準準拠の **OAuth 2.0 / OpenID Connect (OIDC) プロバイダー** として機能します。あらゆる Web・モバイル・バックエンドアプリケーション（NextAuth、Auth.js、Auth0/Okta フェデレーション、Passport、Spring Security、またはカスタムクライアント）で Verifik によるユーザー認証を行い、JWKS を通じて非対称 **ES256** (`P-256`) ID トークンをオフラインで検証できます。
 
 ---
 
-## Discovery & Public Keys (JWKS)
+## ディスカバリと公開鍵 (JWKS)
 
-Every SmartAccess OIDC integration starts from the standard OpenID discovery document and rotating ES256 JSON Web Key Set:
+SmartAccess OIDC 統合はすべて、標準 OpenID ディスカバリドキュメントとローテーション対応の ES256 JSON Web Key Set (JWKS) から始まります。
 
-| Endpoint | Method | Description |
+| エンドポイント | メソッド | 説明 |
 | --- | --- | --- |
-| `/.well-known/openid-configuration` | `GET` | Standard OIDC discovery metadata (also available at `/v3/oidc/.well-known/openid-configuration`) |
-| `/.well-known/jwks.json` | `GET` | Public EC (`P-256`, `alg: "ES256"`) signing keys (also available at `/v3/oidc/.well-known/jwks.json`) |
+| `/.well-known/openid-configuration` | `GET` | 標準 OIDC ディスカバリメタデータ（`/v3/oidc/.well-known/openid-configuration` でも取得可能） |
+| `/.well-known/jwks.json` | `GET` | 公開 EC（`P-256`、`alg: "ES256"`）署名鍵（`/v3/oidc/.well-known/jwks.json` でも取得可能） |
 
 ```bash
 curl -s https://api.verifik.co/.well-known/openid-configuration | jq .
 ```
 
-### Verifying ID Tokens with JWKS (Node.js)
+### JWKS による ID トークン検証 (Node.js)
 
 ```js
 import { createRemoteJWKSet, jwtVerify } from "jose";
@@ -35,19 +35,19 @@ export async function verifySmartAccessIdToken(idToken, expectedClientId) {
   });
 
   // payload.sub -> AuthUser ID
-  // payload.amr -> e.g. ["ema", "otp"] or ["hwk", "uv"]
-  // payload.acr -> "aal1" or "aal2"
+  // payload.amr -> 例: ["ema", "otp"] または ["hwk", "uv"]
+  // payload.acr -> "aal1" または "aal2"
   return payload;
 }
 ```
 
 ---
 
-## Authorization Code Flow with PKCE (`S256`)
+## PKCE (`S256`) を用いた Authorization Code フロー
 
-PKCE (`code_challenge_method=S256`) is **enforced by default** (`requirePkce: true`) for both public SPAs/mobile apps and confidential server clients.
+パブリック SPA・モバイルアプリとコンフィデンシャルサーバークライアントの双方で、PKCE（`code_challenge_method=S256`）が **デフォルトで必須**（`requirePkce: true`）となっています。
 
-### 1. Redirect User to `/oauth2/authorize`
+### 1. ユーザーを `/oauth2/authorize` へリダイレクト
 
 ```http
 GET https://api.verifik.co/oauth2/authorize
@@ -61,7 +61,7 @@ GET https://api.verifik.co/oauth2/authorize
   &code_challenge_method=S256
 ```
 
-SmartAccess redirects the user to the hosted SmartAccess login UI (`access.verifik.co/sign-in/<projectId>?oidc_req=<requestId>`). After the user completes authentication (and any required TOTP MFA or biometric step-up), the login UI completes authorization via:
+SmartAccess はユーザーをホステッド SmartAccess ログイン UI（`access.verifik.co/sign-in/<projectId>?oidc_req=<requestId>`）へリダイレクトします。ユーザーが認証（および必要な場合は TOTP MFA や生体 Step-Up）を完了すると、ログイン UI は以下のエンドポイントで認可を完了します。
 
 ```http
 POST https://api.verifik.co/oauth2/authorize/complete
@@ -75,13 +75,13 @@ Content-Type: application/json
 }
 ```
 
-> If `mfaPolicy` is `"required"` or the user has enrolled TOTP MFA and has not yet completed the second factor (`mfaPending: true`), `/oauth2/authorize/complete` rejects with **`403` (`mfa_required`)** until TOTP verification upgrades the session to `acr: "aal2"`.
+> `mfaPolicy` が `"required"` の場合、またはユーザーがすでに TOTP MFA を登録済みでまだ第 2 要素を完了していない場合（`mfaPending: true`）、`/oauth2/authorize/complete` は TOTP 検証によってセッションが `acr: "aal2"` にアップグレードされるまで **`403` (`mfa_required`)** で拒否します。
 
-On success, the browser redirects back to `redirect_uri?code=&state=`.
+成功すると、ブラウザは `redirect_uri?code=&state=` へリダイレクトされます。
 
 ---
 
-### 2. Exchange Authorization Code for Tokens
+### 2. 認可コードをトークンと交換
 
 ```http
 POST https://api.verifik.co/oauth2/token
@@ -99,7 +99,7 @@ Content-Type: application/json
 }
 ```
 
-**Response:**
+**レスポンス:**
 
 ```json
 {
@@ -114,9 +114,9 @@ Content-Type: application/json
 
 ---
 
-### 3. Refresh Tokens & Reuse Detection
+### 3. リフレッシュトークンと再利用検知
 
-When `offline_access` is granted, exchange a refresh token for a fresh token pair:
+`offline_access` が付与されている場合、リフレッシュトークンを新しいトークンペアと交換できます。
 
 ```http
 POST https://api.verifik.co/oauth2/token
@@ -131,30 +131,30 @@ Content-Type: application/json
 }
 ```
 
-Every refresh call **rotates** the refresh token and marks the previous token consumed. If a previously rotated refresh token is replayed, SmartAccess automatically **revokes the entire refresh token family and associated `AuthSession`** to contain token theft.
+更新を呼び出すたびにリフレッシュトークンが **ローテーション** され、以前のトークンは使用済みになります。すでにローテーション済みのリフレッシュトークンが再利用（リプレイ）された場合、SmartAccess はトークン窃取を封じ込めるために **リフレッシュトークンファミリー全体と紐づく `AuthSession` を自動的に失効** させます。
 
 ---
 
-## Standard OIDC Supporting Endpoints
+## 標準 OIDC サポートエンドポイント
 
-| Endpoint | Method | Auth | Purpose |
+| エンドポイント | メソッド | 認証 | 用途 |
 | --- | --- | --- | --- |
-| `/oauth2/userinfo` | `GET`, `POST` | `Authorization: Bearer <access_token>` | Returns standard OIDC claims (`sub`, `email`, `email_verified`, `phone_number`, `phone_number_verified`, `name`) scoped to the token |
-| `/oauth2/introspect` | `POST` | Client credentials | RFC 7662 token introspection (`{ active, sub, scope, exp, sid, amr, acr }`) |
-| `/oauth2/revoke` | `POST` | Client credentials | RFC 7009 token revocation (revokes refresh token family and bound `AuthSession`) |
-| `/oauth2/logout` | `GET`, `POST` | `id_token_hint` + `post_logout_redirect_uri` | RP-Initiated Logout — revokes the `AuthSession` and redirects to a registered `postLogoutRedirectUris` entry |
+| `/oauth2/userinfo` | `GET`、`POST` | `Authorization: Bearer <access_token>` | トークンに付与されたスコープ内の標準 OIDC クレーム（`sub`、`email`、`email_verified`、`phone_number`、`phone_number_verified`、`name`）を返却します |
+| `/oauth2/introspect` | `POST` | クライアント認証情報 | RFC 7662 トークンイントロスペクション（`{ active, sub, scope, exp, sid, amr, acr }`） |
+| `/oauth2/revoke` | `POST` | クライアント認証情報 | RFC 7009 トークン失効（リフレッシュトークンファミリーおよび紐づく `AuthSession` を失効） |
+| `/oauth2/logout` | `GET`、`POST` | `id_token_hint` + `post_logout_redirect_uri` | RP-Initiated Logout — `AuthSession` を失効させ、登録済みの `postLogoutRedirectUris` へリダイレクトします |
 
-All `/oauth2/*` routes also have `/v3/oauth2/*` aliases.
+すべての `/oauth2/*` ルートには `/v3/oauth2/*` エイリアスも用意されています。
 
 ---
 
-## Operator OAuth Client & JWKS Management
+## オペレーター向け OAuth クライアント & JWKS 管理
 
-Manage per-project OIDC settings visually in the **SmartAccess Project Detail** page or programmatically using an operator JWT (`smartAccess:read` / `smartAccess:update`):
+**SmartAccess Project Detail** ページから視覚的に管理するか、オペレーター JWT（`smartAccess:read` / `smartAccess:update`）を使ってプロジェクト単位の OIDC 設定をプログラマブルに管理できます。
 
-| Endpoint | Method | Description |
+| エンドポイント | メソッド | 説明 |
 | --- | --- | --- |
-| `/v3/oidc/clients/:projectFlowId` | `GET` | Retrieve OIDC configuration (`clientId`, `redirectUris`, `postLogoutRedirectUris`, `allowedScopes`, `requirePkce`, discovery & JWKS URLs) |
-| `/v3/oidc/clients/:projectFlowId` | `PUT` | Enable/disable OIDC, update `redirectUris`, `postLogoutRedirectUris`, `allowedScopes`, `requirePkce`, `idTokenTtlSeconds`, `refreshTokenTtlSeconds` |
-| `/v3/oidc/clients/:projectFlowId/rotate-secret` | `POST` | Generate or rotate the confidential `client_secret` (returned once; stored SHA-256 hashed at rest) |
-| `/v3/oidc/jwks/rotate` | `POST` | Generate a new active ES256 signing key while keeping prior keys published in `/.well-known/jwks.json` during the overlap window |
+| `/v3/oidc/clients/:projectFlowId` | `GET` | OIDC 設定（`clientId`、`redirectUris`、`postLogoutRedirectUris`、`allowedScopes`、`requirePkce`、ディスカバリおよび JWKS URL）を取得 |
+| `/v3/oidc/clients/:projectFlowId` | `PUT` | OIDC の有効化/無効化、`redirectUris`、`postLogoutRedirectUris`、`allowedScopes`、`requirePkce`、`idTokenTtlSeconds`、`refreshTokenTtlSeconds` を更新 |
+| `/v3/oidc/clients/:projectFlowId/rotate-secret` | `POST` | コンフィデンシャル `client_secret` を生成またはローテーション（1 回のみ返却され、保存時は SHA-256 ハッシュ化） |
+| `/v3/oidc/jwks/rotate` | `POST` | 重複移行期間中も旧鍵を `/.well-known/jwks.json` に公開したまま新しいアクティブ ES256 署名鍵を生成 |

@@ -1,49 +1,52 @@
 ---
 id: access
 title: Access API
-description: Programmatic passwordless authentication using Email OTP, Phone OTP (SMS/WhatsApp), Face Liveness, and Zero-Knowledge HumanID
+description: メール OTP、電話 OTP（SMS/WhatsApp）、パスキー、マジックリンク、顔ライブネス、ゼロ知識 HumanID、コンソール DX ツール、公式 npm SDK によるプログラマブルなパスワードレス認証
 slug: /access
 ---
 
 # Access API
 
-The **Access API** exposes SmartAccess authentication programmatically so you can build custom login experiences or verify sessions issued by hosted SmartAccess flows.
+**Access API** は SmartAccess の認証機能をプログラマブルに提供します。カスタムログイン画面の構築、ホステッド SmartAccess フローで発行されたセッションの検証、依存関係ゼロの TypeScript およびフレームワーク SDK を用いた統合を行えます。
 
-## Base URL & Authentication
+## ベース URL と認証
 
-```
+```text
 https://api.verifik.co
 ```
 
-Public login-initiation and OTP/biometric validation endpoints operate on a **Project** and **ProjectFlow** (`type: "login"`) configured in [Verifik](https://ai.verifik.co/smart-access/projects). Protected endpoints (such as session verification and server-initiated step-up) require:
+公開ログイン開始エンドポイントおよび OTP・生体検証エンドポイントは、[Verifik SmartAccess](https://ai.verifik.co/smart-access/projects) で設定した **Project** と **ProjectFlow**（`type: "login"`）を対象に動作します。セッション検証、セルフサービスポータル API、サーバー主導の Step-Up などの保護されたエンドポイントには次のヘッダーが必要です。
 
-```
+```text
 Authorization: Bearer <your_token>
 ```
 
-## Quick Start Setup
+## クイックスタート設定 & コンソール DX
 
-You can configure your project visually in [ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects) or manage resources via API:
+[ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects) から 30 秒以内でプロジェクトを視覚的に設定できます（Step 0 での DPO 必須化なし、統合 **HumanAuthn** ログイントグル、ワンクリック `/smart-access-callback` テストコールバック、**インタラクティブ Step-Up プレイグラウンド**、**ログイン履歴インスペクタ**を搭載）。
 
-1. **Create a Project** — [Create Project](/resources/projects/projects-create)
-2. **Configure a Login Flow (`type: "login"`)** — [Update Project Flow](/resources/project-flows/project-flows-update)
-3. **Configure Webhooks** — [Webhook Integration](/resources/webhook-integration)
-4. **Explore App Logins** — [App Logins Overview](/resources/app-logins)
+- **[コンソール設定ウィザード & プレイグラウンド](/verifik-ja/access/console-setup-and-playground)** — 30 秒設定ウィザード、テストコールバック、Step-Up プレイグラウンド、`AppLogin` 履歴インスペクタの解説
+- **プロジェクト作成（API）** — [Create Project](/verifik-ja/resources/projects/projects-create)
+- **ログインフロー設定（`type: "login"`）** — [Update Project Flow](/verifik-ja/resources/project-flows/project-flows-update)
+- **Webhook 設定** — [Webhook Integration](/verifik-ja/resources/webhook-integration)
+- **App Login 概要** — [App Logins Overview](/verifik-ja/resources/app-logins)
 
-### Standards-Based Auth Guides (SmartAccess v3)
+### SmartAccess v3 ガイド & SDK
 
-- **[OAuth 2.0 / OIDC & ES256 JWKS](/access/oidc-and-jwks)** — Authorization Code + PKCE (`S256`), rotating ES256 JWKS, refresh token rotation with reuse detection, UserInfo, Revoke, Introspect, and RP-Initiated Logout.
-- **[Passkeys, Magic Links & TOTP MFA](/access/passkeys-magic-links-mfa)** — FIDO2/WebAuthn Passkeys, single-use same-browser Magic Links, and RFC 6238 Authenticator App MFA with 10 single-use recovery codes.
-- **[Auth Users, Sessions & Signed Webhooks](/access/users-sessions-webhooks)** — Unified `AuthUser` directory, GDPR erasure, server-side `AuthSession` policies, and HMAC-SHA256 signed `auth.*` webhooks (`X-Verifik-Signature`).
-- **[Bot & Fraud Protection & Attack Mode](/access/bot-protection-and-attack-mode)** — 6-policy auth risk shield, persistent device blocklist, and One-Click Attack Mode (`1h / 6h / 24h`).
-- **[GA Step-Up Authentication API](/access/step-up-authentication)** — Fail-closed action-bound challenges with ES256 JWKS Proof JWTs (`POST /v3/auth/step-up`).
-- **[MAU Metering & Sandbox Mode](/access/usage-mau-and-sandbox)** — Deduplicated monthly MAU tracking (`GET /v3/auth/usage`) and how sandbox mode works on `api.verifik.co`.
+- **[SmartAccess SDK (`/access/sdks`)](/verifik-ja/access/sdks)** — [`@verifik/access`](/verifik-ja/access/sdks/core)、[`@verifik/access-react`](/verifik-ja/access/sdks/react)、[`@verifik/access-nextjs`](/verifik-ja/access/sdks/nextjs)、[`@verifik/access-angular`](/verifik-ja/access/sdks/angular) 向けモジュラーガイド
+- **[OAuth 2.0 / OIDC & ES256 JWKS](/verifik-ja/access/oidc-and-jwks)** — Authorization Code + PKCE（`S256`）、ローテーション対応 ES256 JWKS、再利用検知付きリフレッシュトークンローテーション、UserInfo、Revoke、Introspect、RP-Initiated Logout
+- **[パスキー、マジックリンク & TOTP MFA](/verifik-ja/access/passkeys-magic-links-mfa)** — FIDO2/WebAuthn パスキー、同一ブラウザ限定使い捨てマジックリンク、RFC 6238 認証アプリ MFA
+- **[ホステッドセキュリティポータル & セルフサービス API](/verifik-ja/access/security-portal)** — ホステッド `/account/security` エンドユーザーポータル、セルフサービスパスキー & AuthSession、TOTP 管理、エンドユーザートークン境界分離
+- **[認証ユーザー、セッション & 署名付き Webhook](/verifik-ja/access/users-sessions-webhooks)** — 統合 `AuthUser` ディレクトリ、GDPR 消去、サーバー側 `AuthSession` ポリシー、HMAC-SHA256 署名付き `auth.*` Webhook（`X-Verifik-Signature`）
+- **[ボット・不正対策 & アタックモード](/verifik-ja/access/bot-protection-and-attack-mode)** — 6 ポリシー認証リスクシールド、永続デバイスブロックリスト、ワンクリックアタックモード（`1h / 6h / 24h`）
+- **[GA Step-Up 認証 API](/verifik-ja/access/step-up-authentication)** & **[Step-Up 検証方式](/verifik-ja/access/step-up-methods)** — 5 要素（`passkey`、`totp`、`face_liveness`、`human_id`、`kyc`）と ES256 JWKS Proof JWT を用いたフェイルクローズ型アクションバインドチャレンジ
+- **[MAU 計測 & サンドボックスモード](/verifik-ja/access/usage-mau-and-sandbox)** — 重複排除された月間 MAU 計測（`GET /v3/auth/usage`）および `api.verifik.co` でのサンドボックスモードの仕様
 
 ---
 
-## Response Envelope & Error Semantics
+## レスポンス形式とエラー仕様
 
-Verifik API responses return a standard envelope containing `data`, `signature`, and `id`:
+Verifik API のレスポンスは `data`、`signature`、`id` を含む標準エンベロープ形式で返却されます。
 
 ```json
 {
@@ -56,22 +59,22 @@ Verifik API responses return a standard envelope containing `data`, `signature`,
 }
 ```
 
-### Rate Limits & Brute-Force Protection
+### レート制限とブルートフォース対策
 
-Public authentication endpoints enforce sliding-window rate limits and OTP attempt lockouts:
+公開認証エンドポイントではスライディングウィンドウ方式のレート制限および OTP 試行ロックアウトが適用されます。
 
-- **HTTP `403` (`otp_does_not_match`)**: Invalid OTP code submitted (attempts 1–4).
-- **HTTP `429` (`Too many requests. Try again later.`)**: Validation record locked (`status: "failed"`) and identifier locked for 1 hour after 5 consecutive incorrect OTP attempts.
-- **HTTP `429` (`otp_resend_cooldown`)**: Email OTP resend requested before the 60-second cooldown elapses.
-- **HTTP `429` (`RATE_LIMIT_EXCEEDED`)**: Request rate threshold exceeded; check the `Retry-After` response header.
+- **HTTP `403` (`otp_does_not_match`)**: 無効な OTP コードの送信（1〜4 回目の試行）
+- **HTTP `429` (`Too many requests. Try again later.`)**: 5 回連続で誤った OTP を送信すると検証レコードがロック（`status: "failed"`）され、該当識別子が 1 時間ロックされます。
+- **HTTP `429` (`otp_resend_cooldown`)**: 60 秒のクールダウン経過前にメール OTP の再送を要求した場合
+- **HTTP `429` (`RATE_LIMIT_EXCEEDED`)**: リクエストレート上限超過 — `Retry-After` レスポンスヘッダーを確認してください。
 
 ---
 
-## 1. Email OTP Authentication
+## 1. メール OTP 認証
 
-Full step-by-step tutorial: [Email Access Example](/resources/email-access-example).
+詳細なステップバイステップチュートリアル: [Email Access Example](/verifik-ja/resources/email-access-example)。
 
-### Send Email OTP
+### メール OTP の送信
 
 ```http
 POST https://api.verifik.co/v2/email-validations
@@ -82,14 +85,14 @@ Content-Type: application/json
 {
   "project": "YOUR_PROJECT_ID",
   "projectFlow": "YOUR_PROJECT_FLOW_ID",
-  "email": "user@example.com",
+  "email": "alex@example.com",
   "type": "login",
   "validationMethod": "verificationCode",
   "language": "en"
 }
 ```
 
-### Validate Email OTP
+### メール OTP の検証
 
 ```http
 POST https://api.verifik.co/v2/email-validations/validate
@@ -100,18 +103,18 @@ Content-Type: application/json
 {
   "project": "YOUR_PROJECT_ID",
   "projectFlow": "YOUR_PROJECT_FLOW_ID",
-  "email": "user@example.com",
+  "email": "alex@example.com",
   "otp": "123456"
 }
 ```
 
-On success, `data` returns `{ emailValidation, appLogin, token, showFaceLivenessRecommendation }`. If `requireBiometricStepUp` is enabled on the flow, `data.stepUpRequired` is `true` and `data.token` is scoped exclusively to completing biometric step-up via `POST /v2/biometric-validations/app-login`.
+成功時、`data` には `{ emailValidation, appLogin, token, showFaceLivenessRecommendation }` が返却されます。フローで `requireBiometricStepUp` が有効な場合、`data.stepUpRequired` は `true` となり、`data.token` は `POST /v2/biometric-validations/app-login` による生体 Step-Up 完了専用にスコープが限定されます。
 
 ---
 
-## 2. Phone OTP Authentication (SMS & WhatsApp)
+## 2. 電話 OTP 認証（SMS & WhatsApp）
 
-### Send Phone OTP
+### 電話 OTP の送信
 
 ```http
 POST https://api.verifik.co/v2/phone-validations
@@ -122,8 +125,8 @@ Content-Type: application/json
 {
   "project": "YOUR_PROJECT_ID",
   "projectFlow": "YOUR_PROJECT_FLOW_ID",
-  "countryCode": "+57",
-  "phone": "3001234567",
+  "countryCode": "+1",
+  "phone": "5550100",
   "type": "login",
   "validationMethod": "verificationCode",
   "phoneGateway": "whatsapp",
@@ -131,9 +134,9 @@ Content-Type: application/json
 }
 ```
 
-`phoneGateway` accepts `"sms"`, `"whatsapp"`, or `"both"` (depending on your project flow configuration).
+`phoneGateway` にはプロジェクトフローの設定に応じて `"sms"`、`"whatsapp"`、または `"both"` を指定できます。
 
-### Validate Phone OTP
+### 電話 OTP の検証
 
 ```http
 POST https://api.verifik.co/v2/phone-validations/validate
@@ -144,22 +147,22 @@ Content-Type: application/json
 {
   "project": "YOUR_PROJECT_ID",
   "projectFlow": "YOUR_PROJECT_FLOW_ID",
-  "countryCode": "+57",
-  "phone": "3001234567",
+  "countryCode": "+1",
+  "phone": "5550100",
   "otp": "123456"
 }
 ```
 
 ---
 
-## 3. Biometric Face Liveness Authentication
+## 3. 生体顔ライブネス認証
 
-Face Liveness login performs passive liveness detection and 1:N facial recognition across the project's linked collections.
+顔ライブネスログインは、パッシブライブネス検知とプロジェクトに紐づくコレクション全体での 1:N 顔認識を実行します。
 
-### Step 1: Create Liveness Session
+### ステップ 1: ライブネスセッションの作成
 
-- **Standalone biometric login (public):** `POST https://api.verifik.co/v2/biometric-validations`
-- **Biometric step-up after OTP (requires step-up/login JWT):** `POST https://api.verifik.co/v2/biometric-validations/app-login` — [Create App Login Biometric Validation](/resources/create-an-app-login-biometric-validation)
+- **単体生体ログイン（公開）:** `POST https://api.verifik.co/v2/biometric-validations`
+- **OTP 後の生体 Step-Up（step-up/login JWT 必須）:** `POST https://api.verifik.co/v2/biometric-validations/app-login` — [Create App Login Biometric Validation](/verifik-ja/resources/create-an-app-login-biometric-validation)
 
 ```json
 {
@@ -169,11 +172,11 @@ Face Liveness login performs passive liveness detection and 1:N facial recogniti
 }
 ```
 
-Returns a short-lived liveness session `token` used in Step 2.
+ステップ 2 で使用する短命なライブネスセッション `token` を返却します。
 
-### Step 2: Validate Live Selfie
+### ステップ 2: ライブセルフィーの検証
 
-`POST https://api.verifik.co/v2/biometric-validations/validate` (with `Authorization: Bearer <liveness_session_token>`) — [Validate App Login Biometric Validation](/resources/validate-an-app-login-biometric-validation).
+`POST https://api.verifik.co/v2/biometric-validations/validate`（`Authorization: Bearer <liveness_session_token>` を指定） — [Validate App Login Biometric Validation](/verifik-ja/resources/validate-an-app-login-biometric-validation)。
 
 ```json
 {
@@ -184,11 +187,11 @@ Returns a short-lived liveness session `token` used in Step 2.
 
 ---
 
-## 4. Zero-Knowledge HumanID Login (1:1 Cryptographic Biometrics)
+## 4. ゼロ知識 HumanID ログイン（1:1 暗号化生体認証）
 
-When your SmartAccess flow links a **HumanAuthn** project, users can sign in with 1:1 biometric proof decryption without central biometric template storage.
+SmartAccess フローに **HumanAuthn** プロジェクトがリンクされている場合（または設定ウィザードで `loginSettings.allowDirectHumanIdInput` が有効な場合）、中央に生体テンプレートを保存せずに 1:1 の生体証明復号でサインインできます。
 
-### Optional Pre-Auth Session Bootstrap
+### 任意の事前認証セッションブートストラップ
 
 ```http
 POST https://api.verifik.co/v2/app-logins/human-id/session
@@ -198,13 +201,13 @@ Content-Type: application/json
 ```json
 {
   "projectId": "YOUR_SMARTACCESS_PROJECT_ID",
-  "identifier": "user@example.com"
+  "identifier": "alex@example.com"
 }
 ```
 
-Returns a single-use 5-minute `sessionCode` for host-app handoff.
+ホストアプリへの引き渡し用に 5 分間有効な使い捨て `sessionCode` を返却します。
 
-### Authenticate with HumanID Proof + Live Selfie
+### HumanID 証明 + ライブセルフィーによる認証
 
 ```http
 POST https://api.verifik.co/v2/app-logins/human-id
@@ -215,21 +218,21 @@ Content-Type: application/json
 {
   "projectId": "YOUR_SMARTACCESS_PROJECT_ID",
   "faceBase64": "<BASE64_SELFIE_IMAGE>",
-  "identifier": "user@example.com"
+  "identifier": "alex@example.com"
 }
 ```
 
-For zero-storage (`storage: "none"`) flows with `allowDirectHumanIdInput: true`, supply `humanId` or `qrImageBase64` (or `sessionCode` from `/human-id/session`) instead of `identifier`.
+`allowDirectHumanIdInput: true` が有効なゼロストレージ（`storage: "none"`）フローでは、`identifier` の代わりに `humanId` または `qrImageBase64`（あるいは `/human-id/session` で取得した `sessionCode`）を指定してください。
 
 ---
 
-## 5. Verify an Active AppLogin Session
+## 5. 有効な AppLogin セッションの検証
 
-Always verify the returned `token` on your backend before granting user access:
+ユーザーへアクセスを許可する前に、必ずバックエンド側で返却された `token` を検証してください。
 
 ```bash
 curl -X GET "https://api.verifik.co/v2/app-logins/session" \
   -H "Authorization: Bearer <APP_LOGIN_TOKEN>"
 ```
 
-Returns the full `AppLogin` record, provenance (`sourceType`, `sourceProject`, `appRegistration`), and linked validation details. Tokens with `stepUpPending: true` (`status: "pending_biometric"`) are rejected with `403:biometric_step_up_required` until biometric step-up completes.
+完全な `AppLogin` レコード、来歴情報（`sourceType`、`sourceProject`、`appRegistration`）、および紐づく検証詳細を返却します。`stepUpPending: true`（`status: "pending_biometric"`）のトークンは、生体 Step-Up が完了するまで `403:biometric_step_up_required` として拒否されます。

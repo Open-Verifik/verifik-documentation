@@ -824,7 +824,7 @@ function generateLlmsTxt(enIndex, sidebar, coverage) {
 		`- Install Verifik Agent Skills in Claude Code, Cursor, Codex, or Antigravity: [Agent Skills](${SITE}/ai/skills.md)`,
 		`- Search and test ${countryCount} country verification sources: [SmartCheck Coverage](${SITE}/smartcheck.md)`,
 		`- Launch hosted KYC onboarding: [SmartEnroll](${SITE}/smartenroll.md) and [SmartEnroll API Companion](${SITE}/smartenroll/api-companion.md)`,
-		`- Implement passwordless login, OIDC, passkeys, TOTP MFA, or step-up auth: [SmartAccess](${SITE}/smartaccess.md) and [Step-Up Auth](${SITE}/access/step-up-authentication.md)`,
+		`- Implement passwordless login, OIDC, passkeys, TOTP MFA, or step-up auth: [SmartAccess](${SITE}/smartaccess.md), [Console Setup & Playground](${SITE}/access/console-setup-and-playground.md), [SmartAccess SDKs](${SITE}/access/sdks.md), [Hosted Security Portal](${SITE}/access/security-portal.md), [Step-Up Auth API](${SITE}/access/step-up-authentication.md), and [Step-Up Verification Methods](${SITE}/access/step-up-methods.md)`,
 		`- Explore the 3-layer anti-fraud stack (HumanID & Face Biometrics -> Document Liveness -> OCR / SmartScan + full CRUD): [Biometrics, HumanID, Document Liveness & OCR Hub](${SITE}/biometrics.md)`,
 		`- Detect document screen replays, printouts, swapped portraits, or digital edits: [Document Liveness](${SITE}/resources/create-a-document-liveness.md)`,
 		`- Run iBeta Level 2 face liveness, 1:1 compare, 1:N search, or ZK HumanID proofs: [Face Liveness](${SITE}/biometrics/liveness.md)`,
@@ -905,7 +905,11 @@ function generateLlmsFullTxt(enIndex, coverage) {
 		"smartenroll/smartenroll.md",
 		"smartenroll/smartenroll-api-companion.md",
 		"smartaccess/smartaccess.md",
+		"access/console-setup-and-playground.md",
+		"access/sdks/index.md",
+		"access/security-portal.md",
 		"access/step-up-authentication.md",
+		"access/step-up-methods.md",
 		"biometrics/overview.mdx",
 		"resources/document-liveness/create-a-document-liveness.mdx",
 		"biometrics/liveness.mdx",
@@ -1556,8 +1560,9 @@ Use this skill when adding passwordless authentication, OIDC SSO, or cryptograph
 | Operation | Method & Path | Auth | Purpose |
 | :--- | :--- | :--- | :--- |
 | Create Challenge | \`POST /v3/auth/step-up\` | Operator JWT | Binds challenge to SHA-256 \`actionHash\` of \`{ actionType, actionMetadata }\`. Returns \`challengeId\` and hosted \`challengeUrl\`. |
-| Check Status | \`GET /v3/auth/step-up/{id}\` | Operator JWT | Returns \`pending\`, \`completed\`, \`expired\`, or \`failed\`. |
-| Verify Proof (Server) | \`POST /v3/auth/step-up/verify\` | Operator JWT | Verifies \`proofToken\`, \`expectedActionType\`, \`expectedActionMetadata\`, and \`expectedSub\`. Fails closed with \`403\` (\`step_up_action_hash_mismatch\`) on any tampering. |
+| Create Self-Service Challenge | \`POST /v3/auth/step-up/self\` | End-user JWT | Creates a self-service Step-Up challenge (\`account.sessions.revoke_all\`, \`account.passkey.register\`, \`account.passkey.delete\`). |
+| Check Status | \`GET /v3/auth/step-up/{id}\` | Operator JWT | Returns \`pending\`, \`completed\`, \`expired\`, or \`failed\` plus \`sandbox: true | false\`. |
+| Verify Proof (Server) | \`POST /v3/auth/step-up/verify\` | Operator JWT | Verifies \`proofToken\`, \`expectedActionType\`, \`expectedActionMetadata\`, \`expectedSub\`, and \`sandbox\`. Fails closed with \`403\` (\`step_up_action_hash_mismatch\`) on any tampering. |
 | Offline JWKS | \`GET /.well-known/jwks.json\` | Public | Rotating ES256 public keys for offline verification of \`typ: "verifik.step_up+jwt"\` tokens (5m TTL). |
 
 ## Communication OTP Endpoints
@@ -1569,15 +1574,26 @@ Use this skill when adding passwordless authentication, OIDC SSO, or cryptograph
 ## Security Rules
 
 1. Always verify \`expectedActionType\` and \`expectedActionMetadata\` (exact amount, currency, beneficiary) before executing a gated transaction.
-2. When verifying JWTs offline, pin \`algorithms: ["ES256"]\`, \`issuer: "https://api.verifik.co"\`, \`audience: projectId\`, and \`payload.typ === "verifik.step_up+jwt"\`.
+2. When verifying JWTs offline, pin \`algorithms: ["ES256"]\`, \`issuer: "https://api.verifik.co"\`, \`audience: projectId\`, \`payload.typ === "verifik.step_up+jwt"\`, and reject \`payload.sandbox === true\` (\`allowSandbox: false\` default in \`@verifik/access\` and \`@verifik/access-nextjs\`).
+3. For self-service account mutations (\`403 step_up_required\` with \`action_type\`), call \`POST /v3/auth/step-up/self\` (\`createSelfChallenge\`) and pass \`stepUpProof\` / \`x-step-up-proof\`, binding the single-use proof across \`register/options\` + \`register/verify\`.
+4. For \`human_id\` Step-Up, never submit a bare \`humanIdToken\` without a live selfie (\`400 humanid_proof_requires_biometric\`); for \`kyc\`, KYC must be completed within 15 minutes and is single-use (\`410 kyc_proof_expired\`, \`409 step_up_proof_replayed\`).
 
 ## Reference Docs (Markdown Mirrors)
 
 - SmartAccess Projects Console: \`https://ai.verifik.co/smart-access/projects\`
 - SmartAccess Overview: \`${SITE}/smartaccess.md\`
+- Console Setup Wizard & Playground: \`${SITE}/access/console-setup-and-playground.md\`
+- SmartAccess SDKs Index: \`${SITE}/access/sdks.md\`
+  - Core (\`@verifik/access\`): \`${SITE}/access/sdks/core.md\`
+  - React (\`@verifik/access-react\`): \`${SITE}/access/sdks/react.md\`
+  - Next.js (\`@verifik/access-nextjs\`): \`${SITE}/access/sdks/nextjs.md\`
+  - Angular (\`@verifik/access-angular\`): \`${SITE}/access/sdks/angular.md\`
 - Step-Up Authentication API: \`${SITE}/access/step-up-authentication.md\`
+- Step-Up Verification Methods (5 factors: \`passkey\`, \`totp\`, \`face_liveness\`, \`human_id\`, \`kyc\`): \`${SITE}/access/step-up-methods.md\`
 - OIDC & JWKS: \`${SITE}/access/oidc-and-jwks.md\`
-- Passkeys, Magic Links & MFA: \`${SITE}/access/passkeys-magic-links-mfa.md\`
+- Passkeys, Magic Links & TOTP MFA: \`${SITE}/access/passkeys-magic-links-mfa.md\`
+- Hosted \`/account/security\` Portal & Self-Service APIs: \`${SITE}/access/security-portal.md\`
+- Auth Users, Sessions & Signed Webhooks: \`${SITE}/access/users-sessions-webhooks.md\`
 `,
 
 		"verifik-smartreports-batch.md": `---
@@ -3017,7 +3033,7 @@ function generateOpenApiSpec(coverage) {
 										authUserId: { type: "string" },
 										actionType: { type: "string", example: "wire_transfer" },
 										actionMetadata: { type: "object", additionalProperties: true },
-										allowedMethods: { type: "array", items: { type: "string", enum: ["passkey", "totp"] } },
+										allowedMethods: { type: "array", items: { type: "string", enum: ["passkey", "totp", "face_liveness", "human_id", "kyc"] } },
 										ttlSeconds: { type: "integer", default: 300 },
 									},
 								},
@@ -3026,6 +3042,34 @@ function generateOpenApiSpec(coverage) {
 					},
 					responses: {
 						"200": { description: "Challenge created with challengeId, actionHash, and challengeUrl", content: { "application/json": { schema: signedEnvelopeRef } } },
+						...standardErrors,
+					},
+				},
+			},
+			"/v3/auth/step-up/self": {
+				post: {
+					tags: ["SmartAccess"],
+					operationId: "createSelfServiceStepUpChallenge",
+					summary: "Create a self-service AAL2 Step-Up challenge for end-user account mutations",
+					requestBody: {
+						required: true,
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["actionType"],
+									properties: {
+										actionType: {
+											type: "string",
+											enum: ["account.sessions.revoke_all", "account.passkey.register", "account.passkey.delete"],
+										},
+									},
+								},
+							},
+						},
+					},
+					responses: {
+						"201": { description: "Self-service challenge created", content: { "application/json": { schema: signedEnvelopeRef } } },
 						...standardErrors,
 					},
 				},
@@ -3047,13 +3091,14 @@ function generateOpenApiSpec(coverage) {
 										expectedActionType: { type: "string" },
 										expectedActionMetadata: { type: "object", additionalProperties: true },
 										expectedSub: { type: "string" },
+										allowSandbox: { type: "boolean", default: false },
 									},
 								},
 							},
 						},
 					},
 					responses: {
-						"200": { description: "Step-up proof verified", content: { "application/json": { schema: signedEnvelopeRef } } },
+						"200": { description: "Step-up proof verified (includes sandbox: true | false)", content: { "application/json": { schema: signedEnvelopeRef } } },
 						...standardErrors,
 					},
 				},

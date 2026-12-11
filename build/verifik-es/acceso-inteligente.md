@@ -15,7 +15,22 @@ Acceso Inteligente soporta múltiples métodos de autenticación sin contraseña
 
 * **Verificación por Correo Electrónico:** Una vez que se proporciona una dirección de correo electrónico, se envía una contraseña de un solo uso (OTP) al proveedor de correo para autenticar al usuario final.
 * **Verificación por Teléfono:** Una vez que se proporciona un número de teléfono, se envía una contraseña de un solo uso (OTP) vía SMS o WhatsApp para autenticar al usuario final.
+* **Passkeys FIDO2 / WebAuthn:** Autenticación respaldada por hardware con Face ID, Touch ID, Windows Hello y llaves de seguridad (`acr: "aal2"`).
+* **Magic Links Reales:** Enlaces criptográficos de un solo uso enviados por correo con vinculación opcional al mismo navegador y TTL configurable.
+* **MFA con Autenticador TOTP RFC 6238:** Segundo factor opcional u obligatorio con app autenticadora (Google Authenticator, 1Password, Authy), 10 códigos de recuperación de un solo uso y restablecimiento MFA por operador.
 * **Autenticación Biométrica:** Combinando reconocimiento facial (RF) y detección de vida (DV), los usuarios pueden verificar de forma segura su identidad y dar prueba de humanidad.
+
+### Motor de Autenticación Basado en Estándares y Guías para Desarrolladores
+
+SmartAccess incluye una capa de identidad completa basada en estándares y SDKs modulares listos para usar:
+
+* **[SDKs de SmartAccess (`@verifik/access*`)](/verifik-es/acceso/sdks):** Paquetes oficiales para [Core JS/TS (`/acceso/sdks/core`)](/verifik-es/acceso/sdks/core), [React (`/acceso/sdks/react`)](/verifik-es/acceso/sdks/react), [Next.js (`/acceso/sdks/nextjs`)](/verifik-es/acceso/sdks/nextjs) y [Angular (`/acceso/sdks/angular`)](/verifik-es/acceso/sdks/angular).
+* **[Asistente de Configuración en Consola y Playground](/verifik-es/acceso/consola-configuracion-y-playground):** Lanza en menos de 30 segundos con DPO opcional, pruebas en un clic con `/smart-access-callback`, Playground Step-Up e Inspector ampliado de Registros de Login.
+* **[Proveedor OAuth 2.0 / OIDC y JWKS ES256](/verifik-es/acceso/oidc-y-jwks):** Descubrimiento estándar (`/.well-known/openid-configuration`), claves ES256 rotativas (`/.well-known/jwks.json`), Authorization Code + PKCE (`S256`) y rotación de refresh tokens con detección automática de reutilización.
+* **[Passkeys, Magic Links y MFA TOTP](/verifik-es/acceso/passkeys-magic-links-mfa):** APIs de extremo a extremo para passkeys WebAuthn, magic links y exigencia MFA TOTP AAL2.
+* **[Portal de Seguridad Alojado y APIs de Autoservicio](/verifik-es/acceso/portal-de-seguridad):** Portal `/account/security` para usuario final con gestión de sesiones, passkeys y MFA TOTP.
+* **[API GA de Autenticación Step-Up](/verifik-es/acceso/autenticacion-step-up)** y **[Métodos de Verificación Step-Up](/verifik-es/acceso/metodos-step-up):** Desafíos AAL2 vinculados a la acción en 5 factores (`passkey`, `totp`, `face_liveness`, `human_id`, `kyc`).
+* **[Usuarios Auth, Sesiones y Webhooks Firmados](/verifik-es/acceso/usuarios-sesiones-webhooks):** Directorio de usuarios por proyecto con bloqueo/desbloqueo y borrado GDPR, políticas de sesión configurables y webhooks `auth.*` firmados con HMAC-SHA256.
 
 ### 2. Configuración Flexible
 
@@ -50,7 +65,7 @@ En el paso de **Configuración Básica**, establecerás la base para tu proyecto
 
 * **Nombre del Proyecto:** Comienza dando a tu proyecto un nombre único y descriptivo. Esto te ayudará a identificar y gestionar tus proyectos fácilmente, especialmente si planeas ejecutar múltiples proyectos a través de Acceso Inteligente.
 * **Países Permitidos:** Acceso Inteligente te permite especificar qué países soportará tu proyecto. Puedes elegir de una amplia gama de países, asegurando que tus servicios de autenticación estén adaptados a las regiones geográficas donde se ubican tus usuarios. Esta característica es particularmente útil para empresas con presencia internacional, ya que te permite cumplir con regulaciones y estándares locales.
-* **Información de Contacto:** Ingresa los detalles de tu Oficial de Protección de Datos (OPD). Esto incluye el nombre, correo electrónico y dirección. Esta información es crítica para mantener el cumplimiento con regulaciones de protección de datos, como GDPR, y asegura que tus usuarios tengan un punto de contacto para consultas relacionadas con privacidad.
+* **Información de Contacto (Opcional):** Despliega la sección **Compliance / DPO (Optional)** si deseas ingresar el nombre, correo y dirección de tu Oficial de Protección de Datos (OPD). Estos campos son opcionales al crear un proyecto nuevo para completar el Paso 0 en menos de 30 segundos y añadir los datos de cumplimiento después.
 * **URLs de Política de Privacidad y Términos y Condiciones:** Acceso Inteligente te da la flexibilidad de vincular a tu Política de Privacidad y Términos y Condiciones existentes. Este paso asegura que los usuarios estén completamente informados sobre cómo se usarán sus datos y los términos bajo los cuales pueden usar tus servicios. Puedes actualizar estos enlaces en cualquier momento, proporcionando agilidad para adaptarse a requisitos legales evolutivos o políticas de empresa.
 
 Esta configuración inicial proporciona una base sólida, asegurando que todos los pasos subsecuentes se alineen con las necesidades específicas de tu proyecto y obligaciones regulatorias.
@@ -63,6 +78,7 @@ El paso de **Métodos de Inicio de Sesión** es donde defines cómo tus usuarios
 
 * **Verificación por Correo Electrónico:** Habilita o deshabilita la autenticación basada en correo electrónico. Si está habilitada, puedes personalizar cómo se generan y envían los OTPs (Contraseñas de Un Solo Uso) por correo electrónico. Esto incluye establecer el tiempo de expiración para OTPs, personalizar las plantillas de correo electrónico para reflejar tu marca, y decidir si requerir pasos de verificación adicionales, como autenticación de dos factores (2FA).
 * **Verificación por Teléfono:** Acceso Inteligente soporta verificación basada en teléfono vía SMS y WhatsApp. Puedes elegir habilitar una o ambas opciones dependiendo de las preferencias de tu base de usuarios. Personaliza el formato de mensaje, idioma y tiempo de entrega para asegurar una experiencia fluida. Además, puedes configurar opciones de respaldo en caso de que el método primario falle, como enviar un segundo OTP a través de un canal diferente.
+* **Zero-Knowledge HumanID / HumanAuthn:** Activa **HumanAuthn (Zero-Knowledge HumanID)** directamente desde la cuadrícula unificada de métodos de inicio de sesión (`loginSettings.allowDirectHumanIdInput`) o vincula un proyecto HumanAuthn para autenticar usuarios mediante verificación facial criptográfica 1:1 sin almacenamiento centralizado de plantillas biométricas.
 
 #### Autenticación Biométrica
 
@@ -97,7 +113,7 @@ El paso de **Conectar Base de Datos** es crucial para integrar Acceso Inteligent
 
 ![Configuración de Webhook](/img/smartaccess/webhook-configuration.png)
 
-* **URL de Redirección:** Establece una URL de redirección para tu proyecto que guiará a los usuarios a la página de destino apropiada después de que completen el proceso de autenticación. Ya sea que quieras que los usuarios vayan a un panel de control, página de inicio, o una página de aplicación específica, esta característica asegura una transición fluida y mejora la experiencia del usuario.
+* **URL de Redirección y Callback de Prueba en Un Clic:** Establece la URL de redirección (y las OAuth Redirect URIs) de tu proyecto para llevar al usuario de vuelta a tu aplicación tras autenticarse. Para probar al instante, haz clic en **Use Verifik Test Callback** para rellenar `${origin}/smart-access-callback` (por ejemplo `https://verifik.app/smart-access-callback`) en un clic.
 
 ![Configuración de URL de Redirección](/img/smartaccess/redirect-url.png)
 

@@ -25,10 +25,20 @@ Lancez un parcours complet de vérification ou d'authentification sans développ
 - **SmartAccess** fournit une authentification sans mot de passe hébergée avec Passkeys, liens magiques, MFA TOTP et renforcement biométrique.
 - **API compagnons** pour pré-créer les sessions et consulter les résultats côté serveur : voir [API compagnon SmartEnroll](/verifik-fr/smartenroll/smartenroll-api-companion/).
 
+| Parcours hébergé (`access.verifik.co`) | Format d'URL | Cas d'usage |
+| :--- | :--- | :--- |
+| **SmartAccess Sign-In** | `https://access.verifik.co/sign-in/{projectId}` | OTP sans mot de passe, Passkeys, liens magiques, MFA TOTP, OIDC |
+| **SmartEnroll (KYC v2)** | `https://access.verifik.co/verify/{projectId}` | Parcours d'inscription d'identité (formulaire, OCR, Document Liveness, vivacité faciale) |
+| **Reprise de session** | `https://access.verifik.co/s/{code}` | Lien court de continuité pour les dossiers en pause |
+| **Step-Up Auth lié à l'action** | `https://access.verifik.co/step-up/{challengeId}` | Défi AAL2 fail-closed (Passkey, TOTP, vivacité faciale, HumanID, KYC) avec preuves JWKS ES256 |
+| **Portail de sécurité hébergé** | `https://access.verifik.co/account/security` | Gestion libre-service des Passkeys, sessions actives et MFA TOTP |
+| **Vérification d'entreprise (KYB)** | `https://access.verifik.co/verify-business` · `/k/{code}` | Dossier société, documents et KYC du représentant légal |
+| **SmartLink v3** | `https://access.verifik.co/l/{code}` | Lien hébergé partageable en un clic |
+
 ```html
-<!-- Intégrer un flux hébergé SmartEnroll ou SmartAccess avec permissions caméra -->
+<!-- Intégrer un flux hébergé SmartEnroll v2 (verify) ou SmartAccess (sign-in) avec permissions caméra et Passkey -->
 <iframe
-  src="https://access.verifik.co/sign-in/YOUR_PROJECT_ID"
+  src="https://access.verifik.co/verify/YOUR_PROJECT_ID"
   allow="camera; microphone; publickey-credentials-get"
   style="width: 100%; min-height: 680px; border: 0; border-radius: 14px;"
   title="Flux de vérification Verifik"
@@ -145,13 +155,19 @@ Lorsque vous construisez une interface caméra personnalisée sur Web (WebRTC `g
 
 ---
 
-## 4. Authentification standard SmartAccess (OIDC et Passkeys)
+## 4. SDKs SmartAccess et authentification standard (OIDC et Passkeys)
 
-SmartAccess implémentant **OAuth 2.0 / OpenID Connect** avec rotation de clés **JWKS ES256**, toute bibliothèque OIDC standard (`next-auth`, `openid-client`, `passport-openidconnect`, `AppAuth` sur iOS/Android) fonctionne immédiatement :
+Utilisez nos SDK officiels sans dépendance (`@verifik/access`, `@verifik/access-react`, `@verifik/access-nextjs`, `@verifik/access-angular`) ou branchez n'importe quelle bibliothèque OIDC standard (`next-auth`, `openid-client`, `passport-openidconnect`, `AppAuth` sur iOS/Android) :
 
+- **Packages npm officiels** :
+  - [`@verifik/access`](/verifik-fr/access/sdks/core/) — SDK Core TypeScript sans dépendance (`~9,2 Ko` gzippé ; Navigateur, Node.js 18+, Edge)
+  - [`@verifik/access-react`](/verifik-fr/access/sdks/react/) — React 18+/19+ Context, Hooks, `SignInButton` et `StepUpGuard`
+  - [`@verifik/access-nextjs`](/verifik-fr/access/sdks/nextjs/) — Gestionnaires BFF Next.js App Router, Edge Middleware et cookies scellés `__Host-` AES-GCM
+  - [`@verifik/access-angular`](/verifik-fr/access/sdks/angular/) — Fournisseur autonome Angular 17+, Signals, gardes fonctionnels et intercepteur restreint par origine
+  - Consultez la **[Vue d'ensemble des SDKs SmartAccess](/verifik-fr/access/sdks/)**
 - **Découverte OIDC** : `/.well-known/openid-configuration`
 - **Clés publiques de signature** : `/.well-known/jwks.json`
-- **Sécurité** : Authorization Code + PKCE (`S256`), rotation des jetons de rafraîchissement avec détection de réutilisation, Passkeys FIDO2/WebAuthn (`acr: "aal2"`) et webhooks `auth.*` signés HMAC-SHA256.
+- **Sécurité** : Authorization Code + PKCE (`S256`), rotation des jetons de rafraîchissement avec détection de réutilisation, Passkeys FIDO2/WebAuthn (`acr: "aal2"`), authentification Step-Up à 5 facteurs, [portail hébergé `/account/security`](/verifik-fr/access/security-portal/) et webhooks `auth.*` signés HMAC-SHA256.
 
     - [Fournisseur OIDC et JWKS ES256](/verifik-fr/access/oidc-and-jwks/): Configurez Authorization Code + PKCE, vérifiez les jetons d'identité via JWKS tournants et renouvelez vos jetons en toute sécurité.
 

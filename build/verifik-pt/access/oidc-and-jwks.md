@@ -1,26 +1,26 @@
-# OAuth 2.0 / OIDC & ES256 JWKS
+# OAuth 2.0 / OIDC e JWKS ES256
 
-> Integrate SmartAccess as a standards-compliant OpenID Connect Provider with ES256 asymmetric JWT signing, PKCE S256, and refresh token rotation
+> Integre o SmartAccess como um Provedor OpenID Connect em conformidade com os padrões, com assinatura JWT assimétrica ES256, PKCE S256 e rotação de refresh tokens
 > Canonical docs: https://docs.verifik.co/verifik-pt/access/oidc-and-jwks/
 
-SmartAccess functions as a standards-compliant **OAuth 2.0 / OpenID Connect (OIDC) Provider**, enabling any web, mobile, or backend application (NextAuth, Auth.js, Auth0/Okta federation, Passport, Spring Security, or custom clients) to authenticate users with Verifik and verify asymmetric **ES256** (`P-256`) ID tokens offline via JWKS.
+O SmartAccess atua como um **Provedor OAuth 2.0 / OpenID Connect (OIDC)** em conformidade com os padrões, permitindo que qualquer aplicação web, mobile ou backend (NextAuth, Auth.js, federação Auth0/Okta, Passport, Spring Security ou clientes próprios) autentique usuários com a Verifik e valide tokens de ID assimétricos **ES256** (`P-256`) offline via JWKS.
 
 ---
 
-## Discovery & Public Keys (JWKS)
+## Descoberta e chaves públicas (JWKS)
 
-Every SmartAccess OIDC integration starts from the standard OpenID discovery document and rotating ES256 JSON Web Key Set:
+Toda integração OIDC do SmartAccess parte do documento padrão de descoberta OpenID e do conjunto rotativo de chaves JSON Web Key Set ES256:
 
-| Endpoint | Method | Description |
+| Endpoint | Método | Descrição |
 | --- | --- | --- |
-| `/.well-known/openid-configuration` | `GET` | Standard OIDC discovery metadata (also available at `/v3/oidc/.well-known/openid-configuration`) |
-| `/.well-known/jwks.json` | `GET` | Public EC (`P-256`, `alg: "ES256"`) signing keys (also available at `/v3/oidc/.well-known/jwks.json`) |
+| `/.well-known/openid-configuration` | `GET` | Metadados padrão de descoberta OIDC (também disponível em `/v3/oidc/.well-known/openid-configuration`) |
+| `/.well-known/jwks.json` | `GET` | Chaves públicas de assinatura EC (`P-256`, `alg: "ES256"`) (também disponível em `/v3/oidc/.well-known/jwks.json`) |
 
 ```bash
 curl -s https://api.verifik.co/.well-known/openid-configuration | jq .
 ```
 
-### Verifying ID Tokens with JWKS (Node.js)
+### Verificação de ID Tokens com JWKS (Node.js)
 
 ```js
 import { createRemoteJWKSet, jwtVerify } from "jose";
@@ -34,20 +34,20 @@ export async function verifySmartAccessIdToken(idToken, expectedClientId) {
     algorithms: ["ES256"],
   });
 
-  // payload.sub -> AuthUser ID
-  // payload.amr -> e.g. ["ema", "otp"] or ["hwk", "uv"]
-  // payload.acr -> "aal1" or "aal2"
+  // payload.sub -> ID do AuthUser
+  // payload.amr -> ex.: ["ema", "otp"] ou ["hwk", "uv"]
+  // payload.acr -> "aal1" ou "aal2"
   return payload;
 }
 ```
 
 ---
 
-## Authorization Code Flow with PKCE (`S256`)
+## Fluxo Authorization Code com PKCE (`S256`)
 
-PKCE (`code_challenge_method=S256`) is **enforced by default** (`requirePkce: true`) for both public SPAs/mobile apps and confidential server clients.
+O PKCE (`code_challenge_method=S256`) é **obrigatório por padrão** (`requirePkce: true`) tanto para SPAs públicos e apps mobile quanto para clientes confidenciais no servidor.
 
-### 1. Redirect User to `/oauth2/authorize`
+### 1. Redirecionar o usuário para `/oauth2/authorize`
 
 ```http
 GET https://api.verifik.co/oauth2/authorize
@@ -61,7 +61,7 @@ GET https://api.verifik.co/oauth2/authorize
   &code_challenge_method=S256
 ```
 
-SmartAccess redirects the user to the hosted SmartAccess login UI (`access.verifik.co/sign-in/<projectId>?oidc_req=<requestId>`). After the user completes authentication (and any required TOTP MFA or biometric step-up), the login UI completes authorization via:
+O SmartAccess redireciona o usuário para a interface hospedada de login (`access.verifik.co/sign-in/<projectId>?oidc_req=<requestId>`). Depois que o usuário conclui a autenticação (e qualquer MFA TOTP ou step-up biométrico exigido), a interface conclui a autorização via:
 
 ```http
 POST https://api.verifik.co/oauth2/authorize/complete
@@ -75,13 +75,13 @@ Content-Type: application/json
 }
 ```
 
-> If `mfaPolicy` is `"required"` or the user has enrolled TOTP MFA and has not yet completed the second factor (`mfaPending: true`), `/oauth2/authorize/complete` rejects with **`403` (`mfa_required`)** until TOTP verification upgrades the session to `acr: "aal2"`.
+> Se `mfaPolicy` for `"required"` ou o usuário já tiver TOTP cadastrado e ainda não tiver concluído o segundo fator (`mfaPending: true`), `/oauth2/authorize/complete` rejeita com **`403` (`mfa_required`)** até que a verificação TOTP eleve a sessão para `acr: "aal2"`.
 
-On success, the browser redirects back to `redirect_uri?code=&state=`.
+Em caso de sucesso, o navegador redireciona de volta para `redirect_uri?code=&state=`.
 
 ---
 
-### 2. Exchange Authorization Code for Tokens
+### 2. Trocar o Authorization Code por tokens
 
 ```http
 POST https://api.verifik.co/oauth2/token
@@ -99,7 +99,7 @@ Content-Type: application/json
 }
 ```
 
-**Response:**
+**Resposta:**
 
 ```json
 {
@@ -114,9 +114,9 @@ Content-Type: application/json
 
 ---
 
-### 3. Refresh Tokens & Reuse Detection
+### 3. Refresh tokens e detecção de reutilização
 
-When `offline_access` is granted, exchange a refresh token for a fresh token pair:
+Quando `offline_access` é concedido, troque um refresh token por um novo par de tokens:
 
 ```http
 POST https://api.verifik.co/oauth2/token
@@ -131,30 +131,30 @@ Content-Type: application/json
 }
 ```
 
-Every refresh call **rotates** the refresh token and marks the previous token consumed. If a previously rotated refresh token is replayed, SmartAccess automatically **revokes the entire refresh token family and associated `AuthSession`** to contain token theft.
+Cada chamada de renovação **rotaciona** o refresh token e marca o anterior como consumido. Se um refresh token já rotacionado for reapresentado, o SmartAccess **revoga automaticamente toda a família de refresh tokens e a `AuthSession` associada** para conter o roubo de tokens.
 
 ---
 
-## Standard OIDC Supporting Endpoints
+## Endpoints de suporte OIDC padrão
 
-| Endpoint | Method | Auth | Purpose |
+| Endpoint | Método | Autenticação | Finalidade |
 | --- | --- | --- | --- |
-| `/oauth2/userinfo` | `GET`, `POST` | `Authorization: Bearer <access_token>` | Returns standard OIDC claims (`sub`, `email`, `email_verified`, `phone_number`, `phone_number_verified`, `name`) scoped to the token |
-| `/oauth2/introspect` | `POST` | Client credentials | RFC 7662 token introspection (`{ active, sub, scope, exp, sid, amr, acr }`) |
-| `/oauth2/revoke` | `POST` | Client credentials | RFC 7009 token revocation (revokes refresh token family and bound `AuthSession`) |
-| `/oauth2/logout` | `GET`, `POST` | `id_token_hint` + `post_logout_redirect_uri` | RP-Initiated Logout — revokes the `AuthSession` and redirects to a registered `postLogoutRedirectUris` entry |
+| `/oauth2/userinfo` | `GET`, `POST` | `Authorization: Bearer <access_token>` | Retorna claims OIDC padrão (`sub`, `email`, `email_verified`, `phone_number`, `phone_number_verified`, `name`) no escopo do token |
+| `/oauth2/introspect` | `POST` | Credenciais de cliente | Introspecção de token RFC 7662 (`{ active, sub, scope, exp, sid, amr, acr }`) |
+| `/oauth2/revoke` | `POST` | Credenciais de cliente | Revogação de token RFC 7009 (revoga a família de refresh tokens e a `AuthSession` vinculada) |
+| `/oauth2/logout` | `GET`, `POST` | `id_token_hint` + `post_logout_redirect_uri` | RP-Initiated Logout — revoga a `AuthSession` e redireciona para uma entrada registrada em `postLogoutRedirectUris` |
 
-All `/oauth2/*` routes also have `/v3/oauth2/*` aliases.
+Todas as rotas `/oauth2/*` também possuem aliases `/v3/oauth2/*`.
 
 ---
 
-## Operator OAuth Client & JWKS Management
+## Gestão de clientes OAuth e JWKS pelo operador
 
-Manage per-project OIDC settings visually in the **SmartAccess Project Detail** page or programmatically using an operator JWT (`smartAccess:read` / `smartAccess:update`):
+Gerencie as configurações OIDC por projeto visualmente na página **SmartAccess Project Detail** ou de forma programática usando um JWT de operador (`smartAccess:read` / `smartAccess:update`):
 
-| Endpoint | Method | Description |
+| Endpoint | Método | Descrição |
 | --- | --- | --- |
-| `/v3/oidc/clients/:projectFlowId` | `GET` | Retrieve OIDC configuration (`clientId`, `redirectUris`, `postLogoutRedirectUris`, `allowedScopes`, `requirePkce`, discovery & JWKS URLs) |
-| `/v3/oidc/clients/:projectFlowId` | `PUT` | Enable/disable OIDC, update `redirectUris`, `postLogoutRedirectUris`, `allowedScopes`, `requirePkce`, `idTokenTtlSeconds`, `refreshTokenTtlSeconds` |
-| `/v3/oidc/clients/:projectFlowId/rotate-secret` | `POST` | Generate or rotate the confidential `client_secret` (returned once; stored SHA-256 hashed at rest) |
-| `/v3/oidc/jwks/rotate` | `POST` | Generate a new active ES256 signing key while keeping prior keys published in `/.well-known/jwks.json` during the overlap window |
+| `/v3/oidc/clients/:projectFlowId` | `GET` | Consulta a configuração OIDC (`clientId`, `redirectUris`, `postLogoutRedirectUris`, `allowedScopes`, `requirePkce`, URLs de descoberta e JWKS) |
+| `/v3/oidc/clients/:projectFlowId` | `PUT` | Habilita/desabilita OIDC, atualiza `redirectUris`, `postLogoutRedirectUris`, `allowedScopes`, `requirePkce`, `idTokenTtlSeconds`, `refreshTokenTtlSeconds` |
+| `/v3/oidc/clients/:projectFlowId/rotate-secret` | `POST` | Gera ou rotaciona o `client_secret` confidencial (retornado apenas uma vez; armazenado em repouso como hash SHA-256) |
+| `/v3/oidc/jwks/rotate` | `POST` | Gera uma nova chave ativa de assinatura ES256 mantendo as chaves anteriores publicadas em `/.well-known/jwks.json` durante a janela de sobreposição |
