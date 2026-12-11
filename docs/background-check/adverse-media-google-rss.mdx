@@ -1,7 +1,7 @@
 ---
 id: adverse-media-google-rss
-title: Adverse Media & Google News RSS
-description: Real-time adverse media and negative news screening for AML/CFT compliance, cross-referencing subjects against financial crime and corruption news feeds.
+title: Adverse Media & Negative News Screening
+description: Real-time adverse media and negative news screening for AML/CFT compliance with optional AI entity disambiguation, calibrated risk triage, and grounded executive compliance summaries.
 slug: /background-check/adverse-media-google-rss
 hide_table_of_contents: true
 keywords:
@@ -12,7 +12,9 @@ keywords:
   - adverse media api
   - negative news screening
   - busqueda en medios aml
-  - google news rss background check
+  - ai adverse media triage
+  - entity disambiguation
+  - verifik_adverse_media
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -23,8 +25,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/co/media/adverse"
-	title="Adverse Media & Google News RSS"
-	summary="*Global multi-region news search route:* GET https://api.verifik.co/v2/media/google-rss"
+	title="Adverse Media & Negative News Screening"
+	summary="Global multi-region route: GET https://api.verifik.co/v2/media/google-rss · Optional AI disambiguation & compliance triage via aiTriage, aiSummary, deepSearch, and context."
+	badges={[
+		{ label: "Optional AI Triage & Summary", tone: "info" },
+		{ label: "100% Backward Compatible", tone: "success" },
+		{ label: "MCP Tool: verifik_adverse_media", tone: "success" },
+	]}
+	mcpTool="verifik_adverse_media"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -50,69 +58,86 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Full name of the individual or registered commercial business name. Required if documentNumber is omitted.",
+			"description": "Full name of the individual or registered commercial business name (min 3 chars). Required if documentNumber is omitted.",
 			"example": "PEDRO PABLO RAMIREZ GOMEZ"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "National ID (CC, NIT, CE). When supplied, the API automatically resolves the official name from national registries before querying."
+			"description": "National ID (3–20 chars). When supplied without fullName, the API automatically resolves the official name from the official source before querying."
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type: CC (default), NIT, CE, PAS."
+			"description": "Document type: CC (default), CE, NIT, TI, PP, PAS."
 		},
 		{
 			"name": "country",
 			"type": "string",
 			"required": false,
-			"description": "Regional jurisdiction filter: co (Colombia, default), mx (Mexico), us (United States), or global.",
-			"example": "co"
+			"description": "Regional jurisdiction filter: CO (Colombia, default), MX (Mexico), US (United States), or other ISO codes.",
+			"example": "CO"
 		},
 		{
 			"name": "lang",
 			"type": "string",
 			"required": false,
-			"description": "Language of the media search: es (Spanish, default) or en (English).",
-			"example": "es"
+			"description": "Language/locale for the media search and AI summary output: es-419 (default), es, en, pt, fr.",
+			"example": "es-419"
 		},
 		{
-			"name": "limit",
-			"type": "number",
+			"name": "aiTriage",
+			"type": "boolean",
 			"required": false,
-			"description": "Maximum number of articles returned (default: 20, maximum: 50).",
-			"default": 20
+			"default": false,
+			"description": "Opt-in single-pass AI entity disambiguation and calibrated risk triage across up to 15 articles. Computes per-article entityMatchProbability, subjectIsAccusedProbability, category, severityScore (0–3), calibrated aiRiskScore (0–100), and falsePositivesFiltered."
+		},
+		{
+			"name": "aiSummary",
+			"type": "boolean",
+			"required": false,
+			"default": false,
+			"description": "Opt-in audit-ready structured compliance summary (executiveSummary, recommendedAction, disambiguationNotes, keyFindings, falsePositivesFiltered) in the requested lang."
+		},
+		{
+			"name": "deepSearch",
+			"type": "boolean",
+			"required": false,
+			"default": false,
+			"description": "Opt-in expanded web-grounded compliance corroboration alongside the structured summary. Returns deepSearchUsed: true and deduplicated grounded citations[] when available."
+		},
+		{
+			"name": "context",
+			"type": "string",
+			"required": false,
+			"description": "Optional subject disambiguation context (up to 300 chars, e.g. city, company, industry, or occupation) used by AI triage and summary passes to filter out unrelated homonyms/namesakes.",
+			"example": "Bogota, fintech executive"
 		}
 	]}
-	sampleQuery={{"fullName":"PEDRO PABLO RAMIREZ GOMEZ","country":"co","lang":"es"}}
+	sampleQuery={{"fullName":"PEDRO PABLO RAMIREZ GOMEZ","country":"CO","lang":"es-419","aiTriage":true,"aiSummary":true,"context":"Bogota, fintech executive"}}
 	responses={[
 		{
 			"status": 200,
 			"id": "200-0",
-			"label": "200 (Adverse Media Detected - High Risk)",
+			"label": "200 (Adverse Media + AI Triage & Summary)",
 			"body": {
 				"data": {
-					"fullName": "PEDRO PABLO RAMIREZ GOMEZ",
-					"hasAdverseMedia": true,
+					"query": {
+						"fullName": "PEDRO PABLO RAMIREZ GOMEZ",
+						"country": "CO",
+						"lang": "es-419"
+					},
 					"riskScore": 85,
 					"riskLevel": "HIGH",
 					"totalArticles": 2,
-					"matchedKeywords": [
-						"captura",
-						"fiscalia",
-						"lavado de activos",
-						"extincion de dominio"
-					],
 					"articles": [
 						{
 							"title": "Fiscalía ocupó bienes por presunto lavado de activos en Bogotá",
 							"url": "https://www.eltiempo.com/justicia/investigacion-lavado-activos-bogota-2025",
 							"sourceName": "El Tiempo",
 							"publishedAt": "2025-08-14T14:32:00.000Z",
-							"snippet": "En operativo conjunto con la Policía Judicial, fue ordenada la captura de presuntos implicados vinculados a operaciones comerciales irregulares...",
 							"matchedKeywords": [
 								"fiscalia",
 								"captura",
@@ -125,13 +150,85 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 							"url": "https://www.elespectador.com/judicial/medida-cautelar-sociedades-2025",
 							"sourceName": "El Espectador",
 							"publishedAt": "2025-06-20T09:15:00.000Z",
-							"snippet": "Sociedades vinculadas entraron a proceso de extinción de dominio por solicitud de autoridades judiciales...",
 							"matchedKeywords": [
 								"extincion de dominio"
 							],
 							"severity": "MEDIUM"
 						}
-					]
+					],
+					"aiAnalysis": {
+						"status": "completed",
+						"aiRiskScore": 81,
+						"aiRiskLevel": "HIGH",
+						"falsePositivesFiltered": 0,
+						"executiveSummary": "Public news reporting links the subject to an active asset-forfeiture and money-laundering investigation in Bogotá. Both reviewed articles indicate direct involvement rather than homonym or non-accused references.",
+						"recommendedAction": "ESCALATE",
+						"disambiguationNotes": "Geographic and sector context matches the subject profile; no unrelated namesakes were detected among the evaluated articles.",
+						"keyFindings": [
+							{
+								"title": "Fiscalía ocupó bienes por presunto lavado de activos en Bogotá",
+								"source": "El Tiempo",
+								"url": "https://www.eltiempo.com/justicia/investigacion-lavado-activos-bogota-2025",
+								"category": "FINANCIAL_CRIME",
+								"severity": "HIGH",
+								"summary": "Prosecutors ordered asset seizures in connection with an alleged money-laundering investigation."
+							}
+						],
+						"triage": {
+							"status": "completed",
+							"evaluatedArticles": 2,
+							"totalArticlesProvided": 2,
+							"aiRiskScore": 81,
+							"aiRiskLevel": "HIGH",
+							"falsePositivesFiltered": 0,
+							"articles": [
+								{
+									"index": 0,
+									"title": "Fiscalía ocupó bienes por presunto lavado de activos en Bogotá",
+									"url": "https://www.eltiempo.com/justicia/investigacion-lavado-activos-bogota-2025",
+									"sourceName": "El Tiempo",
+									"publishedAt": "2025-08-14T14:32:00.000Z",
+									"entityMatchProbability": 0.91,
+									"subjectIsAccusedProbability": 0.88,
+									"category": "FINANCIAL_CRIME",
+									"severityScore": 2.8,
+									"effectiveRiskScore": 75,
+									"filteredAsFalsePositive": false
+								},
+								{
+									"index": 1,
+									"title": "Medida cautelar sobre activos societarios en investigación financiera",
+									"url": "https://www.elespectador.com/judicial/medida-cautelar-sociedades-2025",
+									"sourceName": "El Espectador",
+									"publishedAt": "2025-06-20T09:15:00.000Z",
+									"entityMatchProbability": 0.74,
+									"subjectIsAccusedProbability": 0.62,
+									"category": "REGULATORY_CIVIL",
+									"severityScore": 1.7,
+									"effectiveRiskScore": 26,
+									"filteredAsFalsePositive": false
+								}
+							]
+						},
+						"summary": {
+							"status": "completed",
+							"deepSearchUsed": false,
+							"executiveSummary": "Public news reporting links the subject to an active asset-forfeiture and money-laundering investigation in Bogotá. Both reviewed articles indicate direct involvement rather than homonym or non-accused references.",
+							"recommendedAction": "ESCALATE",
+							"disambiguationNotes": "Geographic and sector context matches the subject profile; no unrelated namesakes were detected among the evaluated articles.",
+							"keyFindings": [
+								{
+									"title": "Fiscalía ocupó bienes por presunto lavado de activos en Bogotá",
+									"source": "El Tiempo",
+									"url": "https://www.eltiempo.com/justicia/investigacion-lavado-activos-bogota-2025",
+									"category": "FINANCIAL_CRIME",
+									"severity": "HIGH",
+									"summary": "Prosecutors ordered asset seizures in connection with an alleged money-laundering investigation."
+								}
+							],
+							"falsePositivesFiltered": 0
+						}
+					}
 				},
 				"signature": {
 					"dateTime": "2026-10-30 20:30:00",
@@ -145,12 +242,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"label": "200 (Clean / No Adverse Media)",
 			"body": {
 				"data": {
-					"fullName": "MARIA FERNANDA ROJAS",
-					"hasAdverseMedia": false,
+					"query": {
+						"fullName": "MARIA FERNANDA ROJAS",
+						"country": "CO",
+						"lang": "es-419"
+					},
 					"riskScore": 0,
-					"riskLevel": "LOW",
+					"riskLevel": "NONE",
 					"totalArticles": 0,
-					"matchedKeywords": [],
 					"articles": []
 				},
 				"signature": {
@@ -165,7 +264,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"label": "409 (Missing Query Parameters)",
 			"body": {
 				"code": "MissingParameter",
-				"message": "Either fullName or documentNumber must be provided"
+				"message": "Either fullName or documentNumber must be provided."
 			}
 		}
 	]}
@@ -173,7 +272,52 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 Under **Financial Action Task Force (FATF / GAFI)** recommendations and statutory Anti-Money Laundering and Counter-Terrorist Financing (AML/CFT) regulations, adverse media screening is essential to detect illicit activities before formal convictions or judicial indictments appear on public registries.
 
-Verifik's Adverse Media API performs real-time searches across indexed news articles, regulatory press releases, and investigative journalism reports via Google News RSS feeds, combining subject names with targeted legal and criminal typologies. The API extracts sentiment, filters false positives, deduplicates headlines, and computes a standardized **AML Risk Score (0–100)**.
+Verifik's Adverse Media API performs real-time searches across indexed public news articles, regulatory press releases, and investigative journalism reports, combining subject names with targeted legal and criminal typologies. The API filters noise, deduplicates headlines, computes a standardized **AML Risk Score (0–100)**, and supports optional **AI entity disambiguation, calibrated risk triage, and grounded executive summaries**.
+
+---
+
+## AI Disambiguation, Risk Triage & Grounded Summaries
+
+All AI capabilities are **strictly opt-in** and **100% backward-compatible**. When `aiTriage`, `aiSummary`, and `deepSearch` are omitted (or `false`), the endpoint returns the exact legacy payload with zero added latency.
+
+When one or more AI flags are enabled, Verifik appends an **`aiAnalysis`** object under `data.aiAnalysis`. If the AI service is unconfigured or temporarily unavailable, the screening response **gracefully degrades** — returning the complete base media findings alongside `aiAnalysis.status: "skipped"` (and a machine-readable `reason` such as `ai_service_not_configured`, `ai_timeout`, or `ai_service_unavailable`) instead of failing the request.
+
+### Opt-In Query Parameters
+
+| Parameter | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `aiTriage` | `boolean` | `false` | Runs single-pass calibrated entity disambiguation and risk triage across up to **15** collected articles. Evaluates whether each article matches the target subject (`entityMatchProbability`), whether the subject is depicted as an accused/sanctioned party rather than a victim, judge, lawyer, official, or journalist (`subjectIsAccusedProbability`), risk `category`, and `severityScore` (`0–3`). Articles where either probability is `< 0.25` are flagged `filteredAsFalsePositive: true`, and retained articles are combined via noisy-OR aggregation into `aiRiskScore` (`0–100`) and `aiRiskLevel`. |
+| `aiSummary` | `boolean` | `false` | Generates a structured, audit-ready compliance executive memorandum (`executiveSummary`, `recommendedAction`, `disambiguationNotes`, `keyFindings[]`, `falsePositivesFiltered`) in the language matching `lang`. |
+| `deepSearch` | `boolean` | `false` | Enables expanded web-grounded compliance corroboration alongside the structured summary (`deepSearchUsed: true`) and returns deduplicated grounded `citations[]` (`{ title, url }`) when corroborated public reporting is found. |
+| `context` | `string` | *(none)* | Optional subject context (up to `300` characters, such as city, employer, industry, or role) used to disambiguate homonyms and namesakes. |
+
+### `aiAnalysis` Response Schema
+
+| Field | Type | Present When | Description |
+| :--- | :--- | :--- | :--- |
+| `aiAnalysis.status` | `"completed" \| "partial" \| "skipped"` | Any AI flag enabled | Overall AI execution status (`partial` when one pass completed and the other was skipped). |
+| `aiAnalysis.reason` | `string` | `status: "skipped"` | Machine-readable degradation reason (e.g. `ai_service_not_configured`, `ai_timeout`, `ai_service_unavailable`, `content_filtered`, `invalid_ai_response`). |
+| `aiAnalysis.aiRiskScore` | `number` (`0–100`) | `aiTriage=true` completed | Calibrated noisy-OR aggregate risk score across retained (non-false-positive) articles. |
+| `aiAnalysis.aiRiskLevel` | `"NONE" \| "LOW" \| "MEDIUM" \| "HIGH"` | `aiTriage=true` completed | Standardized risk level derived from `aiRiskScore` (`0`: `NONE`, `1–34`: `LOW`, `35–69`: `MEDIUM`, `70–100`: `HIGH`). |
+| `aiAnalysis.falsePositivesFiltered` | `integer` | `aiTriage` or `aiSummary` completed | Count of articles discounted as unrelated homonyms or non-accused mentions (`< 0.25` match or accused threshold). |
+| `aiAnalysis.executiveSummary` | `string` | `aiSummary` or `deepSearch` completed | Concise 2–5 sentence AML/SARLAFT/SAGRILAFT compliance memorandum in the requested `lang`. |
+| `aiAnalysis.recommendedAction` | `"CLEAR" \| "MONITOR" \| "MANUAL_REVIEW" \| "ESCALATE"` | `aiSummary` or `deepSearch` completed | Standardized compliance analyst action recommendation. |
+| `aiAnalysis.disambiguationNotes` | `string` | `aiSummary` or `deepSearch` completed | Explanation of entity disambiguation, homonym filtering, and accused vs. non-accused role distinctions. |
+| `aiAnalysis.keyFindings` | `object[]` (max 10) | `aiSummary` or `deepSearch` completed | Structured findings list, each containing `{ title, source, url, category, severity, summary }`. |
+| `aiAnalysis.citations` | `object[]` | `deepSearch=true` with citations | Deduplicated grounded web references (`{ title, url }`). |
+| `aiAnalysis.triage` | `object` | `aiTriage=true` | Full Pass 1 object containing `evaluatedArticles`, `totalArticlesProvided`, `aiRiskScore`, `aiRiskLevel`, `falsePositivesFiltered`, and per-article `articles[]` (`entityMatchProbability`, `subjectIsAccusedProbability`, `category`, `severityScore`, `effectiveRiskScore`, `filteredAsFalsePositive`). |
+| `aiAnalysis.summary` | `object` | `aiSummary=true` or `deepSearch=true` | Full Pass 2 object containing `status`, `deepSearchUsed`, `executiveSummary`, `recommendedAction`, `disambiguationNotes`, `keyFindings`, `falsePositivesFiltered`, and optional `citations`. |
+
+#### Risk Categories (`category`)
+
+Each triaged article and key finding is classified into one of six standardized categories:
+
+- `NONE` — No adverse legal, criminal, regulatory, or sanctions risk involving the subject.
+- `FINANCIAL_CRIME` — Money laundering, fraud, embezzlement, tax evasion, Ponzi schemes, terrorist financing, or illicit enrichment.
+- `CORRUPTION` — Bribery, kickbacks, bid rigging, public contract irregularities, influence peddling, or abuse of office.
+- `SANCTIONS_PEP` — International sanctions lists, asset freezes, designations, or adverse PEP actions.
+- `VIOLENT_CRIME` — Homicide, kidnapping, extortion, drug trafficking, organized crime, or terrorism.
+- `REGULATORY_CIVIL` — Administrative fines, professional sanctions, regulatory bans, civil seizures, or compliance breaches.
 
 ---
 
@@ -188,34 +332,40 @@ The engine automatically expands queries with localized multi-language criminal 
 
 ---
 
-## API Reference
+## Use Cases
 
-### Use Cases
-
-- **Enhanced Due Diligence (EDD):** Supplement standard watchlist checks for high-risk clients, PEPs, and corporate counterparties.
-- **Merchant & Executive Onboarding:** Safeguard brand reputation by identifying controversies before formal partnerships or hires.
-- **Ongoing AML Monitoring:** Periodically scan supplier bases for early-warning indicators of regulatory probes or criminal investigations.
+- **Enhanced Due Diligence (EDD):** Supplement standard watchlist checks for high-risk clients, PEPs, and corporate counterparties with calibrated homonym filtering.
+- **Merchant & Executive Onboarding:** Safeguard brand reputation by distinguishing accused individuals from judges, prosecutors, victims, or unrelated namesakes before formal partnerships.
+- **Ongoing AML Monitoring:** Periodically scan supplier and client portfolios with `aiTriage=true&aiSummary=true` to route only corroborated alerts (`MANUAL_REVIEW` / `ESCALATE`) to compliance analysts.
 
 ---
 
 ## Sandbox Probes
 
-Test deterministic risk profiles in sandbox mode:
+Test deterministic risk profiles (including deterministic `aiAnalysis` when `aiTriage`, `aiSummary`, or `deepSearch` are passed) in sandbox mode:
 
 | Input Query | Country | Expected Result |
 | :--- | :--- | :--- |
-| `PEDRO PABLO RAMIREZ GOMEZ` / `75086330` | `co` | High AML Risk profile (`hasAdverseMedia: true`, `riskScore: 85`, `riskLevel: "HIGH"`). |
-| `MARIA FERNANDA ROJAS` / `12345678` | `co` | Clean record (`hasAdverseMedia: false`, `riskScore: 0`, `riskLevel: "LOW"`). |
+| `documentNumber=14322443` (`CARLOS ARTURO VALENCIA`) | `CO` | High AML Risk profile (`riskScore: 75`, `riskLevel: "HIGH"`, 2 articles; deterministic `aiAnalysis` when AI flags enabled). |
+| `documentNumber=75086330` (`ROBERTO GOMEZ RESTREPO`) | `CO` | High AML Risk profile (`riskScore: 70`, `riskLevel: "HIGH"`, 1 article; deterministic `aiAnalysis` when AI flags enabled). |
+| `MARIA FERNANDA ROJAS` / `12345678` | `CO` | Clean record (`riskScore: 0`, `riskLevel: "NONE"`, `totalArticles: 0`). |
+
+## Related
+
+- [Antigravity Plugin & MCP OAuth 2.1 (`verifik_adverse_media`)](/ai/antigravity-plugin)
+- [Compliance Executive Brief & Q&A](/smart-reports/compliance-executive-brief)
+- [SmartReports Overview](/smart-reports)
 
 <details>
 <summary>Plaintext Markdown Reference</summary>
 
-### Endpoint
+### Endpoints
 
 ```
 GET https://api.verifik.co/v2/co/media/adverse
+GET https://api.verifik.co/v2/media/google-rss
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`, `country`, `lang`, `limit`
+- Query params: `fullName`, `documentNumber`, `documentType`, `country`, `lang`, `aiTriage`, `aiSummary`, `deepSearch`, `context`
 
 </details>
