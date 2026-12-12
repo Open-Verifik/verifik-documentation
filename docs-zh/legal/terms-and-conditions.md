@@ -137,7 +137,7 @@ Verifik 将在创建账户或会话之前验证每位用户的身份。在企业
 
 按需付费（Pay-As-You-Go，PAYG）计划适用于 smartScan 和 scanDoc 服务，两者均集成在 smartENROLL 服务内。当用户保持有效订阅计划或可用 Credits 余额时，两项服务的消费将享受折扣。
 
-PAYG 计划下的最低 Credits 购买金额为四十九美元（USD $49.00）。根据本计划购买的 Credits 自购买之日起十二（12）个月内有效。该期限届满后，任何未使用的 Credits 将自动过期，且不再可用于兑换或与 Services 相关的使用。
+PAYG 计划下的最低 Credits 购买金额为十美元（USD $10.00）。促销赠送的 Credits（包括任何双倍 Credits 促销）仅适用于 USD $49.00 或以上的 Credits 购买；低于该金额的购买不享有赠送 Credits。根据本计划购买的 Credits 自购买之日起十二（12）个月内有效。该期限届满后，任何未使用的 Credits 将自动过期，且不再可用于兑换或与 Services 相关的使用。
 
 为在 PAYG 计划下通过应用程序不间断访问 Services，用户须始终保持正 Credits 余额。购买并维持足够 Credits 以继续访问所选 Services 的责任完全由用户承担。若用户的 Credits 余额降至零（0），Verifik 可自动暂停或终止对 Services 的访问，直至获得额外 Credits。
 

@@ -136,7 +136,7 @@ The User will be subject to the plan rate purchased on the App or agreed on the 
 
 The Pay-As-You-Go (PAYG) Plan applies to smartScan and scanDoc, both of which are integrated within the smartENROLL service. Consumption on both services will be discounted when the User maintains an active subscription plan or an available credit balance.
 
-The minimum credit purchase under the PAYG Plan is forty-nine United States Dollars (USD $49.00). Credits purchased under this plan shall remain valid for a period of twelve (12) months from the date of purchase. Upon expiration of this period, any unused credits shall expire automatically and will no longer be available for redemption or use in connection with the Services.
+The minimum credit purchase under the PAYG Plan is ten United States Dollars (USD $10.00). Promotional bonus credits, including any double-credits promotion, apply only to credit purchases of USD $49.00 or more; purchases below that amount do not receive bonus credits. Credits purchased under this plan shall remain valid for a period of twelve (12) months from the date of purchase. Upon expiration of this period, any unused credits shall expire automatically and will no longer be available for redemption or use in connection with the Services.
 
 To maintain uninterrupted access to the Services through the App under the PAYG Plan, the User must maintain a positive credit balance at all times. It shall be the sole responsibility of the User to purchase and maintain sufficient Credits to continue accessing the selected Services. If the User's credit balance reaches zero (0), access to the Services may be automatically suspended or discontinued by Verifik until additional Credits are acquired.
 
