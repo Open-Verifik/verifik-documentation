@@ -87,6 +87,10 @@ export const structuredData = {
 						"claseVehiculo": "AUTOMOVIL",
 						"clasificacion": "AUTOMOVIL",
 						"color": "BLANCO PERLA",
+						"esRegrabadoChasis": "NO",
+						"esRegrabadoMotor": "NO",
+						"esRegrabadoSerie": "NO",
+						"esRegrabadoVin": "NO",
 						"estadoDelVehiculo": "ACTIVO",
 						"fechaMatricula": "15/03/2018",
 						"linea": "COROLLA",
@@ -183,7 +187,8 @@ Use it when you need name, technical, and status blocks for a Colombian plate wi
 
 ## What this API returns
 
-- **`informacionGeneral`** — plate, brand, line, model, class, service, status, and registration fields when present
+- **`informacionGeneral`** — plate, brand, line, model, class, service, status, registration fields, and identifier re-engraving flags when present
+- **`esRegrabadoChasis`**, **`esRegrabadoMotor`**, **`esRegrabadoSerie`**, **`esRegrabadoVin`** (inside `informacionGeneral`) — RUNT re-engraving indicators (`"SI"` or `"NO"`) showing whether the chassis, engine, serial, or VIN number has been re-engraved
 - **`datosTecnicos`** — technical fields when present
 - Time-bound blocks such as **`soat[]`** and **`tecnoMecanica[]`** when present
 - Other RUNT vehicle blocks (`solicitudes`, `polizasResponsabilidadCivil`, and similar) when the source includes them
@@ -196,6 +201,8 @@ Use it when you need name, technical, and status blocks for a Colombian plate wi
 
 - The AppFeature code is **`colombia_api_runt_vehicle_by_plate_only`**.
 - This route is the plate-only sibling of [GET `/v2/co/runt/vehicle-by-plate`](/vehicle-validation/colombia/runt-vehicle-by-plate). It does not accept owner `documentType` or `documentNumber`.
+- **HTTP `404` (`NotFound`) is not billed (`cost: 0`)**, consistent with the [Billing and Credit Consumption Policy](/legal/billing-policy).
+- If a valid Colombian plate returns **`404` (`NotFound`)** on plate-only lookup, fall back to [GET `/v2/co/runt/vehicle-by-plate`](/vehicle-validation/colombia/runt-vehicle-by-plate) (when you have the owner's `documentType` and `documentNumber`) or [GET `/v2/co/runt/vehicle-by-vin`](/vehicle-validation/colombia/runt-vehicle-by-vin) (when the VIN is available).
 - `documentType` and `documentNumber` on the payload may be `null`.
 - Name, technical, and status blocks are returned when present; empty arrays or objects mean that section had no rows.
 - Sandbox plates **`AA123BA`** and **`ABC10001`–`ABC10010`** return stable 200s. **`ERR40401`** returns **404** `NotFound`.

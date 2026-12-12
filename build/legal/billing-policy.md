@@ -45,7 +45,6 @@ This section is the only source of HTTP 404 charges in smartCHECK. Every route b
 | Colombia RUNT vehicle by plate | `GET /v2/co/runt/vehicle-by-plate` |
 | Colombia RUNT vehicle by VIN | `GET /v2/co/runt/vehicle-by-vin` |
 | Colombia RUNT vehicle by plate (simplified) | `GET /v2/co/runt/vehicle-by-plate-simplified` |
-| Colombia RUNT vehicle by plate only | `GET /v2/co/runt/vehicle-by-plate-only` |
 
 **Social-security affiliations.** Any HTTP 404 on the following route is billable, including when the message indicates an incorrect issue date. Connection failures that return HTTP 409 are not charged.
 
@@ -65,7 +64,7 @@ This section is the only source of HTTP 404 charges in smartCHECK. Every route b
 | --- | --- |
 | Colombian citizenship-card lookup | `GET` / `POST /v2/co/cedula` |
 
-**Not charged on HTTP 404:** other Colombia RUNT routes (including owner lookups), every endpoint outside Colombia, and every route not listed in this section. Facial liveness may charge HTTP 409 for a liveness failure; it is not charged on HTTP 404. smartBatch uses HTTP 404 only to mark rows as successful and does not charge credits for those responses.
+**Not charged on HTTP 404:** `GET /v2/co/runt/vehicle-by-plate-only` (unbilled on HTTP 404), other Colombia RUNT routes (including owner lookups), every endpoint outside Colombia, and every route not listed in this section. Facial liveness may charge HTTP 409 for a liveness failure; it is not charged on HTTP 404. smartBatch uses HTTP 404 only to mark rows as successful and does not charge credits for those responses.
 
 ## 2. Dynamic Query for smartCHECK
 
