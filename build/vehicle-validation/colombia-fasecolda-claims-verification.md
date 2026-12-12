@@ -82,27 +82,28 @@ Check vehicle accident and insurance claim history from Fasecolda using the Colo
 }
 ```
 
-Verifik's Fasecolda Claims Verification API helps you check the insurance claim history of vehicles in Colombia using official Fasecolda data. It's designed to streamline your vehicle verification processes, assess risk, and ensure you have complete information about a vehicle's insurance history.
+Verifik's Fasecolda Claims Verification API helps you check the insurance claim history of vehicles in Colombia using Fasecolda's official public registry. It's designed to streamline your vehicle verification processes, assess risk, and surface publicly registered claim records for a vehicle.
 
-We built this integration for businesses that need a fast, secure, and automated way to verify vehicle insurance claims and accident history.
+We built this integration for businesses that need a fast, secure, and automated way to verify publicly registered vehicle insurance claims and accident history.
 
 ## What does this API validate?
 
-Our API connects directly with official Fasecolda records to validate:
+Our API connects directly with Fasecolda's official public registry to validate:
 
 -   **Vehicle License Plate**: Supports Colombian vehicle license plates.
--   **Insurance Claims History**: Returns comprehensive information about registered insurance claims associated with the vehicle.
+-   **Insurance Claims History**: Returns insurance claims registered in Fasecolda's official public registry for the vehicle.
 -   **Claim Details**: Provides claim ID, accident date, and protection type for each claim.
 
-By verifying these details, you can assess a vehicle's insurance history and potential risks, significantly helping with vehicle valuation and risk assessment.
+By verifying these details, you can assess a vehicle's public-registry insurance history and potential risks, significantly helping with vehicle valuation and risk assessment.
 
 ## API Reference
 
 ### Notes
 
+- **HTTP `404` (`NotFound` — `"Record not found."`) is not billed (`cost: 0`)**, consistent with the [Billing and Credit Consumption Policy](/legal/billing-policy), and covers **`0`-claim** responses in Fasecolda's official public registry.
+- **Public-registry coverage scope:** Claim results reflect Fasecolda's official public registry; some minor or partial claims handled directly by private insurers may not appear in public records.
 - "Sinister" in the API endpoint refers to insurance claims or accidents in Colombian insurance terminology.
 - "Pérdida Menor Cuantía" indicates minor loss claims.
-- This service is essential for assessing a vehicle's insurance history and potential risks.
 - Each claim record includes a unique ID, accident date, and protection type.
 
 ### More information
@@ -120,14 +121,14 @@ The sections below are general product documentation (not part of the API contra
 
 ## Official Sources & Reliability
 
-We connect directly with official Fasecolda sources to ensure you receive verified, up-to-the-minute information.
+We connect directly with Fasecolda's official public registry to ensure you receive verified, up-to-date public-registry records.
 Every query is handled with strict adherence to security and regulatory standards.
 
 ## Key Benefits
 
--   **Risk Assessment**: Access complete insurance claim history to assess vehicle risk.
+-   **Risk Assessment**: Access public-registry insurance claim history from Fasecolda to assess vehicle risk.
 -   **Instant Results**: Process verifications in seconds, perfect for real-time vehicle checks.
--   **Trusted Data**: Rely on data sourced directly from official Fasecolda records.
+-   **Trusted Data**: Rely on data sourced directly from Fasecolda's official public registry.
 -   **Easy Integration**: Connect easily via our REST API or use our compatible SDKs.
 
 ## Compliance & Security
