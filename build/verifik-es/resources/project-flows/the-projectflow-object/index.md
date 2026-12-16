@@ -19,10 +19,13 @@ Un Flujo de Proyecto define el recorrido de verificación para tus usuarios: pas
 | `name` | string | Nombre del flujo |
 | `description` | string | Descripción opcional |
 | `signUpForm` | object | Configuración de formulario de registro (cuando aplique) |
-| `documents` | object | Configuración de documentos y métodos de verificación |
-| `liveness` | object | Configuración de vitalidad y búsqueda |
+| `documents` | object | Configuración de documentos, `verificationMethods`, `documentTypes`, `attemptLimit` y **`documentLiveness`** (anti-spoofing automático en Paso 2) |
+| `liveness` | object | Configuración de vitalidad facial (`minScore`, `searchMinScore`, `attemptLimit`) y **`kycType`** |
+| `humanAuthn` | object | Configuración unificada de **HumanID (HumanAuthn)** en SmartEnroll (`enabled`, `mode`, `outputFormat`, `tolerance`, `publicDataKeys`, `livenessAtCreation`) |
+| `storage` | object | Proveedor de almacenamiento para credenciales HumanID (`provider`: `"ipfs" \| "cloud" \| "none"`) |
+| `onboardingSettings` | object | Preferencias de experiencia de onboarding, reanudación de sesiones y omisión de KYC |
 | `steps` | object | Pasos habilitados (`document`, `liveness`) y su obligatoriedad |
-| `integrations` | object | URLs de integración, webhooks y estrategia de integración |
+| `integrations` | object | URLs de redirección, webhook vinculado (`webhook`) y estrategia de integración |
 | `createdAt` | string | Fecha de creación (ISO-8601) |
 | `updatedAt` | string | Fecha de actualización (ISO-8601) |
 
@@ -38,8 +41,28 @@ Un Flujo de Proyecto define el recorrido de verificación para tus usuarios: pas
   "name": "Onboarding Estándar",
   "description": "Flujo con documentos y vitalidad",
   "signUpForm": { "fullName": true, "email": true, "phone": true },
-  "documents": { "attemptLimit": 5, "verificationMethods": ["SCAN_PROMPT"] },
-  "liveness": { "attemptLimit": 3, "minScore": 0.7 },
+  "documents": {
+    "attemptLimit": 3,
+    "verificationMethods": ["SCAN_AGENT"],
+    "documentLiveness": {
+      "enabled": true,
+      "validateScreenReplay": true,
+      "validatePrintedCopy": true,
+      "validatePortraitSubstitution": true,
+      "validateDigitalManipulation": true,
+      "includeForensicReport": true
+    }
+  },
+  "liveness": { "attemptLimit": 3, "minScore": 0.7, "kycType": "standard" },
+  "humanAuthn": {
+    "enabled": true,
+    "mode": "human_id",
+    "outputFormat": "qr_code",
+    "tolerance": "REGULAR",
+    "livenessAtCreation": true
+  },
+  "storage": { "provider": "cloud" },
+  "onboardingSettings": { "allowResume": true },
   "steps": { "document": "mandatory", "liveness": "mandatory" },
   "integrations": { "webhook": "64a1b2c3...", "redirectUrl": "https://example.com/success" },
   "createdAt": "2023-07-01T10:00:00.000Z",

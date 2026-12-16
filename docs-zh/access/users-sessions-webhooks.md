@@ -5,6 +5,8 @@ description: 管理统一的 SmartAccess 终端用户身份目录、服务端与
 slug: /access/users-sessions-webhooks
 ---
 
+import { WebhookEventTable } from "@site/src/components/WebhookEventExplorer";
+
 # 认证用户、会话与签名 Webhook
 
 SmartAccess 提供统一的按项目隔离的 **`AuthUser`** 用户目录、服务端 **`AuthSession`** 会话生命周期追踪（同时支持管理员治理与终端用户自助管理）、严格的**终端用户令牌边界隔离**，以及用于实时后端事件同步的 **HMAC-SHA256 签名 `auth.*` Webhook**。
@@ -67,21 +69,9 @@ SmartAccess 提供统一的按项目隔离的 **`AuthUser`** 用户目录、服�
 
 ### 事件目录
 
-| 事件类型 | 触发时机 |
-| --- | --- |
-| `auth.login.succeeded` | 认证成功后签发终端用户会话与 JWT |
-| `auth.session.revoked` | 单个会话或批量用户会话被吊销 |
-| `auth.user.blocked` | 管理员封禁了某个 `AuthUser` |
-| `auth.user.unblocked` | 管理员解封了某个 `AuthUser` |
-| `auth.user.erased` | 管理员对某个 `AuthUser` 执行了 GDPR 擦除 |
-| `auth.passkey.registered` | 终端用户注册了新的 FIDO2 通行密钥 |
-| `auth.passkey.revoked` | 通行密钥凭据被用户或管理员吊销 |
-| `auth.mfa.enrolled` | 终端用户确认完成 TOTP 验证器绑定 |
-| `auth.mfa.reset` | 管理员重置了用户的 MFA 因素 |
-| `auth.account_locked` | 风险防护盾或 OTP 锁定策略临时锁定了账号 |
-| `auth.new_device` | 检测到来自此前未见过设备指纹的登录 |
-| `auth.step_up_completed` | 终端用户完成了操作绑定的阶跃认证质询（包含 `sandbox: true \| false`） |
-| `auth.webhook.test` | 管理员触发了一次测试 Webhook 投递 |
+点击下方任意 `auth.*` 事件，即可查看精确的签名 JSON 信封、HTTP 请求头、字段参考与接收端代码示例：
+
+<WebhookEventTable domain="smart_access" locale="zh" />
 
 ### 请求头与负载信封
 

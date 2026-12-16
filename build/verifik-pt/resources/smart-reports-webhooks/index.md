@@ -48,7 +48,7 @@ Quando uma `webhookUrl` é resolvida, a Verifik localiza ou cria automaticamente
 
 - **Critério de sucesso**: Seu endpoint deve retornar uma resposta HTTP **`2xx`** em até **`5000 ms`**. Retorne `200 OK` imediatamente e delegue downloads de PDF ou gravações em banco de dados para um worker em segundo plano.
 - **Cronograma de tentativas**: Em respostas diferentes de 2xx, timeouts ou erros de conexão, a Verifik agenda até **`6` tentativas** usando os intervalos de espera **`[60, 60, 120, 120, 360, 720]` minutos** (1h, 1h, 2h, 2h, 6h, 12h), arredondados para a fronteira de 10 minutos mais próxima.
-- **E-mails opcionais de notificação de falha/sucesso**: Se o registro `Webhook` vinculado configurar `notification.email` e habilitar `notification.success` ou `notification.fail`, a Verifik envia um alerta via Mailgun na **tentativa 1**.
+- **E-mails opcionais de notificação de falha/sucesso**: Se o registro `Webhook` vinculado configurar `notification.email` e habilitar `notification.success` ou `notification.fail`, a Verifik envia um alerta por e-mail na **tentativa 1**.
 
 ---
 
@@ -71,14 +71,16 @@ flowchart TD
 
 ### Catálogo de eventos
 
-| `type` do evento | `object.event` | Quando dispara | Campos principais de `object` |
-| --- | --- | --- | --- |
-| `smart_batch_report_generated` | `"report.generated"` | A renderização de PDF do relatório é bem-sucedida (`POST /v2/smart-reports/run`, `POST /v2/smart-reports/{id}/generate` ou finalização assíncrona do lote). | `reportId`, `batchId`, `templateId`, `status`, `rowIndex`, `pdfSize`, `pdfEngine`, `generationDurationMs`, `downloadUrl`, `htmlUrl`, `verificationScore`, `externalRefId`, `generatedAt` |
-| `smart_batch_report_generation_failed` | `"report.generation_failed"` | A renderização de PDF do relatório falha. | `reportId`, `batchId`, `templateId`, `status`, `error`, `externalRefId`, `failedAt` |
-| `smart_batch_report_sent` | `"report.sent"` | A entrega do PDF do relatório por e-mail é bem-sucedida (`emailTo` em `/run` ou `POST /v2/smart-reports/{id}/send-email`). | `reportId`, `batchId`, `templateId`, `status`, `recipients`, `subject`, `messageId`, `downloadUrl`, `htmlUrl`, `externalRefId`, `sentAt` |
-| `smart_batch_report_delivery_failed` | `"report.delivery_failed"` | A entrega do PDF do relatório por e-mail falha ou sofre bounce. | `reportId`, `batchId`, `templateId`, `status`, `recipients`, `subject`, `messageId`, `error`, `downloadUrl`, `htmlUrl`, `externalRefId`, `sentAt` |
-| `smart_batch_batch_completed` | `"batch.completed"` | Todas as linhas de um `SmartBatch` atingem um estado terminal (`completed` ou `failed`). | `batchId`, `runId`, `status`, `creditsSpent`, `stats` |
-| `smart_batch_row_completed` | `"row.completed"` | Uma linha não final em um `SmartBatch` atinge um status terminal (`completed`, `failed` ou `partial`). | `batchId`, `rowIndex`, `status`, `results`, `errors` |
+Clique em qualquer evento `smart_batch_*` abaixo para inspecionar o payload JSON completo, o contrato de entrega e tentativas, o esquema de campos e exemplos de receptor prontos para copiar:
+
+| Tipo de evento | Quando dispara | Referência (.md) |
+| --- | --- | --- |
+| `smart_batch_report_generated` | Fired when a SmartReport PDF finishes rendering (`status: "generated"`), providing download paths and optional `verificationScore`. | [smart_batch_report_generated](https://docs.verifik.co/verifik-pt/resources/webhooks/events/smart-batch-report-generated.md) |
+| `smart_batch_report_generation_failed` | Fired when SmartReport PDF rendering aborts (`status: "failed"`), including the failure reason in `object.error`. | [smart_batch_report_generation_failed](https://docs.verifik.co/verifik-pt/resources/webhooks/events/smart-batch-report-generation-failed.md) |
+| `smart_batch_report_sent` | Fired when email delivery of a generated SmartReport PDF succeeds (`status: "sent"`). | [smart_batch_report_sent](https://docs.verifik.co/verifik-pt/resources/webhooks/events/smart-batch-report-sent.md) |
+| `smart_batch_report_delivery_failed` | Fired when email delivery of a SmartReport PDF fails or bounces (`status: "failed"`). | [smart_batch_report_delivery_failed](https://docs.verifik.co/verifik-pt/resources/webhooks/events/smart-batch-report-delivery-failed.md) |
+| `smart_batch_batch_completed` | Fired once when all rows in a `SmartBatch` reach a terminal state (`completed` or `failed`), including aggregate row stats and credits spent. | [smart_batch_batch_completed](https://docs.verifik.co/verifik-pt/resources/webhooks/events/smart-batch-batch-completed.md) |
+| `smart_batch_row_completed` | Fired in row-by-row batch mode when an individual row reaches a terminal state (`completed`, `failed`, or `partial`). | [smart_batch_row_completed](https://docs.verifik.co/verifik-pt/resources/webhooks/events/smart-batch-row-completed.md) |
 
 ---
 
@@ -234,7 +236,7 @@ Disparado quando o envio por e-mail do relatório falha (`status: "failed"`), pe
     "recipients": ["invalid@nonexistent-domain.test"],
     "subject": "SmartReport: Colombia Citizen Comprehensive — 2026-11-24",
     "messageId": null,
-    "error": "Mailgun 400: invalid recipient domain",
+    "error": "Email delivery error 400: invalid recipient domain",
     "downloadUrl": "/v2/smart-reports/6740a1b2c3d4e5f678901234/download",
     "htmlUrl": "/v2/smart-reports/6740a1b2c3d4e5f678901234/html",
     "externalRefId": "case-12345",

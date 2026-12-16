@@ -22,7 +22,7 @@ Con este servicio, puedes traer todos los Webhooks que has creado.
 | :--- | :--- | :--- | :--- | :--- |
 | `page` | `number` | No | — | Requerido: No Puedes definir el número de página si tienes demasiados registros. Example: `1`. |
 | `perPage` | `number` | No | — | Requerido: No Cuántos registros necesitas por página. Example: `20`. |
-| `likename` | `string` | No | — | Requerido: No Puedes consultar una condición de tipo 'like'. |
+| `like_name` | `string` | No | — | Filtro por coincidencia parcial (insensible a mayúsculas) sobre el nombre del webhook. |
 
 ### Example Query
 
@@ -85,4 +85,4 @@ Referencia Markdown en texto plano
 GET https://api.verifik.co/v2/webhooks
 ```
 
-- Query params: `page`, `perPage`, `likename`
+- Query params: `page`, `perPage`, `like_name`

@@ -3,13 +3,16 @@
 > The Scan Studio offers a seamless and efficient solution for extracting critical information from scanned documents through state-of-the-art Optical Character Recognition (OCR) technology. Powered by advanced OCR technology, the Scan Studio accurately extracts and interprets data from a wide variety of scanned documents, delivering the extracted information as structured OCR text accompanied by corresponding labels for easy integration and use.
 > Canonical docs: https://docs.verifik.co/ocr-engines/scan-studio/
 
+> **WARNING: Deprecated — Migrate to Scan Agent**
+**Scan Studio is deprecated and replaced by [Scan Agent](/ocr-engines/scan-agent) (`POST /v2/ocr/scan-agent`).** New integrations should use **Scan Agent** for higher global document accuracy, native MRZ and Colombian PDF417 barcode cross-checks, and seamless SmartScan & Document Liveness integration.
+
 ### Endpoint
 
 **POST** `https://api.verifik.co/v3/ocr/scan-studio`
 
-Extract structured fields, normalized dates, bounding polygons, and per-field confidence scores from government-issued identity documents using Verifik's fine-tuned Scan Studio v3 OCR models.
+Legacy Scan Studio OCR endpoint. For all new integrations, use Scan Agent (POST /v2/ocr/scan-agent).
 
-- Version 3 (Recommended)
+- Deprecated — Use Scan Agent
 - Normalized fields & confidence scores
 - v2 deprecated (removal Nov 25, 2026)
 

@@ -5,6 +5,8 @@ description: Manage unified SmartAccess end-user identities, server-side and sel
 slug: /access/users-sessions-webhooks
 ---
 
+import { WebhookEventTable } from "@site/src/components/WebhookEventExplorer";
+
 # Auth Users, Sessions & Signed Webhooks
 
 SmartAccess maintains a unified, per-project **`AuthUser`** directory, server-side **`AuthSession`** lifecycle tracking (with both operator management and end-user self-service), strict **end-user token boundary isolation**, and **HMAC-SHA256 signed `auth.*` webhooks** for real-time backend synchronization.
@@ -67,21 +69,9 @@ When your SmartAccess `ProjectFlow` links a Webhook and has a signing secret con
 
 ### Event Catalog
 
-| Event Type | Trigger |
-| --- | --- |
-| `auth.login.succeeded` | End-user session and JWT issued after authentication |
-| `auth.session.revoked` | Single session or bulk user sessions revoked |
-| `auth.user.blocked` | Operator blocked an `AuthUser` |
-| `auth.user.unblocked` | Operator unblocked an `AuthUser` |
-| `auth.user.erased` | Operator performed GDPR erasure of an `AuthUser` |
-| `auth.passkey.registered` | End user registered a new FIDO2 Passkey |
-| `auth.passkey.revoked` | Passkey credential revoked by user or operator |
-| `auth.mfa.enrolled` | End user confirmed TOTP authenticator enrollment |
-| `auth.mfa.reset` | Operator reset a user's MFA factors |
-| `auth.account_locked` | Risk shield or OTP lockout temporarily locked an account |
-| `auth.new_device` | Login detected from a previously unseen device fingerprint |
-| `auth.step_up_completed` | End user completed an action-bound Step-Up challenge (includes `sandbox: true \| false`) |
-| `auth.webhook.test` | Operator triggered a test webhook delivery |
+Click any `auth.*` event below to inspect its exact signed JSON envelope, HTTP headers, field reference, and handler snippets:
+
+<WebhookEventTable domain="smart_access" locale="en" />
 
 ### Request Headers & Payload Envelope
 

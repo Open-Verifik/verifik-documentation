@@ -63,21 +63,23 @@ SmartAccess 提供统一的按项目隔离的 **`AuthUser`** 用户目录、服�
 
 ### 事件目录
 
-| 事件类型 | 触发时机 |
-| --- | --- |
-| `auth.login.succeeded` | 认证成功后签发终端用户会话与 JWT |
-| `auth.session.revoked` | 单个会话或批量用户会话被吊销 |
-| `auth.user.blocked` | 管理员封禁了某个 `AuthUser` |
-| `auth.user.unblocked` | 管理员解封了某个 `AuthUser` |
-| `auth.user.erased` | 管理员对某个 `AuthUser` 执行了 GDPR 擦除 |
-| `auth.passkey.registered` | 终端用户注册了新的 FIDO2 通行密钥 |
-| `auth.passkey.revoked` | 通行密钥凭据被用户或管理员吊销 |
-| `auth.mfa.enrolled` | 终端用户确认完成 TOTP 验证器绑定 |
-| `auth.mfa.reset` | 管理员重置了用户的 MFA 因素 |
-| `auth.account_locked` | 风险防护盾或 OTP 锁定策略临时锁定了账号 |
-| `auth.new_device` | 检测到来自此前未见过设备指纹的登录 |
-| `auth.step_up_completed` | 终端用户完成了操作绑定的阶跃认证质询（包含 `sandbox: true \| false`） |
-| `auth.webhook.test` | 管理员触发了一次测试 Webhook 投递 |
+点击下方任意 `auth.*` 事件，即可查看精确的签名 JSON 信封、HTTP 请求头、字段参考与接收端代码示例：
+
+| 事件类型 | 触发时机 | 参考 (.md) |
+| --- | --- | --- |
+| `auth.login.succeeded` | Fired whenever an end user completes SmartAccess authentication and a server-side `AuthSession` + access JWT are issued. | [auth.login.succeeded](https://docs.verifik.co/verifik-zh/resources/webhooks/events/auth-login-succeeded.md) |
+| `auth.session.revoked` | Fired when a single `AuthSession` or all active sessions for a user are revoked by the user or an operator. | [auth.session.revoked](https://docs.verifik.co/verifik-zh/resources/webhooks/events/auth-session-revoked.md) |
+| `auth.user.blocked` | Fired when an operator blocks an `AuthUser`, immediately revoking all active sessions and pending magic links. | [auth.user.blocked](https://docs.verifik.co/verifik-zh/resources/webhooks/events/auth-user-blocked.md) |
+| `auth.user.unblocked` | Fired when an operator restores a previously blocked `AuthUser` back to `active` status. | [auth.user.unblocked](https://docs.verifik.co/verifik-zh/resources/webhooks/events/auth-user-unblocked.md) |
+| `auth.user.erased` | Terminal compliance event fired when an operator permanently erases an `AuthUser` along with all sessions, passkeys, MFA factors, and tokens. | [auth.user.erased](https://docs.verifik.co/verifik-zh/resources/webhooks/events/auth-user-erased.md) |
+| `auth.passkey.registered` | Fired when an end user registers a new FIDO2 / WebAuthn passkey credential on their SmartAccess account. | [auth.passkey.registered](https://docs.verifik.co/verifik-zh/resources/webhooks/events/auth-passkey-registered.md) |
+| `auth.passkey.revoked` | Fired when a FIDO2 passkey credential is deleted or revoked by the user or an operator. | [auth.passkey.revoked](https://docs.verifik.co/verifik-zh/resources/webhooks/events/auth-passkey-revoked.md) |
+| `auth.mfa.enrolled` | Fired when an end user confirms enrollment of a TOTP authenticator app for multi-factor authentication. | [auth.mfa.enrolled](https://docs.verifik.co/verifik-zh/resources/webhooks/events/auth-mfa-enrolled.md) |
+| `auth.mfa.reset` | Fired when an operator resets a user's enrolled MFA factors (for example during verified account recovery). | [auth.mfa.reset](https://docs.verifik.co/verifik-zh/resources/webhooks/events/auth-mfa-reset.md) |
+| `auth.account_locked` | Fired when SmartAccess Risk Shield or repeated failed OTP attempts temporarily lock an account. | [auth.account_locked](https://docs.verifik.co/verifik-zh/resources/webhooks/events/auth-account-locked.md) |
+| `auth.new_device` | Fired when a successful login is detected from a previously unseen device fingerprint or user agent. | [auth.new_device](https://docs.verifik.co/verifik-zh/resources/webhooks/events/auth-new-device.md) |
+| `auth.step_up_completed` | Fired when an end user completes an action-bound AAL2 Step-Up authentication challenge (includes `sandbox: true \| false`). | [auth.step_up_completed](https://docs.verifik.co/verifik-zh/resources/webhooks/events/auth-step-up-completed.md) |
+| `auth.webhook.test` | Synthetic signed event dispatched by `POST /v3/auth/webhooks/:projectFlowId/test` to verify HMAC-SHA256 verification and connectivity. | [auth.webhook.test](https://docs.verifik.co/verifik-zh/resources/webhooks/events/auth-webhook-test.md) |
 
 ### 请求头与负载信封
 

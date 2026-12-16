@@ -63,21 +63,23 @@ SmartAccess `ProjectFlow`에 웹훅이 연결되어 있고 서명 시크릿이 �
 
 ### 이벤트 카탈로그
 
-| 이벤트 유형 | 트리거 |
-| --- | --- |
-| `auth.login.succeeded` | 인증 후 최종 사용자 세션 및 JWT 발급 완료 |
-| `auth.session.revoked` | 단일 세션 또는 사용자 전체 세션 취소 |
-| `auth.user.blocked` | 운영자가 `AuthUser` 차단 |
-| `auth.user.unblocked` | 운영자가 `AuthUser` 차단 해제 |
-| `auth.user.erased` | 운영자가 `AuthUser` GDPR 삭제 수행 |
-| `auth.passkey.registered` | 최종 사용자가 새 FIDO2 패스키 등록 |
-| `auth.passkey.revoked` | 사용자 또는 운영자가 패스키 자격 증명 취소 |
-| `auth.mfa.enrolled` | 최종 사용자가 TOTP 인증 앱 등록 확정 |
-| `auth.mfa.reset` | 운영자가 사용자의 MFA 요소 초기화 |
-| `auth.account_locked` | 위험 차단 정책 또는 OTP 잠금으로 계정이 일시 잠김 |
-| `auth.new_device` | 이전에 본 적 없는 디바이스 핑거프린트에서 로그인 탐지 |
-| `auth.step_up_completed` | 최종 사용자가 작업 바인딩 Step-Up 챌린지 완료 (`sandbox: true \| false` 포함) |
-| `auth.webhook.test` | 운영자가 테스트 웹훅 전송 실행 |
+아래의 `auth.*` 이벤트를 클릭하여 서명된 JSON 엔벨로프, HTTP 헤더, 필드 레퍼런스 및 수신 핸들러 스니펫을 확인하세요:
+
+| 이벤트 유형 | 발생 시점 | 레퍼런스 (.md) |
+| --- | --- | --- |
+| `auth.login.succeeded` | Fired whenever an end user completes SmartAccess authentication and a server-side `AuthSession` + access JWT are issued. | [auth.login.succeeded](https://docs.verifik.co/verifik-ko/resources/webhooks/events/auth-login-succeeded.md) |
+| `auth.session.revoked` | Fired when a single `AuthSession` or all active sessions for a user are revoked by the user or an operator. | [auth.session.revoked](https://docs.verifik.co/verifik-ko/resources/webhooks/events/auth-session-revoked.md) |
+| `auth.user.blocked` | Fired when an operator blocks an `AuthUser`, immediately revoking all active sessions and pending magic links. | [auth.user.blocked](https://docs.verifik.co/verifik-ko/resources/webhooks/events/auth-user-blocked.md) |
+| `auth.user.unblocked` | Fired when an operator restores a previously blocked `AuthUser` back to `active` status. | [auth.user.unblocked](https://docs.verifik.co/verifik-ko/resources/webhooks/events/auth-user-unblocked.md) |
+| `auth.user.erased` | Terminal compliance event fired when an operator permanently erases an `AuthUser` along with all sessions, passkeys, MFA factors, and tokens. | [auth.user.erased](https://docs.verifik.co/verifik-ko/resources/webhooks/events/auth-user-erased.md) |
+| `auth.passkey.registered` | Fired when an end user registers a new FIDO2 / WebAuthn passkey credential on their SmartAccess account. | [auth.passkey.registered](https://docs.verifik.co/verifik-ko/resources/webhooks/events/auth-passkey-registered.md) |
+| `auth.passkey.revoked` | Fired when a FIDO2 passkey credential is deleted or revoked by the user or an operator. | [auth.passkey.revoked](https://docs.verifik.co/verifik-ko/resources/webhooks/events/auth-passkey-revoked.md) |
+| `auth.mfa.enrolled` | Fired when an end user confirms enrollment of a TOTP authenticator app for multi-factor authentication. | [auth.mfa.enrolled](https://docs.verifik.co/verifik-ko/resources/webhooks/events/auth-mfa-enrolled.md) |
+| `auth.mfa.reset` | Fired when an operator resets a user's enrolled MFA factors (for example during verified account recovery). | [auth.mfa.reset](https://docs.verifik.co/verifik-ko/resources/webhooks/events/auth-mfa-reset.md) |
+| `auth.account_locked` | Fired when SmartAccess Risk Shield or repeated failed OTP attempts temporarily lock an account. | [auth.account_locked](https://docs.verifik.co/verifik-ko/resources/webhooks/events/auth-account-locked.md) |
+| `auth.new_device` | Fired when a successful login is detected from a previously unseen device fingerprint or user agent. | [auth.new_device](https://docs.verifik.co/verifik-ko/resources/webhooks/events/auth-new-device.md) |
+| `auth.step_up_completed` | Fired when an end user completes an action-bound AAL2 Step-Up authentication challenge (includes `sandbox: true \| false`). | [auth.step_up_completed](https://docs.verifik.co/verifik-ko/resources/webhooks/events/auth-step-up-completed.md) |
+| `auth.webhook.test` | Synthetic signed event dispatched by `POST /v3/auth/webhooks/:projectFlowId/test` to verify HMAC-SHA256 verification and connectivity. | [auth.webhook.test](https://docs.verifik.co/verifik-ko/resources/webhooks/events/auth-webhook-test.md) |
 
 ### 요청 헤더 및 페이로드 엔벨로프
 

@@ -5,6 +5,8 @@ description: Gérez les identités utilisateurs unifiées SmartAccess, les AuthS
 slug: /access/users-sessions-webhooks
 ---
 
+import { WebhookEventTable } from "@site/src/components/WebhookEventExplorer";
+
 # Utilisateurs Auth, sessions et webhooks signés
 
 SmartAccess maintient un annuaire unifié **`AuthUser`** par projet, un suivi du cycle de vie **`AuthSession`** côté serveur (avec gestion opérateur et libre-service utilisateur), une **isolation stricte par frontière de jeton utilisateur** et des **webhooks `auth.*` signés HMAC-SHA256** pour la synchronisation backend en temps réel.
@@ -67,21 +69,9 @@ Lorsque votre `ProjectFlow` SmartAccess est associé à un Webhook muni d'un sec
 
 ### Catalogue d'événements
 
-| Type d'événement | Déclencheur |
-| --- | --- |
-| `auth.login.succeeded` | Session utilisateur et JWT émis après authentification |
-| `auth.session.revoked` | Session unique ou sessions utilisateur révoquées en masse |
-| `auth.user.blocked` | Opérateur a bloqué un `AuthUser` |
-| `auth.user.unblocked` | Opérateur a débloqué un `AuthUser` |
-| `auth.user.erased` | Opérateur a effectué l'effacement RGPD d'un `AuthUser` |
-| `auth.passkey.registered` | Utilisateur final a enregistré un nouveau Passkey FIDO2 |
-| `auth.passkey.revoked` | Identifiant Passkey révoqué par l'utilisateur ou l'opérateur |
-| `auth.mfa.enrolled` | Utilisateur final a confirmé l'inscription de son application TOTP |
-| `auth.mfa.reset` | Opérateur a réinitialisé les facteurs MFA d'un utilisateur |
-| `auth.account_locked` | Le bouclier de risque ou le verrouillage OTP a temporairement bloqué un compte |
-| `auth.new_device` | Connexion détectée depuis une empreinte d'appareil inconnue |
-| `auth.step_up_completed` | Utilisateur final a complété un défi Step-Up lié à l'action (inclut `sandbox: true \| false`) |
-| `auth.webhook.test` | Opérateur a déclenché un envoi de webhook de test |
+Cliquez sur n'importe quel événement `auth.*` ci-dessous pour inspecter son enveloppe JSON signée, ses en-têtes HTTP, la référence des champs et des exemples de récepteur :
+
+<WebhookEventTable domain="smart_access" locale="fr" />
 
 ### En-têtes de requête et enveloppe de charge utile
 

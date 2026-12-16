@@ -1,6 +1,12 @@
 // @ts-check
 /** KO docs; unified with sidebars.js (Biometrics & Liveness CRUD + developer hubs). */
 /** @type {import("@docusaurus/plugin-content-docs").SidebarsConfig} */
+import fs from "node:fs";
+
+const webhookEventsSidebar = JSON.parse(
+	fs.readFileSync(new URL("./src/data/webhook-events-sidebar.generated.json", import.meta.url), "utf8")
+);
+
 const sidebars = {
 	tutorialSidebar: [
 	{
@@ -3481,22 +3487,22 @@ const sidebars = {
 					{
 						"type": "doc",
 						"id": "resources/webhooks/webhooks",
-						"label": "Webhooks"
+						"label": "웹훅"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/webhook-integration",
-						"label": "Webhook Integration"
+						"label": "웹훅 연동"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/smart-enroll-kyc-webhooks",
-						"label": "Smart Enroll (KYC) webhooks"
+						"label": "Smart Enroll (KYC) 웹훅"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/smart-fleet-webhooks",
-						"label": "SmartFleet webhooks"
+						"label": "SmartFleet 웹훅"
 					},
 					{
 						"type": "doc",
@@ -3505,39 +3511,60 @@ const sidebars = {
 					},
 					{
 						"type": "doc",
+						"id": "resources/webhooks/reports-b2c-webhooks",
+						"label": "Reports B2C 웹훅"
+					},
+					{
+						"type": "doc",
 						"id": "resources/webhooks/supported-events",
-						"label": "Supported Events"
+						"label": "지원되는 이벤트"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/the-webhook-object",
-						"label": "The Webhook Object"
+						"label": "Webhook 객체"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/create-a-webhook",
-						"label": "Create a Webhook"
+						"label": "Webhook 생성"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/retrieve-a-webhook",
-						"label": "Retrieve a Webhook"
+						"label": "Webhook 조회"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/list-all-webhooks",
-						"label": "List All Webhooks"
+						"label": "모든 Webhook 목록 조회"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/update-a-webhook",
-						"label": "Update a Webhook"
+						"label": "Webhook 수정"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/delete-a-webhook",
-						"label": "Delete a Webhook"
-					}
+						"label": "Webhook 삭제"
+					},
+					{
+						"type": "doc",
+						"id": "resources/webhooks/test-a-webhook",
+						"label": "Webhook 테스트"
+					},
+					{
+						"type": "doc",
+						"id": "resources/webhooks/rotate-webhook-secret",
+						"label": "Webhook 시크릿 순환"
+					},
+					{
+						"type": "doc",
+						"id": "resources/webhooks/webhook-events",
+						"label": "Webhook 이벤트 및 재전송"
+					},
+					webhookEventsSidebar.ko
 				]
 			},
 			{

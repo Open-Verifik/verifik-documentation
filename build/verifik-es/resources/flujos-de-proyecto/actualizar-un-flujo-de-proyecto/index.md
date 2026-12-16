@@ -83,6 +83,7 @@ Actualiza la configuración de un flujo de proyecto. Soporta actualizaciones par
 ### Notas
 
 - Solo se actualizan los campos enviados; los demás permanecen sin cambios.
+- Campos actualizables: `status`, `target`, `type`, `version`, `signUpForm`, `documents` (incluido `documents.documentLiveness`), `liveness` (incluido `kycType`), `humanAuthn`, `storage` (`provider`: `"ipfs" | "cloud" | "none"`), `onboardingSettings`, `steps` e `integrations`.
 - Valida rangos de `minScore` y límites de intentos según tu política de riesgo.
 - Considera pausar el flujo antes de cambios que afecten a usuarios activos.
 

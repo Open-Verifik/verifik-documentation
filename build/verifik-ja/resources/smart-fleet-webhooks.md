@@ -1,46 +1,44 @@
-# SmartFleet webhooks
+# SmartFleet Webhook
 
-> Webhook event types and payload shape for SmartFleet vehicle monitoring alerts.
+> SmartFleet 車両モニタリングアラート向けの Webhook イベント種別とペイロード形式。
 
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/smart-fleet-webhooks/
-### Overview
+### 概要
 
-SmartFleet delivers alert notifications over the same **Webhook** registry used by other Verifik products. When a watch rule includes the **webhook** channel, Verifik sends an HTTP callback with a typed `fleet_alert_*` event.
+SmartFleet は他の Verifik 製品と共通の **Webhook** レジストリ経由でアラート通知を配信します。監視ルールに **webhook** チャネルが含まれると、`fleet_alert_*` 型イベントの HTTP コールバックが送信されます。
 
-**Also available:** [Versión en español](/verifik-es/resources/smart-fleet-webhooks).
+> **INFO: 配信先 URL の決定ルール**
 
-> **INFO: How the target URL is chosen**
+1. 監視ルールに **`webhookUrl`** が指定されている場合、一致する **有効な** クライアント Webhook を検索します（見つからない場合は最初の有効な Webhook にフォールバック）。
+2. 指定がない場合、クライアントの最初の有効な Webhook エンドポイントを使用します。
+3. 解決できる Webhook がない場合、`no_webhook_configured` として **`skipped`** が記録されます。
 
-1. If the watch rule has a **`webhookUrl`**, Verifik looks up an **active** client Webhook whose URL matches (or falls back to the first active webhook when resolving delivery).
-2. Otherwise the client's first active Webhook endpoint is used.
-3. If no webhook can be resolved, delivery is recorded as **`skipped`** with `no_webhook_configured`.
+ダッシュボードの **Webhooks** でエンドポイントを登録し、SmartFleet 監視ルールで webhook チャネルを選択してください。
 
-Register endpoints under **Webhooks** in the dashboard, then select the webhook channel on a SmartFleet watch rule.
-
-### Event type
+### イベント種別
 
 ```text
 fleet_alert_{alertType}
 ```
 
-Examples:
+以下の `fleet_alert_*` イベントをクリックして、正確な JSON ペイロード、ヘッダー、フィールドリファレンス、ハンドラー例を確認できます:
 
-| Event `type` | When it fires |
-| --- | --- |
-| `fleet_alert_soat_expiring` | SOAT enters the warning window |
-| `fleet_alert_soat_expired` | SOAT is past expiry |
-| `fleet_alert_rtm_expiring` | RTM enters the warning window |
-| `fleet_alert_rtm_expired` | RTM is past expiry |
-| `fleet_alert_new_comparendo` | New traffic ticket detected |
-| `fleet_alert_fine_amount_changed` | Ticket amount changed |
-| `fleet_alert_ownership_changed` | Ownership data changed |
-| `fleet_alert_new_claim` | New insurance claim detected |
-| `fleet_alert_check_failed` | A scheduled check failed |
-| `fleet_alert_custom` | Custom / unclassified alert |
+| イベント種別 | 発火タイミング | リファレンス (.md) |
+| --- | --- | --- |
+| `fleet_alert_soat_expiring` | Fired when a monitored vehicle's mandatory SOAT insurance enters the configured expiration warning window. | [fleet_alert_soat_expiring](https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-soat-expiring.md) |
+| `fleet_alert_soat_expired` | Fired when a monitored vehicle's SOAT policy is past its expiration date. | [fleet_alert_soat_expired](https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-soat-expired.md) |
+| `fleet_alert_rtm_expiring` | Fired when a vehicle's technical-mechanical inspection (RTM) enters the configured warning window. | [fleet_alert_rtm_expiring](https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-rtm-expiring.md) |
+| `fleet_alert_rtm_expired` | Fired when a monitored vehicle's technical-mechanical inspection (RTM) is past expiry. | [fleet_alert_rtm_expired](https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-rtm-expired.md) |
+| `fleet_alert_new_comparendo` | Fired when a new traffic fine / comparendo is detected for a monitored plate or driver. | [fleet_alert_new_comparendo](https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-new-comparendo.md) |
+| `fleet_alert_fine_amount_changed` | Fired when the balance or penalty amount on an existing traffic ticket changes (e.g. accrued interest or partial settlement). | [fleet_alert_fine_amount_changed](https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-fine-amount-changed.md) |
+| `fleet_alert_ownership_changed` | Fired when the official vehicle registry reports a change in registered ownership for a monitored asset. | [fleet_alert_ownership_changed](https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-ownership-changed.md) |
+| `fleet_alert_new_claim` | Fired when a new vehicle accident or insurance claim record appears for a monitored plate. | [fleet_alert_new_claim](https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-new-claim.md) |
+| `fleet_alert_check_failed` | Fired when a scheduled SmartFleet official-source check could not complete after automated retries. | [fleet_alert_check_failed](https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-check-failed.md) |
+| `fleet_alert_custom` | Fired when a custom or unclassified SmartFleet watch rule condition evaluates to true. | [fleet_alert_custom](https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-custom.md) |
 
-### Payload shape
+### ペイロード形式
 
-Deliveries use the product webhook envelope. The event body includes:
+配信には製品 Webhook エンベロープを使用します。イベント本体には以下が含まれます:
 
 ```json
 {
@@ -64,14 +62,14 @@ Deliveries use the product webhook envelope. The event body includes:
 }
 ```
 
-Exact top-level wrapping follows the shared Webhook Events delivery format used by other Verifik products (`type` + entity body). Treat new optional fields as additive.
+トップレベル構造は他の Verifik 製品と共通の Webhook Events 形式（`type` + `object`）に従います。新しい任意フィールドは追加互換として扱ってください。
 
-### Channels and delivery status
+### チャネルと配信ステータス
 
-Each alert stores per-channel outcomes (`email`, `webhook`, `inApp`) with status `pending` | `sent` | `failed` | `skipped`. In Smart-Agent you can see these on the fleet **Alerts** list and on each **vehicle detail → Alerts** tab.
+各アラートはチャネル別（`email`、`webhook`、`inApp`）に `pending` | `sent` | `failed` | `skipped` の結果を保存します。フリートの **Alerts** 一覧および各車両詳細の **Alerts** タブから確認できます。
 
-### Related
+### 関連ページ
 
-- [Webhook integration](/resources/webhook-integration)
-- [Create a webhook](/resources/create-a-webhook)
-- [Supported events](/resources/supported-events)
+- [Webhook 連携](/verifik-ja/resources/webhook-integration)
+- [Webhook 作成](/verifik-ja/resources/create-a-webhook)
+- [対応イベント一覧](/verifik-ja/resources/supported-events)

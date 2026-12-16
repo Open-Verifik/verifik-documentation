@@ -194,6 +194,6 @@ HumanAuthn introduce:
 - Verificación sin conexión
 - Identidades no vinculables
 - Criptografía ECDSA secp256k1
-- Contenedores de identidad basados en SensePrint
+- Contenedores de identidad criptográfica basados en HumanID / HumanData
 
 Esto representa la próxima evolución de la identidad biométrica — de plantillas almacenadas a **autenticación criptográfica condicionada por el ser humano**.

@@ -48,9 +48,11 @@ Document Liveness stops forged or replayed documents **before** you spend downst
       Registry Lookup]
 ```
 
-- Pair with **[SmartScan](/smart-scan)** for structured OCR extraction after authenticity passes.
+- Pair with **[SmartScan](/smart-scan)** for structured OCR extraction after authenticity passes, or re-run Document Liveness directly against any stored SmartScan record by passing `documentValidationId` in `POST /v2/document-liveness` (which links and updates `DocumentValidation.documentLiveness` and can emit standalone `document_liveness_completed` / `document_liveness_failed` webhooks).
 - Pair with **[Face Liveness](/biometrics/liveness)** and **[Face Comparison](/biometrics/compare-with-liveness)** to prove the person holding the ID matches the authentic document portrait.
-- Or run the entire journey out of the box with **[SmartEnroll](/smartenroll)**.
+- Or run the entire journey out of the box with **[SmartEnroll](/smartenroll)**. When `projectFlow.documents.documentLiveness.enabled` is turned on in SmartEnroll Step 2:
+  - Failing checks emit the **`onboarding_document_liveness_failed`** webhook (with the forensic summary) **before** returning HTTP `409 document_liveness_failed`.
+  - Passing checks attach the populated **`documentLiveness`** summary onto the `DocumentValidation` record and the `onboarding_document_validation_created` webhook payload.
 
 ## Deep-dive guides
 

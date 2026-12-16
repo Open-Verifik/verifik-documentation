@@ -1,0 +1,119 @@
+---
+id: test-a-webhook
+title: "Webhook テスト"
+description: "Webhook URL へライブテストペイロードを送信し（既存 Webhook の whsec_ シークレットによる署名対応）、レイテンシ・ステータスコード・ヘッダーを検証します。"
+slug: /resources/test-a-webhook
+hide_table_of_contents: true
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Webhook テスト
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/webhooks/test"
+	title="Webhook テスト"
+	summary="Webhook URL へ同期テストイベントを配信し、HTTP ステータスコード、レイテンシ、配信診断を返します。webhookId を指定すると実際の whsec_ シークレットで署名されるため、HMAC 署名検証ハンドラーをエンドツーエンドでテストできます。"
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	bodyParams={[
+		{
+			"name": "url",
+			"type": "string",
+			"required": true,
+			"description": "テスト POST リクエストを受信する公開 HTTPS エンドポイント URL。",
+			"example": "https://your-app.example.com/webhooks/verifik"
+		},
+		{
+			"name": "webhookId",
+			"type": "string",
+			"required": false,
+			"description": "アカウントが所有する既存 Webhook の ID（任意）。指定すると、その Webhook の有効な whsec_ シークレットで署名し、全 X-Verifik-* ヘッダーを付与します。",
+			"example": "66df272bf82f3bfab17dea9b"
+		},
+		{
+			"name": "type",
+			"type": "string",
+			"required": false,
+			"description": "生成するサンプルイベント種別。対応値: health_check（デフォルト）、onboarding_app_registration_completed、onboarding_document_liveness_failed、document_liveness_completed、smart_batch_batch_completed、fleet_alert。",
+			"example": "onboarding_document_liveness_failed"
+		}
+	]}
+	sampleBody={{
+		"url": "https://your-app.example.com/webhooks/verifik",
+		"webhookId": "66df272bf82f3bfab17dea9b",
+		"type": "onboarding_document_liveness_failed"
+	}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 OK",
+			"body": {
+				"data": {
+					"success": true,
+					"statusCode": 200,
+					"latencyMs": 142,
+					"signed": true,
+					"type": "onboarding_document_liveness_failed",
+					"headersSent": [
+						"Content-Type",
+						"User-Agent",
+						"X-Verifik-Event",
+						"X-Verifik-Event-Id",
+						"X-Verifik-Timestamp",
+						"X-Verifik-Attempt",
+						"X-Verifik-Signature"
+					]
+				}
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-1",
+			"label": "400 Bad Request",
+			"body": {
+				"code": "InvalidParameter",
+				"message": "url must be a valid public HTTPS endpoint"
+			}
+		}
+	]}
+/>
+
+## サンプルイベント種別
+
+| `type` の値 | シミュレーション内容 |
+| --- | --- |
+| `health_check` *(デフォルト)* | 接続性と署名検証を確認する軽量ピングペイロード |
+| `onboarding_app_registration_completed` | `zelfKey` HumanID メタデータを含む SmartEnroll 完了イベント |
+| `onboarding_document_liveness_failed` | フォレンジックスコア要約付き SmartEnroll ステップ 2 書類ライブネス失敗（`isLive: false`） |
+| `document_liveness_completed` | 単体 / SmartScan 書類ライブネス完了イベント |
+| `smart_batch_batch_completed` | 完了した SmartBatch / SmartReports ジョブサマリー |
+| `fleet_alert` | SmartFleet モニタリングアラートイベント |
+
+<details>
+<summary>プレーンテキスト Markdown リファレンス</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/webhooks/test
+```
+
+- ボディパラメータ: `url`（必須）、`webhookId`（任意）、`type`（任意）
+
+</details>

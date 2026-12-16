@@ -12,7 +12,15 @@ import { Mail, Phone, ScanFace, FileText, Database, Palette } from 'lucide-react
 
 ## Resumen
 
-SmartEnroll proporciona una solución KYC (Know Your Customer) integral que agiliza el proceso de incorporación de usuarios mientras mantiene los más altos estándares de seguridad. La plataforma ofrece un conjunto completo de herramientas de verificación que pueden personalizarse para satisfacer tus requisitos comerciales específicos.
+SmartEnroll proporciona una solución KYC (Know Your Customer) integral que agiliza el proceso de incorporación de usuarios mientras mantiene los más altos estándares de seguridad. La plataforma ofrece un conjunto completo de herramientas — incluyendo **Vivacidad de Documentos** en el Paso 2 y credenciales biométricas de conocimiento cero **HumanID (HumanAuthn)** integradas — personalizables desde el panel, la API REST o [Verifik MCP](/verifik-es/ai/mcp).
+
+:::info HumanID (HumanAuthn) Ahora Está Unificado Dentro de SmartEnroll
+**HumanAuthn** está integrado directamente en los `ProjectFlow` de SmartEnroll (`projectFlow.humanAuthn`, `projectFlow.liveness.kycType` y `projectFlow.storage.provider: "ipfs" | "cloud" | "none"`). Al habilitarlo, completar un flujo SmartEnroll emite automáticamente una credencial **HumanID** con preservación de privacidad (adjunta en `AppRegistration.zelfKey` y enviada en `onboarding_app_registration_completed`).
+:::
+
+:::tip Vivacidad de Documentos Automática en el Paso 2
+Activa `projectFlow.documents.documentLiveness` para ejecutar detección de ataques de presentación de 4 pipelines (Reproducción en Pantalla, Copia Impresa, Sustitución de Retrato, Manipulación Digital) automáticamente durante la captura. Los rechazos emiten `onboarding_document_liveness_failed` antes de devolver HTTP `409 document_liveness_failed`; los documentos aprobados adjuntan el resumen forense `documentLiveness` al registro `DocumentValidation`.
+:::
 
 ## Características Clave
 

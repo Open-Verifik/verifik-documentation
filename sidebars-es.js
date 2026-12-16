@@ -7,6 +7,8 @@
  *
  * @type {import('@docusaurus/plugin-content-docs').SidebarsConfig}
  */
+const webhookEventsSidebar = require("./src/data/webhook-events-sidebar.generated.json");
+
 const sidebars = {
 	// Spanish sidebar structure
 	tutorialSidebar: [
@@ -44,6 +46,11 @@ const sidebars = {
 			type: "doc",
 			id: "sdks/index",
 			label: "SDKs y Librerías",
+		},
+		{
+			type: "doc",
+			id: "planes-y-precios/planes-y-precios",
+			label: "Planes y Precios",
 		},
 		{
 			type: "doc",
@@ -377,9 +384,9 @@ const sidebars = {
 					label: "Escaneo de Documentos y OCR",
 					collapsible: true,
 					items: [
-						"ocr-engines/escaneo-estudio",
 						"ocr-engines/scan-agent",
 						"ocr-engines/escaneo-prompt",
+						"ocr-engines/escaneo-estudio",
 						{
 							type: "category",
 							label: "Plantillas Scan Prompt (CRUD)",
@@ -2376,6 +2383,7 @@ const sidebars = {
 						"resources/webhooks/smart-enroll-kyc-webhooks",
 						"resources/webhooks/smart-fleet-webhooks",
 						"resources/webhooks/smart-reports-webhooks",
+						"resources/webhooks/reports-b2c-webhooks",
 						"resources/webhooks/eventos-soportados",
 						"resources/webhooks/el-objeto-webhook",
 						"resources/webhooks/crear-un-webhook",
@@ -2383,6 +2391,10 @@ const sidebars = {
 						"resources/webhooks/listar-todos-los-webhooks",
 						"resources/webhooks/actualizar-un-webhook",
 						"resources/webhooks/eliminar-un-webhook",
+						"resources/webhooks/probar-un-webhook",
+						"resources/webhooks/rotar-secreto-webhook",
+						"resources/webhooks/eventos-de-webhook",
+						webhookEventsSidebar.es,
 					],
 				},
 				{

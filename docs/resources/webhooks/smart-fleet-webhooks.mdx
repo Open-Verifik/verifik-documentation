@@ -5,6 +5,8 @@ description: Webhook event types and payload shape for SmartFleet vehicle monito
 slug: /resources/smart-fleet-webhooks
 ---
 
+import { WebhookEventTable } from "@site/src/components/WebhookEventExplorer";
+
 ### Overview
 
 SmartFleet delivers alert notifications over the same **Webhook** registry used by other Verifik products. When a watch rule includes the **webhook** channel, Verifik sends an HTTP callback with a typed `fleet_alert_*` event.
@@ -27,20 +29,9 @@ Register endpoints under **Webhooks** in the dashboard, then select the webhook 
 fleet_alert_{alertType}
 ```
 
-Examples:
+Click any `fleet_alert_*` event below to inspect its exact JSON payload, headers, field reference, and handler snippets:
 
-| Event `type` | When it fires |
-| --- | --- |
-| `fleet_alert_soat_expiring` | SOAT enters the warning window |
-| `fleet_alert_soat_expired` | SOAT is past expiry |
-| `fleet_alert_rtm_expiring` | RTM enters the warning window |
-| `fleet_alert_rtm_expired` | RTM is past expiry |
-| `fleet_alert_new_comparendo` | New traffic ticket detected |
-| `fleet_alert_fine_amount_changed` | Ticket amount changed |
-| `fleet_alert_ownership_changed` | Ownership data changed |
-| `fleet_alert_new_claim` | New insurance claim detected |
-| `fleet_alert_check_failed` | A scheduled check failed |
-| `fleet_alert_custom` | Custom / unclassified alert |
+<WebhookEventTable domain="smart_fleet" locale="en" />
 
 ### Payload shape
 

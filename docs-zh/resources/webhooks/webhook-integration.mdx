@@ -1,129 +1,159 @@
 ---
 id: webhook-integration
-title: Webhook Integration
-description: Guide for setting up webhooks to receive events from Verifik
+title: "Webhook 集成"
+description: "使用 Express 与 POST /v2/webhooks/test 在本地构建、校验 HMAC-SHA256 签名并测试 Verifik Webhook 接收服务的分步指南。"
 slug: /resources/webhook-integration
 ---
 
-### Overview
+# Webhook 集成指南
 
-This guide explains how to set up a simple webhook using Node.js to receive events from Verifik in real-time.
+本教程演示如何使用 **Express `express.raw()`** 与 **HMAC-SHA256 签名校验**构建生产级 Node.js Webhook 接收服务，通过 API 或 Verifik 控制台自助注册，并使用 `POST /v2/webhooks/test` 进行端到端实时测试。
 
-Verifik sends JSON with **`type`** and **`object`** fields. See [Supported Events](/resources/supported-events) for the full list of `type` values and when they fire.
+Verifik 核心平台 Webhook 发送包含 **`type`** 与 **`object`** 字段的 JSON。完整 `type` 列表请参阅 [支持的事件](/verifik-zh/resources/supported-events)，Next.js、Python 与 Go 校验示例请参阅 [Webhooks 概览](/verifik-zh/resources/webhooks)。
 
-### Webhook Setup Guide
+---
 
-#### 1. Prerequisites
+## 1. 前置条件
 
-Before starting, ensure you have:
+- **Node.js 18+** 与 **npm**
+- 拥有 API 令牌（JWT）的 Verifik 账号
+- 用于本地测试的公网 HTTPS 隧道（例如 `ngrok` 或 `cloudflared`）
 
-* **Node.js** installed on your system.
-* **npm** (Node Package Manager) installed (usually comes with Node.js).
+## 2. 初始化项目
 
-#### 2. Install Required Packages
-
-To get started, initialize a Node.js project and install the necessary dependencies.
+现代 Express 已内置原始请求体解析（`express.raw`），请**不要**安装已废弃的 `body-parser`。
 
 ```bash
-mkdir webhook-example
-cd webhook-example
+mkdir verifik-webhook-receiver
+cd verifik-webhook-receiver
 npm init -y
-npm install express body-parser
+npm install express
 ```
 
-* **express**: A web framework for Node.js to handle HTTP requests.
-* **body-parser**: Middleware to parse incoming request bodies (especially JSON).
+## 3. 创建带签名校验的 Webhook 接收服务
 
-#### 3. Create the Webhook Server
-
-Create a file named `webhook.js` and add the following code:
+创建 `webhook.js`：
 
 ```javascript
 const express = require('express');
-const bodyParser = require('body-parser');
+const crypto = require('crypto');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
+const WEBHOOK_SECRET = process.env.VERIFIK_WEBHOOK_SECRET || ''; // whsec_...
+const processedEvents = new Set();
 
-// Middleware to parse JSON requests
-app.use(bodyParser.json());
+function verifySignature(rawBody, signatureHeader, secret, toleranceSec = 300) {
+  if (!signatureHeader || !secret) return false;
 
-// Endpoint to receive webhook events
-app.post('/webhook', (req, res) => {
-  const event = req.body;
+  let timestamp = null;
+  const v1Signatures = [];
+  for (const part of signatureHeader.split(',')) {
+    const [key, value] = part.trim().split('=');
+    if (key === 't') timestamp = Number(value);
+    if (key === 'v1' && value) v1Signatures.push(value);
+  }
 
-  // Log the received event
-  console.log('Received event:', event);
+  if (!Number.isFinite(timestamp) || v1Signatures.length === 0) return false;
+  if (Math.abs(Math.floor(Date.now() / 1000) - timestamp) > toleranceSec) return false;
 
-  // Respond with a success message
-  res.status(200).send('Webhook received successfully');
-});
+  const expected = crypto
+    .createHmac('sha256', secret)
+    .update(`${timestamp}.${rawBody}`, 'utf8')
+    .digest('hex');
 
-// Start the server
+  const expectedBuf = Buffer.from(expected, 'utf8');
+  return v1Signatures.some((sig) => {
+    const sigBuf = Buffer.from(sig, 'utf8');
+    return sigBuf.length === expectedBuf.length && crypto.timingSafeEqual(sigBuf, expectedBuf);
+  });
+}
+
+app.post(
+  '/webhooks/verifik',
+  express.raw({ type: 'application/json' }),
+  (req, res) => {
+    const rawBody = req.body.toString('utf8');
+    const sigHeader = req.headers['x-verifik-signature'];
+    const eventId = req.headers['x-verifik-event-id'];
+
+    if (!verifySignature(rawBody, sigHeader, WEBHOOK_SECRET)) {
+      return res.status(401).json({ error: 'Invalid X-Verifik-Signature' });
+    }
+
+    if (eventId && processedEvents.has(eventId)) {
+      return res.status(200).json({ received: true, duplicate: true });
+    }
+    if (eventId) processedEvents.add(eventId);
+
+    const { type, object } = JSON.parse(rawBody);
+    console.log('Verified Verifik event:', { eventId, type, objectId: object?._id });
+
+    return res.status(200).json({ received: true });
+  }
+);
+
 app.listen(PORT, () => {
-  console.log(`Webhook server is running on port ${PORT}`);
+  console.log(`Verifik webhook receiver listening on http://localhost:${PORT}/webhooks/verifik`);
 });
 ```
 
-#### 4. Run the Webhook Server
+## 4. 通过 HTTPS 暴露本地接收服务
 
-To start the webhook server, run the following command:
-
-```bash
-node webhook.js
-```
-
-Your webhook server will be running locally on `http://localhost:3000/webhook`.
-
-#### 5. Expose Your Webhook Server
-
-If you want Verifik to send events to your webhook, you need to expose it to the internet. This can be done using tools like **ngrok**. Install ngrok if you haven't already:
-
-```bash
-npm install -g ngrok
-```
-
-Then, expose your local server:
+启动隧道，使 Verifik 可通过 HTTPS 访问您的本地服务：
 
 ```bash
 ngrok http 3000
 ```
 
-You will receive a public URL, such as `https://<random-id>.ngrok.io`, which can be used by Verifik to send webhook events.
+复制生成的 HTTPS URL，例如 `https://<your-subdomain>.ngrok-free.app/webhooks/verifik`。
 
-#### 6. Configure Webhook URL with Verifik
+## 5. 通过 API 自助注册 Webhook
 
-Once your webhook is publicly accessible, you can provide the URL to Verifik. Here's how to configure your webhook:
-
-1. **Set Your Webhook URL**: Provide the public URL from ngrok to Verifik's integration team.
-   * Example: `https://<random-id>.ngrok.io/webhook`
-2. **Event Subscription**: Indicate which events you'd like to receive from Verifik (e.g., user sign-up, transaction completed).
-
-#### 7. Testing Webhooks
-
-You can test your webhook locally by sending a `POST` request using a tool like `curl` or Postman.
-
-Example with `curl`:
+直接调用 `POST /v2/webhooks`（或在 Verifik 控制台的 **SmartMonitor → Webhooks** 中）创建 Webhook：
 
 ```bash
-curl -X POST http://localhost:3000/webhook -H "Content-Type: application/json" -d '{"event":"user_signup", "data": {"user_id": "12345"}}'
+curl -X POST https://api.verifik.co/v2/webhooks \
+  -H "Authorization: Bearer <your_jwt_token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Local Dev KYC Receiver",
+    "url": "https://<your-subdomain>.ngrok-free.app/webhooks/verifik",
+    "isActive": true,
+    "events": ["onboarding_*", "document_liveness_*"],
+    "link": ["<your_project_flow_id>"]
+  }'
 ```
 
-This should print the event to your console and return a success message.
+从响应中复制仅显示一次的 `data.signingSecret`（`whsec_...`）和 `data._id`，然后使用该密钥启动接收服务：
 
-#### 8. Security Considerations
+```bash
+export VERIFIK_WEBHOOK_SECRET="whsec_..."
+node webhook.js
+```
 
-* **Signature Verification**: For production use, it's important to verify the signature of incoming webhook requests to ensure they originate from Verifik. This can be done using shared secrets or API keys, which Verifik will provide.
-* **HTTPS**: Make sure your webhook URL uses HTTPS when in production.
+## 6. 使用 `POST /v2/webhooks/test` 端到端测试
 
-#### Conclusion
+传入 `webhookId` 与示例事件类型，让 Verifik 向您的隧道发送一条真实签名的测试投递：
 
-You've now set up a basic webhook in Node.js that can receive events from **Verifik**. You can use this webhook for a variety of purposes such as listening to user signups, transactions, or other real-time events.
+```bash
+curl -X POST https://api.verifik.co/v2/webhooks/test \
+  -H "Authorization: Bearer <your_jwt_token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://<your-subdomain>.ngrok-free.app/webhooks/verifik",
+    "webhookId": "<your_webhook_id>",
+    "type": "onboarding_document_liveness_failed"
+  }'
+```
 
-***
+您将在终端看到 `Verified Verifik event` 日志，并在 API 响应中获得 `statusCode: 200`、`signed: true` 和 `latencyMs`。
 
-Let us know if you need any additional details from our side and we are happy to help.
+---
 
-### Now we are ready to create the webhook object in Verifik
+## 后续步骤
 
-[Create a Webhook](/resources/create-a-webhook)
+- [创建 Webhook](/verifik-zh/resources/create-a-webhook) — 完整请求与响应参考
+- [测试 Webhook](/verifik-zh/resources/test-a-webhook) — 所有示例测试事件类型
+- [轮换 Webhook 密钥](/verifik-zh/resources/rotate-webhook-secret) — 24 小时双签名零停机轮换
+- [Webhook 事件与重发](/verifik-zh/resources/webhook-events) — 查看投递日志并重发失败事件

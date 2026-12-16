@@ -46,10 +46,10 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"example": "20"
 		},
 		{
-			"name": "likename",
+			"name": "like_name",
 			"type": "string",
 			"required": false,
-			"description": "Requerido: No Puedes consultar una condición de tipo 'like'."
+			"description": "Filtro por coincidencia parcial (insensible a mayúsculas) sobre el nombre del webhook."
 		}
 	]}
 	sampleQuery={{"page":1,"perPage":20,"like_name":"Postman"}}
@@ -107,6 +107,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/webhooks
 ```
 
-- Query params: `page`, `perPage`, `likename`
+- Query params: `page`, `perPage`, `like_name`
 
 </details>

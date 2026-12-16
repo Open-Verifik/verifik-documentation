@@ -3,12 +3,12 @@
 > Deterministic mapping from each Verifik API endpoint path to its canonical documentation page, grouped by country and topic.
 > Canonical docs: https://docs.verifik.co/verifik-pt/reference/endpoint-doc-index/
 
-This page lists every Verifik API endpoint that has a canonical doc page (529 entries),
+This page lists every Verifik API endpoint that has a canonical doc page (531 entries),
 grouped by country or topic. Use it when you have a raw URL fragment (e.g. `v2/co/cedula`) and want to jump to the documentation.
 
 If the search bar didn't find your endpoint, this page lists every API path along with whitespace-tokenized aliases so it shows up regardless of how you typed the URL.
 
-_Last regenerated: 2026-12-11T16:03:54.756Z_
+_Last regenerated: 2026-12-16T21:03:58.067Z_
 
 ## Argentina
 
@@ -1526,6 +1526,8 @@ _Last regenerated: 2026-12-11T16:03:54.756Z_
 | --- | --- | --- |
 | `v2/webhooks` | v2 webhooks webhooks /webhooks api/webhooks /api/webhooks api webhooks api.verifik.co/v2/webhooks https://api.verifik.co/v2/webhooks GET v2/webhooks GET /v2/webhooks | [Create a Webhook](/resources/create-a-webhook) |
 | `v2/webhooks/{id}` | v2/webhooks /v2/webhooks v2 webhooks webhooks /webhooks api/webhooks /api/webhooks api webhooks | [Delete a Webhook](/resources/delete-a-webhook) |
+| `v2/webhooks/{id}/rotate-secret` | v2/webhooks/rotate-secret /v2/webhooks/rotate-secret v2 webhooks rotate-secret webhooks/rotate-secret /webhooks/rotate-secret api/webhooks/rotate-secret /api/webhooks/rotate-secret api webhooks rotate-secret | [Rotate Webhook Secret](/resources/rotate-webhook-secret) |
+| `v2/webhooks/test` | v2 webhooks test webhooks/test /webhooks/test api/webhooks/test /api/webhooks/test api webhooks test api.verifik.co/v2/webhooks/test https://api.verifik.co/v2/webhooks/test GET v2/webhooks/test GET /v2/webhooks/test | [Test a Webhook](/resources/test-a-webhook) |
 
 ## World
 

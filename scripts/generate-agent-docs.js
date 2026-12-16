@@ -17,7 +17,122 @@ const DOCS_ROOT = path.join(ROOT, "docs");
 const STATIC_ROOT = path.join(ROOT, "static");
 const BUILD_ROOT = path.join(ROOT, "build");
 const COVERAGE_PATH = path.join(ROOT, "src", "data", "smartcheck-coverage.json");
+const WEBHOOK_CATALOG_PATH = path.join(ROOT, "src", "data", "webhook-events-catalog.json");
 const INVENTORY_PATH = path.join(ROOT, "internal", "docs-i18n-inventory.json");
+
+let _cachedWebhookCatalog = null;
+function loadWebhookCatalog() {
+	if (_cachedWebhookCatalog !== null) return _cachedWebhookCatalog;
+	if (!fs.existsSync(WEBHOOK_CATALOG_PATH)) {
+		_cachedWebhookCatalog = { events: [] };
+		return _cachedWebhookCatalog;
+	}
+	try {
+		_cachedWebhookCatalog = JSON.parse(fs.readFileSync(WEBHOOK_CATALOG_PATH, "utf8"));
+	} catch {
+		_cachedWebhookCatalog = { events: [] };
+	}
+	return _cachedWebhookCatalog;
+}
+
+const WEBHOOK_TABLE_HEADERS = {
+	en: {
+		withStep: "| # | Event Type | When It Fires | Reference (.md) |",
+		withoutStep: "| Event Type | When It Fires | Reference (.md) |",
+	},
+	es: {
+		withStep: "| # | Tipo de evento | Cuándo se dispara | Referencia (.md) |",
+		withoutStep: "| Tipo de evento | Cuándo se dispara | Referencia (.md) |",
+	},
+	fr: {
+		withStep: "| # | Type d'événement | Déclenchement | Référence (.md) |",
+		withoutStep: "| Type d'événement | Déclenchement | Référence (.md) |",
+	},
+	pt: {
+		withStep: "| # | Tipo de evento | Quando dispara | Referência (.md) |",
+		withoutStep: "| Tipo de evento | Quando dispara | Referência (.md) |",
+	},
+	ko: {
+		withStep: "| # | 이벤트 유형 | 발생 시점 | 레퍼런스 (.md) |",
+		withoutStep: "| 이벤트 유형 | 발생 시점 | 레퍼런스 (.md) |",
+	},
+	ja: {
+		withStep: "| # | イベント種別 | 発火タイミング | リファレンス (.md) |",
+		withoutStep: "| イベント種別 | 発火タイミング | リファレンス (.md) |",
+	},
+	zh: {
+		withStep: "| # | 事件类型 | 触发时机 | 参考 (.md) |",
+		withoutStep: "| 事件类型 | 触发时机 | 参考 (.md) |",
+	},
+};
+
+function parseWebhookStepSortKey(stepOrder) {
+	if (!stepOrder) return [999, ""];
+	const m = String(stepOrder).match(/^(\d+)([a-z]*)$/i);
+	if (!m) return [998, String(stepOrder)];
+	return [parseInt(m[1], 10), (m[2] || "").toLowerCase()];
+}
+
+function renderWebhookEventTableMarkdown(attrs) {
+	const catalog = loadWebhookCatalog();
+	let list = Array.isArray(catalog.events) ? catalog.events : [];
+	if (!list.length) return "";
+
+	const domain = evalJsxPropValue(attrs, "domain");
+	const domains = evalJsxPropValue(attrs, "domains");
+	const pipeline = evalJsxPropValue(attrs, "pipeline");
+	const eventIds = evalJsxPropValue(attrs, "eventIds");
+	const rawLocale = evalJsxPropValue(attrs, "locale");
+	const locale = Object.prototype.hasOwnProperty.call(WEBHOOK_TABLE_HEADERS, rawLocale) ? rawLocale : "en";
+	const showStepColumn = Boolean(evalJsxPropValue(attrs, "showStepColumn"));
+
+	if (Array.isArray(eventIds) && eventIds.length) {
+		const set = new Set(eventIds);
+		list = list.filter((ev) => set.has(ev.id) || set.has(ev.fullType) || set.has(ev.suffix));
+	} else {
+		if (pipeline) list = list.filter((ev) => ev.pipeline === pipeline);
+		if (domain) list = list.filter((ev) => ev.domain === domain);
+		else if (Array.isArray(domains) && domains.length) {
+			const set = new Set(domains);
+			list = list.filter((ev) => set.has(ev.domain));
+		}
+		if (showStepColumn) {
+			list = [...list].sort((a, b) => {
+				const [numA, subA] = parseWebhookStepSortKey(a.stepOrder);
+				const [numB, subB] = parseWebhookStepSortKey(b.stepOrder);
+				if (numA !== numB) return numA - numB;
+				if (subA !== subB) return subA.localeCompare(subB);
+				return a.fullType.localeCompare(b.fullType);
+			});
+		}
+	}
+
+	const isEs = locale === "es";
+	const routePrefix =
+		locale === "en"
+			? `${SITE}/resources/webhooks/events`
+			: isEs
+				? `${SITE}/verifik-es/resources/webhooks/eventos`
+				: `${SITE}/verifik-${locale}/resources/webhooks/events`;
+	const hdr = WEBHOOK_TABLE_HEADERS[locale] || WEBHOOK_TABLE_HEADERS.en;
+	const lines = [
+		"",
+		showStepColumn ? hdr.withStep : hdr.withoutStep,
+		showStepColumn ? "| --- | --- | --- | --- |" : "| --- | --- | --- |",
+	];
+	for (const ev of list) {
+		const slug = isEs ? ev.slugEs : ev.slugEn;
+		const summary = String(ev.summary?.[locale] || ev.summary?.en || "").replace(/\s+/g, " ").replace(/\|/g, "\\|");
+		const mdLink = `[${ev.fullType}](${routePrefix}/${slug}.md)`;
+		if (showStepColumn) {
+			lines.push(`| ${ev.stepOrder || "—"} | \`${ev.fullType}\` | ${summary} | ${mdLink} |`);
+		} else {
+			lines.push(`| \`${ev.fullType}\` | ${summary} | ${mdLink} |`);
+		}
+	}
+	lines.push("");
+	return lines.join("\n");
+}
 
 const SITE = "https://docs.verifik.co";
 const EXTS = [".mdx", ".md"];
@@ -612,6 +727,11 @@ function stripJsxSegment(segment) {
 		out = out.replace(/<details\b[^>]*>\s*<summary[^>]*>[^<]*(?:Endpoint|endpoint|Punto final|Punto de acceso|Point de terminaison|Point d'accès|Ponto de acesso|エンドポイント|엔드포인트|端点)[^<]*<\/summary>[\s\S]*?<\/details>/gi, "");
 	}
 
+	// Convert <WebhookEventTable ... /> into a clean Markdown reference table
+	if (out.includes("<WebhookEventTable")) {
+		out = replaceSelfClosingJsxTag(out, "WebhookEventTable", renderWebhookEventTableMarkdown);
+	}
+
 	// Convert <Card ... /> into clean markdown list items
 	out = replaceSelfClosingJsxTag(out, "Card", (attrs) => {
 		const title = evalJsxPropValue(attrs, "title");
@@ -804,6 +924,7 @@ function generateLlmsTxt(enIndex, sidebar, coverage) {
 		`- [Compact API Endpoint Index (llms-api.txt)](${SITE}/llms-api.txt): Pipe-delimited machine-readable cheat-sheet (\`METHOD | PATH | TITLE | COUNTRY | MD_URL\`) across all documented REST endpoints.`,
 		`- [Root Agent Skill (skill.md)](${SITE}/skill.md): Canonical onboarding skill for Claude Code, Cursor, Codex, Antigravity, and autonomous agents (includes MCP free-discovery safety rules and modular skill links).`,
 		`- [OpenAPI 3.1 Specification (openapi.json)](${SITE}/openapi.json): Valid OpenAPI 3.1.0 spec for Verifik's flagship REST endpoints with \`BearerAuth\` security scheme and server URLs.`,
+		`- [Webhook Events Catalog (webhooks-events-catalog.json)](${SITE}/webhooks-events-catalog.json): Machine-readable bilingual JSON catalog of all Verifik webhook events across Core Platform (\`/v2/webhooks\`), SmartAccess Auth (\`/v3/auth/webhooks\`), and Reports B2C (\`/v3/reports-b2c/webhooks\`) with exact payloads, headers, HMAC rules, field schemas, and dedicated Markdown pages (\`${SITE}/resources/webhooks/events/<slug>.md\`).`,
 		`- **Raw Markdown Mirrors**: Every documentation page is mirrored as clean raw Markdown by appending \`.md\` to its route (for example \`${SITE}/intro.md\`, \`${SITE}/biometrics.md\`, \`${SITE}/api-reference/overview.md\`, \`${SITE}/identity/colombia.md\`, \`${SITE}/resources/create-a-document-liveness.md\`).`,
 		"",
 		"## Modular Domain Skills",
@@ -1636,42 +1757,52 @@ Use this skill when chaining multiple country/compliance checks into one workflo
 
 		"verifik-mcp.md": `---
 name: verifik-mcp
-description: Connect Claude Code, Cursor, VS Code, Windsurf, Codex, or ChatGPT to Verifik's Hosted MCP (mcp.verifik.co/mcp) or Local stdio package (@verifik/mcp) with safe discovery rules.
+description: Connect Antigravity, Claude Code, Cursor, VS Code, Claude Desktop, Windsurf, Codex, ChatGPT, or Zed to Verifik's Hosted MCP (mcp.verifik.co/mcp) with OAuth 2.1 or Bearer auth, or Local stdio (@verifik/mcp).
 docs: ${SITE}/ai/mcp.md
 ---
 
 # Verifik MCP Integration Skill
 
-Use this skill when connecting an AI coding assistant or autonomous agent to Verifik's live account-scoped verification catalog.
+Use this skill when connecting an AI coding assistant or autonomous agent to Verifik's live account-scoped verification catalog, curated KYC/KYB workflows, SmartEnroll + HumanID, SmartScan, Document Liveness, Webhooks, SmartFleet, Unified Plans, and Reports B2C tools.
 
 ## Connection Options
 
-1. **Hosted Streamable HTTP (Recommended)**
+1. **Hosted Streamable HTTP with OAuth 2.1 Browser Sign-In (Recommended)**
    - URL: \`https://mcp.verifik.co/mcp\`
-   - Header: \`Authorization: Bearer <VERIFIK_API_TOKEN>\`
-   - Per-request query/header filters: \`?read_only=1\` or \`x-verifik-read-only: true\`
-   - Claude Code CLI:
+   - Discovery: \`/.well-known/oauth-protected-resource\` & \`/.well-known/oauth-authorization-server\` (PKCE + Dynamic Client Registration)
+   - Scopes: \`mcp:read\`, \`mcp:verify\`, \`mcp:sandbox\`
+   - Claude Code CLI (OAuth 2.1):
      \`\`\`bash
-     claude mcp add --transport http verifik https://mcp.verifik.co/mcp \\
-       --header "Authorization: Bearer $VERIFIK_API_TOKEN"
+     claude mcp add --transport http verifik https://mcp.verifik.co/mcp
      \`\`\`
-2. **Local Stdio Package**
+2. **Hosted Streamable HTTP with Bearer API Token**
+   - URL: \`https://mcp.verifik.co/mcp\`
+   - Header: \`Authorization: Bearer <VERIFIK_API_TOKEN>\` (or \`x-api-key: <VERIFIK_API_TOKEN>\`)
+   - Per-request query/header filters:
+     - \`?read_only=1\` or \`x-verifik-read-only: true\`
+     - \`?country=Colombia,Mexico\` or \`x-verifik-country: Colombia,Mexico\`
+     - \`?base_category=identity,business,transit,background_check,verification,OCR\` or \`x-verifik-base-category\`
+     - \`?codes=code_1,code_2\` or \`x-verifik-codes: code_1,code_2\`
+     - \`?smartcheck_only=1\` or \`x-verifik-smartcheck-only: true\`
+3. **Antigravity Plugin**
+   - Install the official **Verifik** plugin from the Antigravity Marketplace for one-click OAuth 2.1 sign-in, KYC/KYB Agent Skills, and interactive Workbench & Vehicle Report MCP Apps (\`ui://verifik/workbench.html\` and \`ui://reports/vehicle-report.html\`).
+4. **Local Stdio Package**
    - Command: \`npx -y @verifik/mcp\`
    - Env: \`VERIFIK_API_TOKEN\`, \`VERIFIK_API_BASE=https://api.verifik.co\`
-3. **SmartReports MCP** (SmartReports workflows only): \`https://ai.verifik.co/mcp\`
+5. **SmartReports MCP** (SmartReports workflows only): \`https://ai.verifik.co/mcp\`
 
-## Filter Environment Variables (Scope Tool Surface)
+## Filter Environment Variables (Local Stdio)
 
-- \`VERIFIK_MCP_READ_ONLY=true\` — Disables POST and DELETE tools.
+- \`VERIFIK_MCP_READ_ONLY=true\` — Disables POST, PUT, PATCH, and DELETE tools.
 - \`VERIFIK_MCP_COUNTRY=Colombia,Mexico\` — Restricts exposed tools to selected countries.
-- \`VERIFIK_MCP_BASE_CATEGORY=identity,business,vehicle,background\` — Restricts by domain.
+- \`VERIFIK_MCP_BASE_CATEGORY=identity,business,transit,background_check,verification,OCR\` — Restricts by exact catalog \`baseCategory\`.
 - \`VERIFIK_MCP_CODES=feature_code_1,feature_code_2\` — Explicit feature allowlist.
 - \`VERIFIK_MCP_SMARTCHECK_ONLY=true\` — Only SmartCheck-enabled endpoints.
 
 ## Safe Discovery Sequence
 
-1. Call \`verifik_list_catalog\` (**free**).
-2. Call \`verifik_get_feature\` (**free**) for the candidate feature code to inspect exact schema & credit cost.
+1. Call \`verifik_account_status\` (**free**) to inspect credits, active unified subscription plan, and sandbox mode.
+2. Call \`verifik_list_catalog\` (**free**) and \`verifik_get_feature\` (**free**) for candidate feature codes to inspect exact schema & credit cost.
 3. Ask the human for explicit approval (\`AWAITING_HUMAN\`) before executing any credit-consuming call.
 4. Destructive tools require \`confirm: true\` and explicit intent. Never log or commit \`VERIFIK_API_TOKEN\`.
 

@@ -5,6 +5,8 @@ description: Administra identidades unificadas de usuarios finales SmartAccess, 
 slug: /acceso/usuarios-sesiones-webhooks
 ---
 
+import { WebhookEventTable } from "@site/src/components/WebhookEventExplorer";
+
 # Usuarios Auth, Sesiones y Webhooks Firmados
 
 SmartAccess mantiene un directorio unificado por proyecto **`AuthUser`**, seguimiento del ciclo de vida de **`AuthSession`** en servidor (con gestión por operador y autoservicio para usuario final), aislamiento estricto por **frontera de tokens de usuario final** y **webhooks `auth.*` firmados con HMAC-SHA256** para sincronización en tiempo real con tu backend.
@@ -67,21 +69,9 @@ Cuando el `ProjectFlow` de SmartAccess vincula un Webhook y tiene configurado un
 
 ### Catálogo de Eventos
 
-| Tipo de Evento | Disparador |
-| --- | --- |
-| `auth.login.succeeded` | Sesión de usuario final y JWT emitidos tras la autenticación |
-| `auth.session.revoked` | Sesión individual o sesiones de usuario revocadas |
-| `auth.user.blocked` | Operador bloqueó un `AuthUser` |
-| `auth.user.unblocked` | Operador desbloqueó un `AuthUser` |
-| `auth.user.erased` | Operador ejecutó borrado GDPR de un `AuthUser` |
-| `auth.passkey.registered` | Usuario final registró una nueva Passkey FIDO2 |
-| `auth.passkey.revoked` | Credencial de passkey revocada por usuario u operador |
-| `auth.mfa.enrolled` | Usuario final confirmó el registro del autenticador TOTP |
-| `auth.mfa.reset` | Operador restableció los factores MFA de un usuario |
-| `auth.account_locked` | El escudo de riesgo o bloqueo OTP suspendió temporalmente una cuenta |
-| `auth.new_device` | Inicio de sesión detectado desde una huella de dispositivo no vista previamente |
-| `auth.step_up_completed` | Usuario final completó un desafío Step-Up vinculado a la acción (incluye `sandbox: true \| false`) |
-| `auth.webhook.test` | Operador disparó una entrega de prueba |
+Haz clic en cualquier evento `auth.*` para inspeccionar su sobre JSON firmado exacto, encabezados HTTP, referencia de campos y ejemplos de receptor:
+
+<WebhookEventTable domain="smart_access" locale="es" />
 
 ### Headers de Solicitud y Envoltura del Payload
 

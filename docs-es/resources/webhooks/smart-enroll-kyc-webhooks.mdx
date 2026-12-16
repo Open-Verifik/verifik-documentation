@@ -5,6 +5,8 @@ description: Línea de tiempo y tipos de webhook para flujos de onboarding Smart
 slug: /resources/smart-enroll-kyc-webhooks
 ---
 
+import { WebhookEventTable } from "@site/src/components/WebhookEventExplorer";
+
 ### Descripción general
 
 Smart Enroll (onboarding) usa el **webhook** vinculado al **ProjectFlow**. Si el flujo tiene un webhook activo, Verifik encola el envío de eventos del ciclo de vida del registro, OTP por email y teléfono, documentos, biometría y módulos relacionados.
@@ -58,7 +60,8 @@ flowchart TD
     otp -->|"email_validation_created\nphone_validation_created"| otpDone["OTP validado"]
     otpDone -->|"email_validation_validated\nphone_validation_validated"| instructions["Instrucciones"]
     instructions -->|"app_registration_sync_instructions"| doc["Escaneo de documento"]
-    doc -->|"document_validation_created"| source["Consulta fuente"]
+    doc -->|"document_liveness_failed"| dlReject["409 Vivacidad Fallida"]
+    doc -->|"document_validation_created (+ documentLiveness)"| source["Consulta a fuente oficial"]
     source -->|"document_validation_source_lookup"| liveness["Liveness / biométrico"]
     liveness -->|"biometric_validation_validated"| face["Comparación facial"]
     face -->|"face_verification_compare"| syncEnd["sync: end"]
@@ -72,33 +75,20 @@ flowchart TD
 
 ### Eventos del ciclo de vida en orden
 
-La tabla lista los eventos en el **orden típico** en que se emiten durante un flujo Smart Enroll.
+La tabla interactiva lista los eventos de Smart Enroll en el **orden típico** en que se emiten. Haz clic en cualquier fila para inspeccionar su payload JSON exacto, encabezados HTTP, referencia de campos, reglas de entrega/reintento y código receptor listo para copiar.
 
-| # | Sufijo | Cuándo se emite | Notas |
-| --- | --- | --- | --- |
-| 1 | `app_registration_created` | Se crea el registro (insert) | Incluye contexto `projectFlow` |
-| 2 | `app_registration_sync_sign_up_form` | Formulario enviado vía **sync** | Estado sigue `ONGOING` |
-| 3 | `email_validation_created` | Primer envío de OTP por email | |
-| 3a | `email_validation_resend` | Reenvío con OTP previo aún vigente | |
-| 3b | `email_validation_validated` | OTP correcto | |
-| 3c | `email_validation_otp_incorect` | OTP incorrecto | Ortografía coincide con API |
-| 4 | `phone_validation_created` | Primer OTP (SMS / WhatsApp) | |
-| 4a | `phone_validation_resend` | Reenvío misma validación | |
-| 4b | `phone_validation_validated` | OTP correcto | |
-| 4c | `phone_validation_otp_incorect` | OTP incorrecto | |
-| 5 | `app_registration_sync_instructions` | Paso instrucciones vía **sync** | Estado sigue `ONGOING` |
-| 6 | `document_validation_created` | Inicia validación de documento | Puede incluir `appRegistration`, `email`, `phone` |
-| 7 | `document_validation_source_lookup` | Consulta a fuente / gobierno completa | |
-| 7a | `document_validation_data_source_error` | Respuesta inválida o nombre no coincide | Puede incluir `notSupportedData` |
-| 8 | `biometric_validation_validated` | Liveness aprobado | |
-| 8a | `biometric_validation_liveness_failed` | Liveness falla | |
-| 8b | `biometrics_liveness_score_not_acceptable` | Score bajo el umbral del proyecto | |
-| 9 | `face_verification_compare` | Comparación facial (selfie vs documento) | Incluye `compareResult` |
-| 10 | `document_validation_manual_verification_required` | Documento pasa a revisión manual | Bloquea `COMPLETED` |
-| 11 | **`app_registration_completed`** | **sync** `end` — requisitos cumplidos | Evento final exitoso |
-| 11 | **`app_registration_needs_manual_verification`** | **sync** `end` — quedan bloqueos | Ver advertencia abajo |
-| 11 | **`app_registration_completed_without_kyc`** | Ruta **skipKYC**, flujo lo permite | |
-| 11 | **`app_registration_failed`** | **sync** `end` — completitud = `FAILED` | |
+<WebhookEventTable
+  domains={[
+    "smart_enroll_registration",
+    "smart_enroll_email",
+    "smart_enroll_phone",
+    "smart_enroll_documents",
+    "biometrics",
+    "information_validation",
+  ]}
+  showStepColumn={true}
+  locale="es"
+/>
 
 ---
 
