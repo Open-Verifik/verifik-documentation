@@ -1,0 +1,1038 @@
+{
+  "en": {
+    "type": "category",
+    "label": "Event Reference",
+    "collapsible": true,
+    "collapsed": true,
+    "items": [
+      {
+        "type": "category",
+        "label": "SmartEnroll & KYC",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/onboarding-app-registration-created",
+          "resources/webhooks/events/onboarding-app-registration-sync-sign-up-form",
+          "resources/webhooks/events/onboarding-app-registration-sync-instructions",
+          "resources/webhooks/events/onboarding-app-registration-sync-document",
+          "resources/webhooks/events/onboarding-app-registration-sync-liveness",
+          "resources/webhooks/events/onboarding-app-registration-completed",
+          "resources/webhooks/events/onboarding-app-registration-needs-manual-verification",
+          "resources/webhooks/events/onboarding-app-registration-completed-without-kyc",
+          "resources/webhooks/events/onboarding-app-registration-failed",
+          "resources/webhooks/events/onboarding-app-registration-person-already-set",
+          "resources/webhooks/events/onboarding-verification-session-updated",
+          "resources/webhooks/events/onboarding-email-validation-created",
+          "resources/webhooks/events/onboarding-email-validation-resend",
+          "resources/webhooks/events/onboarding-email-validation-validated",
+          "resources/webhooks/events/onboarding-email-validation-otp-incorect",
+          "resources/webhooks/events/onboarding-email-validation-failed",
+          "resources/webhooks/events/onboarding-email-validation-expired",
+          "resources/webhooks/events/onboarding-phone-validation-created",
+          "resources/webhooks/events/onboarding-phone-validation-resend",
+          "resources/webhooks/events/onboarding-phone-validation-validated",
+          "resources/webhooks/events/onboarding-phone-validation-otp-incorect",
+          "resources/webhooks/events/onboarding-phone-validation-failed",
+          "resources/webhooks/events/onboarding-phone-validation-expired",
+          "resources/webhooks/events/onboarding-document-liveness-failed",
+          "resources/webhooks/events/onboarding-document-validation-created",
+          "resources/webhooks/events/onboarding-document-validation-source-lookup",
+          "resources/webhooks/events/onboarding-document-validation-data-source-error",
+          "resources/webhooks/events/onboarding-document-validation-manual-name-reviewed",
+          "resources/webhooks/events/onboarding-document-validation-manual-verification-required",
+          "resources/webhooks/events/onboarding-information-validation-background-check",
+          "resources/webhooks/events/onboarding-information-validation-updated"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Document Liveness",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/document-liveness-completed",
+          "resources/webhooks/events/document-liveness-failed"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Biometrics & Face",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/onboarding-biometric-validation-new",
+          "resources/webhooks/events/onboarding-biometric-validation-validated",
+          "resources/webhooks/events/onboarding-biometric-validation-failed",
+          "resources/webhooks/events/onboarding-biometric-validation-created-person",
+          "resources/webhooks/events/onboarding-biometric-validation-liveness-failed",
+          "resources/webhooks/events/onboarding-biometrics-liveness-score-not-acceptable",
+          "resources/webhooks/events/onboarding-face-verification-compare"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "SmartFleet",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/fleet-alert-soat-expiring",
+          "resources/webhooks/events/fleet-alert-soat-expired",
+          "resources/webhooks/events/fleet-alert-rtm-expiring",
+          "resources/webhooks/events/fleet-alert-rtm-expired",
+          "resources/webhooks/events/fleet-alert-new-comparendo",
+          "resources/webhooks/events/fleet-alert-fine-amount-changed",
+          "resources/webhooks/events/fleet-alert-ownership-changed",
+          "resources/webhooks/events/fleet-alert-new-claim",
+          "resources/webhooks/events/fleet-alert-check-failed",
+          "resources/webhooks/events/fleet-alert-custom"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "SmartReports & Batch",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/smart-batch-report-generated",
+          "resources/webhooks/events/smart-batch-report-generation-failed",
+          "resources/webhooks/events/smart-batch-report-sent",
+          "resources/webhooks/events/smart-batch-report-delivery-failed",
+          "resources/webhooks/events/smart-batch-batch-completed",
+          "resources/webhooks/events/smart-batch-row-completed"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Reports B2C",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/reports-b2c-order-created",
+          "resources/webhooks/events/reports-b2c-order-paid",
+          "resources/webhooks/events/reports-b2c-order-running",
+          "resources/webhooks/events/reports-b2c-order-completed",
+          "resources/webhooks/events/reports-b2c-order-partial",
+          "resources/webhooks/events/reports-b2c-order-updated",
+          "resources/webhooks/events/reports-b2c-order-failed",
+          "resources/webhooks/events/reports-b2c-order-refunded",
+          "resources/webhooks/events/reports-b2c-order-expired",
+          "resources/webhooks/events/reports-b2c-order-pdf-exported",
+          "resources/webhooks/events/reports-b2c-order-share-link-created",
+          "resources/webhooks/events/reports-b2c-order-share-link-revoked",
+          "resources/webhooks/events/reports-b2c-pack-order-paid",
+          "resources/webhooks/events/reports-b2c-pack-order-expired",
+          "resources/webhooks/events/reports-b2c-webhook-test"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "SmartAccess Auth",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/auth-login-succeeded",
+          "resources/webhooks/events/auth-session-revoked",
+          "resources/webhooks/events/auth-user-blocked",
+          "resources/webhooks/events/auth-user-unblocked",
+          "resources/webhooks/events/auth-user-erased",
+          "resources/webhooks/events/auth-passkey-registered",
+          "resources/webhooks/events/auth-passkey-revoked",
+          "resources/webhooks/events/auth-mfa-enrolled",
+          "resources/webhooks/events/auth-mfa-reset",
+          "resources/webhooks/events/auth-account-locked",
+          "resources/webhooks/events/auth-new-device",
+          "resources/webhooks/events/auth-step-up-completed",
+          "resources/webhooks/events/auth-webhook-test"
+        ]
+      }
+    ]
+  },
+  "es": {
+    "type": "category",
+    "label": "Referencia de Eventos",
+    "collapsible": true,
+    "collapsed": true,
+    "items": [
+      {
+        "type": "category",
+        "label": "SmartEnroll y KYC",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/eventos/onboarding-app-registration-created",
+          "resources/webhooks/eventos/onboarding-app-registration-sync-sign-up-form",
+          "resources/webhooks/eventos/onboarding-app-registration-sync-instructions",
+          "resources/webhooks/eventos/onboarding-app-registration-sync-document",
+          "resources/webhooks/eventos/onboarding-app-registration-sync-liveness",
+          "resources/webhooks/eventos/onboarding-app-registration-completed",
+          "resources/webhooks/eventos/onboarding-app-registration-needs-manual-verification",
+          "resources/webhooks/eventos/onboarding-app-registration-completed-without-kyc",
+          "resources/webhooks/eventos/onboarding-app-registration-failed",
+          "resources/webhooks/eventos/onboarding-app-registration-person-already-set",
+          "resources/webhooks/eventos/onboarding-verification-session-updated",
+          "resources/webhooks/eventos/onboarding-email-validation-created",
+          "resources/webhooks/eventos/onboarding-email-validation-resend",
+          "resources/webhooks/eventos/onboarding-email-validation-validated",
+          "resources/webhooks/eventos/onboarding-email-validation-otp-incorect",
+          "resources/webhooks/eventos/onboarding-email-validation-failed",
+          "resources/webhooks/eventos/onboarding-email-validation-expired",
+          "resources/webhooks/eventos/onboarding-phone-validation-created",
+          "resources/webhooks/eventos/onboarding-phone-validation-resend",
+          "resources/webhooks/eventos/onboarding-phone-validation-validated",
+          "resources/webhooks/eventos/onboarding-phone-validation-otp-incorect",
+          "resources/webhooks/eventos/onboarding-phone-validation-failed",
+          "resources/webhooks/eventos/onboarding-phone-validation-expired",
+          "resources/webhooks/eventos/onboarding-document-liveness-failed",
+          "resources/webhooks/eventos/onboarding-document-validation-created",
+          "resources/webhooks/eventos/onboarding-document-validation-source-lookup",
+          "resources/webhooks/eventos/onboarding-document-validation-data-source-error",
+          "resources/webhooks/eventos/onboarding-document-validation-manual-name-reviewed",
+          "resources/webhooks/eventos/onboarding-document-validation-manual-verification-required",
+          "resources/webhooks/eventos/onboarding-information-validation-background-check",
+          "resources/webhooks/eventos/onboarding-information-validation-updated"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Vivacidad Documental",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/eventos/document-liveness-completed",
+          "resources/webhooks/eventos/document-liveness-failed"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Biometría y Rostro",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/eventos/onboarding-biometric-validation-new",
+          "resources/webhooks/eventos/onboarding-biometric-validation-validated",
+          "resources/webhooks/eventos/onboarding-biometric-validation-failed",
+          "resources/webhooks/eventos/onboarding-biometric-validation-created-person",
+          "resources/webhooks/eventos/onboarding-biometric-validation-liveness-failed",
+          "resources/webhooks/eventos/onboarding-biometrics-liveness-score-not-acceptable",
+          "resources/webhooks/eventos/onboarding-face-verification-compare"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "SmartFleet",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/eventos/fleet-alert-soat-expiring",
+          "resources/webhooks/eventos/fleet-alert-soat-expired",
+          "resources/webhooks/eventos/fleet-alert-rtm-expiring",
+          "resources/webhooks/eventos/fleet-alert-rtm-expired",
+          "resources/webhooks/eventos/fleet-alert-new-comparendo",
+          "resources/webhooks/eventos/fleet-alert-fine-amount-changed",
+          "resources/webhooks/eventos/fleet-alert-ownership-changed",
+          "resources/webhooks/eventos/fleet-alert-new-claim",
+          "resources/webhooks/eventos/fleet-alert-check-failed",
+          "resources/webhooks/eventos/fleet-alert-custom"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "SmartReports y Lotes",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/eventos/smart-batch-report-generated",
+          "resources/webhooks/eventos/smart-batch-report-generation-failed",
+          "resources/webhooks/eventos/smart-batch-report-sent",
+          "resources/webhooks/eventos/smart-batch-report-delivery-failed",
+          "resources/webhooks/eventos/smart-batch-batch-completed",
+          "resources/webhooks/eventos/smart-batch-row-completed"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Reports B2C",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/eventos/reports-b2c-order-created",
+          "resources/webhooks/eventos/reports-b2c-order-paid",
+          "resources/webhooks/eventos/reports-b2c-order-running",
+          "resources/webhooks/eventos/reports-b2c-order-completed",
+          "resources/webhooks/eventos/reports-b2c-order-partial",
+          "resources/webhooks/eventos/reports-b2c-order-updated",
+          "resources/webhooks/eventos/reports-b2c-order-failed",
+          "resources/webhooks/eventos/reports-b2c-order-refunded",
+          "resources/webhooks/eventos/reports-b2c-order-expired",
+          "resources/webhooks/eventos/reports-b2c-order-pdf-exported",
+          "resources/webhooks/eventos/reports-b2c-order-share-link-created",
+          "resources/webhooks/eventos/reports-b2c-order-share-link-revoked",
+          "resources/webhooks/eventos/reports-b2c-pack-order-paid",
+          "resources/webhooks/eventos/reports-b2c-pack-order-expired",
+          "resources/webhooks/eventos/reports-b2c-webhook-test"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "SmartAccess Auth",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/eventos/auth-login-succeeded",
+          "resources/webhooks/eventos/auth-session-revoked",
+          "resources/webhooks/eventos/auth-user-blocked",
+          "resources/webhooks/eventos/auth-user-unblocked",
+          "resources/webhooks/eventos/auth-user-erased",
+          "resources/webhooks/eventos/auth-passkey-registered",
+          "resources/webhooks/eventos/auth-passkey-revoked",
+          "resources/webhooks/eventos/auth-mfa-enrolled",
+          "resources/webhooks/eventos/auth-mfa-reset",
+          "resources/webhooks/eventos/auth-account-locked",
+          "resources/webhooks/eventos/auth-new-device",
+          "resources/webhooks/eventos/auth-step-up-completed",
+          "resources/webhooks/eventos/auth-webhook-test"
+        ]
+      }
+    ]
+  },
+  "fr": {
+    "type": "category",
+    "label": "Référence des événements",
+    "collapsible": true,
+    "collapsed": true,
+    "items": [
+      {
+        "type": "category",
+        "label": "SmartEnroll et KYC",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/onboarding-app-registration-created",
+          "resources/webhooks/events/onboarding-app-registration-sync-sign-up-form",
+          "resources/webhooks/events/onboarding-app-registration-sync-instructions",
+          "resources/webhooks/events/onboarding-app-registration-sync-document",
+          "resources/webhooks/events/onboarding-app-registration-sync-liveness",
+          "resources/webhooks/events/onboarding-app-registration-completed",
+          "resources/webhooks/events/onboarding-app-registration-needs-manual-verification",
+          "resources/webhooks/events/onboarding-app-registration-completed-without-kyc",
+          "resources/webhooks/events/onboarding-app-registration-failed",
+          "resources/webhooks/events/onboarding-app-registration-person-already-set",
+          "resources/webhooks/events/onboarding-verification-session-updated",
+          "resources/webhooks/events/onboarding-email-validation-created",
+          "resources/webhooks/events/onboarding-email-validation-resend",
+          "resources/webhooks/events/onboarding-email-validation-validated",
+          "resources/webhooks/events/onboarding-email-validation-otp-incorect",
+          "resources/webhooks/events/onboarding-email-validation-failed",
+          "resources/webhooks/events/onboarding-email-validation-expired",
+          "resources/webhooks/events/onboarding-phone-validation-created",
+          "resources/webhooks/events/onboarding-phone-validation-resend",
+          "resources/webhooks/events/onboarding-phone-validation-validated",
+          "resources/webhooks/events/onboarding-phone-validation-otp-incorect",
+          "resources/webhooks/events/onboarding-phone-validation-failed",
+          "resources/webhooks/events/onboarding-phone-validation-expired",
+          "resources/webhooks/events/onboarding-document-liveness-failed",
+          "resources/webhooks/events/onboarding-document-validation-created",
+          "resources/webhooks/events/onboarding-document-validation-source-lookup",
+          "resources/webhooks/events/onboarding-document-validation-data-source-error",
+          "resources/webhooks/events/onboarding-document-validation-manual-name-reviewed",
+          "resources/webhooks/events/onboarding-document-validation-manual-verification-required",
+          "resources/webhooks/events/onboarding-information-validation-background-check",
+          "resources/webhooks/events/onboarding-information-validation-updated"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Vivacité documentaire",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/document-liveness-completed",
+          "resources/webhooks/events/document-liveness-failed"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Biométrie et visage",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/onboarding-biometric-validation-new",
+          "resources/webhooks/events/onboarding-biometric-validation-validated",
+          "resources/webhooks/events/onboarding-biometric-validation-failed",
+          "resources/webhooks/events/onboarding-biometric-validation-created-person",
+          "resources/webhooks/events/onboarding-biometric-validation-liveness-failed",
+          "resources/webhooks/events/onboarding-biometrics-liveness-score-not-acceptable",
+          "resources/webhooks/events/onboarding-face-verification-compare"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "SmartFleet",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/fleet-alert-soat-expiring",
+          "resources/webhooks/events/fleet-alert-soat-expired",
+          "resources/webhooks/events/fleet-alert-rtm-expiring",
+          "resources/webhooks/events/fleet-alert-rtm-expired",
+          "resources/webhooks/events/fleet-alert-new-comparendo",
+          "resources/webhooks/events/fleet-alert-fine-amount-changed",
+          "resources/webhooks/events/fleet-alert-ownership-changed",
+          "resources/webhooks/events/fleet-alert-new-claim",
+          "resources/webhooks/events/fleet-alert-check-failed",
+          "resources/webhooks/events/fleet-alert-custom"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "SmartReports et lots",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/smart-batch-report-generated",
+          "resources/webhooks/events/smart-batch-report-generation-failed",
+          "resources/webhooks/events/smart-batch-report-sent",
+          "resources/webhooks/events/smart-batch-report-delivery-failed",
+          "resources/webhooks/events/smart-batch-batch-completed",
+          "resources/webhooks/events/smart-batch-row-completed"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Reports B2C",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/reports-b2c-order-created",
+          "resources/webhooks/events/reports-b2c-order-paid",
+          "resources/webhooks/events/reports-b2c-order-running",
+          "resources/webhooks/events/reports-b2c-order-completed",
+          "resources/webhooks/events/reports-b2c-order-partial",
+          "resources/webhooks/events/reports-b2c-order-updated",
+          "resources/webhooks/events/reports-b2c-order-failed",
+          "resources/webhooks/events/reports-b2c-order-refunded",
+          "resources/webhooks/events/reports-b2c-order-expired",
+          "resources/webhooks/events/reports-b2c-order-pdf-exported",
+          "resources/webhooks/events/reports-b2c-order-share-link-created",
+          "resources/webhooks/events/reports-b2c-order-share-link-revoked",
+          "resources/webhooks/events/reports-b2c-pack-order-paid",
+          "resources/webhooks/events/reports-b2c-pack-order-expired",
+          "resources/webhooks/events/reports-b2c-webhook-test"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "SmartAccess Auth",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/auth-login-succeeded",
+          "resources/webhooks/events/auth-session-revoked",
+          "resources/webhooks/events/auth-user-blocked",
+          "resources/webhooks/events/auth-user-unblocked",
+          "resources/webhooks/events/auth-user-erased",
+          "resources/webhooks/events/auth-passkey-registered",
+          "resources/webhooks/events/auth-passkey-revoked",
+          "resources/webhooks/events/auth-mfa-enrolled",
+          "resources/webhooks/events/auth-mfa-reset",
+          "resources/webhooks/events/auth-account-locked",
+          "resources/webhooks/events/auth-new-device",
+          "resources/webhooks/events/auth-step-up-completed",
+          "resources/webhooks/events/auth-webhook-test"
+        ]
+      }
+    ]
+  },
+  "pt": {
+    "type": "category",
+    "label": "Referência de Eventos",
+    "collapsible": true,
+    "collapsed": true,
+    "items": [
+      {
+        "type": "category",
+        "label": "SmartEnroll e KYC",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/onboarding-app-registration-created",
+          "resources/webhooks/events/onboarding-app-registration-sync-sign-up-form",
+          "resources/webhooks/events/onboarding-app-registration-sync-instructions",
+          "resources/webhooks/events/onboarding-app-registration-sync-document",
+          "resources/webhooks/events/onboarding-app-registration-sync-liveness",
+          "resources/webhooks/events/onboarding-app-registration-completed",
+          "resources/webhooks/events/onboarding-app-registration-needs-manual-verification",
+          "resources/webhooks/events/onboarding-app-registration-completed-without-kyc",
+          "resources/webhooks/events/onboarding-app-registration-failed",
+          "resources/webhooks/events/onboarding-app-registration-person-already-set",
+          "resources/webhooks/events/onboarding-verification-session-updated",
+          "resources/webhooks/events/onboarding-email-validation-created",
+          "resources/webhooks/events/onboarding-email-validation-resend",
+          "resources/webhooks/events/onboarding-email-validation-validated",
+          "resources/webhooks/events/onboarding-email-validation-otp-incorect",
+          "resources/webhooks/events/onboarding-email-validation-failed",
+          "resources/webhooks/events/onboarding-email-validation-expired",
+          "resources/webhooks/events/onboarding-phone-validation-created",
+          "resources/webhooks/events/onboarding-phone-validation-resend",
+          "resources/webhooks/events/onboarding-phone-validation-validated",
+          "resources/webhooks/events/onboarding-phone-validation-otp-incorect",
+          "resources/webhooks/events/onboarding-phone-validation-failed",
+          "resources/webhooks/events/onboarding-phone-validation-expired",
+          "resources/webhooks/events/onboarding-document-liveness-failed",
+          "resources/webhooks/events/onboarding-document-validation-created",
+          "resources/webhooks/events/onboarding-document-validation-source-lookup",
+          "resources/webhooks/events/onboarding-document-validation-data-source-error",
+          "resources/webhooks/events/onboarding-document-validation-manual-name-reviewed",
+          "resources/webhooks/events/onboarding-document-validation-manual-verification-required",
+          "resources/webhooks/events/onboarding-information-validation-background-check",
+          "resources/webhooks/events/onboarding-information-validation-updated"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Prova de Vida Documental",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/document-liveness-completed",
+          "resources/webhooks/events/document-liveness-failed"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Biometria e Rosto",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/onboarding-biometric-validation-new",
+          "resources/webhooks/events/onboarding-biometric-validation-validated",
+          "resources/webhooks/events/onboarding-biometric-validation-failed",
+          "resources/webhooks/events/onboarding-biometric-validation-created-person",
+          "resources/webhooks/events/onboarding-biometric-validation-liveness-failed",
+          "resources/webhooks/events/onboarding-biometrics-liveness-score-not-acceptable",
+          "resources/webhooks/events/onboarding-face-verification-compare"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "SmartFleet",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/fleet-alert-soat-expiring",
+          "resources/webhooks/events/fleet-alert-soat-expired",
+          "resources/webhooks/events/fleet-alert-rtm-expiring",
+          "resources/webhooks/events/fleet-alert-rtm-expired",
+          "resources/webhooks/events/fleet-alert-new-comparendo",
+          "resources/webhooks/events/fleet-alert-fine-amount-changed",
+          "resources/webhooks/events/fleet-alert-ownership-changed",
+          "resources/webhooks/events/fleet-alert-new-claim",
+          "resources/webhooks/events/fleet-alert-check-failed",
+          "resources/webhooks/events/fleet-alert-custom"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "SmartReports e Lotes",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/smart-batch-report-generated",
+          "resources/webhooks/events/smart-batch-report-generation-failed",
+          "resources/webhooks/events/smart-batch-report-sent",
+          "resources/webhooks/events/smart-batch-report-delivery-failed",
+          "resources/webhooks/events/smart-batch-batch-completed",
+          "resources/webhooks/events/smart-batch-row-completed"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Reports B2C",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/reports-b2c-order-created",
+          "resources/webhooks/events/reports-b2c-order-paid",
+          "resources/webhooks/events/reports-b2c-order-running",
+          "resources/webhooks/events/reports-b2c-order-completed",
+          "resources/webhooks/events/reports-b2c-order-partial",
+          "resources/webhooks/events/reports-b2c-order-updated",
+          "resources/webhooks/events/reports-b2c-order-failed",
+          "resources/webhooks/events/reports-b2c-order-refunded",
+          "resources/webhooks/events/reports-b2c-order-expired",
+          "resources/webhooks/events/reports-b2c-order-pdf-exported",
+          "resources/webhooks/events/reports-b2c-order-share-link-created",
+          "resources/webhooks/events/reports-b2c-order-share-link-revoked",
+          "resources/webhooks/events/reports-b2c-pack-order-paid",
+          "resources/webhooks/events/reports-b2c-pack-order-expired",
+          "resources/webhooks/events/reports-b2c-webhook-test"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "SmartAccess Auth",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/auth-login-succeeded",
+          "resources/webhooks/events/auth-session-revoked",
+          "resources/webhooks/events/auth-user-blocked",
+          "resources/webhooks/events/auth-user-unblocked",
+          "resources/webhooks/events/auth-user-erased",
+          "resources/webhooks/events/auth-passkey-registered",
+          "resources/webhooks/events/auth-passkey-revoked",
+          "resources/webhooks/events/auth-mfa-enrolled",
+          "resources/webhooks/events/auth-mfa-reset",
+          "resources/webhooks/events/auth-account-locked",
+          "resources/webhooks/events/auth-new-device",
+          "resources/webhooks/events/auth-step-up-completed",
+          "resources/webhooks/events/auth-webhook-test"
+        ]
+      }
+    ]
+  },
+  "ko": {
+    "type": "category",
+    "label": "이벤트 레퍼런스",
+    "collapsible": true,
+    "collapsed": true,
+    "items": [
+      {
+        "type": "category",
+        "label": "SmartEnroll 및 KYC",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/onboarding-app-registration-created",
+          "resources/webhooks/events/onboarding-app-registration-sync-sign-up-form",
+          "resources/webhooks/events/onboarding-app-registration-sync-instructions",
+          "resources/webhooks/events/onboarding-app-registration-sync-document",
+          "resources/webhooks/events/onboarding-app-registration-sync-liveness",
+          "resources/webhooks/events/onboarding-app-registration-completed",
+          "resources/webhooks/events/onboarding-app-registration-needs-manual-verification",
+          "resources/webhooks/events/onboarding-app-registration-completed-without-kyc",
+          "resources/webhooks/events/onboarding-app-registration-failed",
+          "resources/webhooks/events/onboarding-app-registration-person-already-set",
+          "resources/webhooks/events/onboarding-verification-session-updated",
+          "resources/webhooks/events/onboarding-email-validation-created",
+          "resources/webhooks/events/onboarding-email-validation-resend",
+          "resources/webhooks/events/onboarding-email-validation-validated",
+          "resources/webhooks/events/onboarding-email-validation-otp-incorect",
+          "resources/webhooks/events/onboarding-email-validation-failed",
+          "resources/webhooks/events/onboarding-email-validation-expired",
+          "resources/webhooks/events/onboarding-phone-validation-created",
+          "resources/webhooks/events/onboarding-phone-validation-resend",
+          "resources/webhooks/events/onboarding-phone-validation-validated",
+          "resources/webhooks/events/onboarding-phone-validation-otp-incorect",
+          "resources/webhooks/events/onboarding-phone-validation-failed",
+          "resources/webhooks/events/onboarding-phone-validation-expired",
+          "resources/webhooks/events/onboarding-document-liveness-failed",
+          "resources/webhooks/events/onboarding-document-validation-created",
+          "resources/webhooks/events/onboarding-document-validation-source-lookup",
+          "resources/webhooks/events/onboarding-document-validation-data-source-error",
+          "resources/webhooks/events/onboarding-document-validation-manual-name-reviewed",
+          "resources/webhooks/events/onboarding-document-validation-manual-verification-required",
+          "resources/webhooks/events/onboarding-information-validation-background-check",
+          "resources/webhooks/events/onboarding-information-validation-updated"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "문서 라이브니스",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/document-liveness-completed",
+          "resources/webhooks/events/document-liveness-failed"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "생체인증 및 얼굴",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/onboarding-biometric-validation-new",
+          "resources/webhooks/events/onboarding-biometric-validation-validated",
+          "resources/webhooks/events/onboarding-biometric-validation-failed",
+          "resources/webhooks/events/onboarding-biometric-validation-created-person",
+          "resources/webhooks/events/onboarding-biometric-validation-liveness-failed",
+          "resources/webhooks/events/onboarding-biometrics-liveness-score-not-acceptable",
+          "resources/webhooks/events/onboarding-face-verification-compare"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "SmartFleet",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/fleet-alert-soat-expiring",
+          "resources/webhooks/events/fleet-alert-soat-expired",
+          "resources/webhooks/events/fleet-alert-rtm-expiring",
+          "resources/webhooks/events/fleet-alert-rtm-expired",
+          "resources/webhooks/events/fleet-alert-new-comparendo",
+          "resources/webhooks/events/fleet-alert-fine-amount-changed",
+          "resources/webhooks/events/fleet-alert-ownership-changed",
+          "resources/webhooks/events/fleet-alert-new-claim",
+          "resources/webhooks/events/fleet-alert-check-failed",
+          "resources/webhooks/events/fleet-alert-custom"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "SmartReports 및 배치",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/smart-batch-report-generated",
+          "resources/webhooks/events/smart-batch-report-generation-failed",
+          "resources/webhooks/events/smart-batch-report-sent",
+          "resources/webhooks/events/smart-batch-report-delivery-failed",
+          "resources/webhooks/events/smart-batch-batch-completed",
+          "resources/webhooks/events/smart-batch-row-completed"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Reports B2C",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/reports-b2c-order-created",
+          "resources/webhooks/events/reports-b2c-order-paid",
+          "resources/webhooks/events/reports-b2c-order-running",
+          "resources/webhooks/events/reports-b2c-order-completed",
+          "resources/webhooks/events/reports-b2c-order-partial",
+          "resources/webhooks/events/reports-b2c-order-updated",
+          "resources/webhooks/events/reports-b2c-order-failed",
+          "resources/webhooks/events/reports-b2c-order-refunded",
+          "resources/webhooks/events/reports-b2c-order-expired",
+          "resources/webhooks/events/reports-b2c-order-pdf-exported",
+          "resources/webhooks/events/reports-b2c-order-share-link-created",
+          "resources/webhooks/events/reports-b2c-order-share-link-revoked",
+          "resources/webhooks/events/reports-b2c-pack-order-paid",
+          "resources/webhooks/events/reports-b2c-pack-order-expired",
+          "resources/webhooks/events/reports-b2c-webhook-test"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "SmartAccess 인증",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/auth-login-succeeded",
+          "resources/webhooks/events/auth-session-revoked",
+          "resources/webhooks/events/auth-user-blocked",
+          "resources/webhooks/events/auth-user-unblocked",
+          "resources/webhooks/events/auth-user-erased",
+          "resources/webhooks/events/auth-passkey-registered",
+          "resources/webhooks/events/auth-passkey-revoked",
+          "resources/webhooks/events/auth-mfa-enrolled",
+          "resources/webhooks/events/auth-mfa-reset",
+          "resources/webhooks/events/auth-account-locked",
+          "resources/webhooks/events/auth-new-device",
+          "resources/webhooks/events/auth-step-up-completed",
+          "resources/webhooks/events/auth-webhook-test"
+        ]
+      }
+    ]
+  },
+  "ja": {
+    "type": "category",
+    "label": "イベントリファレンス",
+    "collapsible": true,
+    "collapsed": true,
+    "items": [
+      {
+        "type": "category",
+        "label": "SmartEnroll & KYC",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/onboarding-app-registration-created",
+          "resources/webhooks/events/onboarding-app-registration-sync-sign-up-form",
+          "resources/webhooks/events/onboarding-app-registration-sync-instructions",
+          "resources/webhooks/events/onboarding-app-registration-sync-document",
+          "resources/webhooks/events/onboarding-app-registration-sync-liveness",
+          "resources/webhooks/events/onboarding-app-registration-completed",
+          "resources/webhooks/events/onboarding-app-registration-needs-manual-verification",
+          "resources/webhooks/events/onboarding-app-registration-completed-without-kyc",
+          "resources/webhooks/events/onboarding-app-registration-failed",
+          "resources/webhooks/events/onboarding-app-registration-person-already-set",
+          "resources/webhooks/events/onboarding-verification-session-updated",
+          "resources/webhooks/events/onboarding-email-validation-created",
+          "resources/webhooks/events/onboarding-email-validation-resend",
+          "resources/webhooks/events/onboarding-email-validation-validated",
+          "resources/webhooks/events/onboarding-email-validation-otp-incorect",
+          "resources/webhooks/events/onboarding-email-validation-failed",
+          "resources/webhooks/events/onboarding-email-validation-expired",
+          "resources/webhooks/events/onboarding-phone-validation-created",
+          "resources/webhooks/events/onboarding-phone-validation-resend",
+          "resources/webhooks/events/onboarding-phone-validation-validated",
+          "resources/webhooks/events/onboarding-phone-validation-otp-incorect",
+          "resources/webhooks/events/onboarding-phone-validation-failed",
+          "resources/webhooks/events/onboarding-phone-validation-expired",
+          "resources/webhooks/events/onboarding-document-liveness-failed",
+          "resources/webhooks/events/onboarding-document-validation-created",
+          "resources/webhooks/events/onboarding-document-validation-source-lookup",
+          "resources/webhooks/events/onboarding-document-validation-data-source-error",
+          "resources/webhooks/events/onboarding-document-validation-manual-name-reviewed",
+          "resources/webhooks/events/onboarding-document-validation-manual-verification-required",
+          "resources/webhooks/events/onboarding-information-validation-background-check",
+          "resources/webhooks/events/onboarding-information-validation-updated"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "書類ライブネス",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/document-liveness-completed",
+          "resources/webhooks/events/document-liveness-failed"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "生体認証 & 顔",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/onboarding-biometric-validation-new",
+          "resources/webhooks/events/onboarding-biometric-validation-validated",
+          "resources/webhooks/events/onboarding-biometric-validation-failed",
+          "resources/webhooks/events/onboarding-biometric-validation-created-person",
+          "resources/webhooks/events/onboarding-biometric-validation-liveness-failed",
+          "resources/webhooks/events/onboarding-biometrics-liveness-score-not-acceptable",
+          "resources/webhooks/events/onboarding-face-verification-compare"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "SmartFleet",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/fleet-alert-soat-expiring",
+          "resources/webhooks/events/fleet-alert-soat-expired",
+          "resources/webhooks/events/fleet-alert-rtm-expiring",
+          "resources/webhooks/events/fleet-alert-rtm-expired",
+          "resources/webhooks/events/fleet-alert-new-comparendo",
+          "resources/webhooks/events/fleet-alert-fine-amount-changed",
+          "resources/webhooks/events/fleet-alert-ownership-changed",
+          "resources/webhooks/events/fleet-alert-new-claim",
+          "resources/webhooks/events/fleet-alert-check-failed",
+          "resources/webhooks/events/fleet-alert-custom"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "SmartReports & バッチ",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/smart-batch-report-generated",
+          "resources/webhooks/events/smart-batch-report-generation-failed",
+          "resources/webhooks/events/smart-batch-report-sent",
+          "resources/webhooks/events/smart-batch-report-delivery-failed",
+          "resources/webhooks/events/smart-batch-batch-completed",
+          "resources/webhooks/events/smart-batch-row-completed"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Reports B2C",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/reports-b2c-order-created",
+          "resources/webhooks/events/reports-b2c-order-paid",
+          "resources/webhooks/events/reports-b2c-order-running",
+          "resources/webhooks/events/reports-b2c-order-completed",
+          "resources/webhooks/events/reports-b2c-order-partial",
+          "resources/webhooks/events/reports-b2c-order-updated",
+          "resources/webhooks/events/reports-b2c-order-failed",
+          "resources/webhooks/events/reports-b2c-order-refunded",
+          "resources/webhooks/events/reports-b2c-order-expired",
+          "resources/webhooks/events/reports-b2c-order-pdf-exported",
+          "resources/webhooks/events/reports-b2c-order-share-link-created",
+          "resources/webhooks/events/reports-b2c-order-share-link-revoked",
+          "resources/webhooks/events/reports-b2c-pack-order-paid",
+          "resources/webhooks/events/reports-b2c-pack-order-expired",
+          "resources/webhooks/events/reports-b2c-webhook-test"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "SmartAccess 認証",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/auth-login-succeeded",
+          "resources/webhooks/events/auth-session-revoked",
+          "resources/webhooks/events/auth-user-blocked",
+          "resources/webhooks/events/auth-user-unblocked",
+          "resources/webhooks/events/auth-user-erased",
+          "resources/webhooks/events/auth-passkey-registered",
+          "resources/webhooks/events/auth-passkey-revoked",
+          "resources/webhooks/events/auth-mfa-enrolled",
+          "resources/webhooks/events/auth-mfa-reset",
+          "resources/webhooks/events/auth-account-locked",
+          "resources/webhooks/events/auth-new-device",
+          "resources/webhooks/events/auth-step-up-completed",
+          "resources/webhooks/events/auth-webhook-test"
+        ]
+      }
+    ]
+  },
+  "zh": {
+    "type": "category",
+    "label": "事件参考",
+    "collapsible": true,
+    "collapsed": true,
+    "items": [
+      {
+        "type": "category",
+        "label": "SmartEnroll 与 KYC",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/onboarding-app-registration-created",
+          "resources/webhooks/events/onboarding-app-registration-sync-sign-up-form",
+          "resources/webhooks/events/onboarding-app-registration-sync-instructions",
+          "resources/webhooks/events/onboarding-app-registration-sync-document",
+          "resources/webhooks/events/onboarding-app-registration-sync-liveness",
+          "resources/webhooks/events/onboarding-app-registration-completed",
+          "resources/webhooks/events/onboarding-app-registration-needs-manual-verification",
+          "resources/webhooks/events/onboarding-app-registration-completed-without-kyc",
+          "resources/webhooks/events/onboarding-app-registration-failed",
+          "resources/webhooks/events/onboarding-app-registration-person-already-set",
+          "resources/webhooks/events/onboarding-verification-session-updated",
+          "resources/webhooks/events/onboarding-email-validation-created",
+          "resources/webhooks/events/onboarding-email-validation-resend",
+          "resources/webhooks/events/onboarding-email-validation-validated",
+          "resources/webhooks/events/onboarding-email-validation-otp-incorect",
+          "resources/webhooks/events/onboarding-email-validation-failed",
+          "resources/webhooks/events/onboarding-email-validation-expired",
+          "resources/webhooks/events/onboarding-phone-validation-created",
+          "resources/webhooks/events/onboarding-phone-validation-resend",
+          "resources/webhooks/events/onboarding-phone-validation-validated",
+          "resources/webhooks/events/onboarding-phone-validation-otp-incorect",
+          "resources/webhooks/events/onboarding-phone-validation-failed",
+          "resources/webhooks/events/onboarding-phone-validation-expired",
+          "resources/webhooks/events/onboarding-document-liveness-failed",
+          "resources/webhooks/events/onboarding-document-validation-created",
+          "resources/webhooks/events/onboarding-document-validation-source-lookup",
+          "resources/webhooks/events/onboarding-document-validation-data-source-error",
+          "resources/webhooks/events/onboarding-document-validation-manual-name-reviewed",
+          "resources/webhooks/events/onboarding-document-validation-manual-verification-required",
+          "resources/webhooks/events/onboarding-information-validation-background-check",
+          "resources/webhooks/events/onboarding-information-validation-updated"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "证件活体检测",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/document-liveness-completed",
+          "resources/webhooks/events/document-liveness-failed"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "生物识别与人脸",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/onboarding-biometric-validation-new",
+          "resources/webhooks/events/onboarding-biometric-validation-validated",
+          "resources/webhooks/events/onboarding-biometric-validation-failed",
+          "resources/webhooks/events/onboarding-biometric-validation-created-person",
+          "resources/webhooks/events/onboarding-biometric-validation-liveness-failed",
+          "resources/webhooks/events/onboarding-biometrics-liveness-score-not-acceptable",
+          "resources/webhooks/events/onboarding-face-verification-compare"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "SmartFleet",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/fleet-alert-soat-expiring",
+          "resources/webhooks/events/fleet-alert-soat-expired",
+          "resources/webhooks/events/fleet-alert-rtm-expiring",
+          "resources/webhooks/events/fleet-alert-rtm-expired",
+          "resources/webhooks/events/fleet-alert-new-comparendo",
+          "resources/webhooks/events/fleet-alert-fine-amount-changed",
+          "resources/webhooks/events/fleet-alert-ownership-changed",
+          "resources/webhooks/events/fleet-alert-new-claim",
+          "resources/webhooks/events/fleet-alert-check-failed",
+          "resources/webhooks/events/fleet-alert-custom"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "SmartReports 与批量",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/smart-batch-report-generated",
+          "resources/webhooks/events/smart-batch-report-generation-failed",
+          "resources/webhooks/events/smart-batch-report-sent",
+          "resources/webhooks/events/smart-batch-report-delivery-failed",
+          "resources/webhooks/events/smart-batch-batch-completed",
+          "resources/webhooks/events/smart-batch-row-completed"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Reports B2C",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/reports-b2c-order-created",
+          "resources/webhooks/events/reports-b2c-order-paid",
+          "resources/webhooks/events/reports-b2c-order-running",
+          "resources/webhooks/events/reports-b2c-order-completed",
+          "resources/webhooks/events/reports-b2c-order-partial",
+          "resources/webhooks/events/reports-b2c-order-updated",
+          "resources/webhooks/events/reports-b2c-order-failed",
+          "resources/webhooks/events/reports-b2c-order-refunded",
+          "resources/webhooks/events/reports-b2c-order-expired",
+          "resources/webhooks/events/reports-b2c-order-pdf-exported",
+          "resources/webhooks/events/reports-b2c-order-share-link-created",
+          "resources/webhooks/events/reports-b2c-order-share-link-revoked",
+          "resources/webhooks/events/reports-b2c-pack-order-paid",
+          "resources/webhooks/events/reports-b2c-pack-order-expired",
+          "resources/webhooks/events/reports-b2c-webhook-test"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "SmartAccess 认证",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          "resources/webhooks/events/auth-login-succeeded",
+          "resources/webhooks/events/auth-session-revoked",
+          "resources/webhooks/events/auth-user-blocked",
+          "resources/webhooks/events/auth-user-unblocked",
+          "resources/webhooks/events/auth-user-erased",
+          "resources/webhooks/events/auth-passkey-registered",
+          "resources/webhooks/events/auth-passkey-revoked",
+          "resources/webhooks/events/auth-mfa-enrolled",
+          "resources/webhooks/events/auth-mfa-reset",
+          "resources/webhooks/events/auth-account-locked",
+          "resources/webhooks/events/auth-new-device",
+          "resources/webhooks/events/auth-step-up-completed",
+          "resources/webhooks/events/auth-webhook-test"
+        ]
+      }
+    ]
+  }
+}

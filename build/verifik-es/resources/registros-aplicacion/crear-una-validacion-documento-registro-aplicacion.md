@@ -83,7 +83,7 @@ Una Validación de Documento es una instancia dentro del sistema de Verifik que 
 }
 ```
 
-#### 409
+#### 409 (Ya Existe)
 
 ```json
 {
@@ -92,12 +92,20 @@ Una Validación de Documento es una instancia dentro del sistema de Verifik que 
 }
 ```
 
-#### 404 (Registro de Aplicación No Encontrado)
+#### 409 (Vivacidad de Documento Fallida)
 
 ```json
 {
-  "code": "appRegistration_not_found",
-  "message": "404:appRegistration_not_found"
+  "code": "document_liveness_failed",
+  "message": "409:document_liveness_failed",
+  "data": {
+    "documentLiveness": {
+      "_id": "69001b0d3440483cbaae2d68",
+      "isLive": false,
+      "aggregatedScore": 0.142,
+      "screenReplayScore": 0.142
+    }
+  }
 }
 ```
 
@@ -117,6 +125,9 @@ No envías un flag aparte en este endpoint: lo controla la configuración del pr
 -   **Procesamiento de Documentos**: Los documentos se procesan usando OCR (Reconocimiento Óptico de Caracteres) para extraer y validar información.
 -   **Valores de Estado**: El estado de validación del documento puede ser `ASSESSING`, `VALIDATED`, `FAILED`, u otros valores de estado dependiendo del proceso de validación.
 -   **Carga de Créditos**: Este endpoint carga automáticamente créditos de tu plan SmartEnroll.
+-   **Vivacidad de Documentos en Paso 2 de SmartEnroll**: Cuando `projectFlow.documents.documentLiveness.enabled` es `true`, Verifik ejecuta automáticamente Vivacidad de Documentos antes del OCR y la consulta a fuentes oficiales.
+    - Si detecta falsificación (`isLive: false`), Verifik envía el webhook **`onboarding_document_liveness_failed`** (con el resumen forense) **antes** de devolver HTTP `409 document_liveness_failed`.
+    - Si aprueba (`isLive: true`), el resumen **`documentLiveness`** se adjunta al registro `DocumentValidation` y al webhook `onboarding_document_validation_created`.
 -   **Bandera Force**: Usa el parámetro `force` para sobrescribir validaciones de documento existentes si es necesario.
 
 Referencia Markdown en texto plano

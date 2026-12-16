@@ -1,21 +1,21 @@
 ---
 id: list-all-webhooks
-title: List All Webhooks
-description: Retrieve a list of all webhooks with optional filtering and pagination
+title: "Lister tous les Webhooks"
+description: "Récupérer la liste de tous vos webhooks avec filtrage et pagination facultatifs."
 slug: /resources/list-all-webhooks
 hide_table_of_contents: true
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List All Webhooks
+# Lister tous les Webhooks
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/webhooks"
-	title="List All Webhooks"
-	summary="With this service, you can bring all Webhooks that you have created."
+	title="Lister tous les Webhooks"
+	summary="Ce service permet de récupérer tous les webhooks créés sur votre compte."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -35,24 +35,24 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "page",
 			"type": "number",
 			"required": false,
-			"description": "You can define the page number if you have too many records.",
+			"description": "Numéro de page lorsque vous disposez de nombreux enregistrements.",
 			"example": "1"
 		},
 		{
 			"name": "perPage",
 			"type": "number",
 			"required": false,
-			"description": "How many records you need per page.",
+			"description": "Nombre d'enregistrements retournés par page.",
 			"example": "20"
 		},
 		{
-			"name": "likename",
+			"name": "like_name",
 			"type": "string",
 			"required": false,
-			"description": "You can query a 'like' condition."
+			"description": "Filtre par sous-chaîne insensible à la casse sur le nom du webhook."
 		}
 	]}
-	sampleQuery={{"page":1,"perPage":20,"like_name":"Postman"}}
+	sampleQuery={{"page":1,"perPage":20,"like_name":"KYC"}}
 	responses={[
 		{
 			"status": 200,
@@ -65,31 +65,15 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 						"client": "613375a1eab2fe08527f81e2",
 						"projectFlow": [],
 						"isActive": true,
-						"name": "Postman sample",
+						"name": "KYC Onboarding Events",
 						"url": "https://your-app.example.com/webhooks/verifik",
 						"notification": {
 							"success": false,
 							"fail": true,
 							"_id": "66de320d6a5c6ef0e02d4222"
 						},
-						"updatedAt": "2024-09-08T23:23:57.678Z",
-						"createdAt": "2024-09-08T23:23:57.678Z",
-						"__v": 0
-					},
-					{
-						"_id": "66de30d20be3dcde0bf1defb",
-						"client": "613375a1eab2fe08527f81e2",
-						"projectFlow": [],
-						"isActive": true,
-						"name": "Postman sample",
-						"url": "https://your-app.example.com/webhooks/verifik",
-						"notification": {
-							"success": false,
-							"fail": true,
-							"_id": "66de30d20be3dcde0bf1defa"
-						},
-						"updatedAt": "2024-09-08T23:18:42.142Z",
-						"createdAt": "2024-09-08T23:18:42.142Z",
+						"updatedAt": "2026-10-30T23:23:57.678Z",
+						"createdAt": "2026-10-30T23:23:57.678Z",
 						"__v": 0
 					}
 				]
@@ -99,7 +83,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 />
 
 <details>
-<summary>Référence Markdown en texte brut</summary>
+<summary>Référence Markdown texte brut</summary>
 
 ### Endpoint
 
@@ -107,6 +91,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/webhooks
 ```
 
-- Query params: `page`, `perPage`, `likename`
+- Paramètres de requête: `page`, `perPage`, `like_name`
 
 </details>

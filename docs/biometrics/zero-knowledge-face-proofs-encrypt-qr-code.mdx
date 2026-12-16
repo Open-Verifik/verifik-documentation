@@ -37,7 +37,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{ name: "livenessDetectionPriorCreation", type: "boolean", required: false, description: "Require a live face during HumanID creation." },
 		{ name: "tolerance", type: "string", required: false, default: "HARDENED", enum: ["SOFT", "REGULAR", "HARDENED", "REGULAR_HARD", "REGULAR_SOFT"], description: "Liveness anti-spoof strictness." },
 		{ name: "password", type: "string", required: false, description: "Optional password layer." },
-		{ name: "storageProvider", type: "string", required: false, default: "ipfs", enum: ["ipfs", "none"], description: "Store in IPFS (`ipfs`) or return without Verifik persistence (`none`)." },
+		{ name: "storageProvider", type: "string", required: false, default: "ipfs", enum: ["ipfs", "cloud", "none"], description: "Store in IPFS (`ipfs`), Verifik managed cloud storage (`cloud`), or return without Verifik persistence (`none`)." },
 	]}
 	sampleBody={{
 		faceBase64: "<base64_image>",

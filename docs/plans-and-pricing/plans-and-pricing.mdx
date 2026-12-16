@@ -1,0 +1,85 @@
+---
+id: plans-and-pricing
+title: Plans & Pricing
+sidebar_label: Plans & Pricing
+description: Verifik's unified global subscription plans (Pay-as-you-go, SmartBasic, SmartPlus, SmartBusiness, SmartEnterprise) covering SmartCheck, SmartEnroll + HumanID, SmartAccess, SmartFleet, SmartScan, and Document Liveness.
+slug: /plans-and-pricing
+keywords:
+  - Verifik pricing
+  - unified subscription plans
+  - SmartBasic
+  - SmartPlus
+  - SmartBusiness
+  - SmartEnterprise
+  - pay-as-you-go
+---
+
+# Plans & Pricing
+
+Verifik uses a **Unified Global Subscription** model: a single workspace plan unlocks tiered per-call discounts across **every Verifik product** — eliminating separate legacy plans for SmartCheck, SmartEnroll, SmartAccess, and SmartFleet.
+
+---
+
+## Unified Global Subscription Tiers
+
+| Plan | Monthly | Yearly *(2 months free)* | Included Product Coverage | Best For |
+| --- | ---: | ---: | --- | --- |
+| **Pay-as-you-go** | **$0 / mo** | — | All APIs at list price (minimum credit top-up: `$10`) | Prototyping, low-volume teams, and testing |
+| **SmartBasic** | **$129 / mo** | **$1,290 / yr** | SmartCheck, SmartEnroll + HumanID, SmartAccess, SmartFleet, SmartScan, Document Liveness | Growing apps and early-stage KYC/KYB |
+| **SmartPlus** | **$299 / mo** | **$2,990 / yr** | All products with deeper per-call discounts & priority support | Scaling fintech, mobility, and marketplace platforms |
+| **SmartBusiness** | **$649 / mo** | **$6,490 / yr** | All products with high-volume unit discounts & dedicated account support | High-throughput enterprise verification teams |
+| **SmartEnterprise** | **$1,300 / mo** | **$13,000 / yr** | Maximum per-call discounts (e.g. `$0.04`/pipeline on Document Liveness), custom SLAs & enterprise compliance | Regulated financial institutions and global fleets |
+
+:::info One Plan Across the Entire Platform
+Upgrading your unified subscription automatically lowers your per-call unit rates across:
+- **SmartCheck** — 240+ documented identity, business (KYB), vehicle/transit, and background screening endpoints across 51 countries
+- **SmartEnroll + HumanID** — Hosted and self-hosted KYC/KYB onboarding with unified zero-knowledge HumanID credentials
+- **SmartAccess** — Passwordless authentication, passkeys, magic links, MFA, and OIDC sessions
+- **SmartFleet** — Continuous vehicle and driver fleet monitoring rules and alerts
+- **SmartScan (Scan Agent & Scan Prompt)** — AI document OCR and validation history
+- **Document Liveness** — 4-pipeline document anti-spoofing (`$0.24` Pay-as-you-go down to `$0.04`/pipeline on SmartEnterprise; optional AI Forensic Report included at `$0` extra)
+:::
+
+---
+
+## Example Unit Pricing: Document Liveness
+
+| Plan | Unit Price / Pipeline | 1 Pipeline | 2 Pipelines | 3 Pipelines | All 4 Pipelines |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Pay-as-you-go** | `$0.24` | `$0.24` | `$0.48` | `$0.72` | `$0.96` |
+| **SmartBasic** | `$0.19` | `$0.19` | `$0.38` | `$0.57` | `$0.76` |
+| **SmartPlus** | `$0.14` | `$0.14` | `$0.28` | `$0.42` | `$0.56` |
+| **SmartBusiness** | `$0.09` | `$0.09` | `$0.18` | `$0.27` | `$0.36` |
+| **SmartEnterprise** | `$0.04` | `$0.04` | `$0.08` | `$0.12` | `$0.16` |
+
+Official-registry data checks in SmartCheck start at **$0.05** per call (median list price **$0.30**). Some specialized third-party registries keep fixed rates across tiers; always inspect live per-endpoint pricing for your workspace before running bulk jobs.
+
+---
+
+## Checking Your Active Plan & Live Endpoint Prices
+
+### Via REST API
+- **List unified subscription plans**: `GET https://api.verifik.co/v2/subscription-plans`
+- **Inspect your active plan**: `GET https://api.verifik.co/v2/client-subscription-plans/current`
+- **Inspect per-call cost on eligible API calls**: Pass `?includeCost=true` to receive exact credits billed in the response metadata.
+
+### Via Verifik MCP (Free Discovery)
+AI agents connected to `https://mcp.verifik.co/mcp` can inspect your exact tier and endpoint prices at **$0 cost**:
+- `verifik_account_status` — Returns active subscription tier, credit balance, and sandbox mode.
+- `verifik_list_subscription_plans` / `verifik_get_my_subscription` — Lists unified tiers and your active subscription discounts.
+- `verifik_get_feature` — Returns the exact credit price for any catalog endpoint under your current tier.
+
+---
+
+## Billing Rules & Cost Controls
+
+- **Sandbox Mode (`$0.00`)**: Test integrations without deducting credits when your account or token runs in Sandbox Mode.
+- **No charge on unexecuted checks**: Pre-flight validation rejections (`400`, `409`, `413`, `422`) and upstream unavailability (`503`) return credits automatically. See [Billing Policy](/legal/billing-policy) for full terms.
+- **Cost Centers & Sub-Team Budgets**: Cap spend per department or integration in [Smart-Agent Cost Centers](https://ai.verifik.co/settings/cost-centers).
+- **Live Pricing Page**: View current commercial rates at [verifik.co/en/pricing](https://verifik.co/en/pricing/).
+
+## Related Resources
+
+- [Billing Policy](/legal/billing-policy) — Detailed credit, dynamic-query, and refund rules
+- [Document Liveness Pricing & Reliability](/resources/document-liveness/capture-pricing-and-reliability)
+- [AI & MCP Setup](/ai/mcp) — Free account and price discovery for AI agents

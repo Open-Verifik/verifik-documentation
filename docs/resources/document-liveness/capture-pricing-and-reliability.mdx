@@ -121,9 +121,10 @@ Document Liveness enforces strict wall-clock bounds so a degraded upstream never
 
 ## 7. Using Document Liveness with AI Agents (MCP)
 
-Verifik's public MCP server (`https://mcp.verifik.co/mcp` or `npx -y @verifik/mcp`) exposes `document-liveness` with full schema validation and account-scoped pricing metadata:
+Verifik's hosted MCP server (`https://mcp.verifik.co/mcp`, with OAuth 2.1 or Bearer auth) and local package (`npx -y @verifik/mcp`) expose curated Document Liveness tools with full schema validation and account-scoped pricing metadata:
 
-1. Call `verifik_get_feature` with `code: "document-liveness"` (free) to inspect the live input schema and your plan's exact per-pipeline credit price.
-2. Confirm credit approval before invoking `POST /v2/document-liveness` with your base64 image or allowlisted URL.
+- **`verifik_document_liveness`**: Run Document Liveness with canonical `screenReplayCalibration`, per-pipeline calibrations (`printedCopyCalibration`, `portraitSubstitutionCalibration`, `digitalManipulationCalibration`), quality flags (`ignoreDocumentCroppedValidation`, `ignoreColourLessValidation`), `saveImage`, optional `includeForensicReport`, and `documentValidationId` for re-running liveness against an existing SmartScan record.
+- **`verifik_list_document_liveness`**, **`verifik_get_document_liveness`**, and **`verifik_delete_document_liveness`**: List historical checks, inspect detailed scores/forensics, or permanently delete a record (`confirm: true`).
+- Call `verifik_account_status` and `verifik_get_feature` (`code: "document-liveness"`) for free first to confirm your active plan's per-pipeline unit price and get human approval before executing live calls.
 
-See the [AI & MCP setup guide](/ai/mcp) to connect Cursor, Claude, or VS Code.
+See the [AI & MCP setup guide](/ai/mcp) to connect Antigravity, Cursor, Claude Code, VS Code, or Zed.

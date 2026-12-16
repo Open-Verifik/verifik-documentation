@@ -25,14 +25,18 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Scan Studio
 
+:::warning Deprecated — Migrate to Scan Agent
+**Scan Studio is deprecated and replaced by [Scan Agent](/ocr-engines/scan-agent) (`POST /v2/ocr/scan-agent`).** New integrations should use **Scan Agent** for higher global document accuracy, native MRZ and Colombian PDF417 barcode cross-checks, and seamless SmartScan & Document Liveness integration.
+:::
+
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v3/ocr/scan-studio"
-	title="Scan Studio OCR v3"
-	summary="Extract structured fields, normalized dates, bounding polygons, and per-field confidence scores from government-issued identity documents using Verifik's fine-tuned Scan Studio v3 OCR models."
+	title="Scan Studio OCR v3 (Legacy)"
+	summary="Legacy Scan Studio OCR endpoint. For all new integrations, use Scan Agent (POST /v2/ocr/scan-agent)."
 	badges={[
-		{ label: "Version 3 (Recommended)", tone: "success" },
+		{ label: "Deprecated — Use Scan Agent", tone: "warning" },
 		{ label: "Normalized fields & confidence scores", tone: "info" },
 		{ label: "v2 deprecated (removal Nov 25, 2026)", tone: "warning" },
 	]}

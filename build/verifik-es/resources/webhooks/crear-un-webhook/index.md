@@ -20,22 +20,36 @@ Esta API te permite crear un nuevo webhook dentro de tu cuenta. Puedes asociar u
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `url` | `string` | No | — | Requerido: Sí La URL donde enviaremos la información vía POST. Example: `https://your-app.example.com/webhooks/verifik`. |
-| `name` | `string` | No | — | Requerido: Sí El nombre de tu webhook para identificarlo fácilmente. Example: `Postman sample`. |
-| `isActive` | `boolean` | No | — | Requerido: Sí Este booleano habilitará/deshabilitará el webhook cuando lo requieras. Example: `true`. |
-| `description` | `string` | No | — | Requerido: No Descripción para saber qué información estarás enviando allí. Example: `This is an example`. |
+| `url` | `string` | Yes | — | URL HTTPS donde enviaremos las notificaciones vía POST. Example: `https://your-app.example.com/webhooks/verifik`. |
+| `name` | `string` | Yes | — | Nombre de tu webhook para identificarlo fácilmente. Example: `Eventos KYC SmartEnroll`. |
+| `isActive` | `boolean` | Yes | — | Booleano que habilita o deshabilita el webhook. Example: `true`. |
+| `description` | `string` | No | — | Descripción opcional del propósito de este webhook. Example: `Recibe eventos firmados de KYC y vivacidad de documentos`. |
+| `link` | `array` | No | — | Arreglo de IDs de ProjectFlow para vincular inmediatamente (sincroniza integrations.webhook y webhook). Example: `["66df24f4c80823e06a348019"]`. |
+| `events` | `array` | No | — | Filtro opcional de suscripción de eventos. Arreglo vacío [] suscribe a todos. Soporta nombres exactos o comodines de prefijo (p. ej. onboarding_*, document_liveness_*). Example: `["onboarding_*", "document_liveness_*"]`. |
+| `notification` | `object` | No | — | Configuración de alertas por correo ({ email, success, fail }). Por defecto { success: false, fail: true }. Example: `{"email":"alerts@example.com","success":false,"fail":true}`. |
+| `timeoutMs` | `number` | No | — | Tiempo de espera de entrega en milisegundos (entre 2000 y 15000, predeterminado 10000). |
 
 ### Example Request Body
 
 ```json
 {
   "url": "https://your-app.example.com/webhooks/verifik",
-  "name": "Postman sample",
+  "name": "Eventos KYC SmartEnroll",
   "isActive": true,
-  "description": "This is an example",
+  "description": "Recibe eventos firmados de KYC y vivacidad de documentos",
   "link": [
     "66df24f4c80823e06a348019"
-  ]
+  ],
+  "events": [
+    "onboarding_*",
+    "document_liveness_*"
+  ],
+  "notification": {
+    "email": "alerts@example.com",
+    "success": false,
+    "fail": true
+  },
+  "timeoutMs": 10000
 }
 ```
 
@@ -50,17 +64,25 @@ Esta API te permite crear un nuevo webhook dentro de tu cuenta. Puedes asociar u
     "projectFlow": [
       "66df24f4c80823e06a348019"
     ],
+    "events": [
+      "onboarding_*",
+      "document_liveness_*"
+    ],
     "isActive": true,
-    "name": "Postman sample",
+    "name": "Eventos KYC SmartEnroll",
     "url": "https://your-app.example.com/webhooks/verifik",
+    "timeoutMs": 10000,
+    "signingSecret": "whsec_4f8e2a1b9c3d7e6f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d",
+    "signingSecretPreview": "whsec_••••4c5d",
     "notification": {
+      "email": "alerts@example.com",
       "success": false,
       "fail": true,
       "_id": "66df272bf82f3bfab17dea9a"
     },
     "_id": "66df272bf82f3bfab17dea9b",
-    "updatedAt": "2024-09-09T16:49:47.373Z",
-    "createdAt": "2024-09-09T16:49:47.373Z",
+    "updatedAt": "2026-10-30T16:49:47.373Z",
+    "createdAt": "2026-10-30T16:49:47.373Z",
     "__v": 0
   }
 }
@@ -82,6 +104,9 @@ Esta API te permite crear un nuevo webhook dentro de tu cuenta. Puedes asociar u
 - **Múltiples lenguajes de programación**: Soporte para JavaScript, Python, PHP y Go
 - **Manejo de errores**: Respuestas de error completas para diversos escenarios
 
+:::important Guarda tu `signingSecret` (Se Muestra Una Sola Vez)
+El secreto en texto plano `signingSecret` (`whsec_...`) se devuelve **una única vez** en la respuesta de `POST /v2/webhooks`. Guárdalo de inmediato en tu gestor de secretos o variables de entorno. Las consultas `GET` posteriores solo devuelven `signingSecretPreview`. Si lo pierdes, invoca [Rotar Secreto de Webhook](/verifik-es/resources/rotar-secreto-webhook).
+
 Referencia Markdown en texto plano
 
 ### Endpoint
@@ -90,4 +115,4 @@ Referencia Markdown en texto plano
 POST https://api.verifik.co/v2/webhooks
 ```
 
-- Body params: `url`, `name`, `isActive`, `description`
+- Body params: `url`, `name`, `isActive`, `description`, `link`, `events`, `notification`, `timeoutMs`

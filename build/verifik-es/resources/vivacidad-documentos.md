@@ -48,9 +48,11 @@ Vivacidad de Documentos bloquea documentos falsificados o reproducidos **antes**
       Gubernamentales]
 ```
 
-- Combínalo con **[SmartScan](/verifik-es/ocr-engines/scan-agent)** para extraer datos estructurados tras confirmar la autenticidad física.
+- Combínalo con **[SmartScan](/verifik-es/escaneo-inteligente)** para extraer datos estructurados tras confirmar la autenticidad física, o re-ejecuta Vivacidad de Documentos directamente sobre cualquier registro existente de SmartScan pasando `documentValidationId` en `POST /v2/document-liveness` (vincula y actualiza `DocumentValidation.documentLiveness` y puede emitir webhooks `document_liveness_completed` / `document_liveness_failed`).
 - Combínalo con **[Vivacidad Facial](/verifik-es/deteccion-vitalidad)** y **[Comparación con Vivacidad](/verifik-es/comparar-con-deteccion-vitalidad)** para validar que el titular en vivo coincide con el retrato del documento.
-- O ejecuta todo el flujo llave en mano con **[SmartEnroll](/verifik-es/smartenroll)**.
+- O ejecuta todo el flujo llave en mano con **[SmartEnroll](/verifik-es/smartenroll)**. Cuando `projectFlow.documents.documentLiveness.enabled` está activo en el Paso 2 de SmartEnroll:
+  - Si se detecta falsificación (`isLive: false`), Verifik envía el webhook **`onboarding_document_liveness_failed`** (con el resumen forense) **antes** de devolver HTTP `409 document_liveness_failed`.
+  - Si aprueba (`isLive: true`), el resumen **`documentLiveness`** se adjunta al registro `DocumentValidation` y al payload del webhook `onboarding_document_validation_created`.
 
 ## Guías técnicas en profundidad
 
@@ -77,7 +79,7 @@ Vivacidad de Documentos bloquea documentos falsificados o reproducidos **antes**
 
     - [Eliminar una Validación](/verifik-es/resources/eliminar-una-vivacidad-documento): Elimina permanentemente un registro y purga cualquier imagen almacenada en almacenamiento privado.
 
-    - [Usar con Verifik MCP](/ai/mcp): Inspecciona el esquema de document-liveness y el precio exacto de tu plan con verifik_get_feature antes de ejecutar.
+    - [Usar con Verifik MCP](/verifik-es/ai/mcp): Inspecciona el esquema de document-liveness y ejecuta verificaciones o re-análisis mediante verifik_document_liveness y verifik_list_document_liveness.
 
 ## Ejemplo real de respuesta
 

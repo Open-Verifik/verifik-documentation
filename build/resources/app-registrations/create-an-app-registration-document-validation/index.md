@@ -83,7 +83,7 @@ A Document Validation is an instance within Verifik's system that allows you to 
 }
 ```
 
-#### 409
+#### 409 (Already Exists)
 
 ```json
 {
@@ -92,12 +92,20 @@ A Document Validation is an instance within Verifik's system that allows you to 
 }
 ```
 
-#### 404 (App Registration Not Found)
+#### 409 (Document Liveness Failed)
 
 ```json
 {
-  "code": "appRegistration_not_found",
-  "message": "404:appRegistration_not_found"
+  "code": "document_liveness_failed",
+  "message": "409:document_liveness_failed",
+  "data": {
+    "documentLiveness": {
+      "_id": "69001b0d3440483cbaae2d68",
+      "isLive": false,
+      "aggregatedScore": 0.142,
+      "screenReplayScore": 0.142
+    }
+  }
 }
 ```
 
@@ -111,6 +119,9 @@ The JWT Token you should use when creating `App Registration Document Validation
 - **Document Processing**: Documents are processed using OCR (Optical Character Recognition) to extract and validate information.
 - **Status Values**: The document validation status can be `ASSESSING`, `VALIDATED`, `FAILED`, or other status values depending on the validation process.
 - **Credit Charging**: This endpoint automatically charges credits from your SmartEnroll plan.
+- **SmartEnroll Step 2 Document Liveness**: When `projectFlow.documents.documentLiveness.enabled` is `true`, Verifik automatically runs Document Liveness on the submitted ID image before OCR and registry lookup.
+  - On spoof detection (`isLive: false`), Verifik dispatches the **`onboarding_document_liveness_failed`** webhook (with the forensic summary) **before** returning HTTP `409 document_liveness_failed`.
+  - On pass (`isLive: true`), the populated **`documentLiveness`** summary is attached to the `DocumentValidation` record and included in the `onboarding_document_validation_created` webhook.
 - **Force Flag**: Use the `force` parameter to overwrite existing document validations if needed.
 
 Plaintext Markdown Reference

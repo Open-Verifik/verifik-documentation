@@ -5,6 +5,8 @@ description: Gerencie identidades unificadas de usuários finais do SmartAccess,
 slug: /access/users-sessions-webhooks
 ---
 
+import { WebhookEventTable } from "@site/src/components/WebhookEventExplorer";
+
 # Usuários de autenticação, sessões e webhooks assinados
 
 O SmartAccess mantém um diretório unificado por projeto de **`AuthUser`**, rastreamento do ciclo de vida de **`AuthSession`** no servidor (com gestão pelo operador e autoatendimento pelo usuário final), **isolamento rigoroso dos limites de token do usuário final** e **webhooks `auth.*` assinados com HMAC-SHA256** para sincronização em tempo real com seu backend.
@@ -67,21 +69,9 @@ Quando o seu `ProjectFlow` SmartAccess vincula um Webhook e possui um segredo de
 
 ### Catálogo de eventos
 
-| Tipo de evento | Gatilho |
-| --- | --- |
-| `auth.login.succeeded` | Sessão do usuário final e JWT emitidos após a autenticação |
-| `auth.session.revoked` | Sessão individual ou sessões em massa do usuário revogadas |
-| `auth.user.blocked` | Operador bloqueou um `AuthUser` |
-| `auth.user.unblocked` | Operador desbloqueou um `AuthUser` |
-| `auth.user.erased` | Operador executou exclusão GDPR/LGPD de um `AuthUser` |
-| `auth.passkey.registered` | Usuário final cadastrou uma nova Passkey FIDO2 |
-| `auth.passkey.revoked` | Credencial passkey revogada pelo usuário ou operador |
-| `auth.mfa.enrolled` | Usuário final confirmou o cadastro do autenticador TOTP |
-| `auth.mfa.reset` | Operador redefiniu os fatores MFA de um usuário |
-| `auth.account_locked` | Escudo de risco ou bloqueio de OTP suspendeu temporariamente uma conta |
-| `auth.new_device` | Login detectado a partir de uma impressão digital de dispositivo ainda não vista |
-| `auth.step_up_completed` | Usuário final concluiu um desafio Step-Up vinculado à ação (inclui `sandbox: true \| false`) |
-| `auth.webhook.test` | Operador disparou um envio de teste do webhook |
+Clique em qualquer evento `auth.*` abaixo para inspecionar seu envelope JSON assinado, cabeçalhos HTTP, referência de campos e exemplos de receptor:
+
+<WebhookEventTable domain="smart_access" locale="pt" />
 
 ### Cabeçalhos da requisição e envelope do payload
 

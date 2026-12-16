@@ -90,6 +90,43 @@ Timestamp when the project flow was created.
 
 Timestamp when the project flow was last updated.
 
+#### `documents`
+**Type:** Object
+**Required:** No
+
+Document capture and verification settings, including `attemptLimit`, `verificationMethods`, `documentTypes`, `informationVerification`, `criminalHistoryVerification`, `screening`, `colombianBarcodeValidation`, and **`documentLiveness`** (`{ enabled, validateScreenReplay, validatePrintedCopy, validatePortraitSubstitution, validateDigitalManipulation, screenReplayCalibration, printedCopyCalibration, portraitSubstitutionCalibration, digitalManipulationCalibration, includeForensicReport, saveImage }`).
+
+#### `liveness`
+**Type:** Object
+**Required:** No
+
+Biometric liveness settings: `attemptLimit` (`1`–`5`), `minScore` (`0.52`–`0.9`), `searchMinScore` (`0.7`–`0.95`), `searchMode` (`"FAST" | "ACCURATE"`), and **`kycType`** (controls standard biometric KYC vs. unified HumanID biometric capture).
+
+#### `humanAuthn`
+**Type:** Object
+**Required:** No
+
+Unified **HumanID (HumanAuthn)** configuration merged into SmartEnroll flows:
+* `enabled` (`Boolean`) — Enables zero-knowledge HumanID credential minting upon onboarding completion.
+* `mode` (`String`) — Credential mode (e.g., `"human_id"`, `"zk_face_proof"`).
+* `outputFormat` (`String`) — Output format (e.g., `"qr_code"`, `"raw"`).
+* `tolerance` (`String`) — Biometric decryption tolerance (`"REGULAR"`, `"SOFT"`, `"HARD"`).
+* `publicDataKeys` (`String[]`) — Non-sensitive fields embedded as public metadata on the HumanID artifact.
+* `livenessAtCreation` (`Boolean`) — Enforces biometric liveness before generating the HumanID credential.
+
+#### `storage`
+**Type:** Object
+**Required:** No
+
+Storage backend for generated HumanID credentials:
+* `provider` (`"ipfs" | "cloud" | "none"`) — Persist encrypted proof on IPFS (`"ipfs"`), Verifik managed cloud storage (`"cloud"`), or return ephemerally without storage (`"none"`).
+
+#### `onboardingSettings`
+**Type:** Object
+**Required:** No
+
+Hosted onboarding UX behavior, skip-KYC options, resume links, and completion redirect preferences.
+
 #### `emailTemplates`
 **Type:** Object (map keyed by language code)
 **Required:** No
@@ -176,6 +213,37 @@ OTP email layout variant (for example `standard` or `custom`). Applies to how te
       }
     }
   ],
+  "documents": {
+    "attemptLimit": 3,
+    "documentLiveness": {
+      "enabled": true,
+      "validateScreenReplay": true,
+      "validatePrintedCopy": true,
+      "validatePortraitSubstitution": true,
+      "validateDigitalManipulation": true,
+      "screenReplayCalibration": "REGULAR",
+      "includeForensicReport": true
+    }
+  },
+  "liveness": {
+    "attemptLimit": 3,
+    "minScore": 0.7,
+    "kycType": "standard"
+  },
+  "humanAuthn": {
+    "enabled": true,
+    "mode": "human_id",
+    "outputFormat": "qr_code",
+    "tolerance": "REGULAR",
+    "publicDataKeys": ["documentType", "country"],
+    "livenessAtCreation": true
+  },
+  "storage": {
+    "provider": "cloud"
+  },
+  "onboardingSettings": {
+    "allowResume": true
+  },
   "client": "client_123456789",
   "createdAt": "2024-01-15T10:30:00Z",
   "updatedAt": "2024-01-15T10:30:00Z"

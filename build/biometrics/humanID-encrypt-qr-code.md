@@ -32,7 +32,7 @@ Create a Zero-Knowledge HumanID verifiable credential and return it encapsulated
 | `livenessDetectionPriorCreation` | `boolean` | No | — | Require a live face during HumanID creation. |
 | `tolerance` | `string` | No | `HARDENED` | Liveness anti-spoof strictness. Values: `SOFT`, `REGULAR`, `HARDENED`, `REGULAR_HARD`, `REGULAR_SOFT`. |
 | `password` | `string` | No | — | Optional password layer. |
-| `storageProvider` | `string` | No | `ipfs` | Store in IPFS (`ipfs`) or return without Verifik persistence (`none`). Values: `ipfs`, `none`. |
+| `storageProvider` | `string` | No | `ipfs` | Store in IPFS (`ipfs`), Verifik managed cloud storage (`cloud`), or return without Verifik persistence (`none`). Values: `ipfs`, `cloud`, `none`. |
 
 ### Example Request Body
 

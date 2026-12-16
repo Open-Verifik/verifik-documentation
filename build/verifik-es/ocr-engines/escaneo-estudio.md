@@ -1,12 +1,14 @@
 # Escaneo Estudio
 
 > Canonical docs: https://docs.verifik.co/verifik-es/ocr-engines/escaneo-estudio/
-> **WARNING: Aviso de Deprecación**
-**La versión 2 de la API de Escaneo Estudio está deprecada y será eliminada el 25 de noviembre de 2026.** Por favor migre al nuevo endpoint v3 para soporte continuo y características mejoradas.
+> **WARNING: Obsoleto — Migrar a Scan Agent**
+**Escaneo Estudio está obsoleto y ha sido reemplazado por [Scan Agent](/verifik-es/ocr-engines/scan-agent) (`POST /v2/ocr/scan-agent`).** Todas las integraciones nuevas deben utilizar **Scan Agent** para mayor precisión documental global, validación de MRZ y código de barras PDF417 colombiano, e integración directa con SmartScan y Vivacidad de Documentos.
 
-# Escaneo Estudio
+*(La versión 2 de Escaneo Estudio también está deprecada y programada para retiro.)*
 
-## Versión 3 (Recomendada)
+# Escaneo Estudio (Heredado)
+
+## Versión 3 (Heredada)
 
 ### Endpoint
 

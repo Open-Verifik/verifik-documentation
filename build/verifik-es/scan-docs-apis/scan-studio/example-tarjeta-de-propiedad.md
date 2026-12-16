@@ -56,7 +56,7 @@ Este ejemplo muestra cómo escanear una tarjeta de propiedad usando Scan Studio.
 ## Recursos
 
 - [Scan Studio - Documentación Completa](/verifik-es/ocr-engines/escaneo-estudio)
-- [Documentos Permitidos](/verifik-es/apis-de-escaneo-de-documnetos/scan-studio/documentos-permitidos)
+- [Scan Agent (OCR Recomendado)](/verifik-es/ocr-engines/scan-agent)
 
 Referencia Markdown en texto plano
 

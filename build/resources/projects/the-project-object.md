@@ -115,6 +115,7 @@ Use `"All"` to allow enrollment from every country. Named countries commonly use
   "_id": "project_123456789",
   "name": "Example Project",
   "allowedCountries": ["Colombia", "United States"],
+  "defaultLanguage": "en",
   "contactEmail": "test@verifik.co",
   "privacyUrl": "https://example.com/privacy",
   "termsAndConditionsUrl": "https://example.com/terms",
@@ -127,7 +128,6 @@ Use `"All"` to allow enrollment from every country. Named countries commonly use
     "customDomain": "auth.example.com"
   },
   "settings": {
-    "defaultLanguage": "en",
     "timezone": "UTC",
     "webhookUrl": "https://example.com/webhook"
   },

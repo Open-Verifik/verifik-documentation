@@ -150,6 +150,20 @@ Required: No
 
 URL to redirect to front after validation.
 
+#### `documentLiveness`
+
+Type: string (reference id) | Object  
+Required: No
+
+Reference (or populated summary object) to the linked [`DocumentLiveness`](/resources/the-document-liveness-object) record created automatically during SmartEnroll Step 2 (`projectFlow.documents.documentLiveness.enabled`) or attached via a SmartScan re-run (`POST /v2/document-liveness` with `documentValidationId`). Includes `isLive`, `aggregatedScore`, per-pipeline probabilities, `decisionConfidence`, and optional `forensicAnalysis`.
+
+#### `manualReviewLog`
+
+Type: Array of Object  
+Required: No
+
+Audit history of manual document verification and manual name-review actions (`PUT /v2/document-validations/:id/manual-verification` and `PUT /v2/document-validations/:id/manual-name-review`), recording reviewer, `namesMatch`, `note`, and `reviewedAt`.
+
 #### `createdAt`
 
 Type: Date  
@@ -173,8 +187,6 @@ Timestamp when the document validation was completed successfully.
 
 ### Example Object
 
-## Example Object
-
 ```json
 {
   "_id": "document_validation_123456789",
@@ -182,9 +194,9 @@ Timestamp when the document validation was completed successfully.
   "client": "client_123456789",
   "project": "project_123456789",
   "projectFlow": "flow_123456789",
-  "status": "completed",
-  "documentType": "id",
-  "country": "US",
+  "status": "VALIDATED",
+  "documentType": "CC",
+  "country": "CO",
   "documentData": {
     "firstName": "John",
     "lastName": "Doe",
@@ -194,36 +206,28 @@ Timestamp when the document validation was completed successfully.
     "expirationDate": "2030-01-15",
     "issueDate": "2020-01-15",
     "gender": "M",
-    "nationality": "US"
+    "nationality": "CO"
   },
   "ocrResults": {
     "confidence": 0.95,
-    "rawText": "US DRIVER LICENSE...",
+    "rawText": "REPUBLICA DE COLOMBIA...",
     "fields": {
       "firstName": "John",
       "lastName": "Doe"
     }
   },
-  "validationResults": {
-    "documentAuthenticity": "passed",
-    "dataConsistency": "passed",
-    "livenessDetection": "passed",
-    "antiSpoofing": "passed"
+  "documentLiveness": {
+    "_id": "69001b0d3440483cbaae2d68",
+    "isLive": true,
+    "aggregatedScore": 0.8921,
+    "screenReplayScore": 0.9412
   },
-  "images": {
-    "frontImage": "base64_encoded_front_image",
-    "backImage": "base64_encoded_back_image",
-    "selfieImage": "base64_encoded_selfie_image"
-  },
+  "manualReviewLog": [],
   "riskScore": 0.05,
   "age": "34",
-  "backUrl": "https://example.com/back",
-  "frontUrl": "https://example.com/front",
-  "createdAt": "2024-01-15T10:30:00Z",
-  "updatedAt": "2024-01-15T10:32:00Z",
-    "completedAt": "2024-01-15T10:32:00Z"
-}
-```
+  "createdAt": "2026-10-30T10:30:00Z",
+  "updatedAt": "2026-10-30T10:32:00Z",
+  "completedAt": "2026-10-30T10:32:00Z"
 }
 ```
 

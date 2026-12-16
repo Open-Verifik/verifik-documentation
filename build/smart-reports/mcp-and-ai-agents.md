@@ -5,9 +5,9 @@
 
 Verifik exposes **SmartReports** natively over the **Model Context Protocol (MCP)** via a Streamable HTTP JSON-RPC 2.0 server, alongside machine-readable discovery files (`/openapi.json`, `/llms.txt`, `/agent-card.json`) and an in-app **Developer & AI Agent Kit** inside the Smart-Agent portal.
 
-## Official-registry MCP (`@verifik/mcp`)
+## Platform & Official-Registry MCP (`@verifik/mcp`)
 
-The public catalog is also available as a local MCP server: **409** official-registry APIs across **51** countries.
+The full public catalog is also available via Hosted Streamable HTTP (`https://mcp.verifik.co/mcp`, with OAuth 2.1 or Bearer auth) or as a local stdio MCP server: **240+ documented country endpoints across 51 countries**, plus **40+ curated & platform domain tools** (SmartEnroll + HumanID, SmartScan, Document Liveness, Webhooks, SmartFleet, Unified Plans, and Reports B2C). See the [AI & MCP Guide](/ai/mcp) for setup details.
 
 ```bash
 npx -y @verifik/mcp

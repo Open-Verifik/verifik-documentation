@@ -31,7 +31,7 @@ Crea un HumanID y lo encapsula en un código QR. HumanAuthn usa cifrado de zelf.
 | `referenceFaceBase64` | `string` | No | — | Cara de referencia para comparación |
 | `tolerance` | `string` | No | — | Nivel de tolerancia (REGULAR, SOFT, HARDENED) |
 | `verifierKey` | `string` | No | — | Clave de verificador para validación adicional |
-| `storageProvider` | `string` | No | `ipfs` | Guardar en IPFS o devolver sin persistencia de Verifik (ipfs, none). Por defecto ipfs |
+| `storageProvider` | `string` | No | `ipfs` | Proveedor de almacenamiento: IPFS (`ipfs`), almacenamiento en la nube administrado por Verifik (`cloud`) o sin persistencia (`none`). Por defecto `ipfs`. |
 | `livenessDetectionPriorCreation` | `boolean` | No | — | Habilitar detección de vitalidad antes de la creación de la prueba |
 
 ### Example Request Body

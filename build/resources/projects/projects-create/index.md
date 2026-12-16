@@ -22,7 +22,7 @@ Create a new KYC project with complete configuration. You can create a basic pro
 | :--- | :--- | :--- | :--- | :--- |
 | `name` | `string` | Yes | — | Project name (max 60 characters) Example: `My KYC Project`. |
 | `allowedCountries` | `array` | Yes | — | Countries allowed to enroll. Use country names (for example "United States") or "All" for every country. Document acceptance is still configured per country on the project flow. |
-| `defaultLanguage` | `string` | No | `enrollee` | Default enrollee UI / OTP locale when the request omits language (for example en, es). Default: "en". |
+| `defaultLanguage` | `string` | No | `en` | Default enrollee UI / OTP locale when the request omits language (for example en, es). Default: "en". |
 | `contactEmail` | `string` | Yes | — | Contact email (valid email format) Example: `admin@example.com`. |
 | `privacyUrl` | `string` | Yes | — | Privacy policy URL (valid URL format) Example: `https://example.com/privacy`. |
 | `termsAndConditionsUrl` | `string` | Yes | — | Terms and conditions URL (valid URL format) Example: `https://example.com/terms`. |

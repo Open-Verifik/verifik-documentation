@@ -22,7 +22,7 @@ With this service, you can bring all Webhooks that you have created.
 | :--- | :--- | :--- | :--- | :--- |
 | `page` | `number` | No | — | You can define the page number if you have too many records. Example: `1`. |
 | `perPage` | `number` | No | — | How many records you need per page. Example: `20`. |
-| `likename` | `string` | No | — | You can query a 'like' condition. |
+| `like_name` | `string` | No | — | Case-insensitive substring filter on webhook name. |
 
 ### Example Query
 
@@ -85,4 +85,4 @@ Plaintext Markdown Reference
 GET https://api.verifik.co/v2/webhooks
 ```
 
-- Query params: `page`, `perPage`, `likename`
+- Query params: `page`, `perPage`, `like_name`

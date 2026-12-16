@@ -1,6 +1,12 @@
 // @ts-check
 /** FR docs; unified with sidebars.js (Biometrics & Liveness CRUD + developer hubs). */
 /** @type {import("@docusaurus/plugin-content-docs").SidebarsConfig} */
+import fs from "node:fs";
+
+const webhookEventsSidebar = JSON.parse(
+	fs.readFileSync(new URL("./src/data/webhook-events-sidebar.generated.json", import.meta.url), "utf8")
+);
+
 const sidebars = {
 	tutorialSidebar: [
 	{
@@ -3477,17 +3483,17 @@ const sidebars = {
 					{
 						"type": "doc",
 						"id": "resources/webhooks/webhook-integration",
-						"label": "Webhook Integration"
+						"label": "Intégration Webhook"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/smart-enroll-kyc-webhooks",
-						"label": "Smart Enroll (KYC) webhooks"
+						"label": "Webhooks Smart Enroll (KYC)"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/smart-fleet-webhooks",
-						"label": "SmartFleet webhooks"
+						"label": "Webhooks SmartFleet"
 					},
 					{
 						"type": "doc",
@@ -3496,39 +3502,60 @@ const sidebars = {
 					},
 					{
 						"type": "doc",
+						"id": "resources/webhooks/reports-b2c-webhooks",
+						"label": "Webhooks Reports B2C"
+					},
+					{
+						"type": "doc",
 						"id": "resources/webhooks/supported-events",
-						"label": "Supported Events"
+						"label": "Événements pris en charge"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/the-webhook-object",
-						"label": "The Webhook Object"
+						"label": "L'objet Webhook"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/create-a-webhook",
-						"label": "Create a Webhook"
+						"label": "Créer un Webhook"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/retrieve-a-webhook",
-						"label": "Retrieve a Webhook"
+						"label": "Récupérer un Webhook"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/list-all-webhooks",
-						"label": "List All Webhooks"
+						"label": "Lister tous les Webhooks"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/update-a-webhook",
-						"label": "Update a Webhook"
+						"label": "Mettre à jour un Webhook"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/delete-a-webhook",
-						"label": "Delete a Webhook"
-					}
+						"label": "Supprimer un Webhook"
+					},
+					{
+						"type": "doc",
+						"id": "resources/webhooks/test-a-webhook",
+						"label": "Tester un Webhook"
+					},
+					{
+						"type": "doc",
+						"id": "resources/webhooks/rotate-webhook-secret",
+						"label": "Rotation du secret Webhook"
+					},
+					{
+						"type": "doc",
+						"id": "resources/webhooks/webhook-events",
+						"label": "Événements et renvoi de Webhook"
+					},
+					webhookEventsSidebar.fr
 				]
 			},
 			{

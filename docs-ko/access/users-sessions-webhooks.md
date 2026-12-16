@@ -5,6 +5,8 @@ description: 통합 SmartAccess 최종 사용자 신원, 서버 측 및 셀프 �
 slug: /access/users-sessions-webhooks
 ---
 
+import { WebhookEventTable } from "@site/src/components/WebhookEventExplorer";
+
 # 인증 사용자, 세션 및 서명된 웹훅
 
 SmartAccess는 프로젝트별 통합 **`AuthUser`** 디렉터리, 서버 측 **`AuthSession`** 수명 주기 추적(운영자 관리 및 최종 사용자 셀프 서비스 모두 지원), 엄격한 **최종 사용자 토큰 경계 격리**, 실시간 백엔드 동기화를 위한 **HMAC-SHA256 서명된 `auth.*` 웹훅**을 제공합니다.
@@ -67,21 +69,9 @@ SmartAccess `ProjectFlow`에 웹훅이 연결되어 있고 서명 시크릿이 �
 
 ### 이벤트 카탈로그
 
-| 이벤트 유형 | 트리거 |
-| --- | --- |
-| `auth.login.succeeded` | 인증 후 최종 사용자 세션 및 JWT 발급 완료 |
-| `auth.session.revoked` | 단일 세션 또는 사용자 전체 세션 취소 |
-| `auth.user.blocked` | 운영자가 `AuthUser` 차단 |
-| `auth.user.unblocked` | 운영자가 `AuthUser` 차단 해제 |
-| `auth.user.erased` | 운영자가 `AuthUser` GDPR 삭제 수행 |
-| `auth.passkey.registered` | 최종 사용자가 새 FIDO2 패스키 등록 |
-| `auth.passkey.revoked` | 사용자 또는 운영자가 패스키 자격 증명 취소 |
-| `auth.mfa.enrolled` | 최종 사용자가 TOTP 인증 앱 등록 확정 |
-| `auth.mfa.reset` | 운영자가 사용자의 MFA 요소 초기화 |
-| `auth.account_locked` | 위험 차단 정책 또는 OTP 잠금으로 계정이 일시 잠김 |
-| `auth.new_device` | 이전에 본 적 없는 디바이스 핑거프린트에서 로그인 탐지 |
-| `auth.step_up_completed` | 최종 사용자가 작업 바인딩 Step-Up 챌린지 완료 (`sandbox: true \| false` 포함) |
-| `auth.webhook.test` | 운영자가 테스트 웹훅 전송 실행 |
+아래의 `auth.*` 이벤트를 클릭하여 서명된 JSON 엔벨로프, HTTP 헤더, 필드 레퍼런스 및 수신 핸들러 스니펫을 확인하세요:
+
+<WebhookEventTable domain="smart_access" locale="ko" />
 
 ### 요청 헤더 및 페이로드 엔벨로프
 

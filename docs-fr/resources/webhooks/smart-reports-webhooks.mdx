@@ -7,6 +7,7 @@ slug: /resources/smart-reports-webhooks
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import { WebhookEventTable } from '@site/src/components/WebhookEventExplorer';
 
 ### Vue d'ensemble
 
@@ -57,7 +58,7 @@ Lorsqu'une `webhookUrl` est résolue, Verifik recherche ou crée automatiquement
 
 - **Critère de succès** : Votre point de terminaison doit renvoyer une réponse HTTP **`2xx`** en moins de **`5000 ms`**. Renvoyez `200 OK` immédiatement et déportez les téléchargements de PDF ou les écritures en base de données vers un worker en arrière-plan.
 - **Calendrier des tentatives** : En cas de réponse non-2xx, de délai d'attente dépassé ou d'erreur de connexion, Verifik programme jusqu'à **`6` nouvelles tentatives** selon les intervalles de temporisation **`[60, 60, 120, 120, 360, 720]` minutes** (1 h, 1 h, 2 h, 2 h, 6 h, 12 h), arrondis au palier de 10 minutes le plus proche.
-- **E-mails de notification facultatifs en cas d'échec/succès** : Si l'enregistrement `Webhook` lié configure `notification.email` et active `notification.success` ou `notification.fail`, Verifik envoie une alerte Mailgun dès la **tentative 1**.
+- **E-mails de notification facultatifs en cas d'échec/succès** : Si l'enregistrement `Webhook` lié configure `notification.email` et active `notification.success` ou `notification.fail`, Verifik envoie une alerte par e-mail dès la **tentative 1**.
 
 ---
 
@@ -80,14 +81,9 @@ flowchart TD
 
 ### Catalogue des événements
 
-| `type` d'événement | `object.event` | Déclenchement | Champs clés de `object` |
-| --- | --- | --- | --- |
-| `smart_batch_report_generated` | `"report.generated"` | Le rendu PDF du rapport réussit (`POST /v2/smart-reports/run`, `POST /v2/smart-reports/{id}/generate` ou finalisation asynchrone du lot). | `reportId`, `batchId`, `templateId`, `status`, `rowIndex`, `pdfSize`, `pdfEngine`, `generationDurationMs`, `downloadUrl`, `htmlUrl`, `verificationScore`, `externalRefId`, `generatedAt` |
-| `smart_batch_report_generation_failed` | `"report.generation_failed"` | Le rendu PDF du rapport échoue. | `reportId`, `batchId`, `templateId`, `status`, `error`, `externalRefId`, `failedAt` |
-| `smart_batch_report_sent` | `"report.sent"` | L'envoi par e-mail du rapport PDF réussit (`emailTo` sur `/run` ou `POST /v2/smart-reports/{id}/send-email`). | `reportId`, `batchId`, `templateId`, `status`, `recipients`, `subject`, `messageId`, `downloadUrl`, `htmlUrl`, `externalRefId`, `sentAt` |
-| `smart_batch_report_delivery_failed` | `"report.delivery_failed"` | L'envoi par e-mail du rapport PDF échoue ou rebondit. | `reportId`, `batchId`, `templateId`, `status`, `recipients`, `subject`, `messageId`, `error`, `downloadUrl`, `htmlUrl`, `externalRefId`, `sentAt` |
-| `smart_batch_batch_completed` | `"batch.completed"` | Toutes les lignes d'un `SmartBatch` atteignent un état terminal (`completed` ou `failed`). | `batchId`, `runId`, `status`, `creditsSpent`, `stats` |
-| `smart_batch_row_completed` | `"row.completed"` | Une ligne non finale d'un `SmartBatch` atteint un statut terminal (`completed`, `failed` ou `partial`). | `batchId`, `rowIndex`, `status`, `results`, `errors` |
+Cliquez sur n'importe quel événement `smart_batch_*` ci-dessous pour inspecter son payload JSON complet, son contrat de livraison et de tentatives, le schéma des champs et des exemples de récepteur prêts à copier :
+
+<WebhookEventTable domain="smart_reports" locale="fr" />
 
 ---
 
@@ -243,7 +239,7 @@ Déclenché lorsque l'envoi par e-mail du rapport échoue (`status: "failed"`), 
     "recipients": ["invalid@nonexistent-domain.test"],
     "subject": "SmartReport: Colombia Citizen Comprehensive — 2026-11-24",
     "messageId": null,
-    "error": "Mailgun 400: invalid recipient domain",
+    "error": "Email delivery error 400: invalid recipient domain",
     "downloadUrl": "/v2/smart-reports/6740a1b2c3d4e5f678901234/download",
     "htmlUrl": "/v2/smart-reports/6740a1b2c3d4e5f678901234/html",
     "externalRefId": "case-12345",
