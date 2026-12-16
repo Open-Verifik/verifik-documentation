@@ -45,7 +45,7 @@ El objeto de Vivacidad de Documento representa el resultado completo de las vali
 | `digitalManipulationCalibration` | `string` | Calibración aplicada a manipulación digital (`SOFT`, `REGULAR`, `HARD`). |
 | `ignoreDocumentCroppedValidation` | `boolean` | Indica si se omitieron advertencias `DOCUMENT_CROPPED`. |
 | `ignoreColourLessValidation` | `boolean` | Indica si se omitieron advertencias `COLORLESS_DOCUMENT`. |
-| `screenReplayScore` / `screenReplayProbability` | `number` | Puntuación/probabilidad de vivacidad (`0`–`1`) para reproducción en pantalla. |
+| `screenReplayScore` / `screenReplayProbability` | `number` | Puntuación/probabilidad de vivacidad (`0`–`1`) para reproducción en pantalla. El campo canónico `screenReplayScore` se expone junto al alias heredado `sreenReplayScore` por compatibilidad retroactiva. |
 | `printedCopyScore` / `printedCopyProbability` | `number` | Puntuación/probabilidad de vivacidad (`0`–`1`) para copia impresa. |
 | `portraitSubstitutionScore` / `portraitSubstitutionProbability` | `number` | Puntuación/probabilidad de vivacidad (`0`–`1`) para sustitución de retrato. |
 | `digitalManipulationScore` / `digitalManipulationProbability` | `number` | Puntuación/probabilidad de vivacidad (`0`–`1`) para manipulación digital. |
@@ -57,7 +57,7 @@ El objeto de Vivacidad de Documento representa el resultado completo de las vali
 | :--- | :--- | :--- |
 | `decisionConfidence` | `object` | Confianza calibrada (`0`–`1`) por cada pipeline habilitado más `overall` (confianza mínima). |
 | `forensicAnalysis` | `object \| null` | Presente cuando `includeForensicReport: true`: `{ summary, suspiciousRegions: [{ region, finding, severity }], visualIndicators: string[], recommendation: "APPROVE" \| "REVIEW" \| "REJECT" }`. Es `null` si no se pidió o ante fallo suave (`FORENSIC_REPORT_UNAVAILABLE`). |
-| `rawResponse` | `object` | Desglose normalizado en respuestas `POST`: `pipeline_results[]` (con `pipeline_name`, `liveness_score`, `liveness_probability`, `fraud_probability`, `confidence`, `calibration`, `threshold`, `is_live`, `image_quality_warnings`, `status`), `charges_count`, `aggregate_liveness_probability`, `aggregate_is_live`, `aggregate_image_quality_warnings` y `sandbox: true` en Modo Sandbox. |
+| `rawResponse` | `object` | Desglose normalizado en respuestas `POST`: `pipeline_results[]` (con valores versionados de `pipeline_name`: `screen-replay_2024-09`, `printed-copy_2024-09`, `portrait-substitution_2024-09`, `digital-manipulation_2025-02`, además de `liveness_score`, `liveness_probability`, `fraud_probability`, `confidence`, `calibration`, `threshold`, `is_live`, `image_quality_warnings`, `status`), `charges_count`, `aggregate_liveness_probability`, `aggregate_is_live`, `aggregate_image_quality_warnings` y `sandbox: true` en Modo Sandbox. |
 | `createdAt` / `updatedAt` | `string` | Marcas de tiempo en formato ISO 8601. |
 
 ## Ejemplo de objeto
@@ -105,6 +105,62 @@ El objeto de Vivacidad de Documento representa el resultado completo de las vali
       "Respuesta especular natural sobre tarjeta física"
     ],
     "recommendation": "APPROVE"
+  },
+  "rawResponse": {
+    "pipeline_results": [
+      {
+        "pipeline_name": "screen-replay_2024-09",
+        "liveness_score": 0.9412,
+        "liveness_probability": "0.9412",
+        "fraud_probability": "0.0588",
+        "confidence": 0.9412,
+        "calibration": "REGULAR",
+        "threshold": 0.5,
+        "is_live": true,
+        "image_quality_warnings": [],
+        "status": "success"
+      },
+      {
+        "pipeline_name": "printed-copy_2024-09",
+        "liveness_score": 0.7764,
+        "liveness_probability": "0.7764",
+        "fraud_probability": "0.2236",
+        "confidence": 0.8841,
+        "calibration": "REGULAR",
+        "threshold": 0.5,
+        "is_live": true,
+        "image_quality_warnings": [],
+        "status": "success"
+      },
+      {
+        "pipeline_name": "portrait-substitution_2024-09",
+        "liveness_score": 0.9688,
+        "liveness_probability": "0.9688",
+        "fraud_probability": "0.0312",
+        "confidence": 0.9688,
+        "calibration": "REGULAR",
+        "threshold": 0.5,
+        "is_live": true,
+        "image_quality_warnings": [],
+        "status": "success"
+      },
+      {
+        "pipeline_name": "digital-manipulation_2025-02",
+        "liveness_score": 0.9521,
+        "liveness_probability": "0.9521",
+        "fraud_probability": "0.0479",
+        "confidence": 0.9521,
+        "calibration": "REGULAR",
+        "threshold": 0.5,
+        "is_live": true,
+        "image_quality_warnings": [],
+        "status": "success"
+      }
+    ],
+    "charges_count": 4,
+    "aggregate_liveness_probability": "0.7764",
+    "aggregate_is_live": true,
+    "aggregate_image_quality_warnings": []
   },
   "createdAt": "2026-12-08T17:30:00.000Z",
   "updatedAt": "2026-12-08T17:30:00.000Z"

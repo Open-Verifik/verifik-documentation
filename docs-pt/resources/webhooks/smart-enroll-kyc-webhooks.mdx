@@ -1,21 +1,21 @@
 ---
 id: smart-enroll-kyc-webhooks
-title: Smart Enroll (KYC) webhooks
-description: Webhook timeline and event types for Smart Enroll onboarding flows, including manual verification and completion.
+title: "Webhooks do Smart Enroll (KYC)"
+description: "Linha do tempo de webhooks e tipos de eventos para fluxos de onboarding do Smart Enroll, incluindo verificação manual e conclusão."
 slug: /resources/smart-enroll-kyc-webhooks
 ---
 
-### Overview
+import { WebhookEventTable } from "@site/src/components/WebhookEventExplorer";
 
-Smart Enroll (onboarding) uses the **webhook** attached to the **ProjectFlow**. When the flow has an active webhook, Verifik enqueues delivery for lifecycle events on app registration, email/phone OTP, documents, biometrics, and related modules.
+### Visão geral
 
-For the full event catalog see [Supported Events](/resources/supported-events). This page focuses on **typical Smart Enroll order**, **payload shape**, and **manual verification vs. completed** behavior.
+O Smart Enroll (onboarding) utiliza o **webhook** associado ao **ProjectFlow**. Quando o fluxo possui um webhook ativo, a Verifik enfileira eventos de ciclo de vida de registro de aplicação, OTP de e-mail/telefone, documentos, biometria e módulos relacionados.
 
-**Also available:** [Versión en español](/verifik-es/resources/smart-enroll-kyc-webhooks).
+Para o catálogo completo de eventos, consulte [Eventos suportados](/verifik-pt/resources/supported-events). Esta página detalha a **ordem típica do Smart Enroll**, o **formato do payload** e o comportamento entre **revisão manual e conclusão**.
 
-:::info Payload shape
+:::info Formato do payload
 
-Every delivery is JSON with a top-level **`type`** and **`object`**:
+Toda entrega é um JSON com os campos de nível superior **`type`** e **`object`**:
 
 ```json
 {
@@ -24,32 +24,32 @@ Every delivery is JSON with a top-level **`type`** and **`object`**:
 }
 ```
 
-- **`type`** = `${projectFlow.type}_${suffix}` — for Smart Enroll the prefix is always **`onboarding`**.
-- **`object`** = primary entity snapshot (`appRegistration`, `emailValidation`, `documentValidation`, etc.). **OTP values are stripped.**
-- `app_registration_*` events from **sync** also include the `webhook` reference when the flow is linked to one.
+- **`type`** = `${projectFlow.type}_${suffix}` — no Smart Enroll o prefixo é sempre **`onboarding`**.
+- **`object`** = snapshot da entidade principal (`appRegistration`, `emailValidation`, `documentValidation` etc.). **Códigos OTP são removidos.**
+- Eventos `app_registration_*` oriundos de **sync** também incluem a referência `webhook` quando o fluxo está vinculado a um.
 
-Your integration should tolerate new optional fields.
+Sua integração deve tolerar novos campos opcionais.
 
 :::
 
-:::tip Event name rules
+:::tip Regras de nomenclatura de eventos
 
-| Pattern | Suffix shape | Example |
+| Padrão | Formato do sufixo | Exemplo |
 | --- | --- | --- |
-| **Sync** while status stays **`ONGOING`** | `app_registration_sync_<step>` (snake_case) | `app_registration_sync_sign_up_form` |
-| **Sync** when status **changes** (`end`, `skipKYC`) | `app_registration_<status>` | `app_registration_completed` |
-| **Admin override** (staff auth) | `app_registration_<new_status>` | `app_registration_completed` |
-| **Email / Phone** OTP | `email_validation_<action>` or `phone_validation_<action>` | `email_validation_validated` |
+| **Sync** enquanto o status permanece **`ONGOING`** | `app_registration_sync_<step>` (snake_case) | `app_registration_sync_sign_up_form` |
+| **Sync** quando o status **muda** (`end`, `skipKYC`) | `app_registration_<status>` | `app_registration_completed` |
+| **Ação administrativa** (`adminOverride`) | `app_registration_<new_status>` | `app_registration_completed` |
+| **OTP de E-mail / Telefone** | `email_validation_<action>` ou `phone_validation_<action>` | `email_validation_validated` |
 
-All suffixes become full `type` with the `onboarding_` prefix, e.g. `onboarding_email_validation_created`. Match on the **full type** in your code.
+Todos os sufixos tornam-se o `type` completo com o prefixo `onboarding_`, por exemplo `onboarding_email_validation_created`. Faça a correspondência pelo **`type` completo** no seu código.
 
 :::
 
 ---
 
-### Smart Enroll timeline
+### Linha do tempo do Smart Enroll
 
-Order varies by project (optional steps, skip KYC, gateways). The diagram below shows a **common happy path** and where major events fire.
+A ordem varia conforme o projeto (etapas opcionais, skip KYC, gateways). O diagrama abaixo ilustra um **fluxo feliz típico** e quando os principais eventos são disparados.
 
 ```mermaid
 flowchart TD
@@ -58,7 +58,8 @@ flowchart TD
     otp -->|"email_validation_created\nphone_validation_created"| otpDone["OTP validated"]
     otpDone -->|"email_validation_validated\nphone_validation_validated"| instructions["Instructions"]
     instructions -->|"app_registration_sync_instructions"| doc["Document scan"]
-    doc -->|"document_validation_created"| source["Source lookup"]
+    doc -->|"document_liveness_failed"| dlReject["409 Document Liveness Failed"]
+    doc -->|"document_validation_created (+ documentLiveness)"| source["Official source lookup"]
     source -->|"document_validation_source_lookup"| liveness["Liveness / biometric"]
     liveness -->|"biometric_validation_validated"| face["Face comparison"]
     face -->|"face_verification_compare"| syncEnd["sync: end"]
@@ -70,53 +71,40 @@ flowchart TD
 
 ---
 
-### Lifecycle events in order
+### Eventos do ciclo de vida em ordem
 
-The table below lists events in the **order they typically fire** during a Smart Enroll flow.
+A tabela interativa abaixo lista os eventos do Smart Enroll na **ordem em que normalmente disparam**. Clique em qualquer linha para inspecionar o payload JSON exato, cabeçalhos HTTP, referência de campos, contrato de entrega e trechos de código de receptor.
 
-| # | Suffix | When it fires | Notes |
-| --- | --- | --- | --- |
-| 1 | `app_registration_created` | Registration record is created (insert) | Includes `projectFlow` context |
-| 2 | `app_registration_sync_sign_up_form` | User submits sign-up form via **sync** | Status stays `ONGOING` |
-| 3 | `email_validation_created` | First OTP email sent | |
-| 3a | `email_validation_resend` | Resend while previous OTP still valid | |
-| 3b | `email_validation_validated` | Correct OTP submitted | |
-| 3c | `email_validation_otp_incorect` | Wrong OTP | Spelling matches API |
-| 4 | `phone_validation_created` | First OTP message (SMS / WhatsApp) | |
-| 4a | `phone_validation_resend` | Resend for same pending validation | |
-| 4b | `phone_validation_validated` | Correct OTP | |
-| 4c | `phone_validation_otp_incorect` | Wrong OTP | |
-| 5 | `app_registration_sync_instructions` | Instructions step via **sync** | Status stays `ONGOING` |
-| 6 | `document_validation_created` | Document validation starts | May include `appRegistration`, `email`, `phone` |
-| 7 | `document_validation_source_lookup` | Government / data source lookup finishes | |
-| 7a | `document_validation_data_source_error` | Source returned invalid data or name mismatch | May include `notSupportedData` |
-| 8 | `biometric_validation_validated` | Liveness passes | |
-| 8a | `biometric_validation_liveness_failed` | Liveness fails | |
-| 8b | `biometrics_liveness_score_not_acceptable` | Score below project threshold | |
-| 9 | `face_verification_compare` | Face compare (selfie vs document) | Includes `compareResult` |
-| 10 | `document_validation_manual_verification_required` | Document moved to manual review | Blocks `COMPLETED` |
-| 11 | **`app_registration_completed`** | **sync** `end` — all requirements met | Final success event |
-| 11 | **`app_registration_needs_manual_verification`** | **sync** `end` — blockers remain | See warning below |
-| 11 | **`app_registration_completed_without_kyc`** | **skipKYC** path, flow allows skip | |
-| 11 | **`app_registration_failed`** | **sync** `end` — completeness = `FAILED` | |
+<WebhookEventTable
+  domains={[
+    "smart_enroll_registration",
+    "smart_enroll_email",
+    "smart_enroll_phone",
+    "smart_enroll_documents",
+    "biometrics",
+    "information_validation",
+  ]}
+  showStepColumn={true}
+  locale="pt"
+/>
 
 ---
 
-### Manual verification vs. `COMPLETED`
+### Verificação manual vs. `COMPLETED`
 
-:::warning Key behavior
+:::warning Comportamento essencial
 
-- **`NEEDS_MANUAL_VERIFICATION`** means the registration is **blocked** from completing until ops resolve outstanding checks (e.g. document manual verification).
-- Do **not** assume every **`sync` `end`** with `status: "COMPLETED"` in the request yields `app_registration_completed`. The server sets status from **completeness and flow rules** and may emit `app_registration_needs_manual_verification` instead.
-- After blockers are cleared, a subsequent **sync** or **adminOverride** can move the registration to `COMPLETED` and emit `app_registration_completed`.
-- Real delivery order over the network can differ by milliseconds — design for idempotency.
+- **`NEEDS_MANUAL_VERIFICATION`** indica que o registro está **bloqueado** para conclusão até que a equipe operacional resolva pendências (ex.: revisão manual de documento).
+- **Não** assuma que todo **`sync` `end`** com `status: "COMPLETED"` gera `app_registration_completed`. O servidor determina o status segundo as regras do fluxo e pode emitir `app_registration_needs_manual_verification`.
+- Após a liberação das pendências, um **`sync`** posterior ou **`adminOverride`** move o registro para `COMPLETED` e emite `app_registration_completed`.
+- A ordem real de chegada na rede pode variar em milissegundos — projete seu receptor para idempotência.
 
 :::
 
 ---
 
-### Related resources
+### Recursos relacionados
 
-- [Supported Events](/resources/supported-events) — full event catalog with reference tables
-- [Webhook integration](/resources/webhook-integration) — sample receiver server
-- [Webhooks overview](/resources/webhooks)
+- [Eventos suportados](/verifik-pt/resources/supported-events) — catálogo completo de eventos com tabelas de referência
+- [Integração de Webhook](/verifik-pt/resources/webhook-integration) — servidor receptor de exemplo
+- [Visão geral dos Webhooks](/verifik-pt/resources/webhooks)

@@ -1,0 +1,132 @@
+---
+id: reports-b2c-webhooks
+title: Reports B2C Webhooks
+description: Reference for /v3/reports-b2c/webhooks — order and pack lifecycle events, canonical JSON HMAC-SHA256 verification, dual-secret rotation, and delivery logs.
+slug: /resources/reports-b2c-webhooks
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { WebhookEventTable } from '@site/src/components/WebhookEventExplorer';
+
+# Reports B2C Webhooks (`/v3/reports-b2c/webhooks`)
+
+Reports B2C operates a dedicated webhook pipeline for reseller and storefront integrations covering report orders, prepaid pack purchases, PDF exports, and share-link events.
+
+---
+
+## Management Endpoints
+
+All endpoints require a valid Verifik `Authorization: Bearer <token>` header.
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/v3/reports-b2c/webhooks` | List configured Reports B2C webhooks |
+| `POST` | `/v3/reports-b2c/webhooks` | Create a webhook (returns one-time `secret` starting with `whsec_`) |
+| `PATCH` | `/v3/reports-b2c/webhooks/:id` | Update `url`, `events`, `isActive`, or `description` |
+| `DELETE` | `/v3/reports-b2c/webhooks/:id` | Delete a webhook |
+| `POST` | `/v3/reports-b2c/webhooks/:id/rotate-secret` | Rotate signing secret with a 24-hour dual-secret grace period |
+| `POST` | `/v3/reports-b2c/webhooks/:id/test` | Send a signed `webhook.test` delivery to verify your endpoint |
+| `GET` | `/v3/reports-b2c/webhooks/:id/deliveries` | List recent delivery attempts and HTTP responses |
+
+---
+
+## Subscribable Events
+
+Pass `"events": ["*"]` (default) to receive all lifecycle events, or subscribe to a specific subset. Click any row to inspect its exact canonical JSON envelope, headers, fields, and verification snippet:
+
+<WebhookEventTable domain="reports_b2c" locale="en" />
+
+---
+
+## Signature Verification (Canonical JSON HMAC-SHA256)
+
+Every Reports B2C webhook delivery includes these headers:
+
+| Header | Description |
+| --- | --- |
+| `User-Agent` | `Verifik-Reports-Webhooks/3.0` |
+| `X-Timestamp` | Unix timestamp (seconds) — enforce a **300-second** replay tolerance window |
+| `X-Signature-V2` | **Recommended:** `HMAC-SHA256(secret, canonicalJson(payload))` — recursively key-sorted compact UTF-8 JSON |
+| `X-Signature-V2-Previous` | Present during a 24-hour secret rotation window; `HMAC-SHA256(previousSecret, canonicalJson(payload))` |
+| `X-Signature-Simple` | `HMAC-SHA256(secret, "${timestamp}:${entityId}:${status}:${webhookType}")` |
+| `X-Signature` | `HMAC-SHA256(secret, rawBodyUtf8)` |
+
+### Delivery & Retry Policy
+- **Timeout**: `5000` ms per attempt.
+- **Attempts**: Up to **3 attempts** total (initial delivery + retries after `15s` and `60s`).
+- **Security**: Production endpoints must use HTTPS and pass SSRF validation.
+
+<Tabs>
+<TabItem value="nodejs" label="Node.js (Canonical JSON Verification)" default>
+
+```javascript
+const crypto = require('crypto');
+
+function canonicalJson(value) {
+  if (Array.isArray(value)) {
+    return `[${value.map((v) => (v === undefined ? 'null' : canonicalJson(v))).join(',')}]`;
+  }
+  if (value && typeof value === 'object') {
+    const keys = Object.keys(value)
+      .filter((k) => value[k] !== undefined)
+      .sort();
+    return `{${keys.map((k) => `${JSON.stringify(k)}:${canonicalJson(value[k])}`).join(',')}}`;
+  }
+  return JSON.stringify(value ?? null);
+}
+
+function verifyReportsB2cWebhook(payload, headers, secret) {
+  const ts = Number(headers['x-timestamp']);
+  if (!Number.isFinite(ts) || Math.abs(Math.floor(Date.now() / 1000) - ts) > 300) {
+    return false;
+  }
+  const expected = crypto
+    .createHmac('sha256', secret)
+    .update(canonicalJson(payload), 'utf8')
+    .digest('hex');
+
+  const candidates = [headers['x-signature-v2'], headers['x-signature-v2-previous']].filter(Boolean);
+  return candidates.some((sig) => {
+    const a = Buffer.from(expected, 'utf8');
+    const b = Buffer.from(String(sig).trim().toLowerCase(), 'utf8');
+    return a.length === b.length && crypto.timingSafeEqual(a, b);
+  });
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python (Canonical JSON Verification)">
+
+```python
+import hashlib
+import hmac
+import json
+import time
+
+
+def verify_reports_b2c_webhook(payload: dict, headers: dict, secret: str) -> bool:
+    ts = int(headers.get("x-timestamp", "0"))
+    if abs(int(time.time()) - ts) > 300:
+        return False
+
+    canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    expected = hmac.new(secret.encode("utf-8"), canonical.encode("utf-8"), hashlib.sha256).hexdigest()
+
+    for header_name in ("x-signature-v2", "x-signature-v2-previous"):
+        candidate = headers.get(header_name)
+        if candidate and hmac.compare_digest(expected, candidate.strip().lower()):
+            return True
+    return False
+```
+
+</TabItem>
+</Tabs>
+
+---
+
+## Related Resources
+
+- [Webhooks Overview](/resources/webhooks) — Full 3-pipeline comparison
+- [SmartReports Webhooks](/resources/smart-reports-webhooks) — Core `/v2/webhooks` SmartBatch & SmartReports callbacks
+- [SmartAccess Auth Webhooks](/access/users-sessions-webhooks) — `/v3/auth/webhooks`

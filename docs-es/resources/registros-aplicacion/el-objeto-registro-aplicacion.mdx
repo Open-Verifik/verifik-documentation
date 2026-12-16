@@ -143,6 +143,18 @@ Referencia a la Colección asignada para almacenar datos biométricos.
 
 Marca de tiempo de cuándo se creó el registro de aplicación.
 
+#### `zelfKey`
+**Type:** Object | null  
+**Required:** No
+
+Se completa cuando **HumanID (`humanAuthn`)** está habilitado en el `ProjectFlow`. Contiene los metadatos de la credencial HumanID generada (`enabled`, `mode`, `outputFormat`, `storageProvider` `"ipfs" | "cloud" | "none"` y referencia de prueba/QR). También se incluye en el webhook `onboarding_app_registration_completed`.
+
+#### `manualReviewLog`
+**Type:** Array of Object  
+**Required:** No
+
+Registro de auditoría de decisiones manuales de verificación y cambios de estado por `adminOverride` (revisor, estado anterior, estado nuevo, nota y fecha).
+
 #### `updatedAt`
 **Type:** Date  
 **Required:** Yes
@@ -158,7 +170,7 @@ Marca de tiempo de cuándo se actualizó por última vez el registro de aplicaci
   "project": "project_123456789",
   "projectFlow": "flow_123456789",
   "smartLink": "smart_link_123456789",
-  "status": "completed",
+  "status": "COMPLETED",
   "email": "user@example.com",
   "phone": "1234567890",
   "countryCode": "+1",
@@ -169,6 +181,13 @@ Marca de tiempo de cuándo se actualizó por última vez el registro de aplicaci
   "phoneValidation": "phone_validation_123456789",
   "biometricValidation": "biometric_validation_123456789",
   "documentValidation": "document_validation_123456789",
+  "zelfKey": {
+    "enabled": true,
+    "mode": "human_id",
+    "outputFormat": "qr_code",
+    "storageProvider": "cloud"
+  },
+  "manualReviewLog": [],
   "ipAddress": "192.168.1.1",
   "userAgent": "Mozilla/5.0...",
   "expiresAt": "2024-01-15T11:30:00Z",

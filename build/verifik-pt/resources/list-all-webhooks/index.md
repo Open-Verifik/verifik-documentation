@@ -1,13 +1,13 @@
-# List All Webhooks
+# Listar todos os Webhooks
 
-> Retrieve a list of all webhooks with optional filtering and pagination
+> Recupere a lista de todos os seus webhooks com filtros e paginação opcionais.
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/list-all-webhooks/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/webhooks`
 
-With this service, you can bring all Webhooks that you have created.
+Com este serviço, você obtém todos os webhooks criados na sua conta.
 
 ### Headers
 
@@ -20,9 +20,9 @@ With this service, you can bring all Webhooks that you have created.
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `number` | No | — | You can define the page number if you have too many records. Example: `1`. |
-| `perPage` | `number` | No | — | How many records you need per page. Example: `20`. |
-| `likename` | `string` | No | — | You can query a 'like' condition. |
+| `page` | `number` | No | — | Número da página quando houver muitos registros. Example: `1`. |
+| `perPage` | `number` | No | — | Quantidade de registros retornados por página. Example: `20`. |
+| `like_name` | `string` | No | — | Filtro de substring insensível a maiúsculas/minúsculas no nome do webhook. |
 
 ### Example Query
 
@@ -30,7 +30,7 @@ With this service, you can bring all Webhooks that you have created.
 {
   "page": 1,
   "perPage": 20,
-  "like_name": "Postman"
+  "like_name": "KYC"
 }
 ```
 
@@ -46,38 +46,22 @@ With this service, you can bring all Webhooks that you have created.
       "client": "613375a1eab2fe08527f81e2",
       "projectFlow": [],
       "isActive": true,
-      "name": "Postman sample",
+      "name": "KYC Onboarding Events",
       "url": "https://your-app.example.com/webhooks/verifik",
       "notification": {
         "success": false,
         "fail": true,
         "_id": "66de320d6a5c6ef0e02d4222"
       },
-      "updatedAt": "2024-09-08T23:23:57.678Z",
-      "createdAt": "2024-09-08T23:23:57.678Z",
-      "__v": 0
-    },
-    {
-      "_id": "66de30d20be3dcde0bf1defb",
-      "client": "613375a1eab2fe08527f81e2",
-      "projectFlow": [],
-      "isActive": true,
-      "name": "Postman sample",
-      "url": "https://your-app.example.com/webhooks/verifik",
-      "notification": {
-        "success": false,
-        "fail": true,
-        "_id": "66de30d20be3dcde0bf1defa"
-      },
-      "updatedAt": "2024-09-08T23:18:42.142Z",
-      "createdAt": "2024-09-08T23:18:42.142Z",
+      "updatedAt": "2026-10-30T23:23:57.678Z",
+      "createdAt": "2026-10-30T23:23:57.678Z",
       "__v": 0
     }
   ]
 }
 ```
 
-Referência Markdown em texto simples
+Referência Markdown em texto puro
 
 ### Endpoint
 
@@ -85,4 +69,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/webhooks
 ```
 
-- Query params: `page`, `perPage`, `likename`
+- Parâmetros de consulta: `page`, `perPage`, `like_name`

@@ -1,6 +1,12 @@
 // @ts-check
 /** JA docs; unified with sidebars.js (Biometrics & Liveness CRUD + developer hubs). */
 /** @type {import("@docusaurus/plugin-content-docs").SidebarsConfig} */
+import fs from "node:fs";
+
+const webhookEventsSidebar = JSON.parse(
+	fs.readFileSync(new URL("./src/data/webhook-events-sidebar.generated.json", import.meta.url), "utf8")
+);
+
 const sidebars = {
 	tutorialSidebar: [
 	{
@@ -3481,22 +3487,22 @@ const sidebars = {
 					{
 						"type": "doc",
 						"id": "resources/webhooks/webhooks",
-						"label": "Webhooks"
+						"label": "Webhook"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/webhook-integration",
-						"label": "Webhook Integration"
+						"label": "Webhook 連携"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/smart-enroll-kyc-webhooks",
-						"label": "Smart Enroll (KYC) webhooks"
+						"label": "Smart Enroll (KYC) Webhook"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/smart-fleet-webhooks",
-						"label": "SmartFleet webhooks"
+						"label": "SmartFleet Webhook"
 					},
 					{
 						"type": "doc",
@@ -3505,39 +3511,60 @@ const sidebars = {
 					},
 					{
 						"type": "doc",
+						"id": "resources/webhooks/reports-b2c-webhooks",
+						"label": "Reports B2C Webhook"
+					},
+					{
+						"type": "doc",
 						"id": "resources/webhooks/supported-events",
-						"label": "Supported Events"
+						"label": "対応イベント一覧"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/the-webhook-object",
-						"label": "The Webhook Object"
+						"label": "Webhook オブジェクト"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/create-a-webhook",
-						"label": "Create a Webhook"
+						"label": "Webhook 作成"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/retrieve-a-webhook",
-						"label": "Retrieve a Webhook"
+						"label": "Webhook 取得"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/list-all-webhooks",
-						"label": "List All Webhooks"
+						"label": "すべての Webhook を一覧取得"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/update-a-webhook",
-						"label": "Update a Webhook"
+						"label": "Webhook 更新"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/delete-a-webhook",
-						"label": "Delete a Webhook"
-					}
+						"label": "Webhook 削除"
+					},
+					{
+						"type": "doc",
+						"id": "resources/webhooks/test-a-webhook",
+						"label": "Webhook テスト"
+					},
+					{
+						"type": "doc",
+						"id": "resources/webhooks/rotate-webhook-secret",
+						"label": "Webhook シークレットローテーション"
+					},
+					{
+						"type": "doc",
+						"id": "resources/webhooks/webhook-events",
+						"label": "Webhook イベントと再送"
+					},
+					webhookEventsSidebar.ja
 				]
 			},
 			{

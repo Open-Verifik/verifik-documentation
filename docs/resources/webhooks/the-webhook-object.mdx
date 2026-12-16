@@ -23,7 +23,35 @@ Reference to the client associated with the webhook. This is a required field th
 **Type:** Array of string (reference id)  
 **Required:** No
 
-Array of references to `ProjectFlow` objects. If no project flows are provided, this field defaults to an empty array.
+Array of references to `ProjectFlow` objects. If no project flows are provided, this field defaults to an empty array. Linking or unlinking a ProjectFlow updates both `projectFlow.integrations.webhook` and legacy `projectFlow.webhook`.
+
+#### `batchConfigurations`
+
+**Type:** Array of string (reference id)  
+**Required:** No
+
+Array of references to SmartBatch / SmartReports batch configurations associated with this webhook.
+
+#### `events`
+
+**Type:** Array of string  
+**Required:** No
+
+Optional list of event types to subscribe to. An empty array `[]` (or `["*"]`) subscribes to all events for linked ProjectFlows and products. Supports exact event names (e.g., `onboarding_app_registration_completed`, `document_liveness_failed`) and prefix wildcards (e.g., `onboarding_*`, `document_liveness_*`, `fleet_*`, `smart_batch_*`).
+
+#### `signingSecretPreview`
+
+**Type:** String | null  
+**Required:** No (read-only)
+
+Masked preview of the webhook's active HMAC-SHA256 signing secret (e.g., `whsec_••••7e6f`). The full `signingSecret` is returned **once** on `POST /v2/webhooks` creation or `POST /v2/webhooks/:id/rotate-secret`, and is stored encrypted at rest.
+
+#### `timeoutMs`
+
+**Type:** Number  
+**Required:** No
+
+Per-request HTTP delivery timeout in milliseconds. Defaults to `10000` (allowed range `2000`–`15000`).
 
 #### `statistics`
 
@@ -75,17 +103,22 @@ Contains notification settings for the webhook. The object has the following opt
 
 ```json
 {
+  "_id": "66df272bf82f3bfab17dea9b",
   "client": "613a4b978482f60fd31bd7b7",
   "projectFlow": ["613a4b978482f60fd31bd7b8", "613a4b978482f60fd31bd7b9"],
+  "batchConfigurations": [],
+  "events": ["onboarding_*", "document_liveness_*"],
+  "signingSecretPreview": "whsec_••••7e6f",
+  "timeoutMs": 10000,
   "statistics": {},
   "isActive": true,
-  "name": "Payment Processor Webhook",
-  "url": "https://example.com/webhook-endpoint",
-  "description": "This webhook handles payment processing notifications.",
+  "name": "KYC & Document Liveness Webhook",
+  "url": "https://api.example.com/webhooks/verifik",
+  "description": "Receives signed SmartEnroll and Document Liveness callbacks.",
   "notification": {
-    "email": "notify@example.com",
-    "success": true,
-    "fail": false
+    "email": "alerts@example.com",
+    "success": false,
+    "fail": true
   }
 }
 ```

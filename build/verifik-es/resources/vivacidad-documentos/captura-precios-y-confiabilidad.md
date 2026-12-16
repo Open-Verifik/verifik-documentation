@@ -92,7 +92,7 @@ Cuando tu cuenta o token opera en **Modo Sandbox** (`sandboxMode` / `mode: "sand
 ## 6. Privacidad, retención y almacenamiento de imágenes
 
 - **`saveImage: false` (predeterminado)**: La imagen se evalúa únicamente en memoria y **nunca se sube** a almacenamiento.
-- **`saveImage: true`**: Se sube a almacenamiento privado **solo si la evaluación tiene éxito** (evitando PII huérfano ante errores), respetando tu política de [Retención de Datos](/smartenroll/data-retention).
+- **`saveImage: true`**: Se sube a almacenamiento privado **solo si la evaluación tiene éxito** (evitando PII huérfano ante errores), respetando tu política de [Retención de Datos](/verifik-es/smartenroll/retencion-de-datos).
 - **URLs privadas prefirmadas**: En `GET /v2/document-liveness` y `GET /v2/document-liveness/{id}`, `imageUrl` se entrega como URL prefirmada con vigencia limitada.
 - **Derecho de supresión**: [`DELETE /v2/document-liveness/{id}`](/verifik-es/resources/eliminar-una-vivacidad-documento) elimina tanto el registro en base de datos como la imagen almacenada.
 
@@ -100,9 +100,10 @@ Cuando tu cuenta o token opera en **Modo Sandbox** (`sandboxMode` / `mode: "sand
 
 ## 7. Uso con Agentes de IA (MCP)
 
-El servidor MCP público de Verifik (`https://mcp.verifik.co/mcp` o `npx -y @verifik/mcp`) expone `document-liveness` con validación de esquema y precios específicos de tu plan:
+El servidor MCP alojado de Verifik (`https://mcp.verifik.co/mcp`, con OAuth 2.1 o Bearer) y el paquete local (`npx -y @verifik/mcp`) exponen herramientas curadas de Vivacidad de Documentos con validación de esquema y tarifas según tu plan:
 
-1. Invoca `verifik_get_feature` con `code: "document-liveness"` (sin costo) para revisar parámetros y tarifa de tu cuenta.
-2. Solicita aprobación humana antes de ejecutar una llamada con consumo de créditos.
+- **`verifik_document_liveness`**: Ejecuta Vivacidad de Documentos con `screenReplayCalibration` canónico, calibraciones por pipeline (`printedCopyCalibration`, `portraitSubstitutionCalibration`, `digitalManipulationCalibration`), banderas de calidad (`ignoreDocumentCroppedValidation`, `ignoreColourLessValidation`), `saveImage`, `includeForensicReport` y `documentValidationId` para re-analizar un escaneo existente de SmartScan.
+- **`verifik_list_document_liveness`**, **`verifik_get_document_liveness`** y **`verifik_delete_document_liveness`**: Lista el historial, inspecciona puntuaciones y análisis forense, o elimina permanentemente un registro (`confirm: true`).
+- Llama primero gratis a `verifik_account_status` y `verifik_get_feature` (`code: "document-liveness"`) para confirmar la tarifa por pipeline de tu plan y solicitar aprobación humana antes de ejecutar llamadas con costo.
 
-Consulta la [guía de configuración AI & MCP](/ai/mcp).
+Consulta la [guía de configuración IA y MCP](/verifik-es/ai/mcp) para conectar Antigravity, Cursor, Claude Code, VS Code o Zed.

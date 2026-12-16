@@ -10,7 +10,13 @@ Use this guide to configure a **hosted SmartEnroll flow** in [Smart-Agent](https
 
 ## Overview
 
-SmartEnroll provides a comprehensive KYC (Know Your Customer) solution that streamlines the user onboarding process while maintaining the highest security standards. The platform offers a complete suite of verification tools that can be customized to meet your specific business requirements.
+SmartEnroll provides a comprehensive KYC (Know Your Customer) solution that streamlines the user onboarding process while maintaining the highest security standards. The platform offers a complete suite of verification tools — including **Document Liveness** in Step 2 and integrated **HumanID (HumanAuthn)** zero-knowledge biometric credentials — that can be customized via the dashboard, REST API, or [Verifik MCP](/ai/mcp).
+
+> **INFO: HumanID (HumanAuthn) Is Now Unified Inside SmartEnroll**
+**HumanAuthn** is now built directly into SmartEnroll ProjectFlows (`projectFlow.humanAuthn`, `projectFlow.liveness.kycType`, and `projectFlow.storage.provider: "ipfs" | "cloud" | "none"`). When enabled, completing a SmartEnroll flow automatically mints a privacy-preserving **HumanID** credential (attached to `AppRegistration.zelfKey` and emitted on `onboarding_app_registration_completed`) without running a separate product flow.
+
+> **TIP: Step 2 Automatic Document Liveness**
+Enable `projectFlow.documents.documentLiveness` to run 4-pipeline presentation attack detection (Screen Replay, Printed Copy, Portrait Substitution, Digital Manipulation) automatically during document capture. Failed checks emit `onboarding_document_liveness_failed` before returning HTTP `409 document_liveness_failed`; passing checks attach the `documentLiveness` forensic summary directly to the `DocumentValidation` record.
 
 ## Key Features
 

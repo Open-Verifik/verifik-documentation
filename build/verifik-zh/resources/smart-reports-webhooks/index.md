@@ -48,7 +48,7 @@ SmartReports 与 SmartBatch 通过 Verifik 统一的 **Webhook** 与 **Smart Mon
 
 - **成功判定**：你的服务端点必须在 **`5000 ms`** 内返回 HTTP **`2xx`** 响应。建议立即返回 `200 OK`，并将 PDF 下载或数据库写入交给后台任务处理。
 - **重试计划**：遇到非 2xx 响应、超时或连接错误时，Verifik 最多调度 **`6` 次重试**，退避时间间隔分别为 **`[60, 60, 120, 120, 360, 720]` 分钟**（1 小时、1 小时、2 小时、2 小时、6 小时、12 小时），并向最近的 10 分钟整点边界对齐。
-- **可选的失败/成功通知邮件**：若关联的 `Webhook` 记录配置了 `notification.email` 并启用了 `notification.success` 或 `notification.fail`，Verifik 会在**第 1 次尝试**时发送一封 Mailgun 告警邮件。
+- **可选的失败/成功通知邮件**：若关联的 `Webhook` 记录配置了 `notification.email` 并启用了 `notification.success` 或 `notification.fail`，Verifik 会在**第 1 次尝试**时发送一封邮件告警通知。
 
 ---
 
@@ -71,14 +71,16 @@ flowchart TD
 
 ### 事件目录
 
-| 事件 `type` | `object.event` | 触发时机 | 关键 `object` 字段 |
-| --- | --- | --- | --- |
-| `smart_batch_report_generated` | `"report.generated"` | 报告 PDF 渲染成功时（`POST /v2/smart-reports/run`、`POST /v2/smart-reports/{id}/generate` 或异步批次收尾）。 | `reportId`, `batchId`, `templateId`, `status`, `rowIndex`, `pdfSize`, `pdfEngine`, `generationDurationMs`, `downloadUrl`, `htmlUrl`, `verificationScore`, `externalRefId`, `generatedAt` |
-| `smart_batch_report_generation_failed` | `"report.generation_failed"` | 报告 PDF 渲染失败时。 | `reportId`, `batchId`, `templateId`, `status`, `error`, `externalRefId`, `failedAt` |
-| `smart_batch_report_sent` | `"report.sent"` | 报告 PDF 邮件投递成功时（通过 `/run` 的 `emailTo` 或 `POST /v2/smart-reports/{id}/send-email`）。 | `reportId`, `batchId`, `templateId`, `status`, `recipients`, `subject`, `messageId`, `downloadUrl`, `htmlUrl`, `externalRefId`, `sentAt` |
-| `smart_batch_report_delivery_failed` | `"report.delivery_failed"` | 报告 PDF 邮件投递失败或退信时。 | `reportId`, `batchId`, `templateId`, `status`, `recipients`, `subject`, `messageId`, `error`, `downloadUrl`, `htmlUrl`, `externalRefId`, `sentAt` |
-| `smart_batch_batch_completed` | `"batch.completed"` | `SmartBatch` 中的所有行均进入终态（`completed` 或 `failed`）时。 | `batchId`, `runId`, `status`, `creditsSpent`, `stats` |
-| `smart_batch_row_completed` | `"row.completed"` | 当批次中所有行尚未全部结束前，某个非末行进入终态（`completed`、`failed` 或 `partial`）时。 | `batchId`, `rowIndex`, `status`, `results`, `errors` |
+点击下方任意 `smart_batch_*` 事件，即可查看完整的 JSON 载荷、投递/重试契约、字段结构以及可直接复制的接收端代码示例：
+
+| 事件类型 | 触发时机 | 参考 (.md) |
+| --- | --- | --- |
+| `smart_batch_report_generated` | Fired when a SmartReport PDF finishes rendering (`status: "generated"`), providing download paths and optional `verificationScore`. | [smart_batch_report_generated](https://docs.verifik.co/verifik-zh/resources/webhooks/events/smart-batch-report-generated.md) |
+| `smart_batch_report_generation_failed` | Fired when SmartReport PDF rendering aborts (`status: "failed"`), including the failure reason in `object.error`. | [smart_batch_report_generation_failed](https://docs.verifik.co/verifik-zh/resources/webhooks/events/smart-batch-report-generation-failed.md) |
+| `smart_batch_report_sent` | Fired when email delivery of a generated SmartReport PDF succeeds (`status: "sent"`). | [smart_batch_report_sent](https://docs.verifik.co/verifik-zh/resources/webhooks/events/smart-batch-report-sent.md) |
+| `smart_batch_report_delivery_failed` | Fired when email delivery of a SmartReport PDF fails or bounces (`status: "failed"`). | [smart_batch_report_delivery_failed](https://docs.verifik.co/verifik-zh/resources/webhooks/events/smart-batch-report-delivery-failed.md) |
+| `smart_batch_batch_completed` | Fired once when all rows in a `SmartBatch` reach a terminal state (`completed` or `failed`), including aggregate row stats and credits spent. | [smart_batch_batch_completed](https://docs.verifik.co/verifik-zh/resources/webhooks/events/smart-batch-batch-completed.md) |
+| `smart_batch_row_completed` | Fired in row-by-row batch mode when an individual row reaches a terminal state (`completed`, `failed`, or `partial`). | [smart_batch_row_completed](https://docs.verifik.co/verifik-zh/resources/webhooks/events/smart-batch-row-completed.md) |
 
 ---
 
@@ -234,7 +236,7 @@ flowchart TD
     "recipients": ["invalid@nonexistent-domain.test"],
     "subject": "SmartReport: Colombia Citizen Comprehensive — 2026-11-24",
     "messageId": null,
-    "error": "Mailgun 400: invalid recipient domain",
+    "error": "Email delivery error 400: invalid recipient domain",
     "downloadUrl": "/v2/smart-reports/6740a1b2c3d4e5f678901234/download",
     "htmlUrl": "/v2/smart-reports/6740a1b2c3d4e5f678901234/html",
     "externalRefId": "case-12345",

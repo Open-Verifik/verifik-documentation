@@ -1,99 +1,132 @@
 ---
 id: the-webhook-object
-title: The Webhook Object
-description: The Webhook object represents webhook configurations for receiving notifications
+title: "Webhook 对象"
+description: "Webhook 对象表示用于从 Verifik 接收实时通知的 Webhook 配置。"
 slug: /resources/the-webhook-object
 ---
 
-### Overview
+### 概览
 
-The Webhook object represents webhook configurations for receiving notifications from Verifik to your backend.
+Webhook 对象表示用于从 Verifik 向您的后端发送事件通知的配置信息。
 
-### Attributes
+### 属性
 
 #### `client`
 
-**Type:** string (reference id)  
-**Required:** Yes
+**类型：** string（引用 ID）  
+**必填：** 是
 
-Reference to the client associated with the webhook. This is a required field that links the webhook to a specific client.
+关联到此 Webhook 的客户引用。必填字段，用于将 Webhook 绑定至特定客户账号。
 
 #### `projectFlow`
 
-**Type:** Array of string (reference id)  
-**Required:** No
+**类型：** string 数组（引用 ID）  
+**必填：** 否
 
-Array of references to `ProjectFlow` objects. If no project flows are provided, this field defaults to an empty array.
+关联的 `ProjectFlow` 对象引用数组。若未提供，默认为空数组。关联或取消关联 ProjectFlow 会同时更新 `projectFlow.integrations.webhook` 与旧版 `projectFlow.webhook`。
+
+#### `batchConfigurations`
+
+**类型：** string 数组（引用 ID）  
+**必填：** 否
+
+关联到此 Webhook 的 SmartBatch / SmartReports 批次配置引用数组。
+
+#### `events`
+
+**类型：** string 数组  
+**必填：** 否
+
+可选的订阅事件类型列表。空数组 `[]`（或 `["*"]`）表示订阅关联 ProjectFlow 和产品的全部事件。支持精确事件名（如 `onboarding_app_registration_completed`、`document_liveness_failed`）与前缀通配符（如 `onboarding_*`、`document_liveness_*`、`fleet_*`、`smart_batch_*`）。
+
+#### `signingSecretPreview`
+
+**类型：** String | null  
+**必填：** 否（只读）
+
+当前生效的 HMAC-SHA256 签名密钥脱敏预览（例如 `whsec_••••7e6f`）。完整 `signingSecret` 仅在通过 `POST /v2/webhooks` 创建或 `POST /v2/webhooks/:id/rotate-secret` 轮换时**返回一次**，并在服务端静态加密存储。
+
+#### `timeoutMs`
+
+**类型：** Number  
+**必填：** 否
+
+单次 HTTP 投递超时时间（毫秒）。默认 `10000`（允许范围 `2000`–`15000`）。
 
 #### `statistics`
 
-**Type:** Object  
-**Required:** No
+**类型：** Object  
+**必填：** 否
 
-Stores statistical data related to the webhook. By default, this field is an empty object `{}`.
+存储与该 Webhook 相关的统计数据，默认为空对象 `{}`。
 
 #### `isActive`
 
-**Type:** Boolean  
-**Required:** Yes
+**类型：** Boolean  
+**必填：** 是
 
-Indicates whether the webhook is active. This is a required field and must be set to either `true` or `false`.
+指示该 Webhook 是否启用（`true` 或 `false`）。
 
 #### `name`
 
-**Type:** String  
-**Required:** Yes
+**类型：** String  
+**必填：** 是
 
-The name of the webhook. This is a required field and must be provided as a string.
+便于识别该 Webhook 的名称。
 
 #### `url`
 
-**Type:** String  
-**Required:** Yes
+**类型：** String  
+**必填：** 是
 
-The URL endpoint that the webhook will send notifications to. This is a required field and must be provided as a valid string.
+用于接收 Webhook 通知的目标 HTTPS URL。
 
 #### `description`
 
-**Type:** String  
-**Required:** No
+**类型：** String  
+**必填：** 否
 
-A brief description of the webhook. This is an optional field and can be used to add more context or details about the webhook.
+可选的简短说明，用于记录该 Webhook 的用途。
 
 #### `notification`
 
-**Type:** Object  
-**Required:** No
+**类型：** Object  
+**必填：** 否
 
-Contains notification settings for the webhook. The object has the following optional sub-fields:
+Webhook 的邮件告警通知配置，包含以下可选子字段：
 
-* **email** - `String` - Optional - Email address to which notifications will be sent.
-* **success** - `Boolean` - Optional - Indicates whether to send notifications on successful events. Defaults to `false`.
-* **fail** - `Boolean` - Optional - Indicates whether to send notifications on failure events. Defaults to `true`.
+* **email** - `String` - 可选 - 接收告警的电子邮箱地址。
+* **success** - `Boolean` - 可选 - 是否在成功事件时发送告警，默认 `false`。
+* **fail** - `Boolean` - 可选 - 是否在失败事件时发送告警，默认 `true`。
 
-### Example Object
+### 对象示例
 
 ```json
 {
+  "_id": "66df272bf82f3bfab17dea9b",
   "client": "613a4b978482f60fd31bd7b7",
   "projectFlow": ["613a4b978482f60fd31bd7b8", "613a4b978482f60fd31bd7b9"],
+  "batchConfigurations": [],
+  "events": ["onboarding_*", "document_liveness_*"],
+  "signingSecretPreview": "whsec_••••7e6f",
+  "timeoutMs": 10000,
   "statistics": {},
   "isActive": true,
-  "name": "Payment Processor Webhook",
-  "url": "https://example.com/webhook-endpoint",
-  "description": "This webhook handles payment processing notifications.",
+  "name": "KYC & Document Liveness Webhook",
+  "url": "https://api.example.com/webhooks/verifik",
+  "description": "Receives signed SmartEnroll and Document Liveness callbacks.",
   "notification": {
-    "email": "notify@example.com",
-    "success": true,
-    "fail": false
+    "email": "alerts@example.com",
+    "success": false,
+    "fail": true
   }
 }
 ```
 
-### Features
+### 主要特性
 
-- **Client Association**: Links webhooks to specific clients
-- **Project Flow Integration**: Connect webhooks to multiple project flows
-- **Notification Settings**: Configure email notifications for success/failure events
-- **Statistics Tracking**: Monitor webhook performance and usage
-- **Flexible Configuration**: Optional fields for custom descriptions and settings
+- **客户绑定**：将 Webhook 关联至指定客户账号
+- **ProjectFlow 集成**：一个 Webhook 可绑定多个项目流程
+- **HMAC 签名与过滤**：支持 `whsec_` 密钥、`events` 订阅过滤及自定义 `timeoutMs`
+- **邮件告警配置**：支持配置失败或成功时的邮件通知
+- **统计追踪**：监控 Webhook 性能与使用情况

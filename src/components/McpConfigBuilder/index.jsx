@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Check, Copy, ExternalLink, Lock, Server, SlidersHorizontal, Terminal } from "lucide-react";
+import { Check, Copy, ExternalLink, KeyRound, Lock, Server, SlidersHorizontal, Terminal } from "lucide-react";
 import styles from "./styles.module.css";
 
 const COUNTRIES = [
@@ -14,17 +14,66 @@ const COUNTRIES = [
 ];
 
 const CATEGORIES = [
-	{ id: "identity", label: "Identity (KYC)" },
-	{ id: "business", label: "Business (KYB)" },
-	{ id: "vehicle", label: "Vehicle" },
-	{ id: "background", label: "Background / AML" },
+	{ id: "identity", label: { en: "Identity (KYC)", es: "Identidad (KYC)" } },
+	{ id: "business", label: { en: "Business (KYB)", es: "Empresas (KYB)" } },
+	{ id: "transit", label: { en: "Transit & Vehicles", es: "Tránsito y Vehículos" } },
+	{ id: "background_check", label: { en: "Background / AML", es: "Antecedentes / AML" } },
+	{ id: "verification", label: { en: "Verification", es: "Verificación" } },
+	{ id: "OCR", label: { en: "OCR & Scanning", es: "OCR y Escaneo" } },
 ];
 
 const OUTPUT_TABS = [
+	{ id: "antigravity", label: "Antigravity Plugin" },
 	{ id: "mcpJson", label: "mcp.json (Cursor / Windsurf)" },
 	{ id: "claudeCli", label: "Claude Code CLI" },
 	{ id: "vsCode", label: "VS Code (.vscode/mcp.json)" },
+	{ id: "zed", label: "Zed (settings.json)" },
 ];
+
+const COPY = {
+	en: {
+		ariaLabel: "Interactive Verifik MCP Config Builder",
+		heading: "Interactive MCP Config Builder",
+		pill: "Live generator",
+		installCursor: "Install in Cursor",
+		installVsCode: "Install in VS Code",
+		transport: "Transport",
+		hosted: "Hosted Streamable HTTP",
+		local: "Local stdio (npx)",
+		authMode: "Authentication",
+		oauth: "OAuth 2.1 (Browser Sign-In)",
+		bearer: "Bearer Token (API Key)",
+		guardrail: "Safety Guardrail",
+		readOnlyStrong: "Read-only mode",
+		readOnlyDesc: "(disables POST & DELETE tools)",
+		countryScope: "Country Scope (optional — narrows tool surface)",
+		categoryScope: "Category Scope (optional — base_category)",
+		resetFilters: "Reset filters",
+		copied: "Copied",
+		copyConfig: "Copy config",
+	},
+	es: {
+		ariaLabel: "Generador Interactivo de Configuración MCP de Verifik",
+		heading: "Generador Interactivo de Configuración MCP",
+		pill: "En vivo",
+		installCursor: "Instalar en Cursor",
+		installVsCode: "Instalar en VS Code",
+		transport: "Transporte",
+		hosted: "HTTP Transmitible Alojado",
+		local: "Stdio local (npx)",
+		authMode: "Autenticación",
+		oauth: "OAuth 2.1 (Inicio en navegador)",
+		bearer: "Bearer Token (API Key)",
+		guardrail: "Control de Seguridad",
+		readOnlyStrong: "Modo solo lectura",
+		readOnlyDesc: "(desactiva herramientas POST y DELETE)",
+		countryScope: "Alcance por País (opcional — acota las herramientas)",
+		categoryScope: "Alcance por Categoría (opcional — base_category)",
+		resetFilters: "Restablecer filtros",
+		copied: "Copiado",
+		copyConfig: "Copiar config",
+	},
+};
 
 const BASE64_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
@@ -55,8 +104,12 @@ function encodeBase64Utf8(str) {
 	return result;
 }
 
-export function McpConfigBuilder() {
+export function McpConfigBuilder({ locale = "en" }) {
+	const lang = locale === "es" ? "es" : "en";
+	const t = COPY[lang];
+
 	const [transport, setTransport] = useState("hosted"); // "hosted" | "local"
+	const [authMode, setAuthMode] = useState("oauth"); // "oauth" | "bearer" (hosted only)
 	const [readOnly, setReadOnly] = useState(false);
 	const [selectedCountries, setSelectedCountries] = useState([]);
 	const [selectedCategories, setSelectedCategories] = useState([]);
@@ -95,6 +148,7 @@ export function McpConfigBuilder() {
 	const generated = useMemo(() => {
 		const countryCsv = selectedCountries.join(",");
 		const categoryCsv = selectedCategories.join(",");
+		const useOAuth = transport === "hosted" && authMode === "oauth";
 
 		// Build Hosted Streamable HTTP URL & headers
 		const queryParams = [];
@@ -105,12 +159,14 @@ export function McpConfigBuilder() {
 			? `https://mcp.verifik.co/mcp?${queryParams.join("&")}`
 			: "https://mcp.verifik.co/mcp";
 
-		const hostedHeaders = {
-			Authorization: "Bearer YOUR_VERIFIK_API_TOKEN",
-		};
+		const hostedHeaders = {};
+		if (!useOAuth) {
+			hostedHeaders.Authorization = "Bearer YOUR_VERIFIK_API_TOKEN";
+		}
 		if (readOnly) hostedHeaders["x-verifik-read-only"] = "true";
 		if (countryCsv) hostedHeaders["x-verifik-country"] = countryCsv;
 		if (categoryCsv) hostedHeaders["x-verifik-base-category"] = categoryCsv;
+		const hasHostedHeaders = Object.keys(hostedHeaders).length > 0;
 
 		const localEnv = {
 			VERIFIK_API_TOKEN: "YOUR_VERIFIK_API_TOKEN",
@@ -120,12 +176,59 @@ export function McpConfigBuilder() {
 		if (countryCsv) localEnv.VERIFIK_MCP_COUNTRY = countryCsv;
 		if (categoryCsv) localEnv.VERIFIK_MCP_BASE_CATEGORY = categoryCsv;
 
-		// 1. mcp.json (Cursor / Windsurf / Claude Desktop)
+		// 1. Antigravity Plugin
+		const antigravity = useOAuth
+			? [
+					"# Install the official Verifik plugin from the Antigravity Marketplace",
+					"# (includes hosted MCP + OAuth 2.1 browser sign-in + KYC/KYB Agent Skills + Workbench MCP App)",
+					"",
+					"# Or configure manually in your Antigravity MCP config:",
+					JSON.stringify(
+						{
+							mcpServers: {
+								verifik: {
+									serverUrl: hostedUrl,
+									...(hasHostedHeaders ? { headers: hostedHeaders } : {}),
+								},
+							},
+						},
+						null,
+						2,
+					),
+				].join("\n")
+			: transport === "hosted"
+				? JSON.stringify(
+						{
+							mcpServers: {
+								verifik: {
+									serverUrl: hostedUrl,
+									headers: hostedHeaders,
+								},
+							},
+						},
+						null,
+						2,
+					)
+				: JSON.stringify(
+						{
+							mcpServers: {
+								verifik: {
+									command: "npx",
+									args: ["-y", "@verifik/mcp"],
+									env: localEnv,
+								},
+							},
+						},
+						null,
+						2,
+					);
+
+		// 2. mcp.json (Cursor / Windsurf / Claude Desktop)
 		const cursorServerObj =
 			transport === "hosted"
 				? {
 						url: hostedUrl,
-						headers: hostedHeaders,
+						...(hasHostedHeaders ? { headers: hostedHeaders } : {}),
 					}
 				: {
 						command: "npx",
@@ -143,16 +246,18 @@ export function McpConfigBuilder() {
 			2,
 		);
 
-		// 2. Claude Code CLI
+		// 3. Claude Code CLI
 		let claudeCli = "";
 		if (transport === "hosted") {
 			const headerFlags = [
-				`  --header "Authorization: Bearer $VERIFIK_API_TOKEN"`,
+				...(!useOAuth ? [`  --header "Authorization: Bearer $VERIFIK_API_TOKEN"`] : []),
 				...(readOnly ? [`  --header "x-verifik-read-only: true"`] : []),
 				...(countryCsv ? [`  --header "x-verifik-country: ${countryCsv}"`] : []),
 				...(categoryCsv ? [`  --header "x-verifik-base-category: ${categoryCsv}"`] : []),
 			];
-			claudeCli = `claude mcp add --transport http verifik "${hostedUrl}" \\\n${headerFlags.join(" \\\n")}`;
+			claudeCli = headerFlags.length
+				? `claude mcp add --transport http verifik "${hostedUrl}" \\\n${headerFlags.join(" \\\n")}`
+				: `claude mcp add --transport http verifik "${hostedUrl}"`;
 		} else {
 			const envFlags = [
 				`-e VERIFIK_API_TOKEN="$VERIFIK_API_TOKEN"`,
@@ -164,16 +269,22 @@ export function McpConfigBuilder() {
 			claudeCli = `claude mcp add verifik ${envFlags.join(" ")} -- npx -y @verifik/mcp`;
 		}
 
-		// 3. VS Code (.vscode/mcp.json)
+		// 4. VS Code (.vscode/mcp.json)
 		const vsCodeServerObj =
 			transport === "hosted"
 				? {
 						type: "http",
 						url: hostedUrl,
-						headers: {
-							...hostedHeaders,
-							Authorization: "Bearer ${input:verifikToken}",
-						},
+						...(!useOAuth
+							? {
+									headers: {
+										...hostedHeaders,
+										Authorization: "Bearer ${input:verifikToken}",
+									},
+								}
+							: hasHostedHeaders
+								? { headers: hostedHeaders }
+								: {}),
 					}
 				: {
 						type: "stdio",
@@ -185,18 +296,47 @@ export function McpConfigBuilder() {
 						},
 					};
 
-		const vsCode = JSON.stringify(
-			{
-				inputs: [
-					{
-						type: "promptString",
-						id: "verifikToken",
-						description: "Verifik API Token (https://ai.verifik.co/settings/api-key)",
-						password: true,
+		const vsCodePayload = useOAuth
+			? {
+					servers: {
+						verifik: vsCodeServerObj,
 					},
-				],
-				servers: {
-					verifik: vsCodeServerObj,
+				}
+			: {
+					inputs: [
+						{
+							type: "promptString",
+							id: "verifikToken",
+							description: "Verifik API Token (https://ai.verifik.co/settings/api-key)",
+							password: true,
+						},
+					],
+					servers: {
+						verifik: vsCodeServerObj,
+					},
+				};
+
+		const vsCode = JSON.stringify(vsCodePayload, null, 2);
+
+		// 5. Zed (settings.json)
+		const zedServerObj =
+			transport === "hosted"
+				? {
+						url: hostedUrl,
+						...(hasHostedHeaders ? { headers: hostedHeaders } : {}),
+					}
+				: {
+						command: {
+							path: "npx",
+							args: ["-y", "@verifik/mcp"],
+							env: localEnv,
+						},
+					};
+
+		const zed = JSON.stringify(
+			{
+				context_servers: {
+					verifik: zedServerObj,
 				},
 			},
 			null,
@@ -216,13 +356,15 @@ export function McpConfigBuilder() {
 		)}`;
 
 		return {
+			antigravity,
 			mcpJson,
 			claudeCli,
 			vsCode,
+			zed,
 			cursorDeeplink,
 			vsCodeDeeplink,
 		};
-	}, [transport, readOnly, selectedCountries, selectedCategories]);
+	}, [transport, authMode, readOnly, selectedCountries, selectedCategories]);
 
 	const activeSnippet = generated[activeTab] || generated.mcpJson;
 	const hasFilters = readOnly || selectedCountries.length > 0 || selectedCategories.length > 0;
@@ -242,22 +384,22 @@ export function McpConfigBuilder() {
 	}, [activeSnippet]);
 
 	return (
-		<section className={styles.builder} aria-label="Interactive Verifik MCP Config Builder">
+		<section className={styles.builder} aria-label={t.ariaLabel}>
 			<div className={styles.topBar}>
 				<div className={styles.titleRow}>
 					<SlidersHorizontal size={16} aria-hidden="true" />
-					<h3 className={styles.heading}>Interactive MCP Config Builder</h3>
-					<span className={styles.pill}>Live generator</span>
+					<h3 className={styles.heading}>{t.heading}</h3>
+					<span className={styles.pill}>{t.pill}</span>
 				</div>
 				<div className={styles.installLinks}>
 					<a href={generated.cursorDeeplink} className={styles.installBtn}>
 						<Terminal size={13} aria-hidden="true" />
-						<span>Install in Cursor</span>
+						<span>{t.installCursor}</span>
 						<ExternalLink size={11} aria-hidden="true" />
 					</a>
 					<a href={generated.vsCodeDeeplink} className={styles.installBtn}>
 						<Terminal size={13} aria-hidden="true" />
-						<span>Install in VS Code</span>
+						<span>{t.installVsCode}</span>
 						<ExternalLink size={11} aria-hidden="true" />
 					</a>
 				</div>
@@ -266,9 +408,9 @@ export function McpConfigBuilder() {
 			<div className={styles.controlsGrid}>
 				<div className={styles.controlGroup}>
 					<span className={styles.label}>
-						<Server size={13} aria-hidden="true" /> Transport
+						<Server size={13} aria-hidden="true" /> {t.transport}
 					</span>
-					<div className={styles.segmented} role="radiogroup" aria-label="MCP transport mode">
+					<div className={styles.segmented} role="radiogroup" aria-label={t.transport}>
 						<button
 							type="button"
 							role="radio"
@@ -276,7 +418,7 @@ export function McpConfigBuilder() {
 							className={`${styles.segBtn} ${transport === "hosted" ? styles.segBtnActive : ""}`}
 							onClick={() => setTransport("hosted")}
 						>
-							Hosted Streamable HTTP
+							{t.hosted}
 						</button>
 						<button
 							type="button"
@@ -285,34 +427,81 @@ export function McpConfigBuilder() {
 							className={`${styles.segBtn} ${transport === "local" ? styles.segBtnActive : ""}`}
 							onClick={() => setTransport("local")}
 						>
-							Local stdio (npx)
+							{t.local}
 						</button>
 					</div>
 				</div>
 
-				<div className={styles.controlGroup}>
-					<span className={styles.label}>
-						<Lock size={13} aria-hidden="true" /> Safety Guardrail
-					</span>
-					<label className={styles.toggleRow}>
-						<input
-							type="checkbox"
-							checked={readOnly}
-							onChange={(e) => setReadOnly(e.target.checked)}
-							className={styles.checkbox}
-						/>
-						<span>
-							<strong>Read-only mode</strong> (disables POST &amp; DELETE tools)
+				{transport === "hosted" ? (
+					<div className={styles.controlGroup}>
+						<span className={styles.label}>
+							<KeyRound size={13} aria-hidden="true" /> {t.authMode}
 						</span>
-					</label>
-				</div>
+						<div className={styles.segmented} role="radiogroup" aria-label={t.authMode}>
+							<button
+								type="button"
+								role="radio"
+								aria-checked={authMode === "oauth"}
+								className={`${styles.segBtn} ${authMode === "oauth" ? styles.segBtnActive : ""}`}
+								onClick={() => setAuthMode("oauth")}
+							>
+								{t.oauth}
+							</button>
+							<button
+								type="button"
+								role="radio"
+								aria-checked={authMode === "bearer"}
+								className={`${styles.segBtn} ${authMode === "bearer" ? styles.segBtnActive : ""}`}
+								onClick={() => setAuthMode("bearer")}
+							>
+								{t.bearer}
+							</button>
+						</div>
+					</div>
+				) : (
+					<div className={styles.controlGroup}>
+						<span className={styles.label}>
+							<Lock size={13} aria-hidden="true" /> {t.guardrail}
+						</span>
+						<label className={styles.toggleRow}>
+							<input
+								type="checkbox"
+								checked={readOnly}
+								onChange={(e) => setReadOnly(e.target.checked)}
+								className={styles.checkbox}
+							/>
+							<span>
+								<strong>{t.readOnlyStrong}</strong> {t.readOnlyDesc}
+							</span>
+						</label>
+					</div>
+				)}
+
+				{transport === "hosted" && (
+					<div className={styles.controlGroupFull}>
+						<span className={styles.label}>
+							<Lock size={13} aria-hidden="true" /> {t.guardrail}
+						</span>
+						<label className={styles.toggleRow}>
+							<input
+								type="checkbox"
+								checked={readOnly}
+								onChange={(e) => setReadOnly(e.target.checked)}
+								className={styles.checkbox}
+							/>
+							<span>
+								<strong>{t.readOnlyStrong}</strong> {t.readOnlyDesc}
+							</span>
+						</label>
+					</div>
+				)}
 
 				<div className={styles.controlGroupFull}>
 					<div className={styles.labelRow}>
-						<span className={styles.label}>Country Scope (optional — narrows tool surface)</span>
+						<span className={styles.label}>{t.countryScope}</span>
 						{hasFilters && (
 							<button type="button" className={styles.resetBtn} onClick={resetFilters}>
-								Reset filters
+								{t.resetFilters}
 							</button>
 						)}
 					</div>
@@ -335,7 +524,7 @@ export function McpConfigBuilder() {
 				</div>
 
 				<div className={styles.controlGroupFull}>
-					<span className={styles.label}>Category Scope (optional)</span>
+					<span className={styles.label}>{t.categoryScope}</span>
 					<div className={styles.chipWrap}>
 						{CATEGORIES.map((cat) => {
 							const active = selectedCategories.includes(cat.id);
@@ -347,7 +536,7 @@ export function McpConfigBuilder() {
 									className={`${styles.chip} ${active ? styles.chipActive : ""}`}
 									onClick={() => toggleCategory(cat.id)}
 								>
-									{cat.label}
+									{cat.label[lang]}
 								</button>
 							);
 						})}
@@ -373,7 +562,7 @@ export function McpConfigBuilder() {
 					</div>
 					<button type="button" className={styles.copyBtn} onClick={handleCopy}>
 						{copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
-						<span>{copied ? "Copied" : "Copy config"}</span>
+						<span>{copied ? t.copied : t.copyConfig}</span>
 					</button>
 				</div>
 				<pre className={styles.codeBlock}>

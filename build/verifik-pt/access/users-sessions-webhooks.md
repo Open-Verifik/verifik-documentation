@@ -63,21 +63,23 @@ Quando o seu `ProjectFlow` SmartAccess vincula um Webhook e possui um segredo de
 
 ### Catálogo de eventos
 
-| Tipo de evento | Gatilho |
-| --- | --- |
-| `auth.login.succeeded` | Sessão do usuário final e JWT emitidos após a autenticação |
-| `auth.session.revoked` | Sessão individual ou sessões em massa do usuário revogadas |
-| `auth.user.blocked` | Operador bloqueou um `AuthUser` |
-| `auth.user.unblocked` | Operador desbloqueou um `AuthUser` |
-| `auth.user.erased` | Operador executou exclusão GDPR/LGPD de um `AuthUser` |
-| `auth.passkey.registered` | Usuário final cadastrou uma nova Passkey FIDO2 |
-| `auth.passkey.revoked` | Credencial passkey revogada pelo usuário ou operador |
-| `auth.mfa.enrolled` | Usuário final confirmou o cadastro do autenticador TOTP |
-| `auth.mfa.reset` | Operador redefiniu os fatores MFA de um usuário |
-| `auth.account_locked` | Escudo de risco ou bloqueio de OTP suspendeu temporariamente uma conta |
-| `auth.new_device` | Login detectado a partir de uma impressão digital de dispositivo ainda não vista |
-| `auth.step_up_completed` | Usuário final concluiu um desafio Step-Up vinculado à ação (inclui `sandbox: true \| false`) |
-| `auth.webhook.test` | Operador disparou um envio de teste do webhook |
+Clique em qualquer evento `auth.*` abaixo para inspecionar seu envelope JSON assinado, cabeçalhos HTTP, referência de campos e exemplos de receptor:
+
+| Tipo de evento | Quando dispara | Referência (.md) |
+| --- | --- | --- |
+| `auth.login.succeeded` | Fired whenever an end user completes SmartAccess authentication and a server-side `AuthSession` + access JWT are issued. | [auth.login.succeeded](https://docs.verifik.co/verifik-pt/resources/webhooks/events/auth-login-succeeded.md) |
+| `auth.session.revoked` | Fired when a single `AuthSession` or all active sessions for a user are revoked by the user or an operator. | [auth.session.revoked](https://docs.verifik.co/verifik-pt/resources/webhooks/events/auth-session-revoked.md) |
+| `auth.user.blocked` | Fired when an operator blocks an `AuthUser`, immediately revoking all active sessions and pending magic links. | [auth.user.blocked](https://docs.verifik.co/verifik-pt/resources/webhooks/events/auth-user-blocked.md) |
+| `auth.user.unblocked` | Fired when an operator restores a previously blocked `AuthUser` back to `active` status. | [auth.user.unblocked](https://docs.verifik.co/verifik-pt/resources/webhooks/events/auth-user-unblocked.md) |
+| `auth.user.erased` | Terminal compliance event fired when an operator permanently erases an `AuthUser` along with all sessions, passkeys, MFA factors, and tokens. | [auth.user.erased](https://docs.verifik.co/verifik-pt/resources/webhooks/events/auth-user-erased.md) |
+| `auth.passkey.registered` | Fired when an end user registers a new FIDO2 / WebAuthn passkey credential on their SmartAccess account. | [auth.passkey.registered](https://docs.verifik.co/verifik-pt/resources/webhooks/events/auth-passkey-registered.md) |
+| `auth.passkey.revoked` | Fired when a FIDO2 passkey credential is deleted or revoked by the user or an operator. | [auth.passkey.revoked](https://docs.verifik.co/verifik-pt/resources/webhooks/events/auth-passkey-revoked.md) |
+| `auth.mfa.enrolled` | Fired when an end user confirms enrollment of a TOTP authenticator app for multi-factor authentication. | [auth.mfa.enrolled](https://docs.verifik.co/verifik-pt/resources/webhooks/events/auth-mfa-enrolled.md) |
+| `auth.mfa.reset` | Fired when an operator resets a user's enrolled MFA factors (for example during verified account recovery). | [auth.mfa.reset](https://docs.verifik.co/verifik-pt/resources/webhooks/events/auth-mfa-reset.md) |
+| `auth.account_locked` | Fired when SmartAccess Risk Shield or repeated failed OTP attempts temporarily lock an account. | [auth.account_locked](https://docs.verifik.co/verifik-pt/resources/webhooks/events/auth-account-locked.md) |
+| `auth.new_device` | Fired when a successful login is detected from a previously unseen device fingerprint or user agent. | [auth.new_device](https://docs.verifik.co/verifik-pt/resources/webhooks/events/auth-new-device.md) |
+| `auth.step_up_completed` | Fired when an end user completes an action-bound AAL2 Step-Up authentication challenge (includes `sandbox: true \| false`). | [auth.step_up_completed](https://docs.verifik.co/verifik-pt/resources/webhooks/events/auth-step-up-completed.md) |
+| `auth.webhook.test` | Synthetic signed event dispatched by `POST /v3/auth/webhooks/:projectFlowId/test` to verify HMAC-SHA256 verification and connectivity. | [auth.webhook.test](https://docs.verifik.co/verifik-pt/resources/webhooks/events/auth-webhook-test.md) |
 
 ### Cabeçalhos da requisição e envelope do payload
 

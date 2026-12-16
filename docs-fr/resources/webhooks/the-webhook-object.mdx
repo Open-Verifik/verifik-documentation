@@ -1,99 +1,132 @@
 ---
 id: the-webhook-object
-title: The Webhook Object
-description: The Webhook object represents webhook configurations for receiving notifications
+title: "L'objet Webhook"
+description: "L'objet Webhook représente les configurations de webhook destinées à recevoir des notifications de Verifik."
 slug: /resources/the-webhook-object
 ---
 
-### Overview
+### Vue d'ensemble
 
-The Webhook object represents webhook configurations for receiving notifications from Verifik to your backend.
+L'objet Webhook représente la configuration permettant à Verifik d'envoyer des notifications d'événements vers votre backend.
 
-### Attributes
+### Attributs
 
 #### `client`
 
-**Type:** string (reference id)  
-**Required:** Yes
+**Type :** string (ID de référence)  
+**Obligatoire :** Oui
 
-Reference to the client associated with the webhook. This is a required field that links the webhook to a specific client.
+Référence au client associé au webhook. Champ obligatoire liant le webhook à un compte client spécifique.
 
 #### `projectFlow`
 
-**Type:** Array of string (reference id)  
-**Required:** No
+**Type :** Tableau de string (ID de référence)  
+**Obligatoire :** Non
 
-Array of references to `ProjectFlow` objects. If no project flows are provided, this field defaults to an empty array.
+Liste des références d'objets `ProjectFlow`. Par défaut un tableau vide. Lier ou délier un ProjectFlow met à jour à la fois `projectFlow.integrations.webhook` et l'ancien champ `projectFlow.webhook`.
+
+#### `batchConfigurations`
+
+**Type :** Tableau de string (ID de référence)  
+**Obligatoire :** Non
+
+Liste des références de configurations SmartBatch / SmartReports associées à ce webhook.
+
+#### `events`
+
+**Type :** Tableau de string  
+**Obligatoire :** Non
+
+Liste facultative de types d'événements auxquels s'abonner. Un tableau vide `[]` (ou `["*"]`) s'abonne à tous les événements des ProjectFlows et produits liés. Prend en charge les noms exacts (ex. `onboarding_app_registration_completed`, `document_liveness_failed`) et les jokers de préfixe (ex. `onboarding_*`, `document_liveness_*`, `fleet_*`, `smart_batch_*`).
+
+#### `signingSecretPreview`
+
+**Type :** String | null  
+**Obligatoire :** Non (lecture seule)
+
+Aperçu masqué du secret de signature HMAC-SHA256 actif du webhook (ex. `whsec_••••7e6f`). Le `signingSecret` complet n'est renvoyé **qu'une seule fois** lors de la création via `POST /v2/webhooks` ou de la rotation via `POST /v2/webhooks/:id/rotate-secret`, et est stocké chiffré au repos.
+
+#### `timeoutMs`
+
+**Type :** Number  
+**Obligatoire :** Non
+
+Délai d'expiration HTTP par requête en millisecondes. Par défaut `10000` (plage autorisée `2000`–`15000`).
 
 #### `statistics`
 
-**Type:** Object  
-**Required:** No
+**Type :** Object  
+**Obligatoire :** Non
 
-Stores statistical data related to the webhook. By default, this field is an empty object `{}`.
+Stocke les données statistiques liées au webhook. Par défaut `{}`.
 
 #### `isActive`
 
-**Type:** Boolean  
-**Required:** Yes
+**Type :** Boolean  
+**Obligatoire :** Oui
 
-Indicates whether the webhook is active. This is a required field and must be set to either `true` or `false`.
+Indique si le webhook est actif (`true` ou `false`).
 
 #### `name`
 
-**Type:** String  
-**Required:** Yes
+**Type :** String  
+**Obligatoire :** Oui
 
-The name of the webhook. This is a required field and must be provided as a string.
+Nom lisible du webhook permettant de l'identifier facilement.
 
 #### `url`
 
-**Type:** String  
-**Required:** Yes
+**Type :** String  
+**Obligatoire :** Oui
 
-The URL endpoint that the webhook will send notifications to. This is a required field and must be provided as a valid string.
+URL HTTPS cible vers laquelle le webhook envoie les notifications.
 
 #### `description`
 
-**Type:** String  
-**Required:** No
+**Type :** String  
+**Obligatoire :** Non
 
-A brief description of the webhook. This is an optional field and can be used to add more context or details about the webhook.
+Brève description facultative précisant l'usage du webhook.
 
 #### `notification`
 
-**Type:** Object  
-**Required:** No
+**Type :** Object  
+**Obligatoire :** Non
 
-Contains notification settings for the webhook. The object has the following optional sub-fields:
+Contient les paramètres de notification par e-mail du webhook. Sous-champs facultatifs :
 
-* **email** - `String` - Optional - Email address to which notifications will be sent.
-* **success** - `Boolean` - Optional - Indicates whether to send notifications on successful events. Defaults to `false`.
-* **fail** - `Boolean` - Optional - Indicates whether to send notifications on failure events. Defaults to `true`.
+* **email** - `String` - Facultatif - Adresse e-mail destinataire des alertes.
+* **success** - `Boolean` - Facultatif - Envoyer des alertes en cas de succès. Par défaut `false`.
+* **fail** - `Boolean` - Facultatif - Envoyer des alertes en cas d'échec. Par défaut `true`.
 
-### Example Object
+### Exemple d'objet
 
 ```json
 {
+  "_id": "66df272bf82f3bfab17dea9b",
   "client": "613a4b978482f60fd31bd7b7",
   "projectFlow": ["613a4b978482f60fd31bd7b8", "613a4b978482f60fd31bd7b9"],
+  "batchConfigurations": [],
+  "events": ["onboarding_*", "document_liveness_*"],
+  "signingSecretPreview": "whsec_••••7e6f",
+  "timeoutMs": 10000,
   "statistics": {},
   "isActive": true,
-  "name": "Payment Processor Webhook",
-  "url": "https://example.com/webhook-endpoint",
-  "description": "This webhook handles payment processing notifications.",
+  "name": "KYC & Document Liveness Webhook",
+  "url": "https://api.example.com/webhooks/verifik",
+  "description": "Receives signed SmartEnroll and Document Liveness callbacks.",
   "notification": {
-    "email": "notify@example.com",
-    "success": true,
-    "fail": false
+    "email": "alerts@example.com",
+    "success": false,
+    "fail": true
   }
 }
 ```
 
-### Features
+### Fonctionnalités
 
-- **Client Association**: Links webhooks to specific clients
-- **Project Flow Integration**: Connect webhooks to multiple project flows
-- **Notification Settings**: Configure email notifications for success/failure events
-- **Statistics Tracking**: Monitor webhook performance and usage
-- **Flexible Configuration**: Optional fields for custom descriptions and settings
+- **Association client** : lie les webhooks à un compte client précis
+- **Intégration ProjectFlow** : connecte un webhook à plusieurs flux de projet
+- **Signature HMAC et filtrage** : secret `whsec_`, filtrage `events` et `timeoutMs` configurable
+- **Paramètres de notification** : alertes par e-mail configurables en cas d'échec ou de succès
+- **Suivi statistique** : surveillance des performances et de l'utilisation du webhook

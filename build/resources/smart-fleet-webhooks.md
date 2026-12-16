@@ -23,20 +23,20 @@ Register endpoints under **Webhooks** in the dashboard, then select the webhook 
 fleet_alert_{alertType}
 ```
 
-Examples:
+Click any `fleet_alert_*` event below to inspect its exact JSON payload, headers, field reference, and handler snippets:
 
-| Event `type` | When it fires |
-| --- | --- |
-| `fleet_alert_soat_expiring` | SOAT enters the warning window |
-| `fleet_alert_soat_expired` | SOAT is past expiry |
-| `fleet_alert_rtm_expiring` | RTM enters the warning window |
-| `fleet_alert_rtm_expired` | RTM is past expiry |
-| `fleet_alert_new_comparendo` | New traffic ticket detected |
-| `fleet_alert_fine_amount_changed` | Ticket amount changed |
-| `fleet_alert_ownership_changed` | Ownership data changed |
-| `fleet_alert_new_claim` | New insurance claim detected |
-| `fleet_alert_check_failed` | A scheduled check failed |
-| `fleet_alert_custom` | Custom / unclassified alert |
+| Event Type | When It Fires | Reference (.md) |
+| --- | --- | --- |
+| `fleet_alert_soat_expiring` | Fired when a monitored vehicle's mandatory SOAT insurance enters the configured expiration warning window. | [fleet_alert_soat_expiring](https://docs.verifik.co/resources/webhooks/events/fleet-alert-soat-expiring.md) |
+| `fleet_alert_soat_expired` | Fired when a monitored vehicle's SOAT policy is past its expiration date. | [fleet_alert_soat_expired](https://docs.verifik.co/resources/webhooks/events/fleet-alert-soat-expired.md) |
+| `fleet_alert_rtm_expiring` | Fired when a vehicle's technical-mechanical inspection (RTM) enters the configured warning window. | [fleet_alert_rtm_expiring](https://docs.verifik.co/resources/webhooks/events/fleet-alert-rtm-expiring.md) |
+| `fleet_alert_rtm_expired` | Fired when a monitored vehicle's technical-mechanical inspection (RTM) is past expiry. | [fleet_alert_rtm_expired](https://docs.verifik.co/resources/webhooks/events/fleet-alert-rtm-expired.md) |
+| `fleet_alert_new_comparendo` | Fired when a new traffic fine / comparendo is detected for a monitored plate or driver. | [fleet_alert_new_comparendo](https://docs.verifik.co/resources/webhooks/events/fleet-alert-new-comparendo.md) |
+| `fleet_alert_fine_amount_changed` | Fired when the balance or penalty amount on an existing traffic ticket changes (e.g. accrued interest or partial settlement). | [fleet_alert_fine_amount_changed](https://docs.verifik.co/resources/webhooks/events/fleet-alert-fine-amount-changed.md) |
+| `fleet_alert_ownership_changed` | Fired when the official vehicle registry reports a change in registered ownership for a monitored asset. | [fleet_alert_ownership_changed](https://docs.verifik.co/resources/webhooks/events/fleet-alert-ownership-changed.md) |
+| `fleet_alert_new_claim` | Fired when a new vehicle accident or insurance claim record appears for a monitored plate. | [fleet_alert_new_claim](https://docs.verifik.co/resources/webhooks/events/fleet-alert-new-claim.md) |
+| `fleet_alert_check_failed` | Fired when a scheduled SmartFleet official-source check could not complete after automated retries. | [fleet_alert_check_failed](https://docs.verifik.co/resources/webhooks/events/fleet-alert-check-failed.md) |
+| `fleet_alert_custom` | Fired when a custom or unclassified SmartFleet watch rule condition evaluates to true. | [fleet_alert_custom](https://docs.verifik.co/resources/webhooks/events/fleet-alert-custom.md) |
 
 ### Payload shape
 

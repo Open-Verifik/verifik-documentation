@@ -1,50 +1,39 @@
 ---
 id: smart-fleet-webhooks
-title: SmartFleet webhooks
-description: Webhook event types and payload shape for SmartFleet vehicle monitoring alerts.
+title: "Webhooks SmartFleet"
+description: "Types d'événements webhook et format de payload pour les alertes de surveillance de véhicules SmartFleet."
 slug: /resources/smart-fleet-webhooks
 ---
 
-### Overview
+import { WebhookEventTable } from "@site/src/components/WebhookEventExplorer";
 
-SmartFleet delivers alert notifications over the same **Webhook** registry used by other Verifik products. When a watch rule includes the **webhook** channel, Verifik sends an HTTP callback with a typed `fleet_alert_*` event.
+### Vue d'ensemble
 
-**Also available:** [Versión en español](/verifik-es/resources/smart-fleet-webhooks).
+SmartFleet envoie les notifications d'alerte via le même registre **Webhook** que les autres produits Verifik. Lorsqu'une règle de surveillance active le canal **webhook**, Verifik transmet un callback HTTP avec un événement typé `fleet_alert_*`.
 
-:::info How the target URL is chosen
+:::info Sélection de l'URL cible
 
-1. If the watch rule has a **`webhookUrl`**, Verifik looks up an **active** client Webhook whose URL matches (or falls back to the first active webhook when resolving delivery).
-2. Otherwise the client's first active Webhook endpoint is used.
-3. If no webhook can be resolved, delivery is recorded as **`skipped`** with `no_webhook_configured`.
+1. Si la règle de surveillance définit une **`webhookUrl`**, Verifik recherche un Webhook client **actif** correspondant à cette URL (ou se rabat sur le premier webhook actif lors de la résolution).
+2. Sinon, le premier endpoint Webhook actif du client est utilisé.
+3. Si aucun webhook n'est trouvé, la livraison est enregistrée comme **`skipped`** avec la raison `no_webhook_configured`.
 
-Register endpoints under **Webhooks** in the dashboard, then select the webhook channel on a SmartFleet watch rule.
+Enregistrez vos endpoints dans **Webhooks** sur le tableau de bord, puis sélectionnez le canal webhook dans une règle SmartFleet.
 
 :::
 
-### Event type
+### Type d'événement
 
 ```text
 fleet_alert_{alertType}
 ```
 
-Examples:
+Cliquez sur n'importe quel événement `fleet_alert_*` ci-dessous pour inspecter son payload JSON exact, ses en-têtes, la référence des champs et des exemples de récepteur :
 
-| Event `type` | When it fires |
-| --- | --- |
-| `fleet_alert_soat_expiring` | SOAT enters the warning window |
-| `fleet_alert_soat_expired` | SOAT is past expiry |
-| `fleet_alert_rtm_expiring` | RTM enters the warning window |
-| `fleet_alert_rtm_expired` | RTM is past expiry |
-| `fleet_alert_new_comparendo` | New traffic ticket detected |
-| `fleet_alert_fine_amount_changed` | Ticket amount changed |
-| `fleet_alert_ownership_changed` | Ownership data changed |
-| `fleet_alert_new_claim` | New insurance claim detected |
-| `fleet_alert_check_failed` | A scheduled check failed |
-| `fleet_alert_custom` | Custom / unclassified alert |
+<WebhookEventTable domain="smart_fleet" locale="fr" />
 
-### Payload shape
+### Format du payload
 
-Deliveries use the product webhook envelope. The event body includes:
+Les livraisons utilisent l'enveloppe webhook produit. Le corps de l'événement inclut :
 
 ```json
 {
@@ -68,14 +57,14 @@ Deliveries use the product webhook envelope. The event body includes:
 }
 ```
 
-Exact top-level wrapping follows the shared Webhook Events delivery format used by other Verifik products (`type` + entity body). Treat new optional fields as additive.
+L'enveloppe racine suit le format partagé Webhook Events de Verifik (`type` + `object`). Traitez tout nouveau champ facultatif comme additif.
 
-### Channels and delivery status
+### Canaux et statut de livraison
 
-Each alert stores per-channel outcomes (`email`, `webhook`, `inApp`) with status `pending` | `sent` | `failed` | `skipped`. In Smart-Agent you can see these on the fleet **Alerts** list and on each **vehicle detail → Alerts** tab.
+Chaque alerte enregistre le résultat par canal (`email`, `webhook`, `inApp`) avec le statut `pending` | `sent` | `failed` | `skipped`. Vous pouvez consulter ces résultats dans la liste **Alertes** de la flotte et dans l'onglet **Alertes** de chaque véhicule.
 
-### Related
+### Ressources associées
 
-- [Webhook integration](/resources/webhook-integration)
-- [Create a webhook](/resources/create-a-webhook)
-- [Supported events](/resources/supported-events)
+- [Intégration Webhook](/verifik-fr/resources/webhook-integration)
+- [Créer un Webhook](/verifik-fr/resources/create-a-webhook)
+- [Événements pris en charge](/verifik-fr/resources/supported-events)
