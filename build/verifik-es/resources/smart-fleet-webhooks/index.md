@@ -23,20 +23,20 @@ Registra endpoints en **Webhooks** del panel y selecciona el canal webhook en la
 fleet_alert_{alertType}
 ```
 
-Ejemplos:
+Haz clic en cualquier evento `fleet_alert_*` para inspeccionar su payload JSON, encabezados, campos y ejemplos de receptor:
 
-| `type` del evento | Cuándo se dispara |
-| --- | --- |
-| `fleet_alert_soat_expiring` | SOAT entra en la ventana de aviso |
-| `fleet_alert_soat_expired` | SOAT vencido |
-| `fleet_alert_rtm_expiring` | RTM entra en la ventana de aviso |
-| `fleet_alert_rtm_expired` | RTM vencido |
-| `fleet_alert_new_comparendo` | Nuevo comparendo detectado |
-| `fleet_alert_fine_amount_changed` | Cambió el monto de una multa |
-| `fleet_alert_ownership_changed` | Cambió la propiedad |
-| `fleet_alert_new_claim` | Nuevo siniestro detectado |
-| `fleet_alert_check_failed` | Falló una consulta programada |
-| `fleet_alert_custom` | Alerta personalizada / sin clasificar |
+| Tipo de evento | Cuándo se dispara | Referencia (.md) |
+| --- | --- | --- |
+| `fleet_alert_soat_expiring` | Se dispara cuando el seguro obligatorio SOAT de un vehículo monitoreado entra en la ventana de aviso de vencimiento. | [fleet_alert_soat_expiring](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/fleet-alert-soat-expiring.md) |
+| `fleet_alert_soat_expired` | Se dispara cuando la póliza SOAT de un vehículo monitoreado ya se encuentra vencida. | [fleet_alert_soat_expired](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/fleet-alert-soat-expired.md) |
+| `fleet_alert_rtm_expiring` | Se dispara cuando la revisión técnico-mecánica (RTM) de un vehículo entra en la ventana de aviso. | [fleet_alert_rtm_expiring](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/fleet-alert-rtm-expiring.md) |
+| `fleet_alert_rtm_expired` | Se dispara cuando la revisión técnico-mecánica (RTM) de un vehículo monitoreado ya venció. | [fleet_alert_rtm_expired](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/fleet-alert-rtm-expired.md) |
+| `fleet_alert_new_comparendo` | Se dispara cuando se detecta una nueva multa o comparendo de tránsito para una placa o conductor monitoreado. | [fleet_alert_new_comparendo](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/fleet-alert-new-comparendo.md) |
+| `fleet_alert_fine_amount_changed` | Se dispara cuando cambia el saldo o monto de un comparendo existente (p. ej. intereses moratorios o abonos). | [fleet_alert_fine_amount_changed](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/fleet-alert-fine-amount-changed.md) |
+| `fleet_alert_ownership_changed` | Se dispara cuando la fuente oficial reporta un cambio en el propietario registrado de un vehículo monitoreado. | [fleet_alert_ownership_changed](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/fleet-alert-ownership-changed.md) |
+| `fleet_alert_new_claim` | Se dispara cuando aparece un nuevo registro de siniestro o reclamación de seguro para una placa monitoreada. | [fleet_alert_new_claim](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/fleet-alert-new-claim.md) |
+| `fleet_alert_check_failed` | Se dispara cuando una consulta programada de SmartFleet a la fuente oficial no pudo completarse tras los reintentos. | [fleet_alert_check_failed](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/fleet-alert-check-failed.md) |
+| `fleet_alert_custom` | Se dispara cuando una regla de monitoreo personalizada o sin clasificar de SmartFleet se cumple. | [fleet_alert_custom](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/fleet-alert-custom.md) |
 
 ### Forma del payload
 
@@ -71,5 +71,5 @@ Cada alerta guarda el resultado por canal (`email`, `webhook`, `inApp`) con esta
 ### Relacionado
 
 - [Integración webhook](/verifik-es/resources/integracion-webhook)
-- [Crear un webhook](/verifik-es/resources/webhooks/create-a-webhook-crear-un-webhook)
+- [Crear un webhook](/verifik-es/resources/webhooks/crear-un-webhook)
 - [Eventos soportados](/verifik-es/resources/eventos-soportados)

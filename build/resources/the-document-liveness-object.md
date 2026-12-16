@@ -41,7 +41,7 @@ The Document Liveness object represents the complete result of authenticity and 
 | `digitalManipulationCalibration` | `string` | Calibration applied to Digital Manipulation (`SOFT`, `REGULAR`, `HARD`). |
 | `ignoreDocumentCroppedValidation` | `boolean` | Whether `DOCUMENT_CROPPED` warnings were suppressed. |
 | `ignoreColourLessValidation` | `boolean` | Whether `COLORLESS_DOCUMENT` warnings were suppressed. |
-| `screenReplayScore` / `screenReplayProbability` | `number` | Liveness score/probability (`0`–`1`) for Screen Replay when enabled. |
+| `screenReplayScore` / `screenReplayProbability` | `number` | Liveness score/probability (`0`–`1`) for Screen Replay when enabled. Canonical `screenReplayScore` is exposed alongside the legacy `sreenReplayScore` alias for backwards compatibility. |
 | `printedCopyScore` / `printedCopyProbability` | `number` | Liveness score/probability (`0`–`1`) for Printed Copy when enabled. |
 | `portraitSubstitutionScore` / `portraitSubstitutionProbability` | `number` | Liveness score/probability (`0`–`1`) for Portrait Substitution when enabled. |
 | `digitalManipulationScore` / `digitalManipulationProbability` | `number` | Liveness score/probability (`0`–`1`) for Digital Manipulation when enabled. |
@@ -54,7 +54,7 @@ The Document Liveness object represents the complete result of authenticity and 
 | :--- | :--- | :--- |
 | `decisionConfidence` | `object` | Calibrated confidence (`0`–`1`) for each enabled pipeline (`screenReplay`, `printedCopy`, `portraitSubstitution`, `digitalManipulation`) plus `overall` (minimum confidence). |
 | `forensicAnalysis` | `object \| null` | Present when `includeForensicReport: true`: `{ summary, suspiciousRegions: [{ region, finding, severity }], visualIndicators: string[], recommendation: "APPROVE" \| "REVIEW" \| "REJECT" }`. Set to `null` if not requested or if soft-failed (`FORENSIC_REPORT_UNAVAILABLE`). |
-| `rawResponse` | `object` | Normalized per-pipeline breakdown returned on `POST` responses: `pipeline_results[]` (with `pipeline_name`, `liveness_score`, `liveness_probability`, `fraud_probability`, `confidence`, `calibration`, `threshold`, `is_live`, `image_quality_warnings`, `status`), `charges_count`, `aggregate_liveness_probability`, `aggregate_is_live`, `aggregate_image_quality_warnings`, and `sandbox: true` in Sandbox Mode. |
+| `rawResponse` | `object` | Normalized per-pipeline breakdown returned on `POST` responses: `pipeline_results[]` (with versioned `pipeline_name` values: `screen-replay_2024-09`, `printed-copy_2024-09`, `portrait-substitution_2024-09`, `digital-manipulation_2025-02`, plus `liveness_score`, `liveness_probability`, `fraud_probability`, `confidence`, `calibration`, `threshold`, `is_live`, `image_quality_warnings`, `status`), `charges_count`, `aggregate_liveness_probability`, `aggregate_is_live`, `aggregate_image_quality_warnings`, and `sandbox: true` in Sandbox Mode. |
 | `createdAt` / `updatedAt` | `string` | ISO 8601 timestamps. |
 
 ## Example object
@@ -114,11 +114,47 @@ The Document Liveness object represents the complete result of authenticity and 
   "rawResponse": {
     "pipeline_results": [
       {
-        "pipeline_name": "screen_replay",
+        "pipeline_name": "screen-replay_2024-09",
         "liveness_score": 0.9412,
         "liveness_probability": "0.9412",
         "fraud_probability": "0.0588",
         "confidence": 0.9412,
+        "calibration": "REGULAR",
+        "threshold": 0.5,
+        "is_live": true,
+        "image_quality_warnings": [],
+        "status": "success"
+      },
+      {
+        "pipeline_name": "printed-copy_2024-09",
+        "liveness_score": 0.7764,
+        "liveness_probability": "0.7764",
+        "fraud_probability": "0.2236",
+        "confidence": 0.8841,
+        "calibration": "REGULAR",
+        "threshold": 0.5,
+        "is_live": true,
+        "image_quality_warnings": [],
+        "status": "success"
+      },
+      {
+        "pipeline_name": "portrait-substitution_2024-09",
+        "liveness_score": 0.9688,
+        "liveness_probability": "0.9688",
+        "fraud_probability": "0.0312",
+        "confidence": 0.9688,
+        "calibration": "REGULAR",
+        "threshold": 0.5,
+        "is_live": true,
+        "image_quality_warnings": [],
+        "status": "success"
+      },
+      {
+        "pipeline_name": "digital-manipulation_2025-02",
+        "liveness_score": 0.9521,
+        "liveness_probability": "0.9521",
+        "fraud_probability": "0.0479",
+        "confidence": 0.9521,
         "calibration": "REGULAR",
         "threshold": 0.5,
         "is_live": true,

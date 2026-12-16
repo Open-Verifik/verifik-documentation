@@ -1,0 +1,234 @@
+# document_liveness_failed — Document Liveness Failed (Standalone)
+
+> Canonical docs: https://docs.verifik.co/verifik-zh/resources/webhooks/events/document-liveness-failed/
+Product-level event (no flow prefix) emitted when standalone `POST /v2/document-liveness` or a SmartScan re-run detects a spoofed or manipulated ID (`isLive: false`).
+
+## 触发原因与时机
+
+- Triggered when standalone Document Liveness flags screen replay, printed copy, portrait substitution, or digital tampering (`isLive: false`).
+- Delivered to active client webhooks explicitly subscribed to `document_liveness_failed`, `document_liveness_*`, or `*`.
+
+### 边界情况与运维说明
+
+- Requires explicit subscription (`document_liveness_*` or `document_liveness_failed`) on an active client webhook.
+
+## 投递、签名与重试契约
+
+| 属性 | 规范 |
+| --- | --- |
+| 通道 | [核心平台 (/v2/webhooks)](/verifik-zh/resources/webhooks) |
+| 业务域 | 证件活体检测（独立调用） |
+| HTTP 方法与信封结构 | `POST` · `{ type, object }` |
+| 流程前缀 | 否（产品级精确事件名） |
+| 签名校验 | HMAC-SHA256 via X-Verifik-Signature: t=&lt;unix&gt;,v1=&lt;hex&gt; over `<timestamp>.<rawBody>` (dual v1 emitted during 24h secret rotation; legacy webhooks unsigned until rotated). |
+| 幂等键 | `X-Verifik-Event-Id` |
+| 重试策略 | Up to 6 retries: 1m → 5m → 15m → 1h → 4h → 12h (±10% jitter; honors Retry-After on 429/503; stops permanently on HTTP 410 Gone). |
+| 默认超时 | `10000 ms` |
+| 终态事件 | 是 |
+| 临时数据清理 | 否 |
+| 脱敏字段 | `otp`, `encryptedOcr`, `prompt` |
+| 匹配的 `events` 订阅模式 | `document_liveness_failed`, `document_liveness_*`, `*` |
+
+## 示例 HTTP 请求头
+
+```http
+Content-Type: application/json
+User-Agent: Verifik-Webhooks/2.0
+X-Verifik-Event: document_liveness_failed
+X-Verifik-Event-Id: evt_6b21d698eccfdc6b1f54cb7f
+X-Verifik-Timestamp: 1797445800
+X-Verifik-Attempt: 1
+X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+```
+
+## 示例 JSON 载荷
+
+```json
+{
+  "type": "document_liveness_failed",
+  "object": {
+    "_id": "6b21d698eccfdc6b1f54cb83",
+    "status": "FAILED",
+    "isLive": false,
+    "calibration": "REGULAR",
+    "aggregatedScore": 0.19,
+    "aggregateWarnings": [
+      "PRINTED_COPY_DETECTED"
+    ],
+    "screenReplayProbability": 0.92,
+    "printedCopyProbability": 0.19,
+    "portraitSubstitutionProbability": 0.95,
+    "digitalManipulationProbability": 0.88,
+    "createdAt": "2026-12-16T18:30:00.000Z"
+  }
+}
+```
+
+## 字段参考
+
+| 字段路径 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `type` | `string` | 是 | Exact event type string (`document_liveness_failed`). |
+| `object._id` | `string` | 是 | `DocumentLiveness` ObjectId. |
+| `object.isLive` | `boolean` | 是 | Always `false` when spoofing is detected. |
+| `object.aggregatedScore` | `number` | 是 | Minimum score across active detectors (`0.00`–`1.00`). |
+| `object.aggregateWarnings` | `string[]` | 是 | List of triggered spoof codes (`SCREEN_REPLAY_DETECTED`, `PRINTED_COPY_DETECTED`, `PORTRAIT_SUBSTITUTION_DETECTED`, `DIGITAL_MANIPULATION_DETECTED`). |
+
+## 推荐后端处理动作
+
+1. Block automated onboarding progression and log the forensic scores in your fraud monitoring queue.
+2. Distinguish standalone `document_liveness_failed` from SmartEnroll's flow-scoped `onboarding_document_liveness_failed`.
+
+## 接收端实现示例
+
+#### Node.js (Express)
+
+```javascript
+import crypto from 'node:crypto';
+import express from 'express';
+
+const app = express();
+const SECRET = process.env.VERIFIK_WEBHOOK_SECRET; // whsec_...
+const seen = new Set(); // 生产环境请使用 Redis 或数据库
+
+function verifySignature(rawBody, header, secret) {
+  if (!header || !secret) return false;
+  let ts = NaN;
+  const sigs = [];
+  for (const seg of header.split(',')) {
+    const [k, v] = seg.trim().split('=');
+    if (k === 't') ts = Number(v);
+    if (k === 'v1' && v) sigs.push(v);
+  }
+  if (!Number.isFinite(ts) || !sigs.length || Math.abs(Math.floor(Date.now() / 1000) - ts) > 300) return false;
+  const expected = Buffer.from(crypto.createHmac('sha256', secret).update(`${ts}.${rawBody}`, 'utf8').digest('hex'), 'utf8');
+  return sigs.some((sig) => {
+    const buf = Buffer.from(sig, 'utf8');
+    return buf.length === expected.length && crypto.timingSafeEqual(buf, expected);
+  });
+}
+
+app.post('/webhooks/verifik', express.raw({ type: 'application/json' }), (req, res) => {
+  const rawBody = req.body.toString('utf8');
+  if (!verifySignature(rawBody, req.headers['x-verifik-signature'], SECRET)) {
+    return res.status(401).json({ error: 'Invalid signature' });
+  }
+  const eventId = req.headers['x-verifik-event-id'];
+  if (eventId && seen.has(eventId)) return res.status(200).json({ received: true, duplicate: true });
+  if (eventId) seen.add(eventId);
+
+  const { type, object } = JSON.parse(rawBody);
+  res.status(200).json({ received: true });
+
+  if (type === 'document_liveness_failed') {
+    console.log('Handled document_liveness_failed:', object?._id || object?.alertId);
+  }
+});
+```
+
+#### Next.js (App Router)
+
+```typescript
+import crypto from 'node:crypto';
+import { NextRequest, NextResponse } from 'next/server';
+
+const SECRET = process.env.VERIFIK_WEBHOOK_SECRET ?? '';
+
+export async function POST(req: NextRequest) {
+  const rawBody = await req.text();
+  const header = req.headers.get('x-verifik-signature') ?? '';
+  let ts = NaN;
+  const v1: string[] = [];
+  for (const seg of header.split(',')) {
+    const [k, v] = seg.trim().split('=');
+    if (k === 't') ts = Number(v);
+    if (k === 'v1' && v) v1.push(v);
+  }
+  if (!Number.isFinite(ts) || !v1.length || Math.abs(Math.floor(Date.now() / 1000) - ts) > 300) {
+    return NextResponse.json({ error: 'Invalid signature' }, { status: 401 });
+  }
+  const expected = Buffer.from(crypto.createHmac('sha256', SECRET).update(`${ts}.${rawBody}`, 'utf8').digest('hex'), 'utf8');
+  const ok = v1.some((sig) => {
+    const b = Buffer.from(sig, 'utf8');
+    return b.length === expected.length && crypto.timingSafeEqual(b, expected);
+  });
+  if (!ok) return NextResponse.json({ error: 'Invalid signature' }, { status: 401 });
+
+  const { type, object } = JSON.parse(rawBody);
+  if (type === 'document_liveness_failed') {
+    console.log('document_liveness_failed', req.headers.get('x-verifik-event-id'), object?._id || object?.alertId);
+  }
+  return NextResponse.json({ received: true });
+}
+```
+
+#### Python (FastAPI)
+
+```python
+import hashlib
+import hmac
+import json
+import os
+import time
+from fastapi import FastAPI, HTTPException, Request
+
+app = FastAPI()
+SECRET = os.environ["VERIFIK_WEBHOOK_SECRET"]
+PROCESSED: set[str] = set()
+
+@app.post("/webhooks/verifik")
+async def handle_verifik(request: Request):
+    raw_body = await request.body()
+    header = request.headers.get("x-verifik-signature", "")
+    ts = None
+    sigs = []
+    for part in header.split(","):
+        if "=" not in part:
+            continue
+        k, v = part.strip().split("=", 1)
+        if k == "t" and v.isdigit():
+            ts = int(v)
+        elif k == "v1" and v:
+            sigs.append(v)
+    if ts is None or not sigs or abs(int(time.time()) - ts) > 300:
+        raise HTTPException(status_code=401, detail="Invalid signature")
+
+    expected = hmac.new(SECRET.encode(), f"{ts}.".encode() + raw_body, hashlib.sha256).hexdigest()
+    if not any(hmac.compare_digest(expected, s) for s in sigs):
+        raise HTTPException(status_code=401, detail="Invalid signature")
+
+    event_id = request.headers.get("x-verifik-event-id")
+    if event_id and event_id in PROCESSED:
+        return {"received": True, "duplicate": True}
+    if event_id:
+        PROCESSED.add(event_id)
+
+    payload = json.loads(raw_body.decode("utf-8"))
+    if payload.get("type") == "document_liveness_failed":
+        obj = payload.get("object", {})
+        print("Handled document_liveness_failed:", obj.get("_id") or obj.get("alertId"))
+    return {"received": True}
+```
+
+## 测试此事件
+
+使用 `POST https://api.verifik.co/v2/webhooks/test` 发送一条已签名的测试投递：
+
+```bash
+curl -X POST "https://api.verifik.co/v2/webhooks/test" \
+  -H "Authorization: Bearer $VERIFIK_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://your-app.example.com/webhooks/verifik",
+    "webhookId": "<YOUR_WEBHOOK_ID>",
+    "type": "onboarding_document_liveness_failed"
+  }'
+```
+
+> **AI 智能体 / MCP**：可通过 `verifik_describe_webhook_event(eventType="document_liveness_failed")` 免费查看此事件契约，并通过 `verifik_test_webhook` 发送实时签名测试探测。
+
+## 相关资源
+
+- [支持的事件（交互式浏览器）](/verifik-zh/resources/supported-events)
+- [核心平台 (/v2/webhooks)](/verifik-zh/resources/webhooks)
+- [机器可读 JSON 目录](/webhooks-events-catalog.json)

@@ -52,7 +52,8 @@ flowchart TD
     otp -->|"email_validation_created\nphone_validation_created"| otpDone["OTP validado"]
     otpDone -->|"email_validation_validated\nphone_validation_validated"| instructions["Instrucciones"]
     instructions -->|"app_registration_sync_instructions"| doc["Escaneo de documento"]
-    doc -->|"document_validation_created"| source["Consulta fuente"]
+    doc -->|"document_liveness_failed"| dlReject["409 Vivacidad Fallida"]
+    doc -->|"document_validation_created (+ documentLiveness)"| source["Consulta a fuente oficial"]
     source -->|"document_validation_source_lookup"| liveness["Liveness / biométrico"]
     liveness -->|"biometric_validation_validated"| face["Comparación facial"]
     face -->|"face_verification_compare"| syncEnd["sync: end"]
@@ -66,33 +67,48 @@ flowchart TD
 
 ### Eventos del ciclo de vida en orden
 
-La tabla lista los eventos en el **orden típico** en que se emiten durante un flujo Smart Enroll.
+La tabla interactiva lista los eventos de Smart Enroll en el **orden típico** en que se emiten. Haz clic en cualquier fila para inspeccionar su payload JSON exacto, encabezados HTTP, referencia de campos, reglas de entrega/reintento y código receptor listo para copiar.
 
-| # | Sufijo | Cuándo se emite | Notas |
+| # | Tipo de evento | Cuándo se dispara | Referencia (.md) |
 | --- | --- | --- | --- |
-| 1 | `app_registration_created` | Se crea el registro (insert) | Incluye contexto `projectFlow` |
-| 2 | `app_registration_sync_sign_up_form` | Formulario enviado vía **sync** | Estado sigue `ONGOING` |
-| 3 | `email_validation_created` | Primer envío de OTP por email | |
-| 3a | `email_validation_resend` | Reenvío con OTP previo aún vigente | |
-| 3b | `email_validation_validated` | OTP correcto | |
-| 3c | `email_validation_otp_incorect` | OTP incorrecto | Ortografía coincide con API |
-| 4 | `phone_validation_created` | Primer OTP (SMS / WhatsApp) | |
-| 4a | `phone_validation_resend` | Reenvío misma validación | |
-| 4b | `phone_validation_validated` | OTP correcto | |
-| 4c | `phone_validation_otp_incorect` | OTP incorrecto | |
-| 5 | `app_registration_sync_instructions` | Paso instrucciones vía **sync** | Estado sigue `ONGOING` |
-| 6 | `document_validation_created` | Inicia validación de documento | Puede incluir `appRegistration`, `email`, `phone` |
-| 7 | `document_validation_source_lookup` | Consulta a fuente / gobierno completa | |
-| 7a | `document_validation_data_source_error` | Respuesta inválida o nombre no coincide | Puede incluir `notSupportedData` |
-| 8 | `biometric_validation_validated` | Liveness aprobado | |
-| 8a | `biometric_validation_liveness_failed` | Liveness falla | |
-| 8b | `biometrics_liveness_score_not_acceptable` | Score bajo el umbral del proyecto | |
-| 9 | `face_verification_compare` | Comparación facial (selfie vs documento) | Incluye `compareResult` |
-| 10 | `document_validation_manual_verification_required` | Documento pasa a revisión manual | Bloquea `COMPLETED` |
-| 11 | **`app_registration_completed`** | **sync** `end` — requisitos cumplidos | Evento final exitoso |
-| 11 | **`app_registration_needs_manual_verification`** | **sync** `end` — quedan bloqueos | Ver advertencia abajo |
-| 11 | **`app_registration_completed_without_kyc`** | Ruta **skipKYC**, flujo lo permite | |
-| 11 | **`app_registration_failed`** | **sync** `end` — completitud = `FAILED` | |
+| 1 | `onboarding_app_registration_created` | Se dispara inmediatamente cuando se crea una nueva sesión de onboarding SmartEnroll (`AppRegistration`) para un usuario. | [onboarding_app_registration_created](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-app-registration-created.md) |
+| 2 | `onboarding_app_registration_sync_sign_up_form` | Se dispara cuando el usuario envía el formulario de registro en SmartEnroll vía `sync` mientras el estado permanece en `ONGOING`. | [onboarding_app_registration_sync_sign_up_form](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-app-registration-sync-sign-up-form.md) |
+| 3 | `onboarding_email_validation_created` | Se dispara cuando Verifik crea un registro `EmailValidation` y envía el primer correo con código OTP. | [onboarding_email_validation_created](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-email-validation-created.md) |
+| 3a | `onboarding_email_validation_resend` | Se dispara cuando el usuario solicita reenviar el OTP por correo mientras la validación previa sigue vigente. | [onboarding_email_validation_resend](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-email-validation-resend.md) |
+| 3b | `onboarding_email_validation_validated` | Se dispara cuando el usuario ingresa el OTP correcto por correo (o código demo válido) y se confirma la propiedad del email. | [onboarding_email_validation_validated](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-email-validation-validated.md) |
+| 3c | `onboarding_email_validation_otp_incorect` | Se dispara cuando el usuario ingresa un código OTP por correo incorrecto. Respeta la ortografía exacta de la API con una sola `r`: `incorect`. | [onboarding_email_validation_otp_incorect](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-email-validation-otp-incorect.md) |
+| 3d | `onboarding_email_validation_failed` | Se dispara cuando `EmailValidation` pasa a estado `failed` (por ejemplo tras agotar intentos o fallo de entrega de correo). | [onboarding_email_validation_failed](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-email-validation-failed.md) |
+| 3e | `onboarding_email_validation_expired` | Se dispara cuando la sesión de OTP por correo expira (~10 minutos) antes de que el usuario ingrese el código correcto. | [onboarding_email_validation_expired](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-email-validation-expired.md) |
+| 4 | `onboarding_phone_validation_created` | Se dispara cuando Verifik crea una sesión `PhoneValidation` y envía el primer código OTP por SMS o WhatsApp. | [onboarding_phone_validation_created](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-phone-validation-created.md) |
+| 4a | `onboarding_phone_validation_resend` | Se dispara cuando se reenvía un OTP telefónico por SMS o WhatsApp sobre la misma sesión `PhoneValidation` pendiente. | [onboarding_phone_validation_resend](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-phone-validation-resend.md) |
+| 4b | `onboarding_phone_validation_validated` | Se dispara cuando el usuario ingresa el OTP correcto por SMS o WhatsApp y se confirma la propiedad del teléfono. | [onboarding_phone_validation_validated](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-phone-validation-validated.md) |
+| 4c | `onboarding_phone_validation_otp_incorect` | Se dispara cuando el usuario ingresa un código OTP telefónico erróneo. Respeta la ortografía exacta de la API con una sola `r` (`incorect`). | [onboarding_phone_validation_otp_incorect](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-phone-validation-otp-incorect.md) |
+| 4d | `onboarding_phone_validation_failed` | Se dispara cuando `PhoneValidation` pasa a `failed` por límite de intentos fallidos o fallo de entrega SMS/WhatsApp. | [onboarding_phone_validation_failed](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-phone-validation-failed.md) |
+| 4e | `onboarding_phone_validation_expired` | Se dispara cuando la sesión de OTP telefónico expira antes de que el usuario ingrese el código correcto. | [onboarding_phone_validation_expired](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-phone-validation-expired.md) |
+| 5 | `onboarding_app_registration_sync_instructions` | Se dispara cuando el usuario avanza desde la pantalla de instrucciones de captura documental/biométrica vía `sync`. | [onboarding_app_registration_sync_instructions](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-app-registration-sync-instructions.md) |
+| 5a | `onboarding_document_liveness_failed` | Se dispara cuando la Vivacidad de Documentos del Paso 2 de SmartEnroll detecta una falsificación (pantalla, copia impresa, cambio de foto o edición digital) ANTES de devolver HTTP 409. | [onboarding_document_liveness_failed](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-document-liveness-failed.md) |
+| 5b | `onboarding_app_registration_sync_document` | Se dispara cuando se sincroniza el paso de captura documental en un registro SmartEnroll en estado `ONGOING`. | [onboarding_app_registration_sync_document](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-app-registration-sync-document.md) |
+| 6 | `onboarding_document_validation_created` | Se dispara al iniciar una nueva validación documental en SmartEnroll (e incluye el resumen `documentLiveness` cuando la vivacidad del Paso 2 fue aprobada). | [onboarding_document_validation_created](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-document-validation-created.md) |
+| 7 | `onboarding_document_validation_source_lookup` | Se dispara cuando Verifik finaliza la validación cruzada del documento extraído contra la fuente oficial. | [onboarding_document_validation_source_lookup](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-document-validation-source-lookup.md) |
+| 7a | `onboarding_document_validation_data_source_error` | Se dispara cuando la fuente oficial devuelve datos vacíos/inválidos, un documento no soportado o discrepancia de nombre. | [onboarding_document_validation_data_source_error](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-document-validation-data-source-error.md) |
+| 7b | `onboarding_document_validation_manual_name_reviewed` | Se dispara cuando un operador resuelve la revisión manual de coincidencia de nombre mediante `PUT /v2/document-validations/:id/manual-name-review`. | [onboarding_document_validation_manual_name_reviewed](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-document-validation-manual-name-reviewed.md) |
+| 7c | `onboarding_app_registration_sync_liveness` | Se dispara cuando se sincroniza el paso biométrico de prueba de vida en un registro SmartEnroll en curso. | [onboarding_app_registration_sync_liveness](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-app-registration-sync-liveness.md) |
+| 8 | `onboarding_biometric_validation_new` | Se dispara cuando se crea una nueva `BiometricValidation` con estado `new` (patrón dinámico `biometric_validation_{status}`). | [onboarding_biometric_validation_new](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-biometric-validation-new.md) |
+| 8 | `onboarding_biometric_validation_validated` | Se dispara cuando la prueba de vida facial pasiva aprueba y supera el umbral mínimo de liveness del proyecto. | [onboarding_biometric_validation_validated](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-biometric-validation-validated.md) |
+| 8a | `onboarding_biometric_validation_failed` | Se dispara cuando una `BiometricValidation` pasa a estado `failed` (patrón dinámico `biometric_validation_{status}`). | [onboarding_biometric_validation_failed](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-biometric-validation-failed.md) |
+| 8a | `onboarding_biometric_validation_liveness_failed` | Se dispara cuando la prueba de vida facial pasiva rechaza explícitamente la selfie por sospecha de suplantación o captura no viva. | [onboarding_biometric_validation_liveness_failed](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-biometric-validation-liveness-failed.md) |
+| 8b | `onboarding_biometrics_liveness_score_not_acceptable` | Se dispara cuando el puntaje de prueba de vida facial resulta inferior al umbral mínimo configurado en el `ProjectFlow` (`livenessMinScore`). | [onboarding_biometrics_liveness_score_not_acceptable](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-biometrics-liveness-score-not-acceptable.md) |
+| 8c | `onboarding_app_registration_person_already_set` | Se dispara cuando un paso biométrico o de liveness intenta vincular una `Person` a un `AppRegistration` que ya tiene una `Person` asignada. | [onboarding_app_registration_person_already_set](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-app-registration-person-already-set.md) |
+| 8d | `onboarding_biometric_validation_created_person` | Se dispara cuando una validación biométrica enrola el rostro del usuario en una `Collection` de Verifik y crea un nuevo registro `Person`. | [onboarding_biometric_validation_created_person](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-biometric-validation-created-person.md) |
+| 9 | `onboarding_face_verification_compare` | Se dispara cuando finaliza la comparación facial 1:1 entre la selfie en vivo y el retrato del documento, incluyendo `compareResult`. | [onboarding_face_verification_compare](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-face-verification-compare.md) |
+| 9a | `onboarding_information_validation_background_check` | Se dispara cuando finalizan las consultas automatizadas de antecedentes, listas restrictivas o penales vinculadas a un flujo de onboarding. | [onboarding_information_validation_background_check](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-information-validation-background-check.md) |
+| 9b | `onboarding_information_validation_updated` | Se dispara cuando la información de identidad normalizada se sincroniza o actualiza en `InformationValidation` desde flujos documentales. | [onboarding_information_validation_updated](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-information-validation-updated.md) |
+| 10 | `onboarding_document_validation_manual_verification_required` | Se dispara cuando una validación documental pasa a revisión manual de cumplimiento, bloqueando el paso automático a `COMPLETED`. | [onboarding_document_validation_manual_verification_required](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-document-validation-manual-verification-required.md) |
+| 10a | `onboarding_verification_session_updated` | Se dispara cada vez que la sesión de verificación vinculada a un ProjectFlow de SmartEnroll cambia de estado o actualiza metadatos de completitud. | [onboarding_verification_session_updated](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-verification-session-updated.md) |
+| 11 | `onboarding_app_registration_completed` | Evento terminal exitoso emitido cuando todas las validaciones de SmartEnroll se cumplen (vía `sync` `end` o `adminOverride`) y el estado pasa a `COMPLETED`. | [onboarding_app_registration_completed](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-app-registration-completed.md) |
+| 11 | `onboarding_app_registration_completed_without_kyc` | Evento terminal disparado cuando el usuario toma la ruta `skipKYC` en un ProjectFlow que permite explícitamente omitir la verificación KYC. | [onboarding_app_registration_completed_without_kyc](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-app-registration-completed-without-kyc.md) |
+| 11 | `onboarding_app_registration_failed` | Evento terminal de fallo emitido cuando SmartEnroll pasa a `FAILED` por evaluación de completitud en `sync` `end` o rechazo mediante `adminOverride`. | [onboarding_app_registration_failed](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-app-registration-failed.md) |
+| 11 | `onboarding_app_registration_needs_manual_verification` | Se dispara cuando `sync` `end` detecta bloqueos sin resolver (como revisión manual de documento o nombre), dejando el registro en `NEEDS_MANUAL_VERIFICATION`. | [onboarding_app_registration_needs_manual_verification](https://docs.verifik.co/verifik-es/resources/webhooks/eventos/onboarding-app-registration-needs-manual-verification.md) |
 
 ---
 

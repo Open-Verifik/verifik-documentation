@@ -1,46 +1,44 @@
-# SmartFleet webhooks
+# Webhooks do SmartFleet
 
-> Webhook event types and payload shape for SmartFleet vehicle monitoring alerts.
+> Tipos de eventos de webhook e formato de payload para alertas de monitoramento de veículos do SmartFleet.
 
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/smart-fleet-webhooks/
-### Overview
+### Visão geral
 
-SmartFleet delivers alert notifications over the same **Webhook** registry used by other Verifik products. When a watch rule includes the **webhook** channel, Verifik sends an HTTP callback with a typed `fleet_alert_*` event.
+O SmartFleet entrega notificações de alerta pelo mesmo registro **Webhook** usado pelos demais produtos Verifik. Quando uma regra de monitoramento inclui o canal **webhook**, a Verifik envia um callback HTTP com um evento tipado `fleet_alert_*`.
 
-**Also available:** [Versión en español](/verifik-es/resources/smart-fleet-webhooks).
+> **INFO: Como a URL de destino é escolhida**
 
-> **INFO: How the target URL is chosen**
+1. Se a regra de monitoramento definir uma **`webhookUrl`**, a Verifik busca um Webhook **ativo** do cliente com essa URL (ou recorre ao primeiro webhook ativo ao resolver a entrega).
+2. Caso contrário, usa-se o primeiro endpoint Webhook ativo do cliente.
+3. Se nenhum webhook puder ser resolvido, a entrega é registrada como **`skipped`** com `no_webhook_configured`.
 
-1. If the watch rule has a **`webhookUrl`**, Verifik looks up an **active** client Webhook whose URL matches (or falls back to the first active webhook when resolving delivery).
-2. Otherwise the client's first active Webhook endpoint is used.
-3. If no webhook can be resolved, delivery is recorded as **`skipped`** with `no_webhook_configured`.
+Cadastre endpoints em **Webhooks** no painel e selecione o canal webhook na regra de monitoramento do SmartFleet.
 
-Register endpoints under **Webhooks** in the dashboard, then select the webhook channel on a SmartFleet watch rule.
-
-### Event type
+### Tipo de evento
 
 ```text
 fleet_alert_{alertType}
 ```
 
-Examples:
+Clique em qualquer evento `fleet_alert_*` abaixo para inspecionar o payload JSON exato, cabeçalhos, referência de campos e exemplos de receptor:
 
-| Event `type` | When it fires |
-| --- | --- |
-| `fleet_alert_soat_expiring` | SOAT enters the warning window |
-| `fleet_alert_soat_expired` | SOAT is past expiry |
-| `fleet_alert_rtm_expiring` | RTM enters the warning window |
-| `fleet_alert_rtm_expired` | RTM is past expiry |
-| `fleet_alert_new_comparendo` | New traffic ticket detected |
-| `fleet_alert_fine_amount_changed` | Ticket amount changed |
-| `fleet_alert_ownership_changed` | Ownership data changed |
-| `fleet_alert_new_claim` | New insurance claim detected |
-| `fleet_alert_check_failed` | A scheduled check failed |
-| `fleet_alert_custom` | Custom / unclassified alert |
+| Tipo de evento | Quando dispara | Referência (.md) |
+| --- | --- | --- |
+| `fleet_alert_soat_expiring` | Fired when a monitored vehicle's mandatory SOAT insurance enters the configured expiration warning window. | [fleet_alert_soat_expiring](https://docs.verifik.co/verifik-pt/resources/webhooks/events/fleet-alert-soat-expiring.md) |
+| `fleet_alert_soat_expired` | Fired when a monitored vehicle's SOAT policy is past its expiration date. | [fleet_alert_soat_expired](https://docs.verifik.co/verifik-pt/resources/webhooks/events/fleet-alert-soat-expired.md) |
+| `fleet_alert_rtm_expiring` | Fired when a vehicle's technical-mechanical inspection (RTM) enters the configured warning window. | [fleet_alert_rtm_expiring](https://docs.verifik.co/verifik-pt/resources/webhooks/events/fleet-alert-rtm-expiring.md) |
+| `fleet_alert_rtm_expired` | Fired when a monitored vehicle's technical-mechanical inspection (RTM) is past expiry. | [fleet_alert_rtm_expired](https://docs.verifik.co/verifik-pt/resources/webhooks/events/fleet-alert-rtm-expired.md) |
+| `fleet_alert_new_comparendo` | Fired when a new traffic fine / comparendo is detected for a monitored plate or driver. | [fleet_alert_new_comparendo](https://docs.verifik.co/verifik-pt/resources/webhooks/events/fleet-alert-new-comparendo.md) |
+| `fleet_alert_fine_amount_changed` | Fired when the balance or penalty amount on an existing traffic ticket changes (e.g. accrued interest or partial settlement). | [fleet_alert_fine_amount_changed](https://docs.verifik.co/verifik-pt/resources/webhooks/events/fleet-alert-fine-amount-changed.md) |
+| `fleet_alert_ownership_changed` | Fired when the official vehicle registry reports a change in registered ownership for a monitored asset. | [fleet_alert_ownership_changed](https://docs.verifik.co/verifik-pt/resources/webhooks/events/fleet-alert-ownership-changed.md) |
+| `fleet_alert_new_claim` | Fired when a new vehicle accident or insurance claim record appears for a monitored plate. | [fleet_alert_new_claim](https://docs.verifik.co/verifik-pt/resources/webhooks/events/fleet-alert-new-claim.md) |
+| `fleet_alert_check_failed` | Fired when a scheduled SmartFleet official-source check could not complete after automated retries. | [fleet_alert_check_failed](https://docs.verifik.co/verifik-pt/resources/webhooks/events/fleet-alert-check-failed.md) |
+| `fleet_alert_custom` | Fired when a custom or unclassified SmartFleet watch rule condition evaluates to true. | [fleet_alert_custom](https://docs.verifik.co/verifik-pt/resources/webhooks/events/fleet-alert-custom.md) |
 
-### Payload shape
+### Formato do payload
 
-Deliveries use the product webhook envelope. The event body includes:
+As entregas usam o envelope de webhook de produto. O corpo do evento inclui:
 
 ```json
 {
@@ -64,14 +62,14 @@ Deliveries use the product webhook envelope. The event body includes:
 }
 ```
 
-Exact top-level wrapping follows the shared Webhook Events delivery format used by other Verifik products (`type` + entity body). Treat new optional fields as additive.
+O envelope superior segue o formato compartilhado Webhook Events da Verifik (`type` + `object`). Trate novos campos opcionais como aditivos.
 
-### Channels and delivery status
+### Canais e status de entrega
 
-Each alert stores per-channel outcomes (`email`, `webhook`, `inApp`) with status `pending` | `sent` | `failed` | `skipped`. In Smart-Agent you can see these on the fleet **Alerts** list and on each **vehicle detail → Alerts** tab.
+Cada alerta armazena resultados por canal (`email`, `webhook`, `inApp`) com status `pending` | `sent` | `failed` | `skipped`. No painel, você acompanha esses resultados na lista **Alertas** da frota e na aba **Alertas** de cada veículo.
 
-### Related
+### Relacionados
 
-- [Webhook integration](/resources/webhook-integration)
-- [Create a webhook](/resources/create-a-webhook)
-- [Supported events](/resources/supported-events)
+- [Integração de Webhook](/verifik-pt/resources/webhook-integration)
+- [Criar um Webhook](/verifik-pt/resources/create-a-webhook)
+- [Eventos suportados](/verifik-pt/resources/supported-events)

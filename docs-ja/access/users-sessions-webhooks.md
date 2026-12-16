@@ -5,6 +5,8 @@ description: 統合 SmartAccess エンドユーザー ID、サーバー側およ
 slug: /access/users-sessions-webhooks
 ---
 
+import { WebhookEventTable } from "@site/src/components/WebhookEventExplorer";
+
 # 認証ユーザー、セッション & 署名付き Webhook
 
 SmartAccess はプロジェクトごとに統合された **`AuthUser`** ディレクトリ、サーバー側 **`AuthSession`** ライフサイクル管理（オペレーター管理とエンドユーザーセルフサービスの両方に対応）、厳格な **エンドユーザートークン境界分離**、リアルタイムなバックエンド同期のための **HMAC-SHA256 署名付き `auth.*` Webhook** を提供します。
@@ -67,21 +69,9 @@ SmartAccess の `ProjectFlow` に Webhook が紐づいており署名シーク�
 
 ### イベントカタログ
 
-| イベント種別 | トリガー |
-| --- | --- |
-| `auth.login.succeeded` | 認証後にエンドユーザーセッションおよび JWT が発行された |
-| `auth.session.revoked` | 単一または複数のユーザーセッションが失効された |
-| `auth.user.blocked` | オペレーターが `AuthUser` をブロックした |
-| `auth.user.unblocked` | オペレーターが `AuthUser` のブロックを解除した |
-| `auth.user.erased` | オペレーターが `AuthUser` の GDPR 消去を実行した |
-| `auth.passkey.registered` | エンドユーザーが新しい FIDO2 パスキーを登録した |
-| `auth.passkey.revoked` | ユーザーまたはオペレーターがパスキー資格情報を失効させた |
-| `auth.mfa.enrolled` | エンドユーザーが TOTP 認証アプリの登録を確定した |
-| `auth.mfa.reset` | オペレーターがユーザーの MFA 要素をリセットした |
-| `auth.account_locked` | リスクシールドまたは OTP ロックアウトによりアカウントが一時ロックされた |
-| `auth.new_device` | 未知のデバイスフィンガープリントからのログインが検知された |
-| `auth.step_up_completed` | エンドユーザーがアクションバインド Step-Up チャレンジを完了した（`sandbox: true \| false` を含む） |
-| `auth.webhook.test` | オペレーターがテスト Webhook 配信を実行した |
+以下の `auth.*` イベントをクリックして、署名付き JSON エンベロープ、HTTP ヘッダー、フィールドリファレンス、受信ハンドラー実装例を確認できます:
+
+<WebhookEventTable domain="smart_access" locale="ja" />
 
 ### リクエストヘッダーとペイロードエンベロープ
 

@@ -112,19 +112,20 @@ See [Colombian Citizen](/identity-validation/colombia/colombian-citizen) (basic 
 
 **Term and particular conditions.** In the event of a discrepancy, the economic terms expressly accepted in the commercial contract prevail, except for the dynamic-pricing exceptions that contract specifically incorporates.
 
-## 4. smartCHECK plans and per-call prices
+## 4. Unified global subscription plans and per-call prices
 
-Live subscription plans for smartCHECK (database screening), from the production catalog:
+Verifik offers unified global subscription plans that apply across SmartCheck, SmartEnroll + HumanID, SmartAccess, SmartFleet, SmartScan, and Document Liveness:
 
 | Plan | Monthly | Yearly |
 | --- | ---: | ---: |
-| Starter | $49 | $490 |
-| Basic | $129 | $1,290 |
-| Plus | $299 | $2,990 |
-| Business | $649 | $6,490 |
+| Pay-as-you-go | $0 | — |
+| SmartBasic | $129 | $1,290 |
+| SmartPlus | $299 | $2,990 |
+| SmartBusiness | $649 | $6,490 |
+| SmartEnterprise | $1,300 | $13,000 |
 
-These plans lower the per-call price on **most** APIs. They do not apply one flat discount to every API. Some APIs keep the same per-call price on every tier.
+These plans lower the per-call price on **most** APIs across all products (for example, Document Liveness scales from **$0.24**/pipeline on Pay-as-you-go down to **$0.04**/pipeline on SmartEnterprise). They do not apply one flat discount to every API; some specialized endpoints keep the same per-call price across tiers.
 
-Official-registry data checks in the public catalog (identity, business, background, vehicle, and related registry lookups) start at **$0.05** per call. The median list price is **$0.30**.
+Official-registry data checks in the public catalog (identity, business, background, vehicle/transit, and related registry lookups) start at **$0.05** per call. The median list price is **$0.30**.
 
-Current prices are published at [verifik.co/en/pricing](https://verifik.co/en/pricing/) and [verifik.co/precios](https://verifik.co/precios/). The public catalog in this sync is **409** APIs across **51** countries.
+See [Plans & Pricing](/plans-and-pricing) for full tier details, or visit [verifik.co/en/pricing](https://verifik.co/en/pricing/) and [verifik.co/precios](https://verifik.co/precios/). The documented catalog covers **240+** country endpoints across **51** countries.

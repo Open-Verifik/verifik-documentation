@@ -610,9 +610,12 @@ GET | /v2/ve/politically-exposed-persons | Venezuela — Politically Exposed Per
 GET | /v2/webhooks | List All Webhooks | Global | https://docs.verifik.co/resources/list-all-webhooks.md
 POST | /v2/webhooks | Create a Webhook | Global | https://docs.verifik.co/resources/create-a-webhook.md
 DELETE | /v2/webhooks/{id} | Delete a Webhook | Global | https://docs.verifik.co/resources/delete-a-webhook.md
+POST | /v2/webhooks/{id}/rotate-secret | Rotate Webhook Secret | Global | https://docs.verifik.co/resources/rotate-webhook-secret.md
 DELETE | /v2/webhooks/%7Bid%7D | Delete a Webhook | Global | https://docs.verifik.co/resources/delete-a-webhook.md
 GET | /v2/webhooks/%7Bid%7D | Retrieve a Webhook | Global | https://docs.verifik.co/resources/retrieve-a-webhook.md
 PUT | /v2/webhooks/%7Bid%7D | Update a Webhook | Global | https://docs.verifik.co/resources/update-a-webhook.md
+POST | /v2/webhooks/%7Bid%7D/rotate-secret | Rotate Webhook Secret | Global | https://docs.verifik.co/resources/rotate-webhook-secret.md
+POST | /v2/webhooks/test | Test a Webhook | Global | https://docs.verifik.co/resources/test-a-webhook.md
 GET | /v2/world-bank | World Bank Debarred Firms & Individuals | Global | https://docs.verifik.co/background-check/international/world-bank.md
 GET | /v2/world/lei | Global — Legal Entity Identifier (GLEIF LEI) | Global | https://docs.verifik.co/business-validation/world-gleif-lei.md
 GET | /v2/world/pep | Global — Politically Exposed Persons (PEP) | Global | https://docs.verifik.co/background-check/world-politically-exposed-persons.md

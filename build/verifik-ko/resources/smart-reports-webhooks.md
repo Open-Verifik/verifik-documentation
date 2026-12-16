@@ -48,7 +48,7 @@ SmartReports 및 SmartBatch는 Verifik의 공용 **Webhook** 및 **Smart Monitor
 
 - **성공 기준**: 엔드포인트는 **`5000 ms`** 이내에 HTTP **`2xx`** 응답을 반환해야 합니다. 즉시 `200 OK`를 반환하고 PDF 다운로드나 데이터베이스 쓰기는 백그라운드 워커로 오프로드하세요.
 - **재시도 일정**: 2xx가 아닌 응답, 타임아웃 또는 연결 오류 발생 시 Verifik은 가장 가까운 10분 경계로 반올림하여 **`[60, 60, 120, 120, 360, 720]`분**(1시간, 1시간, 2시간, 2시간, 6시간, 12시간) 간격의 백오프로 최대 **`6`회 재시도**를 예약합니다.
-- **선택적 실패/성공 알림 이메일**: 연결된 `Webhook` 레코드에 `notification.email`이 구성되어 있고 `notification.success` 또는 `notification.fail`이 활성화되어 있으면, Verifik은 **1차 시도** 시 Mailgun 알림을 보냅니다.
+- **선택적 실패/성공 알림 이메일**: 연결된 `Webhook` 레코드에 `notification.email`이 구성되어 있고 `notification.success` 또는 `notification.fail`이 활성화되어 있으면, Verifik은 **1차 시도** 시 이메일 알림을 보냅니다.
 
 ---
 
@@ -71,14 +71,16 @@ flowchart TD
 
 ### 이벤트 카탈로그
 
-| 이벤트 `type` | `object.event` | 발생 시점 | 주요 `object` 필드 |
-| --- | --- | --- | --- |
-| `smart_batch_report_generated` | `"report.generated"` | 리포트 PDF 렌더링 성공 시(`POST /v2/smart-reports/run`, `POST /v2/smart-reports/{id}/generate` 또는 비동기 배치 완료 시). | `reportId`, `batchId`, `templateId`, `status`, `rowIndex`, `pdfSize`, `pdfEngine`, `generationDurationMs`, `downloadUrl`, `htmlUrl`, `verificationScore`, `externalRefId`, `generatedAt` |
-| `smart_batch_report_generation_failed` | `"report.generation_failed"` | 리포트 PDF 렌더링 실패 시. | `reportId`, `batchId`, `templateId`, `status`, `error`, `externalRefId`, `failedAt` |
-| `smart_batch_report_sent` | `"report.sent"` | 리포트 PDF 이메일 전송 성공 시(`/run`의 `emailTo` 또는 `POST /v2/smart-reports/{id}/send-email`). | `reportId`, `batchId`, `templateId`, `status`, `recipients`, `subject`, `messageId`, `downloadUrl`, `htmlUrl`, `externalRefId`, `sentAt` |
-| `smart_batch_report_delivery_failed` | `"report.delivery_failed"` | 리포트 PDF 이메일 전송 실패 또는 반송 시. | `reportId`, `batchId`, `templateId`, `status`, `recipients`, `subject`, `messageId`, `error`, `downloadUrl`, `htmlUrl`, `externalRefId`, `sentAt` |
-| `smart_batch_batch_completed` | `"batch.completed"` | `SmartBatch`의 모든 행이 최종 상태(`completed` 또는 `failed`)에 도달한 경우. | `batchId`, `runId`, `status`, `creditsSpent`, `stats` |
-| `smart_batch_row_completed` | `"row.completed"` | 행별 배치 업데이트 흐름에서 최종 행이 아닌 행이 완료 상태(`completed`, `failed` 또는 `partial`)에 도달한 경우. | `batchId`, `rowIndex`, `status`, `results`, `errors` |
+아래의 `smart_batch_*` 이벤트를 클릭하여 전체 JSON 페이로드, 전달/재시도 계약, 필드 스키마 및 바로 사용할 수 있는 수신 핸들러 스니펫을 확인하세요:
+
+| 이벤트 유형 | 발생 시점 | 레퍼런스 (.md) |
+| --- | --- | --- |
+| `smart_batch_report_generated` | Fired when a SmartReport PDF finishes rendering (`status: "generated"`), providing download paths and optional `verificationScore`. | [smart_batch_report_generated](https://docs.verifik.co/verifik-ko/resources/webhooks/events/smart-batch-report-generated.md) |
+| `smart_batch_report_generation_failed` | Fired when SmartReport PDF rendering aborts (`status: "failed"`), including the failure reason in `object.error`. | [smart_batch_report_generation_failed](https://docs.verifik.co/verifik-ko/resources/webhooks/events/smart-batch-report-generation-failed.md) |
+| `smart_batch_report_sent` | Fired when email delivery of a generated SmartReport PDF succeeds (`status: "sent"`). | [smart_batch_report_sent](https://docs.verifik.co/verifik-ko/resources/webhooks/events/smart-batch-report-sent.md) |
+| `smart_batch_report_delivery_failed` | Fired when email delivery of a SmartReport PDF fails or bounces (`status: "failed"`). | [smart_batch_report_delivery_failed](https://docs.verifik.co/verifik-ko/resources/webhooks/events/smart-batch-report-delivery-failed.md) |
+| `smart_batch_batch_completed` | Fired once when all rows in a `SmartBatch` reach a terminal state (`completed` or `failed`), including aggregate row stats and credits spent. | [smart_batch_batch_completed](https://docs.verifik.co/verifik-ko/resources/webhooks/events/smart-batch-batch-completed.md) |
+| `smart_batch_row_completed` | Fired in row-by-row batch mode when an individual row reaches a terminal state (`completed`, `failed`, or `partial`). | [smart_batch_row_completed](https://docs.verifik.co/verifik-ko/resources/webhooks/events/smart-batch-row-completed.md) |
 
 ---
 
@@ -234,7 +236,7 @@ PDF 생성이 실패했을 때(`status: "failed"`) 발생합니다.
     "recipients": ["invalid@nonexistent-domain.test"],
     "subject": "SmartReport: Colombia Citizen Comprehensive — 2026-11-24",
     "messageId": null,
-    "error": "Mailgun 400: invalid recipient domain",
+    "error": "Email delivery error 400: invalid recipient domain",
     "downloadUrl": "/v2/smart-reports/6740a1b2c3d4e5f678901234/download",
     "htmlUrl": "/v2/smart-reports/6740a1b2c3d4e5f678901234/html",
     "externalRefId": "case-12345",

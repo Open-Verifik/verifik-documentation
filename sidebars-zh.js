@@ -1,6 +1,12 @@
 // @ts-check
 /** ZH docs; unified with sidebars.js (Biometrics & Liveness CRUD + developer hubs). */
 /** @type {import("@docusaurus/plugin-content-docs").SidebarsConfig} */
+import fs from "node:fs";
+
+const webhookEventsSidebar = JSON.parse(
+	fs.readFileSync(new URL("./src/data/webhook-events-sidebar.generated.json", import.meta.url), "utf8")
+);
+
 const sidebars = {
 	tutorialSidebar: [
 	{
@@ -3486,17 +3492,17 @@ const sidebars = {
 					{
 						"type": "doc",
 						"id": "resources/webhooks/webhook-integration",
-						"label": "Webhook Integration"
+						"label": "Webhook 集成"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/smart-enroll-kyc-webhooks",
-						"label": "Smart Enroll (KYC) webhooks"
+						"label": "Smart Enroll (KYC) Webhooks"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/smart-fleet-webhooks",
-						"label": "SmartFleet webhooks"
+						"label": "SmartFleet Webhooks"
 					},
 					{
 						"type": "doc",
@@ -3505,39 +3511,60 @@ const sidebars = {
 					},
 					{
 						"type": "doc",
+						"id": "resources/webhooks/reports-b2c-webhooks",
+						"label": "Reports B2C Webhooks"
+					},
+					{
+						"type": "doc",
 						"id": "resources/webhooks/supported-events",
-						"label": "Supported Events"
+						"label": "支持的事件"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/the-webhook-object",
-						"label": "The Webhook Object"
+						"label": "Webhook 对象"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/create-a-webhook",
-						"label": "Create a Webhook"
+						"label": "创建 Webhook"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/retrieve-a-webhook",
-						"label": "Retrieve a Webhook"
+						"label": "获取 Webhook"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/list-all-webhooks",
-						"label": "List All Webhooks"
+						"label": "列出所有 Webhooks"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/update-a-webhook",
-						"label": "Update a Webhook"
+						"label": "更新 Webhook"
 					},
 					{
 						"type": "doc",
 						"id": "resources/webhooks/delete-a-webhook",
-						"label": "Delete a Webhook"
-					}
+						"label": "删除 Webhook"
+					},
+					{
+						"type": "doc",
+						"id": "resources/webhooks/test-a-webhook",
+						"label": "测试 Webhook"
+					},
+					{
+						"type": "doc",
+						"id": "resources/webhooks/rotate-webhook-secret",
+						"label": "轮换 Webhook 密钥"
+					},
+					{
+						"type": "doc",
+						"id": "resources/webhooks/webhook-events",
+						"label": "Webhook 事件与重发"
+					},
+					webhookEventsSidebar.zh
 				]
 			},
 			{

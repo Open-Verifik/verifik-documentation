@@ -194,6 +194,6 @@ HumanAuthn introduces:
 - Offline verification
 - Unlinkable identities
 - ECDSA secp256k1 cryptography
-- SensePrint-based identity containers
+- HumanID / HumanData-based cryptographic identity containers
 
 This represents the next evolution of biometric identity — from stored templates to **human-conditioned cryptographic authentication**.

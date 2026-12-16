@@ -146,6 +146,20 @@ Requerido: No
 
 URL a la que redirigir al frente después de la validación.
 
+#### `documentLiveness`
+
+Tipo: string (reference id) | Object
+Requerido: No
+
+Referencia (u objeto resumen poblado) al registro [`DocumentLiveness`](/verifik-es/resources/el-objeto-vivacidad-documento) creado automáticamente durante el Paso 2 de SmartEnroll (`projectFlow.documents.documentLiveness.enabled`) o vinculado mediante una re-ejecución SmartScan (`POST /v2/document-liveness` con `documentValidationId`). Incluye `isLive`, `aggregatedScore`, probabilidades por pipeline, `decisionConfidence` y `forensicAnalysis` opcional.
+
+#### `manualReviewLog`
+
+Tipo: Array of Object
+Requerido: No
+
+Historial de auditoría de revisiones manuales de documento y nombre (`PUT /v2/document-validations/:id/manual-verification` y `PUT /v2/document-validations/:id/manual-name-review`), incluyendo revisor, `namesMatch`, `note` y `reviewedAt`.
+
 #### `createdAt`
 
 Tipo: Date
@@ -209,6 +223,13 @@ Fecha y hora en que la validación de documento se completó correctamente.
         "backImage": "base64_encoded_back_image",
         "selfieImage": "base64_encoded_selfie_image"
     },
+    "documentLiveness": {
+        "_id": "69001b0d3440483cbaae2d68",
+        "isLive": true,
+        "aggregatedScore": 0.8921,
+        "screenReplayScore": 0.9412
+    },
+    "manualReviewLog": [],
     "riskScore": 0.05,
     "age": "34",
     "backUrl": "https://example.com/back",

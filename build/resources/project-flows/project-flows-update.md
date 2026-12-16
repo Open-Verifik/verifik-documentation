@@ -38,8 +38,17 @@ Update the configuration of an existing project flow. This endpoint supports par
     "attemptLimit": 5,
     "criminalHistoryVerification": true,
     "verificationMethods": [
-      "SCAN_PROMPT"
+      "SCAN_AGENT"
     ],
+    "documentLiveness": {
+      "enabled": true,
+      "validateScreenReplay": true,
+      "validatePrintedCopy": true,
+      "validatePortraitSubstitution": true,
+      "validateDigitalManipulation": true,
+      "screenReplayCalibration": "REGULAR",
+      "includeForensicReport": true
+    },
     "documentTypes": [
       {
         "country": "United States",
@@ -51,6 +60,25 @@ Update the configuration of an existing project flow. This endpoint supports par
         ]
       }
     ]
+  },
+  "liveness": {
+    "attemptLimit": 3,
+    "minScore": 0.7,
+    "kycType": "standard"
+  },
+  "humanAuthn": {
+    "enabled": true,
+    "mode": "human_id",
+    "outputFormat": "qr_code",
+    "tolerance": "REGULAR",
+    "publicDataKeys": [
+      "documentType",
+      "country"
+    ],
+    "livenessAtCreation": true
+  },
+  "storage": {
+    "provider": "cloud"
   }
 }
 ```
@@ -174,7 +202,7 @@ Update the configuration of an existing project flow. This endpoint supports par
 ### Notes
 
 - **Partial Updates**: You can update any combination of fields. Only the fields you specify will be updated; others will remain unchanged.
-- **Updatable Fields**: `status`, `target`, `type`, `version`, `signUpForm`, `documents`, `liveness`, `steps`, `integrations`.
+- **Updatable Fields**: `status`, `target`, `type`, `version`, `signUpForm`, `documents` (including `documents.documentLiveness`), `liveness` (including `kycType`), `humanAuthn`, `storage` (`provider`: `"ipfs" | "cloud" | "none"`), `onboardingSettings`, `steps`, `integrations`.
 - **Document Configuration**: `verificationMethods` required when `steps.document` is not "skip". `attemptLimit` must be between 1 and 5.
 - **Liveness Configuration**: `minScore` must be between 0.52 and 0.9; `searchMinScore` between 0.7 and 0.95; `attemptLimit` between 1 and 5.
 - **Integration Configuration**: `apiUrl`, `apiTestType`, and `apiTestValue` required when `source` is "API".

@@ -14,6 +14,12 @@
 
  @type {import('@docusaurus/plugin-content-docs').SidebarsConfig}
  */
+import fs from "node:fs";
+
+const webhookEventsSidebar = JSON.parse(
+	fs.readFileSync(new URL("./src/data/webhook-events-sidebar.generated.json", import.meta.url), "utf8")
+);
+
 const sidebars = {
 	// Complete sidebar structure matching Verifik organization
 	tutorialSidebar: [
@@ -51,6 +57,11 @@ const sidebars = {
 			type: "doc",
 			id: "sdks/index",
 			label: "SDKs & Libraries",
+		},
+		{
+			type: "doc",
+			id: "plans-and-pricing/plans-and-pricing",
+			label: "Plans & Pricing",
 		},
 		{
 			type: "doc",
@@ -387,9 +398,9 @@ const sidebars = {
 					label: "Document Scanning & OCR",
 					collapsible: true,
 					items: [
-						"ocr-engines/scan-studio",
 						"ocr-engines/scan-agent",
 						"ocr-engines/scan-prompt",
+						"ocr-engines/scan-studio",
 						{
 							type: "category",
 							label: "Scan Prompt Templates (CRUD)",
@@ -2624,6 +2635,7 @@ const sidebars = {
 						"resources/webhooks/smart-enroll-kyc-webhooks",
 						"resources/webhooks/smart-fleet-webhooks",
 						"resources/webhooks/smart-reports-webhooks",
+						"resources/webhooks/reports-b2c-webhooks",
 						"resources/webhooks/supported-events",
 						"resources/webhooks/the-webhook-object",
 						"resources/webhooks/create-a-webhook",
@@ -2631,6 +2643,10 @@ const sidebars = {
 						"resources/webhooks/list-all-webhooks",
 						"resources/webhooks/update-a-webhook",
 						"resources/webhooks/delete-a-webhook",
+						"resources/webhooks/test-a-webhook",
+						"resources/webhooks/rotate-webhook-secret",
+						"resources/webhooks/webhook-events",
+						webhookEventsSidebar.en,
 					],
 				},
 				{

@@ -1,46 +1,44 @@
-# SmartFleet webhooks
+# SmartFleet Webhooks
 
-> Webhook event types and payload shape for SmartFleet vehicle monitoring alerts.
+> SmartFleet 车辆监控告警的 Webhook 事件类型与载荷结构说明。
 
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/smart-fleet-webhooks/
-### Overview
+### 概览
 
-SmartFleet delivers alert notifications over the same **Webhook** registry used by other Verifik products. When a watch rule includes the **webhook** channel, Verifik sends an HTTP callback with a typed `fleet_alert_*` event.
+SmartFleet 通过与其他 Verifik 产品共用的 **Webhook** 注册表发送告警通知。当监控规则启用了 **webhook** 通道时，Verifik 会发送带 `fleet_alert_*` 类型的 HTTP 回调。
 
-**Also available:** [Versión en español](/verifik-es/resources/smart-fleet-webhooks).
+> **INFO: 目标 URL 选择规则**
 
-> **INFO: How the target URL is chosen**
+1. 若监控规则配置了 **`webhookUrl`**，Verifik 会匹配对应的**启用状态**客户 Webhook（解析不到时回退至首个启用的 Webhook）。
+2. 否则默认使用客户首个启用的 Webhook 端点。
+3. 若无法解析到可用 Webhook，投递记录状态为 **`skipped`**，原因为 `no_webhook_configured`。
 
-1. If the watch rule has a **`webhookUrl`**, Verifik looks up an **active** client Webhook whose URL matches (or falls back to the first active webhook when resolving delivery).
-2. Otherwise the client's first active Webhook endpoint is used.
-3. If no webhook can be resolved, delivery is recorded as **`skipped`** with `no_webhook_configured`.
+请先在控制台 **Webhooks** 中注册端点，再在 SmartFleet 监控规则中勾选 webhook 通道。
 
-Register endpoints under **Webhooks** in the dashboard, then select the webhook channel on a SmartFleet watch rule.
-
-### Event type
+### 事件类型
 
 ```text
 fleet_alert_{alertType}
 ```
 
-Examples:
+点击下方任意 `fleet_alert_*` 事件，查看精确的 JSON 载荷、请求头、字段参考和接收端代码示例：
 
-| Event `type` | When it fires |
-| --- | --- |
-| `fleet_alert_soat_expiring` | SOAT enters the warning window |
-| `fleet_alert_soat_expired` | SOAT is past expiry |
-| `fleet_alert_rtm_expiring` | RTM enters the warning window |
-| `fleet_alert_rtm_expired` | RTM is past expiry |
-| `fleet_alert_new_comparendo` | New traffic ticket detected |
-| `fleet_alert_fine_amount_changed` | Ticket amount changed |
-| `fleet_alert_ownership_changed` | Ownership data changed |
-| `fleet_alert_new_claim` | New insurance claim detected |
-| `fleet_alert_check_failed` | A scheduled check failed |
-| `fleet_alert_custom` | Custom / unclassified alert |
+| 事件类型 | 触发时机 | 参考 (.md) |
+| --- | --- | --- |
+| `fleet_alert_soat_expiring` | Fired when a monitored vehicle's mandatory SOAT insurance enters the configured expiration warning window. | [fleet_alert_soat_expiring](https://docs.verifik.co/verifik-zh/resources/webhooks/events/fleet-alert-soat-expiring.md) |
+| `fleet_alert_soat_expired` | Fired when a monitored vehicle's SOAT policy is past its expiration date. | [fleet_alert_soat_expired](https://docs.verifik.co/verifik-zh/resources/webhooks/events/fleet-alert-soat-expired.md) |
+| `fleet_alert_rtm_expiring` | Fired when a vehicle's technical-mechanical inspection (RTM) enters the configured warning window. | [fleet_alert_rtm_expiring](https://docs.verifik.co/verifik-zh/resources/webhooks/events/fleet-alert-rtm-expiring.md) |
+| `fleet_alert_rtm_expired` | Fired when a monitored vehicle's technical-mechanical inspection (RTM) is past expiry. | [fleet_alert_rtm_expired](https://docs.verifik.co/verifik-zh/resources/webhooks/events/fleet-alert-rtm-expired.md) |
+| `fleet_alert_new_comparendo` | Fired when a new traffic fine / comparendo is detected for a monitored plate or driver. | [fleet_alert_new_comparendo](https://docs.verifik.co/verifik-zh/resources/webhooks/events/fleet-alert-new-comparendo.md) |
+| `fleet_alert_fine_amount_changed` | Fired when the balance or penalty amount on an existing traffic ticket changes (e.g. accrued interest or partial settlement). | [fleet_alert_fine_amount_changed](https://docs.verifik.co/verifik-zh/resources/webhooks/events/fleet-alert-fine-amount-changed.md) |
+| `fleet_alert_ownership_changed` | Fired when the official vehicle registry reports a change in registered ownership for a monitored asset. | [fleet_alert_ownership_changed](https://docs.verifik.co/verifik-zh/resources/webhooks/events/fleet-alert-ownership-changed.md) |
+| `fleet_alert_new_claim` | Fired when a new vehicle accident or insurance claim record appears for a monitored plate. | [fleet_alert_new_claim](https://docs.verifik.co/verifik-zh/resources/webhooks/events/fleet-alert-new-claim.md) |
+| `fleet_alert_check_failed` | Fired when a scheduled SmartFleet official-source check could not complete after automated retries. | [fleet_alert_check_failed](https://docs.verifik.co/verifik-zh/resources/webhooks/events/fleet-alert-check-failed.md) |
+| `fleet_alert_custom` | Fired when a custom or unclassified SmartFleet watch rule condition evaluates to true. | [fleet_alert_custom](https://docs.verifik.co/verifik-zh/resources/webhooks/events/fleet-alert-custom.md) |
 
-### Payload shape
+### 载荷结构
 
-Deliveries use the product webhook envelope. The event body includes:
+投递采用产品级 Webhook 信封，事件主体包含：
 
 ```json
 {
@@ -64,14 +62,14 @@ Deliveries use the product webhook envelope. The event body includes:
 }
 ```
 
-Exact top-level wrapping follows the shared Webhook Events delivery format used by other Verifik products (`type` + entity body). Treat new optional fields as additive.
+顶层结构遵循 Verifik 通用的 Webhook Events 投递格式（`type` + `object`）。请将新增的可选字段视为向后兼容的增量字段。
 
-### Channels and delivery status
+### 通知通道与投递状态
 
-Each alert stores per-channel outcomes (`email`, `webhook`, `inApp`) with status `pending` | `sent` | `failed` | `skipped`. In Smart-Agent you can see these on the fleet **Alerts** list and on each **vehicle detail → Alerts** tab.
+每条告警按通道（`email`、`webhook`、`inApp`）记录状态：`pending` | `sent` | `failed` | `skipped`。您可以在车队 **Alerts** 列表及各车辆详情的 **Alerts** 选项卡中查看。
 
-### Related
+### 相关文档
 
-- [Webhook integration](/resources/webhook-integration)
-- [Create a webhook](/resources/create-a-webhook)
-- [Supported events](/resources/supported-events)
+- [Webhook 集成](/verifik-zh/resources/webhook-integration)
+- [创建 Webhook](/verifik-zh/resources/create-a-webhook)
+- [支持的事件](/verifik-zh/resources/supported-events)

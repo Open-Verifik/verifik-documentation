@@ -1,0 +1,119 @@
+---
+id: probar-un-webhook
+title: Probar un Webhook
+description: Envía un payload de prueba en vivo a una URL de webhook (opcionalmente firmado con el secreto whsec_ de un webhook existente) e inspecciona latencia, código HTTP y encabezados.
+slug: /resources/probar-un-webhook
+hide_table_of_contents: true
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Probar un Webhook
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/webhooks/test"
+	title="Probar un Webhook"
+	summary="Envía un evento de prueba síncrono a tu URL de webhook y devuelve el código de estado HTTP, la latencia y el diagnóstico de entrega. Incluye webhookId para firmar el payload de prueba con el secreto whsec_ real de ese webhook y validar tu verificación HMAC de extremo a extremo."
+	headers={[
+		{
+			"name": "Content-Type",
+			"value": "application/json",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": ""
+		}
+	]}
+	bodyParams={[
+		{
+			"name": "url",
+			"type": "string",
+			"required": true,
+			"description": "URL HTTPS destino que recibirá la solicitud POST de prueba.",
+			"example": "https://your-app.example.com/webhooks/verifik"
+		},
+		{
+			"name": "webhookId",
+			"type": "string",
+			"required": false,
+			"description": "ID opcional de un webhook existente en tu cuenta. Si se proporciona, Verifik firma la prueba con su secreto activo whsec_ e incluye todos los encabezados X-Verifik-*.",
+			"example": "66df272bf82f3bfab17dea9b"
+		},
+		{
+			"name": "type",
+			"type": "string",
+			"required": false,
+			"description": "Tipo de evento de muestra a simular: health_check (predeterminado), onboarding_app_registration_completed, onboarding_document_liveness_failed, document_liveness_completed, smart_batch_batch_completed, fleet_alert.",
+			"example": "onboarding_document_liveness_failed"
+		}
+	]}
+	sampleBody={{
+		"url": "https://your-app.example.com/webhooks/verifik",
+		"webhookId": "66df272bf82f3bfab17dea9b",
+		"type": "onboarding_document_liveness_failed"
+	}}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200 OK",
+			"body": {
+				"data": {
+					"success": true,
+					"statusCode": 200,
+					"latencyMs": 142,
+					"signed": true,
+					"type": "onboarding_document_liveness_failed",
+					"headersSent": [
+						"Content-Type",
+						"User-Agent",
+						"X-Verifik-Event",
+						"X-Verifik-Event-Id",
+						"X-Verifik-Timestamp",
+						"X-Verifik-Attempt",
+						"X-Verifik-Signature"
+					]
+				}
+			}
+		},
+		{
+			"status": 400,
+			"id": "400-1",
+			"label": "400 Bad Request",
+			"body": {
+				"code": "InvalidParameter",
+				"message": "url must be a valid public HTTPS endpoint"
+			}
+		}
+	]}
+/>
+
+## Tipos de Eventos de Muestra
+
+| Valor de `type` | Qué simula |
+| --- | --- |
+| `health_check` *(predeterminado)* | Payload ligero de conectividad y validación de firma |
+| `onboarding_app_registration_completed` | Registro SmartEnroll completado con metadatos de ejemplo `zelfKey` (HumanID) |
+| `onboarding_document_liveness_failed` | Rechazo de Vivacidad de Documentos en Paso 2 de SmartEnroll (`isLive: false`) con resumen forense |
+| `document_liveness_completed` | Evento independiente / SmartScan de Vivacidad de Documentos completada |
+| `smart_batch_batch_completed` | Resumen de lote SmartBatch / SmartReports completado |
+| `fleet_alert` | Alerta de monitoreo SmartFleet |
+
+<details>
+<summary>Referencia Markdown en Texto Plano</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/webhooks/test
+```
+
+- Parámetros de cuerpo: `url` (requerido), `webhookId` (opcional), `type` (opcional)
+
+</details>

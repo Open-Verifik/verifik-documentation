@@ -1,22 +1,21 @@
 ---
 id: supported-events
-title: Supported Events
-description: Webhook events reference with lifecycle timeline, tables, and HTTP payload shape for Verifik integrations.
+title: "Événements pris en charge"
+description: "Référence des événements webhook avec chronologie du cycle de vie, explorateur interactif et format de payload HTTP pour les intégrations Verifik."
 slug: /resources/supported-events
 ---
 
 import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
+import { WebhookEventTable } from "@site/src/components/WebhookEventExplorer";
 
-### Overview
+### Vue d'ensemble
 
-This page lists webhook **event suffixes** Verifik can emit. Your HTTP listener receives a **`type`** built as **`${projectFlow.type}_${suffix}`** (for Smart Enroll flows, `projectFlow.type` is usually `onboarding`, so you see `onboarding_email_validation_created`, not only `email_validation_created`).
+Cette page répertorie les **événements webhook** que Verifik peut émettre. Pour les flux ProjectFlow, votre récepteur HTTP reçoit un **`type`** construit sous la forme **`${projectFlow.type}_${suffix}`** (pour Smart Enroll, `projectFlow.type` vaut généralement `onboarding`, vous recevez donc `onboarding_email_validation_created`).
 
-**Spanish:** [Eventos soportados](/verifik-es/resources/eventos-soportados).
+:::info Corps de la requête HTTP
 
-:::info HTTP request body
-
-Every delivery is an HTTP **POST** to your ProjectFlow webhook URL with JSON:
+Chaque livraison Plateforme Core est un HTTP **POST** vers l'URL de votre webhook au format JSON :
 
 ```json
 {
@@ -25,22 +24,23 @@ Every delivery is an HTTP **POST** to your ProjectFlow webhook URL with JSON:
 }
 ```
 
-- **`type`** — Full string: **`${projectFlow.type}_${suffix}`**. Match on this value in your code.
-- **`object`** — Primary entity snapshot (IDs and fields). **OTP values are stripped** before send.
+- **`type`** — Chaîne complète : **`${projectFlow.type}_${suffix}`** pour les événements liés à un flux, ou nom exact du produit pour les événements autonomes (`document_liveness_completed`, `document_liveness_failed`, `fleet_alert_*`, `smart_batch_*`).
+- **`object`** — Instantané de l'entité principale. **Les codes OTP sont supprimés** avant l'envoi.
+- **En-têtes** — Chaque livraison inclut `X-Verifik-Event`, `X-Verifik-Event-Id`, `X-Verifik-Timestamp`, `X-Verifik-Attempt` et (pour les webhooks dotés d'un secret) `X-Verifik-Signature`.
 
-Nothing is queued if the flow has **no** webhook or the code path does not attach one.
-
-:::
-
-:::tip Quick rule
-
-Tables below show the **`suffix`** only. Your logs will show the **prefixed** `type` (e.g. `onboarding_…` or `login_…`).
+Aucune livraison n'est mise en file si le flux n'a **aucun** webhook, si le webhook est inactif ou si son filtre d'abonnement `events` exclut le type d'événement.
 
 :::
 
-### Typical onboarding timeline
+:::tip Règle rapide
 
-Order varies by project (optional steps, skip KYC, gateways). This diagram shows a **common** happy path and where major events appear. Parallel steps (email vs phone) are simplified.
+Les événements liés à un flux reçoivent le préfixe du `projectFlow.type` (ex. `onboarding_…` ou `login_…`). Filtrez toujours sur le `type` complet.
+
+:::
+
+### Chronologie d'onboarding typique
+
+L'ordre varie selon le projet (étapes facultatives, skip KYC, passerelles). Ce diagramme illustre un **parcours nominal habituel** et les événements majeurs.
 
 ```mermaid
 flowchart TD
@@ -48,6 +48,7 @@ flowchart TD
     syncForm -->|"app_registration_sync_sign_up_form"| emailPhone["Email + phone OTP"]
     emailPhone -->|"email_validation_* / phone_validation_*"| syncMore["sync: instructions / document / liveness"]
     syncMore -->|"app_registration_sync_*"| doc["Document validation"]
+    doc -->|"document_liveness_failed"| dlFail["409 Document Liveness Failed"]
     doc -->|"document_validation_created"| lookup["Source lookup"]
     lookup -->|"document_validation_source_lookup"| live["Liveness / biometric"]
     live -->|"biometric_validation_validated"| face["Face compare optional"]
@@ -59,108 +60,46 @@ flowchart TD
     skipPath["skipKYC allowed"] -->|"app_registration_completed_without_kyc"| done
 ```
 
-:::warning Manual verification vs completed
+:::warning Révision manuelle vs. complété
 
-If the registration or document is in **`NEEDS_MANUAL_VERIFICATION`**, **`sync`** with `step: "end"` may emit **`app_registration_needs_manual_verification`** instead of **`app_registration_completed`** until blockers are cleared. A second **`completed`** event can arrive later after resolution and another **`sync`** (or **`adminOverride`**). Real delivery order over the network can differ by milliseconds.
+Si l'inscription ou le document est en **`NEEDS_MANUAL_VERIFICATION`**, **`sync`** avec `step: "end"` peut émettre **`app_registration_needs_manual_verification`** au lieu de **`app_registration_completed`** tant que les blocages ne sont pas levés. Un événement **`completed`** peut arriver ultérieurement après résolution.
 
 :::
 
 ---
 
-### Reference tables (by lifecycle order)
+### Catalogue interactif des événements (tous les pipelines)
 
-#### 1. App registration (`app_registration_*`)
+Recherchez et filtrez chaque événement webhook Verifik documenté sur **Plateforme Core (`/v2/webhooks`)**, **SmartAccess Auth (`/v3/auth/webhooks`)** et **Reports B2C (`/v3/reports-b2c/webhooks`)** par nom d'événement, suffixe, description ou chemin de champ. Cliquez sur une ligne pour ouvrir l'inspecteur interactif ou accéder à sa page de référence dédiée.
 
-| Event suffix | When it fires | Main `object` entity | Notes |
-| --- | --- | --- | --- |
-| `app_registration_created` | New registration after insert / init | `appRegistration` | Includes `projectFlow` context when populated |
-| `app_registration_sync_<step>` | **`sync`** while status stays **`ONGOING`** | `appRegistration` | `<step>` is snake_case: e.g. `sign_up_form`, `instructions`, `document`, `liveness`, `skip_kyc` |
-| `app_registration_completed` | **`sync`** `end` (or staff path) when requirements pass and status becomes **`COMPLETED`** | `appRegistration` | |
-| `app_registration_needs_manual_verification` | **`sync`** `end` (or rules) when blocked by manual review / completeness | `appRegistration` | |
-| `app_registration_completed_without_kyc` | **`skipKYC`** when flow allows skip and status **`COMPLETED_WITHOUT_KYC`** | `appRegistration` | |
-| `app_registration_failed` | **`sync`** `end` with request **`FAILED`** when completeness allows that outcome | `appRegistration` | |
-| `app_registration_person_already_set` | Liveness/person attach when person already linked | `appRegistration` | Error shape: `error`, `statusCode`, `message` |
-
-#### 2. Email validation (`email_validation_*`)
-
-| Event suffix | When it fires | Main `object` entity | Notes |
-| --- | --- | --- | --- |
-| `email_validation_created` | First OTP email sent | `emailValidation` | |
-| `email_validation_resend` | Resend OTP while prior send still valid | `emailValidation` | Second send for same pending validation |
-| `email_validation_validated` | Correct OTP (or valid demo OTP on demo projects) | `emailValidation` | |
-| `email_validation_failed` | Status moves to failed | `emailValidation` | Part of `email_validation_{status}` pattern |
-| `email_validation_otp_incorect` | Wrong OTP submitted | `emailValidation` | Spelling **`incorect`** matches API |
-| `email_validation_expired` | Session expired (~10 min) | `emailValidation` | |
-
-#### 3. Phone validation (`phone_validation_*`)
-
-| Event suffix | When it fires | Main `object` entity | Notes |
-| --- | --- | --- | --- |
-| `phone_validation_created` | First OTP message sent (SMS/WhatsApp) | `phoneValidation` | |
-| `phone_validation_resend` | Resend OTP for same pending validation | `phoneValidation` | Cooldown may apply; **`force`** can bypass in API |
-| `phone_validation_validated` | Correct OTP | `phoneValidation` | |
-| `phone_validation_failed` | Status moves to failed | `phoneValidation` | Part of `phone_validation_{status}` pattern |
-| `phone_validation_otp_incorect` | Wrong OTP | `phoneValidation` | |
-| `phone_validation_expired` | Session expired | `phoneValidation` | |
-
-#### 4. Document validation (`document_validation_*`)
-
-| Event suffix | When it fires | Main `object` entity | Notes |
-| --- | --- | --- | --- |
-| `document_validation_created` | New document validation started | `documentValidation` | Often includes `appRegistration`, `email`, `phone` |
-| `document_validation_source_lookup` | Government / data source lookup finished | `documentValidation` | |
-| `document_validation_data_source_error` | Source returned invalid/empty or name mismatch | `documentValidation` | May include `isSupported`, `infoValidationSupportedReason`, `notSupportedData` |
-| `document_validation_manual_verification_required` | Document moved to manual review | `documentValidation` | Linked app registration may become **`NEEDS_MANUAL_VERIFICATION`** |
-
-#### 5. Biometric validation (`biometric_validation_*` and related)
-
-| Event suffix | When it fires | Main `object` entity | Notes |
-| --- | --- | --- | --- |
-| `biometric_validation_new` | Status **`new`** | `biometricValidation` | Dynamic: `biometric_validation_{status}` |
-| `biometric_validation_validated` | Status **`validated`** | `biometricValidation` | |
-| `biometric_validation_failed` | Status **`failed`** | `biometricValidation` | |
-| `biometric_validation_created_person` | Person created from biometric flow | `biometricValidation` | |
-| `biometric_validation_liveness_failed` | Liveness step failed explicitly | `biometricValidation` | |
-| `biometrics_liveness_score_not_acceptable` | Liveness score below project threshold | `biometricValidation` | Payload may include `projectFlow` |
-
-#### 6. Face verification (`face_verification_*`)
-
-| Event suffix | When it fires | Main `object` entity | Notes |
-| --- | --- | --- | --- |
-| `face_verification_compare` | Face compare finished (e.g. selfie vs document) | `appRegistration` | Includes **`compareResult`** |
-
-#### 7. Information validation (`information_validation_*`)
-
-| Event suffix | When it fires | Main `object` entity | Notes |
-| --- | --- | --- | --- |
-| `information_validation_background_check` | Background / criminal checks completed | `informationValidation` | |
-| `information_validation_updated` | Data synced from document-driven flows | `informationValidation` | Emission depends on webhook context on document/flow |
+<WebhookEventTable searchable={true} locale="fr" />
 
 ---
 
-### Full `type` examples
+### Exemples de `type` complet
 
 <Tabs>
   <TabItem value="onboarding" label="Onboarding (Smart Enroll)" default>
 
-| Suffix (from tables) | Example full `type` |
+| Suffixe | Exemple de `type` complet |
 | --- | --- |
 | `email_validation_created` | `onboarding_email_validation_created` |
 | `app_registration_sync_sign_up_form` | `onboarding_app_registration_sync_sign_up_form` |
 | `app_registration_completed` | `onboarding_app_registration_completed` |
 
   </TabItem>
-  <TabItem value="login" label="Login flows">
+  <TabItem value="login" label="Flux de connexion (Login)">
 
-If `projectFlow.type` is **`login`**, the same suffix becomes e.g. `login_email_validation_created`.
+Si `projectFlow.type` vaut **`login`**, le même suffixe devient par exemple `login_email_validation_created`.
 
   </TabItem>
 </Tabs>
 
-### Related pages
+### Pages associées
 
-- [Smart Enroll (KYC) webhooks](/resources/smart-enroll-kyc-webhooks) — narrative timeline and manual vs completed behavior
-- [SmartFleet webhooks](/resources/smart-fleet-webhooks) — `fleet_alert_*` monitoring events (product webhooks, not project-flow prefixed)
-- [SmartReports webhooks](/resources/smart-reports-webhooks) — `smart_batch_*` report generation, delivery, row, and batch completion events
-- [Webhook integration](/resources/webhook-integration) — sample receiver server
-- [Webhooks overview](/resources/webhooks)
+- [Webhooks Smart Enroll (KYC)](/verifik-fr/resources/smart-enroll-kyc-webhooks) — chronologie détaillée et comportement manuel vs. complété
+- [Webhooks SmartFleet](/verifik-fr/resources/smart-fleet-webhooks) — événements de surveillance `fleet_alert_*`
+- [Webhooks SmartReports](/verifik-fr/resources/smart-reports-webhooks) — événements de génération, livraison et lot `smart_batch_*`
+- [Webhooks Reports B2C](/verifik-fr/resources/reports-b2c-webhooks) — événements de commandes et packs `/v3/reports-b2c/webhooks`
+- [Intégration Webhook](/verifik-fr/resources/webhook-integration) — exemple de serveur récepteur
+- [Vue d'ensemble des Webhooks](/verifik-fr/resources/webhooks)

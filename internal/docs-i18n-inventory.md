@@ -1,11 +1,11 @@
 # Docs i18n — canonical endpoint inventory
 
-Generated: 2026-12-11T16:03:54.694Z
+Generated: 2026-12-16T21:03:58.014Z
 
-- **Files scanned:** 823
-- **Unique endpoint URLs:** 529
+- **Files scanned:** 911
+- **Unique endpoint URLs:** 531
 - **Duplicate URL groups (SEO / aliases):** 59
-- **Docs without `### Endpoint` block:** 215
+- **Docs without `### Endpoint` block:** 301
 
 ## Summary by priority (canonical primary path only)
 
@@ -13,7 +13,7 @@ Generated: 2026-12-11T16:03:54.694Z
 | --- | ---: | --- |
 | P0 | 27 | vehicle-validation/colombia |
 | P1 | 30 | vehicle-validation (other countries) |
-| P2 | 472 | identity, biometrics, resources, etc. |
+| P2 | 474 | identity, biometrics, resources, etc. |
 
 ## Duplicate URLs (keep one canonical; others are usually SEO)
 
@@ -729,6 +729,8 @@ Generated: 2026-12-11T16:03:54.694Z
 | P2 | `v2/ve/politically-exposed-persons` | `background-check/venezuela-politically-exposed-persons.mdx` |
 | P2 | `v2/webhooks` | `resources/webhooks/create-a-webhook.mdx` |
 | P2 | `v2/webhooks/{id}` | `resources/webhooks/delete-a-webhook.mdx` |
+| P2 | `v2/webhooks/{id}/rotate-secret` | `resources/webhooks/rotate-webhook-secret.mdx` |
+| P2 | `v2/webhooks/test` | `resources/webhooks/test-a-webhook.mdx` |
 | P2 | `v2/world-bank` | `background-check/international/world-bank.mdx` |
 | P2 | `v2/world/lei` | `business-validation/world-gleif-lei.mdx` |
 | P2 | `v2/world/pep` | `background-check/world-politically-exposed-persons.mdx` |
@@ -869,6 +871,7 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `london-stock-exchange-integration/venezuela.mdx`
 - `military.mdx`
 - `phone-validations/sms-and-whatsapp-prices.mdx`
+- `plans-and-pricing/plans-and-pricing.mdx`
 - `quickstart.mdx`
 - `reference/endpoint-doc-index.md`
 - `resources/app-features/app-features.mdx`
@@ -901,7 +904,6 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `resources/persons/update-a-project.mdx`
 - `resources/phone-validations/phone-validations.mdx`
 - `resources/phone-validations/the-phone-validation-object.mdx`
-- `resources/project-flows-flujos-de-proyecto/the-projectflow-object-objetos-de-flujo-de-proyecto.mdx`
 - `resources/project-flows/project-flows.mdx`
 - `resources/project-flows/the-project-flow-object.mdx`
 - `resources/projects/projects.mdx`
@@ -909,11 +911,97 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `resources/support-tickets/sla-ans-policy.mdx`
 - `resources/support-tickets/support-tickets.mdx`
 - `resources/support-tickets/the-support-ticket-object.mdx`
+- `resources/webhooks/events/auth-account-locked.mdx`
+- `resources/webhooks/events/auth-login-succeeded.mdx`
+- `resources/webhooks/events/auth-mfa-enrolled.mdx`
+- `resources/webhooks/events/auth-mfa-reset.mdx`
+- `resources/webhooks/events/auth-new-device.mdx`
+- `resources/webhooks/events/auth-passkey-registered.mdx`
+- `resources/webhooks/events/auth-passkey-revoked.mdx`
+- `resources/webhooks/events/auth-session-revoked.mdx`
+- `resources/webhooks/events/auth-step-up-completed.mdx`
+- `resources/webhooks/events/auth-user-blocked.mdx`
+- `resources/webhooks/events/auth-user-erased.mdx`
+- `resources/webhooks/events/auth-user-unblocked.mdx`
+- `resources/webhooks/events/auth-webhook-test.mdx`
+- `resources/webhooks/events/document-liveness-completed.mdx`
+- `resources/webhooks/events/document-liveness-failed.mdx`
+- `resources/webhooks/events/fleet-alert-check-failed.mdx`
+- `resources/webhooks/events/fleet-alert-custom.mdx`
+- `resources/webhooks/events/fleet-alert-fine-amount-changed.mdx`
+- `resources/webhooks/events/fleet-alert-new-claim.mdx`
+- `resources/webhooks/events/fleet-alert-new-comparendo.mdx`
+- `resources/webhooks/events/fleet-alert-ownership-changed.mdx`
+- `resources/webhooks/events/fleet-alert-rtm-expired.mdx`
+- `resources/webhooks/events/fleet-alert-rtm-expiring.mdx`
+- `resources/webhooks/events/fleet-alert-soat-expired.mdx`
+- `resources/webhooks/events/fleet-alert-soat-expiring.mdx`
+- `resources/webhooks/events/onboarding-app-registration-completed-without-kyc.mdx`
+- `resources/webhooks/events/onboarding-app-registration-completed.mdx`
+- `resources/webhooks/events/onboarding-app-registration-created.mdx`
+- `resources/webhooks/events/onboarding-app-registration-failed.mdx`
+- `resources/webhooks/events/onboarding-app-registration-needs-manual-verification.mdx`
+- `resources/webhooks/events/onboarding-app-registration-person-already-set.mdx`
+- `resources/webhooks/events/onboarding-app-registration-sync-document.mdx`
+- `resources/webhooks/events/onboarding-app-registration-sync-instructions.mdx`
+- `resources/webhooks/events/onboarding-app-registration-sync-liveness.mdx`
+- `resources/webhooks/events/onboarding-app-registration-sync-sign-up-form.mdx`
+- `resources/webhooks/events/onboarding-biometric-validation-created-person.mdx`
+- `resources/webhooks/events/onboarding-biometric-validation-failed.mdx`
+- `resources/webhooks/events/onboarding-biometric-validation-liveness-failed.mdx`
+- `resources/webhooks/events/onboarding-biometric-validation-new.mdx`
+- `resources/webhooks/events/onboarding-biometric-validation-validated.mdx`
+- `resources/webhooks/events/onboarding-biometrics-liveness-score-not-acceptable.mdx`
+- `resources/webhooks/events/onboarding-document-liveness-failed.mdx`
+- `resources/webhooks/events/onboarding-document-validation-created.mdx`
+- `resources/webhooks/events/onboarding-document-validation-data-source-error.mdx`
+- `resources/webhooks/events/onboarding-document-validation-manual-name-reviewed.mdx`
+- `resources/webhooks/events/onboarding-document-validation-manual-verification-required.mdx`
+- `resources/webhooks/events/onboarding-document-validation-source-lookup.mdx`
+- `resources/webhooks/events/onboarding-email-validation-created.mdx`
+- `resources/webhooks/events/onboarding-email-validation-expired.mdx`
+- `resources/webhooks/events/onboarding-email-validation-failed.mdx`
+- `resources/webhooks/events/onboarding-email-validation-otp-incorect.mdx`
+- `resources/webhooks/events/onboarding-email-validation-resend.mdx`
+- `resources/webhooks/events/onboarding-email-validation-validated.mdx`
+- `resources/webhooks/events/onboarding-face-verification-compare.mdx`
+- `resources/webhooks/events/onboarding-information-validation-background-check.mdx`
+- `resources/webhooks/events/onboarding-information-validation-updated.mdx`
+- `resources/webhooks/events/onboarding-phone-validation-created.mdx`
+- `resources/webhooks/events/onboarding-phone-validation-expired.mdx`
+- `resources/webhooks/events/onboarding-phone-validation-failed.mdx`
+- `resources/webhooks/events/onboarding-phone-validation-otp-incorect.mdx`
+- `resources/webhooks/events/onboarding-phone-validation-resend.mdx`
+- `resources/webhooks/events/onboarding-phone-validation-validated.mdx`
+- `resources/webhooks/events/onboarding-verification-session-updated.mdx`
+- `resources/webhooks/events/reports-b2c-order-completed.mdx`
+- `resources/webhooks/events/reports-b2c-order-created.mdx`
+- `resources/webhooks/events/reports-b2c-order-expired.mdx`
+- `resources/webhooks/events/reports-b2c-order-failed.mdx`
+- `resources/webhooks/events/reports-b2c-order-paid.mdx`
+- `resources/webhooks/events/reports-b2c-order-partial.mdx`
+- `resources/webhooks/events/reports-b2c-order-pdf-exported.mdx`
+- `resources/webhooks/events/reports-b2c-order-refunded.mdx`
+- `resources/webhooks/events/reports-b2c-order-running.mdx`
+- `resources/webhooks/events/reports-b2c-order-share-link-created.mdx`
+- `resources/webhooks/events/reports-b2c-order-share-link-revoked.mdx`
+- `resources/webhooks/events/reports-b2c-order-updated.mdx`
+- `resources/webhooks/events/reports-b2c-pack-order-expired.mdx`
+- `resources/webhooks/events/reports-b2c-pack-order-paid.mdx`
+- `resources/webhooks/events/reports-b2c-webhook-test.mdx`
+- `resources/webhooks/events/smart-batch-batch-completed.mdx`
+- `resources/webhooks/events/smart-batch-report-delivery-failed.mdx`
+- `resources/webhooks/events/smart-batch-report-generated.mdx`
+- `resources/webhooks/events/smart-batch-report-generation-failed.mdx`
+- `resources/webhooks/events/smart-batch-report-sent.mdx`
+- `resources/webhooks/events/smart-batch-row-completed.mdx`
+- `resources/webhooks/reports-b2c-webhooks.mdx`
 - `resources/webhooks/smart-enroll-kyc-webhooks.mdx`
 - `resources/webhooks/smart-fleet-webhooks.mdx`
 - `resources/webhooks/smart-reports-webhooks.mdx`
 - `resources/webhooks/supported-events.mdx`
 - `resources/webhooks/the-webhook-object.mdx`
+- `resources/webhooks/webhook-events.mdx`
 - `resources/webhooks/webhook-integration.mdx`
 - `resources/webhooks/webhooks.mdx`
 - `roadmap/q1-2025.md`

@@ -1,0 +1,237 @@
+---
+id: auth-account-locked
+title: "auth.account_locked — SmartAccess: Cuenta Bloqueada Temporalmente"
+sidebar_label: "auth.account_locked"
+description: "Se dispara cuando el Escudo de Riesgo de SmartAccess o múltiples intentos OTP fallidos bloquean temporalmente una cuenta."
+slug: /resources/webhooks/eventos/auth-account-locked
+keywords:
+  - "webhook"
+  - "auth.account_locked"
+  - "smart_access_v3"
+  - "smart_access"
+  - "id"
+  - "type"
+  - "created"
+  - "projectId"
+  - "projectFlowId"
+  - "authUserId"
+---
+
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+import { WebhookEventPageHeader } from "@site/src/components/WebhookEventExplorer";
+
+<WebhookEventPageHeader eventId="auth-account-locked" locale="es" />
+
+Se dispara cuando el Escudo de Riesgo de SmartAccess o múltiples intentos OTP fallidos bloquean temporalmente una cuenta.
+
+## Por qué y cuándo se dispara
+
+- Se dispara automáticamente por protección contra fuerza bruta, umbrales de fallo OTP o defensas de Modo Ataque.
+
+### Casos borde y notas operativas
+
+- Distinto del bloqueo manual por operador (`auth.user.blocked`) — el bloqueo temporal expira automáticamente en `data.lockedUntil`.
+
+## Ciclo de vida del evento
+
+**Posibles eventos siguientes:**
+
+- [`auth.user.unblocked`](/verifik-es/resources/webhooks/eventos/auth-user-unblocked) — SmartAccess: Usuario Auth Desbloqueado
+- [`auth.login.succeeded`](/verifik-es/resources/webhooks/eventos/auth-login-succeeded) — SmartAccess: Inicio de Sesión Exitoso
+
+## Contrato de entrega, firma y reintentos
+
+| Propiedad | Especificación |
+| --- | --- |
+| Pipeline | [SmartAccess Auth (/v3/auth/webhooks)](/verifik-es/acceso/usuarios-sesiones-webhooks) |
+| Dominio | SmartAccess Auth y Sesiones |
+| Método HTTP y sobre | `POST` · `{ id, type, created, projectId, projectFlowId, data }` |
+| Prefijo por flujo | No (nombre exacto de producto) |
+| Firma de seguridad | HMAC-SHA256 mediante X-Verifik-Signature: t=&lt;unix&gt;,v1=&lt;hex&gt; sobre `<timestamp>.<rawBody>` usando el secreto whsec_ del ProjectFlow (tolerancia de 300s). |
+| Clave de idempotencia | `X-Verifik-Delivery` |
+| Política de reintentos | Entrega asíncrona gestionada con timeout de 5000 ms, protección SSRF y bitácora de entregas en WebhookEvents. |
+| Timeout predeterminado | `5000 ms` |
+| Evento terminal | No |
+| Purga efímera de retención | No |
+| Campos redactados | `otp`, `secret` |
+| Patrones de suscripción (`events`) | `auth.account_locked` |
+
+## Encabezados HTTP de ejemplo
+
+```http
+Content-Type: application/json
+X-Verifik-Event: auth.account_locked
+X-Verifik-Delivery: evt_4f9b0c2e8a1d7c6b5e4a3f21
+X-Verifik-Timestamp: 1797445800
+X-Verifik-Signature: t=1797445800,v1=4c92a7b1e3d80f6c5a2b4e7d9f1a3c5e7b9d1f3a5c7e9b1d3f5a7c9e1b3d5f7a
+```
+
+## Payload JSON de ejemplo
+
+```json
+{
+  "id": "evt_4f9b0c2e8a1d7c6b5e4a3f21",
+  "type": "auth.account_locked",
+  "created": 1797445800,
+  "projectId": "6af1feefe1a9fe457c28a0d9",
+  "projectFlowId": "6af1feefe1a9fe457c28a0da",
+  "data": {
+    "authUserId": "6b21d698eccfdc6b1f54cb96",
+    "reason": "too_many_failed_otps",
+    "lockedUntil": "2026-12-16T19:00:00.000Z"
+  }
+}
+```
+
+## Referencia de campos
+
+| Ruta del campo | Tipo | Obligatorio | Descripción |
+| --- | --- | --- | --- |
+| `id` | `string` | Sí | ID único de entrega (`evt_...`), coincidente con `X-Verifik-Delivery`. |
+| `type` | `string` | Sí | Siempre `"auth.account_locked"`. |
+| `created` | `number` | Sí | Marca de tiempo Unix (segundos) de creación del evento. |
+| `projectId` | `string` | Sí | ObjectId del Proyecto Verifik dueño del entorno SmartAccess. |
+| `projectFlowId` | `string` | Sí | ObjectId del ProjectFlow de login en SmartAccess. |
+| `data.authUserId` | `string` | No | ObjectId del `AuthUser` si se resolvió. |
+| `data.reason` | `string` | Sí | Motivo del bloqueo temporal. |
+| `data.lockedUntil` | `string (ISO 8601)` | No | Momento en que finaliza el bloqueo automático. |
+
+## Acciones recomendadas en tu backend
+
+1. Envía el evento a tu SIEM / sistema de alertas de seguridad y notifica al usuario si corresponde.
+
+## Ejemplos de receptor
+
+<Tabs>
+  <TabItem value="nodejs" label="Node.js (Express)" default>
+
+```javascript
+import crypto from 'node:crypto';
+import express from 'express';
+
+const app = express();
+const SECRET = process.env.VERIFIK_SMARTACCESS_WEBHOOK_SECRET;
+const seen = new Set(); // Usa Redis o BD en producción
+
+function verifySignature(rawBody, sigHeader, secret) {
+  if (!sigHeader || !secret) return false;
+  const parts = Object.fromEntries(sigHeader.split(',').map((s) => s.trim().split('=')));
+  const ts = Number(parts.t);
+  if (!Number.isFinite(ts) || Math.abs(Math.floor(Date.now() / 1000) - ts) > 300) return false;
+  const expected = crypto.createHmac('sha256', secret).update(`${ts}.${rawBody}`, 'utf8').digest('hex');
+  const a = Buffer.from(parts.v1 || '', 'hex');
+  const b = Buffer.from(expected, 'hex');
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+app.post('/webhooks/verifik-auth', express.raw({ type: 'application/json' }), (req, res) => {
+  const rawBody = req.body.toString('utf8');
+  if (!verifySignature(rawBody, req.headers['x-verifik-signature'], SECRET)) {
+    return res.status(401).json({ error: 'Invalid signature' });
+  }
+  const deliveryId = req.headers['x-verifik-delivery'];
+  if (deliveryId && seen.has(deliveryId)) return res.status(200).json({ received: true, duplicate: true });
+  if (deliveryId) seen.add(deliveryId);
+
+  const evt = JSON.parse(rawBody);
+  if (evt.type === 'auth.account_locked') {
+    console.log('Handled auth.account_locked:', evt.id, evt.data);
+  }
+  return res.status(200).json({ received: true });
+});
+```
+
+  </TabItem>
+  <TabItem value="nextjs" label="Next.js (App Router)">
+
+```typescript
+import crypto from 'node:crypto';
+import { NextRequest, NextResponse } from 'next/server';
+
+const SECRET = process.env.VERIFIK_SMARTACCESS_WEBHOOK_SECRET ?? '';
+
+export async function POST(req: NextRequest) {
+  const rawBody = await req.text();
+  const sigHeader = req.headers.get('x-verifik-signature') ?? '';
+  const parts = Object.fromEntries(sigHeader.split(',').map((s) => s.trim().split('=')));
+  const ts = Number(parts.t);
+  if (!Number.isFinite(ts) || Math.abs(Math.floor(Date.now() / 1000) - ts) > 300) {
+    return NextResponse.json({ error: 'Invalid timestamp' }, { status: 401 });
+  }
+  const expected = crypto.createHmac('sha256', SECRET).update(`${ts}.${rawBody}`, 'utf8').digest('hex');
+  const a = Buffer.from(parts.v1 || '', 'hex');
+  const b = Buffer.from(expected, 'hex');
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    return NextResponse.json({ error: 'Invalid signature' }, { status: 401 });
+  }
+
+  const evt = JSON.parse(rawBody);
+  if (evt.type === 'auth.account_locked') {
+    console.log('auth.account_locked', evt.id, evt.data);
+  }
+  return NextResponse.json({ received: true });
+}
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python (FastAPI)">
+
+```python
+import hashlib
+import hmac
+import json
+import os
+import time
+from fastapi import FastAPI, HTTPException, Request
+
+app = FastAPI()
+SECRET = os.environ["VERIFIK_SMARTACCESS_WEBHOOK_SECRET"]
+PROCESSED: set[str] = set()
+
+
+@app.post("/webhooks/verifik-auth")
+async def handle_auth_webhook(request: Request):
+    raw_body = await request.body()
+    sig_header = request.headers.get("x-verifik-signature", "")
+    parts = dict(seg.strip().split("=", 1) for seg in sig_header.split(",") if "=" in seg)
+    ts = int(parts.get("t", "0"))
+    if abs(int(time.time()) - ts) > 300:
+        raise HTTPException(status_code=401, detail="Expired timestamp")
+
+    expected = hmac.new(SECRET.encode(), f"{ts}.".encode() + raw_body, hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(expected, parts.get("v1", "")):
+        raise HTTPException(status_code=401, detail="Invalid signature")
+
+    delivery_id = request.headers.get("x-verifik-delivery")
+    if delivery_id and delivery_id in PROCESSED:
+        return {"received": True, "duplicate": True}
+    if delivery_id:
+        PROCESSED.add(delivery_id)
+
+    evt = json.loads(raw_body.decode("utf-8"))
+    if evt.get("type") == "auth.account_locked":
+        print("Handled auth.account_locked:", evt.get("id"), evt.get("data"))
+    return {"received": True}
+```
+
+  </TabItem>
+</Tabs>
+
+## Probar este evento
+
+Envía una entrega de prueba firmada usando `POST https://api.verifik.co/v3/auth/webhooks/:projectFlowId/test`:
+
+```bash
+curl -X POST "https://api.verifik.co/v3/auth/webhooks/<PROJECT_FLOW_ID>/test" \
+  -H "Authorization: Bearer $VERIFIK_API_TOKEN" \
+  -H "Content-Type: application/json"
+```
+
+> **Agentes IA / MCP**: Puedes inspeccionar este contrato sin costo con `verifik_describe_webhook_event(eventType="auth.account_locked")` y disparar una prueba en vivo con `verifik_test_webhook`.
+
+## Recursos relacionados
+
+- [Eventos soportados (explorador interactivo)](/verifik-es/resources/eventos-soportados)
+- [SmartAccess Auth (/v3/auth/webhooks)](/verifik-es/acceso/usuarios-sesiones-webhooks)
+- [Catálogo JSON legible por máquina](/webhooks-events-catalog.json)

@@ -51,6 +51,10 @@ Common set for a full enrollment snapshot:
 
 `project`, `projectFlow`, `emailValidation`, `phoneValidation`, `biometricValidation`, `documentValidation`, `person`, `face`, `documentFace`, `compareFaceVerification`, `informationValidation`
 
+When **Document Liveness** is enabled in Step 2 (`projectFlow.documents.documentLiveness.enabled`), the populated `documentValidation` includes a **`documentLiveness`** summary (`isLive`, `aggregatedScore`, per-pipeline probabilities, and optional `forensicAnalysis`). If Document Liveness fails, `POST /v2/document-validations/app-registration` emits `onboarding_document_liveness_failed` and returns HTTP `409 document_liveness_failed`.
+
+When **HumanID (`humanAuthn`)** is enabled on the `ProjectFlow`, the completed `AppRegistration` includes **`zelfKey`** metadata (mode, output format, storage provider `"ipfs" | "cloud" | "none"`, and proof URI) and any manual compliance overrides are audited in **`manualReviewLog`**.
+
 ## Key endpoints
 
 | Endpoint | Purpose |
@@ -92,7 +96,7 @@ When the project flow has a webhook configured, face compare emits an event with
 
 Example: `onboarding_face_verification_compare`.
 
-The payload includes app registration fields plus `compareResult` (the FaceVerification outcome). Full SmartEnroll webhook inventory: [Smart Enroll KYC Webhooks](/resources/smart-enroll-kyc-webhooks).
+The payload includes app registration fields plus `compareResult` (the FaceVerification outcome). On final completion (`onboarding_app_registration_completed`), the payload also includes `zelfKey` HumanID metadata when enabled. Full SmartEnroll webhook inventory: [Smart Enroll KYC Webhooks](/resources/smart-enroll-kyc-webhooks).
 
 ## Liveness / PAD (product summary)
 

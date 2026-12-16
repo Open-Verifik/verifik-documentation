@@ -55,6 +55,10 @@ Conjunto habitual para un snapshot completo del enrollment:
 
 `project`, `projectFlow`, `emailValidation`, `phoneValidation`, `biometricValidation`, `documentValidation`, `person`, `face`, `documentFace`, `compareFaceVerification`, `informationValidation`
 
+Cuando **Vivacidad de Documentos** está habilitada en el Paso 2 (`projectFlow.documents.documentLiveness.enabled`), `documentValidation` incluye el resumen **`documentLiveness`** (`isLive`, `aggregatedScore`, probabilidades por pipeline y `forensicAnalysis` opcional). Si falla, `POST /v2/document-validations/app-registration` emite `onboarding_document_liveness_failed` y devuelve HTTP `409 document_liveness_failed`.
+
+Cuando **HumanID (`humanAuthn`)** está activo en el `ProjectFlow`, el `AppRegistration` completado incluye metadatos **`zelfKey`** (modo, formato de salida, proveedor de almacenamiento `"ipfs" | "cloud" | "none"` y URI de prueba) y cualquier decisión manual queda auditada en **`manualReviewLog`**.
+
 ## Endpoints clave
 
 | Endpoint | Propósito |
@@ -96,7 +100,7 @@ Cuando el project flow tiene webhook, la comparación facial emite un evento con
 
 Ejemplo: `onboarding_face_verification_compare`.
 
-El payload incluye campos del app registration más `compareResult` (resultado FaceVerification). Inventario completo: [Webhooks KYC de Smart Enroll](/verifik-es/resources/smart-enroll-kyc-webhooks).
+El payload incluye campos del app registration más `compareResult` (resultado FaceVerification). Al completarse (`onboarding_app_registration_completed`), también incluye los campos `zelfKey` de HumanID cuando está activo. Inventario completo: [Webhooks KYC de Smart Enroll](/verifik-es/resources/smart-enroll-kyc-webhooks).
 
 ## Vitalidad / PAD (resumen de producto)
 

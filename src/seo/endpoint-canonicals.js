@@ -160,6 +160,20 @@ const CLIENT_REDIRECTS = [
 	{ from: "/verifik-ko/vehicle-validation/peru/vehicle-information", to: "/verifik-ko/vehicle-validation/peru/peruvian-vehicle/" },
 	{ from: "/verifik-pt/vehicle-validation/peru/vehicle-information", to: "/verifik-pt/vehicle-validation/peru/peruvian-vehicle/" },
 	{ from: "/verifik-zh/vehicle-validation/peru/vehicle-information", to: "/verifik-zh/vehicle-validation/peru/peruvian-vehicle/" },
+	// Unified Global Subscription Plans & orphaned duplicate/typo cleanup redirects
+	{ from: "/verifik-es/planes-y-precios/planes-de-smart-access/planes-empresariales", to: "/verifik-es/planes-y-precios/" },
+	{ from: "/verifik-es/planes-y-precios/planes-de-smart-access/sesiones", to: "/verifik-es/planes-y-precios/" },
+	{ from: "/verifik-es/plans-and-pricings/planes-de-smart-access", to: "/verifik-es/planes-y-precios/" },
+	{ from: "/verifik-es/plans-and-pricings/planes-de-smart-access/usuarios-activos", to: "/verifik-es/planes-y-precios/" },
+	{ from: "/verifik-es/plans-and-pricings/planes-de-smartenroll", to: "/verifik-es/planes-y-precios/" },
+	{ from: "/verifik-es/plans-and-pricings/smart-access-plans-planes-de-acceso-inteligente/sessions-sesiones", to: "/verifik-es/planes-y-precios/" },
+	{ from: "/verifik-es/plans-and-pricings/smart-access-plans/extra-charges", to: "/verifik-es/planes-y-precios/" },
+	{ from: "/verifik-es/resources/webhooks/create-a-webhook-crear-un-webhook", to: "/verifik-es/resources/webhooks/crear-un-webhook/" },
+	{ from: "/verifik-es/resources/webhooks/delete-a-webhook-eliminar-un-webhook", to: "/verifik-es/resources/webhooks/delete-a-webhook/" },
+	{ from: "/verifik-es/recursos/webhooks/el-objeto-de-webhook", to: "/verifik-es/resources/webhooks/el-objeto-de-webhook/" },
+	{ from: "/verifik-es/recursos/webhooks/listar-todos-los-webhooks", to: "/verifik-es/resources/listar-todos-los-webhooks/" },
+	{ from: "/resources/project-flows-flujos-de-proyecto/the-projectflow-object-objetos-de-flujo-de-proyecto", to: "/resources/project-flows/the-project-flow-object/" },
+	{ from: "/verifik-es/apis-de-escaneo-de-documnetos/scan-studio/documentos-permitidos", to: "/verifik-es/ocr-engines/scan-agent/" },
 ];
 
 const SITEMAP_IGNORE_PATTERNS = [
