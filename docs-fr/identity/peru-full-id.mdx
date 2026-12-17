@@ -34,7 +34,7 @@ export const structuredData = {
 	baseUrl="https://api.verifik.co"
 	path="/v3/pe/cedula/extra"
 	title="🇵🇪 Pérou — DNI (données étendues)"
-	summary="Retourne les données DNI RENIEC étendues pour les citoyens péruviens : nom complet, état civil, date de naissance, adresse (département, province et district) et autres champs d'identité associés. Envoyez documentType=DNI et le documentNumber à 8 chiffres."
+	summary="Retourne les données DNI étendues issues de sources officielles dérivées du RENIEC pour les citoyens péruviens : nom complet, état civil, date de naissance, adresse (département, province et district) et autres champs d'identité associés. Envoyez documentType=DNI et le documentNumber à 8 chiffres."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -145,7 +145,7 @@ Nous avons construit cette intégration pour les entreprises qui ont besoin d'un
 
 ## Que valide cette API ?
 
-Notre API se connecte directement aux registres officiels péruviens pour valider :
+Notre API se connecte directement à des sources officielles dérivées du RENIEC pour valider :
 
 -   **Nom complet et numéro de DNI** : prend en charge les documents *Documento Nacional de Identidad* (DNI).
 -   **Correspondance d'identité** : confirme que le nom fourni correspond au numéro de DNI.
@@ -179,7 +179,7 @@ En vérifiant ces éléments, vous pouvez avoir la certitude que la personne ave
 
 ## Sources officielles et fiabilité
 
-Nous nous connectons directement aux sources officielles du gouvernement péruvien (RENIEC) afin de vous garantir des informations vérifiées et à jour.
+Nous nous connectons directement à des sources officielles dérivées du RENIEC afin de vous garantir des informations vérifiées et à jour.
 Chaque requête est traitée dans le strict respect des normes de sécurité et de réglementation.
 
 ## Avantages clés
@@ -187,7 +187,7 @@ Chaque requête est traitée dans le strict respect des normes de sécurité et 
 -   **Conformité automatisée** : simplifiez vos contrôles KYC pour prévenir la fraude sans ajouter de friction pour vos utilisateurs.
 -   **Accès aux données étendues** : obtenez des informations d'identité complètes, y compris l'adresse, l'état civil et les données démographiques.
 -   **Résultats instantanés** : traitez les vérifications en quelques secondes, idéal pour la vérification d'identité en temps réel.
--   **Données fiables** : appuyez-vous sur des données issues directement des registres officiels RENIEC.
+-   **Données fiables** : appuyez-vous sur des données issues de sources officielles dérivées du RENIEC.
 -   **Intégration facile** : connectez-vous aisément via notre API REST ou utilisez nos SDK compatibles.
 
 ## Conformité et sécurité
