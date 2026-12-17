@@ -30,6 +30,17 @@ export const structuredData = {
 
 # Argentina - Ciudadano Argentino Completo
 
+:::caution[Endpoint premium]
+
+Este es un **endpoint premium**. Para llamarlo hacen falta las dos condiciones siguientes:
+
+1. Una suscripción activa de Verifik, desde el plan **Basic** a **USD 129/mes**, en [ai.verifik.co](https://ai.verifik.co).
+2. La aprobación de acceso del equipo de Verifik. Abre un [tiquete de soporte](https://ai.verifik.co/support) en el Panel de Cliente y pide que activen este endpoint en tu cuenta.
+
+Si no se cumplen ambas condiciones, la API responde **403 Forbidden** (`code`: `"FORBIDDEN"`, `reason`: `"subscription_required"`).
+:::
+
+
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
@@ -138,6 +149,16 @@ export const structuredData = {
 			"body": {
 				"code": "InternalServerError",
 				"message": "Server error."
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-6",
+			"label": "403 Forbidden",
+			"body": {
+				"code": "FORBIDDEN",
+				"reason": "subscription_required",
+				"message": "This premium endpoint requires an active Verifik subscription, starting with the Basic plan at USD 129/month, and access approval from Verifik. Subscribe at https://ai.verifik.co and request activation with a support ticket."
 			}
 		}
 	]}

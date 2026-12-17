@@ -30,6 +30,17 @@ export const structuredData = {
 
 # 阿根廷身份核验（扩展）
 
+:::caution[高级接口]
+
+这是一个**高级接口**。调用需要同时满足以下两项：
+
+1. 有效的 Verifik 订阅，从 **Basic** 方案起，价格为**每月 129 美元**，可在 [ai.verifik.co](https://ai.verifik.co) 开通。
+2. Verifik 团队批准开通。请在[客户面板](https://ai.verifik.co/support)提交支持工单，申请在你的账户上启用此接口。
+
+未同时满足这两项时，API 返回 **403 Forbidden**（`code`: `"FORBIDDEN"`，`reason`: `"subscription_required"`）。
+:::
+
+
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
@@ -138,6 +149,16 @@ export const structuredData = {
 			"body": {
 				"code": "InternalServerError",
 				"message": "Server error."
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-6",
+			"label": "403 Forbidden",
+			"body": {
+				"code": "FORBIDDEN",
+				"reason": "subscription_required",
+				"message": "This premium endpoint requires an active Verifik subscription, starting with the Basic plan at USD 129/month, and access approval from Verifik. Subscribe at https://ai.verifik.co and request activation with a support ticket."
 			}
 		}
 	]}

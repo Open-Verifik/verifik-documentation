@@ -14,6 +14,17 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # RUNT — 번호판별 차량 소유자
 
+:::caution[프리미엄 엔드포인트]
+
+이것은 **프리미엄 엔드포인트**입니다. 호출하려면 다음 두 가지가 모두 필요합니다.
+
+1. 유효한 Verifik 구독. **Basic** 플랜(**월 USD 129**)부터이며 [ai.verifik.co](https://ai.verifik.co)에서 가입합니다.
+2. Verifik 팀의 이용 승인. [고객 패널](https://ai.verifik.co/support)에서 지원 티켓을 열어 이 엔드포인트의 활성화를 요청하세요.
+
+두 조건을 모두 충족하지 않으면 API는 **403 Forbidden**(`code`: `"FORBIDDEN"`, `reason`: `"subscription_required"`)을 반환합니다.
+:::
+
+
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
@@ -103,6 +114,16 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"body": {
 				"code": "MissingParameter",
 				"message": "missing plate"
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-3",
+			"label": "403 Forbidden",
+			"body": {
+				"code": "FORBIDDEN",
+				"reason": "subscription_required",
+				"message": "This premium endpoint requires an active Verifik subscription, starting with the Basic plan at USD 129/month, and access approval from Verifik. Subscribe at https://ai.verifik.co and request activation with a support ticket."
 			}
 		}
 	]}

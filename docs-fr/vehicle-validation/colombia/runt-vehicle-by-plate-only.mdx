@@ -30,6 +30,19 @@ export const structuredData = {
 
 # RUNT - Fiches véhicule par plaque uniquement
 
+:::caution[Endpoint premium]
+
+Il s'agit d'un **endpoint premium**. L'appel exige les deux conditions suivantes :
+
+1. Un abonnement Verifik actif, à partir du forfait **Basic** à **129 USD/mois**, sur [ai.verifik.co](https://ai.verifik.co).
+2. L'approbation d'accès par l'équipe Verifik. Ouvrez un [ticket de support](https://ai.verifik.co/support) dans le panneau client et demandez l'activation de cet endpoint sur votre compte.
+
+Sans ces deux conditions, l'API répond **403 Forbidden** (`code` : `"FORBIDDEN"`, `reason` : `"subscription_required"`).
+
+L'alternative en paiement à l'usage, qui n'exige pas d'abonnement, est [Véhicule par plaque (complet)](/verifik-fr/vehicle-validation/colombia/runt-vehicle-by-plate) (`GET /v2/co/runt/vehicle-by-plate`). Cette route demande le type et le numéro de document du titulaire.
+:::
+
+
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
@@ -167,6 +180,16 @@ export const structuredData = {
 			"body": {
 				"code": "Endpoint_out_of_service",
 				"message": "Endpoint_out_of_service"
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-4",
+			"label": "403 Forbidden",
+			"body": {
+				"code": "FORBIDDEN",
+				"reason": "subscription_required",
+				"message": "This premium endpoint requires an active Verifik subscription, starting with the Basic plan at USD 129/month, and access approval from Verifik. Subscribe at https://ai.verifik.co and request activation with a support ticket."
 			}
 		}
 	]}

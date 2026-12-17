@@ -32,6 +32,17 @@ export const structuredData = {
 
 # Colômbia — Cédula nacional premium (CC)
 
+:::caution[Endpoint premium]
+
+Este é um **endpoint premium**. A chamada exige as duas condições a seguir:
+
+1. Uma assinatura ativa da Verifik, a partir do plano **Basic** a **USD 129/mês**, em [ai.verifik.co](https://ai.verifik.co).
+2. A aprovação de acesso da equipe Verifik. Abra um [ticket de suporte](https://ai.verifik.co/support) no painel do cliente e peça a ativação deste endpoint na sua conta.
+
+Sem as duas condições, a API responde **403 Forbidden** (`code`: `"FORBIDDEN"`, `reason`: `"subscription_required"`).
+:::
+
+
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
@@ -111,6 +122,16 @@ export const structuredData = {
 			"body": {
 				"code": "MissingParameter",
 				"message": "documentNumber maximum length: 10\n"
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-3",
+			"label": "403 Forbidden",
+			"body": {
+				"code": "FORBIDDEN",
+				"reason": "subscription_required",
+				"message": "This premium endpoint requires an active Verifik subscription, starting with the Basic plan at USD 129/month, and access approval from Verifik. Subscribe at https://ai.verifik.co and request activation with a support ticket."
 			}
 		}
 	]}
