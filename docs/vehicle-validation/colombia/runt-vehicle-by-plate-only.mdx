@@ -36,18 +36,23 @@ export const structuredData = {
 
 # RUNT - Vehicle Records by Plate Only
 
-<PremiumAccessCallout title="Premium endpoint">
-
-This is a **premium endpoint**. Calling it requires both of the following:
-
-1. An active Verifik subscription, starting with the **Basic** plan at **USD 129/month** on [ai.verifik.co](https://ai.verifik.co).
-2. Access approval from the Verifik team. Open a [support ticket](https://ai.verifik.co/support) and ask them to activate this endpoint on your account.
-
-Accounts that do not meet both requirements receive **403 Forbidden** (`code`: `"FORBIDDEN"`, `reason`: `"subscription_required"`).
-
-Pay-as-you-go accounts that do not have a subscription can use [Vehicle records by plate](/vehicle-validation/colombia/runt-vehicle-by-plate) (`GET /v2/co/runt/vehicle-by-plate`). That endpoint does not require a subscription. It does require the owner's document type and number.
-
-</PremiumAccessCallout>
+<PremiumAccessCallout
+  heading="Requires a subscription"
+  stepsLabel="2 steps to enable"
+  step1Title="1. Active Basic+ subscription"
+  step1Detail="From USD 129/month. Includes a monthly credit bag and lower per-request prices."
+  plansLabel="View plans"
+  step2Title="2. Request activation from Verifik"
+  step2Detail="Tell us your use case and expected volume. Unlocks after step 1."
+  accessLabel="Request access"
+  footerLead="Don't need plate-only?"
+  plateLabel="RUNT Vehicle by plate + owner document (USD 0.40)"
+  plateHref="/vehicle-validation/colombia/runt-vehicle-by-plate"
+  footerMiddle="or the"
+  simpleLabel="simplified version (USD 0.30)"
+  simpleHref="/vehicle-validation/colombia/runt-vehicle-by-plate-simplified"
+  footerTail=" work on any plan."
+/>
 
 
 <ApiEndpointWorkbench

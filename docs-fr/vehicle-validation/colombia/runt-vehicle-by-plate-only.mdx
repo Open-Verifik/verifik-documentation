@@ -31,18 +31,23 @@ export const structuredData = {
 
 # RUNT - Fiches véhicule par plaque uniquement
 
-<PremiumAccessCallout title="Endpoint premium">
-
-Il s'agit d'un **endpoint premium**. L'appel exige les deux conditions suivantes :
-
-1. Un abonnement Verifik actif, à partir du forfait **Basic** à **129 USD/mois**, sur [ai.verifik.co](https://ai.verifik.co).
-2. L'approbation d'accès par l'équipe Verifik. Ouvrez un [ticket de support](https://ai.verifik.co/support) dans le panneau client et demandez l'activation de cet endpoint sur votre compte.
-
-Sans ces deux conditions, l'API répond **403 Forbidden** (`code` : `"FORBIDDEN"`, `reason` : `"subscription_required"`).
-
-L'alternative en paiement à l'usage, qui n'exige pas d'abonnement, est [Véhicule par plaque (complet)](/verifik-fr/vehicle-validation/colombia/runt-vehicle-by-plate) (`GET /v2/co/runt/vehicle-by-plate`). Cette route demande le type et le numéro de document du titulaire.
-
-</PremiumAccessCallout>
+<PremiumAccessCallout
+  heading="Abonnement requis"
+  stepsLabel="2 étapes pour l'activer"
+  step1Title="1. Abonnement Basic+ actif"
+  step1Detail="À partir de 129 USD/mois. Comprend un crédit mensuel et des prix plus bas par requête."
+  plansLabel="Voir les forfaits"
+  step2Title="2. Demandez l'activation à Verifik"
+  step2Detail="Indiquez votre cas d'usage et le volume prévu. Disponible après l'étape 1."
+  accessLabel="Demander l'accès"
+  footerLead="Pas besoin de la plaque seule ?"
+  plateLabel="RUNT véhicule par plaque + document du titulaire (USD 0.40)"
+  plateHref="/verifik-fr/vehicle-validation/colombia/runt-vehicle-by-plate"
+  footerMiddle="ou la"
+  simpleLabel="version simplifiée (USD 0.30)"
+  simpleHref="/verifik-fr/vehicle-validation/colombia/runt-vehicle-by-plate-simplified"
+  footerTail=" fonctionnent avec n'importe quel forfait."
+/>
 
 
 <ApiEndpointWorkbench

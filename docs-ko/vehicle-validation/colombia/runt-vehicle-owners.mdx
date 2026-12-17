@@ -15,16 +15,16 @@ import PremiumAccessCallout from '@site/src/components/PremiumAccessCallout';
 
 # RUNT — 번호판별 차량 소유자
 
-<PremiumAccessCallout title="프리미엄 엔드포인트">
-
-이것은 **프리미엄 엔드포인트**입니다. 호출하려면 다음 두 가지가 모두 필요합니다.
-
-1. 유효한 Verifik 구독. **Basic** 플랜(**월 USD 129**)부터이며 [ai.verifik.co](https://ai.verifik.co)에서 가입합니다.
-2. Verifik 팀의 이용 승인. [고객 패널](https://ai.verifik.co/support)에서 지원 티켓을 열어 이 엔드포인트의 활성화를 요청하세요.
-
-두 조건을 모두 충족하지 않으면 API는 **403 Forbidden**(`code`: `"FORBIDDEN"`, `reason`: `"subscription_required"`)을 반환합니다.
-
-</PremiumAccessCallout>
+<PremiumAccessCallout
+  heading="구독이 필요합니다"
+  stepsLabel="활성화까지 2단계"
+  step1Title="1. 유효한 Basic+ 구독"
+  step1Detail="월 USD 129부터. 매월 크레딧과 더 낮은 요청당 가격이 포함됩니다."
+  plansLabel="플랜 보기"
+  step2Title="2. Verifik에 활성화 요청"
+  step2Detail="사용 사례와 예상 건수를 알려 주세요. 1단계 이후 잠금이 해제됩니다."
+  accessLabel="액세스 요청"
+/>
 
 
 <ApiEndpointWorkbench

@@ -31,18 +31,23 @@ export const structuredData = {
 
 # RUNT - ナンバープレートのみの車両記録
 
-<PremiumAccessCallout title="プレミアムエンドポイント">
-
-これは**プレミアムエンドポイント**です。呼び出すには次の両方が必要です。
-
-1. 有効な Verifik のサブスクリプション。**Basic** プラン（**月額 129 米ドル**）から、[ai.verifik.co](https://ai.verifik.co) で契約できます。
-2. Verifik チームによる利用承認。[クライアントパネル](https://ai.verifik.co/support)でサポートチケットを起票し、このエンドポイントの有効化を依頼してください。
-
-両方を満たさない場合、API は **403 Forbidden**（`code`: `"FORBIDDEN"`、`reason`: `"subscription_required"`）を返します。
-
-サブスクリプションが不要な従量課金の代替は、[車両（ナンバー・詳細）](/verifik-ja/vehicle-validation/colombia/runt-vehicle-by-plate)（`GET /v2/co/runt/vehicle-by-plate`）です。こちらのルートには所有者の書類種別と番号が必要です。
-
-</PremiumAccessCallout>
+<PremiumAccessCallout
+  heading="サブスクリプションが必要です"
+  stepsLabel="有効化まで 2 ステップ"
+  step1Title="1. 有効な Basic+ サブスクリプション"
+  step1Detail="月額 129 米ドルから。毎月のクレジット枠と、より低いリクエスト単価が含まれます。"
+  plansLabel="プランを見る"
+  step2Title="2. Verifik に有効化を依頼"
+  step2Detail="用途と想定件数をお知らせください。ステップ 1 の後に解除されます。"
+  accessLabel="アクセスを依頼"
+  footerLead="ナンバーのみが不要なら、"
+  plateLabel="RUNT 車両（ナンバー＋所有者書類、USD 0.40）"
+  plateHref="/verifik-ja/vehicle-validation/colombia/runt-vehicle-by-plate"
+  footerMiddle="または"
+  simpleLabel="簡易版（USD 0.30）"
+  simpleHref="/verifik-ja/vehicle-validation/colombia/runt-vehicle-by-plate-simplified"
+  footerTail="がどのプランでも使えます。"
+/>
 
 
 <ApiEndpointWorkbench

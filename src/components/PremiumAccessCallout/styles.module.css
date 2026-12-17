@@ -1,165 +1,251 @@
 /*
- * Same indigo → sky gradient as VerifikConnectModal .authBar / .otpInfoBanner.
- * Light: #eef2ff → #e0f2fe. Dark: indigo 22% → sky 16% over obsidian.
- * Text stays on the navy / ice pair (about 9:1 and 15:1), never the amber caution palette.
+ * API Explorer subscription card: 1px blue-slate border, tinted header, white body.
+ * Dark mode uses the obsidian surface and the same brand blue actions.
  */
 
 .callout {
-	--premium-ink: #1e3a8a;
-	--premium-link: #1e40af;
-	--premium-mark: #1d4ed8;
-	--premium-chip: rgba(30, 58, 138, 0.08);
-	--premium-chip-border: rgba(29, 78, 216, 0.18);
-	position: relative;
+	margin: 0 0 1.25rem;
 	overflow: hidden;
-	margin: 0 0 1.35rem;
-	border: 1px solid rgba(59, 130, 246, 0.28);
-	border-radius: 14px;
-	background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 100%);
-	color: var(--premium-ink);
-	box-shadow:
-		0 1px 2px rgba(15, 23, 42, 0.04),
-		0 10px 28px rgba(37, 99, 235, 0.08);
+	border: 1px solid #d5e2f2;
+	border-radius: 12px;
+	background: #ffffff;
+	color: #0f172a;
 	font-family: var(--verifik-font-sans, var(--ifm-font-family-base));
-}
-
-@supports (background: linear-gradient(in oklab, white, black)) {
-	.callout {
-		background: linear-gradient(135deg in oklab, #eef2ff 0%, #e0f2fe 100%);
-	}
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 :global([data-theme="dark"]) .callout {
-	--premium-ink: #e0f2fe;
-	--premium-link: #bfdbfe;
-	--premium-mark: #93c5fd;
-	--premium-chip: rgba(224, 242, 254, 0.1);
-	--premium-chip-border: rgba(147, 197, 253, 0.28);
-	border-color: rgba(96, 165, 250, 0.32);
-	background:
-		linear-gradient(135deg, rgba(43, 58, 240, 0.22) 0%, rgba(14, 165, 233, 0.16) 100%),
-		#111827;
-	color: var(--premium-ink);
-	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
-}
-
-@supports (background: linear-gradient(in oklab, white, black)) {
-	:global([data-theme="dark"]) .callout {
-		background:
-			linear-gradient(135deg in oklab, rgba(43, 58, 240, 0.22) 0%, rgba(14, 165, 233, 0.16) 100%),
-			#111827;
-	}
-}
-
-.sheen {
-	position: absolute;
-	top: -46%;
-	right: -6%;
-	width: 280px;
-	height: 200px;
-	background: radial-gradient(ellipse at center, rgba(14, 165, 233, 0.22), transparent 68%);
-	pointer-events: none;
-}
-
-:global([data-theme="dark"]) .sheen {
-	background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.2), transparent 68%);
-}
-
-.inner {
-	position: relative;
-	z-index: 1;
-	padding: 1.05rem 1.15rem 1.05rem;
-}
-
-.heading {
-	display: flex;
-	align-items: center;
-	gap: 0.7rem;
-	margin: 0 0 0.7rem;
-}
-
-.icon {
-	display: grid;
-	flex: 0 0 auto;
-	place-items: center;
-	width: 2rem;
-	height: 2rem;
-	border: 1px solid rgba(37, 99, 235, 0.2);
-	border-radius: 10px;
-	background: rgba(255, 255, 255, 0.72);
-	color: var(--premium-mark);
-	box-shadow: 0 1px 2px rgba(30, 58, 138, 0.06);
-}
-
-:global([data-theme="dark"]) .icon {
-	border-color: rgba(147, 197, 253, 0.32);
-	background: rgba(15, 23, 42, 0.45);
+	border-color: #243044;
+	background: #111827;
+	color: #f1f5f9;
 	box-shadow: none;
 }
 
-.icon svg {
-	width: 1.05rem;
-	height: 1.05rem;
+.header {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.62rem 0.95rem;
+	background: #eef4ff;
+	border-bottom: 1px solid #e3ecf8;
 }
 
-.title {
+:global([data-theme="dark"]) .header {
+	background: #172033;
+	border-bottom-color: #243044;
+}
+
+.lock {
+	display: grid;
+	flex: 0 0 auto;
+	place-items: center;
+	width: 16px;
+	height: 16px;
+	color: #2563eb;
+}
+
+:global([data-theme="dark"]) .lock {
+	color: #60a5fa;
+}
+
+.lock svg {
+	width: 15px;
+	height: 15px;
+}
+
+.heading {
 	margin: 0;
-	color: var(--premium-ink);
-	font-size: 0.98rem;
+	color: #0f172a;
+	font-size: 0.875rem;
 	font-weight: 700;
-	letter-spacing: -0.02em;
-	line-height: 1.3;
+	letter-spacing: -0.011em;
+	line-height: 1.35;
+}
+
+:global([data-theme="dark"]) .heading {
+	color: #f8fafc;
+}
+
+.stepsLabel {
+	color: #64748b;
+	font-weight: 500;
+	letter-spacing: 0;
+}
+
+:global([data-theme="dark"]) .stepsLabel {
+	color: #94a3b8;
 }
 
 .body {
-	color: var(--premium-ink);
-	font-size: 0.9375rem;
-	line-height: 1.65;
+	padding: 0.35rem 0.15rem 0.55rem;
+	background: #ffffff;
 }
 
-.callout.callout :global(p) {
-	margin: 0 0 0.7rem;
-	color: var(--premium-ink);
+:global([data-theme="dark"]) .body {
+	background: #111827;
 }
 
-.callout.callout :global(p:last-child) {
-	margin-bottom: 0;
+.step {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.85rem;
+	padding: 0.55rem 0.8rem;
 }
 
-.callout.callout :global(ol) {
-	margin: 0.15rem 0 0.8rem;
-	padding-left: 1.25rem;
+.stepMain {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.62rem;
+	min-width: 0;
 }
 
-.callout.callout :global(li) {
-	margin: 0.28rem 0;
-	padding-left: 0.15rem;
+.bullet {
+	flex: 0 0 auto;
+	width: 16px;
+	height: 16px;
+	margin-top: 0.12rem;
+	border: 1.5px solid #cbd5e1;
+	border-radius: 50%;
+	background: transparent;
 }
 
-.callout.callout :global(li)::marker {
-	color: var(--premium-mark);
+:global([data-theme="dark"]) .bullet {
+	border-color: #64748b;
+}
+
+.stepTitle {
+	margin: 0;
+	color: #0f172a;
+	font-size: 0.875rem;
 	font-weight: 700;
+	letter-spacing: -0.011em;
+	line-height: 1.35;
 }
 
-.callout.callout :global(a) {
-	color: var(--premium-link);
+:global([data-theme="dark"]) .stepTitle {
+	color: #f8fafc;
+}
+
+.stepDetail {
+	margin: 0.12rem 0 0;
+	color: #475569;
+	font-size: 0.8125rem;
+	font-weight: 400;
+	line-height: 1.45;
+}
+
+:global([data-theme="dark"]) .stepDetail {
+	color: #94a3b8;
+}
+
+.primary,
+.outline {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	min-height: 32px;
+	padding: 0.32rem 0.85rem;
+	border-radius: 8px;
+	font-size: 0.8125rem;
+	font-weight: 650;
+	line-height: 1.2;
+	text-align: center;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.primary {
+	border: 1px solid #1d4ed8;
+	background: #2563eb;
+	color: #ffffff;
+}
+
+.primary:hover {
+	border-color: #1e40af;
+	background: #1d4ed8;
+	color: #ffffff;
+	text-decoration: none;
+}
+
+.outline {
+	border: 1px solid #bfdbfe;
+	background: #ffffff;
+	color: #1d4ed8;
+}
+
+.outline:hover {
+	border-color: #93c5fd;
+	background: #eff6ff;
+	color: #1e40af;
+	text-decoration: none;
+}
+
+:global([data-theme="dark"]) .outline {
+	border-color: #3b82f6;
+	background: transparent;
+	color: #bfdbfe;
+}
+
+:global([data-theme="dark"]) .outline:hover {
+	border-color: #60a5fa;
+	background: rgba(37, 99, 235, 0.16);
+	color: #eff6ff;
+}
+
+.primary:focus-visible,
+.outline:focus-visible,
+.footer :global(a:focus-visible) {
+	outline: 2px solid #2563eb;
+	outline-offset: 2px;
+}
+
+.footer {
+	margin: 0.2rem 0.85rem 0.35rem;
+	padding-top: 0.7rem;
+	border-top: 1px dashed #d5deea;
+	color: #475569;
+	font-size: 0.8125rem;
+	line-height: 1.5;
+}
+
+:global([data-theme="dark"]) .footer {
+	border-top-color: #334155;
+	color: #94a3b8;
+}
+
+.footer :global(a) {
+	color: #1d4ed8;
 	font-weight: 650;
 	text-decoration-line: underline;
 	text-decoration-thickness: 1px;
 	text-underline-offset: 2px;
 }
 
-.callout.callout :global(a:hover) {
-	color: var(--premium-mark);
+.footer :global(a:hover) {
+	color: #1e3a8a;
 }
 
-.callout.callout :global(code) {
-	border: 1px solid var(--premium-chip-border);
-	border-radius: 6px;
-	background: var(--premium-chip);
-	color: var(--premium-ink);
-	padding: 0.05rem 0.32rem;
-	font-size: 0.84em;
+:global([data-theme="dark"]) .footer :global(a) {
+	color: #bfdbfe;
+}
+
+:global([data-theme="dark"]) .footer :global(a:hover) {
+	color: #eff6ff;
+}
+
+@media (max-width: 720px) {
+	.step {
+		align-items: flex-start;
+		flex-wrap: wrap;
+	}
+
+	.primary,
+	.outline {
+		margin-left: auto;
+		white-space: normal;
+	}
 }
 
 @media (prefers-contrast: more) {
@@ -168,43 +254,48 @@
 		border-width: 2px;
 	}
 
-	:global([data-theme="dark"]) .callout {
+	.outline {
+		border-color: #1d4ed8;
+	}
+
+	:global([data-theme="dark"]) .callout,
+	:global([data-theme="dark"]) .outline {
 		border-color: #bfdbfe;
 	}
 }
 
 @media (forced-colors: active) {
-	.callout {
-		border: 1px solid CanvasText;
+	.callout,
+	.header,
+	.body {
+		border-color: CanvasText;
 		background: Canvas;
 		color: CanvasText;
 		box-shadow: none;
+	}
+
+	.heading,
+	.stepsLabel,
+	.stepTitle,
+	.stepDetail,
+	.lock,
+	.footer {
+		color: CanvasText;
+	}
+
+	.bullet {
+		border-color: CanvasText;
+	}
+
+	.primary,
+	.outline {
+		border: 1px solid ButtonText;
+		background: ButtonFace;
+		color: ButtonText;
 		forced-color-adjust: auto;
 	}
 
-	.sheen {
-		display: none;
-	}
-
-	.icon {
-		border-color: CanvasText;
-		background: Canvas;
-		color: CanvasText;
-	}
-
-	.title,
-	.body,
-	.callout.callout :global(p) {
-		color: CanvasText;
-	}
-
-	.callout.callout :global(a) {
+	.footer :global(a) {
 		color: LinkText;
-	}
-
-	.callout.callout :global(code) {
-		border-color: CanvasText;
-		background: Canvas;
-		color: CanvasText;
 	}
 }

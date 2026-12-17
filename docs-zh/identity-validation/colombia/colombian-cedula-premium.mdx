@@ -31,16 +31,16 @@ export const structuredData = {
 
 # 哥伦比亚 — 国民身份证高级核验 (CC)
 
-<PremiumAccessCallout title="高级接口">
-
-这是一个**高级接口**。调用需要同时满足以下两项：
-
-1. 有效的 Verifik 订阅，从 **Basic** 方案起，价格为**每月 129 美元**，可在 [ai.verifik.co](https://ai.verifik.co) 开通。
-2. Verifik 团队批准开通。请在[客户面板](https://ai.verifik.co/support)提交支持工单，申请在你的账户上启用此接口。
-
-未同时满足这两项时，API 返回 **403 Forbidden**（`code`: `"FORBIDDEN"`，`reason`: `"subscription_required"`）。
-
-</PremiumAccessCallout>
+<PremiumAccessCallout
+  heading="需要订阅"
+  stepsLabel="启用需 2 步"
+  step1Title="1. 有效的 Basic+ 订阅"
+  step1Detail="每月 129 美元起。包含每月额度，以及更低的单次请求价格。"
+  plansLabel="查看方案"
+  step2Title="2. 向 Verifik 申请开通"
+  step2Detail="告诉我们使用场景和预计用量。完成第 1 步后解锁。"
+  accessLabel="申请开通"
+/>
 
 
 <ApiEndpointWorkbench

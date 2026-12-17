@@ -31,16 +31,16 @@ export const structuredData = {
 
 # Colombie — Cédula nationale premium (CC)
 
-<PremiumAccessCallout title="Endpoint premium">
-
-Il s'agit d'un **endpoint premium**. L'appel exige les deux conditions suivantes :
-
-1. Un abonnement Verifik actif, à partir du forfait **Basic** à **129 USD/mois**, sur [ai.verifik.co](https://ai.verifik.co).
-2. L'approbation d'accès par l'équipe Verifik. Ouvrez un [ticket de support](https://ai.verifik.co/support) dans le panneau client et demandez l'activation de cet endpoint sur votre compte.
-
-Sans ces deux conditions, l'API répond **403 Forbidden** (`code` : `"FORBIDDEN"`, `reason` : `"subscription_required"`).
-
-</PremiumAccessCallout>
+<PremiumAccessCallout
+  heading="Abonnement requis"
+  stepsLabel="2 étapes pour l'activer"
+  step1Title="1. Abonnement Basic+ actif"
+  step1Detail="À partir de 129 USD/mois. Comprend un crédit mensuel et des prix plus bas par requête."
+  plansLabel="Voir les forfaits"
+  step2Title="2. Demandez l'activation à Verifik"
+  step2Detail="Indiquez votre cas d'usage et le volume prévu. Disponible après l'étape 1."
+  accessLabel="Demander l'accès"
+/>
 
 
 <ApiEndpointWorkbench

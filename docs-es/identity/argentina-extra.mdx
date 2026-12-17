@@ -31,16 +31,16 @@ export const structuredData = {
 
 # Argentina - Ciudadano Argentino Completo
 
-<PremiumAccessCallout title="Endpoint premium">
-
-Este es un **endpoint premium**. Para llamarlo hacen falta las dos condiciones siguientes:
-
-1. Una suscripción activa de Verifik, desde el plan **Basic** a **USD 129/mes**, en [ai.verifik.co](https://ai.verifik.co).
-2. La aprobación de acceso del equipo de Verifik. Abre un [tiquete de soporte](https://ai.verifik.co/support) en el Panel de Cliente y pide que activen este endpoint en tu cuenta.
-
-Si no se cumplen ambas condiciones, la API responde **403 Forbidden** (`code`: `"FORBIDDEN"`, `reason`: `"subscription_required"`).
-
-</PremiumAccessCallout>
+<PremiumAccessCallout
+  heading="Requiere una suscripción"
+  stepsLabel="2 pasos para activarlo"
+  step1Title="1. Suscripción Basic+ activa"
+  step1Detail="Desde USD 129/mes. Incluye una bolsa mensual de créditos y precios más bajos por solicitud."
+  plansLabel="Ver planes"
+  step2Title="2. Solicita la activación a Verifik"
+  step2Detail="Cuéntanos tu caso de uso y el volumen esperado. Se desbloquea después del paso 1."
+  accessLabel="Solicitar acceso"
+/>
 
 
 <ApiEndpointWorkbench

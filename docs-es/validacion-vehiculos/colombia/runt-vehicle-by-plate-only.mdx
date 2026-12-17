@@ -32,18 +32,23 @@ export const structuredData = {
 
 # RUNT - Registros de vehículos solo por placa
 
-<PremiumAccessCallout title="Endpoint premium">
-
-Este es un **endpoint premium**. Para llamarlo hacen falta las dos condiciones siguientes:
-
-1. Una suscripción activa de Verifik, desde el plan **Basic** a **USD 129/mes**, en [ai.verifik.co](https://ai.verifik.co).
-2. La aprobación de acceso del equipo de Verifik. Abre un [tiquete de soporte](https://ai.verifik.co/support) en el Panel de Cliente y pide que activen este endpoint en tu cuenta.
-
-Si no se cumplen ambas condiciones, la API responde **403 Forbidden** (`code`: `"FORBIDDEN"`, `reason`: `"subscription_required"`).
-
-La alternativa de pago por uso, que no exige suscripción, es [Registros de vehículos por placa](/verifik-es/validacion-de-vehiculo/colombia/vehiculo-por-placa-y-cedula-unicamente) (`GET /v2/co/runt/vehicle-by-plate`). Esa ruta sí pide el tipo y el número de documento del propietario.
-
-</PremiumAccessCallout>
+<PremiumAccessCallout
+  heading="Requiere una suscripción"
+  stepsLabel="2 pasos para activarlo"
+  step1Title="1. Suscripción Basic+ activa"
+  step1Detail="Desde USD 129/mes. Incluye una bolsa mensual de créditos y precios más bajos por solicitud."
+  plansLabel="Ver planes"
+  step2Title="2. Solicita la activación a Verifik"
+  step2Detail="Cuéntanos tu caso de uso y el volumen esperado. Se desbloquea después del paso 1."
+  accessLabel="Solicitar acceso"
+  footerLead="¿No necesitas solo placa?"
+  plateLabel="RUNT vehículo por placa + documento del propietario (USD 0.40)"
+  plateHref="/verifik-es/validacion-de-vehiculo/colombia/vehiculo-por-placa-y-cedula-unicamente"
+  footerMiddle="o la"
+  simpleLabel="versión simplificada (USD 0.30)"
+  simpleHref="/verifik-es/validacion-vehiculos/colombia/registros-vehiculos-por-placa-simplificado-runt"
+  footerTail=" funcionan en cualquier plan."
+/>
 
 
 <ApiEndpointWorkbench

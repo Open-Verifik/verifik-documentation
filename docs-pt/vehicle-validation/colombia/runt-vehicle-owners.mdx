@@ -15,16 +15,16 @@ import PremiumAccessCallout from '@site/src/components/PremiumAccessCallout';
 
 # RUNT — Proprietários do veículo por placa
 
-<PremiumAccessCallout title="Endpoint premium">
-
-Este é um **endpoint premium**. A chamada exige as duas condições a seguir:
-
-1. Uma assinatura ativa da Verifik, a partir do plano **Basic** a **USD 129/mês**, em [ai.verifik.co](https://ai.verifik.co).
-2. A aprovação de acesso da equipe Verifik. Abra um [ticket de suporte](https://ai.verifik.co/support) no painel do cliente e peça a ativação deste endpoint na sua conta.
-
-Sem as duas condições, a API responde **403 Forbidden** (`code`: `"FORBIDDEN"`, `reason`: `"subscription_required"`).
-
-</PremiumAccessCallout>
+<PremiumAccessCallout
+  heading="Requer uma assinatura"
+  stepsLabel="2 passos para ativar"
+  step1Title="1. Assinatura Basic+ ativa"
+  step1Detail="A partir de USD 129/mês. Inclui uma bolsa mensal de créditos e preços menores por consulta."
+  plansLabel="Ver planos"
+  step2Title="2. Peça a ativação à Verifik"
+  step2Detail="Conte seu caso de uso e o volume esperado. Libera depois do passo 1."
+  accessLabel="Solicitar acesso"
+/>
 
 
 <ApiEndpointWorkbench

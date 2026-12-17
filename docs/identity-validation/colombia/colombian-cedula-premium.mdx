@@ -46,16 +46,16 @@ export const structuredData = {
 
 # Colombia — National ID premium lookup (CC)
 
-<PremiumAccessCallout title="Premium endpoint">
-
-This is a **premium endpoint**. Calling it requires both of the following:
-
-1. An active Verifik subscription, starting with the **Basic** plan at **USD 129/month** on [ai.verifik.co](https://ai.verifik.co).
-2. Access approval from the Verifik team. Open a [support ticket](https://ai.verifik.co/support) and ask them to activate this endpoint on your account.
-
-Accounts that do not meet both requirements receive **403 Forbidden** (`code`: `"FORBIDDEN"`, `reason`: `"subscription_required"`).
-
-</PremiumAccessCallout>
+<PremiumAccessCallout
+  heading="Requires a subscription"
+  stepsLabel="2 steps to enable"
+  step1Title="1. Active Basic+ subscription"
+  step1Detail="From USD 129/month. Includes a monthly credit bag and lower per-request prices."
+  plansLabel="View plans"
+  step2Title="2. Request activation from Verifik"
+  step2Detail="Tell us your use case and expected volume. Unlocks after step 1."
+  accessLabel="Request access"
+/>
 
 
 <ApiEndpointWorkbench
