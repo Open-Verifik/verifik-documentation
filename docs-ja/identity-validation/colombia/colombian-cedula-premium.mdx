@@ -9,6 +9,7 @@ hide_table_of_contents: true
 
 import Head from '@docusaurus/Head';
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import PremiumAccessCallout from '@site/src/components/PremiumAccessCallout';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -29,6 +30,18 @@ export const structuredData = {
 </Head>
 
 # コロンビア — 国民身分証 プレミアム (CC)
+
+<PremiumAccessCallout
+  heading="サブスクリプションが必要です"
+  stepsLabel="有効化まで 2 ステップ"
+  step1Title="1. 有効な Basic+ サブスクリプション"
+  step1Detail="月額 129 米ドルから。毎月のクレジット枠と、より低いリクエスト単価が含まれます。"
+  plansLabel="プランを見る"
+  step2Title="2. Verifik に有効化を依頼"
+  step2Detail="用途と想定件数をお知らせください。ステップ 1 の後に解除されます。"
+  accessLabel="アクセスを依頼"
+/>
+
 
 <ApiEndpointWorkbench
 	method="GET"
@@ -111,6 +124,16 @@ export const structuredData = {
 			"body": {
 				"code": "MissingParameter",
 				"message": "documentNumber maximum length: 10\n"
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-3",
+			"label": "403 Forbidden",
+			"body": {
+				"code": "FORBIDDEN",
+				"reason": "subscription_required",
+				"message": "This premium endpoint requires an active Verifik subscription, starting with the Basic plan at USD 129/month, and access approval from Verifik. Subscribe at https://ai.verifik.co and request activation with a support ticket."
 			}
 		}
 	]}
