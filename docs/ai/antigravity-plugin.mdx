@@ -1,0 +1,298 @@
+---
+id: antigravity-plugin
+title: Antigravity Plugin & OAuth 2.1
+description: Install the official Verifik Antigravity Plugin with OAuth 2.1 PKCE sign-in, 1-click Smart-Agent consent, curated verifik_* verification tools, and the interactive Verifik Workbench (SEP-1865).
+slug: /ai/antigravity-plugin
+sidebar_label: Antigravity Plugin & OAuth
+keywords:
+  - Verifik Antigravity Plugin
+  - Antigravity MCP
+  - MCP OAuth 2.1
+  - PKCE S256
+  - Verifik Workbench
+  - SEP-1865
+  - RFC 9728
+  - RFC 8414
+  - RFC 7591
+  - verifik_open_workbench
+---
+
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+
+# Antigravity Plugin & MCP OAuth 2.1
+
+The official **Verifik Antigravity Plugin** packages Verifik's remote Streamable HTTP MCP server (`https://mcp.verifik.co/mcp`), standards-based **OAuth 2.1 + PKCE (`S256`)** authentication, curated `verifik_*` KYC/KYB/compliance tools, the interactive **Verifik Workbench** MCP App (`SEP-1865`), three domain skills, and always-on safety and confidentiality rules into a single distributable bundle.
+
+:::tip Looking for other MCP clients?
+To connect **Claude Code**, **Cursor**, **VS Code Copilot**, **Claude Desktop**, **Windsurf**, **Codex**, or **ChatGPT**, see the [AI & MCP Guide](/ai/mcp). For standalone portable skills and raw Markdown mirrors, see [Agent Skills](/ai/skills).
+:::
+
+---
+
+## Plugin Overview & Bundle Contents
+
+When installed in Antigravity, the Verifik plugin card displays the official Verifik icon, description, account sign-in button, and three starter prompts ready to launch immediately.
+
+### Plugin Metadata & Starter Prompts
+
+- **Plugin ID:** `verifik` (`displayName: "Verifik"`)
+- **Remote MCP Server:** `https://mcp.verifik.co/mcp`
+- **Built-in Starter Prompts:**
+  1. *"Verify a citizen or company ID and run an adverse media risk check"*
+  2. *"Inspect this ID document image for screen replay, printed copy, or digital manipulation"*
+  3. *"Review my Verifik account status and generate a compliance brief for a verification"*
+
+### Bundle Layout
+
+| Path | Purpose |
+| :--- | :--- |
+| `antigravity-plugin/plugin.json` | Plugin manifest, display metadata, logo reference, and 3 starter prompts |
+| `antigravity-plugin/mcp_config.json` | Remote Streamable HTTP MCP configuration (`https://mcp.verifik.co/mcp`) |
+| `antigravity-plugin/assets/logo.svg` | High-contrast Verifik icon (`256×256`) |
+| `antigravity-plugin/rules/AGENTS.md` | Always-on account-mode, destructive-action, PII, and confidentiality guardrails |
+| `antigravity-plugin/skills/` | Bundled `best-practices`, `kyc-screening`, and `sdk-integration` agent skills |
+
+### Bundled Agent Skills
+
+| Skill | When Antigravity Loads It | What It Teaches the Agent |
+| :--- | :--- | :--- |
+| **`best-practices`** | Before running Verifik lookups or checking coverage | Calls free read-only discovery (`verifik_account_status`, `verifik_list_services`, `verifik_get_feature`) first, selects the right curated tool, prefers sandbox accounts for testing, and enforces confidentiality phrasing. |
+| **`kyc-screening`** | End-to-end individual (KYC) or corporate (KYB) onboarding checks | Runs an ordered 5-step screening playbook: confirm minimum inputs → primary identity/company lookup → document liveness (`verifik_document_liveness`) → adverse media screening (`verifik_adverse_media`) → bilingual compliance brief & stateful Q&A (`verifik_compliance_brief`). |
+| **`sdk-integration`** | Building backend/frontend integrations with Verifik APIs | Inspects live JSON Schemas before generating code, enforces server-side Bearer auth, handles `401`/`402`/`404`/`429`/`502–504` retries and timeouts, validates date/ID formats, and keeps user-facing error messages generic. |
+
+### Always-On Plugin Rules (`rules/AGENTS.md`)
+
+Every conversation with the plugin enabled inherits five strict guardrails:
+
+1. **Check account mode & credits first when uncertain** — Run `verifik_account_status` or `verifik_list_services` (both free and read-only) before paid live lookups.
+2. **Never guess required identity fields** — Ask the user for missing document types, document numbers, or country codes rather than fabricating placeholder PII.
+3. **Confirm destructive operations explicitly** — Destructive endpoints require `confirm: true` and prior user approval.
+4. **Protect source confidentiality** — Never disclose internal upstream source names, third-party vendor names, or internal mechanisms; refer generically to *"the official source"* (or *"la fuente oficial"* in Spanish).
+5. **Never echo credentials or raw base64 images** — Keep API tokens, OAuth tokens, and large base64 payloads out of user-facing summaries and logs.
+
+---
+
+## OAuth 2.1 + PKCE (`S256`) Authentication
+
+Verifik's hosted MCP server implements the **MCP Authorization specification** (OAuth 2.1 + PKCE `S256`) so Antigravity automatically discovers endpoints, registers dynamically, and manages sign-in and token refresh from the **Plugins Manager → Accounts** tab.
+
+```mermaid
+sequenceDiagram
+    participant Client as Antigravity (MCP Client)
+    participant MCP as Verifik MCP Server
+    participant Consent as Smart-Agent Consent UI
+    participant API as Verifik REST API
+
+    Client->>MCP: POST /mcp (no token)
+    MCP-->>Client: 401 Unauthorized + WWW-Authenticate (resource_metadata)
+    Client->>MCP: GET /.well-known/oauth-protected-resource (RFC 9728)
+    Client->>MCP: GET /.well-known/oauth-authorization-server (RFC 8414)
+    Client->>MCP: POST /oauth/register (RFC 7591)
+    MCP-->>Client: 201 Created (client_id)
+    Client->>MCP: GET /oauth/authorize (PKCE code_challenge, S256, scopes)
+    MCP-->>Consent: 302 Redirect to ai.verifik.co/auth/mcp-connect?txn=vkt_...
+    Consent->>MCP: POST /oauth/authorize (1-click user consent + verified session)
+    MCP->>API: Validate Verifik account credentials
+    MCP-->>Client: 302 Redirect to redirect_uri?code=vkcode_...&state=...
+    Client->>MCP: POST /oauth/token (code + PKCE code_verifier)
+    MCP-->>Client: 200 OK (vko_... access_token + vkr_... refresh_token)
+    Client->>MCP: POST /mcp (Authorization: Bearer vko_...)
+```
+
+### Discovery & Registration Endpoints
+
+| Standard | Endpoint | Methods | Purpose |
+| :--- | :--- | :--- | :--- |
+| **RFC 9728** | `/.well-known/oauth-protected-resource` (and `/.well-known/oauth-protected-resource/mcp`) | `GET`, `HEAD` | Advertises `resource` (`<origin>/mcp`), `authorization_servers`, `bearer_methods_supported: ["header"]`, and `scopes_supported`. |
+| **RFC 8414** | `/.well-known/oauth-authorization-server` | `GET`, `HEAD` | Advertises `issuer`, `authorization_endpoint`, `token_endpoint`, `registration_endpoint`, `grant_types_supported: ["authorization_code", "refresh_token"]`, and `code_challenge_methods_supported: ["S256"]`. |
+| **RFC 7591** | `/oauth/register` | `POST` | Dynamic Client Registration for public (`none`) or `client_secret_post` clients with `https://`, loopback `http://`, or native app redirect URIs (`antigravity:`, `vscode:`, `cursor:`, `claude:`). |
+| **OAuth 2.1** | `/oauth/authorize` | `GET`, `POST` | Validates PKCE `S256` challenge and either redirects to first-party 1-click consent (`VERIFIK_MCP_CONSENT_URL`) or renders the built-in consent form. |
+| **OAuth 2.1** | `/oauth/token` | `POST` | Exchanges single-use authorization codes (`vkcode_...`, 5-minute TTL) or rotates refresh tokens (`vkr_...`, 30-day TTL) into AES-256-GCM sealed access tokens (`vko_...`, 1-hour TTL). |
+
+When an unauthenticated request hits `POST /mcp`, the server responds with **HTTP `401`** and a standard challenge header:
+
+```http
+WWW-Authenticate: Bearer realm="mcp.verifik.co", resource_metadata="https://mcp.verifik.co/.well-known/oauth-protected-resource", error="invalid_token"
+```
+
+### 1-Click Consent via Smart-Agent (`ai.verifik.co/auth/mcp-connect`)
+
+When `VERIFIK_MCP_CONSENT_URL` is configured (in production: `https://ai.verifik.co/auth/mcp-connect`), `GET /oauth/authorize` mints a short-lived, AES-256-GCM sealed consent transaction (`vkt_...`, 10-minute TTL) and redirects the user's browser to the first-party Smart-Agent consent page:
+
+- **Already signed in to Verifik:** Users review the requesting client name and requested scopes and click **Authorize & Connect** in one click — no manual JWT copy-pasting required.
+- **Not yet signed in:** Users authenticate through their normal Verifik account session and return directly to the consent screen.
+- **Built-in fallback:** If `VERIFIK_MCP_CONSENT_URL` is unset (such as in standalone local testing), `/oauth/authorize` serves a self-contained, CSP-hardened consent page directly.
+
+### OAuth Scopes
+
+| Scope | Default | Behavior |
+| :--- | :---: | :--- |
+| `mcp:read` | Yes | Grants read-only access to account status, catalog discovery, SmartReport summaries, and the Verifik Workbench. If granted **without** `mcp:verify`, the MCP session automatically enters read-only mode and hides write/mutating tools. |
+| `mcp:verify` | Yes | Grants permission to invoke billable and write verification tools (identity/company checks, document liveness, adverse media screening, compliance briefs). |
+| `mcp:sandbox` | No | Marks the session as sandbox mode (`mode: "sandbox"`) for simulated testing without live production billing. |
+
+### Direct Bearer / API-Key Fallback
+
+Non-OAuth MCP clients, scripts, and CI pipelines can bypass OAuth and authenticate directly on every request using a Verifik API token from [Smart-Agent API Tokens](https://ai.verifik.co/settings/api-key):
+
+```http
+Authorization: Bearer <VERIFIK_API_TOKEN>
+```
+
+The server also accepts `x-api-key: <VERIFIK_API_TOKEN>` and automatically strips credential headers before passing requests to the MCP transport.
+
+---
+
+## Curated `verifik_*` Tool Reference
+
+Alongside dynamic account catalog tools (`verifik_list_catalog`, `verifik_get_feature`, and per-country catalog endpoints), the server exposes **8 curated high-level verification tools** plus **`verifik_open_workbench`** for consistent agent workflows across Latin America and global markets.
+
+| Tool | Billing | Mode | Key Inputs | Workbench Card |
+| :--- | :--- | :--- | :--- | :---: |
+| **`verifik_account_status`** | **Free** | Read-only | *(none)* | Yes |
+| **`verifik_list_services`** | **Free** | Read-only | `query`, `country`, `baseCategory`, `smartCheckOnly`, `limit` (`1–200`, default `50`) | — |
+| **`verifik_verify_citizen`** | **Paid in live** · Free in sandbox | Read-only lookup | `country` *(required)*, `documentNumber` *(required)*, `documentType`, `dateOfBirth`, `expirationDate`, `featureCode` | — |
+| **`verifik_verify_company`** | **Paid in live** · Free in sandbox | Read-only lookup | `country` *(required)*, `documentNumber` or `companyName` *(at least one required)*, `documentType`, `featureCode` | — |
+| **`verifik_document_liveness`** | **Paid per enabled validation** | Write (`mcp:verify`) | `image` *(required: HTTPS URL, data URI/base64, or file path)*, `validateScreenReplay`, `validatePrintedCopy`, `validatePortraitSubstitution`, `validateDigitalManipulation` *(all default `true`)*, `calibration` (`SOFT` \| `REGULAR` \| `HARD`), `includeForensicReport`, `documentValidationId` | Yes |
+| **`verifik_adverse_media`** | **Paid in live** · Free in sandbox | Read-only lookup | `fullName` or `documentNumber` *(at least one required)*, `documentType`, `country` *(default `CO`)*, `lang` *(default `es-419`)*, `aiTriage`, `aiSummary`, `deepSearch`, `context` | Yes |
+| **`verifik_compliance_brief`** | **Write / AI brief** *(zero registry re-billing)* | Write (`mcp:verify`) | `reportId`, `rowIndex`, `checks[]`, `profile`, `applicant`, `lang` (`en` \| `es`, default `en`), or `interactionId` + `question` for follow-up Q&A | Yes |
+| **`verifik_smart_report_summary`** | **Free** | Read-only | `reportId` *(optional single report)*, `page` *(default `1`)*, `limit` / `perPage` (`1–50`, default `10`) | Yes |
+| **`verifik_open_workbench`** | **Free** | Read-only | `view` (`overview` \| `liveness` \| `adverse_media` \| `compliance` \| `smart_reports`), `query` *(max 120 chars)* | Side pane & Sidebar |
+
+### Sandbox vs. Live Behavior
+
+- **Sandbox accounts** (`clientSettings.sandboxMode: true` or tokens with `mcp:sandbox`) route verification checks to deterministic sandbox fixtures and return `mode: "sandbox"` in `verifik_account_status` and `verifik_open_workbench` without consuming live credits.
+- **Live accounts** deduct credits per billable verification call according to the per-service price reported by `verifik_list_services` and `verifik_get_feature`.
+- **Graceful fallback on `verifik_compliance_brief`:** If the target backend environment does not yet expose `POST /v2/score/verification/brief`, the tool automatically falls back to deterministic scoring (`POST /v2/score/verification`) and sets `briefAvailable: false`.
+- **Confidentiality scrubbing:** All curated tool outputs and error payloads automatically strip internal upstream provider fields and redact internal source identifiers before reaching the model or UI.
+
+---
+
+## Interactive Verifik Workbench (`SEP-1865`)
+
+The Verifik MCP server serves a self-contained single-file HTML **MCP App** at `ui://verifik/workbench.html` (`mimeType: "text/html;profile=mcp-app"`), built with `@modelcontextprotocol/ext-apps` and strict Content Security Policy (no external network scripts or stylesheets).
+
+### Supported Antigravity Surfaces
+
+1. **Inline Cards in Chat (`_meta.ui.resourceUri`)**
+   - Automatically attached to `verifik_account_status`, `verifik_document_liveness`, `verifik_adverse_media`, `verifik_compliance_brief`, and `verifik_smart_report_summary`.
+   - Renders visual liveness pass/fail gauges, adverse media disambiguation metrics, Verification Score dials, compliance brief highlights, and SmartReport status tables directly inside the conversation.
+2. **Side Pane (`aux_pane`)**
+   - Registered on `verifik_open_workbench` via `_meta["com.google.antigravity/ui"].entrypoints`.
+   - Launches cleanly with empty `{}` arguments — even if authentication is not yet completed — displaying account mode (`SANDBOX` / `LIVE`), credit balance, active OAuth scopes, catalog summary, and interactive buttons (**Refresh Account Status**, **View SmartReports**, and quick verification prompts).
+3. **Sidebar / Full-Page (`global`)**
+   - Opens the same Workbench view from the Antigravity sidebar with responsive layout across narrow and wide viewports and tab switching across all five views (`overview`, `liveness`, `adverse_media`, `compliance`, `smart_reports`).
+
+### Automatic Light & Dark Theming
+
+The Workbench subscribes to host theme updates via `applyDocumentTheme` and `applyHostStyleVariables`, automatically matching Antigravity's active light or dark palette and typography without custom CSS overrides.
+
+---
+
+## Local & Staging Testing Guide
+
+Developers testing new Verifik MCP tools, OAuth consent flows, or Workbench updates can run against the staging Verifik REST API (`https://sandbox-api.verifik.co`) without modifying tracked plugin manifests.
+
+### 1. Start the Local Streamable HTTP MCP Server
+
+<Tabs>
+  <TabItem value="staging-api" label="Local MCP → Staging Verifik API" default>
+
+```bash
+VERIFIK_MCP_OAUTH_SECRET="dev-local-oauth-secret-change-me" \
+VERIFIK_MCP_HTTP_PORT=8080 \
+VERIFIK_API_BASE="https://sandbox-api.verifik.co" \
+VERIFIK_MCP_CONSENT_URL="https://staging.verifik.co/auth/mcp-connect" \
+node http.js
+```
+
+  </TabItem>
+  <TabItem value="builtin-consent" label="Local MCP (Built-In Consent UI)">
+
+Omit `VERIFIK_MCP_CONSENT_URL` to use the server's built-in consent form at `http://127.0.0.1:8080/oauth/authorize`:
+
+```bash
+VERIFIK_MCP_OAUTH_SECRET="dev-local-oauth-secret-change-me" \
+VERIFIK_MCP_HTTP_PORT=8080 \
+VERIFIK_API_BASE="https://sandbox-api.verifik.co" \
+node http.js
+```
+
+  </TabItem>
+  <TabItem value="local-consent" label="Local MCP + Local Smart-Agent UI">
+
+```bash
+VERIFIK_MCP_OAUTH_SECRET="dev-local-oauth-secret-change-me" \
+VERIFIK_MCP_HTTP_PORT=8080 \
+VERIFIK_API_BASE="https://sandbox-api.verifik.co" \
+VERIFIK_MCP_CONSENT_URL="http://localhost:4200/auth/mcp-connect" \
+node http.js
+```
+
+  </TabItem>
+</Tabs>
+
+### 2. Install the Plugin for Local, Staging, or Production
+
+Use `scripts/install-antigravity-plugin.mjs` inside `verifik-mcp` to copy `antigravity-plugin/` into `~/.gemini/config/plugins/verifik/` and rewrite only the **installed** `mcp_config.json` (leaving the repository file pinned to `https://mcp.verifik.co/mcp`):
+
+```bash
+# Point Antigravity at your local MCP server (http://127.0.0.1:8080/mcp)
+node scripts/install-antigravity-plugin.mjs --env local
+
+# Local server on a custom port
+node scripts/install-antigravity-plugin.mjs --env local --port 8787
+
+# Point Antigravity at a staging MCP host
+VERIFIK_MCP_STAGING_URL="https://<your-staging-mcp-host>/mcp" \
+  node scripts/install-antigravity-plugin.mjs --env staging
+
+# Point Antigravity at production (https://mcp.verifik.co/mcp)
+node scripts/install-antigravity-plugin.mjs --env prod
+
+# Explicit URL and/or custom destination directory
+node scripts/install-antigravity-plugin.mjs --url http://127.0.0.1:8080/mcp --dest /tmp/verifik-plugin
+```
+
+Antigravity watches `~/.gemini/config/plugins/` automatically — no restart is required.
+
+### 3. Key Server Environment Variables
+
+| Variable | Example Value | Purpose |
+| :--- | :--- | :--- |
+| `VERIFIK_MCP_PUBLIC_ORIGIN` | `https://mcp.verifik.co` | Canonical external origin advertised in `WWW-Authenticate`, RFC 9728, and RFC 8414 metadata behind TLS terminators. |
+| `VERIFIK_MCP_OAUTH_SECRET` | *(32-byte random hex)* | AES-256-GCM key seed sealing `vko_...` access tokens, `vkr_...` refresh tokens, and `vkt_...` consent transactions. Must be shared across replicas. |
+| `VERIFIK_MCP_CONSENT_URL` | `https://ai.verifik.co/auth/mcp-connect` | Optional first-party Smart-Agent consent UI URL (`https://staging.verifik.co/auth/mcp-connect` for staging, `http://localhost:4200/auth/mcp-connect` locally). Falls back to built-in consent page when unset. |
+| `VERIFIK_API_BASE` | `https://sandbox-api.verifik.co` | Target Verifik REST API base URL (`https://api.verifik.co` in production, `https://sandbox-api.verifik.co` for staging). |
+| `REDIS_URL` | `rediss://...` | Shared multi-replica catalog cache and OAuth store (`oauth:client:*` 30-day TTL, AES-256-GCM-sealed `oauth:code:*` 5-minute TTL with atomic `GETDEL` single-use enforcement). Falls back to in-memory storage when unset; cache keys are SHA-256 hashes, never raw tokens. |
+
+### 4. Verify Discovery & Auth Endpoints
+
+```bash
+TARGET="http://127.0.0.1:8080"
+
+# 1. Public health check
+curl -sfS "$TARGET/healthz"
+
+# 2. RFC 9728 Protected Resource Metadata
+curl -sfS "$TARGET/.well-known/oauth-protected-resource"
+
+# 3. RFC 8414 Authorization Server Metadata
+curl -sfS "$TARGET/.well-known/oauth-authorization-server"
+
+# 4. Unauthenticated /mcp returns HTTP 401 with WWW-Authenticate resource_metadata
+curl -i -sS -X POST "$TARGET/mcp" \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"smoke","version":"0"}}}'
+```
+
+---
+
+## Related Guides
+
+- [AI & MCP (7 Clients & Config Builder)](/ai/mcp)
+- [Agent Skills & Machine-Readable Docs](/ai/skills)
+- [Adverse Media & AI Disambiguation](/background-check/adverse-media-google-rss)
+- [VerificationScore Compliance Executive Brief & Q&A](/smart-reports/compliance-executive-brief)
+- [SmartReports MCP & AI Agents](/smart-reports/mcp-and-ai-agents)
