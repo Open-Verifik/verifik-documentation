@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v3/pe/cedula/extra`
 
-返回秘鲁公民的 RENIEC DNI 扩展数据：姓名全称、婚姻状态、出生日期、地址（大区、省和区）及相关身份字段。请传入 documentType=DNI 和 8 位 documentNumber。
+返回源自 RENIEC 的官方数据源中的秘鲁公民 DNI 扩展数据：姓名全称、婚姻状态、出生日期、地址（大区、省和区）及相关身份字段。请传入 documentType=DNI 和 8 位 documentNumber。
 
 ### Headers
 
@@ -109,7 +109,7 @@ Verifik 的身份核验 API 可使用秘鲁公民的 DNI（*Documento Nacional d
 
 ## 此 API 验证哪些内容？
 
-我们的 API 直接对接秘鲁官方记录，验证以下内容：
+我们的 API 直接对接源自 RENIEC 的官方数据源，验证以下内容：
 
 -   **姓名全称与 DNI 号码**：支持 *Documento Nacional de Identidad*（DNI）证件。
 -   **身份匹配**：确认所提供姓名与 DNI 号码相符。
@@ -143,7 +143,7 @@ Verifik 的身份核验 API 可使用秘鲁公民的 DNI（*Documento Nacional d
 
 ## 官方数据源与可靠性
 
-我们直接对接秘鲁政府的官方数据源（RENIEC），确保您获得经过验证且最新的信息。
+我们直接对接源自 RENIEC 的官方数据源，确保您获得经过验证且最新的信息。
 每次查询均严格遵循安全与监管标准。
 
 ## 主要优势
@@ -151,7 +151,7 @@ Verifik 的身份核验 API 可使用秘鲁公民的 DNI（*Documento Nacional d
 -   **自动化合规**：在不增加用户摩擦的前提下简化 KYC 检查并防范欺诈。
 -   **扩展数据访问**：获取包含地址、婚姻状态及人口学信息在内的完整身份数据。
 -   **即时结果**：在数秒内完成核验，适用于实时身份验证。
--   **可信数据**：采用直接来源于 RENIEC 官方记录的数据。
+-   **可信数据**：采用源自 RENIEC 的官方数据源中的数据。
 -   **轻松集成**：通过 REST API 或兼容 SDK 即可便捷接入。
 
 ## 合规与安全

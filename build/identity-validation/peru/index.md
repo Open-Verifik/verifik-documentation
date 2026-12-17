@@ -16,6 +16,6 @@ Comprehensive identity validation services for Peru, including citizen verificat
 - **Citizen Verification**: Verify Peruvian citizens using DNI (Documento Nacional de Identidad)
 - **Foreigner Resident Verification**: Verify foreigner identity documents and immigration status
 - **Extended Data**: Access comprehensive identity information including photo, address, and demographic data
-- **Real-time Validation**: Access current and up-to-date information from official RENIEC sources
+- **Real-time Validation**: Access current and up-to-date information from official sources derived from RENIEC
 
 For detailed API documentation and integration guides, please refer to the specific service documentation.
