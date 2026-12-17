@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v3/pe/cedula`
 
-ペルー国民の DNI（v3） の標準本人確認です。RENIEC の公式データと照合し、文書番号の有効性と氏名の一致などを確認します。documentType=DNI と 8 桁の documentNumber を指定します。住所フィールドは department（県または地域）、province（郡）、district（地区）、homeDistrict（district と同じ値）です。area は返されません。
+ペルー国民の DNI（v3） の標準本人確認です。RENIEC から派生した公式ソースと照合し、文書番号の有効性と氏名の一致などを確認します。documentType=DNI と 8 桁の documentNumber を指定します。住所フィールドは department（県または地域）、province（郡）、district（地区）、homeDistrict（district と同じ値）です。area は返されません。
 
 ### Headers
 
@@ -134,7 +134,7 @@ Verifik の本人確認 API は、国民身分証（DNI）を用いてペルー�
 
 ## 公式ソースと信頼性
 
-ペルーの公的な政府ソース（RENIEC）と直接接続し、検証済みかつ最新の情報を提供します。
+RENIEC から派生した公式ソースに直接接続し、検証済みかつ最新の情報を提供します。
 すべての照会は厳格なセキュリティおよび規制基準に基づいて処理されます。
 
 ## 主な利点

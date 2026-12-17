@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v3/pe/cedula`
 
-페루 DNI(v3) 표준 본인 확인입니다. RENIEC와 연동해 문서 번호를 검증하고 핵심 신원 정보를 반환합니다. documentType=DNI와 8자리 documentNumber를 사용합니다. 주소 필드는 department(도 또는 지역), province(주), district(구), homeDistrict(district와 동일)입니다. area는 반환되지 않습니다.
+페루 DNI(v3) 표준 본인 확인입니다. RENIEC에서 파생된 공식 출처를 기준으로 문서 번호를 검증하고 핵심 신원 정보를 반환합니다. documentType=DNI와 8자리 documentNumber를 사용합니다. 주소 필드는 department(도 또는 지역), province(주), district(구), homeDistrict(district와 동일)입니다. area는 반환되지 않습니다.
 
 ### Headers
 
@@ -134,7 +134,7 @@ Verifik의 신원 확인 API는 국가 신분증(DNI, *Documento Nacional de Ide
 
 ## 공식 출처와 신뢰성
 
-페루 정부 공식 데이터 소스(RENIEC)와 직접 연결되어 검증되고 최신 상태의 정보를 제공합니다.
+RENIEC에서 파생된 공식 출처에 직접 연결되어 검증되고 최신 상태의 정보를 제공합니다.
 모든 조회는 보안 및 규제 표준을 엄격히 준수하여 처리됩니다.
 
 ## 주요 이점

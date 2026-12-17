@@ -1,7 +1,7 @@
 ---
 id: peru-full-id
 title: 🇵🇪 ペルー — DNI（拡張データ）
-description: Verifik の KYC API を使用して、ペルー市民の DNI（国民身分証明書）に関する拡張情報を取得します。公式の RENIEC データに直接接続し、数秒で本人確認を行います。
+description: Verifik の KYC API を使用して、ペルー市民の DNI（国民身分証明書）に関する拡張情報を取得します。RENIEC から派生した公式ソースに接続し、数秒で本人確認を行います。
 slug: /identity/peru-full-id
 hide_table_of_contents: true
 ---
@@ -14,7 +14,7 @@ export const structuredData = {
 	"@type": "TechArticle",
 	headline: "ペルー — DNI 拡張情報 | Verifik KYC API",
 	description:
-		"Verifik の KYC API を使用して、ペルー市民の DNI（国民身分証明書）に関する拡張情報を取得します。公式の RENIEC データに直接接続し、数秒で本人確認を行います。",
+		"Verifik の KYC API を使用して、ペルー市民の DNI（国民身分証明書）に関する拡張情報を取得します。RENIEC から派生した公式ソースに接続し、数秒で本人確認を行います。",
 	articleSection: "API ドキュメント",
 	keywords: "本人確認, KYC API, ペルー DNI 検証, Documento Nacional de Identidad, 拡張データ, 公式データソース, 不正防止",
 	about: {
@@ -145,7 +145,7 @@ Verifik の本人確認 API を使用すると、ペルー市民の DNI（*Docum
 
 ## この API は何を検証しますか？
 
-本 API はペルーの公式記録と直接接続し、以下を検証します。
+本 API は RENIEC から派生した公式ソースに接続し、以下を検証します。
 
 -   **氏名と DNI 番号**: *Documento Nacional de Identidad*（DNI）文書をサポートします。
 -   **本人一致**: 入力された氏名が DNI 番号と一致するかを確認します。
@@ -179,7 +179,7 @@ Verifik の本人確認 API を使用すると、ペルー市民の DNI（*Docum
 
 ## 公式ソースと信頼性
 
-ペルー政府の公式ソース（RENIEC）と直接接続し、検証済みかつ最新の情報を提供します。
+RENIEC から派生した公式ソースに直接接続し、検証済みかつ最新の情報を提供します。
 すべての照会は厳格なセキュリティおよび規制基準に基づいて処理されます。
 
 ## 主な利点
@@ -187,7 +187,7 @@ Verifik の本人確認 API を使用すると、ペルー市民の DNI（*Docum
 -   **自動化されたコンプライアンス**: ユーザー体験を損なうことなく KYC チェックを自動化し、不正を防止します。
 -   **拡張データへのアクセス**: 住所、配偶者の有無、人口統計情報を含む包括的な本人情報を取得できます。
 -   **即時の結果**: 数秒で照会を処理できるため、リアルタイム本人確認に最適です。
--   **信頼できるデータ**: 公式 RENIEC 記録から直接取得したデータを利用できます。
+-   **信頼できるデータ**: RENIEC から派生した公式ソースのデータを利用できます。
 -   **容易な統合**: REST API または互換 SDK を通じて簡単に接続できます。
 
 ## コンプライアンスとセキュリティ
