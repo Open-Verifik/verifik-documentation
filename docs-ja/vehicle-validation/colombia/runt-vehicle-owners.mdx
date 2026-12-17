@@ -11,10 +11,11 @@ keywords:
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import PremiumAccessCallout from '@site/src/components/PremiumAccessCallout';
 
 # RUNT — ナンバー別の車両所有者
 
-:::caution[プレミアムエンドポイント]
+<PremiumAccessCallout title="プレミアムエンドポイント">
 
 これは**プレミアムエンドポイント**です。呼び出すには次の両方が必要です。
 
@@ -22,7 +23,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 2. Verifik チームによる利用承認。[クライアントパネル](https://ai.verifik.co/support)でサポートチケットを起票し、このエンドポイントの有効化を依頼してください。
 
 両方を満たさない場合、API は **403 Forbidden**（`code`: `"FORBIDDEN"`、`reason`: `"subscription_required"`）を返します。
-:::
+
+</PremiumAccessCallout>
 
 
 <ApiEndpointWorkbench

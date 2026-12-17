@@ -13,6 +13,7 @@ keywords:
 
 import Head from '@docusaurus/Head';
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import PremiumAccessCallout from '@site/src/components/PremiumAccessCallout';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -29,7 +30,7 @@ export const structuredData = {
 
 # RUNT - 仅凭车牌查询车辆记录
 
-:::caution[高级接口]
+<PremiumAccessCallout title="高级接口">
 
 这是一个**高级接口**。调用需要同时满足以下两项：
 
@@ -39,7 +40,8 @@ export const structuredData = {
 未同时满足这两项时，API 返回 **403 Forbidden**（`code`: `"FORBIDDEN"`，`reason`: `"subscription_required"`）。
 
 不需要订阅的按量付费替代接口是[按车牌车辆（完整）](/verifik-zh/vehicle-validation/colombia/runt-vehicle-by-plate)（`GET /v2/co/runt/vehicle-by-plate`）。该接口需要车主的证件类型和号码。
-:::
+
+</PremiumAccessCallout>
 
 
 <ApiEndpointWorkbench

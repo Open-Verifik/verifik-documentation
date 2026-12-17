@@ -9,6 +9,7 @@ hide_table_of_contents: true
 
 import Head from '@docusaurus/Head';
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import PremiumAccessCallout from '@site/src/components/PremiumAccessCallout';
 import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
 
@@ -32,7 +33,7 @@ export const structuredData = {
 
 # Colômbia — Cédula nacional premium (CC)
 
-:::caution[Endpoint premium]
+<PremiumAccessCallout title="Endpoint premium">
 
 Este é um **endpoint premium**. A chamada exige as duas condições a seguir:
 
@@ -40,7 +41,8 @@ Este é um **endpoint premium**. A chamada exige as duas condições a seguir:
 2. A aprovação de acesso da equipe Verifik. Abra um [ticket de suporte](https://ai.verifik.co/support) no painel do cliente e peça a ativação deste endpoint na sua conta.
 
 Sem as duas condições, a API responde **403 Forbidden** (`code`: `"FORBIDDEN"`, `reason`: `"subscription_required"`).
-:::
+
+</PremiumAccessCallout>
 
 
 <ApiEndpointWorkbench

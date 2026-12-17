@@ -9,6 +9,7 @@ hide_table_of_contents: true
 
 import Head from '@docusaurus/Head';
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import PremiumAccessCallout from '@site/src/components/PremiumAccessCallout';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -30,7 +31,7 @@ export const structuredData = {
 
 # 哥伦比亚 — 国民身份证高级核验 (CC)
 
-:::caution[高级接口]
+<PremiumAccessCallout title="高级接口">
 
 这是一个**高级接口**。调用需要同时满足以下两项：
 
@@ -38,7 +39,8 @@ export const structuredData = {
 2. Verifik 团队批准开通。请在[客户面板](https://ai.verifik.co/support)提交支持工单，申请在你的账户上启用此接口。
 
 未同时满足这两项时，API 返回 **403 Forbidden**（`code`: `"FORBIDDEN"`，`reason`: `"subscription_required"`）。
-:::
+
+</PremiumAccessCallout>
 
 
 <ApiEndpointWorkbench

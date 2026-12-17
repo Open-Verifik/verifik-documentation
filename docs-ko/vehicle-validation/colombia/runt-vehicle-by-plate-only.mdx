@@ -13,6 +13,7 @@ keywords:
 
 import Head from '@docusaurus/Head';
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import PremiumAccessCallout from '@site/src/components/PremiumAccessCallout';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -30,7 +31,7 @@ export const structuredData = {
 
 # RUNT - 번호판만으로 차량 조회
 
-:::caution[프리미엄 엔드포인트]
+<PremiumAccessCallout title="프리미엄 엔드포인트">
 
 이것은 **프리미엄 엔드포인트**입니다. 호출하려면 다음 두 가지가 모두 필요합니다.
 
@@ -40,7 +41,8 @@ export const structuredData = {
 두 조건을 모두 충족하지 않으면 API는 **403 Forbidden**(`code`: `"FORBIDDEN"`, `reason`: `"subscription_required"`)을 반환합니다.
 
 구독이 필요 없는 종량제 대안은 [RUNT — 차량(번호판·전체)](/verifik-ko/vehicle-validation/colombia/runt-vehicle-by-plate)(`GET /v2/co/runt/vehicle-by-plate`)입니다. 이 경로는 소유자의 서류 종류와 번호가 필요합니다.
-:::
+
+</PremiumAccessCallout>
 
 
 <ApiEndpointWorkbench

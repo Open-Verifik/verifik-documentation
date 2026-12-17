@@ -11,10 +11,11 @@ keywords:
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import PremiumAccessCallout from '@site/src/components/PremiumAccessCallout';
 
 # RUNT - Propietarios de vehículo por placa
 
-:::caution[Endpoint premium]
+<PremiumAccessCallout title="Endpoint premium">
 
 Este es un **endpoint premium**. Para llamarlo hacen falta las dos condiciones siguientes:
 
@@ -22,7 +23,8 @@ Este es un **endpoint premium**. Para llamarlo hacen falta las dos condiciones s
 2. La aprobación de acceso del equipo de Verifik. Abre un [tiquete de soporte](https://ai.verifik.co/support) en el Panel de Cliente y pide que activen este endpoint en tu cuenta.
 
 Si no se cumplen ambas condiciones, la API responde **403 Forbidden** (`code`: `"FORBIDDEN"`, `reason`: `"subscription_required"`).
-:::
+
+</PremiumAccessCallout>
 
 
 <ApiEndpointWorkbench

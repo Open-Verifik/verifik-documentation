@@ -18,6 +18,7 @@ keywords:
 
 import Head from '@docusaurus/Head';
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import PremiumAccessCallout from '@site/src/components/PremiumAccessCallout';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -35,7 +36,7 @@ export const structuredData = {
 
 # RUNT - Vehicle Records by Plate Only
 
-:::caution[Premium endpoint]
+<PremiumAccessCallout title="Premium endpoint">
 
 This is a **premium endpoint**. Calling it requires both of the following:
 
@@ -45,7 +46,8 @@ This is a **premium endpoint**. Calling it requires both of the following:
 Accounts that do not meet both requirements receive **403 Forbidden** (`code`: `"FORBIDDEN"`, `reason`: `"subscription_required"`).
 
 Pay-as-you-go accounts that do not have a subscription can use [Vehicle records by plate](/vehicle-validation/colombia/runt-vehicle-by-plate) (`GET /v2/co/runt/vehicle-by-plate`). That endpoint does not require a subscription. It does require the owner's document type and number.
-:::
+
+</PremiumAccessCallout>
 
 
 <ApiEndpointWorkbench

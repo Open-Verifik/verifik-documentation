@@ -11,10 +11,11 @@ keywords:
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import PremiumAccessCallout from '@site/src/components/PremiumAccessCallout';
 
 # RUNT — 按车牌查询车辆所有人
 
-:::caution[高级接口]
+<PremiumAccessCallout title="高级接口">
 
 这是一个**高级接口**。调用需要同时满足以下两项：
 
@@ -22,7 +23,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 2. Verifik 团队批准开通。请在[客户面板](https://ai.verifik.co/support)提交支持工单，申请在你的账户上启用此接口。
 
 未同时满足这两项时，API 返回 **403 Forbidden**（`code`: `"FORBIDDEN"`，`reason`: `"subscription_required"`）。
-:::
+
+</PremiumAccessCallout>
 
 
 <ApiEndpointWorkbench

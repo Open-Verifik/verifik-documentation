@@ -13,6 +13,7 @@ keywords:
 
 import Head from '@docusaurus/Head';
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import PremiumAccessCallout from '@site/src/components/PremiumAccessCallout';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -30,7 +31,7 @@ export const structuredData = {
 
 # RUNT - ナンバープレートのみの車両記録
 
-:::caution[プレミアムエンドポイント]
+<PremiumAccessCallout title="プレミアムエンドポイント">
 
 これは**プレミアムエンドポイント**です。呼び出すには次の両方が必要です。
 
@@ -40,7 +41,8 @@ export const structuredData = {
 両方を満たさない場合、API は **403 Forbidden**（`code`: `"FORBIDDEN"`、`reason`: `"subscription_required"`）を返します。
 
 サブスクリプションが不要な従量課金の代替は、[車両（ナンバー・詳細）](/verifik-ja/vehicle-validation/colombia/runt-vehicle-by-plate)（`GET /v2/co/runt/vehicle-by-plate`）です。こちらのルートには所有者の書類種別と番号が必要です。
-:::
+
+</PremiumAccessCallout>
 
 
 <ApiEndpointWorkbench

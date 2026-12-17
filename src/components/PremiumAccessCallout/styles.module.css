@@ -1,0 +1,210 @@
+/*
+ * Same indigo → sky gradient as VerifikConnectModal .authBar / .otpInfoBanner.
+ * Light: #eef2ff → #e0f2fe. Dark: indigo 22% → sky 16% over obsidian.
+ * Text stays on the navy / ice pair (about 9:1 and 15:1), never the amber caution palette.
+ */
+
+.callout {
+	--premium-ink: #1e3a8a;
+	--premium-link: #1e40af;
+	--premium-mark: #1d4ed8;
+	--premium-chip: rgba(30, 58, 138, 0.08);
+	--premium-chip-border: rgba(29, 78, 216, 0.18);
+	position: relative;
+	overflow: hidden;
+	margin: 0 0 1.35rem;
+	border: 1px solid rgba(59, 130, 246, 0.28);
+	border-radius: 14px;
+	background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 100%);
+	color: var(--premium-ink);
+	box-shadow:
+		0 1px 2px rgba(15, 23, 42, 0.04),
+		0 10px 28px rgba(37, 99, 235, 0.08);
+	font-family: var(--verifik-font-sans, var(--ifm-font-family-base));
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+	.callout {
+		background: linear-gradient(135deg in oklab, #eef2ff 0%, #e0f2fe 100%);
+	}
+}
+
+:global([data-theme="dark"]) .callout {
+	--premium-ink: #e0f2fe;
+	--premium-link: #bfdbfe;
+	--premium-mark: #93c5fd;
+	--premium-chip: rgba(224, 242, 254, 0.1);
+	--premium-chip-border: rgba(147, 197, 253, 0.28);
+	border-color: rgba(96, 165, 250, 0.32);
+	background:
+		linear-gradient(135deg, rgba(43, 58, 240, 0.22) 0%, rgba(14, 165, 233, 0.16) 100%),
+		#111827;
+	color: var(--premium-ink);
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+	:global([data-theme="dark"]) .callout {
+		background:
+			linear-gradient(135deg in oklab, rgba(43, 58, 240, 0.22) 0%, rgba(14, 165, 233, 0.16) 100%),
+			#111827;
+	}
+}
+
+.sheen {
+	position: absolute;
+	top: -46%;
+	right: -6%;
+	width: 280px;
+	height: 200px;
+	background: radial-gradient(ellipse at center, rgba(14, 165, 233, 0.22), transparent 68%);
+	pointer-events: none;
+}
+
+:global([data-theme="dark"]) .sheen {
+	background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.2), transparent 68%);
+}
+
+.inner {
+	position: relative;
+	z-index: 1;
+	padding: 1.05rem 1.15rem 1.05rem;
+}
+
+.heading {
+	display: flex;
+	align-items: center;
+	gap: 0.7rem;
+	margin: 0 0 0.7rem;
+}
+
+.icon {
+	display: grid;
+	flex: 0 0 auto;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	border: 1px solid rgba(37, 99, 235, 0.2);
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.72);
+	color: var(--premium-mark);
+	box-shadow: 0 1px 2px rgba(30, 58, 138, 0.06);
+}
+
+:global([data-theme="dark"]) .icon {
+	border-color: rgba(147, 197, 253, 0.32);
+	background: rgba(15, 23, 42, 0.45);
+	box-shadow: none;
+}
+
+.icon svg {
+	width: 1.05rem;
+	height: 1.05rem;
+}
+
+.title {
+	margin: 0;
+	color: var(--premium-ink);
+	font-size: 0.98rem;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.3;
+}
+
+.body {
+	color: var(--premium-ink);
+	font-size: 0.9375rem;
+	line-height: 1.65;
+}
+
+.callout.callout :global(p) {
+	margin: 0 0 0.7rem;
+	color: var(--premium-ink);
+}
+
+.callout.callout :global(p:last-child) {
+	margin-bottom: 0;
+}
+
+.callout.callout :global(ol) {
+	margin: 0.15rem 0 0.8rem;
+	padding-left: 1.25rem;
+}
+
+.callout.callout :global(li) {
+	margin: 0.28rem 0;
+	padding-left: 0.15rem;
+}
+
+.callout.callout :global(li)::marker {
+	color: var(--premium-mark);
+	font-weight: 700;
+}
+
+.callout.callout :global(a) {
+	color: var(--premium-link);
+	font-weight: 650;
+	text-decoration-line: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 2px;
+}
+
+.callout.callout :global(a:hover) {
+	color: var(--premium-mark);
+}
+
+.callout.callout :global(code) {
+	border: 1px solid var(--premium-chip-border);
+	border-radius: 6px;
+	background: var(--premium-chip);
+	color: var(--premium-ink);
+	padding: 0.05rem 0.32rem;
+	font-size: 0.84em;
+}
+
+@media (prefers-contrast: more) {
+	.callout {
+		border-color: #1d4ed8;
+		border-width: 2px;
+	}
+
+	:global([data-theme="dark"]) .callout {
+		border-color: #bfdbfe;
+	}
+}
+
+@media (forced-colors: active) {
+	.callout {
+		border: 1px solid CanvasText;
+		background: Canvas;
+		color: CanvasText;
+		box-shadow: none;
+		forced-color-adjust: auto;
+	}
+
+	.sheen {
+		display: none;
+	}
+
+	.icon {
+		border-color: CanvasText;
+		background: Canvas;
+		color: CanvasText;
+	}
+
+	.title,
+	.body,
+	.callout.callout :global(p) {
+		color: CanvasText;
+	}
+
+	.callout.callout :global(a) {
+		color: LinkText;
+	}
+
+	.callout.callout :global(code) {
+		border-color: CanvasText;
+		background: Canvas;
+		color: CanvasText;
+	}
+}

@@ -13,6 +13,7 @@ keywords:
 
 import Head from '@docusaurus/Head';
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import PremiumAccessCallout from '@site/src/components/PremiumAccessCallout';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -30,7 +31,7 @@ export const structuredData = {
 
 # RUNT - Fiches véhicule par plaque uniquement
 
-:::caution[Endpoint premium]
+<PremiumAccessCallout title="Endpoint premium">
 
 Il s'agit d'un **endpoint premium**. L'appel exige les deux conditions suivantes :
 
@@ -40,7 +41,8 @@ Il s'agit d'un **endpoint premium**. L'appel exige les deux conditions suivantes
 Sans ces deux conditions, l'API répond **403 Forbidden** (`code` : `"FORBIDDEN"`, `reason` : `"subscription_required"`).
 
 L'alternative en paiement à l'usage, qui n'exige pas d'abonnement, est [Véhicule par plaque (complet)](/verifik-fr/vehicle-validation/colombia/runt-vehicle-by-plate) (`GET /v2/co/runt/vehicle-by-plate`). Cette route demande le type et le numéro de document du titulaire.
-:::
+
+</PremiumAccessCallout>
 
 
 <ApiEndpointWorkbench

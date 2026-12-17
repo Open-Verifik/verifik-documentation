@@ -14,6 +14,7 @@ keywords:
 
 import Head from '@docusaurus/Head';
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import PremiumAccessCallout from '@site/src/components/PremiumAccessCallout';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -31,7 +32,7 @@ export const structuredData = {
 
 # RUNT - Registros de vehículos solo por placa
 
-:::caution[Endpoint premium]
+<PremiumAccessCallout title="Endpoint premium">
 
 Este es un **endpoint premium**. Para llamarlo hacen falta las dos condiciones siguientes:
 
@@ -41,7 +42,8 @@ Este es un **endpoint premium**. Para llamarlo hacen falta las dos condiciones s
 Si no se cumplen ambas condiciones, la API responde **403 Forbidden** (`code`: `"FORBIDDEN"`, `reason`: `"subscription_required"`).
 
 La alternativa de pago por uso, que no exige suscripción, es [Registros de vehículos por placa](/verifik-es/validacion-de-vehiculo/colombia/vehiculo-por-placa-y-cedula-unicamente) (`GET /v2/co/runt/vehicle-by-plate`). Esa ruta sí pide el tipo y el número de documento del propietario.
-:::
+
+</PremiumAccessCallout>
 
 
 <ApiEndpointWorkbench
