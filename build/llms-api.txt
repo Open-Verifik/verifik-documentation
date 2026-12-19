@@ -543,6 +543,7 @@ GET | /v2/smart-report-templates/%7Bid%7D | Retrieve a report template | Global 
 PUT | /v2/smart-report-templates/%7Bid%7D | Update a report template | Global | https://docs.verifik.co/smart-reports/update-a-report-template.md
 POST | /v2/smart-report-templates/%7Bid%7D/download-sample | Download template sample | Global | https://docs.verifik.co/smart-reports/download-template-sample.md
 POST | /v2/smart-report-templates/%7Bid%7D/send-sample | Send template sample | Global | https://docs.verifik.co/smart-reports/send-template-sample.md
+GET | /v2/smart-report-templates/branding-entitlement | Get branding entitlement | Global | https://docs.verifik.co/smart-reports/get-branding-entitlement.md
 POST | /v2/smart-report-templates/generate-layout | Generate template layout | Global | https://docs.verifik.co/smart-reports/generate-template-layout.md
 POST | /v2/smart-report-templates/introspect | Introspect sample data | Global | https://docs.verifik.co/smart-reports/introspect-sample-data.md
 POST | /v2/smart-report-templates/preview-html | Preview template HTML | Global | https://docs.verifik.co/smart-reports/preview-template-html.md

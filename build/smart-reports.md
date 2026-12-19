@@ -83,6 +83,59 @@ Authorization: Bearer <VERIFIK_JWT>
 
 ---
 
+## Person Verification Reports & Plan Pricing
+
+In the **SmartReports Builder** (**Simple mode**), you can assemble a complete person verification report in seconds using purpose presets (**HR / Employees**, **Landlords / Tenants**, **Compliance / AML**, or **Quick ID Check**) and toggle any optional screening block—or any individual international watchlist—on or off in one click. Every international watchlist and PEP check chains automatically from verified identity details so end users only enter the document number and type.
+
+### Per-Lookup Unit Pricing by Plan (USD)
+
+| Verification Group | Included Sources (Count) | Starter (Base) | Basic | Plus | Business | Enterprise |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| **Global Watchlists** | OFAC, UN (ONU), INTERPOL, FBI, DEA, Europol (6) | **$0.10** | **$0.09** | **$0.08** | **$0.07** | **$0.06** |
+| **International Sanctions & Debarment** | EU Financial Sanctions, UK OFSI, US CSL, IADB (BID), World Bank, ICIJ Offshore Leaks, CIA World Leaders, SEC, US & EU Terrorists, DSS, Secret Service, Health Exclusions (13) | **$0.10** | **$0.09** | **$0.08** | **$0.07** | **$0.06** |
+| **PEP Screening** | Global PEP, Colombia PEP, Foreigner ID PEP, and 5 specialized Colombia PEP registries (8) | **$0.10** | **$0.09** | **$0.08** | **$0.07** | **$0.06** |
+| **National Identity & Official Registries** | Civil Registry (`co/cedula`), National Police, Attorney General, Comptroller, Courts, ADRES, BDME, INPEC, and other national registries | $0.30 | $0.25 | $0.20 | $0.15 | $0.10 |
+
+### Optional Compliance & Watchlist Blocks (Bundle Totals in USD)
+
+All compliance, PEP, and international watchlist blocks are **100% optional** and customizable down to individual sources inside Simple mode:
+
+| Optional SmartReport Block | Sources Included | Sources | Starter | Basic | Plus | Business | Enterprise |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Global Sanctions · Tier-1 AML** | OFAC, UN, EU Financial Sanctions, UK OFSI, INTERPOL, US CSL | 6 | **$0.60** | **$0.54** | **$0.48** | **$0.42** | **$0.36** |
+| **PEP Screening · Global + Local** | Global PEP + National PEP | 2 | **$0.20** | **$0.18** | **$0.16** | **$0.14** | **$0.12** |
+| **Extended Enforcement & EDD** | FBI, DEA, Europol, World Bank, IADB (BID), ICIJ Offshore Leaks | 6 | **$0.60** | **$0.54** | **$0.48** | **$0.42** | **$0.36** |
+| **Deep Colombia PEP** | Government Structure, Candidates, Political Parties, Diplomatic Corps, Foreign Missions + CIA World Leaders | 6 | **$0.60** | **$0.54** | **$0.48** | **$0.42** | **$0.36** |
+
+> **TIP: Modular by design**
+Start with a **Basic** identity check (`$0.30` Starter / `$0.10` Enterprise), choose **Standard** for HR or tenant screening, or enable **Full 360°** for full AML/SARLAFT due diligence—then add or remove any block or single watchlist before running your report.
+
+---
+
+## Two Design Modes (`renderMode`)
+
+Every SmartReport template uses one of two rendering modes — choose the one that fits your team and switch anytime:
+
+| Mode | `renderMode` | Best For | Layout Behavior |
+| --- | --- | --- | --- |
+| **Verifik Default** *(default for new reports)* | `"system_dossier"` | Fast, consistent, audit-ready A4 dossiers that never break pagination | Locked print-ready layout. Customize logo, business name, brand color, contact email/WhatsApp, report language (`es` / `en` / `pt`), Trust Score toggle, and white-label branding via `systemBranding`. |
+| **Custom PDF Builder** *(default for legacy templates)* | `"builder"` | Bespoke designs, multi-page freeform layouts, custom tables, watermarks, and signatures | Drag-and-drop canvas designer with `sections[]`, `reportTheme`, custom fonts, charts, watermarks, and signature overlays. |
+
+### White-Label Branding & Billing
+
+Check your account entitlement at any time (free, read-only) via [`GET /v2/smart-report-templates/branding-entitlement`](/smart-reports/get-branding-entitlement):
+
+| Plan / Context | Keeping Verifik Logo | Removing Verifik Logo (`hideVerifikBranding: true`) |
+| --- | ---: | ---: |
+| **Plans with active `whiteLabel` add-on** (`smartBasic`, `smartPlus`, `smartBusiness`, `smartEnterprise` + yearly) | `$0.00` | **`$0.00 / report`** |
+| **Starter / Pay-As-You-Go** | `$0.00` | **`+$1.00 USD / report`** *(charged exact-once per report)* |
+| **Preview & Sandbox mode** | `$0.00` | **`$0.00`** |
+
+> **NOTE: Exact-once billing guard**
+For Starter / PAYG accounts with `hideVerifikBranding: true`, the `$1.00 USD` add-on is recorded on `whiteLabelChargedAt` the **first** time a live report PDF is generated, downloaded, emailed, or turned into a signed link. Re-downloading or re-sending that same report never charges again. If the account balance is too low, the API returns HTTP `402`.
+
+---
+
 ## Verification Score, Themes & PDF Engines
 
 ### Built-In Report Themes (`reportTheme.id`)
@@ -137,6 +190,7 @@ Ten built-in score profiles are supported (query `GET /v2/smart-report-templates
 Explore the SmartReports guides and API reference sections:
 
 - **Guides & Integration**
+  - [Visual Walkthrough](/smart-reports/visual-walkthrough) — Step-by-step screenshots of the SmartBatch workspace, Simple mode, Verifik Default Studio, Custom PDF Builder, and Preview/Deliver flow.
   - [Headless API Guide](/smart-reports/headless-api-guide) — One-shot sync/async execution, webhooks, polling, custom recipes, and error handling without the UI.
   - [MCP & AI Agents](/smart-reports/mcp-and-ai-agents) — Streamable HTTP MCP server (`https://ai.verifik.co/mcp`), all 10 `smart_report_*` tools, OpenAPI discovery, and the in-app **Developer & AI Agent Kit**.
   - [SmartReports Webhooks](/resources/smart-reports-webhooks) — All 6 `smart_batch_*` webhook events, payload schemas, URL resolution order, and retry schedule.
@@ -155,6 +209,7 @@ Explore the SmartReports guides and API reference sections:
   - [List report templates](/smart-reports/list-report-templates) (`GET /v2/smart-report-templates`)
   - [Create a report template](/smart-reports/create-a-report-template) (`POST /v2/smart-report-templates`)
   - [Retrieve a report template](/smart-reports/retrieve-a-report-template) (`GET /v2/smart-report-templates/{id}`)
+  - [Get branding entitlement](/smart-reports/get-branding-entitlement) (`GET /v2/smart-report-templates/branding-entitlement`)
   - [Update a report template](/smart-reports/update-a-report-template) (`PUT /v2/smart-report-templates/{id}`)
   - [Delete a report template](/smart-reports/delete-a-report-template) (`DELETE /v2/smart-report-templates/{id}`)
   - [Generate template layout](/smart-reports/generate-template-layout) (`POST /v2/smart-report-templates/generate-layout`)

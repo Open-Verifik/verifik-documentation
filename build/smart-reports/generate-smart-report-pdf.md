@@ -162,6 +162,13 @@ On success, this endpoint marks the report `status: "generated"`, persists `veri
 - [Download Smart Report PDF](/smart-reports/download-smart-report-pdf)
 - [Send Smart Report by Email](/smart-reports/send-smart-report-email)
 
+### White-Label Branding Fee (`system_dossier`)
+
+When generating a live PDF for a template with `renderMode: "system_dossier"` and `systemBranding.hideVerifikBranding: true`:
+- Plans with an active `whiteLabel` add-on (`smartBasic`, `smartPlus`, `smartBusiness`, `smartEnterprise` + yearly): **`$0.00`**.
+- Starter / PAYG accounts: **`+$1.00 USD` charged once per report** (recorded on `whiteLabelChargedAt`). Returns HTTP `402` if the account balance is insufficient.
+- Sandbox / preview requests: **`$0.00`**.
+
 Plaintext Markdown Reference
 
 ### Endpoint

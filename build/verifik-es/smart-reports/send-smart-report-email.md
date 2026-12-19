@@ -158,6 +158,10 @@ Enviar un correo electrónico registra `emailDelivery` en el documento `SmartRep
 - [Generar PDF de Smart Report](/verifik-es/smart-reports/generate-smart-report-pdf)
 - [Ejecutar un Smart Report](/verifik-es/smart-reports/run-a-smart-report)
 
+### Plantilla de correo con marca y cargo de marca blanca
+
+Para plantillas con `renderMode: "system_dossier"`, el correo utiliza automáticamente los datos de `systemBranding` (`businessName`, `logoUrl`, `brandColor`, `contactEmail`, `contactWhatsapp`, `hideVerifikBranding`). En cuentas Starter / PAYG con `hideVerifikBranding: true`, el cargo de `$1.00 USD` se realiza una sola vez en el primer envío, generación, descarga o enlace firmado en vivo (`whiteLabelChargedAt`, HTTP `402` si el saldo es insuficiente).
+
 Referencia Markdown en texto plano
 
 ### Endpoint

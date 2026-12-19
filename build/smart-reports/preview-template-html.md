@@ -65,6 +65,10 @@ In headless and AI pipelines, use this endpoint to iterate on `sections`, `repor
 - [Download template sample](/smart-reports/download-template-sample)
 - [Create a report template](/smart-reports/create-a-report-template)
 
+### `system_dossier` Preview & `whiteLabel` Metadata
+
+Pass `renderMode: "system_dossier"`, optional `language` (`"es" | "en" | "pt"`), and `systemBranding` to preview the locked A4 dossier at zero credit cost (`$0.00` even when `hideVerifikBranding: true`). Responses include a `whiteLabel` summary (`included`, `addonUsd`, `isSandbox`) so clients can display accurate billing notices before generating a live PDF.
+
 Plaintext Markdown Reference
 
 ### Endpoint
@@ -73,4 +77,4 @@ Plaintext Markdown Reference
 POST https://api.verifik.co/v2/smart-report-templates/preview-html
 ```
 
-- Body params: `name`, `preview`, `score`, `scoreProfile`, `scoreScale`, `themeTokens`, `scoreSettings`, `sections`, `reportTheme`, `sampleData`, `pageSize`, `orientation`, `margins`
+- Body params: `name`, `preview`, `renderMode`, `language`, `systemBranding`, `score`, `scoreProfile`, `scoreScale`, `themeTokens`, `scoreSettings`, `sections`, `reportTheme`, `sampleData`, `pageSize`, `orientation`, `margins`
