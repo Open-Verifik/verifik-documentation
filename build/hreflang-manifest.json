@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T21:03:57.946Z",
+  "generatedAt": "2026-12-19T20:11:18.818Z",
   "siteUrl": "https://docs.verifik.co",
   "clusters": {
     "background-check": {
@@ -829,6 +829,10 @@
       "ja": "https://docs.verifik.co/verifik-ja/smart-reports/generate-template-layout/",
       "zh": "https://docs.verifik.co/verifik-zh/smart-reports/generate-template-layout/"
     },
+    "smart-reports/get-branding-entitlement": {
+      "en": "https://docs.verifik.co/smart-reports/get-branding-entitlement/",
+      "es": "https://docs.verifik.co/verifik-es/smart-reports/get-branding-entitlement/"
+    },
     "smart-reports/get-configuration-batch-stats": {
       "en": "https://docs.verifik.co/smart-reports/get-configuration-batch-stats/",
       "es": "https://docs.verifik.co/verifik-es/smart-reports/get-configuration-batch-stats/",
@@ -1143,6 +1147,10 @@
       "ko": "https://docs.verifik.co/verifik-ko/smart-reports/update-a-smart-report/",
       "ja": "https://docs.verifik.co/verifik-ja/smart-reports/update-a-smart-report/",
       "zh": "https://docs.verifik.co/verifik-zh/smart-reports/update-a-smart-report/"
+    },
+    "smart-reports/visual-walkthrough": {
+      "en": "https://docs.verifik.co/smart-reports/visual-walkthrough/",
+      "es": "https://docs.verifik.co/verifik-es/smart-reports/visual-walkthrough/"
     },
     "smart-enroll-self-hosted/smart-enroll-self-hosted": {
       "en": "https://docs.verifik.co/smart-enroll-self-hosted/",
@@ -7410,6 +7418,8 @@
     "https://docs.verifik.co/verifik-ko/smart-reports/generate-template-layout/": "smart-reports/generate-template-layout",
     "https://docs.verifik.co/verifik-ja/smart-reports/generate-template-layout/": "smart-reports/generate-template-layout",
     "https://docs.verifik.co/verifik-zh/smart-reports/generate-template-layout/": "smart-reports/generate-template-layout",
+    "https://docs.verifik.co/smart-reports/get-branding-entitlement/": "smart-reports/get-branding-entitlement",
+    "https://docs.verifik.co/verifik-es/smart-reports/get-branding-entitlement/": "smart-reports/get-branding-entitlement",
     "https://docs.verifik.co/smart-reports/get-configuration-batch-stats/": "smart-reports/get-configuration-batch-stats",
     "https://docs.verifik.co/verifik-es/smart-reports/get-configuration-batch-stats/": "smart-reports/get-configuration-batch-stats",
     "https://docs.verifik.co/verifik-fr/smart-reports/get-configuration-batch-stats/": "smart-reports/get-configuration-batch-stats",
@@ -7655,6 +7665,8 @@
     "https://docs.verifik.co/verifik-ko/smart-reports/update-a-smart-report/": "smart-reports/update-a-smart-report",
     "https://docs.verifik.co/verifik-ja/smart-reports/update-a-smart-report/": "smart-reports/update-a-smart-report",
     "https://docs.verifik.co/verifik-zh/smart-reports/update-a-smart-report/": "smart-reports/update-a-smart-report",
+    "https://docs.verifik.co/smart-reports/visual-walkthrough/": "smart-reports/visual-walkthrough",
+    "https://docs.verifik.co/verifik-es/smart-reports/visual-walkthrough/": "smart-reports/visual-walkthrough",
     "https://docs.verifik.co/smart-enroll-self-hosted/": "smart-enroll-self-hosted/smart-enroll-self-hosted",
     "https://docs.verifik.co/verifik-fr/smart-enroll-self-hosted/": "smart-enroll-self-hosted/smart-enroll-self-hosted",
     "https://docs.verifik.co/verifik-pt/smart-enroll-self-hosted/": "smart-enroll-self-hosted/smart-enroll-self-hosted",
