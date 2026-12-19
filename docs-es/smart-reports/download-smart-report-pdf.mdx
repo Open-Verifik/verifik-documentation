@@ -167,6 +167,10 @@ El parámetro de consulta opcional `rowIndex` selecciona qué fila del `SmartBat
 - [Generar PDF de Smart Report](/verifik-es/smart-reports/generate-smart-report-pdf)
 - [Recuperar HTML de Smart Report](/verifik-es/smart-reports/retrieve-smart-report-html)
 
+### Control de cobro de marca blanca
+
+Tanto `GET /v2/smart-reports/{id}/download` como `POST /v2/smart-reports/{id}/signed-link` aplican cobro único de marca blanca para cuentas Starter / PAYG cuando `systemBranding.hideVerifikBranding: true`. Si el cargo de `$1.00 USD` aún no se ha registrado en `whiteLabelChargedAt`, se descuenta en la primera descarga en vivo o creación de enlace firmado (HTTP `402` si el saldo es insuficiente). Las descargas posteriores y los planes con el complemento `whiteLabel` activo cuestan **`$0.00`**.
+
 <details>
 <summary>Referencia Markdown en texto plano</summary>
 

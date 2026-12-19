@@ -108,6 +108,7 @@ const sidebars = {
 					collapsed: true,
 					items: [
 						"smart-reports/smart-reports",
+						"smart-reports/visual-walkthrough",
 						"smart-reports/headless-api-guide",
 						"smart-reports/mcp-and-ai-agents",
 						{
@@ -135,6 +136,7 @@ const sidebars = {
 								"smart-reports/list-report-templates",
 								"smart-reports/create-a-report-template",
 								"smart-reports/retrieve-a-report-template",
+								"smart-reports/get-branding-entitlement",
 								"smart-reports/update-a-report-template",
 								"smart-reports/delete-a-report-template",
 								"smart-reports/generate-template-layout",
