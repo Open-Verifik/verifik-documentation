@@ -395,6 +395,10 @@ In headless and AI pipelines, use this endpoint to iterate on layouts generated 
 - [Preview template HTML](/smart-reports/preview-template-html)
 - [Delete a report template](/smart-reports/delete-a-report-template)
 
+### Dual Design Modes (`renderMode`, `systemBranding`, `language`)
+
+You can switch an existing template between **Verifik Default** (`renderMode: "system_dossier"`) and **Custom PDF Builder** (`renderMode: "builder"`), update `language` (`"es" | "en" | "pt"`), or edit `systemBranding` (`{ logoUrl, businessName, brandColor, contactEmail, contactWhatsapp, hideVerifikBranding, includeTrustScore }`). See [Get branding entitlement](/smart-reports/get-branding-entitlement) for white-label pricing rules.
+
 <details>
 <summary>Plaintext Markdown Reference</summary>
 
@@ -405,6 +409,6 @@ PUT https://api.verifik.co/v2/smart-report-templates/{id}
 ```
 
 - Path params: `id`
-- Body params: `name`, `description`, `batchConfiguration`, `country`, `category`, `isActive`, `logo`, `primaryColor`, `identityColor`, `pageBackgroundColor`, `header`, `footer`, `legend`, `legendPosition`, `termsAndConditions`, `termsPosition`, `sections`, `pageSize`, `layoutVersion`, `orientation`, `margins`, `pdfEngine`, `showPageNumbers`, `pageNumberPosition`, `pageNumberDivider`, `watermark`, `security`, `signature`, `logoSettings`, `sheetImages`, `customFonts`, `headerLogos`, `bodyTopPadding`, `sampleData`, `endpointDesign`, `reportTheme`
+- Body params: `name`, `description`, `batchConfiguration`, `country`, `category`, `isActive`, `renderMode`, `language`, `systemBranding`, `logo`, `primaryColor`, `identityColor`, `pageBackgroundColor`, `header`, `footer`, `legend`, `legendPosition`, `termsAndConditions`, `termsPosition`, `sections`, `pageSize`, `layoutVersion`, `orientation`, `margins`, `pdfEngine`, `showPageNumbers`, `pageNumberPosition`, `pageNumberDivider`, `watermark`, `security`, `signature`, `logoSettings`, `sheetImages`, `customFonts`, `headerLogos`, `bodyTopPadding`, `sampleData`, `endpointDesign`, `reportTheme`
 
 </details>
