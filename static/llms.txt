@@ -81,6 +81,7 @@
 - [SmartBatch](https://docs.verifik.co/smart-batch.md): Run catalog lookups as a batch — Async in the background or Sync as a connected step chain — from ai.verifik.co or async.verifik.co
 - [Call endpoints as queue (async)](https://docs.verifik.co/smart-batch/async-queue.md): Enqueue any catalog lookup on async.verifik.co with type=queue and receive a 202 while the worker runs the endpoint
 - [SmartReports](https://docs.verifik.co/smart-reports.md): Automated multi-source verification reports with Verification Scores, themed PDF rendering, headless REST API, and Streamable HTTP MCP tools.
+- [Visual Walkthrough](https://docs.verifik.co/smart-reports/visual-walkthrough.md): Step-by-step illustrated guide to SmartBatch workspace, Simple Mode packs, Verifik Default Studio, Custom PDF Builder, and zero-credit previews.
 - [Headless API Guide](https://docs.verifik.co/smart-reports/headless-api-guide.md): Run SmartReports 100% without the UI using one-shot preset execution, async webhooks and polling, custom recipes, and full error handling.
 - [MCP & AI Agents](https://docs.verifik.co/smart-reports/mcp-and-ai-agents.md): Connect AI agents to SmartReports using Verifik's Streamable HTTP MCP server, OpenAPI discovery files, and Developer & AI Agent Kit.
 - [Run a Smart Report](https://docs.verifik.co/smart-reports/run-a-smart-report.md): Execute verification steps, create a SmartBatch and SmartReport, compute optional scoring, render PDF/HTML, email recipients, and dispatch webhooks in one headless API call.
@@ -96,6 +97,7 @@
 - [List report templates](https://docs.verifik.co/smart-reports/list-report-templates.md): List Smart Report templates available to your client account, including custom templates and built-in system starters
 - [Create a report template](https://docs.verifik.co/smart-reports/create-a-report-template.md): Create a custom Smart Report template with branding, layout sections, theme configuration, and PDF settings
 - [Retrieve a report template](https://docs.verifik.co/smart-reports/retrieve-a-report-template.md): Retrieve a single Smart Report template by ID, including its sections, theme configuration, and sample data
+- [Get branding entitlement](https://docs.verifik.co/smart-reports/get-branding-entitlement.md): Check whether the authenticated account includes white-label SmartReport branding or incurs the per-report add-on fee
 - [Update a report template](https://docs.verifik.co/smart-reports/update-a-report-template.md): Update a custom Smart Report template''s metadata, sections, theme configuration, or PDF settings
 - [Delete a report template](https://docs.verifik.co/smart-reports/delete-a-report-template.md): Delete a custom Smart Report template owned by your client account
 - [Generate template layout](https://docs.verifik.co/smart-reports/generate-template-layout.md): Generate, append, or edit structured Smart Report sections from natural language using AI
