@@ -232,27 +232,55 @@
     background: var(--verifik-warning);
   }
 
-  /* Admonitions */
+  /* Admonitions — Verifik gradient banner system (light & dark mode) */
   .theme-admonition {
     --admonition-accent: var(--verifik-brand);
+    --admonition-accent-end: #4f46e5;
     --admonition-accent-rgb: 37, 99, 235;
+    --admonition-accent-end-rgb: 79, 70, 229;
     position: relative;
     overflow: hidden;
     margin: 1.5rem 0;
-    padding: 1rem 1.15rem;
-    border: 1px solid rgba(var(--admonition-accent-rgb), 0.2);
-    border-left: 3px solid var(--admonition-accent);
-    border-radius: var(--verifik-radius-md);
-    background: color-mix(in srgb, var(--admonition-accent) 6%, var(--verifik-bg));
+    padding: 1.05rem 1.2rem 1.05rem 1.35rem;
+    border: 1px solid rgba(var(--admonition-accent-rgb), 0.22);
+    border-radius: var(--verifik-radius-lg);
+    background: linear-gradient(
+      115deg,
+      rgba(var(--admonition-accent-rgb), 0.1) 0%,
+      rgba(var(--admonition-accent-rgb), 0.03) 48%,
+      rgba(var(--admonition-accent-end-rgb), 0.1) 100%
+    );
     color: var(--verifik-text);
-    box-shadow: var(--verifik-shadow-xs);
+    box-shadow:
+      0 2px 10px rgba(var(--admonition-accent-rgb), 0.06),
+      var(--verifik-shadow-xs);
+  }
+
+  .theme-admonition::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 4px;
+    background: linear-gradient(180deg, var(--admonition-accent) 0%, var(--admonition-accent-end) 100%);
+  }
+
+  [data-theme="dark"] .theme-admonition {
+    border-color: rgba(var(--admonition-accent-rgb), 0.34);
+    background: linear-gradient(
+      115deg,
+      rgba(var(--admonition-accent-rgb), 0.2) 0%,
+      rgba(15, 23, 42, 0.72) 52%,
+      rgba(var(--admonition-accent-end-rgb), 0.18) 100%
+    );
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
   }
 
   .theme-admonition [class*="admonitionHeading"] {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    margin: 0 0 0.45rem;
+    gap: 0.6rem;
+    margin: 0 0 0.5rem;
     color: var(--admonition-accent);
     font-size: 0.75rem;
     font-weight: 750;
@@ -264,15 +292,18 @@
     display: grid;
     flex: 0 0 auto;
     place-items: center;
-    width: 1.5rem;
-    height: 1.5rem;
+    width: 1.65rem;
+    height: 1.65rem;
     margin-right: 0;
+    border-radius: 0.5rem;
+    background: linear-gradient(135deg, var(--admonition-accent) 0%, var(--admonition-accent-end) 100%);
+    box-shadow: 0 2px 6px rgba(var(--admonition-accent-rgb), 0.28);
   }
 
   .theme-admonition [class*="admonitionIcon"] svg {
-    width: 1rem;
-    height: 1rem;
-    color: var(--admonition-accent);
+    width: 0.95rem;
+    height: 0.95rem;
+    color: #ffffff;
     fill: currentColor;
   }
 
@@ -291,27 +322,35 @@
 
   .theme-admonition-tip,
   .alert--success {
-    --admonition-accent: var(--verifik-success);
+    --admonition-accent: #059669;
+    --admonition-accent-end: #0284c7;
     --admonition-accent-rgb: 5, 150, 105;
+    --admonition-accent-end-rgb: 2, 132, 199;
   }
 
   .theme-admonition-note,
   .theme-admonition-info,
   .alert--info {
-    --admonition-accent: var(--verifik-info);
+    --admonition-accent: #2563eb;
+    --admonition-accent-end: #7c3aed;
     --admonition-accent-rgb: 37, 99, 235;
+    --admonition-accent-end-rgb: 124, 58, 237;
   }
 
   .theme-admonition-warning,
   .alert--warning {
-    --admonition-accent: var(--verifik-warning);
-    --admonition-accent-rgb: 180, 83, 9;
+    --admonition-accent: #d97706;
+    --admonition-accent-end: #ea580c;
+    --admonition-accent-rgb: 217, 119, 6;
+    --admonition-accent-end-rgb: 234, 88, 12;
   }
 
   .theme-admonition-danger,
   .alert--danger {
-    --admonition-accent: var(--verifik-danger);
+    --admonition-accent: #e11d48;
+    --admonition-accent-end: #4f46e5;
     --admonition-accent-rgb: 225, 29, 72;
+    --admonition-accent-end-rgb: 79, 70, 229;
   }
 
   /* Mermaid diagrams */
