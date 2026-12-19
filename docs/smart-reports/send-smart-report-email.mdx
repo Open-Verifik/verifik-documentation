@@ -258,6 +258,10 @@ Sending an email records `emailDelivery` on the `SmartReport` document and emits
 - [Generate Smart Report PDF](/smart-reports/generate-smart-report-pdf)
 - [Run a Smart Report](/smart-reports/run-a-smart-report)
 
+### Branded Email Wrapper & White-Label Fee
+
+For templates with `renderMode: "system_dossier"`, the email wrapper inherits `systemBranding` (`businessName`, `logoUrl`, `brandColor`, `contactEmail`, `contactWhatsapp`, `hideVerifikBranding`). For Starter / PAYG accounts with `hideVerifikBranding: true`, the `$1.00 USD` white-label add-on is charged exact-once on the first live send/generate/download/signed-link (`whiteLabelChargedAt`, returning HTTP `402` if balance is insufficient).
+
 <details>
 <summary>Plaintext Markdown Reference</summary>
 
