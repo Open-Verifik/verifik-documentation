@@ -25,7 +25,6 @@ Consulta de Personas Expuestas Políticamente (PEP) en Panamá conforme a la Ley
 | `documentType` | `string` | No | — | Tipo de documento: CEDULA (predeterminado) o CCPA. |
 | `fullName` | `string` | Conditional | — | Nombre completo de la persona a consultar. Obligatorio si se omite la cédula. |
 | `includeFormer` | `boolean` | No | `true` | Incluye ex-funcionarios dentro de la ventana de 2 años tras cesar funciones. Predeterminado: true. |
-| `force` | `boolean` | No | — | Omite el caché reciente y fuerza una consulta en tiempo real. |
 
 ### Example Query
 
@@ -140,4 +139,4 @@ Referencia Markdown en texto plano
 GET https://api.verifik.co/v2/pa/politically-exposed-persons
 ```
 
-- Query params: `cedula`, `documentNumber`, `documentType`, `fullName`, `includeFormer`, `force`
+- Query params: `cedula`, `documentNumber`, `documentType`, `fullName`, `includeFormer`

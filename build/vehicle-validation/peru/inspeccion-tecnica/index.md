@@ -21,14 +21,12 @@ Look up the technical inspection certificates (CITV) registered with Peru's Mini
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `plate` | `string` | Yes | — | Vehicle license plate, 5 to 8 letters or digits, without spaces. Example: V0R660. |
-| `force` | `boolean` | No | — | Optional. Pass true or 1 to skip the stored result and query the MTC source again. |
 
 ### Example Query
 
 ```json
 {
-  "plate": "V0R660",
-  "force": "true"
+  "plate": "V0R660"
 }
 ```
 
@@ -114,4 +112,4 @@ Plaintext Markdown Reference
 GET https://api.verifik.co/v2/pe/vehiculo/inspeccion-tecnica
 ```
 
-- Query params: `plate`, `force`
+- Query params: `plate`

@@ -23,7 +23,6 @@ Consulta el padrón electoral oficial de Bolivia (OEP Yo Participo) por CI y fec
 | `documentType` | `String` | Yes | — | Tipo de documento. Valor permitido: CI. |
 | `documentNumber` | `String` | Yes | — | Número de CI sin código de expedición (5–13 caracteres). Example: `4511200`. |
 | `dateOfBirth` | `String` | Yes | — | Fecha de nacimiento en formato DD/MM/YYYY. Example: `27/03/1978`. |
-| `force` | `String` | No | — | Establecer en true para omitir caché y consultar la fuente. |
 
 ### Example Query
 
@@ -96,7 +95,6 @@ Devuelve detalles del lugar de votación cuando la fuente los proporciona:
 
 - **`documentType`** debe ser **`CI`**; **`dateOfBirth`** es obligatoria y debe coincidir con OEP.
 - Los campos opcionales de jurado, militancia y coordenadas aparecen solo cuando la fuente los incluye.
-- Usa **`force=true`** cuando necesites omitir registros en caché de MongoDB.
 - Trata las respuestas como **datos personales sensibles**; cumple las leyes de privacidad aplicables.
 
 Referencia Markdown en texto plano
@@ -107,4 +105,4 @@ Referencia Markdown en texto plano
 GET https://api.verifik.co/v2/bo/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`, `force`
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`

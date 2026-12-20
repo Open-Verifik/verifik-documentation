@@ -1,7 +1,18 @@
 # 🇨🇱 Chili — Registre de blocage de permis de conduire
 
-> Interrogez le registre national des blocages de permis de conduire du Registro Civil chilien par RUN : vérifiez si un permis est bloqué, le nom du titulaire et les détails du blocage pour la conformité flotte et KYC.
 > Canonical docs: https://docs.verifik.co/verifik-fr/driver-validation/chile-driver-license-block/
+"@context": "https://schema.org",
+	"@type": "TechArticle",
+	headline: "Vérification du blocage de permis de conduire au Chili | Registro Civil | API Verifik",
+	description:
+		"Vérifiez si un permis de conduire chilien fait l'objet d'un blocage national auprès du Registro Civil : nom du titulaire, statut de blocage, motif et date.",
+	articleSection: "Documentation API",
+	keywords: "Chili blocage permis conduire, Registro Civil, bloqueo licencia conducir, API Verifik, conformité flotte",
+	about: {
+		"@type": "Thing",
+		name: "API de vérification du blocage de permis de conduire"}};
+
+# 🇨🇱 Chili — Registre de blocage de permis de conduire
 
 ### Endpoint
 
@@ -21,14 +32,12 @@ Interrogez le registre national des blocages de permis de conduire du Registro C
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `documentNumber` | `string` | Yes | — | RUN chilien avec chiffre de contrôle (DV). Points et tirets facultatifs (18.347.440-5 ou 18347440-5). Le chiffre de contrôle doit être valide. |
-| `force` | `boolean` | No | — | Booléen optionnel ou 1/true pour contourner le cache serveur et interroger directement le Registro Civil. Example: `false`. |
 
 ### Example Query
 
 ```json
 {
-  "documentNumber": "18347440-5",
-  "force": "false"
+  "documentNumber": "18347440-5"
 }
 ```
 
@@ -125,4 +134,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/cl/driver-license/block
 ```
 
-- Query params: `documentNumber`, `force`
+- Query params: `documentNumber`

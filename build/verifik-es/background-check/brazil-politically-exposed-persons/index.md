@@ -25,7 +25,6 @@ Consulta en tiempo real de Personas Expuestas Políticamente (PEP) en Brasil por
 | `documentType` | `string` | No | — | Tipo de documento: CPF (predeterminado). |
 | `fullName` | `string` | Conditional | — | Nombre legal completo de la persona a consultar (ej. LUIZ INACIO LULA DA SILVA). Requerido si no se envía cpf o documentNumber. |
 | `includeFormer` | `boolean` | No | `true` | Incluye ex-funcionarios (*ex-PEP*) dentro de la ventana de 5 años posteriores al cese (*período de carência*) establecida por la Resolução COAF N° 40/2021. Valor predeterminado: true. Envíe false para filtrar únicamente cargos actualmente activos. |
-| `force` | `boolean` | No | — | Si es true, omite el caché reciente y fuerza una consulta en tiempo real. |
 
 ### Example Query
 
@@ -184,4 +183,4 @@ Referencia Markdown en texto plano
 GET https://api.verifik.co/v2/br/politically-exposed-persons
 ```
 
-- Query params: `cpf`, `documentNumber`, `documentType`, `fullName`, `includeFormer`, `force`
+- Query params: `cpf`, `documentNumber`, `documentType`, `fullName`, `includeFormer`

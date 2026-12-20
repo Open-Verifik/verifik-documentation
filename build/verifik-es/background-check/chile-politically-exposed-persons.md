@@ -25,7 +25,6 @@ Consulta de Personas Expuestas Políticamente (PEP) en Chile conforme a la Ley N
 | `documentType` | `string` | No | — | Tipo de documento: RUT (predeterminado). |
 | `fullName` | `string` | Conditional | — | Nombre completo de la persona a consultar. Obligatorio si se omite el RUT. |
 | `includeFormer` | `boolean` | No | `true` | Incluye ex-funcionarios dentro de la ventana de 2 años tras cesar en el cargo. Predeterminado: true. |
-| `force` | `boolean` | No | — | Omite el caché reciente y fuerza una consulta en tiempo real. |
 
 ### Example Query
 
@@ -140,4 +139,4 @@ Referencia Markdown en texto plano
 GET https://api.verifik.co/v2/cl/politically-exposed-persons
 ```
 
-- Query params: `rut`, `documentNumber`, `documentType`, `fullName`, `includeFormer`, `force`
+- Query params: `rut`, `documentNumber`, `documentType`, `fullName`, `includeFormer`

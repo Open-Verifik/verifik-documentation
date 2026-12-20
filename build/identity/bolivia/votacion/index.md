@@ -23,7 +23,6 @@ Query official Bolivian electoral registry (OEP Yo Participo) by CI and date of 
 | `documentType` | `String` | Yes | — | Document type. Allowed value: CI. Values: `CI`. |
 | `documentNumber` | `String` | Yes | — | Bolivian CI number without expedition code (5–13 characters). Example: `4511200`. |
 | `dateOfBirth` | `String` | Yes | — | Date of birth in DD/MM/YYYY format. Example: `27/03/1978`. |
-| `force` | `String` | No | — | Set to true to bypass cache and fetch fresh data. |
 
 ### Example Query
 
@@ -96,7 +95,6 @@ Returns electoral location details when the source provides them:
 
 - **`documentType`** must be **`CI`**; **`dateOfBirth`** is required and must match OEP records.
 - Optional jury, militancy, and coordinate fields appear only when the source HTML/JSON includes them.
-- Use **`force=true`** when you need to bypass cached MongoDB records.
 - Treat responses as **sensitive personal data**; comply with applicable privacy laws.
 
 Plaintext Markdown Reference
@@ -107,4 +105,4 @@ Plaintext Markdown Reference
 GET https://api.verifik.co/v2/bo/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`, `force`
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`

@@ -24,7 +24,6 @@ Validate Argentine physicians, dentists, psychologists, nurses, and healthcare p
 | `documentType` | `string` | No | — | Document type: DNI (default). |
 | `fullName` | `string` | Conditional | — | Full name of the medical professional. Required if DNI is omitted. |
 | `matricula` | `string` | No | — | Provincial or national professional license number (optional filter). |
-| `force` | `boolean` | No | — | Bypass recent lookup cache and trigger fresh verification. |
 
 ### Example Query
 
@@ -122,4 +121,4 @@ Plaintext Markdown Reference
 GET https://api.verifik.co/v2/ar/health-worker
 ```
 
-- Query params: `documentNumber`, `documentType`, `fullName`, `matricula`, `force`
+- Query params: `documentNumber`, `documentType`, `fullName`, `matricula`

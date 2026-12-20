@@ -25,7 +25,6 @@ Screen Argentine citizens (DNI, CUIT, CUIL) and full names against official PEP 
 | `documentType` | `string` | No | — | Document type: DNI (default), CUIT, or CUIL. |
 | `fullName` | `string` | Conditional | — | Full legal name of the individual to screen. Required if document number is omitted. |
 | `includeFormer` | `boolean` | No | `s` | Include former PEPs (*ex-PEP*) within the 2-year statutory lookback window. Defaults to true. |
-| `force` | `boolean` | No | — | Bypass recent lookup cache and force fresh screening. |
 
 ### Example Query
 
@@ -140,4 +139,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/ar/politically-exposed-persons
 ```
 
-- Query params: `documentNumber`, `dni`, `documentType`, `fullName`, `includeFormer`, `force`
+- Query params: `documentNumber`, `dni`, `documentType`, `fullName`, `includeFormer`

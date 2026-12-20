@@ -21,14 +21,12 @@ Vérifiez auprès du SAT de Lima si une plaque a un ordre de capture dans la pro
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `plate` | `string` | Yes | — | Plaque du véhicule, 5 à 8 lettres ou chiffres, sans espaces. F1E120 a un ordre. V0R660 n'en a pas. |
-| `force` | `boolean` | No | — | Facultatif. Envoyez true ou 1 pour ignorer le résultat enregistré et interroger à nouveau le SAT. |
 
 ### Example Query
 
 ```json
 {
-  "plate": "F1E120",
-  "force": "true"
+  "plate": "F1E120"
 }
 ```
 
@@ -114,4 +112,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/pe/vehiculo/captura-lima
 ```
 
-- Query params: `plate`, `force`
+- Query params: `plate`

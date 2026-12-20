@@ -23,7 +23,6 @@ CIと生年月日でボリビア公式選挙登録（OEP Yo Participo）を照�
 | `documentType` | `String` | Yes | — | 書類タイプ。許可値：CI。 |
 | `documentNumber` | `String` | Yes | — | 発行コードなしのボリビアCI番号（5–13文字）。 Example: `4511200`. |
 | `dateOfBirth` | `String` | Yes | — | DD/MM/YYYY形式の生年月日。 Example: `27/03/1978`. |
-| `force` | `String` | No | — | trueに設定するとキャッシュをバイパスし最新データを取得します。 |
 
 ### Example Query
 
@@ -96,7 +95,6 @@ Verifikは**CI**と**生年月日**を使用して**Yo Participo (OEP)**を照�
 
 - **`documentType`**は**`CI`**である必要があり、**`dateOfBirth`**は必須でOEP記録と一致する必要があります。
 - 任意の陪審員、党員、座標フィールドはソースHTML/JSONに含まれる場合のみ表示されます。
-- MongoDBキャッシュレコードをバイパスする必要がある場合は**`force=true`**を使用してください。
 - レスポンスは**機微な個人データ**です。適用されるプライバシー法を遵守してください。
 
 プレーンテキスト Markdown リファレンス
@@ -107,4 +105,4 @@ Verifikは**CI**と**生年月日**を使用して**Yo Participo (OEP)**を照�
 GET https://api.verifik.co/v2/bo/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`, `force`
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`

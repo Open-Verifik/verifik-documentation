@@ -24,7 +24,6 @@
 | `documentNumber` | `string` | Conditional | — | Alias for cedula. Standard document number parameter. Example: `8-224-2444`. |
 | `documentType` | `string` | No | — | Document type: CEDULA (default) or CCPA. |
 | `fullName` | `string` | Conditional | — | Full name of the health professional (minimum 3 characters). Required if document number is omitted. |
-| `force` | `boolean` | No | — | Bypass recent lookup cache and trigger fresh verification. |
 
 ### Example Query
 
@@ -127,4 +126,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/pa/health-worker
 ```
 
-- Query params: `cedula`, `documentNumber`, `documentType`, `fullName`, `force`
+- Query params: `cedula`, `documentNumber`, `documentType`, `fullName`

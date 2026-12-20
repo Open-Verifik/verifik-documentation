@@ -1,7 +1,18 @@
 # 🇨🇱 智利 — 驾驶证冻结与暂停记录
 
-> 通过 RUN 查询智利民事登记处（Registro Civil）全国驾驶证冻结登记系统：验证驾驶证是否被吊销或限制、持有人姓名及冻结明细，适用于车队管理与 KYC 合规。
 > Canonical docs: https://docs.verifik.co/verifik-zh/driver-validation/chile-driver-license-block/
+"@context": "https://schema.org",
+	"@type": "TechArticle",
+	headline: "智利驾驶证冻结与暂停核验 | Registro Civil | Verifik API",
+	description:
+		"通过智利民事登记处（Registro Civil）核验驾驶证全国冻结状态：持有人姓名、冻结状态、原因及命令日期。",
+	articleSection: "API 文档",
+	keywords: "智利驾驶证冻结, Registro Civil, bloqueo licencia conducir, Verifik API, 车队合规",
+	about: {
+		"@type": "Thing",
+		name: "驾驶证冻结核验 API"}};
+
+# 🇨🇱 智利 — 驾驶证冻结与暂停记录
 
 ### Endpoint
 
@@ -21,14 +32,12 @@
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `documentNumber` | `string` | Yes | — | 包含校验位（DV）的智利 RUN 号。点号和连字符可选（如 18.347.440-5 或 18347440-5）。校验位必须符合 Modulo 11 算法。 |
-| `force` | `boolean` | No | — | 可选布尔值或 1/true，用于绕过服务端缓存直接查询官方数据源。 Example: `false`. |
 
 ### Example Query
 
 ```json
 {
-  "documentNumber": "18347440-5",
-  "force": "false"
+  "documentNumber": "18347440-5"
 }
 ```
 
@@ -125,4 +134,4 @@
 GET https://api.verifik.co/v2/cl/driver-license/block
 ```
 
-- Query params: `documentNumber`, `force`
+- Query params: `documentNumber`

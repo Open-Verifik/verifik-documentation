@@ -21,7 +21,6 @@ Query mandatory vehicle accident insurance (SOAT) in Bolivia by license plate. R
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `plate` | `String` | Yes | — | Vehicle license plate without spaces (5–8 characters). Example: `1852PHD`. |
-| `force` | `String` | No | — | Set to true to bypass cache and fetch fresh data. |
 
 ### Example Query
 
@@ -89,7 +88,6 @@ Returns SOAT coverage details when the source provides them:
 
 - **`plate`** is required; the middleware normalizes it to uppercase.
 - **`status`** is derived from **`validFrom`** and **`validTo`** relative to the current date.
-- Use **`force=true`** when you need to bypass cached MongoDB records.
 - Treat responses as **sensitive vehicle data**; comply with applicable privacy laws.
 
 Plaintext Markdown Reference
@@ -100,4 +98,4 @@ Plaintext Markdown Reference
 GET https://api.verifik.co/v2/bo/vehicle-soat
 ```
 
-- Query params: `plate`, `force`
+- Query params: `plate`

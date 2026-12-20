@@ -21,14 +21,12 @@ Consulte no SAT de Lima se uma placa tem ordem de captura na província de Lima.
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `plate` | `string` | Yes | — | Placa do veículo, de 5 a 8 letras ou dígitos, sem espaços. F1E120 tem ordem. V0R660 não. |
-| `force` | `boolean` | No | — | Opcional. Envie true ou 1 para ignorar o resultado armazenado e consultar o SAT novamente. |
 
 ### Example Query
 
 ```json
 {
-  "plate": "F1E120",
-  "force": "true"
+  "plate": "F1E120"
 }
 ```
 
@@ -114,4 +112,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/pe/vehiculo/captura-lima
 ```
 
-- Query params: `plate`, `force`
+- Query params: `plate`
