@@ -13,6 +13,7 @@ keywords:
 
 import Head from '@docusaurus/Head';
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import PremiumAccessCallout from '@site/src/components/PremiumAccessCallout';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -31,6 +32,25 @@ export const structuredData = {
 </Head>
 
 # RUNT - Registros de veículo somente pela placa
+
+<PremiumAccessCallout
+  heading="Requer uma assinatura"
+  stepsLabel="2 passos para ativar"
+  step1Title="1. Assinatura Basic+ ativa"
+  step1Detail="A partir de USD 129/mês. Inclui uma bolsa mensal de créditos e preços menores por consulta."
+  plansLabel="Ver planos"
+  step2Title="2. Peça a ativação à Verifik"
+  step2Detail="Conte seu caso de uso e o volume esperado. Libera depois do passo 1."
+  accessLabel="Solicitar acesso"
+  footerLead="Não precisa só da placa?"
+  plateLabel="RUNT veículo por placa + documento do titular (USD 0.40)"
+  plateHref="/verifik-pt/vehicle-validation/colombia/runt-vehicle-by-plate"
+  footerMiddle="ou a"
+  simpleLabel="versão simplificada (USD 0.30)"
+  simpleHref="/verifik-pt/vehicle-validation/colombia/runt-vehicle-by-plate-simplified"
+  footerTail=" funcionam em qualquer plano."
+/>
+
 
 <ApiEndpointWorkbench
 	method="GET"
@@ -169,6 +189,16 @@ export const structuredData = {
 			"body": {
 				"code": "Endpoint_out_of_service",
 				"message": "Endpoint_out_of_service"
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-4",
+			"label": "403 Forbidden",
+			"body": {
+				"code": "FORBIDDEN",
+				"reason": "subscription_required",
+				"message": "This premium endpoint requires an active Verifik subscription, starting with the Basic plan at USD 129/month, and access approval from Verifik. Subscribe at https://ai.verifik.co and request activation with a support ticket."
 			}
 		}
 	]}

@@ -8,6 +8,7 @@ hide_table_of_contents: true
 
 import Head from '@docusaurus/Head';
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import PremiumAccessCallout from '@site/src/components/PremiumAccessCallout';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -29,6 +30,18 @@ export const structuredData = {
 </Head>
 
 # Argentina - Ciudadano Argentino Completo
+
+<PremiumAccessCallout
+  heading="Requiere una suscripción"
+  stepsLabel="2 pasos para activarlo"
+  step1Title="1. Suscripción Basic+ activa"
+  step1Detail="Desde USD 129/mes. Incluye una bolsa mensual de créditos y precios más bajos por solicitud."
+  plansLabel="Ver planes"
+  step2Title="2. Solicita la activación a Verifik"
+  step2Detail="Cuéntanos tu caso de uso y el volumen esperado. Se desbloquea después del paso 1."
+  accessLabel="Solicitar acceso"
+/>
+
 
 <ApiEndpointWorkbench
 	method="GET"
@@ -138,6 +151,16 @@ export const structuredData = {
 			"body": {
 				"code": "InternalServerError",
 				"message": "Server error."
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-6",
+			"label": "403 Forbidden",
+			"body": {
+				"code": "FORBIDDEN",
+				"reason": "subscription_required",
+				"message": "This premium endpoint requires an active Verifik subscription, starting with the Basic plan at USD 129/month, and access approval from Verifik. Subscribe at https://ai.verifik.co and request activation with a support ticket."
 			}
 		}
 	]}
