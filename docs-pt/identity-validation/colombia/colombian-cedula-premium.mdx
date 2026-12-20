@@ -9,6 +9,7 @@ hide_table_of_contents: true
 
 import Head from '@docusaurus/Head';
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import PremiumAccessCallout from '@site/src/components/PremiumAccessCallout';
 import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
 
@@ -31,6 +32,18 @@ export const structuredData = {
 </Head>
 
 # Colômbia — Cédula nacional premium (CC)
+
+<PremiumAccessCallout
+  heading="Requer uma assinatura"
+  stepsLabel="2 passos para ativar"
+  step1Title="1. Assinatura Basic+ ativa"
+  step1Detail="A partir de USD 129/mês. Inclui uma bolsa mensal de créditos e preços menores por consulta."
+  plansLabel="Ver planos"
+  step2Title="2. Peça a ativação à Verifik"
+  step2Detail="Conte seu caso de uso e o volume esperado. Libera depois do passo 1."
+  accessLabel="Solicitar acesso"
+/>
+
 
 <ApiEndpointWorkbench
 	method="GET"
@@ -111,6 +124,16 @@ export const structuredData = {
 			"body": {
 				"code": "MissingParameter",
 				"message": "documentNumber maximum length: 10\n"
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-3",
+			"label": "403 Forbidden",
+			"body": {
+				"code": "FORBIDDEN",
+				"reason": "subscription_required",
+				"message": "This premium endpoint requires an active Verifik subscription, starting with the Basic plan at USD 129/month, and access approval from Verifik. Subscribe at https://ai.verifik.co and request activation with a support ticket."
 			}
 		}
 	]}

@@ -8,6 +8,7 @@ hide_table_of_contents: true
 
 import Head from '@docusaurus/Head';
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import PremiumAccessCallout from '@site/src/components/PremiumAccessCallout';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -29,6 +30,18 @@ export const structuredData = {
 </Head>
 
 # Vérification d'identité en Argentine (étendue)
+
+<PremiumAccessCallout
+  heading="Abonnement requis"
+  stepsLabel="2 étapes pour l'activer"
+  step1Title="1. Abonnement Basic+ actif"
+  step1Detail="À partir de 129 USD/mois. Comprend un crédit mensuel et des prix plus bas par requête."
+  plansLabel="Voir les forfaits"
+  step2Title="2. Demandez l'activation à Verifik"
+  step2Detail="Indiquez votre cas d'usage et le volume prévu. Disponible après l'étape 1."
+  accessLabel="Demander l'accès"
+/>
+
 
 <ApiEndpointWorkbench
 	method="GET"
@@ -138,6 +151,16 @@ export const structuredData = {
 			"body": {
 				"code": "InternalServerError",
 				"message": "Server error."
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-6",
+			"label": "403 Forbidden",
+			"body": {
+				"code": "FORBIDDEN",
+				"reason": "subscription_required",
+				"message": "This premium endpoint requires an active Verifik subscription, starting with the Basic plan at USD 129/month, and access approval from Verifik. Subscribe at https://ai.verifik.co and request activation with a support ticket."
 			}
 		}
 	]}

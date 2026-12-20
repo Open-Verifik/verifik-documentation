@@ -85,6 +85,16 @@
 }
 ```
 
+#### 403 Forbidden
+
+```json
+{
+  "code": "FORBIDDEN",
+  "reason": "subscription_required",
+  "message": "This premium endpoint requires an active Verifik subscription, starting with the Basic plan at USD 129/month, and access approval from Verifik. Subscribe at https://ai.verifik.co and request activation with a support ticket."
+}
+```
+
 **목적:** 콜롬비아 **CC(국민신분증)** 번호를 **공식 출처**에 대조하여 **정형화된 신원 레코드**를 반환합니다(KYC·AML·규정 절차용). **등록상 성명·생년월일·발급일시·발급지** 및, 출처가 제공하는 경우 **성별·생존 여부**를 포함하며, **서명 기반 인증** 정보가 응답에 포함됩니다. **제출은 번호만** — **발급일은 서버에서 자동으로 확정**되며(요청에 문서 유형·발급일 **미포함**), 상세 수준은 **cédula extra**와 **동일**합니다. **기본** `/v2/co/cedula` 엔드포인트보다 **크레딧**이 **높습니다**(연쇄 해상도 단계).
 
 ## API 참고

@@ -140,6 +140,16 @@ plate をクエリパラメータとして送信します。ハンドラは完�
 }
 ```
 
+#### 403 Forbidden
+
+```json
+{
+  "code": "FORBIDDEN",
+  "reason": "subscription_required",
+  "message": "This premium endpoint requires an active Verifik subscription, starting with the Basic plan at USD 129/month, and access approval from Verifik. Subscribe at https://ai.verifik.co and request activation with a support ticket."
+}
+```
+
 **ナンバープレートのみ**で RUNT の公式車両情報を照会します。[車両（ナンバー・詳細）](/verifik-ja/vehicle-validation/colombia/runt-vehicle-by-plate) とは異なり、所有者の `documentType` および `documentNumber` は**不要**です。
 
 所有者書類がなくても、コロンビアのプレートについて氏名・技術・状態ブロックが必要な場合に使います。

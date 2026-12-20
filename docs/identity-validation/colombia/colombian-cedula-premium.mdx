@@ -24,6 +24,7 @@ keywords:
 
 import Head from '@docusaurus/Head';
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import PremiumAccessCallout from '@site/src/components/PremiumAccessCallout';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -44,6 +45,18 @@ export const structuredData = {
 </Head>
 
 # Colombia — National ID premium lookup (CC)
+
+<PremiumAccessCallout
+  heading="Requires a subscription"
+  stepsLabel="2 steps to enable"
+  step1Title="1. Active Basic+ subscription"
+  step1Detail="From USD 129/month. Includes a monthly credit bag and lower per-request prices."
+  plansLabel="View plans"
+  step2Title="2. Request activation from Verifik"
+  step2Detail="Tell us your use case and expected volume. Unlocks after step 1."
+  accessLabel="Request access"
+/>
+
 
 <ApiEndpointWorkbench
 	method="GET"
@@ -126,6 +139,16 @@ export const structuredData = {
 			"body": {
 				"code": "MissingParameter",
 				"message": "documentNumber maximum length: 10\n"
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-3",
+			"label": "403 Forbidden",
+			"body": {
+				"code": "FORBIDDEN",
+				"reason": "subscription_required",
+				"message": "This premium endpoint requires an active Verifik subscription, starting with the Basic plan at USD 129/month, and access approval from Verifik. Subscribe at https://ai.verifik.co and request activation with a support ticket."
 			}
 		}
 	]}
