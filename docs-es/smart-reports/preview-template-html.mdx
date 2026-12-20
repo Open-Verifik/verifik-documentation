@@ -239,6 +239,10 @@ En pipelines headless y de IA, usa este endpoint para iterar sobre `sections`, `
 - [Descargar muestra de plantilla](/verifik-es/smart-reports/download-template-sample)
 - [Crear una plantilla de reporte](/verifik-es/smart-reports/create-a-report-template)
 
+### Vista previa `system_dossier` y metadatos `whiteLabel`
+
+Envía `renderMode: "system_dossier"`, `language` opcional (`"es" | "en" | "pt"`) y `systemBranding` para previsualizar el dossier A4 bloqueado sin costo (`$0.00` incluso con `hideVerifikBranding: true`). La respuesta incluye metadatos `whiteLabel` (`included`, `addonUsd`, `isSandbox`) para informar al usuario antes de generar un PDF real.
+
 <details>
 <summary>Referencia Markdown en texto plano</summary>
 
@@ -248,6 +252,6 @@ En pipelines headless y de IA, usa este endpoint para iterar sobre `sections`, `
 POST https://api.verifik.co/v2/smart-report-templates/preview-html
 ```
 
-- Body params: `name`, `preview`, `score`, `scoreProfile`, `scoreScale`, `themeTokens`, `scoreSettings`, `sections`, `reportTheme`, `sampleData`, `pageSize`, `orientation`, `margins`
+- Body params: `name`, `preview`, `renderMode`, `language`, `systemBranding`, `score`, `scoreProfile`, `scoreScale`, `themeTokens`, `scoreSettings`, `sections`, `reportTheme`, `sampleData`, `pageSize`, `orientation`, `margins`
 
 </details>

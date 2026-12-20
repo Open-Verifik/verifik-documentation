@@ -246,6 +246,13 @@ Al migrar un payload probado en [Previsualizar HTML de plantilla](/verifik-es/sm
 - [Previsualizar HTML de plantilla](/verifik-es/smart-reports/preview-template-html)
 - [Listar temas iniciales](/verifik-es/smart-reports/list-theme-starters)
 
+### Dos modos de diseño (`renderMode`, `systemBranding`, `language`)
+
+Las plantillas también aceptan:
+- `renderMode`: `"system_dossier"` (**Verifik Default**, dossier A4 bloqueado listo para imprimir) o `"builder"` (**Custom PDF Builder**, editor visual).
+- `language`: `"es"`, `"en"` o `"pt"` — define el idioma de los títulos, etiquetas y estados del reporte.
+- `systemBranding`: `{ logoUrl, businessName, brandColor, contactEmail, contactWhatsapp, hideVerifikBranding, includeTrustScore }`. `brandColor` debe tener formato hexadecimal `#RRGGBB`; `logoUrl` admite hasta 700,000 caracteres. Verifica elegibilidad de marca blanca en [Consultar permiso de marca blanca](/verifik-es/smart-reports/get-branding-entitlement).
+
 Referencia Markdown en texto plano
 
 ### Endpoint
@@ -254,4 +261,4 @@ Referencia Markdown en texto plano
 POST https://api.verifik.co/v2/smart-report-templates
 ```
 
-- Body params: `name`, `description`, `batchConfiguration`, `country`, `category`, `isActive`, `logo`, `primaryColor`, `identityColor`, `pageBackgroundColor`, `header`, `footer`, `legend`, `legendPosition`, `termsAndConditions`, `termsPosition`, `sections`, `pageSize`, `layoutVersion`, `orientation`, `margins`, `pdfEngine`, `showPageNumbers`, `pageNumberPosition`, `pageNumberDivider`, `watermark`, `security`, `signature`, `logoSettings`, `sheetImages`, `customFonts`, `headerLogos`, `bodyTopPadding`, `sampleData`, `endpointDesign`, `reportTheme`
+- Body params: `name`, `description`, `batchConfiguration`, `country`, `category`, `isActive`, `renderMode`, `language`, `systemBranding`, `logo`, `primaryColor`, `identityColor`, `pageBackgroundColor`, `header`, `footer`, `legend`, `legendPosition`, `termsAndConditions`, `termsPosition`, `sections`, `pageSize`, `layoutVersion`, `orientation`, `margins`, `pdfEngine`, `showPageNumbers`, `pageNumberPosition`, `pageNumberDivider`, `watermark`, `security`, `signature`, `logoSettings`, `sheetImages`, `customFonts`, `headerLogos`, `bodyTopPadding`, `sampleData`, `endpointDesign`, `reportTheme`

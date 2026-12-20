@@ -162,6 +162,13 @@ Cuando tiene éxito, este endpoint marca el reporte como `status: "generated"`, 
 - [Descargar PDF de Smart Report](/verifik-es/smart-reports/download-smart-report-pdf)
 - [Enviar Smart Report por correo electrónico](/verifik-es/smart-reports/send-smart-report-email)
 
+### Cargo de marca blanca (`system_dossier`)
+
+Al generar un PDF en producción para una plantilla con `renderMode: "system_dossier"` y `systemBranding.hideVerifikBranding: true`:
+- Planes con el complemento `whiteLabel` activo (`smartBasic`, `smartPlus`, `smartBusiness`, `smartEnterprise` + anuales): **`$0.00`**.
+- Cuentas Starter / PAYG: **`+$1.00 USD` cobrados una sola vez por reporte** (registrado en `whiteLabelChargedAt`). Devuelve HTTP `402` si el saldo es insuficiente.
+- Solicitudes de Sandbox / vista previa: **`$0.00`**.
+
 Referencia Markdown en texto plano
 
 ### Endpoint

@@ -99,6 +99,7 @@ const sidebars = {
 					collapsible: true,
 					items: [
 						{ type: "doc", id: "smart-reports/smart-reports", label: "Descripción general" },
+						{ type: "doc", id: "smart-reports/visual-walkthrough", label: "Guía visual paso a paso" },
 						{ type: "doc", id: "smart-reports/headless-api-guide", label: "Guía de API Headless" },
 						{ type: "doc", id: "smart-reports/mcp-and-ai-agents", label: "MCP y Agentes de IA" },
 						{
@@ -126,6 +127,7 @@ const sidebars = {
 								{ type: "doc", id: "smart-reports/list-report-templates", label: "Listar plantillas de reportes" },
 								{ type: "doc", id: "smart-reports/create-a-report-template", label: "Crear plantilla de reporte" },
 								{ type: "doc", id: "smart-reports/retrieve-a-report-template", label: "Consultar plantilla de reporte" },
+								{ type: "doc", id: "smart-reports/get-branding-entitlement", label: "Consultar permiso de marca blanca" },
 								{ type: "doc", id: "smart-reports/update-a-report-template", label: "Actualizar plantilla de reporte" },
 								{ type: "doc", id: "smart-reports/delete-a-report-template", label: "Eliminar plantilla de reporte" },
 								{ type: "doc", id: "smart-reports/generate-template-layout", label: "Generar diseño de plantilla (IA)" },
