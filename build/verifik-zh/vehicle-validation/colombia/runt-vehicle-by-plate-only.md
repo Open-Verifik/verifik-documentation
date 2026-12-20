@@ -140,6 +140,16 @@
 }
 ```
 
+#### 403 Forbidden
+
+```json
+{
+  "code": "FORBIDDEN",
+  "reason": "subscription_required",
+  "message": "This premium endpoint requires an active Verifik subscription, starting with the Basic plan at USD 129/month, and access approval from Verifik. Subscribe at https://ai.verifik.co and request activation with a support ticket."
+}
+```
+
 **仅凭车牌**查询 RUNT 官方车辆信息。与[按车牌车辆（完整）](/verifik-zh/vehicle-validation/colombia/runt-vehicle-by-plate)不同，此接口**不需要**车主的 `documentType` 或 `documentNumber`。
 
 在没有车主证件、但仍需哥伦比亚车牌的身份、技术与状态区块时使用。

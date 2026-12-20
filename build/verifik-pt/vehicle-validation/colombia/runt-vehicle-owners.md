@@ -92,6 +92,16 @@ A resposta inclui plate, brand, line, model e um array owners com identidade, pe
 }
 ```
 
+#### 403 Forbidden
+
+```json
+{
+  "code": "FORBIDDEN",
+  "reason": "subscription_required",
+  "message": "This premium endpoint requires an active Verifik subscription, starting with the Basic plan at USD 129/month, and access approval from Verifik. Subscribe at https://ai.verifik.co and request activation with a support ticket."
+}
+```
+
 Consulte os dados básicos de um veículo colombiano e seus registros de propriedade usando somente a placa. O serviço é indicado para verificar titularidade, integrar veículos e realizar diligência prévia.
 
 ### Observações
