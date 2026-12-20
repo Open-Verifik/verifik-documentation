@@ -32,9 +32,7 @@ export const structuredData = {
 	keywords: "チリ 運転免許 ブロック, Registro Civil, bloqueo licencia conducir, Verifik API, フリートコンプライアンス",
 	about: {
 		"@type": "Thing",
-		name: "運転免許ブロック検証 API",
-	},
-};
+		name: "運転免許ブロック検証 API"}};
 
 <Head>
 	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
@@ -69,16 +67,9 @@ export const structuredData = {
 			"required": true,
 			"description": "チェックディジット（DV）を含むチリのRUN番号。ドットやハイフンは省略可能です（18.347.440-5 または 18347440-5）。正しいチェックディジットを指定してください。",
 			"example": "18347440-5"
-		},
-		{
-			"name": "force",
-			"type": "boolean",
-			"required": false,
-			"description": "サーバーキャッシュをバイパスして公式ソースへ直接照会するオプション。",
-			"example": "false"
 		}
 	]}
-	sampleQuery={{"documentNumber":"18347440-5","force":"false"}}
+	sampleQuery={{"documentNumber":"18347440-5"}}
 	responses={[
 		{
 			"status": 200,
@@ -175,6 +166,6 @@ export const structuredData = {
 GET https://api.verifik.co/v2/cl/driver-license/block
 ```
 
-- Query params: `documentNumber`, `force`
+- Query params: `documentNumber`
 
 </details>

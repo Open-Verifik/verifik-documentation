@@ -1,7 +1,18 @@
 # 🇨🇱 チリ — 運転免許停止・失効登録簿
 
-> RUNを指定してチリRegistro Civilの全国運転免許ブロック・停止登録簿を照会します。免許停止の有無、名義人氏名、ブロック詳細を確認し、フリート管理およびKYCコンプライアンスに役立ちます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/driver-validation/chile-driver-license-block/
+"@context": "https://schema.org",
+	"@type": "TechArticle",
+	headline: "チリ運転免許停止・ブロック検証 | Registro Civil | Verifik API",
+	description:
+		"チリRegistro Civilを通じて全国規模で運転免許のブロック状態を確認します。名義人氏名、ブロックの有無、理由、命令日を取得できます。",
+	articleSection: "API ドキュメント",
+	keywords: "チリ 運転免許 ブロック, Registro Civil, bloqueo licencia conducir, Verifik API, フリートコンプライアンス",
+	about: {
+		"@type": "Thing",
+		name: "運転免許ブロック検証 API"}};
+
+# 🇨🇱 チリ — 運転免許停止・失効登録簿
 
 ### Endpoint
 
@@ -21,14 +32,12 @@ RUNを指定してチリRegistro Civilの全国運転免許ブロック・停止
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `documentNumber` | `string` | Yes | — | チェックディジット（DV）を含むチリのRUN番号。ドットやハイフンは省略可能です（18.347.440-5 または 18347440-5）。正しいチェックディジットを指定してください。 |
-| `force` | `boolean` | No | — | サーバーキャッシュをバイパスして公式ソースへ直接照会するオプション。 Example: `false`. |
 
 ### Example Query
 
 ```json
 {
-  "documentNumber": "18347440-5",
-  "force": "false"
+  "documentNumber": "18347440-5"
 }
 ```
 
@@ -125,4 +134,4 @@ RUNを指定してチリRegistro Civilの全国運転免許ブロック・停止
 GET https://api.verifik.co/v2/cl/driver-license/block
 ```
 
-- Query params: `documentNumber`, `force`
+- Query params: `documentNumber`

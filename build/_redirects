@@ -1,4 +1,4 @@
-# Redirects migrated from vercel.json
+# Canonical docs redirects
 /identity/identity-verification /identity/ekyc-identity-verification-guide/ 301
 /identity/identity-verification/ /identity/ekyc-identity-verification-guide/ 301
 /business-validation/business-verification /business-validation/kyb-business-verification-guide/ 301

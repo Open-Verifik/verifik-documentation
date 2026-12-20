@@ -21,7 +21,6 @@
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `plate` | `String` | Yes | — | 无空格的车牌号（5–8 位）。 Example: `1852PHD`. |
-| `force` | `String` | No | — | 设为 true 可绕过缓存并获取最新数据。 |
 
 ### Example Query
 
@@ -89,7 +88,6 @@ Verifik 通过**车牌号**查询玻利维亚官方 **SOAT**（*Seguro Obligator
 
 - **`plate`** 为必填；中间件会将其规范为大写。
 - **`status`** 根据当前日期相对 **`validFrom`** 和 **`validTo`** 计算。
-- 需要绕过 MongoDB 缓存记录时使用 **`force=true`**。
 - 响应包含**敏感车辆数据**；请遵守适用的隐私法规。
 
 纯文本 Markdown 参考
@@ -100,4 +98,4 @@ Verifik 通过**车牌号**查询玻利维亚官方 **SOAT**（*Seguro Obligator
 GET https://api.verifik.co/v2/bo/vehicle-soat
 ```
 
-- Query params: `plate`, `force`
+- Query params: `plate`

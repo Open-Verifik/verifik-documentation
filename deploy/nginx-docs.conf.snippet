@@ -27,7 +27,7 @@ location ~* ^/search-index.*\.json$ {
 	try_files $uri =404;
 }
 
-# --- PR #99 / issue #1122–#1123 (parity with vercel.json; production uses nginx, not Vercel) ---
+# --- PR #99 / issue #1122–#1123 ---
 
 # Stale Spanish privacy policy URL: 403 + redirect helper page (issue #1122)
 location ~ ^/verifik-llc/politicas-de-privacidad/?$ {

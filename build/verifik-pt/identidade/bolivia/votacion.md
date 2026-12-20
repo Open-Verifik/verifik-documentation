@@ -23,7 +23,6 @@ Consulte o registro eleitoral oficial da Bolívia (OEP Yo Participo) por CI e da
 | `documentType` | `String` | Yes | — | Tipo de documento. Valor permitido: CI. |
 | `documentNumber` | `String` | Yes | — | Número de CI boliviana sem código de expedição (5–13 caracteres). |
 | `dateOfBirth` | `String` | Yes | — | Data de nascimento no formato DD/MM/AAAA. |
-| `force` | `String` | No | — | Defina como true para ignorar o cache e buscar dados atualizados. |
 
 ### Sample Responses
 
@@ -91,13 +90,10 @@ const { data } = await axios.get("https://api.verifik.co/v2/bo/votacion", {
   params: {
     documentType: "CI",
     documentNumber: "4511200",
-    dateOfBirth: "27/03/1978",
-  },
+    dateOfBirth: "27/03/1978"},
   headers: {
     Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
+    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`}});
 console.log(data);
 ```
 
@@ -115,7 +111,6 @@ print(r.json())
 
 - **`documentType`** deve ser **`CI`**; **`dateOfBirth`** é obrigatória e deve coincidir com os registros OEP.
 - Campos opcionais de jurado, militância e coordenadas aparecem apenas quando a fonte HTML/JSON os inclui.
-- Use **`force=true`** quando precisar ignorar registros em cache no MongoDB.
 - Trate as respostas como **dados pessoais sensíveis**; cumpra a legislação de privacidade aplicável.
 
 Referência Markdown em texto simples
@@ -126,4 +121,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/bo/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`, `force`
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`

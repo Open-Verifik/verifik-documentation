@@ -45,16 +45,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"required": true,
 			"description": "車両ナンバー。5〜8文字の英数字、スペースなし。F1E120 には命令があり、V0R660 にはありません。",
 			"example": "F1E120"
-		},
-		{
-			"name": "force",
-			"type": "boolean",
-			"required": false,
-			"description": "任意。true または 1 を送ると保存済みの結果を使わず、SAT を再照会します。",
-			"example": "true"
 		}
 	]}
-	sampleQuery={{"plate":"F1E120","force":"true"}}
+	sampleQuery={{"plate":"F1E120"}}
 	responses={[
 		{
 			"status": 200,
@@ -140,6 +133,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/pe/vehiculo/captura-lima
 ```
 
-- Query params: `plate`, `force`
+- Query params: `plate`
 
 </details>

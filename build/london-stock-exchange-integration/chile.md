@@ -309,7 +309,6 @@ https://api.verifik.co/v2/cl/vehicle?plate=BB985
 | Name | Example value | Notes |
 | --- | --- | --- |
 | plate | BB985 | (Required) Plate to consult, without spaces or points. |
-| force | true | Optional; reserved for cache-bypass behavior when supported. |
 
 **Common headers:**
 

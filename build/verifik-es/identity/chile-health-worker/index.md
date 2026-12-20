@@ -24,7 +24,6 @@
 | `documentNumber` | `string` | Conditional | — | Sinónimo de rut. Example: `4738039-1`. |
 | `documentType` | `string` | No | — | Tipo de documento: RUT (predeterminado). |
 | `fullName` | `string` | Conditional | — | Nombre completo del profesional (mínimo 3 caracteres). Obligatorio si se omite el RUT. |
-| `force` | `boolean` | No | — | Omite el caché reciente y fuerza una consulta en tiempo real. |
 
 ### Example Query
 
@@ -127,4 +126,4 @@ Referencia Markdown en texto plano
 GET https://api.verifik.co/v2/cl/health-worker
 ```
 
-- Query params: `rut`, `documentNumber`, `documentType`, `fullName`, `force`
+- Query params: `rut`, `documentNumber`, `documentType`, `fullName`

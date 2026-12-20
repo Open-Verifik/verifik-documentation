@@ -66,12 +66,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"type": "string",
 			"required": false,
 			"description": "Provincial or national professional license number (optional filter)."
-		},
-		{
-			"name": "force",
-			"type": "boolean",
-			"required": false,
-			"description": "Bypass recent lookup cache and trigger fresh verification."
 		}
 	]}
 	sampleQuery={{"documentNumber":"20123456","documentType":"DNI"}}
@@ -165,6 +159,6 @@ The service queries the official **Registro Federal de Profesionales de la Salud
 GET https://api.verifik.co/v2/ar/health-worker
 ```
 
-- Query params: `documentNumber`, `documentType`, `fullName`, `matricula`, `force`
+- Query params: `documentNumber`, `documentType`, `fullName`, `matricula`
 
 </details>

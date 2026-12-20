@@ -50,12 +50,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"required": true,
 			"description": "DD/MM/YYYY 格式的出生日期。",
 			"example": "27/03/1978"
-		},
-		{
-			"name": "force",
-			"type": "String",
-			"required": false,
-			"description": "设为 true 可绕过缓存并获取最新数据。"
 		}
 	]}
 	sampleQuery={{"documentType":"CI","documentNumber":"4511200","dateOfBirth":"27/03/1978"}}
@@ -122,7 +116,6 @@ Verifik 使用 **CI** 和**出生日期**查询 **Yo Participo (OEP)**。在允�
 
 - **`documentType`** 必须为 **`CI`**；**`dateOfBirth`** 为必填且须与 OEP 记录一致。
 - 可选的陪审员、党籍和坐标字段仅在数据源 HTML/JSON 包含时出现。
-- 需要绕过 MongoDB 缓存记录时使用 **`force=true`**。
 - 响应包含**敏感个人数据**；请遵守适用的隐私法规。
 
 <details>
@@ -134,6 +127,6 @@ Verifik 使用 **CI** 和**出生日期**查询 **Yo Participo (OEP)**。在允�
 GET https://api.verifik.co/v2/bo/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`, `force`
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`
 
 </details>

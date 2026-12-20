@@ -21,7 +21,6 @@
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `plate` | `String` | Yes | — | スペースなしの車両ナンバープレート（5–8文字）。 Example: `1852PHD`. |
-| `force` | `String` | No | — | trueに設定するとキャッシュをバイパスし最新データを取得します。 |
 
 ### Example Query
 
@@ -89,7 +88,6 @@ Verifikは**ナンバープレート**でボリビア公式**SOAT**（*Seguro Ob
 
 - **`plate`**は必須で、ミドルウェアが大文字に正規化します。
 - **`status`**は現在日付に対する**`validFrom`**と**`validTo`**から算出されます。
-- MongoDBキャッシュレコードをバイパスする必要がある場合は**`force=true`**を使用してください。
 - レスポンスは**機微な車両データ**です。適用されるプライバシー法を遵守してください。
 
 プレーンテキスト Markdown リファレンス
@@ -100,4 +98,4 @@ Verifikは**ナンバープレート**でボリビア公式**SOAT**（*Seguro Ob
 GET https://api.verifik.co/v2/bo/vehicle-soat
 ```
 
-- Query params: `plate`, `force`
+- Query params: `plate`

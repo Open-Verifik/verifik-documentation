@@ -24,7 +24,6 @@
 | `documentType` | `string` | No | — | Tipo de documento: DNI (predeterminado). |
 | `fullName` | `string` | Conditional | — | Nombre completo del profesional de salud. Obligatorio si se omite el DNI. |
 | `matricula` | `string` | No | — | Número de matrícula provincial o nacional (opcional para acotar búsqueda). |
-| `force` | `boolean` | No | — | Omite el caché reciente y fuerza una consulta en tiempo real. |
 
 ### Example Query
 
@@ -122,4 +121,4 @@ Referencia Markdown en texto plano
 GET https://api.verifik.co/v2/ar/health-worker
 ```
 
-- Query params: `documentNumber`, `documentType`, `fullName`, `matricula`, `force`
+- Query params: `documentNumber`, `documentType`, `fullName`, `matricula`

@@ -37,16 +37,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"required": true,
 			"description": "RUN chileno con dígito verificador (DV). Puntos y guión son opcionales (18.347.440-5 o 18347440-5). El dígito verificador debe ser válido.",
 			"example": "18347440-5"
-		},
-		{
-			"name": "force",
-			"type": "boolean",
-			"required": false,
-			"description": "Opcional booleano o 1/true para omitir la caché y consultar en tiempo real al Registro Civil.",
-			"example": "false"
 		}
 	]}
-	sampleQuery={{"documentNumber":"18347440-5","force":"false"}}
+	sampleQuery={{"documentNumber":"18347440-5"}}
 	responses={[
 		{
 			"status": 200,
@@ -143,6 +136,6 @@ A diferencia de las consultas municipales que solo abarcan una comuna específic
 GET https://api.verifik.co/v2/cl/driver-license/block
 ```
 
-- Query params: `documentNumber`, `force`
+- Query params: `documentNumber`
 
 </details>

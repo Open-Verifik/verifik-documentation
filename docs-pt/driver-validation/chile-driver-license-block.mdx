@@ -32,9 +32,7 @@ export const structuredData = {
 	keywords: "Chile bloqueio carteira motorista, Registro Civil, bloqueo licencia conducir, API Verifik, conformidade de frota",
 	about: {
 		"@type": "Thing",
-		name: "API de verificação de bloqueio de carteira de motorista",
-	},
-};
+		name: "API de verificação de bloqueio de carteira de motorista"}};
 
 <Head>
 	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
@@ -69,16 +67,9 @@ export const structuredData = {
 			"required": true,
 			"description": "RUN chileno com dígito verificador (DV). Pontos e traços opcionais (18.347.440-5 ou 18347440-5). O dígito verificador deve ser válido.",
 			"example": "18347440-5"
-		},
-		{
-			"name": "force",
-			"type": "boolean",
-			"required": false,
-			"description": "Booleano opcional ou 1/true para ignorar o cache do servidor e consultar a fonte oficial.",
-			"example": "false"
 		}
 	]}
-	sampleQuery={{"documentNumber":"18347440-5","force":"false"}}
+	sampleQuery={{"documentNumber":"18347440-5"}}
 	responses={[
 		{
 			"status": 200,
@@ -175,6 +166,6 @@ Diferente dos portais municipais que cobrem apenas uma comuna, este endpoint ofe
 GET https://api.verifik.co/v2/cl/driver-license/block
 ```
 
-- Query params: `documentNumber`, `force`
+- Query params: `documentNumber`
 
 </details>

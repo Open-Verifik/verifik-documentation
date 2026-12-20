@@ -23,7 +23,6 @@
 | `documentType` | `String` | Yes | — | 证件类型。允许值：CI。 |
 | `documentNumber` | `String` | Yes | — | 无签发代码的玻利维亚 CI 号（5–13 位）。 Example: `4511200`. |
 | `dateOfBirth` | `String` | Yes | — | DD/MM/YYYY 格式的出生日期。 Example: `27/03/1978`. |
-| `force` | `String` | No | — | 设为 true 可绕过缓存并获取最新数据。 |
 
 ### Example Query
 
@@ -96,7 +95,6 @@ Verifik 使用 **CI** 和**出生日期**查询 **Yo Participo (OEP)**。在允�
 
 - **`documentType`** 必须为 **`CI`**；**`dateOfBirth`** 为必填且须与 OEP 记录一致。
 - 可选的陪审员、党籍和坐标字段仅在数据源 HTML/JSON 包含时出现。
-- 需要绕过 MongoDB 缓存记录时使用 **`force=true`**。
 - 响应包含**敏感个人数据**；请遵守适用的隐私法规。
 
 纯文本 Markdown 参考
@@ -107,4 +105,4 @@ Verifik 使用 **CI** 和**出生日期**查询 **Yo Participo (OEP)**。在允�
 GET https://api.verifik.co/v2/bo/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`, `force`
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`

@@ -49,12 +49,6 @@ import TabItem from '@theme/TabItem';
 			"type": "String",
 			"required": true,
 			"description": "Data de nascimento no formato DD/MM/AAAA."
-		},
-		{
-			"name": "force",
-			"type": "String",
-			"required": false,
-			"description": "Defina como true para ignorar o cache e buscar dados atualizados."
 		}
 	]}
 	responses={[
@@ -126,13 +120,10 @@ const { data } = await axios.get("https://api.verifik.co/v2/bo/votacion", {
   params: {
     documentType: "CI",
     documentNumber: "4511200",
-    dateOfBirth: "27/03/1978",
-  },
+    dateOfBirth: "27/03/1978"},
   headers: {
     Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
+    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`}});
 console.log(data);
 ```
 
@@ -154,7 +145,6 @@ print(r.json())
 
 - **`documentType`** deve ser **`CI`**; **`dateOfBirth`** é obrigatória e deve coincidir com os registros OEP.
 - Campos opcionais de jurado, militância e coordenadas aparecem apenas quando a fonte HTML/JSON os inclui.
-- Use **`force=true`** quando precisar ignorar registros em cache no MongoDB.
 - Trate as respostas como **dados pessoais sensíveis**; cumpra a legislação de privacidade aplicável.
 
 <details>
@@ -166,6 +156,6 @@ print(r.json())
 GET https://api.verifik.co/v2/bo/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`, `force`
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`
 
 </details>

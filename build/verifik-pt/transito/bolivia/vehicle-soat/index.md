@@ -21,7 +21,6 @@ Consulte o seguro obrigatório de acidentes de trânsito (SOAT) na Bolívia por 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `plate` | `String` | Yes | — | Placa de matrícula sem espaços (5–8 caracteres). |
-| `force` | `String` | No | — | Defina como true para ignorar o cache e buscar dados atualizados. |
 
 ### Sample Responses
 
@@ -86,9 +85,7 @@ const { data } = await axios.get("https://api.verifik.co/v2/bo/vehicle-soat", {
   params: { plate: "1852PHD" },
   headers: {
     Accept: "application/json",
-    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-  },
-});
+    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`}});
 console.log(data);
 ```
 
@@ -106,7 +103,6 @@ print(r.json())
 
 - **`plate`** é obrigatória; o middleware a normaliza em maiúsculas.
 - **`status`** é calculado a partir de **`validFrom`** e **`validTo`** em relação à data atual.
-- Use **`force=true`** quando precisar ignorar registros em cache no MongoDB.
 - Trate as respostas como **dados sensíveis do veículo**; cumpra a legislação de privacidade aplicável.
 
 Referência Markdown em texto simples
@@ -117,4 +113,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/bo/vehicle-soat
 ```
 
-- Query params: `plate`, `force`
+- Query params: `plate`

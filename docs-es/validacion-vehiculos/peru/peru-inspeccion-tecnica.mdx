@@ -45,16 +45,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"required": true,
 			"description": "Placa del vehículo, de 5 a 8 letras o dígitos, sin espacios. Ejemplo: V0R660.",
 			"example": "V0R660"
-		},
-		{
-			"name": "force",
-			"type": "boolean",
-			"required": false,
-			"description": "Opcional. Envía true o 1 para omitir el resultado guardado y consultar de nuevo al MTC.",
-			"example": "true"
 		}
 	]}
-	sampleQuery={{"plate":"V0R660","force":"true"}}
+	sampleQuery={{"plate":"V0R660"}}
 	responses={[
 		{
 			"status": 200,
@@ -140,6 +133,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/pe/vehiculo/inspeccion-tecnica
 ```
 
-- Query params: `plate`, `force`
+- Query params: `plate`
 
 </details>
