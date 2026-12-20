@@ -72,12 +72,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"description": "Incluye ex-funcionarios dentro de la ventana de 2 años tras cesar en el cargo. Predeterminado: true.",
 			"default": true,
 			"example": "true"
-		},
-		{
-			"name": "force",
-			"type": "boolean",
-			"required": false,
-			"description": "Omite el caché reciente y fuerza una consulta en tiempo real."
 		}
 	]}
 	sampleQuery={{"documentNumber":"16152235-6","includeFormer":true}}
@@ -188,6 +182,6 @@ Permite consultar y verificar si un ciudadano o residente chileno ostenta la con
 GET https://api.verifik.co/v2/cl/politically-exposed-persons
 ```
 
-- Query params: `rut`, `documentNumber`, `documentType`, `fullName`, `includeFormer`, `force`
+- Query params: `rut`, `documentNumber`, `documentType`, `fullName`, `includeFormer`
 
 </details>

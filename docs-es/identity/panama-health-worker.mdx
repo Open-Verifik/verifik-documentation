@@ -65,12 +65,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"type": "string",
 			"required": "conditional",
 			"description": "Nombre completo del profesional (mínimo 3 caracteres). Obligatorio si se omite la cédula."
-		},
-		{
-			"name": "force",
-			"type": "boolean",
-			"required": false,
-			"description": "Omite el caché reciente y fuerza una consulta en tiempo real."
 		}
 	]}
 	sampleQuery={{"documentNumber":"8-224-2444","documentType":"CEDULA"}}
@@ -169,6 +163,6 @@ La verificación consulta los registros oficiales del Ministerio de Salud (*MINS
 GET https://api.verifik.co/v2/pa/health-worker
 ```
 
-- Query params: `cedula`, `documentNumber`, `documentType`, `fullName`, `force`
+- Query params: `cedula`, `documentNumber`, `documentType`, `fullName`
 
 </details>

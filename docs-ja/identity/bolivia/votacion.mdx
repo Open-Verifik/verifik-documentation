@@ -50,12 +50,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"required": true,
 			"description": "DD/MM/YYYY形式の生年月日。",
 			"example": "27/03/1978"
-		},
-		{
-			"name": "force",
-			"type": "String",
-			"required": false,
-			"description": "trueに設定するとキャッシュをバイパスし最新データを取得します。"
 		}
 	]}
 	sampleQuery={{"documentType":"CI","documentNumber":"4511200","dateOfBirth":"27/03/1978"}}
@@ -122,7 +116,6 @@ Verifikは**CI**と**生年月日**を使用して**Yo Participo (OEP)**を照�
 
 - **`documentType`**は**`CI`**である必要があり、**`dateOfBirth`**は必須でOEP記録と一致する必要があります。
 - 任意の陪審員、党員、座標フィールドはソースHTML/JSONに含まれる場合のみ表示されます。
-- MongoDBキャッシュレコードをバイパスする必要がある場合は**`force=true`**を使用してください。
 - レスポンスは**機微な個人データ**です。適用されるプライバシー法を遵守してください。
 
 <details>
@@ -134,6 +127,6 @@ Verifikは**CI**と**生年月日**を使用して**Yo Participo (OEP)**を照�
 GET https://api.verifik.co/v2/bo/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`, `force`
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`
 
 </details>

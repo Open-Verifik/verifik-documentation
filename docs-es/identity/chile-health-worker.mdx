@@ -65,12 +65,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"type": "string",
 			"required": "conditional",
 			"description": "Nombre completo del profesional (mínimo 3 caracteres). Obligatorio si se omite el RUT."
-		},
-		{
-			"name": "force",
-			"type": "boolean",
-			"required": false,
-			"description": "Omite el caché reciente y fuerza una consulta en tiempo real."
 		}
 	]}
 	sampleQuery={{"documentNumber":"4738039-1","documentType":"RUT"}}
@@ -169,6 +163,6 @@ La verificación consulta el **Registro Nacional de Prestadores Individuales de 
 GET https://api.verifik.co/v2/cl/health-worker
 ```
 
-- Query params: `rut`, `documentNumber`, `documentType`, `fullName`, `force`
+- Query params: `rut`, `documentNumber`, `documentType`, `fullName`
 
 </details>

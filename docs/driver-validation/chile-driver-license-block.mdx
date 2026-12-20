@@ -32,9 +32,7 @@ export const structuredData = {
 	keywords: "Chile driver license block, Registro Civil, bloqueo licencia conducir, Verifik API, fleet compliance",
 	about: {
 		"@type": "Thing",
-		name: "Driver license block verification API",
-	},
-};
+		name: "Driver license block verification API"}};
 
 <Head>
 	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
@@ -69,16 +67,9 @@ export const structuredData = {
 			"required": true,
 			"description": "Chilean RUN with check digit (DV). Dots and dashes are optional (18.347.440-5 or 18347440-5). The check digit must be valid.",
 			"example": "18347440-5"
-		},
-		{
-			"name": "force",
-			"type": "boolean",
-			"required": false,
-			"description": "Optional boolean or 1/true to bypass server cache and query Registro Civil upstream.",
-			"example": "false"
 		}
 	]}
-	sampleQuery={{"documentNumber":"18347440-5","force":"false"}}
+	sampleQuery={{"documentNumber":"18347440-5"}}
 	responses={[
 		{
 			"status": 200,
@@ -175,6 +166,6 @@ Unlike municipal portals which only cover a single commune, this endpoint provid
 GET https://api.verifik.co/v2/cl/driver-license/block
 ```
 
-- Query params: `documentNumber`, `force`
+- Query params: `documentNumber`
 
 </details>

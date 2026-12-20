@@ -53,12 +53,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"required": true,
 			"description": "Date of birth in DD/MM/YYYY format.",
 			"example": "27/03/1978"
-		},
-		{
-			"name": "force",
-			"type": "String",
-			"required": false,
-			"description": "Set to true to bypass cache and fetch fresh data."
 		}
 	]}
 	sampleQuery={{"documentType":"CI","documentNumber":"4511200","dateOfBirth":"27/03/1978"}}
@@ -125,7 +119,6 @@ Returns electoral location details when the source provides them:
 
 - **`documentType`** must be **`CI`**; **`dateOfBirth`** is required and must match OEP records.
 - Optional jury, militancy, and coordinate fields appear only when the source HTML/JSON includes them.
-- Use **`force=true`** when you need to bypass cached MongoDB records.
 - Treat responses as **sensitive personal data**; comply with applicable privacy laws.
 
 <details>
@@ -137,6 +130,6 @@ Returns electoral location details when the source provides them:
 GET https://api.verifik.co/v2/bo/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`, `force`
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`
 
 </details>
