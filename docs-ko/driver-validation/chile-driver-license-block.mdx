@@ -32,9 +32,7 @@ export const structuredData = {
 	keywords: "칠레 운전면허 차단, Registro Civil, bloqueo licencia conducir, Verifik API, 차량 컴플라이언스",
 	about: {
 		"@type": "Thing",
-		name: "운전면허 차단 검증 API",
-	},
-};
+		name: "운전면허 차단 검증 API"}};
 
 <Head>
 	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
@@ -69,16 +67,9 @@ export const structuredData = {
 			"required": true,
 			"description": "검증 번호(DV)가 포함된 칠레 RUN 번호. 마침표 및 하이픈은 선택 사항입니다(18.347.440-5 또는 18347440-5). 검증 번호는 올바른 Modulo 11 계산값이어야 합니다.",
 			"example": "18347440-5"
-		},
-		{
-			"name": "force",
-			"type": "string",
-			"required": false,
-			"description": "서버 캐시를 우회하고 출처 기관에 직접 조회할지 여부.",
-			"example": "false"
 		}
 	]}
-	sampleQuery={{"documentNumber":"18347440-5","force":"false"}}
+	sampleQuery={{"documentNumber":"18347440-5"}}
 	responses={[
 		{
 			"status": 200,
@@ -175,6 +166,6 @@ export const structuredData = {
 GET https://api.verifik.co/v2/cl/driver-license/block
 ```
 
-- Query params: `documentNumber`, `force`
+- Query params: `documentNumber`
 
 </details>

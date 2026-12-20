@@ -45,16 +45,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"required": true,
 			"description": "Placa del vehículo, de 5 a 8 letras o dígitos, sin espacios. F1E120 tiene orden. V0R660 no.",
 			"example": "F1E120"
-		},
-		{
-			"name": "force",
-			"type": "boolean",
-			"required": false,
-			"description": "Opcional. Envía true o 1 para omitir el resultado guardado y consultar de nuevo al SAT.",
-			"example": "true"
 		}
 	]}
-	sampleQuery={{"plate":"F1E120","force":"true"}}
+	sampleQuery={{"plate":"F1E120"}}
 	responses={[
 		{
 			"status": 200,
@@ -140,6 +133,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/pe/vehiculo/captura-lima
 ```
 
-- Query params: `plate`, `force`
+- Query params: `plate`
 
 </details>

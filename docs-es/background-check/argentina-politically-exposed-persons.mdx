@@ -71,12 +71,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"description": "Incluye ex-funcionarios dentro de la ventana de 2 años tras cesar en funciones. Predeterminado: true.",
 			"default": true,
 			"example": "true"
-		},
-		{
-			"name": "force",
-			"type": "boolean",
-			"required": false,
-			"description": "Omite el caché reciente y fuerza una consulta en tiempo real."
 		}
 	]}
 	sampleQuery={{"documentNumber":"12063372","includeFormer":true}}
@@ -187,6 +181,6 @@ Permite consultar y verificar si un ciudadano o residente argentino ostenta la c
 GET https://api.verifik.co/v2/ar/politically-exposed-persons
 ```
 
-- Query params: `documentNumber`, `dni`, `documentType`, `fullName`, `includeFormer`, `force`
+- Query params: `documentNumber`, `dni`, `documentType`, `fullName`, `includeFormer`
 
 </details>

@@ -21,14 +21,12 @@
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `plate` | `string` | Yes | — | 차량 번호판. 5~8자의 영문 또는 숫자, 공백 없음. F1E120에는 명령이 있고 V0R660에는 없습니다. |
-| `force` | `boolean` | No | — | 선택. true 또는 1을 보내면 저장된 결과를 건너뛰고 SAT를 다시 조회합니다. |
 
 ### Example Query
 
 ```json
 {
-  "plate": "F1E120",
-  "force": "true"
+  "plate": "F1E120"
 }
 ```
 
@@ -114,4 +112,4 @@
 GET https://api.verifik.co/v2/pe/vehiculo/captura-lima
 ```
 
-- Query params: `plate`, `force`
+- Query params: `plate`

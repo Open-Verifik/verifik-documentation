@@ -21,14 +21,12 @@ Consulta el registro nacional de bloqueo de licencias de conducir del Registro C
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `documentNumber` | `string` | Yes | — | RUN chileno con dígito verificador (DV). Puntos y guión son opcionales (18.347.440-5 o 18347440-5). El dígito verificador debe ser válido. |
-| `force` | `boolean` | No | — | Opcional booleano o 1/true para omitir la caché y consultar en tiempo real al Registro Civil. Example: `false`. |
 
 ### Example Query
 
 ```json
 {
-  "documentNumber": "18347440-5",
-  "force": "false"
+  "documentNumber": "18347440-5"
 }
 ```
 
@@ -125,4 +123,4 @@ Referencia Markdown en texto plano
 GET https://api.verifik.co/v2/cl/driver-license/block
 ```
 
-- Query params: `documentNumber`, `force`
+- Query params: `documentNumber`

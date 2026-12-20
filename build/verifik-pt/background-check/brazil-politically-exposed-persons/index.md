@@ -25,7 +25,6 @@ Screen Brazilian CPF numbers and full names against the official PEP registry un
 | `documentType` | `string` | No | — | Document type: CPF (default). |
 | `fullName` | `string` | Conditional | — | Full legal name of the individual to screen (e.g., LUIZ INACIO LULA DA SILVA). Required if cpf / documentNumber is omitted. |
 | `includeFormer` | `boolean` | No | `s` | Include former PEPs (*ex-PEP*) within the 5-year post-cessation look-back window established by COAF Resolução 40/2021 Art. 3°. Defaults to true. Set to false to return only currently active roles. |
-| `force` | `boolean` | No | — | Bypass the recent lookup cache and force a fresh verification. |
 
 ### Example Query
 
@@ -176,4 +175,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/br/politically-exposed-persons
 ```
 
-- Query params: `cpf`, `documentNumber`, `documentType`, `fullName`, `includeFormer`, `force`
+- Query params: `cpf`, `documentNumber`, `documentType`, `fullName`, `includeFormer`

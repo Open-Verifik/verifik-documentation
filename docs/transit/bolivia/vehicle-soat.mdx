@@ -36,12 +36,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"required": true,
 			"description": "Vehicle license plate without spaces (5–8 characters).",
 			"example": "1852PHD"
-		},
-		{
-			"name": "force",
-			"type": "String",
-			"required": false,
-			"description": "Set to true to bypass cache and fetch fresh data."
 		}
 	]}
 	sampleQuery={{"plate":"1852PHD"}}
@@ -105,7 +99,6 @@ Returns SOAT coverage details when the source provides them:
 
 - **`plate`** is required; the middleware normalizes it to uppercase.
 - **`status`** is derived from **`validFrom`** and **`validTo`** relative to the current date.
-- Use **`force=true`** when you need to bypass cached MongoDB records.
 - Treat responses as **sensitive vehicle data**; comply with applicable privacy laws.
 
 <details>
@@ -117,6 +110,6 @@ Returns SOAT coverage details when the source provides them:
 GET https://api.verifik.co/v2/bo/vehicle-soat
 ```
 
-- Query params: `plate`, `force`
+- Query params: `plate`
 
 </details>

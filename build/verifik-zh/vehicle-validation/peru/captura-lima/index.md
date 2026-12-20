@@ -21,14 +21,12 @@
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `plate` | `string` | Yes | — | 车辆牌照，5 到 8 位字母或数字，不含空格。F1E120 有扣押令，V0R660 没有。 |
-| `force` | `boolean` | No | — | 可选。传 true 或 1 可跳过已保存的结果并重新查询 SAT。 |
 
 ### Example Query
 
 ```json
 {
-  "plate": "F1E120",
-  "force": "true"
+  "plate": "F1E120"
 }
 ```
 
@@ -114,4 +112,4 @@
 GET https://api.verifik.co/v2/pe/vehiculo/captura-lima
 ```
 
-- Query params: `plate`, `force`
+- Query params: `plate`

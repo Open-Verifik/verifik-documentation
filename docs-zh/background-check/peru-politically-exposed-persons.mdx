@@ -68,12 +68,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"description": "Include former PEPs (*ex-PEP*) within the 2-year post-cessation look-back window established by Res. SBS 4349-2016 / 02868-2025. Defaults to true. Set to false to return only currently active roles.",
 			"default": "s",
 			"example": "true"
-		},
-		{
-			"name": "force",
-			"type": "boolean",
-			"required": false,
-			"description": "Bypass the recent lookup cache and force a fresh verification."
 		}
 	]}
 	sampleQuery={{"documentType":"DNI","documentNumber":"06256217","includeFormer":true}}
@@ -230,6 +224,6 @@ Use these deterministic test identifiers in sandbox environments (`isSandbox` en
 GET https://api.verifik.co/v2/pe/politically-exposed-persons
 ```
 
-- Query params: `documentNumber`, `documentType`, `fullName`, `includeFormer`, `force`
+- Query params: `documentNumber`, `documentType`, `fullName`, `includeFormer`
 
 </details>

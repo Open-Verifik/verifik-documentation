@@ -1,7 +1,18 @@
 # 🇨🇱 Chile - Driver License Block Register
 
-> Query the Chile Registro Civil nationwide driver-license block register by RUN: check if a driver license is blocked, holder name, and block details for fleet and KYC compliance.
 > Canonical docs: https://docs.verifik.co/driver-validation/chile-driver-license-block/
+"@context": "https://schema.org",
+	"@type": "TechArticle",
+	headline: "Chile driver license block verification | Registro Civil | Verifik API",
+	description:
+		"Check if a Chilean driver license has a nationwide block via Registro Civil: holder name, block status, reason, and date.",
+	articleSection: "API Documentation",
+	keywords: "Chile driver license block, Registro Civil, bloqueo licencia conducir, Verifik API, fleet compliance",
+	about: {
+		"@type": "Thing",
+		name: "Driver license block verification API"}};
+
+# 🇨🇱 Chile - Driver License Block Register
 
 ### Endpoint
 
@@ -21,14 +32,12 @@ Query the Chile Registro Civil nationwide driver-license block register by RUN: 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `documentNumber` | `string` | Yes | — | Chilean RUN with check digit (DV). Dots and dashes are optional (18.347.440-5 or 18347440-5). The check digit must be valid. |
-| `force` | `boolean` | No | — | Optional boolean or 1/true to bypass server cache and query Registro Civil upstream. Example: `false`. |
 
 ### Example Query
 
 ```json
 {
-  "documentNumber": "18347440-5",
-  "force": "false"
+  "documentNumber": "18347440-5"
 }
 ```
 
@@ -125,4 +134,4 @@ Plaintext Markdown Reference
 GET https://api.verifik.co/v2/cl/driver-license/block
 ```
 
-- Query params: `documentNumber`, `force`
+- Query params: `documentNumber`

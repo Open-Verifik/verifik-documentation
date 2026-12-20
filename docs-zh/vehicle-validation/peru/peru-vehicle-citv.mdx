@@ -45,16 +45,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"required": true,
 			"description": "车辆牌照，5 到 8 位字母或数字，不含空格。示例：V0R660。",
 			"example": "V0R660"
-		},
-		{
-			"name": "force",
-			"type": "boolean",
-			"required": false,
-			"description": "可选。传 true 或 1 可跳过已保存的结果并重新查询 MTC。",
-			"example": "true"
 		}
 	]}
-	sampleQuery={{"plate":"V0R660","force":"true"}}
+	sampleQuery={{"plate":"V0R660"}}
 	responses={[
 		{
 			"status": 200,
@@ -140,6 +133,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/pe/vehiculo/inspeccion-tecnica
 ```
 
-- Query params: `plate`, `force`
+- Query params: `plate`
 
 </details>

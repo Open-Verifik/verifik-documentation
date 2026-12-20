@@ -21,14 +21,12 @@
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `plate` | `string` | Yes | — | 車両ナンバー。5〜8文字の英数字、スペースなし。例: V0R660。 |
-| `force` | `boolean` | No | — | 任意。true または 1 を送ると保存済みの結果を使わず、MTC を再照会します。 |
 
 ### Example Query
 
 ```json
 {
-  "plate": "V0R660",
-  "force": "true"
+  "plate": "V0R660"
 }
 ```
 
@@ -114,4 +112,4 @@
 GET https://api.verifik.co/v2/pe/vehiculo/inspeccion-tecnica
 ```
 
-- Query params: `plate`, `force`
+- Query params: `plate`

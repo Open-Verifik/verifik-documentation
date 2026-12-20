@@ -21,14 +21,12 @@
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `plate` | `string` | Yes | — | 車両ナンバー。5〜8文字の英数字、スペースなし。F1E120 には命令があり、V0R660 にはありません。 |
-| `force` | `boolean` | No | — | 任意。true または 1 を送ると保存済みの結果を使わず、SAT を再照会します。 |
 
 ### Example Query
 
 ```json
 {
-  "plate": "F1E120",
-  "force": "true"
+  "plate": "F1E120"
 }
 ```
 
@@ -114,4 +112,4 @@
 GET https://api.verifik.co/v2/pe/vehiculo/captura-lima
 ```
 
-- Query params: `plate`, `force`
+- Query params: `plate`

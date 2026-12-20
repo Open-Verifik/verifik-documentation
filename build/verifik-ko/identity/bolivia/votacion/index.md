@@ -23,7 +23,6 @@ CI와 생년월일로 볼리비아 공식 선거 등록부(OEP Yo Participo)를 
 | `documentType` | `String` | Yes | — | 문서 유형. 허용 값: CI. |
 | `documentNumber` | `String` | Yes | — | 발급 코드 없는 볼리비아 CI 번호 (5–13자). Example: `4511200`. |
 | `dateOfBirth` | `String` | Yes | — | DD/MM/YYYY 형식의 생년월일. Example: `27/03/1978`. |
-| `force` | `String` | No | — | true로 설정하면 캐시를 우회하고 최신 데이터를 가져옵니다. |
 
 ### Example Query
 
@@ -96,7 +95,6 @@ Verifik는 **CI**와 **생년월일**을 사용하여 **Yo Participo (OEP)**를 
 
 - **`documentType`**은 **`CI`**여야 하며, **`dateOfBirth`**는 필수이고 OEP 기록과 일치해야 합니다.
 - 선택적 배심원, 정당 가입 및 좌표 필드는 소스 HTML/JSON에 포함된 경우에만 표시됩니다.
-- MongoDB 캐시 레코드를 우회해야 할 때 **`force=true`**를 사용하세요.
 - 응답은 **민감한 개인 데이터**입니다. 해당 개인정보 보호법을 준수하세요.
 
 일반 텍스트 Markdown 레퍼런스
@@ -107,4 +105,4 @@ Verifik는 **CI**와 **생년월일**을 사용하여 **Yo Participo (OEP)**를 
 GET https://api.verifik.co/v2/bo/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`, `force`
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`

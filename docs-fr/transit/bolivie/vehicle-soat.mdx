@@ -36,12 +36,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"required": true,
 			"description": "Plaque d'immatriculation sans espaces (5–8 caractères).",
 			"example": "1852PHD"
-		},
-		{
-			"name": "force",
-			"type": "String",
-			"required": false,
-			"description": "Définir sur true pour ignorer le cache et interroger la source."
 		}
 	]}
 	sampleQuery={{"plate":"1852PHD"}}
@@ -105,7 +99,6 @@ Retourne les détails de couverture SOAT lorsque la source les fournit :
 
 - **`plate`** est obligatoire ; le middleware la normalise en majuscules.
 - **`status`** est calculé à partir de **`validFrom`** et **`validTo`** par rapport à la date actuelle.
-- Utilisez **`force=true`** pour ignorer les enregistrements en cache MongoDB.
 - Traitez les réponses comme des **données véhicule sensibles** ; respectez les lois applicables en matière de confidentialité.
 
 <details>
@@ -117,6 +110,6 @@ Retourne les détails de couverture SOAT lorsque la source les fournit :
 GET https://api.verifik.co/v2/bo/vehicle-soat
 ```
 
-- Query params: `plate`, `force`
+- Query params: `plate`
 
 </details>

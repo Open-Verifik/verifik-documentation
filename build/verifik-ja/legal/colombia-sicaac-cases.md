@@ -32,7 +32,6 @@ GET https://api.verifik.co/v2/co/sicaac/cases
 | :--- | :--- | :--- | :--- |
 | `documentType` | string | No | Document type: `CC` (default), `CE`, `TI`, `RC`, `PAS`, `NIT`, `NIE`, `PPT`. |
 | `documentNumber` | string | **Yes** | Document number (e.g. `75086330` or `900123456`). |
-| `force` | boolean | No | Set to `true` to bypass cache and query the official source live. |
 
 ### Response Example
 

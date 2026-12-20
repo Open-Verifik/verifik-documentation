@@ -21,7 +21,6 @@ Consulta el seguro obligatorio de accidentes de tránsito (SOAT) en Bolivia por 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `plate` | `String` | Yes | — | Placa de matrícula sin espacios (5–8 caracteres). Example: `1852PHD`. |
-| `force` | `String` | No | — | Establecer en true para omitir caché y consultar la fuente. |
 
 ### Example Query
 
@@ -89,7 +88,6 @@ Devuelve detalles de cobertura SOAT cuando la fuente los proporciona:
 
 - **`plate`** es obligatoria; el middleware la normaliza a mayúsculas.
 - **`status`** se calcula a partir de **`validFrom`** y **`validTo`** respecto a la fecha actual.
-- Usa **`force=true`** cuando necesites omitir registros en caché de MongoDB.
 - Trata las respuestas como **datos sensibles del vehículo**; cumple las leyes de privacidad aplicables.
 
 Referencia Markdown en texto plano
@@ -100,4 +98,4 @@ Referencia Markdown en texto plano
 GET https://api.verifik.co/v2/bo/vehicle-soat
 ```
 
-- Query params: `plate`, `force`
+- Query params: `plate`

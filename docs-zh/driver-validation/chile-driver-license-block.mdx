@@ -32,9 +32,7 @@ export const structuredData = {
 	keywords: "智利驾驶证冻结, Registro Civil, bloqueo licencia conducir, Verifik API, 车队合规",
 	about: {
 		"@type": "Thing",
-		name: "驾驶证冻结核验 API",
-	},
-};
+		name: "驾驶证冻结核验 API"}};
 
 <Head>
 	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
@@ -69,16 +67,9 @@ export const structuredData = {
 			"required": true,
 			"description": "包含校验位（DV）的智利 RUN 号。点号和连字符可选（如 18.347.440-5 或 18347440-5）。校验位必须符合 Modulo 11 算法。",
 			"example": "18347440-5"
-		},
-		{
-			"name": "force",
-			"type": "boolean",
-			"required": false,
-			"description": "可选布尔值或 1/true，用于绕过服务端缓存直接查询官方数据源。",
-			"example": "false"
 		}
 	]}
-	sampleQuery={{"documentNumber":"18347440-5","force":"false"}}
+	sampleQuery={{"documentNumber":"18347440-5"}}
 	responses={[
 		{
 			"status": 200,
@@ -175,6 +166,6 @@ export const structuredData = {
 GET https://api.verifik.co/v2/cl/driver-license/block
 ```
 
-- Query params: `documentNumber`, `force`
+- Query params: `documentNumber`
 
 </details>
