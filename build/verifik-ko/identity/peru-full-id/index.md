@@ -1,13 +1,13 @@
 # 🇵🇪 페루 — DNI(확장 정보)
 
-> Verifik의 KYC API를 사용하여 페루 시민의 DNI(국가 신분증)에 대한 확장 정보를 조회합니다. 공식 RENIEC 데이터에 직접 연결되어 수 초 내에 신원을 검증합니다.
+> Verifik의 KYC API를 사용하여 페루 시민의 DNI(국가 신분증)에 대한 확장 정보를 조회합니다. RENIEC에서 파생된 공식 출처에 연결되어 수 초 내에 신원을 검증합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/identity/peru-full-id/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v3/pe/cedula/extra`
 
-페루 국민의 RENIEC DNI 확장 데이터를 반환합니다: 성명, 시민 상태, 출생일, 주소(도, 주, 구) 및 관련 신원 필드. documentType=DNI와 8자리 documentNumber를 전송합니다.
+RENIEC에서 파생된 공식 출처의 페루 DNI 확장 데이터를 반환합니다: 성명, 시민 상태, 출생일, 주소(도, 주, 구) 및 관련 신원 필드. documentType=DNI와 8자리 documentNumber를 전송합니다.
 
 ### Headers
 
@@ -109,7 +109,7 @@ Verifik의 신원 확인 API는 페루 시민의 DNI(*Documento Nacional de Iden
 
 ## 이 API는 무엇을 검증합니까?
 
-당사의 API는 페루의 공식 기록과 직접 연결되어 다음을 검증합니다.
+당사의 API는 RENIEC에서 파생된 공식 출처에 연결되어 다음을 검증합니다.
 
 -   **성명 및 DNI 번호**: *Documento Nacional de Identidad*(DNI) 문서를 지원합니다.
 -   **신원 일치 여부**: 제공된 이름이 DNI 번호와 일치하는지 확인합니다.
@@ -143,7 +143,7 @@ Verifik의 신원 확인 API는 페루 시민의 DNI(*Documento Nacional de Iden
 
 ## 공식 출처와 신뢰성
 
-페루 정부의 공식 기관(RENIEC)과 직접 연결되어 검증되고 최신 상태의 정보를 제공합니다.
+RENIEC에서 파생된 공식 출처에 직접 연결되어 검증되고 최신 상태의 정보를 제공합니다.
 모든 조회는 보안 및 규제 표준을 엄격히 준수하여 처리됩니다.
 
 ## 주요 이점
@@ -151,7 +151,7 @@ Verifik의 신원 확인 API는 페루 시민의 DNI(*Documento Nacional de Iden
 -   **자동화된 컴플라이언스**: 사용자 경험을 해치지 않으면서 KYC 점검을 자동화하고 사기를 방지합니다.
 -   **확장된 데이터 접근**: 주소, 시민 상태, 인구 통계 정보를 포함한 종합 신원 정보를 받을 수 있습니다.
 -   **즉각적인 결과**: 수 초 내에 검증을 처리하므로 실시간 신원 확인에 적합합니다.
--   **신뢰할 수 있는 데이터**: 공식 RENIEC 기록을 출처로 하는 데이터를 사용합니다.
+-   **신뢰할 수 있는 데이터**: RENIEC에서 파생된 공식 출처의 데이터를 사용합니다.
 -   **간편한 통합**: REST API 또는 호환 SDK를 통해 손쉽게 연결할 수 있습니다.
 
 ## 컴플라이언스와 보안
