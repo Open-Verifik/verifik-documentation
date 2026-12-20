@@ -85,6 +85,16 @@ Forme illustrative (valeurs fictives, non personnes réelles) :
 }
 ```
 
+#### 403 Forbidden
+
+```json
+{
+  "code": "FORBIDDEN",
+  "reason": "subscription_required",
+  "message": "This premium endpoint requires an active Verifik subscription, starting with the Basic plan at USD 129/month, and access approval from Verifik. Subscribe at https://ai.verifik.co and request activation with a support ticket."
+}
+```
+
 **Objet :** **vérifier** un numéro de *Cédula de Ciudadanía* (CC) auprès des **sources officielles** et renvoyer un **dossier d’identité structuré** pour les parcours KYC et conformité, et non une simple validation binaire. Le contenu reflète l’**état civil tel qu’enregistré**, la **date de naissance**, le **lieu et la période de délivrance** et, le cas échéant, le **sexe** et l’**indicateur de personne en vie**, avec un bloc de **certification signé**. Seul le **numéro** est transmis : la **date d’expédition est résolue côté serveur** (aucun type de document ni de date dans la requête). Niveau de détail **équivalent à cédula extra**. **Coût en crédits** supérieur à l’**endpoint cédula de base** en raison de la chaîne de résolution.
 
 ## Référence API

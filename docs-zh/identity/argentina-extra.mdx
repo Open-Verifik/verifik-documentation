@@ -8,6 +8,7 @@ hide_table_of_contents: true
 
 import Head from '@docusaurus/Head';
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import PremiumAccessCallout from '@site/src/components/PremiumAccessCallout';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -29,6 +30,18 @@ export const structuredData = {
 </Head>
 
 # 阿根廷身份核验（扩展）
+
+<PremiumAccessCallout
+  heading="需要订阅"
+  stepsLabel="启用需 2 步"
+  step1Title="1. 有效的 Basic+ 订阅"
+  step1Detail="每月 129 美元起。包含每月额度，以及更低的单次请求价格。"
+  plansLabel="查看方案"
+  step2Title="2. 向 Verifik 申请开通"
+  step2Detail="告诉我们使用场景和预计用量。完成第 1 步后解锁。"
+  accessLabel="申请开通"
+/>
+
 
 <ApiEndpointWorkbench
 	method="GET"
@@ -138,6 +151,16 @@ export const structuredData = {
 			"body": {
 				"code": "InternalServerError",
 				"message": "Server error."
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-6",
+			"label": "403 Forbidden",
+			"body": {
+				"code": "FORBIDDEN",
+				"reason": "subscription_required",
+				"message": "This premium endpoint requires an active Verifik subscription, starting with the Basic plan at USD 129/month, and access approval from Verifik. Subscribe at https://ai.verifik.co and request activation with a support ticket."
 			}
 		}
 	]}

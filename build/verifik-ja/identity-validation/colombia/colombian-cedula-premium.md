@@ -85,6 +85,16 @@
 }
 ```
 
+#### 403 Forbidden
+
+```json
+{
+  "code": "FORBIDDEN",
+  "reason": "subscription_required",
+  "message": "This premium endpoint requires an active Verifik subscription, starting with the Basic plan at USD 129/month, and access approval from Verifik. Subscribe at https://ai.verifik.co and request activation with a support ticket."
+}
+```
+
 **目的:** コロンビア **CC（国民身分証）** 番号を**公的ソース**に照合し、KYC および法令対応向けの**構造化本人情報**を返します。戻り値は**名義、生年月日、発行日時・発行地**、ソースが返す範囲で**性別・生存**等を含み、**署名付きの認証ブロック**を含みます。**送信は番号のみ**—**発行日はサーバ側で解決**（リクエストに文書区分・発行日 **なし**）。属性の**粒度は cédula extra と同相当**です。**消費クレジット**は**基本** `/v2/co/cedula` より**高く**、連鎖的な前処理分が含まれます。
 
 ## API リファレンス
