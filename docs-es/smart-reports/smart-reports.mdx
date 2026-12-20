@@ -92,6 +92,31 @@ Authorization: Bearer <VERIFIK_JWT>
 
 ---
 
+## Dos modos de diseño (`renderMode`)
+
+Cada plantilla de SmartReport utiliza uno de dos modos de renderizado:
+
+| Modo | `renderMode` | Ideal para | Comportamiento del diseño |
+| --- | --- | --- | --- |
+| **Verifik Default** *(predeterminado para nuevos reportes)* | `"system_dossier"` | Dossiers A4 consistentes y listos para imprimir sin desbordes ni errores de paginación | Diseño bloqueado. Personaliza logotipo, razón social, color de marca, correo/WhatsApp de contacto, idioma (`es` / `en` / `pt`), interruptor de Trust Score y marca blanca mediante `systemBranding`. |
+| **Custom PDF Builder** *(predeterminado para plantillas existentes)* | `"builder"` | Diseños a medida, páginas libres, tablas personalizadas, marcas de agua y firmas | Editor visual arrastrar y soltar con `sections[]`, `reportTheme`, fuentes personalizadas, gráficos, marcas de agua y firma digital. |
+
+### Marca blanca y facturación
+
+Consulta el permiso de tu cuenta en cualquier momento (sin costo, solo lectura) con [`GET /v2/smart-report-templates/branding-entitlement`](/verifik-es/smart-reports/get-branding-entitlement):
+
+| Plan / Contexto | Mantener logotipo de Verifik | Ocultar logotipo de Verifik (`hideVerifikBranding: true`) |
+| --- | ---: | ---: |
+| **Planes con complemento `whiteLabel` activo** (`smartBasic`, `smartPlus`, `smartBusiness`, `smartEnterprise` + anuales) | `$0.00` | **`$0.00 / reporte`** |
+| **Starter / Pago por uso (PAYG)** | `$0.00` | **`+$1.00 USD / reporte`** *(cobro único por reporte)* |
+| **Vista previa y modo Sandbox** | `$0.00` | **`$0.00`** |
+
+:::note Cobro único por reporte
+Para cuentas Starter / PAYG con `hideVerifikBranding: true`, el cargo de `$1.00 USD` se registra en `whiteLabelChargedAt` la **primera** vez que se genera, descarga, envía por correo o se crea un enlace firmado para un reporte en vivo. Volver a descargar o enviar ese mismo reporte no genera cargos adicionales. Si el saldo es insuficiente, la API responde HTTP `402`.
+:::
+
+---
+
 ## Puntaje de verificación, temas y motores PDF
 
 ### Temas de reporte integrados (`reportTheme.id`)
@@ -147,6 +172,7 @@ Se admiten diez perfiles de puntaje integrados (consulta `GET /v2/smart-report-t
 Explora las guías de SmartReports y las secciones de referencia de la API:
 
 - **Guías e integración**
+  - [Guía visual paso a paso](/verifik-es/smart-reports/visual-walkthrough) — Capturas del flujo completo: espacio SmartBatch, modo Simple, Verifik Default Studio, Custom PDF Builder y vista previa/entrega.
   - [Guía de API Headless](/verifik-es/smart-reports/headless-api-guide) — Ejecución sync/async en una sola llamada, webhooks, sondeo (polling), recetas personalizadas y manejo de errores sin UI.
   - [MCP y Agentes de IA](/verifik-es/smart-reports/mcp-and-ai-agents) — Servidor MCP por HTTP transmitible (`https://ai.verifik.co/mcp`), las 10 herramientas `smart_report_*`, descubrimiento OpenAPI y el **Developer & AI Agent Kit** integrado.
   - [Webhooks de SmartReports](/verifik-es/resources/smart-reports-webhooks) — Los 6 eventos webhook `smart_batch_*`, esquemas de payload, orden de resolución de URL y calendario de reintentos.

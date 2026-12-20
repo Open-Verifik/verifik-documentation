@@ -141,6 +141,10 @@ Need to share a PDF download URL with an external portal, email recipient, or ti
 - [Generate Smart Report PDF](/smart-reports/generate-smart-report-pdf)
 - [Retrieve Smart Report HTML](/smart-reports/retrieve-smart-report-html)
 
+### White-Label Billing Guard
+
+Both `GET /v2/smart-reports/{id}/download` and `POST /v2/smart-reports/{id}/signed-link` enforce exact-once white-label billing for Starter / PAYG accounts when `systemBranding.hideVerifikBranding: true`. If the `$1.00 USD` add-on has not yet been recorded on `whiteLabelChargedAt`, it is charged on that first live download or signed-link creation (returning HTTP `402` when balance is insufficient). Re-downloads and paid plans with the active `whiteLabel` add-on are **`$0.00`**.
+
 Plaintext Markdown Reference
 
 ### Endpoint

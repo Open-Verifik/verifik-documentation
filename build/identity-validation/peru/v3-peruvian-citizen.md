@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v3/pe/cedula/extra`
 
-Returns extended RENIEC DNI data for Peruvian citizens: full name, civil status, date of birth, address (department, province, and district), and related identity fields. Send documentType=DNI and the 8-digit documentNumber.
+Returns extended DNI data from sources derived from RENIEC for Peruvian citizens: full name, civil status, date of birth, address (department, province, and district), and related identity fields. Send documentType=DNI and the 8-digit documentNumber.
 
 ### Headers
 
@@ -109,7 +109,7 @@ We built this integration for businesses that need a fast, secure, and automated
 
 ## What does this API validate?
 
-Our API connects directly with official Peruvian records to validate:
+Our API connects directly with official sources derived from RENIEC to validate:
 
 -   **Full Name & DNI Number**: Supports *Documento Nacional de Identidad* (DNI) documents.
 -   **Identity Match**: Confirms that the name provided matches the DNI number.
@@ -143,7 +143,7 @@ By verifying these details, you can be confident that the person you're dealing 
 
 ## Official Sources & Reliability
 
-We connect directly with official Peruvian government sources (RENIEC) to ensure you receive verified, up-to-the-minute information.
+We connect directly with official sources derived from RENIEC to ensure you receive verified, up-to-the-minute information.
 Every query is handled with strict adherence to security and regulatory standards.
 
 ## Key Benefits
@@ -151,7 +151,7 @@ Every query is handled with strict adherence to security and regulatory standard
 -   **Automated Compliance**: Streamline your KYC checks to prevent fraud without adding friction for your users.
 -   **Extended Data Access**: Get comprehensive identity information including address, civil status, and demographic data.
 -   **Instant Results**: Process verifications in seconds, perfect for real-time identity verification.
--   **Trusted Data**: Rely on data sourced directly from official RENIEC records.
+-   **Trusted Data**: Rely on data sourced from official sources derived from RENIEC.
 -   **Easy Integration**: Connect easily via our REST API or use our compatible SDKs.
 
 ## Compliance & Security

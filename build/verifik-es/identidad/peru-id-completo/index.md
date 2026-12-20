@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v3/pe/cedula/extra`
 
-Devuelve datos extendidos de DNI RENIEC para ciudadanos peruanos: nombre completo, estado civil, fecha de nacimiento, dirección (departamento, provincia y distrito) y campos de identidad relacionados. Envíe documentType=DNI y el documentNumber de 8 dígitos.
+Devuelve datos extendidos de DNI desde fuentes oficiales derivadas de RENIEC para ciudadanos peruanos: nombre completo, estado civil, fecha de nacimiento, dirección (departamento, provincia y distrito) y campos de identidad relacionados. Envíe documentType=DNI y el documentNumber de 8 dígitos.
 
 ### Headers
 
@@ -107,7 +107,7 @@ Esta llamada API realiza una verificación extendida de identidad para un ciudad
 
 ## ¿Qué valida esta API?
 
-Nuestra API se conecta directamente con registros oficiales peruanos para validar:
+Nuestra API se conecta directamente con fuentes oficiales derivadas de RENIEC para validar:
 
 -   **Nombre completo y número de DNI**: admite documentos *Documento Nacional de Identidad* (DNI).
 -   **Coincidencia de identidad**: confirma que el nombre proporcionado coincide con el número de DNI.
@@ -137,7 +137,7 @@ Algunos campos siempre están presentes en la respuesta pero actualmente devuelv
 - **Múltiples lenguajes de programación**: soporte para JavaScript, Python, Ruby y cURL
 - **Datos en tiempo real**: información de ciudadanos actual y actualizada
 - **Manejo completo de errores**: respuestas de error detalladas para varios escenarios
-- **Integración con registro peruano**: acceso directo a base de datos oficial de ciudadanos peruanos
+- **Fuentes derivadas de RENIEC**: consulta fuentes oficiales derivadas de RENIEC
 - **Autenticación segura**: header de Authorization requerido para acceso seguro
 
 Referencia Markdown en texto plano
