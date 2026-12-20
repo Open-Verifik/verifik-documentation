@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v3/pe/cedula`
 
-Consulta estándar de DNI peruano (v3) ante RENIEC: valida el número de documento y devuelve datos básicos de identidad. Usa documentType=DNI y el documentNumber de 8 dígitos. Los campos de dirección son department (departamento o región), province (provincia), district (distrito) y homeDistrict (el mismo valor que district). area no se…
+Consulta estándar de DNI peruano (v3) ante fuentes oficiales derivadas de RENIEC: valida el número de documento y devuelve datos básicos de identidad. Usa documentType=DNI y el documentNumber de 8 dígitos. Los campos de dirección son department (departamento o región), province (provincia), district (distrito) y homeDistrict (el mismo valor que district). area no se…
 
 ### Headers
 
@@ -134,7 +134,7 @@ Al verificar estos detalles, puedes tener la certeza de que la persona con la qu
 
 ## Fuentes Oficiales y Confiabilidad
 
-Nos conectamos directamente con fuentes oficiales del gobierno peruano (RENIEC) para asegurar que recibas información verificada y actualizada al minuto.
+Nos conectamos directamente con fuentes oficiales derivadas de RENIEC para asegurar que recibas información verificada y actualizada al minuto.
 Cada consulta se maneja con estricto cumplimiento de estándares de seguridad y regulatorios.
 
 ## Beneficios Clave

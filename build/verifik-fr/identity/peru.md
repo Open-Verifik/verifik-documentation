@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v3/pe/cedula`
 
-Contrôle standard du DNI péruvien (v3) via le RENIEC : valide le numéro de document et renvoie les champs d’identité principaux. Utilisez documentType=DNI et un documentNumber à 8 chiffres. Les champs d'adresse sont department (département ou région), province (province), district (district) et homeDistrict (même valeur que district).…
+Contrôle standard du DNI péruvien (v3) via des sources officielles dérivées du RENIEC : valide le numéro de document et renvoie les champs d’identité principaux. Utilisez documentType=DNI et un documentNumber à 8 chiffres. Les champs d'adresse sont department (département ou région), province (province), district (district) et homeDistrict (même valeur que district).…
 
 ### Headers
 
@@ -134,7 +134,7 @@ En vérifiant ces éléments, vous pouvez avoir la certitude que la personne ave
 
 ## Sources officielles et fiabilité
 
-Nous nous connectons directement aux sources officielles du gouvernement péruvien (RENIEC) afin de vous garantir des informations vérifiées et à jour.
+Nous nous connectons directement à des sources officielles dérivées du RENIEC afin de vous garantir des informations vérifiées et à jour.
 Chaque requête est traitée dans le strict respect des normes de sécurité et de réglementation.
 
 ## Avantages clés

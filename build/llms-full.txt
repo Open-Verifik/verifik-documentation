@@ -5729,7 +5729,7 @@ GET https://api.verifik.co/v2/mx/ine
 
 **GET** `https://api.verifik.co/v3/pe/cedula`
 
-Standard Peruvian DNI (v3) identity check against RENIEC: validates that the document number matches official records and returns core identity fields (name, dates, civil status, and address). Use documentType=DNI and the 8-digit documentNumber. Address fields are department (department or region), province (province), district (distri…
+Standard Peruvian DNI (v3). Identity check against RENIEC derived sources. Validates that the document number matches official records and returns core identity fields (name, dates, civil status, and address). Use documentType=DNI and the 8-digit documentNumber. Address fields are department (department or region), province (province), district (distri…
 
 ### Headers
 
@@ -5856,7 +5856,7 @@ By verifying these details, you can be confident that the person you're dealing 
 
 ## Official Sources & Reliability
 
-We connect directly with official Peruvian government sources (RENIEC) to ensure you receive verified, up-to-the-minute information.
+We connect directly with official sources derived from RENIEC to ensure you receive verified, up-to-the-minute information.
 Every query is handled with strict adherence to security and regulatory standards.
 
 ## Key Benefits

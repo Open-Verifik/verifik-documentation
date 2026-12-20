@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v3/pe/cedula/extra`
 
-Retorna dados DNI RENIEC estendidos para cidadãos peruanos: nome completo, estado civil, data de nascimento, endereço (departamento, província e distrito) e outros campos de identidade relacionados. Envie documentType=DNI e o documentNumber de 8 dígitos.
+Retorna dados DNI estendidos de fontes oficiais derivadas do RENIEC para cidadãos peruanos: nome completo, estado civil, data de nascimento, endereço (departamento, província e distrito) e outros campos de identidade relacionados. Envie documentType=DNI e o documentNumber de 8 dígitos.
 
 ### Headers
 
@@ -109,7 +109,7 @@ Construímos esta integração para empresas que precisam de uma forma rápida, 
 
 ## O que esta API valida?
 
-Nossa API conecta-se diretamente aos registros oficiais peruanos para validar:
+Nossa API conecta-se diretamente a fontes oficiais derivadas do RENIEC para validar:
 
 -   **Nome completo e número do DNI**: suporta documentos do tipo *Documento Nacional de Identidad* (DNI).
 -   **Correspondência de identidade**: confirma que o nome informado corresponde ao número do DNI.
@@ -143,7 +143,7 @@ Ao validar esses elementos, você pode confiar que a pessoa com quem está negoc
 
 ## Fontes oficiais e confiabilidade
 
-Conectamos diretamente às fontes oficiais do governo peruano (RENIEC) para garantir que você receba informações verificadas e atualizadas.
+Conectamos diretamente a fontes oficiais derivadas do RENIEC para garantir que você receba informações verificadas e atualizadas.
 Cada consulta é tratada com estrita aderência a padrões de segurança e regulação.
 
 ## Principais benefícios
@@ -151,7 +151,7 @@ Cada consulta é tratada com estrita aderência a padrões de segurança e regul
 -   **Conformidade automatizada**: simplifique seus controles KYC para prevenir fraudes sem adicionar atrito para seus usuários.
 -   **Acesso a dados estendidos**: obtenha informações abrangentes de identidade, incluindo endereço, estado civil e dados demográficos.
 -   **Resultados instantâneos**: processe verificações em segundos, ideal para verificação de identidade em tempo real.
--   **Dados confiáveis**: apoie-se em dados obtidos diretamente dos registros oficiais do RENIEC.
+-   **Dados confiáveis**: apoie-se em dados obtidos de fontes oficiais derivadas do RENIEC.
 -   **Integração simples**: conecte-se facilmente via nossa API REST ou utilize nossos SDKs compatíveis.
 
 ## Conformidade e segurança

@@ -7,7 +7,7 @@
 
 **GET** `https://api.verifik.co/v3/pe/cedula`
 
-秘鲁 DNI（v3） 标准核验：对接 RENIEC，校验 证件号码 并返回核心身份信息。使用 documentType=DNI 与 8 位 documentNumber。地址字段为 department（大区或地区）、province（省）、district（区）和 homeDistrict（与 district 相同）。不返回 area。
+秘鲁 DNI（v3） 标准核验：对照源自 RENIEC 的官方数据源，校验 证件号码 并返回核心身份信息。使用 documentType=DNI 与 8 位 documentNumber。地址字段为 department（大区或地区）、province（省）、district（区）和 homeDistrict（与 district 相同）。不返回 area。
 
 ### Headers
 
@@ -134,7 +134,7 @@ Verifik 的身份核验 API 可使用国民身份证（DNI）对秘鲁公民进�
 
 ## 官方数据源与可靠性
 
-我们直接对接秘鲁政府官方数据源（RENIEC），确保您获得经过验证且最新的信息。
+我们直接对接源自 RENIEC 的官方数据源，确保您获得经过验证且最新的信息。
 每次查询均严格遵循安全与监管标准。
 
 ## 主要优势
