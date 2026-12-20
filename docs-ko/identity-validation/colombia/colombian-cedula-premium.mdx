@@ -9,6 +9,7 @@ hide_table_of_contents: true
 
 import Head from '@docusaurus/Head';
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import PremiumAccessCallout from '@site/src/components/PremiumAccessCallout';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -29,6 +30,18 @@ export const structuredData = {
 </Head>
 
 # 콜롬비아 — 국민 신분증 프리미엄 (CC)
+
+<PremiumAccessCallout
+  heading="구독이 필요합니다"
+  stepsLabel="활성화까지 2단계"
+  step1Title="1. 유효한 Basic+ 구독"
+  step1Detail="월 USD 129부터. 매월 크레딧과 더 낮은 요청당 가격이 포함됩니다."
+  plansLabel="플랜 보기"
+  step2Title="2. Verifik에 활성화 요청"
+  step2Detail="사용 사례와 예상 건수를 알려 주세요. 1단계 이후 잠금이 해제됩니다."
+  accessLabel="액세스 요청"
+/>
+
 
 <ApiEndpointWorkbench
 	method="GET"
@@ -111,6 +124,16 @@ export const structuredData = {
 			"body": {
 				"code": "MissingParameter",
 				"message": "documentNumber maximum length: 10\n"
+			}
+		},
+		{
+			"status": 403,
+			"id": "403-3",
+			"label": "403 Forbidden",
+			"body": {
+				"code": "FORBIDDEN",
+				"reason": "subscription_required",
+				"message": "This premium endpoint requires an active Verifik subscription, starting with the Basic plan at USD 129/month, and access approval from Verifik. Subscribe at https://ai.verifik.co and request activation with a support ticket."
 			}
 		}
 	]}
