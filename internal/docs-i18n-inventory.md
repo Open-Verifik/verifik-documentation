@@ -1,6 +1,6 @@
 # Docs i18n — canonical endpoint inventory
 
-Generated: 2026-12-19T20:11:18.887Z
+Generated: 2026-12-20T07:32:18.935Z
 
 - **Files scanned:** 913
 - **Unique endpoint URLs:** 531
