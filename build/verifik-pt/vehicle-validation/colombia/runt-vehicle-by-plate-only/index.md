@@ -140,6 +140,16 @@ Envie plate como parâmetro de consulta. O handler devolve a forma completa do v
 }
 ```
 
+#### 403 Forbidden
+
+```json
+{
+  "code": "FORBIDDEN",
+  "reason": "subscription_required",
+  "message": "This premium endpoint requires an active Verifik subscription, starting with the Basic plan at USD 129/month, and access approval from Verifik. Subscribe at https://ai.verifik.co and request activation with a support ticket."
+}
+```
+
 Consulte informações oficiais de um veículo no RUNT usando **somente** a placa. Diferente de [Veículo por placa (completo)](/verifik-pt/vehicle-validation/colombia/runt-vehicle-by-plate), este endpoint **não exige** `documentType` nem `documentNumber` do titular.
 
 Use-o quando precisar dos blocos de identidade, técnicos e de status de uma placa colombiana sem o documento do proprietário.

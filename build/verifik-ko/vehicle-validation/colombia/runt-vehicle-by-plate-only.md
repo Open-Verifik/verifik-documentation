@@ -134,6 +134,16 @@ plate 를 쿼리 파라미터로 보냅니다. 핸들러는 전체 RUNT 차량 �
 }
 ```
 
+#### 403 Forbidden
+
+```json
+{
+  "code": "FORBIDDEN",
+  "reason": "subscription_required",
+  "message": "This premium endpoint requires an active Verifik subscription, starting with the Basic plan at USD 129/month, and access approval from Verifik. Subscribe at https://ai.verifik.co and request activation with a support ticket."
+}
+```
+
 **번호판만**으로 RUNT 공식 차량 정보를 조회합니다. [차량 확인](/verifik-ko/vehicle-validation/colombia/runt-vehicle-by-plate)과 달리 소유자의 `documentType` 및 `documentNumber`는 **필요하지 않습니다**.
 
 소유자 서류 없이 콜롬비아 번호판의 신원·기술·상태 블록이 필요할 때 사용합니다.

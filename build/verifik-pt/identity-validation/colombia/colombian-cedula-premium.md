@@ -77,6 +77,16 @@ Forma ilustrativa (valores de exemplo, não pessoas reais):
 }
 ```
 
+#### 403 Forbidden
+
+```json
+{
+  "code": "FORBIDDEN",
+  "reason": "subscription_required",
+  "message": "This premium endpoint requires an active Verifik subscription, starting with the Basic plan at USD 129/month, and access approval from Verifik. Subscribe at https://ai.verifik.co and request activation with a support ticket."
+}
+```
+
 **Finalidade:** **validar** uma **Cédula de Ciudadanía (CC)** perante **fontes oficiais** e retornar um **registro de identidade estruturado** para KYC e conformidade, e não apenas um sim/não sobre o número. A resposta consolida **nome conforme o cadastro**, **data de nascimento**, **local e data de expedição** e, quando houver, **gênero** e **sinal de vida**, com bloco de **certificação assinada**. **Apenas o número** é informado; a **data de expedição é resolvida no servidor** (sem tipo de documento ou data na requisição). Nível de detalhe **equivalente à cédula extra**. O **custo de créditos** é **maior** que o do **endpoint básico** devido à cadeia de resolução.
 
 ## Referência da API
