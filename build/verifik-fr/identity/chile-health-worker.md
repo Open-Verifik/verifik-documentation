@@ -24,7 +24,6 @@
 | `documentNumber` | `string` | Conditional | — | Alias for rut. Example: `4738039-1`. |
 | `documentType` | `string` | No | — | Document type: RUT (default). |
 | `fullName` | `string` | Conditional | — | Full name of the medical professional (minimum 3 characters). Required if RUT is omitted. |
-| `force` | `boolean` | No | — | Bypass recent lookup cache and trigger fresh verification. |
 
 ### Example Query
 
@@ -127,4 +126,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/cl/health-worker
 ```
 
-- Query params: `rut`, `documentNumber`, `documentType`, `fullName`, `force`
+- Query params: `rut`, `documentNumber`, `documentType`, `fullName`

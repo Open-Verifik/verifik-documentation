@@ -21,14 +21,12 @@
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `plate` | `string` | Yes | — | 차량 번호판. 5~8자의 영문 또는 숫자, 공백 없음. 예: V0R660. |
-| `force` | `boolean` | No | — | 선택. true 또는 1을 보내면 저장된 결과를 건너뛰고 MTC를 다시 조회합니다. |
 
 ### Example Query
 
 ```json
 {
-  "plate": "V0R660",
-  "force": "true"
+  "plate": "V0R660"
 }
 ```
 
@@ -114,4 +112,4 @@
 GET https://api.verifik.co/v2/pe/vehiculo/inspeccion-tecnica
 ```
 
-- Query params: `plate`, `force`
+- Query params: `plate`

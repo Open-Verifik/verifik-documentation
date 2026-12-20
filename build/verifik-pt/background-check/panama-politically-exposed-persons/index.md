@@ -25,7 +25,6 @@ Screen Panamanian citizens (Cédula / CCPA) and full names against official Ley 
 | `documentType` | `string` | No | — | Document type: CEDULA (default) or CCPA. |
 | `fullName` | `string` | Conditional | — | Full legal name of the individual to screen. Required if cédula is omitted. |
 | `includeFormer` | `boolean` | No | `s` | Include former PEPs (*ex-PEP*) within the 2-year post-mandate statutory window. Defaults to true. |
-| `force` | `boolean` | No | — | Bypass recent lookup cache and force fresh screening. |
 
 ### Example Query
 
@@ -140,4 +139,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/pa/politically-exposed-persons
 ```
 
-- Query params: `cedula`, `documentNumber`, `documentType`, `fullName`, `includeFormer`, `force`
+- Query params: `cedula`, `documentNumber`, `documentType`, `fullName`, `includeFormer`

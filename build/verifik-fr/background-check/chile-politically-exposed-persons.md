@@ -25,7 +25,6 @@ Screen Chilean citizens (RUT) and full names against official PEP registries und
 | `documentType` | `string` | No | — | Document type: RUT (default). |
 | `fullName` | `string` | Conditional | — | Full legal name of the person to screen. Required if RUT is omitted. |
 | `includeFormer` | `boolean` | No | `s` | Include former PEPs (*ex-PEP*) within the 2-year statutory lookback window. Defaults to true. |
-| `force` | `boolean` | No | — | Bypass recent lookup cache and force fresh screening. |
 
 ### Example Query
 
@@ -140,4 +139,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/cl/politically-exposed-persons
 ```
 
-- Query params: `rut`, `documentNumber`, `documentType`, `fullName`, `includeFormer`, `force`
+- Query params: `rut`, `documentNumber`, `documentType`, `fullName`, `includeFormer`

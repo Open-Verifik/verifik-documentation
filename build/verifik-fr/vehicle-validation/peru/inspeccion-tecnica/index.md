@@ -21,14 +21,12 @@ Consultez les certificats d'inspection technique (CITV) enregistrés auprès du 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `plate` | `string` | Yes | — | Plaque du véhicule, 5 à 8 lettres ou chiffres, sans espaces. Exemple : V0R660. |
-| `force` | `boolean` | No | — | Facultatif. Envoyez true ou 1 pour ignorer le résultat enregistré et interroger à nouveau le MTC. |
 
 ### Example Query
 
 ```json
 {
-  "plate": "V0R660",
-  "force": "true"
+  "plate": "V0R660"
 }
 ```
 
@@ -114,4 +112,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/pe/vehiculo/inspeccion-tecnica
 ```
 
-- Query params: `plate`, `force`
+- Query params: `plate`

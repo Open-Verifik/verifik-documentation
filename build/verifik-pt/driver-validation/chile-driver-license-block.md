@@ -1,7 +1,18 @@
 # 🇨🇱 Chile — Registro de Bloqueio de Carteira de Motorista
 
-> Consulte o registro nacional de bloqueio de carteira de motorista do Registro Civil chileno por RUN: verifique se a CNH está bloqueada, nome do titular e detalhes do bloqueio para conformidade de frota e KYC.
 > Canonical docs: https://docs.verifik.co/verifik-pt/driver-validation/chile-driver-license-block/
+"@context": "https://schema.org",
+	"@type": "TechArticle",
+	headline: "Verificação de bloqueio de carteira de motorista no Chile | Registro Civil | API Verifik",
+	description:
+		"Verifique se uma carteira de motorista chilena possui bloqueio nacional no Registro Civil: nome do titular, status do bloqueio, motivo e data.",
+	articleSection: "Documentação da API",
+	keywords: "Chile bloqueio carteira motorista, Registro Civil, bloqueo licencia conducir, API Verifik, conformidade de frota",
+	about: {
+		"@type": "Thing",
+		name: "API de verificação de bloqueio de carteira de motorista"}};
+
+# 🇨🇱 Chile — Registro de Bloqueio de Carteira de Motorista
 
 ### Endpoint
 
@@ -21,14 +32,12 @@ Consulte o registro nacional de bloqueio de carteira de motorista do Registro Ci
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `documentNumber` | `string` | Yes | — | RUN chileno com dígito verificador (DV). Pontos e traços opcionais (18.347.440-5 ou 18347440-5). O dígito verificador deve ser válido. |
-| `force` | `boolean` | No | — | Booleano opcional ou 1/true para ignorar o cache do servidor e consultar a fonte oficial. Example: `false`. |
 
 ### Example Query
 
 ```json
 {
-  "documentNumber": "18347440-5",
-  "force": "false"
+  "documentNumber": "18347440-5"
 }
 ```
 
@@ -125,4 +134,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/cl/driver-license/block
 ```
 
-- Query params: `documentNumber`, `force`
+- Query params: `documentNumber`

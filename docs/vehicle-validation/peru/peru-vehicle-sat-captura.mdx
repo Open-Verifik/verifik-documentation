@@ -45,16 +45,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"required": true,
 			"description": "Vehicle license plate, 5 to 8 letters or digits, without spaces. F1E120 has an order. V0R660 does not.",
 			"example": "F1E120"
-		},
-		{
-			"name": "force",
-			"type": "boolean",
-			"required": false,
-			"description": "Optional. Pass true or 1 to skip the stored result and query SAT again.",
-			"example": "true"
 		}
 	]}
-	sampleQuery={{"plate":"F1E120","force":"true"}}
+	sampleQuery={{"plate":"F1E120"}}
 	responses={[
 		{
 			"status": 200,
@@ -140,6 +133,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/pe/vehiculo/captura-lima
 ```
 
-- Query params: `plate`, `force`
+- Query params: `plate`
 
 </details>

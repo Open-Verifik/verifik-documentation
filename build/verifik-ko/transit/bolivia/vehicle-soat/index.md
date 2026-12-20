@@ -21,7 +21,6 @@
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `plate` | `String` | Yes | — | 공백 없는 차량 번호판 (5–8자). Example: `1852PHD`. |
-| `force` | `String` | No | — | true로 설정하면 캐시를 우회하고 최신 데이터를 가져옵니다. |
 
 ### Example Query
 
@@ -89,7 +88,6 @@ Verifik는 **번호판**으로 볼리비아 공식 **SOAT**(*Seguro Obligatorio 
 
 - **`plate`**는 필수이며, 미들웨어가 대문자로 정규화합니다.
 - **`status`**는 현재 날짜 기준 **`validFrom`** 및 **`validTo`**에서 계산됩니다.
-- MongoDB 캐시 레코드를 우회해야 할 때 **`force=true`**를 사용하세요.
 - 응답은 **민감한 차량 데이터**입니다. 해당 개인정보 보호법을 준수하세요.
 
 일반 텍스트 Markdown 레퍼런스
@@ -100,4 +98,4 @@ Verifik는 **번호판**으로 볼리비아 공식 **SOAT**(*Seguro Obligatorio 
 GET https://api.verifik.co/v2/bo/vehicle-soat
 ```
 
-- Query params: `plate`, `force`
+- Query params: `plate`

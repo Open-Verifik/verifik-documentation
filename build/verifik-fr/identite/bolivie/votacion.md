@@ -23,7 +23,6 @@ Consultez le registre électoral officiel bolivien (OEP Yo Participo) par CI et 
 | `documentType` | `String` | Yes | — | Type de document. Valeur autorisée : CI. |
 | `documentNumber` | `String` | Yes | — | Numéro de CI sans code d'expédition (5–13 caractères). Example: `4511200`. |
 | `dateOfBirth` | `String` | Yes | — | Date de naissance au format JJ/MM/AAAA. Example: `27/03/1978`. |
-| `force` | `String` | No | — | Définir sur true pour ignorer le cache et interroger la source. |
 
 ### Example Query
 
@@ -96,7 +95,6 @@ Retourne les détails du lieu de vote lorsque la source les fournit :
 
 - **`documentType`** doit être **`CI`** ; **`dateOfBirth`** est obligatoire et doit correspondre aux registres OEP.
 - Les champs optionnels de jury, militance et coordonnées n'apparaissent que si la source les inclut.
-- Utilisez **`force=true`** pour ignorer les enregistrements en cache MongoDB.
 - Traitez les réponses comme des **données personnelles sensibles** ; respectez les lois applicables en matière de confidentialité.
 
 Référence Markdown en texte brut
@@ -107,4 +105,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/bo/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`, `force`
+- Query params: `documentType`, `documentNumber`, `dateOfBirth`

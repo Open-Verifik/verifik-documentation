@@ -32,9 +32,7 @@ export const structuredData = {
 	keywords: "Chili blocage permis conduire, Registro Civil, bloqueo licencia conducir, API Verifik, conformité flotte",
 	about: {
 		"@type": "Thing",
-		name: "API de vérification du blocage de permis de conduire",
-	},
-};
+		name: "API de vérification du blocage de permis de conduire"}};
 
 <Head>
 	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
@@ -69,16 +67,9 @@ export const structuredData = {
 			"required": true,
 			"description": "RUN chilien avec chiffre de contrôle (DV). Points et tirets facultatifs (18.347.440-5 ou 18347440-5). Le chiffre de contrôle doit être valide.",
 			"example": "18347440-5"
-		},
-		{
-			"name": "force",
-			"type": "boolean",
-			"required": false,
-			"description": "Booléen optionnel ou 1/true pour contourner le cache serveur et interroger directement le Registro Civil.",
-			"example": "false"
 		}
 	]}
-	sampleQuery={{"documentNumber":"18347440-5","force":"false"}}
+	sampleQuery={{"documentNumber":"18347440-5"}}
 	responses={[
 		{
 			"status": 200,
@@ -175,6 +166,6 @@ Contrairement aux portails municipaux qui ne couvrent qu'une seule commune, ce p
 GET https://api.verifik.co/v2/cl/driver-license/block
 ```
 
-- Query params: `documentNumber`, `force`
+- Query params: `documentNumber`
 
 </details>

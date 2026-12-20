@@ -1,7 +1,18 @@
 # 🇨🇱 칠레 — 운전면허 정지 및 차단 등록부
 
-> 칠레 Registro Civil 전국 운전면허 차단 등록부를 RUN으로 조회합니다. 운전면허 정지/차단 여부, 명의자 성명, 차단 사유 및 일자를 확인하여 차량 및 KYC 컴플라이언스를 보장합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/driver-validation/chile-driver-license-block/
+"@context": "https://schema.org",
+	"@type": "TechArticle",
+	headline: "칠레 운전면허 차단 및 정지 검증 | Registro Civil | Verifik API",
+	description:
+		"칠레 Registro Civil을 통해 운전면허 전국 차단 상태를 확인합니다. 면허 소지자 성명, 차단 여부, 사유 및 일자를 조회합니다.",
+	articleSection: "API 문서",
+	keywords: "칠레 운전면허 차단, Registro Civil, bloqueo licencia conducir, Verifik API, 차량 컴플라이언스",
+	about: {
+		"@type": "Thing",
+		name: "운전면허 차단 검증 API"}};
+
+# 🇨🇱 칠레 — 운전면허 정지 및 차단 등록부
 
 ### Endpoint
 
@@ -21,14 +32,12 @@
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `documentNumber` | `string` | Yes | — | 검증 번호(DV)가 포함된 칠레 RUN 번호. 마침표 및 하이픈은 선택 사항입니다(18.347.440-5 또는 18347440-5). 검증 번호는 올바른 Modulo 11 계산값이어야 합니다. |
-| `force` | `string` | No | — | 서버 캐시를 우회하고 출처 기관에 직접 조회할지 여부. Example: `false`. |
 
 ### Example Query
 
 ```json
 {
-  "documentNumber": "18347440-5",
-  "force": "false"
+  "documentNumber": "18347440-5"
 }
 ```
 
@@ -125,4 +134,4 @@
 GET https://api.verifik.co/v2/cl/driver-license/block
 ```
 
-- Query params: `documentNumber`, `force`
+- Query params: `documentNumber`

@@ -74,12 +74,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"description": "Include former PEPs (*ex-PEP*) within the 5-year post-cessation look-back window established by COAF Resolução 40/2021 Art. 3°. Defaults to true. Set to false to return only currently active roles.",
 			"default": "s",
 			"example": "true"
-		},
-		{
-			"name": "force",
-			"type": "boolean",
-			"required": false,
-			"description": "Bypass the recent lookup cache and force a fresh verification."
 		}
 	]}
 	sampleQuery={{"cpf":"00068093800","includeFormer":true}}
@@ -226,6 +220,6 @@ Use these deterministic test identifiers in sandbox environments (`isSandbox` en
 GET https://api.verifik.co/v2/br/politically-exposed-persons
 ```
 
-- Query params: `cpf`, `documentNumber`, `documentType`, `fullName`, `includeFormer`, `force`
+- Query params: `cpf`, `documentNumber`, `documentType`, `fullName`, `includeFormer`
 
 </details>

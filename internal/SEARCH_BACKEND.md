@@ -86,7 +86,7 @@ flowchart LR
 If/when DocSearch is approved:
 
 1. Add `themeConfig.algolia` with `appId`, `apiKey`, `indexName` (set via env
-   vars at build, e.g. on Vercel).
+   vars at build time).
 2. Disable or keep the local plugin — they can coexist via
    `searchBarPosition` overrides if needed.
 3. Paste the country and product synonyms from

@@ -309,7 +309,6 @@ https://api.verifik.co/v2/cl/vehicle?plate=BB985
 | Nombre | Valor de ejemplo | Notas |
 | --- | --- | --- |
 | plate | BB985 | (Requerido) Placa a consultar, sin espacios ni puntos. |
-| force | true | Opcional; reservado para forzar actualización cuando el servicio lo permita. |
 
 **Cabeceras habituales:**
 

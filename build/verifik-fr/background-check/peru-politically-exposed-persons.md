@@ -24,7 +24,6 @@ Screen Peruvian DNI or CE numbers and full names against official Peruvian PEP d
 | `documentType` | `string` | No | — | DNI (default) or CE. |
 | `fullName` | `string` | Conditional | — | Full name of the individual to screen (e.g., DINA ERCILIA BOLUARTE ZEGARRA). Required if documentNumber is omitted. |
 | `includeFormer` | `boolean` | No | `s` | Include former PEPs (*ex-PEP*) within the 2-year post-cessation look-back window established by Res. SBS 4349-2016 / 02868-2025. Defaults to true. Set to false to return only currently active roles. |
-| `force` | `boolean` | No | — | Bypass the recent lookup cache and force a fresh verification. |
 
 ### Example Query
 
@@ -186,4 +185,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/pe/politically-exposed-persons
 ```
 
-- Query params: `documentNumber`, `documentType`, `fullName`, `includeFormer`, `force`
+- Query params: `documentNumber`, `documentType`, `fullName`, `includeFormer`

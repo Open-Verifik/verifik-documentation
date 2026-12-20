@@ -65,12 +65,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"type": "string",
 			"required": "conditional",
 			"description": "Full name of the health professional (minimum 3 characters). Required if document number is omitted."
-		},
-		{
-			"name": "force",
-			"type": "boolean",
-			"required": false,
-			"description": "Bypass recent lookup cache and trigger fresh verification."
 		}
 	]}
 	sampleQuery={{"documentNumber":"8-224-2444","documentType":"CEDULA"}}
@@ -169,6 +163,6 @@ The verification checks official registries maintained by the Ministry of Health
 GET https://api.verifik.co/v2/pa/health-worker
 ```
 
-- Query params: `cedula`, `documentNumber`, `documentType`, `fullName`, `force`
+- Query params: `cedula`, `documentNumber`, `documentType`, `fullName`
 
 </details>

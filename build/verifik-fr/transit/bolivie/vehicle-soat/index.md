@@ -21,7 +21,6 @@ Consultez l'assurance obligatoire d'accidents de la circulation (SOAT) en Bolivi
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `plate` | `String` | Yes | — | Plaque d'immatriculation sans espaces (5–8 caractères). Example: `1852PHD`. |
-| `force` | `String` | No | — | Définir sur true pour ignorer le cache et interroger la source. |
 
 ### Example Query
 
@@ -89,7 +88,6 @@ Retourne les détails de couverture SOAT lorsque la source les fournit :
 
 - **`plate`** est obligatoire ; le middleware la normalise en majuscules.
 - **`status`** est calculé à partir de **`validFrom`** et **`validTo`** par rapport à la date actuelle.
-- Utilisez **`force=true`** pour ignorer les enregistrements en cache MongoDB.
 - Traitez les réponses comme des **données véhicule sensibles** ; respectez les lois applicables en matière de confidentialité.
 
 Référence Markdown en texte brut
@@ -100,4 +98,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/bo/vehicle-soat
 ```
 
-- Query params: `plate`, `force`
+- Query params: `plate`

@@ -21,14 +21,12 @@ Check with Lima's tax authority (SAT) whether a vehicle plate has a capture orde
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `plate` | `string` | Yes | — | Vehicle license plate, 5 to 8 letters or digits, without spaces. F1E120 has an order. V0R660 does not. |
-| `force` | `boolean` | No | — | Optional. Pass true or 1 to skip the stored result and query SAT again. |
 
 ### Example Query
 
 ```json
 {
-  "plate": "F1E120",
-  "force": "true"
+  "plate": "F1E120"
 }
 ```
 
@@ -114,4 +112,4 @@ Plaintext Markdown Reference
 GET https://api.verifik.co/v2/pe/vehiculo/captura-lima
 ```
 
-- Query params: `plate`, `force`
+- Query params: `plate`
