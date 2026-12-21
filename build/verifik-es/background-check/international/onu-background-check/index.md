@@ -76,6 +76,11 @@ Esta API proporciona una forma simple y eficiente de verificar si una persona o 
 }
 ```
 
+> **INFO: Tarifas y Facturación**
+- **Consulta por nombre (`fullName` enviado):** Se cobra con `world_api_onu` (**$0.10 USD** tarifa estándar), incluso si también se envían parámetros de documento.
+- **Consulta por documento (`documentType` + `documentNumber` sin `fullName`):** Verifik consulta primero el nombre oficial y luego valida la lista ONU — se cobra con `world_api_onu_document` (**$0.30 USD** tarifa estándar, registrado como `dynamic_query_premium` en el historial).
+- **Indisponibilidad de la lista:** Si la lista oficial de la ONU no puede descargarse o procesarse, la API responde **HTTP 409 (`data_source_unavailable_try_again`)** con **costo $0** (sin descuento de créditos).
+
 ### Características
 
 -   **Verificación de Sanciones de la ONU**: Verificar si personas o entidades están listadas en las listas de sanciones de la ONU

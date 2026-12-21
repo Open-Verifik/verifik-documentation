@@ -131,6 +131,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
+:::info 料金・課金モデル
+- **氏名検索（`fullName` 指定）:** ドキュメント情報が併用された場合でも、`world_api_csl`（標準料金 **$0.10**）で課金されます。
+- **ドキュメント検索（`fullName` なしで `documentType` + `documentNumber` 指定）:** 公式氏名を取得した後に米国 CSL を照会するため、`world_api_csl_document`（標準料金 **$0.30**、`dynamic_query_premium` として記録）で課金されます。
+- **リスト障害時:** 公式 CSL リストの取得・解析に失敗した場合、**HTTP 409（`data_source_unavailable_try_again`）** を返し、**課金は $0**（クレジット消費なし）です。
+:::
+
+
 The **Consolidated Screening List (CSL)** is maintained by the **U.S. International Trade Administration (ITA)** in collaboration with the Departments of Commerce, State, and the Treasury. It consolidates **12 distinct export screening and trade restriction lists** into a single federal clearinghouse.
 
 Conducting business with parties listed on the CSL may violate U.S. Export Administration Regulations (EAR), International Traffic in Arms Regulations (ITAR), or trade sanction regimes, resulting in severe civil and criminal penalties, seizure of shipments, and forfeiture of U.S. export privileges.
