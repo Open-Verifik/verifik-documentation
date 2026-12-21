@@ -98,6 +98,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
+:::info Preços e Faturamento
+- **Consulta por nome (`fullName` informado):** Cobrada como `world_api_onu` (**$0.10 USD** tarifa padrão), mesmo se parâmetros de documento também forem enviados.
+- **Consulta por documento (`documentType` + `documentNumber` sem `fullName`):** A Verifik resolve o nome oficial primeiro e depois consulta a lista da ONU — cobrada como `world_api_onu_document` (**$0.30 USD** tarifa padrão, registrada como `dynamic_query_premium`).
+- **Indisponibilidade da lista:** Se a lista oficial da ONU não puder ser carregada, a API retorna **HTTP 409 (`data_source_unavailable_try_again`)** com **custo $0** (sem cobrança de créditos).
+:::
+
+
 :::info
 Para a lista completa de **tipos de documento** suportados e seus parâmetros obrigatórios específicos, consulte o guia [Tipos de documento](/background-check/document-types).
 :::

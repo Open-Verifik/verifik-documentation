@@ -98,6 +98,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
+:::info 料金・課金モデル
+- **氏名検索（`fullName` 指定）:** ドキュメント情報が併用された場合でも、`world_api_onu`（標準料金 **$0.10**）で課金されます。
+- **ドキュメント検索（`fullName` なしで `documentType` + `documentNumber` 指定）:** 公式氏名を取得した後に国連リストを照会するため、`world_api_onu_document`（標準料金 **$0.30**、`dynamic_query_premium` として記録）で課金されます。
+- **リスト障害時:** 公式リストの取得・解析に失敗した場合、**HTTP 409（`data_source_unavailable_try_again`）** を返し、**課金は $0**（クレジット消費なし）です。
+:::
+
+
 :::info
 対応する **文書タイプ** とそれぞれの必須パラメーターの一覧については、[文書タイプ](/background-check/document-types) ガイドをご参照ください。
 :::

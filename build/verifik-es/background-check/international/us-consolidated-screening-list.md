@@ -111,6 +111,11 @@ Consulta consolidada de las 11 listas de restricciones comerciales, embargos y c
 }
 ```
 
+> **INFO: Tarifas y Facturación**
+- **Consulta por nombre (`fullName` enviado):** Se cobra con `world_api_csl` (**$0.10 USD** tarifa estándar), incluso si también se envían parámetros de documento.
+- **Consulta por documento (`documentType` + `documentNumber` sin `fullName`):** Verifik consulta primero el nombre oficial y luego valida la lista CSL — se cobra con `world_api_csl_document` (**$0.30 USD** tarifa estándar, registrado como `dynamic_query_premium` en el historial).
+- **Indisponibilidad de la lista:** Si la lista oficial CSL no puede descargarse o procesarse, la API responde **HTTP 409 (`data_source_unavailable_try_again`)** con **costo $0** (sin descuento de créditos).
+
 El endpoint de la **Lista Consolidada de Selección (Consolidated Screening List - CSL)** agrupa y unifica las listas oficiales de restricciones de exportación, transferencias y comercio internacional mantenidas por las principales agencias del Gobierno Federal de los Estados Unidos:
 - **Departamento de Comercio (BIS):** Entity List, Denied Persons List (DPL), Unverified List (UVL) y Military End User (MEU) List.
 - **Departamento de Estado (ISN & PM/DDTC):** Nonproliferation Sanctions, AECA Debarred / ITAR Debarred List.

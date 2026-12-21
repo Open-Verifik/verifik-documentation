@@ -95,6 +95,11 @@ Screen individuals and companies against 12 U.S. federal export control and rest
 }
 ```
 
+> **INFO: 요금 및 과금 안내**
+- **이름 조회 (`fullName` 포함):** 문서 파라미터가 함께 전달되어도 `world_api_csl`(표준 요금 **$0.10**)로 과금됩니다.
+- **문서 조회 (`fullName` 없이 `documentType` + `documentNumber` 전달):** 공식 이름을 먼저 조회한 뒤 미국 CSL 명단을 확인하므로 `world_api_csl_document`(표준 요금 **$0.30**, `dynamic_query_premium` 기록)로 과금됩니다.
+- **목록 장애 시:** 공식 CSL 데이터를 불러올 수 없는 경우 **HTTP 409 (`data_source_unavailable_try_again`)** 를 반환하며 **비용은 $0**(크레딧 미차감)입니다.
+
 The **Consolidated Screening List (CSL)** is maintained by the **U.S. International Trade Administration (ITA)** in collaboration with the Departments of Commerce, State, and the Treasury. It consolidates **12 distinct export screening and trade restriction lists** into a single federal clearinghouse.
 
 Conducting business with parties listed on the CSL may violate U.S. Export Administration Regulations (EAR), International Traffic in Arms Regulations (ITAR), or trade sanction regimes, resulting in severe civil and criminal penalties, seizure of shipments, and forfeiture of U.S. export privileges.
