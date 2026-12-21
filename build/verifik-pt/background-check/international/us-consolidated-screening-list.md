@@ -95,6 +95,11 @@ Screen individuals and companies against 12 U.S. federal export control and rest
 }
 ```
 
+> **INFO: Preços e Faturamento**
+- **Consulta por nome (`fullName` informado):** Cobrada como `world_api_csl` (**$0.10 USD** tarifa padrão), mesmo se parâmetros de documento também forem enviados.
+- **Consulta por documento (`documentType` + `documentNumber` sem `fullName`):** A Verifik resolve o nome oficial primeiro e depois consulta a lista CSL — cobrada como `world_api_csl_document` (**$0.30 USD** tarifa padrão, registrada como `dynamic_query_premium`).
+- **Indisponibilidade da lista:** Se a lista oficial CSL não puder ser carregada, a API retorna **HTTP 409 (`data_source_unavailable_try_again`)** com **custo $0** (sem cobrança de créditos).
+
 The **Consolidated Screening List (CSL)** is maintained by the **U.S. International Trade Administration (ITA)** in collaboration with the Departments of Commerce, State, and the Treasury. It consolidates **12 distinct export screening and trade restriction lists** into a single federal clearinghouse.
 
 Conducting business with parties listed on the CSL may violate U.S. Export Administration Regulations (EAR), International Traffic in Arms Regulations (ITAR), or trade sanction regimes, resulting in severe civil and criminal penalties, seizure of shipments, and forfeiture of U.S. export privileges.
