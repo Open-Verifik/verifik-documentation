@@ -34,12 +34,12 @@
 		"normalize-service-banners": "node scripts/normalize-service-banners.js"
 	},
 	"dependencies": {
-		"@docusaurus/core": "^3.10.1",
-		"@docusaurus/faster": "^3.10.1",
-		"@docusaurus/plugin-client-redirects": "^3.10.1",
-		"@docusaurus/preset-classic": "^3.10.1",
-		"@docusaurus/theme-mermaid": "3.10.1",
-		"@easyops-cn/docusaurus-search-local": "^0.55.2",
+		"@docusaurus/core": "^3.10.2",
+		"@docusaurus/faster": "^3.10.2",
+		"@docusaurus/plugin-client-redirects": "^3.10.2",
+		"@docusaurus/preset-classic": "^3.10.2",
+		"@docusaurus/theme-mermaid": "3.10.2",
+		"@easyops-cn/docusaurus-search-local": "^0.55.3",
 		"@mdx-js/react": "^3.0.0",
 		"clsx": "^2.0.0",
 		"lucide-react": "^0.546.0",
@@ -48,10 +48,26 @@
 		"react-dom": "19.2.7"
 	},
 	"devDependencies": {
-		"@docusaurus/module-type-aliases": "^3.10.1",
-		"@docusaurus/types": "^3.10.1",
-		"puppeteer": "^24.28.0",
-		"sharp": "^0.34.4"
+		"@docusaurus/module-type-aliases": "^3.10.2",
+		"@docusaurus/types": "^3.10.2",
+		"puppeteer": "^25.19.0",
+		"sharp": "^0.35.6"
+	},
+	"overrides": {
+		"tinypool": "2.2.0",
+		"serialize-javascript": "7.1.5",
+		"image-size": "2.4.0",
+		"js-yaml": "4.3.3",
+		"brace-expansion": "1.1.22",
+		"picomatch": "2.3.2",
+		"express": {
+			"path-to-regexp": "0.1.13"
+		},
+		"ws": "8.23.4",
+		"webpack-bundle-analyzer": {
+			"ws": "7.5.16"
+		},
+		"websocket-driver": "0.8.3"
 	},
 	"browserslist": {
 		"production": [
