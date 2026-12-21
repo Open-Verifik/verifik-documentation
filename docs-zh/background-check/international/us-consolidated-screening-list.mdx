@@ -131,6 +131,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
+:::info 计费说明
+- **按姓名查询（提供 `fullName`）：** 即使同时传入证件参数，也按 `world_api_csl`（标准费率 **$0.10**）计费。
+- **按证件查询（未提供 `fullName`，仅提供 `documentType` + `documentNumber`）：** Verifik 会先通过官方渠道解析姓名，再筛查美国 CSL 名单，按 `world_api_csl_document`（标准费率 **$0.30**，记录为 `dynamic_query_premium`）计费。
+- **名单不可用时：** 若官方 CSL 数据下载或解析失败，API 返回 **HTTP 409（`data_source_unavailable_try_again`）**，**费用为 $0**（不扣除积分）。
+:::
+
+
 The **Consolidated Screening List (CSL)** is maintained by the **U.S. International Trade Administration (ITA)** in collaboration with the Departments of Commerce, State, and the Treasury. It consolidates **12 distinct export screening and trade restriction lists** into a single federal clearinghouse.
 
 Conducting business with parties listed on the CSL may violate U.S. Export Administration Regulations (EAR), International Traffic in Arms Regulations (ITAR), or trade sanction regimes, resulting in severe civil and criminal penalties, seizure of shipments, and forfeiture of U.S. export privileges.
