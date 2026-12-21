@@ -76,6 +76,11 @@ Query the United Nations sanctions list to see whether a person or entity appear
 }
 ```
 
+> **INFO: Pricing & Billing**
+- **Name screening (`fullName` provided):** Billed under `world_api_onu` (**$0.10** standard catalog rate), even if document parameters are also included.
+- **Document lookup (`documentType` + `documentNumber` without `fullName`):** Verifik resolves the official name first and then screens the UN list — billed under `world_api_onu_document` (**$0.30** standard catalog rate, recorded as a `dynamic_query_premium` adjustment in request history).
+- **List outages:** If the official UN sanctions list cannot be downloaded or parsed, the API returns **HTTP 409 (`data_source_unavailable_try_again`)** at **$0 cost** (no credits deducted).
+
 > **INFO**
 For the complete list of supported **Document Types** and their specific mandatory parameters, please visit the [Document Types](/background-check/document-types) guide.
 

@@ -131,6 +131,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
+:::info Pricing & Billing
+- **Name screening (`fullName` provided):** Billed under `world_api_csl` (**$0.10** standard catalog rate), even if document parameters are also included.
+- **Document lookup (`documentType` + `documentNumber` without `fullName`):** Verifik resolves the official name first and then screens the U.S. CSL — billed under `world_api_csl_document` (**$0.30** standard catalog rate, recorded as a `dynamic_query_premium` adjustment in request history).
+- **List outages:** If the official CSL dataset cannot be downloaded or parsed, the API returns **HTTP 409 (`data_source_unavailable_try_again`)** at **$0 cost** (no credits deducted).
+:::
+
+
 The **Consolidated Screening List (CSL)** is maintained by the **U.S. International Trade Administration (ITA)** in collaboration with the Departments of Commerce, State, and the Treasury. It consolidates **12 distinct export screening and trade restriction lists** into a single federal clearinghouse.
 
 Conducting business with parties listed on the CSL may violate U.S. Export Administration Regulations (EAR), International Traffic in Arms Regulations (ITAR), or trade sanction regimes, resulting in severe civil and criminal penalties, seizure of shipments, and forfeiture of U.S. export privileges.
