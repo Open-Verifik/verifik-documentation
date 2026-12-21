@@ -76,6 +76,11 @@ Interrogez la liste des sanctions des Nations Unies pour vérifier si une person
 }
 ```
 
+> **INFO: Tarification et Facturation**
+- **Recherche par nom (`fullName` fourni) :** Facturée sous `world_api_onu` (**0,10 $ USD** tarif standard), même si des paramètres de document sont également envoyés.
+- **Recherche par document (`documentType` + `documentNumber` sans `fullName`) :** Verifik résout d'abord le nom officiel puis vérifie la liste ONU — facturée sous `world_api_onu_document` (**0,30 $ USD** tarif standard, enregistrée comme `dynamic_query_premium`).
+- **Indisponibilité de la liste :** Si la liste officielle ONU est indisponible, l'API renvoie **HTTP 409 (`data_source_unavailable_try_again`)** à **0 $** (aucun crédit débité).
+
 > **INFO**
 Pour la liste complète des **types de documents** pris en charge ainsi que de leurs paramètres obligatoires spécifiques, consultez le guide [Types de documents](/background-check/document-types).
 
