@@ -102,6 +102,7 @@ const CATEGORY_ALIASES = [
 
 const COPY = {
 	en: {
+		navTriggerLabel: "Ask AI",
 		triggerLabel: "Ask Verifik AI",
 		title: "Ask Verifik AI",
 		subtitle: "Instant grounded answers across endpoints, guides & coverage",
@@ -116,6 +117,7 @@ const COPY = {
 			"Which countries are supported for KYB?",
 		],
 		placeholder: "Ask about endpoints, cURL, KYB coverage, MCP...",
+		send: "Send",
 		clear: "Clear",
 		close: "Close",
 		copied: "Copied",
@@ -134,20 +136,22 @@ const COPY = {
 		footerNote: "Grounded in canonical Verifik docs",
 	},
 	es: {
-		triggerLabel: "Preguntar a Verifik AI",
-		title: "Preguntar a Verifik AI",
+		navTriggerLabel: "Preguntar a Veri",
+		triggerLabel: "Preguntar a Veri",
+		title: "Preguntar a Veri",
 		subtitle: "Respuestas instantáneas basadas en endpoints, guías y cobertura",
 		welcomeTitle: "Consulta y sintetiza la documentación de Verifik",
 		welcomeText:
 			"Pregunta sobre cualquier endpoint por país, ejemplos cURL, precios y calibración de Document Liveness, cobertura KYB o conexión MCP en Cursor y Claude Code.",
 		startersLabel: "Prueba preguntar",
 		starters: [
-			"How do I verify a Colombia cédula with cURL?",
-			"How does Document Liveness pricing & calibration work?",
-			"Connect Verifik MCP to Cursor or Claude Code",
-			"Which countries are supported for KYB?",
+			"¿Cómo verifico una cédula de Colombia con cURL?",
+			"¿Cómo funcionan los precios y la calibración de Document Liveness?",
+			"Conectar Verifik MCP a Cursor o Claude Code",
+			"¿Qué países están soportados para KYB?",
 		],
 		placeholder: "Pregunta sobre endpoints, cURL, KYB, MCP...",
+		send: "Enviar",
 		clear: "Limpiar",
 		close: "Cerrar",
 		copied: "Copiado",
@@ -165,7 +169,196 @@ const COPY = {
 		viewAllCoverage: "Explorar catálogo SmartCheck",
 		footerNote: "Basado en documentación canónica de Verifik",
 	},
+	fr: {
+		navTriggerLabel: "Demander à Veri",
+		triggerLabel: "Demander à Veri",
+		title: "Demander à Veri",
+		subtitle: "Réponses instantanées basées sur les endpoints, guides et couvertures",
+		welcomeTitle: "Rechercher et synthétiser la documentation Verifik",
+		welcomeText:
+			"Posez des questions sur les endpoints par pays, les exemples cURL, les tarifs et la calibration de Document Liveness, la couverture KYB ou la configuration MCP pour Cursor et Claude Code.",
+		startersLabel: "Essayez de demander",
+		starters: [
+			"Comment vérifier une cédula colombienne avec cURL ?",
+			"Comment fonctionnent la tarification et la calibration de Document Liveness ?",
+			"Connecter Verifik MCP à Cursor ou Claude Code",
+			"Quels pays sont pris en charge pour le KYB ?",
+		],
+		placeholder: "Posez une question sur les endpoints, cURL, KYB, MCP...",
+		send: "Envoyer",
+		clear: "Effacer",
+		close: "Fermer",
+		copied: "Copié",
+		copy: "Copier",
+		sourcesLabel: "Documentation citée",
+		askClaude: "Ouvrir dans Claude avec le contexte",
+		copyCursor: "Copier le prompt pour Cursor",
+		copiedCursor: "Prompt copié",
+		openMcp: "Guide MCP",
+		groundedLabel: "Réponse vérifiée",
+		streamingLabel: "Réponse en direct",
+		stop: "Arrêter",
+		noMatch:
+			"Aucune correspondance exacte trouvée. Essayez d'inclure un pays (Colombie, Mexique, Brésil), un produit (Document Liveness, SmartEnroll, SmartReports, MCP) ou un chemin (/v2/co/cedula).",
+		viewAllCoverage: "Explorer le catalogue SmartCheck",
+		footerNote: "Basé sur la documentation officielle de Verifik",
+	},
+	pt: {
+		navTriggerLabel: "Perguntar à Veri",
+		triggerLabel: "Perguntar à Veri",
+		title: "Perguntar à Veri",
+		subtitle: "Respostas instantâneas baseadas em endpoints, guias e cobertura",
+		welcomeTitle: "Pesquise e sintetize a documentação da Verifik",
+		welcomeText:
+			"Pergunte sobre qualquer endpoint por país, exemplos cURL, preços e calibração de Document Liveness, cobertura KYB ou configuração MCP para Cursor e Claude Code.",
+		startersLabel: "Experimente perguntar",
+		starters: [
+			"Como verificar uma cédula da Colômbia com cURL?",
+			"Como funcionam os preços e a calibração de Document Liveness?",
+			"Conectar o Verifik MCP ao Cursor ou Claude Code",
+			"Quais países são suportados para KYB?",
+		],
+		placeholder: "Pergunte sobre endpoints, cURL, KYB, MCP...",
+		send: "Enviar",
+		clear: "Limpar",
+		close: "Fechar",
+		copied: "Copiado",
+		copy: "Copiar",
+		sourcesLabel: "Documentação citada",
+		askClaude: "Abrir no Claude com contexto",
+		copyCursor: "Copiar prompt para Cursor",
+		copiedCursor: "Prompt copiado",
+		openMcp: "Guia MCP",
+		groundedLabel: "Resposta fundamentada",
+		streamingLabel: "Resposta ao vivo",
+		stop: "Parar",
+		noMatch:
+			"Não encontrei uma correspondência exata. Tente incluir um país (Colômbia, México, Brasil), produto (Document Liveness, SmartEnroll, SmartReports, MCP) ou rota (/v2/co/cedula).",
+		viewAllCoverage: "Explorar catálogo SmartCheck",
+		footerNote: "Baseado na documentação oficial da Verifik",
+	},
+	ko: {
+		navTriggerLabel: "Veri에게 묻기",
+		triggerLabel: "Veri에게 묻기",
+		title: "Veri에게 묻기",
+		subtitle: "엔드포인트, 가이드 및 지원 범위 기반 즉시 답변",
+		welcomeTitle: "Verifik 문서 검색 및 요약",
+		welcomeText:
+			"국가별 엔드포인트, cURL 요청, Document Liveness 요금 및 보정, KYB 지원 국가, Cursor 및 Claude Code용 MCP 설정에 대해 물어보세요.",
+		startersLabel: "추천 질문",
+		starters: [
+			"cURL로 콜롬비아 cédula를 어떻게 검증하나요?",
+			"Document Liveness 요금 및 보정은 어떻게 작동하나요?",
+			"Verifik MCP를 Cursor 또는 Claude Code에 연결하기",
+			"KYB에서 지원하는 국가는 어디인가요?",
+		],
+		placeholder: "엔드포인트, cURL, KYB, MCP에 대해 질문하세요...",
+		send: "전송",
+		clear: "지우기",
+		close: "닫기",
+		copied: "복사됨",
+		copy: "복사",
+		sourcesLabel: "인용 문서",
+		askClaude: "전체 컨텍스트로 Claude에서 열기",
+		copyCursor: "Cursor용 프롬프트 복사",
+		copiedCursor: "프롬프트 복사됨",
+		openMcp: "MCP 가이드",
+		groundedLabel: "근거 기반 답변",
+		streamingLabel: "실시간 답변",
+		stop: "중지",
+		noMatch:
+			"정확히 일치하는 엔드포인트를 찾지 못했습니다. 국가명(콜롬비아, 멕시코, 브라질), 제품(Document Liveness, SmartEnroll, SmartReports, MCP) 또는 경로(/v2/co/cedula)를 포함해 보세요.",
+		viewAllCoverage: "전체 SmartCheck 카탈로그 보기",
+		footerNote: "공식 Verifik 문서 기반",
+	},
+	ja: {
+		navTriggerLabel: "Veriに質問",
+		triggerLabel: "Veriに質問",
+		title: "Veriに質問",
+		subtitle: "エンドポイント・ガイド・対応国に基づく即時回答",
+		welcomeTitle: "Verifikドキュメントを検索・要約",
+		welcomeText:
+			"国別エンドポイント、cURLリクエスト、Document Livenessの料金とキャリブレーション、KYB対応国、Cursor・Claude Code向けMCP設定について質問できます。",
+		startersLabel: "質問の例",
+		starters: [
+			"cURLでコロンビアのcédulaを検証する方法は？",
+			"Document Livenessの料金とキャリブレーションの仕組みは？",
+			"Verifik MCPをCursorやClaude Codeに接続する方法",
+			"KYBでサポートされている国は？",
+		],
+		placeholder: "エンドポイント、cURL、KYB、MCPについて質問...",
+		send: "送信",
+		clear: "クリア",
+		close: "閉じる",
+		copied: "コピーしました",
+		copy: "コピー",
+		sourcesLabel: "参照ドキュメント",
+		askClaude: "コンテキスト付きでClaudeで開く",
+		copyCursor: "Cursor用プロンプトをコピー",
+		copiedCursor: "プロンプトをコピーしました",
+		openMcp: "MCPガイド",
+		groundedLabel: "ドキュメントに基づく回答",
+		streamingLabel: "ストリーミング回答",
+		stop: "停止",
+		noMatch:
+			"該当するエンドポイントが見つかりませんでした。国名（コロンビア、メキシコ、ブラジル）、製品名（Document Liveness、SmartEnroll、SmartReports、MCP）、またはパス（/v2/co/cedula）を含めてみてください。",
+		viewAllCoverage: "SmartCheckカタログを見る",
+		footerNote: "Verifik公式ドキュメントに基づく回答",
+	},
+	zh: {
+		navTriggerLabel: "询问 Veri",
+		triggerLabel: "询问 Veri",
+		title: "询问 Veri",
+		subtitle: "基于接口、指南和覆盖范围的即时解答",
+		welcomeTitle: "搜索并总结 Verifik 文档",
+		welcomeText:
+			"可查询各国接口、cURL 示例、Document Liveness 定价与校准、KYB 覆盖范围，以及 Cursor 和 Claude Code 的 MCP 配置。",
+		startersLabel: "试试这样问",
+		starters: [
+			"如何使用 cURL 验证哥伦比亚 cédula？",
+			"Document Liveness 的定价和校准如何运作？",
+			"将 Verifik MCP 连接到 Cursor 或 Claude Code",
+			"KYB 支持哪些国家？",
+		],
+		placeholder: "询问接口、cURL、KYB、MCP...",
+		send: "发送",
+		clear: "清空",
+		close: "关闭",
+		copied: "已复制",
+		copy: "复制",
+		sourcesLabel: "引用文档",
+		askClaude: "携带完整上下文在 Claude 中打开",
+		copyCursor: "复制 Cursor 提示词",
+		copiedCursor: "提示词已复制",
+		openMcp: "MCP 指南",
+		groundedLabel: "基于文档的解答",
+		streamingLabel: "实时回答",
+		stop: "停止",
+		noMatch:
+			"未找到精确匹配的接口。请尝试包含国家名称（如哥伦比亚、墨西哥、巴西）、产品名称（Document Liveness、SmartEnroll、SmartReports、MCP）或接口路径（/v2/co/cedula）。",
+		viewAllCoverage: "浏览完整 SmartCheck 目录",
+		footerNote: "基于 Verifik 官方文档",
+	},
 };
+
+const DOCS_LOCALE_RULES = [
+	{ prefixes: ["/verifik-es", "/docs-es", "/doc-es", "/recursos"], locale: "es", localePrefix: "/verifik-es" },
+	{ prefixes: ["/verifik-fr"], locale: "fr", localePrefix: "/verifik-fr" },
+	{ prefixes: ["/verifik-pt"], locale: "pt", localePrefix: "/verifik-pt" },
+	{ prefixes: ["/verifik-ko"], locale: "ko", localePrefix: "/verifik-ko" },
+	{ prefixes: ["/verifik-ja"], locale: "ja", localePrefix: "/verifik-ja" },
+	{ prefixes: ["/verifik-zh"], locale: "zh", localePrefix: "/verifik-zh" },
+];
+
+function resolveDocsLocale(pathname) {
+	const path = pathname || "";
+	for (const rule of DOCS_LOCALE_RULES) {
+		if (rule.prefixes.some((prefix) => path === prefix || path.startsWith(`${prefix}/`))) {
+			return { locale: rule.locale, localePrefix: rule.localePrefix };
+		}
+	}
+	return { locale: "en", localePrefix: "" };
+}
 
 function normalizeText(value) {
 	return (value || "")
@@ -848,10 +1041,8 @@ function AnswerTurn({ turn, labels, localePrefix, onNavigate }) {
 
 export default function AskAiDrawer({ open = false, onClose, onOpen }) {
 	const location = useLocation();
-	const isSpanish = location?.pathname?.startsWith("/verifik-es");
-	const locale = isSpanish ? "es" : "en";
-	const localePrefix = isSpanish ? "/verifik-es" : "";
-	const labels = COPY[locale];
+	const { locale, localePrefix } = resolveDocsLocale(location?.pathname);
+	const labels = COPY[locale] || COPY.en;
 
 	const [shortcutHint, setShortcutHint] = useState("⌘I");
 	const [query, setQuery] = useState("");
@@ -870,6 +1061,17 @@ export default function AskAiDrawer({ open = false, onClose, onOpen }) {
 			if (!isMac) setShortcutHint("Ctrl+I");
 		}
 	}, []);
+
+	// Keep the static navbar trigger button label aligned with the active docs locale
+	useEffect(() => {
+		if (typeof document === "undefined") return;
+		const buttons = document.querySelectorAll('[data-verifik-ask-ai="true"]');
+		buttons.forEach((btn) => {
+			btn.setAttribute("aria-label", `${labels.triggerLabel} (${shortcutHint})`);
+			const labelSpan = btn.querySelector("span");
+			if (labelSpan) labelSpan.textContent = labels.navTriggerLabel;
+		});
+	}, [locale, labels, shortcutHint]);
 
 	// Lazy-load knowledge index on first open + focus management + Esc/scroll-lock
 	useEffect(() => {
@@ -1135,7 +1337,7 @@ export default function AskAiDrawer({ open = false, onClose, onOpen }) {
 							type="submit"
 							className={styles.submitBtn}
 							disabled={!query.trim()}
-							aria-label="Send"
+							aria-label={labels.send}
 						>
 							<Send size={14} />
 						</button>
