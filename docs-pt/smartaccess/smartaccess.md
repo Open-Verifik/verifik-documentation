@@ -128,6 +128,8 @@ Cada projeto guarda a escolha em `loginSettings.humanIdBilling`. Defina-o na eta
 * Uma pessoa já cobrada como usuário ativo do HumanID pela API do HumanID no mesmo mês não é cobrada uma segunda vez.
 * Logins em sandbox e em demos nunca são cobrados.
 * Somente um login com HumanID bem-sucedido é cobrado. Uma verificação que falha, incluindo um rosto que não corresponde, nunca é cobrada.
+* No modo por verificação, são cobradas no máximo 10 verificações por pessoa em uma hora. Depois disso, o login retorna `429 human_id_check_limit_reached`.
+* Uma pessoa já paga como usuário ativo naquele mês não é cobrada por verificação.
 * Se os créditos da conta não cobrirem um login com HumanID, a requisição retorna `402 insufficient_credits`. No modo por usuário ativo, uma pessoa já paga naquele mês ainda pode fazer login. Os planos pagos podem ficar até `$2` abaixo de zero; o Pay-as-you-go não. Os logins com passkey e com link mágico não são cobrados e continuam funcionando. Os códigos por e-mail, SMS e WhatsApp também precisam de créditos.
 
 ## Primeiros passos

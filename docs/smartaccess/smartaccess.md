@@ -128,6 +128,8 @@ Each project stores its choice in `loginSettings.humanIdBilling`. Set it in the 
 * A person already billed as a HumanID active user through the HumanID API in the same month is not billed a second time.
 * Sandbox and demo sign-ins are never charged.
 * Only a successful HumanID sign-in is charged. A failed check, including a face that does not match, is never charged.
+* In per check mode, at most 10 checks per person are charged in an hour. After that the sign-in returns `429 human_id_check_limit_reached`.
+* A person already paid as an active user that month is not charged per check.
 * If the account's credits cannot cover a HumanID sign-in, the request returns `402 insufficient_credits`. In per active user mode, a person already paid for that month can still sign in. Paid plans can go up to `$2` below zero, and Pay-as-you-go cannot. Passkey and magic link sign-ins are not charged and keep working. Email, SMS and WhatsApp codes also need credits.
 
 ## Getting Started

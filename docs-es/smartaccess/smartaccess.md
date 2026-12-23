@@ -128,6 +128,8 @@ Cada proyecto guarda su elección en `loginSettings.humanIdBilling`. Configúral
 * Una persona que ya fue cobrada como usuario activo de HumanID a través de la API de HumanID en el mismo mes no se cobra por segunda vez.
 * Los inicios de sesión en sandbox y en demos nunca se cobran.
 * Solo se cobra un inicio de sesión con HumanID exitoso. Una verificación fallida, incluido un rostro que no coincide, nunca se cobra.
+* En el modo por verificación, se cobran como máximo 10 verificaciones por persona en una hora. Después, el inicio de sesión devuelve `429 human_id_check_limit_reached`.
+* Una persona ya pagada como usuario activo ese mes no se cobra por verificación.
 * Si los créditos de la cuenta no alcanzan para un inicio de sesión con HumanID, la solicitud devuelve `402 insufficient_credits`. En el modo por usuario activo, una persona ya pagada ese mes puede seguir iniciando sesión. Los planes de pago pueden llegar hasta `$2` por debajo de cero; Pago por uso no. Los inicios de sesión con passkey y con enlace mágico no se cobran y siguen funcionando. Los códigos por correo, SMS y WhatsApp también necesitan créditos.
 
 ## Comenzando

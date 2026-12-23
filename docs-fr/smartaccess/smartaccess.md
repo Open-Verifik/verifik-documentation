@@ -128,6 +128,8 @@ Chaque projet enregistre son choix dans `loginSettings.humanIdBilling`. Définis
 * Une personne déjà facturée comme utilisateur actif HumanID via l'API HumanID au cours du même mois n'est pas facturée une seconde fois.
 * Les connexions en sandbox et en démo ne sont jamais facturées.
 * Seule une connexion HumanID réussie est facturée. Une vérification échouée, y compris un visage qui ne correspond pas, n'est jamais facturée.
+* En mode par vérification, 10 vérifications au maximum sont facturées par personne et par heure. Ensuite, la connexion renvoie `429 human_id_check_limit_reached`.
+* Une personne déjà payée comme utilisateur actif pour le mois n'est pas facturée par vérification.
 * Si les crédits du compte ne couvrent pas une connexion HumanID, la requête renvoie `402 insufficient_credits`. En mode par utilisateur actif, une personne déjà payée pour le mois peut toujours se connecter. Les forfaits payants peuvent descendre jusqu'à `$2` sous zéro, ce qui n'est pas possible en Pay-as-you-go. Les connexions par passkey et par lien magique ne sont pas facturées et continuent de fonctionner. Les codes envoyés par e-mail, SMS et WhatsApp nécessitent eux aussi des crédits.
 
 ## Bien démarrer
