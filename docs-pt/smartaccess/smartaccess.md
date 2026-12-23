@@ -59,6 +59,75 @@ O SmartAccess inclui um sistema simples e eficaz de gestão de equipe, permitind
 
 Você pode pré-visualizar exatamente como a jornada de autenticação aparecerá para os usuários finais antes de publicar, assegurando que todas as configurações e ajustes visuais atendam às expectativas.
 
+## Preços {#pricing}
+
+**As primeiras 50.000 pessoas que fazem login a cada mês são gratuitas, em todos os planos e no Pay-as-you-go.** As passkeys não têm custo por login, portanto a maioria dos projetos usa o SmartAccess sem custo. Adicione o **HumanID** quando precisar provar que quem faz login é uma pessoa real e verificada, e escolha como pagar: por usuário ativo ou por verificação.
+
+| Plano | Pessoas gratuitas / mês | Cada pessoa acima de 50.000 | HumanID por usuário ativo / mês | HumanID por verificação | Desconto no HumanID |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Pay-as-you-go** | 50.000 | `$0.02` | `$0.20` | `$0.10` | — |
+| **SmartBasic** | 50.000 | `$0.015` (25% menos) | `$0.19` | `$0.095` | 5% menos |
+| **SmartPlus** | 50.000 | `$0.012` (40% menos) | `$0.17` | `$0.085` | 15% menos |
+| **SmartBusiness** | 50.000 | `$0.009` (55% menos) | `$0.15` | `$0.075` | 25% menos |
+| **SmartEnterprise** | 50.000 | `$0.005` (75% menos) | `$0.14` | `$0.07` | 30% menos |
+
+Além disso, a mensalidade de cada plano pago volta como créditos que você pode usar em qualquer produto da Verifik. Consulte [Plans & Pricing](/plans-and-pricing#smartaccess-pricing) (em inglês) para ver o valor dos planos.
+
+### O que conta como uma pessoa
+
+* Uma pessoa é contada **uma vez por projeto por mês do calendário (UTC)**, não importa quantas vezes faça login nem com qual método (e-mail, telefone, link mágico ou passkey).
+* As 50.000 pessoas gratuitas valem para toda a sua conta a cada mês. Acima disso, cada pessoa adicional é cobrada uma única vez pela tarifa do seu plano.
+* Pessoas que fazem login com HumanID não contam dentro das 50.000. Elas são cobradas apenas pelo HumanID.
+* Logins em sandbox nunca são contados.
+
+### HumanID: por usuário ativo ou por verificação
+
+| Modo de cobrança | O que você paga | Melhor quando |
+| --- | --- | --- |
+| **Por usuário ativo** (recomendado, padrão) | Uma cobrança por pessoa por mês do calendário, com logins com HumanID ilimitados naquele mês. A partir de `$0.20`. | As pessoas fazem login com HumanID três ou mais vezes por mês |
+| **Por verificação** | Uma cobrança para cada verificação de HumanID concluída. A partir de `$0.10`. | As pessoas fazem login com HumanID uma vez por mês ou menos |
+
+Um usuário ativo sempre custa exatamente o mesmo que duas verificações. Dois logins no mês custam o mesmo nos dois modos, e **a partir do terceiro login, a cobrança por usuário ativo é mais barata em todos os planos**.
+
+| Logins com HumanID por pessoa em um mês | Por usuário ativo | Por verificação |
+| ---: | ---: | ---: |
+| 1 | `$0.20` | `$0.10` |
+| 2 | `$0.20` | `$0.20` |
+| 3 | `$0.20` | `$0.30` |
+| 8 | `$0.20` | `$0.80` |
+
+*Preços do Pay-as-you-go. A mesma proporção vale para todos os planos.*
+
+:::tip Exemplo
+1.000 pessoas que fazem login com HumanID 8 vezes por mês custam **$200** por usuário ativo ou **$800** por verificação no Pay-as-you-go. No SmartBusiness, o mesmo mês custa **$150** por usuário ativo.
+:::
+
+### Escolher o modo de cobrança (`humanIdBilling`)
+
+Cada projeto guarda a escolha em `loginSettings.humanIdBilling`. Defina-o na etapa **Métodos de Login** da configuração do projeto, ao lado do método HumanID.
+
+| Valor | Significado |
+| --- | --- |
+| `"active_user"` | Padrão. Uma cobrança por pessoa por mês do calendário. |
+| `"per_check"` | Uma cobrança para cada verificação de HumanID concluída. |
+
+```json
+{
+  "loginSettings": {
+    "allowDirectHumanIdInput": true,
+    "humanIdBilling": "active_user"
+  }
+}
+```
+
+### Regras de cobrança
+
+* Os logins com HumanID são pagos com os créditos da conta dona do projeto.
+* Os meses seguem o calendário UTC. Um usuário ativo é cobrado no primeiro login com HumanID do mês e novamente apenas no primeiro login com HumanID de um mês posterior.
+* Uma pessoa já cobrada como usuário ativo do HumanID pela API do HumanID no mesmo mês não é cobrada uma segunda vez.
+* Logins em sandbox e em demos nunca são cobrados.
+* Se os créditos da conta não cobrirem um login com HumanID, a requisição retorna `402 insufficient_credits`. Os logins por e-mail, telefone, link mágico e passkey continuam funcionando.
+
 ## Primeiros passos
 
 ### 1. Configuração básica
@@ -83,6 +152,7 @@ Na etapa **Métodos de login**, você define como os usuários se autenticarão.
 * **Verificação por e-mail:** Ative ou desative o OTP por e-mail e personalize templates por idioma (textos, cores ou HTML customizado) com a identidade da sua marca.
 * **Verificação por telefone:** O SmartAccess oferece verificação por SMS e WhatsApp. Selecione SMS, WhatsApp ou ambos conforme seu público, com fallback automático de WhatsApp para SMS quando habilitado no projeto.
 * **HumanID Zero-Knowledge / HumanAuthn:** Ative **HumanAuthn (Zero-Knowledge HumanID)** diretamente na grade unificada de Métodos de Login (`loginSettings.allowDirectHumanIdInput`) ou vincule um projeto HumanAuthn para autenticar usuários com verificação facial criptográfica 1:1 sem armazenar templates biométricos centrais (compatível com modos `cloud`, `ipfs` ou QR/prova sem armazenamento `none`).
+* **Cobrança do HumanID:** Quando o HumanID está ativado, escolha **Por usuário ativo** (recomendado e pré-selecionado) ou **Por verificação**. A escolha é salva em `loginSettings.humanIdBilling`. Consulte [Preços](#pricing) para comparar os dois modos.
 * **Step-Up biométrico:** Habilite `requireBiometricStepUp` para exigir verificação facial de prova de vida após o OTP de e-mail ou telefone antes de liberar uma sessão completa.
 * **Projetos SmartEnroll KYC/KYB vinculados:** Resolva identidades diretamente a partir de cadastros ou verificações empresariais concluídas em projetos SmartEnroll vinculados.
 

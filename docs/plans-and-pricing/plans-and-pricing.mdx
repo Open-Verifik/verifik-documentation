@@ -34,7 +34,7 @@ Verifik uses a **Unified Global Subscription** model: a single workspace plan un
 Upgrading your unified subscription automatically lowers your per-call unit rates across:
 - **SmartCheck** — 240+ documented identity, business (KYB), vehicle/transit, and background screening endpoints across 51 countries
 - **SmartEnroll + HumanID** — Hosted and self-hosted KYC/KYB onboarding with unified zero-knowledge HumanID credentials
-- **SmartAccess** — Passwordless authentication, passkeys, magic links, MFA, and OIDC sessions
+- **SmartAccess** — Passwordless authentication, passkeys, magic links, MFA, and OIDC sessions. The first **50,000 people per month are free on every plan** ([SmartAccess pricing](#smartaccess-pricing))
 - **SmartFleet** — Continuous vehicle and driver fleet monitoring rules and alerts
 - **SmartScan (Scan Agent & Scan Prompt)** — AI document OCR and validation history
 - **Document Liveness** — 4-pipeline document anti-spoofing (`$0.24` Pay-as-you-go down to `$0.04`/pipeline on SmartEnterprise; optional AI Forensic Report included at `$0` extra)
@@ -53,6 +53,31 @@ Upgrading your unified subscription automatically lowers your per-call unit rate
 | **SmartEnterprise** | `$0.04` | `$0.04` | `$0.08` | `$0.12` | `$0.16` |
 
 Official-registry data checks in SmartCheck start at **$0.05** per call (median list price **$0.30**). Some specialized third-party registries keep fixed rates across tiers; always inspect live per-endpoint pricing for your workspace before running bulk jobs.
+
+---
+
+## SmartAccess Pricing {#smartaccess-pricing}
+
+**The first 50,000 people who sign in each month are free on every plan, including Pay-as-you-go.** Passkeys have no per-sign-in fee. Add **HumanID** when you need proof that a real, verified person is signing in, and pay per active user or per check.
+
+| Plan | Free people / month | Each person above 50,000 | HumanID per active user / month | HumanID per check | HumanID discount |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Pay-as-you-go** | 50,000 | `$0.02` | `$0.20` | `$0.10` | — |
+| **SmartBasic** | 50,000 | `$0.015` (25% off) | `$0.19` | `$0.095` | 5% off |
+| **SmartPlus** | 50,000 | `$0.012` (40% off) | `$0.17` | `$0.085` | 15% off |
+| **SmartBusiness** | 50,000 | `$0.009` (55% off) | `$0.15` | `$0.075` | 25% off |
+| **SmartEnterprise** | 50,000 | `$0.005` (75% off) | `$0.14` | `$0.07` | 30% off |
+
+- **Per active user (recommended):** one charge per person per calendar month, with unlimited HumanID sign-ins that month.
+- **Per check:** one charge for each completed HumanID check.
+
+An active user always costs the same as two checks, so **per active user is cheaper from the third sign-in of the month, on every plan**.
+
+:::tip Example
+1,000 people who each sign in with HumanID 8 times a month cost **$200** per active user or **$800** per check on Pay-as-you-go. On SmartBusiness the same month costs **$150** per active user.
+:::
+
+Each paid plan's monthly fee also comes back as credits that you can spend on any Verifik product. See [SmartAccess pricing in detail](/smartaccess#pricing) for what counts as a person, the `humanIdBilling` project setting and the billing rules.
 
 ---
 

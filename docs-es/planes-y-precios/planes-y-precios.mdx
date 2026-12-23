@@ -34,7 +34,7 @@ Verifik opera bajo un modelo de **Suscripción Global Unificada**: un único pla
 Actualizar tu suscripción unificada reduce automáticamente tus tarifas unitarias en:
 - **SmartCheck** — Más de 240 endpoints documentados de identidad, empresas (KYB), vehículos/tránsito y antecedentes en 51 países
 - **SmartEnroll + HumanID** — Onboarding KYC/KYB hospedado y autoalojado con credenciales de conocimiento cero HumanID integradas
-- **SmartAccess** — Autenticación sin contraseñas, passkeys, enlaces mágicos, MFA y sesiones OIDC
+- **SmartAccess** — Autenticación sin contraseñas, passkeys, enlaces mágicos, MFA y sesiones OIDC. Las primeras **50,000 personas al mes son gratis en todos los planes** ([precios de SmartAccess](#smartaccess-pricing))
 - **SmartFleet** — Reglas y alertas de monitoreo continuo de flotas y conductores
 - **SmartScan (Scan Agent y Scan Prompt)** — OCR documental con IA e historial de validaciones
 - **Vivacidad de Documentos** — Anti-spoofing documental de 4 pipelines (`$0.24` en Pago por uso hasta `$0.04`/pipeline en SmartEnterprise; Análisis Forense con IA incluido sin cargo extra)
@@ -53,6 +53,31 @@ Actualizar tu suscripción unificada reduce automáticamente tus tarifas unitari
 | **SmartEnterprise** | `$0.04` | `$0.04` | `$0.08` | `$0.12` | `$0.16` |
 
 Las consultas a registros oficiales en SmartCheck comienzan desde **$0.05** por llamada (precio mediano de lista **$0.30**). Algunas fuentes especializadas mantienen tarifa fija entre niveles; verifica siempre el precio vigente para tu cuenta antes de ejecutar lotes masivos.
+
+---
+
+## Precios de SmartAccess {#smartaccess-pricing}
+
+**Las primeras 50,000 personas que inician sesión cada mes son gratis en todos los planes, incluido Pago por uso.** Las passkeys no tienen costo por inicio de sesión. Agrega **HumanID** cuando necesites probar que quien inicia sesión es una persona real y verificada, y paga por usuario activo o por verificación.
+
+| Plan | Personas gratis / mes | Cada persona por encima de 50,000 | HumanID por usuario activo / mes | HumanID por verificación | Descuento en HumanID |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Pago por uso** | 50,000 | `$0.02` | `$0.20` | `$0.10` | — |
+| **SmartBasic** | 50,000 | `$0.015` (25% menos) | `$0.19` | `$0.095` | 5% menos |
+| **SmartPlus** | 50,000 | `$0.012` (40% menos) | `$0.17` | `$0.085` | 15% menos |
+| **SmartBusiness** | 50,000 | `$0.009` (55% menos) | `$0.15` | `$0.075` | 25% menos |
+| **SmartEnterprise** | 50,000 | `$0.005` (75% menos) | `$0.14` | `$0.07` | 30% menos |
+
+- **Por usuario activo (recomendado):** un cobro por persona por mes calendario, con inicios de sesión con HumanID ilimitados ese mes.
+- **Por verificación:** un cobro por cada verificación de HumanID completada.
+
+Un usuario activo siempre cuesta lo mismo que dos verificaciones, así que **el cobro por usuario activo es más barato a partir del tercer inicio de sesión del mes, en todos los planes**.
+
+:::tip Ejemplo
+1,000 personas que inician sesión con HumanID 8 veces al mes cuestan **$200** por usuario activo o **$800** por verificación en Pago por uso. En SmartBusiness el mismo mes cuesta **$150** por usuario activo.
+:::
+
+Además, la cuota mensual de cada plan de pago regresa como créditos que puedes usar en cualquier producto de Verifik. Consulta [los precios de SmartAccess en detalle](/verifik-es/acceso-inteligente#pricing) para ver qué cuenta como una persona, el ajuste de proyecto `humanIdBilling` y las reglas de cobro.
 
 ---
 

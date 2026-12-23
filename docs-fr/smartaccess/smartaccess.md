@@ -59,6 +59,75 @@ SmartAccess intègre un système de gestion d'équipe simple et efficace permett
 
 Les équipes peuvent prévisualiser le rendu exact du parcours d'authentification pour les utilisateurs finaux avant de finaliser la configuration, afin de valider chaque réglage et personnalisation.
 
+## Tarifs {#pricing}
+
+**Les 50 000 premières personnes qui se connectent chaque mois sont gratuites, sur tous les forfaits et en paiement à l'usage (Pay-as-you-go).** Les passkeys n'ont aucun frais par connexion : la plupart des projets utilisent donc SmartAccess sans frais. Ajoutez **HumanID** lorsque vous devez prouver qu'une personne réelle et vérifiée se connecte, et choisissez votre mode de facturation : par utilisateur actif ou par vérification.
+
+| Forfait | Personnes gratuites / mois | Chaque personne au-delà de 50 000 | HumanID par utilisateur actif / mois | HumanID par vérification | Remise HumanID |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Pay-as-you-go** | 50 000 | `$0.02` | `$0.20` | `$0.10` | — |
+| **SmartBasic** | 50 000 | `$0.015` (-25 %) | `$0.19` | `$0.095` | -5 % |
+| **SmartPlus** | 50 000 | `$0.012` (-40 %) | `$0.17` | `$0.085` | -15 % |
+| **SmartBusiness** | 50 000 | `$0.009` (-55 %) | `$0.15` | `$0.075` | -25 % |
+| **SmartEnterprise** | 50 000 | `$0.005` (-75 %) | `$0.14` | `$0.07` | -30 % |
+
+De plus, l'abonnement mensuel de chaque forfait payant vous est restitué sous forme de crédits utilisables sur tous les produits Verifik. Consultez [Plans & Pricing](/plans-and-pricing#smartaccess-pricing) (en anglais) pour le prix des forfaits.
+
+### Ce qui compte comme une personne
+
+* Une personne est comptée **une fois par projet et par mois civil (UTC)**, quel que soit le nombre de connexions et la méthode utilisée (e-mail, téléphone, lien magique ou passkey).
+* Les 50 000 personnes gratuites s'appliquent à l'ensemble de votre compte chaque mois. Au-delà, chaque personne supplémentaire est facturée une seule fois au tarif de votre forfait.
+* Les personnes qui se connectent avec HumanID ne sont pas comptées dans les 50 000. Elles sont facturées uniquement via HumanID.
+* Les connexions en sandbox ne sont jamais comptées.
+
+### HumanID : par utilisateur actif ou par vérification
+
+| Mode de facturation | Ce que vous payez | Idéal lorsque |
+| --- | --- | --- |
+| **Par utilisateur actif** (recommandé, par défaut) | Un seul débit par personne et par mois civil, avec des connexions HumanID illimitées ce mois-là. À partir de `$0.20`. | Les personnes se connectent avec HumanID trois fois par mois ou plus |
+| **Par vérification** | Un débit pour chaque vérification HumanID terminée. À partir de `$0.10`. | Les personnes se connectent avec HumanID une fois par mois ou moins |
+
+Un utilisateur actif coûte toujours exactement le prix de deux vérifications. Deux connexions dans le mois coûtent le même prix dans les deux modes, et **dès la troisième connexion, la facturation par utilisateur actif est moins chère sur tous les forfaits**.
+
+| Connexions HumanID par personne dans le mois | Par utilisateur actif | Par vérification |
+| ---: | ---: | ---: |
+| 1 | `$0.20` | `$0.10` |
+| 2 | `$0.20` | `$0.20` |
+| 3 | `$0.20` | `$0.30` |
+| 8 | `$0.20` | `$0.80` |
+
+*Tarifs Pay-as-you-go. Le même rapport s'applique à tous les forfaits.*
+
+:::tip Exemple
+1 000 personnes qui se connectent chacune 8 fois par mois avec HumanID coûtent **$200** par utilisateur actif ou **$800** par vérification en Pay-as-you-go. Avec SmartBusiness, le même mois coûte **$150** par utilisateur actif.
+:::
+
+### Choisir le mode de facturation (`humanIdBilling`)
+
+Chaque projet enregistre son choix dans `loginSettings.humanIdBilling`. Définissez-le à l'étape **Méthodes de connexion** de la configuration du projet, à côté de la méthode HumanID.
+
+| Valeur | Signification |
+| --- | --- |
+| `"active_user"` | Valeur par défaut. Un seul débit par personne et par mois civil. |
+| `"per_check"` | Un débit pour chaque vérification HumanID terminée. |
+
+```json
+{
+  "loginSettings": {
+    "allowDirectHumanIdInput": true,
+    "humanIdBilling": "active_user"
+  }
+}
+```
+
+### Règles de facturation
+
+* Les connexions HumanID sont payées avec les crédits du compte propriétaire du projet.
+* Les mois suivent le calendrier UTC. Un utilisateur actif est facturé lors de sa première connexion HumanID du mois, puis à nouveau uniquement lors de sa première connexion HumanID d'un mois ultérieur.
+* Une personne déjà facturée comme utilisateur actif HumanID via l'API HumanID au cours du même mois n'est pas facturée une seconde fois.
+* Les connexions en sandbox et en démo ne sont jamais facturées.
+* Si les crédits du compte ne couvrent pas une connexion HumanID, la requête renvoie `402 insufficient_credits`. Les connexions par e-mail, téléphone, lien magique et passkey continuent de fonctionner.
+
 ## Bien démarrer
 
 ### 1. Configuration de base
@@ -83,6 +152,7 @@ L'étape **Méthodes de connexion** définit comment vos utilisateurs s'authenti
 * **Vérification par e-mail :** Activez ou désactivez l'OTP par e-mail et personnalisez les modèles d'e-mail par langue (textes, couleurs ou HTML personnalisé) aux couleurs de votre marque.
 * **Vérification par téléphone :** Prend en charge la vérification par SMS et WhatsApp. Choisissez SMS, WhatsApp ou les deux, avec bascule automatique de WhatsApp vers SMS lorsqu'elle est activée sur le projet.
 * **HumanID / HumanAuthn à divulgation nulle (Zero-Knowledge) :** Activez **HumanAuthn (Zero-Knowledge HumanID)** directement depuis la grille unifiée des méthodes de connexion (`loginSettings.allowDirectHumanIdInput`) ou liez un projet HumanAuthn pour authentifier les utilisateurs via un déchiffrement biométrique 1:1 sans stocker de modèles biométriques centraux (modes `cloud`, `ipfs` ou `none` sans stockage via QR/preuve).
+* **Facturation HumanID :** Lorsque HumanID est activé, choisissez **Par utilisateur actif** (recommandé et présélectionné) ou **Par vérification**. Le choix est enregistré dans `loginSettings.humanIdBilling`. Consultez [Tarifs](#pricing) pour comparer les deux modes.
 * **Step-Up biométrique :** Activez `requireBiometricStepUp` pour exiger une vérification de vivacité faciale après un OTP e-mail ou téléphone avant d'ouvrir une session complète.
 * **Projets SmartEnroll KYC/KYB liés :** Vérifiez directement l'identité par rapport aux dossiers SmartEnroll (particuliers ou entreprises) finalisés sur des projets liés.
 
