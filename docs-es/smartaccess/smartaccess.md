@@ -22,7 +22,7 @@ Acceso Inteligente soporta múltiples métodos de autenticación sin contraseña
 * **Passkeys FIDO2 / WebAuthn:** Autenticación respaldada por hardware con Face ID, Touch ID, Windows Hello y llaves de seguridad (`acr: "aal2"`).
 * **Magic Links Reales:** Enlaces criptográficos de un solo uso enviados por correo con vinculación opcional al mismo navegador y TTL configurable.
 * **MFA con Autenticador TOTP RFC 6238:** Segundo factor opcional u obligatorio con app autenticadora (Google Authenticator, 1Password, Authy), 10 códigos de recuperación de un solo uso y restablecimiento MFA por operador.
-* **Autenticación Biométrica:** Combinando reconocimiento facial (RF) y detección de vida (DV), los usuarios pueden verificar de forma segura su identidad y dar prueba de humanidad.
+* **HumanID:** Los usuarios prueban que son una persona real y verificada con una selfie en vivo que se compara 1:1 con su propio HumanID, sin almacenamiento centralizado de plantillas biométricas. HumanID es la opción de prueba de vida y biometría en SmartAccess.
 
 ### Motor de Autenticación Basado en Estándares y Guías para Desarrolladores
 
@@ -38,7 +38,7 @@ SmartAccess incluye una capa de identidad completa basada en estándares y SDKs 
 
 ### 2. Configuración Flexible
 
-Acceso Inteligente permite a las empresas configurar el proceso de autenticación según sus necesidades específicas. Configura las puntuaciones mínimas de vida y búsqueda para verificación biométrica, elige entre opciones de búsqueda rápida o precisa, y también puede sugerir a los usuarios finales hacer **Autenticación Biométrica** para una experiencia más fluida.
+SmartAccess permite a las empresas configurar el proceso de autenticación según sus necesidades. Elige qué métodos de inicio de sesión ofrecer y agrega **HumanID** cuando necesites una prueba biométrica de que quien inicia sesión es una persona real.
 
 ### 3. Integración de Base de Datos
 
@@ -58,6 +58,79 @@ Acceso Inteligente incluye un sistema de gestión de equipo simple pero efectivo
 ### 6. Vista Previa en Tiempo Real
 
 Las empresas pueden previsualizar cómo se verá su proceso de autenticación para los usuarios finales antes de finalizar la configuración, asegurando que todas las configuraciones y personalizaciones cumplan con sus expectativas.
+
+## Precios {#pricing}
+
+**Las primeras 50,000 personas que inician sesión cada mes son gratis, en todos los planes y en Pago por uso.** Los inicios de sesión con passkey y con enlace mágico no tienen costo por inicio de sesión. Los códigos por correo, SMS y WhatsApp se pagan con tus créditos. Agrega **HumanID** cuando necesites probar que quien inicia sesión es una persona real y verificada, y elige cómo pagarlo: por usuario activo o por verificación.
+
+| Plan | Personas gratis / mes | Cada persona por encima de 50,000 | HumanID por usuario activo / mes | HumanID por verificación | Descuento en HumanID |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Pago por uso** | 50,000 | `$0.02` | `$0.20` | `$0.10` | — |
+| **SmartBasic** | 50,000 | `$0.015` (25% menos) | `$0.19` | `$0.095` | 5% menos |
+| **SmartPlus** | 50,000 | `$0.012` (40% menos) | `$0.17` | `$0.085` | 15% menos |
+| **SmartBusiness** | 50,000 | `$0.009` (55% menos) | `$0.15` | `$0.075` | 25% menos |
+| **SmartEnterprise** | 50,000 | `$0.005` (75% menos) | `$0.14` | `$0.07` | 30% menos |
+
+Además, la cuota mensual de cada plan de pago regresa como créditos que puedes usar en cualquier producto de Verifik. Consulta [Planes y Precios](/verifik-es/planes-y-precios#smartaccess-pricing) para ver las cuotas de cada plan.
+
+### Qué cuenta como una persona
+
+* Una persona se cuenta **una vez por proyecto por mes calendario (UTC)**, sin importar cuántas veces inicie sesión ni con qué método (correo, teléfono, enlace mágico o passkey).
+* Las 50,000 personas gratis aplican a toda tu cuenta cada mes. Por encima de esa cantidad, la tarifa por cada persona adicional es la de tu plan, y la página de uso muestra el monto estimado.
+* Las personas que inician sesión con HumanID no cuentan dentro de las 50,000. Se cobran únicamente a través de HumanID.
+* Los inicios de sesión en sandbox nunca se cuentan.
+
+### HumanID: por usuario activo o por verificación
+
+| Modo de cobro | Qué pagas | Conviene cuando |
+| --- | --- | --- |
+| **Por usuario activo** (recomendado, por defecto) | Un cobro por persona por mes calendario, con inicios de sesión con HumanID ilimitados ese mes. `$0.20` en Pago por uso, hasta `$0.14` en SmartEnterprise. | Las personas inician sesión con HumanID tres o más veces al mes |
+| **Por verificación** | Un cobro por cada inicio de sesión con HumanID exitoso. `$0.10` en Pago por uso, hasta `$0.07` en SmartEnterprise. | Las personas inician sesión con HumanID una vez al mes o menos |
+
+Un usuario activo siempre cuesta exactamente lo mismo que dos verificaciones. Dos inicios de sesión en un mes cuestan lo mismo en ambos modos, y **a partir del tercer inicio de sesión, el cobro por usuario activo es más barato en todos los planes**.
+
+| Inicios de sesión con HumanID por persona en un mes | Por usuario activo | Por verificación |
+| ---: | ---: | ---: |
+| 1 | `$0.20` | `$0.10` |
+| 2 | `$0.20` | `$0.20` |
+| 3 | `$0.20` | `$0.30` |
+| 8 | `$0.20` | `$0.80` |
+
+*Precios de Pago por uso. La misma proporción se mantiene en todos los planes.*
+
+:::tip Ejemplo
+1,000 personas que inician sesión con HumanID 8 veces al mes cuestan **$200** por usuario activo o **$800** por verificación en Pago por uso. En SmartBusiness el mismo mes cuesta **$150** por usuario activo.
+:::
+
+### Elegir el modo de cobro (`humanIdBilling`)
+
+Cada proyecto guarda su elección en `loginSettings.humanIdBilling`. Configúralo en el paso **Métodos de Inicio de Sesión** de la configuración del proyecto, junto al método HumanID.
+
+| Valor | Significado |
+| --- | --- |
+| `"active_user"` | Valor por defecto. Un cobro por persona por mes calendario. |
+| `"per_check"` | Un cobro por cada inicio de sesión con HumanID exitoso. |
+
+```json
+{
+  "loginSettings": {
+    "allowDirectHumanIdInput": true,
+    "humanIdBilling": "active_user"
+  }
+}
+```
+
+### Reglas de cobro
+
+* Un usuario activo es un HumanID. Una persona con dos HumanID cuenta como dos usuarios activos.
+* Los inicios de sesión con HumanID se pagan con los créditos de la cuenta dueña del proyecto.
+* Los meses siguen el calendario UTC. Un usuario activo se cobra en su primer inicio de sesión con HumanID del mes y de nuevo solo en su primer inicio de sesión con HumanID de un mes posterior.
+* Una persona que ya fue cobrada como usuario activo de HumanID a través de la API de HumanID en el mismo mes no se cobra por segunda vez.
+* Los inicios de sesión en sandbox y en demos nunca se cobran.
+* Solo se cobra un inicio de sesión con HumanID exitoso. Una verificación fallida, incluido un rostro que no coincide, nunca se cobra.
+* En el modo por verificación, se cobran como máximo 10 verificaciones por persona en una hora. Después, el inicio de sesión devuelve `429 human_id_check_limit_reached`.
+* Una persona ya pagada como usuario activo ese mes no se cobra por verificación.
+* Si los créditos de la cuenta no alcanzan para un inicio de sesión con HumanID, la solicitud devuelve `402 insufficient_credits`. En el modo por usuario activo, una persona ya pagada ese mes puede seguir iniciando sesión. Los planes de pago pueden llegar hasta `$2` por debajo de cero; Pago por uso no. Los inicios de sesión con passkey y con enlace mágico no se cobran y siguen funcionando. Los códigos por correo, SMS y WhatsApp también necesitan créditos.
 
 ## Comenzando
 
@@ -82,19 +155,8 @@ El paso de **Métodos de Inicio de Sesión** es donde defines cómo tus usuarios
 
 * **Verificación por Correo Electrónico:** Habilita o deshabilita la autenticación basada en correo electrónico. Si está habilitada, puedes personalizar cómo se generan y envían los OTPs (Contraseñas de Un Solo Uso) por correo electrónico. Esto incluye establecer el tiempo de expiración para OTPs, personalizar las plantillas de correo electrónico para reflejar tu marca, y decidir si requerir pasos de verificación adicionales, como autenticación de dos factores (2FA).
 * **Verificación por Teléfono:** Acceso Inteligente soporta verificación basada en teléfono vía SMS y WhatsApp. Puedes elegir habilitar una o ambas opciones dependiendo de las preferencias de tu base de usuarios. Personaliza el formato de mensaje, idioma y tiempo de entrega para asegurar una experiencia fluida. Además, puedes configurar opciones de respaldo en caso de que el método primario falle, como enviar un segundo OTP a través de un canal diferente.
-* **Zero-Knowledge HumanID / HumanAuthn:** Activa **HumanAuthn (Zero-Knowledge HumanID)** directamente desde la cuadrícula unificada de métodos de inicio de sesión (`loginSettings.allowDirectHumanIdInput`) o vincula un proyecto HumanAuthn para autenticar usuarios mediante verificación facial criptográfica 1:1 sin almacenamiento centralizado de plantillas biométricas.
-
-#### Autenticación Biométrica
-
-<img src="/img/smartaccess/biometric-authentication.png" alt="Autenticación Biométrica" />
-
-* **Autenticación Biométrica:** Las capacidades biométricas de la plataforma permiten a los usuarios iniciar sesión usando reconocimiento facial. Tienes control significativo sobre cómo funciona este proceso:
-  * **Puntuación de Vida:** Personaliza el umbral para detección de vida. Esta puntuación determina qué tan estricto es el sistema en verificar que la entrada biométrica es de una persona viva, no de una imagen estática o video.
-  * **Puntuación de Búsqueda:** Esta puntuación establece la precisión en criterios de búsqueda (1:N) de reconocimiento facial. Una puntuación más alta significa más seguridad, criterios de coincidencia más estrictos, y demanda una mayor semejanza al usuario para obtener acceso. La puntuación recomendada para rendimiento óptimo es 85%.
-
-<img src="/img/smartaccess/biometric-scores.png" alt="Configuración de Puntuaciones Biométricas" />
-
-Acceso Inteligente también incluye una opción para **Recomendar Registro Facial** cada vez que un usuario accede al proyecto sin registro biométrico previo. Esto asegura que los usuarios sean consistentemente alentados a inscribirse en el método de autenticación más seguro disponible.
+* **Zero-Knowledge HumanID / HumanAuthn:** Activa **HumanAuthn (Zero-Knowledge HumanID)** directamente desde la cuadrícula unificada de métodos de inicio de sesión (`loginSettings.allowDirectHumanIdInput`) o vincula un proyecto HumanAuthn para autenticar usuarios mediante verificación facial criptográfica 1:1 sin almacenamiento centralizado de plantillas biométricas. El inicio de sesión con HumanID requiere una fuente de HumanID vinculada y activa en el proyecto.
+* **Cobro de HumanID:** Cuando HumanID está activo, elige **Por usuario activo** (recomendado y preseleccionado) o **Por verificación**. La elección se guarda en `loginSettings.humanIdBilling`. Consulta [Precios](#pricing) para comparar ambos modos.
 
 ### 3. Conectar a Tu Base de Datos
 

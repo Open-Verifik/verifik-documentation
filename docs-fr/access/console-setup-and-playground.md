@@ -22,13 +22,12 @@ La création d'un nouveau projet SmartAccess ne requiert que le **Nom du projet*
 
 ### Étape 1 — Grille unifiée des méthodes de connexion
 
-Activez n'importe quelle combinaison de facteurs d'authentification dans une grille unique à l'étape 1 avant d'ajuster les seuils de vivacité (`livenessMinScore`, `compareMinScore`) et les politiques MFA :
+Activez n'importe quelle combinaison de méthodes de connexion dans une grille unique à l'étape 1 avant de définir les politiques MFA :
 
 - **OTP Téléphone** (`SMS` / `WhatsApp`)
 - **OTP E-mail**
 - **Liens magiques**
 - **Passkeys (FIDO2 / WebAuthn)**
-- **Vivacité biométrique**
 - **HumanAuthn (Zero-Knowledge HumanID)** (`loginSettings.allowDirectHumanIdInput`) — intégré directement dans la grille principale des méthodes de connexion et dans l'aperçu Sign-In en direct.
 
 ---

@@ -22,13 +22,12 @@ slug: /access/console-setup-and-playground
 
 ### Step 1 — 統合ログイン方式グリッド
 
-ライブネスしきい値（`livenessMinScore`、`compareMinScore`）や MFA ポリシーを調整する前に、単一の Stage 1 グリッド上で任意の認証要素の組み合わせを有効化できます。
+MFA ポリシーを設定する前に、単一の Stage 1 グリッド上で任意のサインイン方式の組み合わせを有効化できます。
 
 - **Phone OTP**（`SMS` / `WhatsApp`）
 - **Email OTP**
 - **Magic Links**
 - **Passkeys (FIDO2 / WebAuthn)**
-- **Biometric Liveness**
 - **HumanAuthn (Zero-Knowledge HumanID)**（`loginSettings.allowDirectHumanIdInput`） — プライマリログイン方式グリッドおよびライブ Sign-In プレビューに直接統合されています。
 
 ---

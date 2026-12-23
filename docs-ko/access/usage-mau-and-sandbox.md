@@ -50,6 +50,11 @@ Authorization: Bearer <OPERATOR_JWT>
       "mauUtilizationPct": 0.04,
       "estimatedOverageUsd": 0.14
     },
+    "humanId": {
+      "activeUsers": 3,
+      "checks": 0,
+      "amount": 0.6
+    },
     "sandbox": {
       "totalLogins": 14,
       "stepUpCompleted": 3,
@@ -58,6 +63,8 @@ Authorization: Bearer <OPERATOR_JWT>
   }
 }
 ```
+
+`humanId`는 해당 기간에 SmartAccess 로그인으로 청구된 HumanID를 나타냅니다. `activeUsers`는 활성 사용자 기준으로 청구된 인원, `checks`는 건당 청구된 검증 수, `amount`는 크레딧 금액입니다. 청구된 내역이 없으면 세 값 모두 `0`입니다.
 
 ---
 

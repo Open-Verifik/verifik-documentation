@@ -22,13 +22,12 @@ slug: /access/console-setup-and-playground
 
 ### 第 1 步 — 统一登录方式网格
 
-在调整活体检测阈值（`livenessMinScore`、`compareMinScore`）与 MFA 策略之前，您可以在同一张第一阶段网格中自由组合启用各类认证因素：
+在设置 MFA 策略之前，您可以在同一张第一阶段网格中自由组合启用各种登录方式：
 
 - **手机 OTP**（`SMS` / `WhatsApp`）
 - **邮件 OTP**
 - **魔法链接（Magic Links）**
 - **通行密钥（FIDO2 / WebAuthn）**
-- **生物识别活体检测**
 - **HumanAuthn（零知识 HumanID）**（`loginSettings.allowDirectHumanIdInput`）—— 直接集成于主登录方式网格与实时登录预览中。
 
 ---

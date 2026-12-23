@@ -22,7 +22,7 @@ SmartAccess 支持多种无密码认证方式，兼顾高安全性与流畅的�
 * **FIDO2 / WebAuthn 通行密钥（Passkeys）：** 基于硬件的 Face ID、Touch ID、Windows Hello 及安全密钥认证（`acr: "aal2"`）。
 * **真实魔法链接（Magic Links）：** 单次有效的加密邮件登录链接，支持可选的同浏览器 Cookie 绑定与可配置有效期（TTL）。
 * **RFC 6238 TOTP 验证器 MFA：** 可选或强制启用的身份验证器应用第二认证因素（Google Authenticator、1Password、Authy），提供 10 个一次性恢复码及管理员 MFA 重置功能。
-* **生物识别认证：** 结合人脸识别（FR）与活体检测（LD），用户能够安全验证身份并提供真人活体证明。
+* **HumanID：** 用户通过实时自拍与其本人的 HumanID 进行 1:1 比对，证明自己是经过验证的真实本人，无需集中存储生物特征模板。HumanID 是 SmartAccess 中的活体检测与生物识别选项。
 
 ### 基于标准的认证引擎与开发指南
 
@@ -38,7 +38,7 @@ SmartAccess 开箱即用，内置完整的标准化身份认证层与模块化 S
 
 ### 2. 灵活配置
 
-SmartAccess 允许企业按自身业务需求定制认证流程。您可以配置生物识别验证的最低活体分数与检索匹配分数，在快速检索或高精度检索选项之间切换，并引导终端用户注册**生物识别认证**，以获得更流畅的登录体验。
+SmartAccess 允许企业按自身业务需求定制认证流程。您可以选择提供哪些登录方式，并在需要以生物识别证明登录者为真实本人时添加 **HumanID**。
 
 ### 3. 数据库集成
 
@@ -58,6 +58,79 @@ SmartAccess 内置简洁高效的团队管理系统，项目所有者可以邀�
 ### 6. 实时预览
 
 企业在最终发布配置之前，可以实时预览终端用户看到的完整认证流程，确保所有配置和视觉定制均符合预期。
+
+## 价格 {#pricing}
+
+**每月前 50,000 名登录用户免费，适用于所有套餐以及按量付费（Pay-as-you-go）。** 通行密钥（Passkey）和魔法链接登录不按登录次数收费。邮箱、短信和 WhatsApp 验证码从您的额度中支付。当您需要证明登录者是经过验证的真实本人时，可添加 **HumanID**，并选择付费方式：按活跃用户或按次验证。
+
+| 套餐 | 每月免费人数 | 超出 50,000 后每人 | HumanID 按活跃用户 / 月 | HumanID 按次验证 | HumanID 折扣 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Pay-as-you-go** | 50,000 | `$0.02` | `$0.20` | `$0.10` | — |
+| **SmartBasic** | 50,000 | `$0.015`（优惠 25%） | `$0.19` | `$0.095` | 优惠 5% |
+| **SmartPlus** | 50,000 | `$0.012`（优惠 40%） | `$0.17` | `$0.085` | 优惠 15% |
+| **SmartBusiness** | 50,000 | `$0.009`（优惠 55%） | `$0.15` | `$0.075` | 优惠 25% |
+| **SmartEnterprise** | 50,000 | `$0.005`（优惠 75%） | `$0.14` | `$0.07` | 优惠 30% |
+
+此外，每个付费套餐的月费都会以额度（credits）的形式返还，可用于 Verifik 的任何产品。套餐费用请参阅 [Plans & Pricing](/plans-and-pricing#smartaccess-pricing)（英文）。
+
+### 如何计算一名用户
+
+* 每名用户在**每个项目、每个自然月（UTC）内只计算一次**，无论登录多少次、使用哪种方式（邮箱、手机、魔法链接或通行密钥）。
+* 每月 50,000 名免费用户适用于您的整个账户。超出后，每多一名用户的单价为您套餐的单价，用量页面会显示预估金额。
+* 使用 HumanID 登录的用户不计入这 50,000 名，仅按 HumanID 计费。
+* 沙盒环境中的登录从不计入。
+
+### HumanID：按活跃用户或按次验证
+
+| 计费模式 | 费用 | 适用场景 |
+| --- | --- | --- |
+| **按活跃用户**（推荐，默认） | 每人每个自然月只收费一次，当月 HumanID 登录次数不限。Pay-as-you-go 为 `$0.20`，SmartEnterprise 低至 `$0.14`。 | 用户每月使用 HumanID 登录三次或以上 |
+| **按次验证** | 每次成功的 HumanID 登录收费一次。Pay-as-you-go 为 `$0.10`，SmartEnterprise 低至 `$0.07`。 | 用户每月使用 HumanID 登录一次或更少 |
+
+一名活跃用户的费用始终恰好等于两次验证的费用。每月登录两次时两种模式费用相同，**从第三次登录起，按活跃用户计费在所有套餐中都更便宜**。
+
+| 每人每月 HumanID 登录次数 | 按活跃用户 | 按次验证 |
+| ---: | ---: | ---: |
+| 1 | `$0.20` | `$0.10` |
+| 2 | `$0.20` | `$0.20` |
+| 3 | `$0.20` | `$0.30` |
+| 8 | `$0.20` | `$0.80` |
+
+*以上为 Pay-as-you-go 价格。所有套餐的比例相同。*
+
+:::tip 示例
+1,000 名用户每人每月使用 HumanID 登录 8 次，在 Pay-as-you-go 下按活跃用户计费为 **$200**，按次验证为 **$800**。在 SmartBusiness 下，同一个月按活跃用户计费为 **$150**。
+:::
+
+### 选择计费模式（`humanIdBilling`）
+
+每个项目将所选模式保存在 `loginSettings.humanIdBilling` 中。请在项目设置的 **登录方式（Login Methods）** 步骤中，在 HumanID 方式旁进行设置。
+
+| 值 | 含义 |
+| --- | --- |
+| `"active_user"` | 默认值。每人每个自然月收费一次。 |
+| `"per_check"` | 每次成功的 HumanID 登录收费一次。 |
+
+```json
+{
+  "loginSettings": {
+    "allowDirectHumanIdInput": true,
+    "humanIdBilling": "active_user"
+  }
+}
+```
+
+### 计费规则
+
+* 一名活跃用户即一个 HumanID。拥有两个 HumanID 的人按两名活跃用户计算。
+* HumanID 登录的费用从项目所属账户的额度中扣除。
+* 月份按 UTC 自然月计算。活跃用户在当月首次使用 HumanID 登录时收费，之后只有在以后月份首次使用 HumanID 登录时才会再次收费。
+* 同一个月内已通过 HumanID API 作为 HumanID 活跃用户计费的用户，不会被重复收费。
+* 沙盒和演示环境中的登录从不收费。
+* 只有成功的 HumanID 登录才会收费。验证失败（包括人脸不匹配）从不收费。
+* 在按次验证模式下，每人每小时最多收取 10 次验证费用。超过后，登录将返回 `429 human_id_check_limit_reached`。
+* 当月已作为活跃用户付费的用户不会再按次收费。
+* 如果账户额度不足以支付一次 HumanID 登录，请求将返回 `402 insufficient_credits`。在按活跃用户模式下，当月已付费的用户仍可登录。付费套餐的余额最多可低于零 `$2`，Pay-as-you-go 则不可以。通行密钥和魔法链接登录不收费，仍可正常使用。邮箱、短信和 WhatsApp 验证码同样需要额度。
 
 ## 快速上手
 
@@ -82,21 +155,9 @@ SmartAccess 内置简洁高效的团队管理系统，项目所有者可以邀�
 
 * **电子邮件验证：** 启用或停用邮件 OTP 认证，并按语言自定义 OTP 邮件模板（文案、配色或自定义 HTML），全面贴合品牌风格。
 * **手机号验证：** 支持通过短信（SMS）和 WhatsApp 发送手机验证码。您可以根据用户群体选择 SMS、WhatsApp 或两者兼顾，并在项目启用时支持 WhatsApp 到 SMS 的自动回退。
-* **零知识 HumanID / HumanAuthn：** 直接在统一的登录方式网格中启用 **HumanAuthn（Zero-Knowledge HumanID）**（`loginSettings.allowDirectHumanIdInput`）或关联 HumanAuthn 项目，通过 1:1 加密人脸验证完成用户认证，无需集中存储生物特征模板（支持 `cloud`、`ipfs` 或零存储 `none` 二维码/证明模式）。
-* **生物识别阶跃验证（Biometric Step-Up）：** 启用 `requireBiometricStepUp` 后，用户在完成邮箱或手机 OTP 验证后，还需通过一次实时人脸活体检测，才能解锁完整会话。
+* **零知识 HumanID / HumanAuthn：** 直接在统一的登录方式网格中启用 **HumanAuthn（Zero-Knowledge HumanID）**（`loginSettings.allowDirectHumanIdInput`）或关联 HumanAuthn 项目，通过 1:1 加密人脸验证完成用户认证，无需集中存储生物特征模板（支持 `cloud`、`ipfs` 或零存储 `none` 二维码/证明模式）。HumanID 登录要求项目已关联有效的 HumanID 来源。
+* **HumanID 计费：** 启用 HumanID 后，可选择 **按活跃用户**（推荐，默认选中）或 **按次验证**。所选模式保存在 `loginSettings.humanIdBilling` 中。两种模式的对比请参阅[价格](#pricing)。
 * **关联 SmartEnroll KYC/KYB 项目：** 直接针对已完成的 SmartEnroll 身份核验或企业入驻注册记录解析用户身份。
-
-#### 生物识别认证
-
-<img src="/img/smartaccess/biometric-authentication.png" alt="生物识别认证" />
-
-* **生物识别认证：** 平台的生物识别能力允许用户通过人脸识别登录，您可对该过程进行精细化控制：
-  * **活体分数（Liveness Score）：** 自定义活体检测阈值，控制对生物特征采集来自真实活体（而非静态照片或翻拍视频）的严格程度。
-  * **检索分数（Search Score）：** 设置 1:N 人脸检索匹配的精度要求。阈值越高安全性越强、匹配标准越严苛。为兼顾安全性与体验，推荐将检索分数设为 85%。
-
-<img src="/img/smartaccess/biometric-scores.png" alt="生物识别分数配置" />
-
-SmartAccess 还提供 **Recommend Face Registration**（推荐人脸注册）选项，在未完成生物特征注册的用户每次访问项目时给予提示，持续引导用户启用更安全的认证方式。
 
 ### 3. 连接您的数据库（Connect to Your Database）
 
