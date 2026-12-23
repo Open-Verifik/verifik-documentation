@@ -211,7 +211,7 @@ await access.registerPasskey({ deviceName: "Llave Trabajo", stepUpProof: selfRes
 - `createSelfChallenge(actionType, options?, accessToken?)` — Llama a `POST /v3/auth/step-up/self` para acciones de autoservicio (`"account.sessions.revoke_all"`, `"account.passkey.register"`, `"account.passkey.delete"`).
 - `getChallenge(challengeId, operatorToken?)` — Consulta el estado del desafío (`pending`, `completed`, `expired`) y `sandbox?: boolean`.
 - **Guardia Sandbox Fail-Closed (`allowSandbox`):** `verifyStepUpProofToken` y `verifyProof` usan `allowSandbox: false` por defecto y rechazan pruebas `sandbox: true` con `VerifikAccessError(403, "sandbox_proof_rejected")`. `StepUpChallengeSummary`, `StepUpInspectResponse`, `StepUpCompleteResponse`, `VerifyStepUpProofResponse` y `LaunchStepUpResult` exponen `sandbox?: boolean`.
-- **Regla Biométrica HumanID:** Para `"human_id"`, se rechazan los payloads con `humanIdToken` sin selfie en vivo (`image` / `faceBase64` / `selfie`) con `400:humanid_proof_requires_biometric`.
+- **Regla de HumanID:** `"human_id"` abre el HumanID almacenado de la persona que inició sesión, así que envía solo la selfie en vivo (`image` / `faceBase64` / `selfie`).
 - Consulta [Métodos de Verificación Step-Up](/verifik-es/acceso/metodos-step-up) para revisar cada payload de finalización y código de error.
 
 ---

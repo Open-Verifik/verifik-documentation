@@ -59,6 +59,7 @@ Verifik API 응답은 `data`, `signature`, `id`를 포함하는 표준 엔벨로
 
 공개 인증 엔드포인트는 슬라이딩 윈도우 속도 제한과 OTP 시도 횟수 잠금을 적용합니다.
 
+- **HTTP `402` (`insufficient_credits`)**: 프로젝트 소유자의 크레딧이 이메일, SMS 또는 WhatsApp 코드 요금에 부족합니다. 아무것도 전송되지 않습니다.
 - **HTTP `403` (`otp_does_not_match`)**: 잘못된 OTP 코드 제출(1~4회 시도)
 - **HTTP `429` (`Too many requests. Try again later.`)**: 5회 연속 잘못된 OTP 시도 시 검증 레코드가 잠기고(`status: "failed"`) 해당 식별자가 1시간 동안 잠금 처리됩니다.
 - **HTTP `429` (`otp_resend_cooldown`)**: 60초 쿨다운이 경과하기 전에 이메일 OTP 재전송을 요청한 경우
@@ -185,7 +186,7 @@ Content-Type: application/json
 
 ## 4. 영지식 HumanID 로그인 (1:1 암호화 생체인식)
 
-SmartAccess 플로우에 **HumanAuthn** 프로젝트가 연결되어 있거나 설정 마법사에서 `loginSettings.allowDirectHumanIdInput`을 활성화하면, 중앙 생체인식 템플릿을 저장하지 않고 1:1 생체인식 증명 복호화를 통해 로그인할 수 있습니다.
+SmartAccess 프로젝트에 HumanID 소스로 활성 상태의 **HumanAuthn** 프로젝트가 연결되어 있으면, 중앙 생체인식 템플릿을 저장하지 않고 1:1 생체인식 증명 복호화를 통해 로그인할 수 있습니다. 소스가 없는 프로젝트는 HumanID 로그인 엔드포인트에서 `403`(`human_id_login_not_configured`)을 반환합니다.
 
 ### 선택적 사전 인증 세션 부트스트랩
 
@@ -219,6 +220,14 @@ Content-Type: application/json
 ```
 
 `allowDirectHumanIdInput: true`가 설정된 무저장(`storage: "none"`) 플로우에서는 `identifier` 대신 `humanId` 또는 `qrImageBase64`(또는 `/human-id/session`에서 받은 `sessionCode`)를 전달하세요.
+
+### HumanID 로그인 오류
+
+- **HTTP `401` (`biometric_validation_failed`)**: 이 셀카로 HumanID를 열 수 없거나 일치하는 등록을 찾지 못했습니다. 청구되지 않습니다.
+- **HTTP `402` (`insufficient_credits`)**: 프로젝트 소유자의 크레딧이 로그인 요금에 부족합니다.
+- **HTTP `403` (`human_id_login_not_configured`)**: 프로젝트에 연결된 활성 HumanID 소스가 없습니다.
+- **HTTP `403` (`registration_not_completed`)**: 일치하는 등록이 완료되지 않았습니다.
+- **HTTP `429` (`human_id_check_limit_reached`)**: 검증 건당 기준에서 한 시간에 청구되는 검증 10건에 도달했습니다.
 
 ---
 

@@ -22,7 +22,7 @@ Content-Type: application/json
 | `passkey` | FIDO2 / WebAuthn 패스키 | `["hwk", "uv"]` | 챌린지 프로젝트 내에서 로그인된 `AuthUser`에게 엄격히 속한 활성 `PasskeyCredential`을 어설션합니다 |
 | `totp` | RFC 6238 인증 앱 또는 복구 코드 | `["otp"]` 또는 `["rec"]` | 6자리 TOTP 코드(±30초 윈도우, 원자적 스텝 재사용 방지) 또는 8자 일회용 복구 코드를 검증합니다 |
 | `face_liveness` | 패시브 얼굴 라이브니스 + 1:1 비교 | `["bio", "face"]` | 호출자의 등록된 얼굴 참조에 대해 실시간 위변조 방지 라이브니스 및 1:1 비교를 실행합니다(등록된 얼굴이 없으면 fail-closed) |
-| `human_id` | 영지식 HumanAuthn 증명 | `["bio", "zkp"]` | 테넌트/주체 검증 및 원자적 재사용 방지와 함께 등록된 영지식 HumanID 증명 + 실시간 셀카, HumanID 증명 문자열/QR + 실시간 셀카, 또는 최신 `biometricValidationId`(`<= 15`분)를 검증합니다 |
+| `human_id` | 영지식 HumanAuthn 증명 | `["bio", "zkp"]` | 저장된 HumanID를 실시간 셀카로 열거나 최신 `biometricValidationId`(`<= 15`분, 1회용)를 받으며, 테넌트, 프로젝트, 주체를 확인합니다 |
 | `kyc` | 검증된 정부 KYC | `["kyc", "idv"]` | 동일한 사용자 및 프로젝트에 속한 최근(`<= 15`분) `COMPLETED` 온보딩 `AppRegistration`과 대체되지 않은 `ACTIVE` `DocumentValidation`(또는 명시적 수동 KYC 승인)을 일회용 재사용 방지와 함께 확인합니다 |
 
 ---
@@ -83,11 +83,11 @@ Content-Type: application/json
 
 ## 4. `human_id` (영지식 HumanAuthn)
 
-검증된 세 가지 HumanID 증명 모드 중 하나를 제출하세요.
+다음 두 가지 HumanID 모드 중 하나를 제출하세요.
 
 ### 모드 A: 등록된 HumanID + 실시간 셀카
 
-사용자의 `AuthUser` / `AppRegistration`에 이미 연결된 암호화 HumanID 증명을 사용합니다.
+로그인한 사람의 저장된 HumanID를 실시간 셀카로 엽니다. 해당 사람은 챌린지 프로젝트에 연결된 활성 상태의 **HumanAuthn** 프로젝트에서 등록을 완료했어야 하며, HumanID가 Verifik 관리형 저장소(`storage: "cloud"`)에 보관되어 있어야 합니다. 그렇지 않으면 `400`(`missing_human_id_proof`)을 반환합니다.
 
 ```json
 {
@@ -97,22 +97,7 @@ Content-Type: application/json
 }
 ```
 
-### 모드 B: HumanID 증명 문자열 또는 QR 이미지 + 실시간 셀카
-
-```json
-{
-  "method": "human_id",
-  "humanIdToken": "<HUMAN_ID_PROOF_STRING>",
-  "image": "data:image/jpeg;base64,/9j/4AAQ...",
-  "os": "DESKTOP"
-}
-```
-
-또는 실시간 셀카와 함께 서버 측에서 HumanID 증명 QR 이미지를 디코딩하도록 `"qrImageBase64": "data:image/png;base64,..."`를 전달할 수 있습니다.
-
-> **생체인식 셀카 필수:** 실시간 셀카(`image`, `faceBase64` 또는 `selfie`) 없이 `humanIdToken`만 전송하면 **`400` (`humanid_proof_requires_biometric`)**으로 fail-closed 거부됩니다.
-
-### 모드 C: 최신 `BiometricValidation` ID (`<= 15`분)
+### 모드 B: 최신 `BiometricValidation` ID (`<= 15`분)
 
 ```json
 {
@@ -121,7 +106,7 @@ Content-Type: application/json
 }
 ```
 
-모든 `human_id` 모드는 테넌트/프로젝트 범위, 주체 일치 여부, 15분 증명 유효 기간 및 원자적 일회용 재사용 방지(재사용 시 `409:step_up_proof_replayed` 반환)를 강제합니다.
+두 모드 모두 테넌트, 프로젝트, 주체가 일치해야 합니다. 모드 B의 검증은 15분 이내여야 하며 한 번만 사용할 수 있습니다(재사용 시 `409:step_up_proof_replayed` 반환).
 
 ---
 
@@ -179,7 +164,7 @@ https://access.verifik.co/step-up/<CHALLENGE_ID>?token=<END_USER_JWT>
 
 - **토큰 위생:** 로드 시 `?token=`을 캡처하고 즉시 `history.replaceState`로 제거합니다(또는 `localStorage.getItem("accessToken")`으로 폴백).
 - **접근성 수단 전환기:** 비색상 `border-block-end` 표시기, 라이트/다크 WCAG AA 대비, `availableForUser` 수단별 사용 가능 여부 힌트와 함께 키보드로 탐색 가능한 `role="tablist"`에 모든 `allowedMethods`를 렌더링합니다.
-- **인페이지 카메라, WebAuthn 및 QR:** `face_liveness` / `human_id`용 타원형 프레이밍 가이드 및 파일 업로드 폴백이 포함된 내장 WebRTC 카메라 캡처(`facingMode: "user"`), `passkey`용 `AbortController` 기반 WebAuthn, `human_id`용 클라이언트 측 QR 디코딩(`zxing-wasm`)을 제공합니다.
+- **인페이지 카메라 및 WebAuthn:** `face_liveness` / `human_id`용 타원형 프레이밍 가이드 및 파일 업로드 폴백이 포함된 내장 WebRTC 카메라 캡처(`facingMode: "user"`), `passkey`용 `AbortController` 기반 WebAuthn을 제공합니다.
 - **리디렉션 / `postMessage`:** `returnUrl`이 설정되어 있으면 `<returnUrl>?step_up_proof=&challenge_id=`로 리디렉션하거나 `@verifik/access` `launchStepUp`을 사용해 팝업 오프너로 메시지를 전송합니다.
 
 ---
@@ -190,8 +175,7 @@ https://access.verifik.co/step-up/<CHALLENGE_ID>?token=<END_USER_JWT>
 | --- | --- | --- |
 | `400` | `invalid_return_url` | `returnUrl`이 HTTPS(또는 localhost)가 아니거나 출처가 `redirectUrl` / `oauth.redirectUris`에 없음 |
 | `400` | `missing_face_image` / `invalid_face_image` | `face_liveness` 또는 `human_id`용 Base64 셀카 누락 또는 형식 오류 |
-| `400` | `missing_human_id_proof` | 등록된 HumanID 증명, `humanIdToken`, `qrImageBase64` 또는 `biometricValidationId`가 제공되지 않음 |
-| `400` | `humanid_proof_requires_biometric` | 실시간 셀카(`image`, `faceBase64` 또는 `selfie`) 없이 `humanIdToken`이 제출됨 |
+| `400` | `missing_human_id_proof` | 연결된 활성 HumanAuthn 프로젝트에 이 사람의 저장된 HumanID가 없고 `biometricValidationId`도 제공되지 않음 |
 | `401` | `end_user_session_required` / `session_invalid` | 누락, 만료 또는 취소된 최종 사용자 `AuthSession` JWT |
 | `403` | `step_up_subject_mismatch` / `step_up_tenant_mismatch` | 호출자 사용자 또는 증명 레코드가 다른 `AuthUser`, 프로젝트 또는 클라이언트에 속함 |
 | `403` | `step_up_method_not_allowed` | 제출된 `method`가 챌린지의 `allowedMethods`에 없음 |

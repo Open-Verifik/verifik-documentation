@@ -59,6 +59,7 @@ Las respuestas de la API de Verifik devuelven una envoltura estándar con `data`
 
 Los endpoints públicos de autenticación aplican límites de velocidad por ventana deslizante y bloqueos progresivos por intentos fallidos de OTP:
 
+- **HTTP `402` (`insufficient_credits`)**: Los créditos del dueño del proyecto no cubren un código por correo, SMS o WhatsApp. No se envía nada.
 - **HTTP `403` (`otp_does_not_match`)**: Código OTP inválido enviado (intentos 1–4).
 - **HTTP `429` (`Too many requests. Try again later.`)**: Registro de validación bloqueado (`status: "failed"`) e identificador bloqueado por 1 hora tras 5 intentos OTP incorrectos consecutivos.
 - **HTTP `429` (`otp_resend_cooldown`)**: Reenvío de OTP por correo solicitado antes de cumplir el enfriamiento de 60 segundos.
@@ -185,7 +186,7 @@ Devuelve un `token` de sesión de vida corta para el Paso 2.
 
 ## 4. Autenticación Zero-Knowledge HumanID (Biometría Criptográfica 1:1)
 
-Cuando tu flujo de SmartAccess vincula un proyecto de **HumanAuthn** (o activa `loginSettings.allowDirectHumanIdInput` en el asistente), los usuarios pueden iniciar sesión con descifrado de prueba biométrica 1:1 sin almacenamiento centralizado de plantillas biométricas.
+Cuando tu proyecto de SmartAccess tiene vinculado un proyecto de **HumanAuthn** activo como fuente de HumanID, los usuarios pueden iniciar sesión con descifrado de prueba biométrica 1:1 sin almacenamiento centralizado de plantillas biométricas. Un proyecto sin esa fuente responde `403` (`human_id_login_not_configured`) en los endpoints de inicio de sesión con HumanID.
 
 ### Preparación Opcional de Sesión Pre-Auth
 
@@ -219,6 +220,14 @@ Content-Type: application/json
 ```
 
 Para flujos sin almacenamiento (`storage: "none"`) con `allowDirectHumanIdInput: true`, envía `humanId` o `qrImageBase64` (o el `sessionCode` devuelto por `/human-id/session`) en lugar de `identifier`.
+
+### Errores del Inicio de Sesión con HumanID
+
+- **HTTP `401` (`biometric_validation_failed`)**: El HumanID no se pudo abrir con esta selfie o no se encontró un registro que coincida. No se cobra.
+- **HTTP `402` (`insufficient_credits`)**: Los créditos del dueño del proyecto no cubren el inicio de sesión.
+- **HTTP `403` (`human_id_login_not_configured`)**: El proyecto no tiene una fuente de HumanID vinculada y activa.
+- **HTTP `403` (`registration_not_completed`)**: El registro que coincide no está completado.
+- **HTTP `429` (`human_id_check_limit_reached`)**: En el modo por verificación, la persona llegó a 10 verificaciones cobradas en una hora.
 
 ---
 

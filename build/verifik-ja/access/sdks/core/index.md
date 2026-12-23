@@ -211,7 +211,7 @@ await access.registerPasskey({ deviceName: "業務用キー", stepUpProof: selfR
 - `createSelfChallenge(actionType, options?, accessToken?)` — セルフサービス操作（`"account.sessions.revoke_all"`、`"account.passkey.register"`、`"account.passkey.delete"`）のために `POST /v3/auth/step-up/self` を呼び出します。
 - `getChallenge(challengeId, operatorToken?)` — チャレンジ状態（`pending`、`completed`、`expired`）と `sandbox?: boolean` をポーリングします。
 - **フェイルクローズ サンドボックスガード (`allowSandbox`):** `verifyStepUpProofToken` と `verifyProof` はデフォルトで `allowSandbox: false` となり、`sandbox: true` の証明を `VerifikAccessError(403, "sandbox_proof_rejected")` で拒否します。`StepUpChallengeSummary`、`StepUpInspectResponse`、`StepUpCompleteResponse`、`VerifyStepUpProofResponse`、`LaunchStepUpResult` はすべて `sandbox?: boolean` を返します。
-- **HumanID 生体ルール:** `"human_id"` では、ライブセルフィー（`image` / `faceBase64` / `selfie`）を伴わない `humanIdToken` のみの呼び出しは拒否されます（`400:humanid_proof_requires_biometric`）。
+- **HumanID のルール:** `"human_id"` はサインイン中の本人の保存済み HumanID を開くため、ライブセルフィー（`image` / `faceBase64` / `selfie`）だけを送信してください。
 - すべての完了ペイロードとエラーコードについては [Step-Up 検証方式](/verifik-ja/access/step-up-methods) をご覧ください。
 
 ---
