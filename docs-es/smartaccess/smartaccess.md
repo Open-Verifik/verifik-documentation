@@ -85,7 +85,7 @@ Además, la cuota mensual de cada plan de pago regresa como créditos que puedes
 | Modo de cobro | Qué pagas | Conviene cuando |
 | --- | --- | --- |
 | **Por usuario activo** (recomendado, por defecto) | Un cobro por persona por mes calendario, con inicios de sesión con HumanID ilimitados ese mes. `$0.20` en Pago por uso, hasta `$0.14` en SmartEnterprise. | Las personas inician sesión con HumanID tres o más veces al mes |
-| **Por verificación** | Un cobro por cada verificación de HumanID completada. `$0.10` en Pago por uso, hasta `$0.07` en SmartEnterprise. | Las personas inician sesión con HumanID una vez al mes o menos |
+| **Por verificación** | Un cobro por cada inicio de sesión con HumanID exitoso. `$0.10` en Pago por uso, hasta `$0.07` en SmartEnterprise. | Las personas inician sesión con HumanID una vez al mes o menos |
 
 Un usuario activo siempre cuesta exactamente lo mismo que dos verificaciones. Dos inicios de sesión en un mes cuestan lo mismo en ambos modos, y **a partir del tercer inicio de sesión, el cobro por usuario activo es más barato en todos los planes**.
 
@@ -109,7 +109,7 @@ Cada proyecto guarda su elección en `loginSettings.humanIdBilling`. Configúral
 | Valor | Significado |
 | --- | --- |
 | `"active_user"` | Valor por defecto. Un cobro por persona por mes calendario. |
-| `"per_check"` | Un cobro por cada verificación de HumanID completada. |
+| `"per_check"` | Un cobro por cada inicio de sesión con HumanID exitoso. |
 
 ```json
 {
@@ -127,7 +127,8 @@ Cada proyecto guarda su elección en `loginSettings.humanIdBilling`. Configúral
 * Los meses siguen el calendario UTC. Un usuario activo se cobra en su primer inicio de sesión con HumanID del mes y de nuevo solo en su primer inicio de sesión con HumanID de un mes posterior.
 * Una persona que ya fue cobrada como usuario activo de HumanID a través de la API de HumanID en el mismo mes no se cobra por segunda vez.
 * Los inicios de sesión en sandbox y en demos nunca se cobran.
-* Si los créditos de la cuenta no alcanzan para un inicio de sesión con HumanID, la solicitud devuelve `402 insufficient_credits`. Los inicios de sesión con passkey y con enlace mágico no se cobran y siguen funcionando. Los códigos por correo, SMS y WhatsApp también necesitan créditos.
+* Solo se cobra un inicio de sesión con HumanID exitoso. Una verificación fallida, incluido un rostro que no coincide, nunca se cobra.
+* Si los créditos de la cuenta no alcanzan para un inicio de sesión con HumanID, la solicitud devuelve `402 insufficient_credits`. En el modo por usuario activo, una persona ya pagada ese mes puede seguir iniciando sesión. Los planes de pago pueden llegar hasta `$2` por debajo de cero; Pago por uso no. Los inicios de sesión con passkey y con enlace mágico no se cobran y siguen funcionando. Los códigos por correo, SMS y WhatsApp también necesitan créditos.
 
 ## Comenzando
 

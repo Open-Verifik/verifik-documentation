@@ -85,7 +85,7 @@ Each paid plan's monthly fee also comes back as credits that you can spend on an
 | Billing mode | What you pay | Best when |
 | --- | --- | --- |
 | **Per active user** (recommended, default) | One charge per person per calendar month, with unlimited HumanID sign-ins that month. `$0.20` on Pay-as-you-go, down to `$0.14` on SmartEnterprise. | People sign in with HumanID three or more times a month |
-| **Per check** | One charge for each completed HumanID check. `$0.10` on Pay-as-you-go, down to `$0.07` on SmartEnterprise. | People sign in with HumanID once a month or less |
+| **Per check** | One charge for each successful HumanID sign-in. `$0.10` on Pay-as-you-go, down to `$0.07` on SmartEnterprise. | People sign in with HumanID once a month or less |
 
 An active user always costs exactly the same as two checks. Two sign-ins in a month cost the same either way, and **from the third sign-in, per active user is cheaper on every plan**.
 
@@ -109,7 +109,7 @@ Each project stores its choice in `loginSettings.humanIdBilling`. Set it in the 
 | Value | Meaning |
 | --- | --- |
 | `"active_user"` | Default. One charge per person per calendar month. |
-| `"per_check"` | One charge for each completed HumanID check. |
+| `"per_check"` | One charge for each successful HumanID sign-in. |
 
 ```json
 {
@@ -127,7 +127,8 @@ Each project stores its choice in `loginSettings.humanIdBilling`. Set it in the 
 * Months follow the UTC calendar. An active user is charged at their first HumanID sign-in of the month and again only at their first HumanID sign-in of a later month.
 * A person already billed as a HumanID active user through the HumanID API in the same month is not billed a second time.
 * Sandbox and demo sign-ins are never charged.
-* If the account's credits cannot cover a HumanID sign-in, the request returns `402 insufficient_credits`. Passkey and magic link sign-ins are not charged and keep working. Email, SMS and WhatsApp codes also need credits.
+* Only a successful HumanID sign-in is charged. A failed check, including a face that does not match, is never charged.
+* If the account's credits cannot cover a HumanID sign-in, the request returns `402 insufficient_credits`. In per active user mode, a person already paid for that month can still sign in. Paid plans can go up to `$2` below zero, and Pay-as-you-go cannot. Passkey and magic link sign-ins are not charged and keep working. Email, SMS and WhatsApp codes also need credits.
 
 ## Getting Started
 

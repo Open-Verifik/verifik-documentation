@@ -85,7 +85,7 @@ De plus, l'abonnement mensuel de chaque forfait payant vous est restitué sous f
 | Mode de facturation | Ce que vous payez | Idéal lorsque |
 | --- | --- | --- |
 | **Par utilisateur actif** (recommandé, par défaut) | Un seul débit par personne et par mois civil, avec des connexions HumanID illimitées ce mois-là. `$0.20` en Pay-as-you-go, jusqu'à `$0.14` avec SmartEnterprise. | Les personnes se connectent avec HumanID trois fois par mois ou plus |
-| **Par vérification** | Un débit pour chaque vérification HumanID terminée. `$0.10` en Pay-as-you-go, jusqu'à `$0.07` avec SmartEnterprise. | Les personnes se connectent avec HumanID une fois par mois ou moins |
+| **Par vérification** | Un débit pour chaque connexion HumanID réussie. `$0.10` en Pay-as-you-go, jusqu'à `$0.07` avec SmartEnterprise. | Les personnes se connectent avec HumanID une fois par mois ou moins |
 
 Un utilisateur actif coûte toujours exactement le prix de deux vérifications. Deux connexions dans le mois coûtent le même prix dans les deux modes, et **dès la troisième connexion, la facturation par utilisateur actif est moins chère sur tous les forfaits**.
 
@@ -109,7 +109,7 @@ Chaque projet enregistre son choix dans `loginSettings.humanIdBilling`. Définis
 | Valeur | Signification |
 | --- | --- |
 | `"active_user"` | Valeur par défaut. Un seul débit par personne et par mois civil. |
-| `"per_check"` | Un débit pour chaque vérification HumanID terminée. |
+| `"per_check"` | Un débit pour chaque connexion HumanID réussie. |
 
 ```json
 {
@@ -127,7 +127,8 @@ Chaque projet enregistre son choix dans `loginSettings.humanIdBilling`. Définis
 * Les mois suivent le calendrier UTC. Un utilisateur actif est facturé lors de sa première connexion HumanID du mois, puis à nouveau uniquement lors de sa première connexion HumanID d'un mois ultérieur.
 * Une personne déjà facturée comme utilisateur actif HumanID via l'API HumanID au cours du même mois n'est pas facturée une seconde fois.
 * Les connexions en sandbox et en démo ne sont jamais facturées.
-* Si les crédits du compte ne couvrent pas une connexion HumanID, la requête renvoie `402 insufficient_credits`. Les connexions par passkey et par lien magique ne sont pas facturées et continuent de fonctionner. Les codes envoyés par e-mail, SMS et WhatsApp nécessitent eux aussi des crédits.
+* Seule une connexion HumanID réussie est facturée. Une vérification échouée, y compris un visage qui ne correspond pas, n'est jamais facturée.
+* Si les crédits du compte ne couvrent pas une connexion HumanID, la requête renvoie `402 insufficient_credits`. En mode par utilisateur actif, une personne déjà payée pour le mois peut toujours se connecter. Les forfaits payants peuvent descendre jusqu'à `$2` sous zéro, ce qui n'est pas possible en Pay-as-you-go. Les connexions par passkey et par lien magique ne sont pas facturées et continuent de fonctionner. Les codes envoyés par e-mail, SMS et WhatsApp nécessitent eux aussi des crédits.
 
 ## Bien démarrer
 

@@ -85,7 +85,7 @@ Além disso, a mensalidade de cada plano pago volta como créditos que você pod
 | Modo de cobrança | O que você paga | Melhor quando |
 | --- | --- | --- |
 | **Por usuário ativo** (recomendado, padrão) | Uma cobrança por pessoa por mês do calendário, com logins com HumanID ilimitados naquele mês. `$0.20` no Pay-as-you-go, até `$0.14` no SmartEnterprise. | As pessoas fazem login com HumanID três ou mais vezes por mês |
-| **Por verificação** | Uma cobrança para cada verificação de HumanID concluída. `$0.10` no Pay-as-you-go, até `$0.07` no SmartEnterprise. | As pessoas fazem login com HumanID uma vez por mês ou menos |
+| **Por verificação** | Uma cobrança para cada login com HumanID bem-sucedido. `$0.10` no Pay-as-you-go, até `$0.07` no SmartEnterprise. | As pessoas fazem login com HumanID uma vez por mês ou menos |
 
 Um usuário ativo sempre custa exatamente o mesmo que duas verificações. Dois logins no mês custam o mesmo nos dois modos, e **a partir do terceiro login, a cobrança por usuário ativo é mais barata em todos os planos**.
 
@@ -109,7 +109,7 @@ Cada projeto guarda a escolha em `loginSettings.humanIdBilling`. Defina-o na eta
 | Valor | Significado |
 | --- | --- |
 | `"active_user"` | Padrão. Uma cobrança por pessoa por mês do calendário. |
-| `"per_check"` | Uma cobrança para cada verificação de HumanID concluída. |
+| `"per_check"` | Uma cobrança para cada login com HumanID bem-sucedido. |
 
 ```json
 {
@@ -127,7 +127,8 @@ Cada projeto guarda a escolha em `loginSettings.humanIdBilling`. Defina-o na eta
 * Os meses seguem o calendário UTC. Um usuário ativo é cobrado no primeiro login com HumanID do mês e novamente apenas no primeiro login com HumanID de um mês posterior.
 * Uma pessoa já cobrada como usuário ativo do HumanID pela API do HumanID no mesmo mês não é cobrada uma segunda vez.
 * Logins em sandbox e em demos nunca são cobrados.
-* Se os créditos da conta não cobrirem um login com HumanID, a requisição retorna `402 insufficient_credits`. Os logins com passkey e com link mágico não são cobrados e continuam funcionando. Os códigos por e-mail, SMS e WhatsApp também precisam de créditos.
+* Somente um login com HumanID bem-sucedido é cobrado. Uma verificação que falha, incluindo um rosto que não corresponde, nunca é cobrada.
+* Se os créditos da conta não cobrirem um login com HumanID, a requisição retorna `402 insufficient_credits`. No modo por usuário ativo, uma pessoa já paga naquele mês ainda pode fazer login. Os planos pagos podem ficar até `$2` abaixo de zero; o Pay-as-you-go não. Os logins com passkey e com link mágico não são cobrados e continuam funcionando. Os códigos por e-mail, SMS e WhatsApp também precisam de créditos.
 
 ## Primeiros passos
 
