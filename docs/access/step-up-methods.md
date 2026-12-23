@@ -91,7 +91,7 @@ Submit either of the two HumanID modes:
 
 ### Mode A: Enrolled HumanID + Live Selfie
 
-Opens the HumanID stored for the signed-in person with a live selfie. The person needs a completed registration in a HumanID source that is linked to the challenge project and active (a **SmartEnroll** project with HumanID on, or a **HumanAuthn** project), with the HumanID kept in Verifik managed storage (`storage: "cloud"`). Otherwise the method answers `400` (`missing_human_id_proof`):
+Opens the HumanID stored for the signed-in person with a live selfie. The person needs a completed registration in a HumanID source that is linked to the challenge project and active (a **SmartEnroll** project with HumanID on, if the challenge project has HumanID sign-in on, or a **HumanAuthn** project), with the HumanID kept in Verifik managed storage (`storage: "cloud"`). Otherwise the method answers `400` (`missing_human_id_proof`):
 
 ```json
 {

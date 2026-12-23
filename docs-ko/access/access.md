@@ -190,7 +190,7 @@ Content-Type: application/json
 
 ## 4. 영지식 HumanID 로그인 (1:1 암호화 생체인식)
 
-SmartAccess 프로젝트에 활성 상태의 HumanID 소스가 연결되어 있으면, 중앙 생체인식 템플릿을 저장하지 않고 1:1 생체인식 증명 복호화를 통해 로그인할 수 있습니다. 소스는 HumanID가 켜진 개인용 **SmartEnroll** 프로젝트 또는 **HumanAuthn** 프로젝트입니다. [선택 방법](/verifik-ko/access/console-setup-and-playground#human-id-source)을 참고하세요. 소스가 없거나 HumanID 로그인이 꺼진 프로젝트는 HumanID 로그인 엔드포인트에서 `403`(`human_id_login_not_configured`)을 반환합니다.
+SmartAccess 프로젝트에 활성 상태의 HumanID 소스가 연결되어 있으면, 중앙 생체인식 템플릿을 저장하지 않고 1:1 생체인식 증명 복호화를 통해 로그인할 수 있습니다. 소스는 HumanID가 켜진 개인용 **SmartEnroll** 프로젝트(SmartAccess 프로젝트에서 **HumanID 로그인**이 켜져 있을 때 인정됨) 또는 **HumanAuthn** 프로젝트입니다. 데모 모드인 프로젝트는 소스가 될 수 없습니다. [선택 방법](/verifik-ko/access/console-setup-and-playground#human-id-source)을 참고하세요. 소스가 없거나 HumanID 로그인이 꺼진 프로젝트는 HumanID 로그인 엔드포인트에서 `403`(`human_id_login_not_configured`)을 반환합니다.
 
 ### 선택적 사전 인증 세션 부트스트랩
 
@@ -231,7 +231,7 @@ Content-Type: application/json
 - **HTTP `402` (`insufficient_credits`)**: 프로젝트 소유자의 크레딧이 로그인 요금에 부족합니다.
 - **HTTP `403` (`human_id_login_not_configured`)**: 프로젝트에 연결된 활성 HumanID 소스가 없거나 HumanID 로그인이 꺼져 있습니다.
 - **HTTP `403` (`registration_not_completed`)**: 일치하는 등록이 완료되지 않았습니다.
-- **HTTP `403` (`human_id_contact_not_verified`)**: 일치하는 등록에 코드로 확인된 이메일이나 전화번호가 없습니다.
+- **HTTP `403` (`human_id_contact_not_verified`)**: 일치하는 등록에 본인에게 전송된 코드로 본인이 확인한 이메일이나 전화번호가 없습니다. 데모 모드에서 확인된 코드, 수집만 된 값, 이후 직원이 변경한 값은 인정되지 않습니다.
 - **HTTP `429` (`human_id_check_limit_reached`)**: 검증 건당 기준에서 한 시간에 청구되는 검증 10건에 도달했습니다.
 
 ---

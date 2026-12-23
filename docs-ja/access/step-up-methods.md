@@ -91,7 +91,7 @@ Content-Type: application/json
 
 ### モード A: 登録済み HumanID + ライブセルフィー
 
-サインイン中の本人の保存済み HumanID を、ライブセルフィーで開きます。本人は、チャレンジのプロジェクトにリンクされた有効な HumanID ソース（HumanID がオンの **SmartEnroll** プロジェクト、または **HumanAuthn** プロジェクト）で登録を完了しており、HumanID が Verifik の管理ストレージ（`storage: "cloud"`）に保存されている必要があります。それ以外の場合は `400`（`missing_human_id_proof`）を返します。
+サインイン中の本人の保存済み HumanID を、ライブセルフィーで開きます。本人は、チャレンジのプロジェクトにリンクされた有効な HumanID ソース（チャレンジのプロジェクトで HumanID サインインがオンの場合は HumanID がオンの **SmartEnroll** プロジェクト、または **HumanAuthn** プロジェクト）で登録を完了しており、HumanID が Verifik の管理ストレージ（`storage: "cloud"`）に保存されている必要があります。それ以外の場合は `400`（`missing_human_id_proof`）を返します。
 
 ```json
 {

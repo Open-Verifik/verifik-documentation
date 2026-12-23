@@ -155,7 +155,7 @@ SmartAccess には直感的なチーム管理機能があり、プロジェク�
 
 * **メール認証:** メール OTP 認証の有効化・無効化や、ブランドに合わせた言語別 OTP メールテンプレート（文面、配色、カスタム HTML）のカスタマイズが可能です。
 * **電話番号認証:** SMS および WhatsApp による電話番号認証に対応しています。ユーザー層に応じて SMS、WhatsApp、または両方を選択でき、プロジェクト設定により WhatsApp から SMS への自動フォールバックにも対応します。
-* **HumanID サインイン:** セルフィーと HumanID でサインインします。中央に生体テンプレートを保存せず、1:1 で照合します。ログイン方式で **HumanID サインイン** をオンにし（`loginSettings.humanId`）、利用者を登録して HumanID を発行する SmartEnroll プロジェクトを選びます。そのプロジェクトは公開中で、HumanID がオンになっており、登録時にメールアドレスまたは電話番号へコードを送信する必要があります。[設定手順](/verifik-ja/access/console-setup-and-playground#human-id-source)を参照してください。
+* **HumanID サインイン:** セルフィーと HumanID でサインインします。中央に生体テンプレートを保存せず、1:1 で照合します。ログイン方式で **HumanID サインイン** をオンにし（`loginSettings.humanId`）、利用者を登録して HumanID を発行する SmartEnroll プロジェクトを選びます。そのプロジェクトは公開中で、HumanID がオンになっており、登録時にメールアドレスまたは電話番号へコードを送信し、デモモードではない必要があります。[設定手順](/verifik-ja/access/console-setup-and-playground#human-id-source)を参照してください。
 * **HumanID の課金:** HumanID を有効にしている場合、**アクティブユーザー単位**（推奨・初期選択）または **チェック単位** を選択します。選択内容は `loginSettings.humanIdBilling` に保存されます。2 つのモードの比較は[料金](#pricing)をご覧ください。
 * **リンクされた SmartEnroll KYC/KYB プロジェクト:** リンクされたプロジェクト全体で完了済みの SmartEnroll オンボーディングや法人確認（KYB）レコードと照合して本人性を確認できます。
 

@@ -91,7 +91,7 @@ Envía cualquiera de los dos modos de HumanID:
 
 ### Modo A: HumanID Registrado + Selfie en Vivo
 
-Abre el HumanID almacenado de la persona que inició sesión con una selfie en vivo. La persona necesita un registro completado en una fuente de HumanID activa y vinculada al proyecto del desafío (un proyecto de **SmartEnroll** con HumanID activado, o un proyecto de **HumanAuthn**), con el HumanID guardado en el almacenamiento administrado de Verifik (`storage: "cloud"`). De lo contrario, el método responde `400` (`missing_human_id_proof`):
+Abre el HumanID almacenado de la persona que inició sesión con una selfie en vivo. La persona necesita un registro completado en una fuente de HumanID activa y vinculada al proyecto del desafío (un proyecto de **SmartEnroll** con HumanID activado, si el proyecto del desafío tiene activado el inicio de sesión con HumanID, o un proyecto de **HumanAuthn**), con el HumanID guardado en el almacenamiento administrado de Verifik (`storage: "cloud"`). De lo contrario, el método responde `400` (`missing_human_id_proof`):
 
 ```json
 {

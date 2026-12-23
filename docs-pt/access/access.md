@@ -190,7 +190,7 @@ Retorna um `token` de sessão de prova de vida de curta duração usado na Etapa
 
 ## 4. Login HumanID Zero-Knowledge (biometria criptográfica 1:1)
 
-Quando o seu projeto do SmartAccess tem uma fonte de HumanID vinculada e ativa, os usuários podem entrar com descriptografia de prova biométrica 1:1 sem armazenamento central de templates biométricos. A fonte é um projeto do **SmartEnroll** para pessoas com o HumanID ativado, ou um projeto **HumanAuthn**. Veja [como escolher](/verifik-pt/access/console-setup-and-playground#human-id-source). Um projeto sem essa fonte, ou com o login com HumanID desativado, responde `403` (`human_id_login_not_configured`) nos endpoints de login com HumanID.
+Quando o seu projeto do SmartAccess tem uma fonte de HumanID vinculada e ativa, os usuários podem entrar com descriptografia de prova biométrica 1:1 sem armazenamento central de templates biométricos. A fonte é um projeto do **SmartEnroll** para pessoas com o HumanID ativado, que conta quando **Login com HumanID** está ativado no seu projeto do SmartAccess, ou um projeto **HumanAuthn**. Um projeto em modo demo não pode ser a fonte. Veja [como escolher](/verifik-pt/access/console-setup-and-playground#human-id-source). Um projeto sem essa fonte, ou com o login com HumanID desativado, responde `403` (`human_id_login_not_configured`) nos endpoints de login com HumanID.
 
 ### Inicialização opcional de sessão pré-autenticação
 
@@ -231,7 +231,7 @@ Para fluxos sem armazenamento (`storage: "none"`) com `allowDirectHumanIdInput: 
 - **HTTP `402` (`insufficient_credits`)**: Os créditos do dono do projeto não cobrem o login.
 - **HTTP `403` (`human_id_login_not_configured`)**: O projeto não tem uma fonte de HumanID vinculada e ativa, ou o login com HumanID está desativado.
 - **HTTP `403` (`registration_not_completed`)**: O cadastro correspondente não está concluído.
-- **HTTP `403` (`human_id_contact_not_verified`)**: O cadastro correspondente não tem um e-mail ou um telefone confirmado com um código.
+- **HTTP `403` (`human_id_contact_not_verified`)**: O cadastro correspondente não tem um e-mail ou um telefone que a pessoa tenha confirmado com um código enviado a ela. Não contam um código confirmado em modo demo, um dado que só foi coletado nem um dado que sua equipe alterou depois.
 - **HTTP `429` (`human_id_check_limit_reached`)**: No modo por verificação, a pessoa atingiu 10 verificações cobradas em uma hora.
 
 ---

@@ -43,8 +43,13 @@ O projeto do SmartEnroll deve ser para pessoas, não para empresas, e deve:
 - Estar publicado.
 - Ter o HumanID ativado.
 - Pedir um e-mail ou um telefone no cadastro e enviar um código por e-mail, SMS ou WhatsApp. Sem um código, ninguém prova que o contato é seu, então ele não serve para decidir quem entra.
+- Não estar em modo demo. O modo demo aceita um código de teste fixo, então não serve para decidir quem entra.
 
-A configuração não continua até que o projeto escolhido atenda às três condições.
+A configuração não continua até que o projeto escolhido atenda a todas estas condições.
+
+:::caution
+Depois que você vincula um projeto do SmartEnroll, os novos HumanID dele só podem ser abertos pelo login da Verifik. Se você abre os HumanID desse projeto por conta própria pela API, não o vincule aqui.
+:::
 
 #### Configurar pela API
 
@@ -68,10 +73,10 @@ Salve a opção e o vínculo no fluxo do projeto do SmartAccess:
 | --- | --- |
 | `true` | O login com HumanID está ativado. O fluxo não pode ficar ativo sem uma fonte utilizável. |
 | `false` | O login com HumanID está desativado, mesmo que haja uma fonte vinculada. |
-| Não definido | O login com HumanID funciona quando há uma fonte utilizável vinculada. |
+| Não definido | Um projeto do SmartEnroll vinculado não conta como fonte. O login com HumanID só funciona com um projeto HumanAuthn vinculado. |
 
-- Um projeto **HumanAuthn** também pode ser a fonte (`flowType: "humanAuthn"`). Ele deve estar ativo, pertencer à mesma conta e ter uma chave de verificador.
-- Um projeto do SmartEnroll recebe a chave de verificador automaticamente ao ser vinculado. A chave nunca é exibida.
+- Um projeto **HumanAuthn** também pode ser a fonte (`flowType: "humanAuthn"`). Ele deve estar ativo, pertencer à mesma conta, ter uma chave de verificador e não estar em modo demo.
+- Um projeto do SmartEnroll recebe a chave de verificador automaticamente quando você o vincula com o login com HumanID ativado. A chave nunca é exibida.
 - Salvar sem incluir `security.linkedProjects` mantém os vínculos já armazenados.
 - `loginSettings.allowDirectHumanIdInput` é uma opção separada. Ela define se as pessoas podem apresentar o HumanID como imagem QR ou texto em vez de informar um e-mail ou um telefone.
 
@@ -79,6 +84,7 @@ Ao salvar o fluxo, a API pode responder:
 
 - **HTTP `400` (`human_id_source_required`)**: O fluxo está ativo com o login com HumanID ativado e não há uma fonte utilizável vinculada.
 - **HTTP `400` (`human_id_source_contact_not_verified`)**: O projeto do SmartEnroll vinculado não envia um código a um e-mail ou a um telefone no cadastro.
+- **HTTP `400` (`human_id_source_demo_mode`)**: O projeto vinculado está em modo demo. Desative o modo demo nesse projeto.
 
 ---
 

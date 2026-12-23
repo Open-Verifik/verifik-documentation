@@ -91,7 +91,7 @@ Content-Type: application/json
 
 ### 모드 A: 등록된 HumanID + 실시간 셀카
 
-로그인한 사람의 저장된 HumanID를 실시간 셀카로 엽니다. 해당 사람은 챌린지 프로젝트에 연결된 활성 상태의 HumanID 소스(HumanID가 켜진 **SmartEnroll** 프로젝트 또는 **HumanAuthn** 프로젝트)에서 등록을 완료했어야 하며, HumanID가 Verifik 관리형 저장소(`storage: "cloud"`)에 보관되어 있어야 합니다. 그렇지 않으면 `400`(`missing_human_id_proof`)을 반환합니다.
+로그인한 사람의 저장된 HumanID를 실시간 셀카로 엽니다. 해당 사람은 챌린지 프로젝트에 연결된 활성 상태의 HumanID 소스(챌린지 프로젝트에서 HumanID 로그인이 켜져 있으면 HumanID가 켜진 **SmartEnroll** 프로젝트, 또는 **HumanAuthn** 프로젝트)에서 등록을 완료했어야 하며, HumanID가 Verifik 관리형 저장소(`storage: "cloud"`)에 보관되어 있어야 합니다. 그렇지 않으면 `400`(`missing_human_id_proof`)을 반환합니다.
 
 ```json
 {

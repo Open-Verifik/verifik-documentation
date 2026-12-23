@@ -91,7 +91,7 @@ Content-Type: application/json
 
 ### 模式 A：已注册的 HumanID + 实时自拍
 
-使用实时自拍打开已登录用户所存储的 HumanID。该用户必须已在与挑战项目关联且处于启用状态的 HumanID 来源（已开启 HumanID 的 **SmartEnroll** 项目，或 **HumanAuthn** 项目）中完成注册，并且 HumanID 保存在 Verifik 托管存储（`storage: "cloud"`）中。否则该方法返回 `400`（`missing_human_id_proof`）：
+使用实时自拍打开已登录用户所存储的 HumanID。该用户必须已在与挑战项目关联且处于启用状态的 HumanID 来源（如果挑战项目已开启 HumanID 登录，可以是已开启 HumanID 的 **SmartEnroll** 项目；或 **HumanAuthn** 项目）中完成注册，并且 HumanID 保存在 Verifik 托管存储（`storage: "cloud"`）中。否则该方法返回 `400`（`missing_human_id_proof`）：
 
 ```json
 {

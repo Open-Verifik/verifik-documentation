@@ -155,7 +155,7 @@ SmartAccess 内置简洁高效的团队管理系统，项目所有者可以邀�
 
 * **电子邮件验证：** 启用或停用邮件 OTP 认证，并按语言自定义 OTP 邮件模板（文案、配色或自定义 HTML），全面贴合品牌风格。
 * **手机号验证：** 支持通过短信（SMS）和 WhatsApp 发送手机验证码。您可以根据用户群体选择 SMS、WhatsApp 或两者兼顾，并在项目启用时支持 WhatsApp 到 SMS 的自动回退。
-* **HumanID 登录：** 用户使用自拍和 HumanID 登录，进行 1:1 核验，无需集中存储生物特征模板。在登录方式中开启 **HumanID 登录**（`loginSettings.humanId`），并选择为您的用户注册并签发 HumanID 的 SmartEnroll 项目。该项目必须已发布、已开启 HumanID，并在注册时向邮箱或手机号发送验证码。请参阅[设置步骤](/verifik-zh/access/console-setup-and-playground#human-id-source)。
+* **HumanID 登录：** 用户使用自拍和 HumanID 登录，进行 1:1 核验，无需集中存储生物特征模板。在登录方式中开启 **HumanID 登录**（`loginSettings.humanId`），并选择为您的用户注册并签发 HumanID 的 SmartEnroll 项目。该项目必须已发布、已开启 HumanID、在注册时向邮箱或手机号发送验证码，并且未处于演示模式。请参阅[设置步骤](/verifik-zh/access/console-setup-and-playground#human-id-source)。
 * **HumanID 计费：** 启用 HumanID 后，可选择 **按活跃用户**（推荐，默认选中）或 **按次验证**。所选模式保存在 `loginSettings.humanIdBilling` 中。两种模式的对比请参阅[价格](#pricing)。
 * **关联 SmartEnroll KYC/KYB 项目：** 直接针对已完成的 SmartEnroll 身份核验或企业入驻注册记录解析用户身份。
 

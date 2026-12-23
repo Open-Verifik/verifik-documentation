@@ -190,7 +190,7 @@ Renvoie un `token` de session de vivacité de courte durée utilisé à l'étape
 
 ## 4. Connexion HumanID Zero-Knowledge (biométrie cryptographique 1:1)
 
-Lorsque votre projet SmartAccess a une source HumanID liée et active, les utilisateurs peuvent se connecter via un déchiffrement de preuve biométrique 1:1 sans stockage central de modèles biométriques. La source est un projet **SmartEnroll** pour les personnes avec HumanID activé, ou un projet **HumanAuthn**. Consultez [comment la choisir](/verifik-fr/access/console-setup-and-playground#human-id-source). Un projet sans cette source, ou dont la connexion HumanID est désactivée, répond `403` (`human_id_login_not_configured`) sur les endpoints de connexion HumanID.
+Lorsque votre projet SmartAccess a une source HumanID liée et active, les utilisateurs peuvent se connecter via un déchiffrement de preuve biométrique 1:1 sans stockage central de modèles biométriques. La source est un projet **SmartEnroll** pour les personnes avec HumanID activé, qui compte dès que **Connexion avec HumanID** est activée dans votre projet SmartAccess, ou un projet **HumanAuthn**. Un projet en mode démo ne peut pas être la source. Consultez [comment la choisir](/verifik-fr/access/console-setup-and-playground#human-id-source). Un projet sans cette source, ou dont la connexion HumanID est désactivée, répond `403` (`human_id_login_not_configured`) sur les endpoints de connexion HumanID.
 
 ### Amorçage optionnel de session pré-authentification
 
@@ -231,7 +231,7 @@ Pour les flux sans stockage (`storage: "none"`) avec `allowDirectHumanIdInput: t
 - **HTTP `402` (`insufficient_credits`)**: Les crédits du propriétaire du projet ne couvrent pas la connexion.
 - **HTTP `403` (`human_id_login_not_configured`)**: Le projet n'a pas de source HumanID liée et active, ou la connexion HumanID est désactivée.
 - **HTTP `403` (`registration_not_completed`)**: L'inscription correspondante n'est pas terminée.
-- **HTTP `403` (`human_id_contact_not_verified`)**: L'inscription correspondante n'a ni e-mail ni téléphone confirmé par un code.
+- **HTTP `403` (`human_id_contact_not_verified`)**: L'inscription correspondante n'a ni e-mail ni téléphone que la personne a confirmé avec un code qui lui a été envoyé. Un code confirmé en mode démo, une valeur simplement collectée ou une valeur modifiée ensuite par votre équipe ne comptent pas.
 - **HTTP `429` (`human_id_check_limit_reached`)**: En mode par vérification, la personne a atteint 10 vérifications facturées en une heure.
 
 ---

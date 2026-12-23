@@ -91,7 +91,7 @@ Soumettez l'un des deux modes HumanID :
 
 ### Mode A : HumanID inscrit + selfie en direct
 
-Ouvre le HumanID stocké de la personne connectée avec un selfie en direct. La personne doit avoir une inscription terminée dans une source HumanID active et liée au projet du défi (un projet **SmartEnroll** avec HumanID activé, ou un projet **HumanAuthn**), avec le HumanID conservé dans le stockage géré par Verifik (`storage: "cloud"`). Sinon, la méthode répond `400` (`missing_human_id_proof`) :
+Ouvre le HumanID stocké de la personne connectée avec un selfie en direct. La personne doit avoir une inscription terminée dans une source HumanID active et liée au projet du défi (un projet **SmartEnroll** avec HumanID activé, si la connexion HumanID est activée dans le projet du défi, ou un projet **HumanAuthn**), avec le HumanID conservé dans le stockage géré par Verifik (`storage: "cloud"`). Sinon, la méthode répond `400` (`missing_human_id_proof`) :
 
 ```json
 {

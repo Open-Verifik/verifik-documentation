@@ -43,8 +43,13 @@ HumanID 登录是 SmartAccess 的人脸与活体检测方式。用户在注册�
 - 已发布。
 - 已开启 HumanID。
 - 在注册时要求填写邮箱或手机号，并通过邮件、短信或 WhatsApp 发送验证码。没有验证码就无法证明联系方式归本人所有，因此不能用来决定谁可以登录。
+- 未处于演示模式。演示模式接受固定的测试验证码，因此不能用来决定谁可以登录。
 
-在所选项目满足全部三个条件之前，设置无法继续。
+在所选项目满足以上所有条件之前，设置无法继续。
+
+:::caution
+关联 SmartEnroll 项目后，该项目新签发的 HumanID 只能通过 Verifik 登录打开。如果您通过 API 自行打开该项目的 HumanID，请不要在此关联。
+:::
 
 #### 通过 API 设置
 
@@ -68,10 +73,10 @@ HumanID 登录是 SmartAccess 的人脸与活体检测方式。用户在注册�
 | --- | --- |
 | `true` | HumanID 登录已开启。没有可用来源时，流程无法处于启用状态。 |
 | `false` | 即使已关联来源，HumanID 登录也处于关闭状态。 |
-| 未设置 | 关联了可用来源时，即可使用 HumanID 登录。 |
+| 未设置 | 已关联的 SmartEnroll 项目不算作来源。只有关联了 HumanAuthn 项目时，才能使用 HumanID 登录。 |
 
-- **HumanAuthn** 项目也可以作为来源（`flowType: "humanAuthn"`）。它必须处于启用状态、属于同一账户并拥有验证者密钥。
-- SmartEnroll 项目在关联时会自动获得验证者密钥。该密钥不会显示。
+- **HumanAuthn** 项目也可以作为来源（`flowType: "humanAuthn"`）。它必须处于启用状态、属于同一账户、拥有验证者密钥，并且未处于演示模式。
+- 在开启 HumanID 登录的情况下关联 SmartEnroll 项目时，该项目会自动获得验证者密钥。该密钥不会显示。
 - 保存时如果不包含 `security.linkedProjects`，已存储的关联会保留。
 - `loginSettings.allowDirectHumanIdInput` 是单独的设置。它决定用户能否以二维码图片或文本形式出示 HumanID，而不提供邮箱或手机号。
 
@@ -79,6 +84,7 @@ HumanID 登录是 SmartAccess 的人脸与活体检测方式。用户在注册�
 
 - **HTTP `400` (`human_id_source_required`)**: 流程处于启用状态且已开启 HumanID 登录，但没有关联可用来源。
 - **HTTP `400` (`human_id_source_contact_not_verified`)**: 关联的 SmartEnroll 项目在注册时没有向邮箱或手机号发送验证码。
+- **HTTP `400` (`human_id_source_demo_mode`)**: 关联的项目处于演示模式。请在该项目中关闭演示模式。
 
 ---
 

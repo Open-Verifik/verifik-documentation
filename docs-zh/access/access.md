@@ -190,7 +190,7 @@ Content-Type: application/json
 
 ## 4. 零知识 HumanID 登录（1:1 加密生物识别）
 
-当您的 SmartAccess 项目关联了有效的 HumanID 来源时，用户即可通过 1:1 生物识别证明解密完成登录，无需集中存储生物特征模板。来源可以是已开启 HumanID 的个人 **SmartEnroll** 项目，或 **HumanAuthn** 项目。请参阅[如何选择](/verifik-zh/access/console-setup-and-playground#human-id-source)。没有该来源或已关闭 HumanID 登录的项目，在 HumanID 登录端点上会返回 `403`（`human_id_login_not_configured`）。
+当您的 SmartAccess 项目关联了有效的 HumanID 来源时，用户即可通过 1:1 生物识别证明解密完成登录，无需集中存储生物特征模板。来源可以是已开启 HumanID 的个人 **SmartEnroll** 项目（需在您的 SmartAccess 项目中开启 **HumanID 登录**），或 **HumanAuthn** 项目。处于演示模式的项目不能作为来源。请参阅[如何选择](/verifik-zh/access/console-setup-and-playground#human-id-source)。没有该来源或已关闭 HumanID 登录的项目，在 HumanID 登录端点上会返回 `403`（`human_id_login_not_configured`）。
 
 ### 可选预认证会话引导
 
@@ -231,7 +231,7 @@ Content-Type: application/json
 - **HTTP `402` (`insufficient_credits`)**: 项目所有者的额度不足以支付此次登录。
 - **HTTP `403` (`human_id_login_not_configured`)**: 项目没有已关联且启用的 HumanID 来源，或 HumanID 登录已关闭。
 - **HTTP `403` (`registration_not_completed`)**: 匹配的注册记录尚未完成。
-- **HTTP `403` (`human_id_contact_not_verified`)**: 匹配的注册没有经验证码确认的邮箱或手机号。
+- **HTTP `403` (`human_id_contact_not_verified`)**: 匹配的注册没有由用户本人通过发送给其的验证码确认的邮箱或手机号。在演示模式下确认的验证码、仅收集而未验证的信息，以及之后由您的员工修改的信息均不算数。
 - **HTTP `429` (`human_id_check_limit_reached`)**: 在按次验证模式下，该用户一小时内已达到 10 次收费验证。
 
 ---

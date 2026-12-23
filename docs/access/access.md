@@ -190,7 +190,7 @@ Returns a short-lived liveness session `token` used in Step 2.
 
 ## 4. Zero-Knowledge HumanID Login (1:1 Cryptographic Biometrics)
 
-When your SmartAccess project has a linked, active HumanID source, users can sign in with 1:1 biometric proof decryption without central biometric template storage. The source is a **SmartEnroll** project for people with HumanID on, or a **HumanAuthn** project. See [how to choose it](/access/console-setup-and-playground#human-id-source). A project without one, or with HumanID sign-in switched off, answers `403` (`human_id_login_not_configured`) on the HumanID sign-in endpoints.
+When your SmartAccess project has a linked, active HumanID source, users can sign in with 1:1 biometric proof decryption without central biometric template storage. The source is a **SmartEnroll** project for people with HumanID on, which counts once **HumanID sign-in** is switched on in your SmartAccess project, or a **HumanAuthn** project. A project in demo mode can't be the source. See [how to choose it](/access/console-setup-and-playground#human-id-source). A project without one, or with HumanID sign-in switched off, answers `403` (`human_id_login_not_configured`) on the HumanID sign-in endpoints.
 
 ### Optional Pre-Auth Session Bootstrap
 
@@ -231,7 +231,7 @@ For zero-storage (`storage: "none"`) flows with `allowDirectHumanIdInput: true`,
 - **HTTP `402` (`insufficient_credits`)**: The project owner's credits do not cover the sign-in.
 - **HTTP `403` (`human_id_login_not_configured`)**: The project has no linked, active HumanID source, or HumanID sign-in is switched off.
 - **HTTP `403` (`registration_not_completed`)**: The matching registration is not completed.
-- **HTTP `403` (`human_id_contact_not_verified`)**: The matching registration has no email or phone that was confirmed with a code.
+- **HTTP `403` (`human_id_contact_not_verified`)**: The matching registration has no email or phone that the person confirmed with a code sent to them. A code confirmed in demo mode, a value that was only collected and a value your staff changed later don't count.
 - **HTTP `429` (`human_id_check_limit_reached`)**: In per check mode, the person reached 10 charged checks in an hour.
 
 ---
