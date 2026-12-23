@@ -22,13 +22,12 @@ Crear un nuevo proyecto SmartAccess solo requiere **Nombre del Proyecto** y paí
 
 ### Paso 1 — Cuadrícula Unificada de Métodos de Inicio de Sesión
 
-Activa cualquier combinación de factores de autenticación en una sola cuadrícula de la Etapa 1 antes de ajustar umbrales de vida (`livenessMinScore`, `compareMinScore`) y políticas MFA:
+Activa cualquier combinación de métodos de inicio de sesión en una sola cuadrícula de la Etapa 1 antes de definir las políticas de MFA:
 
 - **Phone OTP** (`SMS` / `WhatsApp`)
 - **Email OTP**
 - **Magic Links**
 - **Passkeys (FIDO2 / WebAuthn)**
-- **Biometric Liveness**
 - **HumanAuthn (Zero-Knowledge HumanID)** (`loginSettings.allowDirectHumanIdInput`) — integrado directamente en la cuadrícula principal de métodos de login y en la vista previa en vivo.
 
 ---

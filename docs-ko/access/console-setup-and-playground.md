@@ -22,7 +22,7 @@ slug: /access/console-setup-and-playground
 
 ### Step 1 — 통합 로그인 방식 그리드
 
-라이브니스 임계값(`livenessMinScore`, `compareMinScore`)과 MFA 정책을 조정하기 전에 단일 Stage 1 그리드에서 원하는 인증 수단 조합을 활성화할 수 있습니다.
+MFA 정책을 설정하기 전에 단일 Stage 1 그리드에서 원하는 로그인 방식 조합을 활성화할 수 있습니다.
 
 - **Phone OTP** (`SMS` / `WhatsApp`)
 - **Email OTP**

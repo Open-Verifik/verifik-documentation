@@ -22,7 +22,7 @@ Creating a new SmartAccess project requires only **Project Name** and allowed co
 
 ### Step 1 — Unified Login Methods Grid
 
-Enable any combination of authentication factors in a single Stage 1 grid before tuning liveness thresholds (`livenessMinScore`, `compareMinScore`) and MFA policies:
+Enable any combination of sign-in methods in a single Stage 1 grid before setting MFA policies:
 
 - **Phone OTP** (`SMS` / `WhatsApp`)
 - **Email OTP**

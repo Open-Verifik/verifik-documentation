@@ -22,7 +22,7 @@ Criar um novo projeto SmartAccess exige apenas **Nome do projeto** e países per
 
 ### Etapa 1 — Grade unificada de métodos de login
 
-Ative qualquer combinação de fatores de autenticação em uma única grade da Etapa 1 antes de ajustar limiares de prova de vida (`livenessMinScore`, `compareMinScore`) e políticas de MFA:
+Ative qualquer combinação de métodos de login em uma única grade da Etapa 1 antes de definir as políticas de MFA:
 
 - **OTP por telefone** (`SMS` / `WhatsApp`)
 - **OTP por e-mail**
