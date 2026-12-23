@@ -1,7 +1,7 @@
 ---
 id: access
 title: Access API
-description: Authentification programmatique sans mot de passe par OTP e-mail, OTP téléphone (SMS/WhatsApp), Passkeys, liens magiques, vivacité faciale, HumanID Zero-Knowledge, outils Console DX et SDKs npm officiels
+description: Authentification programmatique sans mot de passe par OTP e-mail, OTP téléphone (SMS/WhatsApp), Passkeys, liens magiques, HumanID Zero-Knowledge, outils Console DX et SDKs npm officiels
 slug: /access
 ---
 
@@ -158,6 +158,10 @@ Content-Type: application/json
 
 ## 3. Authentification biométrique par vivacité faciale
 
+:::caution Retiré
+La connexion par visage sans HumanID est retirée et remplacée par la [connexion avec HumanID](#human-id-login). La configuration de SmartAccess ne la propose plus : ne créez pas de nouvelles intégrations avec elle. L'API ne l'accepte encore que dans les projets où elle est activée. Dans les autres, la création de la session de vivacité répond `404` (`Project_not_found_or_featured_disabled`). Le facteur `face_liveness` de l'[authentification Step-Up](/verifik-fr/access/step-up-authentication) n'est pas concerné.
+:::
+
 La connexion par vivacité faciale effectue une détection passive de vivacité et une reconnaissance faciale 1:N sur les collections liées au projet.
 
 ### Étape 1 : Créer une session de vivacité
@@ -188,7 +192,7 @@ Renvoie un `token` de session de vivacité de courte durée utilisé à l'étape
 
 ---
 
-## 4. Connexion HumanID Zero-Knowledge (biométrie cryptographique 1:1)
+## 4. Connexion HumanID Zero-Knowledge (biométrie cryptographique 1:1) {#human-id-login}
 
 Lorsque votre projet SmartAccess a une source HumanID liée et active, les utilisateurs peuvent se connecter via un déchiffrement de preuve biométrique 1:1 sans stockage central de modèles biométriques. La source est un projet **SmartEnroll** pour les personnes avec HumanID activé, qui compte dès que **Connexion avec HumanID** est activée dans votre projet SmartAccess, ou un projet **HumanAuthn**. Un projet en mode démo ne peut pas être la source. Consultez [comment la choisir](/verifik-fr/access/console-setup-and-playground#human-id-source). Un projet sans cette source, ou dont la connexion HumanID est désactivée, répond `403` (`human_id_login_not_configured`) sur les endpoints de connexion HumanID.
 

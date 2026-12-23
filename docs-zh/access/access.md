@@ -1,7 +1,7 @@
 ---
 id: access
 title: Access API
-description: 通过邮件 OTP、手机 OTP（SMS/WhatsApp）、通行密钥、魔法链接、人脸活体检测、零知识 HumanID、控制台开发体验工具与官方 npm SDK 实现可编程无密码认证
+description: 通过邮件 OTP、手机 OTP（SMS/WhatsApp）、通行密钥、魔法链接、零知识 HumanID、控制台开发体验工具与官方 npm SDK 实现可编程无密码认证
 slug: /access
 ---
 
@@ -158,6 +158,10 @@ Content-Type: application/json
 
 ## 3. 生物识别人脸活体认证
 
+:::caution 已停用
+不使用 HumanID 的人脸登录已停用，由 [HumanID 登录](#human-id-login)取代。SmartAccess 设置中不再提供该方式，请勿在新的集成中使用。API 仅在已开启该方式的项目中继续接受它。在其他项目中，创建活体检测会话会返回 `404` (`Project_not_found_or_featured_disabled`)。[阶跃认证](/verifik-zh/access/step-up-authentication)中的 `face_liveness` 因素不受影响。
+:::
+
 人脸活体登录会在项目关联的人脸集合中执行被动活体检测与 1:N 人脸识别。
 
 ### 第 1 步：创建活体检测会话
@@ -188,7 +192,7 @@ Content-Type: application/json
 
 ---
 
-## 4. 零知识 HumanID 登录（1:1 加密生物识别）
+## 4. 零知识 HumanID 登录（1:1 加密生物识别） {#human-id-login}
 
 当您的 SmartAccess 项目关联了有效的 HumanID 来源时，用户即可通过 1:1 生物识别证明解密完成登录，无需集中存储生物特征模板。来源可以是已开启 HumanID 的个人 **SmartEnroll** 项目（需在您的 SmartAccess 项目中开启 **HumanID 登录**），或 **HumanAuthn** 项目。处于演示模式的项目不能作为来源。请参阅[如何选择](/verifik-zh/access/console-setup-and-playground#human-id-source)。没有该来源或已关闭 HumanID 登录的项目，在 HumanID 登录端点上会返回 `403`（`human_id_login_not_configured`）。
 

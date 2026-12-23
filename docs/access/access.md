@@ -1,7 +1,7 @@
 ---
 id: access
 title: Access API
-description: Programmatic passwordless authentication using Email OTP, Phone OTP (SMS/WhatsApp), Passkeys, Magic Links, Face Liveness, Zero-Knowledge HumanID, Console DX tools, and official npm SDKs
+description: Programmatic passwordless authentication using Email OTP, Phone OTP (SMS/WhatsApp), Passkeys, Magic Links, Zero-Knowledge HumanID, Console DX tools, and official npm SDKs
 slug: /access
 ---
 
@@ -158,6 +158,10 @@ Content-Type: application/json
 
 ## 3. Biometric Face Liveness Authentication
 
+:::caution Retired
+Face sign-in without a HumanID is retired and replaced by [HumanID sign-in](#human-id-login). SmartAccess setup no longer offers it, so don't build new integrations on it. The API still accepts it only in projects that have it switched on. In other projects, creating the liveness session answers `404` (`Project_not_found_or_featured_disabled`). The `face_liveness` factor in [Step-Up Authentication](/access/step-up-authentication) is not affected.
+:::
+
 Face Liveness login performs passive liveness detection and 1:N facial recognition across the project's linked collections.
 
 ### Step 1: Create Liveness Session
@@ -188,7 +192,7 @@ Returns a short-lived liveness session `token` used in Step 2.
 
 ---
 
-## 4. Zero-Knowledge HumanID Login (1:1 Cryptographic Biometrics)
+## 4. Zero-Knowledge HumanID Login (1:1 Cryptographic Biometrics) {#human-id-login}
 
 When your SmartAccess project has a linked, active HumanID source, users can sign in with 1:1 biometric proof decryption without central biometric template storage. The source is a **SmartEnroll** project for people with HumanID on, which counts once **HumanID sign-in** is switched on in your SmartAccess project, or a **HumanAuthn** project. A project in demo mode can't be the source. See [how to choose it](/access/console-setup-and-playground#human-id-source). A project without one, or with HumanID sign-in switched off, answers `403` (`human_id_login_not_configured`) on the HumanID sign-in endpoints.
 

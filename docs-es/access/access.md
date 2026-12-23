@@ -1,7 +1,7 @@
 ---
 id: acceso
 title: Access API
-description: Autenticación sin contraseñas programática con OTP de correo/teléfono, Passkeys, Magic Links, Prueba de Vida Facial, HumanID Zero-Knowledge, herramientas de consola y SDKs oficiales npm
+description: Autenticación sin contraseñas programática con OTP de correo/teléfono, Passkeys, Magic Links, HumanID Zero-Knowledge, herramientas de consola y SDKs oficiales npm
 slug: /acceso
 ---
 
@@ -158,6 +158,10 @@ Content-Type: application/json
 
 ## 3. Autenticación Biométrica por Prueba de Vida Facial
 
+:::caution Retirado
+El inicio de sesión con rostro sin HumanID está retirado y lo reemplaza el [inicio de sesión con HumanID](#human-id-login). La configuración de SmartAccess ya no lo ofrece, así que no crees integraciones nuevas con él. La API solo lo sigue aceptando en proyectos que lo tienen activado. En los demás, crear la sesión de prueba de vida responde `404` (`Project_not_found_or_featured_disabled`). El factor `face_liveness` de la [Autenticación Step-Up](/verifik-es/acceso/autenticacion-step-up) no cambia.
+:::
+
 El inicio de sesión con Face Liveness realiza detección de vida pasiva y reconocimiento facial 1:N en las colecciones vinculadas del proyecto.
 
 ### Paso 1: Crear Sesión de Prueba de Vida
@@ -188,7 +192,7 @@ Devuelve un `token` de sesión de vida corta para el Paso 2.
 
 ---
 
-## 4. Autenticación Zero-Knowledge HumanID (Biometría Criptográfica 1:1)
+## 4. Autenticación Zero-Knowledge HumanID (Biometría Criptográfica 1:1) {#human-id-login}
 
 Cuando tu proyecto de SmartAccess tiene vinculada una fuente de HumanID activa, los usuarios pueden iniciar sesión con descifrado de prueba biométrica 1:1 sin almacenamiento centralizado de plantillas biométricas. La fuente es un proyecto de **SmartEnroll** para personas con HumanID activado, que cuenta cuando **Inicio de sesión con HumanID** está activado en tu proyecto de SmartAccess, o un proyecto de **HumanAuthn**. Un proyecto en modo demo no puede ser la fuente. Consulta [cómo elegirla](/verifik-es/acceso/consola-configuracion-y-playground#human-id-source). Un proyecto sin esa fuente, o con el inicio de sesión con HumanID desactivado, responde `403` (`human_id_login_not_configured`) en los endpoints de inicio de sesión con HumanID.
 

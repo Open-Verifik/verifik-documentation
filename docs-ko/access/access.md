@@ -1,7 +1,7 @@
 ---
 id: access
 title: Access API
-description: 이메일 OTP, 전화번호 OTP(SMS/WhatsApp), 패스키, 매직 링크, 얼굴 라이브니스, 영지식 HumanID, 콘솔 DX 도구 및 공식 npm SDK를 활용한 프로그래밍 방식 비밀번호 없는 인증
+description: 이메일 OTP, 전화번호 OTP(SMS/WhatsApp), 패스키, 매직 링크, 영지식 HumanID, 콘솔 DX 도구 및 공식 npm SDK를 활용한 프로그래밍 방식 비밀번호 없는 인증
 slug: /access
 ---
 
@@ -158,6 +158,10 @@ Content-Type: application/json
 
 ## 3. 생체인식 얼굴 라이브니스 인증
 
+:::caution 지원 종료
+HumanID 없는 얼굴 로그인은 지원이 종료되었으며 [HumanID 로그인](#human-id-login)으로 대체되었습니다. SmartAccess 설정에서 더 이상 제공되지 않으므로 새 연동에 사용하지 마세요. API는 이 설정이 켜져 있는 프로젝트에서만 계속 허용합니다. 그 외 프로젝트에서는 라이브니스 세션을 생성할 때 `404` (`Project_not_found_or_featured_disabled`)을 반환합니다. [Step-Up 인증](/verifik-ko/access/step-up-authentication)의 `face_liveness` 요소에는 영향이 없습니다.
+:::
+
 얼굴 라이브니스 로그인은 패시브 라이브니스 탐지와 프로젝트에 연결된 컬렉션 전반에 걸친 1:N 얼굴 인식을 수행합니다.
 
 ### 1단계: 라이브니스 세션 생성
@@ -188,7 +192,7 @@ Content-Type: application/json
 
 ---
 
-## 4. 영지식 HumanID 로그인 (1:1 암호화 생체인식)
+## 4. 영지식 HumanID 로그인 (1:1 암호화 생체인식) {#human-id-login}
 
 SmartAccess 프로젝트에 활성 상태의 HumanID 소스가 연결되어 있으면, 중앙 생체인식 템플릿을 저장하지 않고 1:1 생체인식 증명 복호화를 통해 로그인할 수 있습니다. 소스는 HumanID가 켜진 개인용 **SmartEnroll** 프로젝트(SmartAccess 프로젝트에서 **HumanID 로그인**이 켜져 있을 때 인정됨) 또는 **HumanAuthn** 프로젝트입니다. 데모 모드인 프로젝트는 소스가 될 수 없습니다. [선택 방법](/verifik-ko/access/console-setup-and-playground#human-id-source)을 참고하세요. 소스가 없거나 HumanID 로그인이 꺼진 프로젝트는 HumanID 로그인 엔드포인트에서 `403`(`human_id_login_not_configured`)을 반환합니다.
 

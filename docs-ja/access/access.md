@@ -1,7 +1,7 @@
 ---
 id: access
 title: Access API
-description: メール OTP、電話 OTP（SMS/WhatsApp）、パスキー、マジックリンク、顔ライブネス、ゼロ知識 HumanID、コンソール DX ツール、公式 npm SDK によるプログラマブルなパスワードレス認証
+description: メール OTP、電話 OTP（SMS/WhatsApp）、パスキー、マジックリンク、ゼロ知識 HumanID、コンソール DX ツール、公式 npm SDK によるプログラマブルなパスワードレス認証
 slug: /access
 ---
 
@@ -158,6 +158,10 @@ Content-Type: application/json
 
 ## 3. 生体顔ライブネス認証
 
+:::caution 提供終了
+HumanID を使わない顔サインインは提供を終了し、[HumanID サインイン](#human-id-login)に置き換わりました。SmartAccess の設定では選べなくなったため、新しい連携には使用しないでください。API が受け付けるのは、この設定がオンのプロジェクトだけです。それ以外のプロジェクトでは、ライブネスセッションの作成時に `404` (`Project_not_found_or_featured_disabled`) を返します。[Step-Up 認証](/verifik-ja/access/step-up-authentication)の `face_liveness` 要素には影響しません。
+:::
+
 顔ライブネスログインは、パッシブライブネス検知とプロジェクトに紐づくコレクション全体での 1:N 顔認識を実行します。
 
 ### ステップ 1: ライブネスセッションの作成
@@ -188,7 +192,7 @@ Content-Type: application/json
 
 ---
 
-## 4. ゼロ知識 HumanID ログイン（1:1 暗号化生体認証）
+## 4. ゼロ知識 HumanID ログイン（1:1 暗号化生体認証） {#human-id-login}
 
 SmartAccess プロジェクトに有効な HumanID ソースがリンクされている場合、中央に生体テンプレートを保存せずに 1:1 の生体証明復号でサインインできます。ソースは、HumanID がオンの個人向け **SmartEnroll** プロジェクト（SmartAccess プロジェクトで **HumanID サインイン** がオンの場合に有効）、または **HumanAuthn** プロジェクトです。デモモードのプロジェクトはソースにできません。[選び方](/verifik-ja/access/console-setup-and-playground#human-id-source)を参照してください。ソースがないプロジェクトや、HumanID サインインがオフのプロジェクトでは、HumanID サインインのエンドポイントは `403`（`human_id_login_not_configured`）を返します。
 
