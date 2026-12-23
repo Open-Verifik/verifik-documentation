@@ -1,7 +1,7 @@
 ---
 id: access
 title: Access API
-description: 通过邮件 OTP、手机 OTP（SMS/WhatsApp）、通行密钥、魔法链接、人脸活体检测、零知识 HumanID、控制台开发体验工具与官方 npm SDK 实现可编程无密码认证
+description: 通过邮件 OTP、手机 OTP（SMS/WhatsApp）、通行密钥、魔法链接、零知识 HumanID、控制台开发体验工具与官方 npm SDK 实现可编程无密码认证
 slug: /access
 ---
 
@@ -23,7 +23,7 @@ Authorization: Bearer <your_token>
 
 ## 快速配置与控制台开发体验（Console DX）
 
-在 [ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects) 中不到 30 秒即可可视化完成项目配置（第 0 步无需强制填写 DPO、统一 **HumanAuthn** 登录开关、一键 `/smart-access-callback` 测试回调、**交互式阶跃认证演练场**及**登录记录检查器**）：
+在 [ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects) 中不到 30 秒即可可视化完成项目配置（第 0 步无需强制填写 DPO、统一 **HumanID** 登录开关、一键 `/smart-access-callback` 测试回调、**交互式阶跃认证演练场**及**登录记录检查器**）：
 
 - **[控制台配置向导与演练场](/verifik-zh/access/console-setup-and-playground/)** — 30 秒配置向导、测试回调、阶跃认证演练场与 `AppLogin` 记录检查器完整指南。
 - **创建项目（API）** — [创建项目](/verifik-zh/resources/projects/projects-create/)
@@ -158,6 +158,10 @@ Content-Type: application/json
 
 ## 3. 生物识别人脸活体认证
 
+:::caution 已停用
+不使用 HumanID 的人脸登录已停用，由 [HumanID 登录](#human-id-login)取代。SmartAccess 设置中不再提供该方式，请勿在新的集成中使用。API 仅在已开启该方式的项目中继续接受它。在其他项目中，创建活体检测会话会返回 `404` (`Project_not_found_or_featured_disabled`)。[阶跃认证](/verifik-zh/access/step-up-authentication)中的 `face_liveness` 因素不受影响。
+:::
+
 人脸活体登录会在项目关联的人脸集合中执行被动活体检测与 1:N 人脸识别。
 
 ### 第 1 步：创建活体检测会话
@@ -188,9 +192,9 @@ Content-Type: application/json
 
 ---
 
-## 4. 零知识 HumanID 登录（1:1 加密生物识别）
+## 4. 零知识 HumanID 登录（1:1 加密生物识别） {#human-id-login}
 
-当您的 SmartAccess 项目关联了有效的 **HumanAuthn** 项目作为 HumanID 来源时，用户即可通过 1:1 生物识别证明解密完成登录，无需集中存储生物特征模板。没有该来源的项目在 HumanID 登录端点上会返回 `403`（`human_id_login_not_configured`）。
+当您的 SmartAccess 项目关联了有效的 HumanID 来源时，用户即可通过 1:1 生物识别证明解密完成登录，无需集中存储生物特征模板。来源可以是已开启 HumanID 的个人 **SmartEnroll** 项目（需在您的 SmartAccess 项目中开启 **HumanID 登录**），或 **HumanAuthn** 项目。处于演示模式的项目不能作为来源。请参阅[如何选择](/verifik-zh/access/console-setup-and-playground#human-id-source)。没有该来源或已关闭 HumanID 登录的项目，在 HumanID 登录端点上会返回 `403`（`human_id_login_not_configured`）。
 
 ### 可选预认证会话引导
 
@@ -229,8 +233,9 @@ Content-Type: application/json
 
 - **HTTP `401` (`biometric_validation_failed`)**: 无法使用此自拍打开 HumanID，或未找到匹配的注册记录。不收费。
 - **HTTP `402` (`insufficient_credits`)**: 项目所有者的额度不足以支付此次登录。
-- **HTTP `403` (`human_id_login_not_configured`)**: 项目没有已关联且启用的 HumanID 来源。
+- **HTTP `403` (`human_id_login_not_configured`)**: 项目没有已关联且启用的 HumanID 来源，或 HumanID 登录已关闭。
 - **HTTP `403` (`registration_not_completed`)**: 匹配的注册记录尚未完成。
+- **HTTP `403` (`human_id_contact_not_verified`)**: 匹配的注册没有由用户本人通过发送给其的验证码确认的邮箱或手机号。在演示模式下确认的验证码、仅收集而未验证的信息，以及之后由您的员工修改的信息均不算数。
 - **HTTP `429` (`human_id_check_limit_reached`)**: 在按次验证模式下，该用户一小时内已达到 10 次收费验证。
 
 ---

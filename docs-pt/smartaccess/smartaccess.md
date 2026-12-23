@@ -114,7 +114,7 @@ Cada projeto guarda a escolha em `loginSettings.humanIdBilling`. Defina-o na eta
 ```json
 {
   "loginSettings": {
-    "allowDirectHumanIdInput": true,
+    "humanId": true,
     "humanIdBilling": "active_user"
   }
 }
@@ -155,7 +155,7 @@ Na etapa **Métodos de login**, você define como os usuários se autenticarão.
 
 * **Verificação por e-mail:** Ative ou desative o OTP por e-mail e personalize templates por idioma (textos, cores ou HTML customizado) com a identidade da sua marca.
 * **Verificação por telefone:** O SmartAccess oferece verificação por SMS e WhatsApp. Selecione SMS, WhatsApp ou ambos conforme seu público, com fallback automático de WhatsApp para SMS quando habilitado no projeto.
-* **HumanID Zero-Knowledge / HumanAuthn:** Ative **HumanAuthn (Zero-Knowledge HumanID)** diretamente na grade unificada de Métodos de Login (`loginSettings.allowDirectHumanIdInput`) ou vincule um projeto HumanAuthn para autenticar usuários com verificação facial criptográfica 1:1 sem armazenar templates biométricos centrais (compatível com modos `cloud`, `ipfs` ou QR/prova sem armazenamento `none`). O login com HumanID exige uma fonte de HumanID vinculada e ativa no projeto.
+* **Login com HumanID:** As pessoas entram com uma selfie e o HumanID, em uma verificação 1:1 sem armazenamento central de templates biométricos. Ative **Login com HumanID** nos métodos de login (`loginSettings.humanId`) e escolha o projeto do SmartEnroll que cadastra suas pessoas e emite os HumanID delas. Esse projeto deve estar publicado, ter o HumanID ativado, enviar um código a um e-mail ou a um telefone no cadastro e não estar em modo demo. Veja [os passos de configuração](/verifik-pt/access/console-setup-and-playground#human-id-source).
 * **Cobrança do HumanID:** Quando o HumanID está ativado, escolha **Por usuário ativo** (recomendado e pré-selecionado) ou **Por verificação**. A escolha é salva em `loginSettings.humanIdBilling`. Consulte [Preços](#pricing) para comparar os dois modos.
 * **Projetos SmartEnroll KYC/KYB vinculados:** Resolva identidades diretamente a partir de cadastros ou verificações empresariais concluídas em projetos SmartEnroll vinculados.
 

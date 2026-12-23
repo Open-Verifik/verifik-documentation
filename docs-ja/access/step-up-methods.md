@@ -91,7 +91,7 @@ Content-Type: application/json
 
 ### モード A: 登録済み HumanID + ライブセルフィー
 
-サインイン中の本人の保存済み HumanID を、ライブセルフィーで開きます。本人は、チャレンジのプロジェクトにリンクされた有効な **HumanAuthn** プロジェクトで登録を完了しており、HumanID が Verifik の管理ストレージ（`storage: "cloud"`）に保存されている必要があります。それ以外の場合は `400`（`missing_human_id_proof`）を返します。
+サインイン中の本人の保存済み HumanID を、ライブセルフィーで開きます。本人は、チャレンジのプロジェクトにリンクされた有効な HumanID ソース（チャレンジのプロジェクトで HumanID サインインがオンの場合は HumanID がオンの **SmartEnroll** プロジェクト、または **HumanAuthn** プロジェクト）で登録を完了しており、HumanID が Verifik の管理ストレージ（`storage: "cloud"`）に保存されている必要があります。それ以外の場合は `400`（`missing_human_id_proof`）を返します。
 
 ```json
 {
@@ -179,7 +179,7 @@ https://access.verifik.co/step-up/<CHALLENGE_ID>?token=<END_USER_JWT>
 | --- | --- | --- |
 | `400` | `invalid_return_url` | `returnUrl` が HTTPS（または localhost）でない、あるいはオリジンが `redirectUrl` / `oauth.redirectUris` に含まれない |
 | `400` | `missing_face_image` / `invalid_face_image` | `face_liveness` または `human_id` 用の Base64 セルフィーの欠落または不正な形式 |
-| `400` | `missing_human_id_proof` | リンクされた有効な HumanAuthn プロジェクトに本人の保存済み HumanID がなく、`biometricValidationId` も提供されていない |
+| `400` | `missing_human_id_proof` | リンクされた有効な HumanID ソースに本人の保存済み HumanID がなく、`biometricValidationId` も提供されていない |
 | `401` | `end_user_session_required` / `session_invalid` | エンドユーザー `AuthSession` JWT の欠落、期限切れ、または失効 |
 | `403` | `step_up_subject_mismatch` / `step_up_tenant_mismatch` | 呼び出し元ユーザーまたは証明レコードが別の `AuthUser`、プロジェクト、またはクライアントに属している |
 | `403` | `step_up_method_not_allowed` | 送信された `method` がチャレンジの `allowedMethods` に含まれていない |

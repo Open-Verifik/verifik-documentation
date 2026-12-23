@@ -1,7 +1,7 @@
 ---
 id: console-setup-and-playground
 title: コンソール設定ウィザード & プレイグラウンド
-description: 任意の DPO 項目、統合 HumanAuthn トグル、ワンクリックテストコールバック、インタラクティブ Step-Up プレイグラウンド、拡張ログイン履歴インスペクタにより 30 秒以内で SmartAccess プロジェクトを開始できます
+description: 任意の DPO 項目、統合 HumanID トグル、ワンクリックテストコールバック、インタラクティブ Step-Up プレイグラウンド、拡張ログイン履歴インスペクタにより 30 秒以内で SmartAccess プロジェクトを開始できます
 slug: /access/console-setup-and-playground
 ---
 
@@ -28,7 +28,63 @@ MFA ポリシーを設定する前に、単一の Stage 1 グリッド上で任�
 - **Email OTP**
 - **Magic Links**
 - **Passkeys (FIDO2 / WebAuthn)**
-- **HumanAuthn (Zero-Knowledge HumanID)**（`loginSettings.allowDirectHumanIdInput`） — プライマリログイン方式グリッドおよびライブ Sign-In プレビューに直接統合されています。
+- **HumanID サインイン**（`loginSettings.humanId`）: 顔認証・生体検知の方法です。HumanID を発行するプロジェクトが必要です。[HumanID の発行元を選ぶ](#human-id-source)を参照してください。
+
+### HumanID サインイン: HumanID の発行元を選ぶ {#human-id-source}
+
+HumanID サインインは、SmartAccess の顔認証・生体検知の方法です。HumanID は登録時に発行されるため、SmartAccess プロジェクトには、利用者を登録するプロジェクトを指定する必要があります。
+
+1. ログイン方式で **HumanID サインイン** をオンにします。
+2. **HumanID の発行元** で、利用者を登録する SmartEnroll プロジェクトを選びます。そのプロジェクトの HumanID だけがサインインできます。
+3. SmartEnroll プロジェクトがまだない場合は、**SmartEnroll プロジェクトを作成** を選びます。新しいタブで開きます。作成後に戻り、**一覧を更新** を選びます。
+
+SmartEnroll プロジェクトは企業向けではなく個人向けで、次の条件を満たす必要があります。
+
+- 公開中であること。
+- HumanID がオンであること。
+- 登録時にメールアドレスまたは電話番号を求め、メール、SMS、または WhatsApp でコードを送信すること。コードがないと連絡先が本人のものか確認できず、サインインの判定に使えません。
+- デモモードではないこと。デモモードでは固定のテストコードが通るため、サインインの判定に使えません。
+
+選んだプロジェクトがこれらの条件をすべて満たすまで、設定は先に進みません。
+
+:::caution
+SmartEnroll プロジェクトをリンクすると、そのプロジェクトで新しく発行される HumanID は Verifik のサインインでのみ開けるようになります。そのプロジェクトの HumanID を API でご自身で開いている場合は、ここでリンクしないでください。
+:::
+
+#### API で設定する
+
+SmartAccess プロジェクトのフローに、設定とリンクを保存します。
+
+```json
+{
+  "loginSettings": {
+    "humanId": true,
+    "humanIdBilling": "active_user"
+  },
+  "security": {
+    "linkedProjects": [
+      { "project": "YOUR_SMARTENROLL_PROJECT_ID", "flowType": "onboarding", "target": "personal" }
+    ]
+  }
+}
+```
+
+| `loginSettings.humanId` | 意味 |
+| --- | --- |
+| `true` | HumanID サインインはオンです。利用可能なソースがないと、フローを有効にできません。 |
+| `false` | ソースがリンクされていても、HumanID サインインはオフです。 |
+| 未設定 | リンクされた SmartEnroll プロジェクトはソースになりません。HumanID サインインは、リンクされた HumanAuthn プロジェクトでのみ使用できます。 |
+
+- **HumanAuthn** プロジェクトもソースにできます（`flowType: "humanAuthn"`）。有効で、同じアカウントに属し、検証者キーを持ち、デモモードではない必要があります。
+- SmartEnroll プロジェクトの検証者キーは、HumanID サインインをオンにしてリンクすると自動で作成されます。キーが表示されることはありません。
+- `security.linkedProjects` を含めずに保存した場合、保存済みのリンクは維持されます。
+- `loginSettings.allowDirectHumanIdInput` は別の設定です。メールアドレスや電話番号の代わりに、HumanID を QR 画像またはテキストで提示できるかどうかを決めます。
+
+フローの保存時に、次のエラーが返ることがあります。
+
+- **HTTP `400` (`human_id_source_required`)**: HumanID サインインがオンの有効なフローに、利用可能なソースがリンクされていません。
+- **HTTP `400` (`human_id_source_contact_not_verified`)**: リンクされた SmartEnroll プロジェクトが、登録時にメールアドレスまたは電話番号へコードを送信していません。
+- **HTTP `400` (`human_id_source_demo_mode`)**: リンクされたプロジェクトがデモモードです。そのプロジェクトのデモモードをオフにしてください。
 
 ---
 

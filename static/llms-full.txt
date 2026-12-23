@@ -1468,7 +1468,7 @@ SmartAccess supports multiple methods of passwordless authentication to enhance 
 * **FIDO2 / WebAuthn Passkeys:** Hardware-backed Face ID, Touch ID, Windows Hello, and security key authentication (`acr: "aal2"`).
 * **Real Magic Links:** Single-use cryptographic email sign-in links with optional same-browser cookie binding and configurable TTL.
 * **RFC 6238 TOTP Authenticator MFA:** Optional or required authenticator-app second factor (Google Authenticator, 1Password, Authy) with 10 single-use recovery codes and operator MFA reset.
-* **Biometric Authentication:** By combining facial recognition (FR) and liveness detection (LD), users can safely verify their identity and give proof of humanity.
+* **HumanID:** Users prove they are a real, verified person with a live selfie that is matched 1:1 against their own HumanID, with no central store of biometric templates. HumanID is the liveness and biometric option in SmartAccess.
 
 ### Standards-Based Auth Engine & Developer Guides
 
@@ -1484,7 +1484,7 @@ SmartAccess includes a full standards-based identity layer and modular SDKs out 
 
 ### 2. Flexible Configuration
 
-SmartAccess allows businesses to configure the authentication process to their specific needs. Configure the minimum liveness and search scores for biometric verification, choose between fast or accurate search options, and prompt end users to enroll in **Biometric Authentication** for a smoother experience.
+SmartAccess allows businesses to configure the authentication process to their specific needs. Choose which sign-in methods to offer, and add **HumanID** when you need biometric proof that a real person is signing in.
 
 ### 3. Database Integration
 
@@ -1504,6 +1504,78 @@ SmartAccess includes a simple yet effective team management system, allowing pro
 ### 6. Real-time Preview
 
 Businesses can preview how their authentication process will look to end-users before finalizing the setup, ensuring that all configurations and customizations meet their expectations.
+
+## Pricing {#pricing}
+
+**The first 50,000 people who sign in each month are free, on every plan and on Pay-as-you-go.** Passkey and magic link sign-ins have no per-sign-in fee. Email, SMS and WhatsApp codes are paid from your credits. Add **HumanID** when you need proof that a real, verified person is signing in, and choose how you pay for it: per active user or per check.
+
+| Plan | Free people / month | Each person above 50,000 | HumanID per active user / month | HumanID per check | HumanID discount |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Pay-as-you-go** | 50,000 | `$0.02` | `$0.20` | `$0.10` | — |
+| **SmartBasic** | 50,000 | `$0.015` (25% off) | `$0.19` | `$0.095` | 5% off |
+| **SmartPlus** | 50,000 | `$0.012` (40% off) | `$0.17` | `$0.085` | 15% off |
+| **SmartBusiness** | 50,000 | `$0.009` (55% off) | `$0.15` | `$0.075` | 25% off |
+| **SmartEnterprise** | 50,000 | `$0.005` (75% off) | `$0.14` | `$0.07` | 30% off |
+
+Each paid plan's monthly fee also comes back as credits that you can spend on any Verifik product. See [Plans & Pricing](/plans-and-pricing#smartaccess-pricing) for the plan fees.
+
+### What counts as a person
+
+* A person is counted **once per project per calendar month (UTC)**, however many times they sign in and whichever method they use (email, phone, magic link or passkey).
+* The 50,000 free people apply to your whole account each month. Above that, the rate for each extra person is your plan's rate, and the usage page shows the estimated amount.
+* People who sign in with HumanID do not count toward the 50,000. They are billed through HumanID only.
+* Sandbox sign-ins are never counted.
+
+### HumanID: per active user or per check
+
+| Billing mode | What you pay | Best when |
+| --- | --- | --- |
+| **Per active user** (recommended, default) | One charge per person per calendar month, with unlimited HumanID sign-ins that month. `$0.20` on Pay-as-you-go, down to `$0.14` on SmartEnterprise. | People sign in with HumanID three or more times a month |
+| **Per check** | One charge for each successful HumanID sign-in. `$0.10` on Pay-as-you-go, down to `$0.07` on SmartEnterprise. | People sign in with HumanID once a month or less |
+
+An active user always costs exactly the same as two checks. Two sign-ins in a month cost the same either way, and **from the third sign-in, per active user is cheaper on every plan**.
+
+| HumanID sign-ins per person in a month | Per active user | Per check |
+| ---: | ---: | ---: |
+| 1 | `$0.20` | `$0.10` |
+| 2 | `$0.20` | `$0.20` |
+| 3 | `$0.20` | `$0.30` |
+| 8 | `$0.20` | `$0.80` |
+
+*Pay-as-you-go prices. The same ratio holds on every plan.*
+
+> **TIP: Example**
+1,000 people who each sign in with HumanID 8 times a month cost **$200** per active user or **$800** per check on Pay-as-you-go. On SmartBusiness the same month costs **$150** per active user.
+
+### Choosing the billing mode (`humanIdBilling`)
+
+Each project stores its choice in `loginSettings.humanIdBilling`. Set it in the **Login Methods** step of the project setup, next to the HumanID method.
+
+| Value | Meaning |
+| --- | --- |
+| `"active_user"` | Default. One charge per person per calendar month. |
+| `"per_check"` | One charge for each successful HumanID sign-in. |
+
+```json
+{
+  "loginSettings": {
+    "humanId": true,
+    "humanIdBilling": "active_user"
+  }
+}
+```
+
+### Billing rules
+
+* An active user is one HumanID. A person with two HumanIDs counts as two active users.
+* HumanID sign-ins are paid from the credits of the account that owns the project.
+* Months follow the UTC calendar. An active user is charged at their first HumanID sign-in of the month and again only at their first HumanID sign-in of a later month.
+* A person already billed as a HumanID active user through the HumanID API in the same month is not billed a second time.
+* Sandbox and demo sign-ins are never charged.
+* Only a successful HumanID sign-in is charged. A failed check, including a face that does not match, is never charged.
+* In per check mode, at most 10 checks per person are charged in an hour. After that the sign-in returns `429 human_id_check_limit_reached`.
+* A person already paid as an active user that month is not charged per check.
+* If the account's credits cannot cover a HumanID sign-in, the request returns `402 insufficient_credits`. In per active user mode, a person already paid for that month can still sign in. Paid plans can go up to `$2` below zero, and Pay-as-you-go cannot. Passkey and magic link sign-ins are not charged and keep working. Email, SMS and WhatsApp codes also need credits.
 
 ## Getting Started
 
@@ -1528,21 +1600,9 @@ The **Login Methods** step is where you define how your users will authenticate 
 
 * **Email Verification:** Enable or disable email OTP authentication and customize per-language OTP email templates (copy, colors, or custom HTML) to match your brand.
 * **Phone Verification:** SmartAccess supports phone-based verification via SMS and WhatsApp. Choose SMS, WhatsApp, or both depending on your user base, with automatic WhatsApp-to-SMS fallback when enabled on your project.
-* **Zero-Knowledge HumanID / HumanAuthn:** Enable **HumanAuthn (Zero-Knowledge HumanID)** directly from the unified Login Methods grid (`loginSettings.allowDirectHumanIdInput`) or link a HumanAuthn project to authenticate users via 1:1 cryptographic face verification without storing central biometric templates (supports `cloud`, `ipfs`, or zero-storage `none` QR/proof modes).
-* **Biometric Step-Up:** Enable `requireBiometricStepUp` to require a live facial liveness verification after Email or Phone OTP before a full session is unlocked.
+* **HumanID sign-in:** People sign in with a selfie and their HumanID, checked 1:1 without a central store of biometric templates. Switch on **HumanID sign-in** in the login methods (`loginSettings.humanId`) and choose the SmartEnroll project that enrolls your people and issues their HumanIDs. That project must be live, have HumanID on, send a code to an email or a phone at sign-up and not be in demo mode. See [the setup steps](/access/console-setup-and-playground#human-id-source).
+* **HumanID billing:** When HumanID is on, choose **Per active user** (recommended and preselected) or **Per check**. The choice is saved as `loginSettings.humanIdBilling`. See [Pricing](#pricing) to compare the two.
 * **Linked SmartEnroll KYC/KYB Projects:** Resolve identities directly against completed SmartEnroll onboarding or business registrations across linked projects.
-
-#### Biometric Authentication
-
-![Biometric Authentication](/img/smartaccess/biometric-authentication.png)
-
-* **Biometric Authentication:** The platform's biometric capabilities allow users to log in using facial recognition. You have significant control over how this process works:
-  * **Liveness Score:** Customize the threshold for liveness detection. This score determines how stringent the system is in verifying that the biometric input is from a live person, not a static image or video.
-  * **Search Score:** This score sets the accuracy in search criteria (1:N) of facial recognition. A higher score means higher security, stricter matching criteria, and demands a higher resemblance to the user in order to gain access. The recommended score for optimal performance is 85%.
-
-![Biometric Scores Configuration](/img/smartaccess/biometric-scores.png)
-
-SmartAccess also includes an option to **Recommend Face Registration** every time a user accesses the project without prior biometric registration. This ensures that users are consistently encouraged to enroll in the most secure authentication method available.
 
 ### 3. Connect to Your Database
 
@@ -1614,7 +1674,7 @@ This final step emphasizes the ease of use and flexibility that SmartAccess offe
 
 # Console Setup Wizard & Playground
 
-> Launch a SmartAccess project in under 30 seconds with optional DPO fields, unified HumanAuthn toggle, One-Click Test Callback, Interactive Step-Up Playground, and expanded Login Records Inspector
+> Launch a SmartAccess project in under 30 seconds with optional DPO fields, unified HumanID toggle, One-Click Test Callback, Interactive Step-Up Playground, and expanded Login Records Inspector
 > Canonical docs: https://docs.verifik.co/access/console-setup-and-playground/
 
 The [Verifik SmartAccess Console](https://ai.verifik.co/smart-access/projects) streamlines initial configuration, interactive Step-Up testing, and authentication audit inspection so developers can go from zero to live testing in under 30 seconds.
@@ -1632,14 +1692,68 @@ Creating a new SmartAccess project requires only **Project Name** and allowed co
 
 ### Step 1 — Unified Login Methods Grid
 
-Enable any combination of authentication factors in a single Stage 1 grid before tuning liveness thresholds (`livenessMinScore`, `compareMinScore`) and MFA policies:
+Enable any combination of sign-in methods in a single Stage 1 grid before setting MFA policies:
 
 - **Phone OTP** (`SMS` / `WhatsApp`)
 - **Email OTP**
 - **Magic Links**
 - **Passkeys (FIDO2 / WebAuthn)**
-- **Biometric Liveness**
-- **HumanAuthn (Zero-Knowledge HumanID)** (`loginSettings.allowDirectHumanIdInput`) — integrated directly into the primary login method grid and live Sign-In Preview.
+- **HumanID sign-in** (`loginSettings.humanId`): the face and liveness option. It needs a project that issues the HumanIDs. See [choose where the HumanIDs come from](#human-id-source).
+
+### HumanID sign-in: choose where the HumanIDs come from {#human-id-source}
+
+HumanID sign-in is the face and liveness option for SmartAccess. People get their HumanID when they enroll, so your SmartAccess project needs to know which project enrolls them.
+
+1. In the login methods, switch on **HumanID sign-in**.
+2. Under **Where the HumanIDs come from**, choose the SmartEnroll project that enrolls your people. Only HumanIDs from that project can sign in.
+3. If you have no SmartEnroll project yet, select **Create a SmartEnroll project**. It opens in a new tab. Come back and select **Refresh list**.
+
+The SmartEnroll project must be for people, not businesses, and it must:
+
+- Be live.
+- Have HumanID on.
+- Ask for an email or a phone at sign-up and send a code to it by email, SMS or WhatsApp. Without a code nobody proves the contact is theirs, so it can't decide who signs in.
+- Not be in demo mode. Demo mode accepts a fixed test code, so it can't decide who signs in.
+
+Setup doesn't continue until the project you chose meets all of these.
+
+> **CAUTION**
+Once you link a SmartEnroll project, new HumanIDs from it can only be opened through Verifik sign-in. If you open that project's HumanIDs yourself through the API, don't link it here.
+
+#### Set it through the API
+
+Save the switch and the link on the SmartAccess project flow:
+
+```json
+{
+  "loginSettings": {
+    "humanId": true,
+    "humanIdBilling": "active_user"
+  },
+  "security": {
+    "linkedProjects": [
+      { "project": "YOUR_SMARTENROLL_PROJECT_ID", "flowType": "onboarding", "target": "personal" }
+    ]
+  }
+}
+```
+
+| `loginSettings.humanId` | Meaning |
+| --- | --- |
+| `true` | HumanID sign-in is on. The flow can't be active without a usable source. |
+| `false` | HumanID sign-in is off, even if a source is linked. |
+| Not set | A linked SmartEnroll project doesn't count as a source. HumanID sign-in works only with a linked HumanAuthn project. |
+
+- A **HumanAuthn** project can also be the source (`flowType: "humanAuthn"`). It must be active, belong to the same account, have a verifier key and not be in demo mode.
+- A SmartEnroll project gets its verifier key automatically when you link it with HumanID sign-in on. The key is never shown.
+- A save that leaves out `security.linkedProjects` keeps the links already stored.
+- `loginSettings.allowDirectHumanIdInput` is a separate setting. It decides if people can present their HumanID as a QR image or text instead of giving an email or a phone.
+
+Saving the flow can answer:
+
+- **HTTP `400` (`human_id_source_required`)**: The flow is active with HumanID sign-in on, and no usable source is linked.
+- **HTTP `400` (`human_id_source_contact_not_verified`)**: The linked SmartEnroll project doesn't send a code to an email or a phone at sign-up.
+- **HTTP `400` (`human_id_source_demo_mode`)**: The linked project is in demo mode. Turn demo mode off in that project.
 
 ---
 
@@ -2196,7 +2310,7 @@ Submit either of the two HumanID modes:
 
 ### Mode A: Enrolled HumanID + Live Selfie
 
-Opens the HumanID stored for the signed-in person with a live selfie. The person needs a completed registration in a **HumanAuthn** project that is linked to the challenge project and active, with the HumanID kept in Verifik managed storage (`storage: "cloud"`). Otherwise the method answers `400` (`missing_human_id_proof`):
+Opens the HumanID stored for the signed-in person with a live selfie. The person needs a completed registration in a HumanID source that is linked to the challenge project and active (a **SmartEnroll** project with HumanID on, if the challenge project has HumanID sign-in on, or a **HumanAuthn** project), with the HumanID kept in Verifik managed storage (`storage: "cloud"`). Otherwise the method answers `400` (`missing_human_id_proof`):
 
 ```json
 {
@@ -2284,7 +2398,7 @@ https://access.verifik.co/step-up/<CHALLENGE_ID>?token=<END_USER_JWT>
 | --- | --- | --- |
 | `400` | `invalid_return_url` | `returnUrl` is not HTTPS (or localhost) or its origin is not in `redirectUrl` / `oauth.redirectUris` |
 | `400` | `missing_face_image` / `invalid_face_image` | Missing or malformed base64 selfie for `face_liveness` or `human_id` |
-| `400` | `missing_human_id_proof` | No stored HumanID for this person in a linked, active HumanAuthn project, and no `biometricValidationId` provided |
+| `400` | `missing_human_id_proof` | No stored HumanID for this person in a linked, active HumanID source, and no `biometricValidationId` provided |
 | `401` | `end_user_session_required` / `session_invalid` | Missing, expired, or revoked end-user `AuthSession` JWT |
 | `403` | `step_up_subject_mismatch` / `step_up_tenant_mismatch` | Caller user or proof record belongs to a different `AuthUser`, project, or client |
 | `403` | `step_up_method_not_allowed` | Submitted `method` is not in the challenge's `allowedMethods` |

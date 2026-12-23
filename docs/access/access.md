@@ -1,7 +1,7 @@
 ---
 id: access
 title: Access API
-description: Programmatic passwordless authentication using Email OTP, Phone OTP (SMS/WhatsApp), Passkeys, Magic Links, Face Liveness, Zero-Knowledge HumanID, Console DX tools, and official npm SDKs
+description: Programmatic passwordless authentication using Email OTP, Phone OTP (SMS/WhatsApp), Passkeys, Magic Links, Zero-Knowledge HumanID, Console DX tools, and official npm SDKs
 slug: /access
 ---
 
@@ -23,7 +23,7 @@ Authorization: Bearer <your_token>
 
 ## Quick Start Setup & Console DX
 
-Configure your project visually in [ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects) in under 30 seconds (no mandatory DPO on Step 0, unified **HumanAuthn** login toggle, one-click `/smart-access-callback` Test Callback, **Interactive Step-Up Playground**, and **Login Records Inspector**):
+Configure your project visually in [ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects) in under 30 seconds (no mandatory DPO on Step 0, unified **HumanID** login toggle, one-click `/smart-access-callback` Test Callback, **Interactive Step-Up Playground**, and **Login Records Inspector**):
 
 - **[Console Setup Wizard & Playground](/access/console-setup-and-playground)** — Walkthrough of the 30-second setup wizard, test callback, Step-Up Playground, and `AppLogin` record inspector.
 - **Create a Project (API)** — [Create Project](/resources/projects/projects-create)
@@ -158,6 +158,10 @@ Content-Type: application/json
 
 ## 3. Biometric Face Liveness Authentication
 
+:::caution Retired
+Face sign-in without a HumanID is retired and replaced by [HumanID sign-in](#human-id-login). SmartAccess setup no longer offers it, so don't build new integrations on it. The API still accepts it only in projects that have it switched on. In other projects, creating the liveness session answers `404` (`Project_not_found_or_featured_disabled`). The `face_liveness` factor in [Step-Up Authentication](/access/step-up-authentication) is not affected.
+:::
+
 Face Liveness login performs passive liveness detection and 1:N facial recognition across the project's linked collections.
 
 ### Step 1: Create Liveness Session
@@ -188,9 +192,9 @@ Returns a short-lived liveness session `token` used in Step 2.
 
 ---
 
-## 4. Zero-Knowledge HumanID Login (1:1 Cryptographic Biometrics)
+## 4. Zero-Knowledge HumanID Login (1:1 Cryptographic Biometrics) {#human-id-login}
 
-When your SmartAccess project has a linked, active **HumanAuthn** project as its HumanID source, users can sign in with 1:1 biometric proof decryption without central biometric template storage. A project without one answers `403` (`human_id_login_not_configured`) on the HumanID sign-in endpoints.
+When your SmartAccess project has a linked, active HumanID source, users can sign in with 1:1 biometric proof decryption without central biometric template storage. The source is a **SmartEnroll** project for people with HumanID on, which counts once **HumanID sign-in** is switched on in your SmartAccess project, or a **HumanAuthn** project. A project in demo mode can't be the source. See [how to choose it](/access/console-setup-and-playground#human-id-source). A project without one, or with HumanID sign-in switched off, answers `403` (`human_id_login_not_configured`) on the HumanID sign-in endpoints.
 
 ### Optional Pre-Auth Session Bootstrap
 
@@ -229,8 +233,9 @@ For zero-storage (`storage: "none"`) flows with `allowDirectHumanIdInput: true`,
 
 - **HTTP `401` (`biometric_validation_failed`)**: The HumanID could not be opened with this selfie, or no matching registration was found. Not charged.
 - **HTTP `402` (`insufficient_credits`)**: The project owner's credits do not cover the sign-in.
-- **HTTP `403` (`human_id_login_not_configured`)**: The project has no linked, active HumanID source.
+- **HTTP `403` (`human_id_login_not_configured`)**: The project has no linked, active HumanID source, or HumanID sign-in is switched off.
 - **HTTP `403` (`registration_not_completed`)**: The matching registration is not completed.
+- **HTTP `403` (`human_id_contact_not_verified`)**: The matching registration has no email or phone that the person confirmed with a code sent to them. A code confirmed in demo mode, a value that was only collected and a value your staff changed later don't count.
 - **HTTP `429` (`human_id_check_limit_reached`)**: In per check mode, the person reached 10 charged checks in an hour.
 
 ---

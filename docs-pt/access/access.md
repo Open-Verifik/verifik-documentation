@@ -1,7 +1,7 @@
 ---
 id: access
 title: Access API
-description: Autenticação programática sem senha com OTP por e-mail, OTP por telefone (SMS/WhatsApp), Passkeys, Magic Links, Prova de Vida Facial, HumanID Zero-Knowledge, ferramentas de DX no Console e SDKs npm oficiais
+description: Autenticação programática sem senha com OTP por e-mail, OTP por telefone (SMS/WhatsApp), Passkeys, Magic Links, HumanID Zero-Knowledge, ferramentas de DX no Console e SDKs npm oficiais
 slug: /access
 ---
 
@@ -23,7 +23,7 @@ Authorization: Bearer <your_token>
 
 ## Configuração rápida e DX no Console
 
-Configure seu projeto visualmente em [ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects) em menos de 30 segundos (sem DPO obrigatório na Etapa 0, alternância unificada de login **HumanAuthn**, Test Callback em um clique para `/smart-access-callback`, **Playground Interativo de Step-Up** e **Inspetor de Registros de Login**):
+Configure seu projeto visualmente em [ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects) em menos de 30 segundos (sem DPO obrigatório na Etapa 0, alternância unificada de login **HumanID**, Test Callback em um clique para `/smart-access-callback`, **Playground Interativo de Step-Up** e **Inspetor de Registros de Login**):
 
 - **[Assistente de configuração no Console e Playground](/verifik-pt/access/console-setup-and-playground/)** — Passo a passo do assistente de 30 segundos, Test Callback, Playground de Step-Up e inspetor de registros `AppLogin`.
 - **Criar um projeto (API)** — [Criar projeto](/verifik-pt/resources/projects/projects-create/)
@@ -158,6 +158,10 @@ Content-Type: application/json
 
 ## 3. Autenticação biométrica com prova de vida facial
 
+:::caution Descontinuado
+O login com rosto sem HumanID foi descontinuado e substituído pelo [login com HumanID](#human-id-login). A configuração do SmartAccess não o oferece mais, então não crie novas integrações com ele. A API só continua aceitando esse login em projetos que o têm ativado. Nos demais, criar a sessão de prova de vida responde `404` (`Project_not_found_or_featured_disabled`). O fator `face_liveness` da [autenticação Step-Up](/verifik-pt/access/step-up-authentication) não é afetado.
+:::
+
 O login com Face Liveness executa detecção passiva de prova de vida e reconhecimento facial 1:N nas coleções vinculadas ao projeto.
 
 ### Etapa 1: Criar sessão de prova de vida
@@ -188,9 +192,9 @@ Retorna um `token` de sessão de prova de vida de curta duração usado na Etapa
 
 ---
 
-## 4. Login HumanID Zero-Knowledge (biometria criptográfica 1:1)
+## 4. Login HumanID Zero-Knowledge (biometria criptográfica 1:1) {#human-id-login}
 
-Quando o seu projeto do SmartAccess tem um projeto **HumanAuthn** ativo vinculado como fonte de HumanID, os usuários podem entrar com descriptografia de prova biométrica 1:1 sem armazenamento central de templates biométricos. Um projeto sem essa fonte responde `403` (`human_id_login_not_configured`) nos endpoints de login com HumanID.
+Quando o seu projeto do SmartAccess tem uma fonte de HumanID vinculada e ativa, os usuários podem entrar com descriptografia de prova biométrica 1:1 sem armazenamento central de templates biométricos. A fonte é um projeto do **SmartEnroll** para pessoas com o HumanID ativado, que conta quando **Login com HumanID** está ativado no seu projeto do SmartAccess, ou um projeto **HumanAuthn**. Um projeto em modo demo não pode ser a fonte. Veja [como escolher](/verifik-pt/access/console-setup-and-playground#human-id-source). Um projeto sem essa fonte, ou com o login com HumanID desativado, responde `403` (`human_id_login_not_configured`) nos endpoints de login com HumanID.
 
 ### Inicialização opcional de sessão pré-autenticação
 
@@ -229,8 +233,9 @@ Para fluxos sem armazenamento (`storage: "none"`) com `allowDirectHumanIdInput: 
 
 - **HTTP `401` (`biometric_validation_failed`)**: Não foi possível abrir o HumanID com esta selfie, ou nenhum cadastro correspondente foi encontrado. Não é cobrado.
 - **HTTP `402` (`insufficient_credits`)**: Os créditos do dono do projeto não cobrem o login.
-- **HTTP `403` (`human_id_login_not_configured`)**: O projeto não tem uma fonte de HumanID vinculada e ativa.
+- **HTTP `403` (`human_id_login_not_configured`)**: O projeto não tem uma fonte de HumanID vinculada e ativa, ou o login com HumanID está desativado.
 - **HTTP `403` (`registration_not_completed`)**: O cadastro correspondente não está concluído.
+- **HTTP `403` (`human_id_contact_not_verified`)**: O cadastro correspondente não tem um e-mail ou um telefone que a pessoa tenha confirmado com um código enviado a ela. Não contam um código confirmado em modo demo, um dado que só foi coletado nem um dado que sua equipe alterou depois.
 - **HTTP `429` (`human_id_check_limit_reached`)**: No modo por verificação, a pessoa atingiu 10 verificações cobradas em uma hora.
 
 ---

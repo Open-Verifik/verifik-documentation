@@ -1,7 +1,7 @@
 ---
 id: access
 title: Access API
-description: メール OTP、電話 OTP（SMS/WhatsApp）、パスキー、マジックリンク、顔ライブネス、ゼロ知識 HumanID、コンソール DX ツール、公式 npm SDK によるプログラマブルなパスワードレス認証
+description: メール OTP、電話 OTP（SMS/WhatsApp）、パスキー、マジックリンク、ゼロ知識 HumanID、コンソール DX ツール、公式 npm SDK によるプログラマブルなパスワードレス認証
 slug: /access
 ---
 
@@ -23,7 +23,7 @@ Authorization: Bearer <your_token>
 
 ## クイックスタート設定 & コンソール DX
 
-[ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects) から 30 秒以内でプロジェクトを視覚的に設定できます（Step 0 での DPO 必須化なし、統合 **HumanAuthn** ログイントグル、ワンクリック `/smart-access-callback` テストコールバック、**インタラクティブ Step-Up プレイグラウンド**、**ログイン履歴インスペクタ**を搭載）。
+[ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects) から 30 秒以内でプロジェクトを視覚的に設定できます（Step 0 での DPO 必須化なし、統合 **HumanID** ログイントグル、ワンクリック `/smart-access-callback` テストコールバック、**インタラクティブ Step-Up プレイグラウンド**、**ログイン履歴インスペクタ**を搭載）。
 
 - **[コンソール設定ウィザード & プレイグラウンド](/verifik-ja/access/console-setup-and-playground)** — 30 秒設定ウィザード、テストコールバック、Step-Up プレイグラウンド、`AppLogin` 履歴インスペクタの解説
 - **プロジェクト作成（API）** — [Create Project](/verifik-ja/resources/projects/projects-create)
@@ -158,6 +158,10 @@ Content-Type: application/json
 
 ## 3. 生体顔ライブネス認証
 
+:::caution 提供終了
+HumanID を使わない顔サインインは提供を終了し、[HumanID サインイン](#human-id-login)に置き換わりました。SmartAccess の設定では選べなくなったため、新しい連携には使用しないでください。API が受け付けるのは、この設定がオンのプロジェクトだけです。それ以外のプロジェクトでは、ライブネスセッションの作成時に `404` (`Project_not_found_or_featured_disabled`) を返します。[Step-Up 認証](/verifik-ja/access/step-up-authentication)の `face_liveness` 要素には影響しません。
+:::
+
 顔ライブネスログインは、パッシブライブネス検知とプロジェクトに紐づくコレクション全体での 1:N 顔認識を実行します。
 
 ### ステップ 1: ライブネスセッションの作成
@@ -188,9 +192,9 @@ Content-Type: application/json
 
 ---
 
-## 4. ゼロ知識 HumanID ログイン（1:1 暗号化生体認証）
+## 4. ゼロ知識 HumanID ログイン（1:1 暗号化生体認証） {#human-id-login}
 
-SmartAccess プロジェクトに、HumanID ソースとして有効な **HumanAuthn** プロジェクトがリンクされている場合、中央に生体テンプレートを保存せずに 1:1 の生体証明復号でサインインできます。ソースがないプロジェクトでは、HumanID サインインのエンドポイントは `403`（`human_id_login_not_configured`）を返します。
+SmartAccess プロジェクトに有効な HumanID ソースがリンクされている場合、中央に生体テンプレートを保存せずに 1:1 の生体証明復号でサインインできます。ソースは、HumanID がオンの個人向け **SmartEnroll** プロジェクト（SmartAccess プロジェクトで **HumanID サインイン** がオンの場合に有効）、または **HumanAuthn** プロジェクトです。デモモードのプロジェクトはソースにできません。[選び方](/verifik-ja/access/console-setup-and-playground#human-id-source)を参照してください。ソースがないプロジェクトや、HumanID サインインがオフのプロジェクトでは、HumanID サインインのエンドポイントは `403`（`human_id_login_not_configured`）を返します。
 
 ### 任意の事前認証セッションブートストラップ
 
@@ -229,8 +233,9 @@ Content-Type: application/json
 
 - **HTTP `401` (`biometric_validation_failed`)**: このセルフィーで HumanID を開けなかったか、一致する登録が見つかりませんでした。課金されません。
 - **HTTP `402` (`insufficient_credits`)**: プロジェクト所有者のクレジットがサインインの料金に足りません。
-- **HTTP `403` (`human_id_login_not_configured`)**: プロジェクトにリンクされた有効な HumanID ソースがありません。
+- **HTTP `403` (`human_id_login_not_configured`)**: プロジェクトにリンクされた有効な HumanID ソースがないか、HumanID サインインがオフです。
 - **HTTP `403` (`registration_not_completed`)**: 一致する登録が完了していません。
+- **HTTP `403` (`human_id_contact_not_verified`)**: 一致した登録に、本人宛てに送信されたコードで本人が確認したメールアドレスまたは電話番号がありません。デモモードで確認されたコード、収集しただけの値、後からスタッフが変更した値は対象になりません。
 - **HTTP `429` (`human_id_check_limit_reached`)**: チェック単位で、1 時間に課金されるチェックが 10 回に達しました。
 
 ---

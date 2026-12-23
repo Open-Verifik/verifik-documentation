@@ -91,7 +91,7 @@ Content-Type: application/json
 
 ### 模式 A：已注册的 HumanID + 实时自拍
 
-使用实时自拍打开已登录用户所存储的 HumanID。该用户必须已在与挑战项目关联且处于启用状态的 **HumanAuthn** 项目中完成注册，并且 HumanID 保存在 Verifik 托管存储（`storage: "cloud"`）中。否则该方法返回 `400`（`missing_human_id_proof`）：
+使用实时自拍打开已登录用户所存储的 HumanID。该用户必须已在与挑战项目关联且处于启用状态的 HumanID 来源（如果挑战项目已开启 HumanID 登录，可以是已开启 HumanID 的 **SmartEnroll** 项目；或 **HumanAuthn** 项目）中完成注册，并且 HumanID 保存在 Verifik 托管存储（`storage: "cloud"`）中。否则该方法返回 `400`（`missing_human_id_proof`）：
 
 ```json
 {
@@ -179,7 +179,7 @@ https://access.verifik.co/step-up/<CHALLENGE_ID>?token=<END_USER_JWT>
 | --- | --- | --- |
 | `400` | `invalid_return_url` | `returnUrl` 非 HTTPS（或 localhost），或其来源未包含在 `redirectUrl` / `oauth.redirectUris` 中 |
 | `400` | `missing_face_image` / `invalid_face_image` | 缺少 `face_liveness` 或 `human_id` 所需的 Base64 自拍图像，或格式非法 |
-| `400` | `missing_human_id_proof` | 在已关联且启用的 HumanAuthn 项目中没有该用户存储的 HumanID，且未提供 `biometricValidationId` |
+| `400` | `missing_human_id_proof` | 在已关联且启用的 HumanID 来源中没有该用户存储的 HumanID，且未提供 `biometricValidationId` |
 | `401` | `end_user_session_required` / `session_invalid` | 缺失、已过期或已被吊销的终端用户 `AuthSession` JWT |
 | `403` | `step_up_subject_mismatch` / `step_up_tenant_mismatch` | 调用用户或证明记录属于不同的 `AuthUser`、项目或客户端 |
 | `403` | `step_up_method_not_allowed` | 提交的 `method` 不在当前质询的 `allowedMethods` 列表中 |
