@@ -153,7 +153,7 @@ SmartAccess 内置简洁高效的团队管理系统，项目所有者可以邀�
 
 * **电子邮件验证：** 启用或停用邮件 OTP 认证，并按语言自定义 OTP 邮件模板（文案、配色或自定义 HTML），全面贴合品牌风格。
 * **手机号验证：** 支持通过短信（SMS）和 WhatsApp 发送手机验证码。您可以根据用户群体选择 SMS、WhatsApp 或两者兼顾，并在项目启用时支持 WhatsApp 到 SMS 的自动回退。
-* **零知识 HumanID / HumanAuthn：** 直接在统一的登录方式网格中启用 **HumanAuthn（Zero-Knowledge HumanID）**（`loginSettings.allowDirectHumanIdInput`）或关联 HumanAuthn 项目，通过 1:1 加密人脸验证完成用户认证，无需集中存储生物特征模板（支持 `cloud`、`ipfs` 或零存储 `none` 二维码/证明模式）。
+* **零知识 HumanID / HumanAuthn：** 直接在统一的登录方式网格中启用 **HumanAuthn（Zero-Knowledge HumanID）**（`loginSettings.allowDirectHumanIdInput`）或关联 HumanAuthn 项目，通过 1:1 加密人脸验证完成用户认证，无需集中存储生物特征模板（支持 `cloud`、`ipfs` 或零存储 `none` 二维码/证明模式）。HumanID 登录要求项目已关联有效的 HumanID 来源。
 * **HumanID 计费：** 启用 HumanID 后，可选择 **按活跃用户**（推荐，默认选中）或 **按次验证**。所选模式保存在 `loginSettings.humanIdBilling` 中。两种模式的对比请参阅[价格](#pricing)。
 * **生物识别阶跃验证（Biometric Step-Up）：** 启用 `requireBiometricStepUp` 后，用户在完成邮箱或手机 OTP 验证后，还需通过一次实时人脸活体检测，才能解锁完整会话。
 * **关联 SmartEnroll KYC/KYB 项目：** 直接针对已完成的 SmartEnroll 身份核验或企业入驻注册记录解析用户身份。

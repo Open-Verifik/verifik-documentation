@@ -153,7 +153,7 @@ SmartAccess には直感的なチーム管理機能があり、プロジェク�
 
 * **メール認証:** メール OTP 認証の有効化・無効化や、ブランドに合わせた言語別 OTP メールテンプレート（文面、配色、カスタム HTML）のカスタマイズが可能です。
 * **電話番号認証:** SMS および WhatsApp による電話番号認証に対応しています。ユーザー層に応じて SMS、WhatsApp、または両方を選択でき、プロジェクト設定により WhatsApp から SMS への自動フォールバックにも対応します。
-* **ゼロ知識 HumanID / HumanAuthn:** 統合ログイン方式グリッド（`loginSettings.allowDirectHumanIdInput`）から **HumanAuthn (Zero-Knowledge HumanID)** を直接有効化するか、HumanAuthn プロジェクトをリンクすることで、中央に生体テンプレートを保存せずに 1:1 の暗号化顔検証でユーザーを認証できます（`cloud`、`ipfs`、またはゼロストレージ `none` の QR/証明モードに対応）。
+* **ゼロ知識 HumanID / HumanAuthn:** 統合ログイン方式グリッド（`loginSettings.allowDirectHumanIdInput`）から **HumanAuthn (Zero-Knowledge HumanID)** を直接有効化するか、HumanAuthn プロジェクトをリンクすることで、中央に生体テンプレートを保存せずに 1:1 の暗号化顔検証でユーザーを認証できます（`cloud`、`ipfs`、またはゼロストレージ `none` の QR/証明モードに対応）。HumanID サインインには、プロジェクトにリンクされた有効な HumanID ソースが必要です。
 * **HumanID の課金:** HumanID を有効にしている場合、**アクティブユーザー単位**（推奨・初期選択）または **チェック単位** を選択します。選択内容は `loginSettings.humanIdBilling` に保存されます。2 つのモードの比較は[料金](#pricing)をご覧ください。
 * **生体認証 Step-Up:** `requireBiometricStepUp` を有効にすると、メールまたは電話 OTP の完了後、フルセッションを発行する前にライブ顔ライブネス検証を必須化できます。
 * **リンクされた SmartEnroll KYC/KYB プロジェクト:** リンクされたプロジェクト全体で完了済みの SmartEnroll オンボーディングや法人確認（KYB）レコードと照合して本人性を確認できます。

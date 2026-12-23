@@ -153,7 +153,7 @@ SmartAccess는 프로젝트 소유자가 플랫폼 내에서 팀원을 초대하
 
 * **이메일 인증:** 이메일 OTP 인증을 활성화/비활성화하고, 브랜드에 맞춰 언어별 OTP 이메일 템플릿(문구, 색상 또는 커스텀 HTML)을 맞춤 설정할 수 있습니다.
 * **전화번호 인증:** SMS 및 WhatsApp을 통한 전화번호 기반 인증을 지원합니다. 사용자층에 따라 SMS, WhatsApp 또는 둘 다 선택할 수 있으며, 프로젝트 설정 시 WhatsApp에서 SMS로의 자동 폴백(fallback)을 지원합니다.
-* **영지식 HumanID / HumanAuthn:** 통합 로그인 방식 그리드(`loginSettings.allowDirectHumanIdInput`)에서 **HumanAuthn (Zero-Knowledge HumanID)**을 직접 활성화하거나 HumanAuthn 프로젝트를 연결하여, 중앙 생체인식 템플릿을 저장하지 않고 1:1 암호화 얼굴 검증으로 사용자를 인증할 수 있습니다(`cloud`, `ipfs` 또는 무저장 `none` QR/증명 모드 지원).
+* **영지식 HumanID / HumanAuthn:** 통합 로그인 방식 그리드(`loginSettings.allowDirectHumanIdInput`)에서 **HumanAuthn (Zero-Knowledge HumanID)**을 직접 활성화하거나 HumanAuthn 프로젝트를 연결하여, 중앙 생체인식 템플릿을 저장하지 않고 1:1 암호화 얼굴 검증으로 사용자를 인증할 수 있습니다(`cloud`, `ipfs` 또는 무저장 `none` QR/증명 모드 지원). HumanID 로그인을 사용하려면 프로젝트에 활성 상태의 HumanID 소스가 연결되어 있어야 합니다.
 * **HumanID 과금:** HumanID가 켜져 있으면 **활성 사용자 기준**(권장, 기본 선택) 또는 **검증 건당 기준**을 선택합니다. 선택한 값은 `loginSettings.humanIdBilling`에 저장됩니다. 두 방식을 비교하려면 [요금](#pricing)을 참조하세요.
 * **생체인식 Step-Up:** `requireBiometricStepUp`을 활성화하면 이메일 또는 전화번호 OTP 이후 전체 세션이 열리기 전에 실시간 얼굴 라이브니스 검증을 요구할 수 있습니다.
 * **연결된 SmartEnroll KYC/KYB 프로젝트:** 연결된 프로젝트 전반에서 완료된 SmartEnroll 온보딩 또는 기업 인증(KYB) 기록과 대조하여 신원을 직접 확인할 수 있습니다.
