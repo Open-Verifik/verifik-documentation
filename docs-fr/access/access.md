@@ -23,7 +23,7 @@ Authorization: Bearer <your_token>
 
 ## Démarrage rapide et Console DX
 
-Configurez visuellement votre projet sur [ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects) en moins de 30 secondes (sans DPO obligatoire à l'étape 0, activation unifiée **HumanAuthn**, test callback `/smart-access-callback` en un clic, **Step-Up Playground interactif** et **inspecteur des journaux de connexion**) :
+Configurez visuellement votre projet sur [ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects) en moins de 30 secondes (sans DPO obligatoire à l'étape 0, activation unifiée **HumanID**, test callback `/smart-access-callback` en un clic, **Step-Up Playground interactif** et **inspecteur des journaux de connexion**) :
 
 - **[Assistant de configuration Console et Playground](/verifik-fr/access/console-setup-and-playground)** — Présentation de l'assistant 30 secondes, du callback de test, du Step-Up Playground et de l'inspecteur `AppLogin`.
 - **Créer un projet (API)** — [Créer un projet](/verifik-fr/resources/projects/projects-create)
@@ -190,7 +190,7 @@ Renvoie un `token` de session de vivacité de courte durée utilisé à l'étape
 
 ## 4. Connexion HumanID Zero-Knowledge (biométrie cryptographique 1:1)
 
-Lorsque votre projet SmartAccess est lié à un projet **HumanAuthn** actif comme source HumanID, les utilisateurs peuvent se connecter via un déchiffrement de preuve biométrique 1:1 sans stockage central de modèles biométriques. Un projet sans cette source répond `403` (`human_id_login_not_configured`) sur les endpoints de connexion HumanID.
+Lorsque votre projet SmartAccess a une source HumanID liée et active, les utilisateurs peuvent se connecter via un déchiffrement de preuve biométrique 1:1 sans stockage central de modèles biométriques. La source est un projet **SmartEnroll** pour les personnes avec HumanID activé, ou un projet **HumanAuthn**. Consultez [comment la choisir](/verifik-fr/access/console-setup-and-playground#human-id-source). Un projet sans cette source, ou dont la connexion HumanID est désactivée, répond `403` (`human_id_login_not_configured`) sur les endpoints de connexion HumanID.
 
 ### Amorçage optionnel de session pré-authentification
 
@@ -229,8 +229,9 @@ Pour les flux sans stockage (`storage: "none"`) avec `allowDirectHumanIdInput: t
 
 - **HTTP `401` (`biometric_validation_failed`)**: Le HumanID n'a pas pu être ouvert avec ce selfie, ou aucune inscription correspondante n'a été trouvée. Non facturé.
 - **HTTP `402` (`insufficient_credits`)**: Les crédits du propriétaire du projet ne couvrent pas la connexion.
-- **HTTP `403` (`human_id_login_not_configured`)**: Le projet n'a pas de source HumanID liée et active.
+- **HTTP `403` (`human_id_login_not_configured`)**: Le projet n'a pas de source HumanID liée et active, ou la connexion HumanID est désactivée.
 - **HTTP `403` (`registration_not_completed`)**: L'inscription correspondante n'est pas terminée.
+- **HTTP `403` (`human_id_contact_not_verified`)**: L'inscription correspondante n'a ni e-mail ni téléphone confirmé par un code.
 - **HTTP `429` (`human_id_check_limit_reached`)**: En mode par vérification, la personne a atteint 10 vérifications facturées en une heure.
 
 ---

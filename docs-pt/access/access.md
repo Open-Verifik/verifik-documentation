@@ -23,7 +23,7 @@ Authorization: Bearer <your_token>
 
 ## Configuração rápida e DX no Console
 
-Configure seu projeto visualmente em [ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects) em menos de 30 segundos (sem DPO obrigatório na Etapa 0, alternância unificada de login **HumanAuthn**, Test Callback em um clique para `/smart-access-callback`, **Playground Interativo de Step-Up** e **Inspetor de Registros de Login**):
+Configure seu projeto visualmente em [ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects) em menos de 30 segundos (sem DPO obrigatório na Etapa 0, alternância unificada de login **HumanID**, Test Callback em um clique para `/smart-access-callback`, **Playground Interativo de Step-Up** e **Inspetor de Registros de Login**):
 
 - **[Assistente de configuração no Console e Playground](/verifik-pt/access/console-setup-and-playground/)** — Passo a passo do assistente de 30 segundos, Test Callback, Playground de Step-Up e inspetor de registros `AppLogin`.
 - **Criar um projeto (API)** — [Criar projeto](/verifik-pt/resources/projects/projects-create/)
@@ -190,7 +190,7 @@ Retorna um `token` de sessão de prova de vida de curta duração usado na Etapa
 
 ## 4. Login HumanID Zero-Knowledge (biometria criptográfica 1:1)
 
-Quando o seu projeto do SmartAccess tem um projeto **HumanAuthn** ativo vinculado como fonte de HumanID, os usuários podem entrar com descriptografia de prova biométrica 1:1 sem armazenamento central de templates biométricos. Um projeto sem essa fonte responde `403` (`human_id_login_not_configured`) nos endpoints de login com HumanID.
+Quando o seu projeto do SmartAccess tem uma fonte de HumanID vinculada e ativa, os usuários podem entrar com descriptografia de prova biométrica 1:1 sem armazenamento central de templates biométricos. A fonte é um projeto do **SmartEnroll** para pessoas com o HumanID ativado, ou um projeto **HumanAuthn**. Veja [como escolher](/verifik-pt/access/console-setup-and-playground#human-id-source). Um projeto sem essa fonte, ou com o login com HumanID desativado, responde `403` (`human_id_login_not_configured`) nos endpoints de login com HumanID.
 
 ### Inicialização opcional de sessão pré-autenticação
 
@@ -229,8 +229,9 @@ Para fluxos sem armazenamento (`storage: "none"`) com `allowDirectHumanIdInput: 
 
 - **HTTP `401` (`biometric_validation_failed`)**: Não foi possível abrir o HumanID com esta selfie, ou nenhum cadastro correspondente foi encontrado. Não é cobrado.
 - **HTTP `402` (`insufficient_credits`)**: Os créditos do dono do projeto não cobrem o login.
-- **HTTP `403` (`human_id_login_not_configured`)**: O projeto não tem uma fonte de HumanID vinculada e ativa.
+- **HTTP `403` (`human_id_login_not_configured`)**: O projeto não tem uma fonte de HumanID vinculada e ativa, ou o login com HumanID está desativado.
 - **HTTP `403` (`registration_not_completed`)**: O cadastro correspondente não está concluído.
+- **HTTP `403` (`human_id_contact_not_verified`)**: O cadastro correspondente não tem um e-mail ou um telefone confirmado com um código.
 - **HTTP `429` (`human_id_check_limit_reached`)**: No modo por verificação, a pessoa atingiu 10 verificações cobradas em uma hora.
 
 ---

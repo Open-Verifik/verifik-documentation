@@ -23,7 +23,7 @@ Authorization: Bearer <your_token>
 
 ## クイックスタート設定 & コンソール DX
 
-[ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects) から 30 秒以内でプロジェクトを視覚的に設定できます（Step 0 での DPO 必須化なし、統合 **HumanAuthn** ログイントグル、ワンクリック `/smart-access-callback` テストコールバック、**インタラクティブ Step-Up プレイグラウンド**、**ログイン履歴インスペクタ**を搭載）。
+[ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects) から 30 秒以内でプロジェクトを視覚的に設定できます（Step 0 での DPO 必須化なし、統合 **HumanID** ログイントグル、ワンクリック `/smart-access-callback` テストコールバック、**インタラクティブ Step-Up プレイグラウンド**、**ログイン履歴インスペクタ**を搭載）。
 
 - **[コンソール設定ウィザード & プレイグラウンド](/verifik-ja/access/console-setup-and-playground)** — 30 秒設定ウィザード、テストコールバック、Step-Up プレイグラウンド、`AppLogin` 履歴インスペクタの解説
 - **プロジェクト作成（API）** — [Create Project](/verifik-ja/resources/projects/projects-create)
@@ -190,7 +190,7 @@ Content-Type: application/json
 
 ## 4. ゼロ知識 HumanID ログイン（1:1 暗号化生体認証）
 
-SmartAccess プロジェクトに、HumanID ソースとして有効な **HumanAuthn** プロジェクトがリンクされている場合、中央に生体テンプレートを保存せずに 1:1 の生体証明復号でサインインできます。ソースがないプロジェクトでは、HumanID サインインのエンドポイントは `403`（`human_id_login_not_configured`）を返します。
+SmartAccess プロジェクトに有効な HumanID ソースがリンクされている場合、中央に生体テンプレートを保存せずに 1:1 の生体証明復号でサインインできます。ソースは、HumanID がオンの個人向け **SmartEnroll** プロジェクト、または **HumanAuthn** プロジェクトです。[選び方](/verifik-ja/access/console-setup-and-playground#human-id-source)を参照してください。ソースがないプロジェクトや、HumanID サインインがオフのプロジェクトでは、HumanID サインインのエンドポイントは `403`（`human_id_login_not_configured`）を返します。
 
 ### 任意の事前認証セッションブートストラップ
 
@@ -229,8 +229,9 @@ Content-Type: application/json
 
 - **HTTP `401` (`biometric_validation_failed`)**: このセルフィーで HumanID を開けなかったか、一致する登録が見つかりませんでした。課金されません。
 - **HTTP `402` (`insufficient_credits`)**: プロジェクト所有者のクレジットがサインインの料金に足りません。
-- **HTTP `403` (`human_id_login_not_configured`)**: プロジェクトにリンクされた有効な HumanID ソースがありません。
+- **HTTP `403` (`human_id_login_not_configured`)**: プロジェクトにリンクされた有効な HumanID ソースがないか、HumanID サインインがオフです。
 - **HTTP `403` (`registration_not_completed`)**: 一致する登録が完了していません。
+- **HTTP `403` (`human_id_contact_not_verified`)**: 一致した登録に、コードで確認されたメールアドレスまたは電話番号がありません。
 - **HTTP `429` (`human_id_check_limit_reached`)**: チェック単位で、1 時間に課金されるチェックが 10 回に達しました。
 
 ---

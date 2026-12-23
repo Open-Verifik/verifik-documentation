@@ -114,7 +114,7 @@ Chaque projet enregistre son choix dans `loginSettings.humanIdBilling`. Définis
 ```json
 {
   "loginSettings": {
-    "allowDirectHumanIdInput": true,
+    "humanId": true,
     "humanIdBilling": "active_user"
   }
 }
@@ -155,7 +155,7 @@ L'étape **Méthodes de connexion** définit comment vos utilisateurs s'authenti
 
 * **Vérification par e-mail :** Activez ou désactivez l'OTP par e-mail et personnalisez les modèles d'e-mail par langue (textes, couleurs ou HTML personnalisé) aux couleurs de votre marque.
 * **Vérification par téléphone :** Prend en charge la vérification par SMS et WhatsApp. Choisissez SMS, WhatsApp ou les deux, avec bascule automatique de WhatsApp vers SMS lorsqu'elle est activée sur le projet.
-* **HumanID / HumanAuthn à divulgation nulle (Zero-Knowledge) :** Activez **HumanAuthn (Zero-Knowledge HumanID)** directement depuis la grille unifiée des méthodes de connexion (`loginSettings.allowDirectHumanIdInput`) ou liez un projet HumanAuthn pour authentifier les utilisateurs via un déchiffrement biométrique 1:1 sans stocker de modèles biométriques centraux (modes `cloud`, `ipfs` ou `none` sans stockage via QR/preuve). La connexion HumanID nécessite une source HumanID liée et active sur le projet.
+* **Connexion avec HumanID :** Les personnes se connectent avec un selfie et leur HumanID, vérifiés en 1:1 sans stockage central de modèles biométriques. Activez **Connexion avec HumanID** dans les méthodes de connexion (`loginSettings.humanId`) et choisissez le projet SmartEnroll qui inscrit vos utilisateurs et émet leurs HumanID. Ce projet doit être publié, avoir HumanID activé et envoyer un code à un e-mail ou à un téléphone lors de l'inscription. Consultez [les étapes de configuration](/verifik-fr/access/console-setup-and-playground#human-id-source).
 * **Facturation HumanID :** Lorsque HumanID est activé, choisissez **Par utilisateur actif** (recommandé et présélectionné) ou **Par vérification**. Le choix est enregistré dans `loginSettings.humanIdBilling`. Consultez [Tarifs](#pricing) pour comparer les deux modes.
 * **Projets SmartEnroll KYC/KYB liés :** Vérifiez directement l'identité par rapport aux dossiers SmartEnroll (particuliers ou entreprises) finalisés sur des projets liés.
 

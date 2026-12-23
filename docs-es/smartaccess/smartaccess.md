@@ -114,7 +114,7 @@ Cada proyecto guarda su elección en `loginSettings.humanIdBilling`. Configúral
 ```json
 {
   "loginSettings": {
-    "allowDirectHumanIdInput": true,
+    "humanId": true,
     "humanIdBilling": "active_user"
   }
 }
@@ -155,7 +155,7 @@ El paso de **Métodos de Inicio de Sesión** es donde defines cómo tus usuarios
 
 * **Verificación por Correo Electrónico:** Habilita o deshabilita la autenticación basada en correo electrónico. Si está habilitada, puedes personalizar cómo se generan y envían los OTPs (Contraseñas de Un Solo Uso) por correo electrónico. Esto incluye establecer el tiempo de expiración para OTPs, personalizar las plantillas de correo electrónico para reflejar tu marca, y decidir si requerir pasos de verificación adicionales, como autenticación de dos factores (2FA).
 * **Verificación por Teléfono:** Acceso Inteligente soporta verificación basada en teléfono vía SMS y WhatsApp. Puedes elegir habilitar una o ambas opciones dependiendo de las preferencias de tu base de usuarios. Personaliza el formato de mensaje, idioma y tiempo de entrega para asegurar una experiencia fluida. Además, puedes configurar opciones de respaldo en caso de que el método primario falle, como enviar un segundo OTP a través de un canal diferente.
-* **Zero-Knowledge HumanID / HumanAuthn:** Activa **HumanAuthn (Zero-Knowledge HumanID)** directamente desde la cuadrícula unificada de métodos de inicio de sesión (`loginSettings.allowDirectHumanIdInput`) o vincula un proyecto HumanAuthn para autenticar usuarios mediante verificación facial criptográfica 1:1 sin almacenamiento centralizado de plantillas biométricas. El inicio de sesión con HumanID requiere una fuente de HumanID vinculada y activa en el proyecto.
+* **Inicio de sesión con HumanID:** Las personas inician sesión con una selfie y su HumanID, con una verificación 1:1 y sin almacenamiento centralizado de plantillas biométricas. Activa **Inicio de sesión con HumanID** en los métodos de inicio de sesión (`loginSettings.humanId`) y elige el proyecto de SmartEnroll que registra a tus personas y emite sus HumanID. Ese proyecto debe estar publicado, tener HumanID activado y enviar un código a un correo o un teléfono en el registro. Consulta [los pasos de configuración](/verifik-es/acceso/consola-configuracion-y-playground#human-id-source).
 * **Cobro de HumanID:** Cuando HumanID está activo, elige **Por usuario activo** (recomendado y preseleccionado) o **Por verificación**. La elección se guarda en `loginSettings.humanIdBilling`. Consulta [Precios](#pricing) para comparar ambos modos.
 
 ### 3. Conectar a Tu Base de Datos

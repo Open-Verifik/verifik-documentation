@@ -114,7 +114,7 @@ Each project stores its choice in `loginSettings.humanIdBilling`. Set it in the 
 ```json
 {
   "loginSettings": {
-    "allowDirectHumanIdInput": true,
+    "humanId": true,
     "humanIdBilling": "active_user"
   }
 }
@@ -155,7 +155,7 @@ The **Login Methods** step is where you define how your users will authenticate 
 
 * **Email Verification:** Enable or disable email OTP authentication and customize per-language OTP email templates (copy, colors, or custom HTML) to match your brand.
 * **Phone Verification:** SmartAccess supports phone-based verification via SMS and WhatsApp. Choose SMS, WhatsApp, or both depending on your user base, with automatic WhatsApp-to-SMS fallback when enabled on your project.
-* **Zero-Knowledge HumanID / HumanAuthn:** Enable **HumanAuthn (Zero-Knowledge HumanID)** directly from the unified Login Methods grid (`loginSettings.allowDirectHumanIdInput`) or link a HumanAuthn project to authenticate users via 1:1 cryptographic face verification without storing central biometric templates (supports `cloud`, `ipfs`, or zero-storage `none` QR/proof modes). HumanID sign-in requires a linked, active HumanID source on the project.
+* **HumanID sign-in:** People sign in with a selfie and their HumanID, checked 1:1 without a central store of biometric templates. Switch on **HumanID sign-in** in the login methods (`loginSettings.humanId`) and choose the SmartEnroll project that enrolls your people and issues their HumanIDs. That project must be live, have HumanID on and send a code to an email or a phone at sign-up. See [the setup steps](/access/console-setup-and-playground#human-id-source).
 * **HumanID billing:** When HumanID is on, choose **Per active user** (recommended and preselected) or **Per check**. The choice is saved as `loginSettings.humanIdBilling`. See [Pricing](#pricing) to compare the two.
 * **Linked SmartEnroll KYC/KYB Projects:** Resolve identities directly against completed SmartEnroll onboarding or business registrations across linked projects.
 

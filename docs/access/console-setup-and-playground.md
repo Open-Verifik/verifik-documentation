@@ -1,7 +1,7 @@
 ---
 id: console-setup-and-playground
 title: Console Setup Wizard & Playground
-description: Launch a SmartAccess project in under 30 seconds with optional DPO fields, unified HumanAuthn toggle, One-Click Test Callback, Interactive Step-Up Playground, and expanded Login Records Inspector
+description: Launch a SmartAccess project in under 30 seconds with optional DPO fields, unified HumanID toggle, One-Click Test Callback, Interactive Step-Up Playground, and expanded Login Records Inspector
 slug: /access/console-setup-and-playground
 ---
 
@@ -28,7 +28,57 @@ Enable any combination of sign-in methods in a single Stage 1 grid before settin
 - **Email OTP**
 - **Magic Links**
 - **Passkeys (FIDO2 / WebAuthn)**
-- **HumanAuthn (Zero-Knowledge HumanID)** (`loginSettings.allowDirectHumanIdInput`) — integrated directly into the primary login method grid and live Sign-In Preview.
+- **HumanID sign-in** (`loginSettings.humanId`): the face and liveness option. It needs a project that issues the HumanIDs. See [choose where the HumanIDs come from](#human-id-source).
+
+### HumanID sign-in: choose where the HumanIDs come from {#human-id-source}
+
+HumanID sign-in is the face and liveness option for SmartAccess. People get their HumanID when they enroll, so your SmartAccess project needs to know which project enrolls them.
+
+1. In the login methods, switch on **HumanID sign-in**.
+2. Under **Where the HumanIDs come from**, choose the SmartEnroll project that enrolls your people. Only HumanIDs from that project can sign in.
+3. If you have no SmartEnroll project yet, select **Create a SmartEnroll project**. It opens in a new tab. Come back and select **Refresh list**.
+
+The SmartEnroll project must be for people, not businesses, and it must:
+
+- Be live.
+- Have HumanID on.
+- Ask for an email or a phone at sign-up and send a code to it by email, SMS or WhatsApp. Without a code nobody proves the contact is theirs, so it can't decide who signs in.
+
+Setup doesn't continue until the project you chose meets all three.
+
+#### Set it through the API
+
+Save the switch and the link on the SmartAccess project flow:
+
+```json
+{
+  "loginSettings": {
+    "humanId": true,
+    "humanIdBilling": "active_user"
+  },
+  "security": {
+    "linkedProjects": [
+      { "project": "YOUR_SMARTENROLL_PROJECT_ID", "flowType": "onboarding", "target": "personal" }
+    ]
+  }
+}
+```
+
+| `loginSettings.humanId` | Meaning |
+| --- | --- |
+| `true` | HumanID sign-in is on. The flow can't be active without a usable source. |
+| `false` | HumanID sign-in is off, even if a source is linked. |
+| Not set | HumanID sign-in works when a usable source is linked. |
+
+- A **HumanAuthn** project can also be the source (`flowType: "humanAuthn"`). It must be active, belong to the same account and have a verifier key.
+- A SmartEnroll project gets its verifier key automatically when it is linked. The key is never shown.
+- A save that leaves out `security.linkedProjects` keeps the links already stored.
+- `loginSettings.allowDirectHumanIdInput` is a separate setting. It decides if people can present their HumanID as a QR image or text instead of giving an email or a phone.
+
+Saving the flow can answer:
+
+- **HTTP `400` (`human_id_source_required`)**: The flow is active with HumanID sign-in on, and no usable source is linked.
+- **HTTP `400` (`human_id_source_contact_not_verified`)**: The linked SmartEnroll project doesn't send a code to an email or a phone at sign-up.
 
 ---
 
