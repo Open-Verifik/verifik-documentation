@@ -103,7 +103,7 @@
 
 | Status | Message / code | When |
 | --- | --- | --- |
-| 403 | `insufficient_credits` | 前払い残高が国別の SMS / WhatsApp 料金を下回っています。何も送信されません。 |
+| 402 | `insufficient_credits` | 前払い残高が国別の SMS / WhatsApp 料金を下回っています。何も送信されません。 |
 | 409 | `otp_recently_sent` | クールダウン: この電話番号 + ゲートウェイに対して約 2 分以内に OTP が既に送信されています（かつ `force` が `true` ではありません）。 |
 | 409 | `otp_not_sent` | プロバイダーの送信が失敗しました（メッセージが受理されませんでした）。クールダウンとは別です。 |
 | 409 | `MissingParameter` | 必須のボディフィールドが欠落しているか、`countryCode` が `+digits` 形式ではありません。 |

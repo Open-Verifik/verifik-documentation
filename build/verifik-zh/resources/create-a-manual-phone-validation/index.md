@@ -103,7 +103,7 @@
 
 | 状态 | 消息 / 代码 | 何时 |
 | --- | --- | --- |
-| 403 | `insufficient_credits` | 预付余额低于该国家 SMS/WhatsApp 价格。不会发送任何消息。 |
+| 402 | `insufficient_credits` | 预付余额低于该国家 SMS/WhatsApp 价格。不会发送任何消息。 |
 | 409 | `otp_recently_sent` | 冷却中：约 2 分钟内已针对此手机号 + 网关发送过 OTP（且 `force` 不为 `true`）。 |
 | 409 | `otp_not_sent` | 运营商发送失败（消息未被接受）。与冷却不同。 |
 | 409 | `MissingParameter` | 缺少必需的 body 字段，或 `countryCode` 不是 `+digits` 形式。 |

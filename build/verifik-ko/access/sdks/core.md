@@ -211,7 +211,7 @@ await access.registerPasskey({ deviceName: "업무용 키", stepUpProof: selfRes
 - `createSelfChallenge(actionType, options?, accessToken?)` — 셀프 서비스 작업(`"account.sessions.revoke_all"`, `"account.passkey.register"`, `"account.passkey.delete"`)을 위해 `POST /v3/auth/step-up/self`를 호출합니다.
 - `getChallenge(challengeId, operatorToken?)` — 챌린지 상태(`pending`, `completed`, `expired`)와 `sandbox?: boolean`을 폴링합니다.
 - **Fail-Closed 샌드박스 가드 (`allowSandbox`):** `verifyStepUpProofToken` 및 `verifyProof`는 기본값 `allowSandbox: false`로 동작하며 `sandbox: true` 증명을 `VerifikAccessError(403, "sandbox_proof_rejected")`로 거부합니다. `StepUpChallengeSummary`, `StepUpInspectResponse`, `StepUpCompleteResponse`, `VerifyStepUpProofResponse` 및 `LaunchStepUpResult`는 모두 `sandbox?: boolean`을 제공합니다.
-- **HumanID 생체인식 규칙:** `"human_id"`에서 실시간 셀카(`image` / `faceBase64` / `selfie`) 없이 `humanIdToken`만 전송하는 호출은 거부됩니다(`400:humanid_proof_requires_biometric`).
+- **HumanID 규칙:** `"human_id"`는 로그인한 사람의 저장된 HumanID를 열므로 실시간 셀카(`image` / `faceBase64` / `selfie`)만 전송하세요.
 - 모든 완료 페이로드와 오류 코드는 [Step-Up 인증 수단](/verifik-ko/access/step-up-methods)을 참고하세요.
 
 ---

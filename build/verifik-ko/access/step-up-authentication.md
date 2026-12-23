@@ -40,7 +40,7 @@
 | `totp` | RFC 6238 인증 앱 또는 복구 코드 | `["otp"]` 또는 `["rec"]` | 6자리 TOTP 코드(±30초 윈도우, 원자적 스텝 재사용 방지) 또는 8자 일회용 복구 코드 검증 |
 | `passkey` | FIDO2 / WebAuthn 패스키 | `["hwk", "uv"]` | `allowCredentials`를 로그인된 `AuthUser`로 엄격히 제한하고 해당 사용자에게 바인딩된 어설션을 검증 |
 | `face_liveness` | 패시브 얼굴 라이브니스 + 1:1 대조 | `["bio", "face"]` | 실시간 위변조 방지 라이브니스와 사용자의 등록된 얼굴 참조 간 1:1 얼굴 비교 수행(등록된 얼굴이 없으면 fail-closed) |
-| `human_id` | 영지식 HumanAuthn 증명 | `["bio", "zkp"]` | 등록된 영지식 HumanID 증명 + 실시간 셀카, HumanID 증명 문자열/QR + 실시간 셀카, 또는 최신 `biometricValidationId`(`<= 15분`)를 테넌트·프로젝트·주체 검증 및 원자적 재사용 방지와 함께 검증 |
+| `human_id` | 영지식 HumanAuthn 증명 | `["bio", "zkp"]` | 저장된 HumanID를 실시간 셀카로 열거나 최신 `biometricValidationId`(`<= 15`분, 1회용)를 받으며, 테넌트, 프로젝트, 주체를 확인합니다 |
 | `kyc` | 검증된 정부 신원 확인(KYC) | `["kyc", "idv"]` | 동일한 사용자 및 프로젝트에 속한 최근(`<= 15분`) `COMPLETED` 온보딩 `AppRegistration`과 대체되지 않은 `ACTIVE` `DocumentValidation`(또는 명시적 수동 KYC 완료 승인)을 일회용 재사용 방지와 함께 확인 (`409:step_up_proof_replayed`, `410:kyc_proof_expired`) |
 
 ---

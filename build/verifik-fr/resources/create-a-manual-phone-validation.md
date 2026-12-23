@@ -103,7 +103,7 @@ Affichez la destination comme **`countryCode` + `phone` national** (ex. `+57 300
 
 | Status | Message / code | When |
 | --- | --- | --- |
-| 403 | `insufficient_credits` | Le solde prépayé est inférieur au tarif pays pour SMS/WhatsApp. Rien n'est envoyé. |
+| 402 | `insufficient_credits` | Le solde prépayé est inférieur au tarif pays pour SMS/WhatsApp. Rien n'est envoyé. |
 | 409 | `otp_recently_sent` | Délai : un OTP a déjà été envoyé pour ce téléphone + passerelle dans ~2 minutes (et `force` n'était pas `true`). |
 | 409 | `otp_not_sent` | L'envoi côté fournisseur a échoué (message non accepté). Distinct du délai de renvoi. |
 | 409 | `MissingParameter` | Champs de corps requis manquants ou `countryCode` pas au format `+digits`. |
