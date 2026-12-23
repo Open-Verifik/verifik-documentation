@@ -215,7 +215,7 @@ await access.registerPasskey({ deviceName: "办公密钥", stepUpProof: selfResu
 - `createSelfChallenge(actionType, options?, accessToken?)` — 为自助操作（`"account.sessions.revoke_all"`、`"account.passkey.register"`、`"account.passkey.delete"`）调用 `POST /v3/auth/step-up/self`。
 - `getChallenge(challengeId, operatorToken?)` — 轮询质询状态（`pending`、`completed`、`expired`）与 `sandbox?: boolean`。
 - **失败关闭沙盒保护（`allowSandbox`）：** `verifyStepUpProofToken` 与 `verifyProof` 默认使用 `allowSandbox: false`，会通过 `VerifikAccessError(403, "sandbox_proof_rejected")` 拒绝 `sandbox: true` 的证明。`StepUpChallengeSummary`、`StepUpInspectResponse`、`StepUpCompleteResponse`、`VerifyStepUpProofResponse` 与 `LaunchStepUpResult` 均包含 `sandbox?: boolean`。
-- **HumanID 生物识别规则：** 在 `"human_id"` 模式下，不允许在不提供实时自拍（`image` / `faceBase64` / `selfie`）的情况下仅传 `humanIdToken`（`400:humanid_proof_requires_biometric`）。
+- **HumanID 规则：** `"human_id"` 会打开已登录用户所存储的 HumanID，因此只需发送实时自拍（`image` / `faceBase64` / `selfie`）。
 - 每种方式的请求体与错误码详情请参阅 [阶跃验证方式](/verifik-zh/access/step-up-methods/)。
 
 ---

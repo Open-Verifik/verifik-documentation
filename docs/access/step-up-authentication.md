@@ -44,7 +44,7 @@ Every challenge specifies `allowedMethods` (defaults to `["passkey", "totp"]`) f
 | `totp` | RFC 6238 Authenticator App or Recovery Code | `["otp"]` or `["rec"]` | Verifies a 6-digit TOTP code (±30s window, atomic step anti-replay) or an 8-character single-use recovery code |
 | `passkey` | FIDO2 / WebAuthn Passkey | `["hwk", "uv"]` | Scopes `allowCredentials` strictly to the signed-in `AuthUser` and verifies assertion bound to that user |
 | `face_liveness` | Passive Face Liveness + 1:1 Match | `["bio", "face"]` | Runs live anti-spoofing liveness and 1:1 facial comparison against the user's enrolled face reference (fails closed if no face is enrolled) |
-| `human_id` | Zero-Knowledge HumanAuthn Proof | `["bio", "zkp"]` | Verifies an enrolled Zero-Knowledge HumanID proof + live selfie, HumanID proof string/QR + live selfie, or fresh `biometricValidationId` (`<= 15 min`) with tenant, project, and subject matching plus atomic anti-replay |
+| `human_id` | Zero-Knowledge HumanAuthn Proof | `["bio", "zkp"]` | Opens the person's stored HumanID with a live selfie, or accepts a fresh `biometricValidationId` (`<= 15` min, single use), with tenant, project and subject checks |
 | `kyc` | Verified Government KYC | `["kyc", "idv"]` | Confirms a fresh (`<= 15 min`) `COMPLETED` onboarding `AppRegistration` with an `ACTIVE` non-superseded `DocumentValidation` (or explicit manual KYC completion approval) scoped to the same user and project, with single-use anti-replay (`409:step_up_proof_replayed`, `410:kyc_proof_expired`) |
 
 ---

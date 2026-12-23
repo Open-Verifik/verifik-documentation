@@ -44,7 +44,7 @@ Chaque défi précise `allowedMethods` (`["passkey", "totp"]` par défaut) parmi
 | `totp` | Application TOTP RFC 6238 ou code de récupération | `["otp"]` ou `["rec"]` | Vérifie un code TOTP à 6 chiffres (fenêtre ±30 s, anti-rejeu atomique par pas) ou un code de récupération à usage unique de 8 caractères |
 | `passkey` | Passkey FIDO2 / WebAuthn | `["hwk", "uv"]` | Restreint strictement `allowCredentials` à l'`AuthUser` connecté et vérifie l'assertion liée à cet utilisateur |
 | `face_liveness` | Vivacité faciale passive + comparaison 1:1 | `["bio", "face"]` | Exécute un contrôle anti-usurpation en direct et une comparaison faciale 1:1 avec la référence enrôlée de l'utilisateur (échoue si aucun visage n'est inscrit) |
-| `human_id` | Preuve Zero-Knowledge HumanAuthn | `["bio", "zkp"]` | Vérifie une preuve HumanID à divulgation nulle inscrite + selfie en direct, une chaîne/QR de preuve HumanID + selfie en direct ou un `biometricValidationId` récent (`<= 15 min`) avec correspondance tenant, projet et sujet et anti-rejeu atomique |
+| `human_id` | Preuve Zero-Knowledge HumanAuthn | `["bio", "zkp"]` | Ouvre le HumanID stocké de la personne avec un selfie en direct, ou accepte un `biometricValidationId` récent (`<= 15` min, usage unique), avec contrôle du tenant, du projet et du sujet |
 | `kyc` | KYC gouvernemental vérifié | `["kyc", "idv"]` | Confirme un `AppRegistration` d'onboarding récent (`<= 15 min`) `COMPLETED` avec une `DocumentValidation` `ACTIVE` non remplacée (ou validation manuelle explicite) rattachée au même utilisateur et projet, avec anti-rejeu à usage unique (`409:step_up_proof_replayed`, `410:kyc_proof_expired`) |
 
 ---

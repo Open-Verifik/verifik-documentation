@@ -44,7 +44,7 @@ slug: /access/step-up-authentication
 | `totp` | RFC 6238 認証アプリまたはリカバリーコード | `["otp"]` または `["rec"]` | 6 桁 TOTP コード（±30 秒ウィンドウ、アトミックステップリプレイ防止）または 8 文字の使い捨てリカバリーコードを検証 |
 | `passkey` | FIDO2 / WebAuthn パスキー | `["hwk", "uv"]` | `allowCredentials` をサインイン中の `AuthUser` に厳密限定し、そのユーザーに紐づくアサーションを検証 |
 | `face_liveness` | パッシブ顔ライブネス + 1:1 照合 | `["bio", "face"]` | ライブなりすまし防止ライブネスとユーザーの登録済み顔参照に対する 1:1 顔比較を実行（顔未登録時はフェイルクローズ） |
-| `human_id` | ゼロ知識 HumanAuthn 証明 | `["bio", "zkp"]` | 登録済みゼロ知識 HumanID 証明 + ライブセルフィー、HumanID 証明文字列/QR + ライブセルフィー、または新鮮な `biometricValidationId`（`<= 15 分`）をテナント・プロジェクト・主体照合およびアトミックリプレイ防止付きで検証 |
+| `human_id` | ゼロ知識 HumanAuthn 証明 | `["bio", "zkp"]` | 本人の保存済み HumanID をライブセルフィーで開くか、新しい `biometricValidationId`（`<= 15` 分、1 回限り）を受け付けます。テナント、プロジェクト、主体を確認します |
 | `kyc` | 検証済み公的本人確認 (KYC) | `["kyc", "idv"]` | 同一ユーザー・プロジェクトに属する最新（`<= 15 分`）の `COMPLETED` オンボーディング `AppRegistration` と未置換の `ACTIVE` `DocumentValidation`（または明示的な手動 KYC 完了承認）を単回使用のリプレイ防止付きで確認（`409:step_up_proof_replayed`、`410:kyc_proof_expired`） |
 
 ---

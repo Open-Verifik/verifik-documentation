@@ -169,7 +169,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 | Status | Message / code | When |
 | --- | --- | --- |
-| 403 | `insufficient_credits` | 선불 잔액이 해당 국가 SMS/WhatsApp 요금보다 낮습니다. 아무것도 전송되지 않습니다. |
+| 402 | `insufficient_credits` | 선불 잔액이 해당 국가 SMS/WhatsApp 요금보다 낮습니다. 아무것도 전송되지 않습니다. |
 | 409 | `otp_recently_sent` | 쿨다운: 이 전화번호 + 게이트웨이에 대해 약 2분 이내에 OTP가 이미 전송되었습니다(`force`가 `true`가 아님). |
 | 409 | `otp_not_sent` | 제공자 전송 실패(메시지가 수락되지 않음). 쿨다운과는 다릅니다. |
 | 409 | `MissingParameter` | 필수 본문 필드 누락 또는 `countryCode`가 `+digits` 형식이 아님. |
