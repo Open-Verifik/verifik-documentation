@@ -29,7 +29,7 @@ Use this skill when adding passwordless authentication, OIDC SSO, or cryptograph
 1. Always verify `expectedActionType` and `expectedActionMetadata` (exact amount, currency, beneficiary) before executing a gated transaction.
 2. When verifying JWTs offline, pin `algorithms: ["ES256"]`, `issuer: "https://api.verifik.co"`, `audience: projectId`, `payload.typ === "verifik.step_up+jwt"`, and reject `payload.sandbox === true` (`allowSandbox: false` default in `@verifik/access` and `@verifik/access-nextjs`).
 3. For self-service account mutations (`403 step_up_required` with `action_type`), call `POST /v3/auth/step-up/self` (`createSelfChallenge`) and pass `stepUpProof` / `x-step-up-proof`, binding the single-use proof across `register/options` + `register/verify`.
-4. For `human_id` Step-Up, never submit a bare `humanIdToken` without a live selfie (`400 humanid_proof_requires_biometric`); for `kyc`, KYC must be completed within 15 minutes and is single-use (`410 kyc_proof_expired`, `409 step_up_proof_replayed`).
+4. For `human_id` Step-Up, send only a live selfie (`image`): it opens the HumanID stored for the signed-in person, and a HumanID sent by the caller is not used (`400 missing_human_id_proof` when none is stored); for `kyc`, KYC must be completed within 15 minutes and is single-use (`410 kyc_proof_expired`, `409 step_up_proof_replayed`).
 
 ## Reference Docs (Markdown Mirrors)
 

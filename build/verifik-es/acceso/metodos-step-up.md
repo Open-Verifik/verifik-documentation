@@ -87,7 +87,7 @@ Envía cualquiera de los dos modos de HumanID:
 
 ### Modo A: HumanID Registrado + Selfie en Vivo
 
-Abre el HumanID almacenado de la persona que inició sesión con una selfie en vivo. La persona necesita un registro completado en un proyecto de **HumanAuthn** activo y vinculado al proyecto del desafío, con el HumanID guardado en el almacenamiento administrado de Verifik (`storage: "cloud"`). De lo contrario, el método responde `400` (`missing_human_id_proof`):
+Abre el HumanID almacenado de la persona que inició sesión con una selfie en vivo. La persona necesita un registro completado en una fuente de HumanID activa y vinculada al proyecto del desafío (un proyecto de **SmartEnroll** con HumanID activado, si el proyecto del desafío tiene activado el inicio de sesión con HumanID, o un proyecto de **HumanAuthn**), con el HumanID guardado en el almacenamiento administrado de Verifik (`storage: "cloud"`). De lo contrario, el método responde `400` (`missing_human_id_proof`):
 
 ```json
 {
@@ -175,7 +175,7 @@ https://access.verifik.co/step-up/<CHALLENGE_ID>?token=<END_USER_JWT>
 | --- | --- | --- |
 | `400` | `invalid_return_url` | `returnUrl` no usa HTTPS (o localhost) o su origen no figura en `redirectUrl` / `oauth.redirectUris` |
 | `400` | `missing_face_image` / `invalid_face_image` | Selfie base64 faltante o malformada para `face_liveness` o `human_id` |
-| `400` | `missing_human_id_proof` | No hay un HumanID almacenado de esta persona en un proyecto HumanAuthn vinculado y activo, y no se envió `biometricValidationId` |
+| `400` | `missing_human_id_proof` | No hay un HumanID almacenado de esta persona en una fuente de HumanID vinculada y activa, y no se envió `biometricValidationId` |
 | `401` | `end_user_session_required` / `session_invalid` | JWT de `AuthSession` de usuario final faltante, expirado o revocado |
 | `403` | `step_up_subject_mismatch` / `step_up_tenant_mismatch` | El usuario o registro de prueba pertenece a otro `AuthUser`, proyecto o cliente |
 | `403` | `step_up_method_not_allowed` | El `method` enviado no pertenece a `allowedMethods` del desafío |

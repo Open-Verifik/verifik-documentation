@@ -1,6 +1,6 @@
 # Assistant de configuration Console et Playground
 
-> Lancez un projet SmartAccess en moins de 30 secondes avec champs DPO optionnels, option unifiée HumanAuthn, callback de test en un clic, Step-Up Playground interactif et inspecteur détaillé des journaux de connexion
+> Lancez un projet SmartAccess en moins de 30 secondes avec champs DPO optionnels, option unifiée HumanID, callback de test en un clic, Step-Up Playground interactif et inspecteur détaillé des journaux de connexion
 > Canonical docs: https://docs.verifik.co/verifik-fr/access/console-setup-and-playground/
 
 La [Console Verifik SmartAccess](https://ai.verifik.co/smart-access/projects) simplifie la configuration initiale, les tests interactifs Step-Up et l'inspection d'audit d'authentification afin de passer de zéro aux premiers tests en ligne en moins de 30 secondes.
@@ -18,14 +18,68 @@ La création d'un nouveau projet SmartAccess ne requiert que le **Nom du projet*
 
 ### Étape 1 — Grille unifiée des méthodes de connexion
 
-Activez n'importe quelle combinaison de facteurs d'authentification dans une grille unique à l'étape 1 avant d'ajuster les seuils de vivacité (`livenessMinScore`, `compareMinScore`) et les politiques MFA :
+Activez n'importe quelle combinaison de méthodes de connexion dans une grille unique à l'étape 1 avant de définir les politiques MFA :
 
 - **OTP Téléphone** (`SMS` / `WhatsApp`)
 - **OTP E-mail**
 - **Liens magiques**
 - **Passkeys (FIDO2 / WebAuthn)**
-- **Vivacité biométrique**
-- **HumanAuthn (Zero-Knowledge HumanID)** (`loginSettings.allowDirectHumanIdInput`) — intégré directement dans la grille principale des méthodes de connexion et dans l'aperçu Sign-In en direct.
+- **Connexion avec HumanID** (`loginSettings.humanId`) : l'option visage et détection du vivant. Elle nécessite un projet qui émet les HumanID. Consultez [d'où viennent les HumanID](#human-id-source).
+
+### Connexion avec HumanID : choisir d'où viennent les HumanID {#human-id-source}
+
+La connexion avec HumanID est l'option visage et détection du vivant de SmartAccess. Les personnes reçoivent leur HumanID lors de leur inscription : votre projet SmartAccess doit donc savoir quel projet les inscrit.
+
+1. Dans les méthodes de connexion, activez **Connexion avec HumanID**.
+2. Sous **D'où viennent les HumanID**, choisissez le projet SmartEnroll qui inscrit vos utilisateurs. Seuls les HumanID de ce projet peuvent se connecter.
+3. Si vous n'avez pas encore de projet SmartEnroll, sélectionnez **Créer un projet SmartEnroll**. Il s'ouvre dans un nouvel onglet. Revenez ensuite et sélectionnez **Actualiser la liste**.
+
+Le projet SmartEnroll doit être destiné aux personnes, pas aux entreprises, et il doit :
+
+- Être publié.
+- Avoir HumanID activé.
+- Demander un e-mail ou un téléphone à l'inscription et y envoyer un code par e-mail, SMS ou WhatsApp. Sans code, personne ne prouve que ce contact lui appartient : il ne peut donc pas servir à décider qui se connecte.
+- Ne pas être en mode démo. Le mode démo accepte un code de test fixe : il ne peut donc pas servir à décider qui se connecte.
+
+La configuration ne continue pas tant que le projet choisi ne remplit pas toutes ces conditions.
+
+> **CAUTION**
+Une fois un projet SmartEnroll lié, ses nouveaux HumanID ne peuvent être ouverts que via la connexion Verifik. Si vous ouvrez vous-même les HumanID de ce projet via l'API, ne le liez pas ici.
+
+#### Le configurer par l'API
+
+Enregistrez l'option et la liaison dans le flux du projet SmartAccess :
+
+```json
+{
+  "loginSettings": {
+    "humanId": true,
+    "humanIdBilling": "active_user"
+  },
+  "security": {
+    "linkedProjects": [
+      { "project": "YOUR_SMARTENROLL_PROJECT_ID", "flowType": "onboarding", "target": "personal" }
+    ]
+  }
+}
+```
+
+| `loginSettings.humanId` | Signification |
+| --- | --- |
+| `true` | La connexion avec HumanID est activée. Le flux ne peut pas être actif sans source utilisable. |
+| `false` | La connexion avec HumanID est désactivée, même si une source est liée. |
+| Non défini | Un projet SmartEnroll lié ne compte pas comme source. La connexion avec HumanID ne fonctionne qu'avec un projet HumanAuthn lié. |
+
+- Un projet **HumanAuthn** peut aussi être la source (`flowType: "humanAuthn"`). Il doit être actif, appartenir au même compte, avoir une clé de vérificateur et ne pas être en mode démo.
+- Un projet SmartEnroll reçoit automatiquement sa clé de vérificateur lorsque vous le liez avec la connexion HumanID activée. La clé n'est jamais affichée.
+- Un enregistrement sans `security.linkedProjects` conserve les liaisons déjà stockées.
+- `loginSettings.allowDirectHumanIdInput` est un réglage distinct. Il détermine si les personnes peuvent présenter leur HumanID sous forme d'image QR ou de texte au lieu de donner un e-mail ou un téléphone.
+
+L'enregistrement du flux peut répondre :
+
+- **HTTP `400` (`human_id_source_required`)**: Le flux est actif avec la connexion HumanID activée, et aucune source utilisable n'est liée.
+- **HTTP `400` (`human_id_source_contact_not_verified`)**: Le projet SmartEnroll lié n'envoie pas de code à un e-mail ou à un téléphone lors de l'inscription.
+- **HTTP `400` (`human_id_source_demo_mode`)**: Le projet lié est en mode démo. Désactivez le mode démo dans ce projet.
 
 ---
 

@@ -87,7 +87,7 @@ Envie qualquer um dos dois modos de HumanID:
 
 ### Modo A: HumanID cadastrado + selfie ao vivo
 
-Abre o HumanID armazenado da pessoa conectada com uma selfie ao vivo. A pessoa precisa de um cadastro concluído em um projeto **HumanAuthn** ativo e vinculado ao projeto do desafio, com o HumanID mantido no armazenamento gerenciado da Verifik (`storage: "cloud"`). Caso contrário, o método responde `400` (`missing_human_id_proof`):
+Abre o HumanID armazenado da pessoa conectada com uma selfie ao vivo. A pessoa precisa de um cadastro concluído em uma fonte de HumanID ativa e vinculada ao projeto do desafio (um projeto do **SmartEnroll** com o HumanID ativado, se o projeto do desafio estiver com o login com HumanID ativado, ou um projeto **HumanAuthn**), com o HumanID mantido no armazenamento gerenciado da Verifik (`storage: "cloud"`). Caso contrário, o método responde `400` (`missing_human_id_proof`):
 
 ```json
 {
@@ -175,7 +175,7 @@ https://access.verifik.co/step-up/<CHALLENGE_ID>?token=<END_USER_JWT>
 | --- | --- | --- |
 | `400` | `invalid_return_url` | `returnUrl` não é HTTPS (ou localhost) ou sua origem não está em `redirectUrl` / `oauth.redirectUris` |
 | `400` | `missing_face_image` / `invalid_face_image` | Selfie base64 ausente ou malformada para `face_liveness` ou `human_id` |
-| `400` | `missing_human_id_proof` | Nenhum HumanID armazenado desta pessoa em um projeto HumanAuthn vinculado e ativo, e nenhum `biometricValidationId` fornecido |
+| `400` | `missing_human_id_proof` | Nenhum HumanID armazenado desta pessoa em uma fonte de HumanID vinculada e ativa, e nenhum `biometricValidationId` fornecido |
 | `401` | `end_user_session_required` / `session_invalid` | JWT de `AuthSession` do usuário final ausente, expirado ou revogado |
 | `403` | `step_up_subject_mismatch` / `step_up_tenant_mismatch` | Usuário solicitante ou registro de prova pertence a outro `AuthUser`, projeto ou cliente |
 | `403` | `step_up_method_not_allowed` | O `method` enviado não faz parte de `allowedMethods` do desafio |

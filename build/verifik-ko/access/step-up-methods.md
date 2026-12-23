@@ -87,7 +87,7 @@ Content-Type: application/json
 
 ### 모드 A: 등록된 HumanID + 실시간 셀카
 
-로그인한 사람의 저장된 HumanID를 실시간 셀카로 엽니다. 해당 사람은 챌린지 프로젝트에 연결된 활성 상태의 **HumanAuthn** 프로젝트에서 등록을 완료했어야 하며, HumanID가 Verifik 관리형 저장소(`storage: "cloud"`)에 보관되어 있어야 합니다. 그렇지 않으면 `400`(`missing_human_id_proof`)을 반환합니다.
+로그인한 사람의 저장된 HumanID를 실시간 셀카로 엽니다. 해당 사람은 챌린지 프로젝트에 연결된 활성 상태의 HumanID 소스(챌린지 프로젝트에서 HumanID 로그인이 켜져 있으면 HumanID가 켜진 **SmartEnroll** 프로젝트, 또는 **HumanAuthn** 프로젝트)에서 등록을 완료했어야 하며, HumanID가 Verifik 관리형 저장소(`storage: "cloud"`)에 보관되어 있어야 합니다. 그렇지 않으면 `400`(`missing_human_id_proof`)을 반환합니다.
 
 ```json
 {
@@ -175,7 +175,7 @@ https://access.verifik.co/step-up/<CHALLENGE_ID>?token=<END_USER_JWT>
 | --- | --- | --- |
 | `400` | `invalid_return_url` | `returnUrl`이 HTTPS(또는 localhost)가 아니거나 출처가 `redirectUrl` / `oauth.redirectUris`에 없음 |
 | `400` | `missing_face_image` / `invalid_face_image` | `face_liveness` 또는 `human_id`용 Base64 셀카 누락 또는 형식 오류 |
-| `400` | `missing_human_id_proof` | 연결된 활성 HumanAuthn 프로젝트에 이 사람의 저장된 HumanID가 없고 `biometricValidationId`도 제공되지 않음 |
+| `400` | `missing_human_id_proof` | 연결된 활성 HumanID 소스에 이 사람의 저장된 HumanID가 없고 `biometricValidationId`도 제공되지 않음 |
 | `401` | `end_user_session_required` / `session_invalid` | 누락, 만료 또는 취소된 최종 사용자 `AuthSession` JWT |
 | `403` | `step_up_subject_mismatch` / `step_up_tenant_mismatch` | 호출자 사용자 또는 증명 레코드가 다른 `AuthUser`, 프로젝트 또는 클라이언트에 속함 |
 | `403` | `step_up_method_not_allowed` | 제출된 `method`가 챌린지의 `allowedMethods`에 없음 |

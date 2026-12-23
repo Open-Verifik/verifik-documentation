@@ -87,7 +87,7 @@ Soumettez l'un des deux modes HumanID :
 
 ### Mode A : HumanID inscrit + selfie en direct
 
-Ouvre le HumanID stocké de la personne connectée avec un selfie en direct. La personne doit avoir une inscription terminée dans un projet **HumanAuthn** actif et lié au projet du défi, avec le HumanID conservé dans le stockage géré par Verifik (`storage: "cloud"`). Sinon, la méthode répond `400` (`missing_human_id_proof`) :
+Ouvre le HumanID stocké de la personne connectée avec un selfie en direct. La personne doit avoir une inscription terminée dans une source HumanID active et liée au projet du défi (un projet **SmartEnroll** avec HumanID activé, si la connexion HumanID est activée dans le projet du défi, ou un projet **HumanAuthn**), avec le HumanID conservé dans le stockage géré par Verifik (`storage: "cloud"`). Sinon, la méthode répond `400` (`missing_human_id_proof`) :
 
 ```json
 {
@@ -175,7 +175,7 @@ https://access.verifik.co/step-up/<CHALLENGE_ID>?token=<END_USER_JWT>
 | --- | --- | --- |
 | `400` | `invalid_return_url` | `returnUrl` n'est pas en HTTPS (ou localhost) ou son origine ne figure pas dans `redirectUrl` / `oauth.redirectUris` |
 | `400` | `missing_face_image` / `invalid_face_image` | Selfie base64 manquant ou malformé pour `face_liveness` ou `human_id` |
-| `400` | `missing_human_id_proof` | Aucun HumanID stocké pour cette personne dans un projet HumanAuthn lié et actif, et aucun `biometricValidationId` fourni |
+| `400` | `missing_human_id_proof` | Aucun HumanID stocké pour cette personne dans une source HumanID liée et active, et aucun `biometricValidationId` fourni |
 | `401` | `end_user_session_required` / `session_invalid` | JWT `AuthSession` utilisateur final manquant, expiré ou révoqué |
 | `403` | `step_up_subject_mismatch` / `step_up_tenant_mismatch` | L'utilisateur appelant ou l'enregistrement de preuve appartient à un autre `AuthUser`, projet ou client |
 | `403` | `step_up_method_not_allowed` | La `method` soumise ne figure pas dans `allowedMethods` du défi |

@@ -18,7 +18,7 @@ SmartAccess supports multiple methods of passwordless authentication to enhance 
 * **FIDO2 / WebAuthn Passkeys:** Hardware-backed Face ID, Touch ID, Windows Hello, and security key authentication (`acr: "aal2"`).
 * **Real Magic Links:** Single-use cryptographic email sign-in links with optional same-browser cookie binding and configurable TTL.
 * **RFC 6238 TOTP Authenticator MFA:** Optional or required authenticator-app second factor (Google Authenticator, 1Password, Authy) with 10 single-use recovery codes and operator MFA reset.
-* **Biometric Authentication:** By combining facial recognition (FR) and liveness detection (LD), users can safely verify their identity and give proof of humanity.
+* **HumanID:** Users prove they are a real, verified person with a live selfie that is matched 1:1 against their own HumanID, with no central store of biometric templates. HumanID is the liveness and biometric option in SmartAccess.
 
 ### Standards-Based Auth Engine & Developer Guides
 
@@ -34,7 +34,7 @@ SmartAccess includes a full standards-based identity layer and modular SDKs out 
 
 ### 2. Flexible Configuration
 
-SmartAccess allows businesses to configure the authentication process to their specific needs. Configure the minimum liveness and search scores for biometric verification, choose between fast or accurate search options, and prompt end users to enroll in **Biometric Authentication** for a smoother experience.
+SmartAccess allows businesses to configure the authentication process to their specific needs. Choose which sign-in methods to offer, and add **HumanID** when you need biometric proof that a real person is signing in.
 
 ### 3. Database Integration
 
@@ -54,6 +54,78 @@ SmartAccess includes a simple yet effective team management system, allowing pro
 ### 6. Real-time Preview
 
 Businesses can preview how their authentication process will look to end-users before finalizing the setup, ensuring that all configurations and customizations meet their expectations.
+
+## Pricing {#pricing}
+
+**The first 50,000 people who sign in each month are free, on every plan and on Pay-as-you-go.** Passkey and magic link sign-ins have no per-sign-in fee. Email, SMS and WhatsApp codes are paid from your credits. Add **HumanID** when you need proof that a real, verified person is signing in, and choose how you pay for it: per active user or per check.
+
+| Plan | Free people / month | Each person above 50,000 | HumanID per active user / month | HumanID per check | HumanID discount |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Pay-as-you-go** | 50,000 | `$0.02` | `$0.20` | `$0.10` | — |
+| **SmartBasic** | 50,000 | `$0.015` (25% off) | `$0.19` | `$0.095` | 5% off |
+| **SmartPlus** | 50,000 | `$0.012` (40% off) | `$0.17` | `$0.085` | 15% off |
+| **SmartBusiness** | 50,000 | `$0.009` (55% off) | `$0.15` | `$0.075` | 25% off |
+| **SmartEnterprise** | 50,000 | `$0.005` (75% off) | `$0.14` | `$0.07` | 30% off |
+
+Each paid plan's monthly fee also comes back as credits that you can spend on any Verifik product. See [Plans & Pricing](/plans-and-pricing#smartaccess-pricing) for the plan fees.
+
+### What counts as a person
+
+* A person is counted **once per project per calendar month (UTC)**, however many times they sign in and whichever method they use (email, phone, magic link or passkey).
+* The 50,000 free people apply to your whole account each month. Above that, the rate for each extra person is your plan's rate, and the usage page shows the estimated amount.
+* People who sign in with HumanID do not count toward the 50,000. They are billed through HumanID only.
+* Sandbox sign-ins are never counted.
+
+### HumanID: per active user or per check
+
+| Billing mode | What you pay | Best when |
+| --- | --- | --- |
+| **Per active user** (recommended, default) | One charge per person per calendar month, with unlimited HumanID sign-ins that month. `$0.20` on Pay-as-you-go, down to `$0.14` on SmartEnterprise. | People sign in with HumanID three or more times a month |
+| **Per check** | One charge for each successful HumanID sign-in. `$0.10` on Pay-as-you-go, down to `$0.07` on SmartEnterprise. | People sign in with HumanID once a month or less |
+
+An active user always costs exactly the same as two checks. Two sign-ins in a month cost the same either way, and **from the third sign-in, per active user is cheaper on every plan**.
+
+| HumanID sign-ins per person in a month | Per active user | Per check |
+| ---: | ---: | ---: |
+| 1 | `$0.20` | `$0.10` |
+| 2 | `$0.20` | `$0.20` |
+| 3 | `$0.20` | `$0.30` |
+| 8 | `$0.20` | `$0.80` |
+
+*Pay-as-you-go prices. The same ratio holds on every plan.*
+
+> **TIP: Example**
+1,000 people who each sign in with HumanID 8 times a month cost **$200** per active user or **$800** per check on Pay-as-you-go. On SmartBusiness the same month costs **$150** per active user.
+
+### Choosing the billing mode (`humanIdBilling`)
+
+Each project stores its choice in `loginSettings.humanIdBilling`. Set it in the **Login Methods** step of the project setup, next to the HumanID method.
+
+| Value | Meaning |
+| --- | --- |
+| `"active_user"` | Default. One charge per person per calendar month. |
+| `"per_check"` | One charge for each successful HumanID sign-in. |
+
+```json
+{
+  "loginSettings": {
+    "humanId": true,
+    "humanIdBilling": "active_user"
+  }
+}
+```
+
+### Billing rules
+
+* An active user is one HumanID. A person with two HumanIDs counts as two active users.
+* HumanID sign-ins are paid from the credits of the account that owns the project.
+* Months follow the UTC calendar. An active user is charged at their first HumanID sign-in of the month and again only at their first HumanID sign-in of a later month.
+* A person already billed as a HumanID active user through the HumanID API in the same month is not billed a second time.
+* Sandbox and demo sign-ins are never charged.
+* Only a successful HumanID sign-in is charged. A failed check, including a face that does not match, is never charged.
+* In per check mode, at most 10 checks per person are charged in an hour. After that the sign-in returns `429 human_id_check_limit_reached`.
+* A person already paid as an active user that month is not charged per check.
+* If the account's credits cannot cover a HumanID sign-in, the request returns `402 insufficient_credits`. In per active user mode, a person already paid for that month can still sign in. Paid plans can go up to `$2` below zero, and Pay-as-you-go cannot. Passkey and magic link sign-ins are not charged and keep working. Email, SMS and WhatsApp codes also need credits.
 
 ## Getting Started
 
@@ -78,21 +150,9 @@ The **Login Methods** step is where you define how your users will authenticate 
 
 * **Email Verification:** Enable or disable email OTP authentication and customize per-language OTP email templates (copy, colors, or custom HTML) to match your brand.
 * **Phone Verification:** SmartAccess supports phone-based verification via SMS and WhatsApp. Choose SMS, WhatsApp, or both depending on your user base, with automatic WhatsApp-to-SMS fallback when enabled on your project.
-* **Zero-Knowledge HumanID / HumanAuthn:** Enable **HumanAuthn (Zero-Knowledge HumanID)** directly from the unified Login Methods grid (`loginSettings.allowDirectHumanIdInput`) or link a HumanAuthn project to authenticate users via 1:1 cryptographic face verification without storing central biometric templates (supports `cloud`, `ipfs`, or zero-storage `none` QR/proof modes).
-* **Biometric Step-Up:** Enable `requireBiometricStepUp` to require a live facial liveness verification after Email or Phone OTP before a full session is unlocked.
+* **HumanID sign-in:** People sign in with a selfie and their HumanID, checked 1:1 without a central store of biometric templates. Switch on **HumanID sign-in** in the login methods (`loginSettings.humanId`) and choose the SmartEnroll project that enrolls your people and issues their HumanIDs. That project must be live, have HumanID on, send a code to an email or a phone at sign-up and not be in demo mode. See [the setup steps](/access/console-setup-and-playground#human-id-source).
+* **HumanID billing:** When HumanID is on, choose **Per active user** (recommended and preselected) or **Per check**. The choice is saved as `loginSettings.humanIdBilling`. See [Pricing](#pricing) to compare the two.
 * **Linked SmartEnroll KYC/KYB Projects:** Resolve identities directly against completed SmartEnroll onboarding or business registrations across linked projects.
-
-#### Biometric Authentication
-
-![Biometric Authentication](/img/smartaccess/biometric-authentication.png)
-
-* **Biometric Authentication:** The platform's biometric capabilities allow users to log in using facial recognition. You have significant control over how this process works:
-  * **Liveness Score:** Customize the threshold for liveness detection. This score determines how stringent the system is in verifying that the biometric input is from a live person, not a static image or video.
-  * **Search Score:** This score sets the accuracy in search criteria (1:N) of facial recognition. A higher score means higher security, stricter matching criteria, and demands a higher resemblance to the user in order to gain access. The recommended score for optimal performance is 85%.
-
-![Biometric Scores Configuration](/img/smartaccess/biometric-scores.png)
-
-SmartAccess also includes an option to **Recommend Face Registration** every time a user accesses the project without prior biometric registration. This ensures that users are consistently encouraged to enroll in the most secure authentication method available.
 
 ### 3. Connect to Your Database
 

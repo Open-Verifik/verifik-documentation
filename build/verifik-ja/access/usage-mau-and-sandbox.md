@@ -46,6 +46,11 @@ Authorization: Bearer <OPERATOR_JWT>
       "mauUtilizationPct": 0.04,
       "estimatedOverageUsd": 0.14
     },
+    "humanId": {
+      "activeUsers": 3,
+      "checks": 0,
+      "amount": 0.6
+    },
     "sandbox": {
       "totalLogins": 14,
       "stepUpCompleted": 3,
@@ -54,6 +59,8 @@ Authorization: Bearer <OPERATOR_JWT>
   }
 }
 ```
+
+`humanId` は、その期間に SmartAccess のサインインで課金された HumanID を示します。`activeUsers` はアクティブユーザー単位で課金された人数、`checks` は 1 回ごとに課金されたチェック数、`amount` はクレジットの金額です。課金がない場合は 3 つとも `0` です。
 
 ---
 

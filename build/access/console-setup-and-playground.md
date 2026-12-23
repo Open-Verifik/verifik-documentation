@@ -1,6 +1,6 @@
 # Console Setup Wizard & Playground
 
-> Launch a SmartAccess project in under 30 seconds with optional DPO fields, unified HumanAuthn toggle, One-Click Test Callback, Interactive Step-Up Playground, and expanded Login Records Inspector
+> Launch a SmartAccess project in under 30 seconds with optional DPO fields, unified HumanID toggle, One-Click Test Callback, Interactive Step-Up Playground, and expanded Login Records Inspector
 > Canonical docs: https://docs.verifik.co/access/console-setup-and-playground/
 
 The [Verifik SmartAccess Console](https://ai.verifik.co/smart-access/projects) streamlines initial configuration, interactive Step-Up testing, and authentication audit inspection so developers can go from zero to live testing in under 30 seconds.
@@ -18,14 +18,68 @@ Creating a new SmartAccess project requires only **Project Name** and allowed co
 
 ### Step 1 — Unified Login Methods Grid
 
-Enable any combination of authentication factors in a single Stage 1 grid before tuning liveness thresholds (`livenessMinScore`, `compareMinScore`) and MFA policies:
+Enable any combination of sign-in methods in a single Stage 1 grid before setting MFA policies:
 
 - **Phone OTP** (`SMS` / `WhatsApp`)
 - **Email OTP**
 - **Magic Links**
 - **Passkeys (FIDO2 / WebAuthn)**
-- **Biometric Liveness**
-- **HumanAuthn (Zero-Knowledge HumanID)** (`loginSettings.allowDirectHumanIdInput`) — integrated directly into the primary login method grid and live Sign-In Preview.
+- **HumanID sign-in** (`loginSettings.humanId`): the face and liveness option. It needs a project that issues the HumanIDs. See [choose where the HumanIDs come from](#human-id-source).
+
+### HumanID sign-in: choose where the HumanIDs come from {#human-id-source}
+
+HumanID sign-in is the face and liveness option for SmartAccess. People get their HumanID when they enroll, so your SmartAccess project needs to know which project enrolls them.
+
+1. In the login methods, switch on **HumanID sign-in**.
+2. Under **Where the HumanIDs come from**, choose the SmartEnroll project that enrolls your people. Only HumanIDs from that project can sign in.
+3. If you have no SmartEnroll project yet, select **Create a SmartEnroll project**. It opens in a new tab. Come back and select **Refresh list**.
+
+The SmartEnroll project must be for people, not businesses, and it must:
+
+- Be live.
+- Have HumanID on.
+- Ask for an email or a phone at sign-up and send a code to it by email, SMS or WhatsApp. Without a code nobody proves the contact is theirs, so it can't decide who signs in.
+- Not be in demo mode. Demo mode accepts a fixed test code, so it can't decide who signs in.
+
+Setup doesn't continue until the project you chose meets all of these.
+
+> **CAUTION**
+Once you link a SmartEnroll project, new HumanIDs from it can only be opened through Verifik sign-in. If you open that project's HumanIDs yourself through the API, don't link it here.
+
+#### Set it through the API
+
+Save the switch and the link on the SmartAccess project flow:
+
+```json
+{
+  "loginSettings": {
+    "humanId": true,
+    "humanIdBilling": "active_user"
+  },
+  "security": {
+    "linkedProjects": [
+      { "project": "YOUR_SMARTENROLL_PROJECT_ID", "flowType": "onboarding", "target": "personal" }
+    ]
+  }
+}
+```
+
+| `loginSettings.humanId` | Meaning |
+| --- | --- |
+| `true` | HumanID sign-in is on. The flow can't be active without a usable source. |
+| `false` | HumanID sign-in is off, even if a source is linked. |
+| Not set | A linked SmartEnroll project doesn't count as a source. HumanID sign-in works only with a linked HumanAuthn project. |
+
+- A **HumanAuthn** project can also be the source (`flowType: "humanAuthn"`). It must be active, belong to the same account, have a verifier key and not be in demo mode.
+- A SmartEnroll project gets its verifier key automatically when you link it with HumanID sign-in on. The key is never shown.
+- A save that leaves out `security.linkedProjects` keeps the links already stored.
+- `loginSettings.allowDirectHumanIdInput` is a separate setting. It decides if people can present their HumanID as a QR image or text instead of giving an email or a phone.
+
+Saving the flow can answer:
+
+- **HTTP `400` (`human_id_source_required`)**: The flow is active with HumanID sign-in on, and no usable source is linked.
+- **HTTP `400` (`human_id_source_contact_not_verified`)**: The linked SmartEnroll project doesn't send a code to an email or a phone at sign-up.
+- **HTTP `400` (`human_id_source_demo_mode`)**: The linked project is in demo mode. Turn demo mode off in that project.
 
 ---
 

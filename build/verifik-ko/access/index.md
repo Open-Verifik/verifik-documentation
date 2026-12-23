@@ -1,6 +1,6 @@
 # Access API
 
-> 이메일 OTP, 전화번호 OTP(SMS/WhatsApp), 패스키, 매직 링크, 얼굴 라이브니스, 영지식 HumanID, 콘솔 DX 도구 및 공식 npm SDK를 활용한 프로그래밍 방식 비밀번호 없는 인증
+> 이메일 OTP, 전화번호 OTP(SMS/WhatsApp), 패스키, 매직 링크, 영지식 HumanID, 콘솔 DX 도구 및 공식 npm SDK를 활용한 프로그래밍 방식 비밀번호 없는 인증
 > Canonical docs: https://docs.verifik.co/verifik-ko/access/
 
 **Access API**는 SmartAccess 인증을 프로그래밍 방식으로 제공하여, 맞춤형 로그인 화면을 구축하거나 호스팅 SmartAccess 플로우에서 발급된 세션을 검증하고, 무의존성(zero-dependency) TypeScript 및 프레임워크 SDK를 통해 손쉽게 연동할 수 있도록 지원합니다.
@@ -19,7 +19,7 @@ Authorization: Bearer <your_token>
 
 ## 빠른 시작 설정 및 콘솔 DX
 
-[ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects)에서 30초 이내에 프로젝트를 시각적으로 구성할 수 있습니다(Step 0 필수 DPO 없음, 통합 **HumanAuthn** 로그인 토글, 원클릭 `/smart-access-callback` 테스트 콜백, **인터랙티브 Step-Up 플레이그라운드**, **로그인 기록 검사기** 포함).
+[ai.verifik.co/smart-access/projects](https://ai.verifik.co/smart-access/projects)에서 30초 이내에 프로젝트를 시각적으로 구성할 수 있습니다(Step 0 필수 DPO 없음, 통합 **HumanID** 로그인 토글, 원클릭 `/smart-access-callback` 테스트 콜백, **인터랙티브 Step-Up 플레이그라운드**, **로그인 기록 검사기** 포함).
 
 - **[콘솔 설정 마법사 및 플레이그라운드](/verifik-ko/access/console-setup-and-playground)** — 30초 설정 마법사, 테스트 콜백, Step-Up 플레이그라운드 및 `AppLogin` 기록 검사기 안내
 - **프로젝트 생성 (API)** — [Create Project](/verifik-ko/resources/projects/projects-create)
@@ -154,6 +154,9 @@ Content-Type: application/json
 
 ## 3. 생체인식 얼굴 라이브니스 인증
 
+> **CAUTION: 지원 종료**
+HumanID 없는 얼굴 로그인은 지원이 종료되었으며 [HumanID 로그인](#human-id-login)으로 대체되었습니다. SmartAccess 설정에서 더 이상 제공되지 않으므로 새 연동에 사용하지 마세요. API는 이 설정이 켜져 있는 프로젝트에서만 계속 허용합니다. 그 외 프로젝트에서는 라이브니스 세션을 생성할 때 `404` (`Project_not_found_or_featured_disabled`)을 반환합니다. [Step-Up 인증](/verifik-ko/access/step-up-authentication)의 `face_liveness` 요소에는 영향이 없습니다.
+
 얼굴 라이브니스 로그인은 패시브 라이브니스 탐지와 프로젝트에 연결된 컬렉션 전반에 걸친 1:N 얼굴 인식을 수행합니다.
 
 ### 1단계: 라이브니스 세션 생성
@@ -184,9 +187,9 @@ Content-Type: application/json
 
 ---
 
-## 4. 영지식 HumanID 로그인 (1:1 암호화 생체인식)
+## 4. 영지식 HumanID 로그인 (1:1 암호화 생체인식) {#human-id-login}
 
-SmartAccess 프로젝트에 HumanID 소스로 활성 상태의 **HumanAuthn** 프로젝트가 연결되어 있으면, 중앙 생체인식 템플릿을 저장하지 않고 1:1 생체인식 증명 복호화를 통해 로그인할 수 있습니다. 소스가 없는 프로젝트는 HumanID 로그인 엔드포인트에서 `403`(`human_id_login_not_configured`)을 반환합니다.
+SmartAccess 프로젝트에 활성 상태의 HumanID 소스가 연결되어 있으면, 중앙 생체인식 템플릿을 저장하지 않고 1:1 생체인식 증명 복호화를 통해 로그인할 수 있습니다. 소스는 HumanID가 켜진 개인용 **SmartEnroll** 프로젝트(SmartAccess 프로젝트에서 **HumanID 로그인**이 켜져 있을 때 인정됨) 또는 **HumanAuthn** 프로젝트입니다. 데모 모드인 프로젝트는 소스가 될 수 없습니다. [선택 방법](/verifik-ko/access/console-setup-and-playground#human-id-source)을 참고하세요. 소스가 없거나 HumanID 로그인이 꺼진 프로젝트는 HumanID 로그인 엔드포인트에서 `403`(`human_id_login_not_configured`)을 반환합니다.
 
 ### 선택적 사전 인증 세션 부트스트랩
 
@@ -225,8 +228,9 @@ Content-Type: application/json
 
 - **HTTP `401` (`biometric_validation_failed`)**: 이 셀카로 HumanID를 열 수 없거나 일치하는 등록을 찾지 못했습니다. 청구되지 않습니다.
 - **HTTP `402` (`insufficient_credits`)**: 프로젝트 소유자의 크레딧이 로그인 요금에 부족합니다.
-- **HTTP `403` (`human_id_login_not_configured`)**: 프로젝트에 연결된 활성 HumanID 소스가 없습니다.
+- **HTTP `403` (`human_id_login_not_configured`)**: 프로젝트에 연결된 활성 HumanID 소스가 없거나 HumanID 로그인이 꺼져 있습니다.
 - **HTTP `403` (`registration_not_completed`)**: 일치하는 등록이 완료되지 않았습니다.
+- **HTTP `403` (`human_id_contact_not_verified`)**: 일치하는 등록에 본인에게 전송된 코드로 본인이 확인한 이메일이나 전화번호가 없습니다. 데모 모드에서 확인된 코드, 수집만 된 값, 이후 직원이 변경한 값은 인정되지 않습니다.
 - **HTTP `429` (`human_id_check_limit_reached`)**: 검증 건당 기준에서 한 시간에 청구되는 검증 10건에 도달했습니다.
 
 ---

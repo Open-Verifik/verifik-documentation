@@ -46,6 +46,11 @@ Authorization: Bearer <OPERATOR_JWT>
       "mauUtilizationPct": 0.04,
       "estimatedOverageUsd": 0.14
     },
+    "humanId": {
+      "activeUsers": 3,
+      "checks": 0,
+      "amount": 0.6
+    },
     "sandbox": {
       "totalLogins": 14,
       "stepUpCompleted": 3,
@@ -54,6 +59,8 @@ Authorization: Bearer <OPERATOR_JWT>
   }
 }
 ```
+
+`humanId` informa o HumanID cobrado pelos logins do SmartAccess no período: `activeUsers` cobrados por usuário ativo, `checks` cobrados um a um e `amount` em créditos. Os três são `0` quando nada foi cobrado.
 
 ---
 

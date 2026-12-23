@@ -18,7 +18,7 @@ O SmartAccess oferece múltiplos métodos de autenticação sem senha para eleva
 * **Passkeys FIDO2 / WebAuthn:** Autenticação respaldada por hardware com Face ID, Touch ID, Windows Hello e chaves de segurança (`acr: "aal2"`).
 * **Magic Links reais:** Links criptográficos de uso único enviados por e-mail para login, com vinculação opcional ao mesmo navegador via cookie e TTL configurável.
 * **MFA TOTP RFC 6238:** Segundo fator opcional ou obrigatório com aplicativo autenticador (Google Authenticator, 1Password, Authy), acompanhado de 10 códigos de recuperação de uso único e redefinição de MFA pelo operador.
-* **Autenticação biométrica:** Combinando reconhecimento facial (FR) e detecção de prova de vida (LD), os usuários comprovam sua identidade e humanidade com segurança.
+* **HumanID:** Os usuários provam que são uma pessoa real e verificada com uma selfie ao vivo comparada 1:1 com o seu próprio HumanID, sem armazenamento central de templates biométricos. O HumanID é a opção de prova de vida e biometria do SmartAccess.
 
 ### Motor de autenticação baseado em padrões e guias para desenvolvedores
 
@@ -34,7 +34,7 @@ O SmartAccess já vem com uma camada completa de identidade baseada em padrões 
 
 ### 2. Configuração flexível
 
-O SmartAccess permite configurar o fluxo de autenticação conforme a necessidade do seu negócio. Defina as pontuações mínimas de prova de vida e busca para verificação biométrica, escolha entre opções de busca rápida ou precisa e incentive os usuários finais a cadastrar a **Autenticação Biométrica** para tornar os acessos seguintes ainda mais ágeis.
+O SmartAccess permite configurar o fluxo de autenticação conforme a necessidade do seu negócio. Escolha quais métodos de login oferecer e adicione o **HumanID** quando precisar de uma prova biométrica de que quem faz login é uma pessoa real.
 
 ### 3. Integração com banco de dados
 
@@ -54,6 +54,78 @@ O SmartAccess inclui um sistema simples e eficaz de gestão de equipe, permitind
 ### 6. Pré-visualização em tempo real
 
 Você pode pré-visualizar exatamente como a jornada de autenticação aparecerá para os usuários finais antes de publicar, assegurando que todas as configurações e ajustes visuais atendam às expectativas.
+
+## Preços {#pricing}
+
+**As primeiras 50.000 pessoas que fazem login a cada mês são gratuitas, em todos os planos e no Pay-as-you-go.** Os logins com passkey e com link mágico não têm custo por login. Os códigos por e-mail, SMS e WhatsApp são pagos com os seus créditos. Adicione o **HumanID** quando precisar provar que quem faz login é uma pessoa real e verificada, e escolha como pagar: por usuário ativo ou por verificação.
+
+| Plano | Pessoas gratuitas / mês | Cada pessoa acima de 50.000 | HumanID por usuário ativo / mês | HumanID por verificação | Desconto no HumanID |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Pay-as-you-go** | 50.000 | `$0.02` | `$0.20` | `$0.10` | — |
+| **SmartBasic** | 50.000 | `$0.015` (25% menos) | `$0.19` | `$0.095` | 5% menos |
+| **SmartPlus** | 50.000 | `$0.012` (40% menos) | `$0.17` | `$0.085` | 15% menos |
+| **SmartBusiness** | 50.000 | `$0.009` (55% menos) | `$0.15` | `$0.075` | 25% menos |
+| **SmartEnterprise** | 50.000 | `$0.005` (75% menos) | `$0.14` | `$0.07` | 30% menos |
+
+Além disso, a mensalidade de cada plano pago volta como créditos que você pode usar em qualquer produto da Verifik. Consulte [Plans & Pricing](/plans-and-pricing#smartaccess-pricing) (em inglês) para ver o valor dos planos.
+
+### O que conta como uma pessoa
+
+* Uma pessoa é contada **uma vez por projeto por mês do calendário (UTC)**, não importa quantas vezes faça login nem com qual método (e-mail, telefone, link mágico ou passkey).
+* As 50.000 pessoas gratuitas valem para toda a sua conta a cada mês. Acima disso, a tarifa de cada pessoa adicional é a do seu plano, e a página de uso mostra o valor estimado.
+* Pessoas que fazem login com HumanID não contam dentro das 50.000. Elas são cobradas apenas pelo HumanID.
+* Logins em sandbox nunca são contados.
+
+### HumanID: por usuário ativo ou por verificação
+
+| Modo de cobrança | O que você paga | Melhor quando |
+| --- | --- | --- |
+| **Por usuário ativo** (recomendado, padrão) | Uma cobrança por pessoa por mês do calendário, com logins com HumanID ilimitados naquele mês. `$0.20` no Pay-as-you-go, até `$0.14` no SmartEnterprise. | As pessoas fazem login com HumanID três ou mais vezes por mês |
+| **Por verificação** | Uma cobrança para cada login com HumanID bem-sucedido. `$0.10` no Pay-as-you-go, até `$0.07` no SmartEnterprise. | As pessoas fazem login com HumanID uma vez por mês ou menos |
+
+Um usuário ativo sempre custa exatamente o mesmo que duas verificações. Dois logins no mês custam o mesmo nos dois modos, e **a partir do terceiro login, a cobrança por usuário ativo é mais barata em todos os planos**.
+
+| Logins com HumanID por pessoa em um mês | Por usuário ativo | Por verificação |
+| ---: | ---: | ---: |
+| 1 | `$0.20` | `$0.10` |
+| 2 | `$0.20` | `$0.20` |
+| 3 | `$0.20` | `$0.30` |
+| 8 | `$0.20` | `$0.80` |
+
+*Preços do Pay-as-you-go. A mesma proporção vale para todos os planos.*
+
+> **TIP: Exemplo**
+1.000 pessoas que fazem login com HumanID 8 vezes por mês custam **$200** por usuário ativo ou **$800** por verificação no Pay-as-you-go. No SmartBusiness, o mesmo mês custa **$150** por usuário ativo.
+
+### Escolher o modo de cobrança (`humanIdBilling`)
+
+Cada projeto guarda a escolha em `loginSettings.humanIdBilling`. Defina-o na etapa **Métodos de Login** da configuração do projeto, ao lado do método HumanID.
+
+| Valor | Significado |
+| --- | --- |
+| `"active_user"` | Padrão. Uma cobrança por pessoa por mês do calendário. |
+| `"per_check"` | Uma cobrança para cada login com HumanID bem-sucedido. |
+
+```json
+{
+  "loginSettings": {
+    "humanId": true,
+    "humanIdBilling": "active_user"
+  }
+}
+```
+
+### Regras de cobrança
+
+* Um usuário ativo é um HumanID. Uma pessoa com dois HumanIDs conta como dois usuários ativos.
+* Os logins com HumanID são pagos com os créditos da conta dona do projeto.
+* Os meses seguem o calendário UTC. Um usuário ativo é cobrado no primeiro login com HumanID do mês e novamente apenas no primeiro login com HumanID de um mês posterior.
+* Uma pessoa já cobrada como usuário ativo do HumanID pela API do HumanID no mesmo mês não é cobrada uma segunda vez.
+* Logins em sandbox e em demos nunca são cobrados.
+* Somente um login com HumanID bem-sucedido é cobrado. Uma verificação que falha, incluindo um rosto que não corresponde, nunca é cobrada.
+* No modo por verificação, são cobradas no máximo 10 verificações por pessoa em uma hora. Depois disso, o login retorna `429 human_id_check_limit_reached`.
+* Uma pessoa já paga como usuário ativo naquele mês não é cobrada por verificação.
+* Se os créditos da conta não cobrirem um login com HumanID, a requisição retorna `402 insufficient_credits`. No modo por usuário ativo, uma pessoa já paga naquele mês ainda pode fazer login. Os planos pagos podem ficar até `$2` abaixo de zero; o Pay-as-you-go não. Os logins com passkey e com link mágico não são cobrados e continuam funcionando. Os códigos por e-mail, SMS e WhatsApp também precisam de créditos.
 
 ## Primeiros passos
 
@@ -78,21 +150,9 @@ Na etapa **Métodos de login**, você define como os usuários se autenticarão.
 
 * **Verificação por e-mail:** Ative ou desative o OTP por e-mail e personalize templates por idioma (textos, cores ou HTML customizado) com a identidade da sua marca.
 * **Verificação por telefone:** O SmartAccess oferece verificação por SMS e WhatsApp. Selecione SMS, WhatsApp ou ambos conforme seu público, com fallback automático de WhatsApp para SMS quando habilitado no projeto.
-* **HumanID Zero-Knowledge / HumanAuthn:** Ative **HumanAuthn (Zero-Knowledge HumanID)** diretamente na grade unificada de Métodos de Login (`loginSettings.allowDirectHumanIdInput`) ou vincule um projeto HumanAuthn para autenticar usuários com verificação facial criptográfica 1:1 sem armazenar templates biométricos centrais (compatível com modos `cloud`, `ipfs` ou QR/prova sem armazenamento `none`).
-* **Step-Up biométrico:** Habilite `requireBiometricStepUp` para exigir verificação facial de prova de vida após o OTP de e-mail ou telefone antes de liberar uma sessão completa.
+* **Login com HumanID:** As pessoas entram com uma selfie e o HumanID, em uma verificação 1:1 sem armazenamento central de templates biométricos. Ative **Login com HumanID** nos métodos de login (`loginSettings.humanId`) e escolha o projeto do SmartEnroll que cadastra suas pessoas e emite os HumanID delas. Esse projeto deve estar publicado, ter o HumanID ativado, enviar um código a um e-mail ou a um telefone no cadastro e não estar em modo demo. Veja [os passos de configuração](/verifik-pt/access/console-setup-and-playground#human-id-source).
+* **Cobrança do HumanID:** Quando o HumanID está ativado, escolha **Por usuário ativo** (recomendado e pré-selecionado) ou **Por verificação**. A escolha é salva em `loginSettings.humanIdBilling`. Consulte [Preços](#pricing) para comparar os dois modos.
 * **Projetos SmartEnroll KYC/KYB vinculados:** Resolva identidades diretamente a partir de cadastros ou verificações empresariais concluídas em projetos SmartEnroll vinculados.
-
-#### Autenticação biométrica
-
-![Autenticação biométrica](/img/smartaccess/biometric-authentication.png)
-
-* **Autenticação biométrica:** Os recursos biométricos permitem que usuários façam login usando reconhecimento facial, com controle granular sobre os critérios:
-  * **Pontuação de prova de vida (Liveness Score):** Define o rigor com que o sistema confirma que a captura vem de uma pessoa real ao vivo, e não de uma foto ou vídeo.
-  * **Pontuação de busca (Search Score):** Define a precisão exigida nos critérios de busca (1:N) do reconhecimento facial. Pontuações mais altas elevam a segurança e exigem maior semelhança para liberar o acesso. A pontuação recomendada para melhor equilíbrio é `85%`.
-
-![Configuração de pontuações biométricas](/img/smartaccess/biometric-scores.png)
-
-O SmartAccess também conta com a opção **Recomendar cadastro facial** sempre que um usuário acessar o projeto sem biometria cadastrada, incentivando a adoção do método mais seguro.
 
 ### 3. Conectar ao seu banco de dados
 

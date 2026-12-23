@@ -142,8 +142,8 @@
 - [Update a checklist](https://docs.verifik.co/check-list/update-a-check-list.md): Update a Check List. Omitted fields keep their current values
 - [Delete a checklist](https://docs.verifik.co/check-list/delete-a-check-list.md): Delete a Check List you own and receive the removed document
 - [SmartAccess](https://docs.verifik.co/smartaccess.md): A no-code solution to manage access to your platform securely and efficiently
-- [Access API](https://docs.verifik.co/access.md): Programmatic passwordless authentication using Email OTP, Phone OTP (SMS/WhatsApp), Passkeys, Magic Links, Face Liveness, Zero-Knowledge HumanID, Console DX tools, and official npm SDKs
-- [Console Setup Wizard & Playground](https://docs.verifik.co/access/console-setup-and-playground.md): Launch a SmartAccess project in under 30 seconds with optional DPO fields, unified HumanAuthn toggle, One-Click Test Callback, Interactive Step-Up Playground, and expanded Login Records Inspector
+- [Access API](https://docs.verifik.co/access.md): Programmatic passwordless authentication using Email OTP, Phone OTP (SMS/WhatsApp), Passkeys, Magic Links, Zero-Knowledge HumanID, Console DX tools, and official npm SDKs
+- [Console Setup Wizard & Playground](https://docs.verifik.co/access/console-setup-and-playground.md): Launch a SmartAccess project in under 30 seconds with optional DPO fields, unified HumanID toggle, One-Click Test Callback, Interactive Step-Up Playground, and expanded Login Records Inspector
 - [SDKs](https://docs.verifik.co/access/sdks.md): Official zero-dependency TypeScript SDK and framework integrations for SmartAccess OIDC + PKCE, ES256 JWKS, WebAuthn Passkeys, 5-method Step-Up Auth, Sessions, and TOTP MFA
 - [Core SDK (@verifik/access)](https://docs.verifik.co/access/sdks/core.md): Zero-dependency TypeScript client for SmartAccess OIDC + PKCE, offline ES256 JWKS, WebAuthn Passkeys, 5-method Step-Up Auth, self-service Sessions, and TOTP MFA
 - [React SDK (@verifik/access-react)](https://docs.verifik.co/access/sdks/react.md): React Context provider, hooks (useVerifikAuth, useStepUp, usePasskeys, useSessions), SignInButton, and StepUpGuard components for SmartAccess
