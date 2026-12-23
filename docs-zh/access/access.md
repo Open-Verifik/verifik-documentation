@@ -225,6 +225,14 @@ Content-Type: application/json
 
 对于启用了 `allowDirectHumanIdInput: true` 的零存储（`storage: "none"`）流程，请传入 `humanId` 或 `qrImageBase64`（或由 `/human-id/session` 返回的 `sessionCode`）替代 `identifier`。
 
+### HumanID 登录错误
+
+- **HTTP `401` (`biometric_validation_failed`)**: 无法使用此自拍打开 HumanID，或未找到匹配的注册记录。不收费。
+- **HTTP `402` (`insufficient_credits`)**: 项目所有者的额度不足以支付此次登录。
+- **HTTP `403` (`human_id_login_not_configured`)**: 项目没有已关联且启用的 HumanID 来源。
+- **HTTP `403` (`registration_not_completed`)**: 匹配的注册记录尚未完成。
+- **HTTP `429` (`human_id_check_limit_reached`)**: 在按次验证模式下，该用户一小时内已达到 10 次收费验证。
+
 ---
 
 ## 5. 校验活跃的 AppLogin 会话

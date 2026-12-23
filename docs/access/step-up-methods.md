@@ -26,7 +26,7 @@ Rate limit: `10` requests per `60` seconds per challenge + IP.
 | `passkey` | FIDO2 / WebAuthn Passkey | `["hwk", "uv"]` | Asserts an active `PasskeyCredential` belonging strictly to the signed-in `AuthUser` in the challenge project |
 | `totp` | RFC 6238 Authenticator App or Recovery Code | `["otp"]` or `["rec"]` | Verifies a 6-digit TOTP code (±30s window, atomic step anti-replay) or an 8-character single-use recovery code |
 | `face_liveness` | Passive Face Liveness + 1:1 Comparison | `["bio", "face"]` | Runs live anti-spoofing liveness and 1:1 comparison against the caller's enrolled face reference (fails closed if none enrolled) |
-| `human_id` | Zero-Knowledge HumanAuthn Proof | `["bio", "zkp"]` | Verifies an enrolled Zero-Knowledge HumanID proof + live selfie, HumanID proof string/QR + live selfie, or fresh `biometricValidationId` (`<= 15` min) with tenant/subject checks and atomic replay protection |
+| `human_id` | Zero-Knowledge HumanAuthn Proof | `["bio", "zkp"]` | Opens the person's stored HumanID with a live selfie, or accepts a fresh `biometricValidationId` (`<= 15` min, single use), with tenant, project and subject checks |
 | `kyc` | Verified Government KYC | `["kyc", "idv"]` | Confirms a fresh (`<= 15` min) `COMPLETED` onboarding `AppRegistration` with an `ACTIVE` non-superseded `DocumentValidation` (or explicit manual KYC approval) scoped to the same user and project, with single-use anti-replay |
 
 ---
@@ -87,11 +87,11 @@ Pass the returned `data.options` (always using the server-returned `options.rpId
 
 ## 4. `human_id` (Zero-Knowledge HumanAuthn)
 
-Submit any of the three verified HumanID proof modes:
+Submit either of the two HumanID modes:
 
 ### Mode A: Enrolled HumanID + Live Selfie
 
-Uses the caller's encrypted HumanID proof already linked to their `AuthUser` / `AppRegistration`:
+Opens the HumanID stored for the signed-in person with a live selfie. The person needs a completed registration in a **HumanAuthn** project that is linked to the challenge project and active, with the HumanID kept in Verifik managed storage (`storage: "cloud"`). Otherwise the method answers `400` (`missing_human_id_proof`):
 
 ```json
 {
@@ -101,22 +101,7 @@ Uses the caller's encrypted HumanID proof already linked to their `AuthUser` / `
 }
 ```
 
-### Mode B: HumanID Proof String or QR Image + Live Selfie
-
-```json
-{
-  "method": "human_id",
-  "humanIdToken": "<HUMAN_ID_PROOF_STRING>",
-  "image": "data:image/jpeg;base64,/9j/4AAQ...",
-  "os": "DESKTOP"
-}
-```
-
-Or supply `"qrImageBase64": "data:image/png;base64,..."` to decode the HumanID proof QR image server-side alongside a live selfie.
-
-> **Biometric Selfie Required:** Submitting a bare `humanIdToken` without a live selfie (`image`, `faceBase64`, or `selfie`) is rejected fail-closed with **`400` (`humanid_proof_requires_biometric`)**.
-
-### Mode C: Fresh `BiometricValidation` ID (`<= 15` minutes)
+### Mode B: Fresh `BiometricValidation` ID (`<= 15` minutes)
 
 ```json
 {
@@ -125,7 +110,7 @@ Or supply `"qrImageBase64": "data:image/png;base64,..."` to decode the HumanID p
 }
 ```
 
-All `human_id` modes enforce tenant/project scope, subject matching, 15-minute proof freshness, and atomic single-use replay prevention (returning `409:step_up_proof_replayed` on reuse).
+Both modes enforce tenant, project and subject matching. In Mode B the validation must be at most 15 minutes old and can be used once (reuse returns `409:step_up_proof_replayed`).
 
 ---
 
@@ -183,7 +168,7 @@ https://access.verifik.co/step-up/<CHALLENGE_ID>?token=<END_USER_JWT>
 
 - **Token Hygiene:** Captures `?token=` on load and strips it immediately via `history.replaceState` (or falls back to `localStorage.getItem("accessToken")`).
 - **Accessible Method Switcher:** Renders all `allowedMethods` in a keyboard-accessible `role="tablist"` with non-color `border-block-end` indicators, light/dark WCAG AA contrast, and `availableForUser` factor eligibility hints.
-- **In-Page Camera, WebAuthn & QR:** Built-in WebRTC camera capture (`facingMode: "user"`) with oval framing guide and file upload fallback for `face_liveness` / `human_id`, `AbortController`-managed WebAuthn for `passkey`, and client-side QR decoding (`zxing-wasm`) for `human_id`.
+- **In-Page Camera & WebAuthn:** Built-in WebRTC camera capture (`facingMode: "user"`) with oval framing guide and file upload fallback for `face_liveness` / `human_id`, and `AbortController`-managed WebAuthn for `passkey`.
 - **Redirect / `postMessage`:** When `returnUrl` is set, redirects to `<returnUrl>?step_up_proof=<ES256_PROOF_JWT>&challenge_id=<CHALLENGE_ID>` (or posts back to popup openers using `@verifik/access` `launchStepUp`).
 
 ---
@@ -194,8 +179,7 @@ https://access.verifik.co/step-up/<CHALLENGE_ID>?token=<END_USER_JWT>
 | --- | --- | --- |
 | `400` | `invalid_return_url` | `returnUrl` is not HTTPS (or localhost) or its origin is not in `redirectUrl` / `oauth.redirectUris` |
 | `400` | `missing_face_image` / `invalid_face_image` | Missing or malformed base64 selfie for `face_liveness` or `human_id` |
-| `400` | `missing_human_id_proof` | No enrolled HumanID proof, `humanIdToken`, `qrImageBase64`, or `biometricValidationId` provided |
-| `400` | `humanid_proof_requires_biometric` | `humanIdToken` submitted without a live selfie (`image`, `faceBase64`, or `selfie`) |
+| `400` | `missing_human_id_proof` | No stored HumanID for this person in a linked, active HumanAuthn project, and no `biometricValidationId` provided |
 | `401` | `end_user_session_required` / `session_invalid` | Missing, expired, or revoked end-user `AuthSession` JWT |
 | `403` | `step_up_subject_mismatch` / `step_up_tenant_mismatch` | Caller user or proof record belongs to a different `AuthUser`, project, or client |
 | `403` | `step_up_method_not_allowed` | Submitted `method` is not in the challenge's `allowedMethods` |

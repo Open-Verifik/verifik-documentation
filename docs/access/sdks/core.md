@@ -215,7 +215,7 @@ await access.registerPasskey({ deviceName: "Work Key", stepUpProof: selfResult.p
 - `createSelfChallenge(actionType, options?, accessToken?)` — Calls `POST /v3/auth/step-up/self` for end-user self-service actions (`"account.sessions.revoke_all"`, `"account.passkey.register"`, `"account.passkey.delete"`).
 - `getChallenge(challengeId, operatorToken?)` — Polls challenge status (`pending`, `completed`, `expired`) and `sandbox?: boolean`.
 - **Fail-Closed Sandbox Guard (`allowSandbox`):** `verifyStepUpProofToken` and `verifyProof` default to `allowSandbox: false` and reject `sandbox: true` proofs with `VerifikAccessError(403, "sandbox_proof_rejected")`. `StepUpChallengeSummary`, `StepUpInspectResponse`, `StepUpCompleteResponse`, `VerifyStepUpProofResponse`, and `LaunchStepUpResult` all surface `sandbox?: boolean`.
-- **HumanID Biometric Rule:** For `"human_id"`, bare `humanIdToken` payloads without a live selfie (`image` / `faceBase64` / `selfie`) are rejected (`400:humanid_proof_requires_biometric`).
+- **HumanID Rule:** `"human_id"` opens the HumanID stored for the signed-in person, so send only the live selfie (`image` / `faceBase64` / `selfie`).
 - See [Step-Up Verification Methods](/access/step-up-methods) for every completion payload and error code.
 
 ---

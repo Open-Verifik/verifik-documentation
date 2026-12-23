@@ -225,6 +225,14 @@ Content-Type: application/json
 
 `allowDirectHumanIdInput: true`가 설정된 무저장(`storage: "none"`) 플로우에서는 `identifier` 대신 `humanId` 또는 `qrImageBase64`(또는 `/human-id/session`에서 받은 `sessionCode`)를 전달하세요.
 
+### HumanID 로그인 오류
+
+- **HTTP `401` (`biometric_validation_failed`)**: 이 셀카로 HumanID를 열 수 없거나 일치하는 등록을 찾지 못했습니다. 청구되지 않습니다.
+- **HTTP `402` (`insufficient_credits`)**: 프로젝트 소유자의 크레딧이 로그인 요금에 부족합니다.
+- **HTTP `403` (`human_id_login_not_configured`)**: 프로젝트에 연결된 활성 HumanID 소스가 없습니다.
+- **HTTP `403` (`registration_not_completed`)**: 일치하는 등록이 완료되지 않았습니다.
+- **HTTP `429` (`human_id_check_limit_reached`)**: 검증 건당 기준에서 한 시간에 청구되는 검증 10건에 도달했습니다.
+
 ---
 
 ## 5. 활성 AppLogin 세션 검증

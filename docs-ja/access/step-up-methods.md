@@ -26,7 +26,7 @@ Content-Type: application/json
 | `passkey` | FIDO2 / WebAuthn パスキー | `["hwk", "uv"]` | チャレンジ対象プロジェクト内でサインイン中の `AuthUser` に厳密に紐づく有効な `PasskeyCredential` をアサートします |
 | `totp` | RFC 6238 認証アプリまたはリカバリーコード | `["otp"]` または `["rec"]` | 6 桁の TOTP コード（±30 秒ウィンドウ、アトミックステップリプレイ防止）または 8 文字の使い捨てリカバリーコードを検証します |
 | `face_liveness` | パッシブ顔ライブネス + 1:1 比較 | `["bio", "face"]` | 呼び出し元の登録済み顔参照に対してライブなりすまし防止ライブネスおよび 1:1 顔比較を実行します（顔未登録の場合はフェイルクローズ） |
-| `human_id` | ゼロ知識 HumanAuthn 証明 | `["bio", "zkp"]` | テナント/主体チェックおよびアトミックリプレイ防止付きで、登録済みゼロ知識 HumanID 証明 + ライブセルフィー、HumanID 証明文字列/QR + ライブセルフィー、または新鮮な `biometricValidationId`（`<= 15` 分）を検証します |
+| `human_id` | ゼロ知識 HumanAuthn 証明 | `["bio", "zkp"]` | 本人の保存済み HumanID をライブセルフィーで開くか、新しい `biometricValidationId`（`<= 15` 分、1 回限り）を受け付けます。テナント、プロジェクト、主体を確認します |
 | `kyc` | 検証済み公的 KYC | `["kyc", "idv"]` | 同一ユーザー・プロジェクトに属する最新（`<= 15` 分）の `COMPLETED` オンボーディング `AppRegistration` と未置換の `ACTIVE` `DocumentValidation`（または明示的な手動 KYC 承認）を単回使用のリプレイ防止付きで確認します |
 
 ---
@@ -87,11 +87,11 @@ Content-Type: application/json
 
 ## 4. `human_id` (ゼロ知識 HumanAuthn)
 
-検証済みの 3 種類の HumanID 証明モードのいずれかを送信します。
+次の 2 つの HumanID モードのいずれかを送信します。
 
 ### モード A: 登録済み HumanID + ライブセルフィー
 
-呼び出し元の `AuthUser` / `AppRegistration` にすでに紐づいている暗号化 HumanID 証明を使用します。
+サインイン中の本人の保存済み HumanID を、ライブセルフィーで開きます。本人は、チャレンジのプロジェクトにリンクされた有効な **HumanAuthn** プロジェクトで登録を完了しており、HumanID が Verifik の管理ストレージ（`storage: "cloud"`）に保存されている必要があります。それ以外の場合は `400`（`missing_human_id_proof`）を返します。
 
 ```json
 {
@@ -101,22 +101,7 @@ Content-Type: application/json
 }
 ```
 
-### モード B: HumanID 証明文字列または QR 画像 + ライブセルフィー
-
-```json
-{
-  "method": "human_id",
-  "humanIdToken": "<HUMAN_ID_PROOF_STRING>",
-  "image": "data:image/jpeg;base64,/9j/4AAQ...",
-  "os": "DESKTOP"
-}
-```
-
-あるいはライブセルフィーとともにサーバー側で HumanID 証明 QR 画像をデコードするために `"qrImageBase64": "data:image/png;base64,..."` を渡すこともできます。
-
-> **生体セルフィー必須:** ライブセルフィー（`image`、`faceBase64`、または `selfie`）なしで `humanIdToken` のみを送信すると、**`400` (`humanid_proof_requires_biometric`)** でフェイルクローズ拒否されます。
-
-### モード C: 新鮮な `BiometricValidation` ID (`<= 15` 分)
+### モード B: 新鮮な `BiometricValidation` ID (`<= 15` 分)
 
 ```json
 {
@@ -125,7 +110,7 @@ Content-Type: application/json
 }
 ```
 
-すべての `human_id` モードでテナント/プロジェクトスコープ、主体一致、15 分間の証明鮮度、およびアトミックな単回使用リプレイ防止（再利用時は `409:step_up_proof_replayed` を返却）が強制されます。
+どちらのモードでも、テナント、プロジェクト、主体の一致が必要です。モード B の検証は 15 分以内のもので、使用できるのは 1 回だけです（再利用すると `409:step_up_proof_replayed` を返します）。
 
 ---
 
@@ -183,7 +168,7 @@ https://access.verifik.co/step-up/<CHALLENGE_ID>?token=<END_USER_JWT>
 
 - **トークン衛生:** 読み込み時に `?token=` を取得し、`history.replaceState` で即座に URL から除去します（未指定時は `localStorage.getItem("accessToken")` にフォールバック）。
 - **アクセシブルな方式スイッチャー:** 非色覚依存の `border-block-end` インジケーター、ライト/ダーク WCAG AA コントラスト、`availableForUser` の要素利用可否ヒントを備えたキーボード操作対応の `role="tablist"` にすべての `allowedMethods` を表示します。
-- **ページ内カメラ、WebAuthn & QR:** `face_liveness` / `human_id` 向けの楕円ガイド・ファイルアップロードフォールバック付き内蔵 WebRTC カメラキャプチャ（`facingMode: "user"`）、`passkey` 向けの `AbortController` 管理 WebAuthn、`human_id` 向けのクライアント側 QR デコード（`zxing-wasm`）を備えています。
+- **ページ内カメラと WebAuthn:** `face_liveness` / `human_id` 向けの楕円ガイド・ファイルアップロードフォールバック付き内蔵 WebRTC カメラキャプチャ（`facingMode: "user"`）、`passkey` 向けの `AbortController` 管理 WebAuthn を備えています。
 - **リダイレクト / `postMessage`:** `returnUrl` が設定されている場合、`<returnUrl>?step_up_proof=<ES256_PROOF_JWT>&challenge_id=<CHALLENGE_ID>` へリダイレクトします（または `@verifik/access` `launchStepUp` を用いてポップアップの opener へメッセージを送信します）。
 
 ---
@@ -194,8 +179,7 @@ https://access.verifik.co/step-up/<CHALLENGE_ID>?token=<END_USER_JWT>
 | --- | --- | --- |
 | `400` | `invalid_return_url` | `returnUrl` が HTTPS（または localhost）でない、あるいはオリジンが `redirectUrl` / `oauth.redirectUris` に含まれない |
 | `400` | `missing_face_image` / `invalid_face_image` | `face_liveness` または `human_id` 用の Base64 セルフィーの欠落または不正な形式 |
-| `400` | `missing_human_id_proof` | 登録済み HumanID 証明、`humanIdToken`、`qrImageBase64`、`biometricValidationId` のいずれも提供されていない |
-| `400` | `humanid_proof_requires_biometric` | ライブセルフィー（`image`、`faceBase64`、または `selfie`）なしで `humanIdToken` が送信された |
+| `400` | `missing_human_id_proof` | リンクされた有効な HumanAuthn プロジェクトに本人の保存済み HumanID がなく、`biometricValidationId` も提供されていない |
 | `401` | `end_user_session_required` / `session_invalid` | エンドユーザー `AuthSession` JWT の欠落、期限切れ、または失効 |
 | `403` | `step_up_subject_mismatch` / `step_up_tenant_mismatch` | 呼び出し元ユーザーまたは証明レコードが別の `AuthUser`、プロジェクト、またはクライアントに属している |
 | `403` | `step_up_method_not_allowed` | 送信された `method` がチャレンジの `allowedMethods` に含まれていない |

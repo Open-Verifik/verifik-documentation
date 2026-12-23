@@ -225,6 +225,14 @@ Content-Type: application/json
 
 `allowDirectHumanIdInput: true` が有効なゼロストレージ（`storage: "none"`）フローでは、`identifier` の代わりに `humanId` または `qrImageBase64`（あるいは `/human-id/session` で取得した `sessionCode`）を指定してください。
 
+### HumanID ログインのエラー
+
+- **HTTP `401` (`biometric_validation_failed`)**: このセルフィーで HumanID を開けなかったか、一致する登録が見つかりませんでした。課金されません。
+- **HTTP `402` (`insufficient_credits`)**: プロジェクト所有者のクレジットがサインインの料金に足りません。
+- **HTTP `403` (`human_id_login_not_configured`)**: プロジェクトにリンクされた有効な HumanID ソースがありません。
+- **HTTP `403` (`registration_not_completed`)**: 一致する登録が完了していません。
+- **HTTP `429` (`human_id_check_limit_reached`)**: チェック単位で、1 時間に課金されるチェックが 10 回に達しました。
+
 ---
 
 ## 5. 有効な AppLogin セッションの検証

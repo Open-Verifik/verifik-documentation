@@ -44,7 +44,7 @@ Cada desafío define `allowedMethods` (por defecto `["passkey", "totp"]`) entre 
 | `totp` | App Autenticadora RFC 6238 o Código de Recuperación | `["otp"]` o `["rec"]` | Verifica un código TOTP de 6 dígitos (ventana ±30s, protección atómica contra repetición) o un código de recuperación único de 8 caracteres |
 | `passkey` | Passkey FIDO2 / WebAuthn | `["hwk", "uv"]` | Limita `allowCredentials` estrictamente al `AuthUser` autenticado y verifica la aserción vinculada a ese usuario |
 | `face_liveness` | Prueba de Vida Facial Pasiva + Comparación 1:1 | `["bio", "face"]` | Ejecuta detección de vida anti-spoofing y comparación facial 1:1 contra la referencia facial registrada del usuario (falla de forma segura si no tiene rostro registrado) |
-| `human_id` | Prueba Zero-Knowledge HumanAuthn | `["bio", "zkp"]` | Verifica una prueba HumanID de conocimiento cero registrada + selfie en vivo, cadena/QR de prueba HumanID + selfie en vivo o un `biometricValidationId` reciente (`<= 15 min`) validando tenant, proyecto, sujeto y anti-repetición atómica |
+| `human_id` | Prueba Zero-Knowledge HumanAuthn | `["bio", "zkp"]` | Abre el HumanID almacenado de la persona con una selfie en vivo, o acepta un `biometricValidationId` reciente (`<= 15` min, un solo uso), con validación de tenant, proyecto y sujeto |
 | `kyc` | KYC Gubernamental Verificado | `["kyc", "idv"]` | Confirma un `AppRegistration` de onboarding reciente (`<= 15 min`) en estado `COMPLETED` con una `DocumentValidation` `ACTIVE` no reemplazada (o aprobación manual explícita de KYC) vinculada al mismo usuario y proyecto, con protección de un solo uso (`409:step_up_proof_replayed`, `410:kyc_proof_expired`) |
 
 ---

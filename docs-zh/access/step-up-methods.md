@@ -26,7 +26,7 @@ Content-Type: application/json
 | `passkey` | FIDO2 / WebAuthn 通行密钥 | `["hwk", "uv"]` | 断言必须属于当前质询项目中已登录 `AuthUser` 的活跃 `PasskeyCredential` |
 | `totp` | RFC 6238 验证器应用或恢复码 | `["otp"]` 或 `["rec"]` | 验证 6 位 TOTP 动态码（`±30s` 窗口，原子时间步防重放）或 8 位一次性恢复码 |
 | `face_liveness` | 被动人脸活体检测 + 1:1 人脸比对 | `["bio", "face"]` | 执行实时防伪活体检测，并与调用者已注册的人脸参考进行 1:1 比对（若未注册人脸则失败关闭） |
-| `human_id` | 零知识 HumanAuthn 证明 | `["bio", "zkp"]` | 验证已注册的零知识 HumanID 证明 + 实时自拍、HumanID 证明字符串/二维码 + 实时自拍或新鲜 `biometricValidationId`（`<= 15` 分钟），执行租户/主体校验与原子防重放保护 |
+| `human_id` | 零知识 HumanAuthn 证明 | `["bio", "zkp"]` | 使用实时自拍打开用户存储的 HumanID，或接受新鲜的 `biometricValidationId`（`<= 15` 分钟，仅限一次），并校验租户、项目与主体 |
 | `kyc` | 已通过的政府证件 KYC | `["kyc", "idv"]` | 确认同一用户与项目下存在近期（`<= 15` 分钟）状态为 `COMPLETED` 的入驻 `AppRegistration` 及状态为 `ACTIVE` 且未被替代的 `DocumentValidation`（或显式人工 KYC 审批通过），并实施单次防重放保护 |
 
 ---
@@ -87,11 +87,11 @@ Content-Type: application/json
 
 ## 4. `human_id`（零知识 HumanAuthn）
 
-支持提交以下三种经验证的 HumanID 证明模式之一：
+提交以下两种 HumanID 模式之一：
 
 ### 模式 A：已注册的 HumanID + 实时自拍
 
-直接使用已关联至用户 `AuthUser` / `AppRegistration` 的加密 HumanID 证明：
+使用实时自拍打开已登录用户所存储的 HumanID。该用户必须已在与挑战项目关联且处于启用状态的 **HumanAuthn** 项目中完成注册，并且 HumanID 保存在 Verifik 托管存储（`storage: "cloud"`）中。否则该方法返回 `400`（`missing_human_id_proof`）：
 
 ```json
 {
@@ -101,22 +101,7 @@ Content-Type: application/json
 }
 ```
 
-### 模式 B：HumanID 证明字符串或二维码图片 + 实时自拍
-
-```json
-{
-  "method": "human_id",
-  "humanIdToken": "<HUMAN_ID_PROOF_STRING>",
-  "image": "data:image/jpeg;base64,/9j/4AAQ...",
-  "os": "DESKTOP"
-}
-```
-
-也可以传入 `"qrImageBase64": "data:image/png;base64,..."`，由服务端解码 HumanID 证明二维码图片并配合实时自拍完成验证。
-
-> **必须提供生物识别自拍：** 仅提交 `humanIdToken` 而未携带实时自拍（`image`、`faceBase64` 或 `selfie`）将被失败关闭并拒绝，返回 **`400`（`humanid_proof_requires_biometric`）**。
-
-### 模式 C：新鲜的 `BiometricValidation` ID（`<= 15` 分钟）
+### 模式 B：新鲜的 `BiometricValidation` ID（`<= 15` 分钟）
 
 ```json
 {
@@ -125,7 +110,7 @@ Content-Type: application/json
 }
 ```
 
-所有 `human_id` 模式均强制执行租户/项目作用域隔离、主体一致性校验、15 分钟证明时效限制以及原子单次使用防重放保护（重复提交返回 `409:step_up_proof_replayed`）。
+两种模式都要求租户、项目和主体匹配。模式 B 的验证必须在 15 分钟以内，且只能使用一次（重复使用返回 `409:step_up_proof_replayed`）。
 
 ---
 
@@ -183,7 +168,7 @@ https://access.verifik.co/step-up/<CHALLENGE_ID>?token=<END_USER_JWT>
 
 - **令牌卫生：** 页面加载时捕获 `?token=` 并立即通过 `history.replaceState` 从地址栏移除（或回退读取 `localStorage.getItem("accessToken")`）。
 - **无障碍方式切换器：** 将所有 `allowedMethods` 渲染在支持键盘导航的 `role="tablist"` 中，采用非色彩依赖的 `border-block-end` 激活指示器、符合 WCAG AA 标准的浅色/深色对比度，以及基于 `availableForUser` 的因素可用性提示。
-- **页内相机、WebAuthn 与二维码：** 内置基于 WebRTC（`facingMode: "user"`）的相机采集界面，配备椭圆人脸框引导与文件上传兜底方案（用于 `face_liveness` / `human_id`）；`AbortController` 管理的 WebAuthn 流程（用于 `passkey`）；以及客户端二维码解码（`zxing-wasm`，用于 `human_id`）。
+- **页内相机与 WebAuthn：** 内置基于 WebRTC（`facingMode: "user"`）的相机采集界面，配备椭圆人脸框引导与文件上传兜底方案（用于 `face_liveness` / `human_id`）；以及 `AbortController` 管理的 WebAuthn 流程（用于 `passkey`）。
 - **重定向 / `postMessage`：** 若配置了 `returnUrl`，页面将重定向至 `<returnUrl>?step_up_proof=<ES256_PROOF_JWT>&challenge_id=<CHALLENGE_ID>`（或在使用 `@verifik/access` `launchStepUp` 时通过 `postMessage` 回传给弹窗发起页面）。
 
 ---
@@ -194,8 +179,7 @@ https://access.verifik.co/step-up/<CHALLENGE_ID>?token=<END_USER_JWT>
 | --- | --- | --- |
 | `400` | `invalid_return_url` | `returnUrl` 非 HTTPS（或 localhost），或其来源未包含在 `redirectUrl` / `oauth.redirectUris` 中 |
 | `400` | `missing_face_image` / `invalid_face_image` | 缺少 `face_liveness` 或 `human_id` 所需的 Base64 自拍图像，或格式非法 |
-| `400` | `missing_human_id_proof` | 未提供已注册 HumanID 证明、`humanIdToken`、`qrImageBase64` 或 `biometricValidationId` |
-| `400` | `humanid_proof_requires_biometric` | 提交了 `humanIdToken` 但未提供实时自拍（`image`、`faceBase64` 或 `selfie`） |
+| `400` | `missing_human_id_proof` | 在已关联且启用的 HumanAuthn 项目中没有该用户存储的 HumanID，且未提供 `biometricValidationId` |
 | `401` | `end_user_session_required` / `session_invalid` | 缺失、已过期或已被吊销的终端用户 `AuthSession` JWT |
 | `403` | `step_up_subject_mismatch` / `step_up_tenant_mismatch` | 调用用户或证明记录属于不同的 `AuthUser`、项目或客户端 |
 | `403` | `step_up_method_not_allowed` | 提交的 `method` 不在当前质询的 `allowedMethods` 列表中 |

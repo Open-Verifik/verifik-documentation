@@ -225,6 +225,14 @@ Content-Type: application/json
 
 Para flujos sin almacenamiento (`storage: "none"`) con `allowDirectHumanIdInput: true`, envía `humanId` o `qrImageBase64` (o el `sessionCode` devuelto por `/human-id/session`) en lugar de `identifier`.
 
+### Errores del Inicio de Sesión con HumanID
+
+- **HTTP `401` (`biometric_validation_failed`)**: El HumanID no se pudo abrir con esta selfie o no se encontró un registro que coincida. No se cobra.
+- **HTTP `402` (`insufficient_credits`)**: Los créditos del dueño del proyecto no cubren el inicio de sesión.
+- **HTTP `403` (`human_id_login_not_configured`)**: El proyecto no tiene una fuente de HumanID vinculada y activa.
+- **HTTP `403` (`registration_not_completed`)**: El registro que coincide no está completado.
+- **HTTP `429` (`human_id_check_limit_reached`)**: En el modo por verificación, la persona llegó a 10 verificaciones cobradas en una hora.
+
 ---
 
 ## 5. Verificar una Sesión Activa de AppLogin

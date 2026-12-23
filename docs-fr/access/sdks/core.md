@@ -215,7 +215,7 @@ await access.registerPasskey({ deviceName: "Clé Travail", stepUpProof: selfResu
 - `createSelfChallenge(actionType, options?, accessToken?)` — Appelle `POST /v3/auth/step-up/self` (`{ action_type, methods?, returnUrl? }`) pour les actions libre-service (`"account.sessions.revoke_all"`, `"account.passkey.register"`, `"account.passkey.delete"`).
 - `getChallenge(challengeId, operatorToken?)` — Interroge le statut du défi (`pending`, `completed`, `expired`) et `sandbox?: boolean`.
 - **Garde Sandbox Fail-Closed (`allowSandbox`) :** `verifyStepUpProofToken` et `verifyProof` utilisent `allowSandbox: false` par défaut et rejettent les preuves `sandbox: true` avec `VerifikAccessError(403, "sandbox_proof_rejected")`. `StepUpChallengeSummary`, `StepUpInspectResponse`, `StepUpCompleteResponse`, `VerifyStepUpProofResponse` et `LaunchStepUpResult` exposent tous `sandbox?: boolean`.
-- **Règle biométrique HumanID :** Pour `"human_id"`, les appels `humanIdToken` sans selfie en direct (`image` / `faceBase64` / `selfie`) sont rejetés (`400:humanid_proof_requires_biometric`).
+- **Règle HumanID :** `"human_id"` ouvre le HumanID stocké de la personne connectée : envoyez uniquement le selfie en direct (`image` / `faceBase64` / `selfie`).
 - Consultez [Méthodes de vérification Step-Up](/verifik-fr/access/step-up-methods) pour chaque charge utile de finalisation et code d'erreur.
 
 ---
