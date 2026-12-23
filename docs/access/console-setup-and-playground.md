@@ -28,7 +28,6 @@ Enable any combination of authentication factors in a single Stage 1 grid before
 - **Email OTP**
 - **Magic Links**
 - **Passkeys (FIDO2 / WebAuthn)**
-- **Biometric Liveness**
 - **HumanAuthn (Zero-Knowledge HumanID)** (`loginSettings.allowDirectHumanIdInput`) — integrated directly into the primary login method grid and live Sign-In Preview.
 
 ---

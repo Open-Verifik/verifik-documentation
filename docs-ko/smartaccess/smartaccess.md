@@ -22,7 +22,7 @@ SmartAccess는 보안성과 사용자 경험을 모두 높이기 위해 다양�
 * **FIDO2 / WebAuthn 패스키(Passkeys):** 하드웨어 기반 Face ID, Touch ID, Windows Hello 및 보안 키 인증(`acr: "aal2"`)을 지원합니다.
 * **실제 매직 링크(Magic Links):** 선택적 동일 브라우저 쿠키 바인딩과 설정 가능한 유효 시간(TTL)을 지원하는 일회용 암호화 이메일 로그인 링크입니다.
 * **RFC 6238 TOTP 인증 앱 MFA:** 선택 또는 필수 2단계 인증 앱(Google Authenticator, 1Password, Authy)과 일회용 복구 코드 10개, 운영자 MFA 초기화 기능을 제공합니다.
-* **생체인식 인증:** 얼굴 인식(FR)과 라이브니스 탐지(LD)를 결합하여 사용자가 신원을 안전하게 검증하고 실제 사람임을 증명할 수 있습니다.
+* **HumanID:** 사용자는 라이브 셀피를 자신의 HumanID와 1:1로 대조하여 실제로 인증된 본인임을 증명하며, 생체인식 템플릿을 중앙에 저장하지 않습니다. HumanID는 SmartAccess의 라이브니스 및 생체인식 옵션입니다.
 
 ### 표준 기반 인증 엔진 및 개발자 가이드
 
@@ -38,7 +38,7 @@ SmartAccess는 즉시 사용할 수 있는 완전한 표준 기반 신원 계층
 
 ### 2. 유연한 구성
 
-SmartAccess를 통해 기업은 비즈니스 요구 사항에 맞게 인증 프로세스를 세밀하게 설정할 수 있습니다. 생체인식 검증을 위한 최소 라이브니스 및 검색 점수를 설정하고, 빠른 검색 또는 정밀 검색 옵션을 선택하며, 더욱 매끄러운 로그인 경험을 위해 최종 사용자에게 **생체인식 인증** 등록을 권장할 수 있습니다.
+SmartAccess를 통해 기업은 비즈니스 요구 사항에 맞게 인증 프로세스를 구성할 수 있습니다. 제공할 로그인 방식을 선택하고, 실제 사람이 로그인하고 있다는 생체인식 증명이 필요할 때 **HumanID**를 추가하세요.
 
 ### 3. 데이터베이스 연동
 
@@ -155,20 +155,7 @@ SmartAccess는 프로젝트 소유자가 플랫폼 내에서 팀원을 초대하
 * **전화번호 인증:** SMS 및 WhatsApp을 통한 전화번호 기반 인증을 지원합니다. 사용자층에 따라 SMS, WhatsApp 또는 둘 다 선택할 수 있으며, 프로젝트 설정 시 WhatsApp에서 SMS로의 자동 폴백(fallback)을 지원합니다.
 * **영지식 HumanID / HumanAuthn:** 통합 로그인 방식 그리드(`loginSettings.allowDirectHumanIdInput`)에서 **HumanAuthn (Zero-Knowledge HumanID)**을 직접 활성화하거나 HumanAuthn 프로젝트를 연결하여, 중앙 생체인식 템플릿을 저장하지 않고 1:1 암호화 얼굴 검증으로 사용자를 인증할 수 있습니다(`cloud`, `ipfs` 또는 무저장 `none` QR/증명 모드 지원). HumanID 로그인을 사용하려면 프로젝트에 활성 상태의 HumanID 소스가 연결되어 있어야 합니다.
 * **HumanID 과금:** HumanID가 켜져 있으면 **활성 사용자 기준**(권장, 기본 선택) 또는 **검증 건당 기준**을 선택합니다. 선택한 값은 `loginSettings.humanIdBilling`에 저장됩니다. 두 방식을 비교하려면 [요금](#pricing)을 참조하세요.
-* **생체인식 Step-Up:** `requireBiometricStepUp`을 활성화하면 이메일 또는 전화번호 OTP 이후 전체 세션이 열리기 전에 실시간 얼굴 라이브니스 검증을 요구할 수 있습니다.
 * **연결된 SmartEnroll KYC/KYB 프로젝트:** 연결된 프로젝트 전반에서 완료된 SmartEnroll 온보딩 또는 기업 인증(KYB) 기록과 대조하여 신원을 직접 확인할 수 있습니다.
-
-#### 생체인식 인증
-
-<img src="/img/smartaccess/biometric-authentication.png" alt="생체인식 인증" />
-
-* **생체인식 인증:** 얼굴 인식을 통해 사용자가 로그인할 수 있으며, 동작 방식을 세밀하게 제어할 수 있습니다.
-  * **라이브니스 점수(Liveness Score):** 라이브니스 탐지 임계값을 사용자 지정합니다. 이 점수는 정지 이미지나 동영상이 아닌 실제 사람으로부터 생체 입력이 들어왔는지 검증하는 엄격도를 결정합니다.
-  * **검색 점수(Search Score):** 얼굴 인식의 1:N 검색 정확도 기준을 설정합니다. 점수가 높을수록 보안성이 강화되고 일치 기준이 엄격해지며, 접근을 허용하기 위해 사용자와 더 높은 유사도를 요구합니다. 최적의 성능을 위한 권장 점수는 85%입니다.
-
-<img src="/img/smartaccess/biometric-scores.png" alt="생체인식 점수 구성" />
-
-또한 SmartAccess에는 사전에 생체 정보를 등록하지 않은 사용자가 프로젝트에 접근할 때마다 **얼굴 등록 권장(Recommend Face Registration)** 옵션이 포함되어 있어, 사용자가 가장 안전한 인증 수단에 지속적으로 등록하도록 안내할 수 있습니다.
 
 ### 3. 데이터베이스 연결 (Connect to Your Database)
 

@@ -22,7 +22,7 @@ SmartAccess prend en charge plusieurs méthodes d'authentification sans mot de p
 * **Passkeys FIDO2 / WebAuthn :** Authentification matérielle via Face ID, Touch ID, Windows Hello et clés de sécurité (`acr: "aal2"`).
 * **Liens magiques authentiques (Magic Links) :** Liens de connexion cryptographiques à usage unique par e-mail, avec liaison optionnelle au même navigateur par cookie et durée de vie (TTL) configurable.
 * **MFA par application TOTP RFC 6238 :** Second facteur optionnel ou obligatoire via application d'authentification (Google Authenticator, 1Password, Authy) avec 10 codes de récupération à usage unique et réinitialisation MFA opérateur.
-* **Authentification biométrique :** En combinant reconnaissance faciale (FR) et détection de vivacité (LD), les utilisateurs prouvent leur identité et leur présence réelle en toute sécurité.
+* **HumanID :** Les utilisateurs prouvent qu'ils sont une personne réelle et vérifiée grâce à un selfie en direct comparé en 1:1 à leur propre HumanID, sans stockage central de modèles biométriques. HumanID est l'option de détection du vivant et de biométrie de SmartAccess.
 
 ### Moteur d'authentification basé sur les standards et guides développeurs
 
@@ -38,7 +38,7 @@ SmartAccess inclut nativement une couche d'identité complète basée sur les st
 
 ### 2. Configuration flexible
 
-SmartAccess permet aux entreprises d'adapter le processus d'authentification à leurs besoins exacts. Définissez les seuils minimaux de vivacité et de recherche pour la vérification biométrique, choisissez entre recherche rapide ou haute précision, et invitez les utilisateurs finaux à s'inscrire à l'**Authentification biométrique** pour une expérience plus fluide.
+SmartAccess permet aux entreprises d'adapter le processus d'authentification à leurs besoins. Choisissez les méthodes de connexion à proposer et ajoutez **HumanID** lorsque vous avez besoin d'une preuve biométrique qu'une personne réelle se connecte.
 
 ### 3. Intégration de base de données
 
@@ -155,20 +155,7 @@ L'étape **Méthodes de connexion** définit comment vos utilisateurs s'authenti
 * **Vérification par téléphone :** Prend en charge la vérification par SMS et WhatsApp. Choisissez SMS, WhatsApp ou les deux, avec bascule automatique de WhatsApp vers SMS lorsqu'elle est activée sur le projet.
 * **HumanID / HumanAuthn à divulgation nulle (Zero-Knowledge) :** Activez **HumanAuthn (Zero-Knowledge HumanID)** directement depuis la grille unifiée des méthodes de connexion (`loginSettings.allowDirectHumanIdInput`) ou liez un projet HumanAuthn pour authentifier les utilisateurs via un déchiffrement biométrique 1:1 sans stocker de modèles biométriques centraux (modes `cloud`, `ipfs` ou `none` sans stockage via QR/preuve). La connexion HumanID nécessite une source HumanID liée et active sur le projet.
 * **Facturation HumanID :** Lorsque HumanID est activé, choisissez **Par utilisateur actif** (recommandé et présélectionné) ou **Par vérification**. Le choix est enregistré dans `loginSettings.humanIdBilling`. Consultez [Tarifs](#pricing) pour comparer les deux modes.
-* **Step-Up biométrique :** Activez `requireBiometricStepUp` pour exiger une vérification de vivacité faciale après un OTP e-mail ou téléphone avant d'ouvrir une session complète.
 * **Projets SmartEnroll KYC/KYB liés :** Vérifiez directement l'identité par rapport aux dossiers SmartEnroll (particuliers ou entreprises) finalisés sur des projets liés.
-
-#### Authentification biométrique
-
-<img src="/img/smartaccess/biometric-authentication.png" alt="Authentification biométrique" />
-
-* **Authentification biométrique :** Permet aux utilisateurs de se connecter par reconnaissance faciale tout en gardant le contrôle sur les seuils :
-  * **Score de vivacité (Liveness Score) :** Définit l'exigence de contrôle pour vérifier que la capture provient d'une personne réelle et non d'une image ou vidéo statique.
-  * **Score de recherche (Search Score) :** Définit la précision d'appariement 1:N en reconnaissance faciale. Un seuil plus élevé renforce la sécurité en exigeant une correspondance plus stricte. La valeur recommandée est de 85 %.
-
-<img src="/img/smartaccess/biometric-scores.png" alt="Configuration des scores biométriques" />
-
-SmartAccess permet également d'activer **Recommander l'enregistrement facial** chaque fois qu'un utilisateur accède au projet sans inscription biométrique préalable, afin d'encourager l'adoption de la méthode la plus sûre.
 
 ### 3. Connecter votre base de données
 

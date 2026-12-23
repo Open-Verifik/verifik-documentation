@@ -22,7 +22,7 @@ Acceso Inteligente soporta múltiples métodos de autenticación sin contraseña
 * **Passkeys FIDO2 / WebAuthn:** Autenticación respaldada por hardware con Face ID, Touch ID, Windows Hello y llaves de seguridad (`acr: "aal2"`).
 * **Magic Links Reales:** Enlaces criptográficos de un solo uso enviados por correo con vinculación opcional al mismo navegador y TTL configurable.
 * **MFA con Autenticador TOTP RFC 6238:** Segundo factor opcional u obligatorio con app autenticadora (Google Authenticator, 1Password, Authy), 10 códigos de recuperación de un solo uso y restablecimiento MFA por operador.
-* **Autenticación Biométrica:** Combinando reconocimiento facial (RF) y detección de vida (DV), los usuarios pueden verificar de forma segura su identidad y dar prueba de humanidad.
+* **HumanID:** Los usuarios prueban que son una persona real y verificada con una selfie en vivo que se compara 1:1 con su propio HumanID, sin almacenamiento centralizado de plantillas biométricas. HumanID es la opción de prueba de vida y biometría en SmartAccess.
 
 ### Motor de Autenticación Basado en Estándares y Guías para Desarrolladores
 
@@ -38,7 +38,7 @@ SmartAccess incluye una capa de identidad completa basada en estándares y SDKs 
 
 ### 2. Configuración Flexible
 
-Acceso Inteligente permite a las empresas configurar el proceso de autenticación según sus necesidades específicas. Configura las puntuaciones mínimas de vida y búsqueda para verificación biométrica, elige entre opciones de búsqueda rápida o precisa, y también puede sugerir a los usuarios finales hacer **Autenticación Biométrica** para una experiencia más fluida.
+SmartAccess permite a las empresas configurar el proceso de autenticación según sus necesidades. Elige qué métodos de inicio de sesión ofrecer y agrega **HumanID** cuando necesites una prueba biométrica de que quien inicia sesión es una persona real.
 
 ### 3. Integración de Base de Datos
 
@@ -155,18 +155,6 @@ El paso de **Métodos de Inicio de Sesión** es donde defines cómo tus usuarios
 * **Verificación por Teléfono:** Acceso Inteligente soporta verificación basada en teléfono vía SMS y WhatsApp. Puedes elegir habilitar una o ambas opciones dependiendo de las preferencias de tu base de usuarios. Personaliza el formato de mensaje, idioma y tiempo de entrega para asegurar una experiencia fluida. Además, puedes configurar opciones de respaldo en caso de que el método primario falle, como enviar un segundo OTP a través de un canal diferente.
 * **Zero-Knowledge HumanID / HumanAuthn:** Activa **HumanAuthn (Zero-Knowledge HumanID)** directamente desde la cuadrícula unificada de métodos de inicio de sesión (`loginSettings.allowDirectHumanIdInput`) o vincula un proyecto HumanAuthn para autenticar usuarios mediante verificación facial criptográfica 1:1 sin almacenamiento centralizado de plantillas biométricas. El inicio de sesión con HumanID requiere una fuente de HumanID vinculada y activa en el proyecto.
 * **Cobro de HumanID:** Cuando HumanID está activo, elige **Por usuario activo** (recomendado y preseleccionado) o **Por verificación**. La elección se guarda en `loginSettings.humanIdBilling`. Consulta [Precios](#pricing) para comparar ambos modos.
-
-#### Autenticación Biométrica
-
-<img src="/img/smartaccess/biometric-authentication.png" alt="Autenticación Biométrica" />
-
-* **Autenticación Biométrica:** Las capacidades biométricas de la plataforma permiten a los usuarios iniciar sesión usando reconocimiento facial. Tienes control significativo sobre cómo funciona este proceso:
-  * **Puntuación de Vida:** Personaliza el umbral para detección de vida. Esta puntuación determina qué tan estricto es el sistema en verificar que la entrada biométrica es de una persona viva, no de una imagen estática o video.
-  * **Puntuación de Búsqueda:** Esta puntuación establece la precisión en criterios de búsqueda (1:N) de reconocimiento facial. Una puntuación más alta significa más seguridad, criterios de coincidencia más estrictos, y demanda una mayor semejanza al usuario para obtener acceso. La puntuación recomendada para rendimiento óptimo es 85%.
-
-<img src="/img/smartaccess/biometric-scores.png" alt="Configuración de Puntuaciones Biométricas" />
-
-Acceso Inteligente también incluye una opción para **Recomendar Registro Facial** cada vez que un usuario accede al proyecto sin registro biométrico previo. Esto asegura que los usuarios sean consistentemente alentados a inscribirse en el método de autenticación más seguro disponible.
 
 ### 3. Conectar a Tu Base de Datos
 

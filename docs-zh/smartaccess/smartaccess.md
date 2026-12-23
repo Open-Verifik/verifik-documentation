@@ -22,7 +22,7 @@ SmartAccess 支持多种无密码认证方式，兼顾高安全性与流畅的�
 * **FIDO2 / WebAuthn 通行密钥（Passkeys）：** 基于硬件的 Face ID、Touch ID、Windows Hello 及安全密钥认证（`acr: "aal2"`）。
 * **真实魔法链接（Magic Links）：** 单次有效的加密邮件登录链接，支持可选的同浏览器 Cookie 绑定与可配置有效期（TTL）。
 * **RFC 6238 TOTP 验证器 MFA：** 可选或强制启用的身份验证器应用第二认证因素（Google Authenticator、1Password、Authy），提供 10 个一次性恢复码及管理员 MFA 重置功能。
-* **生物识别认证：** 结合人脸识别（FR）与活体检测（LD），用户能够安全验证身份并提供真人活体证明。
+* **HumanID：** 用户通过实时自拍与其本人的 HumanID 进行 1:1 比对，证明自己是经过验证的真实本人，无需集中存储生物特征模板。HumanID 是 SmartAccess 中的活体检测与生物识别选项。
 
 ### 基于标准的认证引擎与开发指南
 
@@ -38,7 +38,7 @@ SmartAccess 开箱即用，内置完整的标准化身份认证层与模块化 S
 
 ### 2. 灵活配置
 
-SmartAccess 允许企业按自身业务需求定制认证流程。您可以配置生物识别验证的最低活体分数与检索匹配分数，在快速检索或高精度检索选项之间切换，并引导终端用户注册**生物识别认证**，以获得更流畅的登录体验。
+SmartAccess 允许企业按自身业务需求定制认证流程。您可以选择提供哪些登录方式，并在需要以生物识别证明登录者为真实本人时添加 **HumanID**。
 
 ### 3. 数据库集成
 
@@ -155,20 +155,7 @@ SmartAccess 内置简洁高效的团队管理系统，项目所有者可以邀�
 * **手机号验证：** 支持通过短信（SMS）和 WhatsApp 发送手机验证码。您可以根据用户群体选择 SMS、WhatsApp 或两者兼顾，并在项目启用时支持 WhatsApp 到 SMS 的自动回退。
 * **零知识 HumanID / HumanAuthn：** 直接在统一的登录方式网格中启用 **HumanAuthn（Zero-Knowledge HumanID）**（`loginSettings.allowDirectHumanIdInput`）或关联 HumanAuthn 项目，通过 1:1 加密人脸验证完成用户认证，无需集中存储生物特征模板（支持 `cloud`、`ipfs` 或零存储 `none` 二维码/证明模式）。HumanID 登录要求项目已关联有效的 HumanID 来源。
 * **HumanID 计费：** 启用 HumanID 后，可选择 **按活跃用户**（推荐，默认选中）或 **按次验证**。所选模式保存在 `loginSettings.humanIdBilling` 中。两种模式的对比请参阅[价格](#pricing)。
-* **生物识别阶跃验证（Biometric Step-Up）：** 启用 `requireBiometricStepUp` 后，用户在完成邮箱或手机 OTP 验证后，还需通过一次实时人脸活体检测，才能解锁完整会话。
 * **关联 SmartEnroll KYC/KYB 项目：** 直接针对已完成的 SmartEnroll 身份核验或企业入驻注册记录解析用户身份。
-
-#### 生物识别认证
-
-<img src="/img/smartaccess/biometric-authentication.png" alt="生物识别认证" />
-
-* **生物识别认证：** 平台的生物识别能力允许用户通过人脸识别登录，您可对该过程进行精细化控制：
-  * **活体分数（Liveness Score）：** 自定义活体检测阈值，控制对生物特征采集来自真实活体（而非静态照片或翻拍视频）的严格程度。
-  * **检索分数（Search Score）：** 设置 1:N 人脸检索匹配的精度要求。阈值越高安全性越强、匹配标准越严苛。为兼顾安全性与体验，推荐将检索分数设为 85%。
-
-<img src="/img/smartaccess/biometric-scores.png" alt="生物识别分数配置" />
-
-SmartAccess 还提供 **Recommend Face Registration**（推荐人脸注册）选项，在未完成生物特征注册的用户每次访问项目时给予提示，持续引导用户启用更安全的认证方式。
 
 ### 3. 连接您的数据库（Connect to Your Database）
 

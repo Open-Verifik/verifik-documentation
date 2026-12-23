@@ -22,7 +22,7 @@ SmartAccess supports multiple methods of passwordless authentication to enhance 
 * **FIDO2 / WebAuthn Passkeys:** Hardware-backed Face ID, Touch ID, Windows Hello, and security key authentication (`acr: "aal2"`).
 * **Real Magic Links:** Single-use cryptographic email sign-in links with optional same-browser cookie binding and configurable TTL.
 * **RFC 6238 TOTP Authenticator MFA:** Optional or required authenticator-app second factor (Google Authenticator, 1Password, Authy) with 10 single-use recovery codes and operator MFA reset.
-* **Biometric Authentication:** By combining facial recognition (FR) and liveness detection (LD), users can safely verify their identity and give proof of humanity.
+* **HumanID:** Users prove they are a real, verified person with a live selfie that is matched 1:1 against their own HumanID, with no central store of biometric templates. HumanID is the liveness and biometric option in SmartAccess.
 
 ### Standards-Based Auth Engine & Developer Guides
 
@@ -38,7 +38,7 @@ SmartAccess includes a full standards-based identity layer and modular SDKs out 
 
 ### 2. Flexible Configuration
 
-SmartAccess allows businesses to configure the authentication process to their specific needs. Configure the minimum liveness and search scores for biometric verification, choose between fast or accurate search options, and prompt end users to enroll in **Biometric Authentication** for a smoother experience.
+SmartAccess allows businesses to configure the authentication process to their specific needs. Choose which sign-in methods to offer, and add **HumanID** when you need biometric proof that a real person is signing in.
 
 ### 3. Database Integration
 
@@ -155,20 +155,7 @@ The **Login Methods** step is where you define how your users will authenticate 
 * **Phone Verification:** SmartAccess supports phone-based verification via SMS and WhatsApp. Choose SMS, WhatsApp, or both depending on your user base, with automatic WhatsApp-to-SMS fallback when enabled on your project.
 * **Zero-Knowledge HumanID / HumanAuthn:** Enable **HumanAuthn (Zero-Knowledge HumanID)** directly from the unified Login Methods grid (`loginSettings.allowDirectHumanIdInput`) or link a HumanAuthn project to authenticate users via 1:1 cryptographic face verification without storing central biometric templates (supports `cloud`, `ipfs`, or zero-storage `none` QR/proof modes). HumanID sign-in requires a linked, active HumanID source on the project.
 * **HumanID billing:** When HumanID is on, choose **Per active user** (recommended and preselected) or **Per check**. The choice is saved as `loginSettings.humanIdBilling`. See [Pricing](#pricing) to compare the two.
-* **Biometric Step-Up:** Enable `requireBiometricStepUp` to require a live facial liveness verification after Email or Phone OTP before a full session is unlocked.
 * **Linked SmartEnroll KYC/KYB Projects:** Resolve identities directly against completed SmartEnroll onboarding or business registrations across linked projects.
-
-#### Biometric Authentication
-
-<img src="/img/smartaccess/biometric-authentication.png" alt="Biometric Authentication" />
-
-* **Biometric Authentication:** The platform's biometric capabilities allow users to log in using facial recognition. You have significant control over how this process works:
-  * **Liveness Score:** Customize the threshold for liveness detection. This score determines how stringent the system is in verifying that the biometric input is from a live person, not a static image or video.
-  * **Search Score:** This score sets the accuracy in search criteria (1:N) of facial recognition. A higher score means higher security, stricter matching criteria, and demands a higher resemblance to the user in order to gain access. The recommended score for optimal performance is 85%.
-
-<img src="/img/smartaccess/biometric-scores.png" alt="Biometric Scores Configuration" />
-
-SmartAccess also includes an option to **Recommend Face Registration** every time a user accesses the project without prior biometric registration. This ensures that users are consistently encouraged to enroll in the most secure authentication method available.
 
 ### 3. Connect to Your Database
 

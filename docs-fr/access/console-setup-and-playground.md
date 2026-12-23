@@ -28,7 +28,6 @@ Activez n'importe quelle combinaison de facteurs d'authentification dans une gri
 - **OTP E-mail**
 - **Liens magiques**
 - **Passkeys (FIDO2 / WebAuthn)**
-- **Vivacité biométrique**
 - **HumanAuthn (Zero-Knowledge HumanID)** (`loginSettings.allowDirectHumanIdInput`) — intégré directement dans la grille principale des méthodes de connexion et dans l'aperçu Sign-In en direct.
 
 ---

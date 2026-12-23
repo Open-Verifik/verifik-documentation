@@ -28,7 +28,6 @@ slug: /access/console-setup-and-playground
 - **Email OTP**
 - **Magic Links**
 - **Passkeys (FIDO2 / WebAuthn)**
-- **Biometric Liveness**
 - **HumanAuthn (Zero-Knowledge HumanID)** (`loginSettings.allowDirectHumanIdInput`) — 기본 로그인 방식 그리드와 실시간 Sign-In 미리보기에 직접 통합되어 있습니다.
 
 ---

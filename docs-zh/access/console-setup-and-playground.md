@@ -28,7 +28,6 @@ slug: /access/console-setup-and-playground
 - **邮件 OTP**
 - **魔法链接（Magic Links）**
 - **通行密钥（FIDO2 / WebAuthn）**
-- **生物识别活体检测**
 - **HumanAuthn（零知识 HumanID）**（`loginSettings.allowDirectHumanIdInput`）—— 直接集成于主登录方式网格与实时登录预览中。
 
 ---

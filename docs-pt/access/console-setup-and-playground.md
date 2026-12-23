@@ -28,7 +28,6 @@ Ative qualquer combinação de fatores de autenticação em uma única grade da 
 - **OTP por e-mail**
 - **Magic Links**
 - **Passkeys (FIDO2 / WebAuthn)**
-- **Prova de vida biométrica**
 - **HumanAuthn (Zero-Knowledge HumanID)** (`loginSettings.allowDirectHumanIdInput`) — integrado diretamente à grade principal de métodos de login e à pré-visualização ao vivo da tela de login.
 
 ---

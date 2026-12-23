@@ -22,7 +22,7 @@ O SmartAccess oferece múltiplos métodos de autenticação sem senha para eleva
 * **Passkeys FIDO2 / WebAuthn:** Autenticação respaldada por hardware com Face ID, Touch ID, Windows Hello e chaves de segurança (`acr: "aal2"`).
 * **Magic Links reais:** Links criptográficos de uso único enviados por e-mail para login, com vinculação opcional ao mesmo navegador via cookie e TTL configurável.
 * **MFA TOTP RFC 6238:** Segundo fator opcional ou obrigatório com aplicativo autenticador (Google Authenticator, 1Password, Authy), acompanhado de 10 códigos de recuperação de uso único e redefinição de MFA pelo operador.
-* **Autenticação biométrica:** Combinando reconhecimento facial (FR) e detecção de prova de vida (LD), os usuários comprovam sua identidade e humanidade com segurança.
+* **HumanID:** Os usuários provam que são uma pessoa real e verificada com uma selfie ao vivo comparada 1:1 com o seu próprio HumanID, sem armazenamento central de templates biométricos. O HumanID é a opção de prova de vida e biometria do SmartAccess.
 
 ### Motor de autenticação baseado em padrões e guias para desenvolvedores
 
@@ -38,7 +38,7 @@ O SmartAccess já vem com uma camada completa de identidade baseada em padrões 
 
 ### 2. Configuração flexível
 
-O SmartAccess permite configurar o fluxo de autenticação conforme a necessidade do seu negócio. Defina as pontuações mínimas de prova de vida e busca para verificação biométrica, escolha entre opções de busca rápida ou precisa e incentive os usuários finais a cadastrar a **Autenticação Biométrica** para tornar os acessos seguintes ainda mais ágeis.
+O SmartAccess permite configurar o fluxo de autenticação conforme a necessidade do seu negócio. Escolha quais métodos de login oferecer e adicione o **HumanID** quando precisar de uma prova biométrica de que quem faz login é uma pessoa real.
 
 ### 3. Integração com banco de dados
 
@@ -155,20 +155,7 @@ Na etapa **Métodos de login**, você define como os usuários se autenticarão.
 * **Verificação por telefone:** O SmartAccess oferece verificação por SMS e WhatsApp. Selecione SMS, WhatsApp ou ambos conforme seu público, com fallback automático de WhatsApp para SMS quando habilitado no projeto.
 * **HumanID Zero-Knowledge / HumanAuthn:** Ative **HumanAuthn (Zero-Knowledge HumanID)** diretamente na grade unificada de Métodos de Login (`loginSettings.allowDirectHumanIdInput`) ou vincule um projeto HumanAuthn para autenticar usuários com verificação facial criptográfica 1:1 sem armazenar templates biométricos centrais (compatível com modos `cloud`, `ipfs` ou QR/prova sem armazenamento `none`). O login com HumanID exige uma fonte de HumanID vinculada e ativa no projeto.
 * **Cobrança do HumanID:** Quando o HumanID está ativado, escolha **Por usuário ativo** (recomendado e pré-selecionado) ou **Por verificação**. A escolha é salva em `loginSettings.humanIdBilling`. Consulte [Preços](#pricing) para comparar os dois modos.
-* **Step-Up biométrico:** Habilite `requireBiometricStepUp` para exigir verificação facial de prova de vida após o OTP de e-mail ou telefone antes de liberar uma sessão completa.
 * **Projetos SmartEnroll KYC/KYB vinculados:** Resolva identidades diretamente a partir de cadastros ou verificações empresariais concluídas em projetos SmartEnroll vinculados.
-
-#### Autenticação biométrica
-
-<img src="/img/smartaccess/biometric-authentication.png" alt="Autenticação biométrica" />
-
-* **Autenticação biométrica:** Os recursos biométricos permitem que usuários façam login usando reconhecimento facial, com controle granular sobre os critérios:
-  * **Pontuação de prova de vida (Liveness Score):** Define o rigor com que o sistema confirma que a captura vem de uma pessoa real ao vivo, e não de uma foto ou vídeo.
-  * **Pontuação de busca (Search Score):** Define a precisão exigida nos critérios de busca (1:N) do reconhecimento facial. Pontuações mais altas elevam a segurança e exigem maior semelhança para liberar o acesso. A pontuação recomendada para melhor equilíbrio é `85%`.
-
-<img src="/img/smartaccess/biometric-scores.png" alt="Configuração de pontuações biométricas" />
-
-O SmartAccess também conta com a opção **Recomendar cadastro facial** sempre que um usuário acessar o projeto sem biometria cadastrada, incentivando a adoção do método mais seguro.
 
 ### 3. Conectar ao seu banco de dados
 
