@@ -44,7 +44,7 @@ slug: /access/step-up-authentication
 | `totp` | RFC 6238 验证器应用或恢复码 | `["otp"]` 或 `["rec"]` | 验证 6 位 TOTP 动态码（`±30s` 窗口，原子时间步防重放）或 8 位一次性恢复码 |
 | `passkey` | FIDO2 / WebAuthn 通行密钥 | `["hwk", "uv"]` | 将 `allowCredentials` 严格限定至已登录的 `AuthUser`，并校验绑定到该用户的断言 |
 | `face_liveness` | 被动人脸活体检测 + 1:1 人脸比对 | `["bio", "face"]` | 运行实时防伪活体检测并与用户已注册的人脸参考执行 1:1 比对（未注册人脸时失败关闭） |
-| `human_id` | 零知识 HumanAuthn 证明 | `["bio", "zkp"]` | 校验已注册的零知识 HumanID 证明 + 实时自拍、HumanID 证明字符串/二维码 + 实时自拍或新鲜的 `biometricValidationId`（`<= 15 min`），校验租户、项目与主体匹配并实施原子防重放 |
+| `human_id` | 零知识 HumanAuthn 证明 | `["bio", "zkp"]` | 使用实时自拍打开用户存储的 HumanID，或接受新鲜的 `biometricValidationId`（`<= 15` 分钟，仅限一次），并校验租户、项目与主体 |
 | `kyc` | 已通过的政府证件 KYC | `["kyc", "idv"]` | 确认同一用户与项目下存在近期（`<= 15 min`）状态为 `COMPLETED` 的入驻 `AppRegistration` 及状态为 `ACTIVE` 且未被替代的 `DocumentValidation`（或显式人工 KYC 审批通过），并实施单次防重放保护（`409:step_up_proof_replayed`、`410:kyc_proof_expired`） |
 
 ---

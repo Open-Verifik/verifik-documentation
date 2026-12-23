@@ -26,7 +26,7 @@ Limite de débit : `10` requêtes par `60` secondes par défi + IP.
 | `passkey` | Passkey FIDO2 / WebAuthn | `["hwk", "uv"]` | Vérifie un `PasskeyCredential` actif appartenant strictement à l'`AuthUser` connecté dans le projet du défi |
 | `totp` | Application RFC 6238 ou code de récupération | `["otp"]` ou `["rec"]` | Vérifie un code TOTP à 6 chiffres (fenêtre ±30 s, anti-rejeu atomique par pas) ou un code de récupération à usage unique de 8 caractères |
 | `face_liveness` | Vivacité faciale passive + comparaison 1:1 | `["bio", "face"]` | Exécute un contrôle PAD de vivacité en direct et une comparaison 1:1 avec le visage inscrit de l'appelant (échoue si aucun visage n'est inscrit) |
-| `human_id` | Preuve Zero-Knowledge HumanAuthn | `["bio", "zkp"]` | Vérifie une preuve HumanID à divulgation nulle inscrite + selfie en direct, une chaîne/QR de preuve HumanID + selfie en direct ou un `biometricValidationId` récent (`<= 15` min) avec contrôle tenant/sujet et protection anti-rejeu atomique |
+| `human_id` | Preuve Zero-Knowledge HumanAuthn | `["bio", "zkp"]` | Ouvre le HumanID stocké de la personne avec un selfie en direct, ou accepte un `biometricValidationId` récent (`<= 15` min, usage unique), avec contrôle du tenant, du projet et du sujet |
 | `kyc` | KYC gouvernemental vérifié | `["kyc", "idv"]` | Confirme un `AppRegistration` d'onboarding récent (`<= 15` min) `COMPLETED` avec une `DocumentValidation` `ACTIVE` non remplacée (ou validation manuelle KYC explicite) liée au même utilisateur et projet, avec protection à usage unique |
 
 ---
@@ -87,11 +87,11 @@ Transmettez `data.options` renvoyé (en utilisant toujours `options.rpId` et `op
 
 ## 4. `human_id` (HumanAuthn Zero-Knowledge)
 
-Soumettez l'un des trois modes de preuve HumanID vérifiés :
+Soumettez l'un des deux modes HumanID :
 
 ### Mode A : HumanID inscrit + selfie en direct
 
-Utilise la preuve HumanID chiffrée de l'appelant déjà liée à son `AuthUser` / `AppRegistration` :
+Ouvre le HumanID stocké de la personne connectée avec un selfie en direct. La personne doit avoir une inscription terminée dans un projet **HumanAuthn** actif et lié au projet du défi, avec le HumanID conservé dans le stockage géré par Verifik (`storage: "cloud"`). Sinon, la méthode répond `400` (`missing_human_id_proof`) :
 
 ```json
 {
@@ -101,22 +101,7 @@ Utilise la preuve HumanID chiffrée de l'appelant déjà liée à son `AuthUser`
 }
 ```
 
-### Mode B : Chaîne ou image QR de preuve HumanID + selfie en direct
-
-```json
-{
-  "method": "human_id",
-  "humanIdToken": "<HUMAN_ID_PROOF_STRING>",
-  "image": "data:image/jpeg;base64,/9j/4AAQ...",
-  "os": "DESKTOP"
-}
-```
-
-Ou fournissez `"qrImageBase64": "data:image/png;base64,..."` pour décoder l'image QR de preuve HumanID côté serveur avec un selfie en direct.
-
-> **Selfie biométrique obligatoire :** L'envoi d'un `humanIdToken` sans selfie en direct (`image`, `faceBase64` ou `selfie`) est rejeté par sécurité avec **`400` (`humanid_proof_requires_biometric`)**.
-
-### Mode C : ID `BiometricValidation` récent (`<= 15` minutes)
+### Mode B : ID `BiometricValidation` récent (`<= 15` minutes)
 
 ```json
 {
@@ -125,7 +110,7 @@ Ou fournissez `"qrImageBase64": "data:image/png;base64,..."` pour décoder l'ima
 }
 ```
 
-Tous les modes `human_id` imposent le cloisonnement tenant/projet, la correspondance du sujet, une fraîcheur de preuve de 15 minutes et une protection atomique anti-rejeu à usage unique (renvoyant `409:step_up_proof_replayed` en cas de réutilisation).
+Les deux modes imposent la correspondance du tenant, du projet et du sujet. En mode B, la validation doit dater de 15 minutes au maximum et ne peut servir qu'une fois (la réutilisation renvoie `409:step_up_proof_replayed`).
 
 ---
 
@@ -183,7 +168,7 @@ https://access.verifik.co/step-up/<CHALLENGE_ID>?token=<END_USER_JWT>
 
 - **Hygiène des jetons :** Capture `?token=` au chargement et le supprime immédiatement via `history.replaceState` (ou se replie sur `localStorage.getItem("accessToken")`).
 - **Sélecteur de méthodes accessible :** Affiche toutes les `allowedMethods` dans un `role="tablist"` navigable au clavier avec indicateurs `border-block-end` indépendants de la couleur, contraste WCAG AA clair/sombre et indications d'éligibilité `availableForUser`.
-- **Caméra intégrée, WebAuthn et QR :** Capture caméra WebRTC intégrée (`facingMode: "user"`) avec guide ovale et import de fichier de secours pour `face_liveness` / `human_id`, WebAuthn piloté par `AbortController` pour `passkey` et décodage QR côté client (`zxing-wasm`) pour `human_id`.
+- **Caméra intégrée et WebAuthn :** Capture caméra WebRTC intégrée (`facingMode: "user"`) avec guide ovale et import de fichier de secours pour `face_liveness` / `human_id` et WebAuthn piloté par `AbortController` pour `passkey`.
 - **Redirection / `postMessage` :** Lorsque `returnUrl` est défini, redirige vers `<returnUrl>?step_up_proof=<ES256_PROOF_JWT>&challenge_id=<CHALLENGE_ID>` (ou renvoie à la fenêtre ouvrante via `postMessage` avec `launchStepUp` de `@verifik/access`).
 
 ---
@@ -194,8 +179,7 @@ https://access.verifik.co/step-up/<CHALLENGE_ID>?token=<END_USER_JWT>
 | --- | --- | --- |
 | `400` | `invalid_return_url` | `returnUrl` n'est pas en HTTPS (ou localhost) ou son origine ne figure pas dans `redirectUrl` / `oauth.redirectUris` |
 | `400` | `missing_face_image` / `invalid_face_image` | Selfie base64 manquant ou malformé pour `face_liveness` ou `human_id` |
-| `400` | `missing_human_id_proof` | Aucune preuve HumanID inscrite, `humanIdToken`, `qrImageBase64` ni `biometricValidationId` fourni |
-| `400` | `humanid_proof_requires_biometric` | `humanIdToken` envoyé sans selfie en direct (`image`, `faceBase64` ou `selfie`) |
+| `400` | `missing_human_id_proof` | Aucun HumanID stocké pour cette personne dans un projet HumanAuthn lié et actif, et aucun `biometricValidationId` fourni |
 | `401` | `end_user_session_required` / `session_invalid` | JWT `AuthSession` utilisateur final manquant, expiré ou révoqué |
 | `403` | `step_up_subject_mismatch` / `step_up_tenant_mismatch` | L'utilisateur appelant ou l'enregistrement de preuve appartient à un autre `AuthUser`, projet ou client |
 | `403` | `step_up_method_not_allowed` | La `method` soumise ne figure pas dans `allowedMethods` du défi |

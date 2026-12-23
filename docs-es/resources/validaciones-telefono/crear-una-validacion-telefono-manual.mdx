@@ -96,7 +96,7 @@ Muestra el destino como **`countryCode` + `phone` nacional** (ej. `+57 300123456
 
 | Status | Mensaje | Cuándo |
 | --- | --- | --- |
-| 403 | `insufficient_credits` | Saldo insuficiente. No se envía el mensaje. |
+| 402 | `insufficient_credits` | Saldo insuficiente. No se envía el mensaje. |
 | 409 | `otp_recently_sent` | Cooldown: ya se envió un OTP a este teléfono + gateway en ~2 minutos (y `force` no es `true`). |
 | 409 | `otp_not_sent` | Falló el envío del proveedor. Distinto del cooldown. |
 | 409 | `MissingParameter` | Faltan campos o `countryCode` no tiene formato `+dígitos`. |
