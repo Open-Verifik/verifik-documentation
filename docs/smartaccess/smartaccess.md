@@ -61,7 +61,7 @@ Businesses can preview how their authentication process will look to end-users b
 
 ## Pricing {#pricing}
 
-**The first 50,000 people who sign in each month are free, on every plan and on Pay-as-you-go.** Passkeys have no per-sign-in fee, so most projects run SmartAccess at no cost. Add **HumanID** when you need proof that a real, verified person is signing in, and choose how you pay for it: per active user or per check.
+**The first 50,000 people who sign in each month are free, on every plan and on Pay-as-you-go.** Passkey and magic link sign-ins have no per-sign-in fee. Email, SMS and WhatsApp codes are paid from your credits. Add **HumanID** when you need proof that a real, verified person is signing in, and choose how you pay for it: per active user or per check.
 
 | Plan | Free people / month | Each person above 50,000 | HumanID per active user / month | HumanID per check | HumanID discount |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -76,7 +76,7 @@ Each paid plan's monthly fee also comes back as credits that you can spend on an
 ### What counts as a person
 
 * A person is counted **once per project per calendar month (UTC)**, however many times they sign in and whichever method they use (email, phone, magic link or passkey).
-* The 50,000 free people apply to your whole account each month. Above that, each extra person is billed once at your plan's rate.
+* The 50,000 free people apply to your whole account each month. Above that, the rate for each extra person is your plan's rate, and the usage page shows the estimated amount.
 * People who sign in with HumanID do not count toward the 50,000. They are billed through HumanID only.
 * Sandbox sign-ins are never counted.
 
@@ -84,8 +84,8 @@ Each paid plan's monthly fee also comes back as credits that you can spend on an
 
 | Billing mode | What you pay | Best when |
 | --- | --- | --- |
-| **Per active user** (recommended, default) | One charge per person per calendar month, with unlimited HumanID sign-ins that month. From `$0.20`. | People sign in with HumanID three or more times a month |
-| **Per check** | One charge for each completed HumanID check. From `$0.10`. | People sign in with HumanID once a month or less |
+| **Per active user** (recommended, default) | One charge per person per calendar month, with unlimited HumanID sign-ins that month. `$0.20` on Pay-as-you-go, down to `$0.14` on SmartEnterprise. | People sign in with HumanID three or more times a month |
+| **Per check** | One charge for each completed HumanID check. `$0.10` on Pay-as-you-go, down to `$0.07` on SmartEnterprise. | People sign in with HumanID once a month or less |
 
 An active user always costs exactly the same as two checks. Two sign-ins in a month cost the same either way, and **from the third sign-in, per active user is cheaper on every plan**.
 
@@ -122,11 +122,12 @@ Each project stores its choice in `loginSettings.humanIdBilling`. Set it in the 
 
 ### Billing rules
 
+* An active user is one HumanID. A person with two HumanIDs counts as two active users.
 * HumanID sign-ins are paid from the credits of the account that owns the project.
 * Months follow the UTC calendar. An active user is charged at their first HumanID sign-in of the month and again only at their first HumanID sign-in of a later month.
 * A person already billed as a HumanID active user through the HumanID API in the same month is not billed a second time.
 * Sandbox and demo sign-ins are never charged.
-* If the account's credits cannot cover a HumanID sign-in, the request returns `402 insufficient_credits`. Email, phone, magic link and passkey sign-ins keep working.
+* If the account's credits cannot cover a HumanID sign-in, the request returns `402 insufficient_credits`. Passkey and magic link sign-ins are not charged and keep working. Email, SMS and WhatsApp codes also need credits.
 
 ## Getting Started
 

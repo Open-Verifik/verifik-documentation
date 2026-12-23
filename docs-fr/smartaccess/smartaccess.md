@@ -61,7 +61,7 @@ Les équipes peuvent prévisualiser le rendu exact du parcours d'authentificatio
 
 ## Tarifs {#pricing}
 
-**Les 50 000 premières personnes qui se connectent chaque mois sont gratuites, sur tous les forfaits et en paiement à l'usage (Pay-as-you-go).** Les passkeys n'ont aucun frais par connexion : la plupart des projets utilisent donc SmartAccess sans frais. Ajoutez **HumanID** lorsque vous devez prouver qu'une personne réelle et vérifiée se connecte, et choisissez votre mode de facturation : par utilisateur actif ou par vérification.
+**Les 50 000 premières personnes qui se connectent chaque mois sont gratuites, sur tous les forfaits et en paiement à l'usage (Pay-as-you-go).** Les connexions par passkey et par lien magique n'ont aucun frais par connexion. Les codes envoyés par e-mail, SMS et WhatsApp sont payés avec vos crédits. Ajoutez **HumanID** lorsque vous devez prouver qu'une personne réelle et vérifiée se connecte, et choisissez votre mode de facturation : par utilisateur actif ou par vérification.
 
 | Forfait | Personnes gratuites / mois | Chaque personne au-delà de 50 000 | HumanID par utilisateur actif / mois | HumanID par vérification | Remise HumanID |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -76,7 +76,7 @@ De plus, l'abonnement mensuel de chaque forfait payant vous est restitué sous f
 ### Ce qui compte comme une personne
 
 * Une personne est comptée **une fois par projet et par mois civil (UTC)**, quel que soit le nombre de connexions et la méthode utilisée (e-mail, téléphone, lien magique ou passkey).
-* Les 50 000 personnes gratuites s'appliquent à l'ensemble de votre compte chaque mois. Au-delà, chaque personne supplémentaire est facturée une seule fois au tarif de votre forfait.
+* Les 50 000 personnes gratuites s'appliquent à l'ensemble de votre compte chaque mois. Au-delà, le tarif de chaque personne supplémentaire est celui de votre forfait, et la page d'utilisation affiche le montant estimé.
 * Les personnes qui se connectent avec HumanID ne sont pas comptées dans les 50 000. Elles sont facturées uniquement via HumanID.
 * Les connexions en sandbox ne sont jamais comptées.
 
@@ -84,8 +84,8 @@ De plus, l'abonnement mensuel de chaque forfait payant vous est restitué sous f
 
 | Mode de facturation | Ce que vous payez | Idéal lorsque |
 | --- | --- | --- |
-| **Par utilisateur actif** (recommandé, par défaut) | Un seul débit par personne et par mois civil, avec des connexions HumanID illimitées ce mois-là. À partir de `$0.20`. | Les personnes se connectent avec HumanID trois fois par mois ou plus |
-| **Par vérification** | Un débit pour chaque vérification HumanID terminée. À partir de `$0.10`. | Les personnes se connectent avec HumanID une fois par mois ou moins |
+| **Par utilisateur actif** (recommandé, par défaut) | Un seul débit par personne et par mois civil, avec des connexions HumanID illimitées ce mois-là. `$0.20` en Pay-as-you-go, jusqu'à `$0.14` avec SmartEnterprise. | Les personnes se connectent avec HumanID trois fois par mois ou plus |
+| **Par vérification** | Un débit pour chaque vérification HumanID terminée. `$0.10` en Pay-as-you-go, jusqu'à `$0.07` avec SmartEnterprise. | Les personnes se connectent avec HumanID une fois par mois ou moins |
 
 Un utilisateur actif coûte toujours exactement le prix de deux vérifications. Deux connexions dans le mois coûtent le même prix dans les deux modes, et **dès la troisième connexion, la facturation par utilisateur actif est moins chère sur tous les forfaits**.
 
@@ -122,11 +122,12 @@ Chaque projet enregistre son choix dans `loginSettings.humanIdBilling`. Définis
 
 ### Règles de facturation
 
+* Un utilisateur actif correspond à un HumanID. Une personne qui possède deux HumanID compte pour deux utilisateurs actifs.
 * Les connexions HumanID sont payées avec les crédits du compte propriétaire du projet.
 * Les mois suivent le calendrier UTC. Un utilisateur actif est facturé lors de sa première connexion HumanID du mois, puis à nouveau uniquement lors de sa première connexion HumanID d'un mois ultérieur.
 * Une personne déjà facturée comme utilisateur actif HumanID via l'API HumanID au cours du même mois n'est pas facturée une seconde fois.
 * Les connexions en sandbox et en démo ne sont jamais facturées.
-* Si les crédits du compte ne couvrent pas une connexion HumanID, la requête renvoie `402 insufficient_credits`. Les connexions par e-mail, téléphone, lien magique et passkey continuent de fonctionner.
+* Si les crédits du compte ne couvrent pas une connexion HumanID, la requête renvoie `402 insufficient_credits`. Les connexions par passkey et par lien magique ne sont pas facturées et continuent de fonctionner. Les codes envoyés par e-mail, SMS et WhatsApp nécessitent eux aussi des crédits.
 
 ## Bien démarrer
 

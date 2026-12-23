@@ -61,7 +61,7 @@ Você pode pré-visualizar exatamente como a jornada de autenticação aparecer�
 
 ## Preços {#pricing}
 
-**As primeiras 50.000 pessoas que fazem login a cada mês são gratuitas, em todos os planos e no Pay-as-you-go.** As passkeys não têm custo por login, portanto a maioria dos projetos usa o SmartAccess sem custo. Adicione o **HumanID** quando precisar provar que quem faz login é uma pessoa real e verificada, e escolha como pagar: por usuário ativo ou por verificação.
+**As primeiras 50.000 pessoas que fazem login a cada mês são gratuitas, em todos os planos e no Pay-as-you-go.** Os logins com passkey e com link mágico não têm custo por login. Os códigos por e-mail, SMS e WhatsApp são pagos com os seus créditos. Adicione o **HumanID** quando precisar provar que quem faz login é uma pessoa real e verificada, e escolha como pagar: por usuário ativo ou por verificação.
 
 | Plano | Pessoas gratuitas / mês | Cada pessoa acima de 50.000 | HumanID por usuário ativo / mês | HumanID por verificação | Desconto no HumanID |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -76,7 +76,7 @@ Além disso, a mensalidade de cada plano pago volta como créditos que você pod
 ### O que conta como uma pessoa
 
 * Uma pessoa é contada **uma vez por projeto por mês do calendário (UTC)**, não importa quantas vezes faça login nem com qual método (e-mail, telefone, link mágico ou passkey).
-* As 50.000 pessoas gratuitas valem para toda a sua conta a cada mês. Acima disso, cada pessoa adicional é cobrada uma única vez pela tarifa do seu plano.
+* As 50.000 pessoas gratuitas valem para toda a sua conta a cada mês. Acima disso, a tarifa de cada pessoa adicional é a do seu plano, e a página de uso mostra o valor estimado.
 * Pessoas que fazem login com HumanID não contam dentro das 50.000. Elas são cobradas apenas pelo HumanID.
 * Logins em sandbox nunca são contados.
 
@@ -84,8 +84,8 @@ Além disso, a mensalidade de cada plano pago volta como créditos que você pod
 
 | Modo de cobrança | O que você paga | Melhor quando |
 | --- | --- | --- |
-| **Por usuário ativo** (recomendado, padrão) | Uma cobrança por pessoa por mês do calendário, com logins com HumanID ilimitados naquele mês. A partir de `$0.20`. | As pessoas fazem login com HumanID três ou mais vezes por mês |
-| **Por verificação** | Uma cobrança para cada verificação de HumanID concluída. A partir de `$0.10`. | As pessoas fazem login com HumanID uma vez por mês ou menos |
+| **Por usuário ativo** (recomendado, padrão) | Uma cobrança por pessoa por mês do calendário, com logins com HumanID ilimitados naquele mês. `$0.20` no Pay-as-you-go, até `$0.14` no SmartEnterprise. | As pessoas fazem login com HumanID três ou mais vezes por mês |
+| **Por verificação** | Uma cobrança para cada verificação de HumanID concluída. `$0.10` no Pay-as-you-go, até `$0.07` no SmartEnterprise. | As pessoas fazem login com HumanID uma vez por mês ou menos |
 
 Um usuário ativo sempre custa exatamente o mesmo que duas verificações. Dois logins no mês custam o mesmo nos dois modos, e **a partir do terceiro login, a cobrança por usuário ativo é mais barata em todos os planos**.
 
@@ -122,11 +122,12 @@ Cada projeto guarda a escolha em `loginSettings.humanIdBilling`. Defina-o na eta
 
 ### Regras de cobrança
 
+* Um usuário ativo é um HumanID. Uma pessoa com dois HumanIDs conta como dois usuários ativos.
 * Os logins com HumanID são pagos com os créditos da conta dona do projeto.
 * Os meses seguem o calendário UTC. Um usuário ativo é cobrado no primeiro login com HumanID do mês e novamente apenas no primeiro login com HumanID de um mês posterior.
 * Uma pessoa já cobrada como usuário ativo do HumanID pela API do HumanID no mesmo mês não é cobrada uma segunda vez.
 * Logins em sandbox e em demos nunca são cobrados.
-* Se os créditos da conta não cobrirem um login com HumanID, a requisição retorna `402 insufficient_credits`. Os logins por e-mail, telefone, link mágico e passkey continuam funcionando.
+* Se os créditos da conta não cobrirem um login com HumanID, a requisição retorna `402 insufficient_credits`. Os logins com passkey e com link mágico não são cobrados e continuam funcionando. Os códigos por e-mail, SMS e WhatsApp também precisam de créditos.
 
 ## Primeiros passos
 
