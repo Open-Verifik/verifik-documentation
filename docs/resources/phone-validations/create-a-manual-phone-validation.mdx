@@ -170,7 +170,7 @@ Show the destination as **`countryCode` + national `phone`** (e.g. `+57 30012345
 
 | Status | Message / code | When |
 | --- | --- | --- |
-| 403 | `insufficient_credits` | Prepaid balance is below the country price for SMS/WhatsApp. Nothing is sent. |
+| 402 | `insufficient_credits` | Prepaid balance is below the country price for SMS/WhatsApp. Nothing is sent. |
 | 409 | `otp_recently_sent` | Cooldown: an OTP was already sent for this phone + gateway within ~2 minutes (and `force` was not `true`). |
 | 409 | `otp_not_sent` | Provider send failed (message was not accepted). Distinct from cooldown. |
 | 409 | `MissingParameter` | Required body fields missing or `countryCode` not in `+digits` form. |

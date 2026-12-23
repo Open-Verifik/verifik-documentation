@@ -63,6 +63,7 @@ Verifik API のレスポンスは `data`、`signature`、`id` を含む標準エ
 
 公開認証エンドポイントではスライディングウィンドウ方式のレート制限および OTP 試行ロックアウトが適用されます。
 
+- **HTTP `402` (`insufficient_credits`)**: プロジェクト所有者のクレジットが、メール、SMS、WhatsApp のコードの料金に足りません。何も送信されません。
 - **HTTP `403` (`otp_does_not_match`)**: 無効な OTP コードの送信（1〜4 回目の試行）
 - **HTTP `429` (`Too many requests. Try again later.`)**: 5 回連続で誤った OTP を送信すると検証レコードがロック（`status: "failed"`）され、該当識別子が 1 時間ロックされます。
 - **HTTP `429` (`otp_resend_cooldown`)**: 60 秒のクールダウン経過前にメール OTP の再送を要求した場合
@@ -189,7 +190,7 @@ Content-Type: application/json
 
 ## 4. ゼロ知識 HumanID ログイン（1:1 暗号化生体認証）
 
-SmartAccess フローに **HumanAuthn** プロジェクトがリンクされている場合（または設定ウィザードで `loginSettings.allowDirectHumanIdInput` が有効な場合）、中央に生体テンプレートを保存せずに 1:1 の生体証明復号でサインインできます。
+SmartAccess プロジェクトに、HumanID ソースとして有効な **HumanAuthn** プロジェクトがリンクされている場合、中央に生体テンプレートを保存せずに 1:1 の生体証明復号でサインインできます。ソースがないプロジェクトでは、HumanID サインインのエンドポイントは `403`（`human_id_login_not_configured`）を返します。
 
 ### 任意の事前認証セッションブートストラップ
 

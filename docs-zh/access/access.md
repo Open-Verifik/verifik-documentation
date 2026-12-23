@@ -63,6 +63,7 @@ Verifik API 返回包含 `data`、`signature` 和 `id` 字段的标准响应信�
 
 公开认证端点强制实施滑动窗口速率限制与 OTP 尝试次数锁定机制：
 
+- **HTTP `402`（`insufficient_credits`）**：项目所有者的额度不足以支付邮箱、短信或 WhatsApp 验证码。不会发送任何内容。
 - **HTTP `403`（`otp_does_not_match`）**：提交了无效的 OTP 验证码（第 1–4 次尝试）。
 - **HTTP `429`（`Too many requests. Try again later.`）**：连续 5 次输入错误 OTP 后，验证记录被锁定（`status: "failed"`），且对应标识将被锁定 1 小时。
 - **HTTP `429`（`otp_resend_cooldown`）**：在 60 秒冷却时间结束前再次请求重发邮件 OTP。
@@ -189,7 +190,7 @@ Content-Type: application/json
 
 ## 4. 零知识 HumanID 登录（1:1 加密生物识别）
 
-当您的 SmartAccess 流程关联了 **HumanAuthn** 项目（或在配置向导中启用了 `loginSettings.allowDirectHumanIdInput`）时，用户即可通过 1:1 生物识别证明解密完成登录，无需集中存储生物特征模板。
+当您的 SmartAccess 项目关联了有效的 **HumanAuthn** 项目作为 HumanID 来源时，用户即可通过 1:1 生物识别证明解密完成登录，无需集中存储生物特征模板。没有该来源的项目在 HumanID 登录端点上会返回 `403`（`human_id_login_not_configured`）。
 
 ### 可选预认证会话引导
 

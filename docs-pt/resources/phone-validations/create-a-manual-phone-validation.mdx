@@ -127,7 +127,7 @@ Mostre o destino como **`countryCode` + `phone` nacional** (ex.: `+57 3001234567
 
 | Status | Message / code | When |
 | --- | --- | --- |
-| 403 | `insufficient_credits` | O saldo pré-pago está abaixo do preço do país para SMS/WhatsApp. Nada é enviado. |
+| 402 | `insufficient_credits` | O saldo pré-pago está abaixo do preço do país para SMS/WhatsApp. Nada é enviado. |
 | 409 | `otp_recently_sent` | Intervalo: um OTP já foi enviado para este telefone + gateway em ~2 minutos (e `force` não era `true`). |
 | 409 | `otp_not_sent` | Falha no envio pelo provedor (a mensagem não foi aceita). Diferente do intervalo de reenvio. |
 | 409 | `MissingParameter` | Campos obrigatórios do body ausentes ou `countryCode` fora do formato `+digits`. |

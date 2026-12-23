@@ -63,6 +63,7 @@ Verifik API responses return a standard envelope containing `data`, `signature`,
 
 Public authentication endpoints enforce sliding-window rate limits and OTP attempt lockouts:
 
+- **HTTP `402` (`insufficient_credits`)**: The project owner's credits do not cover an email, SMS or WhatsApp code. Nothing is sent.
 - **HTTP `403` (`otp_does_not_match`)**: Invalid OTP code submitted (attempts 1–4).
 - **HTTP `429` (`Too many requests. Try again later.`)**: Validation record locked (`status: "failed"`) and identifier locked for 1 hour after 5 consecutive incorrect OTP attempts.
 - **HTTP `429` (`otp_resend_cooldown`)**: Email OTP resend requested before the 60-second cooldown elapses.
@@ -189,7 +190,7 @@ Returns a short-lived liveness session `token` used in Step 2.
 
 ## 4. Zero-Knowledge HumanID Login (1:1 Cryptographic Biometrics)
 
-When your SmartAccess flow links a **HumanAuthn** project (or enables `loginSettings.allowDirectHumanIdInput` in the Setup Wizard), users can sign in with 1:1 biometric proof decryption without central biometric template storage.
+When your SmartAccess project has a linked, active **HumanAuthn** project as its HumanID source, users can sign in with 1:1 biometric proof decryption without central biometric template storage. A project without one answers `403` (`human_id_login_not_configured`) on the HumanID sign-in endpoints.
 
 ### Optional Pre-Auth Session Bootstrap
 
