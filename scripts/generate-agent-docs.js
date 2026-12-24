@@ -1558,7 +1558,7 @@ Document Liveness records are immutable audit proofs (no \`PUT\` endpoint in bac
 
 ## Billing & Reliability Guarantees
 
-- Billed per enabled pipeline. \`includeForensicReport: true\` has no separate charge.
+- One price per document with all four pipelines; each enabled pipeline costs a quarter of it. \`includeForensicReport: true\` has no separate charge.
 - **Credits returned when the source can't be reached:** if Verifik can't query the main source (\`4xx\`, \`503\`, the 25s timeout), the credits are returned, so the call costs $0. Once the check is requested, the credits are charged.
 - Set HTTP client timeouts to at least \`30_000 ms\` when \`includeForensicReport: true\`.
 

@@ -676,9 +676,9 @@ function scoreAndSynthesize(query, index) {
 		(wantsPricingCal || norm.includes("pricing") || norm.includes("calibrat"))
 	) {
 		summary =
-			"Document Liveness (POST /v2/document-liveness) evaluates up to 4 anti-spoofing pipelines in one call—Screen Replay, Printed Copy, Portrait Substitution, and Digital Manipulation—billed per enabled pipeline with independent SOFT / REGULAR / HARD thresholds.";
+			"Document Liveness (POST /v2/document-liveness) evaluates up to 4 anti-spoofing pipelines in one call—Screen Replay, Printed Copy, Portrait Substitution, and Digital Manipulation—with one price per document and independent SOFT / REGULAR / HARD thresholds.";
 		bullets = [
-			"Pricing per enabled pipeline (1–4): $0.24 Pay-as-you-go, $0.19 SmartBasic, $0.14 SmartPlus, $0.09 SmartBusiness, $0.04 SmartEnterprise.",
+			"Pricing per document with all 4 pipelines: $0.24 Pay-as-you-go, $0.19 SmartBasic, $0.14 SmartPlus, $0.09 SmartBusiness, $0.04 SmartEnterprise. Each pipeline costs a quarter of that.",
 			"Calibration thresholds per check: SOFT (>= 0.35), REGULAR (>= 0.50, default), HARD (>= 0.70).",
 			"AI Forensic Report (includeForensicReport: true) has no separate charge (~1s decision-only vs ~6s with forensic analysis).",
 			"Credits are returned when Verifik can't query the main source (4xx, 503, 25s fail-fast timeout); once the check is requested, the credits are charged. Sandbox mode testing is free.",

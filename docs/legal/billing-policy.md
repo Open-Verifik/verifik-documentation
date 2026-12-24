@@ -128,7 +128,7 @@ Verifik offers unified global subscription plans that apply across SmartCheck, S
 | SmartBusiness | $649 | $6,490 |
 | SmartEnterprise | $1,300 | $13,000 |
 
-These plans lower the per-call price on **most** APIs across all products (for example, Document Liveness scales from **$0.24**/pipeline on Pay-as-you-go down to **$0.04**/pipeline on SmartEnterprise). They do not apply one flat discount to every API; some specialized endpoints keep the same per-call price across tiers.
+These plans lower the per-call price on **most** APIs across all products (for example, Document Liveness scales from **$0.24** per document on Pay-as-you-go down to **$0.04** per document on SmartEnterprise). They do not apply one flat discount to every API; some specialized endpoints keep the same per-call price across tiers.
 
 Official-registry data checks in the public catalog (identity, business, background, vehicle/transit, and related registry lookups) start at **$0.05** per call. The median list price is **$0.30**.
 

@@ -52,22 +52,22 @@ Guía operativa y comercial para lograr tasas de aprobación óptimas, facturaci
 
 ---
 
-## 3. Precios por pipeline y por plan
+## 3. Precios por documento y por plan
 
-Vivacidad de Documentos se cobra **por cada pipeline de detección habilitado** (`chargesCount` de `1` a `4`). Tu tarifa unitaria se ajusta automáticamente según tu plan Smart activo:
+Vivacidad de Documentos tiene **un solo precio por documento**, que cubre los cuatro pipelines de detección. Cada pipeline que activas cuesta la cuarta parte de ese precio (`chargesCount` de `1` a `4`). El precio se ajusta automáticamente según tu plan Smart activo:
 
-| Plan | Precio / Pipeline | 1 Pipeline | 2 Pipelines | 3 Pipelines | 4 Pipelines |
+| Plan | Precio / Documento | 1 Pipeline | 2 Pipelines | 3 Pipelines | 4 Pipelines |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Pago por uso (Lista)** | `$0.24` | `$0.24` | `$0.48` | `$0.72` | `$0.96` |
-| **SmartBasic** *(Mensual / Anual)* | `$0.19` | `$0.19` | `$0.38` | `$0.57` | `$0.76` |
-| **SmartPlus** *(Mensual / Anual)* | `$0.14` | `$0.14` | `$0.28` | `$0.42` | `$0.56` |
-| **SmartBusiness** *(Mensual / Anual)* | `$0.09` | `$0.09` | `$0.18` | `$0.27` | `$0.36` |
-| **SmartEnterprise** *(Mensual / Anual)* | `$0.04` | `$0.04` | `$0.08` | `$0.12` | `$0.16` |
+| **Pago por uso (Lista)** | `$0.24` | `$0.06` | `$0.12` | `$0.18` | `$0.24` |
+| **SmartBasic** *(Mensual / Anual)* | `$0.19` | `$0.0475` | `$0.095` | `$0.1425` | `$0.19` |
+| **SmartPlus** *(Mensual / Anual)* | `$0.14` | `$0.035` | `$0.07` | `$0.105` | `$0.14` |
+| **SmartBusiness** *(Mensual / Anual)* | `$0.09` | `$0.0225` | `$0.045` | `$0.0675` | `$0.09` |
+| **SmartEnterprise** *(Mensual / Anual)* | `$0.04` | `$0.01` | `$0.02` | `$0.03` | `$0.04` |
 
 ### Reglas de facturación
 
 - **`includeForensicReport: true` no tiene cargo adicional**: pagas los pipelines que activas.
-- **Verificación previa de saldo**: Antes de ejecutar la evaluación, la API valida que tus créditos (y el presupuesto de sub-equipo si aplica) cubran `chargesCount × precioUnitario`. Si no alcanza, rechaza de inmediato con `409:insufficient_credits` (`$0` cobrado).
+- **Verificación previa de saldo**: Antes de ejecutar la evaluación, la API valida que tus créditos (y el presupuesto de sub-equipo si aplica) cubran el precio de un documento completo, aunque actives menos pipelines. Solo se cobran los pipelines que activas. Si no alcanza, rechaza de inmediato con `409:insufficient_credits` (`$0` cobrado).
 - **Devolución de créditos cuando la verificación no puede ejecutarse**: si Verifik no puede consultar la fuente principal (por ejemplo `503` o el límite de 25 s), o la solicitud se rechaza antes de llegar a la fuente (`400`, `409`, `413`, `422`), los créditos se devuelven y la llamada cuesta `$0`. Una vez solicitada la verificación a la fuente, los créditos se cobran.
 - **Mínimo un pipeline activo**: Enviar los cuatro `validate*` en `false` devuelve `409:At least one validation must be selected`.
 
@@ -116,6 +116,6 @@ El servidor MCP alojado de Verifik (`https://mcp.verifik.co/mcp`, con OAuth 2.1 
 
 - **`verifik_document_liveness`**: Ejecuta Vivacidad de Documentos con `screenReplayCalibration` canónico, calibraciones por pipeline (`printedCopyCalibration`, `portraitSubstitutionCalibration`, `digitalManipulationCalibration`), banderas de calidad (`ignoreDocumentCroppedValidation`, `ignoreColourLessValidation`), `saveImage`, `includeForensicReport` y `documentValidationId` para re-analizar un escaneo existente de SmartScan.
 - **`verifik_list_document_liveness`**, **`verifik_get_document_liveness`** y **`verifik_delete_document_liveness`**: Lista el historial, inspecciona puntuaciones y análisis forense, o elimina permanentemente un registro (`confirm: true`).
-- Llama primero gratis a `verifik_account_status` y `verifik_get_feature` (`code: "document-liveness"`) para confirmar la tarifa por pipeline de tu plan y solicitar aprobación humana antes de ejecutar llamadas con costo.
+- Llama primero gratis a `verifik_account_status` y `verifik_get_feature` (`code: "document-liveness"`) para confirmar la tarifa por documento de tu plan y solicitar aprobación humana antes de ejecutar llamadas con costo.
 
 Consulta la [guía de configuración IA y MCP](/verifik-es/ai/mcp) para conectar Antigravity, Cursor, Claude Code, VS Code o Zed.
