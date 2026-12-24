@@ -58,7 +58,7 @@ Document Liveness stops forged or replayed documents **before** you spend downst
 
     - [Scoring, Calibrations & Forensic Analysis](/resources/document-liveness/scoring-and-forensics): Understand 0–1 liveness probabilities, SOFT/REGULAR/HARD thresholds, decisionConfidence, and opt-in forensicAnalysis reports.
 
-    - [Capture, Pricing, Sandbox & Reliability](/resources/document-liveness/capture-pricing-and-reliability): Image requirements (8 MB cap), quality warnings, per-plan pricing ($0.04–$0.24/pipeline), Sandbox Mode, 25s fail-fast guarantees, and retention.
+    - [Capture, Pricing, Sandbox & Reliability](/resources/document-liveness/capture-pricing-and-reliability): Image requirements (8 MB cap), quality warnings, per-plan pricing ($0.04–$0.24 per document), Sandbox Mode, 25s fail-fast guarantees, and retention.
 
 ## API reference
 

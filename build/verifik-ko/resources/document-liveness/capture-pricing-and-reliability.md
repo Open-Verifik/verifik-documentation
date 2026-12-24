@@ -44,22 +44,22 @@ Alongside the four fraud checks, Document Liveness evaluates two capture-quality
 
 ---
 
-## 3. Per-pipeline & per-plan pricing
+## 3. Per-document & per-plan pricing
 
-Document Liveness is billed **per enabled validation pipeline** (`chargesCount` = `1` to `4`). Your effective unit price automatically adapts to your active Verifik Smart plan:
+Document Liveness has **one price per document**, which covers all four validation pipelines. Each pipeline you enable costs a quarter of that price (`chargesCount` = `1` to `4`). The price automatically adapts to your active Verifik Smart plan:
 
-| Plan | Unit Price / Pipeline | 1 Pipeline | 2 Pipelines | 3 Pipelines | All 4 Pipelines |
+| Plan | Price / Document | 1 Pipeline | 2 Pipelines | 3 Pipelines | All 4 Pipelines |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Pay-as-you-go (List)** | `$0.24` | `$0.24` | `$0.48` | `$0.72` | `$0.96` |
-| **SmartBasic** *(Monthly / Yearly)* | `$0.19` | `$0.19` | `$0.38` | `$0.57` | `$0.76` |
-| **SmartPlus** *(Monthly / Yearly)* | `$0.14` | `$0.14` | `$0.28` | `$0.42` | `$0.56` |
-| **SmartBusiness** *(Monthly / Yearly)* | `$0.09` | `$0.09` | `$0.18` | `$0.27` | `$0.36` |
-| **SmartEnterprise** *(Monthly / Yearly)* | `$0.04` | `$0.04` | `$0.08` | `$0.12` | `$0.16` |
+| **Pay-as-you-go (List)** | `$0.24` | `$0.06` | `$0.12` | `$0.18` | `$0.24` |
+| **SmartBasic** *(Monthly / Yearly)* | `$0.19` | `$0.0475` | `$0.095` | `$0.1425` | `$0.19` |
+| **SmartPlus** *(Monthly / Yearly)* | `$0.14` | `$0.035` | `$0.07` | `$0.105` | `$0.14` |
+| **SmartBusiness** *(Monthly / Yearly)* | `$0.09` | `$0.0225` | `$0.045` | `$0.0675` | `$0.09` |
+| **SmartEnterprise** *(Monthly / Yearly)* | `$0.04` | `$0.01` | `$0.02` | `$0.03` | `$0.04` |
 
 ### Billing rules
 
 - **`includeForensicReport: true` has no separate charge**: you pay for the pipelines you enable.
-- **Pre-flight balance check**: Before evaluation runs, the API verifies that your account credits (and Sub-Team budget cap, if applicable) cover `chargesCount × unitPrice`. If insufficient, it rejects immediately with `409:insufficient_credits` (`$0` charged).
+- **Pre-flight balance check**: Before evaluation runs, the API verifies that your account credits (and Sub-Team budget cap, if applicable) cover the price of one full document, even when you enable fewer pipelines. You are only charged for the pipelines you enable. If insufficient, it rejects immediately with `409:insufficient_credits` (`$0` charged).
 - **Credits returned when the check can't run**: if Verifik can't query the main source (for example a `503` or the 25s timeout), or the request is rejected before it reaches the source (`400`, `409`, `413`, `422`), the credits are returned, so the call costs `$0`. Once the check has been requested from the source, the credits are charged.
 - **At least one pipeline required**: Calling the endpoint with all four `validate*` booleans set to `false` returns `409:At least one validation must be selected`.
 
@@ -110,7 +110,7 @@ Document Liveness enforces strict wall-clock bounds so a degraded upstream never
 
 Verifik's public MCP server (`https://mcp.verifik.co/mcp` or `npx -y @verifik/mcp`) exposes `document-liveness` with full schema validation and account-scoped pricing metadata:
 
-1. Call `verifik_get_feature` with `code: "document-liveness"` (free) to inspect the live input schema and your plan's exact per-pipeline credit price.
+1. Call `verifik_get_feature` with `code: "document-liveness"` (free) to inspect the live input schema and your plan's exact credit price per document.
 2. Confirm credit approval before invoking `POST /v2/document-liveness` with your base64 image or allowlisted URL.
 
 See the [AI & MCP setup guide](/ai/mcp) to connect Cursor, Claude, or VS Code.

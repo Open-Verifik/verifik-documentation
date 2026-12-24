@@ -125,6 +125,6 @@ Verifik ofrece planes globales unificados de suscripción aplicables en SmartChe
 | SmartBusiness | $649 | $6,490 |
 | SmartEnterprise | $1,300 | $13,000 |
 
-Estos planes reducen la tarifa unitaria en la **mayoría** de las APIs de todos los productos (por ejemplo, Vivacidad de Documentos baja desde **$0.24**/pipeline en Pago por uso hasta **$0.04**/pipeline en SmartEnterprise). Algunos endpoints especializados mantienen tarifa fija entre niveles.
+Estos planes reducen la tarifa unitaria en la **mayoría** de las APIs de todos los productos (por ejemplo, Vivacidad de Documentos baja desde **$0.24** por documento en Pago por uso hasta **$0.04** por documento en SmartEnterprise). Algunos endpoints especializados mantienen tarifa fija entre niveles.
 
 Las consultas a registros oficiales comienzan en **$0.05** por llamada (precio mediano de lista **$0.30**). Consulta [Planes y Precios](/verifik-es/planes-y-precios) o visita [verifik.co/precios](https://verifik.co/precios/). El catálogo documentado cubre más de **240** endpoints por país en **51** países.

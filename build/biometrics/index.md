@@ -190,7 +190,7 @@ Verify that a submitted ID photo was captured from a **genuine physical document
 | :--- | :--- | :--- |
 |  | Product overview & capabilities | [Document Liveness Overview](/resources/document-liveness/) |
 |  | `SOFT` / `REGULAR` / `HARD` thresholds & AI forensics | [Scoring & Forensics](/resources/document-liveness/scoring-and-forensics/) |
-|  | Per-pipeline pricing, forensic report & when credits are returned | [Capture, Pricing & Reliability](/resources/document-liveness/capture-pricing-and-reliability/) |
+|  | Per-document pricing, forensic report & when credits are returned | [Capture, Pricing & Reliability](/resources/document-liveness/capture-pricing-and-reliability/) |
 |  | Schema reference | [The Document Liveness Object](/resources/the-document-liveness-object/) |
 |  | `POST /v2/document-liveness` | [Create a Document Liveness Validation](/resources/create-a-document-liveness/) |
 |  | `GET /v2/document-liveness/{id}` | [Retrieve a Document Liveness Validation](/resources/retrieve-a-document-liveness/) |

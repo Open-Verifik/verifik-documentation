@@ -15,7 +15,7 @@ Verifik uses a **Unified Global Subscription** model: a single workspace plan un
 | **SmartBasic** | **$129 / mo** | **$1,290 / yr** | SmartCheck, SmartEnroll + HumanID, SmartAccess, SmartFleet, SmartScan, Document Liveness | Growing apps and early-stage KYC/KYB |
 | **SmartPlus** | **$299 / mo** | **$2,990 / yr** | All products with deeper per-call discounts & priority support | Scaling fintech, mobility, and marketplace platforms |
 | **SmartBusiness** | **$649 / mo** | **$6,490 / yr** | All products with high-volume unit discounts & dedicated account support | High-throughput enterprise verification teams |
-| **SmartEnterprise** | **$1,300 / mo** | **$13,000 / yr** | Maximum per-call discounts (e.g. `$0.04`/pipeline on Document Liveness), custom SLAs & enterprise compliance | Regulated financial institutions and global fleets |
+| **SmartEnterprise** | **$1,300 / mo** | **$13,000 / yr** | Maximum per-call discounts (e.g. `$0.04` per document on Document Liveness), custom SLAs & enterprise compliance | Regulated financial institutions and global fleets |
 
 > **INFO: One Plan Across the Entire Platform**
 Upgrading your unified subscription automatically lowers your per-call unit rates across:
@@ -24,19 +24,19 @@ Upgrading your unified subscription automatically lowers your per-call unit rate
 - **SmartAccess** — Passwordless authentication, passkeys, magic links, MFA, and OIDC sessions. The first **50,000 people per month are free on every plan** ([SmartAccess pricing](#smartaccess-pricing))
 - **SmartFleet** — Continuous vehicle and driver fleet monitoring rules and alerts
 - **SmartScan (Scan Agent & Scan Prompt)** — AI document OCR and validation history
-- **Document Liveness** — 4-pipeline document anti-spoofing (`$0.24` Pay-as-you-go down to `$0.04`/pipeline on SmartEnterprise; optional AI Forensic Report included at `$0` extra)
+- **Document Liveness** — 4-pipeline document anti-spoofing (`$0.24` Pay-as-you-go down to `$0.04` per document on SmartEnterprise; optional AI Forensic Report included at `$0` extra)
 
 ---
 
 ## Example Unit Pricing: Document Liveness
 
-| Plan | Unit Price / Pipeline | 1 Pipeline | 2 Pipelines | 3 Pipelines | All 4 Pipelines |
+| Plan | Price / Document | 1 Pipeline | 2 Pipelines | 3 Pipelines | All 4 Pipelines |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **Pay-as-you-go** | `$0.24` | `$0.24` | `$0.48` | `$0.72` | `$0.96` |
-| **SmartBasic** | `$0.19` | `$0.19` | `$0.38` | `$0.57` | `$0.76` |
-| **SmartPlus** | `$0.14` | `$0.14` | `$0.28` | `$0.42` | `$0.56` |
-| **SmartBusiness** | `$0.09` | `$0.09` | `$0.18` | `$0.27` | `$0.36` |
-| **SmartEnterprise** | `$0.04` | `$0.04` | `$0.08` | `$0.12` | `$0.16` |
+| **Pay-as-you-go** | `$0.24` | `$0.06` | `$0.12` | `$0.18` | `$0.24` |
+| **SmartBasic** | `$0.19` | `$0.0475` | `$0.095` | `$0.1425` | `$0.19` |
+| **SmartPlus** | `$0.14` | `$0.035` | `$0.07` | `$0.105` | `$0.14` |
+| **SmartBusiness** | `$0.09` | `$0.0225` | `$0.045` | `$0.0675` | `$0.09` |
+| **SmartEnterprise** | `$0.04` | `$0.01` | `$0.02` | `$0.03` | `$0.04` |
 
 Official-registry data checks in SmartCheck start at **$0.05** per call (median list price **$0.30**). Some specialized third-party registries keep fixed rates across tiers; always inspect live per-endpoint pricing for your workspace before running bulk jobs.
 

@@ -11,7 +11,7 @@ Evaluates a single identity document image across any combination of Screen Repl
 
 - Credits returned if the source can't be reached
 - Forensic report: no separate charge
-- Charged per enabled pipeline ($0.24 list → $0.04 enterprise)
+- $0.24 per document with all 4 pipelines (list) → $0.04 enterprise
 
 ### Headers
 
@@ -196,7 +196,7 @@ Transient upstream unavailability or 25s deadline exceeded (never billed).
 
 ## Pricing & Reliability
 
-- **Billing**: Charged per enabled pipeline (`$0.24` list, scaling down to `$0.04` on SmartEnterprise). `includeForensicReport: true` has no separate charge. See [Pricing & Reliability](/resources/document-liveness/capture-pricing-and-reliability).
+- **Billing**: One price per document with all four pipelines (`$0.24` list, scaling down to `$0.04` on SmartEnterprise). Each enabled pipeline costs a quarter of it. `includeForensicReport: true` has no separate charge. See [Pricing & Reliability](/resources/document-liveness/capture-pricing-and-reliability).
 - **Credits returned when the check can't run**: if Verifik can't query the main source (validation errors `4xx`, `503`, or the 25s timeout), the credits are returned, so the call costs `$0`. Once the check has been requested from the source, the credits are charged.
 
 ## Error Reference

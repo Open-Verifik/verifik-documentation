@@ -184,7 +184,7 @@ Confirme que a foto de um documento foi capturada de um **documento físico aut�
 | :--- | :--- | :--- |
 |  | Visão geral e capacidades | [Visão geral de Document Liveness](/verifik-pt/resources/document-liveness/) |
 |  | Limiares `SOFT` / `REGULAR` / `HARD` e forense IA | [Pontuação e forense](/verifik-pt/resources/document-liveness/scoring-and-forensics/) |
-|  | Preços por pipeline, laudo forense e quando os créditos são devolvidos | [Captura, preços e confiabilidade](/verifik-pt/resources/document-liveness/capture-pricing-and-reliability/) |
+|  | Preços por documento, laudo forense e quando os créditos são devolvidos | [Captura, preços e confiabilidade](/verifik-pt/resources/document-liveness/capture-pricing-and-reliability/) |
 |  | Referência de esquema | [O objeto Document Liveness](/verifik-pt/resources/the-document-liveness-object/) |
 |  | `POST /v2/document-liveness` | [Criar validação Document Liveness](/verifik-pt/resources/create-a-document-liveness/) |
 |  | `GET /v2/document-liveness/{id}` | [Recuperar validação Document Liveness](/verifik-pt/resources/retrieve-a-document-liveness/) |

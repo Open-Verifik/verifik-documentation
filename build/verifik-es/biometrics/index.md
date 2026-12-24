@@ -187,7 +187,7 @@ Verifica que la foto del documento corresponda a una **tarjeta física genuina**
 | :--- | :--- | :--- |
 |  | Resumen del producto y capacidades | [Vivacidad de Documentos](/verifik-es/resources/vivacidad-documentos/) |
 |  | Umbrales `SOFT` / `REGULAR` / `HARD` y forense IA | [Puntuación y Análisis Forense](/verifik-es/resources/vivacidad-documentos/puntuacion-y-analisis-forense/) |
-|  | Precios por pipeline, informe forense y cuándo se devuelven los créditos | [Captura, Precios y Confiabilidad](/verifik-es/resources/vivacidad-documentos/captura-precios-y-confiabilidad/) |
+|  | Precios por documento, informe forense y cuándo se devuelven los créditos | [Captura, Precios y Confiabilidad](/verifik-es/resources/vivacidad-documentos/captura-precios-y-confiabilidad/) |
 |  | Referencia de esquema | [El Objeto de Vivacidad de Documento](/verifik-es/resources/el-objeto-vivacidad-documento/) |
 |  | `POST /v2/document-liveness` | [Crear una Validación de Vivacidad de Documento](/verifik-es/resources/crear-una-vivacidad-documento/) |
 |  | `GET /v2/document-liveness/{id}` | [Recuperar una Validación de Vivacidad de Documento](/verifik-es/resources/recuperar-una-vivacidad-documento/) |

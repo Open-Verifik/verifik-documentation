@@ -184,7 +184,7 @@ Vérifiez qu'une photo de pièce d'identité provient d'un **document physique a
 | :--- | :--- | :--- |
 |  | Vue d'ensemble et capacités | [Vue d'ensemble Document Liveness](/verifik-fr/resources/document-liveness/) |
 |  | Seuils `SOFT` / `REGULAR` / `HARD` et forensique IA | [Scoring et forensique](/verifik-fr/resources/document-liveness/scoring-and-forensics/) |
-|  | Tarification par pipeline, rapport forensique et restitution des crédits | [Capture, tarification et fiabilité](/verifik-fr/resources/document-liveness/capture-pricing-and-reliability/) |
+|  | Tarification par document, rapport forensique et restitution des crédits | [Capture, tarification et fiabilité](/verifik-fr/resources/document-liveness/capture-pricing-and-reliability/) |
 |  | Référence du schéma | [L'objet Document Liveness](/verifik-fr/resources/the-document-liveness-object/) |
 |  | `POST /v2/document-liveness` | [Créer une validation Document Liveness](/verifik-fr/resources/create-a-document-liveness/) |
 |  | `GET /v2/document-liveness/{id}` | [Récupérer une validation Document Liveness](/verifik-fr/resources/retrieve-a-document-liveness/) |

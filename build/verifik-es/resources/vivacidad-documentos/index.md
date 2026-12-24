@@ -58,7 +58,7 @@ Vivacidad de Documentos bloquea documentos falsificados o reproducidos **antes**
 
     - [Puntuación, Calibraciones y Análisis Forense](/verifik-es/resources/vivacidad-documentos/puntuacion-y-analisis-forense): Entiende probabilidades 0–1, umbrales SOFT/REGULAR/HARD, decisionConfidence y el reporte opcional forensicAnalysis.
 
-    - [Captura, Precios, Sandbox y Confiabilidad](/verifik-es/resources/vivacidad-documentos/captura-precios-y-confiabilidad): Requisitos de imagen (límite 8 MB), advertencias de calidad, precios por plan ($0.04–$0.24/pipeline), Sandbox, límite de 25s y retención.
+    - [Captura, Precios, Sandbox y Confiabilidad](/verifik-es/resources/vivacidad-documentos/captura-precios-y-confiabilidad): Requisitos de imagen (límite 8 MB), advertencias de calidad, precios por plan ($0.04–$0.24 por documento), Sandbox, límite de 25s y retención.
 
 ## Referencia de la API
 
