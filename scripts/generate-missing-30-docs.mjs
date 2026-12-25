@@ -10,6 +10,24 @@ import { moreEndpoints } from "./data/missing-30-more.mjs";
 
 const endpoints = [...firstEndpoints, ...moreEndpoints];
 
+const SCAN_GPT_URL = new URL("https://api.verifik.co/v2/ocr/scan-gpt");
+
+function documentContainsCanonicalScanUrl(text) {
+	const candidates = String(text).match(/https?:\/\/[^\s"'`<>\\)]+/gi) || [];
+	return candidates.some((candidate) => {
+		try {
+			const parsed = new URL(candidate.replace(/[.,;:]+$/g, ""));
+			return (
+				parsed.protocol === SCAN_GPT_URL.protocol &&
+				parsed.hostname === SCAN_GPT_URL.hostname &&
+				parsed.pathname.replace(/\/+$/, "") === SCAN_GPT_URL.pathname
+			);
+		} catch {
+			return false;
+		}
+	});
+}
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 
@@ -814,7 +832,7 @@ const assertNoPremium = () => {
 				if (/Scan-GPT|OCR Document Scan Prompt|Escaneo OCR de Documentos GPT/.test(text)) {
 					throw new Error(`banned scan name in ${locale} ${ep.file}`);
 				}
-				if (!text.includes("https://api.verifik.co/v2/ocr/scan-gpt")) {
+				if (!documentContainsCanonicalScanUrl(text)) {
 					throw new Error("scan URL missing");
 				}
 			}

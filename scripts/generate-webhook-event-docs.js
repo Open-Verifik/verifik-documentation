@@ -729,6 +729,7 @@ function escapeMdxProse(text) {
 		.map((part, idx) => {
 			if (idx % 2 === 1) return part;
 			return part
+				.replace(/\\/g, "\\\\")
 				.replace(/\{/g, "\\{")
 				.replace(/\}/g, "\\}")
 				.replace(/</g, "&lt;")
@@ -738,7 +739,10 @@ function escapeMdxProse(text) {
 }
 
 function escapeTableCell(text) {
-	return escapeMdxProse(String(text ?? "").replace(/\r?\n/g, " ").replace(/\|/g, "\\|").trim());
+	const collapsed = String(text ?? "")
+		.replace(/\r?\n/g, " ")
+		.trim();
+	return escapeMdxProse(collapsed).replace(/\|/g, "\\|");
 }
 
 function yamlQuote(str) {

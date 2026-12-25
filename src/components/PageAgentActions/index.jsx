@@ -281,7 +281,7 @@ function domToMarkdownFallback(title, canonicalUrl) {
 			if (!rows.length) return;
 			rows.forEach((tr, rowIndex) => {
 				const cells = Array.from(tr.querySelectorAll("th, td")).map((c) =>
-					c.innerText.replace(/\s+/g, " ").replace(/\|/g, "\\|").trim(),
+					c.innerText.replace(/\s+/g, " ").replace(/\\/g, "\\\\").replace(/\|/g, "\\|").trim(),
 				);
 				if (!cells.length) return;
 				lines.push(`| ${cells.join(" | ")} |`);

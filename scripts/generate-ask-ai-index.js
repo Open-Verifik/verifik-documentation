@@ -132,30 +132,40 @@ function normalizeUrl(slug, docId) {
 	return `${raw}/`;
 }
 
+function replaceUntilStable(input, regex, replacement) {
+	let current = String(input);
+	let previous;
+	do {
+		previous = current;
+		regex.lastIndex = 0;
+		current = current.replace(regex, replacement);
+	} while (current !== previous);
+	return current;
+}
+
 function stripMdxNoise(body) {
-	return body
-		// Remove export const structuredData/faqData blocks
-		.replace(/^export\s+const\s+\w+\s*=\s*[\s\S]*?^\};\s*$/gm, "")
-		// Remove import/export lines
-		.replace(/^\s*(?:import|export)\s+.*$/gm, "")
-		// Remove script tags
-		.replace(/<script[\s\S]*?<\/script>/gi, "")
-		// Remove code fences
-		.replace(/```[\s\S]*?```/g, " ")
-		// Remove markdown headings
-		.replace(/^#{1,6}\s+.*$/gm, "")
-		// Remove markdown tables
-		.replace(/^\|.*\|$/gm, "")
-		// Remove admonitions markers
-		.replace(/^:::\w*.*$/gm, "")
-		// Remove HTML/JSX tags
-		.replace(/<[^>]+>/g, " ")
-		// Markdown links -> label
-		.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-		// Inline formatting
-		.replace(/[*_`~]/g, "")
-		.replace(/\s+/g, " ")
-		.trim();
+	let out = String(body);
+	// Remove export const structuredData/faqData blocks
+	out = out.replace(/^export\s+const\s+\w+\s*=\s*[\s\S]*?^\};\s*$/gm, "");
+	// Remove import/export lines
+	out = out.replace(/^\s*(?:import|export)\s+.*$/gm, "");
+	// Remove script tags, including malformed close tags such as </script foo>
+	out = replaceUntilStable(out, /<script\b[^>]*>[\s\S]*?<\/script(?:[\s/][^>]*)?>/gi, "");
+	// Remove code fences
+	out = replaceUntilStable(out, /```[\s\S]*?```/g, " ");
+	// Remove markdown headings
+	out = out.replace(/^#{1,6}\s+.*$/gm, "");
+	// Remove markdown tables
+	out = out.replace(/^\|.*\|$/gm, "");
+	// Remove admonitions markers
+	out = out.replace(/^:::\w*.*$/gm, "");
+	// Remove HTML/JSX tags
+	out = replaceUntilStable(out, /<[^>]+>/g, " ");
+	// Markdown links -> label
+	out = out.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+	// Inline formatting
+	out = out.replace(/[*_`~]/g, "");
+	return out.replace(/\s+/g, " ").trim();
 }
 
 function extractMethodAndEndpoint(body, keywords) {

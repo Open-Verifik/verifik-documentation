@@ -35,6 +35,24 @@ function loadWebhookCatalog() {
 	return _cachedWebhookCatalog;
 }
 
+function escapeMarkdownTableCell(value) {
+	return String(value ?? "")
+		.replace(/\s+/g, " ")
+		.replace(/\\/g, "\\\\")
+		.replace(/\|/g, "\\|");
+}
+
+function replaceUntilStable(input, regex, replacement) {
+	let current = String(input);
+	let previous;
+	do {
+		previous = current;
+		regex.lastIndex = 0;
+		current = current.replace(regex, replacement);
+	} while (current !== previous);
+	return current;
+}
+
 const WEBHOOK_TABLE_HEADERS = {
 	en: {
 		withStep: "| # | Event Type | When It Fires | Reference (.md) |",
@@ -122,7 +140,7 @@ function renderWebhookEventTableMarkdown(attrs) {
 	];
 	for (const ev of list) {
 		const slug = isEs ? ev.slugEs : ev.slugEn;
-		const summary = String(ev.summary?.[locale] || ev.summary?.en || "").replace(/\s+/g, " ").replace(/\|/g, "\\|");
+		const summary = escapeMarkdownTableCell(ev.summary?.[locale] || ev.summary?.en || "");
 		const mdLink = `[${ev.fullType}](${routePrefix}/${slug}.md)`;
 		if (showStepColumn) {
 			lines.push(`| ${ev.stepOrder || "—"} | \`${ev.fullType}\` | ${summary} | ${mdLink} |`);
@@ -605,7 +623,7 @@ function renderParamsTable(title, params) {
 			p.example !== undefined && p.example !== "" && !String(p.description || "").includes(String(p.example))
 				? ` Example: \`${String(p.example)}\`.`
 				: "";
-		const desc = `${String(p.description || "").replace(/\s+/g, " ").replace(/\|/g, "\\|")}${enumStr}${exampleStr}`.trim();
+		const desc = `${escapeMarkdownTableCell(p.description || "")}${enumStr}${exampleStr}`.trim();
 		out.push(`| \`${p.name}\` | \`${p.type || "string"}\` | ${req} | ${def} | ${desc} |`);
 	}
 	out.push("");
@@ -710,14 +728,14 @@ function stripJsxSegment(segment) {
 	out = out.replace(/^[ \t]*export\s+(?:default|const|let|var|function)\b[^\n]*$/gm, "");
 
 	// Remove <Head>...</Head> blocks (used to wrap JSON-LD scripts safely in React 19)
-	out = out.replace(/<Head\b[^>]*>[\s\S]*?<\/Head>/g, "");
+	out = replaceUntilStable(out, /<Head\b[^>]*>[\s\S]*?<\/Head(?:[\s/][^>]*)?>/g, "");
 
 	// Remove JSON-LD <script .../> and <script>...</script>
-	out = out.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
-	out = out.replace(/<script\b[^>]*\/>/gi, "");
+	out = replaceUntilStable(out, /<script\b[^>]*>[\s\S]*?<\/script(?:[\s/][^>]*)?>/gi, "");
+	out = replaceUntilStable(out, /<script\b[^>]*\/>/gi, "");
 
 	// Remove HTML comments
-	out = out.replace(/<!--[\s\S]*?-->/g, "");
+	out = replaceUntilStable(out, /<!--[\s\S]*?(?:-->|--!>)/g, "");
 
 	// Convert <ApiEndpointWorkbench ... /> into full Markdown endpoint docs using balanced JSX scanning
 	const hadWorkbench = out.includes("<ApiEndpointWorkbench");
@@ -757,7 +775,7 @@ function stripJsxSegment(segment) {
 
 	// Convert <a href="...">text</a> into markdown links
 	out = out.replace(/<a\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, (_m, href, text) => {
-		const cleanText = text.replace(/<[^>]+>/g, "").trim();
+		const cleanText = replaceUntilStable(text, /<[^>]+>/g, "").trim();
 		return cleanText ? `[${cleanText}](${href})` : href;
 	});
 
