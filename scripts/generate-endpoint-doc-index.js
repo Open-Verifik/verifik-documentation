@@ -176,11 +176,12 @@ const main = () => {
 		md += "| --- | --- | --- |\n";
 		group.rows.sort((a, b) => a.endpointUrl.localeCompare(b.endpointUrl));
 		for (const r of group.rows) {
-			const prettyTitle = r.title.replace(/\|/g, "\\|");
+			const prettyTitle = r.title.replace(/\\/g, "\\\\").replace(/\|/g, "\\|");
 			const aliasCell = aliasesFor(r.endpointUrl)
 				.filter((alias) => alias !== r.endpointUrl && alias !== `/${r.endpointUrl}`)
 				.filter((alias) => !/[{}]/.test(alias))
 				.join(" ")
+				.replace(/\\/g, "\\\\")
 				.replace(/\|/g, "\\|");
 			md += `| \`${r.endpointUrl}\` | ${aliasCell} | [${prettyTitle}](${r.slug}) |\n`;
 		}

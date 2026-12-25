@@ -158,8 +158,8 @@ ${localizeSectionHeaders(body, LOCALE)}
 
 	const out = `---
 id: ${meta.id || path.basename(enRel, path.extname(enRel))}
-title: ${title.includes(':') || title.includes('"') ? `"${title.replace(/"/g, '\\"')}"` : title}
-description: ${description.includes(':') || description.includes('"') ? `"${description.replace(/"/g, '\\"')}"` : description}
+title: ${title.includes(':') || title.includes('"') ? `"${title.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"` : title}
+description: ${description.includes(':') || description.includes('"') ? `"${description.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"` : description}
 slug: ${slug}
 ---
 

@@ -31,7 +31,8 @@
 		"docs:strip-internal-staff-params": "node scripts/strip-internal-staff-query-params.mjs --scan-all",
 		"generate-social-cards": "node scripts/generate-social-cards.js",
 		"generate-social-cards:puppeteer": "node scripts/generate-social-cards-puppeteer.js",
-		"normalize-service-banners": "node scripts/normalize-service-banners.js"
+		"normalize-service-banners": "node scripts/normalize-service-banners.js",
+		"postinstall": "node scripts/patch-domutils-compat.mjs"
 	},
 	"dependencies": {
 		"@docusaurus/core": "^3.10.2",
@@ -67,7 +68,13 @@
 		"webpack-bundle-analyzer": {
 			"ws": "7.5.16"
 		},
-		"websocket-driver": "0.8.3"
+		"websocket-driver": "0.8.3",
+		"http-cache-semantics": "4.3.0",
+		"parse5": "8.1.1",
+		"parse5-htmlparser2-tree-adapter": "8.0.2",
+		"parse5-parser-stream": "8.1.1",
+		"hast-util-raw": "9.2.2",
+		"domutils": "4.1.2"
 	},
 	"browserslist": {
 		"production": [

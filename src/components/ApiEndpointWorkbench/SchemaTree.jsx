@@ -592,7 +592,7 @@ function formatPhpValue(value, indent = 0) {
 		const entries = Object.entries(value);
 		if (entries.length === 0) return "[]";
 		const lines = entries.map(
-			([k, v]) => `${childPad}'${k.replace(/'/g, "\\'")}' => ${formatPhpValue(v, indent + 4)}`
+			([k, v]) => `${childPad}'${String(k).replace(/\\/g, "\\\\").replace(/'/g, "\\'")}' => ${formatPhpValue(v, indent + 4)}`
 		);
 		return `[\n${lines.join(",\n")}\n${pad}]`;
 	}

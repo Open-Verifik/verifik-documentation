@@ -2,7 +2,7 @@
  * List English MDX files missing in partial locale folders, prioritized for translation.
  *
  * Usage (from verifik-documentation):
- *   node scripts/partial-locale-gap-report.mjs [--locale=zh] [--only=regex] [--json]
+ *   node scripts/partial-locale-gap-report.mjs [--locale=zh] [--only=path-fragment] [--json]
  */
 import fs from 'fs';
 import path from 'path';
@@ -17,7 +17,8 @@ const getOpt = (name) => {
 	return e ? e.slice(name.length + 3) : null;
 };
 const LOCALE = getOpt('locale') || 'zh';
-const ONLY = getOpt('only') ? new RegExp(getOpt('only'), 'i') : null;
+const escapeRegExp = (value) => String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const ONLY = getOpt('only') ? new RegExp(escapeRegExp(getOpt('only')), 'i') : null;
 const AS_JSON = args.includes('--json');
 
 const LOCALE_FOLDERS = {

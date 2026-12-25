@@ -18,6 +18,17 @@ const { compile } = require("@mdx-js/mdx");
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 
+function replaceUntilStable(input, regex, replacement) {
+	let current = String(input);
+	let previous;
+	do {
+		previous = current;
+		regex.lastIndex = 0;
+		current = current.replace(regex, replacement);
+	} while (current !== previous);
+	return current;
+}
+
 // ============================================================================
 // CLI Args
 // ============================================================================
@@ -809,7 +820,7 @@ function extractResponsesFromText(responseText, errorResponseText = "") {
 		const jsonFenceRe = /```(?:json|jsonc|javascript|js)?\s*\r?\n([\s\S]*?)```/gi;
 		let jm;
 		let foundInTab = 0;
-		const proseBefore = inner.split("```")[0].replace(/<[^>]+>/g, "").trim();
+		const proseBefore = replaceUntilStable(inner.split("```")[0], /<[^>]+>/g, "").trim();
 		while ((jm = jsonFenceRe.exec(inner)) !== null) {
 			const parsed = tryParseJson(jm[1]);
 			if (parsed !== null) {
@@ -930,7 +941,8 @@ function extractTopLevelJsxAndScripts(body) {
 	}
 
 	// Extract bare `<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(VAR) }} />`
-	cleaned = cleaned.replace(
+	cleaned = replaceUntilStable(
+		cleaned,
 		/<script\s+type=["']application\/ld\+json["']\s+dangerouslySetInnerHTML=\{\{\s*__html:\s*JSON\.stringify\(([^)]+)\)\s*\}\}\s*\/>/g,
 		(_, expr) => {
 			headScripts.push(`<script type="application/ld+json">{JSON.stringify(${expr.trim()})}</script>`);
@@ -1329,11 +1341,13 @@ function migrateDocument(filePath, raw) {
 // MDX Compile Validator
 // ============================================================================
 async function validateMdx(content) {
-	const noFm = content
-		.replace(/^---[\s\S]*?---\r?\n/, "")
-		.replace(/^:::.*$/gm, "")
-		.replace(/<!--[\s\S]*?-->/g, "")
-		.replace(/^(#+\s+.*?)\s*\{#[^}]+\}\s*$/gm, "$1");
+	const noFm = replaceUntilStable(
+		content
+			.replace(/^---[\s\S]*?---\r?\n/, "")
+			.replace(/^:::.*$/gm, ""),
+		/<!--[\s\S]*?(?:-->|--!>)/g,
+		"",
+	).replace(/^(#+\s+.*?)\s*\{#[^}]+\}\s*$/gm, "$1");
 	await compile(noFm);
 }
 
