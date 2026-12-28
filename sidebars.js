@@ -261,6 +261,7 @@ const sidebars = {
 					collapsed: true,
 					items: [
 						"smartenroll/smartenroll-kyc-flow",
+						"smartenroll/smartenroll-new-screens",
 						"smartenroll/smartenroll-resume",
 						"smartenroll/smartenroll-admin-kyc-review",
 						"smartenroll/smartenroll-api-companion",

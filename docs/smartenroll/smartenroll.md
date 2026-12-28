@@ -281,6 +281,7 @@ This section enables full customization of the KYC flow's visual elements:
     -   Button Color
     -   Background Color
     -   Right Background Color (for specific UI components).
+-   **Verification look**: Choose a design for the pages. The newest one is **Pass**, which works out the other colors from your button color. See [its screens](/smartenroll/new-screens).
 
 :::tip Key Note
 Customization ensures that the Verifik Client App seamlessly aligns with the user's branding guidelines.
