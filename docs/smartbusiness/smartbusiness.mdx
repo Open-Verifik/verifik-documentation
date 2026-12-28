@@ -1,13 +1,13 @@
 ---
 id: smartbusiness
 title: SmartBusiness
-description: Verify a company, its papers and the people who own it with one link, then decide with everything in one place
+description: Verify a company in the official registry, its papers, its owners and sanctions lists with one link, then decide with everything in one place
 slug: /smartbusiness
 ---
 
 # SmartBusiness
 
-**SmartBusiness** verifies companies (KYB, Know Your Business). You send a company one link. It fills in its details, adds its papers and names its owners, and each person proves who they are. You review it all in one place and decide.
+**SmartBusiness** verifies companies (KYB, Know Your Business). You send a company one link. SmartBusiness looks it up in the official registry, reads its papers, checks its owners and screens everyone against sanctions lists. You review it all in one place and decide.
 
 <figure className="screen-wide">
   <img src="/img/smartbusiness/computer-owners-live.jpg" alt="The file of a company with two seals in place, next to a tree that shows which owners have verified" loading="lazy" />
@@ -20,26 +20,33 @@ The people, companies and documents in these pictures are made up.
 
 1. **You create a project.** Do it in the [dashboard](https://ai.verifik.co/smart-business/projects): choose the countries, the papers you need and your brand.
 2. **You share the link.** The company opens it on a phone or a computer. It doesn't need an account.
-3. **The company fills in its file.** Its details, its papers, its owners and its representative's ID and face.
+3. **The company confirms its data.** It writes its tax number and the registry fills in the rest. Then it adds its papers, its owners, and its representative's ID and face.
 4. **Each owner verifies alone.** Every owner with 25% or more gets their own link.
-5. **You decide.** Approve the company, ask for something or say no. It hears from you either way.
+5. **We check the lists.** The company and its people are compared with sanctions lists and lists of politically exposed persons (PEP).
+6. **You decide.** Approve the company, ask for something or say no. It hears from you either way.
 
 The [guide for companies](/smartbusiness/company-guide) shows every screen. You can send it to the companies you verify.
 
-## What the company gives you
+## What gets checked
 
 | Part | What you get |
 | --- | --- |
-| **Company** | Country, tax number, legal name, type, date it was founded, address and contact details |
+| **Company** | Its name, address, status and representative from the official registry, next to what the company says |
 | **Papers** | The documents you ask for in its country, as a PDF or a photo, with the data read from them |
 | **Owners** | Who owns the company and how much, including owners behind another company |
 | **Representative** | Photo of the ID, live face check, and a power of attorney if they sign for someone else |
+| **Sanctions and PEP** | Whether the company, its owners or its representative appear on those lists |
 
-SmartBusiness doesn't look the company up in an official registry or in sanctions lists. To check those sources, use [Business Validation](/services/business-validation).
+The registry lookup depends on the country. Where there isn't one, or the registry doesn't know the company, the company fills in its details by hand and its papers back them up.
+
+:::info When a source doesn't answer
+You see **No answer**, never "clear" or "not found". We keep trying, and the company can go on in the meantime.
+:::
 
 ## What you can set up
 
 - **Countries and papers:** which countries you accept, and which documents each one needs.
+- **Checks:** which registry and list checks to run.
 - **Owners:** whether to ask for each person's percentage.
 - **Representative:** whether the person filling in the file can name themselves as the representative.
 - **Brand:** your name, logo and colors.
@@ -51,11 +58,30 @@ SmartBusiness doesn't look the company up in an official registry or in sanction
 The summary comes first. You see what needs your attention, what is already done, and the three decisions you can make.
 
 <figure className="screen-wide">
-  <img src="/img/smartbusiness/reviewer.jpg" alt="The review page: two things to look at in yellow, three parts already done, and the choices Approve, Ask for something and Don't approve" loading="lazy" />
-  <figcaption>Differences between what the company wrote and what its papers say are marked for you.</figcaption>
+  <img src="/img/smartbusiness/reviewer.jpg" alt="The review page: three things to look at in yellow, three parts already done, and the choices Approve, Ask for something and Don't approve" loading="lazy" />
+  <figcaption>What needs your eyes is in yellow, at the top.</figcaption>
 </figure>
 
-- **Approve.** You confirm the company by hand and write how you checked it. Your reason stays in the file.
+The evidence is below the summary.
+
+<figure className="screen-wide">
+  <img src="/img/smartbusiness/reviewer-compare.jpg" alt="A table that compares what the registry, the deed and the company say, with one difference marked" loading="lazy" />
+  <figcaption><strong>What each source says.</strong> Differences are marked, never hidden.</figcaption>
+</figure>
+
+<figure className="screen-wide">
+  <img src="/img/smartbusiness/reviewer-owners.jpg" alt="The tree of owners, and a table with the result of each check for each person" loading="lazy" />
+  <figcaption><strong>Owners.</strong> Their shares, and the ID, face, sanctions and PEP checks of each one.</figcaption>
+</figure>
+
+<figure className="screen-wide">
+  <img src="/img/smartbusiness/reviewer-sources.jpg" alt="A table of sources with the time of each request and its result" loading="lazy" />
+  <figcaption><strong>Sources.</strong> When each one was asked, and what it answered.</figcaption>
+</figure>
+
+Then you decide:
+
+- **Approve.** If a check is still pending or didn't pass, write how you checked the company. Your reason stays in the file.
 - **Ask for something.** Choose a paper, an owner or a change, and say why.
 - **Don't approve.** Write a reason. The company reads it, so make it clear.
 
@@ -116,4 +142,4 @@ The blue in these pictures is the brand color of a made-up client. The company's
 ## Next
 
 - [Guide for companies](/smartbusiness/company-guide): every screen, on a phone and on a computer.
-- [Business Validation](/services/business-validation): check a company in official sources with the API.
+- [Business Validation](/services/business-validation): the same official sources, one by one, with the API.

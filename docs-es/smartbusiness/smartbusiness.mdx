@@ -1,13 +1,13 @@
 ---
 id: smartbusiness
 title: SmartBusiness
-description: Verifica una empresa, sus documentos y a sus dueños con un solo enlace, y decide con todo en un mismo lugar
+description: Verifica una empresa en el registro oficial, sus documentos, a sus dueños y las listas de sanciones con un solo enlace, y decide con todo en un mismo lugar
 slug: /smartbusiness
 ---
 
 # SmartBusiness
 
-**SmartBusiness** verifica empresas (KYB, conoce a tu empresa cliente). Le envías un enlace a la empresa. Ella completa sus datos, agrega sus documentos y dice quiénes son sus dueños, y cada persona demuestra quién es. Tú revisas todo en un mismo lugar y decides.
+**SmartBusiness** verifica empresas (KYB, conoce a tu empresa cliente). Le envías un enlace a la empresa. SmartBusiness la busca en el registro oficial, lee sus documentos, verifica a sus dueños y consulta a todos en listas de sanciones. Tú revisas todo en un mismo lugar y decides.
 
 <figure className="screen-wide">
   <img src="/img/smartbusiness/computer-owners-live.jpg" alt="El expediente de una empresa con dos sellos puestos, junto a un árbol que muestra qué dueños ya se verificaron" loading="lazy" />
@@ -20,26 +20,33 @@ Las imágenes están en inglés, pero la empresa puede ver las pantallas en espa
 
 1. **Creas un proyecto.** En el [panel](https://ai.verifik.co/smart-business/projects) eliges los países, los documentos que necesitas y tu marca.
 2. **Compartes el enlace.** La empresa lo abre en un teléfono o en una computadora. No necesita una cuenta.
-3. **La empresa completa su expediente.** Sus datos, sus documentos, sus dueños, y la identificación y el rostro de quien la representa.
+3. **La empresa confirma sus datos.** Escribe su número fiscal y el registro completa lo demás. Luego agrega sus documentos, sus dueños, y la identificación y el rostro de quien la representa.
 4. **Cada dueño se verifica por su cuenta.** Quien tiene el 25% o más recibe su propio enlace.
-5. **Tú decides.** Apruebas la empresa, pides algo o dices que no. En todos los casos, la empresa recibe tu respuesta.
+5. **Consultamos las listas.** Comparamos a la empresa y a sus personas con listas de sanciones y de personas expuestas políticamente (PEP).
+6. **Tú decides.** Apruebas la empresa, pides algo o dices que no. En todos los casos, la empresa recibe tu respuesta.
 
 La [guía para empresas](/verifik-es/smartbusiness/guia-para-empresas) muestra cada pantalla. Puedes enviarla a las empresas que verificas.
 
-## Qué te entrega la empresa
+## Qué se verifica
 
 | Parte | Lo que recibes |
 | --- | --- |
-| **Empresa** | País, número fiscal, razón social, tipo, fecha de constitución, dirección y datos de contacto |
+| **Empresa** | Su nombre, dirección, estado y representante según el registro oficial, junto a lo que dice la empresa |
 | **Documentos** | Los que pides en su país, en PDF o en foto, con los datos que se leyeron de ellos |
 | **Dueños** | Quiénes son y qué porcentaje tienen, incluidos los que participan a través de otra empresa |
 | **Representante** | Foto de su identificación, verificación del rostro en vivo y un poder si firma por alguien más |
+| **Sanciones y PEP** | Si la empresa, sus dueños o su representante aparecen en esas listas |
 
-SmartBusiness no consulta la empresa en un registro oficial ni en listas de sanciones. Para consultar esas fuentes, usa [Validación empresarial](/verifik-es/services/business-validation).
+La consulta del registro depende del país. Donde no la hay, o si el registro no conoce la empresa, ella escribe sus datos a mano y sus documentos los respaldan.
+
+:::info Cuando una fuente no responde
+Ves **Sin respuesta**, nunca "limpio" ni "no encontrado". Seguimos intentando, y la empresa puede continuar mientras tanto.
+:::
 
 ## Qué puedes configurar
 
 - **Países y documentos:** qué países aceptas y qué documentos pide cada uno.
+- **Consultas:** qué registros y listas se consultan.
 - **Dueños:** si se pide el porcentaje de cada persona.
 - **Representante:** si quien completa el expediente puede indicarse como representante.
 - **Marca:** tu nombre, tu logotipo y tus colores.
@@ -51,11 +58,30 @@ SmartBusiness no consulta la empresa en un registro oficial ni en listas de sanc
 Primero ves el resumen: lo que necesita tu atención, lo que ya está listo y las tres decisiones que puedes tomar.
 
 <figure className="screen-wide">
-  <img src="/img/smartbusiness/reviewer.jpg" alt="La página de revisión: dos avisos en amarillo, tres partes listas y las opciones de aprobar, pedir algo o no aprobar" loading="lazy" />
-  <figcaption>Las diferencias entre lo que escribió la empresa y lo que dicen sus documentos aparecen marcadas.</figcaption>
+  <img src="/img/smartbusiness/reviewer.jpg" alt="La página de revisión: tres avisos en amarillo, tres partes listas y las opciones de aprobar, pedir algo o no aprobar" loading="lazy" />
+  <figcaption>Lo que tienes que mirar está arriba, en amarillo.</figcaption>
 </figure>
 
-- **Aprobar.** Confirmas la empresa a mano y escribes cómo la comprobaste. Tu motivo queda en el expediente.
+Las pruebas están debajo del resumen.
+
+<figure className="screen-wide">
+  <img src="/img/smartbusiness/reviewer-compare.jpg" alt="Una tabla que compara lo que dicen el registro, el acta y la empresa, con una diferencia marcada" loading="lazy" />
+  <figcaption><strong>Lo que dice cada fuente.</strong> Las diferencias se marcan, nunca se esconden.</figcaption>
+</figure>
+
+<figure className="screen-wide">
+  <img src="/img/smartbusiness/reviewer-owners.jpg" alt="El árbol de dueños y una tabla con el resultado de cada verificación por persona" loading="lazy" />
+  <figcaption><strong>Dueños.</strong> Su participación, y las verificaciones de identificación, rostro, sanciones y PEP de cada uno.</figcaption>
+</figure>
+
+<figure className="screen-wide">
+  <img src="/img/smartbusiness/reviewer-sources.jpg" alt="Una tabla de fuentes con la hora de cada consulta y su resultado" loading="lazy" />
+  <figcaption><strong>Fuentes.</strong> Cuándo se consultó cada una y qué respondió.</figcaption>
+</figure>
+
+Después decides:
+
+- **Aprobar.** Si una consulta sigue pendiente o no se superó, escribe cómo comprobaste la empresa. Tu motivo queda en el expediente.
 - **Pedir algo.** Elige un documento, un dueño o un cambio, y explica por qué.
 - **No aprobar.** Escribe un motivo. La empresa lo lee, así que debe ser claro.
 
@@ -116,4 +142,4 @@ El azul de estas imágenes es el color de un cliente inventado. Las páginas de 
 ## Qué sigue
 
 - [Guía para empresas](/verifik-es/smartbusiness/guia-para-empresas): cada pantalla, en el teléfono y en la computadora.
-- [Validación empresarial](/verifik-es/services/business-validation): consulta una empresa en fuentes oficiales con la API.
+- [Validación empresarial](/verifik-es/services/business-validation): las mismas fuentes oficiales, una por una, con la API.
