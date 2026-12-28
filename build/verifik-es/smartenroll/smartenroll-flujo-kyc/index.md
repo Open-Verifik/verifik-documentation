@@ -5,6 +5,9 @@
 
 El **Flujo KYC de SmartEnroll** es un proceso integral de verificación de identidad que guía a los usuarios finales a través de una experiencia de incorporación segura. Este flujo combina múltiples métodos de verificación incluyendo validación de correo electrónico, verificación telefónica, escaneo de documentos y autenticación biométrica para asegurar el más alto nivel de seguridad y cumplimiento.
 
+> **TIP: Proyectos con el diseño Pase**
+Ahí las pantallas se ven distintas. Mira el [nuevo diseño de SmartEnroll](/verifik-es/smartenroll/pantallas-nuevas), con imágenes de cada paso.
+
 ## Resumen
 
 El Flujo KYC de SmartEnroll está diseñado para ser intuitivo y fácil de usar mientras mantiene estándares de seguridad estrictos. El proceso típicamente toma unos pocos minutos para completarse y guía a los usuarios a través de cada paso de verificación con instrucciones claras y retroalimentación visual.

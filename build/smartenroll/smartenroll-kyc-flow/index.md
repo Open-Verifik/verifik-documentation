@@ -5,6 +5,9 @@
 
 The **SmartEnroll KYC Flow** is a comprehensive identity verification process that guides end-users through a secure onboarding experience. This flow combines multiple verification methods including email validation, phone verification, document scanning, and biometric authentication to ensure the highest level of security and compliance.
 
+> **TIP: Projects with the Pass design**
+The screens look different there. See [SmartEnroll's new look](/smartenroll/new-screens), with pictures of every step.
+
 ## Overview
 
 The SmartEnroll KYC Flow is designed to be intuitive and user-friendly while maintaining strict security standards. The process typically takes a few minutes to complete and guides users through each verification step with clear instructions and visual feedback.
