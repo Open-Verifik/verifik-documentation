@@ -1765,3 +1765,57 @@ html[data-theme="dark"] [class*="searchHint_"] {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Product screenshots: phones and emails side by side, computers full width */
+.screens {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 1.5rem 1.25rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.screens--emails {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  align-items: start;
+}
+
+.screens figure,
+.screen-wide {
+  margin: 0;
+}
+
+.screen-wide {
+  margin: 1.5rem 0 2rem;
+}
+
+.screens img,
+.screen-wide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--verifik-border-strong);
+  border-radius: 12px;
+}
+
+.screens:not(.screens--emails) img {
+  border-radius: 22px;
+}
+
+.screens figcaption,
+.screen-wide figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--ifm-color-emphasis-700);
+}
+
+@media (max-width: 480px) {
+  .screens:not(.screens--emails) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 0.85rem;
+  }
+
+  .screens:not(.screens--emails) img {
+    border-radius: 14px;
+  }
+}

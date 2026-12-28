@@ -1,0 +1,129 @@
+---
+id: smartenroll-pantallas-nuevas
+title: El nuevo diseño de SmartEnroll, pantalla por pantalla
+description: Lo que ven las personas en el nuevo diseño de SmartEnroll, desde el registro hasta el pase completo, en el teléfono y en la computadora
+slug: /smartenroll/pantallas-nuevas
+---
+
+# El nuevo diseño de SmartEnroll, pantalla por pantalla
+
+El nuevo SmartEnroll pide una sola cosa a la vez. Mientras la persona avanza, un pase con su nombre se va completando: cada verificación agrega un sello.
+
+:::info Vista previa
+Este es el nuevo diseño y todavía no está en tus proyectos en producción. Las pantallas que se ven hoy están en la [guía para usuarios finales](/verifik-es/smartenroll/smartenroll-flujo-kyc). La configuración de tu proyecto y las verificaciones no cambian.
+:::
+
+<figure className="screen-wide">
+  <img src="/img/smartenroll/v4/computer-sign-up.jpg" alt="SmartEnroll en una computadora: un panel azul con un pase vacío a la izquierda y el formulario de registro a la derecha" loading="lazy" />
+  <figcaption>En una computadora, el pase queda a la vista junto al paso actual. El color es el de la marca de tu proyecto.</figcaption>
+</figure>
+
+Las imágenes están en inglés, pero cada persona ve las pantallas en su idioma. Las personas, empresas y documentos que aparecen son inventados.
+
+## Los cuatro pasos
+
+| Paso | Lo que hace la persona |
+| --- | --- |
+| **1. Contacto** | Escribe su nombre, correo y teléfono, y confirma el correo y el teléfono con un código |
+| **2. Consentimiento** | Ve lo que le pides y acepta |
+| **3. Documento** | Elige un documento, deja que la cámara tome las fotos y revisa los datos |
+| **4. Rostro** | Mira a la cámara y gira la cabeza despacio |
+
+Cada persona ve solo las verificaciones activas en tu proyecto.
+
+## 1. Contacto
+
+<div className="screens">
+  <figure>
+    <img src="/img/smartenroll/v4/phone-sign-up.jpg" alt="Formulario de registro con nombre, correo y teléfono" loading="lazy" />
+    <figcaption><strong>¿Quién eres?</strong> El nombre debe coincidir con el documento. El código del teléfono llega por SMS o WhatsApp.</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/smartenroll/v4/phone-email-code.jpg" alt="Seis casillas para el código enviado por correo" loading="lazy" />
+    <figcaption><strong>Código del correo.</strong> El código de 6 dígitos confirma la dirección. <em>Change</em> permite corregirla.</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/smartenroll/v4/phone-phone-code.jpg" alt="Seis casillas para el código enviado al teléfono" loading="lazy" />
+    <figcaption><strong>Código del teléfono.</strong> El mismo paso para el número de teléfono.</figcaption>
+  </figure>
+</div>
+
+:::tip
+Si un código no llega, se puede pedir otro en la misma pantalla. Si es el del correo, conviene mirar antes la carpeta de spam.
+:::
+
+## 2. Consentimiento
+
+<div className="screens">
+  <figure>
+    <img src="/img/smartenroll/v4/phone-consent.jpg" alt="Pantalla de consentimiento que pide una foto del documento y el rostro en vivo" loading="lazy" />
+    <figcaption><strong>Ahora muestra que eres tú.</strong> La persona ve quién pide los datos, cuáles son y cómo se usan, antes de tomar cualquier foto.</figcaption>
+  </figure>
+</div>
+
+## 3. Documento
+
+En una computadora, SmartEnroll ofrece seguir en el teléfono, que suele tener mejor cámara. La persona escanea el código QR, termina en el teléfono y la computadora avanza sola.
+
+<figure className="screen-wide">
+  <img src="/img/smartenroll/v4/computer-continue-on-phone.jpg" alt="Un código QR para seguir en el teléfono, junto a un pase con los sellos de correo y teléfono" loading="lazy" />
+  <figcaption>Los sellos de correo y teléfono ya están en el pase. También se puede seguir en la computadora.</figcaption>
+</figure>
+
+La persona elige el país que emitió el documento y el tipo de documento que tiene a la mano. Solo aparecen los que acepta tu proyecto.
+
+<div className="screens">
+  <figure>
+    <img src="/img/smartenroll/v4/phone-choose-id.jpg" alt="Opciones: licencia de conducir, documento nacional y pasaporte" loading="lazy" />
+    <figcaption><strong>Elegir el documento.</strong> Cada opción dice si hacen falta los dos lados.</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/smartenroll/v4/phone-id-front.jpg" alt="La cámara con el frente de un documento dentro de un marco amarillo" loading="lazy" />
+    <figcaption><strong>Frente.</strong> Cuando el documento está dentro del marco, la foto se toma sola.</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/smartenroll/v4/phone-turn-over.jpg" alt="El reverso del documento con el aviso de darle la vuelta" loading="lazy" />
+    <figcaption><strong>Darle la vuelta.</strong> El frente está listo y sigue el reverso.</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/smartenroll/v4/phone-id-back.jpg" alt="La cámara con el reverso de un documento dentro de un marco amarillo" loading="lazy" />
+    <figcaption><strong>Reverso.</strong> Las barras de abajo muestran qué lado falta.</figcaption>
+  </figure>
+</div>
+
+Si la cámara no logra tomar la foto sola, el botón redondo la toma. También se puede subir una foto que ya exista, si tu proyecto lo permite.
+
+<div className="screens">
+  <figure>
+    <img src="/img/smartenroll/v4/phone-reading-id.jpg" alt="El documento mientras se lee" loading="lazy" />
+    <figcaption><strong>Lectura.</strong> Toma unos segundos.</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/smartenroll/v4/phone-confirm-details.jpg" alt="Los datos leídos del documento, con opciones para confirmar, corregir o repetir" loading="lazy" />
+    <figcaption><strong>¿Está bien?</strong> La persona confirma lo que dice su documento, corrige un dato o repite la foto.</figcaption>
+  </figure>
+</div>
+
+## 4. Rostro
+
+<div className="screens">
+  <figure>
+    <img src="/img/smartenroll/v4/phone-face-intro.jpg" alt="Un rostro dentro de un anillo que se llena al girar la cabeza" loading="lazy" />
+    <figcaption><strong>Ahora tu rostro.</strong> Un giro lento de cabeza muestra que hay una persona real frente a la cámara.</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/smartenroll/v4/phone-done.jpg" alt="El pase completo con cuatro sellos verdes" loading="lazy" />
+    <figcaption><strong>Todo listo.</strong> El pase tiene todos los sellos y el botón lleva a la persona de vuelta contigo.</figcaption>
+  </figure>
+</div>
+
+<figure className="screen-wide">
+  <img src="/img/smartenroll/v4/computer-done.jpg" alt="El pase completo junto a la lista de cuatro verificaciones" loading="lazy" />
+  <figcaption>El mismo final en una computadora, con el resultado de cada verificación.</figcaption>
+</figure>
+
+## Lo que no cambia
+
+- **Tu configuración.** Los campos, documentos aceptados, países, verificaciones, logo y color de marca salen del mismo [proyecto de SmartEnroll](/verifik-es/smartenroll).
+- **Tu integración.** Los webhooks y los resultados son los mismos. Consulta la [guía de API](/verifik-es/smartenroll/guia-api).
+- **Volver más tarde.** Quien se fue a mitad de camino puede [reanudar el enrollment](/verifik-es/smartenroll/reanudar).
