@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T20:44:19.255Z",
+  "generatedAt": "2026-12-28T23:17:24.985Z",
   "siteUrl": "https://docs.verifik.co",
   "clusters": {
     "background-check": {
@@ -638,6 +638,10 @@
       "ko": "https://docs.verifik.co/verifik-ko/smartenroll/smartenroll-kyc-flow/",
       "ja": "https://docs.verifik.co/verifik-ja/smartenroll/smartenroll-kyc-flow/",
       "zh": "https://docs.verifik.co/verifik-zh/smartenroll/smartenroll-kyc-flow/"
+    },
+    "smartenroll/smartenroll-new-screens": {
+      "en": "https://docs.verifik.co/smartenroll/new-screens/",
+      "es": "https://docs.verifik.co/verifik-es/smartenroll/pantallas-nuevas/"
     },
     "smartenroll/smartenroll-resume": {
       "en": "https://docs.verifik.co/smartenroll/resume/",
@@ -7276,6 +7280,8 @@
     "https://docs.verifik.co/verifik-ko/smartenroll/smartenroll-kyc-flow/": "smartenroll/smartenroll-kyc-flow",
     "https://docs.verifik.co/verifik-ja/smartenroll/smartenroll-kyc-flow/": "smartenroll/smartenroll-kyc-flow",
     "https://docs.verifik.co/verifik-zh/smartenroll/smartenroll-kyc-flow/": "smartenroll/smartenroll-kyc-flow",
+    "https://docs.verifik.co/smartenroll/new-screens/": "smartenroll/smartenroll-new-screens",
+    "https://docs.verifik.co/verifik-es/smartenroll/pantallas-nuevas/": "smartenroll/smartenroll-new-screens",
     "https://docs.verifik.co/smartenroll/resume/": "smartenroll/smartenroll-resume",
     "https://docs.verifik.co/verifik-es/smartenroll/reanudar/": "smartenroll/smartenroll-resume",
     "https://docs.verifik.co/verifik-fr/smartenroll/resume/": "smartenroll/smartenroll-resume",

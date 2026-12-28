@@ -221,6 +221,7 @@ Esta sección permite la personalización completa de los elementos visuales del
     -   Color del Botón
     -   Color de Fondo
     -   Color de Fondo Derecho (para componentes específicos de la UI).
+-   **Apariencia de la verificación**: Elige un diseño para las páginas. El más nuevo es **Pase**, que calcula los demás colores a partir del color del botón. Mira [sus pantallas](/verifik-es/smartenroll/pantallas-nuevas).
 
 > **TIP: Nota Clave**
 La personalización asegura que la Aplicación Cliente de Verifik se alinee perfectamente con las directrices de marca del usuario.

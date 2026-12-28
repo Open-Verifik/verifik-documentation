@@ -159,6 +159,7 @@
 - [MAU Metering & Sandbox Mode](https://docs.verifik.co/access/usage-mau-and-sandbox.md): Track deduplicated Monthly Active Users (MAU), biometric/step-up add-on usage, and how sandbox mode works on api.verifik.co
 - [SmartEnroll](https://docs.verifik.co/smartenroll.md): A no-code solution designed to provide secure and seamless user onboarding
 - [SmartEnroll KYC Flow - End User Guide](https://docs.verifik.co/smartenroll/smartenroll-kyc-flow.md): Complete step-by-step guide to the SmartEnroll KYC verification process from the end-user perspective
+- [SmartEnroll's New Look, Screen by Screen](https://docs.verifik.co/smartenroll/new-screens.md): What people see in the new SmartEnroll design, from sign-up to the finished pass, on a phone and on a computer
 - [Resume an Incomplete Enrollment](https://docs.verifik.co/smartenroll/resume.md): Send someone back into SmartEnroll when they started verification and left before finishing
 - [SmartEnroll Admin - KYC Review & Management](https://docs.verifik.co/smartenroll/smartenroll-admin-kyc-review.md): Complete guide to reviewing and managing KYC verifications for registered users in SmartEnroll projects
 - [SmartEnroll API Companion](https://docs.verifik.co/smartenroll/api-companion.md): How to read SmartEnroll face scores, thresholds, webhooks, and key API endpoints after hosted KYC
