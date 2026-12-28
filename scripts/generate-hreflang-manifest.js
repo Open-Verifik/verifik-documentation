@@ -61,6 +61,7 @@ const ES_REL_PATH_TO_CANONICAL = {
 	"validacion-empresarial/verificacion-facturador-legal": "business-validation/colombia-legal-invoicer-verification",
 	"smartenroll/smartenroll-reanudar": "smartenroll/smartenroll-resume",
 	"smartsign/guia-para-firmantes": "smartsign/signer-guide",
+	"smartbusiness/guia-para-empresas": "smartbusiness/company-guide",
 	"check-list/check-list-guia-api": "check-list/check-list-api-companion",
 	"check-list/listar-check-lists": "check-list/list-all-check-lists",
 	"check-list/crear-un-check-list": "check-list/create-a-check-list",

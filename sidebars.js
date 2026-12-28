@@ -279,6 +279,17 @@ const sidebars = {
 					collapsed: true,
 					items: ["smartsign/signer-guide"],
 				},
+				{
+					type: "category",
+					label: "SmartBusiness",
+					link: {
+						type: "doc",
+						id: "smartbusiness/smartbusiness",
+					},
+					collapsible: true,
+					collapsed: true,
+					items: ["smartbusiness/company-guide"],
+				},
 				"smart-scan/smart-scan",
 			],
 		},

@@ -166,6 +166,8 @@
 - [SmartEnroll: Self Hosted](https://docs.verifik.co/smart-enroll-self-hosted.md): Programmatic access to SmartEnroll functionality for custom KYC and onboarding flows
 - [SmartSign](https://docs.verifik.co/smartsign.md): Send documents to sign and make sure the right person signs them, with ID photos, a live face check and one-time codes
 - [Signer's Guide to SmartSign](https://docs.verifik.co/smartsign/signer-guide.md): Every screen a signer sees in SmartSign, from the first page to the open document, on a phone and on a computer
+- [SmartBusiness](https://docs.verifik.co/smartbusiness.md): Verify a company, its papers and the people who own it with one link, then decide with everything in one place
+- [Guide to SmartBusiness for Companies](https://docs.verifik.co/smartbusiness/company-guide.md): Every screen a company and its owners see in SmartBusiness, from the first page to the result, on a phone and on a computer
 - [Smart Scan](https://docs.verifik.co/smart-scan.md): AI-powered document extraction with Scan Agent (POST /v2/ocr/scan-agent), Scan Prompt, Document Liveness integration, and SmartScan validation history (/v2/document-validations).
 
 ### Biometrics & Liveness
