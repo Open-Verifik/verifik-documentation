@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T05:51:59.820Z",
+  "generatedAt": "2026-12-28T20:44:19.255Z",
   "siteUrl": "https://docs.verifik.co",
   "clusters": {
     "background-check": {
@@ -598,6 +598,14 @@
       "ko": "https://docs.verifik.co/verifik-ko/team-and-access/sub-teams-and-visibility/",
       "ja": "https://docs.verifik.co/verifik-ja/team-and-access/sub-teams-and-visibility/",
       "zh": "https://docs.verifik.co/verifik-zh/team-and-access/sub-teams-and-visibility/"
+    },
+    "smartsign/signer-guide": {
+      "en": "https://docs.verifik.co/smartsign/signer-guide/",
+      "es": "https://docs.verifik.co/verifik-es/smartsign/guia-para-firmantes/"
+    },
+    "smartsign/smartsign": {
+      "en": "https://docs.verifik.co/smartsign/",
+      "es": "https://docs.verifik.co/verifik-es/smartsign/"
     },
     "smartenroll/data-retention": {
       "en": "https://docs.verifik.co/smartenroll/data-retention/",
@@ -7240,6 +7248,10 @@
     "https://docs.verifik.co/verifik-ko/team-and-access/sub-teams-and-visibility/": "team-and-access/sub-teams-and-visibility",
     "https://docs.verifik.co/verifik-ja/team-and-access/sub-teams-and-visibility/": "team-and-access/sub-teams-and-visibility",
     "https://docs.verifik.co/verifik-zh/team-and-access/sub-teams-and-visibility/": "team-and-access/sub-teams-and-visibility",
+    "https://docs.verifik.co/smartsign/signer-guide/": "smartsign/signer-guide",
+    "https://docs.verifik.co/verifik-es/smartsign/guia-para-firmantes/": "smartsign/signer-guide",
+    "https://docs.verifik.co/smartsign/": "smartsign/smartsign",
+    "https://docs.verifik.co/verifik-es/smartsign/": "smartsign/smartsign",
     "https://docs.verifik.co/smartenroll/data-retention/": "smartenroll/data-retention",
     "https://docs.verifik.co/verifik-fr/smartenroll/data-retention/": "smartenroll/data-retention",
     "https://docs.verifik.co/verifik-pt/smartenroll/data-retention/": "smartenroll/data-retention",
