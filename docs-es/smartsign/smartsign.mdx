@@ -1,0 +1,77 @@
+---
+id: smartsign
+title: SmartSign
+description: Envía documentos para firmar y asegúrate de que los firme la persona correcta, con foto del documento, rostro en vivo y códigos de un solo uso
+slug: /smartsign
+---
+
+# SmartSign
+
+**SmartSign** es el producto de firma electrónica de Verifik. Se usa en [sign.humanauthn.com](https://sign.humanauthn.com), con el nombre **HumanAuthn Sign**. Envías un documento y, antes de que se abra, puedes pedirle a quien firma que muestre quién es.
+
+<figure className="screen-wide">
+  <img src="/img/smartsign/computer-verified.jpg" alt="Una persona con el documento de identidad y el rostro verificados, junto al documento abierto con una etiqueta amarilla para firmar" loading="lazy" />
+  <figcaption>El documento se abre cuando la persona pasó las verificaciones que pediste.</figcaption>
+</figure>
+
+Las imágenes están en inglés, pero quien firma puede ver las pantallas en español. Las personas, empresas y documentos que aparecen son inventados.
+
+## Cómo funciona
+
+1. **Preparas el documento.** Lo subes, agregas a quienes firman y ubicas los campos.
+2. **Eliges las verificaciones.** Cada persona puede tener las suyas, o ninguna.
+3. **La persona recibe un correo.** No necesita una cuenta.
+4. **Pasa las verificaciones, lee y firma.** En la [guía para firmantes](/verifik-es/smartsign/guia-para-firmantes) está cada pantalla.
+5. **Todos reciben el resultado.** El documento firmado viene con un Certificado de Finalización que registra las verificaciones.
+
+## Verificaciones que puedes pedir
+
+| Verificación | Lo que hace quien firma |
+| --- | --- |
+| **Código de acceso** | Escribe un código que tú le diste |
+| **Código por correo** | Escribe un código enviado a su correo |
+| **Código por teléfono** | Escribe un código enviado por SMS o WhatsApp |
+| **Foto del documento** | Toma una foto de su licencia de conducir, documento nacional o pasaporte |
+| **Registro oficial** | Su número de documento se compara con la fuente oficial, donde está disponible |
+| **Rostro en vivo** | Mira a la cámara y gira la cabeza despacio |
+
+Para la foto del documento, puedes aceptar cualquiera o elegir cuáles aceptas en cada país.
+
+## Los correos
+
+Cada correo muestra quién envió el documento y tiene una sola acción clara.
+
+<div className="screens screens--emails">
+  <figure>
+    <img src="/img/smartsign/email-invitation.jpg" alt="Correo de invitación con un botón amarillo para revisar y firmar" loading="lazy" />
+    <figcaption><strong>Invitación.</strong> Dice qué tener a la mano y cuál es el último día para firmar.</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/smartsign/email-reminder.jpg" alt="Correo de recordatorio con una hoja de calendario que muestra el último día" loading="lazy" />
+    <figcaption><strong>Recordatorio.</strong> Muestra cuánto tiempo queda.</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/smartsign/email-code.jpg" alt="Correo con un código de 6 dígitos" loading="lazy" />
+    <figcaption><strong>Código de un solo uso.</strong> Solo si pides un código por correo.</figcaption>
+  </figure>
+</div>
+
+<div className="screens screens--emails">
+  <figure>
+    <img src="/img/smartsign/email-completed.jpg" alt="Correo que avisa que todos firmaron, con la lista de firmantes" loading="lazy" />
+    <figcaption><strong>Para ti, que lo enviaste.</strong> Quién firmó y qué verificaciones pasó.</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/smartsign/email-signed-copy.jpg" alt="Correo con botones para descargar el PDF firmado y el certificado" loading="lazy" />
+    <figcaption><strong>Para cada firmante.</strong> El PDF firmado y su certificado.</figcaption>
+  </figure>
+</div>
+
+## Tu marca
+
+El azul de estas imágenes es el color de tu marca: las páginas de quien firma y los correos usan el que tú configuras. El verde siempre significa firmado.
+
+## Qué sigue
+
+- [Guía para firmantes](/verifik-es/smartsign/guia-para-firmantes): cada pantalla, en el teléfono y en la computadora.
+- [Webhooks](/verifik-es/resources/webhooks): recibe los eventos de SmartSign en tu sistema.

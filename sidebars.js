@@ -268,6 +268,17 @@ const sidebars = {
 						"smart-enroll-self-hosted/smart-enroll-self-hosted",
 					],
 				},
+				{
+					type: "category",
+					label: "SmartSign",
+					link: {
+						type: "doc",
+						id: "smartsign/smartsign",
+					},
+					collapsible: true,
+					collapsed: true,
+					items: ["smartsign/signer-guide"],
+				},
 				"smart-scan/smart-scan",
 			],
 		},

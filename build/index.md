@@ -164,6 +164,8 @@
 - [SmartEnroll API Companion](https://docs.verifik.co/smartenroll/api-companion.md): How to read SmartEnroll face scores, thresholds, webhooks, and key API endpoints after hosted KYC
 - [Data Retention & Privacy](https://docs.verifik.co/smartenroll/data-retention.md): Configure automated storage lifecycle, PII redaction, encryption, and GDPR/Habeas Data compliance in Verifik.
 - [SmartEnroll: Self Hosted](https://docs.verifik.co/smart-enroll-self-hosted.md): Programmatic access to SmartEnroll functionality for custom KYC and onboarding flows
+- [SmartSign](https://docs.verifik.co/smartsign.md): Send documents to sign and make sure the right person signs them, with ID photos, a live face check and one-time codes
+- [Signer's Guide to SmartSign](https://docs.verifik.co/smartsign/signer-guide.md): Every screen a signer sees in SmartSign, from the first page to the open document, on a phone and on a computer
 - [Smart Scan](https://docs.verifik.co/smart-scan.md): AI-powered document extraction with Scan Agent (POST /v2/ocr/scan-agent), Scan Prompt, Document Liveness integration, and SmartScan validation history (/v2/document-validations).
 
 ### Biometrics & Liveness
