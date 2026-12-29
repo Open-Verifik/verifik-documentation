@@ -60,6 +60,7 @@ const ES_REL_PATH_TO_CANONICAL = {
 	"validacion-empresarial/verificacion-dian": "business-validation/colombia-dian-verification",
 	"validacion-empresarial/verificacion-facturador-legal": "business-validation/colombia-legal-invoicer-verification",
 	"smartenroll/smartenroll-reanudar": "smartenroll/smartenroll-resume",
+	"smartenroll/smartenroll-pantallas-nuevas": "smartenroll/smartenroll-new-screens",
 	"smartsign/guia-para-firmantes": "smartsign/signer-guide",
 	"smartbusiness/guia-para-empresas": "smartbusiness/company-guide",
 	"check-list/check-list-guia-api": "check-list/check-list-api-companion",
