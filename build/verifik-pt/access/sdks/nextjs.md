@@ -1,4 +1,4 @@
-# Next.js SDK (`@verifik/access-nextjs`)
+# SDK para Next.js (`@verifik/access-nextjs`)
 
 > Handlers BFF para Next.js App Router orientados à segurança, Edge Middleware, getServerSession, requireStepUp, cookies HttpOnly AES-GCM __Host- e proteção contra CSRF/open-redirect
 > Canonical docs: https://docs.verifik.co/verifik-pt/access/sdks/nextjs/
@@ -47,7 +47,7 @@ export const { GET, POST } = createVerifikAuthHandlers({
 
 ---
 
-## 2. Edge Middleware (`middleware.ts`)
+## 2. Middleware de Edge (`middleware.ts`)
 
 `createVerifikMiddleware(config)` aplica autenticação e Step-Up opcional vinculado à ação na Edge, encaminhando `x-verifik-user-sub` em requisições autorizadas e renovando sessões expiradas automaticamente quando `autoRefresh: true`:
 

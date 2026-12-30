@@ -1,13 +1,16 @@
-# Delete a Document Liveness Validation
+# 删除证件活体检测验证
 
-> Permanently delete a stored Document Liveness validation record and purge its associated document image from private object storage.
+> 永久删除已存储的证件活体检测验证记录，并从私有对象存储中清除其关联的证件图像。
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/delete-a-document-liveness/
 
 ### Endpoint
 
 **DELETE** `https://api.verifik.co/v2/document-liveness/{id}`
 
-Permanently deletes a Document Liveness record owned by your authenticated client. If the validation was created with saveImage: true, Verifik also removes the stored document image object from private storage.
+永久删除您已认证客户端所拥有的证件活体检测记录。如果创建时使用了 saveImage: true，Verifik 还会从私有存储中移除已保存的证件图像对象。
+
+- 永久清除，不可恢复
+- 移除已存储的图像与元数据
 
 ### Headers
 
@@ -20,7 +23,7 @@ Permanently deletes a Document Liveness record owned by your authenticated clien
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | 24-character hexadecimal MongoDB ObjectId of the Document Liveness record to delete. Malformed IDs return 400:invalid_id. |
+| `id` | `string` | Yes | — | 要删除的证件活体检测记录的 24 位十六进制 MongoDB ObjectId。格式错误的 ID 会返回 `400:invalid_id`。 Example: `69001b0d3440483cbaae2d68`. |
 
 ### Example Path Parameters
 
@@ -33,6 +36,8 @@ Permanently deletes a Document Liveness record owned by your authenticated clien
 ### Sample Responses
 
 #### 200 OK
+
+证件活体检测记录的删除确认。
 
 ```json
 {
@@ -50,6 +55,8 @@ Permanently deletes a Document Liveness record owned by your authenticated clien
 
 #### 400 Invalid ID
 
+ObjectId 参数格式错误。
+
 ```json
 {
   "code": "BadRequest",
@@ -58,6 +65,8 @@ Permanently deletes a Document Liveness record owned by your authenticated clien
 ```
 
 #### 403 Forbidden
+
+员工/令牌缺少删除权限。
 
 ```json
 {
@@ -68,6 +77,8 @@ Permanently deletes a Document Liveness record owned by your authenticated clien
 
 #### 404 Not Found
 
+未找到记录，或记录归其他租户所有。
+
 ```json
 {
   "code": "NotFound",
@@ -75,15 +86,16 @@ Permanently deletes a Document Liveness record owned by your authenticated clien
 }
 ```
 
-> **WARNING: Permanent action**
-Deletion is irreversible and immediately removes both the validation record and any persisted image file associated with it.
+> **WARNING: 永久性操作**
+删除不可恢复，会立即移除验证记录以及与之关联的所有已保存图像文件。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 DELETE https://api.verifik.co/v2/document-liveness/{id}
 ```
 
-- Path params: `id`
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 路径参数：`id`（24 位十六进制 ObjectId，必填）

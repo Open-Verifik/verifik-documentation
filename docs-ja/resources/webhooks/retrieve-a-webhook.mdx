@@ -1,21 +1,21 @@
 ---
 id: retrieve-a-webhook
-title: Retrieve a Webhook
-description: Retrieve a specific webhook using its unique identifier
-slug: /resources/retrieve-a-webhook
+title: "Webhook を取得"
+description: "一意の識別子で特定の Webhook を取得します"
 hide_table_of_contents: true
+slug: /resources/retrieve-a-webhook
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Webhook
+# Webhook を取得
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/webhooks/{id}"
-	title="Retrieve a Webhook"
-	summary="We will query by ID any webhook that is stored in our Database."
+	title="Webhook を取得"
+	summary="データベースに保存されている Webhook を ID で照会します。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -35,7 +35,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "Unique id path parameter."
+			"description": "一意の ID を指定するパスパラメータ。"
 		}
 	]}
 	sampleParams={{"id":"66de320d6a5c6ef0e02d4223"}}
@@ -50,7 +50,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 					"client": "613375a1eab2fe08527f81e2",
 					"projectFlow": [],
 					"isActive": true,
-					"name": "Postman sample",
+					"name": "KYC Onboarding Events",
 					"url": "https://your-app.example.com/webhooks/verifik",
 					"notification": {
 						"success": false,
@@ -66,7 +66,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{
 			"status": 400,
 			"id": "400-1",
-			"label": "Error",
+			"label": "エラー",
 			"body": {
 				"code": "NotFound",
 				"message": "Record not found."
@@ -78,12 +78,12 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/webhooks/{id}
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`
 
 </details>

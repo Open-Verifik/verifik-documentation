@@ -180,5 +180,5 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/smart-batches/{id}/rows/append
 ```
 
-- Path params: `id`
-- Body params: `rows`
+- Parâmetros de caminho: `id`
+- Parâmetros do corpo: `rows`

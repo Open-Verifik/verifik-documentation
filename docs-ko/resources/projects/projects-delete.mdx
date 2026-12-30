@@ -1,7 +1,8 @@
 ---
 id: projects-delete
-title: Delete Project
-description: Remove a project and its associated project flows
+title: "프로젝트 삭제"
+sidebar_label: "프로젝트 삭제"
+description: "프로젝트와 관련 프로젝트 플로우를 제거합니다"
 hide_table_of_contents: true
 keywords:
   - 'v3/projects/{id}'
@@ -19,18 +20,19 @@ keywords:
   - 'GET /v3/projects/{id}'
   - projects
   - /projects
+slug: /resources/projects/projects-delete
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Delete Project
+# 프로젝트 삭제
 
 <ApiEndpointWorkbench
 	method="DELETE"
 	baseUrl="https://api.verifik.co"
 	path="/v3/projects/{id}"
-	title="Delete Project"
-	summary="Permanently delete a project and all its associated project flows. This action cannot be undone."
+	title="프로젝트 삭제"
+	summary="프로젝트와 관련된 모든 프로젝트 플로우를 영구 삭제합니다. 이 작업은 되돌릴 수 없습니다."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -50,7 +52,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "The unique identifier of the project to delete"
+			"description": "삭제할 프로젝트의 고유 식별자"
 		}
 	]}
 	sampleParams={{"id":"id_123456"}}
@@ -119,24 +121,24 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-### Notes
+### 참고
 
-- **Irreversible Action**: Project deletion is permanent and cannot be undone. All associated data will be permanently removed from the system.
-- **Cascade Deletion**: When a project is deleted, the following associated resources are also removed: Project Flows, Webhooks, Project Members, and Configuration Data.
-- **Pre-deletion Checks**: Before deleting, ensure no users are currently going through the KYC process, export any necessary data, check for external system dependencies, and ensure deletion complies with data retention requirements.
-- **Project Status**: Only projects with status `draft` or `paused` can be deleted. Active projects must be paused first.
-- **Safe Deletion**: Consider setting the project status to "paused" first to prevent new users from starting the process while you prepare for deletion.
-- **Data Retention**: Ensure you have exported any necessary data before deletion, as this action permanently removes all project data.
+- **되돌릴 수 없는 작업**: 프로젝트 삭제는 영구적이며 취소할 수 없습니다. 관련된 모든 데이터가 시스템에서 영구 제거됩니다.
+- **연쇄 삭제**: 프로젝트를 삭제하면 프로젝트 플로우, 웹훅, 프로젝트 구성원, 설정 데이터 등 관련 리소스도 함께 제거됩니다.
+- **삭제 전 확인 사항**: 삭제하기 전에 현재 KYC 절차를 진행 중인 사용자가 없는지 확인하고, 필요한 데이터를 내보내고, 외부 시스템의 의존성을 점검하고, 삭제가 데이터 보관 요건을 준수하는지 확인하세요.
+- **프로젝트 상태**: `draft` 또는 `paused` 상태의 프로젝트만 삭제할 수 있습니다. 활성 프로젝트는 먼저 일시 중지해야 합니다.
+- **안전한 삭제**: 삭제를 준비하는 동안 새 사용자가 절차를 시작하지 못하도록 먼저 프로젝트 상태를 "paused"로 설정하는 것이 좋습니다.
+- **데이터 보관**: 이 작업은 모든 프로젝트 데이터를 영구 제거하므로, 삭제하기 전에 필요한 데이터를 내보냈는지 확인하세요.
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 DELETE https://api.verifik.co/v3/projects/{id}
 ```
 
-- Path params: `id`
+- 경로 매개변수: `id`
 
 </details>

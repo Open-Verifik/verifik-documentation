@@ -1,13 +1,17 @@
 # Scan Agent
 
-> SmartScan OCR agent endpoint (POST /v2/ocr/scan-agent) with optional Colombian cédula PDF417 barcode validation on document extractions.
+> 複数面の書類から構造化データを抽出する SmartScan OCR エージェントのエンドポイント（POST /v2/ocr/scan-agent）。コロンビアの cédula の PDF417 バーコード検証も任意で利用できます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/ocr-engines/scan-agent/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/ocr/scan-agent`
 
-SmartScan OCR agent endpoint (POST /v2/ocr/scan-agent) with optional Colombian cédula PDF417 barcode validation on document extractions.
+片面または両面の身分証明書に対応する SmartScan の AI 書類抽出エージェント。プロジェクトフローのルールやカスタムテンプレートで構造化フィールドを抽出し、validationMethod を SCAN_AGENT に設定します。コロンビアの cédula の PDF417 バーコードのクロスチェックも任意で実行できます。
+
+- 表面と裏面の撮影
+- コロンビアの PDF417 バーコード（任意）
+- データ保持ポリシーを適用
 
 ### Headers
 
@@ -20,30 +24,39 @@ SmartScan OCR agent endpoint (POST /v2/ocr/scan-agent) with optional Colombian c
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `colombianBarcodeValidation` | `boolean` | No | — | When true, runs Colombian cédula PDF417 barcode anti-fraud validation on the rear capture to detect altered or counterfeit cards, attaching results under OCRExtraction.barcodeValidation. If omitted, the project flow’s colombianBarcodeValidation setting applies. |
+| `image` | `string` | Conditional | — | 書類の表面画像。生の Base64、`data:image/...;base64,...` のデータ URI、または HTTPS URL。 Example: `data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...`. |
+| `backImage` | `string` | No | — | 任意の書類裏面画像（コロンビアの cédula の PDF417 バーコードをデコードする場合は必須）。 Example: `data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...`. |
+| `documentType` | `string` | No | — | 任意の書類種類のヒント（例: `CC`、`DNI`、`INE`、`PA`）。 |
+| `template` | `string` | No | — | 抽出スキーマとフィールドを固定するための、任意の Scan Template の ObjectId（16 進数 24 文字）。 |
+| `project` | `string` | No | — | この抽出に関連付ける、任意の Project の ObjectId（16 進数 24 文字）。 |
+| `projectFlow` | `string` | No | — | フロー単位の抽出ルールとバーコードルールを提供する、任意の ProjectFlow の ObjectId（16 進数 24 文字）。 |
+| `documentValidationId` | `string` | No | — | 抽出結果を紐づける、任意の `DocumentValidation` の ObjectId（16 進数 24 文字）。 |
+| `colombianBarcodeValidation` | `boolean` | No | `false` | When `true`, runs Colombian cédula PDF417 barcode anti-fraud validation on `backImage` and attaches results under `OCRExtraction.barcodeValidation`. If omitted, the `projectFlow` setting applies. |
+| `barcodeReadAttempts` | `integer` | No | — | `colombianBarcodeValidation` が有効な場合の、バーコードデコードの再試行回数の上限（任意、`1`–`20`）。 |
 
-**Scan Agent** is the SmartScan OCR entry point used by trained project flows to extract structured fields from identity documents. It complements [Scan Prompt](/ocr-engines/scan-prompt) (flexible prompts) and [Scan Studio](/ocr-engines/scan-studio) (trained models).
+旧エイリアス `POST /v2/ocr/scan-gpt` は、同じ `SCAN_AGENT` 抽出ファミリーを使用します（`image` は必須、`documentType`、`backImage`、`template` は任意）。新規の連携では `POST /v2/ocr/scan-agent` を使用してください。
 
-### Colombian barcode validation {#colombian-barcode-validation}
+### Example Request Body
 
-For Colombian **CC** flows, barcode cross-checking acts as an **automated anti-fraud shield**. If a fraudster presents a card with doctored front text (altered name or document number), barcode validation automatically flags the discrepancy (**`verdict: "mismatch"`**) and flags the registration for manual review (`NEEDS_MANUAL_VERIFICATION`). If the barcode itself has been tampered with or corrupted, decoding fails (**`verdict: "unreadable"`**).
+```json
+{
+  "image": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...",
+  "backImage": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...",
+  "documentType": "CC",
+  "colombianBarcodeValidation": true
+}
+```
 
-Enable barcode validation in either place:
+### Sample Responses
 
-1. **Project flow** — turn on **`colombianBarcodeValidation`** in the SmartScan / SmartEnroll project flow settings in the Verifik client panel.
-2. **Request body** — pass **`colombianBarcodeValidation: true`** on `POST /v2/ocr/scan-agent` to force the read for that call (useful for tests or one-off API integrations).
+#### 200 OK (with Barcode)
 
-When enabled and a usable **back** image is present, the OCR extraction includes **`barcodeValidation`** with the same verdicts and fields as the standalone barcode API (`decoded` / `unreadable`, or `confirmed` / `mismatch` / `unreadable` when cross-check inputs are available from the flow).
-
-Standalone reference, fraud prevention guide, and billing rules: [Colombia — Cédula barcode (PDF417)](/identity-validation/colombia/colombian-cedula-barcode).
-
-### Response excerpt (barcode enabled)
-
-#### 200
+コロンビアの PDF417 バーコードのクロスチェックが確認済みの構造化抽出。
 
 ```json
 {
   "data": {
+    "validationMethod": "SCAN_AGENT",
     "OCRExtraction": {
       "documentType": "CC",
       "documentNumber": "1234567890",
@@ -80,29 +93,67 @@ Standalone reference, fraud prevention guide, and billing rules: [Colombia — C
 }
 ```
 
-### Data retention
+#### 401 Unauthorized
 
-Scans that are not linked to a project use the account [data retention](/getting-started/data-retention) policy. The default policy is `store`.
+Bearer トークンがないか無効です。
 
-| | Immediate response | Saved scan row |
+```json
+{
+  "code": "UNAUTHORIZED",
+  "message": "Authentication required"
+}
+```
+
+#### 409 MissingParameter
+
+必須フィールドが無効、または不足しています。
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "\"image\" is required"
+}
+```
+
+**Scan Agent** は SmartScan の OCR エントリーポイントで、学習済みのプロジェクトフローや直接の API 連携で、身分証明書から構造化フィールドを抽出するために使われます。[Scan Prompt](/verifik-ja/ocr-engines/scan-prompt)（柔軟なプロンプト）と [Scan Studio](/verifik-ja/ocr-engines/scan-studio)（学習済み v3 モデル）を補完します。
+
+## コロンビアのバーコード検証 {#colombian-barcode-validation}
+
+コロンビアの **CC** フローでは、バーコードのクロスチェックが**自動化された不正防止の盾**として機能します。不正者が表面の文字を改ざんしたカード（氏名や書類番号の変更）を提示した場合、バーコード検証が不一致を自動的に検出し（**`verdict: "mismatch"`**）、登録に手動審査のフラグ（`NEEDS_MANUAL_VERIFICATION`）を付けます。バーコード自体が改ざんまたは破損している場合は、デコードに失敗します（**`verdict: "unreadable"`**）。
+
+バーコード検証は、次のいずれかの場所で有効にできます。
+
+1. **プロジェクトフロー** — Verifik クライアントパネルの SmartScan / SmartEnroll プロジェクトフロー設定で **`colombianBarcodeValidation`** をオンにします。
+2. **リクエスト本文** — `POST /v2/ocr/scan-agent` で **`colombianBarcodeValidation: true`** を渡すと、その呼び出しで読み取りを強制します（テストや単発の API 連携に便利です）。
+
+有効で、使用可能な**裏面**画像がある場合、OCR 抽出結果に **`barcodeValidation`** が含まれます。判定とフィールドは単体のバーコード API と同じです（`decoded` / `unreadable`、フローからクロスチェック用の入力が得られる場合は `confirmed` / `mismatch` / `unreadable`）。
+
+単体 API のリファレンス、不正防止ガイド、課金ルール: [コロンビア — Cédula バーコード（PDF417）](/verifik-ja/identity-validation/colombia/colombian-cedula-barcode)
+
+## データ保持
+
+プロジェクトに紐づかないスキャンには、アカウントの[データ保持](/verifik-ja/getting-started/data-retention)ポリシーが適用されます。デフォルトのポリシーは `store` です。
+
+| | 即時レスポンス | 保存されたスキャンレコード |
 | --- | --- | --- |
-| `url`, `backUrl` | `https` links that expire after one hour. They are never `data:` URIs. | The referenced image files remain only for as long as the selected policy retains them. |
-| Extracted fields | Full values, as read from the document. | Masked for stored records; after a purge, retained personal fields keep only the last four characters. |
+| `url`, `backUrl` | 1 時間後に期限切れとなる `https` リンクです。`data:` URI になることはありません。 | 参照先の画像ファイルは、選択したポリシーで保持される期間のみ残ります。 |
+| 抽出されたフィールド | 書類から読み取ったままの完全な値。 | 保存された記録ではマスクされます。消去後に保持される個人フィールドには、末尾の 4 文字だけが残ります。 |
 
-SmartEnroll scans linked to an app registration use the account, project, and flow policies. A stricter parent policy cannot be loosened by a child setting. Policy changes apply to newly created scans; older rows keep the retention stamp assigned when they were created.
+アプリ登録に紐づく SmartEnroll のスキャンには、アカウント、プロジェクト、フローのポリシーが適用されます。より厳しい上位ポリシーを下位の設定で緩めることはできません。ポリシーの変更は新しく作成されたスキャンに適用され、既存の行は作成時に割り当てられた保持設定を維持します。
 
-### Notes
+## 注意事項
 
-- Barcode validation requires a clear **rear** image; front-only uploads skip or mark the barcode step **`unreadable`**.
-- Credit usage follows your **SmartScan / smartENROLL** feature configuration (client panel or Postman). See [Smart Scan overview](/smart-scan).
-- Hosted document capture can also run barcode validation when the project enables it — see [App registration document validation](/resources/document-validations/create-an-app-registration-document-validation#colombian-cedula-barcode).
+- バーコード検証には鮮明な**裏面**画像が必要です。表面のみのアップロードでは、バーコードの処理がスキップされるか **`unreadable`** になります。
+- クレジットの使用量は、**SmartScan / smartENROLL** の機能設定（クライアントパネルまたは Postman）に従います。[Smart Scan の概要](/verifik-ja/smart-scan)をご覧ください。
+- プロジェクトで有効にすると、ホスト型の書類撮影でもバーコード検証を実行できます。[アプリ登録の書類検証](/verifik-ja/resources/document-validations/create-an-app-registration-document-validation#colombian-cedula-barcode)をご覧ください。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/ocr/scan-agent
 ```
 
-- Body params: `colombianBarcodeValidation`
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- 本文パラメータ: `image`、`backImage`、`documentType`、`template`、`project`、`projectFlow`、`documentValidationId`、`colombianBarcodeValidation`、`barcodeReadAttempts`。

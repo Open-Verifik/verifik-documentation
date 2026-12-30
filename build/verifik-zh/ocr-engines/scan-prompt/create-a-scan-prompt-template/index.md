@@ -7,10 +7,10 @@
 
 **POST** `https://api.verifik.co/v2/ocr/scan-prompt/template`
 
-Create a reusable client-scoped Scan Prompt extraction template defining target documentTypes, extracted fields, output format, and prompt instructions.
+创建可复用、限于客户范围的 Scan Prompt 提取模板，定义目标 documentTypes、提取字段、输出格式和提示词指令。
 
-- Client-scoped Template
-- Reusable across Scan Prompt & Scan Agent
+- 客户端级别模板
+- 可在 Scan Prompt 与 Scan Agent 中重复使用
 
 ### Headers
 
@@ -23,15 +23,15 @@ Create a reusable client-scoped Scan Prompt extraction template defining target 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `name` | `string` | Yes | — | Display name for the OCR template. Example: `Custom CC Template`. |
-| `code` | `string` | Yes | — | Unique machine-readable code for the template. Example: `custom_cc_v1`. |
-| `prompt` | `string` | Yes | — | Prompt instruction text (minimum `50` characters). Example: `From the provided image of the legal document, extract the fields {{fields}} in {{format}} format.`. |
-| `documentTypes` | `string[]` | Yes | — | Non-empty array (`1`–`100`) of document types this template applies to (e.g. `["CC"]`). |
-| `fields` | `string[]` | Yes | — | Non-empty array (`1`–`100`) of structured field keys to extract. |
-| `format` | `string` | Yes | — | Desired output format (for example `json`). |
-| `description` | `string` | No | — | Optional human-readable template description. Example: `Custom template for Colombian ID cards`. |
-| `project` | `string` | No | — | Optional 24-hex Project ObjectId to scope the template to. |
-| `version` | `number` | No | `1` | Optional template version (`0.1`–`9999`). |
+| `name` | `string` | Yes | — | OCR 模板的显示名称。 Example: `Custom CC Template`. |
+| `code` | `string` | Yes | — | 模板的唯一机读代码。 Example: `custom_cc_v1`. |
+| `prompt` | `string` | Yes | — | 提示词指令文本（至少 `50` 个字符）。 Example: `From the provided image of the legal document, extract the fields {{fields}} in {{format}} format.`. |
+| `documentTypes` | `string[]` | Yes | — | 此模板适用的证件类型非空数组（`1`–`100`）（例如 `["CC"]`）。 |
+| `fields` | `string[]` | Yes | — | 要提取的结构化字段键的非空数组（`1`–`100`）。 |
+| `format` | `string` | Yes | — | 所需的输出格式（例如 `json`）。 |
+| `description` | `string` | No | — | 可选的可读模板说明。 Example: `Custom template for Colombian ID cards`. |
+| `project` | `string` | No | — | 用于限定模板范围的可选 Project ObjectId（24 位十六进制）。 |
+| `version` | `number` | No | `1` | 可选的模板版本（`0.1`–`9999`）。 |
 
 ### Example Request Body
 
@@ -39,7 +39,7 @@ Create a reusable client-scoped Scan Prompt extraction template defining target 
 {
   "name": "Custom CC Template",
   "code": "custom_cc_v1",
-  "description": "Custom template for Colombian ID cards",
+  "description": "哥伦比亚身份证自定义模板",
   "prompt": "From the provided image of the legal document, extract the fields {{fields}} in {{format}} format.",
   "documentTypes": [
     "CC"
@@ -59,7 +59,7 @@ Create a reusable client-scoped Scan Prompt extraction template defining target 
 
 #### 200 OK
 
-Newly created Scan Prompt template.
+新创建的 Scan Prompt 模板。
 
 ```json
 {
@@ -90,7 +90,7 @@ Newly created Scan Prompt template.
 
 #### 409 MissingParameter
 
-Prompt shorter than 50 characters or missing required field.
+提示词少于 50 个字符或缺少必填字段。
 
 ```json
 {
@@ -99,7 +99,7 @@ Prompt shorter than 50 characters or missing required field.
 }
 ```
 
-Plaintext Markdown Reference
+纯文本 Markdown 参考
 
 ### Endpoint
 
@@ -107,6 +107,6 @@ Plaintext Markdown Reference
 POST https://api.verifik.co/v2/ocr/scan-prompt/template
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `name`, `code`, `prompt` (min 50 chars), `documentTypes` (1–100 items), `fields` (1–100 items), `format`.
-- Optional body: `description`, `project`, `version`.
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 请求体必填：`name`、`code`、`prompt`（至少 50 个字符）、`documentTypes`（1–100 项）、`fields`（1–100 项）、`format`。
+- 可选请求体：`description`、`project`、`version`。

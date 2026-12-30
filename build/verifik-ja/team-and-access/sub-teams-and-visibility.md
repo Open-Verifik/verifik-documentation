@@ -1,15 +1,15 @@
-# Sub-Teams, Hierarchy & Scoped Visibility
+# サブチーム、階層、スコープ別の表示範囲
 
-> Isolate data by country or business unit using hierarchical Sub-Teams (parentTeam), secondary memberships (additionalTeams), monthly & per-endpoint budgets, Cost Center locking, and Team API Keys.
+> 階層型サブチーム（parentTeam）、副次的な所属（additionalTeams）、月次およびエンドポイント別の予算、コストセンターのロック、チーム API キーを使って、国や事業部ごとにデータを分離します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/team-and-access/sub-teams-and-visibility/
 
-Sub-Teams allow multi-country, multi-brand, or multi-department enterprises to operate under a single Verifik billing wallet while isolating sensitive PII records, enforcing monthly spend limits, locking Cost Centers (CECOs), and issuing scoped server-to-server API credentials.
+サブチームを使うと、複数の国、ブランド、部門を持つ企業が 1 つの Verifik 請求ウォレットで運用しながら、機微な個人情報の記録の分離、月次支出上限の適用、コストセンター（CECO）のロック、スコープ付きサーバー間 API 認証情報の発行を行えます。
 
 ---
 
-## Sub-Team Model & `parentTeam` Hierarchy
+## サブチームのモデルと `parentTeam` の階層
 
-Every Sub-Team can optionally link to a **`parentTeam`**, enabling clean regional or departmental inheritance without duplicating workspaces:
+各サブチームは任意で **`parentTeam`** に紐づけられ、ワークスペースを複製せずに地域や部門単位の継承を整理できます。
 
 ```text
 Workspace (Owner / Global Admin)
@@ -19,44 +19,44 @@ Workspace (Owner / Global Admin)
  └── Shared Risk Templates (visibility: "workspace" blueprints, no PII results)
 ```
 
-- **Cycle detection**: Creating or updating a team validates ancestry to reject direct self-references and transitive loops (`A -> B -> A`).
-- **Safe deletion (`DELETE /v2/teams/:id`)**:
-  - Direct child teams automatically reparent to the deleted team's `parentTeam` (`null` if it was a root team).
-  - References inside `Staff.additionalTeams` are automatically pulled and cleaned up.
-  - Pass `reassignToTeamId` in the query/body to migrate primary staff members and team-owned resources atomically.
+- **循環の検出**: チームの作成・更新時に上位の系統を検証し、直接の自己参照と推移的なループ（`A -> B -> A`）を拒否します。
+- **安全な削除（`DELETE /v2/teams/:id`）**:
+  - 直属の子チームは、削除されたチームの `parentTeam`（ルートチームだった場合は `null`）に自動的に付け替えられます。
+  - `Staff.additionalTeams` 内の参照は自動的に削除・整理されます。
+  - クエリまたは本文で `reassignToTeamId` を渡すと、主所属のスタッフとチーム所有のリソースをアトミックに移行できます。
 
 ---
 
-## Primary (`team`) vs. Secondary (`additionalTeams`) Memberships
+## 主所属（`team`）と副所属（`additionalTeams`）の比較
 
-Verifik separates a staff member's **primary team** from any **secondary memberships**:
+Verifik では、スタッフの**主チーム**と**副次的な所属**を区別します。
 
-- **`team`** *(primary Sub-Team)*: Single anchor team used to attribute newly created reports, batches, projects, and lookups when a staff member runs actions in the portal.
-- **`additionalTeams`** *(secondary array, up to 20 team IDs)*: Grants cross-unit read access (and subtree management rights for a `team_manager`) without creating duplicate staff accounts.
+- **`team`** *（主サブチーム）*: スタッフがポータルで操作した際に、新しく作成されたレポート、バッチ、プロジェクト、照会の帰属先となる唯一の基準チームです。
+- **`additionalTeams`** *（副次的な配列、チーム ID は最大 20 件）*: スタッフアカウントを重複して作成せずに、部門をまたぐ読み取りアクセス（`team_manager` の場合は配下の管理権限も）を付与します。
 
-For any staff member, the effective visible Sub-Team set (`teamIds`) is the union:
+どのスタッフについても、実際に表示されるサブチームの集合（`teamIds`）は次の和集合です。
 
 `primary team` ∪ `additionalTeams` ∪ `all recursive parentTeam descendants`
 
-> **WARNING: Anti-escalation & write boundaries**
-`additionalTeams` grants read and management visibility (depending on role), while `POST`/`PUT` resource creation still anchors to teams inside the actor's allowed scope. Assigning a team outside the caller's managed scope returns `403 team_out_of_scope`.
+> **WARNING: 権限昇格の防止と書き込みの境界**
+`additionalTeams` は（ロールに応じて）閲覧と管理の可視性を付与しますが、`POST`/`PUT` によるリソース作成は引き続き、実行者に許可されたスコープ内のチームに紐づきます。呼び出し元の管理スコープ外のチームを指定すると `403 team_out_of_scope` が返されます。
 
 ---
 
-## Monthly Budgets, Per-Endpoint Caps & Boosts
+## 月次予算、エンドポイント別の上限、増額
 
-Each Sub-Team tracks live credit consumption across UTC billing months and enforces limits before upstream verification providers are invoked:
+各サブチームは UTC の請求月単位でクレジット消費をリアルタイムに追跡し、外部の検証プロバイダーを呼び出す前に上限を適用します。
 
-| Field | Purpose | Behavior |
+| フィールド | 目的 | 動作 |
 | --- | --- | --- |
-| `status` | `"active"` or `"paused"` | Paused teams immediately return `403 team_paused` |
-| `monthlyBudget` | Workspace credit cap (USD) or `null` for unlimited | Evaluated before execution on API lookups and metered SmartReports |
-| `budgetEnforcement` | `"hard"` (default) or `"soft"` | `"hard"` blocks at `>= 100%` with `403 team_budget_exceeded`; `"soft"` allows execution while emitting warning metadata/alerts |
-| `featureBudgets` | Array of `{ endpointPrefix, monthlyLimit }` caps | Caps expensive sources individually (for example `/v2/co/runt/vehiculo`), throwing `403 team_feature_budget_exceeded` |
+| `status` | `"active"` or `"paused"` | 一時停止中のチームは直ちに `403 team_paused` を返す |
+| `monthlyBudget` | ワークスペースのクレジット上限（USD）。無制限の場合は `null` | API 照会と従量課金の SmartReports の実行前に評価 |
+| `budgetEnforcement` | `"hard"`（既定）または `"soft"` | `"hard"` は `>= 100%` で `403 team_budget_exceeded` を返してブロック。`"soft"` は警告メタデータ/アラートを出しつつ実行を許可 |
+| `featureBudgets` | `{ endpointPrefix, monthlyLimit }` の上限の配列 | 高額なソース（例: `/v2/co/runt/vehiculo`）の上限を個別に設定し、超過時は `403 team_feature_budget_exceeded` を返す |
 
-### Temporary & Recurring Budget Boosts (`POST /v2/teams/:id/boost`)
+### 一時的・定期的な予算の増額（`POST /v2/teams/:id/boost`）
 
-When a regional team hits its monthly cap mid-campaign, a `team_manager` (within their subtree) or global admin can top up capacity without editing the base team policy:
+地域チームがキャンペーン中に月次上限に達した場合、`team_manager`（自分の配下のみ）または全体管理者は、チームの基本ポリシーを編集せずに枠を追加できます。
 
 ```bash
 curl -X POST https://api.verifik.co/v2/teams/<TEAM_ID>/boost \
@@ -71,21 +71,21 @@ curl -X POST https://api.verifik.co/v2/teams/<TEAM_ID>/boost \
 
 ---
 
-## Cost Center (CECO) Locking & Resolution Order
+## コストセンター（CECO）のロックと決定順序
 
-Sub-Teams bind directly to Verifik Cost Centers (`POST /v2/cost-centers`) so every verification call and SmartReport run carries accurate accounting attribution:
+サブチームは Verifik のコストセンター（`POST /v2/cost-centers`）に直接紐づくため、すべての検証呼び出しと SmartReport の実行に正確な会計上の帰属が付きます。
 
-- **`defaultCostCenter`**: Automatically stamped whenever a caller in that Sub-Team (Staff or Team API key) omits the `x-cost-center` header.
-- **`allowedCostCenters`**: Whitelist of Cost Center IDs permitted for the team.
-- **`enforceCostCenter`**: When `true`, any request specifying an `x-cost-center` outside `[defaultCostCenter, ...allowedCostCenters]` is rejected **before** upstream execution or billing with `400 cost_center_not_allowed_for_team`.
+- **`defaultCostCenter`**: そのサブチームの呼び出し元（スタッフまたはチーム API キー）が `x-cost-center` ヘッダーを省略した場合に自動的に付与されます。
+- **`allowedCostCenters`**: チームに許可されたコストセンター ID のリスト。
+- **`enforceCostCenter`**: `true` の場合、`[defaultCostCenter, ...allowedCostCenters]` に含まれない `x-cost-center` を指定したリクエストは、外部での実行や課金の**前に** `400 cost_center_not_allowed_for_team` で拒否されます。
 
 ---
 
-## Team-Scoped Visibility (`teamScopedVisibility`) & Shared Blueprints
+## チーム単位の表示範囲（`teamScopedVisibility`）と共有設計
 
-By default on legacy accounts, all workspace staff with module read permission see workspace-wide records. To enforce strict Sub-Team isolation, set `staffAccessPolicy.teamScopedVisibility: true` via `PUT /v2/client-settings` (or **Team & Access → Access Policy**).
+従来のアカウントでは、既定で、モジュールの読み取り権限を持つすべてのスタッフがワークスペース全体の記録を閲覧できます。サブチームを厳密に分離するには、`PUT /v2/client-settings`（または **Team & Access → Access Policy**）で `staffAccessPolicy.teamScopedVisibility: true` を設定します。
 
-When enabled, callers lacking `team.readAll` are scoped by their effective `teamIds` across these **11 resource collections**:
+有効にすると、`team.readAll` を持たない呼び出し元は、次の **11 のリソースコレクション**で有効な `teamIds` の範囲に制限されます。
 
 1. `SmartReport`
 2. `SmartBatch`
@@ -96,22 +96,22 @@ When enabled, callers lacking `team.readAll` are scoped by their effective `team
 7. `AppRegistration`
 8. `DocumentValidation`
 9. `BiometricValidation`
-10. `APIRequest` (lookup & usage history)
+10. `APIRequest`（照会と利用の履歴）
 11. `StaffAuditLog`
 
-### Shared Configuration Blueprints (`visibility: "workspace"`)
+### 共有の設定設計（`visibility: "workspace"`）
 
-For teams with centralized designers (like a `report_builder`) creating reusable templates that every country team executes independently:
+中央の設計者（`report_builder` など）が再利用可能なテンプレートを作成し、各国チームが個別に実行する場合:
 
-- `SmartReportTemplate`, `BatchConfiguration`, `Project`, and `ProjectFlow` support **`visibility: "workspace"`**.
-- Staff in any Sub-Team can **read** and execute those shared blueprints, while the resulting **runs, PDFs, and applicant PII (`SmartReport`, `SmartBatch`, `AppRegistration`) remain strictly locked** inside the executing team.
-- Bulk-assign existing legacy assets or toggle shared blueprint visibility with `POST /v2/teams/:id/assign`.
+- `SmartReportTemplate`、`BatchConfiguration`、`Project`、`ProjectFlow` は **`visibility: "workspace"`** に対応しています。
+- どのサブチームのスタッフも共有の設計を**閲覧**・実行できますが、その結果である**実行記録、PDF、申請者の個人情報（`SmartReport`、`SmartBatch`、`AppRegistration`）は、実行したチーム内に厳密に限定**されます。
+- `POST /v2/teams/:id/assign` を使うと、既存の資産を一括で割り当てたり、共有設計の公開範囲を切り替えたりできます。
 
 ---
 
-## Team-Scoped API Keys (`POST /v2/teams/:id/api-keys`)
+## チームスコープの API キー（`POST /v2/teams/:id/api-keys`）
 
-Instead of distributing an unscoped workspace token across country microservices, mint a dedicated Sub-Team API Key (`{ clientId, teamId }`).
+スコープのないワークスペーストークンを各国のマイクロサービスに配布する代わりに、専用のサブチーム API キー（`{ clientId, teamId }`）を発行してください。
 
 #### cURL
 
@@ -160,8 +160,8 @@ const res = await fetch("https://api.verifik.co/v2/smart-reports/run", {
 const payload = await res.json();
 ```
 
-When **`staffAccessPolicy.requireTeamApiKeys: true`** is enabled in workspace settings, plain client API keys lacking a `teamId` claim are rejected from API execution endpoints with `403 team_api_key_required`.
+ワークスペース設定で **`staffAccessPolicy.requireTeamApiKeys: true`** を有効にすると、`teamId` クレームのない通常のクライアント API キーは、API 実行エンドポイントで `403 team_api_key_required` により拒否されます。
 
-> **TIP: Next in this section**
-- Ready to roll this out across countries? Read [Multi-Country Enterprise Setup Guide](/team-and-access/multi-country-setup-guide).
-- Need exact matrix codes, error payloads, or MCP tool names? See [API, Full Matrix & MCP Reference](/team-and-access/api-and-permissions-reference).
+> **TIP: このセクションの続き**
+- 複数の国に展開する準備はできましたか？[複数国エンタープライズの設定ガイド](/verifik-ja/team-and-access/multi-country-setup-guide)をお読みください。
+- 正確なマトリクスコード、エラーペイロード、MCP ツール名が必要ですか？[API・全権限マトリクス・MCP リファレンス](/verifik-ja/team-and-access/api-and-permissions-reference)をご覧ください。

@@ -94,4 +94,4 @@ SIMIT 分割払い合意サービスは、コロンビアの SIMIT システム�
 GET https://api.verifik.co/v2/co/simit/acuerdos
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

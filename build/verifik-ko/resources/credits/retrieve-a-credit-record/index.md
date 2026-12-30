@@ -1,13 +1,13 @@
-# Retrieve a Credit Record
+# 크레딧 레코드 조회
 
-> Retrieve a specific credit record using its unique identifier
+> 고유 식별자로 특정 크레딧 레코드를 조회합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/credits/retrieve-a-credit-record/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/credits/{id}`
 
-Retrieve a specific credit record by its unique identifier. This endpoint returns detailed information about a single credit transaction including its status, amount, and associated client information.
+고유 식별자로 특정 크레딧 레코드를 조회합니다. 이 엔드포인트는 상태, 금액, 연결된 클라이언트 정보를 포함한 단일 크레딧 거래의 상세 정보를 반환합니다.
 
 ### Headers
 
@@ -20,7 +20,7 @@ Retrieve a specific credit record by its unique identifier. This endpoint return
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `String` | Yes | — | The unique identifier of the credit record you want to retrieve. |
+| `id` | `String` | Yes | — | 조회할 크레딧 레코드의 고유 식별자입니다. |
 
 ### Example Path Parameters
 
@@ -94,10 +94,10 @@ Retrieve a specific credit record by its unique identifier. This endpoint return
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/credits/{id}
 ```
 
-- Path params: `id`
+- 경로 매개변수: `id`

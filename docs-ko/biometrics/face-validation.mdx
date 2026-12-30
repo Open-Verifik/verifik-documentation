@@ -175,11 +175,11 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 | 시나리오 | 파라미터 | 결과 |
 | :--- | :--- | :--- |
-| 원천에 기록 있음 | `image` only | face_count, faces, imageDimensions, engine이 있는 200. |
-| 필수 값 누락 | Omit `image` | 409 MissingParameter. |
+| 원천에 기록 있음 | `image`만 | face_count, faces, imageDimensions, engine이 있는 200. |
+| 필수 값 누락 | `image` 생략 | 409 MissingParameter. |
 | 알 수 없는 값 | `min_score: 0.8`, `search_mode: "ACCURATE"` | 보낸 점수와 모드로 200. |
 
-401 when the bearer token is missing or rejected.
+Bearer 토큰이 없거나 거부되면 401을 반환합니다.
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>

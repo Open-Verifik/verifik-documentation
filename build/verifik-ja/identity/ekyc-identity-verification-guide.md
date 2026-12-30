@@ -1,62 +1,62 @@
-# Identity Verification API Guide
+# 本人確認 API ガイド
 
-> Learn how to verify identities using Verifik's Identity Verification API. Validate government IDs, personal information and identity data through a single developer-friendly integration.
+> Verifik の本人確認 API を使った本人確認の方法を紹介します。開発者に使いやすい 1 つの連携で、政府発行の身分証明書、個人情報、本人データを検証できます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/ekyc-identity-verification-guide/
 
-**Fast, secure and automated verification**
+**迅速・安全・自動の確認**
 
-Properly verifying official documents is key to complying with KYC (Know your customer) / AML (anti-money laundering) regulations, preventing fraud, and building trust in digital transactions.
+公的書類を適切に確認することは、KYC（Know your customer）/ AML（マネーロンダリング対策）規制への準拠、不正防止、デジタル取引における信頼構築の鍵です。
 
-With Verifik, you can validate official documents in seconds by cross-checking the information captured from the document against local and international government sources.
+Verifik を使えば、書類から取得した情報を国内外の政府ソースと照合し、数秒で公的書類を検証できます。
 
-In the digital age, this data is essential for:
+デジタル時代において、このデータは次の用途に不可欠です。
 
-- User authentication.
-- Digital onboarding.
-- Fraud prevention.
-- Regulatory compliance.
-- Electronic signatures and contracts.
-- Access to financial services, insurance, education, telecommunications, and more.
+- ユーザー認証。
+- デジタルオンボーディング。
+- 不正防止。
+- 規制遵守。
+- 電子署名と契約。
+- 金融サービス、保険、教育、通信などの利用。
 
-## Types of official documents
+## 公的書類の種類
 
-Each country has a set of official documents. Among the most common are:
+各国にはそれぞれの公的書類があります。代表的なものは次のとおりです。
 
-- **Identity document (national ID card):** primary identification in most Latin American and European countries, but less common where the legal system follows common law. It includes a photo, signature, unique number, personal data, and sometimes fingerprints.
-- **Passport:** international travel document issued by the competent authority of the country.
-- **Identity cards for minors:** official identification for people under legal age.
-- **Driver license:** in some countries, especially the United States and Canada, it is widely used as a primary identification document.
+- **身分証明書（国民 ID カード）:** ほとんどのラテンアメリカ諸国と欧州諸国で主要な身分証明手段ですが、コモンロー体系の国ではあまり一般的ではありません。写真、署名、固有番号、個人データが含まれ、指紋が含まれる場合もあります。
+- **パスポート:** その国の所管当局が発行する国際渡航文書です。
+- **未成年者用の身分証明書:** 法定成年年齢に達していない人の公的な身分証明書です。
+- **運転免許証:** 一部の国、特に米国とカナダでは、主要な身分証明書として広く使われています。
 
-## What is an identity document?
+## 身分証明書とは？
 
-An identity document is an official record issued by a governmental authority (Latin American or European) that uniquely identifies a person or citizen of that country. In most Ibero-American and European countries the national ID is mandatory and is the main mechanism for validating identity or confirming citizenship—whereas in jurisdictions rooted in Anglo-American legal traditions it tends to play a smaller everyday role.
+身分証明書とは、（ラテンアメリカまたは欧州の）政府機関が発行し、その国の個人または国民を一意に識別する公的な記録です。ほとんどのイベロアメリカ諸国と欧州諸国では国民 ID の所持が義務で、本人確認や市民権確認の主要な手段となっています。一方、英米法の伝統に基づく法域では、日常生活での役割は比較的小さい傾向にあります。
 
-The document typically includes information such as name, date of birth, identification number, photograph, and signature. Each country uses its own terminology; the following guide summarizes the usual identifiers.
+通常、氏名、生年月日、識別番号、写真、署名などの情報が記載されています。用語は国によって異なるため、以下のガイドに一般的な識別子をまとめています。
 
-## Identity Document Guide
+## 身分証明書ガイド
 
-Different countries use different citizen identification systems with their respective terms. Verifik unifies these under a single search parameter.
+国ごとに異なる国民識別制度と用語が使われています。Verifik はこれらを 1 つの検索パラメータに統合しています。
 
-**Identifiers by country:**
+**国別の識別子:**
 
-- [**CI** (Cédula de Identidad) or Identity Card:](https://verifik.co/en/identity-verification-latam/) Bolivia, Brazil, Chile, Costa Rica, Ecuador, Nicaragua, Uruguay, Venezuela.
-- [**DNI** (Documento Nacional de Identidad) or National Identity Document:](https://verifik.co/en/dni-verification-latin-america/) Argentina, Spain, Honduras, Peru.
-- [**CC** (Cédula de Ciudadanía) or Citizen Card:](https://verifik.co/en/identity-verification-colombia/) Colombia.
-- [**CURP** (Clave Única de Registro de Población) or Unique Population Registry Code:](https://verifik.co/en/identity-verification-curp-mexico/) Mexico.
-- [**DPI** (Documento Personal de Identificación) or Personal Identification Document:](https://verifik.co/en/identity-verification-dpi-guatemala/) Guatemala.
-- [**DUI** (Documento Único de Identidad) or Unique Identity Document:](https://verifik.co/en/identity-verification-dui-el-salvador/) El Salvador.
-- [**CIE** (Cédula de Identidad y Electoral) or Identity and Electoral Card:](https://verifik.co/en/identity-verification-cie-dominican-republic/) Dominican Republic.
-- [**CIC** (Cédula de Identidad Civil) or Civil Identity Card:](https://verifik.co/en/identity-verification-cic-paraguay/) Paraguay.
-- [**CID** (Cédula de Identidad Personal) or Personal ID Card:](https://verifik.co/en/identity-verification-cip-panama/) Panama.
-- **Carné de Identidad or Identity Card:** Cuba.
+- [**CI**（Cédula de Identidad）または身分証明書:](https://verifik.co/en/identity-verification-latam/) ボリビア、ブラジル、チリ、コスタリカ、エクアドル、ニカラグア、ウルグアイ、ベネズエラ。
+- [**DNI**（Documento Nacional de Identidad）または国民身分証明書:](https://verifik.co/en/dni-verification-latin-america/) アルゼンチン、スペイン、ホンジュラス、ペルー。
+- [**CC**（Cédula de Ciudadanía）または市民カード:](https://verifik.co/en/identity-verification-colombia/) コロンビア。
+- [**CURP**（Clave Única de Registro de Población）または住民登録固有コード:](https://verifik.co/en/identity-verification-curp-mexico/) メキシコ。
+- [**DPI**（Documento Personal de Identificación）または個人識別文書:](https://verifik.co/en/identity-verification-dpi-guatemala/) グアテマラ。
+- [**DUI**（Documento Único de Identidad）または統一身分証明書:](https://verifik.co/en/identity-verification-dui-el-salvador/) エルサルバドル。
+- [**CIE**（Cédula de Identidad y Electoral）または身分・選挙人カード:](https://verifik.co/en/identity-verification-cie-dominican-republic/) ドミニカ共和国。
+- [**CIC**（Cédula de Identidad Civil）または市民身分証明書:](https://verifik.co/en/identity-verification-cic-paraguay/) パラグアイ。
+- [**CID**（Cédula de Identidad Personal）または個人身分証明書:](https://verifik.co/en/identity-verification-cip-panama/) パナマ。
+- **Carné de Identidad または身分証明書:** キューバ。
 
-![Regional guide to identity document identifiers](/img/regional-identity-document-guide.png)
+![地域別 身分証明書識別子ガイド](/img/regional-identity-document-guide.png)
 
-## Which identity documents can be validated with Verifik?
+## Verifik で検証できる身分証明書は？
 
-Verifik supports official identity document verification for **20 countries**, including Argentina, Bolivia, Brazil, Canada, Chile, Colombia, Costa Rica, Dominican Republic, Ecuador, El Salvador, Guatemala, Honduras, Mexico, Panama, Paraguay, Peru, Spain, United States, Uruguay, and Venezuela.
+Verifik は、アルゼンチン、ボリビア、ブラジル、カナダ、チリ、コロンビア、コスタリカ、ドミニカ共和国、エクアドル、エルサルバドル、グアテマラ、ホンジュラス、メキシコ、パナマ、パラグアイ、ペルー、スペイン、米国、ウルグアイ、ベネズエラを含む **20 か国**の公的身分証明書の確認に対応しています。
 
-## How We Do It
+## Verifik の仕組み
 
     How Verifik validates information
 
@@ -89,7 +89,7 @@ Verifik supports official identity document verification for **20 countries**, i
         <h3 style={{fontWeight: 'bold', marginBottom: '12px', textAlign: 'center', fontSize: '16px', color: '#000000'}}>Digital forensic checks</h3>
         We detect edits, alterations, and forged documents.
 
-## Industries We Serve
+## 対応業界
 
     Strategic Use Cases
 
@@ -170,17 +170,17 @@ Verifik supports official identity document verification for **20 countries**, i
         <h3 style={{fontWeight: 'bold', marginBottom: '12px', textAlign: 'center', fontSize: '16px', color: '#000000'}}>Government & Compliance</h3>
         Support regulatory oversight and ensure citizens meet legal requirements for services.
 
-## Benefits for your company
+## 企業にとってのメリット
 
-Proper document validation allows our clients to:
+適切な書類検証により、お客様は次のことを実現できます。
 
-- Reduce onboarding fraud
-- Meet KYC and AML regulatory requirements
-- Automate processes and lower operating costs
-- Improve user registration time
-- Simple and secure API integration
-- Verification in seconds
+- オンボーディング時の不正を削減
+- KYC と AML の規制要件への対応
+- プロセスの自動化と運用コストの削減
+- ユーザー登録時間を短縮
+- シンプルで安全な API 連携
+- 数秒で確認
 
-## Ready to validate identity documents securely?
+## 身分証明書を安全に検証する準備はできましたか？
 
-👉 [**Request a personalized demo**](https://verifik.co/agendar-sesion/)
+👉 [**個別デモを申し込む**](https://verifik.co/agendar-sesion/)

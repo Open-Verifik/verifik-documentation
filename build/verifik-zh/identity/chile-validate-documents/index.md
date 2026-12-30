@@ -91,4 +91,4 @@
 GET https://api.verifik.co/v2/cl/validate/documents
 ```
 
-- Query params: `documentType`, `documentNumber`, `serialNumber`
+- 查询参数：`documentType`、`documentNumber`、`serialNumber`

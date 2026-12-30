@@ -1,0 +1,77 @@
+---
+id: smartsign
+title: "SmartSign"
+description: "本人確認書類の写真、その場での顔の確認、ワンタイムコードを使って、署名する書類を送り、正しい人が署名することを確認できます"
+slug: /smartsign
+---
+
+# SmartSign
+
+**SmartSign** は Verifik の電子署名製品です。[sign.humanauthn.com](https://sign.humanauthn.com) で **HumanAuthn Sign** という名前でご利用いただけます。文書を送り、文書が開く前に、署名者に本人であることの確認を求めることができます。
+
+<figure className="screen-wide">
+  <img src="/img/smartsign/computer-verified.jpg" alt="書類と顔の確認を終えた署名者と、黄色い Sign here の札が付いた開いた文書" loading="lazy" />
+  <figcaption>求めた確認を署名者がすべて通過すると、文書が開きます。</figcaption>
+</figure>
+
+画像は英語の画面です。画像に登場する人物、会社、書類は架空のものです。
+
+## 使い方
+
+1. **文書を準備します。** アップロードし、署名者を追加し、入力欄を配置します。
+2. **確認の内容を選びます。** 署名者ごとに設定でき、なしにもできます。
+3. **署名者にメールが届きます。** アカウントは不要です。
+4. **署名者が確認を済ませ、読んで署名します。** 各画面は[署名者向けガイド](/verifik-ja/smartsign/signer-guide)をご覧ください。
+5. **全員に結果が届きます。** 署名済みの文書には、確認の記録を含む完了証明書が付きます。
+
+## 依頼できる確認
+
+| 確認 | 署名者が行うこと |
+| --- | --- |
+| **アクセスコード** | 送信者から直接伝えられたコードを入力します |
+| **メールのコード** | メールアドレスに届いたコードを入力します |
+| **電話のコード** | SMS または WhatsApp で届いたコードを入力します |
+| **本人確認書類の写真** | 運転免許証、国民 ID、またはパスポートの写真を撮ります |
+| **公的登録機関** | 利用できる場合、書類の番号が公的な情報源と照合されます |
+| **その場での顔の確認** | カメラを見て、ゆっくり頭を動かします |
+
+書類の写真では、すべての書類を受け付けることも、国ごとに受け付ける書類を選ぶこともできます。
+
+## メール
+
+どのメールにも文書の送信者が表示され、行うことがひとつだけ明確に示されます。
+
+<div className="screens screens--emails">
+  <figure>
+    <img src="/img/smartsign/email-invitation.jpg" alt="黄色い Review and sign ボタンのある招待メール" loading="lazy" />
+    <figcaption><strong>招待。</strong> 用意するものと署名の期限が書かれています。</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/smartsign/email-reminder.jpg" alt="期限日を示すカレンダーが付いたリマインダーメール" loading="lazy" />
+    <figcaption><strong>リマインダー。</strong> 残りの時間を示します。</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/smartsign/email-code.jpg" alt="6 桁のコードが書かれたメール" loading="lazy" />
+    <figcaption><strong>ワンタイムコード。</strong> メールのコードを求めた場合のみ送られます。</figcaption>
+  </figure>
+</div>
+
+<div className="screens screens--emails">
+  <figure>
+    <img src="/img/smartsign/email-completed.jpg" alt="全員が署名したことを知らせるメールと署名者の一覧" loading="lazy" />
+    <figcaption><strong>送信者向け。</strong> 誰が署名し、どの確認を通過したかがわかります。</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/smartsign/email-signed-copy.jpg" alt="署名済み PDF と監査証明書をダウンロードするボタンのあるメール" loading="lazy" />
+    <figcaption><strong>各署名者向け。</strong> 署名済み PDF と証明書です。</figcaption>
+  </figure>
+</div>
+
+## ブランド
+
+画像の青はブランドカラーです。署名者の画面とメールには、設定した色が使われます。緑は常に署名済みを意味します。
+
+## 次に読む
+
+- [署名者向けガイド](/verifik-ja/smartsign/signer-guide): スマートフォンとパソコンのすべての画面。
+- [Webhook](/verifik-ja/resources/webhooks): SmartSign のイベントを自社システムで受け取れます。

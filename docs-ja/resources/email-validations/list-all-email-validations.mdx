@@ -1,8 +1,8 @@
 ---
 id: list-all-email-validations
-title: List All Email Validations
-slug: /resources/list-all-email-validations
-description: Retrieve a list of all email validations with optional filtering and pagination
+title: "すべてのメール検証を一覧表示する"
+sidebar_label: "すべてのメール認証の一覧"
+description: "すべてのメール検証の一覧を取得します。フィルタリングとページ分割も利用できます"
 hide_table_of_contents: true
 keywords:
   - v2/email-validations
@@ -17,30 +17,31 @@ keywords:
   - GET /v2/email-validations
   - email-validations
   - /email-validations
+slug: /resources/list-all-email-validations
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List All Email Validations
+# すべてのメール検証を一覧表示する
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/email-validations"
-	title="List All Email Validations"
-	summary="This service retrieves a list of all email validations with optional filtering and pagination. You can filter by project, status, type, and other parameters to find specific email validations."
+	title="すべてのメール検証を一覧表示する"
+	summary="このサービスは、すべてのメール検証の一覧を取得します。フィルタリングとページ分割も利用できます。プロジェクト、ステータス、種類などのパラメータで絞り込み、特定のメール検証を見つけられます。"
 	headers={[
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format."
+			"description": "レスポンス形式。"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Your Verifik JWT Bearer token."
+			"description": "Verifik の JWT Bearer トークン。"
 		}
 	]}
 	queryParams={[
@@ -48,41 +49,41 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "page",
 			"type": "Number",
 			"required": false,
-			"description": "Page number for pagination (default: 1).",
+			"description": "ページ分割のページ番号（デフォルト: 1）。",
 			"example": "1"
 		},
 		{
 			"name": "limit",
 			"type": "Number",
 			"required": false,
-			"description": "Number of records per page (default: 10, max: 100).",
+			"description": "1 ページあたりのレコード数（デフォルト: 10、最大: 100）。",
 			"example": "10"
 		},
 		{
 			"name": "project",
 			"type": "String",
 			"required": false,
-			"description": "Filter by project ID."
+			"description": "プロジェクト ID で絞り込みます。"
 		},
 		{
 			"name": "status",
 			"type": "String",
 			"required": false,
-			"description": "Filter by status: new, sent, validated, expired, failed.",
+			"description": "ステータスで絞り込みます: new、sent、validated、expired、failed。",
 			"example": "validated"
 		},
 		{
 			"name": "type",
 			"type": "String",
 			"required": false,
-			"description": "Filter by type: validation, login, onboarding, oneTimeLink.",
+			"description": "種類で絞り込みます: validation、login、onboarding、oneTimeLink。",
 			"example": "validation"
 		},
 		{
 			"name": "email",
 			"type": "String",
 			"required": false,
-			"description": "Filter by email address."
+			"description": "メールアドレスで絞り込みます。"
 		}
 	]}
 	sampleQuery={{"page":1,"limit":10,"status":"validated","type":"validation","populates[]":["client","project"]}}
@@ -145,35 +146,35 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 #### `Content-Type`
 
-**Type:** String  
-**Required:** Required  
-**Value:** `application/json`
+**型:** String  
+**必須:** 必須  
+**値:** `application/json`
 
 #### `Authorization`
 
-**Type:** String  
-**Required:** Required  
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**型:** String  
+**必須:** 必須  
+**値:** `Bearer {YOUR_ACCESS_TOKEN}`
 
-### Characteristics
+### 特徴
 
-- **Complete Listing**: Retrieves all email validations from your account
-- **Pagination**: Support for pagination with page and limit control
-- **Advanced Filtering**: Filter by project, status, type and email address
-- **Data Population**: Includes related information such as client and project data
-- **Multiple States**: Filter by status (new, sent, validated, expired, failed)
-- **Multiple Languages**: Support for JavaScript, Python, PHP and Swift
-- **Detailed Information**: Includes attempts, limits and validation timestamps
+- **完全な一覧**: アカウントのすべてのメール検証を取得します
+- **ページ分割**: ページ番号と件数の上限を指定できます
+- **高度なフィルタリング**: プロジェクト、ステータス、種類、メールアドレスで絞り込めます
+- **関連データの展開**: クライアントやプロジェクトのデータなど、関連情報を含めます
+- **複数の状態**: ステータス（new、sent、validated、expired、failed）で絞り込めます
+- **複数の言語**: JavaScript、Python、PHP、Swift に対応
+- **詳細情報**: 試行回数、上限、検証のタイムスタンプが含まれます
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/email-validations
 ```
 
-- Query params: `page`, `limit`, `project`, `status`, `type`, `email`
+- クエリパラメータ: `page`、`limit`、`project`、`status`、`type`、`email`
 
 </details>

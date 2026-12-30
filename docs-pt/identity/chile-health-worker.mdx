@@ -1,8 +1,7 @@
 ---
 id: chile-health-worker
-title: Chile — Health Worker & Medical Professional Verification (SIS / RNPI)
-description: Verify Chilean physicians, surgeons, dentists, nurses, midwives, medical technologists, and specialists by RUT or full name against the official National Registry of Individual Health Providers (RNPI / Superintendencia de Salud).
-slug: /identity/chile-health-worker
+title: "Chile — Verificação de profissionais de saúde e médicos (SIS / RNPI)"
+description: "Verifique médicos, cirurgiões, dentistas, enfermeiros, parteiras, tecnólogos médicos e especialistas chilenos por RUT ou nome completo no registro nacional oficial de prestadores individuais de saúde (RNPI / Superintendencia de Salud)."
 hide_table_of_contents: true
 keywords:
   - v2/cl/health-worker
@@ -14,18 +13,19 @@ keywords:
   - chile rnpi
   - chile superintendencia de salud
   - registro nacional de prestadores individuales chile
+slug: /identity/chile-health-worker
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Chile — Health Worker & Medical Professional Verification (SIS / RNPI)
+# Chile — Verificação de profissionais de saúde e médicos (SIS / RNPI)
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/cl/health-worker"
-	title="Chile — Health Worker & Medical Professional Verification (SIS / RNPI)"
-	summary="*(Also available via alias https://api.verifik.co/v2/cl/medical-professional)*"
+	title="Chile — Verificação de profissionais de saúde e médicos (SIS / RNPI)"
+	summary="Verifique médicos, cirurgiões, dentistas, enfermeiros, parteiras, tecnólogos médicos e especialistas chilenos por RUT ou nome completo no registro nacional oficial de prestadores individuais de saúde (RNPI). Também disponível pelo alias GET /v2/cl/medical-professional."
 	headers={[
 		{
 			"name": "Accept",
@@ -45,27 +45,27 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "rut",
 			"type": "string",
 			"required": "conditional",
-			"description": "Chilean RUT number (e.g. 4738039-1 or 12443604-4). Required if fullName is omitted."
+			"description": "Número do RUT chileno (por exemplo, 4738039-1 ou 12443604-4). Obrigatório se fullName for omitido."
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Alias for rut.",
+			"description": "Alias de rut.",
 			"example": "4738039-1"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type: RUT (default).",
+			"description": "Tipo de documento: RUT (padrão).",
 			"example": "RUT"
 		},
 		{
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Full name of the medical professional (minimum 3 characters). Required if RUT is omitted."
+			"description": "Nome completo do profissional de saúde (mínimo de 3 caracteres). Obrigatório se o RUT for omitido."
 		}
 	]}
 	sampleQuery={{"documentNumber":"4738039-1","documentType":"RUT"}}
@@ -137,23 +137,23 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-Validates and verifies medical professionals and individual health providers in the Republic of Chile by **RUT (`documentNumber` or `rut`)** or **Full Name (`fullName`)**.
+Valida e verifica médicos e prestadores individuais de saúde na República do Chile por **RUT (`documentNumber` ou `rut`)** ou **nome completo (`fullName`)**.
 
-The service checks the official **Registro Nacional de Prestadores Individuales de Salud (RNPI)** maintained by the **Superintendencia de Salud (SIS)**, providing certified confirmation of medical degrees, recognized specialties, issuing institutions, and professional registration status.
+O serviço consulta o **Registro Nacional de Prestadores Individuales de Salud (RNPI)** oficial, mantido pela **Superintendencia de Salud (SIS)**, e fornece confirmação certificada de diplomas médicos, especialidades reconhecidas, instituições emissoras e situação do registro profissional.
 
-- **Certified Health Professions:** Validates physicians, surgeons (*médico cirujano*), dentists (*cirujano dentista*), nurses, midwives, medical technologists, and physical therapists.
-- **Accredited Medical Specialties:** Confirms medical specialties and sub-specialties certified by CONACEM or recognized universities.
-- **Official Compliance:** Essential for clinics, telemedicine platforms, health insurers (FONASA / ISAPRE), and pharmacies to verify provider credentials.
+- **Profissões de saúde certificadas:** valida médicos, cirurgiões (*médico cirujano*), dentistas (*cirujano dentista*), enfermeiros, parteiras, tecnólogos médicos e fisioterapeutas.
+- **Especialidades médicas credenciadas:** confirma especialidades e subespecialidades médicas certificadas pela CONACEM ou por universidades reconhecidas.
+- **Conformidade oficial:** essencial para clínicas, plataformas de telemedicina, seguradoras de saúde (FONASA / ISAPRE) e farmácias verificarem as credenciais dos profissionais.
 
 ---
 
-## API Reference
+## Referência da API
 
-### Notes
+### Notas
 
-- Use either `rut` / `documentNumber` or `fullName`.
-- RUT numbers can be provided with or without dots and dash (e.g., `4.738.039-1` or `4738039-1`).
-- In sandbox mode, test RUTs include `4738039-1` (Médico Cirujano - Cirugía General) and `12443604-4` (Médico Cirujano - Traumatología).
+- Use `rut` / `documentNumber` ou `fullName`.
+- O RUT pode ser informado com ou sem pontos e hífen (por exemplo, `4.738.039-1` ou `4738039-1`).
+- No modo sandbox, os RUTs de teste incluem `4738039-1` (Médico Cirujano - Cirugía General) e `12443604-4` (Médico Cirujano - Traumatología).
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -164,6 +164,6 @@ The service checks the official **Registro Nacional de Prestadores Individuales 
 GET https://api.verifik.co/v2/cl/health-worker
 ```
 
-- Query params: `rut`, `documentNumber`, `documentType`, `fullName`
+- Parâmetros de consulta: `rut`, `documentNumber`, `documentType`, `fullName`
 
 </details>

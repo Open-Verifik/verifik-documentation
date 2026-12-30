@@ -1,20 +1,22 @@
 ---
 id: update-client-retention-policy
-title: Update Account Retention Policy
-description: Configure default data retention and storage modes across your entire Verifik account
+title: "アカウントの保持ポリシーの更新"
+sidebar_label: "アカウントの保持ポリシーを更新"
+description: "Verifik アカウント全体のデフォルトのデータ保持・保存モードを設定します"
 hide_table_of_contents: true
+slug: /resources/data-retention/update-client-retention-policy
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Update Account Retention Policy
+# アカウントの保持ポリシーの更新
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/client-settings/data"
-	title="Update Account Retention Policy"
-	summary="Updates the account-wide Data Retention Policy on ClientSettings.data. All projects and project flows inherit these settings unless explicitly overridden."
+	title="アカウントの保持ポリシーの更新"
+	summary="ClientSettings.data にあるアカウント全体のデータ保持ポリシーを更新します。明示的に上書きしない限り、すべてのプロジェクトとプロジェクトフローがこの設定を継承します。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -34,26 +36,26 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "mode",
 			"type": "string",
 			"required": false,
-			"description": "Default storage mode (store, ephemeral, none)",
+			"description": "既定の保存モード（store、ephemeral、none）",
 			"default": "storage"
 		},
 		{
 			"name": "types",
 			"type": "object",
 			"required": false,
-			"description": "Granular settings for documentImages, faceImages, ocrExtraction, and documentLiveness"
+			"description": "documentImages、faceImages、ocrExtraction、documentLiveness の詳細設定"
 		},
 		{
 			"name": "webhookHoldHours",
 			"type": "number",
 			"required": false,
-			"description": "Webhook hold duration (24 to 72 hours)"
+			"description": "Webhook 用の保持時間（24～72 時間）"
 		},
 		{
 			"name": "allowManualDelete",
 			"type": "boolean",
 			"required": false,
-			"description": "Whether manual erasure routes are enabled"
+			"description": "手動消去ルートが有効かどうか"
 		}
 	]}
 	responses={[
@@ -102,12 +104,12 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 PUT https://api.verifik.co/v2/client-settings/data
 ```
 
-- Body params: `mode`, `types`, `webhookHoldHours`, `allowManualDelete`
+- 本文パラメータ: `mode`、`types`、`webhookHoldHours`、`allowManualDelete`
 
 </details>

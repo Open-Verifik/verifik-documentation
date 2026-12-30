@@ -1,13 +1,13 @@
-# EU Terrorists Sanctions (CP931)
+# Sanctions antiterroristes de l'UE (CP931)
 
-> Screen individuals and groups designated under the European Union Common Position 2001/931/CFSP on combating terrorism.
+> Recherchez les personnes et groupes désignés au titre de la position commune 2001/931/PESC de l'Union européenne relative à la lutte contre le terrorisme.
 > Canonical docs: https://docs.verifik.co/verifik-fr/background-check/international/eu-terrorists/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/eu-terrorists`
 
-Screen individuals and groups designated under the European Union Common Position 2001/931/CFSP on combating terrorism.
+Recherchez les personnes et groupes désignés au titre de la position commune 2001/931/PESC de l'Union européenne relative à la lutte contre le terrorisme.
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen individuals and groups designated under the European Union Common Positio
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Full name of the individual or group to search. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | Document number. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., PAS, CC, DNI). Default: CC. |
+| `fullName` | `string` | Conditional | — | Nom complet de la personne ou du groupe à rechercher. Requis si les paramètres du document ne sont pas fournis. Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | Numéro du document. Requis si fullName n'est pas fourni. |
+| `documentType` | `string` | No | `CC` | Type de document (p. ex. PAS, CC, DNI). Par défaut : CC. |
 
 ### Example Query
 
@@ -92,28 +92,28 @@ Screen individuals and groups designated under the European Union Common Positio
 }
 ```
 
-Compliance with European Union restrictive measures on combating terrorism is legally binding on all EU individuals, legal entities incorporated under the law of an EU Member State, and any business conducted within the European Union.
+Le respect des mesures restrictives de l'Union européenne en matière de lutte contre le terrorisme est juridiquement contraignant pour toutes les personnes physiques de l'UE, les personnes morales constituées selon le droit d'un État membre et toute activité commerciale exercée dans l'Union européenne.
 
-The **EU Common Position 2001/931/CFSP** and Council Regulation (EC) No 2580/2001 establish specific restrictive measures directed against persons, groups, and entities involved in terrorist acts, enforcing asset freezes and prohibitions on making funds available.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Sanctions & CTF Compliance:** Comply with European Union anti-terrorism financing regulations and asset freezing obligations.
-- **Cross-Border Payments Screening:** Screen beneficiaries and remitter names prior to executing SEPA and SWIFT wire transfers.
-- **Customer Onboarding:** Prevent onboarding of designated terrorist entities or affiliated individuals.
+La **position commune 2001/931/PESC de l'UE** et le règlement (CE) n° 2580/2001 du Conseil instaurent des mesures restrictives spécifiques contre les personnes, groupes et entités impliqués dans des actes de terrorisme, en imposant le gel des avoirs et l'interdiction de mettre des fonds à disposition.
 
 ---
 
-## Sandbox Probes
+## Référence de l'API
 
-| Subject Query | Endpoint | Expected Result |
+### Cas d'usage
+
+- **Conformité aux sanctions et à la lutte contre le financement du terrorisme :** respectez la réglementation de l'Union européenne contre le financement du terrorisme et les obligations de gel des avoirs.
+- **Contrôle des paiements transfrontaliers :** vérifiez les noms des bénéficiaires et des donneurs d'ordre avant d'exécuter des virements SEPA et SWIFT.
+- **Intégration des clients :** empêchez l'entrée en relation avec des entités terroristes désignées ou des personnes affiliées.
+
+---
+
+## Tests en sandbox
+
+| Personne recherchée | Endpoint | Résultat attendu |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/eu-terrorists` | Designation found (`foundInEUTerrorists: true`). |
-| Even Document `10000002` | `/v2/eu-terrorists` | Clean record (`foundInEUTerrorists: false`). |
+| Document impair `10000001` | `/v2/eu-terrorists` | Désignation trouvée (`foundInEUTerrorists: true`). |
+| Document pair `10000002` | `/v2/eu-terrorists` | Aucune correspondance (`foundInEUTerrorists: false`). |
 
 Référence Markdown en texte brut
 
@@ -123,4 +123,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/eu-terrorists
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- Paramètres de requête : `fullName`, `documentNumber`, `documentType`

@@ -37,49 +37,6 @@ Cuando está activo y hay una imagen útil del **reverso**, la extracción OCR i
 
 Referencia, guía antifraude y facturación: [Colombia — Código de barras de cédula (PDF417)](/verifik-es/validacion-identidad/colombia/cedula-codigo-barras).
 
-### Fragmento de respuesta (código de barras activo)
-
-#### 200
-
-```json
-{
-  "data": {
-    "OCRExtraction": {
-      "documentType": "CC",
-      "documentNumber": "1234567890",
-      "firstName": "MARIA",
-      "lastName": "LOPEZ GARCIA",
-      "barcodeValidation": {
-        "verdict": "confirmed",
-        "attempts": 1,
-        "barcode": {
-          "documentNumber": "1234567890",
-          "primerNombre": "MARIA",
-          "segundoNombre": "ELENA",
-          "primerApellido": "LOPEZ",
-          "segundoApellido": "GARCIA",
-          "gender": "F",
-          "dateOfBirth": "15/03/1992",
-          "bloodType": "O+",
-          "fullName": "MARIA ELENA LOPEZ GARCIA"
-        },
-        "matchScores": {
-          "documentNumber": 1,
-          "firstName": 0.98,
-          "lastName": 0.97
-        },
-        "disagreements": []
-      }
-    }
-  },
-  "signature": {
-    "message": "Certified by Verifik.co",
-    "dateTime": "October 21, 2026 3:00 PM"
-  },
-  "id": "SA12B"
-}
-```
-
 ### Retención de datos
 
 Los escaneos que no están vinculados a un proyecto usan la política de [retención de datos](/verifik-es/getting-started/data-retention) de la cuenta. La política predeterminada es `store`.

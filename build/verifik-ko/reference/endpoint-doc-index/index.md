@@ -3,12 +3,12 @@
 > Deterministic mapping from each Verifik API endpoint path to its canonical documentation page, grouped by country and topic.
 > Canonical docs: https://docs.verifik.co/verifik-ko/reference/endpoint-doc-index/
 
-This page lists every Verifik API endpoint that has a canonical doc page (531 entries),
+This page lists every Verifik API endpoint that has a canonical doc page (532 entries),
 grouped by country or topic. Use it when you have a raw URL fragment (e.g. `v2/co/cedula`) and want to jump to the documentation.
 
 If the search bar didn't find your endpoint, this page lists every API path along with whitespace-tokenized aliases so it shows up regardless of how you typed the URL.
 
-_Last regenerated: 2026-12-28T23:17:25.092Z_
+_Last regenerated: 2026-12-30T05:06:02.240Z_
 
 ## Argentina
 
@@ -499,6 +499,7 @@ _Last regenerated: 2026-12-28T23:17:25.092Z_
 
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
+| `v2/auth/renew-and-revoke` | v2 auth renew-and-revoke auth/renew-and-revoke /auth/renew-and-revoke api/auth/renew-and-revoke /api/auth/renew-and-revoke api auth renew-and-revoke api.verifik.co/v2/auth/renew-and-revoke https://api.verifik.co/v2/auth/renew-and-revoke GET v2/auth/renew-and-revoke GET /v2/auth/renew-and-revoke | [Create new token & revoke previous tokens](/authentication/create-new-token-and-revoke-previous-tokens) |
 | `v2/auth/session` | v2 auth session auth/session /auth/session api/auth/session /api/auth/session api auth session api.verifik.co/v2/auth/session https://api.verifik.co/v2/auth/session GET v2/auth/session GET /v2/auth/session | [Renew your token (JWT)](/authentication/renew-your-token-jwt) |
 
 ## Azerbaijan Fms Sanctions

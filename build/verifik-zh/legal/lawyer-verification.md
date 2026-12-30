@@ -94,4 +94,4 @@
 GET https://api.verifik.co/v2/co/rama/abogados
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 查询参数：`documentType`、`documentNumber`

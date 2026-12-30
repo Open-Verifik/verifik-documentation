@@ -1,169 +1,170 @@
 ---
 id: the-biometric-validation-object
-title: The Biometric Validation Object
-description: The Biometric Validation object represents the process of verifying user identities through biometric data
+title: "Biometric Validation 对象"
+sidebar_label: "生物识别验证对象"
+description: "Biometric Validation 对象表示通过生物识别数据核验用户身份的过程"
 slug: /resources/the-biometric-validation-object
 ---
 
-### Overview
+### 概述
 
-The Biometric Validation object represents the process of verifying user identities through biometric data within your Verifik projects. This object contains all the information needed to track and manage biometric verification requests, including facial recognition and liveness detection.
+Biometric Validation 对象表示在您的 Verifik 项目中通过生物识别数据核验用户身份的过程。该对象包含跟踪和管理生物识别验证请求所需的全部信息，包括人脸识别和活体检测。
 
-### Attributes
+### 属性
 
 #### `client`
-Type: string (reference id)  
+类型：string（引用 ID）  
 Required: Read-Only
 
-The client account that owns this biometric validation. This is automatically set based on your authentication token.
+拥有此生物识别验证的客户端账户。系统会根据您的身份验证令牌自动设置。
 
 #### `project`
-Type: string (reference id)  
-Required: No
+类型：string（引用 ID）  
+必填：否
 
-The project where this biometric validation is being performed. This is the `_id` generated when creating a project.
+执行此生物识别验证的项目，即创建项目时生成的 `_id`。
 
 #### `projectFlow`
-Type: string (reference id)  
-Required: Yes
+类型：string（引用 ID）  
+必填：是
 
-The project flow where this biometric validation is being performed. This is the `_id` generated when creating a project flow.
+执行此生物识别验证的项目流程，即创建项目流程时生成的 `_id`。
 
 #### `livenessSession`
-Type: string (reference id)  
-Required: No
+类型：string（引用 ID）  
+必填：否
 
-The liveness detection session associated with this biometric validation. This tracks the user's liveness verification process.
+与此生物识别验证关联的活体检测会话，用于跟踪用户的活体检测过程。
 
 #### `appRegistration`
-Type: string (reference id)  
-Required: No
+类型：string（引用 ID）  
+必填：否
 
-The app registration record linked to this biometric validation. This connects the validation to a specific user registration process.
+与此生物识别验证关联的应用注册记录，将验证与特定的用户注册流程联系起来。
 
 #### `status`
-Type: String  
-Required: Yes
+类型：String  
+必填：是
 
-The current status of the biometric validation process. Can be:
+生物识别验证流程的当前状态。可以是：
 
-* `"new"` - Validation request created but not yet processed (default)
-* `"pending"` - Validation is in progress
-* `"completed"` - Biometric validation completed successfully
-* `"failed"` - Biometric validation failed
-* `"expired"` - Validation session has expired
+* `"new"` - 验证请求已创建但尚未处理（默认）
+* `"pending"` - 验证进行中
+* `"completed"` - 生物识别验证成功完成
+* `"failed"` - 生物识别验证失败
+* `"expired"` - 验证会话已过期
 
 #### `identifier`
-Type: String  
-Required: Yes
+类型：String  
+必填：是
 
-A unique identifier for the user or session (e.g., email, phone, or custom ID).
+用户或会话的唯一标识符（例如邮箱、电话或自定义 ID）。
 
 #### `type`
-Type: String  
-Required: Yes
+类型：String  
+必填：是
 
-The type of biometric validation being performed:
+所执行的生物识别验证类型：
 
-* `"validation"` - General biometric identity validation
-* `"login"` - Biometric verification during user authentication
-* `"onboarding"` - Biometric verification during user registration
+* `"validation"` - 常规生物识别身份验证
+* `"login"` - 用户身份验证时的生物识别验证
+* `"onboarding"` - 用户注册时的生物识别验证
 
 #### `expiresAt`
-Type: Date  
-Required: No
+类型：Date  
+必填：否
 
-The expiration date and time for the validation session.
+验证会话的过期日期和时间。
 
 #### `redirectUrl`
-Type: String  
-Required: No
+类型：String  
+必填：否
 
-URL to redirect to after successful validation.
+验证成功后重定向的 URL。
 
 #### `webhookUrl`
-Type: String  
-Required: No
+类型：String  
+必填：否
 
-Webhook URL for validation status notifications.
+用于验证状态通知的 Webhook URL。
 
 #### `requires2FA`
 Type: Boolean  
-Required: No
+必填：否
 
-Flag indicating if two-factor authentication is required.
+表示是否需要双重认证的标志。
 
 #### `ipAddress`
-Type: String  
-Required: No
+类型：String  
+必填：否
 
-IP address of the user performing the validation.
+执行验证的用户的 IP 地址。
 
 #### `sendViaEmail`
 Type: Boolean  
-Required: No
+必填：否
 
-Flag to send validation link via email.
+是否通过邮件发送验证链接的标志。
 
 #### `email`
-Type: String  
-Required: No
+类型：String  
+必填：否
 
-Email address to send validation link to (required if sendViaEmail is true).
+用于接收验证链接的邮箱地址（sendViaEmail 为 true 时必填）。
 
 #### `language`
-Type: String  
-Required: No
+类型：String  
+必填：否
 
-Language for email templates (en/es). Defaults to "en".
+邮件模板的语言（en/es）。默认为 "en"。
 
 #### `biometricData`
 Type: Object  
-Required: No
+必填：否
 
-Contains the biometric data and verification results:
+包含生物识别数据和验证结果：
 
-* `faceImage` - Base64 encoded face image
-* `template` - Biometric template data
-* `quality` - Image quality score
-* `livenessScore` - Liveness detection score
+* `faceImage` - Base64 编码的人脸图像
+* `template` - 生物特征模板数据
+* `quality` - 图像质量分数
+* `livenessScore` - 活体检测分数
 
 #### `verificationResults`
 Type: Object  
-Required: No
+必填：否
 
-Contains the verification results:
+包含验证结果：
 
-* `livenessDetection` - Liveness detection result
-* `identityMatch` - Identity matching result
-* `qualityScore` - Overall quality score
-* `antiSpoofing` - Anti-spoofing detection result
+* `livenessDetection` - 活体检测结果
+* `identityMatch` - 身份匹配结果
+* `qualityScore` - 总体质量分数
+* `antiSpoofing` - 防伪检测结果
 
 #### `riskScore`
-Type: Number  
-Required: No
+类型：Number  
+必填：否
 
-Risk assessment score for the validation.
+验证的风险评估分数。
 
 #### `createdAt`
-Type: Date  
-Required: Yes
+类型：Date  
+必填：是
 
-Timestamp when the biometric validation was created.
+生物识别验证的创建时间。
 
 #### `updatedAt`
-Type: Date  
-Required: Yes
+类型：Date  
+必填：是
 
-Timestamp when the biometric validation was last updated.
+生物识别验证的最后更新时间。
 
 #### `completedAt`
-Type: Date  
-Required: No
+类型：Date  
+必填：否
 
-Timestamp when the biometric validation was completed successfully.
+生物识别验证成功完成的时间。
 
-### Example Object
+### 对象示例
 
 ```json
 {

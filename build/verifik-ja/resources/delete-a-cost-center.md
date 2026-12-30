@@ -20,7 +20,7 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 一意の ID を指定するパスパラメータ。 |
 
 ### Example Path Parameters
 
@@ -57,4 +57,4 @@
 DELETE https://api.verifik.co/v2/cost-centers/{id}
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`

@@ -105,4 +105,4 @@
 GET https://api.verifik.co/v2/onu
 ```
 
-- Query params: `documentType`, `documentNumber`, `fullName`
+- 查询参数：`documentType`、`documentNumber`、`fullName`

@@ -87,7 +87,7 @@ Vérifie si un véhicule détient une autorisation taxi SETARE à Arequipa (Pér
 }
 ```
 
-### Notes
+### Remarques
 
 - Saisissez `plate` sans espaces ni tirets (6 caractères alphanumériques).
 - En **mode sandbox**, `ABC10001` retourne un permis actif (`Vigente`) et `ABC10002` retourne un permis expiré (`Vencido`).
@@ -100,4 +100,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/pe/vehiculo/setare-arequipa
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`

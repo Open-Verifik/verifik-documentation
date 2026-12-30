@@ -1,65 +1,65 @@
 ---
 id: biometric-validations
-title: Biometric Validations
-description: Core verification system that processes and validates user biometric data
+title: "生物识别验证"
+description: "处理并验证用户生物识别数据的核心验证系统"
 slug: /resources/biometric-validations
 ---
 
-### Overview
+### 概述
 
-Biometric Validations are the core verification system within Verifik that processes and validates user biometric data during the authentication and registration process. Think of them as the security checkpoint that ensures users are who they claim to be by verifying their biometric identity through facial recognition and liveness detection.
+生物识别验证是 Verifik 的核心验证系统，在身份验证和注册过程中处理并验证用户的生物识别数据。您可以把它看作安全检查点，通过人脸识别和活体检测核验生物特征身份，确保用户就是其声称的本人。
 
-### How Biometric Validations Work
+### 生物识别验证的工作原理
 
-Every Biometric Validation represents a single biometric verification session that processes user-submitted biometric data. When someone takes a selfie or provides biometric data during signup, login, or account verification, Verifik creates a Biometric Validation to analyze the biometric data and confirm the user's identity.
+每个生物识别验证代表一次处理用户所提交生物识别数据的验证会话。当用户在注册、登录或账户验证过程中拍摄自拍或提供生物识别数据时，Verifik 会创建一个生物识别验证来分析数据并确认用户身份。
 
-Currently, Biometric Validations support these types:
+目前，生物识别验证支持以下类型：
 
-* **validation** - Standard biometric verification process
-* **login** - Biometric verification for user authentication
-* **onboarding** - Biometric verification for new user registration
-* **liveness** - Liveness detection and anti-spoofing
+* **validation** - 标准生物识别验证流程
+* **login** - 用于用户身份验证的生物识别验证
+* **onboarding** - 用于新用户注册的生物识别验证
+* **liveness** - 活体检测与防伪
 
-### What Biometric Validations Track
+### 生物识别验证跟踪的内容
 
-Biometric Validations are comprehensive verification systems that process every aspect of biometric verification:
+生物识别验证是处理生物识别各个方面的综合验证系统：
 
-#### Biometric Information:
-* Facial recognition and identity matching
-* Liveness detection and anti-spoofing
-* Quality assessment and image analysis
-* User identity verification
+#### 生物识别信息：
+* 人脸识别与身份匹配
+* 活体检测与防伪
+* 质量评估与图像分析
+* 用户身份核验
 
-#### Verification Process:
-* Image capture and processing
-* Biometric template generation
-* Identity matching and comparison
-* Liveness detection and validation
+#### 验证流程：
+* 图像采集与处理
+* 生物特征模板生成
+* 身份匹配与比对
+* 活体检测与验证
 
-#### Security Features:
-* Anti-spoofing and fraud detection
-* Quality assessment and validation
-* Template matching and comparison
-* Risk assessment and scoring
+#### 安全功能：
+* 防伪与欺诈检测
+* 质量评估与验证
+* 模板匹配与比对
+* 风险评估与评分
 
-### API Endpoints
+### API 接口
 
-#### Create a Biometric Validation
+#### 创建生物识别验证
 ```http
 POST https://api.verifik.co/v2/biometric-validations
 ```
 
-#### List All Biometric Validations
+#### 列出所有生物识别验证
 ```http
 GET https://api.verifik.co/v2/biometric-validations
 ```
 
-#### Retrieve a Biometric Validation
+#### 获取生物识别验证
 ```http
 GET https://api.verifik.co/v2/biometric-validations/{validationId}
 ```
 
-### Biometric Validation Object Structure
+### 生物识别验证对象结构
 
 ```json
 {
@@ -84,9 +84,9 @@ GET https://api.verifik.co/v2/biometric-validations/{validationId}
 }
 ```
 
-### Use Cases
+### 使用场景
 
-- **User Authentication**: Verify identity through biometric verification
-- **Account Registration**: Confirm user identity during signup
-- **Fraud Prevention**: Detect and prevent biometric spoofing attacks
-- **Security**: Enhance account security through biometric verification
+- **用户身份验证**：通过生物识别验证核实身份
+- **账户注册**：在注册时确认用户身份
+- **防范欺诈**：检测并防止生物特征伪造攻击
+- **安全**：通过生物识别验证增强账户安全

@@ -1,20 +1,22 @@
 ---
 id: delete-app-registration-data
-title: Delete Enrollee Data (Right to Erasure)
-description: Permanently erase all KYC images, selfies, and PII for an enrollee in compliance with GDPR and Habeas Data
+title: "Excluir dados de uma pessoa cadastrada (direito ao apagamento)"
+sidebar_label: "Excluir dados do cadastrado (direito ao apagamento)"
+description: "Apague permanentemente todas as imagens de KYC, selfies e dados pessoais de uma pessoa cadastrada, em conformidade com o GDPR e o Habeas Data"
 hide_table_of_contents: true
+slug: /resources/data-retention/delete-app-registration-data
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Delete Enrollee Data (Right to Erasure)
+# Excluir dados de uma pessoa cadastrada (direito ao apagamento)
 
 <ApiEndpointWorkbench
 	method="DELETE"
 	baseUrl="https://api.verifik.co"
 	path="/v2/app-registrations/{id}/data"
-	title="Delete Enrollee Data (Right to Erasure)"
-	summary="Executes a Right to Erasure (GDPR / Ley 1581) request for a single enrollment registration. All associated document images, facial selfies, and personal data (names, dates, document numbers, raw and encrypted OCR) are permanently purged across DigitalOcean Spaces and MongoDB."
+	title="Excluir dados de uma pessoa cadastrada (direito ao apagamento)"
+	summary="Executa uma solicitação de direito ao apagamento (GDPR / Ley 1581) para um único registro. Todas as imagens de documentos, selfies e dados pessoais associados (nomes, datas, números de documento, OCR bruto e criptografado) são eliminados permanentemente do DigitalOcean Spaces e do MongoDB."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -34,7 +36,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "The unique identifier of the app registration record"
+			"description": "O identificador único do registro de aplicativo"
 		}
 	]}
 	sampleParams={{"id":"id_123456"}}
@@ -86,6 +88,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 DELETE https://api.verifik.co/v2/app-registrations/{id}/data
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`
 
 </details>

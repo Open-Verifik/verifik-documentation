@@ -1,13 +1,16 @@
-# Face Search 1:N (Active User)
+# Recherche faciale 1:N (utilisateur actif)
 
-> 1:N search variant without liveness, for active sessions
+> Variante de recherche 1:N sans vivacité, pour les sessions actives
 > Canonical docs: https://docs.verifik.co/verifik-fr/biometrics/search-active-user/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/face-recognition/search-active-user`
 
-Performs 1:N search using a single probe image without liveness. Intended for active-user verification flows.
+Identification faciale 1:N rapide à partir d'une seule image, sans vivacité, conçue pour les sessions d'utilisateurs actifs de confiance et les authentifications répétées.
+
+- Recherche 1:N rapide en session active
+- Sans surcoût de détection de vivacité
 
 ### Headers
 
@@ -20,18 +23,18 @@ Performs 1:N search using a single probe image without liveness. Intended for ac
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `image` | `string` | Yes | — | Base64 image string. Example: `<base64>`. |
-| `collectionid` | `string` | No | — | Restrict search to this collection. |
-| `os` | `string` | Yes | — | ANDROID, IOS, or DESKTOP. |
-| `minscore` | `number` | Yes | — | Match threshold (0.5–1.0). |
-| `searchmode` | `string` | Yes | — | One of FAST or ACCURATE. |
+| `image` | `string` | Yes | — | Chaîne de l'image du visage en base64. Example: `<base64>`. |
+| `os` | `string` | Yes | — | Origine de la capture (`ANDROID`, `IOS` ou `DESKTOP`). Values: `DESKTOP`, `IOS`, `ANDROID`. |
+| `min_score` | `number` | Yes | — | Seuil de correspondance (`0.5`–`1.0`). Example: `0.7`. |
+| `search_mode` | `string` | Yes | — | Mode du moteur de recherche (`FAST` ou `ACCURATE`). Values: `FAST`, `ACCURATE`. |
+| `collection_id` | `string` | No | — | UUID `code` de collection facultatif pour limiter la recherche. Example: `<collection_uuid_code>`. |
 
 ### Example Request Body
 
 ```json
 {
   "image": "<base64>",
-  "collection_id": "<collection_id>",
+  "collection_id": "<collection_uuid_code>",
   "os": "DESKTOP",
   "min_score": 0.7,
   "search_mode": "FAST"
@@ -40,7 +43,9 @@ Performs 1:N search using a single probe image without liveness. Intended for ac
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+Correspondances d'utilisateurs actifs classées, au-dessus de min_score.
 
 ```json
 {
@@ -58,7 +63,7 @@ Performs 1:N search using a single probe image without liveness. Intended for ac
 }
 ```
 
-#### 409
+#### 409 MissingParameter
 
 ```json
 {
@@ -67,15 +72,10 @@ Performs 1:N search using a single probe image without liveness. Intended for ac
 }
 ```
 
-### Image requirements
+## Remarques
 
-Recall depends on the quality of the probe image: a face that is small, cropped, heavily rotated or occluded will match poorly even against a good enrolment.
-
-See [Face Image Requirements](/biometrics/face-image-requirements) for the capture rules and threshold reference shared by the search, liveness and comparison endpoints.
-
-### Notes
-
-- No liveness is performed; use when you already trust the capture context.
+- Aucun contrôle de vivacité n'est effectué ; à utiliser lorsque vous faites déjà confiance au contexte de capture.
+- Consultez [Exigences relatives aux images de visage](/verifik-fr/biometrics/face-image-requirements).
 
 Référence Markdown en texte brut
 
@@ -85,4 +85,5 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/face-recognition/search-active-user
 ```
 
-- Body params: `image`, `collectionid`, `os`, `minscore`, `searchmode`
+- En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Corps requis : `image`, `os`, `min_score`, `search_mode`. Facultatif : `collection_id`.

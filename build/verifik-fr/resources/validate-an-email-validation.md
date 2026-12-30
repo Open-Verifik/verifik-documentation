@@ -1,13 +1,13 @@
-# Validate an Email Validation
+# Confirmer une validation d'e-mail
 
-> Validate an email validation by providing the verification code
+> Confirmer une validation d'e-mail en fournissant le code de vérification
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/validate-an-email-validation/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/email-validations/{id}/validate`
 
-This service validates an email validation by providing the verification code. The system will check the code against the stored verification code and update the validation status accordingly.
+Ce service confirme une validation d'e-mail à partir du code de vérification fourni. Le système compare ce code à celui qui est enregistré et met à jour le statut de validation en conséquence.
 
 ### Headers
 
@@ -20,7 +20,7 @@ This service validates an email validation by providing the verification code. T
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | Paramètre de chemin avec l'identifiant unique. |
 
 ### Example Path Parameters
 
@@ -101,25 +101,25 @@ This service validates an email validation by providing the verification code. T
 
 #### `Content-Type`
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+**Type :** String
+**Requis :** Requis
+**Valeur :** `application/json`
 
 #### `Authorization`
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**Type :** String
+**Requis :** Requis
+**Valeur :** `Bearer {YOUR_ACCESS_TOKEN}`
 
-### Characteristics
+### Caractéristiques
 
-- **Code Validation**: Validates 6-digit OTP codes sent via email
-- **Attempt Control**: Tracks validation attempts and maximum limits
-- **Expiration**: Handles expired codes with appropriate responses
-- **Status Update**: Updates validation status after successful verification
-- **Timestamps**: Records when validation was completed
-- **Multiple Languages**: Support for JavaScript, Python, PHP and Swift
-- **Error Handling**: Detailed error responses for different scenarios
+- **Validation du code** : valide les codes OTP à 6 chiffres envoyés par e-mail
+- **Contrôle des tentatives** : suit le nombre de tentatives de validation et les limites maximales
+- **Expiration** : gère les codes expirés avec des réponses adaptées
+- **Mise à jour du statut** : met à jour le statut de validation après une vérification réussie
+- **Horodatages** : enregistre le moment où la validation a été terminée
+- **Plusieurs langages** : prise en charge de JavaScript, Python, PHP et Swift
+- **Gestion des erreurs** : réponses d'erreur détaillées selon les scénarios
 
 Référence Markdown en texte brut
 
@@ -129,4 +129,4 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/email-validations/{id}/validate
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`

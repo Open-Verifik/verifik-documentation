@@ -127,7 +127,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-개인 또는 조직이 **미국 DDTC의 AECA 제재(디바먼트)**에 등재되어 있는지 조회합니다. 국방무역통제국(DDTC)가 미국 관련 목록으로 이 명단을 공개합니다.
+개인 또는 조직이 <strong>미국 DDTC의 AECA 제재(디바먼트)</strong>에 등재되어 있는지 조회합니다. 국방무역통제국(DDTC)가 미국 관련 목록으로 이 명단을 공개합니다.
 
 AECA 디바먼트는 무기수출통제법에 따른 해당 유죄 판결이나 그 밖의 법정 제재 이후 미국 방산 무역 참여를 금지합니다.
 
@@ -141,7 +141,7 @@ AECA 디바먼트는 무기수출통제법에 따른 해당 유죄 판결이나 
 - **시장 참여:** 이 목록이 다루는 활동에서 배제되었는지 확인합니다.
 - **기록:** 인증된 응답을 조달 파일에 보관합니다.
 
-### Notes
+### 참고 사항
 
 - `fullName` 또는 `documentNumber`를 보내십시오. 하나 이상은 필수입니다. 둘 다 없으면 API는 HTTP 409, 코드 `MissingParameter`, 메시지 `Either fullName or documentNumber must be provided`를 반환합니다.
 - `foundInDdtcAecaDebarments`는 이 목록의 기록과 일치하면 `true`이고, 그렇지 않으면 `false`입니다. 불일치이면 `details`는 빈 객체입니다.
@@ -159,6 +159,6 @@ AECA 디바먼트는 무기수출통제법에 따른 해당 유죄 판결이나 
 GET https://api.verifik.co/v2/ddtc-aeca-debarments
 ```
 
-- Query params: `fullName`, `documentNumber`
+- 쿼리 매개변수: `fullName`, `documentNumber`
 
 </details>

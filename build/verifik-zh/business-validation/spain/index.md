@@ -153,4 +153,4 @@ Verifik 是覆盖拉丁美洲与欧洲的领先身份核验、合规与反欺诈
 GET https://api.verifik.co/v2/es/company
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 查询参数：`documentType`、`documentNumber`

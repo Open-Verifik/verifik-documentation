@@ -106,4 +106,4 @@
 GET https://api.verifik.co/v2/py/vehicle
 ```
 
-- Query params: `plate`
+- 查询参数：`plate`

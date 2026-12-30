@@ -69,4 +69,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/ip-lookup
 ```
 
-- Query params: `ip`
+- Paramètres de requête : `ip`

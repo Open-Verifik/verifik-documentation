@@ -1,21 +1,21 @@
 ---
 id: delete-a-webhook
-title: Delete a Webhook
-description: Permanently remove a specific webhook
-slug: /resources/delete-a-webhook
+title: "删除 Webhook"
+description: "永久删除特定 Webhook"
 hide_table_of_contents: true
+slug: /resources/delete-a-webhook
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Delete a Webhook
+# 删除 Webhook
 
 <ApiEndpointWorkbench
 	method="DELETE"
 	baseUrl="https://api.verifik.co"
 	path="/v2/webhooks/{id}"
-	title="Delete a Webhook"
-	summary="To delete a specific webhook, make a DELETE request to the endpoint where {id} should be replaced with the unique identifier of the webhook you want to delete."
+	title="删除 Webhook"
+	summary="要删除特定 Webhook，请向接口发送 DELETE 请求，并将 {id} 替换为要删除的 Webhook 的唯一标识符。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -35,7 +35,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "Unique id path parameter."
+			"description": "唯一 ID 路径参数。"
 		}
 	]}
 	sampleParams={{"id":"66df1c0ad08b9d244bd1c806"}}
@@ -50,7 +50,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 					"client": "613375a1eab2fe08527f81e2",
 					"projectFlow": [],
 					"isActive": true,
-					"name": "Postman sample",
+					"name": "KYC Onboarding Events",
 					"url": "https://your-app.example.com/webhooks/verifik",
 					"notification": {
 						"success": false,
@@ -66,7 +66,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{
 			"status": 400,
 			"id": "400-1",
-			"label": "Error",
+			"label": "错误",
 			"body": {
 				"code": "NotFound",
 				"message": "Record not found."
@@ -78,12 +78,12 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 DELETE https://api.verifik.co/v2/webhooks/{id}
 ```
 
-- Path params: `id`
+- 路径参数：`id`
 
 </details>

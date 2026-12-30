@@ -96,4 +96,4 @@
 GET https://api.verifik.co/v2/co/bogota/vehicle/accidentality
 ```
 
-- Query params: `plate`
+- クエリパラメータ: `plate`

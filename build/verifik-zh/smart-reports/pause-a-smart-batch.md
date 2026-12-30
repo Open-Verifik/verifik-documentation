@@ -121,4 +121,4 @@
 POST https://api.verifik.co/v2/smart-batches/{id}/pause
 ```
 
-- Path params: `id`
+- 路径参数：`id`

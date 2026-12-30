@@ -54,4 +54,4 @@ GET /v2/usa/florida/driver-license。查询佛罗里达驾照状态和限制。
 GET https://api.verifik.co/v2/usa/florida/driver-license
 ```
 
-- Query params: `documentNumber`
+- 查询参数：`documentNumber`

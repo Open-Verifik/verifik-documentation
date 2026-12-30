@@ -103,7 +103,7 @@ Calculez une estimation préalable des crédits pour toutes les lignes non termi
 
 L'appel à ce point de terminaison n'effectue aucune consultation catalogue et ne consomme aucun crédit.
 
-### Notes
+### Remarques
 
 - `itemCount` et `pendingRows` reflètent uniquement les lignes qui ne sont pas encore dans un statut terminal de ligne (`completed`, `failed` ou `partial`).
 - `availableCredits` combine `credits` et `extraCredits` de votre compte client ; lorsque `sufficientCredits` vaut `false`, `shortfall` indique les crédits supplémentaires nécessaires.
@@ -126,4 +126,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/smart-batches/{id}/estimate
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`

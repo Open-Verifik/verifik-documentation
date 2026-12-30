@@ -1,101 +1,102 @@
 ---
 id: the-credit-object
-title: The Credit Object
-description: The Credit object represents credit transactions and balances within your Verifik account
+title: "Credit 对象"
+sidebar_label: "积分对象"
+description: "Credit 对象表示您 Verifik 账户中的额度交易和余额"
 slug: /resources/credits/the-credit-object
 ---
 
-### Overview
+### 概述
 
-The Credit object represents credit transactions and balances within your Verifik account. This object tracks credit purchases, usage, and administrative operations.
+Credit 对象表示您 Verifik 账户中的额度交易和余额。该对象跟踪额度的购买、使用和管理操作。
 
-### Attributes
+### 属性
 
 #### `amount`
-Type: Number  
-Required: No
+类型：Number  
+必填：否
 
-The number of credits (default: 0).
+额度数量（默认值：0）。
 
 #### `status`
-Type: String  
-Required: No
+类型：String  
+必填：否
 
-The status of the credit transaction with possible values:
+额度交易的状态，可能的值为：
 
-* `approved` - Credit transaction approved
-* `pending` - Credit transaction pending
-* `failed` - Credit transaction failed
-* `postPaid` - Post-paid credit transaction
+* `approved` - 额度交易已批准
+* `pending` - 额度交易待处理
+* `failed` - 额度交易失败
+* `postPaid` - 后付费额度交易
 
 Default: null.
 
 #### `category`
-Type: String  
-Required: No
+类型：String  
+必填：否
 
-The category of the credit with possible values:
+额度的类别，可能的值为：
 
-* `purchase` - Credit purchase transaction
-* `usage` - Credit usage transaction
+* `purchase` - 额度购买交易
+* `usage` - 额度使用交易
 
 Default: usage.
 
 #### `client`
-Type: string (reference id)  
-Required: No
+类型：string（引用 ID）  
+必填：否
 
-Reference to the Client model, linking credits to a specific client account. Default: null.
+对 Client 模型的引用，将额度关联到特定的客户端账户。默认值：null。
 
 #### `superAdmin`
-Type: string (reference id)  
-Required: No
+类型：string（引用 ID）  
+必填：否
 
-Reference to the SuperAdmin model for administrative oversight. Default: null.
+对 SuperAdmin 模型的引用，用于管理监督。默认值：null。
 
 #### `description`
-Type: String  
-Required: No
+类型：String  
+必填：否
 
-Description of the credit transaction.
+额度交易的描述。
 
 #### `transactionId`
-Type: String  
-Required: No
+类型：String  
+必填：否
 
-Unique identifier for the credit transaction.
+额度交易的唯一标识符。
 
 #### `paymentMethod`
-Type: String  
-Required: No
+类型：String  
+必填：否
 
-Payment method used for credit purchase (e.g., "credit_card", "bank_transfer").
+购买额度所用的付款方式（例如 "credit_card"、"bank_transfer"）。
 
 #### `currency`
-Type: String  
-Required: No
+类型：String  
+必填：否
 
-Currency code for the transaction (e.g., "USD", "EUR").
+交易的货币代码（例如 "USD"、"EUR"）。
 
 #### `exchangeRate`
-Type: Number  
-Required: No
+类型：Number  
+必填：否
 
-Exchange rate applied to the transaction.
+交易适用的汇率。
 
 #### `createdAt`
-Type: Date  
-Required: Yes
+类型：Date  
+必填：是
 
-Timestamp when the credit record was created.
+额度记录的创建时间。
 
 #### `updatedAt`
-Type: Date  
-Required: Yes
+类型：Date  
+必填：是
 
-Timestamp when the credit record was last updated.
+额度记录的最后更新时间。
 
-### Example Object
+### 对象示例
 ```json
 {
   "_id": "credit_123456789",

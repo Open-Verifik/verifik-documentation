@@ -144,4 +144,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/fasecolda/values-by-code
 ```
 
-- Query params: `codeFasecolda`
+- Parâmetros de consulta: `codeFasecolda`

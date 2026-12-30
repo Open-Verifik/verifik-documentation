@@ -144,7 +144,7 @@ L'envoi d'un e-mail enregistre `emailDelivery` sur le document `SmartReport` et 
 - **Webhooks** : Émet automatiquement `smart_batch_report_sent` lorsque l'envoi réussit ou `smart_batch_report_delivery_failed` lorsqu'il échoue, et enregistre `emailDelivery` sur le `SmartReport`. Consultez [Webhooks SmartReports](/verifik-fr/resources/smart-reports-webhooks).
 - **Équivalent MCP** : Les agents IA peuvent envoyer des rapports par e-mail via l'outil MCP `smart_report_send_email`. Consultez [MCP et Agents IA](/verifik-fr/smart-reports/mcp-and-ai-agents).
 
-### Notes
+### Remarques
 
 - Vérifiez toujours `success` dans le corps `200 OK`, car les erreurs de transport d'e-mail renvoient `success: false` avec `messageId: null` et `error` plutôt qu'un code de statut différent de 200.
 - Si vous souhaitez exécuter les étapes de vérification, générer les PDF et envoyer l'e-mail en un seul appel, utilisez [Exécuter un Smart Report](/verifik-fr/smart-reports/run-a-smart-report).
@@ -166,5 +166,5 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/smart-reports/{id}/send-email
 ```
 
-- Path params: `id`
-- Body params: `recipients`, `subject`, `language`, `rowIndex`, `sendAll`, `engine`, `printHtml`, `pdfBase64`, `pdfFiles`
+- Paramètres de chemin : `id`
+- Paramètres du corps : `recipients`, `subject`, `language`, `rowIndex`, `sendAll`, `engine`, `printHtml`, `pdfBase64`, `pdfFiles`

@@ -1,16 +1,16 @@
-# Update a Person
+# 更新人员
 
-> Update an existing person record in the facial recognition system
+> 更新人脸识别系统中现有的人员记录
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/persons/update-a-person/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/face-recognition/persons/{id}`
 
-Partially update an existing enrolled person by MongoDB _id. Send only the fields you want to change; sending images replaces the entire enrolled face set.
+通过 MongoDB _id 对现有已注册人员进行部分更新。只需发送您要更改的字段；发送 images 会替换整组已注册的人脸。
 
-- Partial updates supported
-- images[] replaces enrolled poses
+- 支持部分更新
+- images[] 会替换已注册的姿态
 
 ### Headers
 
@@ -23,19 +23,19 @@ Partially update an existing enrolled person by MongoDB _id. Send only the field
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Person MongoDB `_id`. Example: `person_123456789`. |
+| `id` | `string` | Yes | — | 人员的 MongoDB `_id`。 Example: `person_123456789`. |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `name` | `string` | No | — | Full name (digits may be stripped server-side). Example: `John Doe Updated`. |
-| `images` | `string[]` | No | — | 1–3 raw base64 face images. **Replaces** every enrolled face with this set (does not append). |
-| `gender` | `string` | No | — | Gender code (`M` or `F`). Values: `M`, `F`. |
-| `date_of_birth` | `string` | No | — | ISO 8601 date (`YYYY-MM-DD`). Example: `1990-01-15`. |
-| `nationality` | `string` | No | — | Nationality or country code. Example: `US`. |
-| `collections` | `string[]` | No | — | Collection IDs to associate with the person. |
-| `notes` | `string` | No | — | Free-form notes. Example: `Updated VIP customer`. |
+| `name` | `string` | No | — | 全名（服务器端可能会去除数字）。 Example: `John Doe Updated`. |
+| `images` | `string[]` | No | — | 1–3 张原始 base64 人脸图像。会用这组图像**替换**所有已注册的人脸（而非追加）。 |
+| `gender` | `string` | No | — | 性别代码（`M` 或 `F`）。 Values: `M`, `F`. |
+| `date_of_birth` | `string` | No | — | ISO 8601 日期（`YYYY-MM-DD`）。 Example: `1990-01-15`. |
+| `nationality` | `string` | No | — | 国籍或国家/地区代码。 Example: `US`. |
+| `collections` | `string[]` | No | — | 要与该人员关联的集合 ID。 |
+| `notes` | `string` | No | — | 自由格式备注。 Example: `Updated VIP customer`. |
 
 ### Example Path Parameters
 
@@ -59,7 +59,7 @@ Partially update an existing enrolled person by MongoDB _id. Send only the field
 
 #### 200 OK
 
-Updated person object.
+更新后的人员对象。
 
 ```json
 {
@@ -115,18 +115,18 @@ Updated person object.
 }
 ```
 
-## Notes
+## 说明
 
-- Partial updates are supported: omit fields to leave them unchanged.
-- Sending `images` **replaces** all enrolled poses; include existing poses alongside new ones if you want to keep both.
+- 支持部分更新：省略的字段将保持不变。
+- 发送 `images` 会**替换**所有已注册的姿态图像；如果想同时保留，请将现有图像与新图像一并发送。
 
-Plaintext Markdown Reference
+纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 PUT https://api.verifik.co/v2/face-recognition/persons/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Optional body: `name`, `images`, `gender`, `date_of_birth`, `nationality`, `collections`, `notes`.
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 路径参数：`id`（必填）。可选请求体：`name`、`images`、`gender`、`date_of_birth`、`nationality`、`collections`、`notes`。

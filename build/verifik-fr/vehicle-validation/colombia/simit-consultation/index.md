@@ -125,7 +125,7 @@ Service de données complètes SIMIT
 
 Le service Consultation SIMIT donne accès à des informations complètes sur les infractions routières des véhicules et des conducteurs en Colombie.
 
-### Notes
+### Remarques
 
 - Ce service complet fournit l'ensemble des données SIMIT pour une personne : amendes, cours et accords de paiement.
 - « Multas » contient les détails des infractions routières avec codes et descriptions.
@@ -141,4 +141,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/simit/consultar
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

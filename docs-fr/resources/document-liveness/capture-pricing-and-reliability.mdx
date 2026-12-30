@@ -1,8 +1,8 @@
 ---
 id: capture-pricing-and-reliability
-title: Capture Guidelines, Pricing, Sandbox & Reliability
-description: Image input rules, capture UX best practices, advisory quality warnings, per-plan pricing, Sandbox Mode testing, 25s fail-fast guarantees, and data retention for Document Liveness.
-slug: /resources/document-liveness/capture-pricing-and-reliability
+title: "Consignes de capture, tarifs, sandbox et fiabilité"
+sidebar_label: "Consignes de capture, tarifs, sandbox et fiabilité"
+description: "Règles sur les images, bonnes pratiques de capture, avertissements de qualité, tarifs par plan, tests en mode sandbox, garantie d'échec rapide en 25 s et conservation des données pour la Vivacité des documents."
 keywords:
   - document liveness pricing
   - document liveness image requirements
@@ -11,119 +11,121 @@ keywords:
   - DOCUMENT_CROPPED
   - COLORLESS_DOCUMENT
   - document liveness timeout
+slug: /resources/document-liveness/capture-pricing-and-reliability
 ---
 
-# Capture Guidelines, Pricing, Sandbox & Reliability
+# Consignes de capture, tarifs, sandbox et fiabilité
 
-Everything your engineering, product, and compliance teams need to configure Document Liveness for high pass rates, predictable billing, and resilient production behavior.
+Tout ce dont vos équipes techniques, produit et conformité ont besoin pour configurer la Vivacité des documents et obtenir des taux de réussite élevés, une facturation prévisible et un comportement fiable en production.
 
 ---
 
-## 1. Image input requirements & preprocessing
+## 1. Exigences relatives aux images et prétraitement
 
-| Rule | Specification | Error on Violation |
+| Règle | Spécification | Erreur en cas de non-respect |
 | :--- | :--- | :--- |
-| **Input types** | Raw Base64 string, `data:image/...;base64,...` data URI, or allowlisted Verifik HTTPS URL (`cdn.verifik.co`, `storage.verifik.co`, Verifik DigitalOcean Spaces) | `400:invalid_image_url` (non-allowlisted / non-HTTPS URLs are rejected for SSRF protection) |
-| **Supported formats** | `JPEG`, `PNG`, `WebP`, `HEIC` / `HEIF` | `400:INVALID_IMAGE_FORMAT` |
-| **Maximum payload size** | **`8 MB`** raw decoded image bytes | `413:IMAGE_TOO_LARGE` |
-| **Resolution handling** | Images `<= 1536 px` on the longest edge are preserved untouched so fine moiré, halftone, and splice details are not blurred; larger photos are automatically downscaled to `<= 1536 px` | Handled automatically |
-| **URL download timeout** | Hard **10-second** cap covering connect, headers, and full response body (0 redirects) | `400:image_fetch_failed` |
+| **Types d'entrée** | Chaîne Base64 brute, URI de données `data:image/...;base64,...` ou URL HTTPS Verifik autorisée (`cdn.verifik.co`, `storage.verifik.co`, DigitalOcean Spaces de Verifik) | `400:invalid_image_url` (les URL non autorisées ou non HTTPS sont rejetées pour se protéger contre les attaques SSRF) |
+| **Formats pris en charge** | `JPEG`, `PNG`, `WebP`, `HEIC` / `HEIF` | `400:INVALID_IMAGE_FORMAT` |
+| **Taille maximale du payload** | **`8 MB`** d'octets d'image bruts décodés | `413:IMAGE_TOO_LARGE` |
+| **Gestion de la résolution** | Les images `<= 1536 px` sur le côté le plus long sont conservées telles quelles afin de ne pas flouter les fins détails de moiré, de trame et de raccord ; les photos plus grandes sont automatiquement réduites à `<= 1536 px` | Gérée automatiquement |
+| **Délai de téléchargement par URL** | Limite stricte de **10 secondes** couvrant la connexion, les en-têtes et le corps complet de la réponse (0 redirection) | `400:image_fetch_failed` |
 
-### Capture UX best practices
+### Bonnes pratiques d'expérience de capture
 
-High capture quality minimizes false rejects while keeping fraud catch rates high:
+Une capture de haute qualité limite les faux rejets tout en maintenant un taux élevé de détection de la fraude :
 
-- **Fill 65–85% of the frame** with the document on a flat, matte, contrasting surface (avoid white paper behind a white card).
-- **Keep all 4 corners inside the frame** — tightly cropped borders trigger `DOCUMENT_CROPPED` and hide edge-thickness cues needed for printed-copy detection.
-- **Use even, diffuse lighting** — avoid direct camera flash over the portrait or hologram area.
-- **Avoid messaging-app compression** — send original camera JPEGs directly rather than WhatsApp/Telegram recompressed copies, which blur micro-textures.
-- **Never instruct users to photograph a screenshot or PDF on a monitor** — screen-replay detection is explicitly calibrated to catch that.
+- **Remplissez 65 à 85 % du cadre** avec le document, posé sur une surface plane, mate et contrastée (évitez une feuille blanche derrière une carte blanche).
+- **Gardez les 4 coins dans le cadre** : un cadrage trop serré déclenche `DOCUMENT_CROPPED` et masque les indices d'épaisseur des bords nécessaires à la détection des copies imprimées.
+- **Utilisez un éclairage uniforme et diffus** : évitez le flash direct sur la zone du portrait ou de l'hologramme.
+- **Évitez la compression des messageries** — envoyez directement les JPEG d'origine de l'appareil photo plutôt que des copies recompressées par WhatsApp/Telegram, qui floutent les microtextures.
+- **Ne demandez jamais aux utilisateurs de photographier une capture d'écran ou un PDF affiché sur un moniteur** : la détection de relecture d'écran est justement calibrée pour repérer ce cas.
 
 ---
 
-## 2. Advisory quality warnings & ignore flags
+## 2. Avertissements de qualité indicatifs et options d'ignorance
 
-Alongside the four fraud checks, Document Liveness evaluates two capture-quality checks:
+Outre les quatre contrôles antifraude, la Vivacité des documents évalue deux critères de qualité de capture :
 
-| Warning Code | Meaning | Suppress Flag |
+| Code d'avertissement | Signification | Option de suppression |
 | :--- | :--- | :--- |
-| `DOCUMENT_CROPPED` | One or more corners/edges of the ID card appear cut off or tightly cropped | `ignoreDocumentCroppedValidation: true` |
-| `COLORLESS_DOCUMENT` | Image appears monochrome / grayscale (common on B&W photocopies or low-saturation scans) | `ignoreColourLessValidation: true` |
-| `FORENSIC_REPORT_UNAVAILABLE` | `includeForensicReport: true` was requested and the liveness decision succeeded, but the forensic report step soft-failed | N/A (informational) |
+| `DOCUMENT_CROPPED` | Un ou plusieurs coins ou bords de la pièce d'identité semblent coupés ou cadrés de trop près | `ignoreDocumentCroppedValidation: true` |
+| `COLORLESS_DOCUMENT` | L'image semble monochrome ou en niveaux de gris (fréquent avec les photocopies en noir et blanc ou les numérisations peu saturées) | `ignoreColourLessValidation: true` |
+| `FORENSIC_REPORT_UNAVAILABLE` | `includeForensicReport: true` a été demandé et la décision de vivacité a abouti, mais l'étape du rapport d'analyse forensique a échoué sans bloquer la requête | S. O. (à titre informatif) |
 
-:::info Warnings are advisory
-`DOCUMENT_CROPPED` and `COLORLESS_DOCUMENT` appear in `aggregateWarnings` and per-pipeline warning arrays, **and do not flip `isLive` to `false` by themselves**. Use them to trigger a gentle recapture prompt in your UI or flag edge cases for reviewers.
+:::info Les avertissements sont indicatifs
+`DOCUMENT_CROPPED` et `COLORLESS_DOCUMENT` apparaissent dans `aggregateWarnings` et dans les tableaux d'avertissements de chaque pipeline, **et ne font pas à eux seuls passer `isLive` à `false`**. Utilisez-les pour proposer discrètement une nouvelle capture dans votre interface ou signaler les cas limites aux réviseurs.
 :::
 
 ---
 
-## 3. Per-document & per-plan pricing
+## 3. Tarification par document et par plan
 
-Document Liveness has **one price per document**, which covers all four validation pipelines. Each pipeline you enable costs a quarter of that price (`chargesCount` = `1` to `4`). The price automatically adapts to your active Verifik Smart plan:
+La Vivacité des documents a **un prix unique par document**, qui couvre les quatre pipelines de validation. Chaque pipeline activé coûte un quart de ce prix (`chargesCount` = `1` à `4`). Le prix s'adapte automatiquement à votre plan Verifik Smart actif :
 
-| Plan | Price / Document | 1 Pipeline | 2 Pipelines | 3 Pipelines | All 4 Pipelines |
+| Forfait | Prix / document | 1 contrôle | 2 contrôles | 3 contrôles | Les 4 contrôles |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Pay-as-you-go (List)** | `$0.24` | `$0.06` | `$0.12` | `$0.18` | `$0.24` |
-| **SmartBasic** *(Monthly / Yearly)* | `$0.19` | `$0.0475` | `$0.095` | `$0.1425` | `$0.19` |
-| **SmartPlus** *(Monthly / Yearly)* | `$0.14` | `$0.035` | `$0.07` | `$0.105` | `$0.14` |
-| **SmartBusiness** *(Monthly / Yearly)* | `$0.09` | `$0.0225` | `$0.045` | `$0.0675` | `$0.09` |
-| **SmartEnterprise** *(Monthly / Yearly)* | `$0.04` | `$0.01` | `$0.02` | `$0.03` | `$0.04` |
+| **Paiement à l'usage (tarif public)** | `$0.24` | `$0.06` | `$0.12` | `$0.18` | `$0.24` |
+| **SmartBasic** *(mensuel / annuel)* | `$0.19` | `$0.0475` | `$0.095` | `$0.1425` | `$0.19` |
+| **SmartPlus** *(mensuel / annuel)* | `$0.14` | `$0.035` | `$0.07` | `$0.105` | `$0.14` |
+| **SmartBusiness** *(mensuel / annuel)* | `$0.09` | `$0.0225` | `$0.045` | `$0.0675` | `$0.09` |
+| **SmartEnterprise** *(mensuel / annuel)* | `$0.04` | `$0.01` | `$0.02` | `$0.03` | `$0.04` |
 
-### Billing rules
+### Règles de facturation
 
-- **`includeForensicReport: true` has no separate charge**: you pay for the pipelines you enable.
-- **Pre-flight balance check**: Before evaluation runs, the API verifies that your account credits (and Sub-Team budget cap, if applicable) cover the price of one full document, even when you enable fewer pipelines. You are only charged for the pipelines you enable. If insufficient, it rejects immediately with `409:insufficient_credits` (`$0` charged).
-- **Credits returned when the check can't run**: if Verifik can't query the main source (for example a `503` or the 25s timeout), or the request is rejected before it reaches the source (`400`, `409`, `413`, `422`), the credits are returned, so the call costs `$0`. Once the check has been requested from the source, the credits are charged.
-- **At least one pipeline required**: Calling the endpoint with all four `validate*` booleans set to `false` returns `409:At least one validation must be selected`.
-
----
-
-## 4. Sandbox Mode (zero-cost integration testing)
-
-When your account or token operates in **Sandbox Mode** (`sandboxMode` / `mode: "sandbox"`), `POST /v2/document-liveness` short-circuits deterministically:
-
-- **`$0.00` credit deduction** — no balance required and no credit ledger entry created.
-- **Zero database or object-storage writes** — no `DocumentLiveness` document persisted and no image uploaded.
-- **Full contract fidelity** — returns realistic `200 OK` scores, calibrations, `chargesCount`, `decisionConfidence`, `rawResponse.sandbox: true`, and a complete structured `forensicAnalysis` payload when `includeForensicReport: true` is passed.
-- Still validates required parameters (`image`, at least one `validate*` flag, and allowlisted URL format when an HTTP/HTTPS URL is provided) so your CI tests catch real integration bugs.
+- **`includeForensicReport: true` n'entraîne pas de frais distincts** : vous payez les pipelines que vous activez.
+- **Contrôle préalable du solde** : avant l'évaluation, l'API vérifie que les crédits de votre compte (et le plafond budgétaire de la sous-équipe, le cas échéant) couvrent le prix d'un document complet, même si vous activez moins de pipelines. Seuls les pipelines activés vous sont facturés. Si le solde est insuffisant, la requête est immédiatement rejetée avec `409:insufficient_credits` (`$0` débité).
+- **Crédits restitués lorsque le contrôle ne peut pas être exécuté** : si Verifik ne parvient pas à interroger la source principale (par exemple en cas de `503` ou de dépassement du délai de 25 s), ou si la requête est rejetée avant d'atteindre la source (`400`, `409`, `413`, `422`), les crédits sont restitués et l'appel coûte donc `$0`. Une fois le contrôle demandé à la source, les crédits sont débités.
+- **Au moins un pipeline est requis** : appeler l'endpoint avec les quatre booléens `validate*` à `false` renvoie `409:At least one validation must be selected`.
 
 ---
 
-## 5. Latency, fail-fast bounds & retry strategy
+## 4. Mode sandbox (tests d'intégration sans frais)
 
-Document Liveness enforces strict wall-clock bounds so a degraded upstream never stalls your checkout or onboarding screen:
+Lorsque votre compte ou votre jeton fonctionne en **mode sandbox** (`sandboxMode` / `mode: "sandbox"`), `POST /v2/document-liveness` renvoie directement une réponse déterministe :
 
-| Metric / Bound | Value | Behavior |
+- **`$0.00` de crédits débités** : aucun solde requis et aucune écriture créée dans le registre des crédits.
+- **Aucune écriture en base de données ni dans le stockage d'objets** : aucun document `DocumentLiveness` enregistré et aucune image téléversée.
+- **Contrat d'API entièrement respecté** : renvoie des scores `200 OK` réalistes, les calibrages, `chargesCount`, `decisionConfidence`, `rawResponse.sandbox: true` et une charge utile `forensicAnalysis` structurée complète lorsque `includeForensicReport: true` est transmis.
+- Valide toujours les paramètres requis (`image`, au moins un indicateur `validate*` et le format d'URL autorisé lorsqu'une URL HTTP/HTTPS est fournie), afin que vos tests CI détectent les vrais bugs d'intégration.
+
+---
+
+## 5. Latence, limites d'échec rapide et stratégie de nouvelle tentative
+
+La Vivacité des documents applique des limites de temps réelles strictes, afin qu'un service en amont dégradé ne bloque jamais votre écran de paiement ou d'onboarding :
+
+| Mesure / limite | Valeur | Comportement |
 | :--- | :--- | :--- |
-| **Typical latency (decision only)** | `~0.5–1.5 s` | All enabled pipelines evaluated in one request |
-| **Typical latency (with forensic report)** | `~5.0–6.5 s` | Decision call followed by structured forensic analysis |
-| **Image URL fetch cap** | `10 s` hard abort | Covers connect, headers, and slow-drip response bodies |
-| **End-to-end check deadline** | `25 s` hard ceiling | Stays well below edge proxy timeouts; fails cleanly with `503:document_liveness_unavailable` |
-| **Client disconnect protection** | Immediate abort | If your client closes the HTTP connection before completion, persistence and credit deduction are skipped |
+| **Latence habituelle (décision seule)** | `~0.5–1.5 s` | Tous les pipelines activés sont évalués en une seule requête |
+| **Latence habituelle (avec rapport forensique)** | `~5.0–6.5 s` | Appel de décision suivi d'une analyse forensique structurée |
+| **Limite de récupération de l'URL d'image** | Interruption ferme à `10 s` | Couvre la connexion, les en-têtes et les corps de réponse transmis au compte-gouttes |
+| **Délai maximal du contrôle de bout en bout** | Plafond strict de `25 s` | Reste bien en deçà des délais d'expiration des proxys périphériques ; échoue proprement avec `503:document_liveness_unavailable` |
+| **Protection en cas de déconnexion du client** | Interruption immédiate | Si votre client ferme la connexion HTTP avant la fin, l'enregistrement et le débit de crédits n'ont pas lieu |
 
-### Recommended client retry policy
+### Politique de nouvelle tentative recommandée côté client
 
-- **Retry** on `503` (`document_liveness_unavailable`) with jittered exponential backoff (e.g., 1–2 retries after 1s / 3s). Because failed calls are never billed, retrying `503` is safe from double-charging.
-- **Do not retry** on `400`, `401`, `403`, `409`, `413`, or `422` — fix the input, image size, token, or credit balance first.
-- Set your HTTP client timeout to at least **`15 s`** for standard checks and **`30 s`** when `includeForensicReport: true`.
-
----
-
-## 6. Privacy, data retention & image storage
-
-- **`saveImage: false` (default)**: The document image is analyzed in memory only and is **never uploaded** to object storage.
-- **`saveImage: true`**: The image is uploaded to private object storage **only after evaluation succeeds** (preventing orphaned PII on errors), governed by your account's [Data Retention](/smartenroll/data-retention) policy.
-- **Private presigned URLs**: Stored `imageUrl` values are served as time-limited presigned URLs on `GET /v2/document-liveness` and `GET /v2/document-liveness/{id}`.
-- **Right to erasure**: Calling [`DELETE /v2/document-liveness/{id}`](/resources/delete-a-document-liveness) deletes both the database record and its stored image object from storage.
-- **Tenant & RBAC isolation**: Records are strictly scoped to the owning client (or active flow `appRegistration`). Staff members require the `document-liveness` / SmartEnroll / SmartCheck permission to execute checks.
+- **Réessayez** en cas de `503` (`document_liveness_unavailable`) avec un délai exponentiel et une variation aléatoire (par ex. 1 à 2 tentatives après 1 s / 3 s). Les appels en échec n'étant jamais facturés, réessayer après un `503` ne risque pas d'entraîner une double facturation.
+- **Ne réessayez pas** en cas de `400`, `401`, `403`, `409`, `413` ou `422` : corrigez d'abord les données envoyées, la taille de l'image, le jeton ou le solde de crédits.
+- Réglez le délai d'expiration de votre client HTTP sur au moins **`15 s`** pour les contrôles standard et **`30 s`** avec `includeForensicReport: true`.
 
 ---
 
-## 7. Using Document Liveness with AI Agents (MCP)
+## 6. Confidentialité, conservation des données et stockage des images
 
-Verifik's public MCP server (`https://mcp.verifik.co/mcp` or `npx -y @verifik/mcp`) exposes `document-liveness` with full schema validation and account-scoped pricing metadata:
+- **`saveImage: false` (par défaut)** : l'image du document est analysée uniquement en mémoire et n'est **jamais téléversée** vers le stockage d'objets.
+- **`saveImage: true`** : l'image est téléversée vers un stockage d'objets privé **uniquement après la réussite de l'évaluation** (ce qui évite de laisser des données personnelles orphelines en cas d'erreur), selon la politique de [conservation des données](/verifik-fr/smartenroll/data-retention) de votre compte.
+- **URL présignées privées** : les valeurs `imageUrl` stockées sont fournies sous forme d'URL présignées à durée limitée par `GET /v2/document-liveness` et `GET /v2/document-liveness/{id}`.
+- **Droit à l'effacement** : appeler [`DELETE /v2/document-liveness/{id}`](/verifik-fr/resources/delete-a-document-liveness) supprime à la fois l'enregistrement en base de données et l'image stockée.
+- **Isolation par client et par rôle (RBAC)** : les enregistrements sont strictement limités au client propriétaire (ou à l'`appRegistration` du flux actif). Les membres du personnel doivent disposer de l'autorisation `document-liveness` / SmartEnroll / SmartCheck pour exécuter des contrôles.
 
-1. Call `verifik_get_feature` with `code: "document-liveness"` (free) to inspect the live input schema and your plan's exact credit price per document.
-2. Confirm credit approval before invoking `POST /v2/document-liveness` with your base64 image or allowlisted URL.
+---
 
-See the [AI & MCP setup guide](/ai/mcp) to connect Cursor, Claude, or VS Code.
+## 7. Utiliser la Vivacité des documents avec des agents IA (MCP)
+
+Le serveur MCP hébergé de Verifik (`https://mcp.verifik.co/mcp`, avec authentification OAuth 2.1 ou Bearer) et le paquet local (`npx -y @verifik/mcp`) proposent des outils dédiés à la Vivacité des documents, avec validation complète du schéma et tarifs propres au compte :
+
+- **`verifik_document_liveness`** : exécute la Vivacité des documents avec le `screenReplayCalibration` canonique, des calibrages par pipeline (`printedCopyCalibration`, `portraitSubstitutionCalibration`, `digitalManipulationCalibration`), des indicateurs de qualité (`ignoreDocumentCroppedValidation`, `ignoreColourLessValidation`), `saveImage`, `includeForensicReport` en option et `documentValidationId` pour relancer le contrôle sur un enregistrement SmartScan existant.
+- **`verifik_list_document_liveness`**, **`verifik_get_document_liveness`** et **`verifik_delete_document_liveness`** : listez l'historique des contrôles, examinez les scores détaillés et l'analyse forensique, ou supprimez définitivement un enregistrement (`confirm: true`).
+- Appelez d'abord gratuitement `verifik_account_status` et `verifik_get_feature` (`code: "document-liveness"`) pour confirmer le prix par document de votre plan actif et obtenir une approbation humaine avant d'exécuter des appels réels.
+
+Consultez le [guide de configuration IA et MCP](/verifik-fr/ai/mcp) pour connecter Antigravity, Cursor, Claude Code, VS Code ou Zed.

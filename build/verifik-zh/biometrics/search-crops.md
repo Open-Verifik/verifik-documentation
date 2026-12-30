@@ -1,13 +1,16 @@
-# Face Search 1:N (Crops)
+# 人脸搜索 1:N（裁剪图）
 
-> 1:N search optimized for small face crops (e.g. max ~120×120)
+> 针对小尺寸人脸裁剪图优化的 1:N 搜索（例如最大 ~120×120）
 > Canonical docs: https://docs.verifik.co/verifik-zh/biometrics/search-crops/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/face-recognition/search/crops`
 
-Performs 1:N face search using cropped face images instead of full frames. Use this when you only have tight face crops (for example after detection or from a low-resolution pipeline). Validation requires a higher minimum score than the standard Face Search endpoint (min_score 0.5–1 here vs 0.2–1 on /search).
+专门针对检测流水线或低分辨率摄像头生成的紧凑人脸裁剪图（约 120×120）调优的 1:N 人脸识别。支持 Base64 裁剪图或 HTTPS 图像 URL。
+
+- 针对紧凑人脸裁剪图调优（~120×120）
+- 接受 Base64 或 HTTPS URL
 
 ### Headers
 
@@ -20,11 +23,11 @@ Performs 1:N face search using cropped face images instead of full frames. Use t
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `images` | `string[]` | Yes | — | Base64 face crops and/or HTTPS image URLs (same subject; small crops work best). |
-| `collectionid` | `string` | No | — | Restrict search to this collection. |
-| `maxresults` | `number` | No | `10` | Maximum results to return. Default 10, up to 100. |
-| `minscore` | `number` | Yes | — | Match threshold 0.5–1. |
-| `searchmode` | `string` | Yes | — | One of FAST or ACCURATE. |
+| `images` | `string[]` | Yes | — | 同一人的 Base64 人脸裁剪图和/或 HTTPS 图像 URL。 |
+| `min_score` | `number` | Yes | — | 匹配阈值（`0.5`–`1.0`）。 Example: `0.7`. |
+| `search_mode` | `string` | Yes | — | 搜索引擎模式（`FAST` 或 `ACCURATE`）。 Values: `FAST`, `ACCURATE`. |
+| `collection_id` | `string` | No | — | 可选的集合 UUID `code`。 Example: `<collection_uuid_code>`. |
+| `max_results` | `number` | No | `10` | 返回的最大结果数（最多 `100`）。 |
 
 ### Example Request Body
 
@@ -33,7 +36,7 @@ Performs 1:N face search using cropped face images instead of full frames. Use t
   "images": [
     "<base64-small>"
   ],
-  "collection_id": "<collection_id>",
+  "collection_id": "<collection_uuid_code>",
   "min_score": 0.7,
   "search_mode": "FAST",
   "max_results": 10
@@ -42,7 +45,9 @@ Performs 1:N face search using cropped face images instead of full frames. Use t
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+与人脸裁剪图匹配的候选人员排名列表。
 
 ```json
 {
@@ -67,25 +72,7 @@ Performs 1:N face search using cropped face images instead of full frames. Use t
 }
 ```
 
-#### 401
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-#### 403
-
-```json
-{
-  "message": "token_expired",
-  "code": "FORBIDDEN"
-}
-```
-
-#### 409
+#### 409 MissingParameter
 
 ```json
 {
@@ -94,42 +81,31 @@ Performs 1:N face search using cropped face images instead of full frames. Use t
 }
 ```
 
-#### 500
+#### 401 Unauthorized
 
 ```json
 {
-  "message": "internal_error",
-  "code": "ERROR"
+  "message": "Authentication required",
+  "code": "UNAUTHORIZED"
 }
 ```
 
-### Image requirements
+## 相关文档
 
-Results are ranked by descending similarity score, and only entries above `min_score` are returned. Recall depends on the quality of each crop: a face that is small, heavily rotated or occluded will match poorly even against a good enrolment.
-
-See [Face Image Requirements](/biometrics/face-image-requirements) for the capture rules and threshold reference shared by the search, liveness and comparison endpoints.
-
-### Notes
-
-- Prefer **tight face crops**; this path is tuned for small regions (often around **120×120** or similar). Very large full-frame images are a better fit for [`/v2/face-recognition/search`](/biometrics/search).
-- Each string in `images` may be raw base64 or an **HTTPS URL** to an image; URLs are fetched and converted server-side.
-- Use `ACCURATE` when you need higher precision; use `FAST` for lower latency.
-
-### Related documentation
-
-1. **[Face Search (1:N)](/biometrics/search)** — Standard gallery search with full face images; `min_score` allows **0.2–1**.
-2. **[Face Search 1:N (Live)](/biometrics/search-live-face)** — Liveness on the probe image, then 1:N search.
-3. **[Face Search 1:N (Active User)](/biometrics/search-active-user)** — 1:N search for active-session flows without liveness on the probe.
-4. **[Verify Face (1:1)](/biometrics/verify-face)** — Match crops or images against a **known** enrolled person id.
-5. **[Face Detection](/verifik-biometrics-apis/liveness/face-detection)** — Detect faces in an image to obtain crops before calling search.
-6. **[List all persons](/resources/list-all-persons)** — Inspect enrolled persons and metadata for your client.
+1. **[人脸搜索（1:N）](/verifik-zh/biometrics/search)** — 使用完整人脸图像的标准图库搜索（`min_score` `0.2`–`1`）。
+2. **[人脸搜索 1:N（实时）](/verifik-zh/biometrics/search-live-face)** — 先对探测图像进行活体检测，再执行 1:N 搜索。
+3. **[人脸搜索 1:N（活跃用户）](/verifik-zh/biometrics/search-active-user)** — 面向活跃会话流程的无活体检测 1:N 搜索。
+4. **[人脸验证（1:1）](/verifik-zh/biometrics/verify-face)** — 将裁剪图或图像与已注册的人员 ID 进行匹配。
+5. **[人脸检测](/verifik-zh/biometrics/face-validation)** — 在调用搜索之前检测图像中的人脸。
+6. **[列出所有人员](/verifik-zh/resources/list-all-persons)** — 查看您客户账户下已注册的人员和元数据。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 POST https://api.verifik.co/v2/face-recognition/search/crops
 ```
 
-- Body params: `images`, `collectionid`, `maxresults`, `minscore`, `searchmode`
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必填请求体：`images`、`min_score`（`0.5`–`1.0`）、`search_mode`。可选：`collection_id`、`max_results`。

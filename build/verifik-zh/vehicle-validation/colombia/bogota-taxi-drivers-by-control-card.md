@@ -110,4 +110,4 @@
 GET https://api.verifik.co/v2/co/bogota/taxi-drivers/card/{controlCardNumber}
 ```
 
-- Path params: `controlCardNumber`
+- 路径参数：`controlCardNumber`

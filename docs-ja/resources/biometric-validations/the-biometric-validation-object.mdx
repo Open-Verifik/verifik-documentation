@@ -1,169 +1,170 @@
 ---
 id: the-biometric-validation-object
-title: The Biometric Validation Object
-description: The Biometric Validation object represents the process of verifying user identities through biometric data
+title: "Biometric Validation オブジェクト"
+sidebar_label: "生体認証の検証オブジェクト"
+description: "Biometric Validation オブジェクトは、生体データを用いてユーザーの本人確認を行うプロセスを表します"
 slug: /resources/the-biometric-validation-object
 ---
 
-### Overview
+### 概要
 
-The Biometric Validation object represents the process of verifying user identities through biometric data within your Verifik projects. This object contains all the information needed to track and manage biometric verification requests, including facial recognition and liveness detection.
+Biometric Validation オブジェクトは、Verifik プロジェクト内で生体データを用いてユーザーの本人確認を行うプロセスを表します。顔認識やライブネス検知を含む生体認証リクエストの追跡・管理に必要な情報がすべて含まれています。
 
-### Attributes
+### 属性
 
 #### `client`
-Type: string (reference id)  
+型: string（参照 ID）  
 Required: Read-Only
 
-The client account that owns this biometric validation. This is automatically set based on your authentication token.
+この生体認証検証を所有するクライアントアカウント。認証トークンに基づいて自動的に設定されます。
 
 #### `project`
-Type: string (reference id)  
-Required: No
+型: string（参照 ID）  
+必須: いいえ
 
-The project where this biometric validation is being performed. This is the `_id` generated when creating a project.
+この生体認証検証が実行されるプロジェクト。プロジェクトの作成時に生成される `_id` です。
 
 #### `projectFlow`
-Type: string (reference id)  
-Required: Yes
+型: string（参照 ID）  
+必須: はい
 
-The project flow where this biometric validation is being performed. This is the `_id` generated when creating a project flow.
+この生体認証検証が実行されるプロジェクトフロー。プロジェクトフローの作成時に生成される `_id` です。
 
 #### `livenessSession`
-Type: string (reference id)  
-Required: No
+型: string（参照 ID）  
+必須: いいえ
 
-The liveness detection session associated with this biometric validation. This tracks the user's liveness verification process.
+この生体認証検証に関連付けられたライブネス検知セッション。ユーザーのライブネス検証プロセスを追跡します。
 
 #### `appRegistration`
-Type: string (reference id)  
-Required: No
+型: string（参照 ID）  
+必須: いいえ
 
-The app registration record linked to this biometric validation. This connects the validation to a specific user registration process.
+この生体認証検証に紐付けられたアプリ登録レコード。検証を特定のユーザー登録プロセスと結び付けます。
 
 #### `status`
-Type: String  
-Required: Yes
+型: String  
+必須: はい
 
-The current status of the biometric validation process. Can be:
+生体認証検証プロセスの現在のステータス。次のいずれかです。
 
-* `"new"` - Validation request created but not yet processed (default)
-* `"pending"` - Validation is in progress
-* `"completed"` - Biometric validation completed successfully
-* `"failed"` - Biometric validation failed
-* `"expired"` - Validation session has expired
+* `"new"` - 検証リクエストは作成済みで未処理（デフォルト）
+* `"pending"` - 検証が進行中
+* `"completed"` - 生体認証が正常に完了
+* `"failed"` - 生体認証に失敗
+* `"expired"` - 検証セッションの有効期限切れ
 
 #### `identifier`
-Type: String  
-Required: Yes
+型: String  
+必須: はい
 
-A unique identifier for the user or session (e.g., email, phone, or custom ID).
+ユーザーまたはセッションの一意の識別子（例: メールアドレス、電話番号、カスタム ID）。
 
 #### `type`
-Type: String  
-Required: Yes
+型: String  
+必須: はい
 
-The type of biometric validation being performed:
+実行される生体認証検証の種類:
 
-* `"validation"` - General biometric identity validation
-* `"login"` - Biometric verification during user authentication
-* `"onboarding"` - Biometric verification during user registration
+* `"validation"` - 一般的な生体による本人確認
+* `"login"` - ユーザー認証時の生体認証
+* `"onboarding"` - ユーザー登録時の生体認証
 
 #### `expiresAt`
-Type: Date  
-Required: No
+型: Date  
+必須: いいえ
 
-The expiration date and time for the validation session.
+検証セッションの有効期限の日時。
 
 #### `redirectUrl`
-Type: String  
-Required: No
+型: String  
+必須: いいえ
 
-URL to redirect to after successful validation.
+検証成功後のリダイレクト先 URL。
 
 #### `webhookUrl`
-Type: String  
-Required: No
+型: String  
+必須: いいえ
 
-Webhook URL for validation status notifications.
+検証ステータス通知用の Webhook URL。
 
 #### `requires2FA`
 Type: Boolean  
-Required: No
+必須: いいえ
 
-Flag indicating if two-factor authentication is required.
+二要素認証が必要かどうかを示すフラグ。
 
 #### `ipAddress`
-Type: String  
-Required: No
+型: String  
+必須: いいえ
 
-IP address of the user performing the validation.
+検証を行うユーザーの IP アドレス。
 
 #### `sendViaEmail`
 Type: Boolean  
-Required: No
+必須: いいえ
 
-Flag to send validation link via email.
+検証リンクをメールで送信するためのフラグ。
 
 #### `email`
-Type: String  
-Required: No
+型: String  
+必須: いいえ
 
-Email address to send validation link to (required if sendViaEmail is true).
+検証リンクの送信先メールアドレス（sendViaEmail が true の場合は必須）。
 
 #### `language`
-Type: String  
-Required: No
+型: String  
+必須: いいえ
 
-Language for email templates (en/es). Defaults to "en".
+メールテンプレートの言語（en/es）。デフォルトは "en" です。
 
 #### `biometricData`
 Type: Object  
-Required: No
+必須: いいえ
 
-Contains the biometric data and verification results:
+生体データと検証結果が含まれます。
 
-* `faceImage` - Base64 encoded face image
-* `template` - Biometric template data
-* `quality` - Image quality score
-* `livenessScore` - Liveness detection score
+* `faceImage` - Base64 でエンコードした顔画像
+* `template` - 生体テンプレートデータ
+* `quality` - 画像品質スコア
+* `livenessScore` - ライブネス検出スコア
 
 #### `verificationResults`
 Type: Object  
-Required: No
+必須: いいえ
 
-Contains the verification results:
+検証結果が含まれます。
 
-* `livenessDetection` - Liveness detection result
-* `identityMatch` - Identity matching result
-* `qualityScore` - Overall quality score
-* `antiSpoofing` - Anti-spoofing detection result
+* `livenessDetection` - ライブネス検出の結果
+* `identityMatch` - 本人照合の結果
+* `qualityScore` - 総合品質スコア
+* `antiSpoofing` - なりすまし検知の結果
 
 #### `riskScore`
-Type: Number  
-Required: No
+型: Number  
+必須: いいえ
 
-Risk assessment score for the validation.
+検証のリスク評価スコア。
 
 #### `createdAt`
-Type: Date  
-Required: Yes
+型: Date  
+必須: はい
 
-Timestamp when the biometric validation was created.
+生体認証検証の作成日時。
 
 #### `updatedAt`
-Type: Date  
-Required: Yes
+型: Date  
+必須: はい
 
-Timestamp when the biometric validation was last updated.
+生体認証検証の最終更新日時。
 
 #### `completedAt`
-Type: Date  
-Required: No
+型: Date  
+必須: いいえ
 
-Timestamp when the biometric validation was completed successfully.
+生体認証検証が正常に完了した日時。
 
-### Example Object
+### オブジェクトの例
 
 ```json
 {

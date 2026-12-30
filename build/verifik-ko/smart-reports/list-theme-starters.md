@@ -130,4 +130,4 @@ Verifik의 기본 제공 테마 적용 스타터 템플릿을 조회하며, 선�
 GET https://api.verifik.co/v2/smart-report-templates/theme-starters
 ```
 
-- Query params: `theme`
+- 쿼리 매개변수: `theme`

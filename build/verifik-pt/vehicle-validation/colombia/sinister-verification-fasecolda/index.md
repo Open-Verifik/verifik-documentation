@@ -88,11 +88,11 @@ We built this integration for businesses that need a fast, secure, and automated
 
 ## O que esta API valida?
 
-Our API connects directly with official Fasecolda records to validate:
+Nossa API se conecta diretamente aos registros oficiais da Fasecolda para validar:
 
--   **Vehicle License Plate**: Supports Colombian vehicle license plates.
+-   **Placa do veículo**: aceita placas de veículos colombianas.
 -   **Insurance Claims History**: Returns comprehensive information about registered insurance claims associated with the vehicle.
--   **Claim Details**: Provides claim ID, accident date, and protection type for each claim.
+-   **Detalhes do sinistro**: fornece o ID do sinistro, a data do acidente e o tipo de proteção de cada sinistro.
 
 By verifying these details, you can assess a vehicle's insurance history and potential risks, significantly helping with vehicle valuation and risk assessment.
 
@@ -100,45 +100,45 @@ By verifying these details, you can assess a vehicle's insurance history and pot
 
 ### Notas
 
-- "Sinister" in the API endpoint refers to insurance claims or accidents in Colombian insurance terminology.
-- "Pérdida Menor Cuantía" indicates minor loss claims.
+- "Sinister" no endpoint da API refere-se a sinistros ou acidentes na terminologia de seguros da Colômbia.
+- "Pérdida Menor Cuantía" indica sinistros de pequeno valor.
 - This service is essential for assessing a vehicle's insurance history and potential risks.
-- Each claim record includes a unique ID, accident date, and protection type.
+- Cada registro de sinistro inclui um ID único, a data do acidente e o tipo de proteção.
 
-### More information
+### Mais informações
 
-The sections below are general product documentation (not part of the API contract).
+As seções abaixo são documentação geral do produto (não fazem parte do contrato da API).
 
 ---
 
 ## Casos de uso comuns
 
--   **Vehicle Purchasing**: Verify insurance claim history before purchasing a used vehicle.
--   **Insurance Underwriting**: Assess vehicle risk and insurance history for policy underwriting.
--   **Fleet Management**: Check insurance claims for vehicles in your fleet.
--   **Vehicle Valuation**: Use claim history to assess vehicle condition and value.
+-   **Compra de veículos**: verifique o histórico de sinistros antes de comprar um veículo usado.
+-   **Subscrição de seguros**: avalie o risco do veículo e o histórico de seguro para a subscrição de apólices.
+-   **Gestão de frotas**: consulte os sinistros dos veículos da sua frota.
+-   **Avaliação de veículos**: use o histórico de sinistros para avaliar o estado e o valor do veículo.
 
 ## Fontes oficiais e confiabilidade
 
-We connect directly with official Fasecolda sources to ensure you receive verified, up-to-the-minute information.
-Every query is handled with strict adherence to security and regulatory standards.
+Conectamos diretamente às fontes oficiais da Fasecolda para garantir que você receba informações verificadas e atualizadas.
+Cada consulta é tratada com estrita observância dos padrões de segurança e regulatórios.
 
 ## Benefícios principais
 
 -   **Risk Assessment**: Access complete insurance claim history to assess vehicle risk.
--   **Instant Results**: Process verifications in seconds, perfect for real-time vehicle checks.
--   **Trusted Data**: Rely on data sourced directly from official Fasecolda records.
--   **Easy Integration**: Connect easily via our REST API or use our compatible SDKs.
+-   **Resultados instantâneos**: processe verificações em segundos, ideal para consultas de veículos em tempo real.
+-   **Dados confiáveis**: conte com dados obtidos diretamente dos registros oficiais da Fasecolda.
+-   **Integração fácil**: conecte-se facilmente pela nossa API REST ou use nossos SDKs compatíveis.
 
 ## Conformidade e segurança
 
-We prioritize the safety of your data. Verifik uses advanced encryption (HTTPS/TLS 1.3) and strict privacy management standards to ensure confidentiality.
-Our service is monitored 24/7 for availability and offers role-based access controls to keep your team's access secure.
+Priorizamos a segurança dos seus dados. A Verifik usa criptografia avançada (HTTPS/TLS 1.3) e padrões rigorosos de gestão de privacidade para garantir a confidencialidade.
+Nosso serviço é monitorado 24 horas por dia, 7 dias por semana, e oferece controle de acesso por função para manter seguro o acesso da sua equipe.
 
 ## Sobre a Verifik
 
-Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
-Our APIs automate KYC, KYB, AML, vehicle validation, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, and beyond.
+A Verifik é uma plataforma líder em verificação de identidade, conformidade e prevenção de fraudes na América Latina.
+Nossas APIs automatizam processos de KYC, KYB, AML, validação de veículos e validação biométrica, conectando empresas a fontes oficiais de dados na Colômbia, México, Peru, Chile, Uruguai, Argentina, Brasil e outros países.
 
 Referência Markdown em texto simples
 
@@ -148,4 +148,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/fasecolda/sinister
 ```
 
-- Query params: `plate`
+- Parâmetros de consulta: `plate`

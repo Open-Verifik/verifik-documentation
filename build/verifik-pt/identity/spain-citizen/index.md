@@ -154,4 +154,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/es/cedula
 ```
 
-- Query params: `documentType`, `documentNumber`, `expirationDate`, `supportNumber`
+- Parâmetros de consulta: `documentType`, `documentNumber`, `expirationDate`, `supportNumber`

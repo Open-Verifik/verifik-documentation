@@ -121,4 +121,4 @@ Verifik は、ラテンアメリカおよび北米における本人確認、コ
 GET https://api.verifik.co/v2/ca/ontario/driver-license
 ```
 
-- Query params: `documentNumber`
+- クエリパラメータ: `documentNumber`

@@ -141,7 +141,7 @@ Envie `fullName`, `documentNumber` ou ambos. Pelo menos um dos dois é obrigató
 - **Prevenção de fraude:** Revise avisos de atividade não autorizada ao cadastrar um intermediário financeiro.
 - **Registro:** Guarde a resposta certificada no processo de cadastro.
 
-### Notes
+### Observações
 
 - Envie `fullName` ou `documentNumber`. Pelo menos um é obrigatório. Se ambos faltarem, a API retorna HTTP 409 com o código `MissingParameter` e a mensagem `Either fullName or documentNumber must be provided`.
 - `foundInLithuaniaLbBlacklist` é `true` quando a consulta corresponde a um registro desta lista e `false` quando não corresponde. `details` é um objeto vazio quando não há correspondência.
@@ -159,6 +159,6 @@ Envie `fullName`, `documentNumber` ou ambos. Pelo menos um dos dois é obrigató
 GET https://api.verifik.co/v2/lithuania-lb-blacklist
 ```
 
-- Query params: `fullName`, `documentNumber`
+- Parâmetros de consulta: `fullName`, `documentNumber`
 
 </details>

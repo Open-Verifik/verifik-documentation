@@ -151,10 +151,10 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 | 场景 | 参数 | 结果 |
 | :--- | :--- | :--- |
 | 数据源有记录 | `plate: "123456"` | 含违法记录的 200。 |
-| 缺少必填值 | Omit `plate` | 代码为 `409:invalid_params` 的 409。 |
+| 缺少必填值 | 省略 `plate` | 代码为 `409:invalid_params` 的 409。 |
 | 未知的值 | `plate: "ABC"` | COSEVI 没有罚单时为 404 NotFound。 |
 
-401 when the bearer token is missing or rejected.
+缺少 Bearer 令牌或令牌被拒绝时返回 401。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
@@ -165,6 +165,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/cr/traffic-infractions
 ```
 
-- Query params: `plate`
+- 查询参数：`plate`
 
 </details>

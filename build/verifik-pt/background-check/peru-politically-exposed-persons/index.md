@@ -1,13 +1,13 @@
-# Peru — Politically Exposed Persons (PEP / SBS PLAFT)
+# Peru — Pessoas politicamente expostas (PEP / SBS PLAFT)
 
-> Screen Peruvian DNI or CE numbers and full names against official Peruvian PEP directories under SBS Resolution 2660-2015, SBS Resolution 4349-2016 (modified by Res. SBS 00199-2025 & 02868-2025), and PLAFT regulations.
+> Consulte números de DNI ou CE peruanos e nomes completos nos diretórios oficiais de PEP do Peru conforme a Resolução SBS 2660-2015, a Resolução SBS 4349-2016 (modificada pelas Res. SBS 00199-2025 e 02868-2025) e as normas PLAFT.
 > Canonical docs: https://docs.verifik.co/verifik-pt/background-check/peru-politically-exposed-persons/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/pe/politically-exposed-persons`
 
-Screen Peruvian DNI or CE numbers and full names against official Peruvian PEP directories under SBS Resolution 2660-2015, SBS Resolution 4349-2016 (modified by Res. SBS 00199-2025 & 02868-2025), and PLAFT regulations.
+Consulte números de DNI ou CE peruanos e nomes completos nos diretórios oficiais de PEP do Peru conforme a Resolução SBS 2660-2015, a Resolução SBS 4349-2016 (modificada pelas Res. SBS 00199-2025 e 02868-2025) e as normas PLAFT.
 
 ### Headers
 
@@ -20,10 +20,10 @@ Screen Peruvian DNI or CE numbers and full names against official Peruvian PEP d
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | `string` | Conditional | — | Peruvian DNI (8 digits) or CE (9–12 alphanumeric characters). Required if fullName is omitted. Example: `06256217`. |
-| `documentType` | `string` | No | — | DNI (default) or CE. |
-| `fullName` | `string` | Conditional | — | Full name of the individual to screen (e.g., DINA ERCILIA BOLUARTE ZEGARRA). Required if documentNumber is omitted. |
-| `includeFormer` | `boolean` | No | `s` | Include former PEPs (*ex-PEP*) within the 2-year post-cessation look-back window established by Res. SBS 4349-2016 / 02868-2025. Defaults to true. Set to false to return only currently active roles. |
+| `documentNumber` | `string` | Conditional | — | DNI peruano (8 dígitos) ou CE (9 a 12 caracteres alfanuméricos). Obrigatório se fullName for omitido. Example: `06256217`. |
+| `documentType` | `string` | No | — | DNI (padrão) ou CE. |
+| `fullName` | `string` | Conditional | — | Nome completo da pessoa a ser consultada (ex.: DINA ERCILIA BOLUARTE ZEGARRA). Obrigatório se documentNumber for omitido. |
+| `includeFormer` | `boolean` | No | `s` | Inclui ex-PEPs (*ex-PEP*) dentro da janela retrospectiva de 2 anos após o término da função, estabelecida pela Res. SBS 4349-2016 / 02868-2025. O padrão é true. Defina como false para retornar apenas cargos atualmente ativos. |
 
 ### Example Query
 
@@ -130,52 +130,52 @@ Screen Peruvian DNI or CE numbers and full names against official Peruvian PEP d
 }
 ```
 
-Screen Peruvian **DNI** (*Documento Nacional de Identidad*), **CE** (*Carné de Extranjería*), or **full names** against the consolidated Peruvian Politically Exposed Persons (PEP) directory for **PLAFT** (*Prevención del Lavado de Activos y del Financiamiento del Terrorismo*) compliance under:
+Consulte **DNI** (*Documento Nacional de Identidad*), **CE** (*Carné de Extranjería*) ou **nomes completos** no diretório peruano consolidado de pessoas politicamente expostas (PEP), para conformidade com **PLAFT** (*Prevención del Lavado de Activos y del Financiamiento del Terrorismo*), conforme:
 
 - **Resolución SBS N° 2660-2015** (*Reglamento de Gestión de Riesgos de Lavado de Activos y del Financiamiento del Terrorismo*)
-- **Resolución SBS N° 4349-2016** (modified by **Resolución SBS N° 00199-2025** and **Resolución SBS N° 02868-2025**), including the **Anexo Numeral 2** classification categories (`a` through `m`) and the mandatory **2-year post-cessation look-back window** (*ex-PEP*).
+- **Resolución SBS N° 4349-2016** (modificada pela **Resolución SBS N° 00199-2025** e pela **Resolución SBS N° 02868-2025**), incluindo as categorias de classificação do **Anexo Numeral 2** (`a` a `m`) e a **janela retrospectiva obrigatória de 2 anos após o término da função** (*ex-PEP*).
 
 ---
 
-## SBS Anexo Numeral 2 Categories (`a` – `m`)
+## Categorias do SBS Anexo Numeral 2 (`a` – `m`)
 
-Each matched record is automatically classified into the corresponding **SBS Resolution 4349-2016 / 02868-2025 Anexo Numeral 2** category:
+Cada registro encontrado é classificado automaticamente na categoria correspondente do **Anexo Numeral 2 da Resolução SBS 4349-2016 / 02868-2025**:
 
-| Category | Description (SBS Anexo Numeral 2) |
+| Categoria | Descrição (SBS Anexo Numeral 2) |
 | :--- | :--- |
-| `a` | President of the Republic, Vice Presidents, Members of Congress (*Congresistas*), and Andean Parliamentarians |
-| `b` | Ministers, Vice Ministers, Secretaries General, and Executive Heads of National Public Entities |
-| `c` | Regional Governors, Deputy Governors, Regional Councilors, Mayors (*Alcaldes*), and Municipal Councilors (*Regidores*) |
-| `d` | Supreme and Superior Court Judges, Constitutional Tribunal Magistrates, JNJ, and Supreme/Superior Prosecutors |
-| `e` | Heads and Board Members of Constitutional Autonomous Bodies (BCRP, SBS, JNE, ONPE, RENIEC, Contraloría, Defensoría) |
-| `f` | General and Flag Officers of the Armed Forces (*Fuerzas Armadas*) and National Police of Peru (*PNP*) |
-| `g` | Ambassadors, Consuls, and Senior Diplomatic Representatives |
-| `h` | Board Members, General Managers, and Senior Executives of State-Owned Enterprises (FONAFE, Petroperú, Banco de la Nación) |
-| `i` | Founders, National Executive Committee (CEN) Members, and Legal Representatives of Political Parties |
-| `j` | Senior Officials of International Organizations operating in Peru |
-| `k` | Public Officials responsible for Public Administration, Budget, Finance, Logistics, Treasury, and State Procurement |
-| `l` | Close Associates, Collaborators, and Relatives up to the second degree of consanguinity / affinity |
-| `m` | Other Senior Public Officials and Directors required to file Sworn Declarations (*DDJJ / DJI*) |
+| `a` | Presidente da República, vice-presidentes, membros do Congresso (*Congresistas*) e parlamentares andinos |
+| `b` | Ministros, vice-ministros, secretários-gerais e dirigentes de entidades públicas nacionais |
+| `c` | Governadores regionais, vice-governadores, conselheiros regionais, prefeitos (*Alcaldes*) e vereadores (*Regidores*) |
+| `d` | Juízes da Suprema Corte e das cortes superiores, magistrados do Tribunal Constitucional, JNJ e procuradores supremos/superiores |
+| `e` | Dirigentes e membros do conselho de órgãos constitucionais autônomos (BCRP, SBS, JNE, ONPE, RENIEC, Contraloría, Defensoría) |
+| `f` | Oficiais-generais das Forças Armadas (*Fuerzas Armadas*) e da Polícia Nacional do Peru (*PNP*) |
+| `g` | Embaixadores, cônsules e altos representantes diplomáticos |
+| `h` | Membros do conselho, gerentes-gerais e altos executivos de empresas estatais (FONAFE, Petroperú, Banco de la Nación) |
+| `i` | Fundadores, membros do Comitê Executivo Nacional (CEN) e representantes legais de partidos políticos |
+| `j` | Altos funcionários de organizações internacionais que atuam no Peru |
+| `k` | Agentes públicos responsáveis por administração pública, orçamento, finanças, logística, tesouraria e compras do Estado |
+| `l` | Pessoas de relacionamento próximo, colaboradores e parentes até o segundo grau de consanguinidade / afinidade |
+| `m` | Outros altos funcionários públicos e diretores obrigados a apresentar declarações juramentadas (*DDJJ / DJI*) |
 
 ---
 
-## Sandbox Probes
+## Testes no sandbox
 
-Use these deterministic test identifiers in sandbox environments (`isSandbox` enabled):
+Use estes identificadores de teste determinísticos em ambientes sandbox (`isSandbox` ativado):
 
-| Document Number | Type | Full Name | Expected Result |
+| Número do documento | Tipo | Nome completo | Resultado esperado |
 | :--- | :--- | :--- | :--- |
-| `06256217` | `DNI` | `DINA ERCILIA BOLUARTE ZEGARRA` | Active PEP (`isPep: true`, Categories `a`, `b`) |
-| `10000001` | `DNI` | `GUSTAVO LINO ADRIANZEN OLAYA` | Active PEP — President of the Council of Ministers (`isPep: true`, Category `b`) |
-| `10000002` | `DNI` | `EDUARDO SALHUANA CAVIDES` | Active PEP — Member of Congress (`isPep: true`, Category `a`) |
-| `10000003` | `DNI` | `RAFAEL BERNARDO LOPEZ ALIAGA CAZORLA` | Active PEP — Mayor of Lima (`isPep: true`, Category `c`) |
-| `10000004` | `DNI` | `JAVIER AREVALO VELA` | Active PEP — Supreme Court Magistrate (`isPep: true`, Category `d`) |
-| `10000005` | `DNI` | `JULIO EMILIO VELARDE FLORES` | Active PEP — Chairman of the Central Reserve Bank BCRP (`isPep: true`, Category `e`) |
-| `10000006` | `DNI` | `VICTOR JOSE ZANABRIA ANGULO` | Active PEP — General Commander of the PNP (`isPep: true`, Category `f`) |
-| `10000007` | `DNI` | `ALBERTO OTAROLA PENARANDA` | Former PEP (*ex-PEP* within 2-year SBS window: `isPep: true`, `isFormerPep: true` when `includeFormer=true`; `isPep: false` when `includeFormer=false`) |
-| `10000009` | `DNI` | `JUAN CARLOS QUISPE MAMANI` | Clean non-PEP record (`isPep: false`, `totalMatches: 0`) |
-| `001234567` | `CE` | `MARIA FERNANDA GOMEZ PEREZ` | Clean non-PEP Foreign Resident (`isPep: false`, `totalMatches: 0`) |
-| `90040401` | `DNI` | — | Returns `404 NotFound` |
+| `06256217` | `DNI` | `DINA ERCILIA BOLUARTE ZEGARRA` | PEP ativa (`isPep: true`, categorias `a`, `b`) |
+| `10000001` | `DNI` | `GUSTAVO LINO ADRIANZEN OLAYA` | PEP ativo — Presidente do Conselho de Ministros (`isPep: true`, categoria `b`) |
+| `10000002` | `DNI` | `EDUARDO SALHUANA CAVIDES` | PEP ativo — Membro do Congresso (`isPep: true`, categoria `a`) |
+| `10000003` | `DNI` | `RAFAEL BERNARDO LOPEZ ALIAGA CAZORLA` | PEP ativo — Prefeito de Lima (`isPep: true`, categoria `c`) |
+| `10000004` | `DNI` | `JAVIER AREVALO VELA` | PEP ativa — magistrado da Suprema Corte (`isPep: true`, categoria `d`) |
+| `10000005` | `DNI` | `JULIO EMILIO VELARDE FLORES` | PEP ativo — Presidente do Banco Central de Reserva BCRP (`isPep: true`, categoria `e`) |
+| `10000006` | `DNI` | `VICTOR JOSE ZANABRIA ANGULO` | PEP ativo — Comandante-geral da PNP (`isPep: true`, categoria `f`) |
+| `10000007` | `DNI` | `ALBERTO OTAROLA PENARANDA` | Ex-PEP (*ex-PEP* dentro da janela de 2 anos da SBS: `isPep: true`, `isFormerPep: true` quando `includeFormer=true`; `isPep: false` quando `includeFormer=false`) |
+| `10000009` | `DNI` | `JUAN CARLOS QUISPE MAMANI` | Registro limpo, sem PEP (`isPep: false`, `totalMatches: 0`) |
+| `001234567` | `CE` | `MARIA FERNANDA GOMEZ PEREZ` | Residente estrangeiro limpo, sem PEP (`isPep: false`, `totalMatches: 0`) |
+| `90040401` | `DNI` | — | Retorna `404 NotFound` |
 
 Referência Markdown em texto simples
 
@@ -185,4 +185,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/pe/politically-exposed-persons
 ```
 
-- Query params: `documentNumber`, `documentType`, `fullName`, `includeFormer`
+- Parâmetros de consulta: `documentNumber`, `documentType`, `fullName`, `includeFormer`

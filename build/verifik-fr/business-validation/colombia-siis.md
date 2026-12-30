@@ -118,7 +118,7 @@ La consultation **SIIS** lit les dépôts sociétaires supervisés par Supersoci
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - Envoyez un NIT ou un nom.
 - `found` à false est une absence nette réussie.
@@ -134,10 +134,10 @@ La consultation **SIIS** lit les dépôts sociétaires supervisés par Supersoci
 | Scénario | Paramètres | Résultat |
 | :--- | :--- | :--- |
 | Enregistrement à la source | `documentNumber: "900673447"` | 200 et found vaut true en cas de correspondance. |
-| Valeur obligatoire absente | Omit number and name | 409 si aucune valeur n'est envoyée. |
+| Valeur obligatoire absente | Omettez le numéro et le nom | 409 si aucune valeur n'est envoyée. |
 | Valeur inconnue | `documentNumber: "800000111"` | 200 et found vaut false en cas d'absence nette. Ce n'est pas un 404. |
 
-401 when the bearer token is missing or rejected.
+401 lorsque le jeton Bearer est absent ou refusé.
 
 Référence Markdown en texte brut
 
@@ -147,4 +147,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/supersociedades/siis
 ```
 
-- Query params: `documentNumber`, `businessName`, `documentType`
+- Paramètres de requête : `documentNumber`, `businessName`, `documentType`

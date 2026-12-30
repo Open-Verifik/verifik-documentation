@@ -116,5 +116,5 @@ Smart-Agent 代理（https://ai.verifik.co）暴露相同的 /v2/... 路径，�
 POST https://api.verifik.co/v2/smart-report-templates/{id}/download-sample
 ```
 
-- Path params: `id`
-- Body params: `sampleData`, `printHtml`
+- 路径参数：`id`
+- 请求体参数：`sampleData`、`printHtml`

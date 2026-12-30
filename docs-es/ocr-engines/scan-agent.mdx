@@ -22,8 +22,6 @@ keywords:
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 
 # Scan Agent
 
@@ -72,52 +70,6 @@ Cuando está activo y hay una imagen útil del **reverso**, la extracción OCR i
 
 Referencia, guía antifraude y facturación: [Colombia — Código de barras de cédula (PDF417)](/verifik-es/validacion-identidad/colombia/cedula-codigo-barras).
 
-### Fragmento de respuesta (código de barras activo)
-
-<Tabs>
-  <TabItem value="200" label="200">
-
-```json
-{
-  "data": {
-    "OCRExtraction": {
-      "documentType": "CC",
-      "documentNumber": "1234567890",
-      "firstName": "MARIA",
-      "lastName": "LOPEZ GARCIA",
-      "barcodeValidation": {
-        "verdict": "confirmed",
-        "attempts": 1,
-        "barcode": {
-          "documentNumber": "1234567890",
-          "primerNombre": "MARIA",
-          "segundoNombre": "ELENA",
-          "primerApellido": "LOPEZ",
-          "segundoApellido": "GARCIA",
-          "gender": "F",
-          "dateOfBirth": "15/03/1992",
-          "bloodType": "O+",
-          "fullName": "MARIA ELENA LOPEZ GARCIA"
-        },
-        "matchScores": {
-          "documentNumber": 1,
-          "firstName": 0.98,
-          "lastName": 0.97
-        },
-        "disagreements": []
-      }
-    }
-  },
-  "signature": {
-    "message": "Certified by Verifik.co",
-    "dateTime": "October 21, 2026 3:00 PM"
-  },
-  "id": "SA12B"
-}
-```
-
-  </TabItem>
-</Tabs>
 
 ### Retención de datos
 

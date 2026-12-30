@@ -102,7 +102,7 @@ JWT 上のクライアントが所有するリストを作成します。応答�
 
 リストの保存は照会を実行せず、クレジットも消費しません。Smart-Agent では作成後にダッシュボードに戻ります。この API は新しいドキュメントをすぐ返します。
 
-### Notes
+### 備考
 
 - 必須フィールドは `name` だけです。空のリストを作成して、あとから `featureCodes` を追加できます。
 - 国は送ったとおりに保存されます（例: `Colombia`）。ISO コードではありません。
@@ -119,4 +119,4 @@ JWT 上のクライアントが所有するリストを作成します。応答�
 POST https://api.verifik.co/v2/check-lists
 ```
 
-- Body params: `name`, `countries`, `domains`, `featureCodes`, `status`
+- 本文パラメータ: `name`、`countries`、`domains`、`featureCodes`、`status`

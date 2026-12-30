@@ -113,7 +113,7 @@
 | `isActivePolicyFound` | boolean | アクティブ保険が見つかったかどうか。 |
 | `technicalSheet` | object \| null | 利用可能な場合の技術シートデータ。 |
 
-### Notes
+### 備考
 
 - 一致する技術データがない場合、`technicalSheet` は `null` または部分的にのみ入力されることがあります。
 - サービスは照会前にプレートの大文字小文字を正規化します。
@@ -126,4 +126,4 @@
 GET https://api.verifik.co/v3/ar/vehicle
 ```
 
-- Query params: `plate`
+- クエリパラメータ: `plate`

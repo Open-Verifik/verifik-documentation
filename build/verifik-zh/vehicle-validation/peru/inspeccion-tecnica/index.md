@@ -112,4 +112,4 @@
 GET https://api.verifik.co/v2/pe/vehiculo/inspeccion-tecnica
 ```
 
-- Query params: `plate`
+- 查询参数：`plate`

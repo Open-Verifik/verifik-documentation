@@ -1,64 +1,64 @@
-# Project Flows
+# 项目流程
 
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/project-flows/project-flows/
-### Overview
+### 概述
 
-Project Flows are the blueprints that define how users will verify their identity in your system. Think of them as the instruction manual that tells Verifik exactly what steps to follow, what information to collect, and how strict to be during the verification process.
+项目流程是定义用户如何在您的系统中核验身份的蓝图。您可以把它看作一份说明书，明确告诉 Verifik 在验证过程中应遵循哪些步骤、收集哪些信息以及采用何种严格程度。
 
-### How Project Flows Work
+### 项目流程的工作原理
 
-Every Project Flow is a configuration template that defines the complete user verification journey. When someone wants to use your system, Verifik follows your Project Flow step-by-step to ensure they meet your security and compliance requirements.
+每个项目流程都是一个配置模板，定义了完整的用户验证过程。当有人想使用您的系统时，Verifik 会按照您的项目流程逐步执行，确保其满足您的安全与合规要求。
 
-Currently, Project Flows support these types:
+目前，项目流程支持以下类型：
 
-* **onboarding** - For new users to enroll and create accounts
-* **login** - For existing users to access your system
+* **onboarding** - 供新用户注册并创建账户
+* **login** - 供现有用户访问您的系统
 
-### What Project Flows Configure
+### 项目流程可配置的内容
 
-Project Flows are comprehensive configuration systems that define every aspect of your verification process:
+项目流程是定义验证过程各个方面的综合配置系统：
 
-#### User Experience
-* Which forms to show and in what order
-* What information is required vs. optional
-* How users can submit documents
-* Whether signatures are needed
+#### 用户体验
+* 显示哪些表单及其顺序
+* 哪些信息必填、哪些可选
+* 用户提交证件的方式
+* 是否需要签名
 
-#### Security Settings
-* Who can access your system (whitelist/blacklist)
-* How strict to be with identity verification
-* What security checks to perform
-* How to handle suspicious activity
+#### 安全设置
+* 谁可以访问您的系统（白名单/黑名单）
+* 身份核验的严格程度
+* 执行哪些安全检查
+* 如何处理可疑活动
 
-#### Integration Options
-* Which databases to check against
-* What external services to use
-* How to handle verification failures
-* Custom business logic and rules
+#### 集成选项
+* 比对哪些数据库
+* 使用哪些外部服务
+* 如何处理验证失败
+* 自定义业务逻辑和规则
 
-### API Endpoints
+### API 接口
 
-#### Create a Project Flow
+#### 创建项目流程
 ```
 POST https://api.verifik.co/v2/project-flows
 ```
 
-#### List All Project Flows
+#### 列出所有项目流程
 ```
 GET https://api.verifik.co/v2/project-flows
 ```
 
-#### Retrieve a Project Flow
+#### 获取项目流程
 ```
 GET https://api.verifik.co/v2/project-flows/{flowId}
 ```
 
-#### Update a Project Flow
+#### 更新项目流程
 ```
 PUT https://api.verifik.co/v2/project-flows/{flowId}
 ```
 
-### Project Flow Object Structure
+### 项目流程对象结构
 
 ```json
 {
@@ -96,9 +96,9 @@ PUT https://api.verifik.co/v2/project-flows/{flowId}
 }
 ```
 
-### Use Cases
+### 使用场景
 
-- **Custom Onboarding**: Define specific verification steps for new users
-- **Compliance Requirements**: Meet regulatory requirements for identity verification
-- **Risk Management**: Configure different security levels based on user type
-- **Integration Flexibility**: Customize verification flows for different business needs
+- **自定义 onboarding**：为新用户定义特定的验证步骤
+- **合规要求**：满足身份核验的监管要求
+- **风险管理**：根据用户类型配置不同的安全级别
+- **集成灵活性**：针对不同业务需求定制验证流程

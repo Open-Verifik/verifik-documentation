@@ -117,4 +117,4 @@
 GET https://api.verifik.co/v2/ar/buenos-aires/technical-inspection
 ```
 
-- Query params: `plate`
+- 쿼리 매개변수: `plate`

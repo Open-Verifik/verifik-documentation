@@ -1,17 +1,17 @@
-# Resume an Incomplete Enrollment
+# Retomar um cadastro incompleto
 
-> Send someone back into SmartEnroll when they started verification and left before finishing
+> Traga de volta ao SmartEnroll quem começou a verificação e saiu antes de terminar
 > Canonical docs: https://docs.verifik.co/verifik-pt/smartenroll/resume/
 
-Someone started **SmartEnroll**, got part-way through (email done, ID not yet), and left. When they come back, they must **not** start over with the same email. That tries to create a second enrollment and fails as **already registered**.
+Alguém começou o **SmartEnroll**, avançou em parte (e-mail feito, documento ainda não) e saiu. Ao voltar, **não** deve recomeçar com o mesmo e-mail: isso tenta criar um segundo cadastro e falha com **already registered**.
 
-Send them a **new link** for the enrollment they already began. They continue from the last step they completed.
+Envie um **novo link** para o cadastro já iniciado. A pessoa continua da última etapa concluída.
 
-![SmartEnroll resume flow: starts verification, leaves mid-way, comes back later, you send a new link, they continue from the last step](/img/smartenroll/resume-enrollment-flow.png)
+![Retomada no SmartEnroll: a pessoa começa, sai no meio, volta depois, você envia um novo link e ela continua da última etapa](/img/smartenroll/resume-enrollment-flow.png)
 
-You can send that new link in two ways: **Resend link in Verifik**, or **your app asks Verifik for a new link**.
+Você pode enviar esse novo link de duas formas: **Resend link na Verifik** ou **seu aplicativo pede um novo link à Verifik**.
 
-## Two ways to send the new link
+## Duas formas de enviar o novo link
 
         <h3>In Verifik</h3>
 
@@ -23,33 +23,33 @@ You can send that new link in two ways: **Resend link in Verifik**, or **your ap
 
 ---
 
-## In Verifik
+## Na Verifik
 
-Open the enrollment in Verifik and use **Resend link**. You can copy the URL or send it by email — same action as on the [admin KYC review](/smartenroll/smartenroll-admin-kyc-review#resend-enrollment-link) screen.
+Abra o cadastro na Verifik e use **Resend link**. Você pode copiar a URL ou enviá-la por e-mail, a mesma ação da tela de [revisão de KYC do administrador](/verifik-pt/smartenroll/smartenroll-admin-kyc-review#resend-enrollment-link).
 
-![Resend enrollment link in Verifik](/img/smartEnroll-admin-kyc-review/2-resend-enrollment-link.png)
+![Reenviar o link de cadastro na Verifik](/img/smartEnroll-admin-kyc-review/2-resend-enrollment-link.png)
 
-That new link is what they should open. Do not send them the original invite after it has expired.
+É esse novo link que a pessoa deve abrir. Não envie o convite original depois de expirado.
 
 > **TIP**
-If they still have the first link and it still works, they can keep using it. After about two hours it expires — send a new one instead of asking them to submit the sign-up form again.
+Se o primeiro link ainda funcionar, a pessoa pode continuar usando. Ele expira em cerca de duas horas; depois disso, envie um novo em vez de pedir o formulário outra vez.
 
 ---
 
-## In your application
+## No seu aplicativo
 
-1. When they **start** verification, store the enrollment id Verifik returns.
-2. When they click **Continue Verification**, ask Verifik for a **new** link for that same id.
-3. Send them to that new URL. They pick up from the last step — not a new registration.
+1. Quando a pessoa **inicia** a verificação, guarde o id de cadastro que a Verifik retorna.
+2. Quando clicar em **Continue Verification**, peça à Verifik um **novo** link para esse mesmo id.
+3. Envie a pessoa para essa nova URL. Ela continua da última etapa, sem um novo cadastro.
 
-Need the request body and response? See [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link).
+Precisa do corpo da requisição e da resposta? Veja [Reenviar um link de App Registration](/verifik-pt/resources/app-registrations/resend-an-app-registration-link).
 
 :::important
-Do not create a second enrollment with the same email or phone. Use the id you stored and request a new link.
+Não crie um segundo cadastro com o mesmo e-mail ou telefone. Use o id guardado e peça um novo link.
 
 ---
 
-## Why they see “already registered”
+## Por que aparece “já registrado”
 
     <h3>The first link expired</h3>
 
@@ -57,23 +57,23 @@ Do not create a second enrollment with the same email or phone. Use the id you s
 
 ---
 
-## Who you can send a new link to
+## Para quem você pode enviar um novo link
 
-You can resume enrollments that are still in progress (started, but not finished). You cannot resend a link after the enrollment has **completed** or **failed**.
+Você pode retomar cadastros ainda em andamento (iniciados, mas não concluídos). Não é possível reenviar um link depois que o cadastro foi **concluído** ou **falhou**.
 
-### What not to use
+### O que não usar
 
-| Avoid | Why |
+| Evite | Por quê |
 | --- | --- |
-| Starting a new enrollment with the same email or phone | That is a second registration, not a resume |
-| Looking up the enrollment or syncing its status | Those do not give you a new hosted link |
-| A `smartLink` on the record | Different product (`link.verifik.co`), not hosted SmartEnroll |
+| Iniciar um novo cadastro com o mesmo e-mail ou telefone | Isso é um segundo cadastro, não uma retomada |
+| Consultar o cadastro ou sincronizar seu status | Isso não gera um novo link hospedado |
+| Um `smartLink` no registro | É outro produto (`link.verifik.co`), não o SmartEnroll hospedado |
 
 ---
 
-## Related
+## Relacionados
 
-- [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link) — API request and response
-- [Create an App Registration](/resources/app-registrations/create-an-app-registration) — first session
-- [SmartEnroll KYC Flow](/smartenroll/smartenroll-kyc-flow) — the steps they walk through
-- [SmartEnroll API Companion](/smartenroll/api-companion) — scores and webhooks after KYC
+- [Reenviar um link de App Registration](/verifik-pt/resources/app-registrations/resend-an-app-registration-link): requisição e resposta da API
+- [Criar um App Registration](/verifik-pt/resources/app-registrations/create-an-app-registration): primeira sessão
+- [Fluxo de KYC do SmartEnroll](/verifik-pt/smartenroll/smartenroll-kyc-flow): as etapas que o usuário percorre
+- [Guia complementar da API do SmartEnroll](/verifik-pt/smartenroll/smartenroll-api-companion): pontuações e webhooks após o KYC

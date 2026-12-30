@@ -1,13 +1,13 @@
-# Business Verification in Bolivia
+# 玻利维亚企业核验
 
-> Validate Bolivian companies with Verifik's KYB API. Connect with official sources and verify business data in seconds.
+> 使用 Verifik 的 KYB API 验证玻利维亚企业。连接官方来源，数秒内核验企业数据。
 > Canonical docs: https://docs.verifik.co/verifik-zh/business-validation/bolivia/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/bo/company`
 
-Look up a Bolivian company using documentType NIT and documentNumber. Returns registration fields to support KYB, vendor screening, and compliance.
+使用 documentType NIT 和 documentNumber 查询玻利维亚公司。返回登记字段，支持 KYB、供应商筛查和合规。
 
 ### Headers
 
@@ -20,8 +20,8 @@ Look up a Bolivian company using documentType NIT and documentNumber. Returns re
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | `string` | Yes | — | Company identifier. Example: `1234567`. |
-| `documentType` | `string` | Yes | — | Document type. Allowed value: NIT. Values: `NIT`. |
+| `documentNumber` | `string` | Yes | — | 公司标识符。 Example: `1234567`. |
+| `documentType` | `string` | Yes | — | 证件类型。允许的值：NIT。 Values: `NIT`. |
 
 ### Example Query
 
@@ -80,63 +80,63 @@ Look up a Bolivian company using documentType NIT and documentNumber. Returns re
 }
 ```
 
-Verifik's Business Verification API helps you authenticate Bolivian companies using official government data. It's designed to streamline your KYB (Know Your Business) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
+Verifik 的企业核验 API 帮助您使用官方政府数据核实玻利维亚企业。它旨在简化您的 KYB（Know Your Business）流程、防范欺诈，并确保您轻松满足所有监管要求。
 
-We built this integration for businesses that need a fast, secure, and automated way to confirm the legitimacy of companies, partners, or vendors.
+此集成面向需要以快速、安全、自动化的方式确认公司、合作伙伴或供应商合法性的企业。
 
-## What does this API validate?
+## 此 API 验证哪些内容？
 
-Our API connects directly with official records to validate:
+我们的 API 直接连接官方记录，以验证：
 
--   **Company Name & NIT Number**: Supports *Número de Identificación Tributaria* (NIT).
--   **Business Information**: Returns company name, status, and registration details.
--   **Company Match**: Confirms that the company information matches the NIT number.
+-   **公司名称与 NIT 号码**：支持 *Número de Identificación Tributaria*（NIT）。
+-   **企业信息**：返回公司名称、状态和登记详情。
+-   **公司匹配**：确认公司信息与 NIT 号码一致。
 
-By verifying these details, you can be confident that the company you're dealing with is legitimate and properly registered, significantly lowering the risk of fraud and ensuring compliance.
+通过核验这些信息，您可以确信对方企业合法且正式注册，从而显著降低欺诈风险并确保合规。
 
-## API Reference
+## API 参考
 
-### Notes
+### 说明
 
-- Contact support for full dataset fields.
+- 如需完整数据字段，请联系支持团队。
 
 ---
 
-## Common Use Cases
+## 常见使用场景
 
--   **B2B Onboarding**: Verify companies instantly during partner or vendor registration.
--   **Financial Services**: Authenticate businesses before opening accounts or processing transactions.
--   **Compliance & Due Diligence**: Validate company information as part of your KYC/KYB workflows.
--   **E-commerce & Marketplaces**: Confirm business legitimacy before allowing companies to sell on your platform.
+-   **B2B 入驻**：在合作伙伴或供应商注册时即时核验企业。
+-   **金融服务**：在开户或处理交易前验证企业身份。
+-   **合规与尽职调查**：在 KYC/KYB 流程中验证企业信息。
+-   **电商与交易平台**：在允许企业在您的平台销售之前确认其合法性。
 
-## Official Sources & Reliability
+## 官方来源与可靠性
 
-We connect directly with official Bolivian government sources to ensure you receive verified, up-to-the-minute information.
-Every query is handled with strict adherence to security and regulatory standards.
+我们直接连接玻利维亚官方政府来源，确保您获得经过核实的最新信息。
+每次查询都严格遵守安全和监管标准。
 
-## Key Benefits
+## 主要优势
 
--   **Automated Compliance**: Streamline your KYB checks to prevent fraud without adding friction for your business partners.
--   **Instant Results**: Process verifications in seconds, perfect for real-time business onboarding.
--   **Trusted Data**: Rely on data sourced directly from official records.
--   **Easy Integration**: Connect easily via our REST API or use our compatible SDKs.
+-   **自动化合规**：简化 KYB 检查，在不给业务伙伴增加阻力的情况下防范欺诈。
+-   **即时结果**：数秒内完成核验，非常适合实时企业入驻。
+-   **可信数据**：数据直接来自官方记录。
+-   **轻松集成**：通过我们的 REST API 轻松连接，或使用兼容的 SDK。
 
-## Compliance & Security
+## 合规与安全
 
-We prioritize the safety of your data. Verifik uses advanced encryption (HTTPS/TLS 1.3) and strict privacy management standards to ensure confidentiality.
-Our service is monitored 24/7 for availability and offers role-based access controls to keep your team's access secure.
+我们优先保障您的数据安全。Verifik 采用高级加密（HTTPS/TLS 1.3）和严格的隐私管理标准来确保机密性。
+我们的服务全天候监控可用性，并提供基于角色的访问控制，保障团队访问安全。
 
-## About Verifik
+## 关于 Verifik
 
-Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
-Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, Bolivia, and beyond.
+Verifik 是拉丁美洲领先的身份核验、合规与反欺诈平台。
+我们的 API 自动化 KYC、KYB、AML 和生物识别验证流程，将企业与哥伦比亚、墨西哥、秘鲁、智利、乌拉圭、阿根廷、巴西、玻利维亚等国的官方数据源连接起来。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/bo/company
 ```
 
-- Query params: `documentNumber`, `documentType`
+- 查询参数：`documentNumber`、`documentType`

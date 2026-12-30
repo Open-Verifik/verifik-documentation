@@ -112,16 +112,16 @@ SmartReports には、`reportTheme.id` で設定できる **4 つのテーマ付
 
 | プロファイル ID | ラベル | エイリアス | カテゴリウェイト（合計 `100%`） |
 | --- | --- | --- | --- |
-| `cabify_driver` *（デフォルト）* | Driver onboarding | `driver`, `cabify` | `records` (25), `driving` (25), `identity` (15), `biometrics` (15), `watchlists` (10), `vehicle` (10) |
-| `kyc` | Generic KYC | `generic_kyc` | `identity` (25), `biometrics` (25), `watchlists` (25), `records` (20), `contact` (5) |
+| `cabify_driver` *（デフォルト）* | ドライバーのオンボーディング | `driver`, `cabify` | `records` (25), `driving` (25), `identity` (15), `biometrics` (15), `watchlists` (10), `vehicle` (10) |
+| `kyc` | 汎用 KYC | `generic_kyc` | `identity` (25), `biometrics` (25), `watchlists` (25), `records` (20), `contact` (5) |
 | `kyb` | KYB | — | `company` (45), `watchlists` (25), `identity` (15), `records` (15) |
-| `fleet` | Vehicle / fleet | `vehicle` | `vehicle` (60), `driving` (15), `identity` (15), `watchlists` (10) |
-| `vehicle_purchase` | Vehicle purchase / dealer | `dealer` | `vehicle` (70), `identity` (15), `watchlists` (10), `driving` (5) |
-| `identity_lookup` | Identity only | `identity_only` | `identity` (100) |
-| `background_check` | Background screening | `screening` | `records` (45), `watchlists` (25), `identity` (20), `company` (10) |
-| `lending` | Lending | `credit` | `identity` (40), `records` (25), `supporting` (25), `driving` (10) |
-| `healthcare_professional` | Health professional | `health_professional` | `supporting` (55), `identity` (25), `watchlists` (20) |
-| `biometrics` | Biometrics | `face` | `biometrics` (70), `identity` (30) |
+| `fleet` | 車両 / 車両管理 | `vehicle` | `vehicle` (60), `driving` (15), `identity` (15), `watchlists` (10) |
+| `vehicle_purchase` | 車両購入 / 販売店 | `dealer` | `vehicle` (70), `identity` (15), `watchlists` (10), `driving` (5) |
+| `identity_lookup` | 本人確認のみ | `identity_only` | `identity` (100) |
+| `background_check` | 身元調査 | `screening` | `records` (45), `watchlists` (25), `identity` (20), `company` (10) |
+| `lending` | 融資 | `credit` | `identity` (40), `records` (25), `supporting` (25), `driving` (10) |
+| `healthcare_professional` | 医療従事者 | `health_professional` | `supporting` (55), `identity` (25), `watchlists` (20) |
+| `biometrics` | 生体認証 | `face` | `biometrics` (70), `identity` (30) |
 
 ### PDF レンダリングエンジン: `puppeteer` と `pdfkit`
 
@@ -140,7 +140,7 @@ SmartReports のガイドおよび API リファレンスセクションをご�
   - [ヘッドレス API ガイド](/verifik-ja/smart-reports/headless-api-guide) — UI を使わないワンショット同期/非同期実行、Webhook、ポーリング、カスタムレシピ、エラーハンドリング。
   - [MCP と AI エージェント](/verifik-ja/smart-reports/mcp-and-ai-agents) — Streamable HTTP MCP サーバー（`https://ai.verifik.co/mcp`）、全 10 個の `smart_report_*` ツール、OpenAPI ディスカバリ、アプリ内 **Developer & AI Agent Kit**。
   - [SmartReports Webhook](/verifik-ja/resources/smart-reports-webhooks) — 全 6 種類の `smart_batch_*` Webhook イベント、ペイロードスキーマ、URL 解決順序、リトライスケジュール。
-- **Reports API**
+- **レポート API**
   - [Smart Report を実行する](/verifik-ja/smart-reports/run-a-smart-report) (`POST /v2/smart-reports/run`) — エンドツーエンドのヘッドレス実行。
   - [Smart Report 一覧を取得する](/verifik-ja/smart-reports/list-smart-reports) (`GET /v2/smart-reports`)
   - [Smart Report を作成する](/verifik-ja/smart-reports/create-a-smart-report) (`POST /v2/smart-reports`)
@@ -151,7 +151,7 @@ SmartReports のガイドおよび API リファレンスセクションをご�
   - [Smart Report PDF をダウンロードする](/verifik-ja/smart-reports/download-smart-report-pdf) (`GET /v2/smart-reports/{id}/download`)
   - [Smart Report HTML を取得する](/verifik-ja/smart-reports/retrieve-smart-report-html) (`GET /v2/smart-reports/{id}/html`)
   - [Smart Report をメールで送信する](/verifik-ja/smart-reports/send-smart-report-email) (`POST /v2/smart-reports/{id}/send-email`)
-- **Templates API**
+- **テンプレート API**
   - [レポートテンプレート一覧を取得する](/verifik-ja/smart-reports/list-report-templates) (`GET /v2/smart-report-templates`)
   - [レポートテンプレートを作成する](/verifik-ja/smart-reports/create-a-report-template) (`POST /v2/smart-report-templates`)
   - [レポートテンプレートを取得する](/verifik-ja/smart-reports/retrieve-a-report-template) (`GET /v2/smart-report-templates/{id}`)
@@ -166,7 +166,7 @@ SmartReports のガイドおよび API リファレンスセクションをご�
   - [シミュレートレスポンスを取得する](/verifik-ja/smart-reports/retrieve-simulated-response) (`GET /v2/smart-report-templates/simulated-responses/{code}`)
   - [テンプレートサンプルを送信する](/verifik-ja/smart-reports/send-template-sample) (`POST /v2/smart-report-templates/{id}/send-sample`)
   - [テンプレートサンプルをダウンロードする](/verifik-ja/smart-reports/download-template-sample) (`POST /v2/smart-report-templates/{id}/download-sample`)
-- **Presets & Configurations API**
+- **プリセットと設定の API**
   - [レポートプリセット一覧を取得する](/verifik-ja/smart-reports/list-report-presets) (`GET /v2/smart-batch-presets`)
   - [レポートプリセットをクローンする](/verifik-ja/smart-reports/clone-a-report-preset) (`POST /v2/smart-batch-presets/{systemKey}/clone`)
   - [バッチ設定一覧を取得する](/verifik-ja/smart-reports/list-batch-configurations) (`GET /v2/batch-configurations`)
@@ -175,7 +175,7 @@ SmartReports のガイドおよび API リファレンスセクションをご�
   - [設定の入力スキーマを取得する](/verifik-ja/smart-reports/retrieve-configuration-input-schema) (`GET /v2/batch-configurations/{id}/input-schema`)
   - [バッチ設定を更新する](/verifik-ja/smart-reports/update-a-batch-configuration) (`PUT /v2/batch-configurations/{id}`)
   - [バッチ設定を削除する](/verifik-ja/smart-reports/delete-a-batch-configuration) (`DELETE /v2/batch-configurations/{id}`)
-- **Batch Execution API**
+- **バッチ実行 API**
   - [Smart Batch 一覧を取得する](/verifik-ja/smart-reports/list-smart-batches) (`GET /v2/smart-batches`)
   - [Smart Batch を作成する](/verifik-ja/smart-reports/create-a-smart-batch) (`POST /v2/smart-batches`)
   - [ファイルから Smart Batch を作成する](/verifik-ja/smart-reports/create-smart-batch-from-file) (`POST /v2/smart-batches/from-file`)

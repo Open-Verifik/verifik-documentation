@@ -79,7 +79,7 @@
 
 削除は照会を実行せず、クレジットも消費しません。同じフィーチャーコードを使ったカタログ履歴と SmartBatch ジョブは削除されません。
 
-### Notes
+### 備考
 
 - `200` の本文は削除されたドキュメントであり、空のオブジェクトではありません。
 - 無効な ObjectId と他のクライアントのリストは、どちらも `404`（`check_list_not_found`）です。
@@ -94,4 +94,4 @@
 DELETE https://api.verifik.co/v2/check-lists/{id}
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`

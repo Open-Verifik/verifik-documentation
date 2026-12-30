@@ -1,6 +1,7 @@
 ---
 id: argentina
 title: 🇦🇷 アルゼンチン — 車両情報
+sidebar_label: "概要"
 description: ナンバープレートを用いてアルゼンチンの車両情報を照会します。
 slug: /vehicle-validation/argentina
 hide_table_of_contents: true
@@ -123,6 +124,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/ar/vehicle
 ```
 
-- Query params: `plate`
+- クエリパラメータ: `plate`
 
 </details>

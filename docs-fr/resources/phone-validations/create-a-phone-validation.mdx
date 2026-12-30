@@ -34,13 +34,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format."
+			"description": "Format du corps de la requête."
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Your Verifik JWT Bearer token."
+			"description": "Votre jeton JWT Bearer Verifik."
 		}
 	]}
 	bodyParams={[
@@ -163,7 +163,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{
 			"status": 400,
 			"id": "400-1",
-			"label": "Error",
+			"label": "Erreur",
 			"body": {
 				"success": false,
 				"error": "Invalid phone number",
@@ -185,26 +185,26 @@ Commencez par la [vue d'ensemble des Phone Validations](/verifik-fr/resources/ph
 
 #### `Content-Type`
 
-**Type:** String  
-**Required:** Required  
-**Value:** `application/json`
+**Type :** String  
+**Requis :** Requis  
+**Valeur :** `application/json`
 
 #### `Authorization`
 
-**Type:** String  
-**Required:** Required  
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**Type :** String  
+**Requis :** Requis  
+**Valeur :** `Bearer {YOUR_ACCESS_TOKEN}`
 
 ### Valeurs de `validationMethod`
 
-| Value              | Description                                                           |
+| Valeur              | Description                                                           |
 | ------------------ | --------------------------------------------------------------------- |
 | `verificationCode` | Envoie un mot de passe à usage unique (OTP) au numéro de téléphone pour vérification. |
 | `manual`           | Processus de vérification manuelle sans OTP.                              |
 
 ### Valeurs de `type`
 
-| Value        | Description                                                                                                                                                                                                                  |
+| Valeur        | Description                                                                                                                                                                                                                  |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `validation` | Validation générale du numéro de téléphone.                                                                                                                                                                                             |
 | `login`      | Vérification téléphonique lors de la connexion utilisateur.                                                                                                                                                                                        |
@@ -219,6 +219,6 @@ Commencez par la [vue d'ensemble des Phone Validations](/verifik-fr/resources/ph
 POST https://api.verifik.co/v2/phone-validations
 ```
 
-- Body params: `project`, `validationMethod`, `phone`, `countryCode`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`
+- Paramètres du corps : `project`, `validationMethod`, `phone`, `countryCode`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`
 
 </details>

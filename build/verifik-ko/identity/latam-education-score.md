@@ -129,10 +129,10 @@
 | 시나리오 | 파라미터 | 결과 |
 | :--- | :--- | :--- |
 | 원천에 기록 있음 | `country: "CO"`, `documentNumber: "80123456"` | educationScore와 등급이 있는 200. |
-| 필수 값 누락 | Omit `country` | country 또는 신원이 없으면 409 `{ validationError }`. |
+| 필수 값 누락 | `country` 생략 | country 또는 신원이 없으면 409 `{ validationError }`. |
 | 알 수 없는 값 | `country: "US"`, `documentNumber: "1"` | 국가 코드가 지원되지 않으면 409. |
 
-401 when the bearer token is missing or rejected.
+Bearer 토큰이 없거나 거부되면 401을 반환합니다.
 
 일반 텍스트 Markdown 레퍼런스
 
@@ -142,4 +142,4 @@
 GET https://api.verifik.co/v2/score/education
 ```
 
-- Query params: `country`, `documentNumber`, `licenseNumber`, `fullName`
+- 쿼리 매개변수: `country`, `documentNumber`, `licenseNumber`, `fullName`

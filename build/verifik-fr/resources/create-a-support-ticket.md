@@ -1,13 +1,13 @@
-# Create a Support Ticket
+# Créer un ticket de support
 
-> Create a new support ticket for customer support
+> Créer un nouveau ticket pour le support client
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/create-a-support-ticket/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/support-tickets`
 
-This endpoint allows you to create a new support ticket for customer support and issue tracking.
+Cet endpoint permet de créer un ticket de support pour l'assistance client et le suivi des problèmes.
 
 ### Headers
 
@@ -20,18 +20,18 @@ This endpoint allows you to create a new support ticket for customer support and
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `title` | `string` | Yes | — | The title or subject of the support ticket. Example: `API Integration Issue`. |
-| `description` | `string` | Yes | — | Detailed description of the issue or request. |
-| `priority` | `string` | Yes | — | Priority level: low, medium, high, urgent |
+| `title` | `string` | Yes | — | Titre ou objet du ticket de support. Example: `API Integration Issue`. |
+| `description` | `string` | Yes | — | Description détaillée du problème ou de la demande. |
+| `priority` | `string` | Yes | — | Niveau de priorité : low, medium, high, urgent |
 | `category` | `string` | Yes | — | Category: technical, billing, account, feature_request, general |
-| `tags` | `array of string` | No | — | Array of tags for categorizing the ticket. |
+| `tags` | `array of string` | No | — | Tableau d'étiquettes pour classer le ticket. |
 
 ### Example Request Body
 
 ```json
 {
-  "title": "API Integration Issue",
-  "description": "Having trouble integrating the biometric validation API. Getting 401 errors when trying to authenticate.",
+  "title": "Problème d'intégration de l'API",
+  "description": "Difficultés à intégrer l'API de validation biométrique. Erreurs 401 lors de l'authentification.",
   "priority": "high",
   "category": "technical",
   "tags": [
@@ -95,7 +95,7 @@ This endpoint allows you to create a new support ticket for customer support and
 }
 ```
 
-#### Error
+#### Erreur
 
 ```json
 {
@@ -104,7 +104,7 @@ This endpoint allows you to create a new support ticket for customer support and
 }
 ```
 
-#### Error (2)
+#### Erreur (2)
 
 ```json
 {
@@ -121,4 +121,4 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/support-tickets
 ```
 
-- Body params: `title`, `description`, `priority`, `category`, `tags`
+- Paramètres du corps : `title`, `description`, `priority`, `category`, `tags`

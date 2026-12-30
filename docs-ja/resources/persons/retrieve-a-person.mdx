@@ -1,163 +1,81 @@
 ---
 id: retrieve-a-person
-title: Retrieve a Person
-description: Retrieve a specific person record using its unique identifier
-slug: /resources/retrieve-a-person
+title: "人物を取得する"
+sidebar_label: "人物の取得"
+description: "一意の識別子を使って特定の人物レコードを取得します"
 hide_table_of_contents: true
 keywords:
   - 'v2/face-recognition/persons/{id}'
-  - '/v2/face-recognition/persons/{id}'
-  - v2/face-recognition/persons
-  - /v2/face-recognition/persons
-  - v2 face-recognition persons
-  - 'v2 face-recognition persons {id}'
-  - api/face-recognition/persons
-  - /api/face-recognition/persons
-  - api face-recognition persons
-  - 'api.verifik.co/v2/face-recognition/persons/{id}'
-  - 'https://api.verifik.co/v2/face-recognition/persons/{id}'
-  - 'GET v2/face-recognition/persons/{id}'
   - 'GET /v2/face-recognition/persons/{id}'
-  - face-recognition/persons
-  - /face-recognition/persons
+slug: /resources/retrieve-a-person
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Person
+# 人物を取得する
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/persons/{id}"
-	title="Retrieve a Person"
-	summary="Returns one person by MongoDB _id (the {id} path segment)."
+	title="人物を取得する"
+	summary="MongoDB の _id で登録済みの人物レコードを 1 件取得します。コレクション、メモ、ステータス、登録メタデータが含まれます。"
+	badges={[
+		{ label: "無料の読み取り呼び出し（0 クレジット）", tone: "success" },
+		{ label: "テナント単位", tone: "info" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "リクエスト形式。" },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	pathParams={[
-		{
-			"name": "id",
-			"type": "string",
-			"required": true,
-			"description": "Person ID in the URL path (/persons/{id})."
-		}
+		{ name: "id", type: "string", required: true, example: "person_123456789", description: "人物の MongoDB `_id`。" },
 	]}
-	sampleParams={{"id":"id_123456"}}
+	sampleParams={{ id: "person_123456789" }}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"id": "…",
-				"data": {
-					"_id": "person_123456789",
-					"name": "John Doe",
-					"gender": "M",
-					"date_of_birth": {
-						"year": 1990,
-						"month": 1,
-						"day": 15
-					},
-					"nationality": "US",
-					"images": [
-						"<base64>",
-						"<base64>"
-					],
-					"collections": [
-						"collection_123456789"
-					],
-					"notes": "VIP customer",
-					"client": "client_123456789",
-					"status": "active",
-					"faceEncodings": [
-						"…",
-						"…"
-					],
-					"createdAt": "2024-01-15T10:30:00.000Z",
-					"updatedAt": "2024-01-15T10:30:00.000Z"
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "登録された人物のオブジェクト。",
+			body: {
+				id: "PR2K9",
+				data: {
+					_id: "person_123456789",
+					name: "John Doe",
+					gender: "M",
+					date_of_birth: { year: 1990, month: 1, day: 15 },
+					nationality: "US",
+					collections: ["collection_123456789"],
+					notes: "VIP customer",
+					client: "client_123456789",
+					status: "active",
+					createdAt: "2024-01-15T10:30:00.000Z",
+					updatedAt: "2024-01-15T10:30:00.000Z",
 				},
-				"signature": {
-					"message": "Certified by Verifik.co",
-					"dateTime": "…"
-				}
-			}
+				signature: { message: "Certified by Verifik.co", dateTime: "December 9, 2026 3:00 PM" },
+			},
 		},
-		{
-			"status": 401,
-			"id": "401-1",
-			"label": "401/403",
-			"body": {
-				"message": "Authentication required",
-				"code": "UNAUTHORIZED"
-			}
-		},
-		{
-			"status": 401,
-			"id": "401-2",
-			"label": "401/403 (2)",
-			"body": {
-				"message": "token_expired",
-				"code": "FORBIDDEN"
-			}
-		},
-		{
-			"status": 404,
-			"id": "404-3",
-			"label": "404",
-			"body": {
-				"error": "Person not found",
-				"message": "PERSON_NOT_FOUND"
-			}
-		},
-		{
-			"status": 409,
-			"id": "409-4",
-			"label": "409",
-			"body": {
-				"message": "Validation message or missing parameter",
-				"code": "MissingParameter"
-			}
-		},
-		{
-			"status": 500,
-			"id": "500-5",
-			"label": "500",
-			"body": {
-				"message": "internal_error",
-				"code": "ERROR"
-			}
-		}
+		{ status: 404, id: "404", label: "404 Not Found", body: { error: "Person not found", message: "PERSON_NOT_FOUND" } },
+		{ status: 401, id: "401", label: "401 Unauthorized", body: { message: "Authentication required", code: "UNAUTHORIZED" } },
 	]}
 />
 
-### Notes
+## 注意事項
 
-- `{id}` is the person’s `_id` returned from create or list endpoints.
-- Successful payloads follow [The Person Object](/resources/the-person-object); `faceEncodings` and other fields depend on enrollment and API version.
-- **404** indicates no person exists for that ID (or it is outside your client scope).
+- `{id}` は、作成、検索、一覧の各エンドポイントから返される人物の `_id` です。
+- すべてのフィールドは [Person オブジェクト](/verifik-ja/resources/the-person-object)をご覧ください。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/face-recognition/persons/{id}
 ```
 
-- Path params: `id`
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- パスパラメータ: `id`（必須）。
 
 </details>

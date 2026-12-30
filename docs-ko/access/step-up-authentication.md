@@ -14,7 +14,7 @@ slug: /access/step-up-authentication
 ## 작업 바인딩 Step-Up 동작 방식
 
 1. 백엔드가 `actionType`과 `actionMetadata`(예: `{ "amount": 2500, "currency": "USD", "beneficiary": "acct_99" }`)를 포함해 `POST /v3/auth/step-up`을 호출합니다.
-2. Verifik은 정규화된 `{ actionType, actionMetadata }`에 대해 결정론적 SHA-256 **`actionHash`**를 계산하고 단기 `challengeId`(`60`–`900`초, 기본값 `300`)와 호스팅 `challengeUrl`(`https://access.verifik.co/step-up/:challengeId`)을 반환합니다.
+2. Verifik은 정규화된 `{ actionType, actionMetadata }`에 대해 결정론적 SHA-256 <strong>`actionHash`</strong>를 계산하고 단기 `challengeId`(`60`–`900`초, 기본값 `300`)와 호스팅 `challengeUrl`(`https://access.verifik.co/step-up/:challengeId`)을 반환합니다.
 3. 최종 사용자는 호스팅 UI(또는 커스텀 클라이언트)에서 **5가지 지원 Step-Up 수단**(`passkey`, `totp`, `face_liveness`, `human_id`, `kyc`) 중 하나를 사용하여 인증을 완료합니다.
 4. Verifik은 챌린지 상태를 `pending`에서 `completed`로 원자적으로 전환하고(동시성 중복 발급 및 증명 재사용 방지), **`/.well-known/jwks.json`에 게시된 순환 키로 서명된 5분 만료 ES256 Step-Up Proof JWT**(`typ: "verifik.step_up+jwt"`)를 발급하며 서명된 **`auth.step_up_completed`** 웹훅을 전송합니다.
 5. 검증된 `returnUrl`이 구성된 경우 호스팅 UI는 `<returnUrl>?step_up_proof=<JWT>&challenge_id=<CHALLENGE_ID>`로 리디렉션합니다. 백엔드는 JWKS로 오프라인 검증하거나 `POST /v3/auth/step-up/verify`를 호출해 암호화 서명, `expectedSub`, 그리고 `action_hash`가 실행하려는 실제 트랜잭션과 일치하는지 확인합니다.
@@ -139,7 +139,7 @@ Authorization: Bearer <END_USER_JWT>
 
 사용자를 호스팅 `challengeUrl`(`https://access.verifik.co/step-up/<CHALLENGE_ID>?token=<END_USER_JWT>`)로 리디렉션하거나 API 또는 [`@verifik/access`](/verifik-ko/access/sdks/core)를 통해 `POST /v3/auth/step-up/:challengeId/complete`를 직접 호출하세요.
 
-5가지 검증 수단(`passkey`, `totp`, `face_liveness`, `human_id`, `kyc`)의 정확한 요청/응답 페이로드, 호스팅 UI 동작 및 오류 코드는 **[Step-Up 인증 수단](/verifik-ko/access/step-up-methods)**에 자세히 정리되어 있습니다.
+5가지 검증 수단(`passkey`, `totp`, `face_liveness`, `human_id`, `kyc`)의 정확한 요청/응답 페이로드, 호스팅 UI 동작 및 오류 코드는 <strong>[Step-Up 인증 수단](/verifik-ko/access/step-up-methods)</strong>에 자세히 정리되어 있습니다.
 
 ---
 
@@ -189,7 +189,7 @@ Content-Type: application/json
 
 > **샌드박스 / 데모 모드 (`sandbox: true | false`):** `complete`, `inspect`, `getChallenge`(`GET /v3/auth/step-up/:id`), `verify` 및 `auth.step_up_completed` 웹훅은 모두 `sandbox: true | false`를 보고합니다. 프로덕션 데모 프로젝트에서 `project.demoMode`가 활성화된 경우 Step-Up 증명은 `sandbox: true`를 반환하며 실시간 얼굴 대조 및 KYC 유효 기간 검사를 건너뜁니다. 프로덕션 백엔드는 `sandbox === true`인 증명을 반드시 거부해야 합니다(`@verifik/access` 및 `@verifik/access-nextjs`의 기본값 `allowSandbox: false`).
 
-`actionMetadata`의 어떤 필드라도 변경되었다면(예: `amount`를 `2500`에서 `25000`으로 변경), 검증은 **`403` (`step_up_action_hash_mismatch`)**로 fail-closed 처리됩니다.
+`actionMetadata`의 어떤 필드라도 변경되었다면(예: `amount`를 `2500`에서 `25000`으로 변경), 검증은 <strong>`403` (`step_up_action_hash_mismatch`)</strong>로 fail-closed 처리됩니다.
 
 ### ES256 JWKS를 통한 오프라인 검증 (Node.js)
 

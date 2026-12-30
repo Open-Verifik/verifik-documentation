@@ -174,5 +174,5 @@
 GET https://api.verifik.co/v2/smart-batches/{id}/rows/{rowIndex}/report
 ```
 
-- Path params: `id`, `rowIndex`
-- Query params: `score`, `scoreProfile`
+- パスパラメータ: `id`、`rowIndex`
+- クエリパラメータ: `score`、`scoreProfile`

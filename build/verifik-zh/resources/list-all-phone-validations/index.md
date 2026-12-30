@@ -131,4 +131,4 @@
 GET https://api.verifik.co/v2/phone-validations
 ```
 
-- Query params: `page`, `limit`, `project`, `status`, `type`, `countryCode`, `phone`
+- 查询参数：`page`、`limit`、`project`、`status`、`type`、`countryCode`、`phone`

@@ -1,8 +1,7 @@
 ---
 id: panama-health-worker
-title: Panama — Health Worker & Medical Professional Verification (MINSA / Consejo Técnico de Salud)
-description: Verify Panamanian physicians, specialists, dentists, nurses, pharmacists, and medical technologists by Cédula or full name against the official Ministry of Health (MINSA) personnel and health professional registries.
-slug: /identity/panama-health-worker
+title: "巴拿马 — 卫生工作者与医疗专业人员核验（MINSA / Consejo Técnico de Salud）"
+description: "通过 Cédula 或全名，在卫生部（MINSA）官方人员及卫生专业人员登记中核验巴拿马的医生、专科医生、牙医、护士、药剂师和医学技师。"
 hide_table_of_contents: true
 keywords:
   - v2/pa/health-worker
@@ -13,18 +12,19 @@ keywords:
   - panama medical professional
   - panama minsa
   - panama idoneidad medica
+slug: /identity/panama-health-worker
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Panama — Health Worker & Medical Professional Verification (MINSA / Consejo Técnico de Salud)
+# 巴拿马 — 卫生工作者与医疗专业人员核验（MINSA / Consejo Técnico de Salud）
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/pa/health-worker"
-	title="Panama — Health Worker & Medical Professional Verification (MINSA / Consejo Técnico de Salud)"
-	summary="*(Also available via alias https://api.verifik.co/v2/pa/medical-professional)*"
+	title="巴拿马 — 卫生工作者与医疗专业人员核验（MINSA / Consejo Técnico de Salud）"
+	summary="通过 Cédula 或全名，在卫生部（MINSA）官方登记中核验巴拿马的医生、专科医生、牙医、护士、药剂师和医学技师。也可通过别名 GET /v2/pa/medical-professional 使用。"
 	headers={[
 		{
 			"name": "Accept",
@@ -44,27 +44,27 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "cedula",
 			"type": "string",
 			"required": "conditional",
-			"description": "Panamanian Cédula (e.g. 8-224-2444 or 8-0224-02444). Required if fullName is omitted."
+			"description": "巴拿马 Cédula（例如 8-224-2444 或 8-0224-02444）。省略 fullName 时必填。"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Alias for cedula. Standard document number parameter.",
+			"description": "cedula 的别名。标准证件号码参数。",
 			"example": "8-224-2444"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type: CEDULA (default) or CCPA.",
+			"description": "证件类型：CEDULA（默认）或 CCPA。",
 			"example": "CEDULA"
 		},
 		{
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Full name of the health professional (minimum 3 characters). Required if document number is omitted."
+			"description": "卫生专业人员的全名（至少 3 个字符）。省略证件号码时必填。"
 		}
 	]}
 	sampleQuery={{"documentNumber":"8-224-2444","documentType":"CEDULA"}}
@@ -136,33 +136,33 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-Validates and retrieves registration details for physicians, specialists, dentists, nurses, pharmacists, and medical technologists in Panama. Queries can be executed by **Cédula (`documentNumber` or `cedula`)** or by **Full Name (`fullName`)**.
+验证并获取巴拿马医生、专科医生、牙医、护士、药剂师和医学技师的登记信息。可按 <strong>Cédula（`documentNumber` 或 `cedula`）</strong>或按<strong>全名（`fullName`）</strong>查询。
 
-The verification checks official registries maintained by the Ministry of Health (*Ministerio de Salud — MINSA*) and the Technical Health Council (*Consejo Técnico de Salud*), returning professional standing, category, position, institution, and start date.
+该核验查询由卫生部（*Ministerio de Salud — MINSA*）和卫生技术委员会（*Consejo Técnico de Salud*）维护的官方登记，返回执业状况、类别、职位、所属机构和起始日期。
 
-- **National Coverage:** Covers public health institutions, medical personnel, and licensed professionals throughout the Republic of Panama.
-- **Multi-Profession Identification:** Identifies general practitioners, medical specialists, odontologists, registered nurses, and pharmacy personnel.
-- **Identity Consistency:** Validates official Panamanian Cédula formats (standard `X-XXX-XXXX` and padded `X-XXXX-XXXXX`).
+- **全国覆盖：** 涵盖巴拿马共和国全境的公共卫生机构、医务人员和持证专业人员。
+- **多职业识别：** 识别全科医生、专科医生、牙医、注册护士和药房人员。
+- **身份一致性：** 验证巴拿马 Cédula 的官方格式（标准格式 `X-XXX-XXXX` 和补零格式 `X-XXXX-XXXXX`）。
 
 ---
 
-## API Reference
+## API 参考
 
-### Notes
+### 说明
 
-- Use either `cedula` / `documentNumber` or `fullName` per query.
-- Panamanian cédula numbers are accepted in hyphenated (`8-224-2444`), zero-padded (`8-0224-02444`), or raw digit format.
-- In sandbox mode (`isSandbox`), use test cédulas `8-224-2444` (Médico Especialista) or `8-222-1461` (Odontólogo).
+- 每次查询使用 `cedula` / `documentNumber` 或 `fullName`。
+- 巴拿马 cédula 号码接受带连字符（`8-224-2444`）、补零（`8-0224-02444`）或纯数字格式。
+- 在沙盒模式（`isSandbox`）下，请使用测试 cédula `8-224-2444`（Médico Especialista）或 `8-222-1461`（Odontólogo）。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/pa/health-worker
 ```
 
-- Query params: `cedula`, `documentNumber`, `documentType`, `fullName`
+- 查询参数：`cedula`、`documentNumber`、`documentType`、`fullName`
 
 </details>

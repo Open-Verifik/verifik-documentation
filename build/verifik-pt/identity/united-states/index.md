@@ -104,4 +104,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/usa/ssn
 ```
 
-- Query params: `documentNumber`
+- Parâmetros de consulta: `documentNumber`

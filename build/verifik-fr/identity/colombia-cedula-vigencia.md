@@ -107,7 +107,7 @@ La consultation du **statut de la cédula en Colombie** lit la vigencia de la Re
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - `documentNumber` est obligatoire et doit compter 5 à 10 caractères.
 - `isAlive` peut valoir null si le registre renvoie un statut qui ne tranche pas la vie ou le décès.
@@ -123,10 +123,10 @@ La consultation du **statut de la cédula en Colombie** lit la vigencia de la Re
 | Scénario | Paramètres | Résultat |
 | :--- | :--- | :--- |
 | Enregistrement à la source | `documentNumber: "1121329661"` | 200 avec les champs ci-dessus. |
-| Valeur obligatoire absente | Omit `documentNumber` | 409 MissingParameter. |
+| Valeur obligatoire absente | Omettez `documentNumber` | 409 MissingParameter. |
 | Valeur inconnue | `documentNumber: "0000000000"` | 404 NotFound lorsque la source n'a pas l'enregistrement. |
 
-401 when the bearer token is missing or rejected.
+401 lorsque le jeton Bearer est absent ou refusé.
 
 Référence Markdown en texte brut
 
@@ -136,4 +136,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/cedula/vigencia
 ```
 
-- Query params: `documentNumber`
+- Paramètres de requête : `documentNumber`

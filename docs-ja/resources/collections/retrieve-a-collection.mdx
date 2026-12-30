@@ -1,123 +1,78 @@
 ---
 id: retrieve-a-collection
-title: Retrieve a Collection
-description: 'Fetch a collection generated using its specific _id, not to be confused with the code parameter.'
-slug: /resources/retrieve-a-collection
+title: "コレクションを取得する"
+sidebar_label: "コレクションの取得"
+description: "作成済みのコレクションを、その _id を指定して取得します。code パラメータと混同しないでください。"
 hide_table_of_contents: true
 keywords:
   - 'v2/face-recognition/collections/{id}'
-  - '/v2/face-recognition/collections/{id}'
-  - v2/face-recognition/collections
-  - /v2/face-recognition/collections
-  - v2 face-recognition collections
-  - 'v2 face-recognition collections {id}'
-  - api/face-recognition/collections
-  - /api/face-recognition/collections
-  - api face-recognition collections
-  - 'api.verifik.co/v2/face-recognition/collections/{id}'
-  - 'https://api.verifik.co/v2/face-recognition/collections/{id}'
-  - 'GET v2/face-recognition/collections/{id}'
   - 'GET /v2/face-recognition/collections/{id}'
-  - face-recognition/collections
-  - /face-recognition/collections
+slug: /resources/retrieve-a-collection
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Collection
+# コレクションを取得する
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/collections/{id}"
-	title="Retrieve a Collection"
-	summary="Fetch a collection using its unique _id. Do not confuse this with the collection code (UUID) used in some other APIs."
+	title="コレクションを取得する"
+	summary="一意の MongoDB _id を使って顔認識コレクションを 1 件取得します（UUID の code パラメータではありません）。"
+	badges={[
+		{ label: "無料の読み取り呼び出し（0 クレジット）", tone: "success" },
+		{ label: "_id を使用（UUID コードではない）", tone: "info" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "リクエスト形式。" },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	pathParams={[
-		{
-			"name": "id",
-			"type": "string",
-			"required": true,
-			"description": "Unique identifier of the collection (_id in responses)"
-		}
+		{ name: "id", type: "string", required: true, example: "65b9592267cc4f096dbe743d", description: "コレクションの一意の識別子（レスポンスの `_id`。`code` ではありません）。" },
 	]}
-	sampleParams={{"id":"id_123456"}}
+	sampleParams={{ id: "65b9592267cc4f096dbe743d" }}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"data": {
-					"_id": "65b9592267cc4f096dbe743d",
-					"deleted": false,
-					"name": "Ejemplo Ene 30",
-					"project": "65b955fe0577440932c77481",
-					"description": "default collection for project 65b955fe0577440932c77481",
-					"client": "6158e492dd0767a2b8b3f829",
-					"code": "d96db430-27d2-4f43-bcff-c4b239ac6d2e",
-					"updatedAt": "2024-01-30T20:16:34.841Z",
-					"createdAt": "2024-01-30T20:16:34.841Z",
-					"__v": 0
-				}
-			}
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "data に格納された単一のコレクションオブジェクト。",
+			body: {
+				data: {
+					_id: "65b9592267cc4f096dbe743d",
+					deleted: false,
+					name: "Ejemplo Ene 30",
+					project: "65b955fe0577440932c77481",
+					description: "default collection for project 65b955fe0577440932c77481",
+					client: "6158e492dd0767a2b8b3f829",
+					code: "d96db430-27d2-4f43-bcff-c4b239ac6d2e",
+					updatedAt: "2024-01-30T20:16:34.841Z",
+					createdAt: "2024-01-30T20:16:34.841Z",
+					__v: 0,
+				},
+			},
 		},
-		{
-			"status": 401,
-			"id": "401-1",
-			"label": "401/403",
-			"body": {
-				"message": "Access forbidden",
-				"code": "Forbidden"
-			}
-		},
-		{
-			"status": 404,
-			"id": "404-2",
-			"label": "404",
-			"body": {
-				"message": "invalid_collection",
-				"code": "ERROR"
-			}
-		},
-		{
-			"status": 400,
-			"id": "400-3",
-			"label": "400",
-			"body": {
-				"error": "Invalid request"
-			}
-		}
+		{ status: 403, id: "403", label: "401 / 403", body: { message: "Access forbidden", code: "Forbidden" } },
+		{ status: 404, id: "404", label: "404 Not Found", body: { message: "invalid_collection", code: "ERROR" } },
 	]}
 />
 
-### Notes
+## 注意事項
 
-- **`id` vs `code`**: This route uses the `_id` from the collection document, not the `code` field.
-- **Single object**: The response wraps one collection in `data`.
+- **`id` と `code` の違い**: このルートでは、`code` フィールドではなくコレクションドキュメントの `_id` を使用します。
+- **単一オブジェクト**: レスポンスでは、1 件のコレクションが `data` に格納されます。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/face-recognition/collections/{id}
 ```
 
-- Path params: `id`
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- パスパラメータ: `id`（必須の `_id`）。
 
 </details>

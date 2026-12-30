@@ -1,21 +1,21 @@
-# App Logins
+# Logins de aplicativo
 
-> Manage user login sessions and authentication flows
+> Gerencie sessões de login e fluxos de autenticação dos usuários
 
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/app-logins/
-### Overview
+### Visão geral
 
-App Logins represent user authentication sessions in Verifik. They are automatically created when users authenticate through email, phone, or biometric validation methods configured in your Project Flows.
+Os logins de aplicativo (App Logins) representam as sessões de autenticação dos usuários na Verifik. Eles são criados automaticamente quando os usuários se autenticam pelos métodos de validação por e-mail, telefone ou biometria configurados nos seus fluxos de projeto.
 
-### API Endpoints
+### Endpoints da API
 
--   [Create an App Login](/resources/create-an-app-login)
--   [Retrieve an App Login](/resources/retrieve-an-app-login)
--   [List all App Logins](/resources/list-all-app-logins)
--   [Create an App Login Biometric Validation](/resources/create-an-app-login-biometric-validation)
--   [Validate an App Login Biometric Validation](/resources/validate-an-app-login-biometric-validation)
+-   [Criar um login de aplicativo](/verifik-pt/resources/create-an-app-login)
+-   [Consultar um login de aplicativo](/verifik-pt/resources/retrieve-an-app-login)
+-   [Listar todos os logins de aplicativo](/verifik-pt/resources/list-all-app-logins)
+-   [Criar uma validação biométrica de login](/verifik-pt/resources/create-an-app-login-biometric-validation)
+-   [Validar uma validação biométrica de login](/verifik-pt/resources/validate-an-app-login-biometric-validation)
 
-### Related Resources
+### Recursos relacionados
 
--   [The App Login Object](/resources/the-app-login-object)
--   [Email Access Example](/resources/email-access-example)
+-   [O objeto App Login](/verifik-pt/resources/the-app-login-object)
+-   [Exemplo de acesso por e-mail](/verifik-pt/resources/email-access-example)

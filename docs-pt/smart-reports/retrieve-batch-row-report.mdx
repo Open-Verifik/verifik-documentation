@@ -51,7 +51,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		},
 		{
 			"name": "Authorization",
-			"value": "Bearer <VERIFIKJWT>",
+			"value": "Bearer <VERIFIK_JWT>",
 			"required": true,
 			"description": "JWT com escopo de cliente (authUser.clientId)."
 		}
@@ -244,7 +244,7 @@ Se a `BatchConfiguration` do lote não corresponder a um compositor integrado, e
 GET https://api.verifik.co/v2/smart-batches/{id}/rows/{rowIndex}/report
 ```
 
-- Path params: `id`, `rowIndex`
-- Query params: `score`, `scoreProfile`
+- Parâmetros de caminho: `id`, `rowIndex`
+- Parâmetros de consulta: `score`, `scoreProfile`
 
 </details>

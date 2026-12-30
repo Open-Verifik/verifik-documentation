@@ -1,7 +1,8 @@
 ---
 id: account-information
-title: Account Information
-description: 'Retrieve client information including credits, subscription plan and settings'
+title: "账户信息"
+sidebar_label: "账户信息"
+description: "获取客户信息，包括额度、订阅套餐和设置"
 hide_table_of_contents: true
 keywords:
   - v2/clients/me
@@ -16,18 +17,19 @@ keywords:
   - GET /v2/clients/me
   - clients/me
   - /clients/me
+slug: /clients/account-information
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Account Information
+# 账户信息
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/clients/me"
-	title="Account Information"
-	summary="With this service, you can obtain your client information along with more information about your credits, subscription plan and settings."
+	title="账户信息"
+	summary="通过此服务，您可以获取您的客户信息，以及有关额度、订阅套餐和设置的更多信息。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -47,7 +49,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "populates[]",
 			"type": "string",
 			"required": false,
-			"description": "With this option you can include populates to know more information linked to your client account. Values: clientSubscriptionPlan, clientSubscriptionPlan.subscriptionPlan, clientSettings",
+			"description": "通过此选项，您可以加入 populates，以获取与客户账户关联的更多信息。可选值：clientSubscriptionPlan、clientSubscriptionPlan.subscriptionPlan、clientSettings",
 			"enum": [
 				"clientSubscriptionPlan"
 			]
@@ -85,7 +87,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 					"emailOTPCount": 0,
 					"isBiometricVerified": false,
 					"language": "es",
-					"otp": "<bcrypt_hashed_otp>",
+					"otp": "$2a$10$Q3wDasZgVWLuhEoYatVun.RBdItctOPNZ5lnXNWisZI0L.cFqM5b.",
 					"phoneOTPCount": 0,
 					"emailOTPSentAt": "2023-08-03T05:21:42.000Z",
 					"status": "joined",
@@ -164,30 +166,30 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Response Fields
+## 响应字段
 
-| Field | Type | Description |
+| 字段 | 类型 | 说明 |
 |-------|------|-------------|
-| `_id` | String | Client ID |
-| `email` | String | Client email address |
-| `phone` | String | Client phone number |
-| `name` | String | Client full name |
-| `credits` | Number | Available credits |
-| `totalRequestsCount` | Number | Total API requests made |
-| `isEmailVerified` | Boolean | Email verification status |
-| `isPhoneVerified` | Boolean | Phone verification status |
-| `isBiometricVerified` | Boolean | Biometric verification status |
-| `clientSubscriptionPlan` | Object | Subscription plan details |
+| `_id` | String | 客户端 ID |
+| `email` | String | 客户端邮箱地址 |
+| `phone` | String | 客户手机号 |
+| `name` | String | 客户全名 |
+| `credits` | Number | 可用额度 |
+| `totalRequestsCount` | Number | 已发出的 API 请求总数 |
+| `isEmailVerified` | Boolean | 邮箱验证状态 |
+| `isPhoneVerified` | Boolean | 手机验证状态 |
+| `isBiometricVerified` | Boolean | 生物识别验证状态 |
+| `clientSubscriptionPlan` | Object | 订阅套餐详情 |
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/clients/me
 ```
 
-- Query params: `populates[]`
+- 查询参数：`populates[]`
 
 </details>

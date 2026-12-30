@@ -125,10 +125,10 @@
 | 시나리오 | 파라미터 | 결과 |
 | :--- | :--- | :--- |
 | 원천에 기록 있음 | `phone: "3001234567"`, `countryCode: "+57"` | WhatsApp OTP가 보내지면 200. |
-| 필수 값 누락 | Omit `countryCode` | 409 MissingParameter. |
+| 필수 값 누락 | `countryCode` 생략 | 409 MissingParameter. |
 | 알 수 없는 값 | `whatsappTemplate: "flow2"`, `language: "es"` | language가 es이면 flow2 템플릿으로 200. |
 
-401 when the bearer token is missing or rejected.
+Bearer 토큰이 없거나 거부되면 401을 반환합니다.
 
 일반 텍스트 Markdown 레퍼런스
 
@@ -138,4 +138,4 @@
 POST https://api.verifik.co/v2/communication/whatsapp
 ```
 
-- Body params: `phone`, `countryCode`, `whatsappTemplate`, `language`
+- 본문 매개변수: `phone`, `countryCode`, `whatsappTemplate`, `language`

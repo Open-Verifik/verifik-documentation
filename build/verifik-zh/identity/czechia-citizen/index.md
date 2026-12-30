@@ -144,4 +144,4 @@
 GET https://api.verifik.co/v2/cz/citizen
 ```
 
-- Query params: `documentNumber`, `documentType`
+- 查询参数：`documentNumber`、`documentType`

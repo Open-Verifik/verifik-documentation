@@ -1,15 +1,15 @@
-# Multi-Country & Multi-Unit Enterprise Setup
+# Configuration d'entreprise multi-pays et multi-unités
 
-> Step-by-step enterprise playbook for Cost Centers (CECOs), hierarchical Sub-Teams, Country Managers, isolated Document Builders, signed PDF links, Monthly CECO Statements, and MCP automation.
+> Guide d'entreprise étape par étape : centres de coûts (CECO), Sub-Teams hiérarchiques, responsables pays, créateurs de documents isolés, liens PDF signés, relevés CECO mensuels et automatisation MCP.
 > Canonical docs: https://docs.verifik.co/verifik-fr/team-and-access/multi-country-setup-guide/
 
-This guide walks through configuring an organization with multiple countries or business units (for example Colombia, Mexico, Peru, and Chile) sharing one Verifik billing account with strict PII isolation, budget guardrails, signed report sharing, and monthly financial reconciliation by Cost Center (CECO).
+Ce guide explique comment configurer une organisation présente dans plusieurs pays ou unités (par exemple Colombie, Mexique, Pérou et Chili) partageant un même compte de facturation Verifik, avec isolation stricte des données personnelles, limites budgétaires, partage de rapports signés et rapprochement financier mensuel par centre de coûts (CECO).
 
 ---
 
-## Step 1: Create Cost Centers (CECOs) per Country or Unit
+## Étape 1 : créer des centres de coûts (CECO) par pays ou unité
 
-Create a Cost Center (`POST /v2/cost-centers`) for every accounting bucket:
+Créez un centre de coûts (`POST /v2/cost-centers`) pour chaque poste comptable :
 
 #### cURL
 
@@ -45,10 +45,10 @@ for (const ceco of [
 
 ---
 
-## Step 2: Build the Regional & Country Sub-Team Hierarchy
+## Étape 2 : créer la hiérarchie des Sub-Teams régionales et nationales
 
-1. Create an optional regional parent team (`LATAM Regional`) so a Regional Lead using role `team_manager` can supervise all child countries at once.
-2. Create child country teams setting `parentTeam`, `defaultCostCenter`, `allowedCostCenters`, `enforceCostCenter: true`, and `monthlyBudget`.
+1. Créez si besoin une équipe parente régionale (`LATAM Regional`) pour qu'un responsable régional avec le rôle `team_manager` supervise tous les pays à la fois.
+2. Créez les équipes nationales en définissant `parentTeam`, `defaultCostCenter`, `allowedCostCenters`, `enforceCostCenter: true` et `monthlyBudget`.
 
 ```bash
 # 1. Parent regional team
@@ -79,9 +79,9 @@ curl -X POST https://api.verifik.co/v2/teams \
 
 ---
 
-## Step 3: Enable Strict Isolation & Publish Shared Blueprints
+## Étape 3 : activer l'isolation stricte et publier les modèles partagés
 
-Update your workspace access policy in **Team & Access → Access Policy** or via `PUT /v2/client-settings/:id`:
+Mettez à jour la politique d'accès de votre espace de travail dans **Team & Access → Access Policy** ou via `PUT /v2/client-settings/:id` :
 
 ```bash
 curl -X PUT https://api.verifik.co/v2/client-settings/<CLIENT_SETTINGS_ID> \
@@ -95,7 +95,7 @@ curl -X PUT https://api.verifik.co/v2/client-settings/<CLIENT_SETTINGS_ID> \
   }'
 ```
 
-- Mark central report blueprints (`SmartReportTemplates`, `BatchConfigurations`, `Projects`, `ProjectFlows`) as workspace-shared so every country executes the same blueprint without copying definitions:
+- Marquez les modèles de rapport centraux (`SmartReportTemplates`, `BatchConfigurations`, `Projects`, `ProjectFlows`) comme partagés dans l'espace de travail, afin que chaque pays exécute le même modèle sans copier les définitions :
 
 ```bash
 curl -X POST https://api.verifik.co/v2/teams/<TEMPLATE_TEAM_ID>/assign \
@@ -108,22 +108,22 @@ curl -X POST https://api.verifik.co/v2/teams/<TEMPLATE_TEAM_ID>/assign \
   }'
 ```
 
-> **CAUTION: Before enabling `requireTeamApiKeys` in production**
-Mint and roll out Sub-Team API keys to every server-to-server service **before** flipping `requireTeamApiKeys: true`. Legacy client API keys without a `teamId` claim receive `403 team_api_key_required` as soon as enforcement turns on.
+> **CAUTION: Avant d'activer `requireTeamApiKeys` en production**
+Créez et déployez les clés API de sous-équipe dans chaque service serveur à serveur **avant** de passer à `requireTeamApiKeys: true`. Les anciennes clés API client sans claim `teamId` reçoivent `403 team_api_key_required` dès que l'application de la règle est activée.
 
 ---
 
-## Step 4: Onboard Managers, Auditors & Document Builders
+## Étape 4 : intégrer les responsables, les auditeurs et les concepteurs de documents
 
-- **Country / Regional Leads (`team_manager`)**: Invite with `"role": "team_manager"` and `"team": ""` (or `""`). They can invite operators in their subtree, adjust child teams/budgets, approve access requests, export CECO statements, and read audit logs for their own teams.
-- **Cross-Country Reviewers (`additionalTeams`)**: Pass `"additionalTeams": ["", ""]` on `POST /v2/staff` or `PUT /v2/staff/:id` so backup leads or regional auditors inspect multiple countries without granting `team.readAll`.
-- **Template Designers (`report_builder`)**: Assign `"role": "report_builder"` so template engineers maintain PDF layouts and batch presets with zero access to executed results, applicant PII, or API keys.
+- **Responsables pays / régionaux (`team_manager`)** : invitez-les avec `"role": "team_manager"` et `"team": ""` (ou `""`). Ils peuvent inviter des opérateurs dans leur sous-arborescence, ajuster les équipes enfants et les budgets, approuver les demandes d'accès, exporter les relevés CECO et lire les journaux d'audit de leurs propres équipes.
+- **Réviseurs multi-pays (`additionalTeams`)** : transmettez `"additionalTeams": ["", ""]` sur `POST /v2/staff` ou `PUT /v2/staff/:id` pour que les responsables suppléants ou les auditeurs régionaux consultent plusieurs pays sans leur accorder `team.readAll`.
+- **Concepteurs de modèles (`report_builder`)** : attribuez `"role": "report_builder"` pour que les concepteurs gèrent les mises en page PDF et les préréglages de lots sans aucun accès aux résultats exécutés, aux données personnelles des demandeurs ni aux clés API.
 
 ---
 
-## Step 5: Share Generated PDFs Safely with Signed Links
+## Étape 5 : partager les PDF générés en toute sécurité avec des liens signés
 
-When compliance or operations teams need to share an individual report PDF externally without exposing long-lived Bearer tokens, mint a short-lived HMAC-signed URL (`ttlSeconds` capped at `86400` / 24 hours):
+Lorsque les équipes conformité ou opérations doivent partager un rapport PDF en externe sans exposer de jetons Bearer de longue durée, générez une URL signée HMAC de courte durée (`ttlSeconds` plafonné à `86400` / 24 heures) :
 
 ```bash
 curl -X POST https://api.verifik.co/v2/smart-reports/<REPORT_ID>/signed-link \
@@ -135,13 +135,13 @@ curl -X POST https://api.verifik.co/v2/smart-reports/<REPORT_ID>/signed-link \
   }'
 ```
 
-Anyone holding the returned signed `url` can download the PDF cleanly until expiration; expired or tampered signatures return `401` / `403`. Normal `GET /v2/smart-reports/:id/download` requests without `sig` / `exp` continue to enforce standard Bearer JWT + RBAC authentication.
+Toute personne disposant de l'`url` signée renvoyée peut télécharger le PDF jusqu'à son expiration ; les signatures expirées ou altérées renvoient `401` / `403`. Les requêtes `GET /v2/smart-reports/:id/download` normales, sans `sig` / `exp`, restent soumises à l'authentification standard Bearer JWT + RBAC.
 
 ---
 
-## Step 6: Export Monthly Per-CECO Financial Statements
+## Étape 6 : exporter les relevés financiers mensuels par CECO
 
-Reconcile all API request spend and metered SmartReport credits grouped by **Cost Center + Sub-Team** (including the top 5 endpoints per CECO) at zero credit cost:
+Rapprochez toutes les dépenses de requêtes API et les crédits SmartReport mesurés, regroupés par **centre de coûts + sous-équipe** (avec les 5 principaux endpoints par CECO), sans consommer de crédits :
 
 #### cURL
 
@@ -172,7 +172,7 @@ console.log("Total spend USD:", data.totals.totalSpendUsd);
 console.table(data.rows);
 ```
 
-Sample JSON output:
+Exemple de sortie JSON :
 
 ```json
 {
@@ -201,19 +201,19 @@ Sample JSON output:
 }
 ```
 
-You can also view and export the Monthly CECO Statement visually under **Settings → Usage Report** in the Smart-Agent portal.
+Vous pouvez aussi consulter et exporter visuellement le relevé CECO mensuel dans [Settings → Usage Report](https://ai.verifik.co/settings/usage-report) sur le portail Smart-Agent.
 
 ---
 
-## Enterprise Rollout Best-Practices Checklist
+## Liste de contrôle des bonnes pratiques de déploiement en entreprise
 
-1. **Create CECOs & Sub-Teams first** (`teamScopedVisibility` off) while organizing resources via `POST /v2/teams/:id/assign`.
-2. **Mint Sub-Team API keys** per service and verify CECO attribution in `GET /v2/usage/cost-center-statement?format=json`.
-3. **Verify role assignments & audit trail** via `GET /v2/staff/me/permissions` and `GET /v2/staff-audit-logs`.
-4. **Enable `teamScopedVisibility: true`**, verify cross-country isolation, and finally enable **`requireTeamApiKeys: true`** once no legacy client keys remain active in automated workers.
+1. **Créez d'abord les CECO et les sous-équipes** (`teamScopedVisibility` désactivé) pendant que vous organisez les ressources via `POST /v2/teams/:id/assign`.
+2. **Créez des clés API de sous-équipe** par service et vérifiez l'attribution CECO dans `GET /v2/usage/cost-center-statement?format=json`.
+3. **Vérifiez les attributions de rôles et la piste d'audit** via `GET /v2/staff/me/permissions` et `GET /v2/staff-audit-logs`.
+4. **Activez `teamScopedVisibility: true`**, vérifiez l'isolation entre pays, puis activez enfin **`requireTeamApiKeys: true`** lorsqu'aucune ancienne clé client n'est plus active dans les processus automatisés.
 
 ---
 
-## Automating Setup via MCP (`https://ai.verifik.co/mcp`)
+## Automatiser la configuration via MCP (`https://ai.verifik.co/mcp`)
 
-AI coding and ops assistants (Claude, Cursor, Gemini) can provision the full hierarchy, mint Team API keys, inspect audit logs, create signed links, and download CECO statements directly via Verifik's MCP server using **24 dedicated Team/RBAC tools**. See [API, Full Matrix & MCP Reference](/team-and-access/api-and-permissions-reference#ai-agent--mcp-integration) for client setup and the full tool catalog.
+Les assistants IA de développement et d'exploitation (Claude, Cursor, Gemini) peuvent provisionner toute la hiérarchie, créer des clés API d'équipe, consulter les journaux d'audit, créer des liens signés et télécharger les relevés CECO directement via le serveur MCP de Verifik, grâce à **24 outils Team/RBAC dédiés**. Consultez [API, matrice complète et référence MCP](/verifik-fr/team-and-access/api-and-permissions-reference#ai-agent--mcp-integration) pour la configuration du client et le catalogue complet des outils.

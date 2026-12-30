@@ -109,7 +109,7 @@ L'API renvoie des données électorales de **localisation et d'affectation** pou
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - `documentNumber` doit faire **exactement 10 caractères** ; une longueur ou un format invalide peut renvoyer `409`.
 - La présence des champs peut varier selon l'État et la disponibilité des données ECI ; `null` peut apparaître pour les chaînes optionnelles.
@@ -148,4 +148,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/in/epic/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

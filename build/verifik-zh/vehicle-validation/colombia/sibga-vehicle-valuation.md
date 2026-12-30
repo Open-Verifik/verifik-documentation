@@ -235,7 +235,7 @@
 
 ## API 参考
 
-### Notes
+### 备注
 
 - AppFeature 代码为 **`colombia_api_vehicle_valuation_sibga`**。
 - **`valuation: null`** 的响应仍是 **HTTP 200**。请阅读 **`reviewReason`**：`model_not_valued_in_period`、`low_confidence_match`、`no_matching_line` 或 `sibga_search_rejected`。
@@ -252,4 +252,4 @@
 GET https://api.verifik.co/v2/co/sibga/valuation
 ```
 
-- Query params: `plate`, `documentType`, `documentNumber`, `period`
+- 查询参数：`plate`、`documentType`、`documentNumber`、`period`

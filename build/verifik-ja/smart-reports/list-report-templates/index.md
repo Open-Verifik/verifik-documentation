@@ -127,4 +127,4 @@ Smart-Agent プロキシ（https://ai.verifik.co）も同じ /v2/... パスを�
 GET https://api.verifik.co/v2/smart-report-templates
 ```
 
-- Query params: `batchConfiguration`, `type`, `country`, `category`, `tier`, `isActive`, `search`, `page`, `limit`, `sort`
+- クエリパラメータ: `batchConfiguration`、`type`、`country`、`category`、`tier`、`isActive`、`search`、`page`、`limit`、`sort`

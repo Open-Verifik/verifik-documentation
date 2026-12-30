@@ -34,20 +34,20 @@
 
 ```mermaid
 flowchart TD
-    insert["User starts sign-up"] -->|"app_registration_created"| syncForm["sync: signUpForm"]
-    syncForm -->|"app_registration_sync_sign_up_form"| emailPhone["Email + phone OTP"]
+    insert["사용자가 가입 시작"] -->|"app_registration_created"| syncForm["sync: signUpForm"]
+    syncForm -->|"app_registration_sync_sign_up_form"| emailPhone["이메일 + 전화 OTP"]
     emailPhone -->|"email_validation_* / phone_validation_*"| syncMore["sync: instructions / document / liveness"]
-    syncMore -->|"app_registration_sync_*"| doc["Document validation"]
-    doc -->|"document_liveness_failed"| dlFail["409 Document Liveness Failed"]
-    doc -->|"document_validation_created"| lookup["Source lookup"]
-    lookup -->|"document_validation_source_lookup"| live["Liveness / biometric"]
-    live -->|"biometric_validation_validated"| face["Face compare optional"]
+    syncMore -->|"app_registration_sync_*"| doc["문서 검증"]
+    doc -->|"document_liveness_failed"| dlFail["409 문서 라이브니스 실패"]
+    doc -->|"document_validation_created"| lookup["출처 조회"]
+    lookup -->|"document_validation_source_lookup"| live["라이브니스 / 생체 인증"]
+    live -->|"biometric_validation_validated"| face["얼굴 비교(선택)"]
     face -->|"face_verification_compare"| endSync["sync: end"]
     endSync -->|"app_registration_completed"| done["COMPLETED"]
-    endSync -->|"app_registration_needs_manual_verification"| manual["Manual review"]
-    manual -->|"document_validation_manual_verification_required"| resolve["Resolve + sync end"]
+    endSync -->|"app_registration_needs_manual_verification"| manual["수동 검토"]
+    manual -->|"document_validation_manual_verification_required"| resolve["해결 + 종료 동기화"]
     resolve -->|"app_registration_completed"| done
-    skipPath["skipKYC allowed"] -->|"app_registration_completed_without_kyc"| done
+    skipPath["skipKYC 허용"] -->|"app_registration_completed_without_kyc"| done
 ```
 
 > **WARNING: 수동 검증 vs. 완료**

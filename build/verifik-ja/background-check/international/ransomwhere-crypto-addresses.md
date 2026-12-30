@@ -134,10 +134,10 @@ ransomwhe.re のランサムウェア住所一覧に住所を照合します。�
 | シナリオ | パラメータ | 結果 |
 | :--- | :--- | :--- |
 | 情報源に記録あり | `fullName: "bc1qexampleaddress000000000000000000000"` | 一覧が一致すると foundInCryptoRansomwhere が true の 200。 |
-| 必須値が無い | Omit fullName and the document pair | fullName と文書の組が無いと 409。 |
+| 必須値が無い | fullName と書類の組を省略します | fullName と文書の組が無いと 409。 |
 | 不明な値 | `fullName: "CLEAN SAMPLE"` | 単に無ければ foundInCryptoRansomwhere が false の 200。 |
 
-401 when the bearer token is missing or rejected.
+Bearer トークンがない、または拒否された場合は 401 です。
 
 プレーンテキスト Markdown リファレンス
 
@@ -147,4 +147,4 @@ ransomwhe.re のランサムウェア住所一覧に住所を照合します。�
 GET https://api.verifik.co/v2/crypto/ransomwhere
 ```
 
-- Query params: `fullName`, `documentType`, `documentNumber`, `dateOfBirth`
+- クエリパラメータ: `fullName`、`documentType`、`documentNumber`、`dateOfBirth`

@@ -93,4 +93,4 @@
 GET https://api.verifik.co/v2/ar/dnrec/antecedentes
 ```
 
-- Query params: `requestCode`, `securityCode`
+- クエリパラメータ: `requestCode`、`securityCode`

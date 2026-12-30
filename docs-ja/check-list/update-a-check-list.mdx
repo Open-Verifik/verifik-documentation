@@ -175,7 +175,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 変更の保存は照会を実行せず、クレジットも消費しません。Smart-Agent では作成後に国はロックされますが、この API は新しい `countries` 配列を送れば受け付けます。
 
-### Notes
+### 備考
 
 - 省略したフィールドは現在の値のままです。`featureCodes` を送ると配列全体が置き換わります。コードのパッチマージではありません。
 - マージ後、Joi は依然として `name` を要求します。名前を空にすると `ValidationError` で失敗します。
@@ -193,7 +193,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 PUT https://api.verifik.co/v2/check-lists/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `countries`, `domains`, `featureCodes`, `status`
+- パスパラメータ: `id`
+- 本文パラメータ: `name`、`countries`、`domains`、`featureCodes`、`status`
 
 </details>

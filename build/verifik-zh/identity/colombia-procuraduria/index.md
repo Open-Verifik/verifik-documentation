@@ -99,7 +99,7 @@
 - 从多源 `/cedula` 合并中单独使用 Procuraduría
 - 不想单独计费纪律记录时使用专用产品
 
-### Notes
+### 备注
 
 - 仅提取姓名 — 响应中**不包含** `antecedentes` 或 `legend`。
 - 纪律记录请使用[哥伦比亚纪律记录](/verifik-zh/background-check/colombia-disciplinary-records-attorneys-office)。
@@ -115,4 +115,4 @@
 GET https://api.verifik.co/v2/co/procuraduria
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 查询参数：`documentType`、`documentNumber`

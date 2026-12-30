@@ -1,20 +1,22 @@
 ---
 id: update-project-retention-policy
-title: Update Project Retention Policy
-description: Configure project-specific data retention and storage override settings
+title: "Mettre à jour la politique de conservation du projet"
+sidebar_label: "Mettre à jour la politique du projet"
+description: "Configurer les paramètres de conservation et de stockage propres à un projet"
 hide_table_of_contents: true
+slug: /resources/data-retention/update-project-retention-policy
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Update Project Retention Policy
+# Mettre à jour la politique de conservation du projet
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/projects/{id}/data-retention"
-	title="Update Project Retention Policy"
-	summary="Configures a project-level data retention override. When saved, enrollments and validations conducted under this project will honor these settings instead of account defaults."
+	title="Mettre à jour la politique de conservation du projet"
+	summary="Configure une règle de conservation des données au niveau du projet. Une fois enregistrée, les inscriptions et validations effectuées dans ce projet suivent ces paramètres au lieu de ceux du compte."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -34,7 +36,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "The unique identifier of the project"
+			"description": "Identifiant unique du projet"
 		}
 	]}
 	bodyParams={[
@@ -42,25 +44,25 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "mode",
 			"type": "string",
 			"required": false,
-			"description": "Override storage mode (store, ephemeral, none)"
+			"description": "Mode de stockage dérogatoire (store, ephemeral, none)"
 		},
 		{
 			"name": "types",
 			"type": "object",
 			"required": false,
-			"description": "Granular settings for documentImages, faceImages, ocrExtraction, and documentLiveness"
+			"description": "Paramètres détaillés pour documentImages, faceImages, ocrExtraction et documentLiveness"
 		},
 		{
 			"name": "webhookHoldHours",
 			"type": "number",
 			"required": false,
-			"description": "Webhook hold duration (24 to 72 hours)"
+			"description": "Durée de conservation pour les webhooks (24 à 72 heures)"
 		},
 		{
 			"name": "allowManualDelete",
 			"type": "boolean",
 			"required": false,
-			"description": "Whether manual erasure routes are enabled for this project"
+			"description": "Indique si les routes d'effacement manuel sont activées pour ce projet"
 		}
 	]}
 	sampleParams={{"id":"id_123456"}}
@@ -116,7 +118,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 PUT https://api.verifik.co/v2/projects/{id}/data-retention
 ```
 
-- Path params: `id`
-- Body params: `mode`, `types`, `webhookHoldHours`, `allowManualDelete`
+- Paramètres de chemin : `id`
+- Paramètres du corps : `mode`, `types`, `webhookHoldHours`, `allowManualDelete`
 
 </details>

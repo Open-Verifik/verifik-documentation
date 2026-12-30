@@ -1,13 +1,16 @@
-# Retrieve a Document Liveness Validation
+# 获取证件活体检测验证
 
-> Retrieve a single stored Document Liveness validation by ID with tenant scoping and time-limited presigned image URLs.
+> 通过 ID 获取单条已存储的证件活体检测验证，限定在租户范围内，并提供限时预签名图像 URL。
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/retrieve-a-document-liveness/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/document-liveness/{id}`
 
-Retrieves a single stored Document Liveness validation owned by your client (or active onboarding AppRegistration). If the check was created with saveImage: true and retained under your Data Retention policy, imageUrl is automatically returned as a time-limited presigned URL.
+获取您已认证客户端（或活动的 onboarding AppRegistration）所拥有的单条已存储证件活体检测验证。如果创建时使用了 saveImage: true 且图像根据您的数据保留策略仍被保留，imageUrl 会自动以限时预签名 URL 的形式返回。
+
+- 免费读取调用（0 额度）
+- 租户级别隔离
 
 ### Headers
 
@@ -20,13 +23,13 @@ Retrieves a single stored Document Liveness validation owned by your client (or 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | 24-character hexadecimal MongoDB ObjectId of the Document Liveness record (e.g., 69001b0d3440483cbaae2d68). Malformed IDs return 400:invalid_id. |
+| `id` | `string` | Yes | — | 证件活体检测记录的 24 位十六进制 MongoDB ObjectId。格式错误的 ID 会返回 `400:invalid_id`。 Example: `69001b0d3440483cbaae2d68`. |
 
 ### Query Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `populates[]` | `string[]` | No | — | Optional related objects to expand (client, appRegistration). |
+| `populates[]` | `string[]` | No | — | 要展开的关联对象（可选：`client`、`appRegistration`）。 Values: `client`, `appRegistration`. |
 
 ### Example Path Parameters
 
@@ -39,6 +42,8 @@ Retrieves a single stored Document Liveness validation owned by your client (or 
 ### Sample Responses
 
 #### 200 OK
+
+已存储的证件活体检测验证；如图像仍被保留，则附预签名 imageUrl。
 
 ```json
 {
@@ -74,6 +79,8 @@ Retrieves a single stored Document Liveness validation owned by your client (or 
 
 #### 400 Invalid ID
 
+ObjectId 参数格式错误。
+
 ```json
 {
   "code": "BadRequest",
@@ -83,6 +90,8 @@ Retrieves a single stored Document Liveness validation owned by your client (or 
 
 #### 404 Not Found
 
+未找到记录，或记录属于其他租户。
+
 ```json
 {
   "code": "NotFound",
@@ -90,13 +99,17 @@ Retrieves a single stored Document Liveness validation owned by your client (or 
 }
 ```
 
+> **INFO: 租户隔离**
+请求严格限定于已认证客户端（或流程的 `appRegistration`）。查询属于其他租户的记录 ID 会返回 `404 Not Found`。
+
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/document-liveness/{id}
 ```
 
-- Path params: `id`
-- Query params: `populates[]`
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 路径参数：`id`（24 位十六进制 ObjectId，必填）
+- 查询参数：`populates[]`（`client`、`appRegistration`）

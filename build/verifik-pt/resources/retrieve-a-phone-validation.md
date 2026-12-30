@@ -20,7 +20,7 @@ Este serviço recupera um registro específico de validação de telefone usando
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | Parâmetro de caminho com o id único. |
 
 ### Example Path Parameters
 
@@ -102,15 +102,15 @@ Este serviço recupera um registro específico de validação de telefone usando
 
 #### `Content-Type`
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+**Tipo:** String
+**Obrigatório:** Obrigatório
+**Valor:** `application/json`
 
 #### `Authorization`
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**Tipo:** String
+**Obrigatório:** Obrigatório
+**Valor:** `Bearer {YOUR_ACCESS_TOKEN}`
 
 ## Recursos
 
@@ -131,4 +131,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/phone-validations/{id}
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`

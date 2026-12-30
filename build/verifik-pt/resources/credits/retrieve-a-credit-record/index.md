@@ -1,13 +1,13 @@
-# Retrieve a Credit Record
+# Obter um registro de crédito
 
-> Retrieve a specific credit record using its unique identifier
+> Obtenha um registro de crédito específico pelo seu identificador único
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/credits/retrieve-a-credit-record/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/credits/{id}`
 
-Retrieve a specific credit record by its unique identifier. This endpoint returns detailed information about a single credit transaction including its status, amount, and associated client information.
+Obtenha um registro de crédito específico pelo seu identificador único. Este endpoint retorna informações detalhadas sobre uma única transação de crédito, incluindo status, valor e dados do cliente associado.
 
 ### Headers
 
@@ -20,7 +20,7 @@ Retrieve a specific credit record by its unique identifier. This endpoint return
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `String` | Yes | — | The unique identifier of the credit record you want to retrieve. |
+| `id` | `String` | Yes | — | O identificador único do registro de crédito que você deseja obter. |
 
 ### Example Path Parameters
 
@@ -100,4 +100,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/credits/{id}
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`

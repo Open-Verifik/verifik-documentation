@@ -97,4 +97,4 @@ folio と 検証コード（Código Verificador）を使用して Registro Civil
 GET https://api.verifik.co/v2/cl/registro-civil/certificado
 ```
 
-- Query params: `folio`, `verificationCode`
+- クエリパラメータ: `folio`、`verificationCode`

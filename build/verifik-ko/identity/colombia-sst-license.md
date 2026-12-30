@@ -123,10 +123,10 @@
 | 시나리오 | 파라미터 | 결과 |
 | :--- | :--- | :--- |
 | 원천에 기록 있음 | `documentNumber: "52111222"` | 면허가 하나 이상인 200. |
-| 필수 값 누락 | Omit `documentNumber` | 409 MissingParameter. |
+| 필수 값 누락 | `documentNumber` 생략 | 409 MissingParameter. |
 | 알 수 없는 값 | `documentNumber: "000000000"` | 어느 원천에도 행이 없으면 404 NotFound. |
 
-401 when the bearer token is missing or rejected.
+Bearer 토큰이 없거나 거부되면 401을 반환합니다.
 
 일반 텍스트 Markdown 레퍼런스
 
@@ -136,4 +136,4 @@
 GET https://api.verifik.co/v2/co/sst/licencia
 ```
 
-- Query params: `documentNumber`
+- 쿼리 매개변수: `documentNumber`

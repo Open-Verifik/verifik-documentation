@@ -1,29 +1,43 @@
-# API Key Access via Email
+# Acesso à chave de API por e-mail
 
-> Request and confirm an email OTP to obtain your JWT access token
-
+> Solicite e confirme um OTP por e-mail para obter seu token de acesso JWT
 > Canonical docs: https://docs.verifik.co/verifik-pt/authentication/api-key-access-via-email/
+
+Obtenha um token de acesso JWT da Verifik de forma programática em duas etapas: solicite uma senha de uso único (OTP) para o e-mail cadastrado na sua conta e confirme o OTP para receber seu `accessToken`.
+
+> **TIP: Opção mais rápida pelo painel**
+Já está conectado ao Smart-Agent? Você pode criar ou copiar um token de API diretamente em [**Settings → API Keys**](https://ai.verifik.co/settings/api-key).
+
+## Etapa 1: solicitar um OTP por e-mail
+
 ### Endpoint
 
 ```
-https://api.verifik.co/v2/projects/email-login
+POST https://api.verifik.co/v2/projects/email-login
 ```
 
-Request an OTP to be sent to a registered client email.
+Solicite o envio de um OTP para o e-mail de um cliente cadastrado.
 
-### Headers
+### Cabeçalhos
 
-| Name | Value |
+| Nome | Valor |
 | --- | --- |
 | Accept | `application/json` |
 
-### Params
+### Parâmetros
 
-| Name | Type | Required | Description |
+| Nome | Tipo | Obrigatório | Descrição |
 | --- | --- | --- | --- |
-| `email` | string | Yes | Client email to receive the OTP. |
+| `email` | string | Sim | E-mail do cliente que receberá o OTP. |
 
-### Request
+### Requisição
+
+#### cURL
+
+```bash
+curl -X POST "https://api.verifik.co/v2/projects/email-login?email=user@example.com" \
+  -H "Accept: application/json"
+```
 
 #### Node.js
 
@@ -76,7 +90,7 @@ func main() {
 }
 ```
 
-### Response
+### Resposta
 
 #### 200
 
@@ -103,28 +117,39 @@ func main() {
 
 ---
 
+## Etapa 2: confirmar o OTP e receber o JWT
+
 ### Endpoint
 
 ```
-https://api.verifik.co/v2/projects/email-login/confirm
+POST https://api.verifik.co/v2/projects/email-login/confirm
 ```
 
-Confirm the OTP and obtain a JWT access token.
+Confirme o OTP e obtenha um token de acesso JWT.
 
-### Headers
+### Cabeçalhos
 
-| Name | Value |
+| Nome | Valor |
 | --- | --- |
 | Accept | `application/json` |
 
-### Params
+### Parâmetros
 
-| Name | Type | Required | Description |
+| Nome | Tipo | Obrigatório | Descrição |
 | --- | --- | --- | --- |
-| `email` | string | Yes | Email used in the OTP request. |
-| `otp` | string | Yes | OTP received by email. |
+| `email` | string | Sim | E-mail usado na solicitação do OTP. |
+| `otp` | string | Sim | OTP recebido por e-mail. |
 
-### Request
+### Requisição
+
+#### cURL
+
+```bash
+curl -X POST "https://api.verifik.co/v2/projects/email-login/confirm" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"user@example.com","otp":"123456"}'
+```
 
 #### Node.js
 
@@ -175,7 +200,7 @@ func main() {
 }
 ```
 
-### Response
+### Resposta
 
 #### 200
 

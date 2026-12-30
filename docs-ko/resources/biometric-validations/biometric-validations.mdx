@@ -1,65 +1,65 @@
 ---
 id: biometric-validations
-title: Biometric Validations
-description: Core verification system that processes and validates user biometric data
+title: "생체 인증"
+description: "사용자 생체 데이터를 처리하고 검증하는 핵심 검증 시스템"
 slug: /resources/biometric-validations
 ---
 
-### Overview
+### 개요
 
-Biometric Validations are the core verification system within Verifik that processes and validates user biometric data during the authentication and registration process. Think of them as the security checkpoint that ensures users are who they claim to be by verifying their biometric identity through facial recognition and liveness detection.
+생체 인증 검증은 인증 및 등록 과정에서 사용자의 생체 데이터를 처리하고 검증하는 Verifik의 핵심 검증 시스템입니다. 얼굴 인식과 라이브니스 감지로 생체 신원을 확인하여 사용자가 본인이 맞는지 보장하는 보안 검문소라고 생각하면 됩니다.
 
-### How Biometric Validations Work
+### 생체 인증 작동 방식
 
-Every Biometric Validation represents a single biometric verification session that processes user-submitted biometric data. When someone takes a selfie or provides biometric data during signup, login, or account verification, Verifik creates a Biometric Validation to analyze the biometric data and confirm the user's identity.
+각 생체 인증 검증은 사용자가 제출한 생체 데이터를 처리하는 단일 검증 세션을 나타냅니다. 가입, 로그인, 계정 확인 중에 사용자가 셀피를 찍거나 생체 데이터를 제공하면 Verifik은 생체 인증 검증을 생성해 데이터를 분석하고 사용자의 신원을 확인합니다.
 
-Currently, Biometric Validations support these types:
+현재 생체 인증은 다음 유형을 지원합니다:
 
-* **validation** - Standard biometric verification process
-* **login** - Biometric verification for user authentication
-* **onboarding** - Biometric verification for new user registration
-* **liveness** - Liveness detection and anti-spoofing
+* **validation** - 표준 생체 인증 절차
+* **login** - 사용자 인증을 위한 생체 인증
+* **onboarding** - 신규 사용자 등록을 위한 생체 인증
+* **liveness** - 라이브니스 감지 및 위조 방지
 
-### What Biometric Validations Track
+### 생체 인증에서 추적하는 항목
 
-Biometric Validations are comprehensive verification systems that process every aspect of biometric verification:
+생체 인증 검증은 생체 인증의 모든 측면을 처리하는 종합 검증 시스템입니다:
 
-#### Biometric Information:
-* Facial recognition and identity matching
-* Liveness detection and anti-spoofing
-* Quality assessment and image analysis
-* User identity verification
+#### 생체 정보:
+* 얼굴 인식 및 신원 매칭
+* 라이브니스 감지 및 위조 방지
+* 품질 평가 및 이미지 분석
+* 사용자 신원 확인
 
-#### Verification Process:
-* Image capture and processing
-* Biometric template generation
-* Identity matching and comparison
-* Liveness detection and validation
+#### 검증 절차:
+* 이미지 촬영 및 처리
+* 생체 템플릿 생성
+* 신원 매칭 및 비교
+* 라이브니스 감지 및 검증
 
-#### Security Features:
-* Anti-spoofing and fraud detection
-* Quality assessment and validation
-* Template matching and comparison
-* Risk assessment and scoring
+#### 보안 기능:
+* 위조 방지 및 사기 탐지
+* 품질 평가 및 검증
+* 템플릿 매칭 및 비교
+* 위험 평가 및 점수 산정
 
-### API Endpoints
+### API 엔드포인트
 
-#### Create a Biometric Validation
+#### 생체 인증 검증 생성
 ```http
 POST https://api.verifik.co/v2/biometric-validations
 ```
 
-#### List All Biometric Validations
+#### 모든 생체 인증 검증 목록 조회
 ```http
 GET https://api.verifik.co/v2/biometric-validations
 ```
 
-#### Retrieve a Biometric Validation
+#### 생체 인증 검증 조회
 ```http
 GET https://api.verifik.co/v2/biometric-validations/{validationId}
 ```
 
-### Biometric Validation Object Structure
+### 생체 인증 객체 구조
 
 ```json
 {
@@ -84,9 +84,9 @@ GET https://api.verifik.co/v2/biometric-validations/{validationId}
 }
 ```
 
-### Use Cases
+### 사용 사례
 
-- **User Authentication**: Verify identity through biometric verification
-- **Account Registration**: Confirm user identity during signup
-- **Fraud Prevention**: Detect and prevent biometric spoofing attacks
-- **Security**: Enhance account security through biometric verification
+- **사용자 인증**: 생체 인증으로 신원을 확인합니다
+- **계정 등록**: 가입 시 사용자 신원 확인
+- **사기 방지**: 생체 정보 위조 공격을 탐지하고 차단합니다
+- **보안**: 생체 인증으로 계정 보안을 강화합니다

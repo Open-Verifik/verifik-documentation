@@ -20,7 +20,7 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | SmartReport ObjectId. |
+| `id` | `string` | Yes | — | SmartReport의 ObjectId. |
 
 ### Body Parameters
 
@@ -166,5 +166,5 @@
 POST https://api.verifik.co/v2/smart-reports/{id}/send-email
 ```
 
-- Path params: `id`
-- Body params: `recipients`, `subject`, `language`, `rowIndex`, `sendAll`, `engine`, `printHtml`, `pdfBase64`, `pdfFiles`
+- 경로 매개변수: `id`
+- 본문 매개변수: `recipients`, `subject`, `language`, `rowIndex`, `sendAll`, `engine`, `printHtml`, `pdfBase64`, `pdfFiles`

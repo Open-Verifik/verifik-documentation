@@ -118,4 +118,4 @@
 GET https://api.verifik.co/v2/co/cedula/premium
 ```
 
-- Query params: `documentNumber`
+- 쿼리 매개변수: `documentNumber`

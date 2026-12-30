@@ -282,7 +282,7 @@ Verifik の Fasecolda ナンバー別車両価格 API は、ナンバープレ�
 - **包括的な技術仕様と評価データ**：Fasecolda コード（`code` / `homoloCode`）、メーカー（`marke`）、モデルライン（`line1`、`line2`、`line3`）、クラス（`class`）、カテゴリ（`category`）、排気量（`cylinderCapacity`）、燃料（`fuel`）、トランスミッション（`transmission`）、基準商業価格（`bcpp`）、年式別価格履歴（`valueModel`）を返します。
 - **マルチソースの透明性と信頼度スコア内訳**：クロスマッチング時には加重信頼度スコア（`0.60`〜`1.00`）と減点理由（`matchDetails.penalties`）を詳細に返します。
 
-### Notes
+### 備考
 
 - **デュアルソースによる高い網羅性（四輪・二輪）**：ナンバーが一次評価インデックスに登録されている場合は直接 Fasecolda レコードを返し（`matchSource` は省略）、未登録の場合（オートバイや一部の軽車両で一般的）は公式の二次車両登録データから仕様を検証して Fasecolda カタログと照合します（`matchSource: "runt_fallback"`）。
 - **信頼度スコア計算式（`matchConfidence` と `matchDetails`）**：`0.55 * textScore + 0.25 * ccScore + 0.20 * yearScore` によって `0.00`〜`1.00` で算出され、最小閾値は `0.60` です。
@@ -301,6 +301,6 @@ Verifik の Fasecolda ナンバー別車両価格 API は、ナンバープレ�
 GET https://api.verifik.co/v2/co/fasecolda/values-by-plate
 ```
 
-- Query params: `plate`
+- クエリパラメータ: `plate`
 
 </details>

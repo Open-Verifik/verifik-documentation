@@ -147,4 +147,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/in/epic
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Parâmetros de consulta: `documentType`, `documentNumber`

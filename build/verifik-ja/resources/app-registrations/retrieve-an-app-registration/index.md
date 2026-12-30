@@ -1,13 +1,13 @@
-# Get App Registration
+# アプリ登録の取得
 
-> Retrieve a specific app registration by ID
+> ID を指定して特定のアプリ登録を取得します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/app-registrations/retrieve-an-app-registration/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/app-registrations/{id}`
 
-Retrieve detailed information about a specific app registration by its ID. You can populate related objects like validations, project, and project flow.
+ID を指定して、特定のアプリ登録の詳細情報を取得します。検証、プロジェクト、プロジェクトフローなどの関連オブジェクトを展開できます。
 
 ### Headers
 
@@ -20,13 +20,13 @@ Retrieve detailed information about a specific app registration by its ID. You c
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the app registration |
+| `id` | `string` | Yes | — | アプリ登録の一意の識別子 |
 
 ### Query Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `populates[]` | `array` | No | — | Populate related objects. Available: project, projectFlow, emailValidation, phoneValidation, biometricValidation, documentValidation, informationValidation, person, face, documentFace, compareFaceVerification, cryptoValidation, formSubmittion, signature, accessControlLog |
+| `populates[]` | `array` | No | — | 関連オブジェクトを展開します。指定可能: project、projectFlow、emailValidation、phoneValidation、biometricValidation、documentValidation、informationValidation、person、face、documentFace、compareFaceVerification、cryptoValidation、formSubmittion、signature、accessControlLog |
 
 ### Example Path Parameters
 
@@ -114,31 +114,31 @@ Retrieve detailed information about a specific app registration by its ID. You c
 }
 ```
 
-### Reading face-comparison scores (SmartEnroll)
+### 顔比較スコアの見方（SmartEnroll）
 
-There is **no** public `GET /v2/face-verifications/:id` (or similar) to load a FaceVerification by id alone. After a hosted face compare, the score lives on the linked `FaceVerification` document referenced by `compareFaceVerification` on the app registration.
+id だけで FaceVerification を読み込む、公開の `GET /v2/face-verifications/:id`（または類似のもの）は**ありません**。ホスト型の顔比較の後、スコアは、アプリ登録の `compareFaceVerification` が参照する `FaceVerification` ドキュメントに保存されます。
 
 ```
 GET https://api.verifik.co/v2/app-registrations/{id}?populates[]=compareFaceVerification
 ```
 
-The populated object includes fields such as `result.score`, `result.passed`, `result.compare_min_score`, and `comparedAt`. FaceVerification records use a TTL of about **90 days** in production (shorter in development); after expiry the populate may be empty even if the app registration remains.
+展開されたオブジェクトには、`result.score`、`result.passed`、`result.compare_min_score`、`comparedAt` などのフィールドが含まれます。FaceVerification レコードの TTL は本番環境で約 **90 日**です（開発環境ではより短い）。期限切れ後は、アプリ登録が残っていても、展開結果が空になることがあります。
 
-### Notes
+### 注意事項
 
-- **Populates**: Use `populates[]` query parameter to include related objects in the response. This reduces the need for additional API calls.
-- **No continuation URL**: This response does not include a hosted resume `link`. Use [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link) when the user needs to continue SmartEnroll.
-- **Token Access**: When using an app registration token, you can access your own registration by using the `/me` endpoint or by omitting the ID.
-- **Status Values**: Status can be `STARTED`, `ONGOING`, `COMPLETED`, `COMPLETED_WITHOUT_KYC`, `FAILED`, `NEEDS_MANUAL_VERIFICATION`, or `EXPIRED`.
-- **Related Objects**: Populated objects include full details instead of just identifier references.
+- **Populates**: `populates[]` クエリパラメータを使うと、関連オブジェクトをレスポンスに含められます。これにより、追加の API 呼び出しを減らせます。
+- **続行 URL は含まれません**: このレスポンスには、ホスト型の再開用 `link` は含まれません。ユーザーが SmartEnroll を続行する必要がある場合は、[アプリ登録リンクの再送信](/verifik-ja/resources/app-registrations/resend-an-app-registration-link)を使用してください。
+- **トークンによるアクセス**: アプリ登録トークンを使用する場合、`/me` エンドポイントを使うか ID を省略することで、自分の登録にアクセスできます。
+- **ステータスの値**: ステータスは `STARTED`、`ONGOING`、`COMPLETED`、`COMPLETED_WITHOUT_KYC`、`FAILED`、`NEEDS_MANUAL_VERIFICATION`、`EXPIRED` のいずれかです。
+- **関連オブジェクト**: 展開されたオブジェクトには、識別子の参照だけでなくすべての詳細が含まれます。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/app-registrations/{id}
 ```
 
-- Path params: `id`
-- Query params: `populates[]`
+- パスパラメータ: `id`
+- クエリパラメータ: `populates[]`

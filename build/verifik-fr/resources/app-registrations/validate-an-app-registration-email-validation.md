@@ -1,13 +1,13 @@
-# Validate an App Registration Email Validation
+# Valider l'e-mail d'une inscription d'application
 
-> Validate an OTP sent to a user's email address during the app registration process
+> Valider un OTP envoyé à l'adresse e-mail d'un utilisateur pendant l'inscription d'application
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/app-registrations/validate-an-app-registration-email-validation/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/email-validations/{id}`
 
-This endpoint validates a one-time password (OTP) sent to a user's email address during the onboarding (app registration) process. It ensures the user-provided OTP is correct and updates the verification status accordingly. This route is specifically designed for users who are in the middle of an app registration flow.
+Cet endpoint valide un mot de passe à usage unique (OTP) envoyé à l'adresse e-mail de l'utilisateur pendant l'onboarding (inscription d'application). Il s'assure que l'OTP saisi est correct et met à jour le statut de vérification en conséquence. Cette route est conçue spécifiquement pour les utilisateurs en cours d'inscription d'application.
 
 ### Headers
 
@@ -20,14 +20,14 @@ This endpoint validates a one-time password (OTP) sent to a user's email address
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the Email Validation you want to validate. This is the _id returned when creating the email validation |
+| `id` | `string` | Yes | — | Identifiant unique de la validation d'e-mail à valider. Il s'agit du _id renvoyé lors de la création de la validation d'e-mail |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `email` | `string` | Yes | — | The email address that was used to create the email validation. Spaces will be automatically removed and converted to lowercase Example: `user@example.com`. |
-| `otp` | `number` | Yes | — | The one-time password (OTP) that was sent to the user's email address Example: `123456`. |
+| `email` | `string` | Yes | — | Adresse e-mail utilisée pour créer la validation d'e-mail. Les espaces sont supprimés et l'adresse est convertie en minuscules automatiquement Example: `user@example.com`. |
+| `otp` | `number` | Yes | — | Mot de passe à usage unique (OTP) envoyé à l'adresse e-mail de l'utilisateur Example: `123456`. |
 
 ### Example Path Parameters
 
@@ -99,17 +99,17 @@ This endpoint validates a one-time password (OTP) sent to a user's email address
 ```
 
 > **WARNING**
-The JWT Token you should use when validating `Onboarding Email Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/resources/app-registrations/create-an-app-registration) to authenticate this request.
+Le jeton JWT à utiliser pour valider les `Onboarding Email Validations` est fourni à la création de l'`App Registration`. Vous devez utiliser le jeton renvoyé lors de la création d'une [inscription d'application](/verifik-fr/resources/app-registrations/create-an-app-registration) pour authentifier cette requête.
 
-### Notes
+### Remarques
 
-- **Onboarding Flow**: This endpoint is specifically designed for users in the app registration process, where email validation is part of the onboarding journey.
-- **OTP Expiration**: OTPs have a limited lifespan (typically 10 minutes) and will expire after the predefined time. Expired OTPs cannot be validated.
-- **Status Updates**: Successful validation automatically updates the email validation status to "validated" and may trigger additional onboarding steps.
-- **Webhook Events**: Validation events trigger webhook notifications for tracking and integration purposes.
-- **App Registration Linking**: When validated through this endpoint, the email validation is automatically linked to the user's app registration record.
-- **Email Formatting**: Email addresses are automatically converted to lowercase and have spaces removed during processing.
-- **Demo Mode**: If the project is in demo mode, special demo OTPs may be accepted for testing purposes.
+- **Flux d'onboarding** : cet endpoint est conçu spécifiquement pour les utilisateurs en cours d'inscription d'application, lorsque la validation de l'e-mail fait partie du parcours d'onboarding.
+- **Expiration de l'OTP** : les OTP ont une durée de vie limitée (généralement 10 minutes) et expirent une fois ce délai écoulé. Un OTP expiré ne peut pas être validé.
+- **Mises à jour du statut** : une validation réussie fait automatiquement passer le statut de la validation d'e-mail à "validated" et peut déclencher d'autres étapes d'onboarding.
+- **Événements webhook** : les événements de validation déclenchent des notifications webhook à des fins de suivi et d'intégration.
+- **Association à l'inscription d'application** : lorsqu'elle est validée via cet endpoint, la validation d'e-mail est automatiquement associée à l'inscription d'application de l'utilisateur.
+- **Format de l'e-mail** : les adresses e-mail sont automatiquement converties en minuscules et débarrassées de leurs espaces lors du traitement.
+- **Mode démo** : si le projet est en mode démo, des OTP de démonstration spéciaux peuvent être acceptés à des fins de test.
 
 Référence Markdown en texte brut
 
@@ -119,5 +119,5 @@ Référence Markdown en texte brut
 PUT https://api.verifik.co/v2/email-validations/{id}
 ```
 
-- Path params: `id`
-- Body params: `email`, `otp`
+- Paramètres de chemin : `id`
+- Paramètres du corps : `email`, `otp`

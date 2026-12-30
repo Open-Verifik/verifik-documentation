@@ -112,4 +112,4 @@
 PUT https://api.verifik.co/v2/phone-validations
 ```
 
-- Body params: `phone`, `countryCode`, `otp`, `project`, `projectFlow`, `phoneGateway`
+- 请求体参数：`phone`、`countryCode`、`otp`、`project`、`projectFlow`、`phoneGateway`

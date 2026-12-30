@@ -92,7 +92,7 @@ Pour la liste complète des **types de documents** pris en charge ainsi que de l
 - **Évaluation des risques :** réduisez l'exposition financière et réputationnelle aux parties sanctionnées.
 - **Programmes réglementaires :** soutenez les exigences KYC/LCB-FT dans la banque, la finance et l'assurance.
 
-### Notes
+### Remarques
 
 - **Vérification des sanctions ONU** pour les personnes et les entités.
 - **Réponses structurées** pour faciliter l'intégration ; exemples disponibles en JavaScript, Python, PHP et Swift ci-dessus.
@@ -105,4 +105,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/onu
 ```
 
-- Query params: `documentType`, `documentNumber`, `fullName`
+- Paramètres de requête : `documentType`, `documentNumber`, `fullName`

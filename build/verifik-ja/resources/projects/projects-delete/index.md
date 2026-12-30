@@ -1,13 +1,13 @@
-# Delete Project
+# プロジェクトの削除
 
-> Remove a project and its associated project flows
+> プロジェクトと関連するプロジェクトフローを削除します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/projects/projects-delete/
 
 ### Endpoint
 
 **DELETE** `https://api.verifik.co/v3/projects/{id}`
 
-Permanently delete a project and all its associated project flows. This action cannot be undone.
+プロジェクトと、関連するすべてのプロジェクトフローを完全に削除します。この操作は取り消せません。
 
 ### Headers
 
@@ -20,7 +20,7 @@ Permanently delete a project and all its associated project flows. This action c
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the project to delete |
+| `id` | `string` | Yes | — | 削除するプロジェクトの一意の識別子 |
 
 ### Example Path Parameters
 
@@ -84,21 +84,21 @@ Permanently delete a project and all its associated project flows. This action c
 }
 ```
 
-### Notes
+### 注意事項
 
-- **Irreversible Action**: Project deletion is permanent and cannot be undone. All associated data will be permanently removed from the system.
-- **Cascade Deletion**: When a project is deleted, the following associated resources are also removed: Project Flows, Webhooks, Project Members, and Configuration Data.
-- **Pre-deletion Checks**: Before deleting, ensure no users are currently going through the KYC process, export any necessary data, check for external system dependencies, and ensure deletion complies with data retention requirements.
-- **Project Status**: Only projects with status `draft` or `paused` can be deleted. Active projects must be paused first.
-- **Safe Deletion**: Consider setting the project status to "paused" first to prevent new users from starting the process while you prepare for deletion.
-- **Data Retention**: Ensure you have exported any necessary data before deletion, as this action permanently removes all project data.
+- **取り消せない操作**: プロジェクトの削除は永続的で、元に戻せません。関連するすべてのデータがシステムから完全に削除されます。
+- **連鎖削除**: プロジェクトを削除すると、関連するプロジェクトフロー、Webhook、プロジェクトメンバー、設定データも削除されます。
+- **削除前の確認**: 削除する前に、KYC プロセスの途中にいるユーザーがいないことを確認し、必要なデータをエクスポートし、外部システムの依存関係を調べ、削除がデータ保持要件に適合していることを確認してください。
+- **プロジェクトのステータス**: 削除できるのは、ステータスが `draft` または `paused` のプロジェクトのみです。有効なプロジェクトは、先に一時停止する必要があります。
+- **安全な削除**: 削除の準備中に新しいユーザーがプロセスを開始しないよう、まずプロジェクトのステータスを "paused" に設定することをご検討ください。
+- **データ保持**: この操作ではすべてのプロジェクトデータが完全に削除されるため、削除前に必要なデータをエクスポートしておいてください。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 DELETE https://api.verifik.co/v3/projects/{id}
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`

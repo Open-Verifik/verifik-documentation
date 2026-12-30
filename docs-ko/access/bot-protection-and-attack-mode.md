@@ -7,7 +7,7 @@ slug: /access/bot-protection-and-attack-mode
 
 # 봇·부정행위 방지 및 공격 모드
 
-SmartAccess Phase 2에는 로그인, OTP 및 매직 링크 엔드포인트를 자동화된 남용과 계정 탈취로부터 보호하기 위해 구성 가능한 **6가지 인증 위험 차단 정책**, 영구 **디바이스 핑거프린팅 및 차단 목록**, **원클릭 공격 모드(One-Click Attack Mode)**가 포함되어 있습니다.
+SmartAccess Phase 2에는 로그인, OTP 및 매직 링크 엔드포인트를 자동화된 남용과 계정 탈취로부터 보호하기 위해 구성 가능한 **6가지 인증 위험 차단 정책**, 영구 **디바이스 핑거프린팅 및 차단 목록**, <strong>원클릭 공격 모드(One-Click Attack Mode)</strong>가 포함되어 있습니다.
 
 ---
 

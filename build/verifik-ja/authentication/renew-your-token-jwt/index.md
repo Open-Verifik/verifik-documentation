@@ -1,26 +1,26 @@
-# Renew your token (JWT)
+# トークン（JWT）を更新する
 
-> Renew your access token to extend its validity period. This method is responsible for renewing the access token generated using other login endpoints, which has a validity period of 30 days.
+> アクセストークンを更新して有効期間を延長します。このメソッドは、他のログインエンドポイントで生成された、有効期間 30 日のアクセストークンを更新します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/authentication/renew-your-token-jwt/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/auth/session`
 
-This method is responsible for renewing the access token generated using other login endpoints, which has a validity period of 30 days. After this period, it is necessary to generate a new Access Token. The only parameter required for renewal is the previous access token, as long as it has not expired. This service only renews tokens t…
+有効な Verifik JWT アクセストークンの有効期間を、30 日の期限が切れる前に延長します。現在有効なトークンを Authorization ヘッダーで渡し、origin=refresh と、任意で月単位の expiresIn を指定します。
 
 ### Headers
 
 | Name | Value | Required |
 | :--- | :--- | :--- |
-| `Authorization` | `<token>` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
 ### Query Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `origin` | `string` | No | — | Define what we are going to do with the token. In this case, the action will be "refresh". |
-| `expiresIn` | `number` | No | — | Number that can range from 1 to any number you wish. Each multiple represents a month, meaning 1: 1 month, 2: two months, 100: 100 months. Example: `120`. |
+| `origin` | `string` | No | — | トークンに対して行う操作を指定します。この場合の操作は "refresh" です。 |
+| `expiresIn` | `number` | No | — | 1 から任意の数まで指定できます。1 単位が 1 か月を表します（1: 1 か月、2: 2 か月、100: 100 か月）。 Example: `120`. |
 
 ### Example Query
 
@@ -64,21 +64,21 @@ This method is responsible for renewing the access token generated using other l
 }
 ```
 
-### Features
+### 機能
 
--   **Token Renewal**: Renew access tokens to extend their validity period
--   **30-Day Validity**: Extended tokens remain valid for 30 days
--   **Simple Process**: Only requires the existing valid token
--   **Structured Response**: Organized data format for easy integration
--   **Multiple Programming Languages**: Support for JavaScript, Python, PHP, and Swift
--   **Error Handling**: Comprehensive error responses for various scenarios
+-   **トークンの更新**: アクセストークンを更新して有効期間を延長
+-   **30 日間有効**: 延長したトークンは 30 日間有効
+-   **簡単な手順**: 必要なのは既存の有効なトークンだけ
+-   **構造化されたレスポンス**: 連携しやすい整理されたデータ形式
+-   **複数のプログラミング言語**: JavaScript、Python、PHP、Swift に対応
+-   **エラー処理**: さまざまなケースに対応した詳細なエラーレスポンス
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/auth/session
 ```
 
-- Query params: `origin`, `expiresIn`
+- クエリパラメータ: `origin`、`expiresIn`

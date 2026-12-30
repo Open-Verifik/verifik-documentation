@@ -1,8 +1,8 @@
 ---
 id: retrieve-an-email-validation
-title: Retrieve an Email Validation
-slug: /resources/retrieve-an-email-validation
-description: Retrieve a specific email validation record using its unique identifier
+title: "Obter uma validação de e-mail"
+sidebar_label: "Consultar uma validação de e-mail"
+description: "Obtenha um registro de validação de e-mail específico pelo seu identificador único"
 hide_table_of_contents: true
 keywords:
   - 'v2/email-validations/{id}'
@@ -20,30 +20,31 @@ keywords:
   - 'GET /v2/email-validations/{id}'
   - email-validations
   - /email-validations
+slug: /resources/retrieve-an-email-validation
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve an Email Validation
+# Obter uma validação de e-mail
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/email-validations/{id}"
-	title="Retrieve an Email Validation"
-	summary="This service retrieves a specific email validation record using its unique identifier. The response includes all the details about the email validation process, including status, OTP information, and associated project data."
+	title="Obter uma validação de e-mail"
+	summary="Este serviço retorna um registro de validação de e-mail específico pelo seu identificador único. A resposta inclui todos os detalhes do processo de validação, como status, informações do OTP e dados do projeto associado."
 	headers={[
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format."
+			"description": "Formato da resposta."
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Your Verifik JWT Bearer token."
+			"description": "Seu token JWT Bearer da Verifik."
 		}
 	]}
 	pathParams={[
@@ -51,7 +52,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "Unique id path parameter."
+			"description": "Parâmetro de caminho com o id único."
 		}
 	]}
 	sampleParams={{"id":"email_validation_123456789"}}
@@ -117,25 +118,25 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 #### `Content-Type`
 
-**Type:** String  
-**Required:** Required  
-**Value:** `application/json`
+**Tipo:** String  
+**Obrigatório:** Obrigatório  
+**Valor:** `application/json`
 
 #### `Authorization`
 
-**Type:** String  
-**Required:** Required  
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**Tipo:** String  
+**Obrigatório:** Obrigatório  
+**Valor:** `Bearer {YOUR_ACCESS_TOKEN}`
 
-### Characteristics
+### Características
 
-- **Retrieval by ID**: Get a specific email validation using its unique ID
-- **Complete Information**: Includes all details of the validation process
-- **Related Data**: Client, project and project flow information
-- **Detailed Status**: Current status, attempts, limits and timestamps
-- **Configuration**: Redirect URLs, webhooks and security configurations
-- **Multiple Languages**: Support for JavaScript, Python, PHP and Swift
-- **Error Handling**: Detailed error responses for different scenarios
+- **Consulta por ID**: obtenha uma validação de e-mail específica pelo ID único
+- **Informações completas**: inclui todos os detalhes do processo de validação
+- **Dados relacionados**: informações de cliente, projeto e fluxo de projeto
+- **Status detalhado**: status atual, tentativas, limites e datas
+- **Configuração**: URLs de redirecionamento, webhooks e configurações de segurança
+- **Várias linguagens**: suporte a JavaScript, Python, PHP e Swift
+- **Tratamento de erros**: respostas de erro detalhadas para diferentes cenários
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -146,6 +147,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/email-validations/{id}
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`
 
 </details>

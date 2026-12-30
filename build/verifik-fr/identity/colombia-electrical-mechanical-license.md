@@ -113,7 +113,7 @@ La consultation de **licence d'ingénierie électrique et mécanique** lit le Co
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - Envoyez au moins l'un de `documentNumber`, `licenseNumber` ou `fullName`.
 - Une ligne absente au conseil est un HTTP 404, pas un 200 vide.
@@ -129,10 +129,10 @@ La consultation de **licence d'ingénierie électrique et mécanique** lit le Co
 | Scénario | Paramètres | Résultat |
 | :--- | :--- | :--- |
 | Enregistrement à la source | `documentNumber: "80123456"` | 200 avec licence, spécialité et indicateur de sanction. |
-| Valeur obligatoire absente | Omit every search value | 409 MissingParameter. |
+| Valeur obligatoire absente | Omettez toutes les valeurs de recherche | 409 MissingParameter. |
 | Valeur inconnue | `documentNumber: "000000000"` | 404 NotFound si le conseil n'a pas de ligne. |
 
-401 when the bearer token is missing or rejected.
+401 lorsque le jeton Bearer est absent ou refusé.
 
 Référence Markdown en texte brut
 
@@ -142,4 +142,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/consejo-profesional
 ```
 
-- Query params: `documentNumber`, `licenseNumber`, `fullName`
+- Paramètres de requête : `documentNumber`, `licenseNumber`, `fullName`

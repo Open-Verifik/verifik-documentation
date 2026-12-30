@@ -1,6 +1,7 @@
 ---
 id: argentina
 title: 🇦🇷 아르헨티나 — 차량 정보
+sidebar_label: "개요"
 description: 번호판으로 아르헨티나 차량 정보를 조회합니다.
 slug: /vehicle-validation/argentina
 hide_table_of_contents: true
@@ -123,6 +124,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/ar/vehicle
 ```
 
-- Query params: `plate`
+- 쿼리 매개변수: `plate`
 
 </details>

@@ -167,4 +167,4 @@
 POST https://api.verifik.co/v2/smart-batches
 ```
 
-- Body params: `batchConfiguration`, `name`, `executor`, `source`, `rows`
+- 请求体参数：`batchConfiguration`、`name`、`executor`、`source`、`rows`

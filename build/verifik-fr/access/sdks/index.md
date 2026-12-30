@@ -7,12 +7,12 @@ Intégrez l'authentification sans mot de passe SmartAccess, les Passkeys FIDO2/W
 
 ## Matrice comparative des packages
 
-| Package | Environnement et prérequis | Capacités principales | Guide |
+| Paquet | Environnement et prérequis | Capacités principales | Guide |
 | --- | --- | --- | --- |
-| [`@verifik/access`](/verifik-fr/access/sdks/core) | Navigateur, Node.js >= 18, Edge (`0` dépendance runtime) | `VerifikAccessClient`, OIDC + PKCE (`S256`), JWKS ES256 hors ligne, Passkeys + `conditionalGet`, Step-Up 5 méthodes + `launchStepUp`, Sessions, MFA TOTP, `validateOrigin` | [Core SDK →](/verifik-fr/access/sdks/core) |
-| [`@verifik/access-react`](/verifik-fr/access/sdks/react) | React `>= 18.0.0` (18 / 19) | `VerifikAccessProvider`, `useVerifikAuth()`, `useStepUp()`, `usePasskeys()`, `useSessions()`, `SignInButton`, `StepUpGuard` | [React SDK →](/verifik-fr/access/sdks/react) |
-| [`@verifik/access-nextjs`](/verifik-fr/access/sdks/nextjs) | Next.js `>= 14.0.0` App Router & Edge | BFF `createVerifikAuthHandlers`, Edge `createVerifikMiddleware`, `getServerSession`, `requireStepUp`, cookies chiffrés `__Host-` AES-GCM, contrôles CSRF | [Next.js SDK →](/verifik-fr/access/sdks/nextjs) |
-| [`@verifik/access-angular`](/verifik-fr/access/sdks/angular) | Angular `>= 17.0.0` Standalone & Signals | `provideVerifikAccess`, `VERIFIK_ACCESS_CONFIG`, `VerifikAccessService` basé sur Signals, `verifikAuthGuard`, `verifikStepUpGuard`, `verifikAuthInterceptor` | [Angular SDK →](/verifik-fr/access/sdks/angular) |
+| [`@verifik/access`](/verifik-fr/access/sdks/core) | Navigateur, Node.js >= 18, Edge (`0` dépendance runtime) | `VerifikAccessClient`, OIDC + PKCE (`S256`), JWKS ES256 hors ligne, Passkeys + `conditionalGet`, Step-Up 5 méthodes + `launchStepUp`, Sessions, MFA TOTP, `validateOrigin` | [SDK Core →](/verifik-fr/access/sdks/core) |
+| [`@verifik/access-react`](/verifik-fr/access/sdks/react) | React `>= 18.0.0` (18 / 19) | `VerifikAccessProvider`, `useVerifikAuth()`, `useStepUp()`, `usePasskeys()`, `useSessions()`, `SignInButton`, `StepUpGuard` | [SDK React →](/verifik-fr/access/sdks/react) |
+| [`@verifik/access-nextjs`](/verifik-fr/access/sdks/nextjs) | Next.js `>= 14.0.0`, App Router et Edge | BFF `createVerifikAuthHandlers`, Edge `createVerifikMiddleware`, `getServerSession`, `requireStepUp`, cookies chiffrés `__Host-` AES-GCM, contrôles CSRF | [SDK Next.js →](/verifik-fr/access/sdks/nextjs) |
+| [`@verifik/access-angular`](/verifik-fr/access/sdks/angular) | Angular `>= 17.0.0`, composants autonomes et Signals | `provideVerifikAccess`, `VERIFIK_ACCESS_CONFIG`, `VerifikAccessService` basé sur Signals, `verifikAuthGuard`, `verifikStepUpGuard`, `verifikAuthInterceptor` | [SDK Angular →](/verifik-fr/access/sdks/angular) |
 
 ---
 
@@ -39,7 +39,7 @@ npm install @verifik/access
 npm install @verifik/access @verifik/access-react
 ```
 
-### Next.js App Router & Edge (`@verifik/access-nextjs`)
+### Next.js App Router et Edge (`@verifik/access-nextjs`)
 
 ```bash
 npm install @verifik/access @verifik/access-nextjs

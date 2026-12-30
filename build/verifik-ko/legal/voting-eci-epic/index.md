@@ -109,7 +109,7 @@ API는 주어진 EPIC에 대한 선거 **위치 및 배정** 데이터를 반환
 
 ## API 레퍼런스
 
-### Notes
+### 참고 사항
 
 - `documentNumber`는 **정확히 10자**여야 합니다. 잘못된 길이/형식은 `409`를 반환할 수 있습니다.
 - 필드 존재 여부는 주와 ECI 데이터 가용성에 따라 달라질 수 있으며, 선택 문자열에 `null`이 나타날 수 있습니다.
@@ -148,4 +148,4 @@ Verifik는 하나의 보안 모델 뒤에서 글로벌 신원·차량·등록부
 GET https://api.verifik.co/v2/in/epic/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`

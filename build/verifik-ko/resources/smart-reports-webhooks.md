@@ -93,7 +93,7 @@ SmartReport PDF 렌더링이 완료되었을 때(`status: "generated"`) 발생�
 | 필드 | 타입 | 설명 |
 | --- | --- | --- |
 | `object.event` | string | 항상 `"report.generated"`입니다. |
-| `object.reportId` | string | SmartReport ObjectId. |
+| `object.reportId` | string | SmartReport의 ObjectId. |
 | `object.batchId` | string | 연결된 SmartBatch ObjectId. |
 | `object.templateId` | string | PDF 렌더링에 사용된 SmartReportTemplate ObjectId. |
 | `object.status` | string | `"generated"`. |
@@ -141,9 +141,9 @@ PDF 생성이 실패했을 때(`status: "failed"`) 발생합니다.
 | 필드 | 타입 | 설명 |
 | --- | --- | --- |
 | `object.event` | string | 항상 `"report.generation_failed"`입니다. |
-| `object.reportId` | string | SmartReport ObjectId. |
+| `object.reportId` | string | SmartReport의 ObjectId. |
 | `object.batchId` | string | 연결된 SmartBatch ObjectId. |
-| `object.templateId` | string | SmartReportTemplate ObjectId. |
+| `object.templateId` | string | SmartReportTemplate의 ObjectId. |
 | `object.status` | string | `"failed"`. |
 | `object.error` | string | 렌더링이 중단된 이유를 설명하는 실패 메시지. |
 | `object.externalRefId` | string *(선택)* | 리포트에 존재하는 경우 호출자 상관관계 ID. |
@@ -172,9 +172,9 @@ PDF 생성이 실패했을 때(`status: "failed"`) 발생합니다.
 | 필드 | 타입 | 설명 |
 | --- | --- | --- |
 | `object.event` | string | 항상 `"report.sent"`입니다. |
-| `object.reportId` | string | SmartReport ObjectId. |
+| `object.reportId` | string | SmartReport의 ObjectId. |
 | `object.batchId` | string | 연결된 SmartBatch ObjectId. |
-| `object.templateId` | string | SmartReportTemplate ObjectId. |
+| `object.templateId` | string | SmartReportTemplate의 ObjectId. |
 | `object.status` | string | `"sent"`. |
 | `object.recipients` | string[] | 수신자 이메일 주소 목록. |
 | `object.subject` | string | 발송된 이메일 제목. |
@@ -211,9 +211,9 @@ PDF 생성이 실패했을 때(`status: "failed"`) 발생합니다.
 | 필드 | 타입 | 설명 |
 | --- | --- | --- |
 | `object.event` | string | 항상 `"report.delivery_failed"`입니다. |
-| `object.reportId` | string | SmartReport ObjectId. |
+| `object.reportId` | string | SmartReport의 ObjectId. |
 | `object.batchId` | string | 연결된 SmartBatch ObjectId. |
-| `object.templateId` | string | SmartReportTemplate ObjectId. |
+| `object.templateId` | string | SmartReportTemplate의 ObjectId. |
 | `object.status` | string | `"failed"`. |
 | `object.recipients` | string[] | 수신자 이메일 주소 목록. |
 | `object.subject` | string | 시도된 이메일 제목. |
@@ -252,7 +252,7 @@ PDF 생성이 실패했을 때(`status: "failed"`) 발생합니다.
 | 필드 | 타입 | 설명 |
 | --- | --- | --- |
 | `object.event` | string | 항상 `"batch.completed"`입니다. |
-| `object.batchId` | string | SmartBatch ObjectId. |
+| `object.batchId` | string | SmartBatch의 ObjectId. |
 | `object.runId` | string *(선택)* | `FeatureRunner` 실행 ObjectId(비동기 `FeatureRunner` 동기화 시 포함). |
 | `object.status` | string | `"completed"` 또는 `"failed"`. |
 | `object.creditsSpent` | number *(선택)* | 해당 실행에서 소모된 총 Verifik 크레딧(비동기 `FeatureRunner` 동기화 시 포함). |
@@ -284,7 +284,7 @@ PDF 생성이 실패했을 때(`status: "failed"`) 발생합니다.
 | 필드 | 타입 | 설명 |
 | --- | --- | --- |
 | `object.event` | string | 항상 `"row.completed"`입니다. |
-| `object.batchId` | string | SmartBatch ObjectId. |
+| `object.batchId` | string | SmartBatch의 ObjectId. |
 | `object.rowIndex` | number | 배치 내 0부터 시작하는 행 인덱스. |
 | `object.status` | string | `"completed"`, `"failed"` 또는 `"partial"`. |
 | `object.results` | object | 단계 순번(sequence)을 키로 하는 검증 단계 출력 맵. |

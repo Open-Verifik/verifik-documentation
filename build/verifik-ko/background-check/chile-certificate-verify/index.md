@@ -97,4 +97,4 @@ folio와 검증 코드(Código Verificador)를 사용하여 Registro Civil (SRCE
 GET https://api.verifik.co/v2/cl/registro-civil/certificado
 ```
 
-- Query params: `folio`, `verificationCode`
+- 쿼리 매개변수: `folio`, `verificationCode`

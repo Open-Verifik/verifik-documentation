@@ -113,7 +113,7 @@ Use este endpoint para recuperar detalhes de um veículo argentino a partir da p
 | `isActivePolicyFound` | boolean | Indica se uma apólice ativa foi encontrada. |
 | `technicalSheet` | object \| null | Dados da ficha técnica quando disponíveis. |
 
-### Notes
+### Observações
 
 - `technicalSheet` pode ser `null` ou parcialmente preenchido quando não há dados técnicos correspondentes.
 - O serviço normaliza o formato da placa antes da consulta.
@@ -126,4 +126,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v3/ar/vehicle
 ```
 
-- Query params: `plate`
+- Parâmetros de consulta: `plate`

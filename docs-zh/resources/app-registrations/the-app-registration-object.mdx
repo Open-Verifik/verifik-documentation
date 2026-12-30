@@ -1,156 +1,169 @@
 ---
 id: the-app-registration-object
-title: The App Registration Object
-description: The App Registration object represents user registration processes within your Verifik projects
+title: "App Registration 对象"
+sidebar_label: "应用注册对象"
+description: "App Registration 对象表示您的 Verifik 项目中的用户注册流程"
 slug: /resources/the-app-registration-object
 ---
 
-### Overview
+### 概述
 
-The App Registration object represents user registration processes within your Verifik projects. This object contains all the information needed to track and manage user registration requests and their associated validation processes.
+App Registration 对象表示您的 Verifik 项目中的用户注册流程。该对象包含跟踪和管理用户注册请求及相关验证流程所需的全部信息。
 
-### Attributes
+### 属性
 
 #### `client`
-**Type:** string (reference id)  
-**Required:** Yes
+**类型：** string（引用 ID）  
+**必填：** 是
 
-The client associated with this registration.
+与此注册关联的客户端。
 
 #### `project`
-**Type:** string (reference id)  
-**Required:** Yes
+**类型：** string（引用 ID）  
+**必填：** 是
 
-The project this registration belongs to.
+此注册所属的项目。
 
 #### `projectFlow`
-**Type:** string (reference id)  
-**Required:** Yes
+**类型：** string（引用 ID）  
+**必填：** 是
 
-The specific flow configuration for this registration.
+此注册使用的具体流程配置。
 
 #### `smartLink`
-**Type:** String  
-**Required:** No
+**类型：** String  
+**必填：** 否
 
-Reference to a **OneTimeLink** (`link.verifik.co`) when the registration was created through that product. This is **not** the hosted SmartEnroll continuation URL. To resume an incomplete `/verify/{projectId}` session, call [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link).
+当注册通过 **OneTimeLink**（`link.verifik.co`）产品创建时，对该链接的引用。这**不是**托管 SmartEnroll 的续接 URL。若要恢复未完成的 `/verify/{projectId}` 会话，请调用[重新发送应用注册链接](/verifik-zh/resources/app-registrations/resend-an-app-registration-link)。
 
 #### `status`
-**Type:** String  
-**Required:** Yes
+**类型：** String  
+**必填：** 是
 
-The current status of the registration process. Can be:
-* `STARTED` - Registration request created but not yet processed
-* `ONGOING` - Registration is in progress
-* `COMPLETED` - Registration completed successfully
-* `COMPLETED_WITHOUT_KYC` - Registration completed without KYC verification
-* `FAILED` - Registration failed
-* `NEEDS_MANUAL_VERIFICATION` - Registration requires manual review
-* `EXPIRED` - Registration session has expired
+注册流程的当前状态。可以是：
+* `STARTED` - 注册请求已创建但尚未处理
+* `ONGOING` - 注册进行中
+* `COMPLETED` - 注册成功完成
+* `COMPLETED_WITHOUT_KYC` - 未经 KYC 验证即完成注册
+* `FAILED` - 注册失败
+* `NEEDS_MANUAL_VERIFICATION` - 注册需要人工审核
+* `EXPIRED` - 注册会话已过期
 
 #### `email`
-**Type:** String  
-**Required:** No
+**类型：** String  
+**必填：** 否
 
-The email address for the user to be registered. Either `email` or `phone` is required.
+要注册的用户的邮箱地址。`email` 或 `phone` 必须提供其一。
 
 #### `phone`
-**Type:** String  
-**Required:** No
+**类型：** String  
+**必填：** 否
 
-The phone number for the user to be registered. Either `email` or `phone` is required.
+待注册用户的电话号码。`email` 或 `phone` 必须提供其一。
 
 #### `countryCode`
-**Type:** String  
-**Required:** No
+**类型：** String  
+**必填：** 否
 
-The country code associated with the phone number. Required if `phone` is provided. Format: `+123`
+电话号码对应的国家/地区代码。如果提供了 `phone`，则为必填。格式：`+123`
 
 #### `fullName`
-**Type:** String  
-**Required:** No
+**类型：** String  
+**必填：** 否
 
-The full name of the person being registered. Can also use `firstName` and `lastName` instead.
+注册人的全名。也可以改用 `firstName` 和 `lastName`。
 
 #### `firstName`
-**Type:** String  
-**Required:** No
+**类型：** String  
+**必填：** 否
 
-The first name of the person being registered.
+注册人的名字。
 
 #### `lastName`
-**Type:** String  
-**Required:** No
+**类型：** String  
+**必填：** 否
 
-The last name of the person being registered.
+注册人的姓氏。
 
 #### `language`
-**Type:** String  
-**Required:** No
+**类型：** String  
+**必填：** 否
 
-Locale used for OTP and related emails for this registration (common values: `en`, `es`; other supported backend locales include `fr`, `br`, `ja`, and more). The hosted SmartEnroll SDK sets this from the enrollee’s active UI language. Editing a language tab in the project-flow email template editor only stores per-locale copy overrides—it does not change which language is sent. Default: `"en"`.
+此注册的 OTP 及相关邮件使用的语言（常用值：`en`、`es`；后端还支持 `fr`、`br`、`ja` 等）。托管的 SmartEnroll SDK 会根据注册者当前的界面语言设置此值。在项目流程的邮件模板编辑器中编辑某个语言标签页，只会保存该语言的自定义文案，不会改变发送所用的语言。默认值：`"en"`。
 
 #### `currentStep`
-**Type:** String  
-**Required:** Yes
+**类型：** String  
+**必填：** 是
 
-The current step in the registration process.
+注册流程的当前步骤。
 
 #### `informationValidation`
-**Type:** string (reference id)  
-**Required:** No
+**类型：** string（引用 ID）  
+**必填：** 否
 
-Reference to the Information Validation object if basic information was collected.
+如果收集了基本信息，则为对 Information Validation 对象的引用。
 
 #### `emailValidation`
-**Type:** string (reference id)  
-**Required:** No
+**类型：** string（引用 ID）  
+**必填：** 否
 
-Reference to the Email Validation object if email validation was performed.
+如果执行了邮箱验证，则为对 Email Validation 对象的引用。
 
 #### `phoneValidation`
-**Type:** string (reference id)  
-**Required:** No
+**类型：** string（引用 ID）  
+**必填：** 否
 
-Reference to the Phone Validation object if phone validation was performed.
+如果执行了电话验证，则为对 Phone Validation 对象的引用。
 
 #### `biometricValidation`
-**Type:** string (reference id)  
-**Required:** No
+**类型：** string（引用 ID）  
+**必填：** 否
 
-Reference to the Biometric Validation object if biometric validation was performed.
+如果执行了生物识别验证，则为对 Biometric Validation 对象的引用。
 
 #### `documentValidation`
-**Type:** string (reference id)  
-**Required:** No
+**类型：** string（引用 ID）  
+**必填：** 否
 
-Reference to the Document Validation object if document validation was performed.
+如果执行了证件验证，则为对 Document Validation 对象的引用。
 
 #### `person`
-**Type:** string (reference id)  
-**Required:** No
+**类型：** string（引用 ID）  
+**必填：** 否
 
-Reference to the Person object created during biometric validation.
+对生物识别验证期间创建的 Person 对象的引用。
 
 #### `assignedCollection`
-**Type:** string (reference id)  
-**Required:** No
+**类型：** string（引用 ID）  
+**必填：** 否
 
-Reference to the Collection assigned for storing biometric data.
+对指定用于存储生物识别数据的 Collection 的引用。
+
+#### `zelfKey`
+**类型：** Object 或 null  
+**必填：** 否
+
+当 `ProjectFlow` 上启用了统一的 **HumanID (`humanAuthn`)** 时填充。包含所生成 HumanID 凭证的元数据（`enabled`、`mode`、`outputFormat`、`storageProvider` `"ipfs" | "cloud" | "none"`，以及证明 URI / QR 引用）。`onboarding_app_registration_completed` Webhook 载荷中也会包含此内容。
+
+#### `manualReviewLog`
+**类型：** Object 数组  
+**必填：** 否
+
+工作人员人工核验决定及 `adminOverride` 状态变更的不可变审计记录（审核人 ID、原状态、新状态、原因/备注和时间戳）。
 
 #### `createdAt`
-**Type:** Date  
-**Required:** Yes
+**类型：** Date  
+**必填：** 是
 
-Timestamp when the app registration was created.
+应用注册的创建时间。
 
 #### `updatedAt`
-**Type:** Date  
-**Required:** Yes
+**类型：** Date  
+**必填：** 是
 
-Timestamp when the app registration was last updated.
+应用注册的最后更新时间。
 
-### Example Object
+### 对象示例
 
 ```json
 {
@@ -159,7 +172,7 @@ Timestamp when the app registration was last updated.
   "project": "project_123456789",
   "projectFlow": "flow_123456789",
   "smartLink": "smart_link_123456789",
-  "status": "completed",
+  "status": "COMPLETED",
   "email": "user@example.com",
   "phone": "1234567890",
   "countryCode": "+1",
@@ -170,6 +183,13 @@ Timestamp when the app registration was last updated.
   "phoneValidation": "phone_validation_123456789",
   "biometricValidation": "biometric_validation_123456789",
   "documentValidation": "document_validation_123456789",
+  "zelfKey": {
+    "enabled": true,
+    "mode": "human_id",
+    "outputFormat": "qr_code",
+    "storageProvider": "cloud"
+  },
+  "manualReviewLog": [],
   "ipAddress": "192.168.1.1",
   "userAgent": "Mozilla/5.0...",
   "expiresAt": "2024-01-15T11:30:00Z",

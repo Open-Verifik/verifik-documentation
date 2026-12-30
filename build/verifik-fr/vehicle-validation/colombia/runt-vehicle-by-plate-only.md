@@ -165,7 +165,7 @@ Utilisez-le lorsque vous avez besoin des blocs d’identité, techniques et de s
 
 ## Référence API
 
-### Notes
+### Remarques
 
 - Le code AppFeature est **`colombia_api_runt_vehicle_by_plate_only`**.
 - Cette route est la sœur « plaque seule » de [GET `/v2/co/runt/vehicle-by-plate`](/verifik-fr/vehicle-validation/colombia/runt-vehicle-by-plate). Elle n’accepte pas le `documentType` ni le `documentNumber` du titulaire.
@@ -182,4 +182,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/runt/vehicle-by-plate-only
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`

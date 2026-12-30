@@ -1,642 +1,648 @@
 ---
 id: smartenroll-kyc-flow
-title: SmartEnroll KYC Flow - End User Guide
-description: Complete step-by-step guide to the SmartEnroll KYC verification process from the end-user perspective
+title: "Fluxo de KYC do SmartEnroll - Guia do usuário final"
+sidebar_label: "Fluxo KYC do SmartEnroll - Guia do usuário final"
+description: "Guia completo, passo a passo, da verificação de KYC do SmartEnroll do ponto de vista do usuário final"
+slug: /smartenroll/smartenroll-kyc-flow
 ---
 
 import { User, Mail, Phone, FileText, ScanFace, CheckCircle, AlertCircle } from 'lucide-react';
 
-# SmartEnroll KYC Flow - End User Guide
+# Fluxo de KYC do SmartEnroll - Guia do usuário final
 
-The **SmartEnroll KYC Flow** is a comprehensive identity verification process that guides end-users through a secure onboarding experience. This flow combines multiple verification methods including email validation, phone verification, document scanning, and biometric authentication to ensure the highest level of security and compliance.
+O **fluxo de KYC do SmartEnroll** é um processo completo de verificação de identidade que guia o usuário por um onboarding seguro. Combina validação de e-mail, verificação de telefone, leitura de documentos e autenticação biométrica para o mais alto nível de segurança e conformidade.
 
-## Overview
+:::tip Projetos com o design Pass
+As telas são diferentes neles. Veja o [novo visual do SmartEnroll](/verifik-pt/smartenroll/new-screens), com imagens de cada etapa.
+:::
 
-The SmartEnroll KYC Flow is designed to be intuitive and user-friendly while maintaining strict security standards. The process typically takes a few minutes to complete and guides users through each verification step with clear instructions and visual feedback.
+## Visão geral
 
-## Flow Overview
+O fluxo de KYC do SmartEnroll foi feito para ser intuitivo e fácil, mantendo padrões rígidos de segurança. Costuma levar poucos minutos e guia o usuário em cada etapa com instruções claras e retorno visual.
 
-The complete KYC verification process consists of the following steps:
+## Visão geral do fluxo
 
-1. **Account Registration** - Create an account with personal information
-2. **Email Verification** - Verify email address with OTP code
-3. **Phone Verification** - Verify phone number via SMS or WhatsApp
-4. **KYC Instructions** - Review instructions for document and biometric verification
-5. **Document Selection** - Choose the type of identity document to verify
-6. **Document Upload** - Capture and upload front and back of identity document
-7. **Document Processing** - OCR extraction and validation of document data
-8. **Biometric Verification** - Complete liveness detection and facial recognition
-9. **Completion** - Successful KYC verification confirmation
+A verificação de KYC completa tem as seguintes etapas:
+
+1. **Criação da conta** - Crie uma conta com informações pessoais
+2. **Verificação de e-mail** - Confirme o e-mail com um código OTP
+3. **Verificação de telefone** - Confirme o número por SMS ou WhatsApp
+4. **Instruções de KYC** - Leia as instruções da verificação de documentos e biometria
+5. **Escolha do documento** - Escolha o tipo de documento de identidade
+6. **Envio do documento** - Capture e envie a frente e o verso
+7. **Processamento do documento** - Extração por OCR e validação dos dados
+8. **Verificação biométrica** - Faça a prova de vida e o reconhecimento facial
+9. **Conclusão** - Confirmação de que o KYC foi aprovado
 
 ---
 
-## Step-by-Step Guide
+## Guia passo a passo
 
-### Step 1: Account Registration
+### Etapa 1: registro da conta
 
-<img src="/img/smartEnroll-end-user/1-sign-up-form.png" alt="Sign-up Form" />
+<img src="/img/smartEnroll-end-user/1-sign-up-form.png" alt="Formulário de cadastro" />
 
-The onboarding process begins with creating an account. Users are required to provide essential information:
+O onboarding começa com a criação de uma conta. O usuário precisa fornecer informações essenciais:
 
-#### Required Information
+#### Informações obrigatórias
 
-- **Name Fields**:
-  - **First Name**: User's first name (e.g., "Sofia")
-  - **Last Name**: User's last name (e.g., "Davis")
+- **Campos de nome**:
+  - **Nome**: nome do usuário (ex.: "Sofia")
+  - **Sobrenome**: sobrenome do usuário (ex.: "Davis")
   - :::important Important
-    Users must enter their name exactly as it appears on their ID card to ensure successful verification.
+    O nome deve ser digitado exatamente como aparece no documento de identidade para a verificação dar certo.
     :::
 
-- **Contact Information**:
-  - **Email Address**: A valid email address that will be used for verification (e.g., "sofia_554@verifik.co")
-  - **Phone Number**: Phone number with country code selection (e.g., +1 for United States)
-  - The phone number will be verified in a subsequent step
+- **Informações de contato**:
+  - **E-mail**: um endereço válido que será usado na verificação (ex.: "sofia_554@verifik.co")
+  - **Telefone**: número com seleção do código do país (ex.: +1 para os Estados Unidos)
+  - O telefone será verificado em uma etapa seguinte
 
-- **Optional Fields** (if enabled by the organization):
-  - **Company**: User's company name
-  - **Role**: User's job role or position (selected from dropdown)
+- **Campos opcionais** (se habilitados pela organização):
+  - **Empresa**: nome da empresa do usuário
+  - **Função**: cargo do usuário (escolhido em uma lista)
 
-#### Legal Agreements
+#### Acordos legais
 
-Before proceeding, users must:
+Antes de prosseguir, o usuário precisa:
 
-- **Accept Terms and Conditions**: Checkbox to accept the Terms and Conditions
-- **Accept Privacy Policy**: Checkbox to accept the Privacy Policy
+- **Aceitar os Termos e Condições**: marcar a caixa correspondente
+- **Aceitar a Política de Privacidade**: marcar a caixa correspondente
 
-Both agreements are accessible via clickable links, allowing users to review the full legal documents before accepting.
+Os dois textos ficam disponíveis em links, para que o usuário leia os documentos completos antes de aceitar.
 
-:::tip User Tip
-Make sure all information is accurate and matches your official documents. Any discrepancies may cause delays in the verification process.
+:::tip Dica para o usuário
+Confira se todas as informações estão corretas e iguais às dos seus documentos oficiais. Divergências podem atrasar a verificação.
 :::
 
-Once all required fields are completed and agreements are accepted, users can click the **Continue** button to proceed to email verification.
+Depois de preencher os campos obrigatórios e aceitar os termos, o usuário clica em **Continue** para ir à verificação de e-mail.
 
 ---
 
-### Step 2: Email Verification
+### Etapa 2: verificação de e-mail
 
-<img src="/img/smartEnroll-end-user/2-verify-email.png" alt="Email Verification" />
+<img src="/img/smartEnroll-end-user/2-verify-email.png" alt="Verificação de e-mail" />
 
-After account registration, users must verify their email address to ensure it's valid and accessible.
+Após criar a conta, o usuário precisa verificar o e-mail para confirmar que é válido e acessível.
 
-#### Email Verification Process
+#### Processo de verificação de e-mail
 
-1. **Verification Code Sent**: A one-time password (OTP) code is automatically sent to the email address provided during registration.
+1. **Código enviado**: um código de uso único (OTP) é enviado automaticamente ao e-mail informado no cadastro.
 
-2. **Enter Verification Code**: Users are prompted to enter the 6-digit verification code received in their email inbox.
+2. **Digitar o código**: o usuário digita o código de 6 dígitos recebido por e-mail.
 
-3. **Code Validation**: 
-   - The code is typically valid for a limited time (usually 5-10 minutes)
-   - Users can request a new code if the current one expires
-   - Multiple attempts may be allowed, but excessive failed attempts may temporarily lock the account
+3. **Validação do código**: 
+   - O código vale por tempo limitado (normalmente 5 a 10 minutos)
+   - É possível pedir um novo código se o atual expirar
+   - Várias tentativas podem ser permitidas, mas falhas em excesso podem bloquear a conta temporariamente
 
-4. **Resend Code**: If the code hasn't arrived or has expired, users can click "Resend Code" to receive a new verification code.
+4. **Reenviar código**: se o código não chegou ou expirou, o usuário pode clicar em "Resend Code" para receber outro.
 
-:::warning Important
-Check your spam or junk folder if you don't receive the verification email within a few minutes.
+:::warning Importante
+Verifique a caixa de spam se o e-mail não chegar em alguns minutos.
 :::
 
-Once the email is verified, users proceed to phone verification.
+Com o e-mail verificado, o usuário segue para a verificação de telefone.
 
 ---
 
-### Step 3: Phone Verification
+### Etapa 3: verificação de telefone
 
-<img src="/img/smartEnroll-end-user/3-verify-phone.png" alt="Phone Verification" />
+<img src="/img/smartEnroll-end-user/3-verify-phone.png" alt="Verificação de telefone" />
 
-Phone verification ensures that the user has access to the phone number they provided and adds an additional layer of security.
+Esta etapa confirma que o usuário tem acesso ao telefone informado e adiciona uma camada de segurança.
 
-#### Phone Verification Methods
+#### Métodos de verificação de telefone
 
-The verification method depends on the organization's configuration:
+O método depende da configuração da organização:
 
-- **SMS Verification**: A verification code is sent via SMS to the provided phone number
-- **WhatsApp Verification**: A verification code is sent via WhatsApp (if enabled)
-- **Both Methods**: Users may have the option to choose between SMS or WhatsApp
+- **Verificação por SMS**: um código é enviado por SMS ao número informado
+- **Verificação por WhatsApp**: um código é enviado por WhatsApp (se habilitado)
+- **Ambos**: o usuário pode escolher entre SMS e WhatsApp
 
-#### Phone Verification Process
+#### Processo de verificação de telefone
 
-1. **Select Verification Method**: If multiple methods are available, users select their preferred option (SMS or WhatsApp).
+1. **Escolher o método**: se houver mais de um, o usuário escolhe o preferido (SMS ou WhatsApp).
 
-2. **Code Sent**: A verification code is sent to the selected phone number.
+2. **Código enviado**: um código de verificação é enviado ao telefone escolhido.
 
-3. **Enter Verification Code**: Users enter the code received on their phone.
+3. **Digitar o código**: o usuário digita o código recebido no telefone.
 
-4. **Resend Code**: Similar to email verification, users can request a new code if needed.
+4. **Reenviar código**: como no e-mail, é possível pedir um novo código se necessário.
 
-:::tip User Tip
-Ensure your phone has good network connectivity and can receive SMS or WhatsApp messages before starting this step.
+:::tip Dica para o usuário
+Antes de começar, confira se o telefone tem bom sinal e pode receber SMS ou mensagens do WhatsApp.
 :::
 
-After successful phone verification, users proceed to the KYC instructions screen.
+Com o telefone verificado, o usuário segue para a tela de instruções de KYC.
 
 ---
 
-### Step 4: KYC Instructions
+### Etapa 4: instruções de KYC
 
-<img src="/img/smartEnroll-end-user/4-instructions-kyc.png" alt="KYC Instructions" />
+<img src="/img/smartEnroll-end-user/4-instructions-kyc.png" alt="Instruções de KYC" />
 
-Before beginning the document and biometric verification process, users are presented with clear instructions on what to expect and how to prepare.
+Antes da verificação de documentos e da biometria, o usuário vê instruções claras sobre o que esperar e como se preparar.
 
-#### What Users Need to Know
+#### O que o usuário precisa saber
 
-The instructions screen typically includes:
+A tela de instruções costuma incluir:
 
-- **Required Documents**: Information about which identity documents are acceptable (e.g., Government ID, Passport, Driving License)
-- **Document Requirements**: 
-  - Documents must be valid and not expired
-  - Documents must be clear and legible
-  - Both front and back sides may be required
-- **Biometric Requirements**:
-  - Users will need to take a selfie for facial recognition
-  - Good lighting is recommended
-  - Face must be clearly visible
-- **Process Duration**: Estimated time to complete the verification
-- **Privacy Assurance**: Information about how their data is protected
+- **Documentos exigidos**: quais documentos são aceitos (ex.: identidade, passaporte, carteira de motorista)
+- **Requisitos do documento**: 
+  - O documento deve ser válido e não estar vencido
+  - O documento deve estar nítido e legível
+  - Frente e verso podem ser exigidos
+- **Requisitos biométricos**:
+  - O usuário precisará tirar uma selfie para o reconhecimento facial
+  - Boa iluminação é recomendada
+  - O rosto deve estar bem visível
+- **Duração**: tempo estimado para concluir a verificação
+- **Privacidade**: informações sobre como os dados são protegidos
 
 #### Optional: Skip Instructions
 
-<img src="/img/smartEnroll-end-user/4.2-skip-kyc-instructions.png" alt="Skip KYC Instructions" />
+<img src="/img/smartEnroll-end-user/4.2-skip-kyc-instructions.png" alt="Pular instruções de KYC" />
 
-Some implementations may allow users to skip the instructions if they're already familiar with the process. However, it's recommended to review the instructions for first-time users.
+Algumas implementações permitem pular as instruções se o usuário já conhece o processo. Mesmo assim, recomendamos a leitura na primeira vez.
 
-:::tip User Tip
-Take a moment to read the instructions carefully. Being prepared will help you complete the verification faster and avoid common mistakes.
+:::tip Dica para o usuário
+Reserve um momento para ler as instruções. Estar preparado ajuda a concluir mais rápido e evitar erros comuns.
 :::
 
-Once users are ready, they proceed to document selection.
+Quando estiver pronto, o usuário segue para a escolha do documento.
 
 ---
 
-### Step 5: Document Selection
+### Etapa 5: escolha do documento
 
-<img src="/img/smartEnroll-end-user/5-documents-initial-selection.png" alt="Document Selection" />
+<img src="/img/smartEnroll-end-user/5-documents-initial-selection.png" alt="Escolha do documento" />
 
-Users must select the type of identity document they will use for verification. The available options depend on the organization's configuration and the user's country.
+O usuário escolhe o tipo de documento de identidade que vai usar. As opções dependem da configuração da organização e do país do usuário.
 
-#### Available Document Types
+#### Tipos de documento disponíveis
 
-Common document types include:
+Os tipos mais comuns são:
 
-- **Government Identity Document**: National ID card, citizenship card, or similar government-issued identification
-- **Passport**: Valid passport from the user's country
-- **Driving License**: Valid driver's license
+- **Documento de identidade oficial**: carteira de identidade, cédula de cidadania ou documento semelhante emitido pelo governo
+- **Passaporte**: passaporte válido do país do usuário
+- **Carteira de motorista**: carteira de motorista válida
 
-#### Document Selection Process
+#### Processo de escolha do documento
 
-1. **View Options**: Users see a list or grid of available document types with icons or images representing each option.
+1. **Ver opções**: os tipos disponíveis aparecem em lista ou grade, com ícones ou imagens.
 
-2. **Select Document Type**: Users tap or click on their preferred document type.
+2. **Escolher o tipo**: o usuário toca ou clica no tipo desejado.
 
-3. **Confirmation**: After selection, the system confirms the chosen document type and provides specific instructions for that document.
+3. **Confirmação**: o sistema confirma o tipo escolhido e mostra instruções específicas para ele.
 
-<img src="/img/smartEnroll-end-user/6-document-type-option-selected.png" alt="Document Type Selected" />
+<img src="/img/smartEnroll-end-user/6-document-type-option-selected.png" alt="Tipo de documento escolhido" />
 
-:::important Important
-Only select a document type that you have available and that matches the documents accepted by the organization. Using an unsupported document type will result in verification failure.
+:::important Importante
+Escolha apenas um documento que você tenha em mãos e que a organização aceite. Usar um tipo não aceito fará a verificação falhar.
 :::
 
-After selecting the document type, users proceed to document capture.
+Depois da escolha, o usuário segue para a captura do documento.
 
 ---
 
-### Step 6: Document Upload - Front Side
+### Etapa 6: envio do documento, frente
 
-<img src="/img/smartEnroll-end-user/7-upload-scanned-document-photo.png" alt="Document Upload Options" />
+<img src="/img/smartEnroll-end-user/7-upload-scanned-document-photo.png" alt="Opções de envio do documento" />
 
-Users have two options for capturing their identity document:
+Há duas formas de capturar o documento de identidade:
 
-#### Upload Methods
+#### Métodos de envio
 
-1. **Camera Capture**: Use the device's camera to take a photo of the physical document in real-time
-   - Provides better quality and real-time validation
-   - Recommended for most users
-   - May include guidance overlays to help position the document correctly
+1. **Câmera**: fotografar o documento físico na hora
+   - Oferece melhor qualidade e validação em tempo real
+   - Recomendado para a maioria dos usuários
+   - Pode mostrar guias para posicionar o documento
 
-2. **File Upload**: Upload a digital copy of the document from the device's storage
-   - Useful if the document is already digitized
-   - Must meet quality requirements (clear, readable, not edited)
+2. **Envio de arquivo**: enviar uma cópia digital salva no dispositivo
+   - Útil se o documento já estiver digitalizado
+   - Deve atender aos requisitos de qualidade (nítido, legível, sem edição)
 
-#### Document Capture Guidelines
+#### Orientações para capturar o documento
 
-When using the camera:
+Ao usar a câmera:
 
-- **Lighting**: Ensure good lighting without glare or shadows
-- **Position**: Place the document on a flat, contrasting surface
-- **Focus**: Make sure the document is in focus and all text is readable
-- **Edges**: Capture the entire document within the frame
-- **No Obstructions**: Ensure nothing is covering any part of the document
+- **Iluminação**: boa luz, sem reflexos nem sombras
+- **Posição**: coloque o documento em uma superfície plana e contrastante
+- **Foco**: garanta que o documento esteja nítido e todo o texto legível
+- **Bordas**: enquadre o documento inteiro
+- **Sem obstruções**: nada deve cobrir parte do documento
 
-<img src="/img/smartEnroll-end-user/8-uploading-frontside-document.png" alt="Uploading Front Side" />
+<img src="/img/smartEnroll-end-user/8-uploading-frontside-document.png" alt="Envio da frente" />
 
-The system provides real-time feedback during capture:
+O sistema dá retorno em tempo real durante a captura:
 
-- **Positioning Guides**: Visual guides help users align the document correctly
-- **Quality Check**: Automatic quality validation ensures the image meets requirements
-- **Retry Option**: Users can retake the photo if quality is insufficient
+- **Guias de posição**: guias visuais ajudam a alinhar o documento
+- **Controle de qualidade**: a validação automática garante que a imagem atenda aos requisitos
+- **Nova tentativa**: é possível refazer a foto se a qualidade for insuficiente
 
-<img src="/img/smartEnroll-end-user/9-document-front-uploaded-preview.png" alt="Document Front Preview" />
+<img src="/img/smartEnroll-end-user/9-document-front-uploaded-preview.png" alt="Prévia da frente do documento" />
 
-After capturing the front side, users see a preview and can:
-- **Confirm**: Proceed if the image is clear and correct
-- **Retake**: Capture a new image if the current one is unsatisfactory
+Depois de capturar a frente, o usuário vê uma prévia e pode:
+- **Confirmar**: prosseguir se a imagem estiver nítida e correta
+- **Refazer**: capturar outra imagem se a atual não estiver boa
 
 ---
 
-### Step 7: Document Upload - Back Side
+### Etapa 7: envio do documento, verso
 
-<img src="/img/smartEnroll-end-user/10-document-back-added-preview.png" alt="Document Back Preview" />
+<img src="/img/smartEnroll-end-user/10-document-back-added-preview.png" alt="Prévia do verso do documento" />
 
-Many identity documents require both front and back sides to be verified. After successfully capturing the front side, users proceed to capture the back side.
+Muitos documentos exigem a verificação da frente e do verso. Depois de capturar a frente, o usuário captura o verso.
 
-#### Back Side Capture Process
+#### Processo de captura do verso
 
-The process is similar to front side capture:
+O processo é parecido com o da frente:
 
-1. **Follow Same Guidelines**: Use the same lighting, positioning, and quality requirements
-2. **Capture Back Side**: Take a photo or upload the back side of the document
-3. **Preview**: Review the captured image
-4. **Confirm or Retake**: Proceed if satisfied, or retake if needed
+1. **Siga as mesmas orientações**: mesma iluminação, posição e qualidade
+2. **Capture o verso**: tire uma foto ou envie o verso do documento
+3. **Prévia**: revise a imagem capturada
+4. **Confirmar ou refazer**: prossiga se estiver boa ou refaça se necessário
 
-:::important Important
-Some documents may have important information on the back side (such as additional security features or expiration dates). Make sure both sides are clearly visible and readable.
+:::important Importante
+Alguns documentos têm informações importantes no verso, como itens de segurança ou datas de validade. Garanta que os dois lados estejam visíveis e legíveis.
 :::
 
-After both sides are captured, the system processes the documents.
+Com os dois lados capturados, o sistema processa os documentos.
 
 ---
 
-### Step 8: Document Processing - OCR Extraction
+### Etapa 8: processamento do documento, extração por OCR
 
-<img src="/img/smartEnroll-end-user/11-ocr-extraction-for-document.png" alt="OCR Extraction" />
+<img src="/img/smartEnroll-end-user/11-ocr-extraction-for-document.png" alt="Extração de OCR" />
 
-Once both sides of the document are uploaded, the system automatically processes the images using Optical Character Recognition (OCR) technology.
+Depois do envio dos dois lados, o sistema processa as imagens automaticamente com reconhecimento óptico de caracteres (OCR).
 
-#### OCR Processing
+#### Processamento de OCR
 
-The system extracts key information from the document:
+O sistema extrai as principais informações do documento:
 
-- **Personal Information**:
-  - Full name
-  - Date of birth
-  - Document number
-  - Nationality
-- **Document Details**:
-  - Document type
-  - Issue date
-  - Expiration date
-  - Issuing authority
-- **Security Features**:
-  - Verification of security elements
-  - Tampering detection
-  - Authenticity checks
+- **Informações pessoais**:
+  - Nome completo
+  - Data de nascimento
+  - Número do documento
+  - Nacionalidade
+- **Dados do documento**:
+  - Tipo de documento
+  - Data de emissão
+  - Data de validade
+  - Autoridade emissora
+- **Elementos de segurança**:
+  - Verificação dos itens de segurança
+  - Detecção de adulteração
+  - Verificações de autenticidade
 
-#### Processing Indicators
+#### Indicadores de processamento
 
-During processing, users typically see:
+Durante o processamento, os usuários geralmente veem:
 
-- **Loading Indicator**: Progress animation showing the system is working
-- **Status Messages**: Updates on what the system is checking
-- **Estimated Time**: How long processing might take
+- **Indicador de carregamento**: animação que mostra que o sistema está trabalhando
+- **Mensagens de status**: informam o que o sistema está verificando
+- **Tempo estimado**: quanto o processamento pode demorar
 
-:::tip User Tip
-Processing usually takes 10-30 seconds. Please be patient and don't close the browser or app during this time.
+:::tip Dica para o usuário
+O processamento costuma levar de 10 a 30 segundos. Aguarde e não feche o navegador nem o aplicativo.
 :::
 
-After OCR extraction, the system validates the extracted data.
+Após a extração por OCR, o sistema valida os dados extraídos.
 
 ---
 
-### Step 9: Document Validation
+### Etapa 9: validação do documento
 
-<img src="/img/smartEnroll-end-user/12-validations-for-document.png" alt="Document Validation" />
+<img src="/img/smartEnroll-end-user/12-validations-for-document.png" alt="Validação do documento" />
 
-The system performs comprehensive validation checks on the document and extracted data.
+O sistema faz verificações completas no documento e nos dados extraídos.
 
-#### Validation Checks
+#### Verificações de validação
 
-The system verifies:
+O sistema verifica:
 
-1. **Document Authenticity**:
-   - Security features verification
-   - Tampering detection
-   - Format validation
-   - Expiration status
+1. **Autenticidade do documento**:
+   - Verificação dos recursos de segurança
+   - Detecção de adulteração
+   - Validação de formato
+   - Situação da validade
 
-2. **Data Consistency**:
-   - Comparison with registration information (name matching)
-   - Cross-field validation
-   - Format validation (dates, numbers, etc.)
+2. **Consistência dos dados**:
+   - Comparação com as informações do cadastro (correspondência do nome)
+   - Validação entre campos
+   - Validação de formato (datas, números etc.)
 
-3. **Database Screening** (if enabled):
-   - Government database verification
-   - Blacklist checks
-   - Criminal record checks (if configured)
+3. **Triagem em bancos de dados** (se habilitada):
+   - Verificação em bancos de dados do governo
+   - Verificações em listas de bloqueio
+   - Consulta de antecedentes criminais (se configurada)
 
-4. **Quality Checks**:
-   - Image clarity
-   - Readability of extracted text
-   - Completeness of information
+4. **Verificações de qualidade**:
+   - Nitidez da imagem
+   - Legibilidade do texto extraído
+   - Completude das informações
 
-#### Validation Results
+#### Resultados da validação
 
-- **Success**: If all validations pass, users proceed to biometric verification
-- **Issues Found**: If problems are detected, users may see:
-  - Specific error messages
-  - Guidance on how to fix issues
-  - Option to retry document capture
+- **Sucesso**: se tudo for validado, o usuário segue para a verificação biométrica
+- **Problemas encontrados**: o usuário pode ver:
+  - Mensagens de erro específicas
+  - Orientações para corrigir os problemas
+  - Opção de capturar o documento novamente
 
-:::warning Important
-If validation fails, carefully review the error message. Common issues include:
-- Document expired or not yet valid
-- Name mismatch with registration information
-- Poor image quality
-- Document not fully visible in the photo
+:::warning Importante
+Se a validação falhar, leia com atenção a mensagem de erro. Problemas comuns:
+- Documento vencido ou ainda não válido
+- Nome diferente do informado no cadastro
+- Baixa qualidade de imagem
+- Documento não totalmente visível na foto
 :::
 
-After successful document validation, users proceed to biometric verification.
+Com o documento validado, o usuário segue para a verificação biométrica.
 
 ---
 
-### Step 10: Biometric Instructions
+### Etapa 10: instruções de biometria
 
-<img src="/img/smartEnroll-end-user/13-biometric-instructions-for-liveness-biometric-validation.png" alt="Biometric Instructions" />
+<img src="/img/smartEnroll-end-user/13-biometric-instructions-for-liveness-biometric-validation.png" alt="Instruções de biometria" />
 
-Before beginning biometric verification, users receive instructions on how to complete the facial recognition process successfully.
+Antes da verificação biométrica, o usuário recebe instruções para concluir bem o reconhecimento facial.
 
-#### Preparation Guidelines
+#### Orientações de preparação
 
-The instructions typically include:
+As instruções costumam incluir:
 
-- **Environment Requirements**:
-  - Good lighting (natural light preferred)
-  - Plain background
-  - No face coverings (unless required for medical/religious reasons)
-  - Remove glasses if possible (or ensure no glare)
+- **Requisitos do ambiente**:
+  - Boa iluminação (de preferência luz natural)
+  - Fundo liso
+  - Sem nada cobrindo o rosto (exceto por motivo médico ou religioso)
+  - Tire os óculos, se possível (ou evite reflexos)
 
-- **Positioning**:
-  - Face the camera directly
-  - Keep face centered in the frame
-  - Maintain appropriate distance (not too close or far)
-  - Keep head straight, not tilted
+- **Posicionamento**:
+  - Olhe diretamente para a câmera
+  - Mantenha o rosto centralizado no quadro
+  - Mantenha uma distância adequada (nem perto nem longe demais)
+  - Mantenha a cabeça reta, sem inclinar
 
-- **Liveness Detection**:
-  - Users may need to perform specific actions:
-    - Blink eyes
-    - Turn head left/right
-    - Smile
-    - Follow on-screen prompts
-  - These actions prove the user is a live person, not a photo or video
+- **Prova de vida**:
+  - O usuário pode precisar fazer ações específicas:
+    - Piscar os olhos
+    - Virar a cabeça para a esquerda/direita
+    - Sorrir
+    - Seguir as instruções na tela
+  - Essas ações provam que é uma pessoa real, e não uma foto ou um vídeo
 
-- **What to Expect**:
-  - Duration of the process
-  - Number of attempts allowed
-  - What happens if verification fails
+- **O que esperar**:
+  - Duração do processo
+  - Número de tentativas permitidas
+  - O que acontece se a verificação falhar
 
-:::tip User Tip
-Find a quiet, well-lit space before starting biometric verification. Follow the on-screen instructions carefully for the best results.
+:::tip Dica para o usuário
+Escolha um lugar calmo e bem iluminado antes de começar. Siga com atenção as instruções na tela para um melhor resultado.
 :::
 
-After reviewing the instructions, users proceed to the actual biometric capture.
+Depois de ler as instruções, o usuário segue para a captura biométrica.
 
 ---
 
-### Step 11: Biometric Verification
+### Etapa 11: verificação biométrica
 
-<img src="/img/smartEnroll-end-user/14-biometric-validation-selfie-registration.png" alt="Biometric Verification" />
+<img src="/img/smartEnroll-end-user/14-biometric-validation-selfie-registration.png" alt="Verificação biométrica" />
 
-This is the final verification step where users complete facial recognition and liveness detection.
+Esta é a etapa final: reconhecimento facial e prova de vida.
 
-#### Biometric Verification Process
+#### Processo de verificação biométrica
 
-1. **Camera Access**: The system requests permission to access the device's camera (if not already granted).
+1. **Acesso à câmera**: o sistema pede permissão para usar a câmera (se ainda não concedida).
 
-2. **Face Detection**: 
-   - The system detects the user's face in real-time
-   - Visual guides help position the face correctly
-   - Users see feedback on positioning and lighting
+2. **Detecção facial**: 
+   - O sistema detecta o rosto do usuário em tempo real
+   - Guias visuais ajudam a posicionar o rosto
+   - O usuário vê orientações sobre posição e iluminação
 
-3. **Liveness Detection**:
-   - Users perform specific actions as prompted:
-     - Blink eyes when instructed
-     - Turn head in specified directions
-     - Smile or make facial expressions
-   - These actions prove the user is physically present
+3. **Prova de vida**:
+   - Os usuários realizam ações específicas conforme solicitado:
+     - Piscar quando solicitado
+     - Virar a cabeça nas direções indicadas
+     - Sorrir ou fazer expressões faciais
+   - Essas ações provam que o usuário está fisicamente presente
 
-4. **Face Matching**:
-   - The system compares the captured selfie with:
-     - The photo from the identity document
-     - The registration information
-   - A similarity score is calculated (must meet the configured threshold)
+4. **Correspondência facial**:
+   - O sistema compara a selfie capturada com:
+     - A foto do documento de identidade
+     - As informações do cadastro
+   - Uma pontuação de similaridade é calculada (deve atingir o limite configurado)
 
-5. **Real-time Feedback**:
-   - Users see immediate feedback on:
-     - Face positioning
-     - Lighting quality
-     - Action completion
-     - Overall progress
+5. **Feedback em tempo real**:
+   - O usuário vê retorno imediato sobre:
+     - Posicionamento do rosto
+     - Qualidade da iluminação
+     - Conclusão das ações
+     - Progresso geral
 
-#### Attempt Limits
+#### Limites de tentativas
 
-Users typically have 3-10 attempts (depending on configuration) to complete biometric verification successfully. If all attempts fail, users may need to:
-- Contact support
-- Retry the entire process
-- Use alternative verification methods (if available)
+O usuário costuma ter de 3 a 10 tentativas (conforme a configuração). Se todas falharem, pode ser necessário:
+- Entrar em contato com o suporte
+- Refazer todo o processo
+- Usar outro método de verificação (se disponível)
 
-:::warning Important
-- Ensure good lighting and a clear view of your face
-- Follow all on-screen instructions carefully
-- Don't use photos, videos, or masks
-- Keep your face still during capture unless instructed to move
+:::warning Importante
+- Garanta boa iluminação e o rosto bem visível
+- Siga com atenção todas as instruções na tela
+- Não use fotos, vídeos nem máscaras
+- Mantenha o rosto parado durante a captura, a menos que peçam para mover
 :::
 
-After successful biometric verification, users see the completion screen.
+Com a biometria aprovada, aparece a tela de conclusão.
 
 ---
 
-### Step 12: Successful KYC Completion
+### Etapa 12: KYC concluído com sucesso
 
-<img src="/img/smartEnroll-end-user/15-successful-kyc-completion.png" alt="KYC Completion" />
+<img src="/img/smartEnroll-end-user/15-successful-kyc-completion.png" alt="Conclusão do KYC" />
 
-Congratulations! Upon successful completion of all verification steps, users see a confirmation screen.
+Parabéns! Ao concluir todas as etapas, o usuário vê uma tela de confirmação.
 
-#### Completion Screen Information
+#### Informações da tela de conclusão
 
-The completion screen typically displays:
+A tela de conclusão costuma mostrar:
 
-- **Success Message**: Confirmation that KYC verification is complete
-- **Verification Status**: Summary of completed steps:
-  - ✓ Email verified
-  - ✓ Phone verified
-  - ✓ Document verified
-  - ✓ Biometric verified
-- **Next Steps**: Information about what happens next:
-  - Account activation
-  - Access to services
-  - Redirection to dashboard or application
-- **Reference Number**: A unique verification reference (if provided)
-- **Support Information**: Contact details for support if needed
+- **Mensagem de sucesso**: confirmação de que o KYC foi concluído
+- **Status da verificação**: resumo das etapas concluídas:
+  - ✓ E-mail verificado
+  - ✓ Telefone verificado
+  - ✓ ✓ Documento verificado
+  - ✓ Biometria verificada
+- **Próximos passos**: o que acontece em seguida:
+  - Ativação da conta
+  - Acesso aos serviços
+  - Redirecionamento ao painel ou aplicativo
+- **Número de referência**: referência única da verificação (se fornecida)
+- **Informações de suporte**: contatos caso precise de ajuda
 
-#### What Happens Next
+#### O que acontece depois
 
-After completion:
+Após a conclusão:
 
-1. **Account Activation**: The user's account is typically activated immediately or within a short processing time
-2. **Redirection**: Users are automatically redirected to:
-   - The organization's application
-   - A welcome dashboard
-   - A custom URL configured by the organization
-3. **Notification**: Users may receive confirmation via email or SMS
-4. **Access**: Users can now access the services they signed up for
+1. **Ativação da conta**: a conta costuma ser ativada na hora ou após um breve processamento
+2. **Redirecionamento**: o usuário é redirecionado automaticamente para:
+   - O aplicativo da organização
+   - Um painel de boas-vindas
+   - Uma URL personalizada configurada pela organização
+3. **Notificação**: o usuário pode receber confirmação por e-mail ou SMS
+4. **Acesso**: o usuário já pode usar os serviços em que se cadastrou
 
-:::tip Success
-You've successfully completed the KYC verification process! Your account should now be fully activated and ready to use.
-:::
-
----
-
-## Common Issues and Solutions
-
-### Email Verification Issues
-
-**Problem**: Not receiving verification code
-- **Solution**: Check spam/junk folder, wait a few minutes, or request a new code
-
-**Problem**: Code expired
-- **Solution**: Click "Resend Code" to receive a new verification code
-
-### Phone Verification Issues
-
-**Problem**: Not receiving SMS code
-- **Solution**: Check network connectivity, ensure correct phone number, try WhatsApp option if available
-
-**Problem**: Code not working
-- **Solution**: Ensure you're entering the code correctly, request a new code if needed
-
-### Document Upload Issues
-
-**Problem**: Document not recognized
-- **Solution**: Ensure document is valid, not expired, and clearly visible in the photo
-
-**Problem**: Poor image quality
-- **Solution**: Improve lighting, ensure document is flat and in focus, retake the photo
-
-**Problem**: Name mismatch
-- **Solution**: Ensure the name on the document exactly matches the name entered during registration
-
-### Biometric Verification Issues
-
-**Problem**: Face not detected
-- **Solution**: Improve lighting, remove obstructions, ensure face is centered and clearly visible
-
-**Problem**: Liveness detection fails
-- **Solution**: Follow instructions carefully, perform actions as prompted, ensure good lighting
-
-**Problem**: Face matching fails
-- **Solution**: Ensure you're using the same person's document and selfie, check lighting and positioning
-
----
-
-## Best Practices for Users
-
-### Before Starting
-
-1. **Prepare Documents**: Have your valid identity document ready
-2. **Check Environment**: Ensure good lighting and a quiet space
-3. **Stable Connection**: Use a stable internet connection
-4. **Time**: Set aside 10-15 minutes to complete the process
-
-### During Verification
-
-1. **Follow Instructions**: Read and follow all on-screen instructions carefully
-2. **Take Your Time**: Don't rush through steps
-3. **Quality Matters**: Ensure photos are clear and documents are fully visible
-4. **Be Patient**: Processing may take a few moments
-
-### If You Encounter Issues
-
-1. **Read Error Messages**: Error messages provide specific guidance
-2. **Retry**: Many issues can be resolved by retrying the step
-3. **Contact Support**: If problems persist, contact the organization's support team
-4. **Check Requirements**: Ensure you meet all requirements (valid documents, correct information)
-
----
-
-## Privacy and Security
-
-### Data Protection
-
-- All personal information is encrypted and securely stored
-- Documents are processed securely and not shared with unauthorized parties
-- Biometric data is processed according to strict security standards
-- Your data is protected in compliance with privacy regulations
-
-### What Information is Collected
-
-- Registration information (name, email, phone)
-- Identity document images and extracted data
-- Biometric data (facial recognition)
-- Verification status and results
-
-### How Information is Used
-
-- Identity verification and KYC compliance
-- Account security and fraud prevention
-- Service access and account management
-- Compliance with legal and regulatory requirements
-
----
-
-## Support
-
-If you need assistance during the KYC verification process:
-
-1. **Check This Guide**: Review the relevant section for your issue
-2. **Contact Support**: Reach out to the organization's support team
-3. **Technical Issues**: Report technical problems immediately
-
-:::tip Need Help?
-Don't hesitate to contact support if you encounter any issues. The support team is there to help you complete the verification process successfully.
+:::tip Sucesso
+Você concluiu a verificação de KYC! Sua conta já deve estar ativada e pronta para uso.
 :::
 
 ---
 
-## Frequently Asked Questions
+## Problemas comuns e soluções
 
-### How long does the KYC process take?
+### Problemas na verificação de e-mail
 
-The complete process typically takes 10-15 minutes, depending on how quickly you can complete each step and the processing time for document and biometric verification.
+**Problema**: o código não chega
+- **Solução**: verifique o spam, espere alguns minutos ou peça um novo código
 
-### What if my document is expired?
+**Problema**: código expirado
+- **Solução**: clique em "Resend Code" para receber um novo código
 
-Expired documents are generally not accepted. You'll need to use a valid, non-expired identity document.
+### Problemas na verificação de telefone
 
-### Can I use a passport instead of a national ID?
+**Problema**: o SMS não chega
+- **Solução**: verifique o sinal e o número ou tente o WhatsApp, se disponível
 
-Yes, if passports are enabled as an acceptable document type by the organization. Check the document selection screen for available options.
+**Problema**: o código não funciona
+- **Solução**: confira se digitou certo e peça um novo código se necessário
 
-### What happens if I fail biometric verification?
+### Problemas no envio do documento
 
-You typically have multiple attempts (3-10 depending on configuration). If all attempts fail, contact support for assistance.
+**Problema**: documento não reconhecido
+- **Solução**: confirme que o documento é válido, não está vencido e aparece bem na foto
 
-### Is my data secure?
+**Problema**: baixa qualidade de imagem
+- **Solução**: melhore a iluminação, deixe o documento plano e em foco e refaça a foto
 
-Yes, all data is encrypted and processed according to strict security and privacy standards. Your information is protected and only used for verification purposes.
+**Problema**: nome divergente
+- **Solução**: o nome do documento deve ser igual ao digitado no cadastro
 
-### Can I complete the process on mobile?
+### Problemas na verificação biométrica
 
-Yes, the SmartEnroll KYC Flow is designed to work on both desktop and mobile devices. Mobile devices with good cameras are actually preferred for document and biometric capture.
+**Problema**: rosto não detectado
+- **Solução**: melhore a iluminação, remova obstruções e centralize bem o rosto
+
+**Problema**: a prova de vida falha
+- **Solução**: siga as instruções com atenção, realize as ações solicitadas e garanta boa iluminação
+
+**Problema**: a correspondência facial falha
+- **Solução**: use documento e selfie da mesma pessoa e confira a iluminação e a posição
 
 ---
 
-:::tip Left mid-flow?
-Partners should not send the user back through the sign-up form. Store the App Registration id and mint a continuation URL with [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link). See [Resume an Incomplete Enrollment](/smartenroll/resume).
+## Boas práticas para usuários
+
+### Antes de começar
+
+1. **Prepare os documentos**: tenha em mãos um documento de identidade válido
+2. **Confira o ambiente**: boa iluminação e lugar tranquilo
+3. **Conexão estável**: use uma internet estável
+4. **Tempo**: reserve de 10 a 15 minutos
+
+### Durante a verificação
+
+1. **Siga as instruções**: leia e siga com atenção tudo o que aparece na tela
+2. **Sem pressa**: não apresse as etapas
+3. **Qualidade importa**: fotos nítidas e documentos totalmente visíveis
+4. **Tenha paciência**: o processamento pode levar alguns instantes
+
+### Se houver problemas
+
+1. **Leia as mensagens de erro**: elas trazem orientações específicas
+2. **Tente de novo**: muitos problemas se resolvem repetindo a etapa
+3. **Fale com o suporte**: se o problema continuar, procure o suporte da organização
+4. **Confira os requisitos**: documentos válidos e informações corretas
+
+---
+
+## Privacidade e segurança
+
+### Proteção de dados
+
+- Todas as informações pessoais são criptografadas e armazenadas com segurança
+- Os documentos são processados com segurança e não são compartilhados com terceiros não autorizados
+- Os dados biométricos são processados conforme padrões rígidos de segurança
+- Seus dados são protegidos conforme as leis de privacidade
+
+### Quais informações são coletadas
+
+- Informações de cadastro (nome, e-mail, telefone)
+- Imagens do documento e dados extraídos
+- Dados biométricos (reconhecimento facial)
+- Status e resultados da verificação
+
+### Como as informações são usadas
+
+- Verificação de identidade e conformidade KYC
+- Segurança da conta e prevenção de fraudes
+- Acesso a serviços e gestão da conta
+- Cumprimento de exigências legais e regulatórias
+
+---
+
+## Suporte
+
+Se precisar de ajuda durante o KYC:
+
+1. **Consulte este guia**: veja a seção referente ao seu problema
+2. **Fale com o suporte**: procure a equipe de suporte da organização
+3. **Problemas técnicos**: comunique problemas técnicos imediatamente
+
+:::tip Precisa de ajuda?
+Não hesite em falar com o suporte se tiver problemas. A equipe está pronta para ajudar você a concluir a verificação.
 :::
 
-:::tip Pro Tip
-Complete the process in one session to avoid having to restart. Make sure you have all required documents and a good internet connection before beginning.
+---
+
+## Perguntas frequentes
+
+### Quanto tempo leva o KYC?
+
+O processo completo costuma levar de 10 a 15 minutos, conforme seu ritmo e o tempo de processamento do documento e da biometria.
+
+### E se o meu documento estiver vencido?
+
+Documentos vencidos normalmente não são aceitos. Será preciso usar um documento de identidade dentro da validade.
+
+### Posso usar passaporte em vez da identidade?
+
+Sim, se a organização aceitar passaportes. Veja as opções na tela de escolha do documento.
+
+### O que acontece se eu falhar na verificação biométrica?
+
+Normalmente há várias tentativas (3 a 10, conforme a configuração). Se todas falharem, fale com o suporte.
+
+### Meus dados estão seguros?
+
+Sim, todos os dados são criptografados e tratados conforme padrões rígidos de segurança e privacidade. Suas informações são protegidas e usadas somente para a verificação.
+
+### Posso fazer o processo pelo celular?
+
+Sim, o fluxo de KYC do SmartEnroll funciona em computador e celular. Aliás, celulares com boa câmera são preferíveis para capturar o documento e a biometria.
+
+---
+
+:::tip Saiu no meio do fluxo?
+Parceiros não devem mandar o usuário de volta ao formulário de cadastro. Guarde o id do App Registration e gere uma URL de continuação com [Reenviar um link de App Registration](/verifik-pt/resources/app-registrations/resend-an-app-registration-link). Veja [Retomar um cadastro incompleto](/verifik-pt/smartenroll/resume).
 :::
 
-:::warning Important
-Never share your verification codes or allow others to complete the verification process on your behalf. This is a security risk and may result in account suspension.
+:::tip Dica
+Conclua o processo em uma única sessão para não precisar recomeçar. Tenha os documentos e uma boa internet antes de iniciar.
+:::
+
+:::warning Importante
+Nunca compartilhe seus códigos nem deixe outra pessoa fazer a verificação por você. Isso é um risco de segurança e pode levar à suspensão da conta.
 :::

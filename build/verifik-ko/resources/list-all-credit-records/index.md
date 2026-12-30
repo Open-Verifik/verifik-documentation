@@ -1,13 +1,13 @@
-# List All Credit Records
+# 모든 크레딧 레코드 목록 조회
 
-> Retrieve a list of all credit records with optional filtering and pagination
+> 모든 크레딧 레코드 목록을 조회합니다. 필터링과 페이지 나누기를 선택적으로 사용할 수 있습니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/list-all-credit-records/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/credits`
 
-Retrieve a list of Credit records in Verifik's system. This endpoint returns an array of credit objects, each containing detailed information about credit transactions, balances, and associated client accounts.
+Verifik 시스템의 크레딧 레코드 목록을 조회합니다. 이 엔드포인트는 크레딧 객체 배열을 반환하며, 각 객체에는 크레딧 거래, 잔액, 연결된 클라이언트 계정에 대한 상세 정보가 담겨 있습니다.
 
 ### Headers
 
@@ -20,11 +20,11 @@ Retrieve a list of Credit records in Verifik's system. This endpoint returns an 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `Number` | No | — | Specifies the page number for pagination, starting from 1. |
-| `perPage` | `Number` | No | — | Defines the number of items per page for pagination. Example: `20`. |
-| `populates[]` | `String` | No | — | Populates the specified field, transforming identifier references into full objects. Available options: client, superAdmin Values: `client`, `superAdmin`. |
-| `wherestatus` | `String` | No | — | Where condition to filter by status. Options: approved, pending, failed, postPaid Values: `approved`, `pending`, `failed`, `postPaid`. |
-| `wherecategory` | `String` | No | — | Where condition to filter by category. Options: purchase, usage Values: `purchase`, `usage`. |
+| `page` | `Number` | No | — | 페이지 나누기에 사용할 페이지 번호를 지정합니다. 1부터 시작합니다. |
+| `perPage` | `Number` | No | — | 페이지 나누기에서 페이지당 항목 수를 정의합니다. Example: `20`. |
+| `populates[]` | `String` | No | — | 지정한 필드를 populate하여 식별자 참조를 전체 객체로 변환합니다. 사용 가능한 옵션: client, superAdmin Values: `client`, `superAdmin`. |
+| `wherestatus` | `String` | No | — | 상태로 필터링하는 where 조건입니다. 옵션: approved, pending, failed, postPaid Values: `approved`, `pending`, `failed`, `postPaid`. |
+| `wherecategory` | `String` | No | — | 카테고리로 필터링하는 where 조건입니다. 옵션: purchase, usage Values: `purchase`, `usage`. |
 
 ### Example Query
 
@@ -88,10 +88,10 @@ Retrieve a list of Credit records in Verifik's system. This endpoint returns an 
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/credits
 ```
 
-- Query params: `page`, `perPage`, `populates[]`, `wherestatus`, `wherecategory`
+- 쿼리 매개변수: `page`, `perPage`, `populates[]`, `wherestatus`, `wherecategory`

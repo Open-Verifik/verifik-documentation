@@ -1,13 +1,13 @@
-# Panama — Health Worker & Medical Professional Verification (MINSA / Consejo Técnico de Salud)
+# パナマ — 医療従事者・医療専門職の確認（MINSA / Consejo Técnico de Salud）
 
-> Verify Panamanian physicians, specialists, dentists, nurses, pharmacists, and medical technologists by Cédula or full name against the official Ministry of Health (MINSA) personnel and health professional registries.
+> パナマの医師、専門医、歯科医師、看護師、薬剤師、医療技術者を、Cédula または氏名により、保健省（MINSA）の公式の職員・医療専門職登録簿と照合します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/panama-health-worker/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/pa/health-worker`
 
-*(Also available via alias https://api.verifik.co/v2/pa/medical-professional)*
+パナマの医師、専門医、歯科医師、看護師、薬剤師、医療技術者を、Cédula または氏名により、保健省（MINSA）の公式登録簿と照合します。エイリアス GET /v2/pa/medical-professional でも利用できます。
 
 ### Headers
 
@@ -20,10 +20,10 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `cedula` | `string` | Conditional | — | Panamanian Cédula (e.g. 8-224-2444 or 8-0224-02444). Required if fullName is omitted. |
-| `documentNumber` | `string` | Conditional | — | Alias for cedula. Standard document number parameter. Example: `8-224-2444`. |
-| `documentType` | `string` | No | — | Document type: CEDULA (default) or CCPA. |
-| `fullName` | `string` | Conditional | — | Full name of the health professional (minimum 3 characters). Required if document number is omitted. |
+| `cedula` | `string` | Conditional | — | パナマの Cédula（例: 8-224-2444 または 8-0224-02444）。fullName を省略する場合は必須です。 |
+| `documentNumber` | `string` | Conditional | — | cedula のエイリアス。標準の書類番号パラメータです。 Example: `8-224-2444`. |
+| `documentType` | `string` | No | — | 書類の種類: CEDULA（デフォルト）または CCPA。 |
+| `fullName` | `string` | Conditional | — | 医療専門職の氏名（3 文字以上）。書類番号を省略する場合は必須です。 |
 
 ### Example Query
 
@@ -100,30 +100,30 @@
 }
 ```
 
-Validates and retrieves registration details for physicians, specialists, dentists, nurses, pharmacists, and medical technologists in Panama. Queries can be executed by **Cédula (`documentNumber` or `cedula`)** or by **Full Name (`fullName`)**.
+パナマの医師、専門医、歯科医師、看護師、薬剤師、医療技術者の登録情報を検証・取得します。**Cédula（`documentNumber` または `cedula`）**または**氏名（`fullName`）**で照会できます。
 
-The verification checks official registries maintained by the Ministry of Health (*Ministerio de Salud — MINSA*) and the Technical Health Council (*Consejo Técnico de Salud*), returning professional standing, category, position, institution, and start date.
+保健省（*Ministerio de Salud — MINSA*）と保健技術評議会（*Consejo Técnico de Salud*）が管理する公式登録簿を照会し、専門職としての資格状況、区分、役職、所属機関、開始日を返します。
 
-- **National Coverage:** Covers public health institutions, medical personnel, and licensed professionals throughout the Republic of Panama.
-- **Multi-Profession Identification:** Identifies general practitioners, medical specialists, odontologists, registered nurses, and pharmacy personnel.
-- **Identity Consistency:** Validates official Panamanian Cédula formats (standard `X-XXX-XXXX` and padded `X-XXXX-XXXXX`).
+- **全国対応:** パナマ共和国全域の公的医療機関、医療従事者、免許を持つ専門職を対象としています。
+- **複数職種の識別:** 一般医、専門医、歯科医師、登録看護師、薬局スタッフを識別します。
+- **本人情報の整合性:** パナマの Cédula の公式形式（標準の `X-XXX-XXXX` とゼロ埋めの `X-XXXX-XXXXX`）を検証します。
 
 ---
 
-## API Reference
+## API リファレンス
 
-### Notes
+### 注意事項
 
-- Use either `cedula` / `documentNumber` or `fullName` per query.
-- Panamanian cédula numbers are accepted in hyphenated (`8-224-2444`), zero-padded (`8-0224-02444`), or raw digit format.
-- In sandbox mode (`isSandbox`), use test cédulas `8-224-2444` (Médico Especialista) or `8-222-1461` (Odontólogo).
+- 照会ごとに `cedula` / `documentNumber` または `fullName` のいずれかを使用します。
+- パナマの cédula 番号は、ハイフン付き（`8-224-2444`）、ゼロ埋め（`8-0224-02444`）、数字のみのいずれの形式でも受け付けます。
+- サンドボックスモード（`isSandbox`）では、テスト用 cédula `8-224-2444`（Médico Especialista）または `8-222-1461`（Odontólogo）を使用します。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/pa/health-worker
 ```
 
-- Query params: `cedula`, `documentNumber`, `documentType`, `fullName`
+- クエリパラメータ: `cedula`、`documentNumber`、`documentType`、`fullName`

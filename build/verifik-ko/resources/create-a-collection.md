@@ -1,13 +1,16 @@
-# Create a Collection
+# 컬렉션 생성
 
-> Create a new collection for storing faces generated using Verifik's Life Detection services. Collections are required for the majority of biometric services.
+> Verifik의 라이브니스 감지 서비스로 생성된 얼굴을 저장할 새 컬렉션을 생성합니다. 대부분의 생체 인증 서비스에는 컬렉션이 필요합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/create-a-collection/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/face-recognition/collections`
 
-Create a new collection for storing faces generated using Verifik's Life Detection services. Collections are required for the majority of biometric services.
+1:N 생체 검색, 중복 제거, 라이브니스 검증 워크플로에 사용할 등록 인물을 정리하는 새 얼굴 인식 컬렉션을 생성합니다.
+
+- 얼굴 인식 네임스페이스
+- 클라이언트 범위
 
 ### Headers
 
@@ -20,21 +23,23 @@ Create a new collection for storing faces generated using Verifik's Life Detecti
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `name` | `string` | Yes | — | Display name for the collection Example: `Test Example`. |
-| `description` | `string` | No | — | Optional description Example: `Example on how to create a collection`. |
+| `name` | `string` | Yes | — | 컬렉션의 표시 이름입니다. Example: `Test Example`. |
+| `description` | `string` | No | — | 사람이 읽을 수 있는 설명(선택 사항). Example: `Example on how to create a collection`. |
 
 ### Example Request Body
 
 ```json
 {
   "name": "Test Example",
-  "description": "Example on how to create a collection"
+  "description": "컬렉션 생성 방법 예시"
 }
 ```
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+새로 생성된 얼굴 인식 컬렉션.
 
 ```json
 {
@@ -52,7 +57,7 @@ Create a new collection for storing faces generated using Verifik's Life Detecti
 }
 ```
 
-#### 401/403
+#### 401 / 403
 
 ```json
 {
@@ -61,7 +66,7 @@ Create a new collection for storing faces generated using Verifik's Life Detecti
 }
 ```
 
-#### 409
+#### 409 MissingParameter
 
 ```json
 {
@@ -70,7 +75,7 @@ Create a new collection for storing faces generated using Verifik's Life Detecti
 }
 ```
 
-#### 400
+#### 400 Bad Request
 
 ```json
 {
@@ -78,18 +83,19 @@ Create a new collection for storing faces generated using Verifik's Life Detecti
 }
 ```
 
-### Notes
+## 참고
 
-- **Authentication**: Send a valid bearer token; the new collection is associated with your client.
-- **Name**: `name` is required; `description` is optional but recommended for organization.
-- **Errors**: `409` / `MissingParameter` typically indicates missing or invalid body fields per API validation.
+- **인증**: 유효한 Bearer 토큰을 전송하세요. 새 컬렉션은 해당 클라이언트와 연결됩니다.
+- **이름**: `name`은 필수입니다. `description`은 선택 사항이지만 정리를 위해 권장합니다.
+- **오류**: `409` / `MissingParameter`는 일반적으로 API 검증 기준에서 본문 필드가 없거나 유효하지 않음을 나타냅니다.
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 POST https://api.verifik.co/v2/face-recognition/collections
 ```
 
-- Body params: `name`, `description`
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Body: `name` (required), `description` (optional).

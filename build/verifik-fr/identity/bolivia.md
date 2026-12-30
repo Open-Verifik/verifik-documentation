@@ -81,7 +81,7 @@ En vérifiant ces éléments, vous pouvez avoir la certitude que la personne ave
 
 ## Référence API
 
-### Notes
+### Remarques
 
 - La date de naissance est requise et doit correspondre au registre CI.
 
@@ -124,4 +124,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/bo/cedula
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`
+- Paramètres de requête : `documentType`, `documentNumber`, `dateOfBirth`

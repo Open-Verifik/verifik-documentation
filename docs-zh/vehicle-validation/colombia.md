@@ -1,81 +1,82 @@
 ---
-title: Colombia
-description: Colombian vehicle validation service
+title: "哥伦比亚"
+sidebar_label: "概览"
+description: "哥伦比亚车辆验证服务"
 slug: /vehicle-validation/colombia
 ---
 
-# Colombia
+# 哥伦比亚
 
-Comprehensive Colombian vehicle validation services providing access to multiple government databases and systems for vehicle verification, driver validation, and traffic-related information.
+全面的哥伦比亚车辆验证服务，可访问多个政府数据库和系统，用于车辆核验、驾驶员验证和交通相关信息查询。
 
-## Available Services
+## 可用服务
 
-### 🏛️ **Bogotá Municipal Services**
+### 🏛️ **波哥大市政服务**
 
--   **[Taxes in Bogotá](/vehicle-validation/colombia/bogota-taxes)** - Check vehicle tax status and payment history in Bogotá
--   **[Vehicle Fines Check](/vehicle-validation/colombia/bogota-vehicle-fines)** - Query outstanding traffic fines and violations
--   **[Vehicle Accidentality](/vehicle-validation/colombia/bogota-vehicle-accidentality)** - Access accident history and records
--   **[Pico y Placa](/vehicle-validation/colombia/vehicle-validation-colombia-bogota-pico-y-placa)** - Check vehicle restrictions and circulation schedules
+-   **[波哥大税费](/verifik-zh/vehicle-validation/colombia/bogota-taxes)** - 查询波哥大的车辆税状态和缴费历史
+-   **[车辆罚款查询](/verifik-zh/vehicle-validation/colombia/bogota-vehicle-fines)** - 查询未缴的交通罚款和违章
+-   **[车辆事故记录](/verifik-zh/vehicle-validation/colombia/bogota-vehicle-accidentality)** - 查询事故历史和记录
+-   **[Pico y Placa](/verifik-zh/vehicle-validation/colombia/vehicle-validation-colombia-bogota-pico-y-placa)** - 查询车辆限行和通行时段
 
-### 🚗 **Fasecolda Services**
+### 🚗 **Fasecolda 服务**
 
--   **[Vehicle Values by Plate](/vehicle-validation/colombia-fasecolda-values-by-plate)** - Get current market values and appraisal data
--   **[Vehicle by Code](/vehicle-validation/colombia-fasecolda-vehicle-by-code)** - Retrieve detailed vehicle information using unique codes
--   **[Claims Verification](/vehicle-validation/colombia-fasecolda-claims-verification)** - Verify accident reports and insurance claims
+-   **[按车牌查询车辆价值](/verifik-zh/vehicle-validation/colombia-fasecolda-values-by-plate)** - 获取当前市场价值和估价数据
+-   **[按代码查询车辆](/verifik-zh/vehicle-validation/colombia/fasecolda-vehicle-by-code)** - 使用唯一代码获取车辆详细信息
+-   **[理赔核验](/verifik-zh/vehicle-validation/colombia/fasecolda-claims-verification)** - 核实事故报告和保险理赔
 
-### 🚙 **RUNT (National Traffic Registry)**
+### 🚙 **RUNT（国家交通登记系统）**
 
--   **[Driver's License](/vehicle-validation/colombia/runt-drivers-license)** - Validate Colombian driver's license information
--   **[Vehicle records by plate number](/vehicle-validation/colombia/runt-vehicle-by-plate)** - Complete vehicle registration data
--   **[Vehicle records by plate number (simplified)](/vehicle-validation/colombia/runt-vehicle-by-plate-simplified)** - Essential vehicle information
--   **[Vehicle records by VIN](/vehicle-validation/colombia/runt-vehicle-by-vin)** - Vehicle identification using VIN numbers
+-   **[驾驶证](/verifik-zh/vehicle-validation/colombia/runt-drivers-license)** - 验证哥伦比亚驾驶证信息
+-   **[按车牌号查询车辆记录](/verifik-zh/vehicle-validation/colombia/runt-vehicle-by-plate)** - 完整的车辆登记数据
+-   **[按车牌号查询车辆记录（简化版）](/verifik-zh/vehicle-validation/colombia/runt-vehicle-by-plate-simplified)** - 车辆基本信息
+-   **[按 VIN 查询车辆记录](/verifik-zh/vehicle-validation/colombia/runt-vehicle-by-vin)** - 使用 VIN 码识别车辆
 
-### ⚖️ **SIMIT (Traffic Infractions System)**
+### ⚖️ **SIMIT（交通违章系统）**
 
--   **[SIMIT - Fines](/vehicle-validation/colombia/simit-fines)** - Query traffic fines and penalties
--   **[SIMIT - Agreements](/vehicle-validation/colombia/simit-agreements)** - Check payment agreements and settlements
--   **[SIMIT - Resolutions](/vehicle-validation/colombia/simit-resolutions)** - Access administrative resolutions
--   **[General query by identification document](/vehicle-validation/colombia/simit-general-query-by-document)** - Search by driver's ID number
--   **[General query by plate number](/vehicle-validation/colombia/simit-general-query-by-plate)** - Search by vehicle plate number
+-   **[SIMIT - 罚款](/verifik-zh/vehicle-validation/colombia/simit-fines)** - 查询交通罚款和处罚
+-   **[SIMIT - 付款协议](/verifik-zh/vehicle-validation/colombia/simit-agreements)** - 查询付款协议和结清情况
+-   **[SIMIT - 行政决定](/verifik-zh/vehicle-validation/colombia/simit-resolutions)** - 查询行政决定
+-   **[按身份证件综合查询](/verifik-zh/vehicle-validation/colombia/simit-general-query-by-document)** - 按驾驶员证件号码搜索
+-   **[按车牌号综合查询](/verifik-zh/vehicle-validation/colombia/simit-general-query-by-plate)** - 按车辆车牌号搜索
 
-### 🎓 **SISCONMP Training Records**
+### 🎓 **SISCONMP 培训记录**
 
--   **[SISCONMP Training Records](/vehicle-validation/colombia/sisconmp-trainings)** - Access professional driver training certifications
+-   **[SISCONMP 培训记录](/verifik-zh/vehicle-validation/colombia/sisconmp-trainings)** - 查询职业驾驶员培训证书
 
-## Service Categories
+## 服务类别
 
-### **Vehicle Information Services**
+### **车辆信息服务**
 
--   Vehicle registration data
--   Market values and appraisals
--   Accident history
--   Insurance verification
+-   车辆登记数据
+-   市场价值与估价
+-   事故历史
+-   保险核验
 
-### **Driver Validation Services**
+### **驾驶员验证服务**
 
--   Driver's license verification
--   Professional training records
--   Driver history and status
+-   驾驶证核验
+-   职业培训记录
+-   驾驶员历史与状态
 
-### **Traffic & Legal Services**
+### **交通与法律服务**
 
--   Traffic fines and violations
--   Payment agreements
--   Administrative resolutions
--   Circulation restrictions
+-   交通罚款与违章
+-   付款协议
+-   行政决定
+-   限行规定
 
-### **Municipal Services**
+### **市政服务**
 
--   Tax status and payments
--   Local traffic regulations
--   City-specific restrictions
+-   税费状态与缴费
+-   地方交通法规
+-   各城市专属限制
 
-## Integration Benefits
+## 集成优势
 
--   **Real-time Data**: Access to live government databases
--   **Comprehensive Coverage**: Multiple systems in one API
--   **Reliable Sources**: Direct integration with official Colombian systems
--   **Complete Vehicle History**: From registration to current status
--   **Driver Verification**: Complete driver validation services
+-   **实时数据**：访问政府实时数据库
+-   **全面覆盖**：一个 API 接入多个系统
+-   **可靠来源**：与哥伦比亚官方系统直接集成
+-   **完整车辆历史**：从登记到当前状态
+-   **驾驶员核验**：完整的驾驶员验证服务
 
-For detailed API documentation and integration guides, please contact Verifik support.
+如需详细的 API 文档和集成指南，请联系 Verifik 支持团队。

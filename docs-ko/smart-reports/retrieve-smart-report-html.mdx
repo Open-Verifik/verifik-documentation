@@ -43,7 +43,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		},
 		{
 			"name": "Authorization",
-			"value": "Bearer <VERIFIKJWT>",
+			"value": "Bearer <VERIFIK_JWT>",
 			"required": true,
 			"description": "클라이언트 범위 JWT (authUser.clientId)."
 		}
@@ -53,7 +53,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "SmartReport ObjectId."
+			"description": "SmartReport의 ObjectId."
 		}
 	]}
 	queryParams={[
@@ -207,7 +207,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/smart-reports/{id}/html
 ```
 
-- Path params: `id`
-- Query params: `rowIndex`, `preview`, `score`, `scoreProfile`
+- 경로 매개변수: `id`
+- 쿼리 매개변수: `rowIndex`, `preview`, `score`, `scoreProfile`
 
 </details>

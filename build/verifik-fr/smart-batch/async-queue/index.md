@@ -54,7 +54,7 @@ Ajoutez `type=queue` à la même query (GET) ou au même body (POST) que vous en
 
 `type` doit être omis, `sync` ou `queue`. Toute autre valeur est une erreur de validation.
 
-## Request
+## Requête
 
 ### Cédula colombienne
 
@@ -207,7 +207,7 @@ print(response.status_code, response.json())
 
 Sur les endpoints POST, envoyez `type` dans le JSON avec le reste des champs. Ne le stockez pas comme champ d'entrée : le service retire `type` avant d'enregistrer `inputData`.
 
-## Response
+## Réponse
 
 `202`
 
@@ -236,7 +236,7 @@ Sur les endpoints POST, envoyez `type` dans le JSON avec le reste des champs. Ne
 
 Queue keys :
 
-| Fonctionnalité | Queue key | Nom de la config |
+| Fonctionnalité | Clé de file d'attente | Nom de la config |
 | --- | --- | --- |
 | Cédula colombienne | `co.cedula.queue` | Queue Cedula |
 | Affiliations colombiennes | `co.sispro.queue` | Queue SISPRO |

@@ -1,4 +1,4 @@
-# Angular SDK (`@verifik/access-angular`)
+# SDK Angular (`@verifik/access-angular`)
 
 > Fournisseur autonome Angular 17+, VERIFIK_ACCESS_CONFIG, VerifikAccessService basé sur Signals, gardes de route fonctionnels et verifikAuthInterceptor restreint par origine
 > Canonical docs: https://docs.verifik.co/verifik-fr/access/sdks/angular/

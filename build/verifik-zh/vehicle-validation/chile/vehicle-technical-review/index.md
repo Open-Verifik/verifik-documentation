@@ -118,7 +118,7 @@
 - **车辆技术检验 (`v3/cl/vehicle`)**：技术检验状态、历史，以及在可用时返回的技术规格数据。
 - **车辆 SOAP (`v2/cl/vehicle-soap`)**：按车牌与保单号查询强制人身意外保险证书。
 
-### Notes
+### 备注
 
 - 当无匹配技术数据时，`technicalSheet` 可能为 `null` 或部分填充。
 - `XH6640`、`FHDJ31` 和 `DCCH18` 返回稳定的技术检验资料。
@@ -132,4 +132,4 @@
 GET https://api.verifik.co/v3/cl/vehicle
 ```
 
-- Query params: `plate`
+- 查询参数：`plate`

@@ -20,7 +20,7 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 唯一 ID 路径参数。 |
 
 ### Example Path Parameters
 
@@ -57,4 +57,4 @@
 GET https://api.verifik.co/v2/cost-centers/{id}
 ```
 
-- Path params: `id`
+- 路径参数：`id`

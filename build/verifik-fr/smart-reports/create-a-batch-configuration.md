@@ -39,7 +39,7 @@
 ```json
 {
   "name": "Colombia KYC Workflow",
-  "description": "Validate citizen ID and run background checks",
+  "description": "Valider la pièce d'identité et vérifier les antécédents",
   "country": "CO",
   "inputFormat": "csv",
   "outputFormat": "csv",
@@ -163,7 +163,7 @@ La création d'une configuration n'exécute aucune vérification et ne consomme 
 | `webhookUrl` | string | Non | Point de terminaison HTTPS à notifier à la fin du lot. Fournir `webhookUrl` synchronise automatiquement un webhook Verifik actif pour votre client. |
 | `emailOnCompletion` | string[] | Non | Liste des adresses e-mail destinataires à notifier lorsqu'un lot se termine. |
 
-### Notes
+### Remarques
 
 - En cas de succès, la réponse renvoie HTTP **`200`** (et non `201`) avec le document créé dans `data`.
 - Ce point de terminaison ne dispose pas de middleware Joi ; la validation de schéma Mongoose vérifie les champs obligatoires et les contraintes numériques, et renvoie `422 UnprocessableEntity` en cas d'échec.
@@ -189,4 +189,4 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/batch-configurations
 ```
 
-- Body params: `name`, `country`, `steps`, `description`, `executor`, `inputFormat`, `outputFormat`, `mergeStrategy`, `notification`, `scheduleExpression`, `preferredReportTemplate`, `visitaFlow`, `isActive`
+- Paramètres du corps : `name`, `country`, `steps`, `description`, `executor`, `inputFormat`, `outputFormat`, `mergeStrategy`, `notification`, `scheduleExpression`, `preferredReportTemplate`, `visitaFlow`, `isActive`

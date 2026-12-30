@@ -1,20 +1,22 @@
 ---
 id: smartenroll-admin-kyc-review
-title: SmartEnroll Admin - KYC Review & Management
-description: Complete guide to reviewing and managing KYC verifications for registered users in SmartEnroll projects
+title: "SmartEnroll 管理 - KYC 审核与管理"
+sidebar_label: "SmartEnroll 管理后台 - KYC 审核与管理"
+description: "审核和管理 SmartEnroll 项目注册用户 KYC 核验的完整指南"
+slug: /smartenroll/smartenroll-admin-kyc-review
 ---
 
 import { Users, FileText, CheckCircle, XCircle, AlertCircle, Search, Filter, Eye, Send } from 'lucide-react';
 
-# SmartEnroll Admin - KYC Review & Management
+# SmartEnroll 管理 - KYC 审核与管理
 
-The **SmartEnroll Admin KYC Review** interface provides administrators with comprehensive tools to review, manage, and make decisions on user KYC verifications. This powerful dashboard allows you to monitor the entire enrollment process, review verification results, and take appropriate actions based on compliance requirements.
+**SmartEnroll 管理员 KYC 审核**界面为管理员提供全面的工具，用于审核、管理用户 KYC 核验并作出决定。通过该面板，您可以监控整个注册流程、审核核验结果，并根据合规要求采取适当措施。
 
-## Overview
+## 概述
 
-The Admin KYC Review interface is designed to give administrators complete visibility and control over the SmartEnroll verification process. From viewing registered users to reviewing detailed verification results, this interface ensures that you can make informed decisions about user onboarding while maintaining compliance and security standards.
+管理员 KYC 审核界面让管理员全面了解并掌控 SmartEnroll 核验流程。从查看注册用户到审核详细核验结果，该界面帮助您在保持合规与安全标准的同时，作出有依据的开户决定。
 
-## Key Features
+## 主要功能
 
 <div className="row">
   <div className="col col--4">
@@ -51,566 +53,566 @@ The Admin KYC Review interface is designed to give administrators complete visib
 
 ---
 
-## User List Overview
+## 用户列表概览
 
-<img src="/img/smartEnroll-admin-kyc-review/0-list-of-users-for-smart-enroll.png" alt="List of Users for Smart Enroll" />
+<img src="/img/smartEnroll-admin-kyc-review/0-list-of-users-for-smart-enroll.png" alt="Smart Enroll 用户列表" />
 
-The main dashboard displays a comprehensive list of all users who have registered or attempted to register in your SmartEnroll project.
+主面板显示在您的 SmartEnroll 项目中已注册或尝试注册的所有用户的完整列表。
 
-### List Features
+### 列表功能
 
-The user list provides the following information and capabilities:
+用户列表提供以下信息和功能：
 
-- **User Information**:
-  - User name and identification
-  - Registration date and time
-  - Current verification status
-  - Enrollment progress indicator
+- **用户信息**：
+  - 用户姓名和身份标识
+  - 注册日期和时间
+  - 当前核验状态
+  - 注册进度指示
 
-- **Status Indicators**:
-  - **Pending**: User has started but not completed the enrollment process
-  - **In Progress**: User is currently going through verification steps
-  - **Approved**: User has successfully completed all verification requirements
-  - **Rejected**: User has been rejected based on verification results
-  - **Under Review**: Manual review is required or in progress
+- **状态指示**：
+  - **待处理**：用户已开始但未完成注册流程
+  - **进行中**：用户正在完成核验步骤
+  - **已批准**：用户已成功完成所有核验要求
+  - **已拒绝**：根据核验结果已拒绝该用户
+  - **审核中**：需要或正在进行人工审核
 
-- **Search and Filter**:
-  - Search by user name, email, or document number
-  - Filter by verification status
-  - Filter by registration date range
-  - Filter by project or enrollment type
+- **搜索与筛选**：
+  - 按用户姓名、邮箱或证件号码搜索
+  - 按核验状态筛选
+  - 按注册日期范围筛选
+  - 按项目或注册类型筛选
 
-- **Quick Actions**:
-  - View detailed user profile
-  - Access verification results
-  - Resend enrollment link
-  - Export user data
+- **快捷操作**：
+  - 查看用户详细资料
+  - 查看核验结果
+  - 重新发送注册链接
+  - 导出用户数据
 
-:::tip Pro Tip
-Use the search and filter features to quickly find specific users or review users by status. This is especially useful when managing large numbers of enrollments.
+:::tip 实用提示
+使用搜索和筛选功能可快速找到特定用户或按状态审核，在管理大量注册时尤其有用。
 :::
 
 ---
 
-## User Registration Details
+## 用户注册详情
 
-### Sign-Up Form Information
+### 注册表单信息
 
-<img src="/img/smartEnroll-admin-kyc-review/1.-sign-up-form.png" alt="Sign-Up Form Details" />
+<img src="/img/smartEnroll-admin-kyc-review/1.-sign-up-form.png" alt="注册表单详情" />
 
-When viewing a user's profile, you can see all the information they provided during the initial registration process.
+查看用户资料时，可以看到其在初始注册过程中提供的所有信息。
 
-#### Registration Data Available
+#### 可用的注册数据
 
-- **Personal Information**:
-  - First name and last name
-  - Full name as entered
-  - Date of birth (if collected)
+- **个人信息**：
+  - 名和姓
+  - 输入的全名
+  - 出生日期（如已收集）
 
-- **Contact Information**:
-  - Email address
-  - Phone number with country code
-  - Verification status for email and phone
+- **联系信息**：
+  - 邮箱地址
+  - 带国家代码的电话号码
+  - 邮箱和电话的验证状态
 
-- **Additional Information** (if configured):
-  - Company name
-  - Role or position
-  - Any custom fields configured for your project
+- **附加信息**（如已配置）：
+  - 公司名称
+  - 角色或职位
+  - 为项目配置的任何自定义字段
 
-- **Registration Metadata**:
-  - Registration timestamp
-  - IP address (if logged)
-  - Device information
-  - Referral source (if applicable)
+- **注册元数据**：
+  - 注册时间戳
+  - IP 地址（如已记录）
+  - 设备信息
+  - 推荐来源（如适用）
 
-#### Verification Status Indicators
+#### 核验状态指示
 
-Each piece of information shows its verification status:
+每条信息都会显示其核验状态：
 
-- ✓ **Verified**: Successfully verified (email OTP, phone OTP, etc.)
-- ⏳ **Pending**: Verification in progress or not yet completed
-- ✗ **Failed**: Verification failed or expired
-- ⚠️ **Warning**: Verification completed but with issues
+- ✓ **已验证**：验证成功（邮箱 OTP、手机 OTP 等）
+- ⏳ ⏳ **待处理**：核验进行中或尚未完成
+- ✗ ✗ **失败**：核验失败或已过期
+- ⚠️ ⚠️ **警告**：核验已完成但存在问题
 
-:::important Important
-All registration information is displayed exactly as the user entered it. Compare this with the document information to identify any discrepancies that may require attention.
+:::important 重要
+所有注册信息均按用户输入原样显示。请与证件信息对比，以发现可能需要关注的差异。
 :::
 
 ---
 
-## Resend Enrollment Link
+## 重新发送注册链接 {#resend-enrollment-link}
 
-<img src="/img/smartEnroll-admin-kyc-review/2-resend-enrollment-link.png" alt="Resend Enrollment Link" />
+<img src="/img/smartEnroll-admin-kyc-review/2-resend-enrollment-link.png" alt="重新发送注册链接" />
 
-Administrators can resend enrollment links to users who may not have completed the process or need to restart their verification.
+管理员可以向未完成流程或需要重新开始核验的用户重新发送注册链接。
 
-### When to Resend Enrollment Links
+### 何时重新发送注册链接
 
-Common scenarios for resending enrollment links:
+重新发送注册链接的常见情形：
 
-- **Incomplete Enrollment**: User started but didn't finish the process
-- **Expired Link**: The original enrollment link has expired
-- **User Request**: User contacted support requesting a new link
-- **Technical Issues**: User experienced technical problems during enrollment
-- **Re-enrollment**: User needs to complete the process again after rejection
+- **注册未完成**：用户已开始但未完成流程
+- **链接过期**：原注册链接已过期
+- **用户请求**：用户联系支持要求新链接
+- **技术问题**：用户在注册过程中遇到技术问题
+- **重新注册**：用户被拒绝后需要重新完成流程
 
-### Resend Process
+### 重新发送流程
 
-1. **Select User**: Navigate to the user's profile from the user list
-2. **Access Resend Option**: Click on "Resend Enrollment Link" or similar action button
-3. **Confirm Action**: Confirm that you want to send a new enrollment link
-4. **Link Sent**: The system sends a new enrollment link to the user's registered email address
+1. **选择用户**：从用户列表进入用户资料
+2. **打开重发选项**：点击“Resend Enrollment Link”或类似按钮
+3. **确认操作**：确认要发送新的注册链接
+4. **链接已发送**：系统将新的注册链接发送到用户的注册邮箱
 
-### Link Configuration
+### 链接配置
 
-- **Expiration**: New links typically have the same expiration settings as configured for your project
-- **One-Time Use**: Links are typically single-use to maintain security
-- **Notification**: Users receive an email notification with the new link
+- **过期时间**：新链接通常沿用项目配置的过期设置
+- **一次性使用**：为确保安全，链接通常只能使用一次
+- **通知**：用户会收到包含新链接的邮件通知
 
-:::warning Security Note
-Only resend enrollment links when necessary and verify the user's identity before sending. Unauthorized link resends could pose security risks.
+:::warning 安全提示
+仅在必要时重新发送注册链接，并在发送前核实用户身份。未经授权的重发可能带来安全风险。
 :::
 
 ---
 
-## Document Scanning Review
+## 证件扫描审核
 
-<img src="/img/smartEnroll-admin-kyc-review/3-document-scanning.png" alt="Document Scanning Review" />
+<img src="/img/smartEnroll-admin-kyc-review/3-document-scanning.png" alt="证件扫描审核" />
 
-The document scanning section provides administrators with a detailed view of all documents uploaded by the user during the KYC process.
+证件扫描部分向管理员详细展示用户在 KYC 过程中上传的所有证件。
 
-### Document Information Available
+### 可用的证件信息
 
-- **Document Type**: 
-  - Government ID
-  - Passport
-  - Driving License
-  - Other accepted document types
+- **证件类型**： 
+  - 政府签发身份证件
+  - 护照
+  - 驾驶证
+  - 其他接受的证件类型
 
-- **Document Images**:
-  - Front side of the document (high-resolution view)
-  - Back side of the document (if required)
-  - Quality indicators and validation status
+- **证件图像**：
+  - 证件正面（高分辨率视图）
+  - 证件背面（如需要）
+  - 质量指标和验证状态
 
-- **Upload Metadata**:
-  - Upload timestamp
-  - Capture method (camera or file upload)
-  - Image quality score
-  - File size and format
+- **上传元数据**：
+  - 上传时间戳
+  - 采集方式（摄像头或文件上传）
+  - 图像质量分数
+  - 文件大小和格式
 
-### Document Validation Status
+### 证件验证状态
 
-Each document shows its validation status:
+每份证件都会显示其验证状态：
 
-- **✓ Valid**: Document passed all validation checks
-- **⚠️ Warning**: Document has minor issues but may still be acceptable
-- **✗ Invalid**: Document failed validation (expired, tampered, etc.)
-- **⏳ Processing**: Document is still being processed
+- **✓ 有效**：证件通过所有验证检查
+- **⚠️ 警告**：证件存在小问题，但仍可能可接受
+- **✗ 无效**：证件未通过验证（过期、篡改等）
+- **⏳ 处理中**：证件仍在处理
 
-### Document Quality Indicators
+### 证件质量指标
 
-- **Clarity Score**: How clear and readable the document is
-- **Completeness**: Whether all required parts are visible
-- **Authenticity**: Results of tampering detection
-- **Expiration Status**: Whether the document is currently valid
+- **清晰度分数**：证件的清晰和可读程度
+- **完整性**：所有必需部分是否可见
+- **真实性**：篡改检测结果
+- **过期状态**：证件当前是否有效
 
-:::tip Review Tip
-Always review both front and back sides of documents when available. Some security features or important information may be on the back.
+:::tip 审核提示
+如有正反两面，请务必都进行审核。某些防伪特征或重要信息可能在背面。
 :::
 
 ---
 
-## OCR Extraction Results
+## OCR 提取结果
 
-<img src="/img/smartEnroll-admin-kyc-review/4-ocr-extraction.png" alt="OCR Extraction Results" />
+<img src="/img/smartEnroll-admin-kyc-review/4-ocr-extraction.png" alt="OCR 提取结果" />
 
-The OCR (Optical Character Recognition) extraction section displays all data automatically extracted from the user's identity document.
+OCR（光学字符识别）提取部分显示从用户身份证件自动提取的所有数据。
 
-### Extracted Information
+### 提取的信息
 
-The system extracts and displays the following information from documents:
+系统从证件中提取并显示以下信息：
 
-- **Personal Information**:
-  - Full name (as it appears on the document)
-  - Date of birth
-  - Place of birth
-  - Nationality
-  - Gender
+- **个人信息**：
+  - 全名（与证件上一致）
+  - 出生日期
+  - 出生地点
+  - 国籍
+  - 性别
 
-- **Document Details**:
-  - Document number
-  - Document type
-  - Issue date
-  - Expiration date
-  - Issuing authority
-  - Issuing location
+- **证件详情**：
+  - 证件号码
+  - 证件类型
+  - 签发日期
+  - 到期日期
+  - 签发机关
+  - 签发地点
 
-- **Additional Information** (document-dependent):
-  - Address
-  - Blood type
-  - Height
-  - Other document-specific fields
+- **附加信息**（视证件而定）：
+  - 地址
+  - 血型
+  - 身高
+  - 其他证件特定字段
 
-### OCR Quality Indicators
+### OCR 质量指标
 
-- **Confidence Score**: How confident the system is in the extracted data (percentage)
-- **Field-Level Confidence**: Individual confidence scores for each extracted field
-- **Extraction Status**: Whether extraction was successful for all required fields
+- **置信度分数**：系统对提取数据的确信程度（百分比）
+- **字段级置信度**：每个提取字段的单独置信度分数
+- **提取状态**：所有必填字段是否提取成功
 
-### Data Comparison
+### 数据比对
 
-The interface highlights:
+界面会突出显示：
 
-- **Matches**: Fields that match between registration data and document data
-- **Mismatches**: Fields that don't match (may require attention)
-- **Missing Data**: Required fields that couldn't be extracted
+- **匹配**：注册数据与证件数据一致的字段
+- **不匹配**：不一致的字段（可能需要关注）
+- **缺失数据**：无法提取的必填字段
 
-:::important Important
-Review OCR extraction results carefully. While the system is highly accurate, manual verification may be needed for critical fields, especially when confidence scores are lower.
+:::important 重要
+请仔细审核 OCR 提取结果。虽然系统准确度很高，但关键字段仍可能需要人工核验，尤其是置信度较低时。
 :::
 
 ---
 
-## Enrollment Scores & Comparisons
+## 注册分数与比对
 
-<img src="/img/smartEnroll-admin-kyc-review/5-enrollment-scores-comparisons.png" alt="Enrollment Scores and Comparisons" />
+<img src="/img/smartEnroll-admin-kyc-review/5-enrollment-scores-comparisons.png" alt="注册分数与比对" />
 
-This section provides comprehensive scoring and comparison results from the biometric verification process.
+本部分提供生物识别核验过程的完整评分和比对结果。
 
-### Biometric Scores
+### 生物识别分数
 
-- **Liveness Score**: 
-  - Indicates how confident the system is that the user is a live person
-  - Typically displayed as a percentage (e.g., 85%)
-  - Higher scores indicate stronger liveness detection
+- **活体检测分数**： 
+  - 表示系统对用户为真人的确信程度
+  - 通常以百分比显示（如 85%）
+  - 分数越高，表示活体检测结果越可靠
 
-- **Face Comparison Score**:
-  - Similarity score between the selfie and the document photo
-  - Typically displayed as a percentage (e.g., 92%)
-  - Indicates how well the faces match
-  - Thresholds are configurable per project
+- **人脸比对分数**：
+  - 自拍与证件照片的相似度分数
+  - 通常以百分比显示（如 92%）
+  - 表示人脸匹配程度
+  - 阈值可按项目配置
 
-### Score Breakdown
+### 分数明细
 
-The interface may show:
+界面可能显示：
 
-- **Overall Score**: Combined or weighted score from all verification steps
-- **Step-by-Step Scores**: Individual scores for each verification component
-- **Threshold Comparison**: Whether scores meet configured thresholds
-- **Risk Level**: Overall risk assessment based on scores
+- **总分**：所有核验步骤的合并或加权分数
+- **分步分数**：每个核验环节的单独分数
+- **阈值比较**：分数是否达到配置的阈值
+- **风险等级**：基于分数的整体风险评估
 
-### Comparison Results
+### 比对结果
 
-- **Name Matching**: 
-  - Comparison between registration name and document name
-  - Highlights exact matches and variations
-  - May account for common name variations
+- **姓名匹配**： 
+  - 注册姓名与证件姓名的比对
+  - 突出显示完全匹配和差异
+  - 可能会考虑常见的姓名变体
 
-- **Face Matching**:
-  - Visual comparison indicators
-  - Side-by-side view of document photo and selfie
-  - Matching confidence percentage
+- **人脸匹配**：
+  - 可视化比对指标
+  - 证件照片与自拍并排显示
+  - 匹配置信度百分比
 
-- **Data Consistency**:
-  - Cross-field validation results
-  - Consistency checks across all provided information
+- **数据一致性**：
+  - 跨字段验证结果
+  - 对所有提供信息的一致性检查
 
-### Score Interpretation
+### 分数解读
 
-- **High Scores (85%+)**: Strong match against the hosted default threshold (`0.85`), typically auto-approved
-- **Medium Scores (70-84%)**: May require manual review; common for printed-document faces vs live selfies even when the person is the same
-- **Near API minimum (~67%)**: Allowed on direct face-recognition APIs (`0.67`–`0.95`); only appropriate if the project threshold was lowered after testing false-accept risk
-- **Low Scores (well below your project threshold)**: Likely rejection or requires investigation
+- **高分（85% 及以上）**：相对于托管版默认阈值（`0.85`）为强匹配，通常自动批准
+- **中等分数（70-84%）**：可能需要人工审核；即使是同一人，印刷证件人脸与实时自拍比对也常出现
+- **接近 API 最低值（约 67%）**：直接调用人脸识别 API 时允许（`0.67`–`0.95`）；仅在测试误接受风险后降低了项目阈值时才适用
+- **低分（远低于项目阈值）**：可能被拒绝或需要调查
 
-:::warning Review Guidelines
-Scores below the configured threshold should be carefully reviewed. Consider the context, document quality, and other factors before making a final decision. FaceVerification history is available via app-registration populate (`compareFaceVerification`), not a public GET-by-verification-id; records expire after about 90 days in production. For the full integrator recipe, see the [SmartEnroll API Companion](/smartenroll/api-companion).
+:::warning 审核指南
+低于所配置阈值的分数应仔细审核。在作出最终决定前，请考虑具体情况、证件质量及其他因素。FaceVerification 历史可通过应用注册的 populate（`compareFaceVerification`）获取，而非按核验 ID 的公开 GET；记录在生产环境中约 90 天后过期。完整集成方法请参阅 [SmartEnroll API 指南](/verifik-zh/smartenroll/smartenroll-api-companion)。
 :::
 
 ---
 
-## Criminal Record Checks
+## 犯罪记录查询
 
-<img src="/img/smartEnroll-admin-kyc-review/6-criminal-record-checks.png" alt="Criminal Record Checks" />
+<img src="/img/smartEnroll-admin-kyc-review/6-criminal-record-checks.png" alt="犯罪记录查询" />
 
-If your SmartEnroll project is configured with database screening, this section displays the results of criminal record and background checks.
+如果您的 SmartEnroll 项目配置了数据库筛查，本部分将显示犯罪记录和背景调查结果。
 
-### Background Check Results
+### 背景调查结果
 
-- **Criminal Record Status**:
-  - Clean record indicator
-  - Record found indicator
-  - Check status (pending, completed, failed)
+- **犯罪记录状态**：
+  - 无不良记录标识
+  - 发现记录指示
+  - 检查状态（待处理、已完成、失败）
 
-- **Database Screening Results**:
-  - Government database checks
-  - Blacklist verification
-  - Watchlist screening
-  - Sanctions list checks
+- **数据库筛查结果**：
+  - 政府数据库查询
+  - 黑名单核验
+  - 监控名单筛查
+  - 制裁名单检查
 
-### Check Details
+### 检查详情
 
-For each background check performed:
+对于执行的每项背景调查：
 
-- **Check Type**: Type of background check (criminal records, sanctions, etc.)
-- **Database Source**: Which database was queried
-- **Result**: Pass, Fail, or No Match Found
-- **Date Performed**: When the check was executed
-- **Details**: Additional information if records were found
+- **检查类型**：背景调查类型（犯罪记录、制裁等）
+- **数据库来源**：查询了哪个数据库
+- **结果**：通过、未通过或未找到匹配
+- **执行日期**：执行检查的时间
+- **详情**：如发现记录，则提供附加信息
 
-### Risk Indicators
+### 风险指标
 
-- **✓ Clean**: No records found in any checked database
-- **⚠️ Warning**: Minor issues or records found that may require review
-- **✗ Alert**: Significant records found that may require rejection
+- **✓ 无记录**：在所有已检查数据库中均未发现记录
+- **⚠️ 警告**：发现可能需要审核的小问题或记录
+- **✗ 警报**：发现可能需要拒绝的重大记录
 
-### Compliance Information
+### 合规信息
 
-- **Regulatory Compliance**: Whether checks meet regulatory requirements
-- **Check Coverage**: Which databases were included in the screening
-- **Update Frequency**: How current the database information is
+- **法规合规**：核查是否符合监管要求
+- **检查范围**：筛查包含的数据库
+- **更新频率**：数据库信息的时效性
 
-:::important Compliance Note
-Criminal record checks and background checks must comply with local regulations. Ensure your project configuration meets all applicable legal requirements for your jurisdiction.
+:::important 合规提示
+犯罪记录和背景调查必须遵守当地法规。请确保项目配置符合您所在司法辖区的所有适用法律要求。
 :::
 
 ---
 
-## Result Verdict & Actions
+## 判定结果与操作
 
-<img src="/img/smartEnroll-admin-kyc-review/7-result-veredict-and-action-to-change-it.png" alt="Result Verdict and Actions" />
+<img src="/img/smartEnroll-admin-kyc-review/7-result-veredict-and-action-to-change-it.png" alt="结果判定与操作" />
 
-The final section allows administrators to review the overall verification result and take appropriate actions.
+最后一部分允许管理员审核整体核验结果并采取适当操作。
 
-### Verification Status
+### 核验状态
 
-The system displays the current verification status:
+系统显示当前核验状态：
 
-- **✓ Approved**: User has passed all verification requirements
-- **✗ Rejected**: User has been rejected based on verification results
-- **⏳ Pending**: Verification is still in progress
-- **⚠️ Under Review**: Manual review is required
+- **✓ 已批准**：用户通过了所有核验要求
+- **✗ 已拒绝**：根据核验结果拒绝了用户
+- **⏳ 待处理**：核验仍在进行
+- **⚠️ 审核中**：需要人工审核
 
-### Automated Decision
+### 自动决策
 
-If automated decision-making is enabled:
+如果启用了自动决策：
 
-- **Auto-Approved**: System automatically approved based on scores and checks
-- **Auto-Rejected**: System automatically rejected based on failed criteria
-- **Flagged for Review**: System flagged for manual review due to borderline scores or issues
+- **自动批准**：系统根据分数和检查自动批准
+- **自动拒绝**：系统因未满足条件而自动拒绝
+- **标记待审核**：因分数处于临界或存在问题，系统标记为人工审核
 
-### Manual Override
+### 人工覆盖
 
-Administrators can manually change the verification result:
+管理员可以手动更改核验结果：
 
-#### Approve User
+#### 批准用户
 
-- **When to Use**: 
-  - Scores are borderline but acceptable
-  - Document quality issues that don't affect validity
-  - False positives in background checks
-  - Other extenuating circumstances
+- **适用情形**： 
+  - 分数处于临界但可接受
+  - 不影响有效性的证件质量问题
+  - 背景调查中的误报
+  - 其他可酌情考虑的情况
 
-- **Process**:
-  1. Review all verification data
-  2. Click "Approve" or "Override to Approve"
-  3. Add optional notes explaining the decision
-  4. Confirm the action
+- **流程**：
+  1. 审核所有核验数据
+  2. 点击“Approve”或“Override to Approve”
+  3. 添加说明决定的可选备注
+  4. 确认操作
 
-#### Reject User
+#### 拒绝用户
 
-- **When to Use**:
-  - Failed verification requirements
-  - Document authenticity concerns
-  - Background check issues
-  - Policy violations
+- **适用情形**：
+  - 未满足核验要求
+  - 对证件真实性存疑
+  - 背景调查问题
+  - 违反政策
 
-- **Process**:
-  1. Review all verification data
-  2. Click "Reject" or "Override to Reject"
-  3. Select rejection reason from predefined list
-  4. Add detailed notes explaining the rejection
-  5. Confirm the action
+- **流程**：
+  1. 审核所有核验数据
+  2. 点击“Reject”或“Override to Reject”
+  3. 从预设列表中选择拒绝原因
+  4. 添加说明拒绝原因的详细备注
+  5. 确认操作
 
-#### Request Additional Information
+#### 要求补充信息
 
-- **When to Use**:
-  - Missing or unclear information
-  - Need for additional documentation
-  - Clarification required
+- **适用情形**：
+  - 信息缺失或不清楚
+  - 需要补充文件
+  - 需要澄清
 
-- **Process**:
-  1. Click "Request Information"
-  2. Specify what information is needed
-  3. Send notification to user
-  4. User can provide additional information and resubmit
+- **流程**：
+  1. 点击“Request Information”
+  2. 说明所需信息
+  3. 向用户发送通知
+  4. 用户可补充信息并重新提交
 
-### Decision History
+### 决策历史
 
-The interface maintains a complete audit trail:
+界面保留完整的审计记录：
 
-- **All Status Changes**: History of all status changes
-- **Decision Makers**: Who made each decision
-- **Timestamps**: When each decision was made
-- **Notes**: Comments and notes added with each decision
-- **Reason Codes**: Categorized reasons for rejections or approvals
+- **所有状态变更**：全部状态变更历史
+- **决策人**：每项决策由谁作出
+- **时间戳**：作出每个决定的时间
+- **备注**：每个决定附带的评论和备注
+- **原因代码**：分类的拒绝或批准原因
 
-### Notification Settings
+### 通知设置
 
-- **User Notifications**: Whether users are notified of status changes
-- **Email Templates**: Customizable email templates for approvals/rejections
-- **Webhook Integration**: Automatic notifications to your systems
+- **用户通知**：是否通知用户状态变更
+- **邮件模板**：可自定义的批准/拒绝邮件模板
+- **Webhook 集成**：自动通知您的系统
 
-:::warning Important
-Manual overrides should be used judiciously and documented thoroughly. All decisions should be based on clear policies and compliance requirements.
+:::warning 重要
+人工覆盖应谨慎使用并完整记录。所有决定都应基于明确的政策和合规要求。
 :::
 
 ---
 
-## Best Practices for Admin Review
+## 管理员审核最佳实践
 
-### Review Workflow
+### 审核流程
 
-1. **Start with Overview**: Review the user list and identify users requiring attention
-2. **Check Registration Data**: Verify all information provided during sign-up
-3. **Review Documents**: Examine document images for quality and authenticity
-4. **Verify OCR Extraction**: Ensure extracted data is accurate and complete
-5. **Analyze Scores**: Review biometric scores and comparison results
-6. **Check Background**: Review any background check results
-7. **Make Decision**: Based on all information, make an informed decision
-8. **Document Actions**: Add notes explaining any manual decisions
+1. **从概览开始**：查看用户列表，找出需要关注的用户
+2. **检查注册数据**：核实注册时提供的所有信息
+3. **审核证件**：检查证件图像的质量和真实性
+4. **核对 OCR 提取**：确保提取数据准确完整
+5. **分析分数**：审核生物识别分数和比对结果
+6. **查看背景**：审核背景调查结果
+7. **作出决定**：根据所有信息作出有依据的决定
+8. **记录操作**：添加说明人工决定的备注
 
-### Red Flags to Watch For
+### 需要注意的风险信号
 
-- **Document Issues**:
-  - Expired documents
-  - Poor image quality
-  - Signs of tampering
-  - Mismatched information
+- **证件问题**：
+  - 证件过期
+  - 图像质量差
+  - 篡改迹象
+  - 信息不匹配
 
-- **Biometric Concerns**:
-  - Low liveness scores
-  - Poor face matching
-  - Multiple failed attempts
+- **生物识别疑点**：
+  - 活体检测分数低
+  - 人脸匹配度低
+  - 多次尝试失败
 
-- **Data Inconsistencies**:
-  - Name mismatches
-  - Date discrepancies
-  - Address inconsistencies
+- **数据不一致**：
+  - 姓名不匹配
+  - 日期不一致
+  - 地址不一致
 
-- **Background Check Alerts**:
-  - Criminal records
-  - Sanctions list matches
-  - Blacklist hits
+- **背景调查警报**：
+  - 犯罪记录
+  - 制裁名单匹配
+  - 黑名单命中
 
-### Compliance Considerations
+### 合规注意事项
 
-- **Data Privacy**: Ensure all data handling complies with privacy regulations
-- **Audit Trails**: Maintain complete records of all decisions
-- **Consistency**: Apply policies consistently across all reviews
-- **Documentation**: Document all manual overrides and exceptions
-
----
-
-## Search and Filter Capabilities
-
-### Search Options
-
-- **By Name**: Search for users by first name, last name, or full name
-- **By Email**: Find users by email address
-- **By Document Number**: Search using document identification numbers
-- **By Phone**: Find users by phone number
-
-### Filter Options
-
-- **Status Filter**: Filter by verification status (Pending, Approved, Rejected, etc.)
-- **Date Range**: Filter by registration date or verification date
-- **Score Range**: Filter users by biometric scores
-- **Document Type**: Filter by type of document submitted
-- **Country**: Filter by user's country
-- **Project**: Filter by specific SmartEnroll project
-
-### Export Capabilities
-
-- **CSV Export**: Export user lists with selected data fields
-- **PDF Reports**: Generate detailed reports for specific users
-- **Bulk Actions**: Perform actions on multiple users at once
+- **数据隐私**：确保所有数据处理符合隐私法规
+- **审计记录**：保留所有决定的完整记录
+- **一致性**：在所有审核中一致地执行政策
+- **文档记录**：记录所有人工覆盖和例外情况
 
 ---
 
-## Security and Access Control
+## 搜索与筛选功能
 
-### Role-Based Access
+### 搜索选项
 
-- **Admin**: Full access to all review features and manual overrides
-- **Reviewer**: Can review and make recommendations but may have limited override capabilities
-- **Viewer**: Read-only access to review information
+- **按姓名**：按名、姓或全名搜索用户
+- **按邮箱**：按邮箱地址查找用户
+- **按证件号码**：使用证件识别号码搜索
+- **按电话**：按电话号码查找用户
 
-### Audit Logging
+### 筛选选项
 
-All actions are logged:
+- **状态筛选**：按核验状态筛选（待处理、已批准、已拒绝等）
+- **日期范围**：按注册日期或核验日期筛选
+- **分数范围**：按生物识别分数筛选用户
+- **证件类型**：按提交的证件类型筛选
+- **国家**：按用户所在国家筛选
+- **项目**：按特定 SmartEnroll 项目筛选
 
-- **User Access**: Who accessed which user's information
-- **Decision Changes**: All status changes and who made them
-- **Data Exports**: When and by whom data was exported
-- **Link Resends**: When enrollment links were resent
+### 导出功能
 
-### Data Protection
-
-- **Encryption**: All data is encrypted in transit and at rest
-- **Access Controls**: Role-based access ensures only authorized personnel can view sensitive information
-- **Retention Policies**: Data retention follows configured policies and regulatory requirements
-
----
-
-## Support and Troubleshooting
-
-### Common Issues
-
-**Issue**: Cannot see user in the list
-- **Solution**: Check filters, ensure user has completed registration, verify project assignment
-
-**Issue**: Documents not displaying
-- **Solution**: Check image format, verify upload was successful, check browser compatibility
-
-**Issue**: Scores not updating
-- **Solution**: Wait for processing to complete, refresh the page, check system status
-
-### Getting Help
-
-- **Documentation**: Refer to this guide and other SmartEnroll documentation
-- **Support Team**: Contact Verifik support for technical assistance
-- **Training**: Request admin training sessions for your team
+- **CSV 导出**：导出包含所选数据字段的用户列表
+- **PDF 报告**：为特定用户生成详细报告
+- **批量操作**：一次对多个用户执行操作
 
 ---
 
-## Frequently Asked Questions
+## 安全与访问控制
 
-### How long does it take for verification results to appear?
+### 基于角色的访问
 
-Results typically appear within minutes of user completion, though complex background checks may take longer.
+- **管理员**：可完全使用所有审核功能和人工覆盖
+- **审核员**：可审核并提出建议，但覆盖权限可能有限
+- **查看者**：仅可查看审核信息
 
-### Can I bulk approve or reject users?
+### 审计日志记录
 
-Yes, bulk actions are available for users meeting specific criteria. Use filters to select groups of users.
+所有操作均会记录：
 
-### What happens when I override an automated decision?
+- **用户信息访问**：谁访问了哪位用户的信息
+- **决定变更**：所有状态变更及操作人
+- **数据导出**：何时由谁导出数据
+- **链接重发**：重新发送注册链接的时间
 
-The override is logged in the audit trail, and the user's status is updated immediately. Notifications are sent based on your configuration.
+### 数据保护
 
-### How do I export user data for compliance reporting?
-
-Use the export feature to generate CSV or PDF reports with selected data fields.
-
-### Can I customize the review interface?
-
-Some customization options are available. Contact support for advanced customization needs.
+- **加密**：所有数据在传输和存储时均加密
+- **访问控制**：基于角色的访问确保只有授权人员可查看敏感信息
+- **保留策略**：数据保留遵循所配置的策略和法规要求
 
 ---
 
-:::tip Pro Tip
-Set up regular review schedules to ensure timely processing of pending verifications. This improves user experience and maintains compliance.
+## 支持与故障排除
+
+### 常见问题
+
+**问题**：在列表中看不到用户
+- **解决方法**：检查筛选条件，确保用户已完成注册，并核实项目分配
+
+**问题**：证件无法显示
+- **解决方法**：检查图像格式，确认上传成功，并检查浏览器兼容性
+
+**问题**：分数未更新
+- **解决方案**：等待处理完成，刷新页面，检查系统状态
+
+### 获取帮助
+
+- **文档**：参阅本指南及其他 SmartEnroll 文档
+- **支持团队**：联系 Verifik 支持获取技术协助
+- **培训**：为您的团队申请管理员培训
+
+---
+
+## 常见问题解答
+
+### 核验结果多久会显示？
+
+结果通常在用户完成后几分钟内显示，但复杂的背景调查可能需要更长时间。
+
+### 可以批量批准或拒绝用户吗？
+
+可以，对符合特定条件的用户可使用批量操作。请用筛选条件选择用户组。
+
+### 覆盖自动决定后会怎样？
+
+覆盖操作会记录在审计记录中，用户状态立即更新。通知将根据您的配置发送。
+
+### 如何导出用户数据用于合规报告？
+
+使用导出功能生成包含所选数据字段的 CSV 或 PDF 报告。
+
+### 可以自定义审核界面吗？
+
+提供部分自定义选项。如有高级自定义需求，请联系支持。
+
+---
+
+:::tip 实用提示
+设定定期审核计划，确保及时处理待处理的核验。这有助于改善用户体验并保持合规。
 :::
 
-:::warning Important
-Always review all available information before making manual decisions. Incomplete reviews can lead to compliance issues or security risks.
+:::warning 重要
+作出人工决定前，请务必审核所有可用信息。审核不完整可能导致合规问题或安全风险。
 :::

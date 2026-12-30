@@ -118,4 +118,4 @@ POST も同一です。GET は以下の query parameters を使用します。
 GET https://api.verifik.co/v2/co/cedula/registraduria
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

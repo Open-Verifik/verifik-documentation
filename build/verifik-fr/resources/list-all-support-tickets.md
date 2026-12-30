@@ -1,13 +1,13 @@
-# List All Support Tickets
+# Lister tous les tickets de support
 
-> Retrieve a list of all support tickets with optional filtering and pagination
+> Récupérer la liste de tous les tickets de support, avec filtres et pagination facultatifs
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/list-all-support-tickets/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/support-tickets`
 
-Retrieve a list of support tickets with optional filtering and pagination.
+Récupère la liste des tickets de support, avec filtres et pagination facultatifs.
 
 ### Headers
 
@@ -20,11 +20,11 @@ Retrieve a list of support tickets with optional filtering and pagination.
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `number` | No | — | Page number for pagination. Example: `1`. |
-| `limit` | `number` | No | — | Number of items per page. Example: `10`. |
-| `status` | `string` | No | — | Filter by ticket status. Example: `open`. |
-| `category` | `string` | No | — | Filter by ticket category. Example: `technical`. |
-| `priority` | `string` | No | — | Filter by ticket priority. Example: `high`. |
+| `page` | `number` | No | — | Numéro de page pour la pagination. Example: `1`. |
+| `limit` | `number` | No | — | Nombre d'éléments par page. Example: `10`. |
+| `status` | `string` | No | — | Filtrer par statut du ticket. Example: `open`. |
+| `category` | `string` | No | — | Filtrer par catégorie du ticket. Example: `technical`. |
+| `priority` | `string` | No | — | Filtrer par priorité du ticket. Example: `high`. |
 
 ### Example Query
 
@@ -81,7 +81,7 @@ Retrieve a list of support tickets with optional filtering and pagination.
 }
 ```
 
-#### Error
+#### Erreur
 
 ```json
 {
@@ -99,4 +99,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/support-tickets
 ```
 
-- Query params: `page`, `limit`, `status`, `category`, `priority`
+- Paramètres de requête : `page`, `limit`, `status`, `category`, `priority`

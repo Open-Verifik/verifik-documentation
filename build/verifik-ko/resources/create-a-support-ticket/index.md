@@ -1,13 +1,13 @@
-# Create a Support Ticket
+# 지원 티켓 생성
 
-> Create a new support ticket for customer support
+> 고객 지원을 위한 새 지원 티켓을 생성합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/create-a-support-ticket/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/support-tickets`
 
-This endpoint allows you to create a new support ticket for customer support and issue tracking.
+이 엔드포인트로 고객 지원과 문제 추적을 위한 새 지원 티켓을 생성할 수 있습니다.
 
 ### Headers
 
@@ -20,18 +20,18 @@ This endpoint allows you to create a new support ticket for customer support and
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `title` | `string` | Yes | — | The title or subject of the support ticket. Example: `API Integration Issue`. |
-| `description` | `string` | Yes | — | Detailed description of the issue or request. |
-| `priority` | `string` | Yes | — | Priority level: low, medium, high, urgent |
+| `title` | `string` | Yes | — | 지원 티켓의 제목 또는 주제. Example: `API Integration Issue`. |
+| `description` | `string` | Yes | — | 문제 또는 요청에 대한 자세한 설명. |
+| `priority` | `string` | Yes | — | 우선순위: low, medium, high, urgent |
 | `category` | `string` | Yes | — | Category: technical, billing, account, feature_request, general |
-| `tags` | `array of string` | No | — | Array of tags for categorizing the ticket. |
+| `tags` | `array of string` | No | — | 티켓 분류용 태그 배열. |
 
 ### Example Request Body
 
 ```json
 {
-  "title": "API Integration Issue",
-  "description": "Having trouble integrating the biometric validation API. Getting 401 errors when trying to authenticate.",
+  "title": "API 연동 문제",
+  "description": "생체 인증 API 연동에 문제가 있습니다. 인증 시 401 오류가 발생합니다.",
   "priority": "high",
   "category": "technical",
   "tags": [
@@ -95,7 +95,7 @@ This endpoint allows you to create a new support ticket for customer support and
 }
 ```
 
-#### Error
+#### 오류
 
 ```json
 {
@@ -104,7 +104,7 @@ This endpoint allows you to create a new support ticket for customer support and
 }
 ```
 
-#### Error (2)
+#### 오류 (2)
 
 ```json
 {
@@ -115,10 +115,10 @@ This endpoint allows you to create a new support ticket for customer support and
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 POST https://api.verifik.co/v2/support-tickets
 ```
 
-- Body params: `title`, `description`, `priority`, `category`, `tags`
+- 본문 매개변수: `title`, `description`, `priority`, `category`, `tags`

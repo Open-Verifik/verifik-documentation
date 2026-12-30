@@ -1,6 +1,7 @@
 ---
 id: data-retention-overview
 title: APIs de Retención y Privacidad de Datos
+sidebar_label: "APIs de Retención y Privacidad de Datos"
 description: Endpoints para gestionar políticas de retención, derecho de supresión y borrado automatizado de archivos KYC
 ---
 

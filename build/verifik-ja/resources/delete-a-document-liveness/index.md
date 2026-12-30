@@ -1,13 +1,16 @@
-# Delete a Document Liveness Validation
+# 書類ライブネス検証を削除する
 
-> Permanently delete a stored Document Liveness validation record and purge its associated document image from private object storage.
+> 保存されている書類ライブネス検証レコードを完全に削除し、関連する書類画像をプライベートなオブジェクトストレージから消去します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/delete-a-document-liveness/
 
 ### Endpoint
 
 **DELETE** `https://api.verifik.co/v2/document-liveness/{id}`
 
-Permanently deletes a Document Liveness record owned by your authenticated client. If the validation was created with saveImage: true, Verifik also removes the stored document image object from private storage.
+認証済みクライアントが所有する書類ライブネスレコードを完全に削除します。saveImage: true で作成された場合は、保存済みの書類画像オブジェクトもプライベートストレージから削除されます。
+
+- 元に戻せない完全消去
+- 保存された画像とメタデータを削除
 
 ### Headers
 
@@ -20,7 +23,7 @@ Permanently deletes a Document Liveness record owned by your authenticated clien
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | 24-character hexadecimal MongoDB ObjectId of the Document Liveness record to delete. Malformed IDs return 400:invalid_id. |
+| `id` | `string` | Yes | — | 削除する書類ライブネスレコードの 24 文字の 16 進数 MongoDB ObjectId。形式が正しくない ID の場合は `400:invalid_id` が返されます。 Example: `69001b0d3440483cbaae2d68`. |
 
 ### Example Path Parameters
 
@@ -33,6 +36,8 @@ Permanently deletes a Document Liveness record owned by your authenticated clien
 ### Sample Responses
 
 #### 200 OK
+
+書類ライブネスレコードの削除確認。
 
 ```json
 {
@@ -50,6 +55,8 @@ Permanently deletes a Document Liveness record owned by your authenticated clien
 
 #### 400 Invalid ID
 
+ObjectId パラメータの形式が不正です。
+
 ```json
 {
   "code": "BadRequest",
@@ -58,6 +65,8 @@ Permanently deletes a Document Liveness record owned by your authenticated clien
 ```
 
 #### 403 Forbidden
+
+スタッフ/トークンに削除権限がありません。
 
 ```json
 {
@@ -68,6 +77,8 @@ Permanently deletes a Document Liveness record owned by your authenticated clien
 
 #### 404 Not Found
 
+レコードが見つからないか、別のテナントが所有しています。
+
 ```json
 {
   "code": "NotFound",
@@ -75,15 +86,16 @@ Permanently deletes a Document Liveness record owned by your authenticated clien
 }
 ```
 
-> **WARNING: Permanent action**
-Deletion is irreversible and immediately removes both the validation record and any persisted image file associated with it.
+> **WARNING: 元に戻せない操作**
+削除は取り消せません。検証レコードと、それに関連付けられた保存済みの画像ファイルの両方が直ちに削除されます。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 DELETE https://api.verifik.co/v2/document-liveness/{id}
 ```
 
-- Path params: `id`
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- パスパラメータ: `id`（24 文字の 16 進数 ObjectId、必須）

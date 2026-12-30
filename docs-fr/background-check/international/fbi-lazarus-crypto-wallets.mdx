@@ -158,7 +158,7 @@ Filtrez une adresse de portefeuille sur la liste crypto du groupe Lazarus du FBI
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - Envoyez `fullName`, ou `documentType` et `documentNumber`.
 - Un sujet non listé est un HTTP 200 avec `foundInCryptoFbiLazarus` à false.
@@ -174,10 +174,10 @@ Filtrez une adresse de portefeuille sur la liste crypto du groupe Lazarus du FBI
 | Scénario | Paramètres | Résultat |
 | :--- | :--- | :--- |
 | Enregistrement à la source | `fullName: "0x1111111111111111111111111111111111111111"` | 200 avec foundInCryptoFbiLazarus à true si la liste correspond. |
-| Valeur obligatoire absente | Omit fullName and the document pair | 409 si fullName et la paire documentaire manquent. |
+| Valeur obligatoire absente | Omettez fullName et la paire du document | 409 si fullName et la paire documentaire manquent. |
 | Valeur inconnue | `fullName: "CLEAN SAMPLE"` | 200 avec foundInCryptoFbiLazarus à false si le sujet n'est simplement pas listé. |
 
-401 when the bearer token is missing or rejected.
+401 lorsque le jeton Bearer est absent ou refusé.
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -188,6 +188,6 @@ Filtrez une adresse de portefeuille sur la liste crypto du groupe Lazarus du FBI
 GET https://api.verifik.co/v2/crypto/fbi-lazarus
 ```
 
-- Query params: `fullName`, `documentType`, `documentNumber`, `dateOfBirth`
+- Paramètres de requête : `fullName`, `documentType`, `documentNumber`, `dateOfBirth`
 
 </details>

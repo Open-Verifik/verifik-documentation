@@ -1,49 +1,50 @@
 ---
 id: email-access-example
-title: Email Access Example
-description: Complete tutorial for implementing email-based app login authentication
+title: "邮箱访问示例"
+sidebar_label: "邮箱访问示例"
+description: "实现基于邮箱的应用登录认证的完整教程"
 slug: /resources/email-access-example
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-### Overview
+### 概述
 
-This tutorial demonstrates how to implement email-based authentication for app login flows using Verifik's email validation system.
+本教程演示如何使用 Verifik 的邮箱验证系统，在应用登录流程中实现基于邮箱的认证。
 
-### Prerequisites
+### 前提条件
 
-Before starting, ensure you have:
+开始之前，请确保您已具备：
 
-- A **Project** with login configuration
-- A **ProjectFlow** with `type = "login"`
-- Email validation enabled in your project flow
+- 具有登录配置的 **Project**
+- `type = "login"` 的 **ProjectFlow**
+- 已在项目流程中启用邮箱验证
 
-### Configuration Setup
+### 配置设置
 
-If you haven't created a project and a projectFlow with the property `type = "login"`, follow these guides:
+如果您尚未创建项目以及带有 `type = "login"` 属性的 projectFlow，请按照以下指南操作：
 
-- [Create a Project](/resources/projects/projects-create)
-- [Create a Project Flow](/resources/project-flows/project-flows-update)
+- [创建项目](/verifik-zh/resources/projects/projects-create)
+- [创建项目流程](/verifik-zh/resources/project-flows/project-flows-update)
 
-## Implementation Flow
+## 实现流程
 
-The email access flow consists of two main steps:
+邮箱访问流程包含两个主要步骤：
 
-1. **Create Email Validation** - Generate an OTP and send it to the user's email
-2. **Validate Email Validation** - Verify the OTP entered by the user
+1. **创建邮箱验证** - 生成 OTP 并发送到用户邮箱
+2. **确认邮箱验证** - 核实用户输入的 OTP
 
-### Step 1: Create Email Validation
+### 步骤 1：创建邮箱验证
 
-First, create an email validation to send an OTP to the user's email address.
+首先，创建邮箱验证，将 OTP 发送到用户的邮箱地址。
 
-**Endpoint:**
+**接口：**
 ```
 POST https://api.verifik.co/v2/email-validations
 ```
 
-**Request Example:**
+**请求示例：**
 
 <Tabs>
   <TabItem value="javascript" label="JavaScript">
@@ -174,7 +175,7 @@ dataTask.resume()
   </TabItem>
 </Tabs>
 
-**Response:**
+**响应：**
 ```json
 {
   "data": {
@@ -188,16 +189,16 @@ dataTask.resume()
 }
 ```
 
-### Step 2: Validate Email Validation
+### 步骤 2：确认邮箱验证
 
-After the user receives the OTP via email, validate it to complete the login process.
+用户通过邮件收到 OTP 后，对其进行验证以完成登录。
 
-**Endpoint:**
+**接口：**
 ```
 POST https://api.verifik.co/v2/email-validations/validate
 ```
 
-**Request Example:**
+**请求示例：**
 
 <Tabs>
   <TabItem value="javascript" label="JavaScript">
@@ -316,7 +317,7 @@ dataTask.resume()
   </TabItem>
 </Tabs>
 
-**Response:**
+**响应：**
 ```json
 {
   "success": true,
@@ -333,16 +334,16 @@ dataTask.resume()
 }
 ```
 
-### Step 3: Retrieve App Login Object
+### 步骤 3：获取应用登录对象
 
-After successful email validation, use the token to retrieve the complete AppLogin object with all its details.
+邮箱验证成功后，使用令牌获取包含全部详情的完整 AppLogin 对象。
 
-**Endpoint:**
+**接口：**
 ```
 GET https://api.verifik.co/v2/app-logins/{appLoginId}
 ```
 
-**Request Example:**
+**请求示例：**
 
 <Tabs>
   <TabItem value="javascript" label="JavaScript">
@@ -442,7 +443,7 @@ dataTask.resume()
   </TabItem>
 </Tabs>
 
-**Response:**
+**响应：**
 ```json
 {
   "data": {
@@ -474,32 +475,32 @@ dataTask.resume()
 }
 ```
 
-## Complete Flow Summary
+## 完整流程总结
 
-1. **User initiates login** with their email address
-2. **System creates email validation** and sends OTP to user's email
-3. **User receives OTP** via email
-4. **User enters OTP** in your application
-5. **System validates OTP** and creates AppLogin record
-6. **System retrieves AppLogin object** with complete validation details
-7. **User gains access** with authentication token and complete login data
+1. **用户发起登录**，使用其邮箱地址
+2. **系统创建邮箱验证**，并将 OTP 发送到用户邮箱
+3. **用户收到 OTP**（通过邮件）
+4. **用户输入 OTP**（在您的应用中）
+5. **系统验证 OTP**，并创建 AppLogin 记录
+6. **系统获取 AppLogin 对象**，包含完整的验证详情
+7. **用户获得访问权限**，并取得认证令牌和完整的登录数据
 
-## Related Documentation
+## 相关文档
 
-- [Create an Email Validation](/resources/create-an-email-validation)
-- [Validate an Email Validation](/resources/validate-an-email-validation)
-- [Retrieve an App Login](/resources/retrieve-an-app-login)
-- [Create an App Login](/resources/create-an-app-login)
+- [创建邮箱验证](/verifik-zh/resources/create-an-email-validation)
+- [确认邮箱验证](/verifik-zh/resources/validate-an-email-validation)
+- [获取应用登录](/verifik-zh/resources/retrieve-an-app-login)
+- [创建应用登录](/verifik-zh/resources/create-an-app-login)
 
-## Video Tutorial
+## 视频教程
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/wYJcFnMhtKg" title="Email Access Example Tutorial" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/wYJcFnMhtKg" title="邮箱访问示例教程" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-### Features
+### 功能
 
-- **Email-based Authentication**: Secure login using email OTP verification
-- **Automatic AppLogin Creation**: AppLogin records are created automatically upon successful validation
-- **Time-limited OTP**: OTP codes expire for security
-- **Multiple Programming Languages**: Support for JavaScript, Python, PHP, and Swift
-- **Complete Integration**: End-to-end tutorial for email authentication flows
-- **Token-based Access**: Secure authentication tokens for application access
+- **基于邮箱的认证**：通过邮箱 OTP 验证实现安全登录
+- **自动创建 AppLogin**：验证成功后自动创建 AppLogin 记录
+- **限时 OTP**：为保障安全，OTP 验证码会过期
+- **多种编程语言**：支持 JavaScript、Python、PHP 和 Swift
+- **完整集成**：邮箱认证流程的端到端教程
+- **基于令牌的访问**：用于访问应用的安全认证令牌

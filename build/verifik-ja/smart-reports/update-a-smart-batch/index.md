@@ -159,5 +159,5 @@
 PUT https://api.verifik.co/v2/smart-batches/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `status`, `executor`, `rows`
+- パスパラメータ: `id`
+- 本文パラメータ: `name`、`status`、`executor`、`rows`

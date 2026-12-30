@@ -155,4 +155,4 @@ Verifik の法人検証 API は、公的データを用いてブラジルの企�
 GET https://api.verifik.co/v2/br/company
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

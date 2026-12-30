@@ -1,13 +1,16 @@
-# Face Search 1:N (Crops)
+# Recherche faciale 1:N (recadrages)
 
-> 1:N search optimized for small face crops (e.g. max ~120×120)
+> Recherche 1:N optimisée pour les petits recadrages de visage (par ex. max. ~120×120)
 > Canonical docs: https://docs.verifik.co/verifik-fr/biometrics/search-crops/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/face-recognition/search/crops`
 
-Performs 1:N face search using cropped face images instead of full frames. Use this when you only have tight face crops (for example after detection or from a low-resolution pipeline). Validation requires a higher minimum score than the standard Face Search endpoint (min_score 0.5–1 here vs 0.2–1 on /search).
+Identification faciale 1:N spécialement adaptée aux recadrages serrés de visage (environ 120×120) produits par des pipelines de détection ou des caméras basse résolution. Accepte les recadrages en base64 ou les URL d'images HTTPS.
+
+- Adapté aux recadrages serrés de visage (~120×120)
+- Accepte le base64 ou les URL HTTPS
 
 ### Headers
 
@@ -20,11 +23,11 @@ Performs 1:N face search using cropped face images instead of full frames. Use t
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `images` | `string[]` | Yes | — | Base64 face crops and/or HTTPS image URLs (same subject; small crops work best). |
-| `collectionid` | `string` | No | — | Restrict search to this collection. |
-| `maxresults` | `number` | No | `10` | Maximum results to return. Default 10, up to 100. |
-| `minscore` | `number` | Yes | — | Match threshold 0.5–1. |
-| `searchmode` | `string` | Yes | — | One of FAST or ACCURATE. |
+| `images` | `string[]` | Yes | — | Recadrages de visage en base64 et/ou URL d'images HTTPS du même sujet. |
+| `min_score` | `number` | Yes | — | Seuil de correspondance (`0.5`–`1.0`). Example: `0.7`. |
+| `search_mode` | `string` | Yes | — | Mode du moteur de recherche (`FAST` ou `ACCURATE`). Values: `FAST`, `ACCURATE`. |
+| `collection_id` | `string` | No | — | UUID de collection `code` facultatif. Example: `<collection_uuid_code>`. |
+| `max_results` | `number` | No | `10` | Nombre maximal de résultats à renvoyer (jusqu'à `100`). |
 
 ### Example Request Body
 
@@ -33,7 +36,7 @@ Performs 1:N face search using cropped face images instead of full frames. Use t
   "images": [
     "<base64-small>"
   ],
-  "collection_id": "<collection_id>",
+  "collection_id": "<collection_uuid_code>",
   "min_score": 0.7,
   "search_mode": "FAST",
   "max_results": 10
@@ -42,7 +45,9 @@ Performs 1:N face search using cropped face images instead of full frames. Use t
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+Personnes candidates classées correspondant au recadrage du visage.
 
 ```json
 {
@@ -67,25 +72,7 @@ Performs 1:N face search using cropped face images instead of full frames. Use t
 }
 ```
 
-#### 401
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-#### 403
-
-```json
-{
-  "message": "token_expired",
-  "code": "FORBIDDEN"
-}
-```
-
-#### 409
+#### 409 MissingParameter
 
 ```json
 {
@@ -94,35 +81,23 @@ Performs 1:N face search using cropped face images instead of full frames. Use t
 }
 ```
 
-#### 500
+#### 401 Unauthorized
 
 ```json
 {
-  "message": "internal_error",
-  "code": "ERROR"
+  "message": "Authentication required",
+  "code": "UNAUTHORIZED"
 }
 ```
 
-### Image requirements
+## Documentation associée
 
-Results are ranked by descending similarity score, and only entries above `min_score` are returned. Recall depends on the quality of each crop: a face that is small, heavily rotated or occluded will match poorly even against a good enrolment.
-
-See [Face Image Requirements](/biometrics/face-image-requirements) for the capture rules and threshold reference shared by the search, liveness and comparison endpoints.
-
-### Notes
-
-- Prefer **tight face crops**; this path is tuned for small regions (often around **120×120** or similar). Very large full-frame images are a better fit for [`/v2/face-recognition/search`](/biometrics/search).
-- Each string in `images` may be raw base64 or an **HTTPS URL** to an image; URLs are fetched and converted server-side.
-- Use `ACCURATE` when you need higher precision; use `FAST` for lower latency.
-
-### Related documentation
-
-1. **[Face Search (1:N)](/biometrics/search)** — Standard gallery search with full face images; `min_score` allows **0.2–1**.
-2. **[Face Search 1:N (Live)](/biometrics/search-live-face)** — Liveness on the probe image, then 1:N search.
-3. **[Face Search 1:N (Active User)](/biometrics/search-active-user)** — 1:N search for active-session flows without liveness on the probe.
-4. **[Verify Face (1:1)](/biometrics/verify-face)** — Match crops or images against a **known** enrolled person id.
-5. **[Face Detection](/verifik-biometrics-apis/liveness/face-detection)** — Detect faces in an image to obtain crops before calling search.
-6. **[List all persons](/resources/list-all-persons)** — Inspect enrolled persons and metadata for your client.
+1. **[Recherche faciale (1:N)](/verifik-fr/biometrics/search)** — recherche standard dans une galerie avec des images de visage complètes (`min_score` `0.2`–`1`).
+2. **[Recherche faciale 1:N (en direct)](/verifik-fr/biometrics/search-live-face)** — vivacité sur l'image probe, puis recherche 1:N.
+3. **[Recherche faciale 1:N (utilisateur actif)](/verifik-fr/biometrics/search-active-user)** — recherche 1:N sans vivacité pour les sessions actives.
+4. **[Vérifier un visage (1:1)](/verifik-fr/biometrics/verify-face)** — comparez des recadrages ou des images avec l'identifiant d'une personne déjà enregistrée.
+5. **[Détection de visage](/verifik-fr/biometrics/face-validation)** — détectez les visages dans une image avant de lancer la recherche.
+6. **[Lister toutes les personnes](/verifik-fr/resources/list-all-persons)** — consultez les personnes enregistrées et leurs métadonnées pour votre client.
 
 Référence Markdown en texte brut
 
@@ -132,4 +107,5 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/face-recognition/search/crops
 ```
 
-- Body params: `images`, `collectionid`, `maxresults`, `minscore`, `searchmode`
+- En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Corps requis : `images`, `min_score` (`0.5`–`1.0`), `search_mode`. Facultatif : `collection_id`, `max_results`.

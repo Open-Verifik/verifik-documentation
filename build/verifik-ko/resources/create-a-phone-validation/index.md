@@ -83,7 +83,7 @@
 }
 ```
 
-#### Error
+#### 오류
 
 ```json
 {
@@ -104,26 +104,26 @@
 
 #### `Content-Type`
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+**유형:** String
+**필수:** 필수
+**값:** `application/json`
 
 #### `Authorization`
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**유형:** String
+**필수:** 필수
+**값:** `Bearer {YOUR_ACCESS_TOKEN}`
 
-### `validationMethod` Values
+### `validationMethod` 값
 
-| Value              | Description                                                           |
+| 값              | 설명                                                           |
 | ------------------ | --------------------------------------------------------------------- |
 | `verificationCode` | 확인을 위해 전화번호로 일회용 비밀번호(OTP)를 전송합니다. |
 | `manual`           | OTP 없는 수동 확인 프로세스입니다.                              |
 
-### `type` Values
+### `type` 값
 
-| Value        | Description                                                                                                                                                                                                                  |
+| 값        | 설명                                                                                                                                                                                                                  |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `validation` | 일반 전화번호 검증입니다.                                                                                                                                                                                             |
 | `login`      | 사용자 로그인 중 전화 확인입니다.                                                                                                                                                                                        |
@@ -137,4 +137,4 @@
 POST https://api.verifik.co/v2/phone-validations
 ```
 
-- Body params: `project`, `validationMethod`, `phone`, `countryCode`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`
+- 본문 매개변수: `project`, `validationMethod`, `phone`, `countryCode`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`

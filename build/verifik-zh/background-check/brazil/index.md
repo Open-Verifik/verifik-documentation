@@ -110,4 +110,4 @@
 GET https://api.verifik.co/v2/br/background-check
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`
+- 查询参数：`documentType`、`documentNumber`、`dateOfBirth`

@@ -1,8 +1,8 @@
 ---
 id: eu-financial-sanctions
-title: EU Consolidated Financial Sanctions (FSF)
-description: Screen individuals and entities against the European Union Consolidated Financial Sanctions Files (FSF) maintained by the EEAS and DG FISMA.
-slug: /background-check/international/eu-financial-sanctions
+title: "Sanções financeiras consolidadas da UE (FSF)"
+sidebar_label: "🇪🇺 Sanções financeiras da UE (FSF)"
+description: "Consulte pessoas e entidades nos arquivos consolidados de sanções financeiras da União Europeia (FSF), mantidos pelo SEAE e pela DG FISMA."
 hide_table_of_contents: true
 keywords:
   - v2/eu-financial-sanctions
@@ -11,36 +11,37 @@ keywords:
   - eu fsf
   - sanciones financieras ue
   - eeas sanctions
+slug: /background-check/international/eu-financial-sanctions
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# EU Consolidated Financial Sanctions (FSF)
+# Sanções financeiras consolidadas da UE (FSF)
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/eu-financial-sanctions"
-	title="EU Consolidated Financial Sanctions (FSF)"
-	summary="Screen individuals and entities against the European Union Consolidated Financial Sanctions Files (FSF) maintained by the EEAS and DG FISMA."
+	title="Sanções financeiras consolidadas da UE (FSF)"
+	summary="Consulte pessoas e entidades nos arquivos consolidados de sanções financeiras da União Europeia (FSF), mantidos pelo SEAE e pela DG FISMA."
 	headers={[
 		{
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request format"
+			"description": "Formato da requisição"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "Formato da resposta"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "Token de autenticação JWT do cliente"
 		}
 	]}
 	queryParams={[
@@ -48,20 +49,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Full name or company name to search. Required if document parameters are not provided.",
+			"description": "Nome completo ou nome da empresa a pesquisar. Obrigatório se os parâmetros do documento não forem informados.",
 			"example": "MARIA ELENA LOPEZ GARCIA"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Document number. Required if fullName is not provided."
+			"description": "Número do documento. Obrigatório se fullName não for informado."
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type (e.g., PAS, CC, DNI, NIT). Default: CC.",
+			"description": "Tipo de documento (ex.: PAS, CC, DNI, NIT). Padrão: CC.",
 			"default": "CC"
 		}
 	]}
@@ -128,28 +129,28 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **European Union Consolidated Financial Sanctions Database (FSF)** is the official database maintained by the **European External Action Service (EEAS)** and Directorate-General for Financial Stability, Financial Services and Capital Markets Union (**DG FISMA**).
+A **base de dados consolidada de sanções financeiras da União Europeia (FSF)** é a base oficial mantida pelo **Serviço Europeu para a Ação Externa (EEAS)** e pela Direção-Geral da Estabilidade Financeira, dos Serviços Financeiros e da União dos Mercados de Capitais (**DG FISMA**).
 
-It contains all individuals, groups, and entities subject to EU financial sanctions under Council Regulations, including asset freezes, prohibitions on providing funds or economic resources, and sector-specific restrictions.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Mandatory EU Sanctions Screening:** Comply with European Union asset freezing orders and trade restrictions across financial institutions.
-- **Trade & Export Due Diligence:** Screen trading partners, consignees, and buyers to avoid prohibited transactions with EU-sanctioned actors.
-- **Vendor & Corporate KYC:** Screen beneficial owners and corporate entities against European restrictive measures.
+Contém todas as pessoas, grupos e entidades sujeitos a sanções financeiras da UE por regulamentos do Conselho, incluindo congelamento de ativos, proibição de fornecer fundos ou recursos econômicos e restrições setoriais.
 
 ---
 
-## Sandbox Probes
+## Referência da API
 
-| Subject Query | Endpoint | Expected Result |
+### Casos de uso
+
+- **Triagem obrigatória de sanções da UE:** cumpra as ordens de congelamento de ativos e as restrições comerciais da União Europeia em instituições financeiras.
+- **Due diligence de comércio e exportação:** consulte parceiros comerciais, consignatários e compradores para evitar transações proibidas com agentes sancionados pela UE.
+- **KYC de fornecedores e empresas:** consulte beneficiários finais e pessoas jurídicas nas medidas restritivas europeias.
+
+---
+
+## Testes no sandbox
+
+| Consulta da pessoa | Endpoint | Resultado esperado |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/eu-financial-sanctions` | Sanction record found (`foundInEUFinancialSanctions: true`). |
-| Even Document `10000002` | `/v2/eu-financial-sanctions` | Clean record (`foundInEUFinancialSanctions: false`). |
+| Documento ímpar `10000001` | `/v2/eu-financial-sanctions` | Registro de sanção encontrado (`foundInEUFinancialSanctions: true`). |
+| Documento par `10000002` | `/v2/eu-financial-sanctions` | Registro limpo (`foundInEUFinancialSanctions: false`). |
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -160,6 +161,6 @@ It contains all individuals, groups, and entities subject to EU financial sancti
 GET https://api.verifik.co/v2/eu-financial-sanctions
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- Parâmetros de consulta: `fullName`, `documentNumber`, `documentType`
 
 </details>

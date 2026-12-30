@@ -269,7 +269,7 @@ Sempre que uma resposta é resolvida por cruzamento entre fontes, o payload incl
 - **Dados Técnicos e de Avaliação Completos**: Retorna código Fasecolda (`code` / `homoloCode`), marca (`marke`), linhas (`line1`, `line2`, `line3`), classe (`class`), categoria (`category`), cilindrada (`cylinderCapacity`), combustível (`fuel`), transmissão (`transmission`), preço comercial base (`bcpp`) e histórico por ano de modelo (`valueModel`).
 - **Transparência Multi-Fonte e Detalhamento de Confiança**: Fornece uma pontuação ponderada (`0.60` a `1.00`) e a explicação detalhada de cada dedução (`matchDetails.penalties`) quando o cruzamento de especificações é utilizado.
 
-### Notes
+### Observações
 
 - **Cobertura de Dupla Fonte (Carros e Motos)**: Quando a placa está indexada diretamente no registro primário de avaliação, a resposta retorna o registro exato Fasecolda (`matchSource` é omitido). Quando não está indexada diretamente, a Verifik verifica as especificações técnicas em um registro oficial secundário e as cruza com o catálogo Fasecolda (`matchSource: "runt_fallback"`).
 - **Fórmula de Confiança (`matchConfidence` e `matchDetails`)**: Calculada de `0.00` a `1.00` pela fórmula `0.55 * textScore + 0.25 * ccScore + 0.20 * yearScore` (limite mínimo `0.60`).
@@ -287,4 +287,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/fasecolda/values-by-plate
 ```
 
-- Query params: `plate`
+- Parâmetros de consulta: `plate`

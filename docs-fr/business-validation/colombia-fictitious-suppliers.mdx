@@ -156,7 +156,7 @@ La consultation des **fournisseurs fictifs ou insolvables** filtre l'article 671
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - Envoyez un numéro ou un nom. Au moins l'un est obligatoire.
 - Un sujet absent de la liste est un HTTP 200 avec `isFictitiousSupplier` à false.
@@ -172,10 +172,10 @@ La consultation des **fournisseurs fictifs ou insolvables** filtre l'article 671
 | Scénario | Paramètres | Résultat |
 | :--- | :--- | :--- |
 | Enregistrement à la source | `documentNumber: "900123456"` | 200 avec isFictitiousSupplier à true lorsque la source liste le sujet. |
-| Valeur obligatoire absente | Omit every search value | 409 MissingParameter si aucune valeur de recherche n'est envoyée. |
+| Valeur obligatoire absente | Omettez toutes les valeurs de recherche | 409 MissingParameter si aucune valeur de recherche n'est envoyée. |
 | Valeur inconnue | `documentNumber: "00000000"` | 200 avec isFictitiousSupplier à false. Une absence nette reste un HTTP 200 et n'est pas un 404. |
 
-401 when the bearer token is missing or rejected.
+401 lorsque le jeton Bearer est absent ou refusé.
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -186,6 +186,6 @@ La consultation des **fournisseurs fictifs ou insolvables** filtre l'article 671
 GET https://api.verifik.co/v2/co/dian/proveedores-ficticios
 ```
 
-- Query params: `documentNumber`, `businessName`, `documentType`
+- Paramètres de requête : `documentNumber`, `businessName`, `documentType`
 
 </details>

@@ -96,7 +96,7 @@ Retourne les détails du lieu de vote lorsque la source les fournit :
 - **Champs optionnels** — `latitude`, `longitude` lorsque la source les inclut
 - Réponse **signée** par Verifik
 
-### Notes
+### Remarques
 
 - **`documentType`** doit être **`CCCR`** ; **`documentNumber`** doit comporter **9 à 13** chiffres numériques.
 - **Exemples en production :** `401310036`, `401310030`, `401310039`, `402330708`, `114070037`.
@@ -112,4 +112,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/cr/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

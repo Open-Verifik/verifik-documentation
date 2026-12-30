@@ -1,8 +1,7 @@
 ---
 id: health-exclusions
-title: U.S. Health Exclusions (HHS OIG LEIE)
-description: Screen healthcare providers and entities against the U.S. HHS Office of Inspector General List of Excluded Individuals and Entities (LEIE).
-slug: /background-check/international/health-exclusions
+title: "米国医療除外リスト（HHS OIG LEIE）"
+description: "米国 HHS Office of Inspector General の List of Excluded Individuals and Entities（LEIE）で、医療提供者と団体を照合します。"
 hide_table_of_contents: true
 keywords:
   - v2/health-exclusions
@@ -11,36 +10,37 @@ keywords:
   - hhs oig leie
   - medicare exclusions
   - exclusions list
+slug: /background-check/international/health-exclusions
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# U.S. Health Exclusions (HHS OIG LEIE)
+# 米国医療除外リスト（HHS OIG LEIE）
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/health-exclusions"
-	title="U.S. Health Exclusions (HHS OIG LEIE)"
-	summary="Screen healthcare providers and entities against the U.S. HHS Office of Inspector General List of Excluded Individuals and Entities (LEIE)."
+	title="米国医療除外リスト（HHS OIG LEIE）"
+	summary="米国 HHS Office of Inspector General の List of Excluded Individuals and Entities（LEIE）で、医療提供者と団体を照合します。"
 	headers={[
 		{
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request format"
+			"description": "リクエスト形式"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "レスポンス形式"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "クライアントの JWT 認証トークン"
 		}
 	]}
 	queryParams={[
@@ -48,20 +48,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Healthcare provider full name or company name to search. Required if document parameters are not provided.",
+			"description": "検索する医療提供者の氏名または会社名。書類のパラメータを指定しない場合は必須です。",
 			"example": "MARIA ELENA LOPEZ GARCIA"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "National Provider Identifier (NPI), Tax ID, or identity document number. Required if fullName is not provided."
+			"description": "National Provider Identifier（NPI）、納税者番号、または身分証番号。fullName を指定しない場合は必須です。"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type (e.g., NPI, EIN, PAS, CC). Default: CC.",
+			"description": "書類の種類（例: NPI、EIN、PAS、CC）。デフォルト: CC。",
 			"default": "CC"
 		}
 	]}
@@ -126,38 +126,38 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **List of Excluded Individuals and Entities (LEIE)** is administered by the **U.S. Department of Health and Human Services Office of Inspector General (HHS OIG)** pursuant to Sections 1128 and 1156 of the Social Security Act.
+**List of Excluded Individuals and Entities（LEIE）** は、Social Security Act の第 1128 条および第 1156 条に基づき、**U.S. Department of Health and Human Services Office of Inspector General（HHS OIG）** が管理しています。
 
-Healthcare practitioners, clinics, pharmacies, and billing agencies on the LEIE are prohibited from participating in and receiving payments from federal healthcare programs—including Medicare, Medicaid, and TRICARE. Employing or contracting with an excluded party exposes healthcare organizations to mandatory Civil Monetary Penalties (CMP).
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Healthcare Provider Credentialing:** Screen doctors, nurses, specialists, and administrative staff prior to onboarding and periodically during employment.
-- **Vendor & Supplier Screening:** Ensure medical equipment suppliers, pharmacies, and billing agencies are eligible to bill federal health programs.
-- **Regulatory CMP Penalty Prevention:** Prevent statutory penalties resulting from contracting with federally excluded healthcare entities.
+LEIE に掲載された医療従事者、診療所、薬局、請求代行業者は、Medicare、Medicaid、TRICARE などの連邦医療プログラムへの参加と、その支払いの受領を禁じられています。除外対象者を雇用または契約した医療機関には、民事制裁金（Civil Monetary Penalties、CMP）が必ず科されるおそれがあります。
 
 ---
 
-## Sandbox Probes
+## API リファレンス
 
-| Subject Query | Endpoint | Expected Result |
+### ユースケース
+
+- **医療提供者の資格審査:** 医師、看護師、専門医、事務職員を、受け入れ前と雇用期間中に定期的に照合します。
+- **取引先・サプライヤーのスクリーニング:** 医療機器サプライヤー、薬局、請求代行業者が、連邦医療プログラムに請求できる資格を持つことを確認します。
+- **CMP 制裁金の予防:** 連邦の除外対象となっている医療団体との契約によって生じる法定の制裁を防ぎます。
+
+---
+
+## サンドボックスでのテスト
+
+| 対象者のクエリ | エンドポイント | 期待される結果 |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/health-exclusions` | Exclusion found (`foundInHealthExclusions: true`). |
-| Even Document `10000002` | `/v2/health-exclusions` | Clean record (`foundInHealthExclusions: false`). |
+| 奇数の書類番号 `10000001` | `/v2/health-exclusions` | 除外記録あり（`foundInHealthExclusions: true`）。 |
+| 偶数の書類番号 `10000002` | `/v2/health-exclusions` | 該当なし（`foundInHealthExclusions: false`）。 |
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/health-exclusions
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- クエリパラメータ: `fullName`、`documentNumber`、`documentType`
 
 </details>

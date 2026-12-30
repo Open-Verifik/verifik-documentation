@@ -20,7 +20,7 @@ Devolve um centro de custo da sua conta, com o código, o país e se está ativo
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | Parâmetro de caminho com o id único. |
 
 ### Example Path Parameters
 
@@ -58,52 +58,6 @@ Devolve um centro de custo da sua conta, com o código, o país e se está ativo
 
 O id do centro de custo devolvido na criação.
 
-### Exemplo de solicitação
-
-#### cURL
-
-```bash
-curl "https://api.verifik.co/v2/cost-centers/6acfbdda92451bac5d0a7ebe" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN"
-```
-
-#### Node.js
-
-```javascript
-const axios = require("axios");
-
-const config = {
-  method: "get",
-  url: "https://api.verifik.co/v2/cost-centers/6acfbdda92451bac5d0a7ebe",
-  headers: {
-    "Content-Type": "application/json",
-    "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-  }
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-response = requests.get(
-    "https://api.verifik.co/v2/cost-centers/6acfbdda92451bac5d0a7ebe",
-    headers={"Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}"},
-)
-
-print(response.json())
-```
-
 Referência Markdown em texto simples
 
 ### Endpoint
@@ -112,4 +66,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/cost-centers/{id}
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`

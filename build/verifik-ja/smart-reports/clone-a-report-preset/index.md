@@ -171,4 +171,4 @@
 POST https://api.verifik.co/v2/smart-batch-presets/{systemKey}/clone
 ```
 
-- Path params: `systemKey`
+- パスパラメータ: `systemKey`

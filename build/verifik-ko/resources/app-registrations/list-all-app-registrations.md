@@ -1,13 +1,13 @@
-# List App Registrations
+# 앱 등록 목록
 
-> Retrieve all app registrations with optional filtering and pagination
+> 선택적 필터링 및 페이지 매김으로 모든 앱 등록을 조회합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/app-registrations/list-all-app-registrations/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/app-registrations`
 
-Retrieve a paginated list of all app registrations associated with the authenticated user. You can filter by status, project, and other criteria.
+인증된 사용자와 연결된 모든 앱 등록의 페이지별 목록을 조회합니다. 상태, 프로젝트 등의 기준으로 필터링할 수 있습니다.
 
 ### Headers
 
@@ -20,13 +20,13 @@ Retrieve a paginated list of all app registrations associated with the authentic
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `integer` | No | `1` | Page number (default: 1) |
-| `limit` | `integer` | No | `10` | Number of items per page (default: 10, max: 100) |
-| `wherestatus` | `string` | No | — | Filter by status (STARTED, ONGOING, COMPLETED, COMPLETED_WITHOUT_KYC, FAILED, NEEDS_MANUAL_VERIFICATION, EXPIRED) |
-| `whereproject` | `string` | No | — | Filter by project ID |
-| `whereprojectFlow` | `string` | No | — | Filter by project flow ID |
-| `instatus` | `array` | No | — | Filter by multiple statuses (["ONGOING", "COMPLETED"]) |
-| `populates[]` | `array` | No | — | Populate related objects. Available: project, projectFlow, emailValidation, phoneValidation, biometricValidation, documentValidation, informationValidation, person |
+| `page` | `integer` | No | `1` | 페이지 번호(기본값: 1) |
+| `limit` | `integer` | No | `10` | 페이지당 항목 수 (기본값: 10, 최대: 100) |
+| `wherestatus` | `string` | No | — | 상태별 필터링(STARTED, ONGOING, COMPLETED, COMPLETED_WITHOUT_KYC, FAILED, NEEDS_MANUAL_VERIFICATION, EXPIRED) |
+| `whereproject` | `string` | No | — | 프로젝트 ID로 필터링 |
+| `whereprojectFlow` | `string` | No | — | 프로젝트 플로우 ID로 필터링 |
+| `instatus` | `array` | No | — | 여러 상태로 필터링(["ONGOING", "COMPLETED"]) |
+| `populates[]` | `array` | No | — | 관련 객체를 포함합니다. 사용 가능: project, projectFlow, emailValidation, phoneValidation, biometricValidation, documentValidation, informationValidation, person |
 
 ### Example Query
 
@@ -85,20 +85,20 @@ Retrieve a paginated list of all app registrations associated with the authentic
 }
 ```
 
-### Notes
+### 참고
 
--   **Pagination**: Use `page` and `limit` parameters to navigate through results. Default limit is 10 items per page, maximum is 100.
--   **Filtering**: Combine multiple query parameters to filter results. Example: `?where_status=ONGOING&where_project=507f1f77bcf86cd799439011`
--   **Multiple Statuses**: Use `in_status` as an array to filter by multiple statuses: `?in_status[]=ONGOING&in_status[]=COMPLETED`
--   **Response Metadata**: The response includes `total` (total count), `limit`, `page`, and `pages` for pagination control.
--   **Populates**: Use `populates[]` to include related objects in the response, reducing the need for additional API calls.
+-   **페이지 매김**: `page`와 `limit` 매개변수로 결과를 탐색하세요. 기본 한도는 페이지당 10개이고 최대 100개입니다.
+-   **필터링**: 여러 쿼리 매개변수를 조합하여 결과를 필터링하세요. 예: `?where_status=ONGOING&where_project=507f1f77bcf86cd799439011`
+-   **여러 상태**: 여러 상태로 필터링하려면 `in_status`를 배열로 사용하세요: `?in_status[]=ONGOING&in_status[]=COMPLETED`
+-   **응답 메타데이터**: 응답에는 페이지 매김 제어를 위한 `total`(전체 개수), `limit`, `page`, `pages`가 포함됩니다.
+-   **Populates**: `populates[]`를 사용하면 관련 객체가 응답에 포함되어 추가 API 호출을 줄일 수 있습니다.
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/app-registrations
 ```
 
-- Query params: `page`, `limit`, `wherestatus`, `whereproject`, `whereprojectFlow`, `instatus`, `populates[]`
+- 쿼리 매개변수: `page`, `limit`, `wherestatus`, `whereproject`, `whereprojectFlow`, `instatus`, `populates[]`

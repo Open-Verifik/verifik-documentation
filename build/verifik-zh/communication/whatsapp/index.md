@@ -125,10 +125,10 @@
 | 场景 | 参数 | 结果 |
 | :--- | :--- | :--- |
 | 数据源有记录 | `phone: "3001234567"`, `countryCode: "+57"` | WhatsApp OTP 发出时为 200。 |
-| 缺少必填值 | Omit `countryCode` | 409 MissingParameter。 |
+| 缺少必填值 | 省略 `countryCode` | 409 MissingParameter。 |
 | 未知的值 | `whatsappTemplate: "flow2"`, `language: "es"` | language 为 es 时用 flow2 模板返回 200。 |
 
-401 when the bearer token is missing or rejected.
+缺少 Bearer 令牌或令牌被拒绝时返回 401。
 
 纯文本 Markdown 参考
 
@@ -138,4 +138,4 @@
 POST https://api.verifik.co/v2/communication/whatsapp
 ```
 
-- Body params: `phone`, `countryCode`, `whatsappTemplate`, `language`
+- 请求体参数：`phone`、`countryCode`、`whatsappTemplate`、`language`

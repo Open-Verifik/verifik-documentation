@@ -125,4 +125,4 @@ Verifik は **`documentType`** と **`documentNumber`** で **COPNIA**（*Consej
 GET https://api.verifik.co/v2/co/copnia
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

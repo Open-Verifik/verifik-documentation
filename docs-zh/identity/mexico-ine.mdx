@@ -155,19 +155,19 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 按 **CURP** 查询姓名请使用 **[墨西哥公民（CURP）](/verifik-zh/identity/mexico)**（`v2/mx/curp`）。从图像提取字段请使用 **[墨西哥 — INE OCR](/verifik-zh/identity/mexico-ine-ocr)**（`v2/mx/ine/ocr`）。
 
-## API reference
+## API 参考
 
-### Notes
+### 备注
 
-- `documentType` must be `INE`.
-- `documentNumber` auto-detects CIC (`cic`, 9 digits), OCR (`ocr`, 13 digits), or clave de elector (`elector_key`, 18 alphanumeric uppercase characters).
-- `citizenIdentifier` (`citizen_identifier`) is 9 digits. `emissionNumber` (`emission_number`) is 1–2 digits. Invalid formats are rejected before any charge.
-- Models E–H typically need `citizenIdentifier` with CIC; model C needs `emissionNumber` with OCR and clave de elector.
-- The INE nominal list validation can take around 50 seconds. Set the client request timeout to at least 60 seconds.
-- **4xx** and **5xx** responses are not charged. Only a successful **200** is charged, including a negative electoral verdict.
+- `documentType` 必须为 `INE`。
+- `documentNumber` 会自动识别 CIC（`cic`，9 位数字）、OCR（`ocr`，13 位数字）或 clave de elector（`elector_key`，18 位大写字母数字字符）。
+- `citizenIdentifier`（`citizen_identifier`）为 9 位数字。`emissionNumber`（`emission_number`）为 1–2 位数字。格式无效的请求会在计费前被拒绝。
+- E–H 型证件通常需要 `citizenIdentifier` 和 CIC；C 型证件需要 `emissionNumber` 以及 OCR 和 clave de elector。
+- INE 选民名册验证可能需要约 50 秒。请将客户端请求超时设置为至少 60 秒。
+- **4xx** 和 **5xx** 响应不计费。仅成功的 **200** 会计费，包括否定的选民判定结果。
 - Negative electoral verdicts (for example not vigente) still return HTTP **200** with `status` and `message` reflecting the registry result.
-- If the lookup cannot finish in time, or the service is temporarily unavailable, the API returns a retryable **409** with message `Endpoint timed out, try again later.` Retrying later is safe and will not double-charge.
-- Sandbox fixtures: `187639699`, `0276031206745`, `CSFTGV76061131H400`. Document `900404019` returns **404**.
+- 如果查询无法及时完成或服务暂时不可用，API 会返回可重试的 **409**，消息为 `Endpoint timed out, try again later.` 稍后重试是安全的，不会重复计费。
+- 沙盒测试数据：`187639699`、`0276031206745`、`CSFTGV76061131H400`。证件号 `900404019` 返回 **404**。
 - Related: [Mexican Citizen (CURP)](/verifik-zh/identity/mexico), [Mexico — INE OCR](/verifik-zh/identity/mexico-ine-ocr).
 
 <details>

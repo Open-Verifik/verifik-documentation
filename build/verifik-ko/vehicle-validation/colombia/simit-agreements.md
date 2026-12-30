@@ -94,4 +94,4 @@ SIMIT 분할 납부 합의 서비스는 콜롬비아 SIMIT 시스템에서 교�
 GET https://api.verifik.co/v2/co/simit/acuerdos
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`

@@ -1,13 +1,13 @@
-# Create an App Registration Phone Validation
+# アプリ登録の電話検証を作成
 
-> Create a phone validation for an app registration to verify user phone numbers
+> アプリ登録用の電話検証を作成し、ユーザーの電話番号を確認します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/app-registrations/create-an-app-registration-phone-validation/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/phone-validations/app-registration`
 
-A Phone Validation is an instance within Verifik's system that allows you to process and validate phone numbers during the app registration process. This process ensures the authenticity of user phone numbers and provides secure verification through SMS or WhatsApp delivery methods.
+電話検証（Phone Validation）は、アプリ登録の過程で電話番号を処理・検証する、Verifik システム内のインスタンスです。ユーザーの電話番号の真正性を確保し、SMS または WhatsApp による送信で安全な確認を行います。
 
 ### Headers
 
@@ -20,17 +20,17 @@ A Phone Validation is an instance within Verifik's system that allows you to pro
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `project` | `string` | Yes | — | The unique identifier for the project where this phone validation will be used Example: `507f1f77bcf86cd799439011`. |
-| `validationMethod` | `string` | Yes | — | The validation method. Must be verificationCode |
-| `phone` | `string` | Yes | — | The phone number that will be validated. Spaces will be automatically removed during processing Example: `62647737`. |
-| `countryCode` | `string` | Yes | — | The country code of the phone number in format +XXX (e.g., +507 for Panama, +1 for United States). Must match the format + followed by 1 to 3 digits |
-| `type` | `string` | Yes | — | Type of validation. Must be one of: validation, login, onboarding, or oneTimeLink Values: `validation`, `login`, `onboarding`, `oneTimeLink`. |
-| `expiresAt` | `string` | No | `expiration` | Optional expiration date for the validation code. If not provided, a default expiration time will be set. Format: ISO 8601 (e.g., 2024-12-31T23:59:59.000Z) |
-| `redirectUrl` | `string` | No | — | Optional URL for redirect after validation |
-| `webhookUrl` | `string` | No | — | Optional webhook URL for validation notifications |
-| `identityUrl` | `string` | No | — | Optional identity verification URL |
-| `requires2FA` | `boolean` | No | `s` | Optional flag indicating if two-factor authentication is required. Defaults to false |
-| `ipAddress` | `string` | No | — | Optional IP address of the user |
+| `project` | `string` | Yes | — | この電話検証を使用するプロジェクトの一意の識別子 Example: `507f1f77bcf86cd799439011`. |
+| `validationMethod` | `string` | Yes | — | 検証方法。verificationCode を指定してください |
+| `phone` | `string` | Yes | — | 検証する電話番号。処理時にスペースは自動的に削除されます Example: `62647737`. |
+| `countryCode` | `string` | Yes | — | +XXX 形式の電話番号の国番号（例: パナマは +507、米国は +1）。+ に続けて 1～3 桁の数字が必要です |
+| `type` | `string` | Yes | — | 検証の種類。validation、login、onboarding、oneTimeLink のいずれかを指定します Values: `validation`, `login`, `onboarding`, `oneTimeLink`. |
+| `expiresAt` | `string` | No | `expiration` | 検証コードの有効期限（任意）。指定しない場合はデフォルトの有効期限が設定されます。形式: ISO 8601（例: 2024-12-31T23:59:59.000Z） |
+| `redirectUrl` | `string` | No | — | 検証後のリダイレクト先 URL（任意） |
+| `webhookUrl` | `string` | No | — | 検証通知用の Webhook URL（任意） |
+| `identityUrl` | `string` | No | — | 本人確認用の URL（任意） |
+| `requires2FA` | `boolean` | No | `s` | 2 要素認証が必要かどうかを示すフラグ（任意）。デフォルトは false です |
+| `ipAddress` | `string` | No | — | ユーザーの IP アドレス（任意） |
 
 ### Example Request Body
 
@@ -112,39 +112,39 @@ A Phone Validation is an instance within Verifik's system that allows you to pro
 ```
 
 > **WARNING**
-The JWT Token you should use when creating `App Registration Phone Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/resources/app-registrations/create-an-app-registration) to authenticate this request.
+`App Registration Phone Validations` の作成時に使用する JWT トークンは、`App Registration` の作成時に発行されます。このリクエストの認証には、[アプリ登録](/verifik-ja/resources/app-registrations/create-an-app-registration)の作成時に返されたトークンを使用する必要があります。
 
-#### Validation Method Values
+#### 検証方法の値
 
-| Value | Description |
+| 値 | 説明 |
 | --- | --- |
-| `verificationCode` | Sends a one-time password (OTP) to the phone number for verification |
+| `verificationCode` | 確認のため、電話番号にワンタイムパスワード（OTP）を送信します |
 
-#### Type Values
+#### type の値
 
-| Value | Description |
+| 値 | 説明 |
 | --- | --- |
-| `onboarding` | Phone verification during user registration (recommended for app registrations) |
-| `validation` | General phone number validation |
-| `login` | Phone verification during user login |
-| `oneTimeLink` | One-time link validation |
+| `onboarding` | ユーザー登録時の電話確認（アプリ登録に推奨） |
+| `validation` | 一般的な電話番号の検証 |
+| `login` | ユーザーログイン時の電話確認 |
+| `oneTimeLink` | ワンタイムリンクによる検証 |
 
-### Notes
+### 注意事項
 
-- **Country Code Format**: The `countryCode` must be in the format `+XXX` where X are digits (1-3 digits maximum). For example: `+1`, `+507`, `+52`.
-- **Phone Number**: Spaces in phone numbers are automatically removed during processing.
-- **OTP Security**: The OTP is encrypted using bcrypt before storage for security.
-- **Default Gateway**: Phone validations default to WhatsApp delivery method based on your project flow configuration.
-- **Automatic Linking**: When created through the app-registration endpoint, the phone validation is automatically linked to the user's app registration record.
-- **Credit Charging**: This endpoint automatically charges credits from your SmartEnroll plan.
-- **App Registration Required**: This endpoint requires an active app registration session. You must use the token returned from creating an App Registration.
+- **国番号の形式**: `countryCode` は `+XXX` 形式で指定します。X は数字です（1～3 桁）。例: `+1`、`+507`、`+52`。
+- **電話番号**: 電話番号のスペースは、処理時に自動的に削除されます。
+- **OTP のセキュリティ**: 安全のため、OTP は保存前に bcrypt で暗号化されます。
+- **デフォルトのゲートウェイ**: プロジェクトフローの設定に基づき、電話検証のデフォルトの送信方法は WhatsApp です。
+- **自動的な紐づけ**: app-registration エンドポイントで作成した電話検証は、ユーザーのアプリ登録レコードに自動的に紐づけられます。
+- **クレジットの消費**: このエンドポイントは SmartEnroll プランから自動的にクレジットを消費します。
+- **アプリ登録が必要**: このエンドポイントには有効なアプリ登録セッションが必要です。アプリ登録の作成時に返されたトークンを使用してください。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/phone-validations/app-registration
 ```
 
-- Body params: `project`, `validationMethod`, `phone`, `countryCode`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`, `ipAddress`
+- 本文パラメータ: `project`、`validationMethod`、`phone`、`countryCode`、`type`、`expiresAt`、`redirectUrl`、`webhookUrl`、`identityUrl`、`requires2FA`、`ipAddress`

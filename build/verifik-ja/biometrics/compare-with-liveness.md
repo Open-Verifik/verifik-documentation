@@ -1,13 +1,16 @@
-# Compare with Liveness (Sequential)
+# ライブネス付き比較（順次）
 
-> 1:1 comparison plus liveness detection with thresholds
+> しきい値付きの 1:1 比較とライブネス検出
 > Canonical docs: https://docs.verifik.co/verifik-ja/biometrics/compare-with-liveness/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/face-recognition/compare-with-liveness`
 
-Performs comparison first and, if the comparison meets compare_min_score (or if not provided), proceeds to liveness on the probe with liveness_min_score.
+最初に 1:1 の顔比較を実行し、compare_min_score を満たした場合（または省略した場合）、続けてプローブ画像のパッシブライブネス検出を実行します。ギャラリーは HTTPS URL に対応しています。
+
+- 比較 → ライブネスの順次実行
+- ギャラリーには Base64 または HTTPS URL を指定できます
 
 ### Headers
 
@@ -20,11 +23,11 @@ Performs comparison first and, if the comparison meets compare_min_score (or if 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `probe` | `string` | Yes | — | Base64 image string for the live capture. Example: `<base64>`. |
-| `gallery` | `string[]` | Yes | — | Array of base64 image strings to compare against. URLs are supported and will be fetched and converted internally. |
-| `searchmode` | `string` | Yes | — | One of FAST or ACCURATE. |
-| `livenessminscore` | `number` | No | `0.6` | Liveness threshold; default 0.6 if not provided. |
-| `compareminscore` | `number` | No | `0.85` | Optional comparison threshold (0.67–0.95). Hosted SmartEnroll default is 0.85. |
+| `probe` | `string` | Yes | — | ライブキャプチャの base64 画像文字列。 Example: `<base64>`. |
+| `gallery` | `string[]` | Yes | — | base64 画像文字列または `https` URL の配列（内部で取得・変換されます）。 |
+| `search_mode` | `string` | Yes | — | 比較エンジンのモード（`FAST` または `ACCURATE`）。 Values: `FAST`, `ACCURATE`. |
+| `liveness_min_score` | `number` | No | `0.6` | パッシブライブネスのしきい値。 Example: `0.6`. |
+| `compare_min_score` | `number` | No | — | 任意の比較しきい値（`0.67`～`0.95`）。ホスト型 SmartEnroll のデフォルトは `0.85` です。 |
 
 ### Example Request Body
 
@@ -42,7 +45,9 @@ Performs comparison first and, if the comparison meets compare_min_score (or if 
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+比較とライブネスを合わせた結果。
 
 ```json
 {
@@ -64,25 +69,7 @@ Performs comparison first and, if the comparison meets compare_min_score (or if 
 }
 ```
 
-#### 401/403
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-#### 401/403 (2)
-
-```json
-{
-  "message": "token_expired",
-  "code": "FORBIDDEN"
-}
-```
-
-#### 409
+#### 409 MissingParameter
 
 ```json
 {
@@ -91,7 +78,7 @@ Performs comparison first and, if the comparison meets compare_min_score (or if 
 }
 ```
 
-#### 412
+#### 412 Base64 Required
 
 ```json
 {
@@ -100,34 +87,28 @@ Performs comparison first and, if the comparison meets compare_min_score (or if 
 }
 ```
 
-### Image requirements
+#### 401 Unauthorized
 
-This endpoint runs a liveness check as well as a comparison, so the stricter liveness capture rules apply to the live frame: a single fully visible face, a face box of at least `224x224` pixels, at least 25 pixels of border padding, at least 80 pixels between the pupils, and no more than ±30 degrees of pitch or yaw.
+```json
+{
+  "message": "Authentication required",
+  "code": "UNAUTHORIZED"
+}
+```
 
-See [Face Image Requirements](/biometrics/face-image-requirements) for the full rules, the rejection reason codes and the threshold reference.
+## 注意事項
 
-### Face-match thresholds
-
-| Context | Typical / allowed values |
-| --- | --- |
-| Hosted SmartEnroll / project flow default | **`0.85`** |
-| Direct API (`compare_min_score`) | **`0.67`–`0.95`** |
-
-Printed document faces vs live selfies often score lower than live-vs-live. Values near the API minimum (`0.67`) can be appropriate for printed-CC galleries after you validate false-accept risk. Server-side `cropFace` is **not supported** on this endpoint (ignored if sent); send face-focused images.
-
-### Notes
-
-- Comparison is executed first. Only if `compare_min_score` is not provided or met, liveness is executed on `probe`.
-- `liveness_min_score` defaults to 0.6 if not provided.
-- Gallery supports `https` URLs and will be downloaded and converted to base64 internally.
-- There is **no** `GET /v2/face-verifications/:id`. For SmartEnroll history, populate `compareFaceVerification` on the app registration (records TTL ~**90 days** in production).
+- 最初に比較が実行され、`compare_min_score` を満たした場合または省略した場合に、`probe` に対してライブネスが実行されます。
+- `gallery` は `https` URL に対応し、内部でダウンロード・変換します。
+- 撮影のガイドラインは[顔画像の要件](/verifik-ja/biometrics/face-image-requirements)をご覧ください。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/face-recognition/compare-with-liveness
 ```
 
-- Body params: `probe`, `gallery`, `searchmode`, `livenessminscore`, `compareminscore`
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必須の本文: `probe`、`gallery`、`search_mode`。任意: `liveness_min_score`（デフォルト `0.6`）、`compare_min_score`（`0.67`～`0.95`）。

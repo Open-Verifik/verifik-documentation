@@ -124,4 +124,4 @@ Verifik は **RUES**（*Registro Único Empresarial y Social*）から、**`NIT`
 GET https://api.verifik.co/v3/co/rues
 ```
 
-- Query params: `documentType`, `documentNumber`, `category`
+- クエリパラメータ: `documentType`、`documentNumber`、`category`

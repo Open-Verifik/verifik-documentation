@@ -134,11 +134,11 @@ Leia primeiro face_count. Cada item de faces tem score e bbox. imageDimensions �
 
 | Cenário | Parâmetros | Resultado |
 | :--- | :--- | :--- |
-| Registro na fonte | `image` only | 200 com face_count, faces, imageDimensions e engine. |
-| Valor obrigatório ausente | Omit `image` | 409 MissingParameter. |
+| Registro na fonte | Somente `image` | 200 com face_count, faces, imageDimensions e engine. |
+| Valor obrigatório ausente | Omita `image` | 409 MissingParameter. |
 | Valor desconhecido | `min_score: 0.8`, `search_mode: "ACCURATE"` | 200 com a pontuação e o modo enviados. |
 
-401 when the bearer token is missing or rejected.
+401 quando o token Bearer está ausente ou é rejeitado.
 
 Referência Markdown em texto simples
 

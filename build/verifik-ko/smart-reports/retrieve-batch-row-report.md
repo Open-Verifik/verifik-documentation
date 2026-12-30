@@ -20,7 +20,7 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | SmartBatch ObjectId. |
+| `id` | `string` | Yes | — | SmartBatch의 ObjectId. |
 | `rowIndex` | `string` | Yes | — | 배치 내부 행의 0 기반 인덱스. |
 
 ### Query Parameters
@@ -174,5 +174,5 @@
 GET https://api.verifik.co/v2/smart-batches/{id}/rows/{rowIndex}/report
 ```
 
-- Path params: `id`, `rowIndex`
-- Query params: `score`, `scoreProfile`
+- 경로 매개변수: `id`, `rowIndex`
+- 쿼리 매개변수: `score`, `scoreProfile`

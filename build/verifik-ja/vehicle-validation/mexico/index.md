@@ -1,13 +1,13 @@
-# Mexico Vehicle by Plate
+# メキシコ
 
-> Verify Mexican vehicle information using license plate
+> ナンバープレートでメキシコの車両情報を検証します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/mexico/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/mx/vehiculo/placa`
 
-The Vehicle Information service provides detailed information about a vehicle in Mexico based on its license plate number. This service specifically returns information about a vehicle's make, model, year, VIN, and other related details.
+車両情報サービスは、ナンバープレートに基づいてメキシコの車両に関する詳細情報を提供します。本サービスでは、メーカー、モデル、年式、VIN などの情報を取得できます。GET リクエストの plate クエリパラメーターでナンバープレートを送信すると、該当する場合は登録関連のフィールドを含むレスポンスが返されます。
 
 ### Headers
 
@@ -20,7 +20,7 @@ The Vehicle Information service provides detailed information about a vehicle in
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `plate` | `String` | Yes | — | Vehicle license plate to consult. Example: `ABC1234`. |
+| `plate` | `String` | Yes | — | 照会する車両のナンバープレート。 Example: `ABC1234`. |
 
 ### Example Query
 
@@ -65,13 +65,13 @@ The Vehicle Information service provides detailed information about a vehicle in
 }
 ```
 
-## Use Cases
+## ユースケース
 
-- **Insurance Verification**: Verify vehicle details for insurance purposes
-- **Car Dealerships**: Validate vehicle information before purchase
-- **Fleet Management**: Track company vehicle information
-- **Law Enforcement**: Verify vehicle registration and ownership
-- **Due Diligence**: Verify vehicle information for transactions
+- **保険の検証**: 保険目的で車両詳細を検証します。
+- **自動車販売店**: 購入前に車両情報を検証します。
+- **フリート管理**: 会社の車両情報を追跡します。
+- **法執行機関**: 車両登録および所有権を検証します。
+- **デューデリジェンス**: 取引のための車両情報を検証します。
 
 プレーンテキスト Markdown リファレンス
 
@@ -81,4 +81,4 @@ The Vehicle Information service provides detailed information about a vehicle in
 GET https://api.verifik.co/v2/mx/vehiculo/placa
 ```
 
-- Query params: `plate`
+- クエリパラメータ: `plate`

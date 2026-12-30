@@ -1,6 +1,7 @@
 ---
 id: core
 title: 核心 SDK (@verifik/access)
+sidebar_label: "核心 SDK (@verifik/access)"
 description: 零依赖 TypeScript 客户端，支持 SmartAccess OIDC + PKCE、离线 ES256 JWKS、WebAuthn 通行密钥、5 种方式阶跃认证、自助会话管理与 TOTP MFA
 slug: /access/sdks/core
 ---

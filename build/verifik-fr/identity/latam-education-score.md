@@ -113,7 +113,7 @@ Le **score d'éducation** réunit diplômes et licences professionnelles en un s
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - `country` est obligatoire.
 - Le 409 utilise `validationError`, pas `MissingParameter`.
@@ -129,10 +129,10 @@ Le **score d'éducation** réunit diplômes et licences professionnelles en un s
 | Scénario | Paramètres | Résultat |
 | :--- | :--- | :--- |
 | Enregistrement à la source | `country: "CO"`, `documentNumber: "80123456"` | 200 avec educationScore et niveau. |
-| Valeur obligatoire absente | Omit `country` | 409 `{ validationError }` si country ou l'identité manque. |
+| Valeur obligatoire absente | Omettez `country` | 409 `{ validationError }` si country ou l'identité manque. |
 | Valeur inconnue | `country: "US"`, `documentNumber: "1"` | 409 si le code pays n'est pas pris en charge. |
 
-401 when the bearer token is missing or rejected.
+401 lorsque le jeton Bearer est absent ou refusé.
 
 Référence Markdown en texte brut
 
@@ -142,4 +142,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/score/education
 ```
 
-- Query params: `country`, `documentNumber`, `licenseNumber`, `fullName`
+- Paramètres de requête : `country`, `documentNumber`, `licenseNumber`, `fullName`

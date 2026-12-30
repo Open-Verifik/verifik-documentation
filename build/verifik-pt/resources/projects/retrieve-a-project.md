@@ -1,13 +1,13 @@
-# Get Project
+# Obter projeto
 
-> Retrieve a specific project by ID
+> Obtenha um projeto específico pelo ID
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/projects/retrieve-a-project/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v3/projects/{id}`
 
-Retrieve detailed information about a specific project by its ID.
+Obtenha informações detalhadas de um projeto específico pelo seu ID.
 
 ### Headers
 
@@ -20,7 +20,7 @@ Retrieve detailed information about a specific project by its ID.
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the project |
+| `id` | `string` | Yes | — | Identificador único do projeto |
 
 ### Example Path Parameters
 
@@ -188,14 +188,14 @@ Retrieve detailed information about a specific project by its ID.
 }
 ```
 
-### Notes
+### Notas
 
-- **Project Flows**: The `projectFlows` array contains all associated flows for the project. For personal targets, you'll typically see one onboarding flow.
-- **Demo Mode**: When `demoMode` is true, the project is configured for testing purposes and may have different behavior in production. The `demoOTP` field is encrypted or null if not in demo mode.
-- **Status Values**: Project status can be `draft`, `active`, or `paused`.
-- **Configuration Steps**: `currentStep` and `lastStep` indicate the project's configuration progress (0-6 steps).
-- **Branding**: Complete branding configuration including colors, logos, and images for customizing the verification UI.
-- **Data Protection**: Full data protection officer (DPO) information is included for compliance requirements.
+- **Fluxos de projeto**: o array `projectFlows` contém todos os fluxos associados ao projeto. Em projetos com target pessoal, normalmente há um fluxo de onboarding.
+- **Modo de demonstração**: quando `demoMode` é true, o projeto está configurado para fins de teste e pode se comportar de forma diferente em produção. O campo `demoOTP` é criptografado, ou null se não estiver em modo de demonstração.
+- **Valores de status**: o status do projeto pode ser `draft`, `active` ou `paused`.
+- **Etapas de configuração**: `currentStep` e `lastStep` indicam o progresso da configuração do projeto (etapas 0 a 6).
+- **Identidade visual**: configuração completa da marca, incluindo cores, logotipos e imagens para personalizar a interface de verificação.
+- **Proteção de dados**: as informações completas do encarregado de proteção de dados (DPO) são incluídas para atender aos requisitos de conformidade.
 
 Referência Markdown em texto simples
 
@@ -205,4 +205,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v3/projects/{id}
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`

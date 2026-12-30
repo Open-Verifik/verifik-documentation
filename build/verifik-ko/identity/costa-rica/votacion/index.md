@@ -96,7 +96,7 @@ Verifik는 **TSE Donde Votar** 선거 등록부에서 **CCCR**(코스타리카 c
 - **선택 필드** — 소스에 포함된 경우 `latitude`, `longitude`
 - Verifik **서명** 응답
 
-### Notes
+### 참고 사항
 
 - **`documentType`**는 **`CCCR`**이어야 하며, **`documentNumber`**는 **9~13**자리 숫자여야 합니다.
 - **프로덕션 예시 ID:** `401310036`, `401310030`, `401310039`, `402330708`, `114070037`.
@@ -112,4 +112,4 @@ Verifik는 **TSE Donde Votar** 선거 등록부에서 **CCCR**(코스타리카 c
 GET https://api.verifik.co/v2/cr/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`

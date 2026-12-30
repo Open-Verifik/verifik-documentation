@@ -128,4 +128,4 @@ Smart-Agent 프록시(https://ai.verifik.co)도 동일한 /v2/... 경로를 제�
 GET https://api.verifik.co/v2/smart-report-templates
 ```
 
-- Query params: `batchConfiguration`, `type`, `country`, `category`, `tier`, `isActive`, `search`, `page`, `limit`, `sort`
+- 쿼리 매개변수: `batchConfiguration`, `type`, `country`, `category`, `tier`, `isActive`, `search`, `page`, `limit`, `sort`

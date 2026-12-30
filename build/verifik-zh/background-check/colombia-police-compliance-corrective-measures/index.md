@@ -118,4 +118,4 @@
 GET https://api.verifik.co/v2/co/policia/rnmc
 ```
 
-- Query params: `documentType`, `documentNumber`, `date`
+- 查询参数：`documentType`、`documentNumber`、`date`

@@ -1,68 +1,68 @@
 ---
 id: business-verification
-title: Business Verification API Guide | KYB & Company Verification
-sidebar_label: Business Verification
-description: Learn how to verify companies using Verifik's Business Verification API. Validate business registrations, tax information, legal status and KYB data through one integration.
+title: "企业核验 API 指南 | KYB 与公司核验"
+sidebar_label: "企业核验"
+description: "了解如何使用 Verifik 的企业核验 API 核验公司。通过一次集成即可验证企业注册、税务信息、法律状态和 KYB 数据。"
 slug: /business-validation/kyb-business-verification-guide
 ---
 
-# Business Verification API Guide
+# 企业核验 API 指南
 
-**Streamline KYB processes with instant, authoritative business intelligence.**
+**借助即时、权威的企业信息简化 KYB 流程。**
 
-Business registrations, also known as taxpayer registrations, tax identification numbers, and other terms, are the primary legal identifiers for companies in Latin America and Europe. These records provide information such as the company name, address, type of entity, registration date, and other relevant details.
+企业注册，也称纳税人登记、税务识别号等，是拉丁美洲和欧洲公司的主要法定标识。这些记录提供公司名称、地址、实体类型、注册日期及其他相关信息。
 
-With Verifik, you can check and validate business records in seconds through automated analysis, access to official sources (depending on the country) and anti-fraud technology designed for KYB processes.
+借助 Verifik，您可以通过自动化分析、访问官方来源（视国家而定）以及专为 KYB 流程设计的反欺诈技术，在数秒内查询和验证企业记录。
 
-In the digital age, this data is essential for:
+在数字时代，这些数据对以下方面至关重要：
 
-- Business verification
-- Digital registration
-- Fraud prevention
-- Regulatory compliance
-- Electronic signatures and contracts
-- Access to financial services, insurance, education, telecommunications, and more
+- 企业核验
+- 数字化注册
+- 欺诈防范
+- 法规合规
+- 电子签名与合同
+- 获取金融服务、保险、教育、电信等
 
-## Comprehensive Business Intelligence
+## 全面的企业信息
 
-A business registration number is more than an identifier; it unlocks a company's complete legal profile. By querying a business identifier, Verifik provides access to critical data points, including:
+企业注册号不仅仅是一个标识，它还能打开公司完整的法律档案。通过查询企业标识，Verifik 可提供以下关键数据：
 
-- **Legal Entity Verification:** Confirm company name, registration date, legal status, and entity type.
-- **Tax & Compliance Status:** Validate tax identification numbers, active registrations, and regulatory standing.
-- **Corporate Structure:** Access information about business type, capital structure, and authorized activities.
-- **Administrative Data:** Verify registered addresses, contact information, and administrative status.
+- **法律实体核验：** 确认公司名称、注册日期、法律状态和实体类型。
+- **税务与合规状态：** 验证税务识别号、有效登记和监管状态。
+- **公司结构：** 获取企业类型、资本结构和获准经营活动的信息。
+- **行政数据：** 核实注册地址、联系方式和行政状态。
 
-*Note: Data availability varies by country and specific registry regulations.*
+*注意：数据可用性因国家和具体登记机构的规定而异。*
 
-## Global Coverage & Regional Terminology
+## 全球覆盖与地区术语
 
-A business registration is an official identifier issued by government authorities to validate legal entities and, in some countries, individual taxpayers. In Latin America and Europe, these registrations represent the primary mechanism for officially identifying, consulting, and verifying companies.
+企业注册是由政府机构签发的官方标识，用于确认法律实体，在某些国家还包括个人纳税人。在拉丁美洲和欧洲，这些注册是正式识别、查询和核验公司的主要机制。
 
-Although each country uses different names and formats—such as RUC, NIT, CUIT, CNPJ, CIF, or EIN—they all serve the same function: to certify the legal and tax existence of an entity before public and private bodies.
+尽管各国使用不同的名称和格式，例如 RUC、NIT、CUIT、CNPJ、CIF 或 EIN，但它们的作用相同：向公共和私营机构证明实体在法律和税务上的存在。
 
-Verifik standardizes these regional differences, handling local formats, historical variations, and jurisdiction-specific structures to facilitate KYB processes, compliance, and international business validation.
+Verifik 对这些地区差异进行标准化，处理本地格式、历史变体和各司法辖区特有的结构，从而便利 KYB 流程、合规以及国际企业验证。
 
-## Regional Business Identifier Guide
+## 各地区企业标识符指南
 
-Different countries use different terms and formats for business identification. Verifik unifies these under one search parameter:
+不同国家使用不同的企业标识术语和格式。Verifik 将其统一为一个搜索参数：
 
-**Identifiers by country:**
-- **RUC** (Registro Único de Contribuyente): Panama, Paraguay, Peru
-- **CUIT** (Clave Única de Identificación Tributaria): Argentina
-- **NIT** (Número de Identificación Tributaria): Bolivia, Colombia
-- **CNPJ** (Cadastro Nacional de Pessoas Jurídicas): Brazil
-- **RUT** (Rol Único Tributario): Chile
-- **NITE** (Número de Identificación Tributaria Especial): Costa Rica
-- **FME** (Folio Mercantil Electrónico): Mexico
-- **NIF** (Número de Identificación Fiscal): Spain
+**各国标识：**
+- **RUC**（Registro Único de Contribuyente）：巴拿马、巴拉圭、秘鲁
+- **CUIT**（Clave Única de Identificación Tributaria）：阿根廷
+- **NIT**（Número de Identificación Tributaria）：玻利维亚、哥伦比亚
+- **CNPJ**（Cadastro Nacional de Pessoas Jurídicas）：巴西
+- **RUT**（Rol Único Tributario）：智利
+- **NITE**（Número de Identificación Tributaria Especial）：哥斯达黎加
+- **FME**（Folio Mercantil Electrónico）：墨西哥
+- **NIF**（Número de Identificación Fiscal）：西班牙
 
-<img src="/img/regional-business-identifier-guide.png" alt="Complete guide to regional business identifiers: RUC (Panama, Paraguay, Peru), CUIT (Argentina), NIT (Bolivia, Colombia), CNPJ (Brazil), RUT (Chile), NITE (Costa Rica), FME (Mexico), NIF (Spain)" loading="lazy" style={{borderRadius: '16px', overflow: 'hidden', boxShadow: 'none', border: 'none'}} />
+<img src="/img/regional-business-identifier-guide.png" alt="地区企业标识完整指南：RUC（巴拿马、巴拉圭、秘鲁）、CUIT（阿根廷）、NIT（玻利维亚、哥伦比亚）、CNPJ（巴西）、RUT（智利）、NITE（哥斯达黎加）、FME（墨西哥）、NIF（西班牙）" loading="lazy" style={{borderRadius: '16px', overflow: 'hidden', boxShadow: 'none', border: 'none'}} />
 
-## Which Business Records can be validated with Verifik?
+## Verifik 可以验证哪些企业记录？
 
-Verifik facilitates the verification of official identity documents from 13 countries, including Argentina, Bolivia, Brazil, Canada, Chile, Colombia, Costa Rica, Mexico, Panama, Paraguay, Peru, Spain, and the United States.
+Verifik 支持核验来自 13 个国家的官方身份证件，包括阿根廷、玻利维亚、巴西、加拿大、智利、哥伦比亚、哥斯达黎加、墨西哥、巴拿马、巴拉圭、秘鲁、西班牙和美国。
 
-## How We Do It
+## 我们如何实现
 
 <div style={{
   border: '1px solid #e0e0e0',
@@ -166,7 +166,7 @@ Verifik facilitates the verification of official identity documents from 13 coun
   </div>
 </div>
 
-## Benefits
+## 优势
 
 <div style={{
   border: '1px solid #e0e0e0',
@@ -275,7 +275,7 @@ Verifik facilitates the verification of official identity documents from 13 coun
   </div>
 </div>
 
-## Use Cases
+## 使用场景
 
 <div style={{
   border: '1px solid #e0e0e0',
@@ -442,22 +442,22 @@ Verifik facilitates the verification of official identity documents from 13 coun
   </div>
 </div>
 
-## Benefits for your company
+## 为您的企业带来的好处
 
-- Reduction of business fraud
-- Verified and reliable queries
-- Regulatory compliance
-- Automatic validation
-- Faster processes
-- Operational and legal security
-- Integration with internal systems
-- Ideal for high-volume queries
+- 减少企业欺诈
+- 经过核实的可靠查询
+- 法规合规
+- 自动验证
+- 更快的流程
+- 运营与法律保障
+- 与内部系统集成
+- 非常适合高容量查询
 
-## Check and validate business registrations with Verifik
+## 使用 Verifik 查询和验证企业注册
 
-Accelerate your processes, reduce risks, and make safer decisions with reliable data.
+借助可靠数据加速流程、降低风险，并做出更稳妥的决策。
 
-👉 [**Schedule a Demo**](https://verifik.co/agendar-sesion/)
+👉 [**预约演示**](https://verifik.co/agendar-sesion/)
 
 import ServiceStructuredData from "@site/src/components/ServiceStructuredData";
 

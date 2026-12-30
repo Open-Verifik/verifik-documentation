@@ -146,5 +146,5 @@ Smart-Agent プロキシ（https://ai.verifik.co）も同じ /v2/... パスを�
 GET https://api.verifik.co/v2/smart-report-templates/simulated-responses/{code}
 ```
 
-- Path params: `code`
-- Query params: `availability`, `listSize`
+- パスパラメータ: `code`
+- クエリパラメータ: `availability`、`listSize`

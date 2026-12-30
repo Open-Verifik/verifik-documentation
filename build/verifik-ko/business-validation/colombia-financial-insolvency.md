@@ -133,10 +133,10 @@
 | 시나리오 | 파라미터 | 결과 |
 | :--- | :--- | :--- |
 | 원천에 기록 있음 | `documentNumber: "860000001"` | 일치하면 inConcordatoOrLiquidation가 true인 200. |
-| 필수 값 누락 | Omit number and name | 검색 값이 없으면 409. |
+| 필수 값 누락 | 번호와 이름을 생략합니다 | 검색 값이 없으면 409. |
 | 알 수 없는 값 | `documentNumber: "800000111"` | inConcordatoOrLiquidation가 false인 200. 단순 미검출은 404가 아닙니다. |
 
-401 when the bearer token is missing or rejected.
+Bearer 토큰이 없거나 거부되면 401을 반환합니다.
 
 일반 텍스트 Markdown 레퍼런스
 
@@ -146,4 +146,4 @@
 GET https://api.verifik.co/v2/co/superfinanciera/concordatos
 ```
 
-- Query params: `documentNumber`, `businessName`, `documentType`
+- 쿼리 매개변수: `documentNumber`, `businessName`, `documentType`

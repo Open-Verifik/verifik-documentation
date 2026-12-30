@@ -1,13 +1,13 @@
-# SOAT and RTM Validation in RUNT
+# Validation SOAT et RTM dans le RUNT
 
-> Verify the status of mandatory insurance (SOAT) and technical review (RTM) for vehicles in Colombia. Real-time API for traffic compliance.
+> Vérifiez le statut de l'assurance obligatoire (SOAT) et du contrôle technique (RTM) des véhicules en Colombie. API en temps réel pour la conformité routière.
 > Canonical docs: https://docs.verifik.co/verifik-fr/vehicle-validation/colombia/runt-vehicle-soat-rtm/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/runt/vehiculo`
 
-Verify the status of mandatory insurance (SOAT) and technical review (RTM) for vehicles in Colombia. Real-time API for traffic compliance.
+Vérifiez le statut de l'assurance obligatoire (SOAT) et du contrôle technique (RTM) des véhicules en Colombie. API en temps réel pour la conformité routière.
 
 ### Headers
 
@@ -20,9 +20,9 @@ Verify the status of mandatory insurance (SOAT) and technical review (RTM) for v
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | Yes | — | Document type. Allowed values are: CC, CE, PA, RC, NIT. |
-| `documentNumber` | `string` | Yes | — | Document number of the owner of the vehicle, without spaces or periods. Example: `123456789`. |
-| `plate` | `string` | Yes | — | Vehicle plate to consult. Example: `ABC123`. |
+| `documentType` | `string` | Yes | — | Type de document. Valeurs autorisées : CC, CE, PA, RC, NIT. |
+| `documentNumber` | `string` | Yes | — | Numéro du document du propriétaire du véhicule, sans espaces ni points. Example: `123456789`. |
+| `plate` | `string` | Yes | — | Plaque du véhicule à consulter. Example: `ABC123`. |
 
 ### Example Query
 
@@ -102,49 +102,49 @@ Verify the status of mandatory insurance (SOAT) and technical review (RTM) for v
 }
 ```
 
-Verifik’s SOAT and RTM Validation API provides real-time access to the status of mandatory documents for vehicles registered in Colombia: the Mandatory Traffic Accident Insurance (SOAT) and the Mechanical Technical Review (RTM).
+L'API de validation SOAT et RTM de Verifik donne accès en temps réel au statut des documents obligatoires des véhicules immatriculés en Colombie : l'assurance obligatoire contre les accidents de la circulation (SOAT) et le contrôle technico-mécanique (RTM).
 
-This service is critical for ensuring that vehicles comply with Colombian traffic regulations, helping to prevent fines and legal issues.
+Ce service est essentiel pour s'assurer que les véhicules respectent la réglementation routière colombienne et contribue à éviter les amendes et les problèmes juridiques.
 
-## What information does the API return?
+## Quelles informations l'API renvoie-t-elle ?
 
-When a query is made using the license plate and owner's document, the API returns:
+Lors d'une consultation avec la plaque et le document du propriétaire, l'API renvoie :
 
--   **SOAT Status**: Validity, policy number, insurer, issuance and expiration dates.
--   **RTM Status**: Validity, certificate number, diagnostic center, issuance and expiration dates.
--   **Vehicle Details**: Make, line, model, color, and registration status.
--   **Owner Verification**: Confirmation of the document number associated with the vehicle.
+-   **Statut du SOAT** : validité, numéro de police, assureur, dates d'émission et d'expiration.
+-   **Statut du RTM** : validité, numéro de certificat, centre de diagnostic, dates d'émission et d'expiration.
+-   **Détails du véhicule** : marque, ligne, modèle, couleur et statut d'immatriculation.
+-   **Vérification du propriétaire** : confirmation du numéro du document associé au véhicule.
 
-## Business Use Cases
+## Cas d'usage pour les entreprises
 
-The RUNT SOAT and RTM query API is widely used for:
+L'API de consultation SOAT et RTM du RUNT est largement utilisée par :
 
--   **Insurance Companies**: To verify current coverage before issuing new policies or processing claims.
--   **Fleet Management**: To automatically monitor expiration dates and schedule renewals.
--   **Ride-Hailing Apps**: To ensure that drivers' vehicles are legally compliant to operate.
--   **Traffic Authorities**: To automate compliance checks and enforcement.
+-   **Compagnies d'assurance** : pour vérifier la couverture en cours avant d'émettre de nouvelles polices ou de traiter des sinistres.
+-   **Gestion de flotte** : pour surveiller automatiquement les dates d'expiration et planifier les renouvellements.
+-   **Applications de VTC** : pour s'assurer que les véhicules des chauffeurs sont en règle pour circuler.
+-   **Autorités routières** : pour automatiser les contrôles de conformité et leur application.
 
-## Compliance & Data Quality
+## Conformité et qualité des données
 
-### Compliance, availability, and accuracy
+### Conformité, disponibilité et exactitude
 
-The API connects directly to official sources such as RUNT, ensuring:
+L'API se connecte directement à des sources officielles telles que le RUNT, ce qui garantit :
 
--   Verified and up-to-date information.
--   High availability and optimal response times.
--   Regulatory compliance with traffic laws.
+-   Des informations vérifiées et à jour.
+-   Haute disponibilité et temps de réponse optimaux.
+-   Conformité réglementaire avec le code de la route.
 
-### Additional technical information
+### Informations techniques complémentaires
 
--   **Method**: GET
--   **Response format**: JSON
--   **Update frequency**: Real-time
--   **Official source**: RUNT Colombia
--   **Coverage**: Nationwide
+-   **Méthode** : GET
+-   **Format de réponse** : JSON
+-   **Fréquence de mise à jour** : temps réel
+-   **Source officielle** : RUNT Colombie
+-   **Couverture** : nationale
 
-## About Verifik
+## À propos de Verifik
 
-Verifik is an identity verification and compliance platform that connects companies with official data sources across Latin America.
+Verifik est une plateforme de vérification d'identité et de conformité qui connecte les entreprises aux sources officielles de données en Amérique latine.
 
 Référence Markdown en texte brut
 
@@ -154,4 +154,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/runt/vehiculo
 ```
 
-- Query params: `documentType`, `documentNumber`, `plate`
+- Paramètres de requête : `documentType`, `documentNumber`, `plate`

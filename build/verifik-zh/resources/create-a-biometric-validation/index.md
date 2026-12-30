@@ -1,13 +1,16 @@
-# Create a Biometric Validation
+# 创建生物识别验证
 
-> Create a new biometric validation request
+> 通过 POST /v2/biometric-validations 创建新的生物识别验证请求。
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/create-a-biometric-validation/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/biometric-validations`
 
-A Biometric Validation is an instance within Verifik's system that allows you to process and validate user identities through facial recognition and liveness detection. This process ensures the authenticity of users by verifying their unique biometric characteristics through advanced security technology.
+创建生物识别验证会话，在验证、登录、onboarding 或一次性链接流程中，通过人脸识别和被动活体检测核验用户身份。
+
+- 支持 SmartAccess 与 SmartEnroll
+- 可选的邮件链接与 Webhook
 
 ### Headers
 
@@ -20,17 +23,18 @@ A Biometric Validation is an instance within Verifik's system that allows you to
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `project` | `String` | Yes | — | The unique identifier for the project where this biometric validation will be used. Example: `project_123456789`. |
-| `projectFlow` | `String` | Yes | — | The unique identifier for the project flow configuration. Example: `flow_123456789`. |
-| `identifier` | `String` | Yes | — | A unique identifier for the user or session (e.g., email, phone, or custom ID). Example: `user@example.com`. |
-| `type` | `String` | Yes | — | Type of validation: validation, login, onboarding, or oneTimeLink. |
-| `expiresAt` | `String` | No | — | Optional expiration date for the validation session. Example: `2024-01-15T11:30:00Z`. |
-| `redirectUrl` | `String` | No | — | Optional URL for redirect after validation. Example: `https://example.com/success`. |
-| `webhookUrl` | `String` | No | — | Optional webhook URL for validation notifications. Example: `https://example.com/webhook`. |
-| `requires2FA` | `Boolean` | No | — | Optional flag indicating if two-factor authentication is required. Example: `false`. |
-| `ipAddress` | `String` | No | — | Optional IP address of the user. Example: `192.168.1.1`. |
-| `sendViaEmail` | `Boolean` | No | — | Optional flag to send validation link via email. Example: `true`. |
-| `email` | `String` | No | — | Email address to send validation link to (required if sendViaEmail is true). Example: `user@example.com`. |
+| `project` | `string` | Yes | — | 将运行此生物识别验证的项目的唯一 ObjectId。 Example: `project_123456789`. |
+| `projectFlow` | `string` | Yes | — | 项目流程配置的唯一 ObjectId。 Example: `flow_123456789`. |
+| `identifier` | `string` | Yes | — | 用户或会话的唯一标识符（邮箱、电话或自定义用户 ID）。 Example: `user@example.com`. |
+| `type` | `string` | Yes | — | 验证流程类型（`validation`、`login`、`onboarding` 或 `oneTimeLink`）。 Values: `validation`, `login`, `onboarding`, `oneTimeLink`. |
+| `expiresAt` | `string` | No | — | 验证会话的 ISO-8601 过期时间戳（可选）。 Example: `2026-12-15T11:30:00Z`. |
+| `redirectUrl` | `string` | No | — | 完成后的重定向 URL（可选）。 Example: `https://example.com/success`. |
+| `webhookUrl` | `string` | No | — | 用于接收完成通知的 Webhook URL（可选）。 Example: `https://example.com/webhook`. |
+| `requires2FA` | `boolean` | No | `false` | 是否需要双因素身份验证。 |
+| `ipAddress` | `string` | No | — | 最终用户的客户端 IP 地址（可选）。 Example: `192.168.1.1`. |
+| `sendViaEmail` | `boolean` | No | `false` | 是否通过邮件发送验证链接的标志（可选）。 |
+| `email` | `string` | Conditional | — | 收件人邮箱地址（当 `sendViaEmail` 为 `true` 时必填）。 Example: `user@example.com`. |
+| `language` | `string` | No | `en` | 邮件模板的语言（`en` 或 `es`）。 Values: `en`, `es`. |
 
 ### Example Request Body
 
@@ -40,7 +44,7 @@ A Biometric Validation is an instance within Verifik's system that allows you to
   "projectFlow": "flow_123456789",
   "identifier": "user@example.com",
   "type": "validation",
-  "expiresAt": "2024-01-15T11:30:00Z",
+  "expiresAt": "2026-12-15T11:30:00Z",
   "redirectUrl": "https://example.com/success",
   "webhookUrl": "https://example.com/webhook",
   "requires2FA": false,
@@ -53,7 +57,9 @@ A Biometric Validation is an instance within Verifik's system that allows you to
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+已创建生物识别验证会话。
 
 ```json
 {
@@ -66,7 +72,7 @@ A Biometric Validation is an instance within Verifik's system that allows you to
     "status": "new",
     "identifier": "user@example.com",
     "type": "validation",
-    "expiresAt": "2024-01-15T11:30:00Z",
+    "expiresAt": "2026-12-15T11:30:00Z",
     "redirectUrl": "https://example.com/success",
     "webhookUrl": "https://example.com/webhook",
     "requires2FA": false,
@@ -74,34 +80,37 @@ A Biometric Validation is an instance within Verifik's system that allows you to
     "sendViaEmail": true,
     "email": "user@example.com",
     "language": "en",
-    "createdAt": "2024-01-15T10:30:00Z",
-    "updatedAt": "2024-01-15T10:30:00Z"
+    "createdAt": "2026-12-09T10:30:00Z",
+    "updatedAt": "2026-12-09T10:30:00Z"
   }
 }
 ```
 
-#### 400
+#### 409 MissingParameter
+
+缺少必填参数或参数无效。
 
 ```json
 {
-  "success": false,
-  "error": "Invalid project flow",
-  "code": "INVALID_PROJECT_FLOW"
+  "code": "MissingParameter",
+  "message": "\"project\" is required"
 }
 ```
 
-### `type` Values
+## `type` 取值
 
-- `validation` - General biometric identity validation.
-- `login` - Biometric verification during user authentication.
-- `onboarding` - Biometric verification during user registration.
+- `validation` — 常规生物识别身份验证。
+- `login` — 用户身份验证时的生物识别验证。
+- `onboarding` — 用户注册时的生物识别验证。
+- `oneTimeLink` — 一次性托管生物识别验证链接。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 POST https://api.verifik.co/v2/biometric-validations
 ```
 
-- Body params: `project`, `projectFlow`, `identifier`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `requires2FA`, `ipAddress`, `sendViaEmail`, `email`
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必填请求体：`project`、`projectFlow`、`identifier`、`type`（`validation` | `login` | `onboarding` | `oneTimeLink`）。

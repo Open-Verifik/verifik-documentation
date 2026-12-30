@@ -1,11 +1,12 @@
 ---
 id: core
-title: Core SDK (@verifik/access)
+title: "コア SDK（@verifik/access）"
+sidebar_label: "コア SDK (@verifik/access)"
 description: SmartAccess OIDC + PKCE、オフライン ES256 JWKS、WebAuthn パスキー、5 要素 Step-Up 認証、セルフサービスセッション、TOTP MFA 向けの依存関係ゼロの TypeScript クライアント
 slug: /access/sdks/core
 ---
 
-# Core SDK (`@verifik/access`)
+# コア SDK（`@verifik/access`）
 
 `@verifik/access` はブラウザ、Node.js `>= 18`、Edge ランタイム向けの依存関係ゼロの TypeScript 基盤パッケージ（minify + gzip で約 `9.2 KB`）です。すべてのフレームワークパッケージ（`@verifik/access-react`、`@verifik/access-nextjs`、`@verifik/access-angular`）はこれを土台に構築されています。
 

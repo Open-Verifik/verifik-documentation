@@ -109,7 +109,7 @@ Démarrez l'exécution d'un `SmartBatch` existant. Le lot doit actuellement êtr
 
 Avant de démarrer, le serveur vérifie que chaque étape activée de la `BatchConfiguration` liée est bien autorisée sur votre compte client (`409 endpoints_not_in_account` si une fonctionnalité est manquante), définit `status: "processing"` et `startedAt`, puis renvoie le `SmartBatch` mis à jour.
 
-### Notes
+### Remarques
 
 - Seuls les lots au statut `"draft"`, `"pending"` ou `"cancelled"` peuvent être démarrés ; les lots en pause doivent utiliser [Reprendre un Smart Batch](/verifik-fr/smart-reports/resume-a-smart-batch).
 - Le redémarrage d'un lot `"cancelled"` efface `completedAt` et remet toutes les lignes `"processing"` à `"pending"`.
@@ -132,4 +132,4 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/smart-batches/{id}/start
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`

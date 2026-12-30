@@ -167,4 +167,4 @@
 POST https://api.verifik.co/v2/smart-batches
 ```
 
-- Body params: `batchConfiguration`, `name`, `executor`, `source`, `rows`
+- 本文パラメータ: `batchConfiguration`、`name`、`executor`、`source`、`rows`

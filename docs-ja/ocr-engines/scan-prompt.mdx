@@ -1,8 +1,7 @@
 ---
 id: scan-prompt
-title: Scan Prompt
-description: OCR API with prompt-based text extraction for legal documents
-slug: /ocr-engines/scan-prompt
+title: "Scan Prompt"
+description: "法的書類向けのプロンプトベースのテキスト抽出 OCR API"
 hide_table_of_contents: true
 keywords:
   - v2/ocr/scan-prompt
@@ -13,10 +12,11 @@ keywords:
   - api ocr scan-prompt
   - api.verifik.co/v2/ocr/scan-prompt
   - 'https://api.verifik.co/v2/ocr/scan-prompt'
-  - GET v2/ocr/scan-prompt
-  - GET /v2/ocr/scan-prompt
+  - POST v2/ocr/scan-prompt
+  - POST /v2/ocr/scan-prompt
   - ocr/scan-prompt
   - /ocr/scan-prompt
+slug: /ocr-engines/scan-prompt
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -27,106 +27,119 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/ocr/scan-prompt"
-	title="Scan Prompt"
-	summary="Scan Prompt Document Scanning with AI Integration is a powerful tool designed to streamline the extraction of text from legal documents, supporting your Know Your Customer (KYC) process. This service harnesses advanced AI to automatically detect document types and utilizes proprietary technology for accurate data extraction."
+	title="Scan Prompt OCR"
+	summary="身分証明書と法的書類向けの、プロンプト駆動の AI OCR 抽出。書類の種類を自動検出し、システムまたはカスタムのプロンプトテンプレートを適用します。裏面の撮影に対応し、コロンビアの CC と DRCC の不一致も分類します。"
+	badges={[
+		{ label: "カスタムプロンプトテンプレート", tone: "info" },
+		{ label: "書類の自動分類", tone: "success" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "リクエストボディのエンコーディング。" },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	bodyParams={[
 		{
-			"name": "image",
-			"type": "string",
-			"required": true,
-			"description": "Image in Base64 encoded format or a URL where the image is hosted.",
-			"example": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ..."
+			name: "image",
+			type: "string",
+			required: true,
+			example: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...",
+			description: "Base64 エンコードされた書類の表面画像（データ URI または生の Base64）、または HTTPS URL。",
 		},
 		{
-			"name": "cropFace",
-			"type": "boolean",
-			"required": false,
-			"description": "If you want to crop the face out of the document, pass this as true.",
-			"example": "true"
+			name: "backImage",
+			type: "string",
+			required: false,
+			description: "両面の身分証明書用の、任意の裏面画像。",
 		},
 		{
-			"name": "documentType",
-			"type": "string",
-			"required": false,
-			"description": "You could specify the documentType so the AI doesn't have to guess what document type are we extracting.",
-			"example": "DNI"
-		}
+			name: "documentType",
+			type: "string",
+			required: false,
+			example: "DNI",
+			description: "AI が推測せずに検証・抽出できるよう、書類の種類（例: `CC`、`DRCC`、`DNI`）を指定します。",
+		},
+		{
+			name: "template",
+			type: "string",
+			required: false,
+			description: "`POST /v2/ocr/scan-prompt/template` で作成した Scan Prompt テンプレートの ObjectId（16 進数 24 桁、任意）。",
+		},
+		{
+			name: "cropFace",
+			type: "boolean",
+			required: false,
+			default: false,
+			example: true,
+			description: "書類から顔写真を切り出すには `true` を渡します。",
+		},
 	]}
 	sampleBody={{
-		"image": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...",
-		"cropFace": true,
-		"documentType": "DNI"
+		image: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...",
+		cropFace: true,
+		documentType: "DNI",
 	}}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"id": "xjicp",
-				"data": {
-					"__v": 0,
-					"_id": "64d3ed6aed1c7d7ea391e617",
-					"url": "https://cdn.verifik.co/ocr/64404b1f9856cc8cebd762e7/1691610471704-image.jpeg",
-					"type": "ocr",
-					"client": "64404b1f9856cc8cebd762e7",
-					"status": "ACTIVE_BUT_UNVERIFIED",
-					"deleted": false,
-					"createdAt": "2023-08-09T19:47:54.214Z",
-					"updatedAt": "2023-08-09T19:47:54.214Z",
-					"requires2FA": false,
-					"documentType": "CUSTOM",
-					"OCRExtraction": {
-						"fullName": "Juan Miguel Rodríguez López",
-						"lastName": "Rodríguez López",
-						"firstName": "Juan Miguel",
-						"documentNumber": "01101101 01100001"
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "抽出された構造化フィールドと検証メタデータ。",
+			body: {
+				id: "xjicp",
+				data: {
+					__v: 0,
+					_id: "64d3ed6aed1c7d7ea391e617",
+					url: "https://cdn.verifik.co/ocr/64404b1f9856cc8cebd762e7/1691610471704-image.jpeg",
+					type: "ocr",
+					client: "64404b1f9856cc8cebd762e7",
+					status: "ACTIVE_BUT_UNVERIFIED",
+					deleted: false,
+					createdAt: "2023-08-09T19:47:54.214Z",
+					updatedAt: "2023-08-09T19:47:54.214Z",
+					requires2FA: false,
+					documentType: "CUSTOM",
+					OCRExtraction: {
+						fullName: "Juan Miguel Rodríguez López",
+						lastName: "Rodríguez López",
+						firstName: "Juan Miguel",
+						documentNumber: "01101101 01100001",
 					},
-					"documentNumber": "01101101 01100001",
-					"imageValidated": false,
-					"validationMethod": "SCAN_GPT"
+					documentNumber: "01101101 01100001",
+					imageValidated: false,
+					validationMethod: "SCAN_GPT",
 				},
-				"signature": {
-					"message": "Certified by Verifik.co",
-					"dateTime": "August 9, 2023 7:47 PM"
-				}
-			}
+				signature: {
+					message: "Certified by Verifik.co",
+					dateTime: "August 9, 2023 7:47 PM",
+				},
+			},
 		},
 		{
-			"status": 404,
-			"id": "404-1",
-			"label": "404",
-			"body": {
-				"message": "Document not found",
-				"code": "DOCUMENT_NOT_FOUND"
-			}
-		}
+			status: 404,
+			id: "404-not-found",
+			label: "404 Not Found",
+			description: "書類を抽出できませんでした。",
+			body: { message: "Document not found", code: "DOCUMENT_NOT_FOUND" },
+		},
+		{
+			status: 409,
+			id: "409-missing",
+			label: "409 MissingParameter",
+			description: "必須の image パラメータがありません。",
+			body: { code: "MissingParameter", message: '"image" is required' },
+		},
 	]}
 />
 
-### Features
+## 機能
 
-1. **AI-Powered Document Type Extraction**: Automatically identifies the type of legal document.
-2. **Precise data extraction**: Employs custom technology to extract relevant information with high accuracy.
-3. **Flexible prompt templates**: Uses pre-designed system prompts for efficient out-of-the-box extraction. Also allows users to create custom templates to refine logic, adjust extracted fields, or enhance the process by adding/removing data points.
+1. **AI による書類種類の抽出**: 法的書類の種類を自動的に識別します。
+2. **正確なデータ抽出**: 独自技術により、必要な情報を高精度で抽出します。
+3. **柔軟なプロンプトテンプレート**: 設計済みのシステムプロンプトにより、すぐに効率的な抽出を始められます。カスタムテンプレートを作成して、ロジックの調整、抽出フィールドの変更、データ項目の追加・削除による改善も可能です。
 
-### Document match
+## 書類の一致
 
-When `documentType` is `CC` (Colombian cédula) or `DRCC` (Colombian driver's license), `OCRExtraction` includes `documentClassification`:
+`documentType` が `CC`（コロンビアの cédula）または `DRCC`（コロンビアの運転免許証）の場合、`OCRExtraction` に `documentClassification` が含まれます。
 
 ```json
 "documentClassification": {
@@ -140,28 +153,29 @@ When `documentType` is `CC` (Colombian cédula) or `DRCC` (Colombian driver's li
 ```
 
 - `detectedDocumentType` is `CC`, `DRCC`, or `UNKNOWN`.
-- `isMatch` is true only when the photo is the document you asked for.
-- A driver's license sent as `CC` still returns HTTP 200, and `documentType` stays `CC`. `isMatch` is false. Refuse that photo in your app.
-- A cédula sent as `DRCC` is the same in the other direction.
-- A passport, a vehicle card (`TLCC`), or a classification that could not run is `UNKNOWN`, with `isMatch` false.
+- `isMatch` は、写真が指定した書類である場合にのみ true になります。
+- 運転免許証を `CC` として送信した場合も HTTP 200 が返され、`documentType` は `CC` のままです。`isMatch` は false になります。アプリ側でその写真を拒否してください。
+- 逆に、cédula を `DRCC` として送信した場合も同様です。
+- パスポート、車両カード（`TLCC`）、または分類を実行できなかった場合は `UNKNOWN` となり、`isMatch` は false です。
 
-The same scan can continue into a SmartCheck from [SmartScan](https://ai.verifik.co/smart-enroll/smart-scan). The photo is read, and a check configured on that document type, such as the Colombian cédula lookup, can run from the number OCR extracted.
+同じスキャンを、[Smart-Agent の SmartScan](https://ai.verifik.co/smart-enroll/smart-scan) から SmartCheck に引き継げます。写真を読み取り、OCR で抽出した番号を使って、コロンビアの cédula 照会など、その書類の種類に設定されたチェックを実行できます。
 
-### Notes
+## 注意事項
 
-- Use Base64 encoded images or direct URLs for the `image` parameter.
-- The `cropFace` parameter helps improve accuracy by focusing on document content.
-- Specify `documentType` when you know the document type for better results.
+- `image` パラメータには、Base64 エンコードされた画像または直接の URL を使用します。
+- `cropFace` パラメータは、書類の内容に焦点を当てることで精度の向上に役立ちます。
+- 書類の種類がわかっている場合は、`documentType` を指定するとより良い結果が得られます。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/ocr/scan-prompt
 ```
 
-- Body params: `image`, `cropFace`, `documentType`
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- 本文の必須項目: `image`。任意: `backImage`、`documentType`、`template`、`cropFace`。
 
 </details>

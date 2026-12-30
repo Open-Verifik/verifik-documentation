@@ -118,7 +118,7 @@ Endpoints véhicule Chili associés :
 - **Contrôle technique véhicule (`v3/cl/vehicle`)** : statut d’inspection, historique et données de fiche technique lorsqu’elles sont disponibles.
 - **SOAP véhicule (`v2/cl/vehicle-soap`)** : certificat d’assurance obligatoire accidents corporels par plaque et numéro de police.
 
-### Notes
+### Remarques
 
 - `technicalSheet` peut être `null` ou partiellement renseigné lorsque les données techniques correspondantes ne sont pas disponibles.
 - `XH6640`, `FHDJ31` et `DCCH18` renvoient des profils stables de contrôle technique.
@@ -132,4 +132,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v3/cl/vehicle
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`

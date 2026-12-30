@@ -1,13 +1,17 @@
-# Liveness Score
+# 活体检测分数
 
-> Liveness score for a single face image (stable public API)
+> 单张人脸图像的活体分数（稳定的公开 API）
 > Canonical docs: https://docs.verifik.co/verifik-zh/biometrics/liveness-score/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/face-recognition/liveness-score`
 
-Returns a liveness score and pass/fail outcome for a single face image using Verifik’s presentation attack detection (PAD) stack. Use this when you need the score-focused liveness contract.
+使用 Verifik 通过 iBeta Level 2 认证的生物识别技术，返回单张图像的被动呈现攻击检测（PAD）活体分数以及通过/不通过结果。
+
+- 通过 iBeta 二级认证
+- ISO 30107 一级和二级 PAD
+- 与 /liveness 相同的 AppFeature 计费
 
 ### Headers
 
@@ -20,10 +24,10 @@ Returns a liveness score and pass/fail outcome for a single face image using Ver
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `os` | `string` | Yes | — | Origin of capture. Suggested: DESKTOP, IOS, ANDROID. |
-| `image` | `string` | Yes | — | Base64 image data (data URI or raw base64). If an https URL is provided, it will be downloaded and converted internally. Example: `<base64 or https url>`. |
-| `collectionid` | `string` | No | — | Optional collection to associate with the liveness attempt. |
-| `livenessminscore` | `number` | No | `0.6` | Threshold for pass/fail. Default: 0.6. |
+| `os` | `string` | Yes | — | 采集来源（`DESKTOP`、`IOS`、`ANDROID`）。 Values: `DESKTOP`, `IOS`, `ANDROID`. |
+| `image` | `string` | Yes | — | Base64 图像数据（data URI 或原始 base64）或 `https` URL（在内部下载并转换）。 Example: `<base64 or https url>`. |
+| `collection_id` | `string` | No | — | 与活体检测尝试关联的可选集合。 |
+| `liveness_min_score` | `number` | No | `0.6` | 通过/不通过的阈值（`liveness_score > min_score`）。 Example: `0.6`. |
 
 ### Example Request Body
 
@@ -37,7 +41,9 @@ Returns a liveness score and pass/fail outcome for a single face image using Ver
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+被动人脸活体分数以及通过/不通过判定。
 
 ```json
 {
@@ -54,7 +60,7 @@ Returns a liveness score and pass/fail outcome for a single face image using Ver
 }
 ```
 
-#### 401/403
+#### 401 Unauthorized
 
 ```json
 {
@@ -63,16 +69,7 @@ Returns a liveness score and pass/fail outcome for a single face image using Ver
 }
 ```
 
-#### 401/403 (2)
-
-```json
-{
-  "message": "token_expired",
-  "code": "FORBIDDEN"
-}
-```
-
-#### 409
+#### 409 MissingParameter
 
 ```json
 {
@@ -81,47 +78,25 @@ Returns a liveness score and pass/fail outcome for a single face image using Ver
 }
 ```
 
-#### 500
-
-```json
-{
-  "message": "internal_error",
-  "code": "ERROR"
-}
-```
-
-### vs `/liveness`
+## vs `/liveness`
 
 | | `POST .../liveness` | `POST .../liveness-score` |
 | --- | --- | --- |
-| Use | Standard liveness detection | Score-focused liveness response |
-| Billing | Liveness AppFeature | Same liveness AppFeature (path rewritten for credits) |
-| Body | `os`, `image`, optional `collection_id`, `liveness_min_score` | Same |
+| 用途 | 标准活体检测 | 以分数为主的活体检测响应 |
+| 计费 | 活体检测 AppFeature | 相同的活体检测 AppFeature（为计算额度而重写路径） |
+| 请求体 | `os`、`image`，可选：`collection_id`、`liveness_min_score` | 相同 |
 
-### Presentation attack detection (PAD)
+## 图像要求
 
-Verifik’s face liveness (including this endpoint and [`/liveness`](/biometrics/liveness)) uses our biometric stack with presentation attack detection (PAD). Liveness is **iBeta Level 2 certified** and aligned with **ISO 30107 Level 1 and Level 2**. It is designed to detect common spoofing vectors such as **printed photos, video replay, and 3D masks**, using a single-image liveness check.
-
-### Image requirements
-
-Liveness rejects unusable frames before scoring them, so capture quality drives your pass rate. The frame must contain a single fully visible face with a face box of at least `224x224` pixels, at least 25 pixels of padding from the image borders, at least 80 pixels between the pupils, and no more than ±30 degrees of pitch or yaw. Sunglasses and fish-eye lenses are not supported.
-
-See [Face Image Requirements](/biometrics/face-image-requirements) for the full rules, the rejection reason codes and the guidance to show users for each one.
-
-### Notes
-
-- Ensure `Authorization: Bearer <token>` is present; otherwise you will receive 401/403.
-- `image` may be base64 or an `https` URL. If URL, the service fetches and converts it internally.
-- Pass/fail is determined by `liveness_score > min_score` (default `min_score` is 0.6, configurable via `liveness_min_score`).
-- Credits are charged against the same feature as [`/liveness`](/biometrics/liveness).
-- Optional `collection_id` is validated for the authenticated client.
+画面中必须只有一张完整可见的人脸，人脸框至少为 `224x224` 像素，边缘留白至少 25 像素，瞳距至少 80 像素，俯仰或偏航角不超过 ±30°。请参阅[人脸图像要求](/verifik-zh/biometrics/face-image-requirements)。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 POST https://api.verifik.co/v2/face-recognition/liveness-score
 ```
 
-- Body params: `os`, `image`, `collectionid`, `livenessminscore`
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必填请求体：`os`、`image`。可选：`collection_id`、`liveness_min_score`（默认 `0.6`）。

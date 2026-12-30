@@ -1,13 +1,16 @@
-# Create a Biometric Validation
+# Créer une validation biométrique
 
-> Create a new biometric validation request
+> Créez une demande de validation biométrique via POST /v2/biometric-validations.
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/create-a-biometric-validation/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/biometric-validations`
 
-A Biometric Validation is an instance within Verifik's system that allows you to process and validate user identities through facial recognition and liveness detection. This process ensures the authenticity of users by verifying their unique biometric characteristics through advanced security technology.
+Créez une session de validation biométrique pour vérifier l'identité d'un utilisateur par reconnaissance faciale et détection passive de vivacité, dans les flux de validation, de connexion, d'onboarding ou de lien à usage unique.
+
+- Compatible avec SmartAccess et SmartEnroll
+- Lien par e-mail et webhook facultatifs
 
 ### Headers
 
@@ -20,17 +23,18 @@ A Biometric Validation is an instance within Verifik's system that allows you to
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `project` | `String` | Yes | — | The unique identifier for the project where this biometric validation will be used. Example: `project_123456789`. |
-| `projectFlow` | `String` | Yes | — | The unique identifier for the project flow configuration. Example: `flow_123456789`. |
-| `identifier` | `String` | Yes | — | A unique identifier for the user or session (e.g., email, phone, or custom ID). Example: `user@example.com`. |
-| `type` | `String` | Yes | — | Type of validation: validation, login, onboarding, or oneTimeLink. |
-| `expiresAt` | `String` | No | — | Optional expiration date for the validation session. Example: `2024-01-15T11:30:00Z`. |
-| `redirectUrl` | `String` | No | — | Optional URL for redirect after validation. Example: `https://example.com/success`. |
-| `webhookUrl` | `String` | No | — | Optional webhook URL for validation notifications. Example: `https://example.com/webhook`. |
-| `requires2FA` | `Boolean` | No | — | Optional flag indicating if two-factor authentication is required. Example: `false`. |
-| `ipAddress` | `String` | No | — | Optional IP address of the user. Example: `192.168.1.1`. |
-| `sendViaEmail` | `Boolean` | No | — | Optional flag to send validation link via email. Example: `true`. |
-| `email` | `String` | No | — | Email address to send validation link to (required if sendViaEmail is true). Example: `user@example.com`. |
+| `project` | `string` | Yes | — | ObjectId unique du projet dans lequel cette validation biométrique sera exécutée. Example: `project_123456789`. |
+| `projectFlow` | `string` | Yes | — | ObjectId unique de la configuration du flux de projet. Example: `flow_123456789`. |
+| `identifier` | `string` | Yes | — | Identifiant unique de l'utilisateur ou de la session (e-mail, téléphone ou ID utilisateur personnalisé). Example: `user@example.com`. |
+| `type` | `string` | Yes | — | Type de flux de validation (`validation`, `login`, `onboarding` ou `oneTimeLink`). Values: `validation`, `login`, `onboarding`, `oneTimeLink`. |
+| `expiresAt` | `string` | No | — | Date d'expiration ISO-8601 facultative de la session de validation. Example: `2026-12-15T11:30:00Z`. |
+| `redirectUrl` | `string` | No | — | URL de redirection facultative une fois terminé. Example: `https://example.com/success`. |
+| `webhookUrl` | `string` | No | — | URL de webhook facultative pour les notifications de fin de traitement. Example: `https://example.com/webhook`. |
+| `requires2FA` | `boolean` | No | `false` | Indique si l'authentification à deux facteurs est requise. |
+| `ipAddress` | `string` | No | — | Adresse IP facultative de l'utilisateur final. Example: `192.168.1.1`. |
+| `sendViaEmail` | `boolean` | No | `false` | Indicateur facultatif pour envoyer le lien de validation par e-mail. |
+| `email` | `string` | Conditional | — | Adresse e-mail du destinataire (requise si `sendViaEmail` vaut `true`). Example: `user@example.com`. |
+| `language` | `string` | No | `en` | Langue des modèles d'e-mail (`en` ou `es`). Values: `en`, `es`. |
 
 ### Example Request Body
 
@@ -40,7 +44,7 @@ A Biometric Validation is an instance within Verifik's system that allows you to
   "projectFlow": "flow_123456789",
   "identifier": "user@example.com",
   "type": "validation",
-  "expiresAt": "2024-01-15T11:30:00Z",
+  "expiresAt": "2026-12-15T11:30:00Z",
   "redirectUrl": "https://example.com/success",
   "webhookUrl": "https://example.com/webhook",
   "requires2FA": false,
@@ -53,7 +57,9 @@ A Biometric Validation is an instance within Verifik's system that allows you to
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+Session de validation biométrique créée.
 
 ```json
 {
@@ -66,7 +72,7 @@ A Biometric Validation is an instance within Verifik's system that allows you to
     "status": "new",
     "identifier": "user@example.com",
     "type": "validation",
-    "expiresAt": "2024-01-15T11:30:00Z",
+    "expiresAt": "2026-12-15T11:30:00Z",
     "redirectUrl": "https://example.com/success",
     "webhookUrl": "https://example.com/webhook",
     "requires2FA": false,
@@ -74,27 +80,29 @@ A Biometric Validation is an instance within Verifik's system that allows you to
     "sendViaEmail": true,
     "email": "user@example.com",
     "language": "en",
-    "createdAt": "2024-01-15T10:30:00Z",
-    "updatedAt": "2024-01-15T10:30:00Z"
+    "createdAt": "2026-12-09T10:30:00Z",
+    "updatedAt": "2026-12-09T10:30:00Z"
   }
 }
 ```
 
-#### 400
+#### 409 MissingParameter
+
+Paramètre requis manquant ou non valide.
 
 ```json
 {
-  "success": false,
-  "error": "Invalid project flow",
-  "code": "INVALID_PROJECT_FLOW"
+  "code": "MissingParameter",
+  "message": "\"project\" is required"
 }
 ```
 
-### `type` Values
+## Valeurs de `type`
 
-- `validation` - General biometric identity validation.
-- `login` - Biometric verification during user authentication.
-- `onboarding` - Biometric verification during user registration.
+- `validation` — Validation d'identité biométrique générale.
+- `login` — Vérification biométrique lors de l'authentification de l'utilisateur.
+- `onboarding` — Vérification biométrique lors de l'inscription de l'utilisateur.
+- `oneTimeLink` — Lien hébergé de vérification biométrique à usage unique.
 
 Référence Markdown en texte brut
 
@@ -104,4 +112,5 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/biometric-validations
 ```
 
-- Body params: `project`, `projectFlow`, `identifier`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `requires2FA`, `ipAddress`, `sendViaEmail`, `email`
+- En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Corps requis : `project`, `projectFlow`, `identifier`, `type` (`validation` | `login` | `onboarding` | `oneTimeLink`).

@@ -140,4 +140,4 @@ RUNT에 **`P.`** 가 보이면 `PPT`를 보내지 마세요. 그것은 **여권(
 GET https://api.verifik.co/v2/co/runt/conductor
 ```
 
-- Query params: `documentType`, `documentNumber`, `primerApellido`
+- 쿼리 매개변수: `documentType`, `documentNumber`, `primerApellido`

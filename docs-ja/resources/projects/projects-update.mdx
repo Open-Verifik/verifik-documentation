@@ -1,8 +1,8 @@
 ---
 id: projects-update
-title: Update Project
-description: Update project configuration with step-by-step approach matching the frontend wizard
-slug: /resources/projects/update-a-project
+title: "プロジェクトの更新"
+sidebar_label: "プロジェクトの更新"
+description: "フロントエンドのウィザードと同じ段階的な手順でプロジェクト設定を更新します"
 hide_table_of_contents: true
 keywords:
   - 'v3/projects/{id}'
@@ -20,18 +20,19 @@ keywords:
   - 'GET /v3/projects/{id}'
   - projects
   - /projects
+slug: /resources/projects/update-a-project
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Update Project
+# プロジェクトの更新
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v3/projects/{id}"
-	title="Update Project"
-	summary="Update project configuration using a step-by-step approach that matches the SmartEnroll frontend wizard. This endpoint supports partial updates, allowing you to modify specific sections without affecting others."
+	title="プロジェクトの更新"
+	summary="SmartEnroll フロントエンドのウィザードと同じ段階的な方法で、プロジェクトの設定を更新します。このエンドポイントは部分的な更新に対応しており、他の部分に影響を与えずに特定のセクションだけを変更できます。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -51,7 +52,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "The unique identifier of the project"
+			"description": "プロジェクトの一意の識別子"
 		}
 	]}
 	sampleParams={{"id":"id_123456"}}
@@ -200,25 +201,25 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-### Notes
+### 注意事項
 
-- **Step-by-Step Updates**: The endpoint supports the same 6-step configuration process used in the SmartEnroll frontend wizard (Data Protection, Sign-up Form, Documents, Liveness, Integration, Branding).
-- **Partial Updates**: You can update any combination of fields. Only the fields you specify will be updated; others remain unchanged.
-- **Project Flow Creation**: If you update `projectFlow` fields on a project that doesn't have a projectFlow, a new one will be created automatically.
-- **Demo Mode**: Can be enabled/updated with `demoMode: true`. The system will auto-generate a 6-digit OTP if not provided, or you can set a custom `demoOTP`.
-- **Validation**: When updating a project with projectFlow configuration, all fields are validated against the complete configuration to ensure consistency.
-- **Step Values**: `steps.document` and `steps.liveness` can be `mandatory`, `optional`, or `skip`.
-- **Verification Methods**: Required when `steps.document` is not "skip". Options: `SCAN_ZERO`, `SCAN_PROMPT`, `SCAN_STUDIO`.
+- **段階的な更新**: このエンドポイントは、SmartEnroll フロントエンドのウィザードと同じ 6 ステップの設定プロセス（データ保護、サインアップフォーム、書類、ライブネス、連携、ブランディング）に対応しています。
+- **部分的な更新**: 任意のフィールドの組み合わせを更新できます。指定したフィールドだけが更新され、その他は変更されません。
+- **プロジェクトフローの作成**: projectFlow のないプロジェクトで `projectFlow` のフィールドを更新すると、新しいプロジェクトフローが自動的に作成されます。
+- **デモモード**: `demoMode: true` で有効化／更新できます。指定がない場合は 6 桁の OTP が自動生成されます。独自の `demoOTP` を設定することもできます。
+- **検証**: projectFlow の設定を含むプロジェクトを更新する場合、整合性を確保するため、すべてのフィールドが設定全体に照らして検証されます。
+- **ステップの値**: `steps.document` と `steps.liveness` には `mandatory`、`optional`、`skip` を指定できます。
+- **検証方法**: `steps.document` が "skip" でない場合は必須です。使用できる値: `SCAN_ZERO`、`SCAN_PROMPT`、`SCAN_STUDIO`。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 PUT https://api.verifik.co/v3/projects/{id}
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`
 
 </details>

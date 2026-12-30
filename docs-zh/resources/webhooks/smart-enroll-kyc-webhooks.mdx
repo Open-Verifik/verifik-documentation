@@ -1,6 +1,7 @@
 ---
 id: smart-enroll-kyc-webhooks
 title: "Smart Enroll (KYC) Webhooks"
+sidebar_label: "Smart Enroll (KYC) Webhook 通知"
 description: "Smart Enroll 实名注册流程的 Webhook 时间线与事件类型说明，涵盖人工复核与完成状态。"
 slug: /resources/smart-enroll-kyc-webhooks
 ---
@@ -53,20 +54,20 @@ Smart Enroll（实名注册流程）使用绑定到 **ProjectFlow** 的 **Webhoo
 
 ```mermaid
 flowchart TD
-    start["User opens link"] -->|"app_registration_created"| form["Sign-up form"]
-    form -->|"app_registration_sync_sign_up_form"| otp["Email + Phone OTP"]
-    otp -->|"email_validation_created\nphone_validation_created"| otpDone["OTP validated"]
-    otpDone -->|"email_validation_validated\nphone_validation_validated"| instructions["Instructions"]
-    instructions -->|"app_registration_sync_instructions"| doc["Document scan"]
-    doc -->|"document_liveness_failed"| dlReject["409 Document Liveness Failed"]
-    doc -->|"document_validation_created (+ documentLiveness)"| source["Official source lookup"]
-    source -->|"document_validation_source_lookup"| liveness["Liveness / biometric"]
-    liveness -->|"biometric_validation_validated"| face["Face comparison"]
+    start["用户打开链接"] -->|"app_registration_created"| form["注册表单"]
+    form -->|"app_registration_sync_sign_up_form"| otp["邮箱 + 手机 OTP"]
+    otp -->|"email_validation_created\nphone_validation_created"| otpDone["OTP 已验证"]
+    otpDone -->|"email_validation_validated\nphone_validation_validated"| instructions["说明"]
+    instructions -->|"app_registration_sync_instructions"| doc["证件扫描"]
+    doc -->|"document_liveness_failed"| dlReject["409 证件活体检测失败"]
+    doc -->|"document_validation_created (+ documentLiveness)"| source["官方来源查询"]
+    source -->|"document_validation_source_lookup"| liveness["活体检测 / 生物识别"]
+    liveness -->|"biometric_validation_validated"| face["人脸比对"]
     face -->|"face_verification_compare"| syncEnd["sync: end"]
     syncEnd -->|"app_registration_completed"| done["COMPLETED"]
-    syncEnd -->|"app_registration_needs_manual_verification"| manual["Manual review"]
-    manual -->|"resolve blockers"| syncEnd
-    skipPath["Skip KYC path"] -->|"app_registration_completed_without_kyc"| done
+    syncEnd -->|"app_registration_needs_manual_verification"| manual["人工审核"]
+    manual -->|"解决阻碍项"| syncEnd
+    skipPath["跳过 KYC 路径"] -->|"app_registration_completed_without_kyc"| done
 ```
 
 ---

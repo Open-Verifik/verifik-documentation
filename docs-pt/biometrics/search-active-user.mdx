@@ -1,128 +1,67 @@
 ---
 id: search-active-user
-title: 'Face Search 1:N (Active User)'
-description: '1:N search variant without liveness, for active sessions'
+title: "Busca facial 1:N (usuário ativo)"
+sidebar_label: "Busca facial 1:N (usuário ativo)"
+description: "Variante de busca 1:N sem prova de vida, para sessões ativas"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/search-active-user
-  - /v2/face-recognition/search-active-user
-  - v2 face-recognition search-active-user
-  - api/face-recognition/search-active-user
-  - /api/face-recognition/search-active-user
-  - api face-recognition search-active-user
-  - api.verifik.co/v2/face-recognition/search-active-user
-  - 'https://api.verifik.co/v2/face-recognition/search-active-user'
-  - GET v2/face-recognition/search-active-user
-  - GET /v2/face-recognition/search-active-user
-  - face-recognition/search-active-user
-  - /face-recognition/search-active-user
+  - POST /v2/face-recognition/search-active-user
+slug: /biometrics/search-active-user
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Face Search 1:N (Active User)
+# Busca facial 1:N (usuário ativo)
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/search-active-user"
-	title="Face Search 1:N (Active User)"
-	summary="Performs 1:N search using a single probe image without liveness. Intended for active-user verification flows."
+	title="Busca facial 1:N (usuário ativo)"
+	summary="Identificação facial 1:N rápida com uma única imagem e sem prova de vida, projetada para sessões confiáveis de usuários ativos e fluxos de autenticação recorrente."
+	badges={[
+		{ label: "Busca 1:N rápida em sessão ativa", tone: "info" },
+		{ label: "Sem sobrecarga de prova de vida", tone: "neutral" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "Codificação do corpo da requisição." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Seu token JWT Bearer da Verifik." },
 	]}
 	bodyParams={[
-		{
-			"name": "image",
-			"type": "string",
-			"required": true,
-			"description": "Base64 image string.",
-			"example": "<base64>"
-		},
-		{
-			"name": "collectionid",
-			"type": "string",
-			"required": false,
-			"description": "Restrict search to this collection."
-		},
-		{
-			"name": "os",
-			"type": "string",
-			"required": true,
-			"description": "ANDROID, IOS, or DESKTOP.",
-			"example": "DESKTOP"
-		},
-		{
-			"name": "minscore",
-			"type": "number",
-			"required": true,
-			"description": "Match threshold (0.5–1.0)."
-		},
-		{
-			"name": "searchmode",
-			"type": "string",
-			"required": true,
-			"description": "One of FAST or ACCURATE."
-		}
+		{ name: "image", type: "string", required: true, example: "<base64>", description: "String da imagem facial em base64." },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "Origem da captura (`ANDROID`, `IOS` ou `DESKTOP`)." },
+		{ name: "min_score", type: "number", required: true, example: 0.7, description: "Limite de correspondência (`0.5`–`1.0`)." },
+		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "Modo do motor de busca (`FAST` ou `ACCURATE`)." },
+		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "UUID `code` opcional da coleção para limitar a busca." },
 	]}
 	sampleBody={{
-		"image": "<base64>",
-		"collection_id": "<collection_id>",
-		"os": "DESKTOP",
-		"min_score": 0.7,
-		"search_mode": "FAST"
+		image: "<base64>",
+		collection_id: "<collection_uuid_code>",
+		os: "DESKTOP",
+		min_score: 0.7,
+		search_mode: "FAST",
 	}}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"id": "SAU01",
-				"data": [
-					{
-						"id": "person_id",
-						"score": 0.93
-					}
-				],
-				"signature": {
-					"message": "Certified by Verifik.co",
-					"dateTime": "January 16, 2024 3:44 PM"
-				}
-			}
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Correspondências de usuários ativos classificadas, acima de min_score.",
+			body: {
+				id: "SAU01",
+				data: [{ id: "person_id", score: 0.93 }],
+				signature: { message: "Certified by Verifik.co", dateTime: "January 16, 2024 3:44 PM" },
+			},
 		},
-		{
-			"status": 409,
-			"id": "409-1",
-			"label": "409",
-			"body": {
-				"message": "\"os\" is required",
-				"code": "MissingParameter"
-			}
-		}
+		{ status: 409, id: "409", label: "409 MissingParameter", body: { message: '"os" is required', code: "MissingParameter" } },
 	]}
 />
 
-### Image requirements
+## Notas
 
-Recall depends on the quality of the probe image: a face that is small, cropped, heavily rotated or occluded will match poorly even against a good enrolment.
-
-See [Face Image Requirements](/biometrics/face-image-requirements) for the capture rules and threshold reference shared by the search, liveness and comparison endpoints.
-
-### Notes
-
-- No liveness is performed; use when you already trust the capture context.
+- Nenhuma prova de vida é realizada; use quando você já confiar no contexto da captura.
+- Consulte [Requisitos de imagem facial](/verifik-pt/biometrics/face-image-requirements).
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -133,6 +72,7 @@ See [Face Image Requirements](/biometrics/face-image-requirements) for the captu
 POST https://api.verifik.co/v2/face-recognition/search-active-user
 ```
 
-- Body params: `image`, `collectionid`, `os`, `minscore`, `searchmode`
+- Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Corpo obrigatório: `image`, `os`, `min_score`, `search_mode`. Opcional: `collection_id`.
 
 </details>

@@ -121,9 +121,9 @@ Verifik 将在创建账户或会话之前验证每位用户的身份。在企业
 
 | **服务** | **付款计划** | **Credits 期限** |
 | --- | --- | --- |
-| **Database Screening** | **订阅：** Starter、Basic、Plus、Business、Enterprise | 按月或按年 |
-| **Face Recognition** | **合同 / 订阅** | 按月或按年 |
-| **Scan Doc** | **合同/PAYG** | 按月或按年 |
+| **数据库筛查** | **订阅：** Starter、Basic、Plus、Business、Enterprise | 按月或按年 |
+| **人脸识别** | **合同 / 订阅** | 按月或按年 |
+| **证件扫描** | **合同/PAYG** | 按月或按年 |
 | **HumanAuthn** | **合同** | 按月或按年 |
 | **smartCHECK** | **订阅：** Starter、Basic、Plus、Business、Enterprise | 按月或按年 |
 | **smartACCESS** | **订阅：** Free、Plus、Business、Enterprise | 按月或按年 |
@@ -183,7 +183,7 @@ Verifik 保留根据其业务政策更新费率的权利，届时将通过电子
 
 4. **验证后的补救措施。** 若 Verifik 确认交易系由非正当账户持有人所为，Verifik 可**自行决定**向原付款方式发放 **Credits** 或**货币退款**。任何经批准的补救措施将在 Verifik 完成审查并以书面形式通知用户后**三十（30）个自然日**内处理。
 
-违反本节提起拒付或付款争议的，Verifik 可提交证据证明本条款与条件在**注册（sign-up）**过程中已被接受，且用户未遵循上述流程。
+违反本节提起拒付或付款争议的，Verifik 可提交证据证明本条款与条件在<strong>注册（sign-up）</strong>过程中已被接受，且用户未遵循上述流程。
 
 ### **我们是否对应用程序进行维护？**
 

@@ -1,39 +1,39 @@
-# Colombia — Pre-Litigation Conciliation & Personal Insolvency
+# 콜롬비아 — 소송 전 조정 및 개인 지급불능
 
-> Query pre-litigation conciliation records and personal insolvency filings in Colombia by document number.
+> 문서 번호로 콜롬비아의 소송 전 조정 기록과 개인 도산 신청 내역을 조회합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/legal/colombia-sicaac-cases/
 
-Verifik provides direct access to the official Colombian statutory dispute resolution and personal insolvency registry. Under Colombian Law (Ley 640 and Ley 2220), extrajudicial conciliation is a mandatory legal prerequisite (*requisito de procedibilidad*) before filing civil, commercial, or labor lawsuits in court.
+Verifik은 콜롬비아의 공식 법정 분쟁 해결 및 개인 도산 등록부에 직접 접근할 수 있게 해 줍니다. 콜롬비아 법(Ley 640 및 Ley 2220)에 따라 재판 외 조정은 민사, 상사, 노동 소송을 법원에 제기하기 전에 반드시 거쳐야 하는 법적 선행 요건(*requisito de procedibilidad*)입니다.
 
-This API provides **early warning fraud prevention signals**, detecting commercial disputes and insolvency petitions **60 to 120 days before** they appear in court dockets (Rama Judicial) or credit bureaus.
+이 API는 **사기 예방을 위한 조기 경보 신호**를 제공하여, 상업 분쟁과 도산 신청이 법원 기록(Rama Judicial)이나 신용평가기관에 나타나기 **60~120일 전에** 감지합니다.
 
 ---
 
-## 1. Pre-Litigation Conciliation Cases
+## 1. 소송 전 조정 사건
 
-### Endpoint
+### 엔드포인트
 
 ```http
 GET https://api.verifik.co/v2/co/sicaac/cases
 ```
 
-*Alias route:* `GET https://api.verifik.co/v2/co/legal/prelitigation`
+*별칭 경로:* `GET https://api.verifik.co/v2/co/legal/prelitigation`
 
-### Headers
+### 헤더
 
-| Name          | Value              |
+| 이름          | 값              |
 | ------------- | ------------------ |
 | Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| 인가 | `Bearer <token>`   |
 
-### Query Parameters
+### 쿼리 매개변수
 
-| Parameter | Type | Required | Description |
+| 매개변수 | 유형 | 필수 | 설명 |
 | :--- | :--- | :--- | :--- |
-| `documentType` | string | No | Document type: `CC` (default), `CE`, `TI`, `RC`, `PAS`, `NIT`, `NIE`, `PPT`. |
-| `documentNumber` | string | **Yes** | Document number (e.g. `75086330` or `900123456`). |
+| `documentType` | string | No | 문서 유형: `CC`(기본값), `CE`, `TI`, `RC`, `PAS`, `NIT`, `NIE`, `PPT`. |
+| `documentNumber` | string | **예** | 문서 번호(예: `75086330` 또는 `900123456`). |
 
-### Response Example
+### 응답 예시
 
 ```json
 {
@@ -67,19 +67,19 @@ GET https://api.verifik.co/v2/co/sicaac/cases
 
 ---
 
-## 2. Personal Insolvency Registry (*Persona Natural No Comerciante*)
+## 2. 개인 지급불능 등록부(*Persona Natural No Comerciante*)
 
-Verify if an individual has filed for insolvency restructuring or liquidation under Title IV of the Colombian General Code of Process (Ley 1564 / Ley 2220).
+개인이 콜롬비아 일반절차법 제4편(Ley 1564 / Ley 2220)에 따라 도산 회생 또는 청산을 신청했는지 확인합니다.
 
-### Endpoint
+### 엔드포인트
 
 ```http
 GET https://api.verifik.co/v2/co/sicaac/insolvency
 ```
 
-*Alias route:* `GET https://api.verifik.co/v2/co/legal/insolvency`
+*별칭 경로:* `GET https://api.verifik.co/v2/co/legal/insolvency`
 
-### Response Example
+### 응답 예시
 
 ```json
 {
@@ -112,13 +112,13 @@ GET https://api.verifik.co/v2/co/sicaac/insolvency
 
 ---
 
-## Sandbox Probes
+## 샌드박스 테스트
 
-Test in sandbox mode using these deterministic mock profiles:
+샌드박스 모드에서 결과가 고정된 다음 모의 프로필로 테스트하세요:
 
-| Document Number | Type | Expected Behavior |
+| 문서 번호 | 유형 | 예상 동작 |
 | :--- | :--- | :--- |
-| `75086330` | `CC` | Active dispute record as `CONVOCADO` (High Risk) / Active Insolvency (Critical). |
-| `10254228` | `CC` | Conciliation record as `CONVOCANTE` (Low Risk). |
-| `900123456` | `NIT` | Corporate commercial conciliation cases (Medium Risk). |
-| `12345678` | `CC` | Clean record (`hasRecords: false`, `totalCases: 0`). |
+| `75086330` | `CC` | `CONVOCADO`로서 진행 중인 분쟁 기록(고위험) / 진행 중인 지급불능(심각). |
+| `10254228` | `CC` | `CONVOCANTE`로서의 조정 기록(저위험). |
+| `900123456` | `NIT` | 기업 상사 조정 사건(중위험). |
+| `12345678` | `CC` | 해당 기록 없음(`hasRecords: false`, `totalCases: 0`). |

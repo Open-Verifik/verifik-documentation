@@ -134,10 +134,10 @@ Filtre um endereço de carteira na lista cripto do grupo Lazarus do FBI. Ponha o
 | Cenário | Parâmetros | Resultado |
 | :--- | :--- | :--- |
 | Registro na fonte | `fullName: "0x1111111111111111111111111111111111111111"` | 200 com foundInCryptoFbiLazarus true se a lista coincidir. |
-| Valor obrigatório ausente | Omit fullName and the document pair | 409 se faltarem fullName e o par de documento. |
+| Valor obrigatório ausente | Omita fullName e o par do documento | 409 se faltarem fullName e o par de documento. |
 | Valor desconhecido | `fullName: "CLEAN SAMPLE"` | 200 com foundInCryptoFbiLazarus false se o sujeito simplesmente não estiver. |
 
-401 when the bearer token is missing or rejected.
+401 quando o token Bearer está ausente ou é rejeitado.
 
 Referência Markdown em texto simples
 
@@ -147,4 +147,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/crypto/fbi-lazarus
 ```
 
-- Query params: `fullName`, `documentType`, `documentNumber`, `dateOfBirth`
+- Parâmetros de consulta: `fullName`, `documentType`, `documentNumber`, `dateOfBirth`

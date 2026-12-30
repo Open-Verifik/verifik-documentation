@@ -1,15 +1,15 @@
-# SmartEnroll Admin - KYC Review & Management
+# SmartEnroll 관리자 - KYC 검토 및 관리
 
-> Complete guide to reviewing and managing KYC verifications for registered users in SmartEnroll projects
+> SmartEnroll 프로젝트에 등록된 사용자의 KYC 검증을 검토하고 관리하는 전체 가이드
 > Canonical docs: https://docs.verifik.co/verifik-ko/smartenroll/smartenroll-admin-kyc-review/
 
-The **SmartEnroll Admin KYC Review** interface provides administrators with comprehensive tools to review, manage, and make decisions on user KYC verifications. This powerful dashboard allows you to monitor the entire enrollment process, review verification results, and take appropriate actions based on compliance requirements.
+**SmartEnroll 관리자 KYC 검토** 인터페이스는 관리자가 사용자 KYC 검증을 검토, 관리, 결정하는 종합 도구를 제공합니다. 이 대시보드에서 전체 등록 과정을 모니터링하고, 검증 결과를 검토하고, 컴플라이언스 요건에 따라 적절한 조치를 취할 수 있습니다.
 
-## Overview
+## 개요
 
-The Admin KYC Review interface is designed to give administrators complete visibility and control over the SmartEnroll verification process. From viewing registered users to reviewing detailed verification results, this interface ensures that you can make informed decisions about user onboarding while maintaining compliance and security standards.
+관리자 KYC 검토 인터페이스는 SmartEnroll 검증 과정 전체에 대한 가시성과 제어를 제공합니다. 등록 사용자 보기부터 상세 검증 결과 검토까지, 컴플라이언스와 보안 표준을 유지하면서 근거 있는 온보딩 결정을 내릴 수 있습니다.
 
-## Key Features
+## 주요 기능
 
         <h3>User Management</h3>
 
@@ -25,556 +25,556 @@ The Admin KYC Review interface is designed to give administrators complete visib
 
 ---
 
-## User List Overview
+## 사용자 목록 개요
 
-![List of Users for Smart Enroll](/img/smartEnroll-admin-kyc-review/0-list-of-users-for-smart-enroll.png)
+![Smart Enroll 사용자 목록](/img/smartEnroll-admin-kyc-review/0-list-of-users-for-smart-enroll.png)
 
-The main dashboard displays a comprehensive list of all users who have registered or attempted to register in your SmartEnroll project.
+메인 대시보드에는 SmartEnroll 프로젝트에 등록했거나 등록을 시도한 모든 사용자의 전체 목록이 표시됩니다.
 
-### List Features
+### 목록 기능
 
-The user list provides the following information and capabilities:
+사용자 목록은 다음 정보와 기능을 제공합니다:
 
-- **User Information**:
-  - User name and identification
-  - Registration date and time
-  - Current verification status
-  - Enrollment progress indicator
+- **사용자 정보**:
+  - 사용자 이름과 식별 정보
+  - 등록 날짜와 시간
+  - 현재 검증 상태
+  - 등록 진행률 표시
 
-- **Status Indicators**:
-  - **Pending**: User has started but not completed the enrollment process
-  - **In Progress**: User is currently going through verification steps
-  - **Approved**: User has successfully completed all verification requirements
-  - **Rejected**: User has been rejected based on verification results
-  - **Under Review**: Manual review is required or in progress
+- **상태 표시**:
+  - **대기 중**: 등록을 시작했지만 완료하지 않음
+  - **진행 중**: 검증 단계를 진행하고 있음
+  - **승인됨**: 모든 검증 요건을 충족함
+  - **거부됨**: 검증 결과에 따라 거부됨
+  - **검토 중**: 수동 검토가 필요하거나 진행 중
 
-- **Search and Filter**:
-  - Search by user name, email, or document number
-  - Filter by verification status
-  - Filter by registration date range
-  - Filter by project or enrollment type
+- **검색 및 필터**:
+  - 사용자 이름, 이메일 또는 문서 번호로 검색
+  - 검증 상태로 필터링
+  - 등록 기간으로 필터링
+  - 프로젝트 또는 등록 유형으로 필터링
 
-- **Quick Actions**:
-  - View detailed user profile
-  - Access verification results
-  - Resend enrollment link
-  - Export user data
+- **빠른 작업**:
+  - 상세 사용자 프로필 보기
+  - 검증 결과 열람
+  - 등록 링크 재전송
+  - 사용자 데이터 내보내기
 
-> **TIP: Pro Tip**
-Use the search and filter features to quickly find specific users or review users by status. This is especially useful when managing large numbers of enrollments.
-
----
-
-## User Registration Details
-
-### Sign-Up Form Information
-
-![Sign-Up Form Details](/img/smartEnroll-admin-kyc-review/1.-sign-up-form.png)
-
-When viewing a user's profile, you can see all the information they provided during the initial registration process.
-
-#### Registration Data Available
-
-- **Personal Information**:
-  - First name and last name
-  - Full name as entered
-  - Date of birth (if collected)
-
-- **Contact Information**:
-  - Email address
-  - Phone number with country code
-  - Verification status for email and phone
-
-- **Additional Information** (if configured):
-  - Company name
-  - Role or position
-  - Any custom fields configured for your project
-
-- **Registration Metadata**:
-  - Registration timestamp
-  - IP address (if logged)
-  - Device information
-  - Referral source (if applicable)
-
-#### Verification Status Indicators
-
-Each piece of information shows its verification status:
-
-- ✓ **Verified**: Successfully verified (email OTP, phone OTP, etc.)
-- ⏳ **Pending**: Verification in progress or not yet completed
-- ✗ **Failed**: Verification failed or expired
-- ⚠️ **Warning**: Verification completed but with issues
-
-:::important Important
-All registration information is displayed exactly as the user entered it. Compare this with the document information to identify any discrepancies that may require attention.
+> **TIP: 유용한 팁**
+검색과 필터로 특정 사용자를 빠르게 찾거나 상태별로 검토하세요. 등록 수가 많을 때 특히 유용합니다.
 
 ---
 
-## Resend Enrollment Link
+## 사용자 등록 상세 정보
 
-![Resend Enrollment Link](/img/smartEnroll-admin-kyc-review/2-resend-enrollment-link.png)
+### 가입 양식 정보
 
-Administrators can resend enrollment links to users who may not have completed the process or need to restart their verification.
+![가입 양식 상세 정보](/img/smartEnroll-admin-kyc-review/1.-sign-up-form.png)
 
-### When to Resend Enrollment Links
+사용자 프로필에서 최초 등록 시 제공한 모든 정보를 확인할 수 있습니다.
 
-Common scenarios for resending enrollment links:
+#### 사용 가능한 등록 데이터
 
-- **Incomplete Enrollment**: User started but didn't finish the process
-- **Expired Link**: The original enrollment link has expired
-- **User Request**: User contacted support requesting a new link
-- **Technical Issues**: User experienced technical problems during enrollment
-- **Re-enrollment**: User needs to complete the process again after rejection
+- **개인 정보**:
+  - 이름과 성
+  - 입력된 전체 이름
+  - 생년월일 (수집한 경우)
 
-### Resend Process
+- **연락처 정보**:
+  - 이메일 주소
+  - 국가 코드를 포함한 전화번호
+  - 이메일과 전화번호의 확인 상태
 
-1. **Select User**: Navigate to the user's profile from the user list
-2. **Access Resend Option**: Click on "Resend Enrollment Link" or similar action button
-3. **Confirm Action**: Confirm that you want to send a new enrollment link
-4. **Link Sent**: The system sends a new enrollment link to the user's registered email address
+- **추가 정보** (설정된 경우):
+  - 회사명
+  - 역할 또는 직책
+  - 프로젝트에 설정된 사용자 지정 필드
 
-### Link Configuration
+- **등록 메타데이터**:
+  - 등록 타임스탬프
+  - IP 주소 (기록된 경우)
+  - 기기 정보
+  - 유입 경로 (해당하는 경우)
 
-- **Expiration**: New links typically have the same expiration settings as configured for your project
-- **One-Time Use**: Links are typically single-use to maintain security
-- **Notification**: Users receive an email notification with the new link
+#### 검증 상태 표시
 
-> **WARNING: Security Note**
-Only resend enrollment links when necessary and verify the user's identity before sending. Unauthorized link resends could pose security risks.
+각 정보에는 검증 상태가 표시됩니다:
 
----
+- ✓ **확인됨**: 확인 성공(이메일 OTP, 전화 OTP 등)
+- ⏳ ⏳ **대기 중**: 검증 진행 중이거나 아직 완료되지 않음
+- ✗ ✗ **실패**: 검증 실패 또는 만료
+- ⚠️ ⚠️ **경고**: 검증은 완료되었으나 문제가 있음
 
-## Document Scanning Review
-
-![Document Scanning Review](/img/smartEnroll-admin-kyc-review/3-document-scanning.png)
-
-The document scanning section provides administrators with a detailed view of all documents uploaded by the user during the KYC process.
-
-### Document Information Available
-
-- **Document Type**:
-  - Government ID
-  - Passport
-  - Driving License
-  - Other accepted document types
-
-- **Document Images**:
-  - Front side of the document (high-resolution view)
-  - Back side of the document (if required)
-  - Quality indicators and validation status
-
-- **Upload Metadata**:
-  - Upload timestamp
-  - Capture method (camera or file upload)
-  - Image quality score
-  - File size and format
-
-### Document Validation Status
-
-Each document shows its validation status:
-
-- **✓ Valid**: Document passed all validation checks
-- **⚠️ Warning**: Document has minor issues but may still be acceptable
-- **✗ Invalid**: Document failed validation (expired, tampered, etc.)
-- **⏳ Processing**: Document is still being processed
-
-### Document Quality Indicators
-
-- **Clarity Score**: How clear and readable the document is
-- **Completeness**: Whether all required parts are visible
-- **Authenticity**: Results of tampering detection
-- **Expiration Status**: Whether the document is currently valid
-
-> **TIP: Review Tip**
-Always review both front and back sides of documents when available. Some security features or important information may be on the back.
+:::important 중요
+모든 등록 정보는 사용자가 입력한 그대로 표시됩니다. 문서 정보와 비교하여 주의가 필요한 불일치를 확인하세요.
 
 ---
 
-## OCR Extraction Results
+## 등록 링크 재전송 {#resend-enrollment-link}
 
-![OCR Extraction Results](/img/smartEnroll-admin-kyc-review/4-ocr-extraction.png)
+![등록 링크 재전송](/img/smartEnroll-admin-kyc-review/2-resend-enrollment-link.png)
 
-The OCR (Optical Character Recognition) extraction section displays all data automatically extracted from the user's identity document.
+관리자는 절차를 완료하지 못했거나 검증을 다시 시작해야 하는 사용자에게 등록 링크를 다시 보낼 수 있습니다.
 
-### Extracted Information
+### 등록 링크를 다시 보내야 하는 경우
 
-The system extracts and displays the following information from documents:
+등록 링크를 다시 보내는 일반적인 상황:
 
-- **Personal Information**:
-  - Full name (as it appears on the document)
-  - Date of birth
-  - Place of birth
-  - Nationality
-  - Gender
+- **미완료 등록**: 시작했지만 절차를 끝내지 않음
+- **만료된 링크**: 기존 등록 링크가 만료됨
+- **사용자 요청**: 사용자가 지원팀에 새 링크를 요청함
+- **기술 문제**: 등록 중 사용자에게 기술적 문제가 발생
+- **재등록**: 거부된 후 절차를 다시 완료해야 함
 
-- **Document Details**:
-  - Document number
-  - Document type
-  - Issue date
-  - Expiration date
-  - Issuing authority
-  - Issuing location
+### 재전송 절차
 
-- **Additional Information** (document-dependent):
-  - Address
-  - Blood type
-  - Height
-  - Other document-specific fields
+1. **사용자 선택**: 사용자 목록에서 프로필로 이동
+2. **재전송 옵션 열기**: "Resend Enrollment Link" 또는 유사한 버튼 클릭
+3. **작업 확인**: 새 등록 링크 전송을 확인
+4. **링크 전송됨**: 시스템이 사용자의 등록된 이메일 주소로 새 등록 링크를 전송
 
-### OCR Quality Indicators
+### 링크 구성
 
-- **Confidence Score**: How confident the system is in the extracted data (percentage)
-- **Field-Level Confidence**: Individual confidence scores for each extracted field
-- **Extraction Status**: Whether extraction was successful for all required fields
+- **만료**: 새 링크에는 보통 프로젝트에 설정된 만료 설정이 동일하게 적용됨
+- **일회용**: 보안을 위해 링크는 일반적으로 한 번만 사용 가능
+- **알림**: 사용자가 새 링크가 담긴 이메일 알림을 받음
 
-### Data Comparison
-
-The interface highlights:
-
-- **Matches**: Fields that match between registration data and document data
-- **Mismatches**: Fields that don't match (may require attention)
-- **Missing Data**: Required fields that couldn't be extracted
-
-:::important Important
-Review OCR extraction results carefully. While the system is highly accurate, manual verification may be needed for critical fields, especially when confidence scores are lower.
+> **WARNING: 보안 참고 사항**
+필요한 경우에만 등록 링크를 다시 보내고, 보내기 전에 사용자의 신원을 확인하세요. 무단 재전송은 보안 위험을 초래할 수 있습니다.
 
 ---
 
-## Enrollment Scores & Comparisons
+## 문서 스캔 검토
 
-![Enrollment Scores and Comparisons](/img/smartEnroll-admin-kyc-review/5-enrollment-scores-comparisons.png)
+![문서 스캔 검토](/img/smartEnroll-admin-kyc-review/3-document-scanning.png)
 
-This section provides comprehensive scoring and comparison results from the biometric verification process.
+문서 스캔 섹션은 KYC 과정에서 사용자가 업로드한 모든 문서를 자세히 보여 줍니다.
 
-### Biometric Scores
+### 제공되는 문서 정보
 
-- **Liveness Score**:
-  - Indicates how confident the system is that the user is a live person
-  - Typically displayed as a percentage (e.g., 85%)
-  - Higher scores indicate stronger liveness detection
+- **문서 유형**:
+  - 정부 발급 신분증
+  - 여권
+  - 운전면허증
+  - 기타 허용 문서 유형
 
-- **Face Comparison Score**:
-  - Similarity score between the selfie and the document photo
-  - Typically displayed as a percentage (e.g., 92%)
-  - Indicates how well the faces match
-  - Thresholds are configurable per project
+- **문서 이미지**:
+  - 문서 앞면 (고해상도 보기)
+  - 문서 뒷면 (필요한 경우)
+  - 품질 지표와 검증 상태
 
-### Score Breakdown
+- **업로드 메타데이터**:
+  - 업로드 타임스탬프
+  - 캡처 방법 (카메라 또는 파일 업로드)
+  - 이미지 품질 점수
+  - 파일 크기와 형식
 
-The interface may show:
+### 문서 검증 상태
 
-- **Overall Score**: Combined or weighted score from all verification steps
-- **Step-by-Step Scores**: Individual scores for each verification component
-- **Threshold Comparison**: Whether scores meet configured thresholds
-- **Risk Level**: Overall risk assessment based on scores
+각 문서에는 검증 상태가 표시됩니다:
 
-### Comparison Results
+- **✓ 유효**: 모든 검증을 통과함
+- **⚠️ 경고**: 사소한 문제가 있지만 허용 가능할 수 있음
+- **✗ 무효**: 검증 실패 (만료, 변조 등)
+- **⏳ 처리 중**: 문서를 아직 처리하고 있음
 
-- **Name Matching**:
-  - Comparison between registration name and document name
-  - Highlights exact matches and variations
-  - May account for common name variations
+### 문서 품질 지표
 
-- **Face Matching**:
-  - Visual comparison indicators
-  - Side-by-side view of document photo and selfie
-  - Matching confidence percentage
+- **선명도 점수**: 문서가 얼마나 선명하고 읽기 쉬운지
+- **완전성**: 필요한 모든 부분이 보이는지
+- **진위**: 변조 감지 결과
+- **만료 상태**: 문서가 현재 유효한지
 
-- **Data Consistency**:
-  - Cross-field validation results
-  - Consistency checks across all provided information
-
-### Score Interpretation
-
-- **High Scores (85%+)**: Strong match against the hosted default threshold (`0.85`), typically auto-approved
-- **Medium Scores (70-84%)**: May require manual review; common for printed-document faces vs live selfies even when the person is the same
-- **Near API minimum (~67%)**: Allowed on direct face-recognition APIs (`0.67`–`0.95`); only appropriate if the project threshold was lowered after testing false-accept risk
-- **Low Scores (well below your project threshold)**: Likely rejection or requires investigation
-
-> **WARNING: Review Guidelines**
-Scores below the configured threshold should be carefully reviewed. Consider the context, document quality, and other factors before making a final decision. FaceVerification history is available via app-registration populate (`compareFaceVerification`), not a public GET-by-verification-id; records expire after about 90 days in production. For the full integrator recipe, see the [SmartEnroll API Companion](/smartenroll/api-companion).
+> **TIP: 검토 팁**
+가능하면 항상 문서의 앞면과 뒷면을 모두 검토하세요. 보안 요소나 중요한 정보가 뒷면에 있을 수 있습니다.
 
 ---
 
-## Criminal Record Checks
+## OCR 추출 결과
 
-![Criminal Record Checks](/img/smartEnroll-admin-kyc-review/6-criminal-record-checks.png)
+![OCR 추출 결과](/img/smartEnroll-admin-kyc-review/4-ocr-extraction.png)
 
-If your SmartEnroll project is configured with database screening, this section displays the results of criminal record and background checks.
+OCR(광학 문자 인식) 추출 섹션에는 사용자의 신분증에서 자동으로 추출된 모든 데이터가 표시됩니다.
 
-### Background Check Results
+### 추출된 정보
 
-- **Criminal Record Status**:
-  - Clean record indicator
-  - Record found indicator
-  - Check status (pending, completed, failed)
+시스템은 문서에서 다음 정보를 추출하여 표시합니다:
 
-- **Database Screening Results**:
-  - Government database checks
-  - Blacklist verification
-  - Watchlist screening
-  - Sanctions list checks
+- **개인 정보**:
+  - 전체 이름 (문서에 표기된 대로)
+  - 생년월일
+  - 출생지
+  - 국적
+  - 성별
 
-### Check Details
+- **문서 세부 정보**:
+  - 문서 번호
+  - 문서 유형
+  - 발급일
+  - 만료일
+  - 발급 기관
+  - 발급지
 
-For each background check performed:
+- **추가 정보** (문서에 따라 다름):
+  - 주소
+  - 혈액형
+  - 키
+  - 기타 문서별 필드
 
-- **Check Type**: Type of background check (criminal records, sanctions, etc.)
-- **Database Source**: Which database was queried
-- **Result**: Pass, Fail, or No Match Found
-- **Date Performed**: When the check was executed
-- **Details**: Additional information if records were found
+### OCR 품질 지표
 
-### Risk Indicators
+- **신뢰도 점수**: 추출된 데이터에 대한 시스템의 확신 정도 (백분율)
+- **필드별 신뢰도**: 추출된 각 필드의 개별 신뢰도 점수
+- **추출 상태**: 모든 필수 필드의 추출 성공 여부
 
-- **✓ Clean**: No records found in any checked database
-- **⚠️ Warning**: Minor issues or records found that may require review
-- **✗ Alert**: Significant records found that may require rejection
+### 데이터 비교
 
-### Compliance Information
+인터페이스는 다음을 강조 표시합니다:
 
-- **Regulatory Compliance**: Whether checks meet regulatory requirements
-- **Check Coverage**: Which databases were included in the screening
-- **Update Frequency**: How current the database information is
+- **일치**: 등록 데이터와 문서 데이터가 일치하는 필드
+- **불일치**: 일치하지 않는 필드(확인이 필요할 수 있음)
+- **누락된 데이터**: 추출할 수 없었던 필수 필드
 
-:::important Compliance Note
-Criminal record checks and background checks must comply with local regulations. Ensure your project configuration meets all applicable legal requirements for your jurisdiction.
-
----
-
-## Result Verdict & Actions
-
-![Result Verdict and Actions](/img/smartEnroll-admin-kyc-review/7-result-veredict-and-action-to-change-it.png)
-
-The final section allows administrators to review the overall verification result and take appropriate actions.
-
-### Verification Status
-
-The system displays the current verification status:
-
-- **✓ Approved**: User has passed all verification requirements
-- **✗ Rejected**: User has been rejected based on verification results
-- **⏳ Pending**: Verification is still in progress
-- **⚠️ Under Review**: Manual review is required
-
-### Automated Decision
-
-If automated decision-making is enabled:
-
-- **Auto-Approved**: System automatically approved based on scores and checks
-- **Auto-Rejected**: System automatically rejected based on failed criteria
-- **Flagged for Review**: System flagged for manual review due to borderline scores or issues
-
-### Manual Override
-
-Administrators can manually change the verification result:
-
-#### Approve User
-
-- **When to Use**:
-  - Scores are borderline but acceptable
-  - Document quality issues that don't affect validity
-  - False positives in background checks
-  - Other extenuating circumstances
-
-- **Process**:
-  1. Review all verification data
-  2. Click "Approve" or "Override to Approve"
-  3. Add optional notes explaining the decision
-  4. Confirm the action
-
-#### Reject User
-
-- **When to Use**:
-  - Failed verification requirements
-  - Document authenticity concerns
-  - Background check issues
-  - Policy violations
-
-- **Process**:
-  1. Review all verification data
-  2. Click "Reject" or "Override to Reject"
-  3. Select rejection reason from predefined list
-  4. Add detailed notes explaining the rejection
-  5. Confirm the action
-
-#### Request Additional Information
-
-- **When to Use**:
-  - Missing or unclear information
-  - Need for additional documentation
-  - Clarification required
-
-- **Process**:
-  1. Click "Request Information"
-  2. Specify what information is needed
-  3. Send notification to user
-  4. User can provide additional information and resubmit
-
-### Decision History
-
-The interface maintains a complete audit trail:
-
-- **All Status Changes**: History of all status changes
-- **Decision Makers**: Who made each decision
-- **Timestamps**: When each decision was made
-- **Notes**: Comments and notes added with each decision
-- **Reason Codes**: Categorized reasons for rejections or approvals
-
-### Notification Settings
-
-- **User Notifications**: Whether users are notified of status changes
-- **Email Templates**: Customizable email templates for approvals/rejections
-- **Webhook Integration**: Automatic notifications to your systems
-
-> **WARNING: Important**
-Manual overrides should be used judiciously and documented thoroughly. All decisions should be based on clear policies and compliance requirements.
+:::important 중요
+OCR 추출 결과를 주의 깊게 검토하세요. 시스템의 정확도는 매우 높지만, 특히 신뢰도 점수가 낮은 경우 중요한 필드는 수동 확인이 필요할 수 있습니다.
 
 ---
 
-## Best Practices for Admin Review
+## 등록 점수 및 비교
 
-### Review Workflow
+![등록 점수와 비교](/img/smartEnroll-admin-kyc-review/5-enrollment-scores-comparisons.png)
 
-1. **Start with Overview**: Review the user list and identify users requiring attention
-2. **Check Registration Data**: Verify all information provided during sign-up
-3. **Review Documents**: Examine document images for quality and authenticity
-4. **Verify OCR Extraction**: Ensure extracted data is accurate and complete
-5. **Analyze Scores**: Review biometric scores and comparison results
-6. **Check Background**: Review any background check results
-7. **Make Decision**: Based on all information, make an informed decision
-8. **Document Actions**: Add notes explaining any manual decisions
+이 섹션은 생체 인증 과정의 종합 점수와 비교 결과를 제공합니다.
 
-### Red Flags to Watch For
+### 생체 인증 점수
 
-- **Document Issues**:
-  - Expired documents
-  - Poor image quality
-  - Signs of tampering
-  - Mismatched information
+- **라이브니스 점수**:
+  - 사용자가 실제 사람이라는 시스템의 확신 정도
+  - 보통 백분율로 표시 (예: 85%)
+  - 점수가 높을수록 라이브니스 감지 결과가 확실함
 
-- **Biometric Concerns**:
-  - Low liveness scores
-  - Poor face matching
-  - Multiple failed attempts
+- **얼굴 비교 점수**:
+  - 셀피와 문서 사진 간의 유사도 점수
+  - 보통 백분율로 표시 (예: 92%)
+  - 얼굴이 얼마나 일치하는지 나타냄
+  - 임계값은 프로젝트별로 설정 가능
 
-- **Data Inconsistencies**:
-  - Name mismatches
-  - Date discrepancies
-  - Address inconsistencies
+### 점수 세부 내역
 
-- **Background Check Alerts**:
-  - Criminal records
-  - Sanctions list matches
-  - Blacklist hits
+인터페이스에 표시될 수 있는 항목:
 
-### Compliance Considerations
+- **종합 점수**: 모든 검증 단계의 합산 또는 가중 점수
+- **단계별 점수**: 각 검증 요소의 개별 점수
+- **임계값 비교**: 점수가 구성된 임계값을 충족하는지 여부
+- **위험 수준**: 점수에 기반한 전반적인 위험 평가
 
-- **Data Privacy**: Ensure all data handling complies with privacy regulations
-- **Audit Trails**: Maintain complete records of all decisions
-- **Consistency**: Apply policies consistently across all reviews
-- **Documentation**: Document all manual overrides and exceptions
+### 비교 결과
 
----
+- **이름 일치**:
+  - 등록 이름과 문서 이름 비교
+  - 정확한 일치와 변형을 강조 표시
+  - 흔한 이름 변형을 고려할 수 있음
 
-## Search and Filter Capabilities
+- **얼굴 매칭**:
+  - 시각적 비교 지표
+  - 문서 사진과 셀피를 나란히 표시
+  - 매칭 신뢰도 백분율
 
-### Search Options
+- **데이터 일관성**:
+  - 필드 간 교차 검증 결과
+  - 제공된 모든 정보의 일관성 확인
 
-- **By Name**: Search for users by first name, last name, or full name
-- **By Email**: Find users by email address
-- **By Document Number**: Search using document identification numbers
-- **By Phone**: Find users by phone number
+### 점수 해석
 
-### Filter Options
+- **높은 점수(85% 이상)**: 호스팅 기본 임계값(`0.85`) 대비 강한 일치, 일반적으로 자동 승인
+- **중간 점수(70~84%)**: 수동 검토가 필요할 수 있음. 같은 사람이라도 인쇄된 문서 얼굴과 실시간 셀피 비교에서 흔히 나타남
+- **API 최솟값 근처(약 67%)**: 직접 호출하는 얼굴 인식 API에서 허용(`0.67`~`0.95`). 오수락 위험을 테스트한 뒤 프로젝트 임계값을 낮춘 경우에만 적절함
+- **낮은 점수(프로젝트 임계값보다 훨씬 낮음)**: 거부 가능성이 높거나 조사가 필요함
 
-- **Status Filter**: Filter by verification status (Pending, Approved, Rejected, etc.)
-- **Date Range**: Filter by registration date or verification date
-- **Score Range**: Filter users by biometric scores
-- **Document Type**: Filter by type of document submitted
-- **Country**: Filter by user's country
-- **Project**: Filter by specific SmartEnroll project
-
-### Export Capabilities
-
-- **CSV Export**: Export user lists with selected data fields
-- **PDF Reports**: Generate detailed reports for specific users
-- **Bulk Actions**: Perform actions on multiple users at once
+> **WARNING: 검토 가이드라인**
+설정된 임계값보다 낮은 점수는 신중히 검토해야 합니다. 최종 결정 전에 상황, 문서 품질 및 기타 요인을 고려하세요. FaceVerification 기록은 공개된 검증 ID별 GET이 아니라 앱 등록 populate(`compareFaceVerification`)로 확인할 수 있으며, 프로덕션에서 약 90일 후 만료됩니다. 전체 연동 방법은 [SmartEnroll API 컴패니언](/verifik-ko/smartenroll/smartenroll-api-companion)을 참조하세요.
 
 ---
 
-## Security and Access Control
+## 범죄 경력 조회
 
-### Role-Based Access
+![범죄 경력 조회](/img/smartEnroll-admin-kyc-review/6-criminal-record-checks.png)
 
-- **Admin**: Full access to all review features and manual overrides
-- **Reviewer**: Can review and make recommendations but may have limited override capabilities
-- **Viewer**: Read-only access to review information
+SmartEnroll 프로젝트에 데이터베이스 스크리닝이 설정되어 있으면 이 섹션에 범죄 기록과 신원 조회 결과가 표시됩니다.
 
-### Audit Logging
+### 신원 조회 결과
 
-All actions are logged:
+- **범죄 기록 상태**:
+  - 이상 없음 표시
+  - 기록 발견 표시
+  - 확인 상태 (대기, 완료, 실패)
 
-- **User Access**: Who accessed which user's information
-- **Decision Changes**: All status changes and who made them
-- **Data Exports**: When and by whom data was exported
-- **Link Resends**: When enrollment links were resent
+- **데이터베이스 심사 결과**:
+  - 정부 데이터베이스 확인
+  - 블랙리스트 확인
+  - 감시 목록 심사
+  - 제재 목록 확인
 
-### Data Protection
+### 확인 상세 정보
 
-- **Encryption**: All data is encrypted in transit and at rest
-- **Access Controls**: Role-based access ensures only authorized personnel can view sensitive information
-- **Retention Policies**: Data retention follows configured policies and regulatory requirements
+수행된 각 신원 조회에 대해:
 
----
+- **확인 유형**: 신원 조회 유형 (범죄 기록, 제재 등)
+- **데이터베이스 출처**: 조회한 데이터베이스
+- **결과**: 통과, 실패 또는 일치 항목 없음
+- **수행 날짜**: 확인이 실행된 시점
+- **세부 정보**: 기록이 발견된 경우 추가 정보
 
-## Support and Troubleshooting
+### 위험 지표
 
-### Common Issues
+- **✓ 이상 없음**: 확인한 데이터베이스에 기록이 없음
+- **⚠️ 경고**: 검토가 필요할 수 있는 사소한 문제나 기록 발견
+- **✗ 알림**: 거부가 필요할 수 있는 중대한 기록 발견
 
-**Issue**: Cannot see user in the list
-- **Solution**: Check filters, ensure user has completed registration, verify project assignment
+### 컴플라이언스 정보
 
-**Issue**: Documents not displaying
-- **Solution**: Check image format, verify upload was successful, check browser compatibility
+- **규정 준수**: 확인 절차가 규제 요건을 충족하는지 여부
+- **확인 범위**: 스크리닝에 포함된 데이터베이스
+- **업데이트 빈도**: 데이터베이스 정보의 최신성
 
-**Issue**: Scores not updating
-- **Solution**: Wait for processing to complete, refresh the page, check system status
-
-### Getting Help
-
-- **Documentation**: Refer to this guide and other SmartEnroll documentation
-- **Support Team**: Contact Verifik support for technical assistance
-- **Training**: Request admin training sessions for your team
-
----
-
-## Frequently Asked Questions
-
-### How long does it take for verification results to appear?
-
-Results typically appear within minutes of user completion, though complex background checks may take longer.
-
-### Can I bulk approve or reject users?
-
-Yes, bulk actions are available for users meeting specific criteria. Use filters to select groups of users.
-
-### What happens when I override an automated decision?
-
-The override is logged in the audit trail, and the user's status is updated immediately. Notifications are sent based on your configuration.
-
-### How do I export user data for compliance reporting?
-
-Use the export feature to generate CSV or PDF reports with selected data fields.
-
-### Can I customize the review interface?
-
-Some customization options are available. Contact support for advanced customization needs.
+:::important 규정 준수 참고 사항
+범죄 기록 및 신원 조회는 현지 규정을 준수해야 합니다. 프로젝트 설정이 해당 관할권의 모든 법적 요건을 충족하는지 확인하세요.
 
 ---
 
-> **TIP: Pro Tip**
-Set up regular review schedules to ensure timely processing of pending verifications. This improves user experience and maintains compliance.
+## 결과 판정 및 조치
 
-> **WARNING: Important**
-Always review all available information before making manual decisions. Incomplete reviews can lead to compliance issues or security risks.
+![결과 판정 및 조치](/img/smartEnroll-admin-kyc-review/7-result-veredict-and-action-to-change-it.png)
+
+마지막 섹션에서 전체 검증 결과를 검토하고 적절한 조치를 취할 수 있습니다.
+
+### 검증 상태
+
+시스템에 현재 검증 상태가 표시됩니다:
+
+- **✓ 승인됨**: 모든 검증 요건을 통과함
+- **✗ 거부됨**: 검증 결과에 따라 거부됨
+- **⏳ 대기 중**: 검증이 아직 진행 중
+- **⚠️ 검토 중**: 수동 검토가 필요함
+
+### 자동 결정
+
+자동 결정이 활성화된 경우:
+
+- **자동 승인**: 점수와 확인 결과에 따라 시스템이 자동 승인
+- **자동 거부**: 기준 미충족에 따라 시스템이 자동 거부
+- **검토 필요로 표시됨**: 경계선 점수나 문제로 시스템이 수동 검토 대상으로 표시
+
+### 수동 재정의
+
+관리자는 검증 결과를 수동으로 변경할 수 있습니다:
+
+#### 사용자 승인
+
+- **사용 시점**:
+  - 점수가 경계선에 있지만 허용 가능
+  - 유효성에 영향을 주지 않는 문서 품질 문제
+  - 신원 조회의 오탐
+  - 기타 참작 사유
+
+- **절차**:
+  1. 모든 검증 데이터를 검토
+  2. "Approve" 또는 "Override to Approve" 클릭
+  3. 결정을 설명하는 메모 추가 (선택 사항)
+  4. 작업 확인
+
+#### 사용자 거부
+
+- **사용 시점**:
+  - 검증 요건 미충족
+  - 문서 진위에 대한 우려
+  - 신원 조회 문제
+  - 정책 위반
+
+- **절차**:
+  1. 모든 검증 데이터를 검토
+  2. "Reject" 또는 "Override to Reject" 클릭
+  3. 목록에서 거부 사유 선택
+  4. 거부를 설명하는 상세 메모 추가
+  5. 작업 확인
+
+#### 추가 정보 요청
+
+- **사용 시점**:
+  - 누락되거나 불명확한 정보
+  - 추가 문서 필요
+  - 설명 필요
+
+- **절차**:
+  1. "Request Information" 클릭
+  2. 필요한 정보 지정
+  3. 사용자에게 알림 전송
+  4. 사용자가 추가 정보를 제공하고 다시 제출할 수 있음
+
+### 결정 이력
+
+인터페이스는 전체 감사 추적을 유지합니다:
+
+- **모든 상태 변경**: 모든 상태 변경 이력
+- **결정자**: 각 결정을 내린 사람
+- **타임스탬프**: 각 결정이 내려진 시점
+- **메모**: 각 결정에 추가된 의견과 메모
+- **사유 코드**: 분류된 거부 또는 승인 사유
+
+### 알림 설정
+
+- **사용자 알림**: 상태 변경을 사용자에게 알리는지 여부
+- **이메일 템플릿**: 승인/거부용 사용자 지정 이메일 템플릿
+- **웹훅 연동**: 시스템으로 자동 알림 전송
+
+> **WARNING: 중요**
+수동 재정의는 신중히 사용하고 철저히 문서화해야 합니다. 모든 결정은 명확한 정책과 컴플라이언스 요건에 근거해야 합니다.
+
+---
+
+## 관리자 검토 모범 사례
+
+### 검토 절차
+
+1. **개요부터 시작**: 사용자 목록을 검토하고 주의가 필요한 사용자 파악
+2. **등록 데이터 확인**: 가입 시 제공된 모든 정보 확인
+3. **문서 검토**: 문서 이미지의 품질과 진위 확인
+4. **OCR 추출 확인**: 추출된 데이터가 정확하고 완전한지 확인
+5. **점수 분석**: 생체 점수와 비교 결과 검토
+6. **신원 조회 확인**: 신원 조회 결과를 검토
+7. **결정**: 모든 정보를 바탕으로 근거 있는 결정
+8. **조치 기록**: 수동 결정을 설명하는 메모 추가
+
+### 주의해야 할 위험 신호
+
+- **문서 문제**:
+  - 만료된 문서
+  - 낮은 이미지 품질
+  - 변조 흔적
+  - 일치하지 않는 정보
+
+- **생체 인증 우려 사항**:
+  - 낮은 라이브니스 점수
+  - 낮은 얼굴 매칭 일치도
+  - 여러 번의 실패한 시도
+
+- **데이터 불일치**:
+  - 이름 불일치
+  - 날짜 불일치
+  - 주소 불일치
+
+- **신원 조회 경고**:
+  - 범죄 기록
+  - 제재 목록 일치
+  - 블랙리스트 일치
+
+### 규정 준수 고려 사항
+
+- **데이터 프라이버시**: 모든 데이터 처리가 개인정보 보호 규정을 준수하는지 확인
+- **감사 추적**: 모든 결정의 완전한 기록 유지
+- **일관성**: 모든 검토에 정책을 일관되게 적용
+- **문서화**: 모든 수동 재정의와 예외를 기록
+
+---
+
+## 검색 및 필터 기능
+
+### 검색 옵션
+
+- **이름**: 이름, 성 또는 전체 이름으로 검색
+- **이메일**: 이메일 주소로 사용자 찾기
+- **문서 번호**: 문서 식별 번호로 검색
+- **전화번호**: 전화번호로 사용자 찾기
+
+### 필터 옵션
+
+- **상태 필터**: 검증 상태로 필터링 (대기 중, 승인됨, 거부됨 등)
+- **기간**: 등록일 또는 검증일로 필터링
+- **점수 범위**: 생체 점수로 사용자 필터링
+- **문서 유형**: 제출된 문서 유형으로 필터링
+- **국가**: 사용자의 국가로 필터링
+- **프로젝트**: 특정 SmartEnroll 프로젝트로 필터링
+
+### 내보내기 기능
+
+- **CSV 내보내기**: 선택한 데이터 필드로 사용자 목록 내보내기
+- **PDF 보고서**: 특정 사용자의 상세 보고서 생성
+- **일괄 작업**: 여러 사용자에게 한 번에 작업 수행
+
+---
+
+## 보안 및 접근 제어
+
+### 역할 기반 접근
+
+- **관리자**: 모든 검토 기능과 수동 재정의에 대한 전체 권한
+- **검토자**: 검토와 권고는 가능하지만 재정의 권한은 제한될 수 있음
+- **뷰어**: 검토 정보에 대한 읽기 전용 접근
+
+### 감사 로깅
+
+모든 작업이 기록됩니다:
+
+- **사용자 정보 접근**: 누가 어떤 사용자의 정보에 접근했는지
+- **결정 변경**: 모든 상태 변경과 변경한 사람
+- **데이터 내보내기**: 언제 누가 데이터를 내보냈는지
+- **링크 재전송**: 등록 링크가 재전송된 시점
+
+### 데이터 보호
+
+- **암호화**: 모든 데이터는 전송 중과 저장 시 암호화됨
+- **접근 제어**: 역할 기반 접근으로 권한이 있는 직원만 민감한 정보를 볼 수 있음
+- **보존 정책**: 데이터 보존은 설정된 정책과 규제 요건을 따름
+
+---
+
+## 지원 및 문제 해결
+
+### 일반적인 문제
+
+**문제**: 목록에 사용자가 보이지 않음
+- **해결 방법**: 필터를 확인하고, 사용자가 등록을 완료했는지, 프로젝트 배정이 맞는지 확인하세요
+
+**문제**: 문서가 표시되지 않음
+- **해결 방법**: 이미지 형식, 업로드 성공 여부, 브라우저 호환성을 확인하세요
+
+**문제**: 점수가 업데이트되지 않음
+- **해결 방법**: 처리가 완료될 때까지 기다리고, 페이지를 새로 고치고, 시스템 상태 확인
+
+### 도움 받기
+
+- **문서**: 이 가이드와 다른 SmartEnroll 문서 참조
+- **지원팀**: 기술 지원은 Verifik 지원팀에 문의
+- **교육**: 팀을 위한 관리자 교육 세션 요청
+
+---
+
+## 자주 묻는 질문
+
+### 검증 결과가 나오기까지 얼마나 걸리나요?
+
+보통 사용자가 완료한 후 몇 분 안에 나타나지만, 복잡한 신원 조회는 더 오래 걸릴 수 있습니다.
+
+### 사용자를 일괄 승인하거나 거부할 수 있나요?
+
+예, 특정 기준을 충족하는 사용자에게 일괄 작업을 사용할 수 있습니다. 필터로 사용자 그룹을 선택하세요.
+
+### 자동 결정을 재정의하면 어떻게 되나요?
+
+재정의는 감사 추적에 기록되고 사용자 상태는 즉시 업데이트됩니다. 알림은 설정에 따라 전송됩니다.
+
+### 컴플라이언스 보고를 위해 사용자 데이터를 어떻게 내보내나요?
+
+내보내기 기능으로 선택한 데이터 필드가 담긴 CSV 또는 PDF 보고서를 생성하세요.
+
+### 검토 인터페이스를 사용자 지정할 수 있나요?
+
+일부 사용자 지정 옵션이 제공됩니다. 고급 사용자 지정은 지원팀에 문의하세요.
+
+---
+
+> **TIP: 유용한 팁**
+정기적인 검토 일정을 정해 대기 중인 검증을 제때 처리하세요. 사용자 경험이 개선되고 컴플라이언스가 유지됩니다.
+
+> **WARNING: 중요**
+수동 결정을 내리기 전에 항상 모든 정보를 검토하세요. 불완전한 검토는 컴플라이언스 문제나 보안 위험으로 이어질 수 있습니다.

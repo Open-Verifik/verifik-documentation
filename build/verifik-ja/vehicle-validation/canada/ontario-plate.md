@@ -85,4 +85,4 @@
 GET https://api.verifik.co/v2/ca/ontario/plate
 ```
 
-- Query params: `plate`, `permitNumber`
+- クエリパラメータ: `plate`、`permitNumber`

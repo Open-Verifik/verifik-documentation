@@ -1,9 +1,8 @@
 ---
 id: united-states
-title: United States - United States Business Verification
-sidebar_label: United States Business Verification
-description: Validate US companies with Verifik's KYB API. Connect with official sources and verify business data in seconds.
-slug: /business-validation/united-states
+title: "États-Unis - Vérification d'entreprises des États-Unis"
+sidebar_label: "Vérification d'entreprises des États-Unis"
+description: "Validez des entreprises américaines avec l'API KYB de Verifik. Connectez-vous aux sources officielles et vérifiez les données d'entreprise en quelques secondes."
 hide_table_of_contents: true
 keywords:
   - v2/usa/company
@@ -18,6 +17,7 @@ keywords:
   - GET /v2/usa/company
   - usa/company
   - /usa/company
+slug: /business-validation/united-states
 ---
 
 import Head from '@docusaurus/Head';
@@ -41,14 +41,14 @@ export const structuredData = {
 	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
 </Head>
 
-# Business Verification in United States
+# Vérification d'entreprises aux États-Unis
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/usa/company"
-	title="United States - United States Business Verification"
-	summary="Look up a U.S. company by full or partial business name using SEC EDGAR data. Catalog name: United States - United States Business Verification (usa_api_company). Send required query parameter business on a GET request. List price $0.30 per call. Subscribed plans can be lower."
+	title="États-Unis - Vérification d'entreprises des États-Unis"
+	summary="Recherchez une entreprise américaine par son nom complet ou partiel dans les données SEC EDGAR. Nom au catalogue : United States - United States Business Verification (usa_api_company). Envoyez le paramètre de requête requis business dans une requête GET. Prix catalogue : 0,30 $ par appel. Les plans avec abonnement peuvent être moins chers."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -68,7 +68,7 @@ export const structuredData = {
 			"name": "business",
 			"type": "string",
 			"required": true,
-			"description": "Full or partial company name.",
+			"description": "Nom complet ou partiel de l'entreprise.",
 			"example": "APPLE INC"
 		}
 	]}
@@ -183,56 +183,56 @@ export const structuredData = {
 	]}
 />
 
-Verifik's Business Verification API helps you authenticate US companies using official government data from SEC EDGAR. It's designed to streamline your KYB (Know Your Business) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
+L'API de vérification d'entreprises de Verifik vous aide à authentifier des entreprises américaines à partir des données publiques officielles de SEC EDGAR. Elle est conçue pour simplifier vos processus KYB (Know Your Business), prévenir la fraude et vous aider à respecter facilement toutes les exigences réglementaires.
 
-We built this integration for businesses that need a fast, secure, and automated way to confirm the legitimacy of companies, partners, or vendors.
+Nous avons conçu cette intégration pour les entreprises qui ont besoin d'un moyen rapide, sûr et automatisé de confirmer la légitimité de sociétés, partenaires ou fournisseurs.
 
-## What does this API validate?
+## Que valide cette API ?
 
-Our API connects directly with official SEC EDGAR records to validate:
+Notre API se connecte directement aux registres officiels SEC EDGAR pour valider :
 
--   **Company Name & Information**: Supports US company lookups by business name.
--   **Business Information**: Returns company name, CIK, EIN, addresses, entity type, exchanges, tickers, SIC codes, and more.
--   **Company Match**: Confirms that the company information matches official SEC records.
+-   **Nom et informations de l'entreprise** : permet de rechercher des entreprises américaines par leur nom.
+-   **Informations sur l'entreprise** : renvoie le nom, le CIK, l'EIN, les adresses, le type d'entité, les bourses, les symboles boursiers, les codes SIC, etc.
+-   **Correspondance de l'entreprise** : confirme que les informations de l'entreprise correspondent aux registres officiels de la SEC.
 
-By verifying these details, you can be confident that the company you're dealing with is legitimate and properly registered, significantly lowering the risk of fraud and ensuring compliance.
+En vérifiant ces informations, vous avez l'assurance que l'entreprise est légitime et dûment enregistrée, ce qui réduit nettement le risque de fraude et garantit la conformité.
 
-## API Reference
+## Référence de l'API
 
-### Notes
+### Remarques
 
-- Use precise names for better match quality; partial names are accepted but may return multiple results.
+- Utilisez des noms précis pour obtenir de meilleures correspondances ; les noms partiels sont acceptés, mais peuvent renvoyer plusieurs résultats.
 
 ---
 
-## Common Use Cases
+## Cas d'usage courants
 
--   **B2B Onboarding**: Verify companies instantly during partner or vendor registration.
--   **Financial Services**: Authenticate businesses before opening accounts or processing transactions.
--   **Compliance & Due Diligence**: Validate company information as part of your KYC/KYB workflows.
--   **E-commerce & Marketplaces**: Confirm business legitimacy before allowing companies to sell on your platform.
+-   **Intégration B2B** : vérifiez les entreprises instantanément lors de l'enregistrement de partenaires ou de fournisseurs.
+-   **Services financiers** : authentifiez les entreprises avant d'ouvrir des comptes ou de traiter des transactions.
+-   **Conformité et diligence raisonnable** : validez les informations des entreprises dans vos processus KYC/KYB.
+-   **E-commerce et places de marché** : confirmez la légitimité des entreprises avant de les autoriser à vendre sur votre plateforme.
 
-## Official Sources & Reliability
+## Sources officielles et fiabilité
 
-We connect directly with official SEC EDGAR sources to ensure you receive verified, up-to-the-minute information.
-Every query is handled with strict adherence to security and regulatory standards.
+Nous nous connectons directement aux sources officielles SEC EDGAR pour vous fournir des informations vérifiées et à jour.
+Chaque requête est traitée dans le strict respect des normes de sécurité et de la réglementation.
 
-## Key Benefits
+## Principaux avantages
 
--   **Automated Compliance**: Streamline your KYB checks to prevent fraud without adding friction for your business partners.
--   **Instant Results**: Process verifications in seconds, perfect for real-time business onboarding.
--   **Trusted Data**: Rely on data sourced directly from official SEC records.
--   **Easy Integration**: Connect easily via our REST API or use our compatible SDKs.
+-   **Conformité automatisée** : simplifiez vos contrôles KYB pour prévenir la fraude sans gêner vos partenaires commerciaux.
+-   **Résultats instantanés** : traitez les vérifications en quelques secondes, idéal pour l'intégration d'entreprises en temps réel.
+-   **Données fiables** : appuyez-vous sur des données provenant directement des registres officiels de la SEC.
+-   **Intégration facile** : connectez-vous simplement via notre API REST ou utilisez nos SDK compatibles.
 
-## Compliance & Security
+## Conformité et sécurité
 
-We prioritize the safety of your data. Verifik uses advanced encryption (HTTPS/TLS 1.3) and strict privacy management standards to ensure confidentiality.
-Our service is monitored 24/7 for availability and offers role-based access controls to keep your team's access secure.
+Nous accordons la priorité à la sécurité de vos données. Verifik utilise un chiffrement avancé (HTTPS/TLS 1.3) et des normes strictes de gestion de la vie privée pour garantir la confidentialité.
+Notre service est surveillé 24h/24 et 7j/7 et propose des contrôles d'accès par rôle pour protéger l'accès de votre équipe.
 
-## About Verifik
+## À propos de Verifik
 
-Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America, North America, and beyond.
-Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, United States, and beyond.
+Verifik est une plateforme de référence pour la vérification d'identité, la conformité et la prévention de la fraude en Amérique latine, en Amérique du Nord et au-delà.
+Nos API automatisent les processus KYC, KYB, AML et de validation biométrique, en connectant les entreprises aux sources officielles en Colombie, au Mexique, au Pérou, au Chili, en Uruguay, en Argentine, au Brésil, aux États-Unis et au-delà.
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -243,6 +243,6 @@ Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting 
 GET https://api.verifik.co/v2/usa/company
 ```
 
-- Query params: `business`
+- Paramètres de requête : `business`
 
 </details>

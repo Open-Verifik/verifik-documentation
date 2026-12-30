@@ -116,4 +116,4 @@
 GET https://api.verifik.co/v2/ar/rto
 ```
 
-- Query params: `plate`
+- クエリパラメータ: `plate`

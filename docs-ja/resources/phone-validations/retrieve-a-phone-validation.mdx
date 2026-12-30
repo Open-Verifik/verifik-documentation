@@ -37,13 +37,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format."
+			"description": "レスポンス形式。"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Your Verifik JWT Bearer token."
+			"description": "Verifik の JWT Bearer トークン。"
 		}
 	]}
 	pathParams={[
@@ -51,7 +51,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "Unique id path parameter."
+			"description": "一意の ID を指定するパスパラメータ。"
 		}
 	]}
 	sampleParams={{"id":"phone_validation_123456789"}}
@@ -118,17 +118,17 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 #### `Content-Type`
 
-**Type:** String  
-**Required:** Required  
-**Value:** `application/json`
+**型:** String  
+**必須:** 必須  
+**値:** `application/json`
 
 #### `Authorization`
 
-**Type:** String  
-**Required:** Required  
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**型:** String  
+**必須:** 必須  
+**値:** `Bearer {YOUR_ACCESS_TOKEN}`
 
-## Features
+## 機能
 
 - **ID による取得**: 一意の ID を使用して特定の電話番号認証を取得
 - **完全な情報**: 検証プロセスの詳細をすべて含む
@@ -148,6 +148,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/phone-validations/{id}
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`
 
 </details>

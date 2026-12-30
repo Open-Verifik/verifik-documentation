@@ -1,16 +1,16 @@
-# Create a Person with Liveness
+# ライブネス付きで人物を作成する
 
-> Enroll a person with liveness verification, face search for duplicates, and optional merge into an existing match.
+> ライブネス検証、重複を確認する顔検索、既存の一致人物への任意の統合を行って、人物を登録します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/create-a-person-with-liveness/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/face-recognition/persons/search-live-face`
 
-Enroll a person in one atomic call combining passive face liveness verification, 1:N similarity deduplication against a target collection, and person creation.
+パッシブ顔ライブネス検証、対象コレクションに対する 1:N の類似度による重複排除、人物の作成を 1 回のアトミックな呼び出しにまとめて、人物を登録します。
 
-- Liveness + 1:N Deduplication + Enroll
-- Duplicate Guard (409)
+- ライブネス + 1:N 重複排除 + 登録
+- 重複防止（409）
 
 ### Headers
 
@@ -23,15 +23,15 @@ Enroll a person in one atomic call combining passive face liveness verification,
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `name` | `string` | Yes | — | Full name (digits are stripped server-side). Example: `Jane Doe`. |
-| `images` | `string[]` | Yes | — | Raw base64 face images (no `data:` URL prefix). |
-| `gender` | `string` | Yes | — | Gender code (`M` or `F`). Values: `M`, `F`. |
-| `date_of_birth` | `string` | Yes | — | Date of birth (`YYYY-MM-DD`). Example: `1990-01-15`. |
-| `collection_id` | `string` | Yes | — | Unique `_id` of the collection to enroll into and deduplicate against. Example: `65b9592267cc4f096dbe743d`. |
-| `liveness_min_score` | `number` | Yes | — | Minimum liveness score (`0.5`–`1.0`). Example: `0.65`. |
-| `min_score` | `number` | Yes | — | Minimum face match score for internal deduplication search (`0.5`–`1.0`). Example: `0.8`. |
-| `search_mode` | `string` | Yes | — | Search engine mode (`FAST` or `ACCURATE`). Values: `FAST`, `ACCURATE`. |
-| `nationality` | `string` | No | — | Optional nationality. Example: `CO`. |
+| `name` | `string` | Yes | — | 氏名（数字はサーバー側で削除されます）。 Example: `Jane Doe`. |
+| `images` | `string[]` | Yes | — | 生の base64 顔画像（`data:` URL 接頭辞なし）。 |
+| `gender` | `string` | Yes | — | 性別コード（`M` または `F`）。 Values: `M`, `F`. |
+| `date_of_birth` | `string` | Yes | — | 生年月日（`YYYY-MM-DD`）。 Example: `1990-01-15`. |
+| `collection_id` | `string` | Yes | — | 登録先であり、重複確認の対象となるコレクションの一意の `_id`。 Example: `65b9592267cc4f096dbe743d`. |
+| `liveness_min_score` | `number` | Yes | — | 最小ライブネススコア（`0.5`–`1.0`）。 Example: `0.65`. |
+| `min_score` | `number` | Yes | — | 内部の重複排除検索で使用する顔一致スコアの最小値（`0.5`～`1.0`）。 Example: `0.8`. |
+| `search_mode` | `string` | Yes | — | 検索エンジンのモード（`FAST` または `ACCURATE`）。 Values: `FAST`, `ACCURATE`. |
+| `nationality` | `string` | No | — | 国籍（任意）。 Example: `CO`. |
 
 ### Example Request Body
 
@@ -56,7 +56,7 @@ Enroll a person in one atomic call combining passive face liveness verification,
 
 #### 200 OK
 
-Liveness passed, no duplicate found, person enrolled.
+ライブネスに合格し、重複が見つからなかったため、人物が登録されました。
 
 ```json
 {
@@ -107,19 +107,19 @@ Liveness passed, no duplicate found, person enrolled.
 }
 ```
 
-## Notes
+## 注意事項
 
-- The route is `POST /v2/face-recognition/persons/search-live-face` (not `/persons/liveness`).
-- `collection_id` is a single collection `_id` (not a `collections` array).
-- `liveness_min_score` and `min_score` must be between `0.5` and `1`; `search_mode` must be `FAST` or `ACCURATE`.
+- ルートは `POST /v2/face-recognition/persons/search-live-face` です（`/persons/liveness` ではありません）。
+- `collection_id` は 1 つのコレクションの `_id` です（`collections` 配列ではありません）。
+- `liveness_min_score` と `min_score` は `0.5` から `1` の範囲、`search_mode` は `FAST` または `ACCURATE` にする必要があります。
 
-Plaintext Markdown Reference
+プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/face-recognition/persons/search-live-face
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `name`, `images`, `gender`, `date_of_birth`, `collection_id`, `liveness_min_score`, `min_score`, `search_mode`.
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必須の本文: `name`、`images`、`gender`、`date_of_birth`、`collection_id`、`liveness_min_score`、`min_score`、`search_mode`。

@@ -104,5 +104,5 @@
 GET https://api.verifik.co/v2/smart-reports/{id}/html
 ```
 
-- Path params: `id`
-- Query params: `rowIndex`, `preview`, `score`, `scoreProfile`
+- 路径参数：`id`
+- 查询参数：`rowIndex`、`preview`、`score`、`scoreProfile`

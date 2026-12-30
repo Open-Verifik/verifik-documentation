@@ -222,4 +222,4 @@
 GET https://api.verifik.co/v2/world/pep
 ```
 
-- Query params: `documentNumber`, `fullName`, `documentType`, `includeFormer`, `country`
+- クエリパラメータ: `documentNumber`、`fullName`、`documentType`、`includeFormer`、`country`

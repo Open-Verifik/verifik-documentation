@@ -1,8 +1,8 @@
 ---
 id: scoring-and-forensics
-title: Scoring, Calibrations & Forensic Analysis
-description: Deep dive into Document Liveness probabilities, SOFT/REGULAR/HARD thresholds, aggregatedScore, decisionConfidence, and opt-in AI forensicAnalysis reports.
-slug: /resources/document-liveness/scoring-and-forensics
+title: "スコア、キャリブレーション、フォレンジック分析"
+sidebar_label: "スコア、キャリブレーション、フォレンジック分析"
+description: "書類ライブネスの確率、SOFT/REGULAR/HARD のしきい値、aggregatedScore、decisionConfidence、任意の AI forensicAnalysis レポートを詳しく解説します。"
 keywords:
   - document liveness scoring
   - SOFT REGULAR HARD calibration
@@ -10,56 +10,57 @@ keywords:
   - decisionConfidence
   - forensicAnalysis
   - includeForensicReport
+slug: /resources/document-liveness/scoring-and-forensics
 ---
 
-# Scoring, Calibrations & Forensic Analysis
+# スコア、キャリブレーション、フォレンジック分析
 
-Document Liveness separates **calibrated authenticity probability** from **decision thresholds** and **qualitative forensic explanation**, giving your risk team full control over friction versus fraud prevention.
+書類ライブネスでは、**較正済みの真正性の確率**を、**判定のしきい値**や**定性的なフォレンジック説明**と切り分けています。これにより、リスク管理チームはユーザーの負担と不正防止のバランスを完全にコントロールできます。
 
 ---
 
-## 1. Probability & score semantics
+## 1. 確率とスコアの意味
 
-Every enabled pipeline produces a **liveness probability** between `0.0000` and `1.0000`:
+有効な各パイプラインは、`0.0000` から `1.0000` までの**ライブネス確率**を出力します。
 
-- **`1.0000`** → Strong evidence of a genuine, unaltered physical document for that check.
-- **`0.0000`** → Strong evidence of a presentation attack or tampering for that check.
-- Inside `rawResponse.pipeline_results[]`, each pipeline also reports `fraud_probability`, which is the exact complement (`1 - liveness_probability`).
+- **`1.0000`** → そのチェックにおいて、改変のない本物の書類であることを示す強い証拠。
+- **`0.0000`** → そのチェックにおいて、提示型攻撃または改ざんを示す強い証拠。
+- `rawResponse.pipeline_results[]` では、各パイプラインが `fraud_probability` も返します。これは正確な補数（`1 - liveness_probability`）です。
 
-### How each pipeline passes or fails
+### 各パイプラインの合否の決まり方
 
-For every enabled pipeline `p`:
+有効な各パイプライン `p` について:
 
 ```text
 pipeline_is_live(p) = (liveness_probability(p) >= threshold(calibration(p)))
 ```
 
-### How overall `isLive` and `aggregatedScore` are computed
+### 全体の `isLive` と `aggregatedScore` の算出方法
 
-Document Liveness uses **weakest-link aggregation** across all enabled pipelines:
+書類ライブネスは、有効なすべてのパイプラインに対して**最弱リンク方式の集約**を使用します。
 
-1. **`aggregatedScore`** is the **minimum** `liveness_probability` among all enabled pipelines (`Math.min(...)`), rounded to 4 decimal places.
-2. **`isLive`** is `true` **if and only if every enabled pipeline passes its own calibration threshold**.
+1. **`aggregatedScore`** は、有効なすべてのパイプラインの `liveness_probability` の**最小値**（`Math.min(...)`）を、小数点以下 4 桁に丸めたものです。
+2. **`isLive`** が `true` になるのは、**有効なすべてのパイプラインがそれぞれのキャリブレーションしきい値を満たした場合のみ**です。
 
-:::info Why weakest-link aggregation?
-A document that is clearly not a printed copy (`0.97`) and has no digital text edits (`0.95`), but is photographed off an iPhone screen (`0.14`), is still fraudulent. Taking the minimum ensures a single failed attack check can never be averaged away by passing checks.
+:::info 最も弱い項目で集約する理由
+明らかに印刷コピーではなく（`0.97`）、文字のデジタル編集もない（`0.95`）書類でも、iPhone の画面を撮影したもの（`0.14`）であれば不正です。最小値を採用することで、1 つでも不合格のチェックがあれば、合格したチェックとの平均で打ち消されることはありません。
 :::
 
 ---
 
-## 2. Calibration levels (`SOFT`, `REGULAR`, `HARD`)
+## 2. キャリブレーションレベル（`SOFT`、`REGULAR`、`HARD`）
 
-Each of the four pipelines accepts its own independent calibration parameter (`screenReplayCalibration`, `printedCopyCalibration`, `portraitSubstitutionCalibration`, `digitalManipulationCalibration`):
+4 つのパイプラインは、それぞれ独立したキャリブレーションパラメータ（`screenReplayCalibration`、`printedCopyCalibration`、`portraitSubstitutionCalibration`、`digitalManipulationCalibration`）を受け付けます。
 
-| Calibration | Minimum Liveness Score (`isLive = true`) | Fraud Tolerance | Recommended Use Case |
+| キャリブレーション | 最小ライブネススコア（`isLive = true`） | 不正の許容度 | 推奨ユースケース |
 | :--- | :--- | :--- | :--- |
-| **`SOFT`** | `>= 0.35` | Higher convenience, lowest false-reject rate | High-conversion consumer onboarding, noisy low-light mobile cameras, or flows paired with manual review on borderline scores |
-| **`REGULAR`** *(Default)* | `>= 0.50` | Balanced conversion and fraud catch rate | General KYC, marketplaces, gig economy, and standard regulated onboarding |
-| **`HARD`** | `>= 0.70` | Strictest anti-fraud bar | Banking, crypto/fintech payouts, high-value lending, and strict compliance programs |
+| **`SOFT`** | `>= 0.35` | 利便性が高く、誤拒否率が最も低い | コンバージョン重視の一般消費者向けオンボーディング、暗所でノイズの多いモバイルカメラ、境界的なスコアを手動審査するフロー |
+| **`REGULAR`** *（既定）* | `>= 0.50` | コンバージョンと不正検出率のバランス | 一般的な KYC、マーケットプレイス、ギグエコノミー、標準的な規制対象のオンボーディング |
+| **`HARD`** | `>= 0.70` | 最も厳格な不正防止基準 | 銀行、暗号資産／フィンテックの送金、高額融資、厳格なコンプライアンスプログラム |
 
-### Mixing calibrations per pipeline
+### パイプラインごとのキャリブレーションの組み合わせ
 
-You do not have to apply the same threshold to every attack vector. A common production pattern is tightening digital/portrait tampering while keeping capture-sensitive checks balanced:
+すべての攻撃手法に同じしきい値を適用する必要はありません。本番環境では、デジタル改ざんや顔写真の改ざんを厳しくしつつ、撮影条件に左右されやすいチェックはバランス型に保つのが一般的です。
 
 ```json
 {
@@ -75,15 +76,15 @@ You do not have to apply the same threshold to every attack vector. A common pro
 }
 ```
 
-:::note Backward-compatible alias
-Both `screenReplayCalibration` (canonical) and the legacy spelling `sreenReplayCalibration` are accepted. If both are sent, `screenReplayCalibration` takes precedence.
+:::note 後方互換のエイリアス
+`screenReplayCalibration`（標準）と旧表記の `sreenReplayCalibration` のどちらも使用できます。両方を送信した場合は `screenReplayCalibration` が優先されます。
 :::
 
 ---
 
-## 3. Calibrated confidence (`decisionConfidence`)
+## 3. 調整済み信頼度（`decisionConfidence`）
 
-Alongside the authenticity probability, the response includes `decisionConfidence`:
+真正性の確率に加えて、レスポンスには `decisionConfidence` が含まれます。
 
 ```json
 "decisionConfidence": {
@@ -95,25 +96,25 @@ Alongside the authenticity probability, the response includes `decisionConfidenc
 }
 ```
 
-- Each per-pipeline confidence (`0–1`) reflects how decisive the visual evidence was for that check (high when features are clear and unambiguous; lower on heavy motion blur, extreme glare, or tiny low-res crops).
-- `decisionConfidence.overall` is the minimum confidence across all enabled pipelines.
+- パイプラインごとの信頼度（`0–1`）は、そのチェックで視覚的な証拠がどれだけ決定的だったかを示します（特徴が明瞭であれば高く、強い手ぶれ、極端な反射、ごく小さい低解像度の切り抜きでは低くなります）。
+- `decisionConfidence.overall` は、有効なすべてのパイプラインの信頼度の最小値です。
 
-### Using confidence to eliminate blind spots
+### 信頼度を活用して死角をなくす
 
-Do not rely solely on boolean `isLive` for high-stakes flows. Combine `isLive`, `aggregatedScore`, and `decisionConfidence.overall` into a three-way routing policy:
+重要度の高いフローでは、ブール値の `isLive` だけに頼らないでください。`isLive`、`aggregatedScore`、`decisionConfidence.overall` を組み合わせて、3 方向の振り分けポリシーを作成します。
 
-| Condition | Recommended Action |
+| 条件 | 推奨される対応 |
 | :--- | :--- |
-| `isLive === true` **and** `decisionConfidence.overall >= 0.75` **and** no critical warnings | **Auto-Approve** — continue to OCR / face match / registry check |
-| `isLive === true` **and** (`decisionConfidence.overall < 0.75` **or** `aggregatedScore` within `+0.10` of threshold) | **Manual Review or Prompt Recapture** — ask user for a clearer photo or route to reviewer queue |
-| `isLive === false` **and** `aggregatedScore < 0.30` | **Auto-Reject** — clear presentation attack or forgery |
-| `isLive === false` **and** `aggregatedScore >= 0.30` | **Recapture or Review** — borderline reject; inspect `forensicAnalysis` or allow 1 recapture attempt |
+| `isLive === true` **かつ** `decisionConfidence.overall >= 0.75` **かつ** 重大な警告なし | **自動承認** — OCR／顔照合／登録情報の確認に進みます |
+| `isLive === true` **かつ**（`decisionConfidence.overall < 0.75` **または** `aggregatedScore` がしきい値の `+0.10` 以内） | **手動審査または再撮影の依頼** — より鮮明な写真をユーザーに求めるか、審査担当者のキューに回します |
+| `isLive === false` **かつ** `aggregatedScore < 0.30` | **自動却下** — 明らかな提示型攻撃または偽造です |
+| `isLive === false` **かつ** `aggregatedScore >= 0.30` | **再撮影または審査** — 境界的な却下です。`forensicAnalysis` を確認するか、再撮影を 1 回許可します |
 
 ---
 
-## 4. Optional AI Forensic Analysis (`includeForensicReport: true`)
+## 4. AI フォレンジック分析（任意、`includeForensicReport: true`）
 
-Set `"includeForensicReport": true` to attach a structured, reviewer-ready **`forensicAnalysis`** object explaining *why* the document passed or failed:
+`"includeForensicReport": true` を設定すると、書類が合格または不合格になった*理由*を説明する、審査担当者がそのまま使える構造化された **`forensicAnalysis`** オブジェクトが付加されます。
 
 ```json
 "forensicAnalysis": {
@@ -139,27 +140,27 @@ Set `"includeForensicReport": true` to attach a structured, reviewer-ready **`fo
 }
 ```
 
-### Forensic report fields
+### フォレンジックレポートのフィールド
 
-| Field | Type | Description |
+| フィールド | 型 | 説明 |
 | :--- | :--- | :--- |
-| `summary` | `string` | Concise forensic narrative summarizing the visual evidence (never repeats sensitive PII from the card) |
-| `suspiciousRegions` | `Array<{ region, finding, severity }>` | Specific document areas exhibiting anomalies, each tagged `LOW`, `MEDIUM`, or `HIGH` |
-| `visualIndicators` | `string[]` | Short bulleted forensic cues observed in the image |
-| `recommendation` | `"APPROVE" \| "REVIEW" \| "REJECT"` | Reviewer-oriented disposition aligned with the pipeline verdict |
+| `summary` | `string` | 視覚的な証拠を要約した簡潔なフォレンジック説明（カードの機微な個人情報は記載されません） |
+| `suspiciousRegions` | `Array<{ region, finding, severity }>` | 異常が見られる書類の特定の領域。それぞれに `LOW`、`MEDIUM`、`HIGH` のいずれかが付きます |
+| `visualIndicators` | `string[]` | 画像に見られるフォレンジック上の手がかりを短い箇条書きにしたもの |
+| `recommendation` | `"APPROVE" \| "REVIEW" \| "REJECT"` | パイプラインの判定に沿った、審査担当者向けの推奨対応 |
 
-### Cost, privacy, latency, and soft-fail behavior
+### 費用、プライバシー、レイテンシ、部分的な失敗時の動作
 
-- **Cost**: No separate charge; you pay for the pipelines you enable.
-- **Privacy**: Processed with zero server-side retention of your document image or forensic prompt.
-- **Latency**: Standard checks complete in **~0.5–1.5s**; adding `includeForensicReport: true` runs a second sequential inspection step, bringing total latency to **~5–6.5s**.
-  - If your mobile UX enforces a strict `< 3s` capture timeout, run `includeForensicReport: false` inline during capture, or use a `>= 15s` client timeout when requesting forensic reports.
-- **Graceful soft-failure**: If the liveness decision succeeds but the optional forensic step encounters a transient error (without breaching the overall 25s deadline), the API **still returns `200 OK`** with all pipeline scores intact, sets `forensicAnalysis: null`, and appends `"FORENSIC_REPORT_UNAVAILABLE"` to `aggregateWarnings`.
+- **費用**: 追加料金はかかりません。お支払いは有効にしたパイプラインの分です。
+- **プライバシー**: 書類画像もフォレンジック用のプロンプトも、サーバー側に一切保持せずに処理されます。
+- **レイテンシ**: 標準のチェックは**約 0.5～1.5 秒**で完了します。`includeForensicReport: true` を追加すると 2 つ目の検査ステップが順次実行され、合計レイテンシは**約 5～6.5 秒**になります。
+  - モバイル UX で撮影に `< 3s` の厳しいタイムアウトを設けている場合は、撮影中は `includeForensicReport: false` で実行するか、フォレンジックレポートを要求する際にクライアントのタイムアウトを `>= 15s` に設定してください。
+- **処理を止めない部分的な失敗**: ライブネス判定が成功し、任意のフォレンジック処理で一時的なエラーが発生した場合（全体の 25 秒の制限時間は超えていない場合）でも、API はすべてのパイプラインのスコアを保持したまま **`200 OK` を返し**、`forensicAnalysis: null` を設定して、`aggregateWarnings` に `"FORENSIC_REPORT_UNAVAILABLE"` を追加します。
 
 ---
 
-## Next steps
+## 次のステップ
 
-- Review [Capture Guidelines, Pricing, Sandbox & Reliability](/resources/document-liveness/capture-pricing-and-reliability) before going live.
-- Inspect the complete field reference in [The Document Liveness Object](/resources/the-document-liveness-object).
-- Send a test request via [Create a Document Liveness Validation](/resources/create-a-document-liveness).
+- 本番公開の前に、[撮影ガイドライン、料金、サンドボックス、信頼性](/verifik-ja/resources/document-liveness/capture-pricing-and-reliability)を確認してください。
+- フィールドの完全なリファレンスは [Document Liveness オブジェクト](/verifik-ja/resources/the-document-liveness-object)をご覧ください。
+- [書類ライブネス検証を作成する](/verifik-ja/resources/create-a-document-liveness)からテストリクエストを送信してください。

@@ -142,5 +142,5 @@
 POST https://api.verifik.co/v2/smart-batches/{id}/retry-steps
 ```
 
-- Path params: `id`
-- Body params: `rowIndex`, `sequences`
+- 路径参数：`id`
+- 请求体参数：`rowIndex`、`sequences`

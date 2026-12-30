@@ -130,4 +130,4 @@ ID로 단일 `SmartReport`를 조회합니다. 응답은 `template`, `smartBatch
 GET https://api.verifik.co/v2/smart-reports/{id}
 ```
 
-- Path params: `id`
+- 경로 매개변수: `id`

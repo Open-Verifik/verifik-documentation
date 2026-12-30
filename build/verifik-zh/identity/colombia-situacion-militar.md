@@ -86,4 +86,4 @@
 GET https://api.verifik.co/v2/co/situacion-militar
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 查询参数：`documentType`、`documentNumber`

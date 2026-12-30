@@ -1,8 +1,8 @@
 ---
 id: colombia-paco-anticorruption
-title: Colombia — PACO Anti-Corruption Observatory
-description: Check consolidated integrity records, SIRI disciplinary sanctions, fiscal liabilities, and SECOP public contract penalties via the official Colombian anti-corruption portal.
-slug: /background-check/colombia-paco-anticorruption
+title: "Colômbia — Observatório Anticorrupção PACO"
+sidebar_label: "🇨🇴 Colômbia — Transparência anticorrupção (PACO)"
+description: "Consulte registros consolidados de integridade, sanções disciplinares do SIRI, responsabilidades fiscais e penalidades de contratos públicos do SECOP no portal anticorrupção oficial da Colômbia."
 hide_table_of_contents: true
 keywords:
   - v2/co/paco
@@ -13,18 +13,19 @@ keywords:
   - sanciones secop colombia
   - siri sanciones disciplinarias paco
   - antecedentes fiscales contraloria paco
+slug: /background-check/colombia-paco-anticorruption
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Colombia — PACO Anti-Corruption Observatory
+# Colômbia — Observatório Anticorrupção PACO
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/co/paco"
-	title="Colombia — PACO Anti-Corruption Observatory"
-	summary="*Alias route:* GET https://api.verifik.co/v2/co/anticorruption"
+	title="Colômbia — Observatório Anticorrupção PACO"
+	summary="*Rota alternativa:* GET https://api.verifik.co/v2/co/anticorruption"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -50,14 +51,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "documentNumber",
 			"type": "string",
 			"required": true,
-			"description": "Document or tax number (NIT or CC without spaces or hyphens). E.g. 900123456 or 75086330.",
+			"description": "Número do documento ou identificação fiscal (NIT ou CC, sem espaços ou hífens). Ex.: 900123456 ou 75086330.",
 			"example": "900123456"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type: CC (default), CE, NIT, TI, PAS.",
+			"description": "Tipo de documento: CC (padrão), CE, NIT, TI, PAS.",
 			"example": "NIT"
 		}
 	]}
@@ -170,35 +171,35 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **Portal Anticorrupción de Colombia (PACO)** is the national transparency observatory and integrity clearinghouse managed by the **Secretaría de Transparencia de la Presidencia de la República**.
+O **Portal Anticorrupción de Colombia (PACO)** é o observatório nacional de transparência e a central de informações de integridade administrada pela **Secretaría de Transparencia de la Presidencia de la República**.
 
-PACO unifies and cross-references data across Colombia's primary oversight bodies:
-1. **SIRI (Sistema de Información de Registro de Inhabilidades y Sanciones)**: Disciplinary disqualifications and sanctions registered by the competent disciplinary authority.
-2. **Boletín de Responsables Fiscales**: Unresolved fiscal liability rulings issued by the Contraloría General de la República.
-3. **SECOP I, SECOP II & Tienda Virtual**: Administrative contract breach fines, forfeiture declarations, and procurement disqualifications (*inhabilidades para contratar con el Estado*).
-4. **Historical Public Contracting History**: Volume and total contract values executed across municipal, departmental, and national public entities.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Third-Party & Vendor Due Diligence:** Screen prospective suppliers and contractors against government-wide debarment lists before issuing contracts.
-- **M&A and Joint Ventures:** Perform statutory compliance audits on target entities and executive leadership in Colombia.
-- **Public Procurement Compliance:** Verify legal capacity (*habilidad contractual*) to avoid entering into legally void public contracts under Law 80 of 1993 and Law 1474 of 2011 (Anti-Corruption Statute).
+O PACO unifica e cruza dados dos principais órgãos de controle da Colômbia:
+1. **SIRI (Sistema de Información de Registro de Inhabilidades y Sanciones)**: inabilitações e sanções disciplinares registradas pela autoridade disciplinar competente.
+2. **Boletín de Responsables Fiscales**: decisões de responsabilidade fiscal pendentes emitidas pela Contraloría General de la República.
+3. **SECOP I, SECOP II e Tienda Virtual**: multas por descumprimento de contratos administrativos, declarações de caducidade e impedimentos de contratação (*inhabilidades para contratar con el Estado*).
+4. **Histórico de contratações públicas**: volume e valor total dos contratos executados em entidades públicas municipais, departamentais e nacionais.
 
 ---
 
-## Sandbox Probes
+## Referência da API
 
-Test deterministic behaviors in sandbox environments using these profiles:
+### Casos de uso
 
-| Document Number | Type | Expected Behavior |
+- **Due diligence de terceiros e fornecedores:** consulte possíveis fornecedores e prestadores nas listas de impedimento de todo o governo antes de firmar contratos.
+- **Fusões, aquisições e joint ventures:** realize auditorias de conformidade legal sobre as entidades-alvo e seus executivos na Colômbia.
+- **Conformidade em contratações públicas:** verifique a capacidade legal (*habilidad contractual*) para evitar contratos públicos juridicamente nulos segundo a Ley 80 de 1993 e a Ley 1474 de 2011 (Estatuto Anticorrupção).
+
+---
+
+## Testes no sandbox
+
+Teste comportamentos determinísticos em ambientes sandbox usando estes perfis:
+
+| Número do documento | Tipo | Comportamento esperado |
 | :--- | :--- | :--- |
-| `900123456` | `NIT` | Corporate contractor profile with 1 fiscal liability and 1 SECOP penalty record (`hasSanctions: true`). |
-| `75086330` | `CC` | Individual contractor profile with active SIRI disciplinary sanction. |
-| `12345678` | `CC` | Clean integrity record (`hasSanctions: false`, `totalSanctions: 0`). |
+| `900123456` | `NIT` | Perfil de empresa contratada com 1 responsabilidade fiscal e 1 registro de penalidade no SECOP (`hasSanctions: true`). |
+| `75086330` | `CC` | Perfil de prestador individual com sanção disciplinar ativa no SIRI. |
+| `12345678` | `CC` | Registro de integridade limpo (`hasSanctions: false`, `totalSanctions: 0`). |
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -209,6 +210,6 @@ Test deterministic behaviors in sandbox environments using these profiles:
 GET https://api.verifik.co/v2/co/paco
 ```
 
-- Query params: `documentNumber`, `documentType`
+- Parâmetros de consulta: `documentNumber`, `documentType`
 
 </details>

@@ -101,4 +101,4 @@ documentType과 documentNumber, 또는 fullName을 사용해 FBI가 공개한 �
 GET https://api.verifik.co/v2/fbi
 ```
 
-- Query params: `documentType`, `documentNumber`, `fullName`
+- 쿼리 매개변수: `documentType`, `documentNumber`, `fullName`

@@ -94,7 +94,7 @@ Interrogez un véhicule péruvien par plate (sans espaces ni points). La répons
 
 Le service Informations véhicule du Pérou renvoie les détails enregistrés pour une plaque (**`plate`**) : marque, modèle, année, identifiants moteur et châssis, statut, propriétaires lorsqu’ils sont disponibles, et champs optionnels de fiche technique.
 
-### Notes
+### Remarques
 
 - `technicalSheet` peut être `null` ou partiellement renseigné lorsque les données techniques correspondantes ne sont pas disponibles.
 - Les plaques sandbox telles que `ABC10001`–`ABC10010` renvoient des profils de démo stables.
@@ -107,4 +107,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v3/pe/vehiculo/placa
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`

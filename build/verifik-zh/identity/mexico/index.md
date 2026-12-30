@@ -150,4 +150,4 @@ Verifik 是拉丁美洲领先的身份核验、合规与反欺诈平台。
 GET https://api.verifik.co/v2/mx/curp
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 查询参数：`documentType`、`documentNumber`

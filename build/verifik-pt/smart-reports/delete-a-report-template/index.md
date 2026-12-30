@@ -110,4 +110,4 @@ Referência Markdown em texto simples
 DELETE https://api.verifik.co/v2/smart-report-templates/{id}
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`

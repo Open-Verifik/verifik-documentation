@@ -1,20 +1,22 @@
 ---
 id: update-client-retention-policy
-title: Update Account Retention Policy
-description: Configure default data retention and storage modes across your entire Verifik account
+title: "계정 보관 정책 업데이트"
+sidebar_label: "계정 보존 정책 업데이트"
+description: "Verifik 계정 전체의 기본 데이터 보관 및 저장 모드를 설정합니다"
 hide_table_of_contents: true
+slug: /resources/data-retention/update-client-retention-policy
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Update Account Retention Policy
+# 계정 보관 정책 업데이트
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/client-settings/data"
-	title="Update Account Retention Policy"
-	summary="Updates the account-wide Data Retention Policy on ClientSettings.data. All projects and project flows inherit these settings unless explicitly overridden."
+	title="계정 보관 정책 업데이트"
+	summary="ClientSettings.data의 계정 전체 데이터 보관 정책을 업데이트합니다. 명시적으로 재정의하지 않는 한 모든 프로젝트와 프로젝트 플로우가 이 설정을 상속합니다."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -34,26 +36,26 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "mode",
 			"type": "string",
 			"required": false,
-			"description": "Default storage mode (store, ephemeral, none)",
+			"description": "기본 저장 모드(store, ephemeral, none)",
 			"default": "storage"
 		},
 		{
 			"name": "types",
 			"type": "object",
 			"required": false,
-			"description": "Granular settings for documentImages, faceImages, ocrExtraction, and documentLiveness"
+			"description": "documentImages, faceImages, ocrExtraction, documentLiveness에 대한 세부 설정"
 		},
 		{
 			"name": "webhookHoldHours",
 			"type": "number",
 			"required": false,
-			"description": "Webhook hold duration (24 to 72 hours)"
+			"description": "웹훅 보관 시간(24~72시간)"
 		},
 		{
 			"name": "allowManualDelete",
 			"type": "boolean",
 			"required": false,
-			"description": "Whether manual erasure routes are enabled"
+			"description": "수동 삭제 경로의 활성화 여부"
 		}
 	]}
 	responses={[
@@ -102,12 +104,12 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 PUT https://api.verifik.co/v2/client-settings/data
 ```
 
-- Body params: `mode`, `types`, `webhookHoldHours`, `allowManualDelete`
+- 본문 매개변수: `mode`, `types`, `webhookHoldHours`, `allowManualDelete`
 
 </details>

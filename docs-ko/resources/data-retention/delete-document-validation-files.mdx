@@ -1,20 +1,22 @@
 ---
 id: delete-document-validation-files
-title: Delete Document Files
-description: Erase stored document images from DigitalOcean Spaces while preserving verification results
+title: "문서 파일 삭제"
+sidebar_label: "문서 파일 삭제"
+description: "검증 결과는 유지하면서 DigitalOcean Spaces에 저장된 문서 이미지를 삭제합니다"
 hide_table_of_contents: true
+slug: /resources/data-retention/delete-document-validation-files
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Delete Document Files
+# 문서 파일 삭제
 
 <ApiEndpointWorkbench
 	method="DELETE"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-validations/{id}/files"
-	title="Delete Document Files"
-	summary="Permanently removes document front and back image files from storage for a single validation record. The verification metadata, status, and scores are preserved for billing and reporting."
+	title="문서 파일 삭제"
+	summary="단일 검증 레코드의 문서 앞면 및 뒷면 이미지 파일을 스토리지에서 영구 제거합니다. 검증 메타데이터, 상태, 점수는 청구 및 보고용으로 유지됩니다."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -34,7 +36,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "The unique identifier of the document validation record"
+			"description": "문서 검증 레코드의 고유 식별자"
 		}
 	]}
 	sampleParams={{"id":"id_123456"}}
@@ -84,12 +86,12 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 DELETE https://api.verifik.co/v2/document-validations/{id}/files
 ```
 
-- Path params: `id`
+- 경로 매개변수: `id`
 
 </details>

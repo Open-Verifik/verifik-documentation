@@ -139,5 +139,5 @@
 POST https://api.verifik.co/v2/smart-batches/{id}/retry-failed
 ```
 
-- Path params: `id`
-- Body params: `rowIndexes`
+- パスパラメータ: `id`
+- 本文パラメータ: `rowIndexes`

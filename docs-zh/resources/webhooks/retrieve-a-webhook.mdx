@@ -1,21 +1,21 @@
 ---
 id: retrieve-a-webhook
-title: Retrieve a Webhook
-description: Retrieve a specific webhook using its unique identifier
-slug: /resources/retrieve-a-webhook
+title: "获取 Webhook"
+description: "使用唯一标识符获取特定 Webhook"
 hide_table_of_contents: true
+slug: /resources/retrieve-a-webhook
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Webhook
+# 获取 Webhook
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/webhooks/{id}"
-	title="Retrieve a Webhook"
-	summary="We will query by ID any webhook that is stored in our Database."
+	title="获取 Webhook"
+	summary="按 ID 查询存储在我们数据库中的任意 Webhook。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -35,7 +35,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "Unique id path parameter."
+			"description": "唯一 ID 路径参数。"
 		}
 	]}
 	sampleParams={{"id":"66de320d6a5c6ef0e02d4223"}}
@@ -50,7 +50,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 					"client": "613375a1eab2fe08527f81e2",
 					"projectFlow": [],
 					"isActive": true,
-					"name": "Postman sample",
+					"name": "KYC Onboarding Events",
 					"url": "https://your-app.example.com/webhooks/verifik",
 					"notification": {
 						"success": false,
@@ -66,7 +66,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{
 			"status": 400,
 			"id": "400-1",
-			"label": "Error",
+			"label": "错误",
 			"body": {
 				"code": "NotFound",
 				"message": "Record not found."
@@ -78,12 +78,12 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/webhooks/{id}
 ```
 
-- Path params: `id`
+- 路径参数：`id`
 
 </details>

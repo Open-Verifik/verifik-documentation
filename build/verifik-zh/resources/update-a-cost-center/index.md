@@ -20,7 +20,7 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 唯一 ID 路径参数。 |
 
 ### Body Parameters
 
@@ -74,5 +74,5 @@
 PUT https://api.verifik.co/v2/cost-centers/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `code`, `country`
+- 路径参数：`id`
+- 请求体参数：`name`、`code`、`country`

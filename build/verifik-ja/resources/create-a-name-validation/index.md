@@ -1,13 +1,16 @@
-# Create a Name Validation
+# 氏名検証を作成する
 
-> Perform name validation by comparing names extracted from documents with official government records
+> 書類から抽出した氏名を政府の公式記録と照合して検証します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/create-a-name-validation/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/document-validations/{id}/validate`
 
-This endpoint performs name validation by comparing the names extracted from a user's document with official government records. It validates that the user's provided names match their official identity records through government API integrations.
+書類検証で抽出した氏名を政府の公式登録記録（コロンビア CC/DRCC、パナマ CCPA、チリ CL）と照合し、フィールドごとの一致信頼度スコアを返します。
+
+- 政府の公式記録との照合
+- signUpForm と document の完了が必要
 
 ### Headers
 
@@ -20,7 +23,13 @@ This endpoint performs name validation by comparing the names extracted from a u
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 照合する書類検証レコードの一意の ObjectId。 Example: `document_validation_123456789`. |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `force` | `boolean` | No | `false` | すでに検証済みでも再検証を強制します。 Example: `false`. |
 
 ### Example Path Parameters
 
@@ -34,13 +43,15 @@ This endpoint performs name validation by comparing the names extracted from a u
 
 ```json
 {
-  "force": false
+  "force": "false"
 }
 ```
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+公式記録との氏名照合の結果と信頼度スコア。
 
 ```json
 {
@@ -73,7 +84,7 @@ This endpoint performs name validation by comparing the names extracted from a u
 }
 ```
 
-#### 400
+#### 400 Unsupported Type
 
 ```json
 {
@@ -82,7 +93,7 @@ This endpoint performs name validation by comparing the names extracted from a u
 }
 ```
 
-#### 409
+#### 409 Prerequisites
 
 ```json
 {
@@ -91,26 +102,25 @@ This endpoint performs name validation by comparing the names extracted from a u
 }
 ```
 
-### Supported Regions and Document Types
+## 対応地域と書類の種類
 
-Name validation is currently supported for the following regions and document types:
-
-| Region       | Document Type | Description                  |
+| 地域       | 書類の種類 | 説明                  |
 | ------------ | ------------- | ---------------------------- |
-| **Panama**   | `CCPA`        | Panama National ID Card      |
-| **Colombia** | `CC`          | Colombian National ID Card   |
-| **Colombia** | `DRCC`        | Colombian Diplomatic ID Card |
-| **Chile**    | `CL`          | Chilean National ID Card     |
+| **パナマ**   | `CCPA`        | パナマの国民身分証      |
+| **コロンビア** | `CC`          | コロンビアの国民身分証   |
+| **コロンビア** | `DRCC`        | コロンビアの運転免許証   |
+| **チリ**    | `CL`          | チリの国民身分証     |
 
-> **INFO**
-**Note**: Support for additional regions and document types may be available. Contact your account manager for the most up-to-date list of supported countries and document types.
+> **WARNING: 前提条件と課金**
+氏名検証を実行するには、ユーザーが `signUpForm` ステップと `document` ステップの両方を完了している必要があります。氏名検証には、SmartEnroll プランに応じて 1 件ごとの料金がかかります。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 PUT https://api.verifik.co/v2/document-validations/{id}/validate
 ```
 
-- Path params: `id`
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- パスパラメータ: `id`（必須）。任意のクエリ: `force`（ブール値）。

@@ -168,4 +168,4 @@ Verifik 레이아웃 모델(temperature `0.2`)을 사용하여 자연어 `prompt
 POST https://api.verifik.co/v2/smart-report-templates/generate-layout
 ```
 
-- Body params: `prompt`, `mode`, `previewData`, `currentSections`, `selectedSection`
+- 본문 매개변수: `prompt`, `mode`, `previewData`, `currentSections`, `selectedSection`

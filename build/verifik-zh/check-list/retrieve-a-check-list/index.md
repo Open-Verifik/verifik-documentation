@@ -81,7 +81,7 @@
 
 此调用不会执行查询，也不会消耗积分。使用文档上的 `featureCodes` 自行调用各目录 API。
 
-### Notes
+### 备注
 
 - 无效的 ObjectId 和其他客户的列表都返回 `404`（`check_list_not_found`）。
 - 响应不包含托管的恢复 URL 或批次 URL。Check List 只存储组合。
@@ -96,4 +96,4 @@
 GET https://api.verifik.co/v2/check-lists/{id}
 ```
 
-- Path params: `id`
+- 路径参数：`id`

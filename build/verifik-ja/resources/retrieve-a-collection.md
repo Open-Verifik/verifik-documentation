@@ -1,13 +1,16 @@
-# Retrieve a Collection
+# コレクションを取得する
 
-> Fetch a collection generated using its specific _id, not to be confused with the code parameter.
+> 作成済みのコレクションを、その _id を指定して取得します。code パラメータと混同しないでください。
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/retrieve-a-collection/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/face-recognition/collections/{id}`
 
-Fetch a collection using its unique _id. Do not confuse this with the collection code (UUID) used in some other APIs.
+一意の MongoDB _id を使って顔認識コレクションを 1 件取得します（UUID の code パラメータではありません）。
+
+- 無料の読み取り呼び出し（0 クレジット）
+- _id を使用（UUID コードではない）
 
 ### Headers
 
@@ -20,19 +23,21 @@ Fetch a collection using its unique _id. Do not confuse this with the collection
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique identifier of the collection (_id in responses) |
+| `id` | `string` | Yes | — | コレクションの一意の識別子（レスポンスの `_id`。`code` ではありません）。 Example: `65b9592267cc4f096dbe743d`. |
 
 ### Example Path Parameters
 
 ```json
 {
-  "id": "id_123456"
+  "id": "65b9592267cc4f096dbe743d"
 }
 ```
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+data に格納された単一のコレクションオブジェクト。
 
 ```json
 {
@@ -51,7 +56,7 @@ Fetch a collection using its unique _id. Do not confuse this with the collection
 }
 ```
 
-#### 401/403
+#### 401 / 403
 
 ```json
 {
@@ -60,7 +65,7 @@ Fetch a collection using its unique _id. Do not confuse this with the collection
 }
 ```
 
-#### 404
+#### 404 Not Found
 
 ```json
 {
@@ -69,25 +74,18 @@ Fetch a collection using its unique _id. Do not confuse this with the collection
 }
 ```
 
-#### 400
+## 注意事項
 
-```json
-{
-  "error": "Invalid request"
-}
-```
-
-### Notes
-
-- **`id` vs `code`**: This route uses the `_id` from the collection document, not the `code` field.
-- **Single object**: The response wraps one collection in `data`.
+- **`id` と `code` の違い**: このルートでは、`code` フィールドではなくコレクションドキュメントの `_id` を使用します。
+- **単一オブジェクト**: レスポンスでは、1 件のコレクションが `data` に格納されます。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/face-recognition/collections/{id}
 ```
 
-- Path params: `id`
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- パスパラメータ: `id`（必須の `_id`）。

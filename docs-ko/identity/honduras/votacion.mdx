@@ -112,11 +112,11 @@ Verifik는 **Donde Me Toca Votar** 국가 선거 조회 등록부에서 **DNIHN*
 - **선택 필드** — 소스에 포함된 경우 `latitude`, `longitude`
 - Verifik **서명** 응답
 
-### Notes
+### 참고 사항
 
-- **`documentType`**는 **`DNIHN`**이어야 하며, **`documentNumber`**는 정확히 **13**자리 숫자여야 합니다.
+- <strong>`documentType`</strong>는 <strong>`DNIHN`</strong>이어야 하며, <strong>`documentNumber`</strong>는 정확히 **13**자리 숫자여야 합니다.
 - **프로덕션 예시 ID:** `0501199705651`, `0828200300064`, `0801198000420`, `0801198000427`, `0801198000428`, `0801197302222`, `0801198000421`.
-- **샌드박스 모드:** 안정적인 성공 프로필에는 **`0000010000001`**~**`0000010000010`** 테스트 ID를 사용하세요. **`0000090040401`**은 **404**를 반환합니다.
+- **샌드박스 모드:** 안정적인 성공 프로필에는 **`0000010000001`**~**`0000010000010`** 테스트 ID를 사용하세요. <strong>`0000090040401`</strong>은 **404**를 반환합니다.
 - **소스 제한:** 선거 등록부가 요청을 제한하면 Verifik은 **409** `Endpoint_out_of_service`를 반환할 수 있습니다(일시적; 나중에 재시도).
 - 응답을 **민감한 개인 데이터**로 취급하고 해당 개인정보 보호법을 준수하세요.
 - 참고: [온두라스 시민 신원 조회](/identity/honduras).
@@ -130,6 +130,6 @@ Verifik는 **Donde Me Toca Votar** 국가 선거 조회 등록부에서 **DNIHN*
 GET https://api.verifik.co/v2/hn/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`
 
 </details>

@@ -117,9 +117,9 @@ Verifik 将在创建账户或会话之前验证每位用户的身份。在企业
 
 | **服务** | **付款计划** | **Credits 期限** |
 | --- | --- | --- |
-| **Database Screening** | **订阅：** Starter、Basic、Plus、Business、Enterprise | 按月或按年 |
-| **Face Recognition** | **合同 / 订阅** | 按月或按年 |
-| **Scan Doc** | **合同/PAYG** | 按月或按年 |
+| **数据库筛查** | **订阅：** Starter、Basic、Plus、Business、Enterprise | 按月或按年 |
+| **人脸识别** | **合同 / 订阅** | 按月或按年 |
+| **证件扫描** | **合同/PAYG** | 按月或按年 |
 | **HumanAuthn** | **合同** | 按月或按年 |
 | **smartCHECK** | **订阅：** Starter、Basic、Plus、Business、Enterprise | 按月或按年 |
 | **smartACCESS** | **订阅：** Free、Plus、Business、Enterprise | 按月或按年 |

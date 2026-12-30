@@ -136,4 +136,4 @@
 GET https://api.verifik.co/v2/co/registraduria/matrimonio
 ```
 
-- Query params: `documentNumber`, `sexo`, `serial`, `primerNombre`, `primerApellido`, `fecha`, `segundoNombre`, `segundoApellido`
+- 쿼리 매개변수: `documentNumber`, `sexo`, `serial`, `primerNombre`, `primerApellido`, `fecha`, `segundoNombre`, `segundoApellido`

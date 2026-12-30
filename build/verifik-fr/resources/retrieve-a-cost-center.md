@@ -20,7 +20,7 @@ Renvoie un centre de coût de votre compte, avec son code, son pays et s'il est 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | Paramètre de chemin avec l'identifiant unique. |
 
 ### Example Path Parameters
 
@@ -57,4 +57,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/cost-centers/{id}
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`

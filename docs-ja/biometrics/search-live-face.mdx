@@ -1,148 +1,82 @@
 ---
 id: search-live-face
-title: 'Face Search 1:N (Live)'
-description: '1:N search with liveness on probe image'
+title: "顔検索 1:N（ライブ）"
+sidebar_label: "顔検索 1:N (ライブ)"
+description: "プローブ画像のライブネスを伴う 1:N 検索"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/search-live-face
-  - /v2/face-recognition/search-live-face
-  - v2 face-recognition search-live-face
-  - api/face-recognition/search-live-face
-  - /api/face-recognition/search-live-face
-  - api face-recognition search-live-face
-  - api.verifik.co/v2/face-recognition/search-live-face
-  - 'https://api.verifik.co/v2/face-recognition/search-live-face'
-  - GET v2/face-recognition/search-live-face
-  - GET /v2/face-recognition/search-live-face
-  - face-recognition/search-live-face
-  - /face-recognition/search-live-face
+  - POST /v2/face-recognition/search-live-face
+slug: /biometrics/search-live-face
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Face Search 1:N (Live)
+# 顔検索 1:N（ライブ）
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/search-live-face"
-	title="Face Search 1:N (Live)"
-	summary="Runs liveness on a single probe image and, if passed, performs 1:N search in a collection."
+	title="顔検索 1:N（ライブ）"
+	summary="1 件のプローブキャプチャに対してパッシブな顔ライブネス検証を行い、liveness_min_score を満たした場合に、登録済みコレクション全体で 1:N の類似度検索を実行します。"
+	badges={[
+		{ label: "ライブネス + 1:N 検索", tone: "info" },
+		{ label: "iBeta レベル 2 PAD", tone: "success" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "リクエストボディのエンコーディング。" },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	bodyParams={[
-		{
-			"name": "image",
-			"type": "string",
-			"required": true,
-			"description": "Base64 image string.",
-			"example": "<base64>"
-		},
-		{
-			"name": "collectionid",
-			"type": "string",
-			"required": false,
-			"description": "Restrict search to this collection."
-		},
-		{
-			"name": "os",
-			"type": "string",
-			"required": true,
-			"description": "ANDROID, IOS, or DESKTOP.",
-			"example": "DESKTOP"
-		},
-		{
-			"name": "livenessminscore",
-			"type": "number",
-			"required": true,
-			"description": "Liveness threshold (0.5–1.0)."
-		},
-		{
-			"name": "minscore",
-			"type": "number",
-			"required": true,
-			"description": "Match threshold (0.5–1.0)."
-		},
-		{
-			"name": "searchmode",
-			"type": "string",
-			"required": true,
-			"description": "One of FAST or ACCURATE."
-		}
+		{ name: "image", type: "string", required: true, example: "<base64>", description: "1 枚の顔画像の base64 文字列。" },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "キャプチャ元（`ANDROID`、`IOS`、`DESKTOP`）。" },
+		{ name: "liveness_min_score", type: "number", required: true, example: 0.6, description: "パッシブライブネスのしきい値（`0.5`–`1.0`）。" },
+		{ name: "min_score", type: "number", required: true, example: 0.7, description: "顔照合のしきい値（`0.5`–`1.0`）。" },
+		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "検索エンジンのモード（`FAST` または `ACCURATE`）。" },
+		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "検索範囲を絞り込むためのコレクション UUID `code`（任意）。" },
 	]}
 	sampleBody={{
-		"image": "<base64>",
-		"collection_id": "<collection_id>",
-		"os": "DESKTOP",
-		"liveness_min_score": 0.6,
-		"min_score": 0.7,
-		"search_mode": "FAST"
+		image: "<base64>",
+		collection_id: "<collection_uuid_code>",
+		os: "DESKTOP",
+		liveness_min_score: 0.6,
+		min_score: 0.7,
+		search_mode: "FAST",
 	}}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"id": "SLF01",
-				"data": {
-					"persons": [
-						{
-							"id": "person_id",
-							"score": 0.97
-						}
-					],
-					"liveness_score": 0.92
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "ライブネススコアと、一致した人物の順位付きリスト。",
+			body: {
+				id: "SLF01",
+				data: {
+					persons: [{ id: "person_id", score: 0.97 }],
+					liveness_score: 0.92,
 				},
-				"signature": {
-					"message": "Certified by Verifik.co",
-					"dateTime": "January 16, 2024 3:44 PM"
-				}
-			}
+				signature: { message: "Certified by Verifik.co", dateTime: "January 16, 2024 3:44 PM" },
+			},
 		},
-		{
-			"status": 409,
-			"id": "409-1",
-			"label": "409",
-			"body": {
-				"message": "\"os\" is required",
-				"code": "MissingParameter"
-			}
-		}
+		{ status: 409, id: "409", label: "409 MissingParameter", body: { message: '"os" is required', code: "MissingParameter" } },
 	]}
 />
 
-### Image requirements
+## 画像の要件
 
-This endpoint runs a liveness check as well as a search, so the stricter liveness capture rules apply: a single fully visible face, a face box of at least `224x224` pixels, at least 25 pixels of border padding, at least 80 pixels between the pupils, and no more than ±30 degrees of pitch or yaw.
-
-See [Face Image Requirements](/biometrics/face-image-requirements) for the full rules, the rejection reason codes and the threshold reference.
-
-### Notes
-
-- Liveness and search thresholds must be provided and within the allowed ranges.
+ライブネスにはより厳しい撮影条件が適用されます（顔枠 `>= 224x224`、余白 `>= 25px`、瞳孔間距離 `>= 80px`、ピッチ/ヨー `<= ±30°`）。[顔画像の要件](/verifik-ja/biometrics/face-image-requirements)をご覧ください。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/face-recognition/search-live-face
 ```
 
-- Body params: `image`, `collectionid`, `os`, `livenessminscore`, `minscore`, `searchmode`
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必須の本文: `image`、`os`、`liveness_min_score`、`min_score`、`search_mode`。任意: `collection_id`。
 
 </details>

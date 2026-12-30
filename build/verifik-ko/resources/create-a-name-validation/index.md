@@ -1,13 +1,16 @@
-# Create a Name Validation
+# 이름 검증 생성
 
-> Perform name validation by comparing names extracted from documents with official government records
+> 문서에서 추출한 이름을 정부 공식 기록과 비교하여 이름을 검증합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/create-a-name-validation/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/document-validations/{id}/validate`
 
-This endpoint performs name validation by comparing the names extracted from a user's document with official government records. It validates that the user's provided names match their official identity records through government API integrations.
+문서 검증에서 추출한 이름을 정부 공식 등록 기록(콜롬비아 CC/DRCC, 파나마 CCPA, 칠레 CL)과 비교하고 필드별 일치 신뢰도 점수를 반환합니다.
+
+- 정부 공식 기록 교차 확인
+- signUpForm 및 document 완료 필요
 
 ### Headers
 
@@ -20,7 +23,13 @@ This endpoint performs name validation by comparing the names extracted from a u
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 교차 확인할 문서 검증 레코드의 고유 ObjectId입니다. Example: `document_validation_123456789`. |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `force` | `boolean` | No | `false` | 이미 검증되었더라도 강제로 다시 검증합니다. Example: `false`. |
 
 ### Example Path Parameters
 
@@ -34,13 +43,15 @@ This endpoint performs name validation by comparing the names extracted from a u
 
 ```json
 {
-  "force": false
+  "force": "false"
 }
 ```
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+공식 이름 비교 결과와 신뢰도 점수입니다.
 
 ```json
 {
@@ -73,7 +84,7 @@ This endpoint performs name validation by comparing the names extracted from a u
 }
 ```
 
-#### 400
+#### 400 Unsupported Type
 
 ```json
 {
@@ -82,7 +93,7 @@ This endpoint performs name validation by comparing the names extracted from a u
 }
 ```
 
-#### 409
+#### 409 Prerequisites
 
 ```json
 {
@@ -91,26 +102,25 @@ This endpoint performs name validation by comparing the names extracted from a u
 }
 ```
 
-### Supported Regions and Document Types
+## 지원 지역 및 문서 유형
 
-Name validation is currently supported for the following regions and document types:
-
-| Region       | Document Type | Description                  |
+| 지역       | 문서 유형 | 설명                  |
 | ------------ | ------------- | ---------------------------- |
-| **Panama**   | `CCPA`        | Panama National ID Card      |
-| **Colombia** | `CC`          | Colombian National ID Card   |
-| **Colombia** | `DRCC`        | Colombian Diplomatic ID Card |
-| **Chile**    | `CL`          | Chilean National ID Card     |
+| **파나마**   | `CCPA`        | 파나마 국가 신분증      |
+| **콜롬비아** | `CC`          | 콜롬비아 국가 신분증   |
+| **콜롬비아** | `DRCC`        | 콜롬비아 운전면허증   |
+| **칠레**    | `CL`          | 칠레 국가 신분증     |
 
-> **INFO**
-**Note**: Support for additional regions and document types may be available. Contact your account manager for the most up-to-date list of supported countries and document types.
+> **WARNING: 사전 요구 사항 및 과금**
+이름 검증을 실행하려면 사용자가 `signUpForm` 단계와 `document` 단계를 모두 완료해야 합니다. 이름 검증에는 SmartEnroll 요금제에 따라 검증 건당 요금이 부과됩니다.
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 PUT https://api.verifik.co/v2/document-validations/{id}/validate
 ```
 
-- Path params: `id`
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 경로 매개변수: `id`(필수). 선택적 쿼리: `force`(불리언).

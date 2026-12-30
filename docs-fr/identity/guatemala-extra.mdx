@@ -1,8 +1,8 @@
 ---
 id: guatemala-extra
-title: Guatemala Extra
-description: Validate the identity of individuals in Guatemala with additional details such as birth date and gender.
-slug: /identity/guatemala-extra
+title: "Guatemala Extra"
+sidebar_label: "🇬🇹 Guatemala — Identité étendue"
+description: "Validez l'identité de personnes au Guatemala avec des informations supplémentaires comme la date de naissance et le genre."
 hide_table_of_contents: true
 keywords:
   - v2/gt/cedula/extra
@@ -19,6 +19,7 @@ keywords:
   - /gt/cedula/extra
   - cedula/extra
   - /cedula/extra
+slug: /identity/guatemala-extra
 ---
 
 import Head from '@docusaurus/Head';
@@ -42,14 +43,14 @@ export const structuredData = {
 	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
 </Head>
 
-# Identity Verification in Guatemala (Extra)
+# Vérification d'identité au Guatemala (Extra)
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/gt/cedula/extra"
 	title="Guatemala Extra"
-	summary="Validate the identity of individuals in Guatemala with additional details such as birth date and gender."
+	summary="Validez l'identité de personnes au Guatemala avec des informations supplémentaires comme la date de naissance et le genre."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -69,7 +70,7 @@ export const structuredData = {
 			"name": "documentType",
 			"type": "string",
 			"required": true,
-			"description": "Document type. Allowed value: CUI.",
+			"description": "Type de document. Valeur autorisée : CUI.",
 			"enum": [
 				"CUI"
 			],
@@ -79,14 +80,14 @@ export const structuredData = {
 			"name": "documentNumber",
 			"type": "string",
 			"required": true,
-			"description": "Document number.",
+			"description": "Numéro du document.",
 			"example": "2222624190903"
 		},
 		{
 			"name": "dateOfBirth",
 			"type": "string",
 			"required": true,
-			"description": "Date of birth (DD/MM/YYYY). Required by validation for this route.",
+			"description": "Date de naissance (DD/MM/YYYY). Exigée par la validation de cette route.",
 			"example": "12/03/1984"
 		}
 	]}
@@ -149,56 +150,56 @@ export const structuredData = {
 	]}
 />
 
-Verifik's Identity Verification API helps you authenticate Guatemalan citizens using official government data. This endpoint provides additional details such as birth date and gender.
+L'API de vérification d'identité de Verifik vous aide à authentifier les citoyens guatémaltèques à partir de données gouvernementales officielles. Cet endpoint fournit des informations supplémentaires comme la date de naissance et le genre.
 
-## What does this API validate?
+## Que valide cette API ?
 
-Our API connects directly with official records to validate:
+Notre API se connecte directement aux registres officiels pour valider :
 
--   **Full Name & CUI Number**: Supports *Cédula de Vecindad* or *Documento Personal de Identificación* (CUI).
--   **Identity Match**: Confirms that the name provided matches the CUI number.
--   **Extra Data**: Retrieves **Birth Date** and **Gender**.
+-   **Nom complet et numéro CUI** : prend en charge la *Cédula de Vecindad* ou le *Documento Personal de Identificación* (CUI).
+-   **Correspondance d'identité** : confirme que le nom fourni correspond au numéro CUI.
+-   **Données supplémentaires** : récupère la **date de naissance** et le **genre**.
 
-By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
+En vérifiant ces informations, vous avez l'assurance que la personne à laquelle vous avez affaire est réelle et détient un document valide, ce qui réduit nettement le risque d'usurpation d'identité et de fraude.
 
-## API Reference
+## Référence de l'API
 
-### Notes
+### Remarques
 
-- `documentType` must be `CUI`.
-- `dateOfBirth` is required and must use **`DD/MM/YYYY`** format (for example, `12/03/1984`), even though birth date in the response is sourced from a separate SAT lookup.
+- `documentType` doit être `CUI`.
+- `dateOfBirth` est obligatoire et doit être au format **`DD/MM/YYYY`** (par exemple, `12/03/1984`), même si la date de naissance de la réponse provient d'une consultation SAT distincte.
 
 ---
 
-## Common Use Cases
+## Cas d'usage courants
 
--   **Fintech & Banking**: Verify identities instantly during account opening or loan applications.
--   **E-commerce & Delivery**: Authenticate users and couriers before they become active on your platform.
--   **HR & Recruitment**: Validate candidate documents as part of your hiring workflow.
--   **Insurance & Healthcare**: Confirm identities before issuing policies or providing medical benefits.
+-   **Fintech et banque** : vérifiez les identités instantanément lors de l'ouverture de comptes ou des demandes de prêt.
+-   **E-commerce et livraison** : authentifiez les utilisateurs et les coursiers avant leur activation sur votre plateforme.
+-   **RH et recrutement** : validez les documents des candidats dans votre processus d'embauche.
+-   **Assurance et santé** : confirmez les identités avant d'émettre des polices ou de fournir des prestations médicales.
 
-## Official Sources & Reliability
+## Sources officielles et fiabilité
 
-We connect directly with official Guatemalan government sources to ensure you receive verified, up-to-the-minute information.
-Every query is handled with strict adherence to security and regulatory standards.
+Nous nous connectons directement aux sources officielles du gouvernement guatémaltèque pour vous fournir des informations vérifiées et à jour à la minute près.
+Chaque requête est traitée dans le strict respect des normes de sécurité et de la réglementation.
 
-## Key Benefits
+## Principaux avantages
 
--   **Automated Compliance**: Streamline your KYC checks to prevent fraud without adding friction for your users.
--   **Instant Results**: Process verifications in seconds, perfect for real-time digital onboarding.
--   **Trusted Data**: Rely on data sourced directly from official records.
--   **Extra Details**: Get in-depth data with birth date and gender verification.
--   **Easy Integration**: Connect easily via our REST API or use our compatible SDKs.
+-   **Conformité automatisée** : simplifiez vos contrôles KYC pour prévenir la fraude sans gêner vos utilisateurs.
+-   **Résultats instantanés** : traitez les vérifications en quelques secondes, idéal pour l'inscription numérique en temps réel.
+-   **Données fiables** : appuyez-vous sur des données provenant directement des registres officiels.
+-   **Informations supplémentaires** : obtenez des données approfondies grâce à la vérification de la date de naissance et du genre.
+-   **Intégration facile** : connectez-vous simplement via notre API REST ou utilisez nos SDK compatibles.
 
-## Compliance & Security
+## Conformité et sécurité
 
-We prioritize the safety of your data. Verifik uses advanced encryption (HTTPS/TLS 1.3) and strict privacy management standards to ensure confidentiality.
-Our service is monitored 24/7 for availability and offers role-based access controls to keep your team's access secure.
+Nous accordons la priorité à la sécurité de vos données. Verifik utilise un chiffrement avancé (HTTPS/TLS 1.3) et des normes strictes de gestion de la vie privée pour garantir la confidentialité.
+Notre service est surveillé 24h/24 et 7j/7 et propose des contrôles d'accès par rôle pour protéger l'accès de votre équipe.
 
-## About Verifik
+## À propos de Verifik
 
-Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
-Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, Guatemala, and beyond.
+Verifik est une plateforme de référence pour la vérification d'identité, la conformité et la prévention de la fraude en Amérique latine.
+Nos API automatisent les processus KYC, KYB, AML et de validation biométrique, en connectant les entreprises aux sources officielles en Colombie, au Mexique, au Pérou, au Chili, en Uruguay, en Argentine, au Brésil, au Guatemala et au-delà.
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -209,6 +210,6 @@ Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting 
 GET https://api.verifik.co/v2/gt/cedula/extra
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`
+- Paramètres de requête : `documentType`, `documentNumber`, `dateOfBirth`
 
 </details>

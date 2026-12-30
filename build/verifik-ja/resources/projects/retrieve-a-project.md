@@ -1,13 +1,13 @@
-# Get Project
+# プロジェクトの取得
 
-> Retrieve a specific project by ID
+> ID を指定して特定のプロジェクトを取得します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/projects/retrieve-a-project/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v3/projects/{id}`
 
-Retrieve detailed information about a specific project by its ID.
+ID を指定して特定のプロジェクトの詳細情報を取得します。
 
 ### Headers
 
@@ -20,7 +20,7 @@ Retrieve detailed information about a specific project by its ID.
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the project |
+| `id` | `string` | Yes | — | プロジェクトの一意の識別子 |
 
 ### Example Path Parameters
 
@@ -188,21 +188,21 @@ Retrieve detailed information about a specific project by its ID.
 }
 ```
 
-### Notes
+### 注意事項
 
-- **Project Flows**: The `projectFlows` array contains all associated flows for the project. For personal targets, you'll typically see one onboarding flow.
-- **Demo Mode**: When `demoMode` is true, the project is configured for testing purposes and may have different behavior in production. The `demoOTP` field is encrypted or null if not in demo mode.
-- **Status Values**: Project status can be `draft`, `active`, or `paused`.
-- **Configuration Steps**: `currentStep` and `lastStep` indicate the project's configuration progress (0-6 steps).
-- **Branding**: Complete branding configuration including colors, logos, and images for customizing the verification UI.
-- **Data Protection**: Full data protection officer (DPO) information is included for compliance requirements.
+- **プロジェクトフロー**: `projectFlows` 配列には、プロジェクトに関連するすべてのフローが含まれます。個人を対象とする場合、通常はオンボーディングフローが 1 つ表示されます。
+- **デモモード**: `demoMode` が true の場合、プロジェクトはテスト用に設定されており、本番環境では動作が異なることがあります。`demoOTP` フィールドは暗号化されており、デモモードでない場合は null になります。
+- **ステータスの値**: プロジェクトのステータスは `draft`、`active`、`paused` のいずれかです。
+- **設定のステップ**: `currentStep` と `lastStep` は、プロジェクトの設定の進捗を示します（ステップ 0～6）。
+- **ブランディング**: 検証 UI をカスタマイズするための、色、ロゴ、画像を含む完全なブランド設定。
+- **データ保護**: コンプライアンス要件に対応するため、データ保護責任者（DPO）の情報がすべて含まれます。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v3/projects/{id}
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`

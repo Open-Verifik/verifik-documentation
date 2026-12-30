@@ -40,7 +40,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		},
 		{
 			"name": "Authorization",
-			"value": "Bearer <VERIFIKJWT>",
+			"value": "Bearer <VERIFIK_JWT>",
 			"required": true,
 			"description": ""
 		}
@@ -136,7 +136,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 	sampleBody={{
 		"name": "Colombia KYC Workflow",
-		"description": "Validate citizen ID and run background checks",
+		"description": "Valide o documento de identidade e consulte antecedentes",
 		"country": "CO",
 		"inputFormat": "csv",
 		"outputFormat": "csv",
@@ -287,6 +287,6 @@ Criar uma configuração não executa consultas e não consome créditos. Observ
 POST https://api.verifik.co/v2/batch-configurations
 ```
 
-- Body params: `name`, `country`, `steps`, `description`, `executor`, `inputFormat`, `outputFormat`, `mergeStrategy`, `notification`, `scheduleExpression`, `preferredReportTemplate`, `visitaFlow`, `isActive`
+- Parâmetros do corpo: `name`, `country`, `steps`, `description`, `executor`, `inputFormat`, `outputFormat`, `mergeStrategy`, `notification`, `scheduleExpression`, `preferredReportTemplate`, `visitaFlow`, `isActive`
 
 </details>

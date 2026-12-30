@@ -146,5 +146,5 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/smart-report-templates/simulated-responses/{code}
 ```
 
-- Path params: `code`
-- Query params: `availability`, `listSize`
+- Parâmetros de caminho: `code`
+- Parâmetros de consulta: `availability`, `listSize`

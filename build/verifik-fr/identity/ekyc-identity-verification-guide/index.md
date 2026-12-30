@@ -1,62 +1,62 @@
-# Identity Verification API Guide
+# Guide de l'API de vérification d'identité
 
-> Learn how to verify identities using Verifik's Identity Verification API. Validate government IDs, personal information and identity data through a single developer-friendly integration.
+> Découvrez comment vérifier des identités avec l'API de vérification d'identité de Verifik. Validez les pièces d'identité officielles, les informations personnelles et les données d'identité grâce à une seule intégration pensée pour les développeurs.
 > Canonical docs: https://docs.verifik.co/verifik-fr/identity/ekyc-identity-verification-guide/
 
-**Fast, secure and automated verification**
+**Vérification rapide, sûre et automatisée**
 
-Properly verifying official documents is key to complying with KYC (Know your customer) / AML (anti-money laundering) regulations, preventing fraud, and building trust in digital transactions.
+Bien vérifier les documents officiels est essentiel pour respecter les réglementations KYC (Know your customer) / AML (lutte contre le blanchiment d'argent), prévenir la fraude et instaurer la confiance dans les transactions numériques.
 
-With Verifik, you can validate official documents in seconds by cross-checking the information captured from the document against local and international government sources.
+Avec Verifik, vous validez des documents officiels en quelques secondes en recoupant les informations capturées sur le document avec des sources gouvernementales locales et internationales.
 
-In the digital age, this data is essential for:
+À l'ère numérique, ces données sont essentielles pour :
 
-- User authentication.
-- Digital onboarding.
-- Fraud prevention.
-- Regulatory compliance.
-- Electronic signatures and contracts.
-- Access to financial services, insurance, education, telecommunications, and more.
+- Authentification des utilisateurs.
+- Inscription numérique.
+- Prévention de la fraude.
+- Conformité réglementaire.
+- Signatures électroniques et contrats.
+- Accès aux services financiers, à l'assurance, à l'éducation, aux télécommunications, etc.
 
-## Types of official documents
+## Types de documents officiels
 
-Each country has a set of official documents. Among the most common are:
+Chaque pays dispose d'un ensemble de documents officiels. Parmi les plus courants :
 
-- **Identity document (national ID card):** primary identification in most Latin American and European countries, but less common where the legal system follows common law. It includes a photo, signature, unique number, personal data, and sometimes fingerprints.
-- **Passport:** international travel document issued by the competent authority of the country.
-- **Identity cards for minors:** official identification for people under legal age.
-- **Driver license:** in some countries, especially the United States and Canada, it is widely used as a primary identification document.
+- **Pièce d'identité (carte nationale d'identité) :** principal moyen d'identification dans la plupart des pays d'Amérique latine et d'Europe, mais moins répandue dans les pays de common law. Elle comporte une photo, une signature, un numéro unique, des données personnelles et parfois des empreintes digitales.
+- **Passeport :** document de voyage international délivré par l'autorité compétente du pays.
+- **Cartes d'identité pour mineurs :** identification officielle des personnes n'ayant pas atteint la majorité.
+- **Permis de conduire :** dans certains pays, notamment aux États-Unis et au Canada, il est largement utilisé comme principale pièce d'identité.
 
-## What is an identity document?
+## Qu'est-ce qu'une pièce d'identité ?
 
-An identity document is an official record issued by a governmental authority (Latin American or European) that uniquely identifies a person or citizen of that country. In most Ibero-American and European countries the national ID is mandatory and is the main mechanism for validating identity or confirming citizenship—whereas in jurisdictions rooted in Anglo-American legal traditions it tends to play a smaller everyday role.
+Une pièce d'identité est un document officiel délivré par une autorité gouvernementale (latino-américaine ou européenne) qui identifie de manière unique une personne ou un citoyen de ce pays. Dans la plupart des pays ibéro-américains et européens, la carte nationale d'identité est obligatoire et constitue le principal moyen de valider l'identité ou de confirmer la citoyenneté, tandis que dans les juridictions de tradition juridique anglo-américaine, son rôle au quotidien est généralement plus limité.
 
-The document typically includes information such as name, date of birth, identification number, photograph, and signature. Each country uses its own terminology; the following guide summarizes the usual identifiers.
+Le document comporte généralement des informations telles que le nom, la date de naissance, le numéro d'identification, la photographie et la signature. Chaque pays utilise sa propre terminologie ; le guide suivant résume les identifiants habituels.
 
-## Identity Document Guide
+## Guide des pièces d'identité
 
-Different countries use different citizen identification systems with their respective terms. Verifik unifies these under a single search parameter.
+Chaque pays utilise son propre système d'identification des citoyens et ses propres termes. Verifik les réunit sous un seul paramètre de recherche.
 
-**Identifiers by country:**
+**Identifiants par pays :**
 
-- [**CI** (Cédula de Identidad) or Identity Card:](https://verifik.co/en/identity-verification-latam/) Bolivia, Brazil, Chile, Costa Rica, Ecuador, Nicaragua, Uruguay, Venezuela.
-- [**DNI** (Documento Nacional de Identidad) or National Identity Document:](https://verifik.co/en/dni-verification-latin-america/) Argentina, Spain, Honduras, Peru.
-- [**CC** (Cédula de Ciudadanía) or Citizen Card:](https://verifik.co/en/identity-verification-colombia/) Colombia.
-- [**CURP** (Clave Única de Registro de Población) or Unique Population Registry Code:](https://verifik.co/en/identity-verification-curp-mexico/) Mexico.
-- [**DPI** (Documento Personal de Identificación) or Personal Identification Document:](https://verifik.co/en/identity-verification-dpi-guatemala/) Guatemala.
-- [**DUI** (Documento Único de Identidad) or Unique Identity Document:](https://verifik.co/en/identity-verification-dui-el-salvador/) El Salvador.
-- [**CIE** (Cédula de Identidad y Electoral) or Identity and Electoral Card:](https://verifik.co/en/identity-verification-cie-dominican-republic/) Dominican Republic.
-- [**CIC** (Cédula de Identidad Civil) or Civil Identity Card:](https://verifik.co/en/identity-verification-cic-paraguay/) Paraguay.
-- [**CID** (Cédula de Identidad Personal) or Personal ID Card:](https://verifik.co/en/identity-verification-cip-panama/) Panama.
-- **Carné de Identidad or Identity Card:** Cuba.
+- [**CI** (Cédula de Identidad) ou carte d'identité :](https://verifik.co/en/identity-verification-latam/) Bolivie, Brésil, Chili, Costa Rica, Équateur, Nicaragua, Uruguay, Venezuela.
+- [**DNI** (Documento Nacional de Identidad) ou document national d'identité :](https://verifik.co/en/dni-verification-latin-america/) Argentine, Espagne, Honduras, Pérou.
+- [**CC** (Cédula de Ciudadanía) ou carte de citoyenneté :](https://verifik.co/en/identity-verification-colombia/) Colombie.
+- [**CURP** (Clave Única de Registro de Población) ou code unique du registre de la population :](https://verifik.co/en/identity-verification-curp-mexico/) Mexique.
+- [**DPI** (Documento Personal de Identificación) ou document personnel d'identification :](https://verifik.co/en/identity-verification-dpi-guatemala/) Guatemala.
+- [**DUI** (Documento Único de Identidad) ou document unique d'identité :](https://verifik.co/en/identity-verification-dui-el-salvador/) Salvador.
+- [**CIE** (Cédula de Identidad y Electoral) ou carte d'identité et électorale :](https://verifik.co/en/identity-verification-cie-dominican-republic/) République dominicaine.
+- [**CIC** (Cédula de Identidad Civil) ou carte d'identité civile :](https://verifik.co/en/identity-verification-cic-paraguay/) Paraguay.
+- [**CID** (Cédula de Identidad Personal) ou carte d'identité personnelle :](https://verifik.co/en/identity-verification-cip-panama/) Panama.
+- **Carné de Identidad ou carte d'identité :** Cuba.
 
-![Regional guide to identity document identifiers](/img/regional-identity-document-guide.png)
+![Guide régional des identifiants de pièces d](/img/regional-identity-document-guide.png)
 
-## Which identity documents can be validated with Verifik?
+## Quelles pièces d'identité peuvent être validées avec Verifik ?
 
-Verifik supports official identity document verification for **20 countries**, including Argentina, Bolivia, Brazil, Canada, Chile, Colombia, Costa Rica, Dominican Republic, Ecuador, El Salvador, Guatemala, Honduras, Mexico, Panama, Paraguay, Peru, Spain, United States, Uruguay, and Venezuela.
+Verifik prend en charge la vérification des pièces d'identité officielles de **20 pays**, dont l'Argentine, la Bolivie, le Brésil, le Canada, le Chili, la Colombie, le Costa Rica, la République dominicaine, l'Équateur, le Salvador, le Guatemala, le Honduras, le Mexique, le Panama, le Paraguay, le Pérou, l'Espagne, les États-Unis, l'Uruguay et le Venezuela.
 
-## How We Do It
+## Comment nous procédons
 
     How Verifik validates information
 
@@ -89,7 +89,7 @@ Verifik supports official identity document verification for **20 countries**, i
         <h3 style={{fontWeight: 'bold', marginBottom: '12px', textAlign: 'center', fontSize: '16px', color: '#000000'}}>Digital forensic checks</h3>
         We detect edits, alterations, and forged documents.
 
-## Industries We Serve
+## Secteurs que nous servons
 
     Strategic Use Cases
 
@@ -170,17 +170,17 @@ Verifik supports official identity document verification for **20 countries**, i
         <h3 style={{fontWeight: 'bold', marginBottom: '12px', textAlign: 'center', fontSize: '16px', color: '#000000'}}>Government & Compliance</h3>
         Support regulatory oversight and ensure citizens meet legal requirements for services.
 
-## Benefits for your company
+## Avantages pour votre entreprise
 
-Proper document validation allows our clients to:
+Une bonne validation des documents permet à nos clients de :
 
-- Reduce onboarding fraud
-- Meet KYC and AML regulatory requirements
-- Automate processes and lower operating costs
-- Improve user registration time
-- Simple and secure API integration
-- Verification in seconds
+- Réduire la fraude à l'inscription
+- Répondre aux exigences réglementaires KYC et AML
+- Automatiser les processus et réduire les coûts d'exploitation
+- Accélérer l'inscription des utilisateurs
+- Intégration API simple et sécurisée
+- Vérification en quelques secondes
 
-## Ready to validate identity documents securely?
+## Prêt à valider des pièces d'identité en toute sécurité ?
 
-👉 [**Request a personalized demo**](https://verifik.co/agendar-sesion/)
+👉 [**Demandez une démo personnalisée**](https://verifik.co/agendar-sesion/)

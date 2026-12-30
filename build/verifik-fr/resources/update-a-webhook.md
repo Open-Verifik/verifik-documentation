@@ -1,13 +1,13 @@
-# Update a Webhook
+# Mettre à jour un webhook
 
-> Update an existing webhook configuration
+> Mettre à jour la configuration d'un webhook existant
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/update-a-webhook/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/webhooks/{id}`
 
-Method for updating an existing webhook. To make the service work, the _id parameter is required, which is generated when a webhook is created correctly.
+Méthode de mise à jour d'un webhook existant. Le paramètre _id, généré à la création du webhook, est requis.
 
 ### Headers
 
@@ -20,16 +20,16 @@ Method for updating an existing webhook. To make the service work, the _id param
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | Paramètre de chemin avec l'identifiant unique. |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `name` | `string` | No | — | The new name you want this webhook to have. Example: `Updated webhook name`. |
-| `url` | `string` | No | — | You can update the url to where you want to receive the POST calls. Example: `https://your-app.example.com/webhooks/verifik`. |
-| `description` | `string` | No | — | The new description you want this webhook to have. Example: `Updated description`. |
-| `link` | `array` | No | — | Array of projectFlows that you want to link this webhook to. |
+| `name` | `string` | No | — | Nouveau nom du webhook. Example: `Updated webhook name`. |
+| `url` | `string` | No | — | Vous pouvez modifier l'URL à laquelle vous souhaitez recevoir les appels POST. Example: `https://your-app.example.com/webhooks/verifik`. |
+| `description` | `string` | No | — | Nouvelle description du webhook. Example: `Updated description`. |
+| `link` | `array` | No | — | Tableau des projectFlows auxquels associer ce webhook. |
 
 ### Example Path Parameters
 
@@ -45,7 +45,7 @@ Method for updating an existing webhook. To make the service work, the _id param
 {
   "url": "https://your-app.example.com/webhooks/verifik",
   "name": "Updated webhook name",
-  "description": "Updated description"
+  "description": "Description mise à jour"
 }
 ```
 
@@ -74,7 +74,7 @@ Method for updating an existing webhook. To make the service work, the _id param
 }
 ```
 
-#### Error
+#### Erreur
 
 ```json
 {
@@ -91,5 +91,5 @@ Référence Markdown en texte brut
 PUT https://api.verifik.co/v2/webhooks/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `url`, `description`, `link`
+- Paramètres de chemin : `id`
+- Paramètres du corps : `name`, `url`, `description`, `link`

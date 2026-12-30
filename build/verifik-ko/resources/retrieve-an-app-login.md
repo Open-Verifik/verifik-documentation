@@ -1,13 +1,13 @@
-# Retrieve an App Login
+# 앱 로그인 조회
 
-> Retrieve a single app login record by its ID with optional populated fields
+> ID로 단일 앱 로그인 레코드를 조회하며, 필드를 선택적으로 채울 수 있습니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/retrieve-an-app-login/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/app-logins/{id}`
 
-Retrieve a single app login record by its ID with optional populated fields
+ID로 단일 앱 로그인 레코드를 조회하며, 필드를 선택적으로 채울 수 있습니다
 
 ### Headers
 
@@ -20,13 +20,13 @@ Retrieve a single app login record by its ID with optional populated fields
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique ID of the app login record you want to retrieve |
+| `id` | `string` | Yes | — | 조회할 앱 로그인 레코드의 고유 ID |
 
 ### Query Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `populates[]` | `array` | No | — | An array specifying which validation fields to populate (e.g., biometricValidation) |
+| `populates[]` | `array` | No | — | 채울 검증 필드를 지정하는 배열(예: biometricValidation) |
 
 ### Example Path Parameters
 
@@ -80,11 +80,11 @@ Retrieve a single app login record by its ID with optional populated fields
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/app-logins/{id}
 ```
 
-- Path params: `id`
-- Query params: `populates[]`
+- 경로 매개변수: `id`
+- 쿼리 매개변수: `populates[]`

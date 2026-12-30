@@ -1,13 +1,16 @@
-# Face Comparison (Live)
+# Comparaison faciale (en direct)
 
-> 1:1 comparison with live probe and liveness threshold
+> Comparaison 1:1 avec capture en direct et seuil de vivacité
 > Canonical docs: https://docs.verifik.co/verifik-fr/biometrics/compare-live/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/face-recognition/compare-live`
 
-Compares a live probe image against a gallery and performs liveness validation on the probe. Both comparison and liveness thresholds are configurable.
+Comparez une seule image capturée en direct à une galerie d'images de visage de référence, en appliquant à cette capture un seuil configurable de vivacité passive.
+
+- Comparaison 1:1 + détection de vivacité combinées
+- PAD iBeta niveau 2
 
 ### Headers
 
@@ -20,12 +23,12 @@ Compares a live probe image against a gallery and performs liveness validation o
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `probe` | `string` | Yes | — | Base64 image string for the live capture. Example: `<base64>`. |
-| `gallery` | `string[]` | Yes | — | Array of base64 image strings to compare against. |
-| `os` | `string` | Yes | — | Origin of capture. Suggested: DESKTOP, IOS, ANDROID. |
-| `searchmode` | `string` | Yes | — | One of FAST or ACCURATE. |
-| `livenessminscore` | `number` | Yes | — | Liveness threshold (0.52–1.0). |
-| `compareminscore` | `number` | No | — | Optional comparison threshold (0.67–0.95). |
+| `probe` | `string` | Yes | — | Chaîne d'image base64 unique pour la capture en direct. Example: `<base64>`. |
+| `gallery` | `string[]` | Yes | — | Tableau de chaînes d'images base64 à comparer. |
+| `os` | `string` | Yes | — | Origine de la capture (`DESKTOP`, `IOS`, `ANDROID`). Values: `DESKTOP`, `IOS`, `ANDROID`. |
+| `search_mode` | `string` | Yes | — | Mode du moteur de comparaison (`FAST` ou `ACCURATE`). Values: `FAST`, `ACCURATE`. |
+| `liveness_min_score` | `number` | Yes | — | Seuil de vivacité passive requis (`0.52`–`1.0`). Example: `0.65`. |
+| `compare_min_score` | `number` | No | — | Seuil de réussite facultatif de la comparaison (`0.67`–`0.95`). Example: `0.8`. |
 
 ### Example Request Body
 
@@ -44,7 +47,9 @@ Compares a live probe image against a gallery and performs liveness validation o
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+Score de comparaison 1:1 accompagné d'une évaluation passive de la vivacité.
 
 ```json
 {
@@ -64,25 +69,7 @@ Compares a live probe image against a gallery and performs liveness validation o
 }
 ```
 
-#### 401/403
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-#### 401/403 (2)
-
-```json
-{
-  "message": "token_expired",
-  "code": "FORBIDDEN"
-}
-```
-
-#### 409
+#### 409 Validation Error
 
 ```json
 {
@@ -91,7 +78,7 @@ Compares a live probe image against a gallery and performs liveness validation o
 }
 ```
 
-#### 412
+#### 412 Base64 Required
 
 ```json
 {
@@ -100,17 +87,18 @@ Compares a live probe image against a gallery and performs liveness validation o
 }
 ```
 
-### Image requirements
+#### 401 Unauthorized
 
-This endpoint runs a liveness check as well as a comparison, so the stricter liveness capture rules apply to the live frame: a single fully visible face, a face box of at least `224x224` pixels, at least 25 pixels of border padding, at least 80 pixels between the pupils, and no more than ±30 degrees of pitch or yaw.
+```json
+{
+  "message": "Authentication required",
+  "code": "UNAUTHORIZED"
+}
+```
 
-See [Face Image Requirements](/biometrics/face-image-requirements) for the full rules, the rejection reason codes and the threshold reference.
+## Exigences relatives à l'image
 
-### Notes
-
-- `probe` must be a single base64 string; `gallery` is an array of base64 strings.
-- `liveness_min_score` required range: 0.52–1.0. Optional `compare_min_score`: 0.67–0.95.
-- Response includes comparison score and liveness result; wrapped with `id`, `data`, `signature`.
+Des règles de capture plus strictes s'appliquent à l'image en direct `probe` (cadre du visage `>= 224x224`, marge `>= 25px`, distance interpupillaire `>= 80px`, inclinaison/rotation `<= ±30°`). Consultez les [exigences relatives aux images de visage](/verifik-fr/biometrics/face-image-requirements).
 
 Référence Markdown en texte brut
 
@@ -120,4 +108,5 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/face-recognition/compare-live
 ```
 
-- Body params: `probe`, `gallery`, `os`, `searchmode`, `livenessminscore`, `compareminscore`
+- En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Corps requis : `probe` (string), `gallery` (`string[]`), `os`, `search_mode`, `liveness_min_score` (`0.52`–`1.0`). Facultatif : `compare_min_score` (`0.67`–`0.95`).

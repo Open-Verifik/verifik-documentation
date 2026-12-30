@@ -166,5 +166,5 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/smart-reports/{id}/send-email
 ```
 
-- Path params: `id`
-- Body params: `recipients`, `subject`, `language`, `rowIndex`, `sendAll`, `engine`, `printHtml`, `pdfBase64`, `pdfFiles`
+- Parâmetros de caminho: `id`
+- Parâmetros do corpo: `recipients`, `subject`, `language`, `rowIndex`, `sendAll`, `engine`, `printHtml`, `pdfBase64`, `pdfFiles`

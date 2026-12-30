@@ -1,0 +1,77 @@
+---
+id: smartsign
+title: "SmartSign"
+description: "신분증 사진, 실시간 얼굴 확인, 일회용 코드로 서명할 문서를 보내고 올바른 사람이 서명하는지 확인하세요"
+slug: /smartsign
+---
+
+# SmartSign
+
+**SmartSign**은 Verifik의 전자 서명 제품입니다. [sign.humanauthn.com](https://sign.humanauthn.com)에서 **HumanAuthn Sign**이라는 이름으로 사용합니다. 문서를 보내고, 문서가 열리기 전에 서명자에게 본인 확인을 요청할 수 있습니다.
+
+<figure className="screen-wide">
+  <img src="/img/smartsign/computer-verified.jpg" alt="신분증과 얼굴 확인을 마친 서명자와 노란색 Sign here 태그가 있는 열린 문서" loading="lazy" />
+  <figcaption>서명자가 요청한 확인을 모두 통과하면 문서가 열립니다.</figcaption>
+</figure>
+
+이미지는 영어 화면입니다. 이미지 속 사람, 회사, 문서는 가상입니다.
+
+## 이용 방법
+
+1. **문서를 준비합니다.** 업로드하고, 서명자를 추가하고, 필드를 배치합니다.
+2. **확인 항목을 선택합니다.** 서명자마다 다르게 정하거나 없앨 수 있습니다.
+3. **서명자가 이메일을 받습니다.** 계정이 필요 없습니다.
+4. **서명자가 확인을 통과하고, 읽고, 서명합니다.** 모든 화면은 [서명자 안내](/verifik-ko/smartsign/signer-guide)를 참고하세요.
+5. **모두가 결과를 받습니다.** 서명된 문서에는 확인 내역을 기록한 완료 인증서가 함께 제공됩니다.
+
+## 요청할 수 있는 확인
+
+| 확인 | 서명자가 하는 일 |
+| --- | --- |
+| **액세스 코드** | 보낸 사람이 직접 알려 준 코드를 입력합니다 |
+| **이메일 코드** | 이메일 주소로 받은 코드를 입력합니다 |
+| **전화 코드** | SMS나 WhatsApp으로 받은 코드를 입력합니다 |
+| **신분증 사진** | 운전면허증, 국가 신분증 또는 여권 사진을 찍습니다 |
+| **공식 등록기관** | 가능한 경우 신분증 번호를 공식 소스와 비교합니다 |
+| **실시간 얼굴** | 카메라를 보며 고개를 천천히 돌립니다 |
+
+신분증 사진은 모든 신분증을 허용하거나, 국가별로 허용할 신분증을 선택할 수 있습니다.
+
+## 이메일
+
+모든 이메일은 누가 문서를 보냈는지 보여 주고, 해야 할 일 하나를 분명히 안내합니다.
+
+<div className="screens screens--emails">
+  <figure>
+    <img src="/img/smartsign/email-invitation.jpg" alt="노란색 Review and sign 버튼이 있는 초대 이메일" loading="lazy" />
+    <figcaption><strong>초대.</strong> 준비할 것과 서명 마감일을 알려 줍니다.</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/smartsign/email-reminder.jpg" alt="마감일이 표시된 달력이 있는 알림 이메일" loading="lazy" />
+    <figcaption><strong>알림.</strong> 남은 시간을 보여 줍니다.</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/smartsign/email-code.jpg" alt="6자리 코드가 있는 이메일" loading="lazy" />
+    <figcaption><strong>일회용 코드.</strong> 이메일 코드를 요청한 경우에만 전송됩니다.</figcaption>
+  </figure>
+</div>
+
+<div className="screens screens--emails">
+  <figure>
+    <img src="/img/smartsign/email-completed.jpg" alt="모두 서명했음을 알리는 이메일과 서명자 목록" loading="lazy" />
+    <figcaption><strong>보낸 사람용.</strong> 누가 서명했고 어떤 확인을 통과했는지 보여 줍니다.</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/smartsign/email-signed-copy.jpg" alt="서명된 PDF와 감사 인증서를 내려받는 버튼이 있는 이메일" loading="lazy" />
+    <figcaption><strong>각 서명자용.</strong> 서명된 PDF와 인증서입니다.</figcaption>
+  </figure>
+</div>
+
+## 브랜드
+
+이미지의 파란색은 브랜드 색상입니다. 서명자 페이지와 이메일에는 설정한 색상이 사용됩니다. 초록색은 항상 서명 완료를 뜻합니다.
+
+## 다음
+
+- [서명자 안내](/verifik-ko/smartsign/signer-guide): 휴대폰과 컴퓨터의 모든 화면.
+- [웹훅](/verifik-ko/resources/webhooks): 자체 시스템에서 SmartSign 이벤트를 받으세요.

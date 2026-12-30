@@ -121,7 +121,7 @@ Ce service permet d'obtenir des informations détaillées sur les amendes et con
 }
 ```
 
-### Notes
+### Remarques
 
 - Ce service complet fournit l'ensemble des données SIMIT pour un véhicule : amendes, cours et accords de paiement.
 - « Multas » contient les détails des infractions associées à la plaque du véhicule.
@@ -137,4 +137,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/simit/consultar/placa
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`

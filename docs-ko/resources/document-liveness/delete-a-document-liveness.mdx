@@ -1,107 +1,103 @@
 ---
 id: delete-a-document-liveness
-title: Delete a Document Liveness Validation
-description: Permanently delete a stored Document Liveness validation record and purge its associated document image from private object storage.
-slug: /resources/delete-a-document-liveness
+title: "문서 라이브니스 검증 삭제"
+sidebar_label: "문서 라이브니스 검증 삭제"
+description: "저장된 문서 라이브니스 검증 레코드를 영구 삭제하고 연결된 문서 이미지를 비공개 객체 스토리지에서 제거합니다."
 hide_table_of_contents: true
 keywords:
   - DELETE /v2/document-liveness/{id}
   - delete document liveness
+slug: /resources/delete-a-document-liveness
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Delete a Document Liveness Validation
+# 문서 라이브니스 검증 삭제
 
 <ApiEndpointWorkbench
 	method="DELETE"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-liveness/{id}"
-	title="Delete a Document Liveness Validation"
-	summary="Permanently deletes a Document Liveness record owned by your authenticated client. If the validation was created with saveImage: true, Verifik also removes the stored document image object from private storage."
+	title="문서 라이브니스 검증 삭제"
+	summary="인증된 클라이언트가 소유한 문서 라이브니스 레코드를 영구 삭제합니다. saveImage: true로 생성된 경우 Verifik은 저장된 문서 이미지 객체도 비공개 스토리지에서 제거합니다."
+	badges={[
+		{ label: "되돌릴 수 없는 영구 제거", tone: "warning" },
+		{ label: "저장된 이미지 및 메타데이터 제거", tone: "info" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "요청 형식." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "삭제 권한이 있는 클라이언트 JWT." },
 	]}
 	pathParams={[
 		{
-			"name": "id",
-			"type": "string",
-			"required": true,
-			"description": "24-character hexadecimal MongoDB ObjectId of the Document Liveness record to delete. Malformed IDs return 400:invalid_id."
-		}
+			name: "id",
+			type: "string",
+			required: true,
+			example: "69001b0d3440483cbaae2d68",
+			description: "삭제할 문서 라이브니스 레코드의 24자리 16진수 MongoDB ObjectId입니다. 형식이 잘못된 ID는 `400:invalid_id`를 반환합니다.",
+		},
 	]}
-	sampleParams={{"id":"69001b0d3440483cbaae2d68"}}
+	sampleParams={{ id: "69001b0d3440483cbaae2d68" }}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200 OK",
-			"body": {
-				"data": {
-					"_id": "69001b0d3440483cbaae2d68",
-					"client": "68f18d25aafc7dbd2a0bd416",
-					"imageSaved": true,
-					"isLive": true,
-					"aggregatedScore": 0.7764,
-					"createdAt": "2026-12-08T17:30:00.000Z",
-					"updatedAt": "2026-12-08T17:30:00.000Z"
-				}
-			}
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "문서 라이브니스 레코드 삭제 확인.",
+			body: {
+				data: {
+					_id: "69001b0d3440483cbaae2d68",
+					client: "68f18d25aafc7dbd2a0bd416",
+					imageSaved: true,
+					isLive: true,
+					aggregatedScore: 0.7764,
+					createdAt: "2026-12-08T17:30:00.000Z",
+					updatedAt: "2026-12-08T17:30:00.000Z",
+				},
+			},
 		},
 		{
-			"status": 400,
-			"id": "400-1",
-			"label": "400 Invalid ID",
-			"body": {
-				"code": "BadRequest",
-				"message": "invalid_id"
-			}
+			status: 400,
+			id: "400-invalid",
+			label: "400 Invalid ID",
+			description: "잘못된 형식의 ObjectId 매개변수.",
+			body: { code: "BadRequest", message: "invalid_id" },
 		},
 		{
-			"status": 403,
-			"id": "403-2",
-			"label": "403 Forbidden",
-			"body": {
-				"code": "Forbidden",
-				"message": "forbidden"
-			}
+			status: 403,
+			id: "403-forbidden",
+			label: "403 Forbidden",
+			description: "직원/토큰에 삭제 권한이 없습니다.",
+			body: { code: "Forbidden", message: "forbidden" },
 		},
 		{
-			"status": 404,
-			"id": "404-3",
-			"label": "404 Not Found",
-			"body": {
-				"code": "NotFound",
-				"message": "The endpoint does not contain the data requested"
-			}
-		}
+			status: 404,
+			id: "404-not-found",
+			label: "404 Not Found",
+			description: "레코드를 찾을 수 없거나 다른 테넌트가 소유하고 있습니다.",
+			body: { code: "NotFound", message: "The endpoint does not contain the data requested" },
+		},
+	]}
+	aiNotes={[
+		"파괴적 작업입니다. DELETE /v2/document-liveness/{id}를 실행하기 전에 사용자의 명시적인 의사를 확인하세요.",
+		"문서 라이브니스 레코드는 변경할 수 없는 포렌식 평가입니다(PUT 엔드포인트가 없음).",
 	]}
 />
 
-:::warning Permanent action
-Deletion is irreversible and immediately removes both the validation record and any persisted image file associated with it.
+:::warning 영구 작업
+삭제는 되돌릴 수 없으며 검증 레코드와 이에 연결된 저장 이미지 파일이 즉시 제거됩니다.
 :::
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 DELETE https://api.verifik.co/v2/document-liveness/{id}
 ```
 
-- Path params: `id`
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 경로 매개변수: `id`(24자리 16진수 ObjectId, 필수)
 
 </details>

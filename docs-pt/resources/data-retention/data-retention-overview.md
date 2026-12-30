@@ -1,22 +1,24 @@
 ---
 id: data-retention-overview
-title: Data Retention & Privacy APIs
-description: API endpoints for managing data retention policies, right to erasure, and automated purge workflows
+title: "APIs de retenção de dados e privacidade"
+sidebar_label: "APIs de retenção de dados e privacidade"
+description: "Endpoints de API para gerenciar políticas de retenção de dados, direito ao apagamento e fluxos automatizados de eliminação"
+slug: /resources/data-retention/data-retention-overview
 ---
 
-### Overview
+### Visão geral
 
-The Data Retention APIs allow you to manage storage policies, configure GDPR / Habeas Data compliance lifecycles, and execute manual erasure requests on individual records or entire projects.
+As APIs de retenção de dados permitem gerenciar políticas de armazenamento, configurar ciclos de vida em conformidade com o GDPR e o Habeas Data e executar solicitações manuais de apagamento em registros individuais ou projetos inteiros.
 
-### Available Endpoints
+### Endpoints disponíveis
 
-| Method | Endpoint | Description |
+| Método | Endpoint | Descrição |
 | :--- | :--- | :--- |
-| `GET` | [`/v2/data-retention/policy`](/resources/data-retention/retrieve-data-retention-policy) | Retrieve the resolved data retention policy for an account or project |
-| `PUT` | [`/v2/client-settings/data`](/resources/data-retention/update-client-retention-policy) | Update account-wide data retention settings |
-| `PUT` | [`/v2/projects/:id/data-retention`](/resources/data-retention/update-project-retention-policy) | Configure project-level retention overrides |
-| `DELETE` | [`/v2/document-validations/:id/files`](/resources/data-retention/delete-document-validation-files) | Erase stored document images, preserving verification results |
-| `DELETE` | [`/v2/app-registrations/:id/data`](/resources/data-retention/delete-app-registration-data) | Right to Erasure: permanently delete all images and PII for an enrollee |
-| `POST` | [`/v2/data-retention/erase`](/resources/data-retention/erase-data-bulk) | Trigger asynchronous bulk erasure across projects |
+| `GET` | [`/v2/data-retention/policy`](/verifik-pt/resources/data-retention/retrieve-data-retention-policy) | Obtenha a política de retenção de dados resolvida de uma conta ou projeto |
+| `PUT` | [`/v2/client-settings/data`](/verifik-pt/resources/data-retention/update-client-retention-policy) | Atualizar as configurações de retenção de dados de toda a conta |
+| `PUT` | [`/v2/projects/:id/data-retention`](/verifik-pt/resources/data-retention/update-project-retention-policy) | Configurar exceções de retenção por projeto |
+| `DELETE` | [`/v2/document-validations/:id/files`](/verifik-pt/resources/data-retention/delete-document-validation-files) | Apague as imagens de documentos armazenadas, preservando os resultados da verificação |
+| `DELETE` | [`/v2/app-registrations/:id/data`](/verifik-pt/resources/data-retention/delete-app-registration-data) | Direito ao apagamento: exclua permanentemente todas as imagens e dados pessoais de uma pessoa cadastrada |
+| `POST` | [`/v2/data-retention/erase`](/verifik-pt/resources/data-retention/erase-data-bulk) | Acionar a exclusão em massa assíncrona entre projetos |
 
-For an in-depth explanation of retention modes, media types, and automated background purge mechanics, see the [SmartEnroll Data Retention & Privacy Guide](/smartenroll/data-retention).
+Para uma explicação detalhada dos modos de retenção, tipos de mídia e funcionamento da eliminação automática em segundo plano, consulte o [guia de retenção de dados e privacidade do SmartEnroll](/verifik-pt/smartenroll/data-retention).

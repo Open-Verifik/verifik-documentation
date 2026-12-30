@@ -107,9 +107,9 @@ Valida um certificado eletrônico de estudos mexicano pelo folio no registro ofi
 
 Esta consulta verifica o registro do certificado. Ela não prova a identidade por si só. Para o registro civil do CURP, consulte [Cidadão mexicano (CURP)](/verifik-pt/identity/mexico). Para uma licença profissional, consulte [Licença profissional](/verifik-pt/identity/mexico-cedula-profesional).
 
-## API reference
+## Referência da API
 
-### Notes
+### Observações
 
 - `folio` é obrigatório. `fullName` e `curp` são verificações opcionais do titular. Quando ambos são enviados, usa-se `curp` e `fullName` é ignorado.
 - Um folio que não está no registro retorna **404**. Um nome ou CURP que não pertence a esse certificado retorna **409** `name_mismatch`.
@@ -130,4 +130,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/mx/siged/certificado
 ```
 
-- Query params: `folio`, `fullName`, `curp`
+- Parâmetros de consulta: `folio`, `fullName`, `curp`

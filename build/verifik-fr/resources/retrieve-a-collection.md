@@ -1,13 +1,16 @@
-# Retrieve a Collection
+# Récupérer une collection
 
-> Fetch a collection generated using its specific _id, not to be confused with the code parameter.
+> Récupérez une collection à partir de son _id, à ne pas confondre avec le paramètre code.
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/retrieve-a-collection/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/face-recognition/collections/{id}`
 
-Fetch a collection using its unique _id. Do not confuse this with the collection code (UUID) used in some other APIs.
+Récupérez une collection de reconnaissance faciale à partir de son _id MongoDB unique (et non du paramètre code, un UUID).
+
+- Lecture gratuite (0 crédit)
+- Utilise _id (et non le code UUID)
 
 ### Headers
 
@@ -20,19 +23,21 @@ Fetch a collection using its unique _id. Do not confuse this with the collection
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique identifier of the collection (_id in responses) |
+| `id` | `string` | Yes | — | Identifiant unique de la collection (`_id` dans les réponses, pas `code`). Example: `65b9592267cc4f096dbe743d`. |
 
 ### Example Path Parameters
 
 ```json
 {
-  "id": "id_123456"
+  "id": "65b9592267cc4f096dbe743d"
 }
 ```
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+Objet collection unique placé dans data.
 
 ```json
 {
@@ -51,7 +56,7 @@ Fetch a collection using its unique _id. Do not confuse this with the collection
 }
 ```
 
-#### 401/403
+#### 401 / 403
 
 ```json
 {
@@ -60,7 +65,7 @@ Fetch a collection using its unique _id. Do not confuse this with the collection
 }
 ```
 
-#### 404
+#### 404 Not Found
 
 ```json
 {
@@ -69,18 +74,10 @@ Fetch a collection using its unique _id. Do not confuse this with the collection
 }
 ```
 
-#### 400
+## Remarques
 
-```json
-{
-  "error": "Invalid request"
-}
-```
-
-### Notes
-
-- **`id` vs `code`**: This route uses the `_id` from the collection document, not the `code` field.
-- **Single object**: The response wraps one collection in `data`.
+- **`id` et `code`** : cette route utilise le `_id` du document de la collection, et non le champ `code`.
+- **Objet unique** : la réponse contient une seule collection dans `data`.
 
 Référence Markdown en texte brut
 
@@ -90,4 +87,5 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/face-recognition/collections/{id}
 ```
 
-- Path params: `id`
+- En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Paramètres de chemin : `id` (`_id` requis).

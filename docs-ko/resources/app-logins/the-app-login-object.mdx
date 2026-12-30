@@ -1,86 +1,87 @@
 ---
 id: the-app-login-object
-title: The App Login Object
-description: The App Login object represents user authentication sessions
+title: "App Login 객체"
+sidebar_label: "앱 로그인 객체"
+description: "App Login 객체는 사용자 인증 세션을 나타냅니다"
 slug: /resources/the-app-login-object
 ---
 
-### Overview
+### 개요
 
-The App Login object represents user authentication sessions in Verifik. It tracks login attempts and links them to specific validation methods (email, phone, or biometric).
+App Login 객체는 Verifik의 사용자 인증 세션을 나타냅니다. 로그인 시도를 추적하고 특정 검증 방법(이메일, 전화, 생체 인식)과 연결합니다.
 
-### Attributes
+### 속성
 
 #### `client`
-**Type:** string (reference id)  
-**Required:** Yes
+**유형:** string (참조 ID)  
+**필수:** 예
 
-Client ID associated with this login request.
+이 로그인 요청과 연결된 클라이언트 ID.
 
 #### `name`
-**Type:** String  
-**Required:** No
+**유형:** String  
+**필수:** 아니요
 
-Optional name for the login session.
+로그인 세션의 선택적 이름.
 
 #### `status`
-**Type:** String  
-**Required:** No
+**유형:** String  
+**필수:** 아니요
 
-Status of the login request (e.g., pending, completed, failed).
+로그인 요청의 상태(예: pending, completed, failed).
 
 #### `project`
-**Type:** string (reference id)  
-**Required:** Yes
+**유형:** string (참조 ID)  
+**필수:** 예
 
-Project ID linked to this login request.
+이 로그인 요청에 연결된 프로젝트 ID.
 
 #### `projectFlow`
-**Type:** string (reference id)  
-**Required:** Yes
+**유형:** string (참조 ID)  
+**필수:** 예
 
-ProjectFlow ID that defines the flow configuration for this login.
+이 로그인의 플로우 구성을 정의하는 ProjectFlow ID.
 
 #### `type`
-**Type:** String  
-**Required:** Yes
+**유형:** String  
+**필수:** 예
 
-Type of login being attempted. Must be one of:
+시도 중인 로그인 유형. 다음 중 하나여야 합니다:
 * `email`
 * `phone`
 * `faceLiveness`
 
 #### `emailValidation`
-**Type:** string (reference id)  
-**Required:** No
+**유형:** string (참조 ID)  
+**필수:** 아니요
 
-Reference to the EmailValidation object if an email-based login is used.
+이메일 로그인을 사용하는 경우 EmailValidation 객체에 대한 참조.
 
 #### `phoneValidation`
-**Type:** string (reference id)  
-**Required:** No
+**유형:** string (참조 ID)  
+**필수:** 아니요
 
-Reference to the PhoneValidation object if a phone-based login is used.
+전화 로그인을 사용하는 경우 PhoneValidation 객체에 대한 참조.
 
 #### `biometricValidation`
-**Type:** string (reference id)  
-**Required:** No
+**유형:** string (참조 ID)  
+**필수:** 아니요
 
-Reference to the BiometricValidation object if a biometric login is used.
+생체 인식 로그인을 사용하는 경우 BiometricValidation 객체에 대한 참조.
 
 #### `face`
-**Type:** string (reference id)  
-**Required:** No
+**유형:** string (참조 ID)  
+**필수:** 아니요
 
-Reference to the IdentityImage object, used for facial recognition or liveness checks.
+얼굴 인식 또는 라이브니스 확인에 사용되는 IdentityImage 객체에 대한 참조.
 
 #### `accessControlLog`
-**Type:** string (reference id)  
-**Required:** No
+**유형:** string (참조 ID)  
+**필수:** 아니요
 
-Reference to the AccessControlLog object, used to log access control actions related to this login.
+이 로그인과 관련된 접근 제어 작업을 기록하는 AccessControlLog 객체에 대한 참조.
 
-### Example Object
+### 객체 예시
 
 ```json
 {

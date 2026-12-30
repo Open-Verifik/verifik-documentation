@@ -129,5 +129,5 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/smart-reports/{id}/download
 ```
 
-- Path params: `id`
-- Query params: `rowIndex`
+- Paramètres de chemin : `id`
+- Paramètres de requête : `rowIndex`

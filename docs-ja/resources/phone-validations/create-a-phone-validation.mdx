@@ -34,13 +34,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format."
+			"description": "リクエスト本文の形式。"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Your Verifik JWT Bearer token."
+			"description": "Verifik の JWT Bearer トークン。"
 		}
 	]}
 	bodyParams={[
@@ -163,7 +163,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{
 			"status": 400,
 			"id": "400-1",
-			"label": "Error",
+			"label": "エラー",
 			"body": {
 				"success": false,
 				"error": "Invalid phone number",
@@ -185,26 +185,26 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 #### `Content-Type`
 
-**Type:** String  
-**Required:** Required  
-**Value:** `application/json`
+**型:** String  
+**必須:** 必須  
+**値:** `application/json`
 
 #### `Authorization`
 
-**Type:** String  
-**Required:** Required  
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**型:** String  
+**必須:** 必須  
+**値:** `Bearer {YOUR_ACCESS_TOKEN}`
 
-### `validationMethod` Values
+### `validationMethod` の値
 
-| Value              | Description                                                           |
+| 値              | 説明                                                           |
 | ------------------ | --------------------------------------------------------------------- |
 | `verificationCode` | 確認用のワンタイムパスワード（OTP）を電話番号に送信します。 |
 | `manual`           | OTP なしの手動検証プロセス。                              |
 
-### `type` Values
+### `type` の値
 
-| Value        | Description                                                                                                                                                                                                                  |
+| 値        | 説明                                                                                                                                                                                                                  |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `validation` | 一般的な電話番号検証。                                                                                                                                                                                             |
 | `login`      | ユーザーログイン時の電話番号確認。                                                                                                                                                                                        |
@@ -219,6 +219,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/phone-validations
 ```
 
-- Body params: `project`, `validationMethod`, `phone`, `countryCode`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`
+- 本文パラメータ: `project`、`validationMethod`、`phone`、`countryCode`、`type`、`expiresAt`、`redirectUrl`、`webhookUrl`、`identityUrl`、`requires2FA`
 
 </details>

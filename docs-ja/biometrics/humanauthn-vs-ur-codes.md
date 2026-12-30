@@ -1,162 +1,163 @@
 ---
 id: humanauthn-vs-ur-codes
-title: HumanAuthn vs UR Codes
-description: Comparison between HumanAuthn and UR Codes - a new generation of privacy-preserving identity
+title: "HumanAuthn と UR Codes の比較"
+sidebar_label: "HumanAuthn と UR Codes の比較"
+description: "HumanAuthn と UR Codes の比較 - プライバシーを守る新世代のアイデンティティ"
 slug: /biometrics/humanauthn-vs-ur-codes
 ---
 
-# HumanAuthn vs UR Codes
+# HumanAuthn と UR Codes の比較
 
-## A New Generation of Privacy-Preserving Identity
+## プライバシーを守る新世代のアイデンティティ
 
-Biometric identity systems have evolved over the last two decades. The first large-scale implementation appeared in **biometric e-passports (2005)**, which stored facial data inside NFC chips signed by issuing authorities. While secure, these systems were costly, hardware-dependent, and difficult to deploy widely.
+生体認証によるアイデンティティシステムは、過去 20 年で進化してきました。最初の大規模な実装は、発行機関が署名した NFC チップに顔データを保存する**生体認証 IC 旅券（2005 年）** でした。安全ではあったものの、高コストでハードウェアに依存し、広く普及させるのは困難でした。
 
-To address these limitations, **UR Codes** introduced digitally signed QR-based identity containers that store facial data and identity attributes in a portable barcode. This reduced hardware requirements and enabled offline verification.
+こうした制約を解消するため、**UR Codes** は、顔データと本人属性を持ち運び可能なバーコードに保存する、デジタル署名付きの QR ベースのアイデンティティコンテナを導入しました。これによりハードウェア要件が軽減され、オフラインでの検証が可能になりました。
 
-**HumanAuthn represents the next evolution.** Instead of storing biometric data at all, HumanAuthn uses biometric-conditioned cryptography to regenerate keys in real time, enabling identity verification without storing biometrics, templates, or private keys.
+**HumanAuthn は次の進化形です。** 生体データを一切保存せず、生体情報を条件とする暗号技術で鍵をリアルタイムに再生成するため、生体情報、テンプレート、秘密鍵を保存することなく本人確認ができます。
 
 ---
 
-## What Is HumanAuthn?
+## HumanAuthn とは？
 
-HumanAuthn is a biometric-conditioned cryptographic primitive that generates **HumanData-based identity containers** without storing biometric data.
+HumanAuthn は、生体データを保存せずに **HumanData ベースのアイデンティティコンテナ**を生成する、生体情報を条件とする暗号プリミティブです。
 
-Instead of storing face templates, HumanAuthn:
+HumanAuthn は、顔テンプレートを保存する代わりに、次のように動作します。
 
-- Generates high-entropy randomness
-- Uses live biometric input
-- Reconstructs ephemeral keys
-- Decrypts encrypted metadata
-- Authenticates via successful decryption
+- 高エントロピーの乱数を生成
+- ライブの生体入力を使用
+- 一時鍵を再構築
+- 暗号化されたメタデータを復号
+- 復号の成功によって認証
 
-Authentication becomes:
+認証は次のようになります。
 
 ```
 human presence → key regeneration → decryption → identity proof
 ```
 
-No biometric data is stored. No templates. No persistent keys.
+生体データは保存されません。テンプレートも、永続的な鍵もありません。
 
-This is **human-anchored cryptographic identity**.
+これが、**人間を起点とする暗号学的アイデンティティ**です。
 
 ---
 
-## How Identity Proof Differs
+## 本人証明の違い
 
 | | **UR Codes** | **HumanAuthn** |
 |---|---|---|
-| **Model** | Face matching | Key regeneration |
-| **Biometric storage** | Stored in QR | Never stored |
-| **Trust anchor** | Issuer | Human presence |
-| **Authentication** | Compare face | Decrypt with regenerated key |
-| **Keys** | Issuer-signed | Ephemeral |
-| **Matching database** | Not required | Not required |
-| **Identity proof** | Signature + match | Successful decryption |
+| **モデル** | 顔照合 | 鍵の再生成 |
+| **生体情報の保存** | QR に保存 | 保存しない |
+| **トラストアンカー** | 発行者 | 人の実在 |
+| **認証** | 顔を比較 | 再生成した鍵で復号 |
+| **鍵** | 発行者による署名 | 一時的 |
+| **照合データベース** | 不要 | 不要 |
+| **本人証明** | 署名 + 照合 | 復号の成功 |
 
 ---
 
-## Privacy Preserving Architecture
+## プライバシー保護アーキテクチャ
 
-UR Codes improve over traditional KYC by moving identity verification offline, but they still **store biometric data inside the QR container**.
+UR Codes は、本人確認をオフラインで行えるようにして従来の KYC を改善しましたが、依然として **QR コンテナ内に生体データを保存**しています。
 
-HumanAuthn eliminates biometric storage entirely.
+HumanAuthn では生体情報の保存が一切不要です。
 
 ### UR Codes
-- Store face data
-- Store identity attributes
-- Issuer-signed
-- Reusable identity artifact
+- 顔データを保存
+- 本人属性を保存
+- 発行者による署名
+- 再利用可能な ID アーティファクト
 
 ### HumanAuthn
-- No biometric storage
-- No identity attributes required
-- No issuer dependency
-- Non-comparable identity artifacts
+- 生体情報の保存なし
+- 本人属性は不要
+- 発行者への依存なし
+- 比較できない ID アーティファクト
 
-HumanAuthn minimizes data exposure and reduces identity leakage risks.
+HumanAuthn はデータの露出を最小限に抑え、個人情報の漏えいリスクを低減します。
 
 ---
 
-## Security Architecture Comparison
+## セキュリティアーキテクチャの比較
 
-| **Feature** | **UR Codes** | **HumanAuthn** |
+| **機能** | **UR Codes** | **HumanAuthn** |
 |---|---|---|
-| Biometric Storage | Yes | No |
-| Private Keys Stored | Issuer | No |
-| Ephemeral Keys | No | Yes |
-| Offline Verification | Yes | Yes |
-| Device Independence | Yes | Yes |
-| Credential Correlation | Possible | None |
-| Central Authority | Required | Optional |
-| Encrypted Metadata | Optional | Native |
-| Zero Knowledge Property | No | System-level |
-| Trust Anchor | Issuer | Human |
-| Cryptography | Signature verification | ECDSA secp256k1 + entropy |
-| Replay Risk | Possible | None |
-| Matching Required | Yes | No |
+| 生体情報の保存 | はい | No |
+| 秘密鍵の保存 | 発行者 | No |
+| 一時鍵 | No | はい |
+| オフライン検証 | はい | はい |
+| デバイス非依存 | はい | はい |
+| 認証情報の相関 | 可能 | なし |
+| 中央機関 | 必須 | 任意 |
+| 暗号化されたメタデータ | 任意 | ネイティブ対応 |
+| ゼロ知識性 | No | システムレベル |
+| トラストアンカー | 発行者 | 人 |
+| 暗号方式 | 署名の検証 | ECDSA secp256k1 + エントロピー |
+| リプレイのリスク | 可能 | なし |
+| 照合の要否 | はい | No |
 
 ---
 
-## HumanAuthn Advantages over UR Codes
+## UR Codes に対する HumanAuthn の利点
 
-### No Biometric Storage
+### 生体情報の保存なし
 
-UR Codes store biometric data. HumanAuthn stores none.
+UR Codes は生体データを保存します。HumanAuthn は一切保存しません。
 
-This eliminates:
-- Biometric database risks
-- Template leakage
-- Identity cloning
-
----
-
-### No Issuer Dependency
-
-UR Codes depend on identity issuers. HumanAuthn works without them.
-
-This enables:
-- Self-sovereign identity
-- Decentralized authentication
-- Permissionless identity creation
+これにより、次のものが不要になります。
+- 生体情報データベースのリスク
+- テンプレートの漏えい
+- ID の複製
 
 ---
 
-### Ephemeral Key Security
+### 発行者への依存なし
+
+UR Codes はアイデンティティの発行者に依存します。HumanAuthn は発行者なしで機能します。
+
+これにより、次のことが可能になります。
+- 自己主権型アイデンティティ
+- 分散型認証
+- 許可不要の ID 作成
+
+---
+
+### 一時鍵のセキュリティ
 
 **UR Codes:**
-- Static identity container
-- Reusable artifact
+- 静的な ID コンテナ
+- 再利用可能なアーティファクト
 
 **HumanAuthn:**
-- Regenerates keys per session
-- No keys at rest
-- No persistent secrets
+- セッションごとに鍵を再生成
+- 保管される鍵なし
+- 永続的なシークレットなし
 
 ---
 
-### Unlinkable Identities
+### 紐づけできない ID
 
 **UR Codes:**
-- Same identity reused
+- 同じ ID を再利用
 
 **HumanAuthn:**
-- Fresh cryptographic identity
-- Unlinkable credentials
+- 新しい暗号学的 ID
+- 紐づけできない認証情報
 
 ---
 
-### Cryptographic Authentication vs Matching
+### 暗号学的認証と照合の比較
 
-UR Codes rely on **biometric comparison**. HumanAuthn uses **cryptographic key reconstruction**.
+UR Codes は**生体情報の比較**に依存します。HumanAuthn は**暗号鍵の再構築**を使用します。
 
-This removes:
-- Matching thresholds
-- False positives
-- Template similarity attacks
+これにより、次のものがなくなります。
+- 照合のしきい値
+- 誤検知
+- テンプレート類似性攻撃
 
 ---
 
-## Evolution of Biometric Identity
+## 生体認証アイデンティティの進化
 
 ```
 2005 — Biometric e-Passports
@@ -172,28 +173,28 @@ Identity derived from human presence.
 
 ---
 
-## The Shift from Stored Identity to Human-Conditioned Cryptography
+## 保存型アイデンティティから、人間を条件とする暗号技術への転換
 
-UR Codes improved identity portability. HumanAuthn removes stored identity entirely.
+UR Codes は ID の可搬性を高めました。HumanAuthn は保存された ID そのものをなくします。
 
-- UR Codes **store** identity.
-- HumanAuthn **reconstructs** identity.
-- UR Codes verify **who you are**.
-- HumanAuthn proves **only you can decrypt**.
+- UR Codes は ID を**保存**します。
+- HumanAuthn は ID を**再構築**します。
+- UR Codes は**あなたが誰であるか**を検証します。
+- HumanAuthn は**あなただけが復号できること**を証明します。
 
 ---
 
-## Summary
+## まとめ
 
-UR Codes modernized biometric identity by moving it from NFC chips to QR containers. HumanAuthn goes further by removing biometric storage entirely and replacing matching with cryptographic key regeneration.
+UR Codes は、生体認証アイデンティティを NFC チップから QR コンテナに移し、近代化しました。HumanAuthn はさらに一歩進み、生体情報の保存を完全になくし、照合を暗号鍵の再生成に置き換えます。
 
-HumanAuthn introduces:
-- Human-rooted trust
-- No biometric storage
-- Ephemeral keys
-- Offline verification
-- Unlinkable identities
-- ECDSA secp256k1 cryptography
-- SensePrint-based identity containers
+HumanAuthn は次のものを導入します。
+- 人を起点とする信頼
+- 生体情報の保存なし
+- 一時鍵
+- オフライン検証
+- 紐づけできない ID
+- ECDSA secp256k1 暗号
+- HumanID / HumanData ベースの暗号学的 ID コンテナ
 
-This represents the next evolution of biometric identity — from stored templates to **human-conditioned cryptographic authentication**.
+これは、保存されたテンプレートから**人間を条件とする暗号認証**へと進む、生体認証アイデンティティの次の進化です。

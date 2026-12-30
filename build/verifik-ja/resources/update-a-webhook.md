@@ -1,13 +1,13 @@
-# Update a Webhook
+# Webhook を更新
 
-> Update an existing webhook configuration
+> 既存の Webhook の設定を更新します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/update-a-webhook/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/webhooks/{id}`
 
-Method for updating an existing webhook. To make the service work, the _id parameter is required, which is generated when a webhook is created correctly.
+既存の Webhook を更新するメソッドです。Webhook が正しく作成されたときに生成される _id パラメータが必要です。
 
 ### Headers
 
@@ -20,16 +20,16 @@ Method for updating an existing webhook. To make the service work, the _id param
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 一意の ID を指定するパスパラメータ。 |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `name` | `string` | No | — | The new name you want this webhook to have. Example: `Updated webhook name`. |
-| `url` | `string` | No | — | You can update the url to where you want to receive the POST calls. Example: `https://your-app.example.com/webhooks/verifik`. |
-| `description` | `string` | No | — | The new description you want this webhook to have. Example: `Updated description`. |
-| `link` | `array` | No | — | Array of projectFlows that you want to link this webhook to. |
+| `name` | `string` | No | — | Webhook の新しい名前。 Example: `Updated webhook name`. |
+| `url` | `string` | No | — | POST 呼び出しを受け取る URL を更新できます。 Example: `https://your-app.example.com/webhooks/verifik`. |
+| `description` | `string` | No | — | Webhook の新しい説明。 Example: `Updated description`. |
+| `link` | `array` | No | — | この Webhook を紐付ける projectFlows の配列。 |
 
 ### Example Path Parameters
 
@@ -45,7 +45,7 @@ Method for updating an existing webhook. To make the service work, the _id param
 {
   "url": "https://your-app.example.com/webhooks/verifik",
   "name": "Updated webhook name",
-  "description": "Updated description"
+  "description": "更新後の説明"
 }
 ```
 
@@ -74,7 +74,7 @@ Method for updating an existing webhook. To make the service work, the _id param
 }
 ```
 
-#### Error
+#### エラー
 
 ```json
 {
@@ -85,11 +85,11 @@ Method for updating an existing webhook. To make the service work, the _id param
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 PUT https://api.verifik.co/v2/webhooks/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `url`, `description`, `link`
+- パスパラメータ: `id`
+- 本文パラメータ: `name`、`url`、`description`、`link`

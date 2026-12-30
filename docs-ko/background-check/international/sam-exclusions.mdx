@@ -141,7 +141,7 @@ SAM 배제는 연방 계약, 보조금 및 그 밖의 연방 지원에 정지, �
 - **배제 상태:** 조회 대상에 대해 반환된 배제 유형과 날짜를 확인합니다.
 - **기록:** 인증된 응답을 낙찰 파일에 보관합니다.
 
-### Notes
+### 참고 사항
 
 - `fullName` 또는 `documentNumber`를 보내십시오. 하나 이상은 필수입니다. 둘 다 없으면 API는 HTTP 409, 코드 `MissingParameter`, 메시지 `Either fullName or documentNumber must be provided`를 반환합니다.
 - `foundInSamExclusions`는 이 목록의 기록과 일치하면 `true`이고, 그렇지 않으면 `false`입니다. 불일치이면 `details`는 빈 객체입니다.
@@ -159,6 +159,6 @@ SAM 배제는 연방 계약, 보조금 및 그 밖의 연방 지원에 정지, �
 GET https://api.verifik.co/v2/sam-exclusions
 ```
 
-- Query params: `fullName`, `documentNumber`
+- 쿼리 매개변수: `fullName`, `documentNumber`
 
 </details>

@@ -91,7 +91,7 @@ Retourne les détails du lieu de vote lorsque la source les fournit :
 - **Champs optionnels** — `isJury`, `jurySortDate`, `politicalMembership`, `latitude`, `longitude` lorsque la source les inclut
 - Réponse **signée** par Verifik
 
-### Notes
+### Remarques
 
 - **`documentType`** doit être **`CI`** ; **`dateOfBirth`** est obligatoire et doit correspondre aux registres OEP.
 - Les champs optionnels de jury, militance et coordonnées n'apparaissent que si la source les inclut.
@@ -105,4 +105,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/bo/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`
+- Paramètres de requête : `documentType`, `documentNumber`, `dateOfBirth`

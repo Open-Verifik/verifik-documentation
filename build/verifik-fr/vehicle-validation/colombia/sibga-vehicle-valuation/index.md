@@ -235,7 +235,7 @@ Utilisez-le pour la souscription d’assurance, le crédit et la valorisation de
 
 ## Référence API
 
-### Notes
+### Remarques
 
 - Le code AppFeature est **`colombia_api_vehicle_valuation_sibga`**.
 - Un corps avec **`valuation: null`** reste un **HTTP 200**. Lisez **`reviewReason`** : `model_not_valued_in_period`, `low_confidence_match`, `no_matching_line` ou `sibga_search_rejected`.
@@ -252,4 +252,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/sibga/valuation
 ```
 
-- Query params: `plate`, `documentType`, `documentNumber`, `period`
+- Paramètres de requête : `plate`, `documentType`, `documentNumber`, `period`

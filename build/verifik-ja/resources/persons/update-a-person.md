@@ -1,16 +1,16 @@
-# Update a Person
+# 人物を更新する
 
-> Update an existing person record in the facial recognition system
+> 顔認識システム内の既存の人物レコードを更新します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/persons/update-a-person/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/face-recognition/persons/{id}`
 
-Partially update an existing enrolled person by MongoDB _id. Send only the fields you want to change; sending images replaces the entire enrolled face set.
+MongoDB の _id を指定して、登録済みの人物を部分的に更新します。変更したいフィールドだけを送信してください。images を送信すると、登録済みの顔セット全体が置き換えられます。
 
-- Partial updates supported
-- images[] replaces enrolled poses
+- 部分更新に対応
+- images[] で登録済みのポーズを置き換え
 
 ### Headers
 
@@ -23,19 +23,19 @@ Partially update an existing enrolled person by MongoDB _id. Send only the field
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Person MongoDB `_id`. Example: `person_123456789`. |
+| `id` | `string` | Yes | — | 人物の MongoDB `_id`。 Example: `person_123456789`. |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `name` | `string` | No | — | Full name (digits may be stripped server-side). Example: `John Doe Updated`. |
-| `images` | `string[]` | No | — | 1–3 raw base64 face images. **Replaces** every enrolled face with this set (does not append). |
-| `gender` | `string` | No | — | Gender code (`M` or `F`). Values: `M`, `F`. |
-| `date_of_birth` | `string` | No | — | ISO 8601 date (`YYYY-MM-DD`). Example: `1990-01-15`. |
-| `nationality` | `string` | No | — | Nationality or country code. Example: `US`. |
-| `collections` | `string[]` | No | — | Collection IDs to associate with the person. |
-| `notes` | `string` | No | — | Free-form notes. Example: `Updated VIP customer`. |
+| `name` | `string` | No | — | 氏名（数字はサーバー側で削除される場合があります）。 Example: `John Doe Updated`. |
+| `images` | `string[]` | No | — | 生の base64 形式の顔画像 1～3 枚。登録済みのすべての顔をこのセットで**置き換えます**（追加はされません）。 |
+| `gender` | `string` | No | — | 性別コード（`M` または `F`）。 Values: `M`, `F`. |
+| `date_of_birth` | `string` | No | — | ISO 8601 形式の日付（`YYYY-MM-DD`）。 Example: `1990-01-15`. |
+| `nationality` | `string` | No | — | 国籍または国コード。 Example: `US`. |
+| `collections` | `string[]` | No | — | 人物に関連付けるコレクション ID。 |
+| `notes` | `string` | No | — | 自由記述のメモ。 Example: `Updated VIP customer`. |
 
 ### Example Path Parameters
 
@@ -59,7 +59,7 @@ Partially update an existing enrolled person by MongoDB _id. Send only the field
 
 #### 200 OK
 
-Updated person object.
+更新された人物オブジェクト。
 
 ```json
 {
@@ -115,18 +115,18 @@ Updated person object.
 }
 ```
 
-## Notes
+## 注意事項
 
-- Partial updates are supported: omit fields to leave them unchanged.
-- Sending `images` **replaces** all enrolled poses; include existing poses alongside new ones if you want to keep both.
+- 部分的な更新に対応しています。変更しないフィールドは省略してください。
+- `images` を送信すると、登録済みのすべてのポーズが**置き換えられます**。両方を残したい場合は、既存のポーズも新しいポーズと一緒に含めてください。
 
-Plaintext Markdown Reference
+プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 PUT https://api.verifik.co/v2/face-recognition/persons/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Optional body: `name`, `images`, `gender`, `date_of_birth`, `nationality`, `collections`, `notes`.
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- パスパラメータ: `id`（必須）。任意の本文: `name`、`images`、`gender`、`date_of_birth`、`nationality`、`collections`、`notes`。

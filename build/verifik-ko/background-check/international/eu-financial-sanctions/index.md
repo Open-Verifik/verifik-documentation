@@ -1,13 +1,13 @@
-# EU Consolidated Financial Sanctions (FSF)
+# EU 통합 금융 제재(FSF)
 
-> Screen individuals and entities against the European Union Consolidated Financial Sanctions Files (FSF) maintained by the EEAS and DG FISMA.
+> EEAS와 DG FISMA가 관리하는 유럽연합 통합 금융 제재 파일(FSF)에서 개인과 단체를 조회합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/background-check/international/eu-financial-sanctions/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/eu-financial-sanctions`
 
-Screen individuals and entities against the European Union Consolidated Financial Sanctions Files (FSF) maintained by the EEAS and DG FISMA.
+EEAS와 DG FISMA가 관리하는 유럽연합 통합 금융 제재 파일(FSF)에서 개인과 단체를 조회합니다.
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen individuals and entities against the European Union Consolidated Financia
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Full name or company name to search. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | Document number. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., PAS, CC, DNI, NIT). Default: CC. |
+| `fullName` | `string` | Conditional | — | 검색할 전체 이름 또는 회사명. 문서 매개변수를 제공하지 않으면 필수입니다. Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | 문서 번호. fullName이 제공되지 않으면 필수입니다. |
+| `documentType` | `string` | No | `CC` | 문서 유형(예: PAS, CC, DNI, NIT). 기본값: CC. |
 
 ### Example Query
 
@@ -93,35 +93,35 @@ Screen individuals and entities against the European Union Consolidated Financia
 }
 ```
 
-The **European Union Consolidated Financial Sanctions Database (FSF)** is the official database maintained by the **European External Action Service (EEAS)** and Directorate-General for Financial Stability, Financial Services and Capital Markets Union (**DG FISMA**).
+**유럽연합 통합 금융 제재 데이터베이스(FSF)** 는 **유럽대외관계청(EEAS)** 과 금융안정·금융서비스·자본시장동맹 총국(**DG FISMA**)이 관리하는 공식 데이터베이스입니다.
 
-It contains all individuals, groups, and entities subject to EU financial sanctions under Council Regulations, including asset freezes, prohibitions on providing funds or economic resources, and sector-specific restrictions.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Mandatory EU Sanctions Screening:** Comply with European Union asset freezing orders and trade restrictions across financial institutions.
-- **Trade & Export Due Diligence:** Screen trading partners, consignees, and buyers to avoid prohibited transactions with EU-sanctioned actors.
-- **Vendor & Corporate KYC:** Screen beneficial owners and corporate entities against European restrictive measures.
+자산 동결, 자금 또는 경제적 자원 제공 금지, 부문별 제한 등 이사회 규정에 따라 EU 금융 제재를 받는 모든 개인, 단체, 법인을 포함합니다.
 
 ---
 
-## Sandbox Probes
+## API 참조
 
-| Subject Query | Endpoint | Expected Result |
+### 사용 사례
+
+- **의무적인 EU 제재 스크리닝:** 금융기관 전반에서 유럽연합의 자산 동결 명령과 무역 제한을 준수하세요.
+- **무역 및 수출 실사:** 거래 파트너, 수하인, 구매자를 스크리닝하여 EU 제재 대상과의 금지된 거래를 방지하세요.
+- **공급업체 및 기업 KYC:** 실소유자와 법인을 유럽의 제한 조치와 대조하세요.
+
+---
+
+## 샌드박스 테스트
+
+| 대상자 쿼리 | 엔드포인트 | 예상 결과 |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/eu-financial-sanctions` | Sanction record found (`foundInEUFinancialSanctions: true`). |
-| Even Document `10000002` | `/v2/eu-financial-sanctions` | Clean record (`foundInEUFinancialSanctions: false`). |
+| 홀수 문서 `10000001` | `/v2/eu-financial-sanctions` | 제재 기록 발견(`foundInEUFinancialSanctions: true`). |
+| 짝수 문서 `10000002` | `/v2/eu-financial-sanctions` | 일치 기록 없음(`foundInEUFinancialSanctions: false`). |
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/eu-financial-sanctions
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- 쿼리 매개변수: `fullName`, `documentNumber`, `documentType`

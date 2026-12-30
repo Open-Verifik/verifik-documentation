@@ -145,9 +145,9 @@ folio로 공식 학업 증명서 등록부에서 멕시코 전자 학업 증명�
 
 이것은 증명서 기록을 확인합니다. 그 자체로 신원을 증명하지는 않습니다. CURP 민사 기록은 [멕시코 시민(CURP)](/verifik-ko/identity/mexico)을 참고하세요. 전문 면허는 [전문 면허](/verifik-ko/identity/mexico-cedula-profesional)를 참고하세요.
 
-## API reference
+## API 참조
 
-### Notes
+### 참고 사항
 
 - `folio`는 필수입니다. `fullName`과 `curp`는 선택적 소유자 확인입니다. 둘 다 보내면 `curp`가 사용되고 `fullName`은 무시됩니다.
 - 등록부에 없는 folio는 **404**를 반환합니다. 해당 증명서의 소유자가 아닌 이름 또는 CURP는 **409** `name_mismatch`를 반환합니다.
@@ -169,6 +169,6 @@ folio로 공식 학업 증명서 등록부에서 멕시코 전자 학업 증명�
 GET https://api.verifik.co/v2/mx/siged/certificado
 ```
 
-- Query params: `folio`, `fullName`, `curp`
+- 쿼리 매개변수: `folio`, `fullName`, `curp`
 
 </details>

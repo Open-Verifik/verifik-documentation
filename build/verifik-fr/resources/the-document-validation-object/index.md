@@ -1,175 +1,187 @@
-# The Document Validation Object
+# L'objet Document Validation
 
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/the-document-validation-object/
-### Overview
+### Présentation
 
-The Document Validation object represents the process of verifying documents within your Verifik projects. This object contains all the information needed to track and manage document verification requests, including document scanning, OCR processing, and validation results.
+L'objet Document Validation représente le processus de vérification des documents dans vos projets Verifik. Il contient toutes les informations nécessaires pour suivre et gérer les demandes de vérification de documents, y compris la numérisation, le traitement OCR et les résultats de validation.
 
-### Attributes
+### Attributs
 
 #### `appRegistration`
 
-Type: string (reference id)
-Required: No
+Type : string (identifiant de référence)
+Requis : non
 
-Reference to the AppRegistration object associated with this document validation.
+Référence à l'objet AppRegistration associé à cette validation de document.
 
 #### `client`
 
-Type: string (reference id)
-Required: No
+Type : string (identifiant de référence)
+Requis : non
 
-Reference to the Client object associated with this document validation.
+Référence à l'objet Client associé à cette validation de document.
 
 #### `project`
 
-Type: string (reference id)
-Required: No
+Type : string (identifiant de référence)
+Requis : non
 
-Reference to the Project object associated with this document validation.
+Référence à l'objet Project associé à cette validation de document.
 
 #### `projectFlow`
 
-Type: string (reference id)
-Required: No
+Type : string (identifiant de référence)
+Requis : non
 
-Reference to the ProjectFlow object associated with this document validation.
+Référence à l'objet ProjectFlow associé à cette validation de document.
 
 #### `status`
 
-Type: String
-Required: Yes
+Type : String
+Requis : oui
 
-The current status of the document validation process. Can be:
+Statut actuel du processus de validation de document. Valeurs possibles :
 
-* `"new"` - Validation request created but not yet processed (default)
-* `"pending"` - Document is being processed
-* `"completed"` - Document validation completed successfully
-* `"failed"` - Document validation failed
-* `"expired"` - Validation session has expired
+* `"new"` - Demande de validation créée mais pas encore traitée (par défaut)
+* `"pending"` - Le document est en cours de traitement
+* `"completed"` - Validation du document terminée avec succès
+* `"failed"` - Échec de la validation du document
+* `"expired"` - La session de validation a expiré
 
 #### `documentType`
 
-Type: String
-Required: Yes
+Type : String
+Requis : oui
 
-The type of document being validated:
+Type de document validé :
 
-* `"id"` - National ID card
-* `"passport"` - Passport
-* `"driver_license"` - Driver's license
-* `"other"` - Other document type
+* `"id"` - Carte d'identité nationale
+* `"passport"` - Passeport
+* `"driver_license"` - Permis de conduire
+* `"other"` - Autre type de document
 
 #### `country`
 
-Type: String
-Required: Yes
+Type : String
+Requis : oui
 
-The country code where the document was issued (e.g., "US", "CO", "MX").
+Code du pays où le document a été délivré (par ex. "US", "CO", "MX").
 
 #### `documentData`
 
 Type: Object
-Required: No
+Requis : non
 
-Contains the extracted document data:
+Contient les données extraites du document :
 
-* `firstName` - First name from document
-* `lastName` - Last name from document
-* `middleName` - Middle name from document
-* `documentNumber` - Document number
-* `birthDate` - Birth date
-* `expirationDate` - Document expiration date
-* `issueDate` - Document issue date
-* `gender` - Gender
-* `nationality` - Nationality
+* `firstName` - Prénom figurant sur le document
+* `lastName` - Nom de famille figurant sur le document
+* `middleName` - Deuxième prénom figurant sur le document
+* `documentNumber` - Numéro du document
+* `birthDate` - Date de naissance
+* `expirationDate` - Date d'expiration du document
+* `issueDate` - Date de délivrance du document
+* `gender` - Sexe
+* `nationality` - Nationalité
 
 #### `ocrResults`
 
 Type: Object
-Required: No
+Requis : non
 
-Contains OCR processing results:
+Contient les résultats du traitement OCR :
 
-* `confidence` - OCR confidence score
-* `rawText` - Raw extracted text
-* `fields` - Structured field extraction results
+* `confidence` - Score de confiance de l'OCR
+* `rawText` - Texte brut extrait
+* `fields` - Résultats de l'extraction structurée des champs
 
 #### `validationResults`
 
 Type: Object
-Required: No
+Requis : non
 
-Contains validation results:
+Contient les résultats de validation :
 
-* `documentAuthenticity` - Document authenticity check result
-* `dataConsistency` - Data consistency check result
-* `livenessDetection` - Liveness detection result
-* `antiSpoofing` - Anti-spoofing detection result
+* `documentAuthenticity` - Résultat du contrôle d'authenticité du document
+* `dataConsistency` - Résultat du contrôle de cohérence des données
+* `livenessDetection` - Résultat de la détection de vivacité
+* `antiSpoofing` - Résultat de la détection d'usurpation
 
 #### `images`
 
 Type: Object
-Required: No
+Requis : non
 
-Contains document images:
+Contient les images du document :
 
-* `frontImage` - Front side image (base64)
-* `backImage` - Back side image (base64)
-* `selfieImage` - Selfie image for comparison
+* `frontImage` - Image du recto (base64)
+* `backImage` - Image du verso (base64)
+* `selfieImage` - Selfie servant à la comparaison
 
 #### `riskScore`
 
-Type: Number
-Required: No
+Type : Number
+Requis : non
 
-Risk assessment score for the validation.
+Score d'évaluation du risque de la validation.
 
 #### `age`
 
-Type: String
-Required: No
+Type : String
+Requis : non
 
-Calculated age from birth date.
+Âge calculé à partir de la date de naissance.
 
 #### `backUrl`
 
-Type: String
-Required: No
+Type : String
+Requis : non
 
-URL to redirect back to after validation.
+URL de redirection vers la page précédente après la validation.
 
 #### `frontUrl`
 
-Type: String
-Required: No
+Type : String
+Requis : non
 
-URL to redirect to front after validation.
+URL de redirection vers le front après la validation.
+
+#### `documentLiveness`
+
+Type: string (reference id) | Object
+Requis : non
+
+Référence (ou objet récapitulatif développé) vers l'enregistrement [`DocumentLiveness`](/verifik-fr/resources/the-document-liveness-object) lié, créé automatiquement à l'étape 2 de SmartEnroll (`projectFlow.documents.documentLiveness.enabled`) ou rattaché par une nouvelle analyse SmartScan (`POST /v2/document-liveness` avec `documentValidationId`). Comprend `isLive`, `aggregatedScore`, les probabilités par pipeline, `decisionConfidence` et, en option, `forensicAnalysis`.
+
+#### `manualReviewLog`
+
+Type: Array of Object
+Requis : non
+
+Historique d'audit des vérifications manuelles de documents et des examens manuels de noms (`PUT /v2/document-validations/:id/manual-verification` et `PUT /v2/document-validations/:id/manual-name-review`), indiquant le réviseur, `namesMatch`, `note` et `reviewedAt`.
 
 #### `createdAt`
 
-Type: Date
-Required: Yes
+Type : Date
+Requis : oui
 
-Timestamp when the document validation was created.
+Horodatage de création de la validation de document.
 
 #### `updatedAt`
 
-Type: Date
-Required: Yes
+Type : Date
+Requis : oui
 
-Timestamp when the document validation was last updated.
+Horodatage de la dernière mise à jour de la validation de document.
 
 #### `completedAt`
 
-Type: Date
-Required: No
+Type : Date
+Requis : non
 
-Timestamp when the document validation was completed successfully.
+Horodatage auquel la validation de document a été terminée avec succès.
 
-### Example Object
-
-## Example Object
+### Exemple d'objet
 
 ```json
 {
@@ -178,9 +190,9 @@ Timestamp when the document validation was completed successfully.
   "client": "client_123456789",
   "project": "project_123456789",
   "projectFlow": "flow_123456789",
-  "status": "completed",
-  "documentType": "id",
-  "country": "US",
+  "status": "VALIDATED",
+  "documentType": "CC",
+  "country": "CO",
   "documentData": {
     "firstName": "John",
     "lastName": "Doe",
@@ -190,48 +202,40 @@ Timestamp when the document validation was completed successfully.
     "expirationDate": "2030-01-15",
     "issueDate": "2020-01-15",
     "gender": "M",
-    "nationality": "US"
+    "nationality": "CO"
   },
   "ocrResults": {
     "confidence": 0.95,
-    "rawText": "US DRIVER LICENSE...",
+    "rawText": "REPUBLICA DE COLOMBIA...",
     "fields": {
       "firstName": "John",
       "lastName": "Doe"
     }
   },
-  "validationResults": {
-    "documentAuthenticity": "passed",
-    "dataConsistency": "passed",
-    "livenessDetection": "passed",
-    "antiSpoofing": "passed"
+  "documentLiveness": {
+    "_id": "69001b0d3440483cbaae2d68",
+    "isLive": true,
+    "aggregatedScore": 0.8921,
+    "screenReplayScore": 0.9412
   },
-  "images": {
-    "frontImage": "base64_encoded_front_image",
-    "backImage": "base64_encoded_back_image",
-    "selfieImage": "base64_encoded_selfie_image"
-  },
+  "manualReviewLog": [],
   "riskScore": 0.05,
   "age": "34",
-  "backUrl": "https://example.com/back",
-  "frontUrl": "https://example.com/front",
-  "createdAt": "2024-01-15T10:30:00Z",
-  "updatedAt": "2024-01-15T10:32:00Z",
-    "completedAt": "2024-01-15T10:32:00Z"
-}
-```
+  "createdAt": "2026-10-30T10:30:00Z",
+  "updatedAt": "2026-10-30T10:32:00Z",
+  "completedAt": "2026-10-30T10:32:00Z"
 }
 ```
 
-### Features
+### Fonctionnalités
 
-- **Unique Identification**: Each validation has a unique ID for reference
-- **Multiple States**: Support for different validation process states
-- **Document Types**: Support for IDs, passports, driver's licenses, and others
-- **Extracted Data**: Complete information extracted from the document
-- **OCR Processing**: Optical character recognition results
-- **Validation Results**: Authenticity and consistency verification
-- **Images**: Front, back, and selfie images in base64
-- **Risk Assessment**: Risk score for the validation
-- **Complete Timestamps**: Record of creation, update, and completion
-- **Context Information**: Client, project, and project flow data
+- **Identification unique** : chaque validation possède un ID unique de référence
+- **États multiples** : prise en charge des différents états du processus de validation
+- **Types de documents** : pièces d'identité, passeports, permis de conduire et autres
+- **Données extraites** : informations complètes extraites du document
+- **Traitement OCR** : résultats de la reconnaissance optique de caractères
+- **Résultats de validation** : vérification de l'authenticité et de la cohérence
+- **Images** : recto, verso et selfie en base64
+- **Évaluation du risque** : score de risque de la validation
+- **Horodatages complets** : dates de création, de mise à jour et de fin
+- **Informations de contexte** : données du client, du projet et du flux de projet

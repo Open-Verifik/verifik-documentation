@@ -164,5 +164,5 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/smart-batches/{id}
 ```
 
-- Path params: `id`
-- Query params: `select`, `columns`, `populates[]`
+- Parâmetros de caminho: `id`
+- Parâmetros de consulta: `select`, `columns`, `populates[]`

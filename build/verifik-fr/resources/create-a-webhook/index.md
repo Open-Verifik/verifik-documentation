@@ -36,7 +36,7 @@ Cette API vous permet de créer un nouveau webhook dans votre compte. Vous pouve
   "url": "https://your-app.example.com/webhooks/verifik",
   "name": "KYC Onboarding Events",
   "isActive": true,
-  "description": "Receives signed KYC verification completion events",
+  "description": "Reçoit les événements signés de fin de vérification KYC",
   "link": [
     "66df24f4c80823e06a348019"
   ],

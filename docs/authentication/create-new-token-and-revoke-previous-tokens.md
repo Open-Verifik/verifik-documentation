@@ -4,9 +4,37 @@ title: Create new token & revoke previous tokens
 description: Create a new token and revoke all previous tokens for security
 ---
 
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
 # Create new token & revoke previous tokens
 
-## Expire and Renew Token (POST)
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/auth/renew-and-revoke"
+	title="Create new token & revoke previous tokens"
+	summary="Expires every previous token and issues a new Verifik JWT valid for 30 days, using your current active token."
+	headers={[
+		{
+			"name": "Authorization",
+			"value": "Bearer <token>",
+			"required": true,
+			"description": "Your current JWT, which must still be valid."
+		}
+	]}
+	responses={[
+		{
+			"status": 200,
+			"id": "200-0",
+			"label": "200",
+			"body": {
+				"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+			}
+		}
+	]}
+/>
+
+## Expire and renew token (POST)
 
 This service performs two actions when used:
 
@@ -17,32 +45,13 @@ You only need to provide a valid token, and the service will do the rest. Note t
 
 **Use this service if you feel that one of the tokens you have created is being used by someone else, or if you cannot be sure that you and your team are the only ones using the Verifik services.**
 
-### Implementation
+<details>
+<summary>Plaintext Markdown Reference</summary>
 
-**Endpoint:**
+### Endpoint
 
-`POST - https://api.verifik.co/v2/auth/renew-and-revoke`
-
-#### Headers
-
-You must provide a currently valid JWT Bearer token:
-
-```http
-Authorization: Bearer <token>
+```
+POST https://api.verifik.co/v2/auth/renew-and-revoke
 ```
 
-#### Example Request (cURL)
-
-```bash
-curl -X POST "https://api.verifik.co/v2/auth/renew-and-revoke" \
-  -H "Accept: application/json" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN"
-```
-
-#### Successful Response (All tokens will expire, and a new token is generated)
-
-```json
-{
-  "token": "string"
-}
-```
+</details>

@@ -162,4 +162,4 @@ Verifik은 라틴아메리카 전역에서 신원 확인, 컴플라이언스, �
 GET https://api.verifik.co/v3/pe/cedula
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`

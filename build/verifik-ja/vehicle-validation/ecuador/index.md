@@ -128,4 +128,4 @@ plate（ナンバープレート）で照会します。登録情報と未払い
 GET https://api.verifik.co/v2/ec/vehiculo/placa/multas
 ```
 
-- Query params: `plate`
+- クエリパラメータ: `plate`

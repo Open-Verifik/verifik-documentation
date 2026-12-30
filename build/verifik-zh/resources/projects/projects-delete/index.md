@@ -1,13 +1,13 @@
-# Delete Project
+# 删除项目
 
-> Remove a project and its associated project flows
+> 移除项目及其关联的项目流程
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/projects/projects-delete/
 
 ### Endpoint
 
 **DELETE** `https://api.verifik.co/v3/projects/{id}`
 
-Permanently delete a project and all its associated project flows. This action cannot be undone.
+永久删除项目及其所有关联的项目流程。此操作无法撤销。
 
 ### Headers
 
@@ -20,7 +20,7 @@ Permanently delete a project and all its associated project flows. This action c
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the project to delete |
+| `id` | `string` | Yes | — | 要删除的项目的唯一标识符 |
 
 ### Example Path Parameters
 
@@ -84,21 +84,21 @@ Permanently delete a project and all its associated project flows. This action c
 }
 ```
 
-### Notes
+### 说明
 
-- **Irreversible Action**: Project deletion is permanent and cannot be undone. All associated data will be permanently removed from the system.
-- **Cascade Deletion**: When a project is deleted, the following associated resources are also removed: Project Flows, Webhooks, Project Members, and Configuration Data.
-- **Pre-deletion Checks**: Before deleting, ensure no users are currently going through the KYC process, export any necessary data, check for external system dependencies, and ensure deletion complies with data retention requirements.
-- **Project Status**: Only projects with status `draft` or `paused` can be deleted. Active projects must be paused first.
-- **Safe Deletion**: Consider setting the project status to "paused" first to prevent new users from starting the process while you prepare for deletion.
-- **Data Retention**: Ensure you have exported any necessary data before deletion, as this action permanently removes all project data.
+- **不可恢复的操作**：项目的删除是永久性的，无法撤销。所有关联数据都将从系统中永久移除。
+- **级联删除**：删除项目时，以下关联资源也会一并移除：项目流程、Webhook、项目成员和配置数据。
+- **删除前检查**：删除之前，请确保当前没有用户正在进行 KYC 流程，导出必要的数据，检查外部系统依赖，并确保删除符合数据保留要求。
+- **项目状态**：只有状态为 `draft` 或 `paused` 的项目才能删除。活动项目必须先暂停。
+- **安全删除**：建议先将项目状态设为 "paused"，以防止在您准备删除期间有新用户开始该流程。
+- **数据保留**：由于此操作会永久移除所有项目数据，请务必在删除前导出必要的数据。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 DELETE https://api.verifik.co/v3/projects/{id}
 ```
 
-- Path params: `id`
+- 路径参数：`id`

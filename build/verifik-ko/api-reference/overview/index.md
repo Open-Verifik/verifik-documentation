@@ -14,7 +14,7 @@ Verifik REST API는 **네 가지 방식**으로 통합할 수 있습니다. **�
 
     - [독립 API](#standalone-apis): 240개 이상의 국가별 공식 조회와 문서 위변조 방지(Document Liveness), iBeta Level 2 생체 인증, SmartScan OCR을 호출합니다.
 
-    - [SmartBatch & SmartReports](#orchestration-and-dossiers): 카탈로그 단계를 연결하고 async.verifik.co 대기열 및 HTML/PDF 보고서를 자동 생성합니다.
+    - [SmartBatch 및 SmartReports](#orchestration-and-dossiers): 카탈로그 단계를 연결하고 async.verifik.co 대기열 및 HTML/PDF 보고서를 자동 생성합니다.
 
     - [관리, 결제 및 개인정보](#management-billing-and-privacy): 프로젝트, 플로우, 웹훅, 비용 센터, 사용량/크레딧 및 GDPR 데이터 삭제를 API로 제어합니다.
 

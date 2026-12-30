@@ -59,4 +59,4 @@ GET /v2/usa/kansas/driver-license。查询堪萨斯驾照状态。
 GET https://api.verifik.co/v2/usa/kansas/driver-license
 ```
 
-- Query params: `documentNumber`, `dateOfBirth`, `firstName`, `lastName`
+- 查询参数：`documentNumber`、`dateOfBirth`、`firstName`、`lastName`

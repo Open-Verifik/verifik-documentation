@@ -1,8 +1,8 @@
 ---
 id: iadb-sanctions
-title: Inter-American Development Bank (IDB) Sanctions
-description: Screen firms and individuals sanctioned by the Inter-American Development Bank Group for corrupt, fraudulent, or coercive practices.
-slug: /background-check/international/iadb-sanctions
+title: "Sanções do Banco Interamericano de Desenvolvimento (IDB)"
+sidebar_label: "🌐 Sanções do BID"
+description: "Consulte empresas e pessoas sancionadas pelo Grupo Banco Interamericano de Desenvolvimento por práticas corruptas, fraudulentas ou coercitivas."
 hide_table_of_contents: true
 keywords:
   - v2/iadb-sanctions
@@ -11,36 +11,37 @@ keywords:
   - banco interamericano de desarrollo sanciones
   - iadb sanctions list
   - bid sanciones
+slug: /background-check/international/iadb-sanctions
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Inter-American Development Bank (IDB) Sanctions
+# Sanções do Banco Interamericano de Desenvolvimento (IDB)
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/iadb-sanctions"
-	title="Inter-American Development Bank (IDB) Sanctions"
-	summary="Screen firms and individuals sanctioned by the Inter-American Development Bank Group for corrupt, fraudulent, or coercive practices."
+	title="Sanções do Banco Interamericano de Desenvolvimento (IDB)"
+	summary="Consulte empresas e pessoas sancionadas pelo Grupo Banco Interamericano de Desenvolvimento por práticas corruptas, fraudulentas ou coercitivas."
 	headers={[
 		{
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request format"
+			"description": "Formato da requisição"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "Formato da resposta"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "Token de autenticação JWT do cliente"
 		}
 	]}
 	queryParams={[
@@ -48,20 +49,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Full corporate or individual name to search. Required if document parameters are not provided.",
+			"description": "Nome completo da empresa ou da pessoa a pesquisar. Obrigatório se os parâmetros do documento não forem informados.",
 			"example": "MARIA ELENA LOPEZ GARCIA"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Corporate Tax ID or national identity number. Required if fullName is not provided."
+			"description": "Identificação fiscal da empresa ou número do documento nacional de identidade. Obrigatório se fullName não for informado."
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type (e.g., NIT, EIN, CC, PAS). Default: CC.",
+			"description": "Tipo de documento (ex.: NIT, EIN, CC, PAS). Padrão: CC.",
 			"default": "CC"
 		}
 	]}
@@ -125,28 +126,28 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **Inter-American Development Bank (IDB / BID)** Sanctions List comprises firms and individuals that have been sanctioned by the IDB Group Sanctions Committee for engaging in prohibited practices—including fraud, corruption, collusion, and coercion—in connection with IDB-financed activities.
+A lista de sanções do **Banco Interamericano de Desenvolvimento (IDB / BID)** reúne empresas e pessoas sancionadas pelo Comitê de Sanções do Grupo BID por práticas proibidas, incluindo fraude, corrupção, conluio e coerção, relacionadas a atividades financiadas pelo BID.
 
-Sanctions imposed by the IDB Group include public debarment, conditional non-debarment, and reprimands, and are enforced globally across participating MDBs through the 2010 Cross-Debarment Agreement.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Latin American Infrastructure Due Diligence:** Screen contractors and engineering firms bidding on infrastructure projects in Latin America and the Caribbean.
-- **Cross-Debarment Verification:** Ensure compliance with multilateral bank sanctions before executing consortium or joint-venture agreements.
-- **Vendor Integrity Programs:** Maintain an automated audit trail for supplier compliance under institutional anti-corruption guidelines.
+As sanções impostas pelo Grupo BID incluem impedimento público, não impedimento condicional e advertências, e são aplicadas globalmente pelos bancos multilaterais de desenvolvimento participantes por meio do Acordo de Impedimento Cruzado de 2010.
 
 ---
 
-## Sandbox Probes
+## Referência da API
 
-| Subject Query | Endpoint | Expected Result |
+### Casos de uso
+
+- **Due diligence de infraestrutura na América Latina:** consulte empreiteiras e empresas de engenharia que concorrem em projetos de infraestrutura na América Latina e no Caribe.
+- **Verificação de impedimento cruzado:** garanta a conformidade com as sanções de bancos multilaterais antes de firmar acordos de consórcio ou joint venture.
+- **Programas de integridade de fornecedores:** mantenha uma trilha de auditoria automatizada da conformidade dos fornecedores segundo as diretrizes institucionais anticorrupção.
+
+---
+
+## Testes no sandbox
+
+| Consulta da pessoa | Endpoint | Resultado esperado |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/iadb-sanctions` | Sanction record found (`foundInIADB: true`). |
-| Even Document `10000002` | `/v2/iadb-sanctions` | Clean record (`foundInIADB: false`). |
+| Documento ímpar `10000001` | `/v2/iadb-sanctions` | Registro de sanção encontrado (`foundInIADB: true`). |
+| Documento par `10000002` | `/v2/iadb-sanctions` | Registro limpo (`foundInIADB: false`). |
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -157,6 +158,6 @@ Sanctions imposed by the IDB Group include public debarment, conditional non-deb
 GET https://api.verifik.co/v2/iadb-sanctions
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- Parâmetros de consulta: `fullName`, `documentNumber`, `documentType`
 
 </details>

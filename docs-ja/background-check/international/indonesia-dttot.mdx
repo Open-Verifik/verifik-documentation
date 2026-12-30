@@ -129,7 +129,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-人物または組織が**インドネシアテロ容疑者リスト（DTTOT）**に掲載されているかを照会します。インドネシア政府がインドネシア向けにこのリストを公開しています。
+人物または組織が<strong>インドネシアテロ容疑者リスト（DTTOT）</strong>に掲載されているかを照会します。インドネシア政府がインドネシア向けにこのリストを公開しています。
 
 DTTOTは、対象を特定した金融制裁と国内スクリーニングに用いられるインドネシアのテロ容疑者・テロ組織リストです。
 
@@ -143,7 +143,7 @@ DTTOTは、対象を特定した金融制裁と国内スクリーニングに用
 - **CFT 管理:** 支払い審査とテロ資金供与対策の確認に結果を使います。
 - **エスカレーション:** 進める前に、一致をコンプライアンス審査へ回します。
 
-### Notes
+### 備考
 
 - `fullName` または `documentNumber` を送ってください。少なくとも一方は必須です。両方がない場合、API は HTTP 409、コード `MissingParameter`、メッセージ `Either fullName or documentNumber must be provided` を返します。
 - `foundInIndonesiaDttot` は、このリストの記録と一致すると `true`、一致しないと `false` です。不一致のとき `details` は空のオブジェクトです。
@@ -161,6 +161,6 @@ DTTOTは、対象を特定した金融制裁と国内スクリーニングに用
 GET https://api.verifik.co/v2/indonesia-dttot
 ```
 
-- Query params: `fullName`, `documentNumber`
+- クエリパラメータ: `fullName`、`documentNumber`
 
 </details>

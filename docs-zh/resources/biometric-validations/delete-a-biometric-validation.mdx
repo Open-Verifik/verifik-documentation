@@ -18,18 +18,18 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	method="DELETE"
 	baseUrl="https://api.verifik.co"
 	path="/v2/biometric-validations/{id}"
-	title="Delete a Biometric Validation"
-	summary="Permanently deletes the Biometric Validation associated with an App Registration and cleanly unlinks both the biometricValidation and person references so the user can re-enroll or be purged."
+	title="删除生物识别验证"
+	summary="永久删除与应用注册关联的生物识别验证，并彻底解除 biometricValidation 和 person 两个引用，以便用户重新注册或被清除。"
 	badges={[
-		{ label: "Permanent irreversible delete", tone: "warning" },
-		{ label: "Unlinks AppRegistration & Person", tone: "info" },
+		{ label: "永久删除，不可恢复", tone: "warning" },
+		{ label: "解除与 AppRegistration 和 Person 的关联", tone: "info" },
 	]}
 	headers={[
-		{ name: "Accept", value: "application/json", required: true, description: "Response format." },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "App Registration flow token (`appRegistrationId` claim) or authorized client JWT with delete permission." },
+		{ name: "Accept", value: "application/json", required: true, description: "响应格式。" },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "应用注册流程令牌（含 `appRegistrationId` 声明）或具有删除权限的授权客户端 JWT。" },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "674de8df21c72be3cc42b8a7", description: "24-character hexadecimal ObjectId of the App Registration / Biometric Validation to delete." },
+		{ name: "id", type: "string", required: true, example: "674de8df21c72be3cc42b8a7", description: "要删除的应用注册/生物识别验证的 24 位十六进制 ObjectId。" },
 	]}
 	sampleParams={{ id: "674de8df21c72be3cc42b8a7" }}
 	responses={[
@@ -37,7 +37,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Biometric Validation deleted and unlinked from the App Registration.",
+			description: "生物识别验证已删除，并已解除与应用注册的关联。",
 			body: {
 				data: {
 					deleted: true,
@@ -49,29 +49,29 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 403,
 			id: "403",
 			label: "403 Forbidden",
-			description: "Token lacks required `appRegistrationId` claim or delete permission.",
+			description: "令牌缺少必需的 `appRegistrationId` 声明或删除权限。",
 			body: { code: "Forbidden", message: "access_denied" },
 		},
 		{
 			status: 404,
 			id: "404",
 			label: "404 Not Found",
-			description: "Associated App Registration or Biometric Validation not found.",
+			description: "未找到关联的应用注册或生物识别验证。",
 			body: { code: "NotFound", message: "appRegistration_not_found" },
 		},
 	]}
 	aiNotes={[
-		"Destructive operation: requires explicit user confirmation before executing.",
-		"Active flow tokens must carry the appRegistrationId claim and target an AppRegistration in STARTED or ONGOING status.",
+		"破坏性操作：执行前需要用户明确确认。",
+		"活动流程令牌必须携带 appRegistrationId 声明，并指向处于 STARTED 或 ONGOING 状态的 AppRegistration。",
 	]}
 />
 
-:::warning Permanent action
-Deleting a Biometric Validation permanently removes the biometric record and clears the `biometricValidation` link on the associated `AppRegistration`.
+:::warning 永久性操作
+删除生物识别验证会永久移除该生物识别记录，并清除关联 `AppRegistration` 上的 `biometricValidation` 链接。
 :::
 
 <details>
-<summary>Plaintext Markdown Reference</summary>
+<summary>纯文本 Markdown 参考</summary>
 
 ### Endpoint
 
@@ -79,7 +79,7 @@ Deleting a Biometric Validation permanently removes the biometric record and cle
 DELETE https://api.verifik.co/v2/biometric-validations/{id}
 ```
 
-- Headers: `Accept: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required).
+- 标头：`Accept: application/json`、`Authorization: Bearer <token>`
+- 路径参数：`id`（必填）。
 
 </details>

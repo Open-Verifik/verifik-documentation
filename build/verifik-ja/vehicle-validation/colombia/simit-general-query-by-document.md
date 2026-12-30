@@ -139,4 +139,4 @@
 GET https://api.verifik.co/v2/co/simit/consultar
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

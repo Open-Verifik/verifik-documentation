@@ -87,7 +87,7 @@ Vérifiez la formation et l’enregistrement des opérateurs dans le SISCONMP (s
 }
 ```
 
-### Notes
+### Remarques
 
 - Le SISCONMP encadre le personnel qui transporte des marchandises dangereuses.
 - **CURSO BASICO** est un exemple de formation de base.
@@ -102,4 +102,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/sisconmp/trainings
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

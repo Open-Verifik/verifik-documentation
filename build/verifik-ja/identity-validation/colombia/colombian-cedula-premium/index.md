@@ -126,4 +126,4 @@
 GET https://api.verifik.co/v2/co/cedula/premium
 ```
 
-- Query params: `documentNumber`
+- クエリパラメータ: `documentNumber`

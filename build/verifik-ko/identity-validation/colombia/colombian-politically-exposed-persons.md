@@ -82,4 +82,4 @@ AML/규제용 정치적 노출 인물(PEP) 조회입니다. 이민 PEP(특별 �
 GET https://api.verifik.co/v2/co/politically-exposed-persons
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`

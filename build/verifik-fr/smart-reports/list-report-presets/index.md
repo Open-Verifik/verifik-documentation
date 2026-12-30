@@ -140,7 +140,7 @@ Listez les préréglages système Smart Report disponibles pour votre compte. Ch
 
 L'`inputSchema` résolu exclut automatiquement les paramètres d'exécution internes et les entrées d'étapes déjà fournies via les dépendances chaînées `visitaFlow`, ne conservant que les champs que votre appelant doit fournir. Le listage des préréglages est un appel de découverte en lecture seule et ne consomme pas de crédits. Ce point de terminaison est également exposé en tant qu'outil MCP `smart_report_list_presets`.
 
-### Notes
+### Remarques
 
 - `country` est nettoyé des espaces et converti en majuscules avant le filtrage (par exemple, `co` correspond à `CO`).
 - `search` et `text` exécutent la même correspondance par expression régulière insensible à la casse sur `name`, `description` et `systemKey`.
@@ -165,4 +165,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/smart-batch-presets
 ```
 
-- Query params: `country`, `category`, `tier`, `search`, `text`
+- Paramètres de requête : `country`, `category`, `tier`, `search`, `text`

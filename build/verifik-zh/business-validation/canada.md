@@ -144,4 +144,4 @@ Verifik 是覆盖拉丁美洲及全球的领先身份核验、合规与反欺诈
 GET https://api.verifik.co/v2/ca/company
 ```
 
-- Query params: `business`, `province`
+- 查询参数：`business`、`province`

@@ -94,4 +94,4 @@ SIMIT 分期付款协议服务可高效检索哥伦比亚 SIMIT 系统中与交�
 GET https://api.verifik.co/v2/co/simit/acuerdos
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 查询参数：`documentType`、`documentNumber`

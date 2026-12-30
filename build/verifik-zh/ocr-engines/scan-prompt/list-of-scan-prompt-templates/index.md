@@ -1,16 +1,16 @@
-# List of Scan Prompt Templates
+# Scan Prompt 模板列表
 
-> Retrieve a list of available scan prompt templates
+> 获取可用的 Scan Prompt 模板列表
 > Canonical docs: https://docs.verifik.co/verifik-zh/ocr-engines/scan-prompt/list-of-scan-prompt-templates/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/ocr/scan-prompt/templates`
 
-Retrieve a list of available scan prompt templates. Clients see their own custom templates alongside Verifik system templates.
+获取可用的 Scan Prompt 模板列表。客户可以看到自己的自定义模板以及 Verifik 系统模板。
 
-- Free read call (0 credits)
-- System & Client Templates
+- 免费读取调用（0 额度）
+- 系统与客户端模板
 
 ### Headers
 
@@ -23,7 +23,7 @@ Retrieve a list of available scan prompt templates. Clients see their own custom
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | No | — | Optional filter by document type (e.g. `CC`, `DNI`). |
+| `documentType` | `string` | No | — | 按证件类型筛选（可选，例如 `CC`、`DNI`）。 |
 
 ### Example Query
 
@@ -37,7 +37,7 @@ Retrieve a list of available scan prompt templates. Clients see their own custom
 
 #### 200 OK
 
-List of matching system and client templates.
+匹配的系统模板和客户模板列表。
 
 ```json
 {
@@ -88,7 +88,7 @@ List of matching system and client templates.
 
 #### 401 Unauthorized
 
-Missing or invalid Bearer token.
+Bearer 令牌缺失或无效。
 
 ```json
 {
@@ -97,21 +97,21 @@ Missing or invalid Bearer token.
 }
 ```
 
-## Features
+## 功能
 
-- **Template Management**: Retrieve all available templates
-- **Filtering**: Filter templates by document type
-- **Access Control**: Super admins see all templates, clients see their own and system templates
-- **System Templates**: Access to pre-configured system templates
-- **Client Templates**: Access to custom client-created templates
+- **模板管理**：获取所有可用模板
+- **筛选**：按证件类型筛选模板
+- **访问控制**：超级管理员可查看所有模板，客户可查看自己的模板和系统模板
+- **系统模板**：可使用预配置的系统模板
+- **客户模板**：可使用客户创建的自定义模板
 
-Plaintext Markdown Reference
+纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/ocr/scan-prompt/templates
 ```
 
-- Headers: `Accept: application/json`, `Authorization: Bearer <token>`
-- Optional query params: `documentType`.
+- 标头：`Accept: application/json`、`Authorization: Bearer <token>`
+- 可选查询参数：`documentType`。

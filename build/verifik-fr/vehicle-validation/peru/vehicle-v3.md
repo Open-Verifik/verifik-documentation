@@ -98,7 +98,7 @@ Le service v3 d'informations véhicule du Pérou retourne les données officiell
 }
 ```
 
-### Notes
+### Remarques
 
 - `technicalSheet` (dont `dimensions` : `length`, `width`, `height`, `wheelbase`, `curbWeight`, `fuelTank`, `doors`, `occupants`) peut être `null` ou partiel selon la disponibilité technique du modèle.
 - En **mode sandbox**, les plaques `ABC10001`–`ABC10010` retournent des profils stables.
@@ -111,4 +111,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v3/pe/vehiculo/placa
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`

@@ -1,6 +1,7 @@
 ---
 id: argentina
 title: 🇦🇷 阿根廷 — 车辆信息
+sidebar_label: "概览"
 description: 通过车牌查询阿根廷车辆信息。
 slug: /vehicle-validation/argentina
 hide_table_of_contents: true
@@ -123,6 +124,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/ar/vehicle
 ```
 
-- Query params: `plate`
+- 查询参数：`plate`
 
 </details>

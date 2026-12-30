@@ -1,46 +1,97 @@
-# Permis de conduire de Floride
+# Validation du permis de conduire de Floride
 
-> GET /v2/usa/florida/driver-license. Vérifiez le statut et les restrictions d'un permis de conduire de Floride.
+> Service de validation des permis de conduire de Floride
 > Canonical docs: https://docs.verifik.co/verifik-fr/driver-validation/florida-driver-license/
 
-Vérifiez le **statut, les restrictions, les mentions et la désignation** d'un permis de conduire émis en Floride à partir du numéro de permis.
+### Endpoint
 
-### Point d'entrée
+**GET** `https://api.verifik.co/v2/usa/florida/driver-license`
+
+Ce service permet de valider le statut, les restrictions, les mentions et les désignations des permis de conduire de Floride. À partir d'un numéro de permis valide, il renvoie le statut du permis, sa date d'expiration, ses restrictions, ses mentions et ses désignations.
+
+### Headers
+
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `String` | Yes | — | Numéro de permis de la personne à consulter. Example: `B123-456-78-910-0`. |
+
+### Example Query
+
+```json
+{
+  "documentNumber": "B123-456-78-910-0"
+}
+```
+
+### Sample Responses
+
+#### 200
+
+```json
+{
+  "data": {
+    "designations": "None on Record",
+    "documentNumber": "B123-456-78-910-0",
+    "endorsements": "None on Record",
+    "restrictions": "None on Record",
+    "status": "As of February 26, 2024, at 12:11 AM, Florida driver license number B123-456-78-910-0 is Valid. This license is a Class E with an expiration date of 12/28/2026."
+  },
+  "signature": {
+    "dateTime": "March 12, 2024 8:15 PM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "XUXSL"
+}
+```
+
+#### 404
+
+```json
+{
+  "code": "NotFound",
+  "message": "Record not found."
+}
+```
+
+#### 409
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "missing documentType\n. missing documentNumber\n"
+}
+```
+
+#### 409 (Invalid Type)
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "documentType must be one of: [DNIAR]"
+}
+```
+
+### Fonctionnalités
+
+-   **Validation du statut du permis** : vérifiez le statut actuel des permis de conduire de Floride
+-   **Informations complètes** : obtenez les restrictions, les mentions et les désignations
+-   **Date d'expiration** : récupérez la date d'expiration du permis
+-   **Plusieurs langages** : compatible avec JavaScript, Python, Swift et PHP
+-   **Données en temps réel** : accès aux informations actuelles issues des registres officiels
+
+Référence Markdown en texte brut
+
+### Endpoint
 
 ```
 GET https://api.verifik.co/v2/usa/florida/driver-license
 ```
 
-### En-têtes
-
-| Nom | Valeur |
-| --- | --- |
-| Content-Type | `application/json` |
-| Authorization | `Bearer <token>` |
-
-### Paramètres
-
-| Nom | Type | Obligatoire | Description | Exemple |
-| --- | --- | --- | --- | --- |
-| `documentNumber` | string | Oui | Numéro de permis de conduire de Floride. | `B123-456-78-910-0` |
-
-### Requête
-
-```bash
-curl "https://api.verifik.co/v2/usa/florida/driver-license?documentNumber=B123-456-78-910-0" \
-  -H "Authorization: Bearer <token>"
-```
-
-### Réponse 200
-
-```json
-{
-  "data": {
-    "documentNumber": "B123-456-78-910-0",
-    "status": "Valid",
-    "restrictions": "None on Record",
-    "endorsements": "None on Record",
-    "designations": "None on Record"
-  }
-}
-```
+- Paramètres de requête : `documentNumber`

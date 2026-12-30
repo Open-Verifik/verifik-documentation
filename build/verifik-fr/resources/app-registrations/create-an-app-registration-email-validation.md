@@ -1,13 +1,13 @@
-# Create an App Registration Email Validation
+# Créer une validation d'e-mail d'inscription d'application
 
-> Create an email validation for an app registration to verify user email addresses
+> Créez une validation d'e-mail pour une inscription d'application afin de vérifier l'adresse e-mail des utilisateurs
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/app-registrations/create-an-app-registration-email-validation/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/email-validations/app-registration`
 
-This endpoint creates an email validation process specifically for users who are in the middle of an app registration flow. It automatically links the email validation to the user's app registration and handles credit charging for your SmartEnroll plan. A successful response (200) indicates that Verifik has sent an email with an OTP th…
+Cet endpoint crée un processus de validation d'e-mail destiné aux utilisateurs en cours d'inscription d'application. Il relie automatiquement la validation d'e-mail à l'inscription d'application de l'utilisateur et gère le débit des crédits de votre forfait SmartEnroll. Une réponse réussie (200) indique que Verifik a envoyé un e-mail avec un OTP…
 
 ### Headers
 
@@ -20,16 +20,16 @@ This endpoint creates an email validation process specifically for users who are
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `project` | `string` | Yes | — | The project ID where this email validation will be performed. This is the _id generated when creating a project Example: `6266193db77ccc8111730c90`. |
-| `validationMethod` | `string` | Yes | — | Defines how the email will be validated. Must be either manual or verificationCode |
-| `email` | `string` | Yes | — | The email address that will be validated. This field is required and will be automatically converted to lowercase and whitespace removed Example: `user@example.com`. |
-| `type` | `string` | Yes | — | The type of process this email validation is for. Must be one of: validation, login, onboarding, or oneTimeLink Values: `validation`, `login`, `onboarding`, `oneTimeLink`. |
-| `expiresAt` | `string` | No | `expiration` | Optional timestamp when the OTP code expires. If not provided, a default expiration time will be set. Format: ISO 8601 (e.g., 2024-12-31T23:59:59.000Z) |
-| `redirectUrl` | `string` | No | — | Optional URL where users will be redirected after completing the email validation process |
-| `webhookUrl` | `string` | No | — | Optional external webhook URL for receiving real-time notifications about validation status changes |
-| `requires2FA` | `boolean` | No | `s` | Optional boolean indicating whether two-factor authentication is required. Defaults to false |
-| `ipAddress` | `string` | No | — | Optional IP address of the user requesting the email validation |
-| `language` | `string` | No | `s` | OTP email locale for this send (for example en, es). Source of truth for which language the OTP email uses. Defaults to en if omitted. Not controlled by which language tab was last edited in the project-flow email template editor. |
+| `project` | `string` | Yes | — | L'ID du projet dans lequel cette validation d'e-mail sera effectuée. Il s'agit du _id généré lors de la création d'un projet Example: `6266193db77ccc8111730c90`. |
+| `validationMethod` | `string` | Yes | — | Définit la méthode de validation de l'e-mail. Doit être manual ou verificationCode |
+| `email` | `string` | Yes | — | L'adresse e-mail à valider. Ce champ est obligatoire ; il est automatiquement converti en minuscules et les espaces sont supprimés Example: `user@example.com`. |
+| `type` | `string` | Yes | — | Le type de processus auquel se rapporte cette validation d'e-mail. Doit être l'une des valeurs suivantes : validation, login, onboarding ou oneTimeLink Values: `validation`, `login`, `onboarding`, `oneTimeLink`. |
+| `expiresAt` | `string` | No | `expiration` | Horodatage facultatif d'expiration du code OTP. À défaut, un délai d'expiration par défaut est appliqué. Format : ISO 8601 (par exemple, 2024-12-31T23:59:59.000Z) |
+| `redirectUrl` | `string` | No | — | URL facultative vers laquelle les utilisateurs sont redirigés à la fin de la validation d'e-mail |
+| `webhookUrl` | `string` | No | — | URL de webhook externe facultative pour recevoir en temps réel les changements de statut de la validation |
+| `requires2FA` | `boolean` | No | `s` | Booléen facultatif indiquant si l'authentification à deux facteurs est requise. Par défaut : false |
+| `ipAddress` | `string` | No | — | Adresse IP facultative de l'utilisateur qui demande la validation d'e-mail |
+| `language` | `string` | No | `s` | Langue de l'e-mail OTP pour cet envoi (par exemple en, es). C'est cette valeur qui détermine la langue de l'e-mail OTP. Par défaut : en si elle est omise. Elle ne dépend pas du dernier onglet de langue modifié dans l'éditeur de modèles d'e-mail du flux de projet. |
 
 ### Example Request Body
 
@@ -68,7 +68,7 @@ This endpoint creates an email validation process specifically for users who are
       "logo": "https://cdn.verifik.co/access/verifikprojectlogo.png",
       "authLink": "https://access.verifik.co/verify/6266193db77ccc8111730c90?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...&otp="
     },
-    "otp": "<bcrypt_hashed_otp>4D1m",
+    "otp": "<bcrypt_hashed_otp>",
     "expiresAt": "2024-02-06T19:59:58.000Z",
     "client": "613375a1eab2fe01237f81e2",
     "updatedAt": "2024-02-06T19:49:59.397Z",
@@ -117,33 +117,33 @@ This endpoint creates an email validation process specifically for users who are
 ```
 
 > **WARNING**
-The JWT Token you should use when creating `App Registration Email Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/resources/app-registrations/create-an-app-registration) to authenticate this request.
+Le jeton JWT à utiliser pour créer des `App Registration Email Validations` est fourni par l'`App Registration` lors de sa création. Vous devez authentifier cette requête avec le jeton renvoyé lors de la création d'une [inscription d'application](/verifik-fr/resources/app-registrations/create-an-app-registration).
 
-#### Validation Method Values
+#### Valeurs de la méthode de validation
 
-| Value | Description |
+| Valeur | Description |
 | --- | --- |
-| `verificationCode` | Send OTP code via email for user verification |
-| `manual` | Manual verification process without OTP |
+| `verificationCode` | Envoi d'un code OTP par e-mail pour vérifier l'utilisateur |
+| `manual` | Processus de vérification manuel sans OTP |
 
-#### Type Values
+#### Valeurs de type
 
-| Value | Description |
+| Valeur | Description |
 | --- | --- |
-| `onboarding` | User registration process (recommended for app registrations) |
-| `validation` | General email validation process |
-| `login` | User authentication process |
-| `oneTimeLink` | One-time link validation |
+| `onboarding` | Processus d'inscription des utilisateurs (recommandé pour les inscriptions d'application) |
+| `validation` | Processus général de validation par e-mail |
+| `login` | Processus d'authentification de l'utilisateur |
+| `oneTimeLink` | Validation par lien à usage unique |
 
-### Notes
+### Remarques
 
-- **App Registration Linking**: This endpoint automatically links the email validation to the user's app registration using the `appRegistrationId` from the authentication token.
-- **Credit Charging**: Each email validation request consumes credits from your SmartEnroll plan (handled automatically).
-- **Enhanced Email Data**: The system automatically populates additional email data including the user's first name from their information validation if available.
-- **Auth Link Generation**: For onboarding flows, the system generates a secure JWT token and auth link for seamless user experience.
-- **Duplicate Prevention**: If an active email validation already exists for the same email, project flow, and type, the system will resend the existing OTP instead of creating a new one.
-- **Security Features**: The system validates email security policies and identity verification requirements based on your project flow configuration.
-- **Email Format**: The email address is automatically converted to lowercase and whitespace is removed.
+- **Liaison à l'inscription d'application** : cet endpoint relie automatiquement la validation d'e-mail à l'inscription d'application de l'utilisateur grâce à l'`appRegistrationId` du jeton d'authentification.
+- **Débit de crédits** : chaque demande de validation d'e-mail consomme des crédits de votre forfait SmartEnroll (géré automatiquement).
+- **Données d'e-mail enrichies** : le système renseigne automatiquement des données supplémentaires dans l'e-mail, dont le prénom de l'utilisateur issu de sa validation d'informations, s'il est disponible.
+- **Génération du lien d'authentification** : pour les flux d'onboarding, le système génère un jeton JWT sécurisé et un lien d'authentification pour une expérience fluide.
+- **Prévention des doublons** : si une validation d'e-mail active existe déjà pour le même e-mail, le même flux de projet et le même type, le système renvoie l'OTP existant au lieu d'en créer un nouveau.
+- **Fonctions de sécurité** : le système valide les politiques de sécurité des e-mails et les exigences de vérification d'identité selon la configuration de votre flux de projet.
+- **Format de l'e-mail** : l'adresse e-mail est automatiquement convertie en minuscules et les espaces sont supprimés.
 
 Référence Markdown en texte brut
 
@@ -153,4 +153,4 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/email-validations/app-registration
 ```
 
-- Body params: `project`, `validationMethod`, `email`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `requires2FA`, `ipAddress`, `language`
+- Paramètres du corps : `project`, `validationMethod`, `email`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `requires2FA`, `ipAddress`, `language`

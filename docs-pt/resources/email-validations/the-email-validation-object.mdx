@@ -1,164 +1,165 @@
 ---
 id: the-email-validation-object
-title: The Email Validation Object
+title: "O objeto Email Validation"
+sidebar_label: "O objeto Validação de e-mail"
+description: "O objeto Email Validation representa o processo de verificação de endereços de e-mail nos seus projetos Verifik"
 slug: /resources/the-email-validation-object
-description: The Email Validation object represents the process of verifying email addresses within your Verifik projects
 ---
 
-### Overview
+### Visão geral
 
-The Email Validation object represents the process of verifying email addresses within your Verifik projects. This object contains all the information needed to track and manage email validation requests.
+O objeto Email Validation representa o processo de verificação de endereços de e-mail nos seus projetos Verifik. Ele contém todas as informações necessárias para acompanhar e gerenciar solicitações de validação de e-mail.
 
-### Attributes
+### Atributos
 
 #### `client`
 
-**Type:** string (reference id)  
-**Required:** Optional
+**Tipo:** string (id de referência)  
+**Obrigatório:** Opcional
 
-The client account that owns this email validation. This is automatically set based on your authentication token.
+A conta de cliente proprietária desta validação de e-mail. É definida automaticamente com base no seu token de autenticação.
 
 #### `project`
 
-**Type:** string (reference id)  
-**Required:** Optional
+**Tipo:** string (id de referência)  
+**Obrigatório:** Opcional
 
-The project where this email validation is being performed. This is the `_id` generated when creating a project.
+O projeto em que esta validação de e-mail está sendo realizada. É o `_id` gerado na criação do projeto.
 
 #### `projectFlow`
 
-**Type:** string (reference id)  
-**Required:** Required
+**Tipo:** string (id de referência)  
+**Obrigatório:** Obrigatório
 
-The project flow where this email validation is being performed. This is the `_id` generated when creating a project flow.
+O fluxo de projeto em que esta validação de e-mail está sendo realizada. É o `_id` gerado na criação do fluxo de projeto.
 
 #### `status`
 
-**Type:** String  
-**Required:** Required
+**Tipo:** String  
+**Obrigatório:** Obrigatório
 
-The current status of the email validation process. Can be:
+O status atual do processo de validação de e-mail. Pode ser:
 
-* `"new"` - Validation request created but not yet processed (default)
-* `"sent"` - Verification email has been sent to the user
-* `"validated"` - Email validation completed successfully
-* `"expired"` - Validation code has expired
-* `"failed"` - Validation failed or was rejected
+* `"new"` - Solicitação de validação criada, mas ainda não processada (padrão)
+* `"sent"` - O e-mail de verificação foi enviado ao usuário
+* `"validated"` - Validação por e-mail concluída com sucesso
+* `"expired"` - O código de validação expirou
+* `"failed"` - A validação falhou ou foi rejeitada
 
 #### `email`
 
-**Type:** String  
-**Required:** Required
+**Tipo:** String  
+**Obrigatório:** Obrigatório
 
-The email address being validated. Spaces are automatically removed and converted to lowercase.
+O endereço de e-mail que está sendo validado. Os espaços são removidos e o texto é convertido em minúsculas automaticamente.
 
 #### `type`
 
-**Type:** String  
-**Required:** Required
+**Tipo:** String  
+**Obrigatório:** Obrigatório
 
-The type of email validation being performed:
+O tipo de validação de e-mail realizada:
 
-* `"validation"` - Standard email verification
-* `"login"` - Email verification for login
-* `"onboarding"` - Email verification for new user registration
-* `"oneTimeLink"` - Single-use access link verification
+* `"validation"` - Verificação de e-mail padrão
+* `"login"` - Verificação de e-mail para login
+* `"onboarding"` - Verificação de e-mail para cadastro de novos usuários
+* `"oneTimeLink"` - Verificação por link de acesso de uso único
 
 #### `validationMethod`
 
-**Type:** String  
-**Required:** Required
+**Tipo:** String  
+**Obrigatório:** Obrigatório
 
-The method used for email validation:
+O método usado na validação de e-mail:
 
-* `"verificationCode"` - OTP code sent via email
-* `"oneTimeLink"` - Single-use link sent via email
+* `"verificationCode"` - Código OTP enviado por e-mail
+* `"oneTimeLink"` - Link de uso único enviado por e-mail
 
 #### `verificationCode`
 
-**Type:** String  
-**Required:** Optional
+**Tipo:** String  
+**Obrigatório:** Opcional
 
-The OTP code generated for email verification (only present when `validationMethod` is `"verificationCode"`).
+O código OTP gerado para a verificação de e-mail (presente somente quando `validationMethod` é `"verificationCode"`).
 
 #### `expiresAt`
 
-**Type:** Date  
-**Required:** Optional
+**Tipo:** Date  
+**Obrigatório:** Opcional
 
-The expiration date and time for the validation code.
+Data e hora de expiração do código de validação.
 
 #### `redirectUrl`
 
-**Type:** String  
-**Required:** Optional
+**Tipo:** String  
+**Obrigatório:** Opcional
 
-URL to redirect to after successful validation.
+URL de redirecionamento após a validação bem-sucedida.
 
 #### `webhookUrl`
 
-**Type:** String  
-**Required:** Optional
+**Tipo:** String  
+**Obrigatório:** Opcional
 
-Webhook URL for validation status notifications.
+URL de webhook para notificações de status da validação.
 
 #### `identityUrl`
 
-**Type:** String  
-**Required:** Optional
+**Tipo:** String  
+**Obrigatório:** Opcional
 
-Identity verification URL for additional verification steps.
+URL de verificação de identidade para etapas adicionais de verificação.
 
 #### `requires2FA`
 
-**Type:** Boolean  
-**Required:** Optional
+**Tipo:** Boolean  
+**Obrigatório:** Opcional
 
-Flag indicating if two-factor authentication is required.
+Indicador que define se a autenticação de dois fatores é obrigatória.
 
 #### `ipAddress`
 
-**Type:** String  
-**Required:** Optional
+**Tipo:** String  
+**Obrigatório:** Opcional
 
-IP address of the user performing the validation.
+Endereço IP do usuário que faz a validação.
 
 #### `attempts`
 
-**Type:** Number  
-**Required:** Optional
+**Tipo:** Number  
+**Obrigatório:** Opcional
 
-Number of validation attempts made.
+Número de tentativas de validação realizadas.
 
 #### `maxAttempts`
 
-**Type:** Number  
-**Required:** Optional
+**Tipo:** Number  
+**Obrigatório:** Opcional
 
-Maximum number of validation attempts allowed.
+Número máximo de tentativas de validação permitidas.
 
 #### `createdAt`
 
-**Type:** Date  
-**Required:** Required
+**Tipo:** Date  
+**Obrigatório:** Obrigatório
 
-Timestamp when the email validation was created.
+Data e hora de criação da validação de e-mail.
 
 #### `updatedAt`
 
-**Type:** Date  
-**Required:** Required
+**Tipo:** Date  
+**Obrigatório:** Obrigatório
 
-Timestamp when the email validation was last updated.
+Data e hora da última atualização da validação de e-mail.
 
 #### `validatedAt`
 
-**Type:** Date  
-**Required:** Optional
+**Tipo:** Date  
+**Obrigatório:** Opcional
 
-Timestamp when the email validation was completed successfully.
+Data e hora em que a validação de e-mail foi concluída com sucesso.
 
-### Example Object
+### Objeto de exemplo
 
 ```json
 {

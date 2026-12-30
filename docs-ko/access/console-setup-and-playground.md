@@ -24,10 +24,10 @@ slug: /access/console-setup-and-playground
 
 MFA 정책을 설정하기 전에 단일 Stage 1 그리드에서 원하는 로그인 방식 조합을 활성화할 수 있습니다.
 
-- **Phone OTP** (`SMS` / `WhatsApp`)
-- **Email OTP**
-- **Magic Links**
-- **Passkeys (FIDO2 / WebAuthn)**
+- **전화 OTP**(`SMS` / `WhatsApp`)
+- **이메일 OTP**
+- **매직 링크**
+- **패스키(FIDO2 / WebAuthn)**
 - **HumanID 로그인** (`loginSettings.humanId`): 얼굴 및 라이브니스 옵션입니다. HumanID를 발급하는 프로젝트가 필요합니다. [HumanID 발급처 선택](#human-id-source)을 참고하세요.
 
 ### HumanID 로그인: HumanID 발급처 선택 {#human-id-source}

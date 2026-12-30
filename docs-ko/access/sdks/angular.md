@@ -1,6 +1,7 @@
 ---
 id: angular
 title: Angular SDK (@verifik/access-angular)
+sidebar_label: "Angular SDK (@verifik/access-angular)"
 description: Angular 17+ 독립 실행형 공급자, VERIFIK_ACCESS_CONFIG, 시그널 기반 VerifikAccessService, 함수형 라우트 가드 및 출처 제한 verifikAuthInterceptor
 slug: /access/sdks/angular
 ---
@@ -86,7 +87,7 @@ export const appConfig: ApplicationConfig = {
 ### 읽기 전용 시그널
 
 - `user` (`VerifikUser | null`)
-- `isAuthenticated` (`boolean`, computed)
+- `isAuthenticated`(`boolean`, 계산된 값)
 - `isLoading` (`boolean`)
 - `error` (`Error | null`)
 - `stepUpGrants` (`Record<string, StepUpGrantRecord>`)

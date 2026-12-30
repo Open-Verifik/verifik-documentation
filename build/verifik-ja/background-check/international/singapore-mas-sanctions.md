@@ -108,7 +108,7 @@
 - **AML/CFT の確認:** この法域が公開している措置に対する照会を記録します。
 - **監査証跡:** 認証済みレスポンスを案件ファイルに残します。
 
-### Notes
+### 備考
 
 - `fullName` または `documentNumber` を送ってください。少なくとも一方は必須です。両方がない場合、API は HTTP 409、コード `MissingParameter`、メッセージ `Either fullName or documentNumber must be provided` を返します。
 - `foundInSingaporeMasSanctions` は、このリストの記録と一致すると `true`、一致しないと `false` です。不一致のとき `details` は空のオブジェクトです。
@@ -125,4 +125,4 @@
 GET https://api.verifik.co/v2/singapore-mas-sanctions
 ```
 
-- Query params: `fullName`, `documentNumber`
+- クエリパラメータ: `fullName`、`documentNumber`

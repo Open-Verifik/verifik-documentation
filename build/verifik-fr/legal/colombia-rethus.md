@@ -1,13 +1,13 @@
-# Colombia — RETHUS (health professionals registry)
+# Colombie — RETHUS (registre des professionnels de santé)
 
-> Query the Colombian RETHUS registry for health-sector talent data via GET /v2/co/cedula/rethus.
+> Consultez le registre colombien RETHUS des professionnels du secteur de la santé via GET /v2/co/cedula/rethus.
 > Canonical docs: https://docs.verifik.co/verifik-fr/legal/colombia-rethus/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/cedula/rethus`
 
-Same fields may be sent in a POST JSON body. GET uses query parameters as below.
+Les mêmes champs peuvent être envoyés dans un corps JSON POST. GET utilise les paramètres de requête ci-dessous.
 
 ### Headers
 
@@ -20,8 +20,8 @@ Same fields may be sent in a POST JSON body. GET uses query parameters as below.
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | Yes | — | One of CC, CE, PPT. |
-| `documentNumber` | `string` | Yes | — | Document number without spaces or punctuation (length 5–15). Example: `123456789`. |
+| `documentType` | `string` | Yes | — | L'une des valeurs CC, CE, PPT. |
+| `documentNumber` | `string` | Yes | — | Numéro du document sans espaces ni ponctuation (longueur de 5 à 15). Example: `123456789`. |
 
 ### Example Query
 
@@ -95,35 +95,35 @@ Same fields may be sent in a POST JSON body. GET uses query parameters as below.
 }
 ```
 
-Verifik confirms identity against **RETHUS** (*Registro Único Nacional de Talento Humano en Salud*) using **`documentType`** and **`documentNumber`**. The flow first resolves the person via the Colombian citizen lookup, then queries RETHUS for **registry status**, **academic** qualifications, and **social security / benefit (SSO)** rows when the source returns them.
+Verifik confirme l'identité auprès du **RETHUS** (*Registro Único Nacional de Talento Humano en Salud*) à partir de **`documentType`** et **`documentNumber`**. Le flux identifie d'abord la personne via la recherche de citoyens colombiens, puis interroge le RETHUS sur le **statut d'inscription**, les diplômes **académiques** et les lignes de **sécurité sociale / prestations (SSO)** lorsque la source les renvoie.
 
-Use this endpoint for **credentialing**, **compliance**, and **workforce** checks where RETHUS data is permitted.
+Utilisez cet endpoint pour la vérification des **qualifications**, de la **conformité** et du **personnel** lorsque l'utilisation des données RETHUS est autorisée.
 
-## What this API returns
+## Ce que renvoie cette API
 
-- **Identity** fields from the underlying citizen match (name parts, document type/number)
-- **`rethus.status`** — registry status text from the RETHUS result grid
-- **`rethus.academic`** — array of academic/professional rows (type, degree origin, profession, dates, entity, etc.) when present
-- **`rethus.dataSSO`** — benefit / modality / entity rows when present
-- A **signed** Verifik response
+- Champs d'**identité** issus de la correspondance avec le citoyen (éléments du nom, type et numéro du document)
+- **`rethus.status`** — texte du statut d'inscription issu du tableau de résultats RETHUS
+- **`rethus.academic`** — tableau de lignes académiques/professionnelles (type, origine du diplôme, profession, dates, entité, etc.), le cas échéant
+- **`rethus.dataSSO`** — lignes de prestation / modalité / entité, le cas échéant
+- Une réponse Verifik **signée**
 
-## Features
+## Fonctionnalités
 
-- **Document types** accepted by validation: **CC**, **CE**, **PPT**
-- **No issue date** required (unlike some other Colombian endpoints)
-- **GET** and **POST** share the same handler
+- **Types de documents** acceptés par la validation : **CC**, **CE**, **PPT**
+- **Aucune date de délivrance** requise (contrairement à d'autres endpoints colombiens)
+- **GET** et **POST** partagent le même gestionnaire
 
-## Use cases
+## Cas d'usage
 
-- **Hospital** and **clinic** credentialing
-- **Regulatory** and **insurance** checks on health professionals
+- Vérification des qualifications pour les **hôpitaux** et **cliniques**
+- Contrôles **réglementaires** et d'**assurance** concernant les professionnels de santé
 
-### Notes
+### Remarques
 
-- RETHUS is queried **after** a successful citizen match; if the person cannot be resolved upstream, you may see **404** or other errors.
-- **`rethus.academic`** and **`rethus.dataSSO`** may be **empty arrays** when the portal returns no rows.
-- Captcha or source outages can surface as **5xx** or **`Endpoint_out_of_service`**-style errors depending on handling.
-- Treat responses as **sensitive personal data**; comply with Colombian health-privacy rules.
+- Le RETHUS est interrogé **après** une correspondance réussie avec le citoyen ; si la personne ne peut pas être identifiée en amont, vous pouvez recevoir un **404** ou d'autres erreurs.
+- **`rethus.academic`** et **`rethus.dataSSO`** peuvent être des **tableaux vides** lorsque le portail ne renvoie aucune ligne.
+- Les captchas ou les pannes de la source peuvent se traduire par des erreurs **5xx** ou de type **`Endpoint_out_of_service`**, selon le traitement.
+- Traitez les réponses comme des **données personnelles sensibles** ; respectez les règles colombiennes de confidentialité des données de santé.
 
 Référence Markdown en texte brut
 
@@ -133,4 +133,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/cedula/rethus
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

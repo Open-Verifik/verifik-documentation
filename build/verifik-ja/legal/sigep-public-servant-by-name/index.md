@@ -81,4 +81,4 @@ fullName で検索します。証明書番号がある場合は SIGEP（文書�
 GET https://api.verifik.co/v2/co/sigep/name
 ```
 
-- Query params: `fullName`
+- クエリパラメータ: `fullName`

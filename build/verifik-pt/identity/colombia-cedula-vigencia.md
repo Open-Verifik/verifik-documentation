@@ -123,10 +123,10 @@ A consulta de **estado da cédula na Colômbia** lê a vigência da Registradur�
 | Cenário | Parâmetros | Resultado |
 | :--- | :--- | :--- |
 | Registro na fonte | `documentNumber: "1121329661"` | 200 com os campos acima. |
-| Valor obrigatório ausente | Omit `documentNumber` | 409 MissingParameter. |
+| Valor obrigatório ausente | Omita `documentNumber` | 409 MissingParameter. |
 | Valor desconhecido | `documentNumber: "0000000000"` | 404 NotFound quando a fonte não tem o registro. |
 
-401 when the bearer token is missing or rejected.
+401 quando o token Bearer está ausente ou é rejeitado.
 
 Referência Markdown em texto simples
 
@@ -136,4 +136,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/cedula/vigencia
 ```
 
-- Query params: `documentNumber`
+- Parâmetros de consulta: `documentNumber`

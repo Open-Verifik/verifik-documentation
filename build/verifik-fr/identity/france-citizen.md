@@ -144,4 +144,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/fr/citizen
 ```
 
-- Query params: `documentNumber`, `documentType`
+- Paramètres de requête : `documentNumber`, `documentType`

@@ -93,4 +93,4 @@
 GET https://api.verifik.co/v2/ec/vehiculo/placa/multas
 ```
 
-- Query params: `plate`
+- 查询参数：`plate`

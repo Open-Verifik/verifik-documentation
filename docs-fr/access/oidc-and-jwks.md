@@ -1,6 +1,7 @@
 ---
 id: oidc-and-jwks
 title: OAuth 2.0 / OIDC et JWKS ES256
+sidebar_label: "OAuth 2.0 / OIDC et JWKS ES256"
 description: Intégrez SmartAccess en tant que fournisseur OpenID Connect conforme aux standards avec signature JWT asymétrique ES256, PKCE S256 et rotation des jetons de rafraîchissement
 slug: /access/oidc-and-jwks
 ---
@@ -141,7 +142,7 @@ Chaque appel de rafraîchissement **effectue la rotation** du jeton et marque le
 
 ## Endpoints OIDC complémentaires standard
 
-| Endpoint | Méthode | Auth | Objectif |
+| Endpoint | Méthode | Authentification | Objectif |
 | --- | --- | --- | --- |
 | `/oauth2/userinfo` | `GET`, `POST` | `Authorization: Bearer <access_token>` | Renvoie les revendications OIDC standard (`sub`, `email`, `email_verified`, `phone_number`, `phone_number_verified`, `name`) liées à la portée du jeton |
 | `/oauth2/introspect` | `POST` | Identifiants client | Introspection de jeton RFC 7662 (`{ active, sub, scope, exp, sid, amr, acr }`) |

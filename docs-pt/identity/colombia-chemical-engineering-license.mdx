@@ -156,10 +156,10 @@ A consulta de **licença CPIQ** lê o Consejo Profesional de Ingeniería Químic
 | Cenário | Parâmetros | Resultado |
 | :--- | :--- | :--- |
 | Registro na fonte | `documentNumber: "79876543"` | 200 com licença e campos de sanção. |
-| Valor obrigatório ausente | `fullName: "LUIS GOMEZ"` only | 409 porque um nome sozinho não é aceito. |
+| Valor obrigatório ausente | Somente `fullName: "LUIS GOMEZ"` | 409 porque um nome sozinho não é aceito. |
 | Valor desconhecido | `documentNumber: "000000000"` | 404 NotFound se o CPIQ não tiver linha. |
 
-401 when the bearer token is missing or rejected.
+401 quando o token Bearer está ausente ou é rejeitado.
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -170,6 +170,6 @@ A consulta de **licença CPIQ** lê o Consejo Profesional de Ingeniería Químic
 GET https://api.verifik.co/v2/co/cpiq
 ```
 
-- Query params: `documentNumber`, `licenseNumber`
+- Parâmetros de consulta: `documentNumber`, `licenseNumber`
 
 </details>

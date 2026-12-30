@@ -78,7 +78,7 @@ Pour une vérification de nom uniquement contre le registre civil sans numéro d
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - La valeur exacte de `status` dépend du libellé renvoyé par le registre amont ; considérez-la comme un **indicateur de vigence**, et non comme un substitut à un avis juridique.
 - Récupérez **`serialNumber`** sur le document physique ; sans cette valeur, la validation contre le flux **Registro Civil** ne peut pas aboutir.
@@ -91,4 +91,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/cl/validate/documents
 ```
 
-- Query params: `documentType`, `documentNumber`, `serialNumber`
+- Paramètres de requête : `documentType`, `documentNumber`, `serialNumber`

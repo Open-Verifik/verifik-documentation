@@ -53,43 +53,6 @@ Verifik의 운전면허 검증 API는 정부 공식 데이터를 활용해 캐�
 
 ## 온타리오 운전면허
 
-## 응답 예시
-
-#### 200 - 온타리오
-
-```json
-{
-  "data": {
-    "documentNumber": "S123456789123456",
-    "licenceStatus": "Valid",
-    "verificationNumber": "123V5"
-  },
-  "signature": {
-    "dateTime": "March 12, 2024 3:47 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "8X9FD"
-}
-```
-
-#### 404
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-#### 409
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
-
 ## 일반적인 활용 사례
 
 -   **핀테크 및 은행**: 계좌 개설 또는 대출 신청 시 즉시 운전면허를 검증합니다.
@@ -127,4 +90,4 @@ Verifik은 라틴아메리카 및 북미 지역에서 신원 확인, 컴플라�
 GET https://api.verifik.co/v2/ca/ontario/driver-license
 ```
 
-- Query params: `documentNumber`
+- 쿼리 매개변수: `documentNumber`

@@ -163,4 +163,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/smart-reports
 ```
 
-- Query params: `smartBatch`, `template`, `status`, `externalRefId`, `createdByChannel`, `page`, `limit`, `sort`
+- Parâmetros de consulta: `smartBatch`, `template`, `status`, `externalRefId`, `createdByChannel`, `page`, `limit`, `sort`

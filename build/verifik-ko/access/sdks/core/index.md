@@ -1,4 +1,4 @@
-# Core SDK (`@verifik/access`)
+# 코어 SDK(`@verifik/access`)
 
 > SmartAccess OIDC + PKCE, 오프라인 ES256 JWKS, WebAuthn 패스키, 5가지 수단 Step-Up 인증, 셀프 서비스 세션 및 TOTP MFA를 위한 무의존성 TypeScript 클라이언트
 > Canonical docs: https://docs.verifik.co/verifik-ko/access/sdks/core/

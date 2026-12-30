@@ -23,7 +23,7 @@ Activez n'importe quelle combinaison de méthodes de connexion dans une grille u
 - **OTP Téléphone** (`SMS` / `WhatsApp`)
 - **OTP E-mail**
 - **Liens magiques**
-- **Passkeys (FIDO2 / WebAuthn)**
+- **Clés d'accès (FIDO2 / WebAuthn)**
 - **Connexion avec HumanID** (`loginSettings.humanId`) : l'option visage et détection du vivant. Elle nécessite un projet qui émet les HumanID. Consultez [d'où viennent les HumanID](#human-id-source).
 
 ### Connexion avec HumanID : choisir d'où viennent les HumanID {#human-id-source}

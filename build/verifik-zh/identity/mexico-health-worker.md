@@ -115,9 +115,9 @@
 
 这是资质筛查，本身不是身份证明。查询全部执照请使用 [专业执照](/verifik-zh/identity/mexico-cedula-profesional)。民事记录请使用 [墨西哥公民（CURP）](/verifik-zh/identity/mexico)。
 
-## API reference
+## API 参考
 
-### How matching works
+### 匹配原理
 
 查询与通用执照端点相同，然后应用卫生过滤。
 
@@ -126,7 +126,7 @@
 - **姓名** 是全名的精确匹配。若匹配到的执照都不是卫生职称，响应为 **404**。
 - `nonHealthCount` 是已找到并被排除的执照数量。只要此端点返回 200，`isHealthWorker` 就为 `true`。
 
-### Notes
+### 备注
 
 - **404** 表示没有找到卫生执照。这包括完全没有执照的有效 CURP，以及只持有非卫生执照（例如法学）的人。
 - 在 Smart Batch 中，该 404 是已完成的筛查结果，不是失败行。
@@ -147,4 +147,4 @@
 GET https://api.verifik.co/v2/mx/health-worker
 ```
 
-- Query params: `documentType`, `documentNumber`, `firstName`, `lastName`
+- 查询参数：`documentType`、`documentNumber`、`firstName`、`lastName`

@@ -1,85 +1,85 @@
-# Support Tickets
+# サポートチケット
 
-> Manage support tickets and customer service interactions
+> サポートチケットと顧客対応を管理します
 
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/support-tickets/
-### Overview
+### 概要
 
-Support tickets are essential for managing customer service inquiries and technical support. Verifik's Support Ticket system helps you track and resolve customer issues efficiently.
+サポートチケットは、顧客からの問い合わせや技術サポートの管理に欠かせません。Verifik のチケットシステムは、問題の追跡と解決を効率化します。
 
-#### Key Components
+#### 主な構成要素
 
--   **Ticket Management** - Create and track support tickets
--   **Thread System** - Maintain conversation history
--   **Priority Levels** - Categorize tickets by urgency
--   **Status Tracking** - Monitor ticket resolution progress
--   **File Attachments** - Support document uploads
--   **Assignment System** - Assign tickets to support agents
+-   **チケット管理** - サポートチケットの作成と追跡
+-   **スレッド機能** - 会話履歴を保持
+-   **優先度** - 緊急度によるチケットの分類
+-   **ステータスの追跡** - 解決の進捗を確認
+-   **ファイル添付** - 書類のアップロードに対応
+-   **担当割り当て** - サポート担当者へのチケットの割り当て
 
-### How Support Tickets Work
+### サポートチケットの仕組み
 
-Every Support Ticket represents a single customer service interaction that tracks user issues, questions, and requests. When someone submits a support request, Verifik creates a Support Ticket to manage the entire support process from initial submission to resolution.
+各サポートチケットは、ユーザーの問題、質問、依頼を追跡する 1 件の顧客対応を表します。サポート依頼が送信されると、Verifik はチケットを作成し、最初の送信から解決までの全工程を管理します。
 
-1. **Ticket Creation** - Customers or staff create support tickets through the API
-2. **Categorization** - Tickets are categorized by type and priority
-3. **Assignment** - Tickets can be assigned to support agents
-4. **Communication** - Messages are added as threads to the ticket
-5. **Resolution** - Tickets move through statuses until resolved
-6. **Closure** - Resolved tickets are closed with resolution notes
+1. **作成** - お客様またはスタッフが API でチケットを作成
+2. **分類** - チケットを種類と優先度で分類
+3. **割り当て** - チケットをサポート担当者に割り当て可能
+4. **コミュニケーション** - メッセージはスレッドとしてチケットに追加
+5. **解決** - チケットは解決まで各ステータスを経て進みます
+6. **クローズ** - 解決済みチケットは解決メモを付けて終了
 
-### What Support Tickets Track
+### サポートチケットで追跡する内容
 
-Support Tickets are comprehensive tracking systems for customer service interactions:
+サポートチケットは、顧客対応を総合的に追跡する仕組みです。
 
-#### Ticket Information
+#### チケット情報
 
--   Title and description
--   Category and priority level
--   Current status
--   Creation and update timestamps
--   Assigned support agent
+-   タイトルと説明
+-   カテゴリと優先度
+-   現在のステータス
+-   作成日時と更新日時
+-   担当サポートエージェント
 
-#### Support Process
+#### サポートの流れ
 
--   Status progression (open → in_progress → resolved → closed)
--   Priority escalation
--   Agent assignment
--   Resolution tracking
+-   ステータスの推移（open → in_progress → resolved → closed）
+-   優先度の引き上げ
+-   担当者の割り当て
+-   解決状況の追跡
 
-#### Communication
+#### コミュニケーション
 
--   Message threads between customer and support
--   Internal notes and comments
--   File attachments
--   Response timestamps
+-   お客様とサポートのメッセージスレッド
+-   内部メモとコメント
+-   ファイルの添付
+-   応答日時
 
-### API Endpoints
+### API エンドポイント
 
-#### Create a Support Ticket
+#### サポートチケットを作成
 
 **POST** `/v2/support-tickets`
 
-Creates a new support ticket with the specified details.
+指定した内容で新しいサポートチケットを作成します。
 
-#### Retrieve a Support Ticket
+#### サポートチケットを取得
 
 **GET** `/v2/support-tickets/:id`
 
-Retrieves details of a specific support ticket.
+特定のサポートチケットの詳細を取得します。
 
-#### List All Support Tickets
+#### すべてのサポートチケットを一覧表示
 
 **GET** `/v2/support-tickets`
 
-Lists all support tickets with optional filtering.
+任意のフィルターを使って、すべてのサポートチケットを一覧表示します。
 
-### Support Ticket Object Structure
+### サポートチケットオブジェクトの構造
 
-For detailed information about the Support Ticket object and its properties, see [The Support Ticket Object](/resources/the-support-ticket-object).
+サポートチケットオブジェクトとそのプロパティの詳細は、[サポートチケットオブジェクト](/verifik-ja/resources/the-support-ticket-object)をご覧ください。
 
-### Use Cases
+### ユースケース
 
--   **Customer Support** - Manage and track customer service requests
--   **Issue Resolution** - Streamline problem-solving processes
--   **SLA Management** - Track response times and resolution metrics
--   **Communication** - Maintain clear communication with users
+-   **カスタマーサポート** - 顧客からの依頼の管理と追跡
+-   **問題の解決** - 問題解決のプロセスを効率化
+-   **SLA 管理** - 応答時間と解決指標の追跡
+-   **コミュニケーション** - ユーザーとの明確な意思疎通を維持

@@ -197,22 +197,22 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 `App Registration Phone Validations`를 생성할 때 사용해야 하는 JWT 토큰은 `App Registration` 생성 시 제공됩니다. 이 요청을 인증하려면 [App Registration](https://docs.verifik.co/resources/app-registrations/create-an-app-registration)을 생성할 때 반환된 토큰을 사용해야 합니다.
 :::
 
-#### Validation Method Values
+#### 검증 방법 값
 
-| Value | Description |
+| 값 | 설명 |
 | --- | --- |
 | `verificationCode` | 확인을 위해 전화번호로 일회용 비밀번호(OTP)를 전송합니다 |
 
-#### Type Values
+#### 유형 값
 
-| Value | Description |
+| 값 | 설명 |
 | --- | --- |
 | `onboarding` | 사용자 등록 중 전화 확인(앱 등록에 권장) |
 | `validation` | 일반 전화번호 검증 |
 | `login` | 사용자 로그인 중 전화 확인 |
 | `oneTimeLink` | 일회용 링크 검증 |
 
-### Notes
+### 참고 사항
 
 - **국가 코드 형식**: `countryCode`는 `+XXX` 형식이어야 하며, X는 숫자입니다(최대 1–3자리). 예: `+1`, `+507`, `+52`.
 - **전화번호**: 전화번호의 공백은 처리 중 자동으로 제거됩니다.
@@ -231,6 +231,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/phone-validations/app-registration
 ```
 
-- Body params: `project`, `validationMethod`, `phone`, `countryCode`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`, `ipAddress`
+- 본문 매개변수: `project`, `validationMethod`, `phone`, `countryCode`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`, `ipAddress`
 
 </details>

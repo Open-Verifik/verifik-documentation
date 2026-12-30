@@ -73,4 +73,4 @@ processNumber を パスの最後のセグメントとして付けます。通�
 GET https://api.verifik.co/v2/co/rama/proceso
 ```
 
-- Query params: `processNumber`
+- クエリパラメータ: `processNumber`

@@ -20,7 +20,7 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 一意の ID を指定するパスパラメータ。 |
 
 ### Body Parameters
 
@@ -74,5 +74,5 @@
 PUT https://api.verifik.co/v2/cost-centers/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `code`, `country`
+- パスパラメータ: `id`
+- 本文パラメータ: `name`、`code`、`country`

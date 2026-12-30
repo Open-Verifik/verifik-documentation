@@ -261,7 +261,7 @@ Verifik の Fasecolda ナンバー別車両価格 API は、ナンバープレ�
 1. **一次解決（ナンバー・コード直接インデックス）**：ナンバープレートに紐付く Fasecolda コードを直接解決します。
 2. **二次解決（複数ソース間の技術仕様クロスマッチング）**：直接コードがない場合、公式車両登録データから仕様（`brand`、`line`、`cylinderCapacity`、`year`、`vehicleClass`）を検証し、Fasecolda カタログと照合（`matchSource: "runt_fallback"`）して `matchConfidence`、`matchNote`、`matchDetails`、`runtVehicle` を返します。
 
-### Notes
+### 備考
 
 - **デュアルソース網羅性**：ナンバー直接インデックスと公式技術仕様クロスマッチング（`matchSource: "runt_fallback"`）を組み合わせます。
 - **信頼度計算式（`matchConfidence` と `matchDetails`）**：`0.55 * textScore + 0.25 * ccScore + 0.20 * yearScore`（最小閾値 `0.60`）で算出され、減点理由は `matchDetails.penalties` に記載されます。
@@ -275,4 +275,4 @@ Verifik の Fasecolda ナンバー別車両価格 API は、ナンバープレ�
 GET https://api.verifik.co/v2/co/fasecolda/values-by-plate
 ```
 
-- Query params: `plate`
+- クエリパラメータ: `plate`

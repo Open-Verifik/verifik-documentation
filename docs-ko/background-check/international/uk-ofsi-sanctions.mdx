@@ -1,8 +1,8 @@
 ---
 id: uk-ofsi-sanctions
-title: UK OFSI Consolidated Sanctions
-description: Screen against the UK Office of Financial Sanctions Implementation (OFSI) and FCDO Consolidated List for post-Brexit SAMLA sanctions compliance.
-slug: /background-check/international/uk-ofsi-sanctions
+title: "영국 OFSI 통합 제재"
+sidebar_label: "🌐 영국 OFSI 통합 제재"
+description: "브렉시트 이후 SAMLA 제재 준수를 위해 영국 Office of Financial Sanctions Implementation(OFSI) 및 FCDO 통합 명단을 조회합니다."
 hide_table_of_contents: true
 keywords:
   - v2/ofsi
@@ -12,18 +12,19 @@ keywords:
   - hm treasury ofsi
   - fcdo sanctions
   - samla 2018
+slug: /background-check/international/uk-ofsi-sanctions
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# UK OFSI Consolidated Sanctions List
+# 영국 OFSI 통합 제재 명단
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/ofsi"
-	title="UK OFSI Consolidated Sanctions"
-	summary="Screen against the UK Office of Financial Sanctions Implementation (OFSI) and FCDO Consolidated List for post-Brexit SAMLA sanctions compliance."
+	title="영국 OFSI 통합 제재"
+	summary="브렉시트 이후 SAMLA 제재 준수를 위해 영국 Office of Financial Sanctions Implementation(OFSI) 및 FCDO 통합 명단을 조회합니다."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -49,20 +50,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Subject or corporate name (e.g. ROMAN ABRAMOVICH).",
+			"description": "대상자 또는 기업 이름(예: ROMAN ABRAMOVICH).",
 			"example": "ROMAN ARKADYEVICH ABRAMOVICH"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Passport, national ID, or company registration number."
+			"description": "여권, 국가 신분증 또는 회사 등록 번호."
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type (e.g., PAS, CC)."
+			"description": "문서 유형(예: PAS, CC)."
 		}
 	]}
 	sampleQuery={{"fullName":"ROMAN ARKADYEVICH ABRAMOVICH"}}
@@ -131,47 +132,47 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **Office of Financial Sanctions Implementation (OFSI)**, part of **HM Treasury**, is the statutory body responsible for implementing and enforcing financial sanctions in the United Kingdom under the **Sanctions and Anti-Money Laundering Act 2018 (SAMLA)**.
+**HM Treasury** 산하의 **Office of Financial Sanctions Implementation(OFSI)** 은 **Sanctions and Anti-Money Laundering Act 2018(SAMLA)** 에 따라 영국에서 금융 제재를 이행하고 집행하는 법정 기관입니다.
 
-UK financial sanctions apply to all persons within the territory and territorial sea of the UK, and to all UK persons (UK nationals and entities incorporated in the UK) wherever they are in the world. Breaches of financial sanctions are serious criminal offenses punishable by up to seven years' imprisonment and civil monetary penalties up to £1 million or 50% of the value of the breach.
-
----
-
-## Targeted UK Sanctions Regimes
-
-The OFSI Consolidated List encompasses over 8,900 individuals, corporations, ships, and aircraft designated under distinct geopolitical and thematic regimes:
-
-- **Geographic Regimes:** Russia, Belarus, Iran, North Korea (DPRK), Syria, Venezuela, Myanmar.
-- **Thematic Regimes:** Global Anti-Corruption, Global Human Rights (*Magnitsky-style*), Counter-Terrorism, Cyber, Chemical Weapons, and Disinformation.
+영국의 금융 제재는 영국 영토와 영해 내의 모든 사람, 그리고 전 세계 어디에 있든 모든 영국인(영국 국민 및 영국에서 설립된 법인)에게 적용됩니다. 금융 제재 위반은 중대한 형사 범죄로, 최대 7년의 징역과 최대 £1 million(100만 파운드) 또는 위반 금액의 50%에 해당하는 민사 금전 제재를 받을 수 있습니다.
 
 ---
 
-## API Reference
+## 대상 영국 제재 체제
 
-### Use Cases
+OFSI 통합 명단에는 여러 지정학적 및 주제별 제재 체제에 따라 지정된 8,900개 이상의 개인, 기업, 선박, 항공기가 포함됩니다:
 
-- **UK & Sterling Financial Transactions:** Ensure payments, loans, and escrow deposits in GBP or through UK clearinghouses do not touch designated persons.
-- **Corporate & Wealth Advisory:** Screen beneficial owners and trust beneficiaries to comply with the UK's trust services prohibitions.
-- **Maritime & Aviation Insurance:** Prevent underwriting of vessels and aircraft identified on the OFSI designated list.
+- **지역별 제재:** 러시아, 벨라루스, 이란, 북한(DPRK), 시리아, 베네수엘라, 미얀마.
+- **주제별 제재 체제:** 글로벌 반부패, 글로벌 인권(*Magnitsky 방식*), 대테러, 사이버, 화학무기, 허위 정보.
 
 ---
 
-## Sandbox Probes
+## API 참조
 
-| Subject Query | Expected Result |
+### 사용 사례
+
+- **영국 및 파운드화 금융 거래:** GBP로 이루어지거나 영국 청산소를 거치는 결제, 대출, 에스크로 예치금이 지정 대상자와 관련되지 않도록 하세요.
+- **기업 및 자산 자문:** 영국의 신탁 서비스 금지 규정을 준수하도록 실소유자와 신탁 수익자를 스크리닝하세요.
+- **해상 및 항공 보험:** OFSI 지정 명단에 있는 선박과 항공기의 보험 인수를 방지하세요.
+
+---
+
+## 샌드박스 테스트
+
+| 대상자 쿼리 | 예상 결과 |
 | :--- | :--- |
-| `ROMAN ABRAMOVICH` | Designated subject match (`foundInOFSI: true`, Asset Freeze & Director Disqualification). |
-| `DAVID WILLIAMS` | Clean record (`foundInOFSI: false`). |
+| `ROMAN ABRAMOVICH` | 지정 대상자 일치(`foundInOFSI: true`, 자산 동결 및 이사 자격 박탈). |
+| `DAVID WILLIAMS` | 일치 기록 없음(`foundInOFSI: false`). |
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/ofsi
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- 쿼리 매개변수: `fullName`, `documentNumber`, `documentType`
 
 </details>

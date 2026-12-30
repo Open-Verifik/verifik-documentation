@@ -149,5 +149,5 @@
 PUT https://api.verifik.co/v2/smart-reports/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `status`, `pdfUrl`, `pdfSize`, `htmlSnapshot`, `pageCount`, `pdfEngine`, `generatedAt`, `generationDurationMs`, `dataSnapshot`, `externalRefId`, `webhookUrl`, `rowIndex`, `createdByChannel`, `verificationScoreSummary`, `error`
+- 路径参数：`id`
+- 请求体参数：`name`、`status`、`pdfUrl`、`pdfSize`、`htmlSnapshot`、`pageCount`、`pdfEngine`、`generatedAt`、`generationDurationMs`、`dataSnapshot`、`externalRefId`、`webhookUrl`、`rowIndex`、`createdByChannel`、`verificationScoreSummary`、`error`

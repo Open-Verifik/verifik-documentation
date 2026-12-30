@@ -90,4 +90,4 @@
 GET https://api.verifik.co/v2/co/registraduria/certificado
 ```
 
-- Query params: `documentType`, `documentNumber`, `date`
+- 查询参数：`documentType`、`documentNumber`、`date`

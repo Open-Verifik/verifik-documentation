@@ -43,7 +43,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		},
 		{
 			"name": "Authorization",
-			"value": "Bearer <VERIFIKJWT>",
+			"value": "Bearer <VERIFIK_JWT>",
 			"required": true,
 			"description": "JWT lié au client (authUser.clientId)."
 		}
@@ -135,7 +135,7 @@ Supprimez un `SmartBatch` détenu par le client authentifié. Si le lot existe e
 
 Si l'identifiant du lot n'existe pas ou appartient à un autre client, le point de terminaison renvoie `404` (`not_found`). La suppression d'un lot ne rembourse pas les crédits déjà dépensés.
 
-### Notes
+### Remarques
 
 - Pour arrêter un lot actif tout en conservant son historique de lignes et ses sorties, utilisez [Annuler un Smart Batch](/verifik-fr/smart-reports/cancel-a-smart-batch) plutôt que de le supprimer.
 - Les lots appartenant à un autre compte client renvoient `404` (`not_found`).
@@ -158,6 +158,6 @@ Si l'identifiant du lot n'existe pas ou appartient à un autre client, le point 
 DELETE https://api.verifik.co/v2/smart-batches/{id}
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`
 
 </details>

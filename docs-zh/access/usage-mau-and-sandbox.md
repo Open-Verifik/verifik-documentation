@@ -7,7 +7,7 @@ slug: /access/usage-mau-and-sandbox
 
 # MAU 计量与沙盒模式
 
-SmartAccess 采用可扩展的去重**月活跃用户（MAU）**计量引擎统计用量，按每个 UTC 自然月（`YYYY-MM`）内的 `AuthUser._id` 唯一键计算。第 2 节说明了沙盒模式在 `https://api.verifik.co` 上的具体行为与边界。
+SmartAccess 采用可扩展的去重<strong>月活跃用户（MAU）</strong>计量引擎统计用量，按每个 UTC 自然月（`YYYY-MM`）内的 `AuthUser._id` 唯一键计算。第 2 节说明了沙盒模式在 `https://api.verifik.co` 上的具体行为与边界。
 
 ---
 

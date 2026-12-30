@@ -7,10 +7,10 @@
 
 **PUT** `https://api.verifik.co/v2/biometric-validations/{id}`
 
-Update mutable fields on an existing Biometric Validation record — including status, type, redirectUrl, webhookUrl, assignedCollection, livenessScore, or failure metadata. At least one field must be provided in the JSON body.
+更新现有生物识别验证记录的可变字段，包括 status、type、redirectUrl、webhookUrl、assignedCollection、livenessScore 或失败元数据。JSON 请求体中必须至少提供一个字段。
 
-- Tenant-scoped update
-- Requires >= 1 body field
+- 租户级别更新
+- 需要 >= 1 个请求体字段
 
 ### Headers
 
@@ -23,24 +23,24 @@ Update mutable fields on an existing Biometric Validation record — including s
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | 24-character hexadecimal ObjectId of the Biometric Validation to update. Example: `674de8df21c72be3cc42b8a7`. |
+| `id` | `string` | Yes | — | 要更新的生物识别验证的 24 位十六进制 ObjectId。 Example: `674de8df21c72be3cc42b8a7`. |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `status` | `string` | No | — | Updated validation lifecycle status. Values: `failed`, `validated`, `sent`, `new`, `expired`. Example: `validated`. |
-| `type` | `string` | No | — | Validation flow category. Values: `validation`, `login`, `onboarding`, `oneTimeLink`. |
-| `redirectUrl` | `string` | No | — | Updated redirect destination URL. Example: `https://example.com/onboarding/done`. |
-| `webhookUrl` | `string` | No | — | Updated webhook callback URL. Example: `https://example.com/webhooks/biometric`. |
-| `url` | `string` | No | — | Stored face image URL reference. |
-| `requires2FA` | `boolean` | No | — | Toggle two-factor authentication requirement. |
-| `assignedCollection` | `string` | No | — | Collection ObjectId assigned to this biometric record. |
-| `collectionCode` | `string` | No | — | Collection code string. |
-| `livenessScore` | `number` | No | — | Numeric liveness score. |
-| `failedReason` | `string` | No | — | Human-readable failure explanation when `status` is `failed`. |
-| `location` | `string` | No | — | Optional geographic location string. |
-| `response` | `object` | No | — | Optional raw provider response payload object. |
+| `status` | `string` | No | — | 更新后的验证生命周期状态。 Values: `failed`, `validated`, `sent`, `new`, `expired`. Example: `validated`. |
+| `type` | `string` | No | — | 验证流程类别。 Values: `validation`, `login`, `onboarding`, `oneTimeLink`. |
+| `redirectUrl` | `string` | No | — | 更新后的重定向目标 URL。 Example: `https://example.com/onboarding/done`. |
+| `webhookUrl` | `string` | No | — | 更新后的 Webhook 回调 URL。 Example: `https://example.com/webhooks/biometric`. |
+| `url` | `string` | No | — | 已存储人脸图像的 URL 引用。 |
+| `requires2FA` | `boolean` | No | — | 切换是否要求双因素认证。 |
+| `assignedCollection` | `string` | No | — | 分配给此生物识别记录的集合 ObjectId。 |
+| `collectionCode` | `string` | No | — | 集合代码字符串。 |
+| `livenessScore` | `number` | No | — | 数值型活体检测分数。 |
+| `failedReason` | `string` | No | — | 当 `status` 为 `failed` 时，便于阅读的失败说明。 |
+| `location` | `string` | No | — | 可选的地理位置字符串。 |
+| `response` | `object` | No | — | 提供商原始响应载荷对象（可选）。 |
 
 ### Example Path Parameters
 
@@ -64,7 +64,7 @@ Update mutable fields on an existing Biometric Validation record — including s
 
 #### 200 OK
 
-Updated Biometric Validation record.
+更新后的生物识别验证记录。
 
 ```json
 {
@@ -84,7 +84,7 @@ Updated Biometric Validation record.
 
 #### 409 MissingParameter
 
-Empty body or invalid enum value.
+请求体为空或枚举值无效。
 
 ```json
 {
@@ -95,7 +95,7 @@ Empty body or invalid enum value.
 
 #### 404 Not Found
 
-Biometric Validation not found for this client.
+未找到此客户端的生物识别验证。
 
 ```json
 {
@@ -104,7 +104,7 @@ Biometric Validation not found for this client.
 }
 ```
 
-Plaintext Markdown Reference
+纯文本 Markdown 参考
 
 ### Endpoint
 
@@ -112,6 +112,6 @@ Plaintext Markdown Reference
 PUT https://api.verifik.co/v2/biometric-validations/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required).
-- Body params (at least one): `status` (`failed` | `validated` | `sent` | `new` | `expired`), `type`, `redirectUrl`, `webhookUrl`, `url`, `requires2FA`, `assignedCollection`, `collectionCode`, `livenessScore`, `failedReason`, `location`, `response`.
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 路径参数：`id`（必填）。
+- 请求体参数（至少一个）：`status`（`failed` | `validated` | `sent` | `new` | `expired`）、`type`、`redirectUrl`、`webhookUrl`、`url`、`requires2FA`、`assignedCollection`、`collectionCode`、`livenessScore`、`failedReason`、`location`、`response`。

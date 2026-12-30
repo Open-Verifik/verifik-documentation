@@ -1,9 +1,8 @@
 ---
 id: mexico-issste
-title: Mexico — ISSSTE Social Security Affiliation
-description: Verify Mexican public sector social security affiliation (ISSSTE) and official non-affiliation certificates by CURP, including labor status, official folio, certificate UUID, and digital seal.
-slug: /identity/mexico-issste
-sidebar_label: 🇲🇽 Mexico — ISSSTE Affiliation
+title: "メキシコ — ISSSTE 社会保障の加入状況"
+sidebar_label: "🇲🇽 メキシコ — ISSSTE 加入情報"
+description: "CURP により、メキシコの公的部門の社会保障（ISSSTE）への加入状況と公式の非加入証明書を確認します。就労状況、公式の folio、証明書 UUID、デジタル印章が含まれます。"
 hide_table_of_contents: true
 keywords:
   - v2/mx/issste/affiliation
@@ -24,6 +23,7 @@ keywords:
   - constancia de no afiliacion
   - seguridad social mexico
   - kyc mexico
+slug: /identity/mexico-issste
 ---
 
 import Head from '@docusaurus/Head';
@@ -47,26 +47,26 @@ export const structuredData = {
 	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
 </Head>
 
-# Mexico — ISSSTE Social Security Affiliation
+# メキシコ — ISSSTE 社会保障の加入状況
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/mx/issste/affiliation"
-	title="Mexico — ISSSTE Social Security Affiliation"
-	summary="Verify Mexican public sector social security affiliation (ISSSTE) and official non-affiliation certificates by CURP, including labor status, official folio, certificate UUID, and digital seal."
+	title="メキシコ — ISSSTE 社会保障の加入状況"
+	summary="CURP により、メキシコの公的部門の社会保障（ISSSTE）への加入状況と公式の非加入証明書を確認します。就労状況、公式の folio、証明書 UUID、デジタル印章が含まれます。"
 	headers={[
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Required response content type."
+			"description": "必須のレスポンスコンテンツタイプ。"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Your Verifik API JWT or client token."
+			"description": "Verifik の API JWT またはクライアントトークン。"
 		}
 	]}
 	queryParams={[
@@ -74,14 +74,14 @@ export const structuredData = {
 			"name": "documentNumber",
 			"type": "string",
 			"required": true,
-			"description": "Mexican CURP (18 characters). Case-insensitive.",
+			"description": "メキシコの CURP（18 文字）。大文字と小文字は区別されません。",
 			"example": "LOPE900501HDFGRN01"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type. Allowed value: CURP.",
+			"description": "書類の種類。指定できる値: CURP。",
 			"default": "CURP",
 			"enum": [
 				"CURP"
@@ -92,7 +92,7 @@ export const structuredData = {
 			"name": "includePdf",
 			"type": "boolean",
 			"required": false,
-			"description": "Whether to return the official digitally signed PDF certificate encoded as Base64 in certificate.pdfBase64.",
+			"description": "デジタル署名済みの公式 PDF 証明書を Base64 エンコードして certificate.pdfBase64 に返すかどうか。",
 			"default": false,
 			"example": "true"
 		}
@@ -154,77 +154,77 @@ export const structuredData = {
 	]}
 />
 
-Verifik's **Mexico ISSSTE Affiliation API** allows organizations, employers, and compliance teams to verify a citizen's public sector social security affiliation status and retrieve official non-affiliation certificates directly using an 18-character **CURP** (*Clave Única de Registro de Población*):
+Verifik の**メキシコ ISSSTE 加入確認 API** を使うと、組織、雇用主、コンプライアンス担当チームは、18 文字の **CURP**（*Clave Única de Registro de Población*）から直接、国民の公的部門社会保障への加入状況を確認し、公式の非加入証明書を取得できます。
 
-- **Labor Status Verification**: Determines whether the person is currently active (*ACTIVO*), inactive with historical records (*INACTIVO*), or unlocated (*NO LOCALIZADO*) in the federal public sector social security registry.
-- **Certified Digital Details**: Extracts the official certificate metadata, including barcode folio number, unique identifier (UUID), issuance timestamp, and cryptographic digital seal.
-- **Official Signed PDF Document**: Generates and downloads the official digitally signed PDF certificate (*Constancia de Acreditación de No Afiliación*) encoded as Base64 when requested (`includePdf=true`).
-- **Federal Demographic Validation**: Validates and returns the citizen's official legal name parsed into `firstName`, `paternalSurname`, `maternalSurname`, `dateOfBirth`, `sex`, and `gender`.
-
----
-
-## What does this API validate?
-
-- **Affiliation Status (`affiliationStatus`)**: Reports whether the individual has an active public sector labor relationship with the Mexican government (`ACTIVO`), previously worked in the federal public sector but is now inactive (`INACTIVO`), or has never had registered contributions (`NO LOCALIZADO`).
-- **Demographic Confirmation**: Verifies the citizen's identity and returns normalized demographic attributes: `firstName`, `lastName`, `paternalSurname`, `maternalSurname`, `dateOfBirth` (`YYYY-MM-DD`), `sex`, and `gender`.
-- **Digital Certificate Verification (`certificate`)**: Returns the official certificate details:
-  - `folio`: The unique registration folio printed alongside the barcode (e.g. `082611565`).
-  - `uuid`: The official cryptographic UUID tracking the certification record.
-  - `issuedAt`: The precise date and time of certificate generation.
-  - `digitalSeal`: The base64-encoded official cryptographic hash ensuring tamper-proof legal validity.
-  - `pdfBase64`: (Optional) The complete official digitally signed PDF certificate.
-- **Verifik Cryptographic Signature**: Every response is signed by Verifik to certify origin and timestamp integrity.
+- **就労状況の確認**: 連邦の公的部門社会保障登録簿で、対象者が現在有効（*ACTIVO*）、過去の記録があり無効（*INACTIVO*）、該当なし（*NO LOCALIZADO*）のいずれであるかを判定します。
+- **認証済みのデジタル情報**: バーコードの folio 番号、一意の識別子（UUID）、発行日時、暗号化デジタル印章など、公式証明書のメタデータを抽出します。
+- **署名済みの公式 PDF 文書**: リクエストに応じて（`includePdf=true`）、デジタル署名済みの公式 PDF 証明書（*Constancia de Acreditación de No Afiliación*）を生成し、Base64 エンコードで取得します。
+- **連邦の属性情報の検証**: 国民の公式な法的氏名を検証し、`firstName`、`paternalSurname`、`maternalSurname`、`dateOfBirth`、`sex`、`gender` に分けて返します。
 
 ---
 
-## API Reference
+## この API は何を検証しますか？
 
-### Notes
-
-- This endpoint carries a starting price of **`0.50` credits**.
-- Queries that return 404 (Record not found) or 409 (Validation errors) do not deduct credits.
-- To obtain the full digitally signed PDF file, provide the query parameter `includePdf=true`.
+- **加入ステータス（`affiliationStatus`）**: メキシコ政府との公的部門の雇用関係が有効（`ACTIVO`）、以前は連邦の公的部門に勤務していたが現在は無効（`INACTIVO`）、拠出の登録が一度もない（`NO LOCALIZADO`）のいずれかを示します。
+- **属性情報の確認**: 国民の本人確認を行い、正規化された属性 `firstName`、`lastName`、`paternalSurname`、`maternalSurname`、`dateOfBirth`（`YYYY-MM-DD`）、`sex`、`gender` を返します。
+- **デジタル証明書の確認（`certificate`）**: 公式証明書の詳細を返します。
+  - `folio`: バーコードの横に印字された一意の登録 folio（例: `082611565`）。
+  - `uuid`: 証明記録を追跡する公式の暗号化 UUID。
+  - `issuedAt`: 証明書が生成された正確な日時。
+  - `digitalSeal`: 改ざん不可能な法的有効性を保証する、base64 エンコードされた公式の暗号化ハッシュ。
+  - `pdfBase64`:（任意）デジタル署名済みの公式 PDF 証明書の全体。
+- **Verifik の暗号署名**: すべてのレスポンスに Verifik が署名し、発行元とタイムスタンプの完全性を証明します。
 
 ---
 
-## Sandbox & Testing
+## API リファレンス
 
-When testing in the **Sandbox environment** (`mode: sandbox`), no credits are deducted and deterministic mock data is returned:
+### 注意事項
 
-| Test Profile / Probe | Document Number | Expected Result | Description |
+- このエンドポイントの開始価格は **`0.50` クレジット**です。
+- 404（記録が見つからない）または 409（検証エラー）を返す照会では、クレジットは差し引かれません。
+- デジタル署名済みの PDF ファイル全体を取得するには、クエリパラメータ `includePdf=true` を指定します。
+
+---
+
+## サンドボックスとテスト
+
+**サンドボックス環境**（`mode: sandbox`）でのテスト時は、クレジットは差し引かれず、決まったモックデータが返されます。
+
+| テストプロファイル / ケース | 書類番号 | 期待される結果 | 説明 |
 | --- | --- | --- | --- |
-| **Standard Inactive Profile** | `LOPE900501HDFGRN01` | `200 OK` | Valid test persona `MARIA ELENA LOPEZ GARCIA`, status `INACTIVO`, certified folio `082603377`. |
-| **With Base64 PDF Certificate** | `LOPE900501HDFGRN01` (`includePdf=true`) | `200 OK` | Includes official signed certificate PDF in `certificate.pdfBase64`. |
-| **Fixture Profile 2** | `PERJ900502HDFRRD02` | `200 OK` | Valid test persona `JOSE ANTONIO PEREZ RODRIGUEZ`. |
-| **Fixture Profile 3** | `MARF900503HDFRNF03` | `200 OK` | Valid test persona `CARLA ISABEL MARTINEZ FERNANDEZ`. |
-| **Record Not Found (404)** | `LOPE900404HDFNTF01` | `404 Not Found` | Simulates an unlocated or non-existent CURP. |
-| **Invalid CURP Format (409)** | `INVALID123` | `409 Conflict` | Returns `MissingParameter` or `InvalidDocumentFormat`. |
+| **標準の非アクティブプロファイル** | `LOPE900501HDFGRN01` | `200 OK` | 有効なテスト用人物 `MARIA ELENA LOPEZ GARCIA`、ステータス `INACTIVO`、認証済み folio `082603377`。 |
+| **Base64 の PDF 証明書付き** | `LOPE900501HDFGRN01` (`includePdf=true`) | `200 OK` | 署名済みの公式証明書 PDF が `certificate.pdfBase64` に含まれます。 |
+| **テストプロファイル 2** | `PERJ900502HDFRRD02` | `200 OK` | 有効なテスト用人物 `JOSE ANTONIO PEREZ RODRIGUEZ`。 |
+| **テストプロファイル 3** | `MARF900503HDFRNF03` | `200 OK` | 有効なテスト用人物 `CARLA ISABEL MARTINEZ FERNANDEZ`。 |
+| **記録が見つからない（404）** | `LOPE900404HDFNTF01` | `404 Not Found` | 該当しない、または存在しない CURP を再現します。 |
+| **無効な CURP 形式（409）** | `INVALID123` | `409 Conflict` | `MissingParameter` または `InvalidDocumentFormat` を返します。 |
 
 ---
 
-## Common Use Cases
+## 一般的なユースケース
 
-- **Employment Onboarding & Pre-Hiring Compliance**: Verify that candidates joining private companies do not have an active public sector appointment or conflict of interest.
-- **Academic & University Enrollments**: Streamline student and faculty registration by automatically obtaining official non-affiliation proof required for healthcare subsidies and scholarships.
-- **Legal & Social Security Audit**: Provide verifiable audit trails with digital seal and barcode folio numbers for labor background checks.
+- **入社手続きと採用前コンプライアンス**: 民間企業に入社する候補者に、現職の公的部門の役職や利益相反がないことを確認します。
+- **学校・大学への入学手続き**: 医療補助や奨学金に必要な公式の非加入証明を自動取得し、学生や教職員の登録を効率化します。
+- **法務・社会保障の監査**: 就労歴の身元調査のために、デジタル印章とバーコードの folio 番号を備えた検証可能な監査証跡を提供します。
 
 ---
 
-## Related Endpoints
+## 関連エンドポイント
 
-- [🇲🇽 Mexico — CURP](/identity/mexico): Comprehensive demographic validation via CURP.
-- [🇲🇽 Mexico — RFC & Tax Compliance](/identity/mexico-rfc): Bidirectional RFC and SAT Article 69 / 69-B compliance validation.
-- [🇲🇽 Mexico — Professional License](/identity/mexico-cedula-profesional): Query official university degrees and professional licenses.
+- [🇲🇽 メキシコ — CURP](/verifik-ja/identity/mexico): CURP による包括的な個人情報の検証。
+- [🇲🇽 メキシコ — RFC と税務コンプライアンス](/verifik-ja/identity/mexico-rfc): RFC の双方向検証と、SAT 第 69 条 / 第 69-B 条のコンプライアンス検証。
+- [🇲🇽 メキシコ — 専門職免許](/verifik-ja/identity/mexico-cedula-profesional): 公式の大学学位と専門職免許を照会します。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/mx/issste/affiliation
 ```
 
-- Query params: `documentNumber`, `documentType`, `includePdf`
+- クエリパラメータ: `documentNumber`、`documentType`、`includePdf`
 
 </details>

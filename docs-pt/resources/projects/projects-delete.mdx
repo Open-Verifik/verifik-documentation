@@ -1,7 +1,8 @@
 ---
 id: projects-delete
-title: Delete Project
-description: Remove a project and its associated project flows
+title: "Excluir projeto"
+sidebar_label: "Excluir um projeto"
+description: "Remova um projeto e seus fluxos de projeto associados"
 hide_table_of_contents: true
 keywords:
   - 'v3/projects/{id}'
@@ -19,18 +20,19 @@ keywords:
   - 'GET /v3/projects/{id}'
   - projects
   - /projects
+slug: /resources/projects/projects-delete
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Delete Project
+# Excluir projeto
 
 <ApiEndpointWorkbench
 	method="DELETE"
 	baseUrl="https://api.verifik.co"
 	path="/v3/projects/{id}"
-	title="Delete Project"
-	summary="Permanently delete a project and all its associated project flows. This action cannot be undone."
+	title="Excluir projeto"
+	summary="Exclua permanentemente um projeto e todos os seus fluxos de projeto associados. Esta ação não pode ser desfeita."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -50,7 +52,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "The unique identifier of the project to delete"
+			"description": "O identificador único do projeto a ser excluído"
 		}
 	]}
 	sampleParams={{"id":"id_123456"}}
@@ -119,14 +121,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-### Notes
+### Notas
 
-- **Irreversible Action**: Project deletion is permanent and cannot be undone. All associated data will be permanently removed from the system.
-- **Cascade Deletion**: When a project is deleted, the following associated resources are also removed: Project Flows, Webhooks, Project Members, and Configuration Data.
-- **Pre-deletion Checks**: Before deleting, ensure no users are currently going through the KYC process, export any necessary data, check for external system dependencies, and ensure deletion complies with data retention requirements.
-- **Project Status**: Only projects with status `draft` or `paused` can be deleted. Active projects must be paused first.
-- **Safe Deletion**: Consider setting the project status to "paused" first to prevent new users from starting the process while you prepare for deletion.
-- **Data Retention**: Ensure you have exported any necessary data before deletion, as this action permanently removes all project data.
+- **Ação irreversível**: a exclusão do projeto é permanente e não pode ser desfeita. Todos os dados associados serão removidos permanentemente do sistema.
+- **Exclusão em cascata**: quando um projeto é excluído, os seguintes recursos associados também são removidos: fluxos de projeto, webhooks, membros do projeto e dados de configuração.
+- **Verificações antes da exclusão**: antes de excluir, confirme que nenhum usuário está passando pelo processo de KYC, exporte os dados necessários, verifique dependências de sistemas externos e garanta que a exclusão cumpra os requisitos de retenção de dados.
+- **Status do projeto**: somente projetos com status `draft` ou `paused` podem ser excluídos. Projetos ativos precisam ser pausados primeiro.
+- **Exclusão segura**: considere primeiro definir o status do projeto como "paused" para impedir que novos usuários iniciem o processo enquanto você prepara a exclusão.
+- **Retenção de dados**: exporte todos os dados necessários antes da exclusão, pois esta ação remove permanentemente todos os dados do projeto.
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -137,6 +139,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 DELETE https://api.verifik.co/v3/projects/{id}
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`
 
 </details>

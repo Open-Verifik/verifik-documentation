@@ -1,7 +1,8 @@
 ---
 id: create-an-app-registration-phone-validation
-title: Create an App Registration Phone Validation
-description: Create a phone validation for an app registration to verify user phone numbers
+title: "앱 등록 전화 검증 생성"
+sidebar_label: "앱 등록 전화 인증 생성"
+description: "앱 등록용 전화 검증을 생성하여 사용자의 전화번호를 확인합니다"
 hide_table_of_contents: true
 keywords:
   - v2/phone-validations/app-registration
@@ -16,18 +17,19 @@ keywords:
   - GET /v2/phone-validations/app-registration
   - phone-validations/app-registration
   - /phone-validations/app-registration
+slug: /resources/app-registrations/create-an-app-registration-phone-validation
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create an App Registration Phone Validation
+# 앱 등록 전화 검증 생성
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/phone-validations/app-registration"
-	title="Create an App Registration Phone Validation"
-	summary="A Phone Validation is an instance within Verifik's system that allows you to process and validate phone numbers during the app registration process. This process ensures the authenticity of user phone numbers and provides secure verification through SMS or WhatsApp delivery methods."
+	title="앱 등록 전화 검증 생성"
+	summary="전화 검증은 앱 등록 과정에서 전화번호를 처리하고 검증하는 Verifik 시스템 내 인스턴스입니다. 이 절차는 사용자 전화번호의 진위를 보장하고 SMS 또는 WhatsApp 전송 방식으로 안전하게 확인합니다."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -47,35 +49,35 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "project",
 			"type": "string",
 			"required": true,
-			"description": "The unique identifier for the project where this phone validation will be used",
+			"description": "이 전화 검증을 사용할 프로젝트의 고유 식별자",
 			"example": "507f1f77bcf86cd799439011"
 		},
 		{
 			"name": "validationMethod",
 			"type": "string",
 			"required": true,
-			"description": "The validation method. Must be verificationCode",
+			"description": "검증 방법. verificationCode여야 합니다",
 			"example": "verificationCode"
 		},
 		{
 			"name": "phone",
 			"type": "string",
 			"required": true,
-			"description": "The phone number that will be validated. Spaces will be automatically removed during processing",
+			"description": "검증할 전화번호. 처리 과정에서 공백이 자동으로 제거됩니다",
 			"example": "62647737"
 		},
 		{
 			"name": "countryCode",
 			"type": "string",
 			"required": true,
-			"description": "The country code of the phone number in format +XXX (e.g., +507 for Panama, +1 for United States). Must match the format + followed by 1 to 3 digits",
+			"description": "+XXX 형식의 전화번호 국가 코드 (예: 파나마 +507, 미국 +1). + 뒤에 1~3자리 숫자가 와야 합니다",
 			"example": "+507"
 		},
 		{
 			"name": "type",
 			"type": "string",
 			"required": true,
-			"description": "Type of validation. Must be one of: validation, login, onboarding, or oneTimeLink",
+			"description": "검증 유형. validation, login, onboarding, oneTimeLink 중 하나여야 합니다",
 			"enum": [
 				"validation",
 				"login",
@@ -88,39 +90,39 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "expiresAt",
 			"type": "string",
 			"required": false,
-			"description": "Optional expiration date for the validation code. If not provided, a default expiration time will be set. Format: ISO 8601 (e.g., 2024-12-31T23:59:59.000Z)",
+			"description": "검증 코드의 선택적 만료일. 제공하지 않으면 기본 만료 시간이 설정됩니다. 형식: ISO 8601(예: 2024-12-31T23:59:59.000Z)",
 			"default": "expiration"
 		},
 		{
 			"name": "redirectUrl",
 			"type": "string",
 			"required": false,
-			"description": "Optional URL for redirect after validation"
+			"description": "검증 후 리디렉션할 선택적 URL"
 		},
 		{
 			"name": "webhookUrl",
 			"type": "string",
 			"required": false,
-			"description": "Optional webhook URL for validation notifications"
+			"description": "검증 알림을 위한 선택적 웹훅 URL"
 		},
 		{
 			"name": "identityUrl",
 			"type": "string",
 			"required": false,
-			"description": "Optional identity verification URL"
+			"description": "선택적 신원 확인 URL"
 		},
 		{
 			"name": "requires2FA",
 			"type": "boolean",
 			"required": false,
-			"description": "Optional flag indicating if two-factor authentication is required. Defaults to false",
+			"description": "2단계 인증 필요 여부를 나타내는 선택적 플래그. 기본값은 false입니다",
 			"default": "s"
 		},
 		{
 			"name": "ipAddress",
 			"type": "string",
 			"required": false,
-			"description": "Optional IP address of the user"
+			"description": "사용자의 선택적 IP 주소"
 		}
 	]}
 	sampleBody={{
@@ -200,43 +202,43 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 />
 
 :::warning
-The JWT Token you should use when creating `App Registration Phone Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/resources/app-registrations/create-an-app-registration) to authenticate this request.
+`App Registration Phone Validations`를 생성할 때 사용할 JWT 토큰은 `App Registration` 생성 시 제공됩니다. 이 요청을 인증하려면 [앱 등록](/verifik-ko/resources/app-registrations/create-an-app-registration)을 생성할 때 반환된 토큰을 사용해야 합니다.
 :::
 
-#### Validation Method Values
+#### 검증 방법 값
 
-| Value | Description |
+| 값 | 설명 |
 | --- | --- |
-| `verificationCode` | Sends a one-time password (OTP) to the phone number for verification |
+| `verificationCode` | 확인을 위해 전화번호로 일회용 비밀번호(OTP)를 전송합니다 |
 
-#### Type Values
+#### 유형 값
 
-| Value | Description |
+| 값 | 설명 |
 | --- | --- |
-| `onboarding` | Phone verification during user registration (recommended for app registrations) |
-| `validation` | General phone number validation |
-| `login` | Phone verification during user login |
-| `oneTimeLink` | One-time link validation |
+| `onboarding` | 사용자 등록 중 전화 확인(앱 등록에 권장) |
+| `validation` | 일반 전화번호 검증 |
+| `login` | 사용자 로그인 중 전화 확인 |
+| `oneTimeLink` | 일회용 링크 검증 |
 
-### Notes
+### 참고
 
-- **Country Code Format**: The `countryCode` must be in the format `+XXX` where X are digits (1-3 digits maximum). For example: `+1`, `+507`, `+52`.
-- **Phone Number**: Spaces in phone numbers are automatically removed during processing.
-- **OTP Security**: The OTP is encrypted using bcrypt before storage for security.
-- **Default Gateway**: Phone validations default to WhatsApp delivery method based on your project flow configuration.
-- **Automatic Linking**: When created through the app-registration endpoint, the phone validation is automatically linked to the user's app registration record.
-- **Credit Charging**: This endpoint automatically charges credits from your SmartEnroll plan.
-- **App Registration Required**: This endpoint requires an active app registration session. You must use the token returned from creating an App Registration.
+- **국가 번호 형식**: `countryCode`는 `+XXX` 형식이어야 하며 X는 숫자입니다(1~3자리). 예: `+1`, `+507`, `+52`.
+- **전화번호**: 전화번호의 공백은 처리 과정에서 자동으로 제거됩니다.
+- **OTP 보안**: 보안을 위해 OTP는 저장 전에 bcrypt로 암호화됩니다.
+- **기본 게이트웨이**: 프로젝트 플로우 구성에 따라 전화 검증의 기본 전송 방식은 WhatsApp입니다.
+- **자동 연결**: app-registration 엔드포인트로 생성하면 전화 검증이 사용자의 앱 등록 레코드에 자동으로 연결됩니다.
+- **크레딧 차감**: 이 엔드포인트는 SmartEnroll 요금제에서 크레딧을 자동으로 차감합니다.
+- **앱 등록 필요**: 이 엔드포인트에는 활성 앱 등록 세션이 필요합니다. 앱 등록 생성 시 반환된 토큰을 사용해야 합니다.
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 POST https://api.verifik.co/v2/phone-validations/app-registration
 ```
 
-- Body params: `project`, `validationMethod`, `phone`, `countryCode`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`, `ipAddress`
+- 본문 매개변수: `project`, `validationMethod`, `phone`, `countryCode`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`, `ipAddress`
 
 </details>

@@ -1,13 +1,13 @@
-# U.S. Health Exclusions (HHS OIG LEIE)
+# 米国医療除外リスト（HHS OIG LEIE）
 
-> Screen healthcare providers and entities against the U.S. HHS Office of Inspector General List of Excluded Individuals and Entities (LEIE).
+> 米国 HHS Office of Inspector General の List of Excluded Individuals and Entities（LEIE）で、医療提供者と団体を照合します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/background-check/international/health-exclusions/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/health-exclusions`
 
-Screen healthcare providers and entities against the U.S. HHS Office of Inspector General List of Excluded Individuals and Entities (LEIE).
+米国 HHS Office of Inspector General の List of Excluded Individuals and Entities（LEIE）で、医療提供者と団体を照合します。
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen healthcare providers and entities against the U.S. HHS Office of Inspecto
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Healthcare provider full name or company name to search. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | National Provider Identifier (NPI), Tax ID, or identity document number. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., NPI, EIN, PAS, CC). Default: CC. |
+| `fullName` | `string` | Conditional | — | 検索する医療提供者の氏名または会社名。書類のパラメータを指定しない場合は必須です。 Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | National Provider Identifier（NPI）、納税者番号、または身分証番号。fullName を指定しない場合は必須です。 |
+| `documentType` | `string` | No | `CC` | 書類の種類（例: NPI、EIN、PAS、CC）。デフォルト: CC。 |
 
 ### Example Query
 
@@ -91,35 +91,35 @@ Screen healthcare providers and entities against the U.S. HHS Office of Inspecto
 }
 ```
 
-The **List of Excluded Individuals and Entities (LEIE)** is administered by the **U.S. Department of Health and Human Services Office of Inspector General (HHS OIG)** pursuant to Sections 1128 and 1156 of the Social Security Act.
+**List of Excluded Individuals and Entities（LEIE）** は、Social Security Act の第 1128 条および第 1156 条に基づき、**U.S. Department of Health and Human Services Office of Inspector General（HHS OIG）** が管理しています。
 
-Healthcare practitioners, clinics, pharmacies, and billing agencies on the LEIE are prohibited from participating in and receiving payments from federal healthcare programs—including Medicare, Medicaid, and TRICARE. Employing or contracting with an excluded party exposes healthcare organizations to mandatory Civil Monetary Penalties (CMP).
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Healthcare Provider Credentialing:** Screen doctors, nurses, specialists, and administrative staff prior to onboarding and periodically during employment.
-- **Vendor & Supplier Screening:** Ensure medical equipment suppliers, pharmacies, and billing agencies are eligible to bill federal health programs.
-- **Regulatory CMP Penalty Prevention:** Prevent statutory penalties resulting from contracting with federally excluded healthcare entities.
+LEIE に掲載された医療従事者、診療所、薬局、請求代行業者は、Medicare、Medicaid、TRICARE などの連邦医療プログラムへの参加と、その支払いの受領を禁じられています。除外対象者を雇用または契約した医療機関には、民事制裁金（Civil Monetary Penalties、CMP）が必ず科されるおそれがあります。
 
 ---
 
-## Sandbox Probes
+## API リファレンス
 
-| Subject Query | Endpoint | Expected Result |
+### ユースケース
+
+- **医療提供者の資格審査:** 医師、看護師、専門医、事務職員を、受け入れ前と雇用期間中に定期的に照合します。
+- **取引先・サプライヤーのスクリーニング:** 医療機器サプライヤー、薬局、請求代行業者が、連邦医療プログラムに請求できる資格を持つことを確認します。
+- **CMP 制裁金の予防:** 連邦の除外対象となっている医療団体との契約によって生じる法定の制裁を防ぎます。
+
+---
+
+## サンドボックスでのテスト
+
+| 対象者のクエリ | エンドポイント | 期待される結果 |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/health-exclusions` | Exclusion found (`foundInHealthExclusions: true`). |
-| Even Document `10000002` | `/v2/health-exclusions` | Clean record (`foundInHealthExclusions: false`). |
+| 奇数の書類番号 `10000001` | `/v2/health-exclusions` | 除外記録あり（`foundInHealthExclusions: true`）。 |
+| 偶数の書類番号 `10000002` | `/v2/health-exclusions` | 該当なし（`foundInHealthExclusions: false`）。 |
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/health-exclusions
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- クエリパラメータ: `fullName`、`documentNumber`、`documentType`

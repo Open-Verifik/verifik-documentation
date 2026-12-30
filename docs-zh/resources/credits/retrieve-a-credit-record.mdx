@@ -1,33 +1,34 @@
 ---
 id: retrieve-a-credit-record
-title: Retrieve a Credit Record
-description: Retrieve a specific credit record using its unique identifier
-slug: /resources/credits/retrieve-a-credit-record
+title: "获取额度记录"
+sidebar_label: "获取积分记录"
+description: "使用唯一标识符获取特定的额度记录"
 hide_table_of_contents: true
+slug: /resources/credits/retrieve-a-credit-record
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Credit Record
+# 获取额度记录
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/credits/{id}"
-	title="Retrieve a Credit Record"
-	summary="Retrieve a specific credit record by its unique identifier. This endpoint returns detailed information about a single credit transaction including its status, amount, and associated client information."
+	title="获取额度记录"
+	summary="通过唯一标识符获取特定的额度记录。此接口返回单笔额度交易的详细信息，包括状态、金额及关联的客户端信息。"
 	headers={[
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format."
+			"description": "响应格式。"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Your Verifik JWT Bearer token."
+			"description": "您的 Verifik JWT Bearer 令牌。"
 		}
 	]}
 	pathParams={[
@@ -35,7 +36,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "String",
 			"required": true,
-			"description": "The unique identifier of the credit record you want to retrieve."
+			"description": "要获取的额度记录的唯一标识符。"
 		}
 	]}
 	sampleParams={{"id":"credit_123456789"}}
@@ -96,12 +97,12 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/credits/{id}
 ```
 
-- Path params: `id`
+- 路径参数：`id`
 
 </details>

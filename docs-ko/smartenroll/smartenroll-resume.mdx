@@ -1,23 +1,24 @@
 ---
 id: smartenroll-resume
-title: Resume an Incomplete Enrollment
-description: Send someone back into SmartEnroll when they started verification and left before finishing
+title: "미완료 등록 재개"
+sidebar_label: "미완료 등록 이어하기"
+description: "검증을 시작했다가 끝내기 전에 떠난 사람을 SmartEnroll로 다시 안내합니다"
 slug: /smartenroll/resume
 ---
 
 import { RotateCcw, AppWindow, AlertCircle } from 'lucide-react';
 
-# Resume an Incomplete Enrollment
+# 미완료 등록 재개
 
-Someone started **SmartEnroll**, got part-way through (email done, ID not yet), and left. When they come back, they must **not** start over with the same email. That tries to create a second enrollment and fails as **already registered**.
+누군가 **SmartEnroll**을 시작해 일부만 진행하고(이메일 완료, 신분증 미완료) 떠났습니다. 다시 돌아올 때 같은 이메일로 처음부터 시작하면 **안 됩니다**. 두 번째 등록을 만들려고 시도하여 **already registered** 오류로 실패합니다.
 
-Send them a **new link** for the enrollment they already began. They continue from the last step they completed.
+이미 시작한 등록에 대한 **새 링크**를 보내세요. 마지막으로 완료한 단계부터 이어서 진행합니다.
 
-<img src="/img/smartenroll/resume-enrollment-flow.png" alt="SmartEnroll resume flow: starts verification, leaves mid-way, comes back later, you send a new link, they continue from the last step" />
+<img src="/img/smartenroll/resume-enrollment-flow.png" alt="SmartEnroll 재개 플로우: 검증 시작, 중간에 이탈, 나중에 복귀, 새 링크 전송, 마지막 단계부터 계속" />
 
-You can send that new link in two ways: **Resend link in Verifik**, or **your app asks Verifik for a new link**.
+새 링크는 두 가지 방법으로 보낼 수 있습니다: **Verifik에서 Resend link** 또는 **앱에서 Verifik에 새 링크 요청**.
 
-## Two ways to send the new link
+## 새 링크를 보내는 두 가지 방법
 
 <div className="row">
   <div className="col col--6">
@@ -44,35 +45,35 @@ You can send that new link in two ways: **Resend link in Verifik**, or **your ap
 
 ---
 
-## In Verifik
+## Verifik에서
 
-Open the enrollment in Verifik and use **Resend link**. You can copy the URL or send it by email — same action as on the [admin KYC review](/smartenroll/smartenroll-admin-kyc-review#resend-enrollment-link) screen.
+Verifik에서 등록을 열고 **Resend link**를 사용하세요. URL을 복사하거나 이메일로 보낼 수 있으며, [관리자 KYC 검토](/verifik-ko/smartenroll/smartenroll-admin-kyc-review#resend-enrollment-link) 화면과 같은 작업입니다.
 
-<img src="/img/smartEnroll-admin-kyc-review/2-resend-enrollment-link.png" alt="Resend enrollment link in Verifik" />
+<img src="/img/smartEnroll-admin-kyc-review/2-resend-enrollment-link.png" alt="Verifik에서 등록 링크 재전송" />
 
-That new link is what they should open. Do not send them the original invite after it has expired.
+사용자는 이 새 링크를 열어야 합니다. 만료된 기존 초대 링크는 보내지 마세요.
 
 :::tip
-If they still have the first link and it still works, they can keep using it. After about two hours it expires — send a new one instead of asking them to submit the sign-up form again.
+첫 번째 링크가 아직 작동하면 계속 사용할 수 있습니다. 약 두 시간 후 만료되므로, 가입 양식을 다시 제출하게 하지 말고 새 링크를 보내세요.
 :::
 
 ---
 
-## In your application
+## 애플리케이션에서
 
-1. When they **start** verification, store the enrollment id Verifik returns.
-2. When they click **Continue Verification**, ask Verifik for a **new** link for that same id.
-3. Send them to that new URL. They pick up from the last step — not a new registration.
+1. 사용자가 검증을 **시작**할 때 Verifik이 반환하는 등록 ID를 저장하세요.
+2. 사용자가 **Continue Verification**을 클릭하면 같은 ID에 대한 **새** 링크를 Verifik에 요청하세요.
+3. 사용자를 새 URL로 보내세요. 새로 등록하지 않고 마지막 단계부터 이어집니다.
 
-Need the request body and response? See [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link).
+요청 본문과 응답이 필요하면 [App Registration 링크 재전송](/verifik-ko/resources/app-registrations/resend-an-app-registration-link)을 참조하세요.
 
 :::important
-Do not create a second enrollment with the same email or phone. Use the id you stored and request a new link.
+같은 이메일이나 전화번호로 두 번째 등록을 만들지 마세요. 저장한 ID로 새 링크를 요청하세요.
 :::
 
 ---
 
-## Why they see “already registered”
+## “이미 등록됨”이 표시되는 이유
 
 <div className="card" style={{marginBottom: '1.5rem'}}>
   <div className="card__header">
@@ -85,23 +86,23 @@ Do not create a second enrollment with the same email or phone. Use the id you s
 
 ---
 
-## Who you can send a new link to
+## 새 링크를 보낼 수 있는 대상
 
-You can resume enrollments that are still in progress (started, but not finished). You cannot resend a link after the enrollment has **completed** or **failed**.
+아직 진행 중인 등록(시작했지만 끝나지 않음)은 재개할 수 있습니다. 등록이 **완료**되었거나 **실패**한 후에는 링크를 다시 보낼 수 없습니다.
 
-### What not to use
+### 사용하지 말아야 할 것
 
-| Avoid | Why |
+| 피해야 할 사항 | 이유 |
 | --- | --- |
-| Starting a new enrollment with the same email or phone | That is a second registration, not a resume |
-| Looking up the enrollment or syncing its status | Those do not give you a new hosted link |
-| A `smartLink` on the record | Different product (`link.verifik.co`), not hosted SmartEnroll |
+| 같은 이메일이나 전화번호로 새 등록 시작 | 재개가 아니라 두 번째 등록입니다 |
+| 등록 조회 또는 상태 동기화 | 새 호스팅 링크를 제공하지 않습니다 |
+| 기록에 있는 `smartLink` | 호스팅 SmartEnroll이 아닌 다른 제품(`link.verifik.co`)입니다 |
 
 ---
 
-## Related
+## 관련 항목
 
-- [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link) — API request and response
-- [Create an App Registration](/resources/app-registrations/create-an-app-registration) — first session
-- [SmartEnroll KYC Flow](/smartenroll/smartenroll-kyc-flow) — the steps they walk through
-- [SmartEnroll API Companion](/smartenroll/api-companion) — scores and webhooks after KYC
+- [App Registration 링크 재전송](/verifik-ko/resources/app-registrations/resend-an-app-registration-link): API 요청과 응답
+- [App Registration 생성](/verifik-ko/resources/app-registrations/create-an-app-registration): 첫 세션
+- [SmartEnroll KYC 플로우](/verifik-ko/smartenroll/smartenroll-kyc-flow): 사용자가 거치는 단계
+- [SmartEnroll API 컴패니언](/verifik-ko/smartenroll/smartenroll-api-companion): KYC 이후의 점수와 웹훅

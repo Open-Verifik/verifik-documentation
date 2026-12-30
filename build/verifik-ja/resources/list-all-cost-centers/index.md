@@ -68,4 +68,4 @@
 GET https://api.verifik.co/v2/cost-centers
 ```
 
-- Query params: `active`, `country`, `page`
+- クエリパラメータ: `active`、`country`、`page`

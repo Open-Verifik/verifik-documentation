@@ -1,13 +1,13 @@
-# List App Registrations
+# Lister les inscriptions d'application
 
-> Retrieve all app registrations with optional filtering and pagination
+> Récupérez toutes les inscriptions d'application, avec filtrage et pagination facultatifs
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/app-registrations/list-all-app-registrations/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/app-registrations`
 
-Retrieve a paginated list of all app registrations associated with the authenticated user. You can filter by status, project, and other criteria.
+Récupérez une liste paginée de toutes les inscriptions d'application associées à l'utilisateur authentifié. Vous pouvez filtrer par statut, projet et autres critères.
 
 ### Headers
 
@@ -20,13 +20,13 @@ Retrieve a paginated list of all app registrations associated with the authentic
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `integer` | No | `1` | Page number (default: 1) |
-| `limit` | `integer` | No | `10` | Number of items per page (default: 10, max: 100) |
-| `wherestatus` | `string` | No | — | Filter by status (STARTED, ONGOING, COMPLETED, COMPLETED_WITHOUT_KYC, FAILED, NEEDS_MANUAL_VERIFICATION, EXPIRED) |
-| `whereproject` | `string` | No | — | Filter by project ID |
-| `whereprojectFlow` | `string` | No | — | Filter by project flow ID |
-| `instatus` | `array` | No | — | Filter by multiple statuses (["ONGOING", "COMPLETED"]) |
-| `populates[]` | `array` | No | — | Populate related objects. Available: project, projectFlow, emailValidation, phoneValidation, biometricValidation, documentValidation, informationValidation, person |
+| `page` | `integer` | No | `1` | Numéro de page (par défaut : 1) |
+| `limit` | `integer` | No | `10` | Nombre d'éléments par page (par défaut : 10, max : 100) |
+| `wherestatus` | `string` | No | — | Filtrer par statut (STARTED, ONGOING, COMPLETED, COMPLETED_WITHOUT_KYC, FAILED, NEEDS_MANUAL_VERIFICATION, EXPIRED) |
+| `whereproject` | `string` | No | — | Filtrer par ID de projet |
+| `whereprojectFlow` | `string` | No | — | Filtrer par ID de flux de projet |
+| `instatus` | `array` | No | — | Filtrer par plusieurs statuts (["ONGOING", "COMPLETED"]) |
+| `populates[]` | `array` | No | — | Inclut les objets associés. Disponibles : project, projectFlow, emailValidation, phoneValidation, biometricValidation, documentValidation, informationValidation, person |
 
 ### Example Query
 
@@ -85,13 +85,13 @@ Retrieve a paginated list of all app registrations associated with the authentic
 }
 ```
 
-### Notes
+### Remarques
 
--   **Pagination**: Use `page` and `limit` parameters to navigate through results. Default limit is 10 items per page, maximum is 100.
--   **Filtering**: Combine multiple query parameters to filter results. Example: `?where_status=ONGOING&where_project=507f1f77bcf86cd799439011`
--   **Multiple Statuses**: Use `in_status` as an array to filter by multiple statuses: `?in_status[]=ONGOING&in_status[]=COMPLETED`
--   **Response Metadata**: The response includes `total` (total count), `limit`, `page`, and `pages` for pagination control.
--   **Populates**: Use `populates[]` to include related objects in the response, reducing the need for additional API calls.
+-   **Pagination** : utilisez les paramètres `page` et `limit` pour parcourir les résultats. La limite par défaut est de 10 éléments par page, avec un maximum de 100.
+-   **Filtrage** : combinez plusieurs paramètres de requête pour filtrer les résultats. Exemple : `?where_status=ONGOING&where_project=507f1f77bcf86cd799439011`
+-   **Plusieurs statuts** : utilisez `in_status` sous forme de tableau pour filtrer par plusieurs statuts : `?in_status[]=ONGOING&in_status[]=COMPLETED`
+-   **Métadonnées de la réponse** : la réponse inclut `total` (nombre total), `limit`, `page` et `pages` pour gérer la pagination.
+-   **Populates** : utilisez `populates[]` pour inclure les objets associés dans la réponse et limiter les appels d'API supplémentaires.
 
 Référence Markdown en texte brut
 
@@ -101,4 +101,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/app-registrations
 ```
 
-- Query params: `page`, `limit`, `wherestatus`, `whereproject`, `whereprojectFlow`, `instatus`, `populates[]`
+- Paramètres de requête : `page`, `limit`, `wherestatus`, `whereproject`, `whereprojectFlow`, `instatus`, `populates[]`

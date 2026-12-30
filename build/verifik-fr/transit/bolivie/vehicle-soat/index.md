@@ -84,7 +84,7 @@ Retourne les détails de couverture SOAT lorsque la source les fournit :
 - **`status`** — statut calculé : VIGENTE, VENCIDO ou PENDIENTE
 - Réponse **signée** par Verifik
 
-### Notes
+### Remarques
 
 - **`plate`** est obligatoire ; le middleware la normalise en majuscules.
 - **`status`** est calculé à partir de **`validFrom`** et **`validTo`** par rapport à la date actuelle.
@@ -98,4 +98,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/bo/vehicle-soat
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`

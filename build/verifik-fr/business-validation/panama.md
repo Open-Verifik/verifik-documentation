@@ -130,7 +130,7 @@ En vérifiant ces éléments, vous pouvez avoir la certitude que la société av
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - Contactez le support pour la liste complète des champs disponibles dans le jeu de données.
 
@@ -173,4 +173,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/pa/company
 ```
 
-- Query params: `documentType`, `documentNumber`, `dv`
+- Paramètres de requête : `documentType`, `documentNumber`, `dv`

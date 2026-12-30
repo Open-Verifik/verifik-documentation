@@ -1,69 +1,71 @@
 ---
 id: app-registrations
-title: App Registrations
-description: Manage user registration sessions and onboarding flows
+title: "Registros de aplicativo"
+sidebar_label: "Cadastros de aplicativo"
+description: "Gerencie sessões de registro e fluxos de onboarding de usuários"
+slug: /resources/app-registrations/app-registrations
 ---
 
-### Overview
+### Visão geral
 
-App Registrations are individual user sessions within Verifik's system that allow people to go through the **onboarding and verification process** you've configured in your Project Flow. Think of them as the actual user journey through your new user registration system.
+Os registros de aplicativo (App Registrations) são sessões individuais de usuários no sistema da Verifik que permitem às pessoas passar pelo **processo de onboarding e verificação** configurado no seu fluxo de projeto. Pense neles como a jornada real do usuário pelo seu sistema de cadastro de novos usuários.
 
-### How App Registrations Work
+### Como funcionam os registros de aplicativo
 
-Every App Registration represents a single user's attempt to **create an account and verify their identity** using your configured Project Flow. When someone wants to **enroll in your system for the first time**, Verifik creates an App Registration to track their progress through the verification steps.
+Cada registro de aplicativo representa a tentativa de um único usuário de **criar uma conta e verificar sua identidade** usando o fluxo de projeto configurado. Quando alguém deseja **se cadastrar no seu sistema pela primeira vez**, a Verifik cria um registro de aplicativo para acompanhar o progresso nas etapas de verificação.
 
-Currently, App Registrations are designed for:
+Atualmente, os registros de aplicativo são destinados a:
 
-* **onboarding** - For new users to enroll and create accounts
+* **onboarding** - Para que novos usuários se cadastrem e criem contas
 
-### What App Registrations Track
+### O que os registros de aplicativo acompanham
 
-App Registrations are comprehensive tracking systems for new user verification processes:
+Os registros de aplicativo são sistemas abrangentes de acompanhamento dos processos de verificação de novos usuários:
 
-#### User Progress:
-* Registration form completion
-* Document verification status (ID, passport, license)
-* Biometric verification results (selfie + liveness)
-* Basic information collection progress
-* Custom forms and signatures
-* Criminal history verification outcomes
+#### Progresso do usuário:
+* Preenchimento do formulário de registro
+* Status da verificação de documentos (identidade, passaporte, carteira de motorista)
+* Resultados da verificação biométrica (selfie + prova de vida)
+* Progresso da coleta de informações básicas
+* Formulários personalizados e assinaturas
+* Resultados da verificação de antecedentes criminais
 
-#### Security Monitoring:
-* Red flags and security concerns
-* Failed validation attempts
-* Access control and attempt tracking
-* Fraud detection and prevention
+#### Monitoramento de segurança:
+* Sinais de alerta e preocupações de segurança
+* Tentativas de validação com falha
+* Controle de acesso e acompanhamento de tentativas
+* Detecção e prevenção de fraudes
 
-### API Endpoints
+### Endpoints da API
 
-#### Create an App Registration
+#### Criar um registro de aplicativo
 ```
 POST https://api.verifik.co/v2/app-registrations
 ```
 
-#### List All App Registrations
+#### Listar todos os registros de aplicativo
 ```
 GET https://api.verifik.co/v2/app-registrations
 ```
 
-#### Retrieve an App Registration
+#### Consultar um registro de aplicativo
 ```
 GET https://api.verifik.co/v2/app-registrations/{id}
 ```
 
-#### Sync App Registration Status
+#### Sincronizar o status de um registro de aplicativo
 ```
 PUT https://api.verifik.co/v2/app-registrations/{id}/sync
 ```
 
-#### Resend an App Registration Link
+#### Reenviar um link de registro de aplicativo
 ```
 POST https://api.verifik.co/v2/app-registrations/{id}/resend-link
 ```
 
-Use this to mint a fresh hosted SmartEnroll URL when a user left mid-flow. See [Resume an Incomplete Enrollment](/smartenroll/resume).
+Use esta chamada para gerar uma nova URL hospedada do SmartEnroll quando o usuário tiver saído no meio do fluxo. Veja [Retomar um cadastro incompleto](/verifik-pt/smartenroll/resume).
 
-### App Registration Object Structure
+### Estrutura do objeto de registro de aplicativo
 
 ```json
 {
@@ -99,9 +101,9 @@ Use this to mint a fresh hosted SmartEnroll URL when a user left mid-flow. See [
 }
 ```
 
-### Use Cases
+### Casos de uso
 
-- **User Onboarding**: Complete new user registration and verification
-- **Identity Verification**: Verify user identity through multiple methods
-- **Compliance**: Meet regulatory requirements for user verification
-- **Fraud Prevention**: Detect and prevent fraudulent registrations
+- **Onboarding de usuários**: registro e verificação completos de novos usuários
+- **Verificação de identidade**: verifique a identidade do usuário por vários métodos
+- **Conformidade**: atenda às exigências regulatórias de verificação de usuários
+- **Prevenção de fraudes**: detecte e previna registros fraudulentos

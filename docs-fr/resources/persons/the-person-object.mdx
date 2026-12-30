@@ -1,105 +1,106 @@
 ---
 id: the-person-object
-title: The Person Object
-description: The Person object represents individuals in the facial recognition system
+title: "L'objet Person"
+sidebar_label: "L'objet Personne"
+description: "L'objet Person représente les individus dans le système de reconnaissance faciale"
 slug: /resources/the-person-object
 ---
 
-### Overview
+### Présentation
 
-The Person object represents individuals in the facial recognition system. This object contains all the information needed to manage and track people within your Verifik projects.
+L'objet Person représente les individus dans le système de reconnaissance faciale. Il contient toutes les informations nécessaires pour gérer et suivre les personnes dans vos projets Verifik.
 
-### Attributes
+### Attributs
 
 #### `name`
 
-**Type:** String  
-**Required:** Required
+**Type :** String  
+**Requis :** Requis
 
-Name of the person that you are going to add to the DB.
+Nom de la personne à ajouter à la base de données.
 
 #### `gender`
 
-**Type:** String  
-**Required:** Required
+**Type :** String  
+**Requis :** Requis
 
-Gender of the person that you are going to add to the DB. Options: `M` (Male) or `F` (Female).
+Sexe de la personne à ajouter à la base de données. Options : `M` (masculin) ou `F` (féminin).
 
 #### `date_of_birth`
 
-**Type:** Object  
-**Required:** Required
+**Type :** Object  
+**Requis :** Requis
 
-Date of birth of the person that you are going to add to the DB.
+Date de naissance de la personne à ajouter à la base de données.
 
 #### `nationality`
 
-**Type:** String  
-**Required:** Required
+**Type :** String  
+**Requis :** Requis
 
-Nationality of the person that you are going to add to the DB.
+Nationalité de la personne à ajouter à la base de données.
 
 #### `images`
 
-**Type:** Array of String  
-**Required:** Required
+**Type :** tableau de String  
+**Requis :** Requis
 
-Base64-encoded images for facial recognition. Multiple images can be provided for better recognition accuracy.
+Images encodées en Base64 pour la reconnaissance faciale. Vous pouvez en fournir plusieurs pour améliorer la précision.
 
 #### `collections`
 
-**Type:** Array of string (reference id)  
-**Required:** Optional
+**Type :** tableau de string (identifiant de référence)  
+**Requis :** Facultatif
 
-Array of collection IDs related to this person. Collections help organize people into groups.
+Tableau des ID de collections associées à cette personne. Les collections aident à organiser les personnes en groupes.
 
 #### `notes`
 
-**Type:** String  
-**Required:** Optional
+**Type :** String  
+**Requis :** Facultatif
 
-Additional notes about the person.
+Notes supplémentaires sur la personne.
 
 #### `client`
 
-**Type:** string (reference id)  
-**Required:** Required
+**Type :** string (identifiant de référence)  
+**Requis :** Requis
 
-Reference to the client who owns this person record.
+Référence au client propriétaire de cette fiche de personne.
 
 #### `status`
 
-**Type:** String  
-**Required:** Optional
+**Type :** String  
+**Requis :** Facultatif
 
-Status of the person record. Can be:
+Statut de la fiche de personne. Valeurs possibles :
 
-* `active` - Person is active in the system
-* `inactive` - Person is inactive
-* `pending` - Person record is pending approval
+* `active` - La personne est active dans le système
+* `inactive` - La personne est inactive
+* `pending` - La fiche de la personne est en attente d'approbation
 
 #### `faceEncodings`
 
-**Type:** Array  
-**Required:** Optional
+**Type :** Array  
+**Requis :** Facultatif
 
-Computed face encodings for facial recognition (automatically generated).
+Encodages faciaux calculés pour la reconnaissance faciale (générés automatiquement).
 
 #### `createdAt`
 
-**Type:** Date  
-**Required:** Required
+**Type :** Date  
+**Requis :** Requis
 
-Timestamp when the person record was created.
+Horodatage de création de la fiche de personne.
 
 #### `updatedAt`
 
-**Type:** Date  
-**Required:** Required
+**Type :** Date  
+**Requis :** Requis
 
-Timestamp when the person record was last updated.
+Horodatage de la dernière mise à jour de la fiche de personne.
 
-### Example Object
+### Exemple d'objet
 
 ```json
 {
@@ -129,11 +130,11 @@ Timestamp when the person record was last updated.
 }
 ```
 
-### Related endpoints
+### Endpoints associés
 
-- [Create a Person](/resources/create-a-person)
-- [Create a Person with Liveness](/resources/create-a-person-with-liveness)
-- [List All Persons](/resources/list-all-persons)
-- [Retrieve a Person](/resources/retrieve-a-person)
-- [Update a Person](/resources/persons/update-a-person)
-- [Delete a Person](/resources/persons/delete-a-person)
+- [Créer une personne](/verifik-fr/resources/create-a-person)
+- [Créer une personne avec détection de vivacité](/verifik-fr/resources/create-a-person-with-liveness)
+- [Lister toutes les personnes](/verifik-fr/resources/list-all-persons)
+- [Récupérer une personne](/verifik-fr/resources/retrieve-a-person)
+- [Mettre à jour une personne](/verifik-fr/resources/persons/update-a-person)
+- [Supprimer une personne](/verifik-fr/resources/persons/delete-a-person)

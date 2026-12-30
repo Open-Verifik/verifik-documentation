@@ -1,8 +1,8 @@
 ---
 id: sub-teams-and-visibility
-title: Sub-Teams, Hierarchy & Visibility
-description: Isolate data by country or business unit using hierarchical Sub-Teams (parentTeam), secondary memberships (additionalTeams), monthly & per-endpoint budgets, Cost Center locking, and Team API Keys.
-slug: /team-and-access/sub-teams-and-visibility
+title: "Sous-équipes, hiérarchie et visibilité"
+sidebar_label: "Sous-équipes, hiérarchie et visibilité"
+description: "Isolez les données par pays ou unité opérationnelle grâce aux sous-équipes hiérarchiques (parentTeam), aux rattachements secondaires (additionalTeams), aux budgets mensuels et par endpoint, au verrouillage des centres de coûts et aux clés API d'équipe."
 keywords:
   - sub-teams
   - parentTeam
@@ -12,20 +12,21 @@ keywords:
   - monthlyBudget
   - featureBudgets
   - enforceCostCenter
+slug: /team-and-access/sub-teams-and-visibility
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Sub-Teams, Hierarchy & Scoped Visibility
+# Sous-équipes, hiérarchie et visibilité limitée
 
-Sub-Teams allow multi-country, multi-brand, or multi-department enterprises to operate under a single Verifik billing wallet while isolating sensitive PII records, enforcing monthly spend limits, locking Cost Centers (CECOs), and issuing scoped server-to-server API credentials.
+Les sous-équipes permettent aux entreprises présentes dans plusieurs pays, marques ou départements de travailler avec un seul portefeuille de facturation Verifik, tout en isolant les données personnelles sensibles, en appliquant des plafonds de dépenses mensuels, en verrouillant les centres de coûts (CECO) et en émettant des identifiants API serveur à serveur à portée limitée.
 
 ---
 
-## Sub-Team Model & `parentTeam` Hierarchy
+## Modèle de sous-équipe et hiérarchie `parentTeam`
 
-Every Sub-Team can optionally link to a **`parentTeam`**, enabling clean regional or departmental inheritance without duplicating workspaces:
+Chaque sous-équipe peut être rattachée à une **`parentTeam`**, ce qui permet un héritage régional ou départemental clair sans dupliquer les espaces de travail :
 
 ```text
 Workspace (Owner / Global Admin)
@@ -35,45 +36,45 @@ Workspace (Owner / Global Admin)
  └── Shared Risk Templates (visibility: "workspace" blueprints, no PII results)
 ```
 
-- **Cycle detection**: Creating or updating a team validates ancestry to reject direct self-references and transitive loops (`A -> B -> A`).
-- **Safe deletion (`DELETE /v2/teams/:id`)**:
-  - Direct child teams automatically reparent to the deleted team's `parentTeam` (`null` if it was a root team).
-  - References inside `Staff.additionalTeams` are automatically pulled and cleaned up.
-  - Pass `reassignToTeamId` in the query/body to migrate primary staff members and team-owned resources atomically.
+- **Détection de cycles** : la création ou la mise à jour d'une équipe valide son ascendance afin de rejeter les autoréférences directes et les boucles transitives (`A -> B -> A`).
+- **Suppression sécurisée (`DELETE /v2/teams/:id`)** :
+  - Les équipes enfants directes sont automatiquement rattachées à la `parentTeam` de l'équipe supprimée (`null` s'il s'agissait d'une équipe racine).
+  - Les références dans `Staff.additionalTeams` sont automatiquement retirées et nettoyées.
+  - Transmettez `reassignToTeamId` dans la requête ou le corps pour migrer de façon atomique les membres principaux du personnel et les ressources détenues par l'équipe.
 
 ---
 
-## Primary (`team`) vs. Secondary (`additionalTeams`) Memberships
+## Rattachement principal (`team`) et secondaire (`additionalTeams`)
 
-Verifik separates a staff member's **primary team** from any **secondary memberships**:
+Verifik distingue l'**équipe principale** d'un membre du personnel de ses éventuels **rattachements secondaires** :
 
-- **`team`** *(primary Sub-Team)*: Single anchor team used to attribute newly created reports, batches, projects, and lookups when a staff member runs actions in the portal.
-- **`additionalTeams`** *(secondary array, up to 20 team IDs)*: Grants cross-unit read access (and subtree management rights for a `team_manager`) without creating duplicate staff accounts.
+- **`team`** *(sous-équipe principale)* : équipe de rattachement unique à laquelle sont attribués les rapports, lots, projets et consultations créés lorsqu'un membre du personnel effectue des actions dans le portail.
+- **`additionalTeams`** *(tableau secondaire, jusqu'à 20 identifiants d'équipe)* : accorde un accès en lecture entre unités (et des droits de gestion de la sous-arborescence pour un `team_manager`) sans créer de comptes de personnel en double.
 
-For any staff member, the effective visible Sub-Team set (`teamIds`) is the union:
+Pour tout membre du personnel, l'ensemble effectif des sous-équipes visibles (`teamIds`) est l'union :
 
 `primary team` ∪ `additionalTeams` ∪ `all recursive parentTeam descendants`
 
-:::warning Anti-escalation & write boundaries
-`additionalTeams` grants read and management visibility (depending on role), while `POST`/`PUT` resource creation still anchors to teams inside the actor's allowed scope. Assigning a team outside the caller's managed scope returns `403 team_out_of_scope`.
+:::warning Protection contre l'élévation de privilèges et limites d'écriture
+`additionalTeams` accorde une visibilité en lecture et en gestion (selon le rôle), tandis que la création de ressources via `POST`/`PUT` reste rattachée aux équipes comprises dans la portée autorisée de l'acteur. Attribuer une équipe hors de la portée gérée par l'appelant renvoie `403 team_out_of_scope`.
 :::
 
 ---
 
-## Monthly Budgets, Per-Endpoint Caps & Boosts
+## Budgets mensuels, plafonds par endpoint et augmentations
 
-Each Sub-Team tracks live credit consumption across UTC billing months and enforces limits before upstream verification providers are invoked:
+Chaque sous-équipe suit sa consommation de crédits en direct par mois de facturation UTC et applique les limites avant l'appel des fournisseurs de vérification en amont :
 
-| Field | Purpose | Behavior |
+| Champ | Objectif | Comportement |
 | --- | --- | --- |
-| `status` | `"active"` or `"paused"` | Paused teams immediately return `403 team_paused` |
-| `monthlyBudget` | Workspace credit cap (USD) or `null` for unlimited | Evaluated before execution on API lookups and metered SmartReports |
-| `budgetEnforcement` | `"hard"` (default) or `"soft"` | `"hard"` blocks at `>= 100%` with `403 team_budget_exceeded`; `"soft"` allows execution while emitting warning metadata/alerts |
-| `featureBudgets` | Array of `{ endpointPrefix, monthlyLimit }` caps | Caps expensive sources individually (for example `/v2/co/runt/vehiculo`), throwing `403 team_feature_budget_exceeded` |
+| `status` | `"active"` or `"paused"` | Les équipes suspendues renvoient immédiatement `403 team_paused` |
+| `monthlyBudget` | Plafond de crédits de l'espace de travail (USD) ou `null` pour illimité | Évalué avant l'exécution des consultations API et des SmartReports mesurés |
+| `budgetEnforcement` | `"hard"` (par défaut) ou `"soft"` | `"hard"` bloque à `>= 100%` avec `403 team_budget_exceeded` ; `"soft"` autorise l'exécution tout en émettant des métadonnées et alertes d'avertissement |
+| `featureBudgets` | Tableau de plafonds `{ endpointPrefix, monthlyLimit }` | Plafonne individuellement les sources coûteuses (par exemple `/v2/co/runt/vehiculo`) et renvoie `403 team_feature_budget_exceeded` |
 
-### Temporary & Recurring Budget Boosts (`POST /v2/teams/:id/boost`)
+### Augmentations de budget temporaires et récurrentes (`POST /v2/teams/:id/boost`)
 
-When a regional team hits its monthly cap mid-campaign, a `team_manager` (within their subtree) or global admin can top up capacity without editing the base team policy:
+Lorsqu'une équipe régionale atteint son plafond mensuel en pleine campagne, un `team_manager` (dans sa sous-arborescence) ou un administrateur global peut augmenter la capacité sans modifier la politique de base de l'équipe :
 
 ```bash
 curl -X POST https://api.verifik.co/v2/teams/<TEAM_ID>/boost \
@@ -88,21 +89,21 @@ curl -X POST https://api.verifik.co/v2/teams/<TEAM_ID>/boost \
 
 ---
 
-## Cost Center (CECO) Locking & Resolution Order
+## Verrouillage des centres de coûts (CECO) et ordre de résolution
 
-Sub-Teams bind directly to Verifik Cost Centers (`POST /v2/cost-centers`) so every verification call and SmartReport run carries accurate accounting attribution:
+Les sous-équipes sont directement liées aux centres de coûts Verifik (`POST /v2/cost-centers`), de sorte que chaque appel de vérification et chaque exécution de SmartReport porte une imputation comptable exacte :
 
-- **`defaultCostCenter`**: Automatically stamped whenever a caller in that Sub-Team (Staff or Team API key) omits the `x-cost-center` header.
-- **`allowedCostCenters`**: Whitelist of Cost Center IDs permitted for the team.
-- **`enforceCostCenter`**: When `true`, any request specifying an `x-cost-center` outside `[defaultCostCenter, ...allowedCostCenters]` is rejected **before** upstream execution or billing with `400 cost_center_not_allowed_for_team`.
+- **`defaultCostCenter`** : appliqué automatiquement lorsqu'un appelant de cette sous-équipe (personnel ou clé API d'équipe) omet l'en-tête `x-cost-center`.
+- **`allowedCostCenters`** : liste des identifiants de centres de coûts autorisés pour l'équipe.
+- **`enforceCostCenter`** : lorsque la valeur est `true`, toute requête indiquant un `x-cost-center` hors de `[defaultCostCenter, ...allowedCostCenters]` est rejetée **avant** l'exécution en amont ou la facturation avec `400 cost_center_not_allowed_for_team`.
 
 ---
 
-## Team-Scoped Visibility (`teamScopedVisibility`) & Shared Blueprints
+## Visibilité par équipe (`teamScopedVisibility`) et modèles partagés
 
-By default on legacy accounts, all workspace staff with module read permission see workspace-wide records. To enforce strict Sub-Team isolation, set `staffAccessPolicy.teamScopedVisibility: true` via `PUT /v2/client-settings` (or **Team & Access → Access Policy**).
+Par défaut, sur les anciens comptes, tout le personnel disposant de l'autorisation de lecture d'un module voit les enregistrements de l'ensemble de l'espace de travail. Pour imposer une isolation stricte des sous-équipes, définissez `staffAccessPolicy.teamScopedVisibility: true` via `PUT /v2/client-settings` (ou **Team & Access → Access Policy**).
 
-When enabled, callers lacking `team.readAll` are scoped by their effective `teamIds` across these **11 resource collections**:
+Une fois l'option activée, les appelants sans `team.readAll` sont limités à leurs `teamIds` effectifs sur ces **11 collections de ressources** :
 
 1. `SmartReport`
 2. `SmartBatch`
@@ -113,22 +114,22 @@ When enabled, callers lacking `team.readAll` are scoped by their effective `team
 7. `AppRegistration`
 8. `DocumentValidation`
 9. `BiometricValidation`
-10. `APIRequest` (lookup & usage history)
+10. `APIRequest` (historique des consultations et de la consommation)
 11. `StaffAuditLog`
 
-### Shared Configuration Blueprints (`visibility: "workspace"`)
+### Modèles de configuration partagés (`visibility: "workspace"`)
 
-For teams with centralized designers (like a `report_builder`) creating reusable templates that every country team executes independently:
+Pour les équipes disposant de concepteurs centralisés (comme un `report_builder`) qui créent des modèles réutilisables exécutés indépendamment par chaque équipe pays :
 
-- `SmartReportTemplate`, `BatchConfiguration`, `Project`, and `ProjectFlow` support **`visibility: "workspace"`**.
-- Staff in any Sub-Team can **read** and execute those shared blueprints, while the resulting **runs, PDFs, and applicant PII (`SmartReport`, `SmartBatch`, `AppRegistration`) remain strictly locked** inside the executing team.
-- Bulk-assign existing legacy assets or toggle shared blueprint visibility with `POST /v2/teams/:id/assign`.
+- `SmartReportTemplate`, `BatchConfiguration`, `Project` et `ProjectFlow` prennent en charge **`visibility: "workspace"`**.
+- Le personnel de toute sous-équipe peut **lire** et exécuter ces modèles partagés, tandis que les **exécutions, PDF et données personnelles des demandeurs (`SmartReport`, `SmartBatch`, `AppRegistration`) restent strictement cloisonnés** au sein de l'équipe qui les exécute.
+- Attribuez en masse des ressources existantes ou activez/désactivez la visibilité des modèles partagés avec `POST /v2/teams/:id/assign`.
 
 ---
 
-## Team-Scoped API Keys (`POST /v2/teams/:id/api-keys`)
+## Clés API d'équipe (`POST /v2/teams/:id/api-keys`)
 
-Instead of distributing an unscoped workspace token across country microservices, mint a dedicated Sub-Team API Key (`{ clientId, teamId }`).
+Au lieu de distribuer un jeton d'espace de travail sans portée définie à tous les microservices des pays, créez une clé API de sous-équipe dédiée (`{ clientId, teamId }`).
 
 <Tabs groupId="http-js">
 <TabItem value="curl" label="cURL" default>
@@ -182,9 +183,9 @@ const payload = await res.json();
 </TabItem>
 </Tabs>
 
-When **`staffAccessPolicy.requireTeamApiKeys: true`** is enabled in workspace settings, plain client API keys lacking a `teamId` claim are rejected from API execution endpoints with `403 team_api_key_required`.
+Lorsque **`staffAccessPolicy.requireTeamApiKeys: true`** est activé dans les paramètres de l'espace de travail, les clés API client simples sans claim `teamId` sont rejetées par les endpoints d'exécution d'API avec `403 team_api_key_required`.
 
-:::tip Next in this section
-- Ready to roll this out across countries? Read [Multi-Country Enterprise Setup Guide](/team-and-access/multi-country-setup-guide).
-- Need exact matrix codes, error payloads, or MCP tool names? See [API, Full Matrix & MCP Reference](/team-and-access/api-and-permissions-reference).
+:::tip Suite de cette section
+- Prêt à déployer dans plusieurs pays ? Lisez le [guide de configuration d'entreprise multi-pays](/verifik-fr/team-and-access/multi-country-setup-guide).
+- Besoin des codes exacts de la matrice, des payloads d'erreur ou des noms d'outils MCP ? Consultez [API, matrice complète et référence MCP](/verifik-fr/team-and-access/api-and-permissions-reference).
 :::

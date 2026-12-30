@@ -1,7 +1,8 @@
 ---
 id: list-all-app-registrations
-title: List App Registrations
-description: Retrieve all app registrations with optional filtering and pagination
+title: "Lister les inscriptions d'application"
+sidebar_label: "Lister les inscriptions d'application"
+description: "Récupérez toutes les inscriptions d'application, avec filtrage et pagination facultatifs"
 hide_table_of_contents: true
 keywords:
   - v2/app-registrations
@@ -16,18 +17,19 @@ keywords:
   - GET /v2/app-registrations
   - app-registrations
   - /app-registrations
+slug: /resources/app-registrations/list-all-app-registrations
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List App Registrations
+# Lister les inscriptions d'application
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/app-registrations"
-	title="List App Registrations"
-	summary="Retrieve a paginated list of all app registrations associated with the authenticated user. You can filter by status, project, and other criteria."
+	title="Lister les inscriptions d'application"
+	summary="Récupérez une liste paginée de toutes les inscriptions d'application associées à l'utilisateur authentifié. Vous pouvez filtrer par statut, projet et autres critères."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -47,7 +49,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "page",
 			"type": "integer",
 			"required": false,
-			"description": "Page number (default: 1)",
+			"description": "Numéro de page (par défaut : 1)",
 			"default": 1,
 			"example": "1"
 		},
@@ -55,7 +57,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "limit",
 			"type": "integer",
 			"required": false,
-			"description": "Number of items per page (default: 10, max: 100)",
+			"description": "Nombre d'éléments par page (par défaut : 10, max : 100)",
 			"default": 10,
 			"example": "10"
 		},
@@ -63,31 +65,31 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "wherestatus",
 			"type": "string",
 			"required": false,
-			"description": "Filter by status (STARTED, ONGOING, COMPLETED, COMPLETED_WITHOUT_KYC, FAILED, NEEDS_MANUAL_VERIFICATION, EXPIRED)"
+			"description": "Filtrer par statut (STARTED, ONGOING, COMPLETED, COMPLETED_WITHOUT_KYC, FAILED, NEEDS_MANUAL_VERIFICATION, EXPIRED)"
 		},
 		{
 			"name": "whereproject",
 			"type": "string",
 			"required": false,
-			"description": "Filter by project ID"
+			"description": "Filtrer par ID de projet"
 		},
 		{
 			"name": "whereprojectFlow",
 			"type": "string",
 			"required": false,
-			"description": "Filter by project flow ID"
+			"description": "Filtrer par ID de flux de projet"
 		},
 		{
 			"name": "instatus",
 			"type": "array",
 			"required": false,
-			"description": "Filter by multiple statuses ([\"ONGOING\", \"COMPLETED\"])"
+			"description": "Filtrer par plusieurs statuts ([\"ONGOING\", \"COMPLETED\"])"
 		},
 		{
 			"name": "populates[]",
 			"type": "array",
 			"required": false,
-			"description": "Populate related objects. Available: project, projectFlow, emailValidation, phoneValidation, biometricValidation, documentValidation, informationValidation, person"
+			"description": "Inclut les objets associés. Disponibles : project, projectFlow, emailValidation, phoneValidation, biometricValidation, documentValidation, informationValidation, person"
 		}
 	]}
 	sampleQuery={{"page":1,"limit":10,"where_status":"ONGOING"}}
@@ -140,13 +142,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-### Notes
+### Remarques
 
--   **Pagination**: Use `page` and `limit` parameters to navigate through results. Default limit is 10 items per page, maximum is 100.
--   **Filtering**: Combine multiple query parameters to filter results. Example: `?where_status=ONGOING&where_project=507f1f77bcf86cd799439011`
--   **Multiple Statuses**: Use `in_status` as an array to filter by multiple statuses: `?in_status[]=ONGOING&in_status[]=COMPLETED`
--   **Response Metadata**: The response includes `total` (total count), `limit`, `page`, and `pages` for pagination control.
--   **Populates**: Use `populates[]` to include related objects in the response, reducing the need for additional API calls.
+-   **Pagination** : utilisez les paramètres `page` et `limit` pour parcourir les résultats. La limite par défaut est de 10 éléments par page, avec un maximum de 100.
+-   **Filtrage** : combinez plusieurs paramètres de requête pour filtrer les résultats. Exemple : `?where_status=ONGOING&where_project=507f1f77bcf86cd799439011`
+-   **Plusieurs statuts** : utilisez `in_status` sous forme de tableau pour filtrer par plusieurs statuts : `?in_status[]=ONGOING&in_status[]=COMPLETED`
+-   **Métadonnées de la réponse** : la réponse inclut `total` (nombre total), `limit`, `page` et `pages` pour gérer la pagination.
+-   **Populates** : utilisez `populates[]` pour inclure les objets associés dans la réponse et limiter les appels d'API supplémentaires.
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -157,6 +159,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/app-registrations
 ```
 
-- Query params: `page`, `limit`, `wherestatus`, `whereproject`, `whereprojectFlow`, `instatus`, `populates[]`
+- Paramètres de requête : `page`, `limit`, `wherestatus`, `whereproject`, `whereprojectFlow`, `instatus`, `populates[]`
 
 </details>

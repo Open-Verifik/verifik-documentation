@@ -155,10 +155,10 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 | 场景 | 参数 | 结果 |
 | :--- | :--- | :--- |
 | 数据源有记录 | `documentType: "CCEC"`, `documentNumber: "1700000019"` | 含省、县、堂区和投票组的 200。 |
-| 缺少必填值 | Omit `documentType` | 409 MissingParameter。 |
+| 缺少必填值 | 省略 `documentType` | 409 MissingParameter。 |
 | 未知的值 | `documentNumber: "1700000092"` | 名册没有记录时为 404 NotFound。 |
 
-401 when the bearer token is missing or rejected.
+缺少 Bearer 令牌或令牌被拒绝时返回 401。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
@@ -169,6 +169,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/ec/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 查询参数：`documentType`、`documentNumber`
 
 </details>

@@ -151,7 +151,7 @@ Composez le modèle de rapport structuré pour une seule ligne (`rowIndex`) d'un
 
 Si la `BatchConfiguration` du lot ne correspond pas à un compositeur intégré, ce point de terminaison renvoie `409 Conflict` (`no_report_composer_for_configuration`). Pour des modèles de rapport personnalisés quelconques, utilisez plutôt `POST /v2/smart-reports/run`, `GET /v2/smart-reports/{id}/html` ou `/generate`. La lecture de ce point de terminaison ne consomme pas de crédits.
 
-### Notes
+### Remarques
 
 - Ce point de terminaison sert uniquement les rapports de ligne composés intégrés (`colombia_vehicle`). Toute autre configuration renvoie `409 Conflict` (`no_report_composer_for_configuration`).
 - Pour les modèles personnalisés, le rendu HTML thématisé ou les dossiers PDF sur n'importe quelle configuration, utilisez `POST /v2/smart-reports/run`, `GET /v2/smart-reports/{id}/html` ou `/generate` (voir [Exécuter un Smart Report](/verifik-fr/smart-reports/run-a-smart-report)).
@@ -174,5 +174,5 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/smart-batches/{id}/rows/{rowIndex}/report
 ```
 
-- Path params: `id`, `rowIndex`
-- Query params: `score`, `scoreProfile`
+- Paramètres de chemin : `id`, `rowIndex`
+- Paramètres de requête : `score`, `scoreProfile`

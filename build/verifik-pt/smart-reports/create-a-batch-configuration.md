@@ -39,7 +39,7 @@ Também acessível pelo proxy do Smart-Agent em https://ai.verifik.co/v2/batch-c
 ```json
 {
   "name": "Colombia KYC Workflow",
-  "description": "Validate citizen ID and run background checks",
+  "description": "Valide o documento de identidade e consulte antecedentes",
   "country": "CO",
   "inputFormat": "csv",
   "outputFormat": "csv",
@@ -189,4 +189,4 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/batch-configurations
 ```
 
-- Body params: `name`, `country`, `steps`, `description`, `executor`, `inputFormat`, `outputFormat`, `mergeStrategy`, `notification`, `scheduleExpression`, `preferredReportTemplate`, `visitaFlow`, `isActive`
+- Parâmetros do corpo: `name`, `country`, `steps`, `description`, `executor`, `inputFormat`, `outputFormat`, `mergeStrategy`, `notification`, `scheduleExpression`, `preferredReportTemplate`, `visitaFlow`, `isActive`

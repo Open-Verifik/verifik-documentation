@@ -1,138 +1,78 @@
 ---
 id: search-active-user
-title: 'Face Search 1:N (Active User)'
-description: '1:N search variant without liveness, for active sessions'
+title: "人脸搜索 1:N（活跃用户）"
+sidebar_label: "人脸检索 1:N（活跃用户）"
+description: "面向活跃会话的无活体检测 1:N 搜索"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/search-active-user
-  - /v2/face-recognition/search-active-user
-  - v2 face-recognition search-active-user
-  - api/face-recognition/search-active-user
-  - /api/face-recognition/search-active-user
-  - api face-recognition search-active-user
-  - api.verifik.co/v2/face-recognition/search-active-user
-  - 'https://api.verifik.co/v2/face-recognition/search-active-user'
-  - GET v2/face-recognition/search-active-user
-  - GET /v2/face-recognition/search-active-user
-  - face-recognition/search-active-user
-  - /face-recognition/search-active-user
+  - POST /v2/face-recognition/search-active-user
+slug: /biometrics/search-active-user
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Face Search 1:N (Active User)
+# 人脸搜索 1:N（活跃用户）
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/search-active-user"
-	title="Face Search 1:N (Active User)"
-	summary="Performs 1:N search using a single probe image without liveness. Intended for active-user verification flows."
+	title="人脸搜索 1:N（活跃用户）"
+	summary="使用单张探测图像进行快速 1:N 人脸识别，不含活体检测，专为可信的活跃用户会话和重复身份验证流程设计。"
+	badges={[
+		{ label: "活跃会话快速 1:N 搜索", tone: "info" },
+		{ label: "无活体检测开销", tone: "neutral" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "请求体编码。" },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "您的 Verifik JWT Bearer 令牌。" },
 	]}
 	bodyParams={[
-		{
-			"name": "image",
-			"type": "string",
-			"required": true,
-			"description": "Base64 image string.",
-			"example": "<base64>"
-		},
-		{
-			"name": "collectionid",
-			"type": "string",
-			"required": false,
-			"description": "Restrict search to this collection."
-		},
-		{
-			"name": "os",
-			"type": "string",
-			"required": true,
-			"description": "ANDROID, IOS, or DESKTOP.",
-			"example": "DESKTOP"
-		},
-		{
-			"name": "minscore",
-			"type": "number",
-			"required": true,
-			"description": "Match threshold (0.5–1.0)."
-		},
-		{
-			"name": "searchmode",
-			"type": "string",
-			"required": true,
-			"description": "One of FAST or ACCURATE."
-		}
+		{ name: "image", type: "string", required: true, example: "<base64>", description: "Base64 人脸图像字符串。" },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "采集来源（`ANDROID`、`IOS` 或 `DESKTOP`）。" },
+		{ name: "min_score", type: "number", required: true, example: 0.7, description: "匹配阈值（`0.5`–`1.0`）。" },
+		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "搜索引擎模式（`FAST` 或 `ACCURATE`）。" },
+		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "用于限定搜索范围的可选集合 UUID `code`。" },
 	]}
 	sampleBody={{
-		"image": "<base64>",
-		"collection_id": "<collection_id>",
-		"os": "DESKTOP",
-		"min_score": 0.7,
-		"search_mode": "FAST"
+		image: "<base64>",
+		collection_id: "<collection_uuid_code>",
+		os: "DESKTOP",
+		min_score: 0.7,
+		search_mode: "FAST",
 	}}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"id": "SAU01",
-				"data": [
-					{
-						"id": "person_id",
-						"score": 0.93
-					}
-				],
-				"signature": {
-					"message": "Certified by Verifik.co",
-					"dateTime": "January 16, 2024 3:44 PM"
-				}
-			}
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "高于 min_score 的活跃用户匹配结果（按排名）。",
+			body: {
+				id: "SAU01",
+				data: [{ id: "person_id", score: 0.93 }],
+				signature: { message: "Certified by Verifik.co", dateTime: "January 16, 2024 3:44 PM" },
+			},
 		},
-		{
-			"status": 409,
-			"id": "409-1",
-			"label": "409",
-			"body": {
-				"message": "\"os\" is required",
-				"code": "MissingParameter"
-			}
-		}
+		{ status: 409, id: "409", label: "409 MissingParameter", body: { message: '"os" is required', code: "MissingParameter" } },
 	]}
 />
 
-### Image requirements
+## 说明
 
-Recall depends on the quality of the probe image: a face that is small, cropped, heavily rotated or occluded will match poorly even against a good enrolment.
-
-See [Face Image Requirements](/biometrics/face-image-requirements) for the capture rules and threshold reference shared by the search, liveness and comparison endpoints.
-
-### Notes
-
-- No liveness is performed; use when you already trust the capture context.
+- 不执行活体检测；请在您已信任采集环境时使用。
+- 请参阅[人脸图像要求](/verifik-zh/biometrics/face-image-requirements)。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 POST https://api.verifik.co/v2/face-recognition/search-active-user
 ```
 
-- Body params: `image`, `collectionid`, `os`, `minscore`, `searchmode`
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必填请求体：`image`、`os`、`min_score`、`search_mode`。可选：`collection_id`。
 
 </details>

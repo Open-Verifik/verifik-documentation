@@ -130,7 +130,7 @@ Les codes de province sont **1 à 13**. Les codes invalides (par ex. `14`) sont 
 
 Les règles de format s'alignent sur le validateur [cedula-panama](https://github.com/merlos/cedula-panama) (MIT).
 
-### Notes
+### Remarques
 
 - Voir **[Formats acceptés pour `documentNumber`](#formats-acceptés-pour-documentnumber)** pour tous les motifs de cédula pris en charge et le comportement de normalisation.
 
@@ -173,4 +173,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/pa/cedula
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

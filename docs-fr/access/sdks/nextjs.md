@@ -1,11 +1,12 @@
 ---
 id: nextjs
-title: Next.js SDK (@verifik/access-nextjs)
+title: "SDK Next.js (@verifik/access-nextjs)"
+sidebar_label: "SDK Next.js (@verifik/access-nextjs)"
 description: Gestionnaires BFF Next.js App Router axés sécurité, Edge Middleware, getServerSession, requireStepUp, cookies HttpOnly AES-GCM __Host- et protection CSRF/open-redirect
 slug: /access/sdks/nextjs
 ---
 
-# Next.js SDK (`@verifik/access-nextjs`)
+# SDK Next.js (`@verifik/access-nextjs`)
 
 `@verifik/access-nextjs` implémente une architecture **Backend-for-Frontend (BFF)** axée sur la sécurité avec les primitives Web Standard `Request` / `Response` et des cookies sans état chiffrés Web Crypto **AES-GCM** (`A256GCM`) — fonctionnant à l'identique dans **Next.js 14+/15+ Route Handlers** et **Edge Middleware**.
 
@@ -51,7 +52,7 @@ export const { GET, POST } = createVerifikAuthHandlers({
 
 ---
 
-## 2. Edge Middleware (`middleware.ts`)
+## 2. Middleware Edge (`middleware.ts`)
 
 `createVerifikMiddleware(config)` impose l'authentification et le Step-Up optionnel lié à l'action à la périphérie (Edge), transmet `x-verifik-user-sub` sur les requêtes autorisées et rafraîchit automatiquement les sessions expirées lorsque `autoRefresh: true` :
 

@@ -1,35 +1,35 @@
 ---
 id: smartcheck-terms-and-conditions-of-use
-title: SmartCheck利用規約
-description: SmartCheckの利用規約
+title: "SmartCheck利用規約"
+description: "Terms and conditions for SmartCheck usage"
 slug: /smartcheck-terms-and-conditions-of-use
 ---
 
-# SmartCheck利用規約
+# SmartCheck Terms and Conditions of Use
 
 ## **Terms and Conditions of Use**
 
-**Last updated: May 1, 2024**
+**最終更新日: 2024 年 5 月 1 日**
 
-### **General Terms**
+### **一般条項**
 
 By accessing and using the services of VERIFIK APP (hereinafter, "Platform"), the User confirms that they agree to and are subject to the terms and conditions of use (hereinafter, "Terms and Conditions" or "Agreement") described below, thereby constituting a legal bond between the User and VERIFIK. These Terms and Conditions apply to the entire Platform and constitute the terms of use and privacy for all services currently provided and those added in the future by VERIFIK LLC (hereinafter, "VERIFIK"). The services that VERIFIK makes available to the User through the Platform are subject to these Terms and Conditions. A User who does not agree with the Terms and Conditions will not be able to use the Platform's Services. This Agreement does not create any partnership, mandate, franchise, or employment relationship between VERIFIK and the User. For the purposes of these Terms and Conditions, the User will be the natural person who registers to use the Platform's Services.
 
 **User Capacity** The User who accepts these Terms and Conditions must be legally capable of entering into a contract as permitted by their autonomy of will and the laws applicable to them. VERIFIK understands that the User who accepts these Terms and Conditions is aware of whether or not they are capable of entering into contracts. Those considered absolutely or relatively or partially incapable must have authorization from their legal representatives to enter into this Agreement, and the latter will be considered responsible for any conduct of their proxies. The User who wishes to use the Platform must meet the age of majority required according to the applicable law of their country of residence and the country, state, or city in which they are located when using the Platform (hereinafter "Applicable Law"). If residing in a jurisdiction that restricts the use of the Platform due to age or restricts the ability to enter into contracts such as this Agreement due to age, the User must respect these age limits and refrain from using the Platform.
 
-### **License**
+### **ライセンス**
 
 VERIFIK grants a revocable, non-exclusive, temporary, non-transferable, and limited license to download, install, and use the Platform under the terms of this Agreement; therefore, under no circumstances does the User acquire ownership of the Platform.
 
-### **Registration**
+### **登録**
 
 To use the Services, the User must open an account (hereinafter, "Account") on the Platform and provide the requested information in the forms enabled to register the Account. At the time of registration, the Platform will ask the User to enter the email address they wish to use to access it, as well as their name and phone number. Once the data is entered, VERIFIK will send the User an email and a text/WhatsApp message to confirm the Account. After confirming the validation code, the Account will be activated, and the User can begin to enjoy the Services available on the Platform. The Account corresponds to the credentials the User has to access the Platform, and only one Account will be enabled for each User. Users can access the Services when they have an active Account. The User can access the Account from any tablet, cell phone, computer, or any other device with an Android or iOS operating system that allows an internet connection. VERIFIK understands that any information provided by the User is done so under oath and, therefore, exempts VERIFIK from possessing false information about any User. In any case, VERIFIK reserves the right to contact the User at any time to verify their information or any other data they have provided to VERIFIK by any means. The User is fully responsible for all activity that occurs in the Account, including any actions taken by people to whom the User has granted access to the Account. VERIFIK reserves the right to suspend or block the current or future use of the Platform and/or delete the Account if it suspects that the User has provided false, inaccurate, outdated, or incomplete information (or that has become false, inaccurate, outdated, or incomplete). In any case, VERIFIK reserves the right to suspend, block, or delete an active Account without being obligated to communicate or explain the reasons for its decision and without this generating any right to compensation or indemnification in favor of the User.
 
-### **Account Security**
+### **アカウントのセキュリティ**
 
 It is the User's responsibility to ensure that their registration email and Account password, as well as other information for accessing the Platform, are kept in a secure place and not disclosed to third parties. Additionally, the User agrees to keep their Account information secure so that the Service remains inaccessible to third parties or unauthorized persons. If the User shares or misuses this access information to the Service, the User releases VERIFIK from any responsibility that may arise from this situation. Likewise, VERIFIK will not be responsible for the loss of information due to force majeure, unforeseen circumstances, or actions of a third party.
 
-### **Services**
+### **サービス**
 
 VERIFIK is a company focused on providing services to businesses (B2B) or individuals (B2C) through its Platform. The Platform consists of cloud software that allows Users to verify personal data and other public information by querying information from public and private sources. VERIFIK offers its Services through different subscription plans ("Plans") obtained through the Platform as indicated in the "Plans" section of these Terms and Conditions. VERIFIK provides the following Services for Users to acquire through the Plans:
 
@@ -38,7 +38,7 @@ VERIFIK is a company focused on providing services to businesses (B2B) or indivi
 
 Each of the Services described in this section will be measured in volume of queries or report generation (hereinafter, "Transactions"). Therefore, one (1) Transaction means the use of one (1) operation corresponding to the Services. Each operation of the Service will be counted as an independent transaction. VERIFIK reserves the right to modify, change, add, or remove the Services offered at any time. Changes to the Services will be communicated by the means and at the times that VERIFIK deems appropriate.
 
-### **Plans**
+### **プラン**
 
 VERIFIK provides Users with different service plans (hereinafter, "Plan"), which will allow the consumption of credits (hereinafter "Credits") within a monthly or annual Plan. The Credits will have variable costs depending on the product they constitute. The cost derived from the use of the Platform will depend on the type of Plan chosen by the User. The Services expressly mentioned in each Plan will be understood to be included in the value of the Plan. In the event that the User consumes all the Credits of their Plan, the price of additional Transactions will be subject to the conditions of the acquired Plan. The Plans will be valid for the time established in the specifications of each Plan. The User acknowledges that unused Credits will expire upon the expiration of their Plan. The Plans will automatically renew on the anniversary month. VERIFIK reserves the right to modify, change, add, or remove the value of the Plans offered at any time. Changes to the Plans will be communicated by the means and at the times that VERIFIK deems appropriate. VERIFIK commits to ensuring that such changes do not affect the current validity or period. The User must select the type of Plan they wish to acquire and that best suits the Services they seek to obtain. In any case, VERIFIK will not be responsible for errors made by the User when choosing their Plan.
 
@@ -54,7 +54,7 @@ Each User is responsible for maintaining available funds for the Plan charge so 
 
 The User affirms under penalty of perjury that their income is not related to illicit activities, including activities and operations related to money laundering, terrorist financing, corruption, transnational bribery, or any other illicit conduct established in Applicable Law. In any case, VERIFIK may, at any time, require the User to provide documentation so that VERIFIK can comply with the relevant policies and measures related to: (i) AML/CTF, (ii) Know Your Customer ("KYC"), (iii) Due Diligence, and (iv) Personal Data Protection.
 
-### **Cancellation Policy**
+### **キャンセルポリシー**
 
 In the event of termination of the Services by the User, they will be subject to the cancellation, refund, and return policies of Google Play and Apple Pay. If there are any withholdings or costs related to the refund transaction, these must be borne by the User.
 
@@ -98,7 +98,7 @@ The User declares that they will comply with the following general duties:
 * Will comply with all Applicable Law of their country of residence and the country, state, or city in which they are located when using the Platform.
 * Will comply with all responsibilities, duties, and obligations of these Terms and Conditions.
 
-### **Intellectual Property**
+### **知的財産**
 
 The Platform and all its content, features, and functionality (including, but not limited to, all information, software, text, displays, images, video, and audio, and the design, selection, and arrangement thereof) are the property of VERIFIK, its licensors, or other providers of such material and are protected by United States and international copyright, trademark, patent, trade secret, and other intellectual property or proprietary rights laws. The User acknowledges that neither these Terms and Conditions nor access to the Platform grants rights or title to intellectual property rights, and therefore the User agrees that they are not authorized, under any circumstances, to reproduce, transfer, sell, rent, or lend VERIFIK's intellectual property and commits not to partially or fully transfer its use in any way, nor disclose, publish, or make it available to others without prior express written permission from VERIFIK.
 
@@ -121,13 +121,13 @@ VERIFIK reserves the right to immediately terminate the Service and the use of t
 
 VERIFIK uses cookies to enhance the performance and functionality of the Platform, but they are not essential for its use. However, certain functions may not be available without these cookies. The User can configure the Platform to disable the use of cookies, but disabling cookies may limit their experience and access to the full functionality of the Platform. The use of cookies does not contain or affect personal data and does not pose a virus threat.
 
-### **Third-Party Links**
+### **第三者のリンク**
 
 The Platform may contain links to other websites that VERIFIK does not operate or control. In this regard, the User acknowledges that it is their responsibility to carefully read the terms and conditions of such websites, as well as their privacy policies and other documents governing their contractual relationship. VERIFIK has no influence over the conditions of such third parties and is not responsible for the conditions of those platforms.
 
 VERIFIK is not responsible for the content, accuracy, or opinions expressed on such websites; therefore, these websites are not investigated, monitored, or verified by VERIFIK. When the User uses a link to navigate from the Platform to another website, these Terms and Conditions no longer apply. Browsing and interacting on any other website, including those with links on the Platform, are subject to the own rules and policies of that website. Such third parties may use their own cookies or other methods to collect information about the User.
 
-### **Third-Party Services**
+### **第三者のサービス**
 
 VERIFIK may display, include, or make available third-party content (including data, information, applications, and other product services) or provide links to third-party websites or services ("Third-Party Services").
 
@@ -143,17 +143,17 @@ In no event will VERIFIK or its providers be liable for direct or indirect damag
 
 VERIFIK will be liable solely and exclusively to third parties and the User in cases where gross negligence or willful misconduct by VERIFIK is demonstrated as the cause of the damage or event for which it must be held liable. VERIFIK's total liability and that of any of its providers under any provision of this Agreement will be limited to the amount actually paid by the User on the Platform.
 
-### **Indemnity**
+### **補償**
 
 The User releases VERIFIK from all liability and agrees to indemnify VERIFIK and its respective shareholders, employees, directors, agents, affiliates, and representatives from any claim, cost, loss, damage, judgment, tax assessment, fine, interest, harm, damage, liability, and/or contingency (including reasonable attorneys' fees) arising from any claim, action, audit, investigation, inquiry, or other proceeding initiated by any person or entity related to: a) any actual or alleged breach of their representations, warranties, or obligations recognized in these Terms and Conditions; b) improper or inappropriate use of the Services; c) violation of any third party's rights, including any privacy or habeas data rights; d) violation of any law, rule, or regulation in any country; e) access to and/or use of the Services by third parties unauthorized by the User; f) any complaint, claim, or harm caused by any third party in connection with the User's use of the Services; and g) non-compliance with any data protection provision under Applicable Law.
 
 The User expressly waives the right to present any claim, demand, or legal and/or administrative action against VERIFIK, its administrators, representatives, employees, and shareholders, as they understand and accept that VERIFIK's role is limited to providing information found in various publicly accessible databases. Consequently, VERIFIK will not be responsible for any damage or harm that the User or any third party may suffer due to or in connection with the use of the Services through the Platform.
 
-### **Platform Modifications**
+### **プラットフォームの変更**
 
 VERIFIK reserves the right to modify, suspend, or discontinue, temporarily or permanently, the Platform or any Service connected to it, with or without prior notice and without liability to the User or any other third party.
 
-### **Platform Updates**
+### **プラットフォームの更新**
 
 VERIFIK may periodically make improvements to the features and/or functionalities of the Platform, which may include patches, bug fixes, updates, upgrades, and other modifications (hereinafter referred to as "Updates").
 
@@ -163,13 +163,13 @@ Updates may modify or remove certain features and/or functionalities of the Plat
 
 VERIFIK reserves the right to modify and revise these Terms and Conditions at any time without prior notice. When a modification is implemented, VERIFIK will publish the updated Terms and Conditions ("Updated Version") on the Platform for Users to read the corresponding changes. The Updated Version will take effect upon publication and will not apply retroactively. Users have the option to expressly accept the Updated Version. Notwithstanding the foregoing, the continuous use of the Platform and its Services by the User after the publication of an Updated Version will constitute tacit acceptance of such Updated Version by the User. If the User does not agree with the Updated Version, they may not continue using the Platform.
 
-### **Entire Agreement**
+### **完全合意**
 
 These Terms and Conditions, which include and incorporate VERIFIK's Privacy Policy, constitute the complete agreement between the User and VERIFIK regarding the use of the Platform and replace all previous agreements, written or oral, between the User and VERIFIK regarding the terms of use and service of the Platform, and cannot be changed or modified by the User.
 
 The User may be subject to additional terms and conditions that apply when using or purchasing other services from VERIFIK, which will be provided at the time of such use or purchase.
 
-### **Arbitration Clause**
+### **仲裁条項**
 
 Any differences arising in relation to the subject matter of the Terms and Conditions and the Services provided by VERIFIK, their execution, interpretation, validity, obligations of the parties, value, settlement, or termination, as well as any claim, controversy, or dispute between the User and VERIFIK, their processors, suppliers, or licensors (or their respective affiliates, agents, directors, or employees), whether arising before or after the term of these Terms and Conditions, will be submitted to this section.
 
@@ -179,7 +179,7 @@ The Parties establish the arbitral process as the means of resolving disputes, w
 
 Before initiating arbitration, the User and VERIFIK agree to attempt to avoid the costs of formal dispute resolution by granting each other a full and fair opportunity to address and resolve the dispute informally and directly. Both parties acknowledge that this is a fundamental and indispensable requirement to proceed with arbitration, and any breach of this requirement will constitute a material breach of the Terms and Conditions.
 
-### **Additional Provisions**
+### **追加規定**
 
 If for any reason a court of competent jurisdiction determines that any provision or part of these Terms and Conditions is unenforceable, the remainder of these Terms and Conditions will continue in full force and effect. Any waiver of any provision of these Terms and Conditions will be effective only if in writing and signed by an authorized representative of VERIFIK.
 
@@ -187,6 +187,6 @@ The Service is not intended to be distributed or used by any person or entity in
 
 The section titles used in this Agreement are for convenience only and will have no legal significance.
 
-### **Support**
+### **サポート**
 
 In case of questions or concerns about these Terms and Conditions, please contact VERIFIK via email at support@verifik.co.

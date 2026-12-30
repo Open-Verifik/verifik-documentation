@@ -77,7 +77,7 @@ En vérifiant ces éléments, vous pouvez avoir la certitude que la personne ave
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 -   Transmettez le RUN sans espaces ni séparateurs.
 
@@ -120,4 +120,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/cl/cedula
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

@@ -54,7 +54,7 @@ https://async.verifik.co
 
 `type` 必须省略、为 `sync` 或 `queue`。其他值会验证失败。
 
-## Request
+## 请求
 
 ### 哥伦比亚身份证
 
@@ -207,7 +207,7 @@ print(response.status_code, response.json())
 
 在 POST 端点上，将 `type` 与其余字段一起放在 JSON 正文中。不要把它当作要存储的输入字段发送 — 服务在保存 `inputData` 之前会去掉 `type`。
 
-## Response
+## 响应
 
 `202`
 
@@ -236,7 +236,7 @@ print(response.status_code, response.json())
 
 Queue keys：
 
-| 功能 | Queue key | 配置名称 |
+| 功能 | 队列键 | 配置名称 |
 | --- | --- | --- |
 | 哥伦比亚身份证 | `co.cedula.queue` | Queue Cedula |
 | 哥伦比亚参保 | `co.sispro.queue` | Queue SISPRO |

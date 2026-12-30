@@ -68,4 +68,4 @@
 GET https://api.verifik.co/v2/cl/transport-vehicle
 ```
 
-- Query params: `plate`
+- 查询参数：`plate`

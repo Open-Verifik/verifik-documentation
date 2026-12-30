@@ -1,13 +1,16 @@
-# List All Document Liveness Validations
+# Lister toutes les validations de Vivacité des documents
 
-> Retrieve a paginated, tenant-scoped list of Document Liveness validations with optional filtering and relationship population.
+> Récupérez une liste paginée des validations de Vivacité des documents de votre compte, avec filtrage et développement des relations facultatifs.
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/list-all-document-liveness/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/document-liveness`
 
-Returns a paginated list of Document Liveness validation records owned by your authenticated client (or active onboarding AppRegistration). Saved imageUrl fields are automatically returned as time-limited presigned URLs.
+Renvoie une liste paginée des validations de Vivacité des documents appartenant à votre client authentifié (ou à l'AppRegistration d'onboarding active). Les champs imageUrl sauvegardés sont automatiquement renvoyés sous forme d'URL présignées à durée limitée.
+
+- Lecture gratuite (0 crédit)
+- Pagination et filtres
 
 ### Headers
 
@@ -20,12 +23,12 @@ Returns a paginated list of Document Liveness validation records owned by your a
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `number` | No | `1` | Page number to retrieve. Example: `1`. |
-| `perPage` | `number` | No | `25` | Number of records per page. Example: `10`. |
-| `sort` | `string` | No | `-createdAt` | Sort order (e.g., -createdAt, aggregatedScore). |
-| `whereisLive` | `boolean` | No | — | Filter by overall verdict (true or false). |
-| `whereappRegistration` | `string` | No | — | Filter by associated AppRegistration ObjectId. |
-| `populates[]` | `string[]` | No | — | Optional related objects to expand (client, appRegistration). |
+| `page` | `number` | No | `1` | Numéro de la page à récupérer. Example: `1`. |
+| `perPage` | `number` | No | `25` | Nombre d'enregistrements par page. Example: `10`. |
+| `sort` | `string` | No | `-createdAt` | Ordre de tri (par exemple, `-createdAt`, `aggregatedScore`). |
+| `where_isLive` | `boolean` | No | — | Filtrer par verdict global (`true` ou `false`). |
+| `where_appRegistration` | `string` | No | — | Filtrer par ObjectId de l'`AppRegistration` associée. |
+| `populates[]` | `string[]` | No | — | Objets associés à développer, en option (`client`, `appRegistration`). Values: `client`, `appRegistration`. |
 
 ### Example Query
 
@@ -40,6 +43,8 @@ Returns a paginated list of Document Liveness validation records owned by your a
 ### Sample Responses
 
 #### 200 OK
+
+Liste paginée des validations de Vivacité des documents.
 
 ```json
 {
@@ -73,6 +78,8 @@ Returns a paginated list of Document Liveness validation records owned by your a
 
 #### 401 / 403
 
+Authentification absente ou autorisation de lecture insuffisante.
+
 ```json
 {
   "code": "Forbidden",
@@ -88,4 +95,5 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/document-liveness
 ```
 
-- Query params: `page`, `perPage`, `sort`, `whereisLive`, `whereappRegistration`, `populates[]`
+- En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Paramètres de requête : `page`, `perPage`, `sort`, `where_isLive`, `where_appRegistration`, `populates[]`

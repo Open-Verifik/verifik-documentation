@@ -148,4 +148,4 @@
 GET https://api.verifik.co/v2/tt/company
 ```
 
-- Query params: `documentNumber`, `documentType`
+- 查询参数：`documentNumber`、`documentType`

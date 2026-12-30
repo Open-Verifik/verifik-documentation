@@ -124,7 +124,7 @@ N’envoyez pas `PPT` lorsque RUNT affiche **`P.`** — c’est un **passeport (
 | **`PA`** | *Pasaporte* (passeport) | Titulaires de passeport | `P.` | **Obligatoire** |
 | **`PPT`** | *Permiso por Protección Temporal* | Permis temporaire vénézuélien — **pas un passeport** | `Y.` | Optionnel |
 
-### Notes
+### Remarques
 
 - La structure dépend du retour **RUNT**.
 - Types de document validés sur cet endpoint : **`CC`**, **`TI`**, **`CE`**, **`PA`** (passeport), **`PPT`**.
@@ -140,4 +140,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/runt/conductor
 ```
 
-- Query params: `documentType`, `documentNumber`, `primerApellido`
+- Paramètres de requête : `documentType`, `documentNumber`, `primerApellido`

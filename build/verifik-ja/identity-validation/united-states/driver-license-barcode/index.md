@@ -1,13 +1,13 @@
-# United States — Driver License Barcode (AAMVA PDF417)
+# 米国 — 運転免許証のバーコード（AAMVA PDF417）
 
-> Parse and validate American driver license PDF417 barcodes conforming to AAMVA standards from raw barcode strings or rear document images.
+> 生のバーコード文字列または書類裏面の画像から、AAMVA 規格に準拠した米国運転免許証の PDF417 バーコードを解析・検証します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity-validation/united-states/driver-license-barcode/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/usa/driver-license/barcode`
 
-Parse and extract structured identity data from a rear US driver license barcode payload or image.
+米国運転免許証の裏面バーコードのペイロードまたは画像を解析し、構造化された本人情報を抽出します。
 
 ### Headers
 
@@ -21,10 +21,10 @@ Parse and extract structured identity data from a rear US driver license barcode
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `rawBarcode` | `string` | Conditional | — | Raw ANSI/AAMVA PDF417 text string obtained from a hardware 2D barcode scanner or client SDK. Required if backImage is omitted. |
-| `backImage` | `string` | Conditional | — | Base64-encoded image string or public HTTPS URL of the rear side of the driver license. Required if rawBarcode is omitted. Example: `https://cdn.example.com/id-back-california.jpg`. |
-| `licenseNumber` | `string` | No | — | Expected driver license number to confirm matching during parsing. |
-| `state` | `string` | No | — | Expected two-letter US state postal abbreviation (e.g., CA, FL, NY, TX). |
+| `rawBarcode` | `string` | Conditional | — | ハードウェアの 2D バーコードスキャナーまたはクライアント SDK で取得した、生の ANSI/AAMVA PDF417 テキスト文字列。backImage を省略する場合は必須です。 |
+| `backImage` | `string` | Conditional | — | 運転免許証の裏面の Base64 エンコード画像文字列、または公開 HTTPS URL。rawBarcode を省略する場合は必須です。 Example: `https://cdn.example.com/id-back-california.jpg`. |
+| `licenseNumber` | `string` | No | — | 解析時に一致を確認するための、想定される運転免許証番号。 |
+| `state` | `string` | No | — | 想定される米国の州の 2 文字の郵便略号（例: CA、FL、NY、TX）。 |
 
 ### Example Request Body
 
@@ -121,38 +121,38 @@ Parse and extract structured identity data from a rear US driver license barcode
 }
 ```
 
-The **United States Driver License Barcode API** decodes, standardizes, and validates the PDF417 two-dimensional barcode embedded on the reverse of driver licenses and identification cards issued by all 50 US states, the District of Columbia, and US territories.
+**米国運転免許証バーコード API** は、米国の全 50 州、コロンビア特別区、米国領が発行する運転免許証および身分証明書の裏面にある PDF417 二次元バーコードをデコード、標準化、検証します。
 
-Engineered to comply with the American Association of Motor Vehicle Administrators (**AAMVA**) Card Design Standard (CDS), the API extracts demographics, document identifiers, expiration dates, REAL ID compliance indicators, and machine-readable data subfiles from either raw scanner output or camera image captures.
-
----
-
-## API Reference
-
-### Notes
-
-- **AAMVA Issuer Identification Number (IIN):** The 6-digit numeric prefix identifies the issuing jurisdiction (e.g., `636014` designates California, `636010` designates Florida, `636001` designates New York) under official motor vehicle administration standards.
-- **REAL ID Verification:** Documents marked `isRealIdCompliant: true` satisfy federal statutory standards under the REAL ID Act for domestic airline boarding and federal building access.
-- **Calculated Age & Expiration:** The endpoint automatically calculates subject age from the decoded date of birth and computes real-time `isExpired` boolean status against the current UTC date.
+American Association of Motor Vehicle Administrators（**AAMVA**）の Card Design Standard（CDS）に準拠するよう設計された API で、スキャナーの生の出力またはカメラ画像から、属性情報、書類の識別子、有効期限、REAL ID 準拠の表示、機械可読データのサブファイルを抽出します。
 
 ---
 
-## Sandbox Probes
+## API リファレンス
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+### 注意事項
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+- **AAMVA 発行者識別番号（IIN）:** 6 桁の数字の接頭辞は、公式の自動車行政基準に基づき発行管轄を示します（例: `636014` はカリフォルニア州、`636010` はフロリダ州、`636001` はニューヨーク州）。
+- **REAL ID の確認:** `isRealIdCompliant: true` の書類は、国内線への搭乗と連邦施設への立ち入りに関する REAL ID Act の連邦法上の基準を満たしています。
+- **年齢と有効期限の計算:** エンドポイントは、デコードした生年月日から対象者の年齢を自動計算し、現在の UTC 日付を基準に `isExpired` のブール値をリアルタイムで算出します。
+
+---
+
+## サンドボックスでのテスト
+
+サンドボックスモードで次のテスト用パラメータを使うと、本番クレジットを消費せずに各レスポンスを再現できます。
+
+| シナリオ | 渡すパラメータ | 想定される HTTP ステータスと結果 |
 | :--- | :--- | :--- |
-| **Valid California REAL ID Barcode** | `licenseNumber: "D1234567"`, `state: "CA"` (or sample `rawBarcode`) | `200 OK` — `verdict: "decoded"`, `firstName: "JOHN"`, `lastName: "DOE"`, `iin: "636014"`, `issuerName: "California"`, `isRealIdCompliant: true` |
-| **Unreadable / Invalid Barcode** | `licenseNumber: "UNREADABLE"` or `rawBarcode: "INVALID"` | `404 Not Found` — `code: "NotFound"`, `message: "unreadable_barcode"` |
-| **Missing Parameters** | Omit `rawBarcode`, `backImage`, and `licenseNumber` | `409 Conflict` — `code: "MissingParameter"` |
+| **有効なカリフォルニア州 REAL ID バーコード** | `licenseNumber: "D1234567"`、`state: "CA"`（またはサンプルの `rawBarcode`） | `200 OK` — `verdict: "decoded"`, `firstName: "JOHN"`, `lastName: "DOE"`, `iin: "636014"`, `issuerName: "California"`, `isRealIdCompliant: true` |
+| **読み取り不可 / 無効なバーコード** | `licenseNumber: "UNREADABLE"` or `rawBarcode: "INVALID"` | `404 Not Found` — `code: "NotFound"`, `message: "unreadable_barcode"` |
+| **パラメータ不足** | `rawBarcode`、`backImage`、`licenseNumber` を省略 | `409 Conflict` — `code: "MissingParameter"` |
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/usa/driver-license/barcode
 ```
 
-- Body params: `rawBarcode`, `backImage`, `licenseNumber`, `state`
+- 本文パラメータ: `rawBarcode`、`backImage`、`licenseNumber`、`state`

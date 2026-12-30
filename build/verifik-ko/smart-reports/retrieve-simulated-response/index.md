@@ -146,5 +146,5 @@ Smart-Agent 프록시(https://ai.verifik.co)도 동일한 /v2/... 경로를 제�
 GET https://api.verifik.co/v2/smart-report-templates/simulated-responses/{code}
 ```
 
-- Path params: `code`
-- Query params: `availability`, `listSize`
+- 경로 매개변수: `code`
+- 쿼리 매개변수: `availability`, `listSize`

@@ -134,4 +134,4 @@
 GET https://api.verifik.co/v2/cl/vehicle-soap-plate
 ```
 
-- Query params: `plate`
+- 查询参数：`plate`

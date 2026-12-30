@@ -134,10 +134,10 @@ A consulta **SIIS** lê os registros societários supervisionados pela Supersoci
 | Cenário | Parâmetros | Resultado |
 | :--- | :--- | :--- |
 | Registro na fonte | `documentNumber: "900673447"` | 200 e found é true num acerto. |
-| Valor obrigatório ausente | Omit number and name | 409 se nenhum valor for enviado. |
+| Valor obrigatório ausente | Omita o número e o nome | 409 se nenhum valor for enviado. |
 | Valor desconhecido | `documentNumber: "800000111"` | 200 e found é false numa ausência limpa. Isso não é 404. |
 
-401 when the bearer token is missing or rejected.
+401 quando o token Bearer está ausente ou é rejeitado.
 
 Referência Markdown em texto simples
 
@@ -147,4 +147,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/supersociedades/siis
 ```
 
-- Query params: `documentNumber`, `businessName`, `documentType`
+- Parâmetros de consulta: `documentNumber`, `businessName`, `documentType`

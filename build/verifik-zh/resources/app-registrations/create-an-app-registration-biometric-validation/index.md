@@ -1,13 +1,13 @@
-# Create an App Registration Biometric Validation
+# 创建应用注册生物识别验证
 
-> Create a biometric validation for an app registration using facial recognition and liveness detection
+> 使用人脸识别和活体检测为应用注册创建生物识别验证
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/app-registrations/create-an-app-registration-biometric-validation/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/biometric-validations/app-registration`
 
-A Biometric Validation is an instance within Verifik's system that allows you to process and validate user identities through facial recognition and liveness detection during the onboarding process. This process ensures the authenticity of users by verifying their unique biometric characteristics through advanced security technology. T…
+生物识别验证是 Verifik 系统中的一个实例，可在开户过程中通过人脸识别和活体检测来处理和验证用户身份。该流程借助先进的安全技术核验用户独有的生物特征，确保用户的真实性…
 
 ### Headers
 
@@ -20,9 +20,9 @@ A Biometric Validation is an instance within Verifik's system that allows you to
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `image` | `string` | Yes | — | Base64 encoded facial image that will be used for biometric validation and liveness detection. The image should be in data URI format (e.g., data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...) |
-| `os` | `string` | Yes | — | Operating system of the device. Valid values: DESKTOP, IOS, ANDROID |
-| `force` | `boolean` | No | `s` | Optional flag to force creation even if a person already exists. Defaults to false. When set to true, this will override existing person records if needed |
+| `image` | `string` | Yes | — | 用于生物识别验证和活体检测的 Base64 编码人脸图像。图像应为数据 URI 格式（例如 data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...） |
+| `os` | `string` | Yes | — | 设备的操作系统。有效值：DESKTOP、IOS、ANDROID |
+| `force` | `boolean` | No | `s` | 即使人员已存在也强制创建的可选标志。默认为 false。设为 true 时，将在必要时覆盖现有的人员记录 |
 
 ### Example Request Body
 
@@ -109,25 +109,25 @@ A Biometric Validation is an instance within Verifik's system that allows you to
 ```
 
 > **WARNING**
-The JWT Token you should use when creating `App Registration Biometric Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/resources/app-registrations/create-an-app-registration) to authenticate this request.
+创建 `App Registration Biometric Validations` 时应使用的 JWT 令牌由 `App Registration` 在创建时提供。您必须使用创建[应用注册](/verifik-zh/resources/app-registrations/create-an-app-registration)时返回的令牌来认证此请求。
 
-### Notes
+### 说明
 
-- **App Registration Required**: This endpoint requires an active app registration session with status "STARTED" or "ONGOING".
-- **Liveness Detection**: Advanced anti-spoofing technology ensures the person being verified is physically present.
-- **Collection Integration**: The project must have an assigned collection for biometric data storage.
-- **Person Creation**: A person record is automatically created and linked to the app registration.
-- **Credit Charging**: This endpoint automatically charges credits from your SmartEnroll plan.
-- **Image Processing**: Facial images are processed for both biometric matching and liveness detection.
-- **Force Flag**: Use the force flag to override existing person records if needed.
-- **Liveness Configuration**: The system uses default liveness settings from the project flow (minimum score: 0.6, search mode: ACCURATE, search minimum score: 0.9). These can be customized in your project flow configuration.
+- **需要应用注册**：此接口需要状态为 "STARTED" 或 "ONGOING" 的有效应用注册会话。
+- **活体检测**：先进的防伪冒技术确保被核验者本人在场。
+- **集合集成**：项目必须已分配用于存储生物识别数据的集合。
+- **创建人员**：系统会自动创建人员记录并与应用注册关联。
+- **额度扣费**：此接口会自动从您的 SmartEnroll 套餐中扣除额度。
+- **图像处理**：人脸图像会同时用于生物特征比对和活体检测。
+- **force 标志**：如有需要，可使用 force 标志覆盖现有的人员记录。
+- **活体检测配置**：系统使用项目流程中的默认活体检测设置（最低分数：0.6，搜索模式：ACCURATE，搜索最低分数：0.9）。您可以在项目流程配置中自定义这些设置。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 POST https://api.verifik.co/v2/biometric-validations/app-registration
 ```
 
-- Body params: `image`, `os`, `force`
+- 请求体参数：`image`、`os`、`force`

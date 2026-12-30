@@ -1,20 +1,22 @@
 ---
 id: erase-data-bulk
-title: Bulk Erase Data
-description: Trigger asynchronous bulk erasure of stored KYC media and records across projects
+title: "批量清除数据"
+sidebar_label: "批量擦除数据"
+description: "触发对各项目中已存储 KYC 媒体和记录的异步批量删除"
 hide_table_of_contents: true
+slug: /resources/data-retention/erase-data-bulk
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Bulk Erase Data
+# 批量清除数据
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/data-retention/erase"
-	title="Bulk Erase Data"
-	summary="Initiates an asynchronous bulk erasure operation. Permanently deletes stored DigitalOcean Spaces keys under the target prefix and unsets PII fields in MongoDB."
+	title="批量清除数据"
+	summary="启动异步批量删除操作。永久删除目标前缀下存储的 DigitalOcean Spaces 键，并清除 MongoDB 中的个人身份信息字段。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -34,26 +36,26 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "scope",
 			"type": "string",
 			"required": true,
-			"description": "Target scope: \"project\" or \"client\"",
+			"description": "目标范围：\"project\" 或 \"client\"",
 			"example": "<scope>"
 		},
 		{
 			"name": "projectId",
 			"type": "string",
 			"required": "conditional",
-			"description": "Required when scope is \"project\""
+			"description": "当 scope 为 \"project\" 时必填"
 		},
 		{
 			"name": "before",
 			"type": "string (ISO 8601)",
 			"required": false,
-			"description": "Optional cutoff timestamp. Erases data created prior to this date."
+			"description": "截止时间戳（可选）。删除在该日期之前创建的数据。"
 		},
 		{
 			"name": "types",
 			"type": "array",
 			"required": false,
-			"description": "Optional filter for specific media types (e.g. [\"documentImages\", \"faceImages\"])"
+			"description": "按特定媒体类型筛选（可选，例如 [\"documentImages\", \"faceImages\"]）"
 		}
 	]}
 	sampleBody={{
@@ -89,12 +91,12 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 POST https://api.verifik.co/v2/data-retention/erase
 ```
 
-- Body params: `scope`, `projectId`, `before`, `types`
+- 请求体参数：`scope`、`projectId`、`before`、`types`
 
 </details>

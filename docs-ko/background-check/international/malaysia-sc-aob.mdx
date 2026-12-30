@@ -141,7 +141,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 - **금융 실사:** 코레스은행, 중개업자 또는 공급업체를 받을 때 결과를 사용합니다.
 - **정책 증빙:** 절차가 이 출처를 요구하면 인증된 응답을 보관합니다.
 
-### Notes
+### 참고 사항
 
 - `fullName` 또는 `documentNumber`를 보내십시오. 하나 이상은 필수입니다. 둘 다 없으면 API는 HTTP 409, 코드 `MissingParameter`, 메시지 `Either fullName or documentNumber must be provided`를 반환합니다.
 - `foundInMalaysiaScAob`는 이 목록의 기록과 일치하면 `true`이고, 그렇지 않으면 `false`입니다. 불일치이면 `details`는 빈 객체입니다.
@@ -159,6 +159,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/malaysia-sc-aob
 ```
 
-- Query params: `fullName`, `documentNumber`
+- 쿼리 매개변수: `fullName`, `documentNumber`
 
 </details>

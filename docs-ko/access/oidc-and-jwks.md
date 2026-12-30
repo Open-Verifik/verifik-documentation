@@ -1,6 +1,7 @@
 ---
 id: oidc-and-jwks
 title: OAuth 2.0 / OIDC 및 ES256 JWKS
+sidebar_label: "OAuth 2.0 / OIDC 및 ES256 JWKS"
 description: ES256 비대칭 JWT 서명, PKCE S256 및 리프레시 토큰 순환을 지원하는 표준 준수 OpenID Connect 공급자로 SmartAccess를 통합하세요
 slug: /access/oidc-and-jwks
 ---
@@ -79,7 +80,7 @@ Content-Type: application/json
 }
 ```
 
-> `mfaPolicy`가 `"required"`이거나 사용자가 TOTP MFA를 등록했지만 아직 2단계를 완료하지 않은 경우(`mfaPending: true`), `/oauth2/authorize/complete`는 TOTP 검증으로 세션이 `acr: "aal2"`로 업그레이드될 때까지 **`403` (`mfa_required`)**을 반환하며 거부합니다.
+> `mfaPolicy`가 `"required"`이거나 사용자가 TOTP MFA를 등록했지만 아직 2단계를 완료하지 않은 경우(`mfaPending: true`), `/oauth2/authorize/complete`는 TOTP 검증으로 세션이 `acr: "aal2"`로 업그레이드될 때까지 <strong>`403` (`mfa_required`)</strong>을 반환하며 거부합니다.
 
 성공 시 브라우저는 `redirect_uri?code=<AUTH_CODE>&state=<STATE>`로 리디렉션됩니다.
 
@@ -135,7 +136,7 @@ Content-Type: application/json
 }
 ```
 
-모든 갱신 호출은 리프레시 토큰을 **순환(rotate)**하고 이전 토큰을 사용 완료로 표시합니다. 이미 순환된 리프레시 토큰이 다시 재생(replay)되면 SmartAccess는 토큰 탈취를 차단하기 위해 **전체 리프레시 토큰 패밀리와 연결된 `AuthSession`을 자동으로 취소**합니다.
+모든 갱신 호출은 리프레시 토큰을 <strong>순환(rotate)</strong>하고 이전 토큰을 사용 완료로 표시합니다. 이미 순환된 리프레시 토큰이 다시 재생(replay)되면 SmartAccess는 토큰 탈취를 차단하기 위해 **전체 리프레시 토큰 패밀리와 연결된 `AuthSession`을 자동으로 취소**합니다.
 
 ---
 

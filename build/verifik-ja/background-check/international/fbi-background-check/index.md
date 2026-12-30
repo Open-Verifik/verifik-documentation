@@ -101,4 +101,4 @@ documentType と documentNumber、または fullName を用いて、FBI 公開�
 GET https://api.verifik.co/v2/fbi
 ```
 
-- Query params: `documentType`, `documentNumber`, `fullName`
+- クエリパラメータ: `documentType`、`documentNumber`、`fullName`

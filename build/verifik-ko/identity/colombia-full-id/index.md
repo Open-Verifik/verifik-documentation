@@ -95,4 +95,4 @@ documentType=CC, documentNumber, 발급일 date(DD/MM/YYYY). 동일 필드로 PO
 GET https://api.verifik.co/v2/co/cedula/extra
 ```
 
-- Query params: `documentType`, `documentNumber`, `date`
+- 쿼리 매개변수: `documentType`, `documentNumber`, `date`

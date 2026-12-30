@@ -117,4 +117,4 @@ Verifik は単一の **`licenseNumber`**（matrícula）で **COPNIA**（*Consej
 GET https://api.verifik.co/v2/co/copnia/matricula
 ```
 
-- Query params: `licenseNumber`
+- クエリパラメータ: `licenseNumber`

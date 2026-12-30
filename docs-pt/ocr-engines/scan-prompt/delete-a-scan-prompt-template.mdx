@@ -1,0 +1,98 @@
+---
+id: ocr-engines-scan-prompt-delete-a-scan-prompt-template
+title: "Excluir um modelo Scan Prompt"
+description: "Exclua um modelo Scan Prompt"
+slug: /ocr-engines/scan-prompt/delete-a-scan-prompt-template
+hide_table_of_contents: true
+keywords:
+  - 'v2/ocr/scan-prompt/template/:id'
+  - '/v2/ocr/scan-prompt/template/:id'
+  - 'v2 ocr scan-prompt template :id'
+  - 'api/ocr/scan-prompt/template/:id'
+  - '/api/ocr/scan-prompt/template/:id'
+  - 'api ocr scan-prompt template :id'
+  - 'api.verifik.co/v2/ocr/scan-prompt/template/:id'
+  - 'https://api.verifik.co/v2/ocr/scan-prompt/template/:id'
+  - 'DELETE v2/ocr/scan-prompt/template/:id'
+  - 'DELETE /v2/ocr/scan-prompt/template/:id'
+  - 'ocr/scan-prompt/template/:id'
+  - '/ocr/scan-prompt/template/:id'
+  - 'scan-prompt/template/:id'
+  - '/scan-prompt/template/:id'
+  - 'template/:id'
+  - '/template/:id'
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Excluir um modelo Scan Prompt
+
+<ApiEndpointWorkbench
+	method="DELETE"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ocr/scan-prompt/template/{id}"
+	title="Excluir um modelo Scan Prompt"
+	summary="Exclua permanentemente um modelo Scan Prompt do cliente. Os modelos do sistema não podem ser excluídos com tokens de cliente."
+	badges={[
+		{ label: "Exclusão permanente", tone: "warning" },
+		{ label: "Modelos do sistema protegidos", tone: "info" },
+	]}
+	headers={[
+		{ name: "Accept", value: "application/json", required: true, description: "Formato da resposta." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Seu token JWT Bearer da Verifik." },
+	]}
+	pathParams={[
+		{ name: "id", type: "string", required: true, example: "template_id_123", description: "ObjectId único do modelo a excluir." },
+	]}
+	sampleParams={{ id: "template_id_123" }}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Confirmação do modelo excluído.",
+			body: {
+				data: {
+					_id: "template_id_123",
+					name: "Custom CC Template",
+					deleted: true,
+				},
+			},
+		},
+		{
+			status: 403,
+			id: "403",
+			label: "403 Forbidden",
+			description: "Tentativa de excluir um modelo do sistema.",
+			body: { code: "FORBIDDEN", message: "Clients cannot delete system templates" },
+		},
+		{
+			status: 404,
+			id: "404",
+			label: "404 Not Found",
+			description: "Modelo não encontrado.",
+			body: { code: "NOT_FOUND", message: "Template not found" },
+		},
+	]}
+/>
+
+## Recursos
+
+- **Exclusão de modelos**: exclua modelos permanentemente
+- **Controle de acesso**: os clientes só podem excluir os próprios modelos
+- **Proteção de modelos do sistema**: os clientes não podem excluir os modelos do sistema
+- **Exclusão segura**: verifica o proprietário do modelo antes da exclusão
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/ocr/scan-prompt/template/{id}
+```
+
+- Cabeçalhos: `Accept: application/json`, `Authorization: Bearer <token>`
+- Parâmetros de rota: `id` (obrigatório).
+
+</details>

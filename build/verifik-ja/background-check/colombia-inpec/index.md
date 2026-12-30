@@ -165,4 +165,4 @@ INPEC（コロンビア国家刑務所・矯正機関）が管理する施設に
 GET https://api.verifik.co/v2/co/inpec
 ```
 
-- Query params: `documentType`, `documentNumber`, `firstSurname`
+- クエリパラメータ: `documentType`、`documentNumber`、`firstSurname`

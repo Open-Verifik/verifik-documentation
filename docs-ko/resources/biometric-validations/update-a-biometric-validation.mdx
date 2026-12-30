@@ -18,32 +18,32 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/biometric-validations/{id}"
-	title="Update a Biometric Validation"
-	summary="Update mutable fields on an existing Biometric Validation record — including status, type, redirectUrl, webhookUrl, assignedCollection, livenessScore, or failure metadata. At least one field must be provided in the JSON body."
+	title="생체 인증 검증 업데이트"
+	summary="기존 생체 인증 검증 레코드의 변경 가능한 필드(status, type, redirectUrl, webhookUrl, assignedCollection, livenessScore, 실패 메타데이터 등)를 업데이트합니다. JSON 본문에 최소 하나의 필드를 제공해야 합니다."
 	badges={[
-		{ label: "Tenant-scoped update", tone: "info" },
-		{ label: "Requires >= 1 body field", tone: "warning" },
+		{ label: "테넌트 범위 업데이트", tone: "info" },
+		{ label: "본문 필드 >= 1개 필요", tone: "warning" },
 	]}
 	headers={[
-		{ name: "Content-Type", value: "application/json", required: true, description: "Request body encoding." },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Client JWT with `smartEnrollBiometrics:update` or `smartEnrollRecords:update` permission." },
+		{ name: "Content-Type", value: "application/json", required: true, description: "요청 본문 인코딩." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "`smartEnrollBiometrics:update` 또는 `smartEnrollRecords:update` 권한이 있는 클라이언트 JWT." },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "674de8df21c72be3cc42b8a7", description: "24-character hexadecimal ObjectId of the Biometric Validation to update." },
+		{ name: "id", type: "string", required: true, example: "674de8df21c72be3cc42b8a7", description: "업데이트할 생체 인증 검증의 24자리 16진수 ObjectId입니다." },
 	]}
 	bodyParams={[
-		{ name: "status", type: "string", required: false, enum: ["failed", "validated", "sent", "new", "expired"], example: "validated", description: "Updated validation lifecycle status." },
-		{ name: "type", type: "string", required: false, enum: ["validation", "login", "onboarding", "oneTimeLink"], description: "Validation flow category." },
-		{ name: "redirectUrl", type: "string", required: false, example: "https://example.com/onboarding/done", description: "Updated redirect destination URL." },
-		{ name: "webhookUrl", type: "string", required: false, example: "https://example.com/webhooks/biometric", description: "Updated webhook callback URL." },
-		{ name: "url", type: "string", required: false, description: "Stored face image URL reference." },
-		{ name: "requires2FA", type: "boolean", required: false, description: "Toggle two-factor authentication requirement." },
-		{ name: "assignedCollection", type: "string", required: false, description: "Collection ObjectId assigned to this biometric record." },
-		{ name: "collectionCode", type: "string", required: false, description: "Collection code string." },
-		{ name: "livenessScore", type: "number", required: false, description: "Numeric liveness score." },
-		{ name: "failedReason", type: "string", required: false, description: "Human-readable failure explanation when `status` is `failed`." },
-		{ name: "location", type: "string", required: false, description: "Optional geographic location string." },
-		{ name: "response", type: "object", required: false, description: "Optional raw provider response payload object." },
+		{ name: "status", type: "string", required: false, enum: ["failed", "validated", "sent", "new", "expired"], example: "validated", description: "업데이트된 검증 수명 주기 상태입니다." },
+		{ name: "type", type: "string", required: false, enum: ["validation", "login", "onboarding", "oneTimeLink"], description: "검증 플로우 카테고리." },
+		{ name: "redirectUrl", type: "string", required: false, example: "https://example.com/onboarding/done", description: "업데이트할 리디렉션 대상 URL." },
+		{ name: "webhookUrl", type: "string", required: false, example: "https://example.com/webhooks/biometric", description: "업데이트할 웹훅 콜백 URL." },
+		{ name: "url", type: "string", required: false, description: "저장된 얼굴 이미지의 URL 참조." },
+		{ name: "requires2FA", type: "boolean", required: false, description: "2단계 인증 필수 여부 전환." },
+		{ name: "assignedCollection", type: "string", required: false, description: "이 생체 인증 레코드에 지정된 컬렉션 ObjectId입니다." },
+		{ name: "collectionCode", type: "string", required: false, description: "컬렉션 코드 문자열." },
+		{ name: "livenessScore", type: "number", required: false, description: "숫자 형식의 라이브니스 점수." },
+		{ name: "failedReason", type: "string", required: false, description: "`status`가 `failed`일 때 사람이 읽을 수 있는 실패 설명입니다." },
+		{ name: "location", type: "string", required: false, description: "지리적 위치 문자열(선택 사항)." },
+		{ name: "response", type: "object", required: false, description: "공급자의 원본 응답 페이로드 객체입니다(선택 사항)." },
 	]}
 	sampleParams={{ id: "674de8df21c72be3cc42b8a7" }}
 	sampleBody={{
@@ -56,7 +56,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Updated Biometric Validation record.",
+			description: "업데이트된 생체 인증 레코드.",
 			body: {
 				data: {
 					_id: "674de8df21c72be3cc42b8a7",
@@ -75,21 +75,21 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 409,
 			id: "409-empty",
 			label: "409 MissingParameter",
-			description: "Empty body or invalid enum value.",
+			description: "본문이 비어 있거나 열거형 값이 유효하지 않습니다.",
 			body: { code: "MissingParameter", message: "No parameters provided to update" },
 		},
 		{
 			status: 404,
 			id: "404",
 			label: "404 Not Found",
-			description: "Biometric Validation not found for this client.",
+			description: "이 클라이언트의 생체 인증 검증을 찾을 수 없습니다.",
 			body: { code: "NotFound", message: "biometric_validation_not_found" },
 		},
 	]}
 />
 
 <details>
-<summary>Plaintext Markdown Reference</summary>
+<summary>일반 텍스트 Markdown 참조</summary>
 
 ### Endpoint
 
@@ -97,8 +97,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 PUT https://api.verifik.co/v2/biometric-validations/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required).
-- Body params (at least one): `status` (`failed` | `validated` | `sent` | `new` | `expired`), `type`, `redirectUrl`, `webhookUrl`, `url`, `requires2FA`, `assignedCollection`, `collectionCode`, `livenessScore`, `failedReason`, `location`, `response`.
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 경로 매개변수: `id` (필수).
+- 본문 매개변수(최소 1개): `status`(`failed` | `validated` | `sent` | `new` | `expired`), `type`, `redirectUrl`, `webhookUrl`, `url`, `requires2FA`, `assignedCollection`, `collectionCode`, `livenessScore`, `failedReason`, `location`, `response`.
 
 </details>

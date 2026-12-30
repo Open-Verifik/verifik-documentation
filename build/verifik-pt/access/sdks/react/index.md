@@ -1,4 +1,4 @@
-# React SDK (`@verifik/access-react`)
+# SDK para React (`@verifik/access-react`)
 
 > Provedor React Context, hooks (useVerifikAuth, useStepUp, usePasskeys, useSessions), componentes SignInButton e StepUpGuard para SmartAccess
 > Canonical docs: https://docs.verifik.co/verifik-pt/access/sdks/react/

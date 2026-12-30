@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-20T20:22:10.027Z",
+  "generatedAt": "2026-12-30T03:08:35.374Z",
   "docsRoot": "docs/",
-  "totalFilesScanned": 913,
-  "filesWithEndpoint": 531,
-  "uniqueEndpointUrls": 531,
+  "totalFilesScanned": 916,
+  "filesWithEndpoint": 532,
+  "uniqueEndpointUrls": 532,
   "duplicateUrlGroups": 59,
-  "noEndpointCount": 303,
+  "noEndpointCount": 305,
   "canonical": [
     {
       "endpointUrl": "api/clients",
@@ -258,6 +258,12 @@
     {
       "endpointUrl": "v2/austria-sanctions",
       "primaryPath": "background-check/international/austria-sanctions.mdx",
+      "duplicatePaths": [],
+      "priority": "P2"
+    },
+    {
+      "endpointUrl": "v2/auth/renew-and-revoke",
+      "primaryPath": "authentication/create-new-token-and-revoke-previous-tokens.md",
       "duplicatePaths": [],
       "priority": "P2"
     },
@@ -3792,7 +3798,6 @@
     "api-reference/overview.mdx",
     "api/projects/projects-update.mdx",
     "authentication/authentication.md",
-    "authentication/create-new-token-and-revoke-previous-tokens.md",
     "background-check.mdx",
     "background-check/chile-antecedentes.mdx",
     "background-check/chile-d80.mdx",
@@ -4045,8 +4050,11 @@
     "smartenroll/smartenroll-admin-kyc-review.md",
     "smartenroll/smartenroll-api-companion.md",
     "smartenroll/smartenroll-kyc-flow.md",
+    "smartenroll/smartenroll-new-screens.mdx",
     "smartenroll/smartenroll-resume.mdx",
     "smartenroll/smartenroll.md",
+    "smartsign/signer-guide.mdx",
+    "smartsign/smartsign.mdx",
     "team-and-access/api-and-permissions-reference.mdx",
     "team-and-access/multi-country-setup-guide.mdx",
     "team-and-access/overview-and-roles.mdx",
@@ -6187,6 +6195,12 @@
       }
     ],
     "authentication": [
+      {
+        "endpointUrl": "v2/auth/renew-and-revoke",
+        "primaryPath": "authentication/create-new-token-and-revoke-previous-tokens.md",
+        "duplicatePaths": [],
+        "priority": "P2"
+      },
       {
         "endpointUrl": "v2/auth/session",
         "primaryPath": "authentication/renew-your-token-jwt.mdx",

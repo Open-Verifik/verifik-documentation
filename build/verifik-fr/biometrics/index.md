@@ -75,7 +75,7 @@ Bloquez les attaques par présentation, les deepfakes, les relectures d'écran, 
 
     - [HumanID et biométrie faciale](/verifik-fr/biometrics/humanauthn/): Preuves faciales HumanAuthn sans stockage de gabarits, vivacité passive iBeta Niveau 2, comparaison 1:1, déduplication 1:N, et CRUD Persons, Collections et Biometric Validations.
 
-    - [Document Liveness](/verifik-fr/resources/document-liveness/): Détectez relectures d'écran, photocopies, substitutions de portrait et retouches numériques avec calibrations SOFT/REGULAR/HARD, rapport forensique IA optionnel et crédits restitués lorsque la source ne répond pas.
+    - [Vivacité des documents](/verifik-fr/resources/document-liveness/): Détectez relectures d'écran, photocopies, substitutions de portrait et retouches numériques avec calibrations SOFT/REGULAR/HARD, rapport forensique IA optionnel et crédits restitués lorsque la source ne répond pas.
 
     - [Numérisation et OCR](/verifik-fr/ocr-engines/scan-studio/): Extrayez champs d'identité normalisés, MRZ et codes-barres anti-fraude PDF417 via Scan Studio v3, Scan Agent et Scan Prompt — adossés au CRUD Document Validations.
 
@@ -88,7 +88,7 @@ Les réseaux de fraude combinent rarement un seul vecteur. Associer OCR, Documen
 | Couche de défense | Vecteurs d'attaque bloqués | Garanties clés |
 | :--- | :--- | :--- |
 | **1. HumanID et biométrie faciale** | Usurpation de selfie, masques imprimés, vidéos rejouées, imposteurs, multi-comptes et fuites de bases biométriques | PAD passif **iBeta Niveau 2** en une seule image (`ISO 30107 L1/L2`), correspondance 1:1 et 1:N, et **HumanID zéro-connaissance** sans stockage central de gabarits |
-| **2. Document Liveness** | Photos d'écrans de téléphone/moniteur, photocopies couleur, portraits collés ou retouchés, champs textuels modifiés | Seuils indépendants `SOFT` (`0.35`) / `REGULAR` (`0.50`) / `HARD` (`0.70`), **rapport forensique IA** optionnel sans frais supplémentaires et **crédits restitués** lorsque la source ne répond pas (`4xx`/`503`/timeout) |
+| **2. Vivacité des documents** | Photos d'écrans de téléphone/moniteur, photocopies couleur, portraits collés ou retouchés, champs textuels modifiés | Seuils indépendants `SOFT` (`0.35`) / `REGULAR` (`0.50`) / `HARD` (`0.70`), **rapport forensique IA** optionnel sans frais supplémentaires et **crédits restitués** lorsque la source ne répond pas (`4xx`/`503`/timeout) |
 | **3. Numérisation et OCR** | Erreurs de saisie manuelle, recto falsifié incohérent avec le code-barres verso, dates et types non normalisés | **Scan Studio v3** spécialisé, **Scan Agent** avec recoupement PDF417, modèles flexibles **Scan Prompt** et journaux d'audit `DocumentValidation` |
 
 ### Pipeline anti-fraude de bout en bout
@@ -109,10 +109,10 @@ flowchart LR
 
 Authentifiez des personnes réelles à partir d'une présence biométrique en direct sans stocker de gabarits biométriques ni de vecteurs de caractéristiques de manière centralisée.
 
-| Méthode | Endpoint / Guide | Ressource |
+| Méthode | Endpoint / guide | Ressource |
 | :--- | :--- | :--- |
 |  | Vue d'ensemble et comparaison WebAuthn | [Vue d'ensemble HumanAuthn](/verifik-fr/biometrics/humanauthn/) |
-|  | Comparaison d'architecture | [HumanAuthn vs UR Codes](/verifik-fr/biometrics/humanauthn-vs-ur-codes/) |
+|  | Comparaison d'architecture | [HumanAuthn et UR Codes : comparaison](/verifik-fr/biometrics/humanauthn-vs-ur-codes/) |
 |  | `POST /v2/human-id/encrypt` | [Chiffrer une preuve HumanID](/verifik-fr/biometrics/humanID-encrypt/) |
 |  | `POST /v2/human-id/encrypt-qr-code` | [Chiffrer un QR code HumanID](/verifik-fr/biometrics/humanID-encrypt-qr-code/) |
 |  | `POST /v2/human-id/decrypt` | [Déchiffrer et vérifier HumanID](/verifik-fr/biometrics/humanID-decrypt/) |
@@ -122,7 +122,7 @@ Authentifiez des personnes réelles à partir d'une présence biométrique en di
 
 Détection de vivacité **iBeta Niveau 2** sur image unique, correspondance photo d'identité/selfie et déduplication dans une collection.
 
-| Méthode | Endpoint / Guide | Ressource |
+| Méthode | Endpoint / guide | Ressource |
 | :--- | :--- | :--- |
 |  | Règles de qualité de capture et codes de rejet | [Exigences d'image faciale](/verifik-fr/biometrics/face-image-requirements/) |
 |  | `POST /v2/face-recognition/liveness` | [Détection de vivacité faciale](/verifik-fr/biometrics/liveness/) |
@@ -180,7 +180,7 @@ Enregistrez et gérez les sessions de vérification biométrique prêtes pour l'
 
 Vérifiez qu'une photo de pièce d'identité provient d'un **document physique authentique** — et non d'un écran de téléphone/moniteur, d'une photocopie couleur, d'un portrait substitué ou d'un fichier retouché numériquement. Les enregistrements forensiques sont immuables (`POST`, `GET`, `GET ALL`, `DELETE`).
 
-| Méthode | Endpoint / Guide | Ressource |
+| Méthode | Endpoint / guide | Ressource |
 | :--- | :--- | :--- |
 |  | Vue d'ensemble et capacités | [Vue d'ensemble Document Liveness](/verifik-fr/resources/document-liveness/) |
 |  | Seuils `SOFT` / `REGULAR` / `HARD` et forensique IA | [Scoring et forensique](/verifik-fr/resources/document-liveness/scoring-and-forensics/) |

@@ -125,10 +125,10 @@ Um envio bem-sucedido devolve phoneGateway whatsapp e estado sent.
 | Cenário | Parâmetros | Resultado |
 | :--- | :--- | :--- |
 | Registro na fonte | `phone: "3001234567"`, `countryCode: "+57"` | 200 quando o OTP de WhatsApp é enviado. |
-| Valor obrigatório ausente | Omit `countryCode` | 409 MissingParameter. |
+| Valor obrigatório ausente | Omita `countryCode` | 409 MissingParameter. |
 | Valor desconhecido | `whatsappTemplate: "flow2"`, `language: "es"` | 200 com o modelo flow2 se language for es. |
 
-401 when the bearer token is missing or rejected.
+401 quando o token Bearer está ausente ou é rejeitado.
 
 Referência Markdown em texto simples
 
@@ -138,4 +138,4 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/communication/whatsapp
 ```
 
-- Body params: `phone`, `countryCode`, `whatsappTemplate`, `language`
+- Parâmetros do corpo: `phone`, `countryCode`, `whatsappTemplate`, `language`

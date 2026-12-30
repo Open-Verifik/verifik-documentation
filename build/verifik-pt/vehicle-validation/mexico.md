@@ -1,13 +1,13 @@
-# Mexico Vehicle by Plate
+# México
 
-> Verify Mexican vehicle information using license plate
+> Verifique informações de veículos mexicanos usando a placa.
 > Canonical docs: https://docs.verifik.co/verifik-pt/vehicle-validation/mexico/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/mx/vehiculo/placa`
 
-The Vehicle Information service provides detailed information about a vehicle in Mexico based on its license plate number. This service specifically returns information about a vehicle's make, model, year, VIN, and other related details.
+O serviço de informações de veículo fornece dados detalhados sobre um veículo no México com base no número de sua placa. Este serviço retorna especificamente informações sobre marca, modelo, ano, VIN e outros detalhes relacionados. Envie a placa no parâmetro de query plate em uma requisição GET; as respostas incluem campos voltados ao…
 
 ### Headers
 
@@ -20,7 +20,7 @@ The Vehicle Information service provides detailed information about a vehicle in
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `plate` | `String` | Yes | — | Vehicle license plate to consult. Example: `ABC1234`. |
+| `plate` | `String` | Yes | — | Placa do veículo a ser consultada. Example: `ABC1234`. |
 
 ### Example Query
 
@@ -65,13 +65,13 @@ The Vehicle Information service provides detailed information about a vehicle in
 }
 ```
 
-## Use Cases
+## Casos de uso
 
-- **Insurance Verification**: Verify vehicle details for insurance purposes
-- **Car Dealerships**: Validate vehicle information before purchase
-- **Fleet Management**: Track company vehicle information
-- **Law Enforcement**: Verify vehicle registration and ownership
-- **Due Diligence**: Verify vehicle information for transactions
+- **Verificação de seguros**: verificar dados do veículo para fins de seguro.
+- **Concessionárias**: validar informações do veículo antes da compra.
+- **Gestão de frotas**: rastrear informações de veículos da empresa.
+- **Aplicação da lei**: verificar registro e propriedade do veículo.
+- **Diligência prévia**: verificar informações do veículo para transações.
 
 Referência Markdown em texto simples
 
@@ -81,4 +81,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/mx/vehiculo/placa
 ```
 
-- Query params: `plate`
+- Parâmetros de consulta: `plate`

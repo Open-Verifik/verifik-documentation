@@ -1,21 +1,22 @@
 ---
 id: retrieve-a-support-ticket
-title: Retrieve a Support Ticket
-description: Retrieve a specific support ticket using its unique identifier
-slug: /resources/retrieve-a-support-ticket
+title: "サポートチケットを取得"
+sidebar_label: "サポートチケットの取得"
+description: "一意の識別子で特定のサポートチケットを取得します"
 hide_table_of_contents: true
+slug: /resources/retrieve-a-support-ticket
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Support Ticket
+# サポートチケットを取得
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/support-tickets/{id}"
-	title="Retrieve a Support Ticket"
-	summary="This endpoint allows you to retrieve a specific support ticket by its unique identifier, including all its threads and attachments."
+	title="サポートチケットを取得"
+	summary="このエンドポイントでは、一意の識別子で特定のサポートチケットを、すべてのスレッドと添付ファイルを含めて取得できます。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -35,7 +36,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "Unique id path parameter."
+			"description": "一意の ID を指定するパスパラメータ。"
 		}
 	]}
 	sampleParams={{"id":"support_ticket_123456789"}}
@@ -95,12 +96,12 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/support-tickets/{id}
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`
 
 </details>

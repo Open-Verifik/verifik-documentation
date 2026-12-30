@@ -1,13 +1,13 @@
-# Inter-American Development Bank (IDB) Sanctions
+# 미주개발은행(IDB) 제재
 
-> Screen firms and individuals sanctioned by the Inter-American Development Bank Group for corrupt, fraudulent, or coercive practices.
+> 부패, 사기, 강압 행위로 미주개발은행 그룹의 제재를 받은 기업과 개인을 조회합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/background-check/international/iadb-sanctions/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/iadb-sanctions`
 
-Screen firms and individuals sanctioned by the Inter-American Development Bank Group for corrupt, fraudulent, or coercive practices.
+부패, 사기, 강압 행위로 미주개발은행 그룹의 제재를 받은 기업과 개인을 조회합니다.
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen firms and individuals sanctioned by the Inter-American Development Bank G
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Full corporate or individual name to search. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | Corporate Tax ID or national identity number. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., NIT, EIN, CC, PAS). Default: CC. |
+| `fullName` | `string` | Conditional | — | 검색할 기업 또는 개인의 전체 이름. 문서 매개변수를 제공하지 않으면 필수입니다. Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | 법인 납세자 번호 또는 국가 신분 번호. fullName을 제공하지 않으면 필수입니다. |
+| `documentType` | `string` | No | `CC` | 문서 유형(예: NIT, EIN, CC, PAS). 기본값: CC. |
 
 ### Example Query
 
@@ -90,35 +90,35 @@ Screen firms and individuals sanctioned by the Inter-American Development Bank G
 }
 ```
 
-The **Inter-American Development Bank (IDB / BID)** Sanctions List comprises firms and individuals that have been sanctioned by the IDB Group Sanctions Committee for engaging in prohibited practices—including fraud, corruption, collusion, and coercion—in connection with IDB-financed activities.
+**미주개발은행(IDB / BID)** 제재 명단에는 IDB가 자금을 지원한 활동과 관련하여 사기, 부패, 담합, 강압 등 금지된 행위로 IDB 그룹 제재위원회의 제재를 받은 기업과 개인이 포함됩니다.
 
-Sanctions imposed by the IDB Group include public debarment, conditional non-debarment, and reprimands, and are enforced globally across participating MDBs through the 2010 Cross-Debarment Agreement.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Latin American Infrastructure Due Diligence:** Screen contractors and engineering firms bidding on infrastructure projects in Latin America and the Caribbean.
-- **Cross-Debarment Verification:** Ensure compliance with multilateral bank sanctions before executing consortium or joint-venture agreements.
-- **Vendor Integrity Programs:** Maintain an automated audit trail for supplier compliance under institutional anti-corruption guidelines.
+IDB 그룹이 부과하는 제재에는 공개 참여 제한, 조건부 참여 제한 유예, 견책이 포함되며, 2010년 교차 참여 제한 협정을 통해 참여 다자개발은행(MDB) 전체에서 전 세계적으로 시행됩니다.
 
 ---
 
-## Sandbox Probes
+## API 참조
 
-| Subject Query | Endpoint | Expected Result |
+### 사용 사례
+
+- **라틴아메리카 인프라 실사:** 라틴아메리카와 카리브해 지역 인프라 프로젝트에 입찰하는 시공사와 엔지니어링 회사를 스크리닝하세요.
+- **교차 참여 제한 확인:** 컨소시엄이나 합작 투자 계약을 체결하기 전에 다자은행 제재 준수 여부를 확인하세요.
+- **공급업체 청렴 프로그램:** 기관의 반부패 지침에 따른 공급업체 규정 준수의 자동 감사 기록을 유지하세요.
+
+---
+
+## 샌드박스 테스트
+
+| 대상자 쿼리 | 엔드포인트 | 예상 결과 |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/iadb-sanctions` | Sanction record found (`foundInIADB: true`). |
-| Even Document `10000002` | `/v2/iadb-sanctions` | Clean record (`foundInIADB: false`). |
+| 홀수 문서 `10000001` | `/v2/iadb-sanctions` | 제재 기록 발견(`foundInIADB: true`). |
+| 짝수 문서 `10000002` | `/v2/iadb-sanctions` | 일치 기록 없음(`foundInIADB: false`). |
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/iadb-sanctions
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- 쿼리 매개변수: `fullName`, `documentNumber`, `documentType`

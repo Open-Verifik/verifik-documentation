@@ -1,9 +1,8 @@
 ---
 id: mexico-rfc
-title: Mexico — RFC & Tax Compliance (CURP ↔ RFC)
-description: Retrieve and validate official Mexican SAT RFC (Registro Federal de Contribuyentes), homoclave, reverse CURP resolution, and SAT Art. 69 / 69-B compliance screening with Verifik's KYC & KYB API.
-slug: /identity/mexico-rfc
-sidebar_label: 🇲🇽 Mexico — RFC by CURP / RFC
+title: "メキシコ — RFC と税務コンプライアンス（CURP ↔ RFC）"
+sidebar_label: "🇲🇽 メキシコ — CURP による RFC 照会"
+description: "Verifik の KYC・KYB API で、メキシコ SAT の公式 RFC（Registro Federal de Contribuyentes）、homoclave、CURP の逆引き、SAT 第 69 条 / 第 69-B 条のコンプライアンススクリーニングを取得・検証します。"
 hide_table_of_contents: true
 keywords:
   - v2/mx/rfc
@@ -27,6 +26,7 @@ keywords:
   - sat 69-b
   - sat articulo 69
   - tax id mexico
+slug: /identity/mexico-rfc
 ---
 
 import Head from '@docusaurus/Head';
@@ -50,26 +50,26 @@ export const structuredData = {
 	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
 </Head>
 
-# Mexico — RFC & Tax Compliance (`CURP ↔ RFC`)
+# メキシコ — RFC と税務コンプライアンス（`CURP ↔ RFC`）
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/mx/rfc"
-	title="Mexico — RFC & Tax Compliance (CURP ↔ RFC)"
-	summary="*Alias endpoint:*"
+	title="メキシコ — RFC と税務コンプライアンス（CURP ↔ RFC）"
+	summary="メキシコ SAT の公式 RFC（Registro Federal de Contribuyentes）、homoclave、CURP の逆引き、SAT 第 69 条 / 第 69-B 条のコンプライアンススクリーニングを取得・検証します。エイリアス GET /v2/mx/sat/rfc でも利用できます。"
 	headers={[
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Required response content type."
+			"description": "必須のレスポンスコンテンツタイプ。"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Your Verifik API JWT or client token."
+			"description": "Verifik の API JWT またはクライアントトークン。"
 		}
 	]}
 	queryParams={[
@@ -77,14 +77,14 @@ export const structuredData = {
 			"name": "documentNumber",
 			"type": "string",
 			"required": true,
-			"description": "Mexican CURP (18 chars) or RFC (12 chars *Persona Moral*, 13 chars *Persona Física*). Case-insensitive.",
+			"description": "メキシコの CURP（18 文字）または RFC（*Persona Moral* は 12 文字、*Persona Física* は 13 文字）。大文字と小文字は区別されません。",
 			"example": "LOPE900501HDFGRN01` or `LOPE9005011A8"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type: CURP or RFC. Automatically inferred from documentNumber length if omitted.",
+			"description": "書類の種類: CURP または RFC。省略すると documentNumber の長さから自動判定されます。",
 			"default": "Auto-detected",
 			"example": "CURP` / `RFC"
 		}
@@ -215,90 +215,90 @@ export const structuredData = {
 	]}
 />
 
-Verifik's **Mexico RFC API** enables bidirectional resolution and tax compliance verification between a Mexican **CURP** (*Clave Única de Registro de Población*) and an official **RFC** (*Registro Federal de Contribuyentes*):
+Verifik の**メキシコ RFC API** は、メキシコの **CURP**（*Clave Única de Registro de Población*）と公式の **RFC**（*Registro Federal de Contribuyentes*）の双方向の変換と税務コンプライアンスの確認を実現します。
 
-- **Forward Resolution (`CURP → RFC`)**: Pass an 18-character CURP to retrieve the citizen's validated full name, demographic profile, 13-character RFC, 3-character homoclave, and tax compliance status.
-- **Reverse Resolution (`RFC → CURP`) & Entity Lookup**: Pass a 13-character **Persona Física RFC** or a 12-character **Persona Moral RFC** to validate its official structure and check digit, resolve the citizen's 18-character CURP and full demographic record (for individuals), or retrieve the registered entity profile and tax compliance standing.
-- **Official Tax Compliance Screening (Art. 69 & 69-B)**: Every lookup automatically screens the RFC against official tax compliance registries (including Article 69-B simulated operations lists and Article 69 firm, exigible, unlocated, convicted, and canceled tax credit lists).
-
----
-
-## What does this API validate?
-
-- **Bidirectional `CURP ↔ RFC` & Homoclave**: Retrieves the active 13-character RFC and 3-character homoclave from a CURP, or reverse-resolves the 18-character `curp` and demographic identity from a 13-character RFC.
-- **Structural & Modulo-11 Check Digit Verification**: Validates both 12-character (*Persona Moral*) and 13-character (*Persona Física*) RFCs against the official Annex III modulo-11 verification algorithm (`checkDigitValid`, `personType`).
-- **Demographic & Name Confirmation**: Returns the registered legal name parsed into `firstName`, `paternalSurname`, `maternalSurname`, `dateOfBirth` (or `incorporationDate` for legal entities), `gender`, and `state`.
-- **Tax Compliance & Blacklist Screening (`satCompliance`)**: Screens the RFC against official Article 69-B (*Presuntos*, *Definitivos*, *Desvirtuados*, *Sentencia Favorable*) and Article 69 (*Créditos Firmes*, *Exigibles*, *No Localizados*, *Sentencias*, *Cancelados*) registries.
-- **Cryptographic Signature**: Includes a Verifik cryptographic signature with timestamp certifying origin and integrity.
+- **順引き（`CURP → RFC`）**: 18 文字の CURP を渡すと、国民の検証済み氏名、属性情報、13 文字の RFC、3 文字の homoclave、税務コンプライアンス状況を取得できます。
+- **逆引き（`RFC → CURP`）と法人照会**: 13 文字の **Persona Física RFC** または 12 文字の **Persona Moral RFC** を渡すと、公式の構造とチェックディジットを検証し、個人の場合は 18 文字の CURP と完全な属性記録を、法人の場合は登録法人の情報と税務コンプライアンス状況を取得できます。
+- **公式の税務コンプライアンススクリーニング（第 69 条・第 69-B 条）**: 照会のたびに、RFC を公式の税務コンプライアンス登録簿（第 69-B 条の架空取引リスト、第 69 条の確定・請求可能・所在不明・有罪判決・取消済みの税債務リストを含む）と自動で照合します。
 
 ---
 
-## Response Fields
+## この API は何を検証しますか？
 
-| Field | Type | Description |
+- **双方向の `CURP ↔ RFC` と homoclave**: CURP から有効な 13 文字の RFC と 3 文字の homoclave を取得、または 13 文字の RFC から 18 文字の `curp` と属性情報を逆引きします。
+- **構造とモジュラス 11 チェックディジットの検証**: 12 文字（*Persona Moral*）と 13 文字（*Persona Física*）の RFC を、公式の附属書 III のモジュラス 11 検証アルゴリズムで検証します（`checkDigitValid`、`personType`）。
+- **属性情報と氏名の確認**: 登録された法的氏名を `firstName`、`paternalSurname`、`maternalSurname`、`dateOfBirth`（法人の場合は `incorporationDate`）、`gender`、`state` に分けて返します。
+- **税務コンプライアンスとブラックリストのスクリーニング（`satCompliance`）**: RFC を、公式の第 69-B 条（*Presuntos*、*Definitivos*、*Desvirtuados*、*Sentencia Favorable*）および第 69 条（*Créditos Firmes*、*Exigibles*、*No Localizados*、*Sentencias*、*Cancelados*）の登録簿と照合します。
+- **暗号署名**: 発行元と完全性を証明する、タイムスタンプ付きの Verifik 暗号署名が含まれます。
+
+---
+
+## レスポンスのフィールド
+
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `documentType` | string | Requested or auto-detected input document type (`"CURP"` or `"RFC"`). |
-| `documentNumber` | string | Normalized uppercase input identifier (`CURP` or `RFC`). |
-| `curp` | string \| null | Citizen's 18-character CURP (present for *Personas Físicas* both when querying by CURP and when reverse-resolved from a 13-char RFC). |
-| `rfc` | string | Full 12-character (*Persona Moral*) or 13-character (*Persona Física*) Mexican RFC. |
-| `homoclave` | string | Official 3-character SAT homoclave (2 homonymy characters + 1 check digit). |
-| `personType` | string | `"FISICA"` (13-character individual RFC) or `"MORAL"` (12-character corporate RFC). |
-| `checkDigitValid` | boolean | Indicates whether the final character matches the official SAT Annex III modulo-11 check digit. |
-| `firstName` | string \| null | Given name(s) for *Personas Físicas*. |
-| `paternalSurname` | string \| null | First surname (*apellido paterno*) for *Personas Físicas*. |
-| `maternalSurname` | string \| null | Second surname (*apellido materno*) for *Personas Físicas*. |
-| `fullName` | string | Full legal name (*Persona Física*) or corporate legal name (*Razón Social* for *Persona Moral*). |
-| `dateOfBirth` | string \| null | Date of birth in `YYYY-MM-DD` format (*Personas Físicas*). |
-| `incorporationDate` | string \| null | Date of incorporation in `YYYY-MM-DD` format (*Personas Morales* when querying a 12-character RFC). |
-| `state` / `stateCode` | string \| null | Mexican federal entity name and 2-letter RENAPO code. |
-| `satCompliance` | object | Official SAT Article 69 & 69-B tax compliance summary (`isFlagged`, `in69B`, `status69B`, `inArt69`, `categoriesArt69`, `records`). |
+| `documentType` | string | 指定された、または自動判別された入力書類の種類（`"CURP"` または `"RFC"`）。 |
+| `documentNumber` | string | 大文字に正規化された入力識別子（`CURP` または `RFC`）。 |
+| `curp` | string \| null | 国民の 18 文字の CURP（*Personas Físicas* の場合、CURP で照会したときも、13 文字の RFC から逆引きしたときも含まれます）。 |
+| `rfc` | string | 12 文字（*Persona Moral*）または 13 文字（*Persona Física*）の完全なメキシコ RFC。 |
+| `homoclave` | string | SAT 公式の 3 文字の homoclave（同名識別用 2 文字 + チェックディジット 1 文字）。 |
+| `personType` | string | `"FISICA"`（13 文字の個人 RFC）または `"MORAL"`（12 文字の法人 RFC）。 |
+| `checkDigitValid` | boolean | 最後の文字が、SAT 附属書 III の公式モジュラス 11 チェックディジットと一致するかどうかを示します。 |
+| `firstName` | string \| null | *Personas Físicas* の名。 |
+| `paternalSurname` | string \| null | *Personas Físicas* の第一姓（*apellido paterno*）。 |
+| `maternalSurname` | string \| null | *Personas Físicas* の第二姓（*apellido materno*）。 |
+| `fullName` | string | 法的氏名（*Persona Física*）または法人の正式名称（*Persona Moral* の *Razón Social*）。 |
+| `dateOfBirth` | string \| null | `YYYY-MM-DD` 形式の生年月日（*Personas Físicas*）。 |
+| `incorporationDate` | string \| null | `YYYY-MM-DD` 形式の設立日（12 文字の RFC で照会した場合の *Personas Morales*）。 |
+| `state` / `stateCode` | string \| null | メキシコの連邦構成体の名称と 2 文字の RENAPO コード。 |
+| `satCompliance` | object | SAT 第 69 条および第 69-B 条に関する公式の税務コンプライアンス概要（`isFlagged`、`in69B`、`status69B`、`inArt69`、`categoriesArt69`、`records`）。 |
 
 ---
 
-## Pricing
+## 料金
 
-| Endpoint Code | Endpoint URL | Price per Successful Query |
+| エンドポイントコード | エンドポイント URL | 成功した照会 1 件あたりの料金 |
 | --- | --- | --- |
 | `mexico_api_rfc_lookup` | `GET /v2/mx/rfc` | **$0.30 USD** |
 
-*Note: As with other Mexican identity endpoints (`/v2/mx/curp`, `/v2/mx/cedula-profesional`), failed queries (such as 404 or 409) do not consume credits.*
+*注: 他のメキシコ向け本人確認エンドポイント（`/v2/mx/curp`、`/v2/mx/cedula-profesional`）と同様、失敗した照会（404 や 409 など）ではクレジットは消費されません。*
 
 ---
 
-## Sandbox & Testing
+## サンドボックスとテスト
 
-When testing in the **Sandbox environment** (`mode: sandbox`), no live credits are deducted and deterministic mock data is returned:
+**サンドボックス環境**（`mode: sandbox`）でのテスト時は、本番クレジットは差し引かれず、決まったモックデータが返されます。
 
-- **CURP Success Profile**: Use `documentNumber=LOPE900501HDFGRN01&documentType=CURP`. Returns test persona `ANA LOPEZ RUIZ` with RFC `LOPE9005011A8`, `homoclave: "1A8"`, and clean `satCompliance`.
-- **RFC Success Profile**: Use `documentNumber=LOPE9005011A8&documentType=RFC` (or any valid 12/13-char RFC). Returns deterministic identity and `satCompliance` fields.
-- **404 Trigger**: Use `documentNumber=LOPE900404HDFNTF01` (CURP) or `documentNumber=LOPE900404NTF` (RFC). Returns HTTP 404 `Record not found.`.
-
----
-
-## Common Use Cases
-
-- **Bidirectional KYC & Tax Onboarding**: Collect both CURP and official SAT RFC regardless of whether the user provides their CURP or their RFC.
-- **KYB Supplier & Vendor Screening (Art. 69-B EFOS)**: Automatically screen suppliers and counterparties against official SAT Article 69-B (*Empresas que Facturan Operaciones Simuladas*) and Article 69 tax debtor lists before issuing payments or deducting CFDI invoices.
-- **Fintech & CFDI Billing Compliance**: Validate that a customer's 12 or 13-character RFC has a valid check digit and matches their legal name before issuing electronic invoices.
-- **Payroll & HR Validation**: Verify that newly hired employees have an active RFC and consistent demographic records.
+- **CURP の成功プロファイル**: `documentNumber=LOPE900501HDFGRN01&documentType=CURP` を使用します。テスト用人物 `ANA LOPEZ RUIZ`、RFC `LOPE9005011A8`、`homoclave: "1A8"`、問題のない `satCompliance` を返します。
+- **RFC の成功プロファイル**: `documentNumber=LOPE9005011A8&documentType=RFC`（または有効な 12/13 文字の RFC）を使用します。決まった本人情報と `satCompliance` フィールドを返します。
+- **404 のトリガー**: `documentNumber=LOPE900404HDFNTF01`（CURP）または `documentNumber=LOPE900404NTF`（RFC）を使用します。HTTP 404 `Record not found.` を返します。
 
 ---
 
-## Related Endpoints
+## 一般的なユースケース
 
-- [🇲🇽 Mexico — CURP](/identity/mexico): Comprehensive demographic validation via CURP.
-- [🇲🇽 Mexico — Professional License](/identity/mexico-cedula-profesional): Query official university degrees and professional licenses.
-- [🇲🇽 Mexico — INE Validation](/identity/mexico-ine): Validate official Mexican voting credentials.
+- **双方向の KYC と税務オンボーディング**: ユーザーが CURP と RFC のどちらを提示しても、CURP と SAT の公式 RFC の両方を取得できます。
+- **KYB 仕入先スクリーニング（第 69-B 条 EFOS）**: 支払いの実行や CFDI 請求書の控除の前に、仕入先や取引相手を SAT の公式な第 69-B 条（*Empresas que Facturan Operaciones Simuladas*）および第 69 条の税務債務者リストと自動で照合します。
+- **フィンテックと CFDI 請求のコンプライアンス**: 電子請求書を発行する前に、顧客の 12 文字または 13 文字の RFC のチェックディジットが有効で、法的名称と一致することを検証します。
+- **給与・人事の検証**: 新入社員の RFC が有効で、属性記録に矛盾がないことを確認します。
+
+---
+
+## 関連エンドポイント
+
+- [🇲🇽 メキシコ — CURP](/verifik-ja/identity/mexico): CURP による包括的な個人情報の検証。
+- [🇲🇽 メキシコ — 専門職免許](/verifik-ja/identity/mexico-cedula-profesional): 公式の大学学位と専門職免許を照会します。
+- [🇲🇽 メキシコ — INE 検証](/verifik-ja/identity/mexico-ine): メキシコの公式な有権者証を検証します。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/mx/rfc
 ```
 
-- Query params: `documentNumber`, `documentType`
+- クエリパラメータ: `documentNumber`、`documentType`
 
 </details>

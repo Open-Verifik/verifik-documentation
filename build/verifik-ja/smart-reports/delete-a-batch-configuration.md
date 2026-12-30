@@ -123,4 +123,4 @@
 DELETE https://api.verifik.co/v2/batch-configurations/{id}
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`

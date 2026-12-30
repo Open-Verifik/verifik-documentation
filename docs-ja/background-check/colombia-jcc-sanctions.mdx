@@ -1,8 +1,8 @@
 ---
 id: colombia-jcc-sanctions
-title: Colombia — Junta Central de Contadores (JCC) Sanctions
-description: Verify disciplinary sanctions, suspensions, and license cancellations of Colombian public accountants and auditing firms via the official JCC registry.
-slug: /background-check/colombia-jcc-sanctions
+title: "コロンビア — Junta Central de Contadores（JCC）の制裁"
+sidebar_label: "🇨🇴 コロンビア — 懲戒処分 (JCC)"
+description: "コロンビアの公認会計士および監査法人の懲戒処分、業務停止、資格取消を、JCC の公式登録簿で確認します。"
 hide_table_of_contents: true
 keywords:
   - v2/co/jcc
@@ -12,18 +12,19 @@ keywords:
   - junta central de contadores
   - antecedentes contadores colombia
   - sanciones jcc
+slug: /background-check/colombia-jcc-sanctions
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Colombia — Junta Central de Contadores (JCC) Disciplinary Sanctions
+# コロンビア — Junta Central de Contadores（JCC）の懲戒処分
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/co/jcc"
-	title="Colombia — Junta Central de Contadores (JCC) Sanctions"
-	summary="*Alias route:* GET https://api.verifik.co/v2/co/jcc/sanctions"
+	title="コロンビア — Junta Central de Contadores（JCC）の制裁"
+	summary="*エイリアスルート:* GET https://api.verifik.co/v2/co/jcc/sanctions"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -49,14 +50,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "documentNumber",
 			"type": "string",
 			"required": true,
-			"description": "Document number to consult (5 to 15 digits, without dots or hyphens). E.g. 14322443 or 900123456.",
+			"description": "照会する書類番号（5～15 桁、ピリオドやハイフンなし）。例: 14322443 または 900123456。",
 			"example": "14322443"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type: CC (default), CE, or NIT.",
+			"description": "書類の種類: CC（デフォルト）、CE、NIT。",
 			"example": "CC"
 		}
 	]}
@@ -126,41 +127,41 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **Junta Central de Contadores (JCC)** is the official disciplinary tribunal and regulatory authority for the accounting profession in Colombia under Law 43 of 1990 and Decree 1955 of 2010.
+**Junta Central de Contadores（JCC）** は、Ley 43 de 1990 および Decreto 1955 de 2010 に基づく、コロンビアの会計専門職の公式な懲戒審判所かつ規制機関です。
 
-Verifik provides direct integration with the official registry to verify whether an individual public accountant (*Contador Público*) or accounting firm (*Sociedad de Contadores Públicos*) has active or historical disciplinary sanctions, suspensions, or cancellations of their professional registration card (*Tarjeta Profesional*).
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Vendor & Auditor Onboarding:** Ensure external audit teams, statutory auditors (*Revisores Fiscales*), and accounting advisors maintain unblemished professional standing.
-- **Corporate Compliance & SOX:** Mitigate financial reporting risk by validating that signing accountants are legally authorized to certify financial statements under Colombian law.
-- **Procurement & Tenders:** Comply with statutory requirements when contracting consulting or accounting firms for public and private tenders.
+Verifik は公式登録簿と直接連携し、公認会計士個人（*Contador Público*）や会計事務所（*Sociedad de Contadores Públicos*）に、現在または過去の懲戒処分、業務停止、専門職登録証（*Tarjeta Profesional*）の取消があるかを確認します。
 
 ---
 
-## Sandbox Probes
+## API リファレンス
 
-Use these deterministic test identifiers in sandbox environments:
+### ユースケース
 
-| Document Number | Type | Expected Result |
+- **取引先・監査人のオンボーディング:** 外部監査チーム、法定監査人（*Revisores Fiscales*）、会計アドバイザーに職業上の問題がないことを確認します。
+- **企業コンプライアンスと SOX:** 署名する会計士がコロンビア法のもとで財務諸表を証明する法的資格を持つことを確認し、財務報告リスクを軽減します。
+- **調達・入札:** 公共・民間の入札でコンサルティング会社や会計事務所と契約する際に、法的要件を満たします。
+
+---
+
+## サンドボックスでのテスト
+
+サンドボックス環境では、結果が固定された次のテスト用識別子を使用してください。
+
+| 書類番号 | 型 | 期待される結果 |
 | :--- | :--- | :--- |
-| `14322443` | `CC` | Sanctioned accountant profile (`hasSanctions: true`, active suspension resolution `T-018-2026`). |
-| `75086330` | `CC` | Sanctioned accountant profile (`hasSanctions: true`, 3-month suspension). |
-| `12345678` | `CC` | Clean record (`hasSanctions: false`, `totalSanctions: 0`). |
+| `14322443` | `CC` | 制裁対象の会計士プロファイル（`hasSanctions: true`、有効な業務停止決議 `T-018-2026`）。 |
+| `75086330` | `CC` | 制裁対象の会計士プロファイル（`hasSanctions: true`、3 か月の業務停止）。 |
+| `12345678` | `CC` | 制裁なしの記録（`hasSanctions: false`、`totalSanctions: 0`）。 |
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/co/jcc
 ```
 
-- Query params: `documentNumber`, `documentType`
+- クエリパラメータ: `documentNumber`、`documentType`
 
 </details>

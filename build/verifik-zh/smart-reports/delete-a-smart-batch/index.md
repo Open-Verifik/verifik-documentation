@@ -119,4 +119,4 @@
 DELETE https://api.verifik.co/v2/smart-batches/{id}
 ```
 
-- Path params: `id`
+- 路径参数：`id`

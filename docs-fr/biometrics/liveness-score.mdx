@@ -1,163 +1,69 @@
 ---
 id: liveness-score
-title: Liveness Score
-description: Liveness score for a single face image (stable public API)
+title: "Score de vivacité"
+sidebar_label: "Score de vivacité"
+description: "Score de vivacité pour une seule image de visage (API publique stable)"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/liveness-score
-  - /v2/face-recognition/liveness-score
-  - v2 face-recognition liveness-score
-  - api/face-recognition/liveness-score
-  - /api/face-recognition/liveness-score
-  - api face-recognition liveness-score
-  - api.verifik.co/v2/face-recognition/liveness-score
-  - 'https://api.verifik.co/v2/face-recognition/liveness-score'
-  - POST v2/face-recognition/liveness-score
   - POST /v2/face-recognition/liveness-score
-  - face-recognition/liveness-score
-  - /face-recognition/liveness-score
+slug: /biometrics/liveness-score
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Liveness Score
+# Score de vivacité
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/liveness-score"
-	title="Liveness Score"
-	summary="Returns a liveness score and pass/fail outcome for a single face image using Verifik’s presentation attack detection (PAD) stack. Use this when you need the score-focused liveness contract."
+	title="Score de vivacité du visage"
+	summary="Renvoie un score de vivacité passive sur une seule image, avec détection des attaques de présentation (PAD), et un résultat réussite/échec, grâce à la technologie biométrique de Verifik certifiée iBeta Level 2."
+	badges={[
+		{ label: "Certifié iBeta niveau 2", tone: "success" },
+		{ label: "PAD ISO 30107 niveaux 1 et 2", tone: "info" },
+		{ label: "Même facturation AppFeature que /liveness", tone: "neutral" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "Encodage du corps de la requête." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Votre jeton JWT Bearer Verifik." },
 	]}
 	bodyParams={[
-		{
-			"name": "os",
-			"type": "string",
-			"required": true,
-			"description": "Origin of capture. Suggested: DESKTOP, IOS, ANDROID.",
-			"example": "DESKTOP"
-		},
-		{
-			"name": "image",
-			"type": "string",
-			"required": true,
-			"description": "Base64 image data (data URI or raw base64). If an https URL is provided, it will be downloaded and converted internally.",
-			"example": "<base64 or https url>"
-		},
-		{
-			"name": "collectionid",
-			"type": "string",
-			"required": false,
-			"description": "Optional collection to associate with the liveness attempt."
-		},
-		{
-			"name": "livenessminscore",
-			"type": "number",
-			"required": false,
-			"description": "Threshold for pass/fail. Default: 0.6.",
-			"default": 0.6
-		}
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "Origine de la capture (`DESKTOP`, `IOS`, `ANDROID`)." },
+		{ name: "image", type: "string", required: true, example: "<base64 or https url>", description: "Données d'image en base64 (data URI ou base64 brut) ou URL `https` (téléchargée et convertie en interne)." },
+		{ name: "collection_id", type: "string", required: false, description: "Collection facultative à associer à la tentative de détection de vivacité." },
+		{ name: "liveness_min_score", type: "number", required: false, default: 0.6, example: 0.6, description: "Seuil de réussite/échec (`liveness_score > min_score`)." },
 	]}
-	sampleBody={{
-		"os": "DESKTOP",
-		"image": "<base64 or https url>",
-		"liveness_min_score": 0.6
-	}}
+	sampleBody={{ os: "DESKTOP", image: "<base64 or https url>", liveness_min_score: 0.6 }}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"id": "JQ4RM",
-				"data": {
-					"passed": true,
-					"min_score": 0.6,
-					"liveness_score": 0.98
-				},
-				"signature": {
-					"message": "Certified by Verifik.co",
-					"dateTime": "January 16, 2024 3:44 PM"
-				}
-			}
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Score de vivacité passive du visage et décision réussite/échec.",
+			body: {
+				id: "JQ4RM",
+				data: { passed: true, min_score: 0.6, liveness_score: 0.98 },
+				signature: { message: "Certified by Verifik.co", dateTime: "January 16, 2024 3:44 PM" },
+			},
 		},
-		{
-			"status": 401,
-			"id": "401-1",
-			"label": "401/403",
-			"body": {
-				"message": "Authentication required",
-				"code": "UNAUTHORIZED"
-			}
-		},
-		{
-			"status": 401,
-			"id": "401-2",
-			"label": "401/403 (2)",
-			"body": {
-				"message": "token_expired",
-				"code": "FORBIDDEN"
-			}
-		},
-		{
-			"status": 409,
-			"id": "409-3",
-			"label": "409",
-			"body": {
-				"message": "\"os\" is required",
-				"code": "MissingParameter"
-			}
-		},
-		{
-			"status": 500,
-			"id": "500-4",
-			"label": "500",
-			"body": {
-				"message": "internal_error",
-				"code": "ERROR"
-			}
-		}
+		{ status: 401, id: "401", label: "401 Unauthorized", body: { message: "Authentication required", code: "UNAUTHORIZED" } },
+		{ status: 409, id: "409", label: "409 MissingParameter", body: { message: '"os" is required', code: "MissingParameter" } },
 	]}
 />
 
-### vs `/liveness`
+## vs `/liveness`
 
 | | `POST .../liveness` | `POST .../liveness-score` |
 | --- | --- | --- |
-| Use | Standard liveness detection | Score-focused liveness response |
-| Billing | Liveness AppFeature | Same liveness AppFeature (path rewritten for credits) |
-| Body | `os`, `image`, optional `collection_id`, `liveness_min_score` | Same |
+| Utilisation | Détection de vivacité standard | Réponse de vivacité centrée sur le score |
+| Facturation | AppFeature de détection de vivacité | Même AppFeature de vivacité (chemin réécrit pour les crédits) |
+| Corps | `os`, `image`, facultatifs : `collection_id`, `liveness_min_score` | Identique |
 
-### Presentation attack detection (PAD)
+## Exigences relatives à l'image
 
-Verifik’s face liveness (including this endpoint and [`/liveness`](/biometrics/liveness)) uses our biometric stack with presentation attack detection (PAD). Liveness is **iBeta Level 2 certified** and aligned with **ISO 30107 Level 1 and Level 2**. It is designed to detect common spoofing vectors such as **printed photos, video replay, and 3D masks**, using a single-image liveness check.
-
-### Image requirements
-
-Liveness rejects unusable frames before scoring them, so capture quality drives your pass rate. The frame must contain a single fully visible face with a face box of at least `224x224` pixels, at least 25 pixels of padding from the image borders, at least 80 pixels between the pupils, and no more than ±30 degrees of pitch or yaw. Sunglasses and fish-eye lenses are not supported.
-
-See [Face Image Requirements](/biometrics/face-image-requirements) for the full rules, the rejection reason codes and the guidance to show users for each one.
-
-### Notes
-
-- Ensure `Authorization: Bearer <token>` is present; otherwise you will receive 401/403.
-- `image` may be base64 or an `https` URL. If URL, the service fetches and converts it internally.
-- Pass/fail is determined by `liveness_score > min_score` (default `min_score` is 0.6, configurable via `liveness_min_score`).
-- Credits are charged against the same feature as [`/liveness`](/biometrics/liveness).
-- Optional `collection_id` is validated for the authenticated client.
+L'image doit contenir un seul visage entièrement visible, avec un cadre du visage d'au moins `224x224` pixels, une marge d'au moins 25 pixels, au moins 80 pixels entre les pupilles et une inclinaison ou rotation maximale de ±30°. Consultez les [exigences relatives aux images de visage](/verifik-fr/biometrics/face-image-requirements).
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -168,6 +74,7 @@ See [Face Image Requirements](/biometrics/face-image-requirements) for the full 
 POST https://api.verifik.co/v2/face-recognition/liveness-score
 ```
 
-- Body params: `os`, `image`, `collectionid`, `livenessminscore`
+- En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Corps requis : `os`, `image`. Facultatif : `collection_id`, `liveness_min_score` (par défaut `0.6`).
 
 </details>

@@ -183,5 +183,5 @@
 PUT https://api.verifik.co/v2/batch-configurations/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `description`, `country`, `steps`, `inputFormat`, `outputFormat`, `mergeStrategy`, `notification`, `scheduleExpression`, `preferredReportTemplate`, `visitaFlow`, `isActive`, `executor`
+- 경로 매개변수: `id`
+- 본문 매개변수: `name`, `description`, `country`, `steps`, `inputFormat`, `outputFormat`, `mergeStrategy`, `notification`, `scheduleExpression`, `preferredReportTemplate`, `visitaFlow`, `isActive`, `executor`

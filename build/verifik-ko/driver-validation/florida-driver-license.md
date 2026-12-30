@@ -54,4 +54,4 @@ GET /v2/usa/florida/driver-license. 플로리다주 운전면허 상태와 제�
 GET https://api.verifik.co/v2/usa/florida/driver-license
 ```
 
-- Query params: `documentNumber`
+- 쿼리 매개변수: `documentNumber`

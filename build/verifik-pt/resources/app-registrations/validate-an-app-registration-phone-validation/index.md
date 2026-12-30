@@ -1,13 +1,13 @@
-# Validate an App Registration Phone Validation
+# Validar o telefone de um registro de aplicativo
 
-> Validate an OTP sent to a user's phone number during the app registration process
+> Valide um OTP enviado ao telefone do usuário durante o registro de aplicativo
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/app-registrations/validate-an-app-registration-phone-validation/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/phone-validations`
 
-This endpoint validates a one-time password (OTP) sent to a user's phone number during the app registration (onboarding) process. It ensures the user-provided OTP is correct and updates the verification status accordingly. This route is specifically designed for users who are in the middle of an app registration flow.
+Este endpoint valida uma senha de uso único (OTP) enviada ao telefone do usuário durante o processo de registro de aplicativo (onboarding). Ele garante que o OTP informado está correto e atualiza o status da verificação. Esta rota foi criada especificamente para usuários que estão no meio de um fluxo de registro de aplicativo.
 
 ### Headers
 
@@ -20,12 +20,12 @@ This endpoint validates a one-time password (OTP) sent to a user's phone number 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `phone` | `string` | Yes | — | The phone number that was used to create the phone validation. Spaces will be automatically removed during processing Example: `62647737`. |
-| `countryCode` | `string` | Yes | — | The country code of the phone number in format +XXX (e.g., +507 for Panama, +1 for United States). Must match the format + followed by 1 to 3 digits |
-| `otp` | `number` | Yes | — | The one-time password (OTP) that was sent to the user's phone number Example: `123456`. |
-| `project` | `string` | No | — | The unique identifier for the project. Optional, helps narrow down the validation |
-| `projectFlow` | `string` | No | — | The unique identifier for the project flow. Optional, helps narrow down the validation |
-| `phoneGateway` | `string` | No | — | The delivery method used: sms, whatsapp, or none |
+| `phone` | `string` | Yes | — | O número de telefone usado para criar a validação de telefone. Os espaços são removidos automaticamente durante o processamento Example: `62647737`. |
+| `countryCode` | `string` | Yes | — | Código do país do telefone no formato +XXX (ex.: +507 para o Panamá, +1 para os Estados Unidos). Deve ter + seguido de 1 a 3 dígitos |
+| `otp` | `number` | Yes | — | A senha de uso único (OTP) enviada ao telefone do usuário Example: `123456`. |
+| `project` | `string` | No | — | Identificador único do projeto. Opcional, ajuda a localizar a validação |
+| `projectFlow` | `string` | No | — | Identificador único do fluxo de projeto. Opcional, ajuda a localizar a validação |
+| `phoneGateway` | `string` | No | — | O método de envio usado: sms, whatsapp ou none |
 
 ### Example Request Body
 
@@ -91,18 +91,18 @@ This endpoint validates a one-time password (OTP) sent to a user's phone number 
 ```
 
 > **WARNING**
-The JWT Token you should use when validating `App Registration Phone Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/resources/app-registrations/create-an-app-registration) to authenticate this request.
+O token JWT que você deve usar ao validar `App Registration Phone Validations` é fornecido na criação do `App Registration`. Use o token retornado ao criar um [registro de aplicativo](/verifik-pt/resources/app-registrations/create-an-app-registration) para autenticar esta requisição.
 
-### Notes
+### Notas
 
-- **Onboarding Flow**: This endpoint is specifically designed for users in the app registration process, where phone validation is part of the onboarding journey.
-- **OTP Expiration**: OTPs have a limited lifespan (typically 10 minutes) and will expire after the predefined time. Expired OTPs cannot be validated.
-- **Status Updates**: Successful validation automatically updates the phone validation status to "validated" and may trigger additional onboarding steps.
-- **Webhook Events**: Validation events trigger webhook notifications for tracking and integration purposes.
-- **Face Liveness**: Some project flows may recommend face liveness verification after phone validation as part of the onboarding process.
-- **App Registration Linking**: When validated through this endpoint, the phone validation is automatically linked to the user's app registration record.
-- **Phone Number Formatting**: Phone numbers have spaces automatically removed during processing.
-- **Country Code Format**: The country code must be in the format `+XXX` where X are digits (1-3 digits maximum).
+- **Fluxo de onboarding**: este endpoint foi criado especificamente para usuários em processo de registro de aplicativo, em que a validação de telefone faz parte da jornada de onboarding.
+- **Expiração do OTP**: os OTPs têm vida útil limitada (normalmente 10 minutos) e expiram após o tempo predefinido. OTPs expirados não podem ser validados.
+- **Atualizações de status**: uma validação bem-sucedida atualiza automaticamente o status da validação de telefone para "validated" e pode acionar outras etapas de onboarding.
+- **Eventos de webhook**: os eventos de validação disparam notificações de webhook para fins de acompanhamento e integração.
+- **Prova de vida facial**: alguns fluxos de projeto podem recomendar a prova de vida facial após a validação de telefone como parte do onboarding.
+- **Vínculo com o registro de aplicativo**: quando validada por este endpoint, a validação de telefone é vinculada automaticamente ao registro de aplicativo do usuário.
+- **Formatação do telefone**: os espaços dos números de telefone são removidos automaticamente durante o processamento.
+- **Formato do código do país**: o código do país deve estar no formato `+XXX`, em que X são dígitos (de 1 a 3 dígitos no máximo).
 
 Referência Markdown em texto simples
 
@@ -112,4 +112,4 @@ Referência Markdown em texto simples
 PUT https://api.verifik.co/v2/phone-validations
 ```
 
-- Body params: `phone`, `countryCode`, `otp`, `project`, `projectFlow`, `phoneGateway`
+- Parâmetros do corpo: `phone`, `countryCode`, `otp`, `project`, `projectFlow`, `phoneGateway`

@@ -1,13 +1,16 @@
-# Retrieve a Person
+# Récupérer une personne
 
-> Retrieve a specific person record using its unique identifier
+> Récupérer une fiche de personne précise à partir de son identifiant unique
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/retrieve-a-person/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/face-recognition/persons/{id}`
 
-Returns one person by MongoDB _id (the {id} path segment).
+Récupérez une fiche de personne enrôlée à partir de son _id MongoDB, avec les collections, les notes, le statut et les métadonnées d'enrôlement.
+
+- Lecture gratuite (0 crédit)
+- Limité au locataire
 
 ### Headers
 
@@ -20,23 +23,25 @@ Returns one person by MongoDB _id (the {id} path segment).
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Person ID in the URL path (/persons/{id}). |
+| `id` | `string` | Yes | — | `_id` MongoDB de la personne. Example: `person_123456789`. |
 
 ### Example Path Parameters
 
 ```json
 {
-  "id": "id_123456"
+  "id": "person_123456789"
 }
 ```
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+Objet de la personne enregistrée.
 
 ```json
 {
-  "id": "…",
+  "id": "PR2K9",
   "data": {
     "_id": "person_123456789",
     "name": "John Doe",
@@ -47,49 +52,23 @@ Returns one person by MongoDB _id (the {id} path segment).
       "day": 15
     },
     "nationality": "US",
-    "images": [
-      "<base64>",
-      "<base64>"
-    ],
     "collections": [
       "collection_123456789"
     ],
     "notes": "VIP customer",
     "client": "client_123456789",
     "status": "active",
-    "faceEncodings": [
-      "…",
-      "…"
-    ],
     "createdAt": "2024-01-15T10:30:00.000Z",
     "updatedAt": "2024-01-15T10:30:00.000Z"
   },
   "signature": {
     "message": "Certified by Verifik.co",
-    "dateTime": "…"
+    "dateTime": "December 9, 2026 3:00 PM"
   }
 }
 ```
 
-#### 401/403
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-#### 401/403 (2)
-
-```json
-{
-  "message": "token_expired",
-  "code": "FORBIDDEN"
-}
-```
-
-#### 404
+#### 404 Not Found
 
 ```json
 {
@@ -98,20 +77,19 @@ Returns one person by MongoDB _id (the {id} path segment).
 }
 ```
 
-#### 409
+#### 401 Unauthorized
 
 ```json
 {
-  "message": "Validation message or missing parameter",
-  "code": "MissingParameter"
+  "message": "Authentication required",
+  "code": "UNAUTHORIZED"
 }
 ```
 
-### Notes
+## Remarques
 
-- `{id}` is the person’s `_id` returned from create or list endpoints.
-- Successful payloads follow [The Person Object](/resources/the-person-object); `faceEncodings` and other fields depend on enrollment and API version.
-- **404** indicates no person exists for that ID (or it is outside your client scope).
+- `{id}` est le `_id` de la personne renvoyé par les endpoints de création, de recherche ou de liste.
+- Voir [L'objet Person](/verifik-fr/resources/the-person-object) pour tous les champs.
 
 Référence Markdown en texte brut
 
@@ -121,4 +99,5 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/face-recognition/persons/{id}
 ```
 
-- Path params: `id`
+- En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Paramètres de chemin : `id` (requis).

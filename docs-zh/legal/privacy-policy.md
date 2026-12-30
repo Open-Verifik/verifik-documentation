@@ -1,13 +1,13 @@
 ---
 id: privacy-policy
-title: 隐私政策
-description: "Verifik LLC隐私政策。最后更新：2026年12月1日。"
+title: "隐私政策"
+description: "Privacy Policy of Verifik LLC. Last updated: December 1, 2026."
 slug: /legal/privacy-policy
 ---
 
-# Privacy Policy - 2026 {#s-privacy-policy-2026}
+# 隐私政策 - 2026 {#s-privacy-policy-2026}
 
-Last updated: December 1, 2026
+最后更新：2026 年 12 月 1 日
 
 Verifik LLC (and its affiliated, reseller, associated, related companies, and the like, such as Say Shannon Colombia SAS) (“Verifik”, “We”, “Us” or “Our”) recognizes the importance of privacy and the protection of Personal Data and undertakes to process it in a responsible and transparent manner and in accordance with applicable laws and regulations.
 
@@ -21,28 +21,28 @@ The application of this Policy will depend on the nature of the processing and o
 
 We recommend that you read this Privacy Policy in order to understand how we process Personal Data and what your rights are.
 
-## CONTENTS {#s-contents}
+## 目录 {#s-contents}
 
 [1. Identification of the Controller and Scope of this Policy](#s-1)
 
-- [1.1 Territorial scope](#s-1-1)
+- [1.1 地域范围](#s-1-1)
 
 [2. Interpretation and Definitions](#s-2)
 
-- [2.1 Interpretation](#s-2-1)
-- [2.2 Definitions](#s-2-2)
+- [2.1 解释](#s-2-1)
+- [2.2 定义](#s-2-2)
 
 [3. Verifik's Roles in the Processing of Personal Data](#s-3)
 
-- [3.1 Verifik as Controller](#s-3-1)
-- [3.2 Verifik as Processor](#s-3-2)
+- [3.1 Verifik 作为控制者](#s-3-1)
+- [3.2 Verifik 作为处理者](#s-3-2)
 - [3.3 Responsibility of the Customer as Controller](#s-3-3)
 - [3.4 Determination of the applicable role](#s-3-4)
 
 [4. Personal Data We Collect and Sources](#s-4)
 
-- [4.1 Data processed as Controller](#s-4-1)
-- [4.2 Data processed as Processor](#s-4-2)
+- [4.1 作为控制者处理的数据](#s-4-1)
+- [4.2 作为处理者处理的数据](#s-4-2)
 - [4.3 Sources of Personal Data](#s-4-3)
 
 [5. Purposes of Processing](#s-5)
@@ -52,54 +52,54 @@ We recommend that you read this Privacy Policy in order to understand how we pro
 
 [6. Legal Bases for Processing](#s-6)
 
-- [6.1 Verifik as Controller](#s-6-1)
-- [6.2 Verifik as Processor](#s-6-2)
+- [6.1 Verifik 作为控制者](#s-6-1)
+- [6.2 Verifik 作为处理者](#s-6-2)
 
 [7. Cookies and Similar Technologies](#s-7)
 
 [8. Sharing and Disclosure of Personal Data](#s-8)
 
-- [8.1 Verifik as Controller](#s-8-1)
+- [8.1 Verifik 作为控制者](#s-8-1)
 - [8.2 Verifik as Processor and use of Sub-processors](#s-8-2)
 - [8.3 Service Providers and Sub-processors](#s-8-3)
 - [8.4 Detailed Information on the Processing of your Personal Data](#s-8-4)
 
-[9. International Data Transfers](#s-9)
+[9. 国际数据传输](#s-9)
 
-- [9.1 Data under Verifik's responsibility](#s-9-1)
+- [9.1 由 Verifik 负责的数据](#s-9-1)
 - [9.2 Data processed on behalf of Customers](#s-9-2)
 
 [10. Retention and Deletion of Data](#s-10)
 
-- [10.1 Verifik as Controller](#s-10-1)
-- [10.2 Verifik as Processor](#s-10-2)
+- [10.1 Verifik 作为控制者](#s-10-1)
+- [10.2 Verifik 作为处理者](#s-10-2)
 
 [11. Information Security](#s-11)
 
 [12. Rights of Data Subjects](#s-12)
 
-- [12.1 Data under Verifik's responsibility](#s-12-1)
+- [12.1 由 Verifik 负责的数据](#s-12-1)
 - [12.2 Data processed on behalf of Customers](#s-12-2)
 
 [13. Sensitive Data and Biometric Data](#s-13)
 
 - [13.1 Traditional biometrics and HumanAuthn](#s-13-1)
-- [13.2 Processing as Controller](#s-13-2)
-- [13.3 Processing as Processor](#s-13-3)
+- [13.2 作为控制者的处理](#s-13-2)
+- [13.3 作为处理者的处理](#s-13-3)
 
-[14. Jurisdiction-Specific Provisions](#s-14)
+[14. 特定司法辖区条款](#s-14)
 
-- [14.1 General Data Protection Regulation (GDPR)](#s-14-1)
-- [14.2 Colombia](#s-14-2)
-- [14.3 Panama](#s-14-3)
-- [14.4 California CCPA/CPRA](#s-14-4)
+- [14.1 《通用数据保护条例》（GDPR）](#s-14-1)
+- [14.2 哥伦比亚](#s-14-2)
+- [14.3 巴拿马](#s-14-3)
+- [14.4 加利福尼亚州 CCPA/CPRA](#s-14-4)
 - [14.5 “Do Not Track” Policy (CalOPPA)](#s-14-5)
 - [14.6 California “Shine the Light” Law](#s-14-6)
 - [14.7 Rights of California minors (Section 22581)](#s-14-7)
-- [14.8 Mexico](#s-14-8)
-- [14.9 Peru](#s-14-9)
-- [14.10 Brazil](#s-14-10)
-- [14.11 Other applicable jurisdictions](#s-14-11)
+- [14.8 墨西哥](#s-14-8)
+- [14.9 秘鲁](#s-14-9)
+- [14.10 巴西](#s-14-10)
+- [14.11 其他适用司法辖区](#s-14-11)
 
 [15. Privacy of Children and Minors](#s-15)
 
@@ -129,7 +129,7 @@ This Policy applies to Personal Data processed by Verifik in relation to:
 
 **THIS POLICY DOES NOT REPLACE THE POLICIES, PRIVACY NOTICES OR OTHER INFORMATION PROVIDED BY OUR CUSTOMERS TO THE PERSONS WHOSE PERSONAL DATA IS PROCESSED THROUGH VERIFIK'S SERVICES.**
 
-### 1.1 Territorial scope {#s-1-1}
+### 1.1 地域范围 {#s-1-1}
 
 This Policy applies to the processing of Personal Data carried out by Verifik, regardless of the country in which the Data Subject is located, when it is applicable under the corresponding data-protection legislation.
 
@@ -137,11 +137,11 @@ Where particular jurisdictions establish additional rights, obligations or requi
 
 ## 2. Interpretation and Definitions {#s-2}
 
-### 2.1 Interpretation {#s-2-1}
+### 2.1 解释 {#s-2-1}
 
 Words whose first letter appears in capital letters have the meanings given to them in this section, whether they are used in the singular or the plural.
 
-### 2.2 Definitions {#s-2-2}
+### 2.2 定义 {#s-2-2}
 
 - **Affiliate.** Means any entity that controls, is controlled by, or is under common control with Verifik, directly or indirectly.
 - **Customer.** Means any natural person, company, partnership, organization or other entity that contracts, subscribes to, uses or accesses Verifik's Services, whether directly or through an agreement with an authorized third party.
@@ -172,7 +172,7 @@ In some cases, Verifik acts as **Controller**. In other cases, Verifik acts as *
 
 The role Verifik plays is determined for each Processing activity and not exclusively by the type of product or service used.
 
-### 3.1 Verifik as Controller {#s-3-1}
+### 3.1 Verifik 作为控制者 {#s-3-1}
 
 Verifik acts as Controller when it determines, alone or jointly with others, the purposes and means of the Processing of Personal Data.
 
@@ -191,7 +191,7 @@ This may occur, among other cases, when Verifik processes Personal Data relating
 
 When Verifik acts as Controller, it is responsible for determining the purposes and means of the Processing and for complying with the obligations that apply to it under applicable law.
 
-### 3.2 Verifik as Processor {#s-3-2}
+### 3.2 Verifik 作为处理者 {#s-3-2}
 
 Verifik acts as Processor when it processes Personal Data **on behalf of a Customer**, in accordance with that Customer's documented instructions and within the framework of the contracted Services.
 
@@ -235,7 +235,7 @@ The role will be determined by considering, among other factors:
 - the nature of the Service;
 - the instructions provided by the Customer;
 - the contractual relationship between the parties; and
-- applicable law.
+- 适用法律。
 
 Therefore, Verifik may act simultaneously as Controller with respect to certain Personal Data and as Processor with respect to other Personal Data, even in the context of the same commercial relationship or service.
 
@@ -245,21 +245,21 @@ Verifik may process different categories of Personal Data depending on the Servi
 
 The Personal Data processed may vary according to the product, feature, country, applicable regulatory requirements and the instructions provided by our Customers.
 
-### 4.1 Data processed as Controller {#s-4-1}
+### 4.1 作为控制者处理的数据 {#s-4-1}
 
 When Verifik acts as Controller, we may collect and process the following categories of Personal Data:
 
 #### A. Identification and contact data {#s-a-identification-and-contact-data}
 
 - First and last names.
-- Email address.
+- 邮箱地址。
 - Telephone number.
 - Information necessary to identify and administer an Account.
 - Professional contact information.
 
 #### B. Data relating to the Account and the commercial relationship {#s-b-account-and-commercial-relationship-data}
 
-- Identifier, such as access credentials.
+- 标识符，例如访问凭证。
 - Information relating to the Account.
 - Information about the company or organization represented.
 - Position or function within an organization.
@@ -270,17 +270,17 @@ When Verifik acts as Controller, we may collect and process the following catego
 
 We may automatically collect information relating to the use of our Services, including:
 
-- IP address.
+- IP 地址。
 - Browser type and version.
 - Device type.
-- Device identifiers.
-- Operating system.
+- 设备标识符。
+- 操作系统。
 - Pages or features used.
 - Date and time of access.
 - Duration of sessions.
 - Diagnostic, security and performance data.
 
-#### D. Communications data {#s-d-communications-data}
+#### D. 通信数据 {#s-d-communications-data}
 
 We may process information contained in the communications we have with You, including support requests, inquiries, complaints and communications relating to our Services.
 
@@ -294,11 +294,11 @@ Where necessary for our own purposes, we may process information necessary to:
 - comply with legal or regulatory obligations applicable to Verifik; and
 - maintain records and evidence relating to security and compliance.
 
-#### F. Account authentication data {#s-f-account-authentication-data}
+#### F. 账户认证数据 {#s-f-account-authentication-data}
 
 When You access your Verifik Account using one-time codes (OTP), we process your email address or telephone number in order to send You the code by email, SMS or WhatsApp and to verify it, as well as the associated login records.
 
-#### G. Payment data {#s-g-payment-data}
+#### G. 付款数据 {#s-g-payment-data}
 
 We process the information necessary to process payments for the Services (for example, payer name, amount, date, reference and transaction status). Payment-card data is entered directly with the payment processors indicated in section [8.4](#s-8-4), and Verifik does not store it.
 
@@ -310,7 +310,7 @@ When You visit our websites, we may process, directly or through the analytics, 
 
 In order to know our own Customers and to comply with the obligations applicable to Verifik, we check new Customers and, where applicable, their representatives against the Boletín de Responsables Fiscales issued by the Contraloría General de la República, the Sistema para la Administración del Riesgo del Lavado de Activos y Financiación del Terrorismo (SARLAFT), the restrictive lists of the United Nations (UN) and of the Office of Foreign Assets Control of the United States Department of the Treasury (OFAC), the list of persons, groups and entities involved in terrorist acts and subject to restrictive measures of the European Union, and the list of foreign terrorist organizations of the United States Department of State. This check is in addition to the representations the Customer makes when accepting the Terms and Conditions, including the warranty that its funds are not derived from any illegal activity.
 
-### 4.2 Data processed as Processor {#s-4-2}
+### 4.2 作为处理者处理的数据 {#s-4-2}
 
 When Verifik acts as Processor on behalf of a Customer, it may process Personal Data that the Customer provides, collects or makes available to Verifik through our Services, as well as the information Verifik obtains from public, official or authorized sources when carrying out the queries the Customer requests.
 
@@ -322,7 +322,7 @@ This data may include, among others:
 
 - First and last names.
 - Date of birth.
-- Nationality.
+- 国籍。
 - Number or information from identity documents.
 - Photograph contained in identity documents.
 - United States Social Security Number (SSN), when the Customer requests its verification.
@@ -332,11 +332,11 @@ This data may include, among others:
 
 We may process information contained in identity documents or other documents provided for validation, including information extracted by means of OCR technologies, including artificial-intelligence tools indicated in section [8.3](#s-8-3).
 
-#### C. Biometric data {#s-c-biometric-data}
+#### C. 生物特征数据 {#s-c-biometric-data}
 
 Where the contracted Service requires it, we may process images, photographs, videos or other data used for recognition, facial comparison, authentication or liveness-detection processes, in accordance with the Customer's instructions and applicable law. In traditional biometrics services, this includes the generation and storage of Biometric Templates and facial images; HumanAuthn does not store Biometric Templates or facial images (see section [13.1](#s-13-1)).
 
-#### D. Business data {#s-d-business-data}
+#### D. 业务数据 {#s-d-business-data}
 
 In connection with KYB services, we may process information relating to:
 
@@ -426,7 +426,7 @@ Depending on the Service and the applicable jurisdiction, we may obtain or consu
 
 We may receive information from technology providers, business partners and other third parties that participate in the provision of our Services, provided that such processing and transfer are carried out in accordance with applicable law.
 
-#### E. Collected automatically {#s-e-collected-automatically}
+#### E. 自动收集的数据 {#s-e-collected-automatically}
 
 We may automatically collect certain Usage Data and technical data when You access or use our websites, applications, APIs and other Services.
 
@@ -448,13 +448,13 @@ The Customer determines the purpose of those operations, for example user onboar
 
 ## 6. Legal Bases for Processing {#s-6}
 
-### 6.1 Verifik as Controller {#s-6-1}
+### 6.1 Verifik 作为控制者 {#s-6-1}
 
 We apply the legal basis that corresponds to each purpose and to the applicable regime. Where the law recognizes these bases, we may process Personal Data in order to perform a contract with the Data Subject or to take pre-contractual steps at the Data Subject's request, to comply with a legal obligation applicable to Verifik, or to pursue legitimate interests, such as protecting the Service and preventing abuse, provided that the legal conditions are met and the Data Subject's rights do not override those interests.
 
 Where the Processing is based on consent, we will request it in the form required by applicable law. The Data Subject may withdraw it without affecting the lawfulness of Processing carried out before the withdrawal. In jurisdictions that require the Data Subject's prior authorization, we will obtain it unless a legal exception applies. Additional conditions for Sensitive Data are described in section [13](#s-13).
 
-### 6.2 Verifik as Processor {#s-6-2}
+### 6.2 Verifik 作为处理者 {#s-6-2}
 
 The Customer identifies and documents the legal basis of the operations it entrusts to us and obtains the required authorizations, where they apply. Verifik processes that data in accordance with the documented instructions and the applicable agreement. If a rule directly requires Verifik to carry out an operation outside those instructions, we will comply with the applicable requirements, including notifying the Customer where that is required and permitted.
 
@@ -466,7 +466,7 @@ Where the law requires consent for the use of non-essential technologies, that c
 
 ## 8. Sharing and Disclosure of Personal Data {#s-8}
 
-### 8.1 Verifik as Controller {#s-8-1}
+### 8.1 Verifik 作为控制者 {#s-8-1}
 
 We may disclose the necessary Personal Data to Service Providers that support the operation, infrastructure, security, support or billing of the Services. Access is limited to the function entrusted to them, with the corresponding protection obligations.
 
@@ -482,25 +482,25 @@ In order to carry out a query requested by the Customer, Verifik transmits to th
 
 The principal Service Providers and Sub-processors we use are the following. The “Verifik's role” column indicates whether the provider processes data for which Verifik is Controller, data that Verifik processes as Processor on behalf of its Customers, or both.
 
-| **Provider** | **Function** | **Verifik's role** | **Known location** |
+| **服务商** | **功能** | **Verifik 的角色** | **已知所在地** |
 | --- | --- | --- | --- |
 | DigitalOcean, LLC | Servers for the Verifik API (api.verifik.co) and object storage (DigitalOcean Spaces) of verification images and files | Processor and Controller | United States (API servers in New Jersey). DigitalOcean Spaces region: United States |
-| Google Cloud (Google LLC) | Hosting of the verifik.co website and of the docs.verifik.co documentation | Controller | United States (Iowa) |
-| Cloudflare, Inc. | Content delivery network (CDN), DNS and security protection for the verifik.co website | Controller | Global network; headquarters in the United States |
-| Vercel Inc. | Hosting of web applications (app.verifik.co, ai.verifik.co, humanauthn.com) | Processor and Controller | United States (iad1 region, Washington, D.C.). Function execution region: United States |
-| MongoDB, Inc. (MongoDB Atlas) | Platform database | Processor and Controller | United States |
-| OpenAI | Structured extraction of data from document images (OCR with artificial intelligence) | Processor | United States |
-| Microsoft Azure OpenAI Service (Microsoft Corporation) | Extraction of data from documents (OCR with artificial intelligence) | Processor | United States |
-| Google Gemini (Google LLC) | OCR with artificial intelligence | Processor | United States |
-| Twilio Inc. | Sending of one-time codes (OTP) and verification messages by SMS and WhatsApp | Processor and Controller | United States |
-| Bold (bold.co) | Payment processing | Controller | Colombia |
-| Stripe, Inc. | Payment processing | Controller | United States |
-| HubSpot, Inc. | CRM, website forms and marketing email | Controller | United States |
-| Mailgun | Sending of emails | Controller | United States |
-| PostHog, Inc. | Website and product analytics | Controller | United States (app.posthog.com) |
-| Microsoft Clarity (Microsoft Corporation) | Website analytics, heat maps and session recording | Controller | United States |
-| Google Tag Manager, Google Analytics and Google Ads (Google LLC) | Tag management, analytics, conversion measurement and remarketing | Controller | United States. |
-| Microsoft 365 (Microsoft Corporation) | Corporate email, including [legal@verifik.co](mailto:legal@verifik.co) | Controller | United States |
+| Google Cloud (Google LLC) | Hosting of the verifik.co website and of the docs.verifik.co documentation | 控制者 | 美国（爱荷华州） |
+| Cloudflare, Inc. | Content delivery network (CDN), DNS and security protection for the verifik.co website | 控制者 | Global network; headquarters in the United States |
+| Vercel Inc. | Hosting of web applications (app.verifik.co, ai.verifik.co, humanauthn.com) | Processor and Controller | 美国（iad1 区域，华盛顿特区）。函数执行区域：美国 |
+| MongoDB, Inc. (MongoDB Atlas) | 平台数据库 | Processor and Controller | 美国 |
+| OpenAI | Structured extraction of data from document images (OCR with artificial intelligence) | 处理者 | 美国 |
+| Microsoft Azure OpenAI Service (Microsoft Corporation) | Extraction of data from documents (OCR with artificial intelligence) | 处理者 | 美国 |
+| Google Gemini (Google LLC) | OCR with artificial intelligence | 处理者 | 美国 |
+| Twilio Inc. | Sending of one-time codes (OTP) and verification messages by SMS and WhatsApp | Processor and Controller | 美国 |
+| Bold (bold.co) | 付款处理 | 控制者 | 哥伦比亚 |
+| Stripe, Inc. | 付款处理 | 控制者 | 美国 |
+| HubSpot, Inc. | CRM, website forms and marketing email | 控制者 | 美国 |
+| Mailgun | Sending of emails | 控制者 | 美国 |
+| PostHog, Inc. | Website and product analytics | 控制者 | 美国（app.posthog.com） |
+| Microsoft Clarity (Microsoft Corporation) | Website analytics, heat maps and session recording | 控制者 | 美国 |
+| Google Tag Manager, Google Analytics and Google Ads (Google LLC) | Tag management, analytics, conversion measurement and remarketing | 控制者 | 美国。 |
+| Microsoft 365 (Microsoft Corporation) | 企业邮箱，包括 [legal@verifik.co](mailto:legal@verifik.co) | 控制者 | 美国 |
 
 Verifik does not allow OpenAI or Azure OpenAI to use the data sent by Verifik to train their models, and Verifik does not use its Customers' data to train artificial-intelligence models. Where the law or the agreement with the Customer requires it, we will inform the Customer of changes to the Sub-processors.
 
@@ -508,7 +508,7 @@ Verifik does not allow OpenAI or Azure OpenAI to use the data sent by Verifik to
 
 The Service Providers we use may have access to your Personal Data. These third-party providers collect, store, use, process and transfer information about your activity on our Service in accordance with their Privacy Policies.
 
-#### Analytics {#s-analytics}
+#### 分析 {#s-analytics}
 
 We may use third-party Service Providers to monitor and analyze the use of our Service.
 
@@ -530,25 +530,25 @@ PostHog is a product-analytics service that allows us to measure how our website
 
 Microsoft Clarity is an analytics service that allows us to understand how visitors interact with our website through heat maps and session recordings. Its Privacy Statement can be viewed at [https://privacy.microsoft.com/privacystatement](https://privacy.microsoft.com/privacystatement)
 
-#### Email Marketing {#s-email-marketing}
+#### 邮件营销 {#s-email-marketing}
 
 We may use your Personal Data to contact You with newsletters, marketing or promotional materials and other information that may be of interest to You. You may opt out of receiving any or all of these communications by following the unsubscribe link or the instructions provided in any email we send, or by writing to [legal@verifik.co](mailto:legal@verifik.co).
 
 We may use Email Marketing Service Providers to manage and send emails to You.
 
-- **Mailgun**: its Privacy Policy can be viewed at [https://www.mailgun.com/legal/privacy-policy/](https://www.mailgun.com/legal/privacy-policy/)
-- **HubSpot**: its Privacy Policy can be viewed at [https://legal.hubspot.com/es/privacy-policy](https://legal.hubspot.com/es/privacy-policy)
+- **Mailgun**：其隐私政策可在 [https://www.mailgun.com/legal/privacy-policy/](https://www.mailgun.com/legal/privacy-policy/) 查看
+- **HubSpot**：其隐私政策可在 [https://legal.hubspot.com/es/privacy-policy](https://legal.hubspot.com/es/privacy-policy) 查看
 
-#### Payments {#s-payments}
+#### 付款 {#s-payments}
 
 We may provide paid products and/or services within the Service. In that case, we use third-party services for payment processing (payment processors).
 
 We will not store or collect your payment-card details. That information is provided directly to our third-party payment processors, whose use of your personal information is governed by their Privacy Policy. These payment processors adhere to the standards set by PCI-DSS as managed by the PCI Security Standards Council, which is a joint effort of brands such as Visa, Mastercard, American Express and Discover. PCI-DSS requirements help ensure the secure handling of payment information.
 
-- **Stripe**: its Privacy Policy can be viewed at [https://stripe.com/us/privacy](https://stripe.com/us/privacy)
-- **Bold**: its Personal Data Processing Policy can be viewed at [https://bold.co/legal/privacidad-datos-personales](https://bold.co/legal/privacidad-datos-personales)
+- **Stripe**：其隐私政策可在 [https://stripe.com/us/privacy](https://stripe.com/us/privacy) 查看
+- **Bold**：其个人数据处理政策可在 [https://bold.co/legal/privacidad-datos-personales](https://bold.co/legal/privacidad-datos-personales) 查看
 
-#### Behavioral Remarketing {#s-behavioral-remarketing}
+#### 行为再营销 {#s-behavioral-remarketing}
 
 Verifik uses remarketing services to advertise to You after You have accessed or visited our Service. We and our third-party providers use cookies and non-cookie technologies to help us recognize your Device and understand how You use our Service, so that we can improve our Service to reflect your interests and serve You ads that are likely to be of more interest to You.
 
@@ -582,11 +582,11 @@ For more information about Google's privacy practices, please visit the Google P
 
 - **YouTube Ads (Google Display)**
 
-Its Privacy Policy can be viewed at [https://policies.google.com/privacy](https://policies.google.com/privacy)
+其隐私政策可在 [https://policies.google.com/privacy](https://policies.google.com/privacy) 查看
 
-## 9. International Data Transfers {#s-9}
+## 9. 国际数据传输 {#s-9}
 
-### 9.1 Data under Verifik's responsibility {#s-9-1}
+### 9.1 由 Verifik 负责的数据 {#s-9-1}
 
 Depending on the operation, Personal Data may be processed in the United States, where the principal infrastructure of our hosting providers is located (see section [8.3](#s-8-3)), in Colombia, where Say Shannon Colombia SAS operates as reseller of the Services, or be accessible from another jurisdiction. Where the communication or access constitutes a regulated international transfer, we will apply the mechanism that corresponds to the flow and to applicable law, such as an adequacy decision, valid contractual safeguards or another available legal route. Where applicable, the Data Subject may request information about the safeguards and a copy of them through the channel in section [18](#s-18).
 
@@ -598,7 +598,7 @@ Cross-border Processing on behalf of a Customer is governed by its documented in
 
 The retention periods and criteria differ depending on whether Verifik acts as Controller or as Processor.
 
-### 10.1 Verifik as Controller {#s-10-1}
+### 10.1 Verifik 作为控制者 {#s-10-1}
 
 We retain the Personal Data for which we are Controller only for as long as necessary for the purposes described in this Policy, according to the following criteria:
 
@@ -611,7 +611,7 @@ We retain the Personal Data for which we are Controller only for as long as nece
 
 When the purpose that justifies retention ends and any applicable legal obligation expires, the data will be deleted or, where appropriate, anonymized.
 
-### 10.2 Verifik as Processor {#s-10-2}
+### 10.2 Verifik 作为处理者 {#s-10-2}
 
 The data of a query comprises the input data sent or collected in order to carry out the verification and the results generated for the Customer. Its retention is determined in accordance with the contracted Service, the Customer's documented instructions, the applicable agreement and the law, under the following rules:
 
@@ -635,7 +635,7 @@ When Verifik acts as Processor, it notifies the Customer of incidents that affec
 
 ## 12. Rights of Data Subjects {#s-12}
 
-### 12.1 Data under Verifik's responsibility {#s-12-1}
+### 12.1 由 Verifik 负责的数据 {#s-12-1}
 
 Under applicable law, the Data Subject may request access to the Data Subject's Personal Data, its rectification, updating, erasure, restriction or portability, object to certain processing, and withdraw consent where consent is the basis of the Processing. The particulars of each jurisdiction are set out in section [14](#s-14).
 
@@ -655,11 +655,11 @@ Verifik offers two types of facial technologies, with a different treatment of B
 
 **HumanAuthn.** HumanAuthn performs 1:1 facial verification with liveness without storing Biometric Templates, feature vectors or facial images. Instead, it uses stored randomness and cryptographic operations conditioned by the face, so that the system does not reveal biometric information beyond the authentication result. For that reason, Customers that use HumanAuthn are not subject to the retention of biometric data: Biometric Templates exist only in the traditional biometrics services.
 
-### 13.2 Processing as Controller {#s-13-2}
+### 13.2 作为控制者的处理 {#s-13-2}
 
 Where an operation of our own requires Sensitive Data, the Processing must be limited to the data necessary for the purpose that was disclosed and must meet the general legal basis and the additional condition required by law. If explicit consent is required, it will be requested separately and in accordance with the applicable requirements.
 
-### 13.3 Processing as Processor {#s-13-3}
+### 13.3 作为处理者的处理 {#s-13-3}
 
 Depending on the Service and the Customer's documented instructions, we may process photographs, videos, Biometric Templates, data extracted from identity documents and data resulting from facial-comparison, authentication or presence-detection operations. An image may constitute Biometric Data when it is subjected to the technical processing provided for in applicable law.
 
@@ -667,9 +667,9 @@ We may also process, on behalf of the Customer, other categories that may be Sen
 
 It is for the Customer to inform Data Subjects and to determine the legal basis and the additional conditions required, including specific authorizations where they apply. Verifik uses the data received for the business verification entrusted to it, in accordance with the documented instructions and the applicable conditions of access, retention and deletion.
 
-## 14. Jurisdiction-Specific Provisions {#s-14}
+## 14. 特定司法辖区条款 {#s-14}
 
-### 14.1 General Data Protection Regulation (GDPR) {#s-14-1}
+### 14.1 《通用数据保护条例》（GDPR） {#s-14-1}
 
 This section applies to Processing subject to Regulation (EU) 2016/679 (GDPR), according to its territorial-scope criteria in the European Economic Area (EEA). These include Processing in the context of the activities of an establishment in the EEA and, in certain cases, the offering of goods or services to persons who are in the EEA or the monitoring of their behavior there. The Processing of biometric data for the purpose of uniquely identifying a person requires, in addition to a basis under Article 6, a condition under Article 9.
 
@@ -711,7 +711,7 @@ Where a Customer subject to the GDPR engages Verifik as Processor, Processing on
 
 Where there is a regulated transfer outside the EEA, including onward transfers to Sub-processors, the corresponding mechanism of Chapter V will apply, as indicated in section [9](#s-9).
 
-### 14.2 Colombia {#s-14-2}
+### 14.2 哥伦比亚 {#s-14-2}
 
 For the Colombian market, Verifik's Services are marketed through Verifik LLC and its affiliated, reseller, associated or related companies, such as Say Shannon Colombia SAS, reseller of Verifik's Services in Colombia.
 
@@ -723,13 +723,13 @@ Inquiries and complaints are submitted by email to [legal@verifik.co](mailto:leg
 
 International transfers to another Controller are governed by Article 26 of Law 1581. International transmissions to a Processor acting on behalf of the Controller are governed by the transmission regime and by the corresponding contract where applicable.
 
-### 14.3 Panama {#s-14-3}
+### 14.3 巴拿马 {#s-14-3}
 
 Where the Panamanian regime applies, the Processing is governed by Law 81 of 2019 and Executive Decree 285 of 2021. The Data Subject may exercise the rights of access, rectification, cancellation, objection and portability on the conditions provided by those rules and may file a complaint with the Autoridad Nacional de Transparencia y Acceso a la Información (ANTAI).
 
 International communications subject to this regime must meet the applicable Panamanian conditions, including the level of protection of the destination, adequate safeguards or the corresponding legal exception. ANTAI has adopted model contractual clauses that may be used in flows that meet the corresponding requirements.
 
-### 14.4 California CCPA/CPRA {#s-14-4}
+### 14.4 加利福尼亚州 CCPA/CPRA {#s-14-4}
 
 This privacy-notice section for California residents supplements the information contained in this Policy and applies to the extent Verifik is subject to the California Consumer Privacy Act, as amended by the California Privacy Rights Act (CCPA/CPRA), with respect to the personal information of a California resident. Where Verifik acts as a service provider or contractor of a business subject to that regime, the Processing is governed by the legal and contractual restrictions applicable to that role.
 
@@ -784,7 +784,7 @@ We may use or disclose the personal information we collect for “commercial pur
 - As described to You when collecting your personal information or as otherwise set forth in the CCPA/CPRA.
 - For internal administrative and auditing purposes.
 - To detect security incidents and protect against malicious, deceptive, fraudulent or illegal activity, including, when necessary, to prosecute those responsible for such activities.
-- Other one-time uses.
+- 其他一次性用途。
 
 The examples above are illustrative and not exhaustive. For more detail on how we use this information, please see section [5](#s-5). If we decide to collect additional categories of personal information or use the personal information we collected for materially different, unrelated, or incompatible purposes, we will update this Privacy Policy.
 
@@ -805,10 +805,10 @@ The categories listed are those defined in the CCPA/CPRA. This does not mean tha
 
 We may share, and have shared in the last twelve (12) months, your personal information identified in the categories above with the following categories of third parties:
 
-- Service Providers (see section [8.3](#s-8-3)).
-- Payment processors.
+- 服务提供商（见第 [8.3](#s-8-3) 节）。
+- 付款处理商。
 - Our affiliated and reseller companies, such as Say Shannon Colombia SAS.
-- Our business partners.
+- 我们的业务合作伙伴。
 - Third parties to whom You or your agents authorize us to disclose your personal information in connection with products or services we provide to You.
 
 We do not share biometric information or identity-document or legal-document data described in “[Identity-verification data (biometric and identity documents)](#s-identity-verification-data)” for cross-context behavioral advertising.
@@ -896,7 +896,7 @@ Section 22581 of the California Business and Professions Code permits California
 
 To request removal of such data, and if You are a California resident, write to us at [legal@verifik.co](mailto:legal@verifik.co) and include the email address associated with your Account. Your request does not guarantee complete or comprehensive removal of content or information posted online, and the law may not permit or require removal in certain circumstances.
 
-### 14.8 Mexico {#s-14-8}
+### 14.8 墨西哥 {#s-14-8}
 
 Where the Mexican regime applies, the Processing is governed by the Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP), published in the Diario Oficial de la Federación on March 20, 2025, and by the provisions that derive from it.
 
@@ -918,7 +918,7 @@ If the Data Subject does not agree with the response, or does not receive it wit
 
 Where Verifik acts as Processor on behalf of a Customer, the Data Subject must direct requests to the Customer, in its capacity as Controller. Verifik will assist the Customer in accordance with the applicable contract.
 
-### 14.9 Peru {#s-14-9}
+### 14.9 秘鲁 {#s-14-9}
 
 Where the Peruvian regime applies, the Processing is governed by Law No. 29733, the Personal Data Protection Law, and by its Regulations, approved by Supreme Decree No. 016-2024-JUS.
 
@@ -948,11 +948,11 @@ If Verifik denies the request, responds unsatisfactorily or does not respond wit
 
 Where Verifik acts as Processor on behalf of a Customer, the Data Subject must direct requests to the Customer, in its capacity as owner of the personal-data bank or Controller. Verifik will assist the Customer in accordance with the applicable contract.
 
-### 14.10 Brazil {#s-14-10}
+### 14.10 巴西 {#s-14-10}
 
 Where the Brazilian regime applies, the Processing is governed by Law No. 13.709 of 2018, the Lei Geral de Proteção de Dados Pessoais (LGPD).
 
-**Encarregado:** Verifik LLC, [legal@verifik.co](mailto:legal@verifik.co).
+**Encarregado：** Verifik LLC，[legal@verifik.co](mailto:legal@verifik.co)。
 
 The Data Subject may obtain from Verifik, when it acts as controller, at any time and upon request:
 
@@ -974,7 +974,7 @@ The Data Subject has the right to file petitions regarding the Data Subject's da
 
 Where Verifik acts as operator on behalf of a Customer, the Data Subject must direct requests to the Customer, in its capacity as controller. Verifik will assist the Customer in accordance with the applicable contract.
 
-### 14.11 Other applicable jurisdictions {#s-14-11}
+### 14.11 其他适用司法辖区 {#s-14-11}
 
 If another jurisdiction establishes additional obligations or rights applicable to a Processing activity, those provisions will apply on the terms provided by that legislation. The Data Subject may use the channel in section [18](#s-18) to request information about the processing or the rights that correspond to the Data Subject's situation.
 

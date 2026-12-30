@@ -82,7 +82,7 @@ export const appConfig: ApplicationConfig = {
 ### 읽기 전용 시그널
 
 - `user` (`VerifikUser | null`)
-- `isAuthenticated` (`boolean`, computed)
+- `isAuthenticated`(`boolean`, 계산된 값)
 - `isLoading` (`boolean`)
 - `error` (`Error | null`)
 - `stepUpGrants` (`Record<string, StepUpGrantRecord>`)

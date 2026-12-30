@@ -1,15 +1,22 @@
-# Acceso con API Key vía Email
+# Acceso con API Key por email
 
-> Solicita y confirma un OTP por email para obtener tu token JWT
-
+> Solicita y confirma un OTP por correo para obtener tu token de acceso JWT
 > Canonical docs: https://docs.verifik.co/verifik-es/autenticacion/acceso-con-llave-por-email/
+
+Obtén un token de acceso JWT de Verifik por código en dos pasos: solicita una contraseña de un solo uso (OTP) al correo registrado de tu cuenta y confírmala para recibir tu `accessToken`.
+
+> **TIP: Opción más rápida desde el panel**
+¿Ya iniciaste sesión en Smart-Agent? Puedes crear o copiar un token de API directamente en [**Settings → API Keys**](https://ai.verifik.co/settings/api-key).
+
+## Paso 1: solicita un OTP por correo
+
 ### Endpoint
 
 ```
-https://api.verifik.co/v2/projects/email-login
+POST https://api.verifik.co/v2/projects/email-login
 ```
 
-Solicita un OTP para ser enviado al email del cliente registrado.
+Solicita el envío de un OTP al correo de un cliente registrado.
 
 ### Encabezados
 
@@ -21,9 +28,16 @@ Solicita un OTP para ser enviado al email del cliente registrado.
 
 | Nombre | Tipo | Requerido | Descripción |
 | --- | --- | --- | --- |
-| `email` | string | Sí | Email del cliente que recibirá el OTP. |
+| `email` | string | Sí | Correo del cliente que recibirá el OTP. |
 
 ### Solicitud
+
+#### cURL
+
+```bash
+curl -X POST "https://api.verifik.co/v2/projects/email-login?email=user@example.com" \
+  -H "Accept: application/json"
+```
 
 #### Node.js
 
@@ -103,13 +117,15 @@ func main() {
 
 ---
 
+## Paso 2: confirma el OTP y recibe el JWT
+
 ### Endpoint
 
 ```
-https://api.verifik.co/v2/projects/email-login/confirm
+POST https://api.verifik.co/v2/projects/email-login/confirm
 ```
 
-Confirma el OTP y obtiene un token JWT de acceso.
+Confirma el OTP y obtén un token de acceso JWT.
 
 ### Encabezados
 
@@ -121,10 +137,19 @@ Confirma el OTP y obtiene un token JWT de acceso.
 
 | Nombre | Tipo | Requerido | Descripción |
 | --- | --- | --- | --- |
-| `email` | string | Sí | Email usado en la solicitud del OTP. |
-| `otp` | string | Sí | OTP recibido por email. |
+| `email` | string | Sí | Correo usado en la solicitud del OTP. |
+| `otp` | string | Sí | OTP recibido por correo. |
 
 ### Solicitud
+
+#### cURL
+
+```bash
+curl -X POST "https://api.verifik.co/v2/projects/email-login/confirm" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"user@example.com","otp":"123456"}'
+```
 
 #### Node.js
 

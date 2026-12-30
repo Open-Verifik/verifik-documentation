@@ -1,13 +1,13 @@
-# List All Support Tickets
+# 列出所有支持工单
 
-> Retrieve a list of all support tickets with optional filtering and pagination
+> 获取所有支持工单列表，支持可选筛选和分页
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/list-all-support-tickets/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/support-tickets`
 
-Retrieve a list of support tickets with optional filtering and pagination.
+获取支持工单列表，支持可选筛选和分页。
 
 ### Headers
 
@@ -20,11 +20,11 @@ Retrieve a list of support tickets with optional filtering and pagination.
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `number` | No | — | Page number for pagination. Example: `1`. |
-| `limit` | `number` | No | — | Number of items per page. Example: `10`. |
-| `status` | `string` | No | — | Filter by ticket status. Example: `open`. |
-| `category` | `string` | No | — | Filter by ticket category. Example: `technical`. |
-| `priority` | `string` | No | — | Filter by ticket priority. Example: `high`. |
+| `page` | `number` | No | — | 分页页码。 Example: `1`. |
+| `limit` | `number` | No | — | 每页条目数。 Example: `10`. |
+| `status` | `string` | No | — | 按工单状态筛选。 Example: `open`. |
+| `category` | `string` | No | — | 按工单类别筛选。 Example: `technical`. |
+| `priority` | `string` | No | — | 按工单优先级筛选。 Example: `high`. |
 
 ### Example Query
 
@@ -81,7 +81,7 @@ Retrieve a list of support tickets with optional filtering and pagination.
 }
 ```
 
-#### Error
+#### 错误
 
 ```json
 {
@@ -93,10 +93,10 @@ Retrieve a list of support tickets with optional filtering and pagination.
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/support-tickets
 ```
 
-- Query params: `page`, `limit`, `status`, `category`, `priority`
+- 查询参数：`page`、`limit`、`status`、`category`、`priority`

@@ -126,10 +126,10 @@ A consulta de **infrações de trânsito da Costa Rica** lê multas COSEVI de um
 | Cenário | Parâmetros | Resultado |
 | :--- | :--- | :--- |
 | Registro na fonte | `plate: "123456"` | 200 com infrações. |
-| Valor obrigatório ausente | Omit `plate` | 409 com o código `409:invalid_params`. |
+| Valor obrigatório ausente | Omita `plate` | 409 com o código `409:invalid_params`. |
 | Valor desconhecido | `plate: "ABC"` | 404 NotFound se o COSEVI não tiver multa. |
 
-401 when the bearer token is missing or rejected.
+401 quando o token Bearer está ausente ou é rejeitado.
 
 Referência Markdown em texto simples
 
@@ -139,4 +139,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/cr/traffic-infractions
 ```
 
-- Query params: `plate`
+- Parâmetros de consulta: `plate`

@@ -1,8 +1,8 @@
 ---
 id: ocr-engines-scan-prompt-update-a-scan-prompt-template
-title: Update a Scan Prompt Template
-description: Update an existing scan prompt template
-slug: /ocr-engines/scan-prompt/update-a-scan-prompt-template
+title: "Scan Prompt テンプレートの更新"
+sidebar_label: "Scan Prompt テンプレートの更新"
+description: "既存の Scan Prompt テンプレートを更新します"
 hide_table_of_contents: true
 keywords:
   - 'v2/ocr/scan-prompt/template/:id'
@@ -21,43 +21,44 @@ keywords:
   - '/scan-prompt/template/:id'
   - 'template/:id'
   - '/template/:id'
+slug: /ocr-engines/scan-prompt/update-a-scan-prompt-template
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Update a Scan Prompt Template
+# Scan Prompt テンプレートの更新
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/ocr/scan-prompt/template/{id}"
-	title="Update a Scan Prompt Template"
-	summary="Update an existing scan prompt template. Clients can update their own custom templates; system templates are protected."
+	title="Scan Prompt テンプレートの更新"
+	summary="既存の Scan Prompt テンプレートを更新します。クライアントは自分のカスタムテンプレートを更新できますが、システムテンプレートは保護されています。"
 	badges={[
-		{ label: "Client-owned Templates Only", tone: "info" },
-		{ label: "System Templates Protected", tone: "warning" },
+		{ label: "クライアント所有のテンプレートのみ", tone: "info" },
+		{ label: "システムテンプレートを保護", tone: "warning" },
 	]}
 	headers={[
-		{ name: "Content-Type", value: "application/json", required: true, description: "Request body encoding." },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+		{ name: "Content-Type", value: "application/json", required: true, description: "リクエストボディのエンコーディング。" },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "template_id_123", description: "The unique ObjectId of the template to update." },
+		{ name: "id", type: "string", required: true, example: "template_id_123", description: "更新するテンプレートの一意の ObjectId。" },
 	]}
 	bodyParams={[
-		{ name: "name", type: "string", required: false, example: "Updated CC Template", description: "Template name." },
-		{ name: "description", type: "string", required: false, example: "Updated description", description: "Template description." },
-		{ name: "prompt", type: "string", required: false, description: "The prompt text (minimum `50` characters)." },
-		{ name: "documentTypes", type: "string[]", required: false, description: "Array of document types this template applies to." },
-		{ name: "fields", type: "string[]", required: false, description: "Array of fields to extract." },
-		{ name: "format", type: "string", required: false, example: "json", description: "Output format (e.g. `json`)." },
-		{ name: "requiresBackSide", type: "boolean", required: false, description: "Whether the template requires a back side image." },
-		{ name: "active", type: "boolean", required: false, description: "Whether the template is active." },
+		{ name: "name", type: "string", required: false, example: "Updated CC Template", description: "テンプレート名。" },
+		{ name: "description", type: "string", required: false, example: "Updated description", description: "テンプレートの説明。" },
+		{ name: "prompt", type: "string", required: false, description: "プロンプトのテキスト（`50` 文字以上）。" },
+		{ name: "documentTypes", type: "string[]", required: false, description: "このテンプレートを適用する書類の種類の配列。" },
+		{ name: "fields", type: "string[]", required: false, description: "抽出するフィールドの配列。" },
+		{ name: "format", type: "string", required: false, example: "json", description: "出力形式（例: `json`）。" },
+		{ name: "requiresBackSide", type: "boolean", required: false, description: "テンプレートに裏面画像が必要かどうか。" },
+		{ name: "active", type: "boolean", required: false, description: "テンプレートが有効かどうか。" },
 	]}
 	sampleParams={{ id: "template_id_123" }}
 	sampleBody={{
 		name: "Updated CC Template",
-		description: "Updated description",
+		description: "更新後の説明",
 		prompt: "From the provided image, extract the following fields: {{fields}} in {{format}} format.",
 		documentTypes: ["CC"],
 		fields: ["firstName", "lastName", "documentNumber"],
@@ -70,7 +71,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Updated Scan Prompt template.",
+			description: "更新された Scan Prompt テンプレート。",
 			body: {
 				data: {
 					_id: "template_id_123",
@@ -93,36 +94,36 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 403,
 			id: "403",
 			label: "403 Forbidden",
-			description: "Attempted to modify a system template.",
+			description: "システムテンプレートを変更しようとしました。",
 			body: { code: "FORBIDDEN", message: "Clients cannot update system templates" },
 		},
 		{
 			status: 404,
 			id: "404",
 			label: "404 Not Found",
-			description: "Template ID not found.",
+			description: "テンプレート ID が見つかりません。",
 			body: { code: "NOT_FOUND", message: "Template not found" },
 		},
 	]}
 />
 
-## Features
+## 機能
 
-- **Template Updates**: Update existing template properties
-- **Access Control**: Clients can only update their own templates
-- **System Template Protection**: Clients cannot update system templates
-- **Flexible Updates**: Update any template property as needed
+- **テンプレートの更新**: 既存テンプレートのプロパティを更新
+- **アクセス制御**: クライアントは自分のテンプレートのみ更新できます
+- **システムテンプレートの保護**: クライアントはシステムテンプレートを更新できません
+- **柔軟な更新**: 必要に応じて任意のテンプレートプロパティを更新
 
 <details>
-<summary>Plaintext Markdown Reference</summary>
+<summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 PUT https://api.verifik.co/v2/ocr/scan-prompt/template/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Body params: `name`, `description`, `prompt`, `documentTypes`, `fields`, `format`, `requiresBackSide`, `active`.
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- パスパラメータ: `id`（必須）。本文パラメータ: `name`、`description`、`prompt`、`documentTypes`、`fields`、`format`、`requiresBackSide`、`active`。
 
 </details>

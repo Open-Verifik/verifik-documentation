@@ -110,4 +110,4 @@
 GET https://api.verifik.co/v2/co/contracts
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 查询参数：`documentType`、`documentNumber`

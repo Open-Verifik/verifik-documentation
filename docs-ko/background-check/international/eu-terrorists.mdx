@@ -1,8 +1,8 @@
 ---
 id: eu-terrorists
-title: EU Terrorists Sanctions (CP931)
-description: Screen individuals and groups designated under the European Union Common Position 2001/931/CFSP on combating terrorism.
-slug: /background-check/international/eu-terrorists
+title: "EU 테러리스트 제재(CP931)"
+sidebar_label: "🇪🇺 EU 테러리스트 (CP931)"
+description: "테러 대응에 관한 유럽연합 공동 입장 2001/931/CFSP에 따라 지정된 개인과 단체를 조회합니다."
 hide_table_of_contents: true
 keywords:
   - v2/eu-terrorists
@@ -10,36 +10,37 @@ keywords:
   - eu terrorists
   - common position 2001/931/cfsp
   - terroristas union europea
+slug: /background-check/international/eu-terrorists
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# EU Terrorists Sanctions (CP931)
+# EU 테러리스트 제재(CP931)
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/eu-terrorists"
-	title="EU Terrorists Sanctions (CP931)"
-	summary="Screen individuals and groups designated under the European Union Common Position 2001/931/CFSP on combating terrorism."
+	title="EU 테러리스트 제재(CP931)"
+	summary="테러 대응에 관한 유럽연합 공동 입장 2001/931/CFSP에 따라 지정된 개인과 단체를 조회합니다."
 	headers={[
 		{
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request format"
+			"description": "요청 형식"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "응답 형식"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "클라이언트 JWT 인증 토큰"
 		}
 	]}
 	queryParams={[
@@ -47,20 +48,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Full name of the individual or group to search. Required if document parameters are not provided.",
+			"description": "검색할 개인 또는 단체의 전체 이름. 문서 매개변수를 제공하지 않으면 필수입니다.",
 			"example": "MARIA ELENA LOPEZ GARCIA"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Document number. Required if fullName is not provided."
+			"description": "문서 번호. fullName이 제공되지 않으면 필수입니다."
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type (e.g., PAS, CC, DNI). Default: CC.",
+			"description": "문서 유형 (예: PAS, CC, DNI). 기본값: CC.",
 			"default": "CC"
 		}
 	]}
@@ -126,38 +127,38 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-Compliance with European Union restrictive measures on combating terrorism is legally binding on all EU individuals, legal entities incorporated under the law of an EU Member State, and any business conducted within the European Union.
+테러 대응에 관한 유럽연합의 제한 조치는 모든 EU 개인, EU 회원국 법률에 따라 설립된 법인, 유럽연합 내에서 이루어지는 모든 사업에 법적 구속력을 가집니다.
 
-The **EU Common Position 2001/931/CFSP** and Council Regulation (EC) No 2580/2001 establish specific restrictive measures directed against persons, groups, and entities involved in terrorist acts, enforcing asset freezes and prohibitions on making funds available.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Sanctions & CTF Compliance:** Comply with European Union anti-terrorism financing regulations and asset freezing obligations.
-- **Cross-Border Payments Screening:** Screen beneficiaries and remitter names prior to executing SEPA and SWIFT wire transfers.
-- **Customer Onboarding:** Prevent onboarding of designated terrorist entities or affiliated individuals.
+**EU 공동 입장 2001/931/CFSP**와 이사회 규정 (EC) No 2580/2001은 테러 행위에 연루된 개인, 단체, 법인을 대상으로 자산 동결과 자금 제공 금지를 시행하는 구체적인 제한 조치를 규정합니다.
 
 ---
 
-## Sandbox Probes
+## API 참조
 
-| Subject Query | Endpoint | Expected Result |
+### 사용 사례
+
+- **제재 및 CTF 규정 준수:** 유럽연합의 테러자금조달 방지 규정과 자산 동결 의무를 준수하세요.
+- **국제 결제 스크리닝:** SEPA 및 SWIFT 송금을 실행하기 전에 수취인과 송금인 이름을 스크리닝하세요.
+- **고객 온보딩:** 지정된 테러 단체나 연관된 개인의 온보딩을 방지하세요.
+
+---
+
+## 샌드박스 테스트
+
+| 대상자 쿼리 | 엔드포인트 | 예상 결과 |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/eu-terrorists` | Designation found (`foundInEUTerrorists: true`). |
-| Even Document `10000002` | `/v2/eu-terrorists` | Clean record (`foundInEUTerrorists: false`). |
+| 홀수 문서 `10000001` | `/v2/eu-terrorists` | 지정 기록 발견(`foundInEUTerrorists: true`). |
+| 짝수 문서 `10000002` | `/v2/eu-terrorists` | 일치 기록 없음(`foundInEUTerrorists: false`). |
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/eu-terrorists
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- 쿼리 매개변수: `fullName`, `documentNumber`, `documentType`
 
 </details>

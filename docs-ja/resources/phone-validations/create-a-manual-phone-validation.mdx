@@ -100,7 +100,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		"phone": "3001234567",
 		"countryCode": "+57",
 		"phoneGateway": "whatsapp",
-		"title": "Company ABC",
+		"title": "ABC 社",
 		"language": "en"
 	}}
 />
@@ -109,11 +109,11 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 クレジットはメッセージ送信**前**に、国別の SMS / WhatsApp 料金で確認されます。実際に OTP が配信された場合（`sent: true`）にのみ課金されます。
 :::
 
-### WhatsApp templates
+### WhatsApp テンプレート
 
-| `whatsappTemplate` | Meta template | Notes |
+| `whatsappTemplate` | Meta テンプレート | 備考 |
 | --- | --- | --- |
-| `authentication` (default) | `authentication` | 本文の OTP + ボタン URL パラメータ。 |
+| `authentication`（既定） | `authentication` | 本文の OTP + ボタン URL パラメータ。 |
 | `flow2` | `flow2_es` / `flow2_en` | ブランド付きヘッダー / 本文（`title` をセクションとして使用）+ コード + アクション。言語でバリアントを選択。 |
 
 ```json
@@ -127,7 +127,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 }
 ```
 
-### Success response
+### 成功時のレスポンス
 
 ```json
 {
@@ -157,7 +157,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 | ルール | デフォルト | 備考 |
 | --- | --- | --- |
-| OTP TTL | **10 分** | 送信成功時に `data.expiresAt` として返されます。この時刻を過ぎると、検証は `412` `phoneValidation_has_expired` を返します。 |
+| OTP の有効期間（TTL） | **10 分** | 送信成功時に `data.expiresAt` として返されます。この時刻を過ぎると、検証は `412` `phoneValidation_has_expired` を返します。 |
 | 再送クールダウン | **約 2 分** | 同一クライアント + 電話番号 + `phoneGateway` への約 2 分以内の再送信は、`409` `otp_recently_sent` を返します（新しいメッセージは送られません）。 |
 | 強制再送 | `"force": true` | 2 分のクールダウンをバイパスし、すぐに新しいコードを送信できます（例: UI の「再送信」）。送信 / 再送が成功するたびに `expiresAt` は +10 分にリセットされます。 |
 
@@ -165,17 +165,17 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 宛先を **`countryCode` + 国内 `phone`**（例: `+57 3001234567`）として表示してください。`expiresAt` から有効期限のカウントダウンを駆動し、「再送信」は 2 分のクールダウン後に有効にするか、常に `force: true` で有効にします。
 :::
 
-### Common errors
+### よくあるエラー
 
-| Status | Message / code | When |
+| ステータス | メッセージ / コード | タイミング |
 | --- | --- | --- |
 | 402 | `insufficient_credits` | 前払い残高が国別の SMS / WhatsApp 料金を下回っています。何も送信されません。 |
 | 409 | `otp_recently_sent` | クールダウン: この電話番号 + ゲートウェイに対して約 2 分以内に OTP が既に送信されています（かつ `force` が `true` ではありません）。 |
 | 409 | `otp_not_sent` | プロバイダーの送信が失敗しました（メッセージが受理されませんでした）。クールダウンとは別です。 |
 | 409 | `MissingParameter` | 必須のボディフィールドが欠落しているか、`countryCode` が `+digits` 形式ではありません。 |
-| 403 | Forbidden | アカウントでコミュニケーション SMS / WhatsApp 機能が利用できません。 |
+| 403 | アクセス禁止 | アカウントでコミュニケーション SMS / WhatsApp 機能が利用できません。 |
 
-### Next step
+### 次のステップ
 
 コードを [`PUT /v2/phone-validations`](/verifik-ja/resources/validate-a-phone-validation) で確認してください。
 
@@ -188,6 +188,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/phone-validations/manual
 ```
 
-- Body params: `phone`, `countryCode`, `phoneGateway`, `title`, `language`, `whatsappTemplate`, `force`, `ipAddress`
+- 本文パラメータ: `phone`、`countryCode`、`phoneGateway`、`title`、`language`、`whatsappTemplate`、`force`、`ipAddress`
 
 </details>

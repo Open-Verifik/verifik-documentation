@@ -172,4 +172,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v3/pe/cedula/extra
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Parâmetros de consulta: `documentType`, `documentNumber`

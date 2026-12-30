@@ -123,4 +123,4 @@ Verifik の本人確認 API は、**Cadastro de Pessoas Físicas（CPF）** を�
 GET https://api.verifik.co/v2/br/cedula
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`
+- クエリパラメータ: `documentType`、`documentNumber`、`dateOfBirth`

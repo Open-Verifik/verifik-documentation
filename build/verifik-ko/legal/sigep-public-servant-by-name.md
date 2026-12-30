@@ -81,4 +81,4 @@ fullName 쿼리로 SIGEP 디렉터리를 검색합니다. 문서 번호가 있�
 GET https://api.verifik.co/v2/co/sigep/name
 ```
 
-- Query params: `fullName`
+- 쿼리 매개변수: `fullName`

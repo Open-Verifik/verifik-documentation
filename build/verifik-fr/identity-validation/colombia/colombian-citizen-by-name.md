@@ -123,7 +123,7 @@ Utilisez-le lorsque vous connaissez des attributs d’identité personnelle mais
 - Présélectionner des demandeurs lorsque seules des données biographiques sont disponibles
 - Contrôler l’orthographe du nom par rapport aux résultats du registre civil
 
-### Notes
+### Remarques
 
 - Inspectez toujours **`matches`** ; les requêtes par nom peuvent renvoyer plus d’une personne.
 - **`fecha`** doit être au format **`DD/MM/YYYY`** (date de naissance).
@@ -139,4 +139,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/cedula/by-name
 ```
 
-- Query params: `primerNombre`, `primerApellido`, `sexo`, `fecha`, `segundoNombre`, `segundoApellido`
+- Paramètres de requête : `primerNombre`, `primerApellido`, `sexo`, `fecha`, `segundoNombre`, `segundoApellido`

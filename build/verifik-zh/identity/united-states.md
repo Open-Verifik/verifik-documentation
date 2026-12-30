@@ -1,13 +1,13 @@
-# SSN Verification in United States
+# 美国 SSN 核验
 
-> Validate Social Security Numbers in the United States with Verifik's KYC API. Connect with official sources and verify SSN data in seconds.
+> 使用 Verifik 的 KYC API 验证美国社会安全号码（SSN）。连接官方来源，数秒内完成 SSN 数据核验。
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity/united-states/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/usa/ssn`
 
-Validate a U.S. Social Security Number (SSN). Pass the SSN as the documentNumber query parameter (formatted as on the document).
+验证美国社会安全号码（SSN）。通过 documentNumber 查询参数传入 SSN（格式与证件上一致）。
 
 ### Headers
 
@@ -20,7 +20,7 @@ Validate a U.S. Social Security Number (SSN). Pass the SSN as the documentNumber
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | `string` | Yes | — | SSN to be queried, it must be written exactly as it appears on the document. Example: `123-45-678`. |
+| `documentNumber` | `string` | Yes | — | 要查询的 SSN，必须与证件上显示的完全一致。 Example: `123-45-678`. |
 
 ### Example Query
 
@@ -85,58 +85,58 @@ Validate a U.S. Social Security Number (SSN). Pass the SSN as the documentNumber
 }
 ```
 
-Verifik's SSN Verification API helps you authenticate Social Security Numbers (SSN) issued in the United States using official government data. It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
+Verifik 的 SSN 核验 API 使用官方政府数据，帮助您验证美国签发的社会安全号码（SSN）。它旨在简化您的 KYC（Know Your Customer）流程、防范欺诈，并确保您轻松满足所有监管要求。
 
-We built this integration for businesses that need a fast, secure, and automated way to confirm the validity of Social Security Numbers.
+此集成面向需要以快速、安全、自动化的方式确认社会安全号码有效性的企业。
 
-## What does this API validate?
+## 此 API 验证哪些内容？
 
-Our API connects directly with official records to validate:
+我们的 API 直接连接官方记录，以验证：
 
--   **SSN Number**: Verifies the authenticity of Social Security Numbers.
--   **Issuing State**: Identifies which state issued the SSN.
--   **First Year Issued**: Returns the year when the SSN was first issued.
--   **Validity Status**: Confirms whether the SSN is valid and active.
+-   **SSN 号码**：核验社会安全号码的真实性。
+-   **签发州**：识别签发该 SSN 的州。
+-   **首次签发年份**：返回该 SSN 首次签发的年份。
+-   **有效状态**：确认该 SSN 是否有效且处于活动状态。
 
-By verifying these details, you can be confident that the Social Security Number is authentic and valid, significantly lowering the risk of fraud.
+通过核验这些信息，您可以确信该社会安全号码真实有效，从而显著降低欺诈风险。
 
-The SSN Verification Service is a robust tool designed to verify Social Security Numbers (SSN) issued in the United States. This service allows users to quickly validate an SSN by providing details such as the issuing state and the first year of issuance. The response includes the SSN itself, the year it was first issued, the issuing state, and the validity status of the SSN. This tool is essential for ensuring the accuracy and authenticity of Social Security Numbers.
+SSN 核验服务是一款功能强大的工具，用于核验美国签发的社会安全号码（SSN）。该服务通过提供签发州和首次签发年份等信息，让用户快速验证 SSN。响应包含 SSN 本身、首次签发年份、签发州以及 SSN 的有效状态。该工具对于确保社会安全号码的准确性和真实性至关重要。
 
-## Common Use Cases
+## 常见使用场景
 
--   **Fintech & Banking**: Verify SSNs instantly during account opening or loan applications.
--   **Employment & Background Checks**: Authenticate SSNs as part of your hiring and verification workflow.
--   **Insurance & Healthcare**: Confirm SSN validity before issuing policies or providing medical benefits.
--   **Government Services**: Validate SSNs for compliance and regulatory requirements.
+-   **金融科技与银行**：在开户或贷款申请时即时核验 SSN。
+-   **雇佣与背景调查**：在招聘和核验流程中验证 SSN。
+-   **保险与医疗**：在签发保单或提供医疗福利前确认 SSN 的有效性。
+-   **政府服务**：为满足合规与监管要求验证 SSN。
 
-## Official Sources & Reliability
+## 官方来源与可靠性
 
-We connect directly with official United States Social Security Administration data sources to ensure you receive verified, up-to-the-minute information.
-Every query is handled with strict adherence to security and regulatory standards.
+我们直接连接美国 Social Security Administration 的官方数据源，确保您获得经过核实的最新信息。
+每次查询都严格遵守安全和监管标准。
 
-## Key Benefits
+## 主要优势
 
--   **Automated Compliance**: Streamline your verification checks to prevent fraud without adding friction for your users.
--   **Instant Results**: Process verifications in seconds, perfect for real-time digital onboarding.
--   **Trusted Data**: Rely on data sourced directly from official Social Security Administration records.
--   **Easy Integration**: Connect easily via our REST API or use our compatible SDKs.
+-   **自动化合规**：简化核验检查，在不给用户增加阻力的情况下防范欺诈。
+-   **即时结果**：数秒内完成核验，非常适合实时数字化开户。
+-   **可信数据**：数据直接来自 Social Security Administration 的官方记录。
+-   **轻松集成**：通过我们的 REST API 轻松连接，或使用兼容的 SDK。
 
-## Compliance & Security
+## 合规与安全
 
-We prioritize the safety of your data. Verifik uses advanced encryption (HTTPS/TLS 1.3) and strict privacy management standards to ensure confidentiality.
-Our service is monitored 24/7 for availability and offers role-based access controls to keep your team's access secure.
+我们优先保障您的数据安全。Verifik 采用高级加密（HTTPS/TLS 1.3）和严格的隐私管理标准来确保机密性。
+我们的服务全天候监控可用性，并提供基于角色的访问控制，保障团队访问安全。
 
-## About Verifik
+## 关于 Verifik
 
-Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America and North America.
-Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, United States, and beyond.
+Verifik 是拉丁美洲和北美领先的身份核验、合规与反欺诈平台。
+我们的 API 自动化 KYC、KYB、AML 和生物识别验证流程，将企业与哥伦比亚、墨西哥、秘鲁、智利、乌拉圭、阿根廷、巴西、美国等国的官方数据源连接起来。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/usa/ssn
 ```
 
-- Query params: `documentNumber`
+- 查询参数：`documentNumber`

@@ -1,13 +1,16 @@
-# List All Document Liveness Validations
+# 모든 문서 라이브니스 검증 목록 조회
 
-> Retrieve a paginated, tenant-scoped list of Document Liveness validations with optional filtering and relationship population.
+> 테넌트 범위의 문서 라이브니스 검증을 페이지로 나누어 조회합니다. 필터링과 관계 populate를 선택적으로 사용할 수 있습니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/list-all-document-liveness/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/document-liveness`
 
-Returns a paginated list of Document Liveness validation records owned by your authenticated client (or active onboarding AppRegistration). Saved imageUrl fields are automatically returned as time-limited presigned URLs.
+인증된 클라이언트(또는 활성 온보딩 AppRegistration)가 소유한 문서 라이브니스 검증 레코드를 페이지로 나누어 반환합니다. 저장된 imageUrl 필드는 자동으로 유효 시간이 제한된 사전 서명 URL로 반환됩니다.
+
+- 무료 읽기 호출(0 크레딧)
+- 페이지 매김 및 필터링 지원
 
 ### Headers
 
@@ -20,12 +23,12 @@ Returns a paginated list of Document Liveness validation records owned by your a
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `number` | No | `1` | Page number to retrieve. Example: `1`. |
-| `perPage` | `number` | No | `25` | Number of records per page. Example: `10`. |
-| `sort` | `string` | No | `-createdAt` | Sort order (e.g., -createdAt, aggregatedScore). |
-| `whereisLive` | `boolean` | No | — | Filter by overall verdict (true or false). |
-| `whereappRegistration` | `string` | No | — | Filter by associated AppRegistration ObjectId. |
-| `populates[]` | `string[]` | No | — | Optional related objects to expand (client, appRegistration). |
+| `page` | `number` | No | `1` | 조회할 페이지 번호입니다. Example: `1`. |
+| `perPage` | `number` | No | `25` | 페이지당 레코드 수입니다. Example: `10`. |
+| `sort` | `string` | No | `-createdAt` | 정렬 순서(예: `-createdAt`, `aggregatedScore`). |
+| `where_isLive` | `boolean` | No | — | 전체 판정으로 필터링합니다(`true` 또는 `false`). |
+| `where_appRegistration` | `string` | No | — | 연결된 `AppRegistration` ObjectId로 필터링합니다. |
+| `populates[]` | `string[]` | No | — | 확장할 관련 객체입니다(선택 사항: `client`, `appRegistration`). Values: `client`, `appRegistration`. |
 
 ### Example Query
 
@@ -40,6 +43,8 @@ Returns a paginated list of Document Liveness validation records owned by your a
 ### Sample Responses
 
 #### 200 OK
+
+페이지로 나뉜 문서 라이브니스 검증 레코드 목록입니다.
 
 ```json
 {
@@ -73,6 +78,8 @@ Returns a paginated list of Document Liveness validation records owned by your a
 
 #### 401 / 403
 
+인증이 없거나 읽기 권한이 부족합니다.
+
 ```json
 {
   "code": "Forbidden",
@@ -82,10 +89,11 @@ Returns a paginated list of Document Liveness validation records owned by your a
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/document-liveness
 ```
 
-- Query params: `page`, `perPage`, `sort`, `whereisLive`, `whereappRegistration`, `populates[]`
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 쿼리 매개변수: `page`, `perPage`, `sort`, `where_isLive`, `where_appRegistration`, `populates[]`

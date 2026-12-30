@@ -95,4 +95,4 @@ documentNumber と発行日 expeditionDate（DD/MM/YYYY）で照会します。�
 GET https://api.verifik.co/v2/co/foreigner-id/pep
 ```
 
-- Query params: `documentNumber`, `expeditionDate`
+- クエリパラメータ: `documentNumber`、`expeditionDate`

@@ -92,4 +92,4 @@ vin 을 쿼리로 보내 콜롬비아 RUNT 에 등록된 차량의 전체 이력
 GET https://api.verifik.co/v2/co/runt/vehicle-by-vin
 ```
 
-- Query params: `vin`
+- 쿼리 매개변수: `vin`

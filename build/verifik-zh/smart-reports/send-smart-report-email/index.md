@@ -166,5 +166,5 @@
 POST https://api.verifik.co/v2/smart-reports/{id}/send-email
 ```
 
-- Path params: `id`
-- Body params: `recipients`, `subject`, `language`, `rowIndex`, `sendAll`, `engine`, `printHtml`, `pdfBase64`, `pdfFiles`
+- 路径参数：`id`
+- 请求体参数：`recipients`、`subject`、`language`、`rowIndex`、`sendAll`、`engine`、`printHtml`、`pdfBase64`、`pdfFiles`

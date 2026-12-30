@@ -1,8 +1,8 @@
 ---
 id: ocr-engines-scan-prompt-list-of-scan-prompt-templates
-title: List of Scan Prompt Templates
-description: Retrieve a list of available scan prompt templates
-slug: /ocr-engines/scan-prompt/list-of-scan-prompt-templates
+title: "Scan Prompt テンプレートの一覧"
+sidebar_label: "Scan Prompt テンプレートの一覧"
+description: "利用可能な Scan Prompt テンプレートの一覧を取得します"
 hide_table_of_contents: true
 keywords:
   - v2/ocr/scan-prompt/templates
@@ -19,25 +19,26 @@ keywords:
   - /ocr/scan-prompt/templates
   - scan-prompt/templates
   - /scan-prompt/templates
+slug: /ocr-engines/scan-prompt/list-of-scan-prompt-templates
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List of Scan Prompt Templates
+# Scan Prompt テンプレートの一覧
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/ocr/scan-prompt/templates"
-	title="List of Scan Prompt Templates"
-	summary="Retrieve a list of available scan prompt templates. Clients see their own custom templates alongside Verifik system templates."
+	title="Scan Prompt テンプレートの一覧"
+	summary="利用可能な Scan Prompt テンプレートの一覧を取得します。クライアントには、自分のカスタムテンプレートと Verifik のシステムテンプレートが表示されます。"
 	badges={[
-		{ label: "Free read call (0 credits)", tone: "success" },
-		{ label: "System & Client Templates", tone: "info" },
+		{ label: "無料の読み取り呼び出し（0 クレジット）", tone: "success" },
+		{ label: "システムテンプレートとクライアントテンプレート", tone: "info" },
 	]}
 	headers={[
-		{ name: "Accept", value: "application/json", required: true, description: "Response format." },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+		{ name: "Accept", value: "application/json", required: true, description: "レスポンス形式。" },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	queryParams={[
 		{
@@ -45,7 +46,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			type: "string",
 			required: false,
 			example: "CC",
-			description: "Optional filter by document type (e.g. `CC`, `DNI`).",
+			description: "書類の種類による任意のフィルター（例: `CC`、`DNI`）。",
 		},
 	]}
 	sampleQuery={{ documentType: "CC" }}
@@ -54,7 +55,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "List of matching system and client templates.",
+			description: "該当するシステムテンプレートとクライアントテンプレートの一覧。",
 			body: {
 				data: [
 					{
@@ -91,30 +92,30 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 401,
 			id: "401",
 			label: "401 Unauthorized",
-			description: "Missing or invalid Bearer token.",
+			description: "Bearer トークンがないか無効です。",
 			body: { error: "Unauthorized", message: "UNAUTHORIZED" },
 		},
 	]}
 />
 
-## Features
+## 機能
 
-- **Template Management**: Retrieve all available templates
-- **Filtering**: Filter templates by document type
-- **Access Control**: Super admins see all templates, clients see their own and system templates
-- **System Templates**: Access to pre-configured system templates
-- **Client Templates**: Access to custom client-created templates
+- **テンプレート管理**: 利用可能なすべてのテンプレートを取得
+- **フィルタリング**: 書類の種類でテンプレートを絞り込みます
+- **アクセス制御**: スーパー管理者はすべてのテンプレートを、クライアントは自分のテンプレートとシステムテンプレートを閲覧できます
+- **システムテンプレート**: 設定済みのシステムテンプレートを利用できます
+- **クライアントテンプレート**: クライアントが作成したカスタムテンプレートを利用できます
 
 <details>
-<summary>Plaintext Markdown Reference</summary>
+<summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/ocr/scan-prompt/templates
 ```
 
-- Headers: `Accept: application/json`, `Authorization: Bearer <token>`
-- Optional query params: `documentType`.
+- ヘッダー: `Accept: application/json`、`Authorization: Bearer <token>`
+- 任意のクエリパラメータ: `documentType`。
 
 </details>

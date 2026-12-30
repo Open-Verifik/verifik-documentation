@@ -110,4 +110,4 @@ DNI로 페루 운전면허를 조회합니다(등급, 상태, 만료일, 제한 
 GET https://api.verifik.co/v2/pe/driver-license
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`

@@ -1,13 +1,13 @@
-# Delete Project Flow
+# Excluir fluxo de projeto
 
-> Remove a project flow and its associated configuration
+> Remova um fluxo de projeto e sua configuração associada
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/project-flows/project-flows-delete/
 
 ### Endpoint
 
 **DELETE** `https://api.verifik.co/v3/project-flows/{id}`
 
-Permanently delete a project flow and all its associated configuration. This action cannot be undone.
+Exclua permanentemente um fluxo de projeto e toda a sua configuração associada. Esta ação não pode ser desfeita.
 
 ### Headers
 
@@ -20,7 +20,7 @@ Permanently delete a project flow and all its associated configuration. This act
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the project flow to delete |
+| `id` | `string` | Yes | — | O identificador único do fluxo de projeto a ser excluído |
 
 ### Example Path Parameters
 
@@ -81,15 +81,15 @@ Permanently delete a project flow and all its associated configuration. This act
 }
 ```
 
-### Notes
+### Notas
 
-- **Irreversible Action**: Project flow deletion is permanent and cannot be undone. All associated configuration data will be permanently removed from the system.
-- **Soft Delete Behavior**: In development environments, project flows are soft-deleted (marked as deleted but remain in database). In production, they are permanently removed.
-- **Cascade Deletion**: When a project flow is deleted, the following associated resources are also removed: Configuration Data, Webhook References, Integration Settings, and Document Templates.
-- **Impact on Parent Project**: Deleting a project flow will remove it from the parent project's `projectFlows` array and may affect the project's overall configuration status.
-- **Pre-deletion Checks**: Before deleting, ensure no users are currently going through the verification process, check if the parent project depends on this flow, export any necessary configuration data, and verify no external systems depend on this flow.
-- **Safe Deletion**: Consider setting the project flow status to "paused" first to prevent new users from starting the process while you prepare for deletion.
-- **Data Retention**: Ensure you have exported any necessary configuration data before deletion, as this action permanently removes all flow-specific settings.
+- **Ação irreversível**: a exclusão do fluxo de projeto é permanente e não pode ser desfeita. Todos os dados de configuração associados serão removidos permanentemente do sistema.
+- **Exclusão lógica**: em ambientes de desenvolvimento, os fluxos de projeto passam por exclusão lógica (são marcados como excluídos, mas permanecem no banco de dados). Em produção, são removidos permanentemente.
+- **Exclusão em cascata**: quando um fluxo de projeto é excluído, os seguintes recursos associados também são removidos: dados de configuração, referências de webhooks, configurações de integração e modelos de documentos.
+- **Impacto no projeto pai**: excluir um fluxo de projeto o remove do array `projectFlows` do projeto pai e pode afetar o status geral de configuração do projeto.
+- **Verificações antes da exclusão**: antes de excluir, confirme que nenhum usuário está passando pelo processo de verificação, verifique se o projeto pai depende deste fluxo, exporte os dados de configuração necessários e confirme que nenhum sistema externo depende dele.
+- **Exclusão segura**: considere primeiro definir o status do fluxo de projeto como "paused" para impedir que novos usuários iniciem o processo enquanto você prepara a exclusão.
+- **Retenção de dados**: exporte todos os dados de configuração necessários antes da exclusão, pois esta ação remove permanentemente todas as configurações específicas do fluxo.
 
 Referência Markdown em texto simples
 
@@ -99,4 +99,4 @@ Referência Markdown em texto simples
 DELETE https://api.verifik.co/v3/project-flows/{id}
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`

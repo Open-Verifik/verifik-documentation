@@ -1,138 +1,71 @@
 ---
 id: search-live-face
-title: 'Face Search 1:N (Live)'
-description: '1:N search with liveness on probe image'
+title: "Busca facial 1:N (ao vivo)"
+sidebar_label: "Busca facial 1:N (ao vivo)"
+description: "Busca 1:N com prova de vida na imagem probe"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/search-live-face
-  - /v2/face-recognition/search-live-face
-  - v2 face-recognition search-live-face
-  - api/face-recognition/search-live-face
-  - /api/face-recognition/search-live-face
-  - api face-recognition search-live-face
-  - api.verifik.co/v2/face-recognition/search-live-face
-  - 'https://api.verifik.co/v2/face-recognition/search-live-face'
-  - GET v2/face-recognition/search-live-face
-  - GET /v2/face-recognition/search-live-face
-  - face-recognition/search-live-face
-  - /face-recognition/search-live-face
+  - POST /v2/face-recognition/search-live-face
+slug: /biometrics/search-live-face
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Face Search 1:N (Live)
+# Busca facial 1:N (ao vivo)
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/search-live-face"
-	title="Face Search 1:N (Live)"
-	summary="Runs liveness on a single probe image and, if passed, performs 1:N search in a collection."
+	title="Busca facial 1:N (ao vivo)"
+	summary="Executa a prova de vida facial passiva em uma única captura e, se liveness_min_score for atingido, faz uma busca de similaridade 1:N na sua coleção cadastrada."
+	badges={[
+		{ label: "Prova de vida + busca 1:N", tone: "info" },
+		{ label: "PAD iBeta Nível 2", tone: "success" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "Codificação do corpo da requisição." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Seu token JWT Bearer da Verifik." },
 	]}
 	bodyParams={[
-		{
-			"name": "image",
-			"type": "string",
-			"required": true,
-			"description": "Base64 image string.",
-			"example": "<base64>"
-		},
-		{
-			"name": "collectionid",
-			"type": "string",
-			"required": false,
-			"description": "Restrict search to this collection."
-		},
-		{
-			"name": "os",
-			"type": "string",
-			"required": true,
-			"description": "ANDROID, IOS, or DESKTOP.",
-			"example": "DESKTOP"
-		},
-		{
-			"name": "livenessminscore",
-			"type": "number",
-			"required": true,
-			"description": "Liveness threshold (0.5–1.0)."
-		},
-		{
-			"name": "minscore",
-			"type": "number",
-			"required": true,
-			"description": "Match threshold (0.5–1.0)."
-		},
-		{
-			"name": "searchmode",
-			"type": "string",
-			"required": true,
-			"description": "One of FAST or ACCURATE."
-		}
+		{ name: "image", type: "string", required: true, example: "<base64>", description: "String de uma única imagem facial em base64." },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "Origem da captura (`ANDROID`, `IOS` ou `DESKTOP`)." },
+		{ name: "liveness_min_score", type: "number", required: true, example: 0.6, description: "Limiar de prova de vida passiva (`0.5`–`1.0`)." },
+		{ name: "min_score", type: "number", required: true, example: 0.7, description: "Limiar de correspondência facial (`0.5`–`1.0`)." },
+		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "Modo do motor de busca (`FAST` ou `ACCURATE`)." },
+		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "UUID `code` opcional da coleção para limitar a busca." },
 	]}
 	sampleBody={{
-		"image": "<base64>",
-		"collection_id": "<collection_id>",
-		"os": "DESKTOP",
-		"liveness_min_score": 0.6,
-		"min_score": 0.7,
-		"search_mode": "FAST"
+		image: "<base64>",
+		collection_id: "<collection_uuid_code>",
+		os: "DESKTOP",
+		liveness_min_score: 0.6,
+		min_score: 0.7,
+		search_mode: "FAST",
 	}}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"id": "SLF01",
-				"data": {
-					"persons": [
-						{
-							"id": "person_id",
-							"score": 0.97
-						}
-					],
-					"liveness_score": 0.92
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Pontuação de prova de vida e pessoas correspondentes ordenadas.",
+			body: {
+				id: "SLF01",
+				data: {
+					persons: [{ id: "person_id", score: 0.97 }],
+					liveness_score: 0.92,
 				},
-				"signature": {
-					"message": "Certified by Verifik.co",
-					"dateTime": "January 16, 2024 3:44 PM"
-				}
-			}
+				signature: { message: "Certified by Verifik.co", dateTime: "January 16, 2024 3:44 PM" },
+			},
 		},
-		{
-			"status": 409,
-			"id": "409-1",
-			"label": "409",
-			"body": {
-				"message": "\"os\" is required",
-				"code": "MissingParameter"
-			}
-		}
+		{ status: 409, id: "409", label: "409 MissingParameter", body: { message: '"os" is required', code: "MissingParameter" } },
 	]}
 />
 
-### Image requirements
+## Requisitos da imagem
 
-This endpoint runs a liveness check as well as a search, so the stricter liveness capture rules apply: a single fully visible face, a face box of at least `224x224` pixels, at least 25 pixels of border padding, at least 80 pixels between the pupils, and no more than ±30 degrees of pitch or yaw.
-
-See [Face Image Requirements](/biometrics/face-image-requirements) for the full rules, the rejection reason codes and the threshold reference.
-
-### Notes
-
-- Liveness and search thresholds must be provided and within the allowed ranges.
+Aplicam-se regras mais rigorosas de captura para prova de vida (caixa do rosto `>= 224x224`, margem `>= 25px`, distância interpupilar `>= 80px`, inclinação/rotação `<= ±30°`). Consulte [Requisitos de imagem facial](/verifik-pt/biometrics/face-image-requirements).
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -143,6 +76,7 @@ See [Face Image Requirements](/biometrics/face-image-requirements) for the full 
 POST https://api.verifik.co/v2/face-recognition/search-live-face
 ```
 
-- Body params: `image`, `collectionid`, `os`, `livenessminscore`, `minscore`, `searchmode`
+- Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Corpo obrigatório: `image`, `os`, `liveness_min_score`, `min_score`, `search_mode`. Opcional: `collection_id`.
 
 </details>

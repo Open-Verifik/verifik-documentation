@@ -1,128 +1,67 @@
 ---
 id: search-active-user
-title: 'Face Search 1:N (Active User)'
-description: '1:N search variant without liveness, for active sessions'
+title: "Recherche faciale 1:N (utilisateur actif)"
+sidebar_label: "Recherche faciale 1:N (utilisateur actif)"
+description: "Variante de recherche 1:N sans vivacité, pour les sessions actives"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/search-active-user
-  - /v2/face-recognition/search-active-user
-  - v2 face-recognition search-active-user
-  - api/face-recognition/search-active-user
-  - /api/face-recognition/search-active-user
-  - api face-recognition search-active-user
-  - api.verifik.co/v2/face-recognition/search-active-user
-  - 'https://api.verifik.co/v2/face-recognition/search-active-user'
-  - GET v2/face-recognition/search-active-user
-  - GET /v2/face-recognition/search-active-user
-  - face-recognition/search-active-user
-  - /face-recognition/search-active-user
+  - POST /v2/face-recognition/search-active-user
+slug: /biometrics/search-active-user
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Face Search 1:N (Active User)
+# Recherche faciale 1:N (utilisateur actif)
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/search-active-user"
-	title="Face Search 1:N (Active User)"
-	summary="Performs 1:N search using a single probe image without liveness. Intended for active-user verification flows."
+	title="Recherche faciale 1:N (utilisateur actif)"
+	summary="Identification faciale 1:N rapide à partir d'une seule image, sans vivacité, conçue pour les sessions d'utilisateurs actifs de confiance et les authentifications répétées."
+	badges={[
+		{ label: "Recherche 1:N rapide en session active", tone: "info" },
+		{ label: "Sans surcoût de détection de vivacité", tone: "neutral" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "Encodage du corps de la requête." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Votre jeton JWT Bearer Verifik." },
 	]}
 	bodyParams={[
-		{
-			"name": "image",
-			"type": "string",
-			"required": true,
-			"description": "Base64 image string.",
-			"example": "<base64>"
-		},
-		{
-			"name": "collectionid",
-			"type": "string",
-			"required": false,
-			"description": "Restrict search to this collection."
-		},
-		{
-			"name": "os",
-			"type": "string",
-			"required": true,
-			"description": "ANDROID, IOS, or DESKTOP.",
-			"example": "DESKTOP"
-		},
-		{
-			"name": "minscore",
-			"type": "number",
-			"required": true,
-			"description": "Match threshold (0.5–1.0)."
-		},
-		{
-			"name": "searchmode",
-			"type": "string",
-			"required": true,
-			"description": "One of FAST or ACCURATE."
-		}
+		{ name: "image", type: "string", required: true, example: "<base64>", description: "Chaîne de l'image du visage en base64." },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "Origine de la capture (`ANDROID`, `IOS` ou `DESKTOP`)." },
+		{ name: "min_score", type: "number", required: true, example: 0.7, description: "Seuil de correspondance (`0.5`–`1.0`)." },
+		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "Mode du moteur de recherche (`FAST` ou `ACCURATE`)." },
+		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "UUID `code` de collection facultatif pour limiter la recherche." },
 	]}
 	sampleBody={{
-		"image": "<base64>",
-		"collection_id": "<collection_id>",
-		"os": "DESKTOP",
-		"min_score": 0.7,
-		"search_mode": "FAST"
+		image: "<base64>",
+		collection_id: "<collection_uuid_code>",
+		os: "DESKTOP",
+		min_score: 0.7,
+		search_mode: "FAST",
 	}}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"id": "SAU01",
-				"data": [
-					{
-						"id": "person_id",
-						"score": 0.93
-					}
-				],
-				"signature": {
-					"message": "Certified by Verifik.co",
-					"dateTime": "January 16, 2024 3:44 PM"
-				}
-			}
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Correspondances d'utilisateurs actifs classées, au-dessus de min_score.",
+			body: {
+				id: "SAU01",
+				data: [{ id: "person_id", score: 0.93 }],
+				signature: { message: "Certified by Verifik.co", dateTime: "January 16, 2024 3:44 PM" },
+			},
 		},
-		{
-			"status": 409,
-			"id": "409-1",
-			"label": "409",
-			"body": {
-				"message": "\"os\" is required",
-				"code": "MissingParameter"
-			}
-		}
+		{ status: 409, id: "409", label: "409 MissingParameter", body: { message: '"os" is required', code: "MissingParameter" } },
 	]}
 />
 
-### Image requirements
+## Remarques
 
-Recall depends on the quality of the probe image: a face that is small, cropped, heavily rotated or occluded will match poorly even against a good enrolment.
-
-See [Face Image Requirements](/biometrics/face-image-requirements) for the capture rules and threshold reference shared by the search, liveness and comparison endpoints.
-
-### Notes
-
-- No liveness is performed; use when you already trust the capture context.
+- Aucun contrôle de vivacité n'est effectué ; à utiliser lorsque vous faites déjà confiance au contexte de capture.
+- Consultez [Exigences relatives aux images de visage](/verifik-fr/biometrics/face-image-requirements).
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -133,6 +72,7 @@ See [Face Image Requirements](/biometrics/face-image-requirements) for the captu
 POST https://api.verifik.co/v2/face-recognition/search-active-user
 ```
 
-- Body params: `image`, `collectionid`, `os`, `minscore`, `searchmode`
+- En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Corps requis : `image`, `os`, `min_score`, `search_mode`. Facultatif : `collection_id`.
 
 </details>

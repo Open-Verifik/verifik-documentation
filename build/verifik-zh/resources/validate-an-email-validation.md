@@ -1,13 +1,13 @@
-# Validate an Email Validation
+# 确认邮箱验证
 
-> Validate an email validation by providing the verification code
+> 提供验证码以完成邮箱验证
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/validate-an-email-validation/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/email-validations/{id}/validate`
 
-This service validates an email validation by providing the verification code. The system will check the code against the stored verification code and update the validation status accordingly.
+此服务通过所提供的验证码完成邮箱验证。系统会将其与已存储的验证码进行比对，并相应更新验证状态。
 
 ### Headers
 
@@ -20,7 +20,7 @@ This service validates an email validation by providing the verification code. T
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 唯一 ID 路径参数。 |
 
 ### Example Path Parameters
 
@@ -101,32 +101,32 @@ This service validates an email validation by providing the verification code. T
 
 #### `Content-Type`
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+**类型：** String
+**必填：** 必填
+**值：** `application/json`
 
 #### `Authorization`
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**类型：** String
+**必填：** 必填
+**值：** `Bearer {YOUR_ACCESS_TOKEN}`
 
-### Characteristics
+### 特点
 
-- **Code Validation**: Validates 6-digit OTP codes sent via email
-- **Attempt Control**: Tracks validation attempts and maximum limits
-- **Expiration**: Handles expired codes with appropriate responses
-- **Status Update**: Updates validation status after successful verification
-- **Timestamps**: Records when validation was completed
-- **Multiple Languages**: Support for JavaScript, Python, PHP and Swift
-- **Error Handling**: Detailed error responses for different scenarios
+- **验证码验证**：验证通过邮件发送的 6 位 OTP 验证码
+- **尝试次数控制**：跟踪验证尝试次数和最大限制
+- **过期**：对过期验证码返回相应的响应
+- **状态更新**：验证成功后更新验证状态
+- **时间戳**：记录验证完成的时间
+- **多种语言**：支持 JavaScript、Python、PHP 和 Swift
+- **错误处理**：针对不同场景提供详细的错误响应
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 POST https://api.verifik.co/v2/email-validations/{id}/validate
 ```
 
-- Path params: `id`
+- 路径参数：`id`

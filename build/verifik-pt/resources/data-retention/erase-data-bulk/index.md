@@ -1,13 +1,13 @@
-# Bulk Erase Data
+# Excluir dados em massa
 
-> Trigger asynchronous bulk erasure of stored KYC media and records across projects
+> Acione o apagamento assíncrono em massa de mídias e registros de KYC armazenados nos projetos
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/data-retention/erase-data-bulk/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/data-retention/erase`
 
-Initiates an asynchronous bulk erasure operation. Permanently deletes stored DigitalOcean Spaces keys under the target prefix and unsets PII fields in MongoDB.
+Inicia uma operação assíncrona de apagamento em massa. Exclui permanentemente as chaves armazenadas no DigitalOcean Spaces sob o prefixo de destino e remove os campos de dados pessoais no MongoDB.
 
 ### Headers
 
@@ -20,10 +20,10 @@ Initiates an asynchronous bulk erasure operation. Permanently deletes stored Dig
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `scope` | `string` | Yes | — | Target scope: "project" or "client" Example: `<scope>`. |
-| `projectId` | `string` | Conditional | — | Required when scope is "project" |
-| `before` | `string (ISO 8601)` | No | — | Optional cutoff timestamp. Erases data created prior to this date. |
-| `types` | `array` | No | — | Optional filter for specific media types (e.g. ["documentImages", "faceImages"]) |
+| `scope` | `string` | Yes | — | Escopo de destino: "project" ou "client" Example: `<scope>`. |
+| `projectId` | `string` | Conditional | — | Obrigatório quando scope é "project" |
+| `before` | `string (ISO 8601)` | No | — | Data e hora limite opcional. Apaga os dados criados antes dessa data. |
+| `types` | `array` | No | — | Filtro opcional por tipos de mídia específicos (ex.: ["documentImages", "faceImages"]) |
 
 ### Example Request Body
 
@@ -66,4 +66,4 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/data-retention/erase
 ```
 
-- Body params: `scope`, `projectId`, `before`, `types`
+- Parâmetros do corpo: `scope`, `projectId`, `before`, `types`

@@ -1,177 +1,73 @@
 ---
 id: compare-live
-title: Face Comparison (Live)
-description: '1:1 comparison with live probe and liveness threshold'
+title: "Comparação facial (ao vivo)"
+sidebar_label: "Comparação facial (ao vivo)"
+description: "Comparação 1:1 com captura ao vivo e limite de prova de vida"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/compare-live
-  - /v2/face-recognition/compare-live
-  - v2 face-recognition compare-live
-  - api/face-recognition/compare-live
-  - /api/face-recognition/compare-live
-  - api face-recognition compare-live
-  - api.verifik.co/v2/face-recognition/compare-live
-  - 'https://api.verifik.co/v2/face-recognition/compare-live'
-  - GET v2/face-recognition/compare-live
-  - GET /v2/face-recognition/compare-live
-  - face-recognition/compare-live
-  - /face-recognition/compare-live
+  - POST /v2/face-recognition/compare-live
+slug: /biometrics/compare-live
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Face Comparison (Live)
+# Comparação facial (ao vivo)
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/compare-live"
-	title="Face Comparison (Live)"
-	summary="Compares a live probe image against a gallery and performs liveness validation on the probe. Both comparison and liveness thresholds are configurable."
+	title="Comparação facial (ao vivo)"
+	summary="Compare uma única imagem capturada ao vivo com uma galeria de imagens faciais de referência, aplicando à captura um limite configurável de prova de vida passiva."
+	badges={[
+		{ label: "Comparação 1:1 + prova de vida combinadas", tone: "info" },
+		{ label: "PAD iBeta Nível 2", tone: "success" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "Codificação do corpo da requisição." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Seu token JWT Bearer da Verifik." },
 	]}
 	bodyParams={[
-		{
-			"name": "probe",
-			"type": "string",
-			"required": true,
-			"description": "Base64 image string for the live capture.",
-			"example": "<base64>"
-		},
-		{
-			"name": "gallery",
-			"type": "string[]",
-			"required": true,
-			"description": "Array of base64 image strings to compare against."
-		},
-		{
-			"name": "os",
-			"type": "string",
-			"required": true,
-			"description": "Origin of capture. Suggested: DESKTOP, IOS, ANDROID.",
-			"example": "DESKTOP"
-		},
-		{
-			"name": "searchmode",
-			"type": "string",
-			"required": true,
-			"description": "One of FAST or ACCURATE."
-		},
-		{
-			"name": "livenessminscore",
-			"type": "number",
-			"required": true,
-			"description": "Liveness threshold (0.52–1.0)."
-		},
-		{
-			"name": "compareminscore",
-			"type": "number",
-			"required": false,
-			"description": "Optional comparison threshold (0.67–0.95)."
-		}
+		{ name: "probe", type: "string", required: true, example: "<base64>", description: "Uma única string de imagem em base64 da captura ao vivo." },
+		{ name: "gallery", type: "string[]", required: true, description: "Array de strings de imagem em base64 para comparação." },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "Origem da captura (`DESKTOP`, `IOS`, `ANDROID`)." },
+		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "ACCURATE", description: "Modo do mecanismo de comparação (`FAST` ou `ACCURATE`)." },
+		{ name: "liveness_min_score", type: "number", required: true, example: 0.65, description: "Limite obrigatório de prova de vida passiva (`0.52`–`1.0`)." },
+		{ name: "compare_min_score", type: "number", required: false, example: 0.8, description: "Limiar opcional de aprovação da comparação (`0.67`–`0.95`)." },
 	]}
 	sampleBody={{
-		"probe": "<base64>",
-		"gallery": [
-			"<base64>"
-		],
-		"os": "DESKTOP",
-		"search_mode": "ACCURATE",
-		"liveness_min_score": 0.65,
-		"compare_min_score": 0.8
+		probe: "<base64>",
+		gallery: ["<base64>"],
+		os: "DESKTOP",
+		search_mode: "ACCURATE",
+		liveness_min_score: 0.65,
+		compare_min_score: 0.8,
 	}}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"id": "XYZ12",
-				"data": {
-					"score": 0.89,
-					"liveness": {
-						"liveness_score": 0.92,
-						"min_score": 0.65,
-						"passed": true
-					}
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Pontuação de comparação 1:1 junto com a avaliação passiva de prova de vida.",
+			body: {
+				id: "XYZ12",
+				data: {
+					score: 0.89,
+					liveness: { liveness_score: 0.92, min_score: 0.65, passed: true },
 				},
-				"signature": {
-					"message": "Certified by Verifik.co",
-					"dateTime": "January 16, 2024 3:44 PM"
-				}
-			}
+				signature: { message: "Certified by Verifik.co", dateTime: "January 16, 2024 3:44 PM" },
+			},
 		},
-		{
-			"status": 401,
-			"id": "401-1",
-			"label": "401/403",
-			"body": {
-				"message": "Authentication required",
-				"code": "UNAUTHORIZED"
-			}
-		},
-		{
-			"status": 401,
-			"id": "401-2",
-			"label": "401/403 (2)",
-			"body": {
-				"message": "token_expired",
-				"code": "FORBIDDEN"
-			}
-		},
-		{
-			"status": 409,
-			"id": "409-3",
-			"label": "409",
-			"body": {
-				"message": "\"liveness_min_score\" must be greater than or equal to 0.52",
-				"code": "MissingParameter"
-			}
-		},
-		{
-			"status": 412,
-			"id": "412-4",
-			"label": "412",
-			"body": {
-				"message": "only_images_in_base64",
-				"code": "ERROR"
-			}
-		},
-		{
-			"status": 500,
-			"id": "500-5",
-			"label": "500",
-			"body": {
-				"message": "internal_error",
-				"code": "ERROR"
-			}
-		}
+		{ status: 409, id: "409", label: "409 Validation Error", body: { message: '"liveness_min_score" must be greater than or equal to 0.52', code: "MissingParameter" } },
+		{ status: 412, id: "412", label: "412 Base64 Required", body: { message: "only_images_in_base64", code: "ERROR" } },
+		{ status: 401, id: "401", label: "401 Unauthorized", body: { message: "Authentication required", code: "UNAUTHORIZED" } },
 	]}
 />
 
-### Image requirements
+## Requisitos da imagem
 
-This endpoint runs a liveness check as well as a comparison, so the stricter liveness capture rules apply to the live frame: a single fully visible face, a face box of at least `224x224` pixels, at least 25 pixels of border padding, at least 80 pixels between the pupils, and no more than ±30 degrees of pitch or yaw.
-
-See [Face Image Requirements](/biometrics/face-image-requirements) for the full rules, the rejection reason codes and the threshold reference.
-
-### Notes
-
-- `probe` must be a single base64 string; `gallery` is an array of base64 strings.
-- `liveness_min_score` required range: 0.52–1.0. Optional `compare_min_score`: 0.67–0.95.
-- Response includes comparison score and liveness result; wrapped with `id`, `data`, `signature`.
+Regras mais rígidas de captura para prova de vida se aplicam ao quadro ao vivo `probe` (caixa do rosto `>= 224x224`, margem `>= 25px`, distância interpupilar `>= 80px`, inclinação/rotação `<= ±30°`). Consulte os [requisitos de imagem facial](/verifik-pt/biometrics/face-image-requirements).
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -182,6 +78,7 @@ See [Face Image Requirements](/biometrics/face-image-requirements) for the full 
 POST https://api.verifik.co/v2/face-recognition/compare-live
 ```
 
-- Body params: `probe`, `gallery`, `os`, `searchmode`, `livenessminscore`, `compareminscore`
+- Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Corpo obrigatório: `probe` (string), `gallery` (`string[]`), `os`, `search_mode`, `liveness_min_score` (`0.52`–`1.0`). Opcional: `compare_min_score` (`0.67`–`0.95`).
 
 </details>

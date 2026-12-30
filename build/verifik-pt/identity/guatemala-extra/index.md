@@ -1,13 +1,13 @@
-# Identity Verification in Guatemala (Extra)
+# Verificação de identidade na Guatemala (Extra)
 
-> Validate the identity of individuals in Guatemala with additional details such as birth date and gender.
+> Valide a identidade de pessoas na Guatemala com dados adicionais, como data de nascimento e gênero.
 > Canonical docs: https://docs.verifik.co/verifik-pt/identity/guatemala-extra/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/gt/cedula/extra`
 
-Validate the identity of individuals in Guatemala with additional details such as birth date and gender.
+Valide a identidade de pessoas na Guatemala com dados adicionais, como data de nascimento e gênero.
 
 ### Headers
 
@@ -20,9 +20,9 @@ Validate the identity of individuals in Guatemala with additional details such a
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | Yes | — | Document type. Allowed value: CUI. Values: `CUI`. |
-| `documentNumber` | `string` | Yes | — | Document number. Example: `2222624190903`. |
-| `dateOfBirth` | `string` | Yes | — | Date of birth (DD/MM/YYYY). Required by validation for this route. Example: `12/03/1984`. |
+| `documentType` | `string` | Yes | — | Tipo de documento. Valor permitido: CUI. Values: `CUI`. |
+| `documentNumber` | `string` | Yes | — | Número do documento. Example: `2222624190903`. |
+| `dateOfBirth` | `string` | Yes | — | Data de nascimento (DD/MM/YYYY). Exigida pela validação desta rota. Example: `12/03/1984`. |
 
 ### Example Query
 
@@ -90,56 +90,56 @@ Validate the identity of individuals in Guatemala with additional details such a
 }
 ```
 
-Verifik's Identity Verification API helps you authenticate Guatemalan citizens using official government data. This endpoint provides additional details such as birth date and gender.
+A API de verificação de identidade da Verifik ajuda você a autenticar cidadãos guatemaltecos com dados oficiais do governo. Este endpoint fornece dados adicionais, como data de nascimento e gênero.
 
-## What does this API validate?
+## O que esta API valida?
 
-Our API connects directly with official records to validate:
+Nossa API se conecta diretamente aos registros oficiais para validar:
 
--   **Full Name & CUI Number**: Supports *Cédula de Vecindad* or *Documento Personal de Identificación* (CUI).
--   **Identity Match**: Confirms that the name provided matches the CUI number.
--   **Extra Data**: Retrieves **Birth Date** and **Gender**.
+-   **Nome completo e número do CUI**: aceita a *Cédula de Vecindad* ou o *Documento Personal de Identificación* (CUI).
+-   **Correspondência de identidade**: confirma que o nome informado corresponde ao número do CUI.
+-   **Dados extras**: obtém a **data de nascimento** e o **gênero**.
 
-By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
+Ao verificar esses dados, você tem a certeza de que a pessoa é real e possui um documento válido, reduzindo significativamente o risco de falsidade ideológica e fraude.
 
-## API Reference
+## Referência da API
 
-### Notes
+### Notas
 
-- `documentType` must be `CUI`.
-- `dateOfBirth` is required and must use **`DD/MM/YYYY`** format (for example, `12/03/1984`), even though birth date in the response is sourced from a separate SAT lookup.
+- `documentType` deve ser `CUI`.
+- `dateOfBirth` é obrigatório e deve usar o formato **`DD/MM/YYYY`** (por exemplo, `12/03/1984`), embora a data de nascimento da resposta venha de uma consulta separada à SAT.
 
 ---
 
-## Common Use Cases
+## Casos de uso comuns
 
--   **Fintech & Banking**: Verify identities instantly during account opening or loan applications.
--   **E-commerce & Delivery**: Authenticate users and couriers before they become active on your platform.
--   **HR & Recruitment**: Validate candidate documents as part of your hiring workflow.
--   **Insurance & Healthcare**: Confirm identities before issuing policies or providing medical benefits.
+-   **Fintechs e bancos**: verifique identidades instantaneamente na abertura de contas ou em pedidos de empréstimo.
+-   **E-commerce e entregas**: autentique usuários e entregadores antes que fiquem ativos na sua plataforma.
+-   **RH e recrutamento**: valide os documentos dos candidatos no seu processo de contratação.
+-   **Seguros e saúde**: confirme identidades antes de emitir apólices ou conceder benefícios médicos.
 
-## Official Sources & Reliability
+## Fontes oficiais e confiabilidade
 
-We connect directly with official Guatemalan government sources to ensure you receive verified, up-to-the-minute information.
-Every query is handled with strict adherence to security and regulatory standards.
+Conectamos diretamente a fontes oficiais do governo guatemalteco para que você receba informações verificadas e atualizadas em tempo real.
+Cada consulta é tratada com estrita observância dos padrões de segurança e regulatórios.
 
-## Key Benefits
+## Principais benefícios
 
--   **Automated Compliance**: Streamline your KYC checks to prevent fraud without adding friction for your users.
--   **Instant Results**: Process verifications in seconds, perfect for real-time digital onboarding.
--   **Trusted Data**: Rely on data sourced directly from official records.
--   **Extra Details**: Get in-depth data with birth date and gender verification.
--   **Easy Integration**: Connect easily via our REST API or use our compatible SDKs.
+-   **Conformidade automatizada**: agilize suas verificações KYC para prevenir fraudes sem criar atrito para seus usuários.
+-   **Resultados instantâneos**: processe verificações em segundos, ideal para onboarding digital em tempo real.
+-   **Dados confiáveis**: conte com dados obtidos diretamente dos registros oficiais.
+-   **Dados adicionais**: obtenha dados aprofundados com a verificação de data de nascimento e gênero.
+-   **Integração fácil**: conecte-se facilmente pela nossa API REST ou use nossos SDKs compatíveis.
 
-## Compliance & Security
+## Conformidade e segurança
 
-We prioritize the safety of your data. Verifik uses advanced encryption (HTTPS/TLS 1.3) and strict privacy management standards to ensure confidentiality.
-Our service is monitored 24/7 for availability and offers role-based access controls to keep your team's access secure.
+Priorizamos a segurança dos seus dados. A Verifik usa criptografia avançada (HTTPS/TLS 1.3) e padrões rigorosos de gestão de privacidade para garantir a confidencialidade.
+Nosso serviço é monitorado 24 horas por dia, 7 dias por semana, e oferece controle de acesso por função para manter seguro o acesso da sua equipe.
 
-## About Verifik
+## Sobre a Verifik
 
-Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
-Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, Guatemala, and beyond.
+A Verifik é uma plataforma líder em verificação de identidade, conformidade e prevenção de fraudes na América Latina.
+Nossas APIs automatizam processos de KYC, KYB, AML e validação biométrica, conectando empresas a fontes oficiais de dados na Colômbia, México, Peru, Chile, Uruguai, Argentina, Brasil, Guatemala e outros países.
 
 Referência Markdown em texto simples
 
@@ -149,4 +149,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/gt/cedula/extra
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`
+- Parâmetros de consulta: `documentType`, `documentNumber`, `dateOfBirth`

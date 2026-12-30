@@ -165,4 +165,4 @@ INPEC 在押人员核查服务可用于核实当前在哥伦比亚国家监狱�
 GET https://api.verifik.co/v2/co/inpec
 ```
 
-- Query params: `documentType`, `documentNumber`, `firstSurname`
+- 查询参数：`documentType`、`documentNumber`、`firstSurname`

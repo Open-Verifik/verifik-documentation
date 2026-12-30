@@ -1,13 +1,13 @@
 # U.S. Consolidated Screening List (CSL)
 
-> Screen individuals and companies against 12 U.S. federal export control and restricted party lists maintained by Commerce, State, and Treasury.
+> Recherchez des personnes et des entreprises dans 12 listes fédérales américaines de contrôle des exportations et de parties soumises à restrictions, tenues par les départements du Commerce, d'État et du Trésor.
 > Canonical docs: https://docs.verifik.co/verifik-fr/background-check/international/us-consolidated-screening-list/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/csl`
 
-Screen individuals and companies against 12 U.S. federal export control and restricted party lists maintained by Commerce, State, and Treasury.
+Recherchez des personnes et des entreprises dans 12 listes fédérales américaines de contrôle des exportations et de parties soumises à restrictions, tenues par les départements du Commerce, d'État et du Trésor.
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen individuals and companies against 12 U.S. federal export control and rest
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Complete corporate entity name or individual name (e.g. HUAWEI TECHNOLOGIES). |
-| `documentNumber` | `string` | Conditional | — | Tax ID, national registry number, or passport number. |
-| `documentType` | `string` | No | — | Document type (e.g., NIT, PAS, EIN). |
+| `fullName` | `string` | Conditional | — | Nom complet de l'entreprise ou de la personne (par ex. HUAWEI TECHNOLOGIES). |
+| `documentNumber` | `string` | Conditional | — | Numéro fiscal, numéro de registre national ou numéro de passeport. |
+| `documentType` | `string` | No | — | Type de document (par ex. NIT, PAS, EIN). |
 
 ### Example Query
 
@@ -100,49 +100,49 @@ Screen individuals and companies against 12 U.S. federal export control and rest
 - **Recherche par document (`documentType` + `documentNumber` sans `fullName`) :** Verifik résout d'abord le nom officiel puis vérifie la liste CSL — facturée sous `world_api_csl_document` (**0,30 $ USD** tarif standard, enregistrée comme `dynamic_query_premium`).
 - **Indisponibilité de la liste :** Si la liste officielle CSL est indisponible, l'API renvoie **HTTP 409 (`data_source_unavailable_try_again`)** à **0 $** (aucun crédit débité).
 
-The **Consolidated Screening List (CSL)** is maintained by the **U.S. International Trade Administration (ITA)** in collaboration with the Departments of Commerce, State, and the Treasury. It consolidates **12 distinct export screening and trade restriction lists** into a single federal clearinghouse.
+La **Consolidated Screening List (CSL)** est tenue par la **U.S. International Trade Administration (ITA)** en collaboration avec les départements du Commerce, d'État et du Trésor. Elle regroupe **12 listes distinctes de contrôle des exportations et de restrictions commerciales** dans un répertoire fédéral unique.
 
-Conducting business with parties listed on the CSL may violate U.S. Export Administration Regulations (EAR), International Traffic in Arms Regulations (ITAR), or trade sanction regimes, resulting in severe civil and criminal penalties, seizure of shipments, and forfeiture of U.S. export privileges.
+Faire affaire avec des parties inscrites sur la CSL peut enfreindre les Export Administration Regulations (EAR), les International Traffic in Arms Regulations (ITAR) ou les régimes de sanctions commerciales des États-Unis, et entraîner de lourdes sanctions civiles et pénales, la saisie d'expéditions et la perte des privilèges d'exportation américains.
 
 ---
 
-## The 12 Consolidated Federal Lists
+## Les 12 listes fédérales consolidées
 
-Verifik's CSL API screens all 12 official lists concurrently:
+L'API CSL de Verifik interroge simultanément les 12 listes officielles :
 
-| Agency | List Name | Acronym | Regulatory Purpose |
+| Organisme | Nom de la liste | Sigle | Objet réglementaire |
 | :--- | :--- | :--- | :--- |
-| **DOC (BIS)** | **Entity List** | `EL` | Parties posing risks of diverting items to weapons of mass destruction or military end-use. |
-| **DOC (BIS)** | **Denied Persons List** | `DPL` | Individuals and entities denied U.S. export privileges. |
-| **DOC (BIS)** | **Unverified List** | `UVL` | Parties where BIS could not complete end-use check authentications. |
-| **DOC (BIS)** | **Military End User List** | `MEU` | Military end-users subject to specialized export license requirements. |
-| **DOS (DDTC)** | **ITAR Debarred** | `DTC` | Entities disqualified from participating in defense article and services exports. |
-| **DOS (ISN)** | **Nonproliferation Sanctions** | `ISN` | Sanctioned for chemical, biological, or missile nonproliferation violations. |
-| **Treasury (OFAC)** | **Sectoral Sanctions Identifications** | `SSI` | Targets operating in specific Russian economy sectors (energy, defense, finance). |
-| **Treasury (OFAC)** | **Foreign Sanctions Evaders** | `FSE` | Non-U.S. persons facilitating sanctions evasion on Syria and Iran. |
-| **Treasury (OFAC)** | **Non-SDN CMIC** | `CMIC` | Chinese Military-Industrial Complex defense and surveillance technology firms. |
-| **Treasury (OFAC)** | **Non-SDN Palestinian Legislative Council** | `PLC` | Banned Palestinian Legislative Council members elected on the Hamas slate. |
-| **Treasury (OFAC)** | **CAPTA List** | `CAPTA` | Foreign financial institutions subject to correspondent account restrictions. |
-| **Treasury (OFAC)** | **Non-SDN Menu-Based Sanctions** | `NS-MBS` | Specific sanctions prohibitions governed by Executive Orders. |
+| **DOC (BIS)** | **Entity List** | `EL` | Parties présentant un risque de détournement de biens vers des armes de destruction massive ou une utilisation finale militaire. |
+| **DOC (BIS)** | **Denied Persons List** | `DPL` | Personnes et entités privées des privilèges d'exportation américains. |
+| **DOC (BIS)** | **Unverified List** | `UVL` | Parties dont le BIS n'a pas pu vérifier l'utilisation finale. |
+| **DOC (BIS)** | **Military End User List** | `MEU` | Utilisateurs finaux militaires soumis à des exigences particulières de licence d'exportation. |
+| **DOS (DDTC)** | **ITAR Debarred** | `DTC` | Entités exclues de la participation aux exportations d'articles et de services de défense. |
+| **DOS (ISN)** | **Nonproliferation Sanctions** | `ISN` | Sanctionnées pour violation des règles de non-prolifération chimique, biologique ou balistique. |
+| **Treasury (OFAC)** | **Sectoral Sanctions Identifications** | `SSI` | Cibles opérant dans certains secteurs de l'économie russe (énergie, défense, finance). |
+| **Treasury (OFAC)** | **Foreign Sanctions Evaders** | `FSE` | Personnes non américaines facilitant le contournement des sanctions visant la Syrie et l'Iran. |
+| **Treasury (OFAC)** | **Non-SDN CMIC** | `CMIC` | Entreprises de défense et de technologies de surveillance du complexe militaro-industriel chinois. |
+| **Treasury (OFAC)** | **Non-SDN Palestinian Legislative Council** | `PLC` | Membres du Conseil législatif palestinien élus sur la liste du Hamas et frappés d'interdiction. |
+| **Treasury (OFAC)** | **CAPTA List** | `CAPTA` | Institutions financières étrangères soumises à des restrictions sur les comptes de correspondants. |
+| **Treasury (OFAC)** | **Non-SDN Menu-Based Sanctions** | `NS-MBS` | Interdictions de sanctions spécifiques régies par des Executive Orders. |
 
 ---
 
-## API Reference
+## Référence de l'API
 
-### Use Cases
+### Cas d'usage
 
-- **Global Trade & Supply Chain Compliance:** Prevent prohibited exports, transfers, and transshipments of hardware, software, and technology.
-- **Contractor & Vendor Screening:** Ensure international suppliers and distributors are clear of BIS or ITAR debarment orders.
-- **Cross-Border M&A:** Verify target acquisition entities have not committed EAR export control violations.
+- **Conformité du commerce mondial et de la chaîne d'approvisionnement :** évitez les exportations, transferts et transbordements interdits de matériel, de logiciels et de technologies.
+- **Contrôle des prestataires et fournisseurs :** assurez-vous que les fournisseurs et distributeurs internationaux ne font l'objet d'aucune interdiction BIS ou ITAR.
+- **Fusions-acquisitions transfrontalières :** vérifiez que les entités cibles n'ont pas enfreint les contrôles à l'exportation de l'EAR.
 
 ---
 
-## Sandbox Probes
+## Tests en sandbox
 
-| Subject Query | Expected Result |
+| Personne recherchée | Résultat attendu |
 | :--- | :--- |
-| `HUAWEI TECHNOLOGIES` | Listed Entity (`foundInCSL: true`, list: `BIS Entity List`). |
-| `ACME LOGISTICS CORP` | Clean trade record (`foundInCSL: false`). |
+| `HUAWEI TECHNOLOGIES` | Entité inscrite (`foundInCSL: true`, liste : `BIS Entity List`). |
+| `ACME LOGISTICS CORP` | Aucune correspondance commerciale (`foundInCSL: false`). |
 
 Référence Markdown en texte brut
 
@@ -152,4 +152,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/csl
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- Paramètres de requête : `fullName`, `documentNumber`, `documentType`

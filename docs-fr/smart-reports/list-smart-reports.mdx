@@ -38,7 +38,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		},
 		{
 			"name": "Authorization",
-			"value": "Bearer <VERIFIKJWT>",
+			"value": "Bearer <VERIFIK_JWT>",
 			"required": true,
 			"description": "JWT limité au client (authUser.clientId)."
 		}
@@ -210,7 +210,7 @@ Lorsque vous passez `page`, la réponse inclut les métadonnées de pagination (
 - **Paramètre `status` compatible avec les évolutions futures** : Joi valide `status` par rapport à `"draft"`, `"pending"`, `"generating"`, `"generated"`, `"failed"` et `"sent"`, tandis que la requête de liste sous-jacente filtre actuellement par `smartBatch`, `template`, `externalRefId` et `createdByChannel`.
 - **Deux formes de réponse `200`** : Envoyez `page` dès que votre tableau de bord ou tâche de synchronisation a besoin de `total` et `pages` ; omettez `page` pour obtenir un payload `{ data: [...] }` plus simple.
 
-### Notes
+### Remarques
 
 - `GET /v2/smart-reports` peuple `template`, `smartBatch` et `client` sur chaque `SmartReport` renvoyé.
 - Les valeurs de paramètres de requête invalides échouent à la validation Joi avec `409 MissingParameter`.
@@ -235,6 +235,6 @@ Lorsque vous passez `page`, la réponse inclut les métadonnées de pagination (
 GET https://api.verifik.co/v2/smart-reports
 ```
 
-- Query params: `smartBatch`, `template`, `status`, `externalRefId`, `createdByChannel`, `page`, `limit`, `sort`
+- Paramètres de requête : `smartBatch`, `template`, `status`, `externalRefId`, `createdByChannel`, `page`, `limit`, `sort`
 
 </details>

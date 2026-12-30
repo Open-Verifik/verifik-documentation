@@ -149,4 +149,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/company/dian/invoicer
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Parâmetros de consulta: `documentType`, `documentNumber`

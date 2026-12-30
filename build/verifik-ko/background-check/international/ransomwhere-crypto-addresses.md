@@ -134,10 +134,10 @@ ransomwhe.re 랜섬웨어 주소 목록에 주소를 대조합니다. 주소는 
 | 시나리오 | 파라미터 | 결과 |
 | :--- | :--- | :--- |
 | 원천에 기록 있음 | `fullName: "bc1qexampleaddress000000000000000000000"` | 목록이 일치하면 foundInCryptoRansomwhere이 true인 200. |
-| 필수 값 누락 | Omit fullName and the document pair | fullName과 문서 쌍이 없으면 409. |
+| 필수 값 누락 | fullName과 문서 쌍을 생략합니다 | fullName과 문서 쌍이 없으면 409. |
 | 알 수 없는 값 | `fullName: "CLEAN SAMPLE"` | 단순히 없으면 foundInCryptoRansomwhere이 false인 200. |
 
-401 when the bearer token is missing or rejected.
+Bearer 토큰이 없거나 거부되면 401을 반환합니다.
 
 일반 텍스트 Markdown 레퍼런스
 
@@ -147,4 +147,4 @@ ransomwhe.re 랜섬웨어 주소 목록에 주소를 대조합니다. 주소는 
 GET https://api.verifik.co/v2/crypto/ransomwhere
 ```
 
-- Query params: `fullName`, `documentType`, `documentNumber`, `dateOfBirth`
+- 쿼리 매개변수: `fullName`, `documentType`, `documentNumber`, `dateOfBirth`

@@ -1,13 +1,13 @@
-# List App Registrations
+# アプリ登録の一覧
 
-> Retrieve all app registrations with optional filtering and pagination
+> 任意のフィルタリングとページネーションを使って、すべてのアプリ登録を取得します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/app-registrations/list-all-app-registrations/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/app-registrations`
 
-Retrieve a paginated list of all app registrations associated with the authenticated user. You can filter by status, project, and other criteria.
+認証済みユーザーに紐づくすべてのアプリ登録を、ページ分割された一覧で取得します。ステータス、プロジェクトなどの条件で絞り込めます。
 
 ### Headers
 
@@ -20,13 +20,13 @@ Retrieve a paginated list of all app registrations associated with the authentic
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `integer` | No | `1` | Page number (default: 1) |
-| `limit` | `integer` | No | `10` | Number of items per page (default: 10, max: 100) |
-| `wherestatus` | `string` | No | — | Filter by status (STARTED, ONGOING, COMPLETED, COMPLETED_WITHOUT_KYC, FAILED, NEEDS_MANUAL_VERIFICATION, EXPIRED) |
-| `whereproject` | `string` | No | — | Filter by project ID |
-| `whereprojectFlow` | `string` | No | — | Filter by project flow ID |
-| `instatus` | `array` | No | — | Filter by multiple statuses (["ONGOING", "COMPLETED"]) |
-| `populates[]` | `array` | No | — | Populate related objects. Available: project, projectFlow, emailValidation, phoneValidation, biometricValidation, documentValidation, informationValidation, person |
+| `page` | `integer` | No | `1` | ページ番号（デフォルト: 1） |
+| `limit` | `integer` | No | `10` | 1 ページあたりの件数（デフォルト: 10、最大: 100） |
+| `wherestatus` | `string` | No | — | ステータスで絞り込み（STARTED、ONGOING、COMPLETED、COMPLETED_WITHOUT_KYC、FAILED、NEEDS_MANUAL_VERIFICATION、EXPIRED） |
+| `whereproject` | `string` | No | — | プロジェクト ID で絞り込み |
+| `whereprojectFlow` | `string` | No | — | プロジェクトフロー ID で絞り込み |
+| `instatus` | `array` | No | — | 複数のステータスで絞り込み（["ONGOING", "COMPLETED"]） |
+| `populates[]` | `array` | No | — | 関連オブジェクトを展開します。指定可能: project、projectFlow、emailValidation、phoneValidation、biometricValidation、documentValidation、informationValidation、person |
 
 ### Example Query
 
@@ -85,20 +85,20 @@ Retrieve a paginated list of all app registrations associated with the authentic
 }
 ```
 
-### Notes
+### 注意事項
 
--   **Pagination**: Use `page` and `limit` parameters to navigate through results. Default limit is 10 items per page, maximum is 100.
--   **Filtering**: Combine multiple query parameters to filter results. Example: `?where_status=ONGOING&where_project=507f1f77bcf86cd799439011`
--   **Multiple Statuses**: Use `in_status` as an array to filter by multiple statuses: `?in_status[]=ONGOING&in_status[]=COMPLETED`
--   **Response Metadata**: The response includes `total` (total count), `limit`, `page`, and `pages` for pagination control.
--   **Populates**: Use `populates[]` to include related objects in the response, reducing the need for additional API calls.
+-   **ページネーション**: `page` と `limit` パラメータで結果を移動します。デフォルトは 1 ページあたり 10 件、最大は 100 件です。
+-   **フィルタリング**: 複数のクエリパラメータを組み合わせて結果を絞り込めます。例: `?where_status=ONGOING&where_project=507f1f77bcf86cd799439011`
+-   **複数のステータス**: 複数のステータスで絞り込むには、`in_status` を配列として使用します: `?in_status[]=ONGOING&in_status[]=COMPLETED`
+-   **レスポンスのメタデータ**: レスポンスには、ページネーション制御用の `total`（総件数）、`limit`、`page`、`pages` が含まれます。
+-   **Populates**: `populates[]` を使うと、関連オブジェクトをレスポンスに含められるため、追加の API 呼び出しを減らせます。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/app-registrations
 ```
 
-- Query params: `page`, `limit`, `wherestatus`, `whereproject`, `whereprojectFlow`, `instatus`, `populates[]`
+- クエリパラメータ: `page`、`limit`、`wherestatus`、`whereproject`、`whereprojectFlow`、`instatus`、`populates[]`

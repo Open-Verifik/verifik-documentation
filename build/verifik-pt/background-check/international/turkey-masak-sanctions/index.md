@@ -108,7 +108,7 @@ Envie `fullName`, `documentNumber` ou ambos. Pelo menos um dos dois é obrigató
 - **Revisões de PLD/CFT:** Registre a consulta frente às medidas publicadas desta jurisdição.
 - **Trilha de auditoria:** Guarde a resposta certificada no processo.
 
-### Notes
+### Observações
 
 - Envie `fullName` ou `documentNumber`. Pelo menos um é obrigatório. Se ambos faltarem, a API retorna HTTP 409 com o código `MissingParameter` e a mensagem `Either fullName or documentNumber must be provided`.
 - `foundInTurkeyMasakSanctions` é `true` quando a consulta corresponde a um registro desta lista e `false` quando não corresponde. `details` é um objeto vazio quando não há correspondência.
@@ -125,4 +125,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/turkey-masak-sanctions
 ```
 
-- Query params: `fullName`, `documentNumber`
+- Parâmetros de consulta: `fullName`, `documentNumber`

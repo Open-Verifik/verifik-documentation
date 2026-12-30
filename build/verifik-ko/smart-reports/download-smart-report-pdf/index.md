@@ -20,7 +20,7 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | SmartReport ObjectId. |
+| `id` | `string` | Yes | — | SmartReport의 ObjectId. |
 
 ### Query Parameters
 
@@ -129,5 +129,5 @@
 GET https://api.verifik.co/v2/smart-reports/{id}/download
 ```
 
-- Path params: `id`
-- Query params: `rowIndex`
+- 경로 매개변수: `id`
+- 쿼리 매개변수: `rowIndex`

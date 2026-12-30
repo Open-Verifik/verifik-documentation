@@ -1,8 +1,8 @@
 ---
 id: dss-most-wanted
-title: Diplomatic Security Service (DSS) Most Wanted
-description: Screen fugitives and suspects wanted for passport forgery, visa fraud, counterintelligence, and terrorism with active bounties under the Rewards for Justice program.
-slug: /background-check/international/dss-most-wanted
+title: "Diplomatic Security Service (DSS) - Personnes les plus recherchées"
+sidebar_label: "🌐 Plus recherchés du DSS (Rewards for Justice)"
+description: "Recherchez les fugitifs et suspects recherchés pour falsification de passeport, fraude aux visas, contre-espionnage et terrorisme, avec des primes actives au titre du programme Rewards for Justice."
 hide_table_of_contents: true
 keywords:
   - v2/dss-most-wanted
@@ -10,36 +10,37 @@ keywords:
   - dss most wanted
   - rewards for justice
   - diplomatic security service
+slug: /background-check/international/dss-most-wanted
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Diplomatic Security Service (DSS) Most Wanted
+# Diplomatic Security Service (DSS) - Personnes les plus recherchées
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/dss-most-wanted"
-	title="Diplomatic Security Service (DSS) Most Wanted"
-	summary="Screen fugitives and suspects wanted for passport forgery, visa fraud, counterintelligence, and terrorism with active bounties under the Rewards for Justice program."
+	title="Diplomatic Security Service (DSS) - Personnes les plus recherchées"
+	summary="Recherchez les fugitifs et suspects recherchés pour falsification de passeport, fraude aux visas, contre-espionnage et terrorisme, avec des primes actives au titre du programme Rewards for Justice."
 	headers={[
 		{
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request format"
+			"description": "Format de la requête"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "Format de réponse"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "Jeton d'authentification JWT du client"
 		}
 	]}
 	queryParams={[
@@ -47,20 +48,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Full name or known alias of the individual to search. Required if document parameters are not provided.",
+			"description": "Nom complet ou alias connu de la personne à rechercher. Requis si les paramètres du document ne sont pas fournis.",
 			"example": "MARIA ELENA LOPEZ GARCIA"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Document number. Required if fullName is not provided."
+			"description": "Numéro du document. Requis si fullName n'est pas fourni."
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type (e.g., PAS, CC, DNI). Default: CC.",
+			"description": "Type de document (p. ex. PAS, CC, DNI). Par défaut : CC.",
 			"default": "CC"
 		}
 	]}
@@ -120,28 +121,28 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **Diplomatic Security Service (DSS)** is the law enforcement and security arm of the **U.S. Department of State**. DSS investigates transnational crimes that threaten diplomatic security, including international passport and visa fraud, human smuggling, counterintelligence, and international terrorism.
+Le **Diplomatic Security Service (DSS)** est le service de police et de sécurité du **U.S. Department of State**. Il enquête sur les crimes transnationaux qui menacent la sécurité diplomatique, notamment la fraude internationale aux passeports et visas, le trafic de migrants, le contre-espionnage et le terrorisme international.
 
-Through the **Rewards for Justice (RFJ)** program, the State Department offers substantial monetary rewards for information leading to the arrest or conviction of high-profile international fugitives.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Identity Verification & Travel Screening:** Flag individuals suspected of passport tampering, visa falsification, or stolen credentials.
-- **High-Risk Background Checks:** Identify subjects with active federal bounties under the Rewards for Justice program.
-- **Immigration & Onboarding Due Diligence:** Screen foreign nationals and contractor candidates against international diplomatic security registries.
+Dans le cadre du programme **Rewards for Justice (RFJ)**, le Department of State offre d'importantes récompenses pour toute information permettant l'arrestation ou la condamnation de fugitifs internationaux de premier plan.
 
 ---
 
-## Sandbox Probes
+## Référence de l'API
 
-| Subject Query | Endpoint | Expected Result |
+### Cas d'usage
+
+- **Vérification d'identité et contrôle des voyageurs :** signalez les personnes soupçonnées d'altération de passeport, de falsification de visa ou d'utilisation de documents volés.
+- **Vérification d'antécédents à haut risque :** identifiez les personnes visées par des primes fédérales actives au titre du programme Rewards for Justice.
+- **Vigilance en matière d'immigration et d'intégration :** contrôlez les ressortissants étrangers et les candidats prestataires dans les registres internationaux de sécurité diplomatique.
+
+---
+
+## Tests en sandbox
+
+| Personne recherchée | Endpoint | Résultat attendu |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/dss-most-wanted` | Record found (`foundInDSS: true`). |
-| Even Document `10000002` | `/v2/dss-most-wanted` | Clean record (`foundInDSS: false`). |
+| Document impair `10000001` | `/v2/dss-most-wanted` | Enregistrement trouvé (`foundInDSS: true`). |
+| Document pair `10000002` | `/v2/dss-most-wanted` | Aucune correspondance (`foundInDSS: false`). |
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -152,6 +153,6 @@ Through the **Rewards for Justice (RFJ)** program, the State Department offers s
 GET https://api.verifik.co/v2/dss-most-wanted
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- Paramètres de requête : `fullName`, `documentNumber`, `documentType`
 
 </details>

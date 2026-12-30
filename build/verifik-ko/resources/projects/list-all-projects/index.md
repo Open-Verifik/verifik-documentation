@@ -1,13 +1,13 @@
-# List Projects
+# 프로젝트 목록 조회
 
-> Retrieve all projects for the authenticated user
+> 인증된 사용자의 모든 프로젝트를 조회합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/projects/list-all-projects/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v3/projects`
 
-Retrieve a paginated list of all projects associated with the authenticated user.
+인증된 사용자와 연결된 모든 프로젝트를 페이지로 나누어 조회합니다.
 
 ### Headers
 
@@ -20,13 +20,13 @@ Retrieve a paginated list of all projects associated with the authenticated user
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `integer` | No | `1` | Page number (default: 1) |
-| `limit` | `integer` | No | `10` | Number of items per page (default: 10, max: 100) |
-| `likename` | `string` | No | — | Search term for project name |
-| `wherestatus` | `string` | No | — | Filter by project status (draft, active, paused) |
-| `wheretarget` | `string` | No | — | Filter by project target (personal, business) |
-| `wherecreatedAt` | `string` | No | — | Filter by creation date (ISO 8601 format) |
-| `instatus` | `array` | No | — | Filter by multiple statuses (["active", "paused"]) |
+| `page` | `integer` | No | `1` | 페이지 번호(기본값: 1) |
+| `limit` | `integer` | No | `10` | 페이지당 항목 수 (기본값: 10, 최대: 100) |
+| `likename` | `string` | No | — | 프로젝트 이름 검색어 |
+| `wherestatus` | `string` | No | — | 프로젝트 상태로 필터링(draft, active, paused) |
+| `wheretarget` | `string` | No | — | 프로젝트 대상으로 필터링(personal, business) |
+| `wherecreatedAt` | `string` | No | — | 생성일로 필터링(ISO 8601 형식) |
+| `instatus` | `array` | No | — | 여러 상태로 필터링(["active", "paused"]) |
 
 ### Example Query
 
@@ -174,21 +174,21 @@ Retrieve a paginated list of all projects associated with the authenticated user
 }
 ```
 
-### Notes
+### 참고
 
-- **Pagination**: Use `page` and `limit` parameters to navigate through results. Default limit is 10 items per page, maximum is 100.
-- **Filtering**: Combine multiple query parameters to filter results. Example: `?where_status=active&like_name=kyc`
-- **Search**: The `like_name` parameter performs a case-insensitive search on project names.
-- **Multiple Statuses**: Use `in_status` as an array to filter by multiple statuses: `?in_status[]=active&in_status[]=paused`
-- **Response Metadata**: The response includes `total` (total count), `limit`, `page`, and `pages` for pagination control.
-- **Project Flows**: Each project includes its associated `projectFlows` array with complete configuration details.
+- **페이지 나누기**: `page`와 `limit` 매개변수로 결과를 탐색하세요. 기본값은 페이지당 10개이며 최대 100개입니다.
+- **필터링**: 여러 쿼리 매개변수를 조합하여 결과를 필터링하세요. 예: `?where_status=active&like_name=kyc`
+- **검색**: `like_name` 매개변수는 프로젝트 이름을 대소문자 구분 없이 검색합니다.
+- **여러 상태**: `in_status`를 배열로 사용하여 여러 상태로 필터링하세요: `?in_status[]=active&in_status[]=paused`
+- **응답 메타데이터**: 응답에는 페이지 제어를 위한 `total`(전체 개수), `limit`, `page`, `pages`가 포함됩니다.
+- **프로젝트 플로우**: 각 프로젝트에는 전체 설정 세부 정보가 담긴 관련 `projectFlows` 배열이 포함됩니다.
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v3/projects
 ```
 
-- Query params: `page`, `limit`, `likename`, `wherestatus`, `wheretarget`, `wherecreatedAt`, `instatus`
+- 쿼리 매개변수: `page`, `limit`, `likename`, `wherestatus`, `wheretarget`, `wherecreatedAt`, `instatus`

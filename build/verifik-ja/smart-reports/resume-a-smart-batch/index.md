@@ -121,4 +121,4 @@
 POST https://api.verifik.co/v2/smart-batches/{id}/resume
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`

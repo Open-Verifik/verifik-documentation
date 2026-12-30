@@ -104,7 +104,7 @@ En vérifiant ces éléments, vous pouvez avoir la certitude que l'entreprise di
 
 ## Référence API
 
-### Notes
+### Remarques
 
 - **`GET` en query uniquement** — pas de corps. Utilisez **`Accept`** (pas `Content-Type`) pour les réponses JSON.
 - Cette route renvoie les données d'**enregistrement de facturier légal / facturation électronique** (p. ex. **e-mail** lorsqu'il est disponible). Pour le **statut fiscal général** et les obligations, utilisez **[Vérification DIAN](/verifik-fr/business-validation/colombia-dian-verification)** (`GET /v2/co/company/dian`).
@@ -149,4 +149,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/company/dian/invoicer
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

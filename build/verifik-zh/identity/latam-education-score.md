@@ -129,10 +129,10 @@
 | 场景 | 参数 | 结果 |
 | :--- | :--- | :--- |
 | 数据源有记录 | `country: "CO"`, `documentNumber: "80123456"` | 含 educationScore 和等级的 200。 |
-| 缺少必填值 | Omit `country` | 缺少 country 或身份时为 409 `{ validationError }`。 |
+| 缺少必填值 | 省略 `country` | 缺少 country 或身份时为 409 `{ validationError }`。 |
 | 未知的值 | `country: "US"`, `documentNumber: "1"` | 国家代码不受支持时为 409。 |
 
-401 when the bearer token is missing or rejected.
+缺少 Bearer 令牌或令牌被拒绝时返回 401。
 
 纯文本 Markdown 参考
 
@@ -142,4 +142,4 @@
 GET https://api.verifik.co/v2/score/education
 ```
 
-- Query params: `country`, `documentNumber`, `licenseNumber`, `fullName`
+- 查询参数：`country`、`documentNumber`、`licenseNumber`、`fullName`

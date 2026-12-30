@@ -1,4 +1,4 @@
-# Angular SDK (`@verifik/access-angular`)
+# SDK para Angular (`@verifik/access-angular`)
 
 > Provedor standalone Angular 17+, VERIFIK_ACCESS_CONFIG, VerifikAccessService baseado em Signals, guards funcionais de rota e verifikAuthInterceptor restrito por origem
 > Canonical docs: https://docs.verifik.co/verifik-pt/access/sdks/angular/
@@ -82,7 +82,7 @@ O `verifikAuthInterceptor` nunca anexa cabeçalhos `Authorization: Bearer` a URL
 ### Signals somente leitura
 
 - `user` (`VerifikUser | null`)
-- `isAuthenticated` (`boolean`, computed)
+- `isAuthenticated` (`boolean`, calculado)
 - `isLoading` (`boolean`)
 - `error` (`Error | null`)
 - `stepUpGrants` (`Record<string, StepUpGrantRecord>`)

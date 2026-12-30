@@ -1,13 +1,13 @@
-# Colombia — ADRES (BDUA affiliation)
+# 哥伦比亚 — ADRES（BDUA 参保信息）
 
-> Query Colombian ADRES / BDUA health affiliation status via GET /v2/co/adres.
+> 通过 GET /v2/co/adres 查询哥伦比亚 ADRES / BDUA 医疗参保状态。
 > Canonical docs: https://docs.verifik.co/verifik-zh/legal/colombia-adres/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/adres`
 
-This endpoint is GET-only (query parameters).
+此接口仅支持 GET（查询参数）。
 
 ### Headers
 
@@ -20,8 +20,8 @@ This endpoint is GET-only (query parameters).
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | Yes | — | One of CC, CE, PA, PE, PEP, PPT. |
-| `documentNumber` | `string` | Yes | — | Document number without spaces or punctuation. Example: `123456789`. |
+| `documentType` | `string` | Yes | — | CC、CE、PA、PE、PEP、PPT 之一。 |
+| `documentNumber` | `string` | Yes | — | 不含空格或标点的证件号码。 Example: `123456789`. |
 
 ### Example Query
 
@@ -86,29 +86,29 @@ This endpoint is GET-only (query parameters).
 }
 ```
 
-Verifik queries **ADRES** (*Administradora de los Recursos del Sistema General de Seguridad Social en Salud*) / **BDUA** affiliation status using **`documentType`** and **`documentNumber`**.
+Verifik 使用 **`documentType`** 和 **`documentNumber`** 查询 **ADRES**（*Administradora de los Recursos del Sistema General de Seguridad Social en Salud*）/ **BDUA** 参保状态。
 
-Use this endpoint when you need **EPS affiliation**, **regime**, and **status** from ADRES/BDUA. It is **not** the same as [`GET /v2/co/afiliaciones`](/legal/verify-colombian-affiliations), which returns a broader RUAF/SISPRO social-security bundle (EPS, ARL, pension, cajas, cesantías) and requires a document issue **`date`**.
+当您需要来自 ADRES/BDUA 的 **EPS 参保情况**、**制度类型**和**状态**时，请使用此接口。它与 [`GET /v2/co/afiliaciones`](/verifik-zh/legal/verify-colombian-affiliations) **不同**，后者返回范围更广的 RUAF/SISPRO 社会保障数据（EPS、ARL、养老金、cajas、cesantías），且需要证件签发日期 **`date`**。
 
-## What this API returns
+## 此 API 返回的内容
 
-- **Identity** fields when present (`firstName`, `lastName`, `fullName`, `arrayName`, document type/number)
-- **Location** (`department`, `municipality`) when returned by the source
-- **`affiliations`** — array of affiliation rows with `status`, `entity` (EPS), `regime`, `effectiveDate`, `endDate`, `affiliationType`
-- A **signed** Verifik response
+- **身份**字段（如有：`firstName`、`lastName`、`fullName`、`arrayName`、证件类型/号码）
+- 来源返回时的**位置**信息（`department`、`municipality`）
+- **`affiliations`** — 参保记录行数组，包含 `status`、`entity`（EPS）、`regime`、`effectiveDate`、`endDate`、`affiliationType`
+- **已签名**的 Verifik 响应
 
-## Notes
+## 说明
 
-- **`affiliations`** may be empty or contain inactive historical rows depending on the source.
-- Treat responses as **sensitive personal / health data**; comply with Colombian privacy rules.
-- For the multi-block RUAF/SISPRO product (EPS + ARL + pension + …), use [`GET /v2/co/afiliaciones`](/legal/verify-colombian-affiliations) instead.
+- 视来源而定，**`affiliations`** 可能为空或包含已失效的历史记录行。
+- 请将响应视为**敏感个人/健康数据**，并遵守哥伦比亚隐私规定。
+- 如需多数据块的 RUAF/SISPRO 产品（EPS + ARL + 养老金 + …），请改用 [`GET /v2/co/afiliaciones`](/verifik-zh/legal/verify-colombian-affiliations)。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/co/adres
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 查询参数：`documentType`、`documentNumber`

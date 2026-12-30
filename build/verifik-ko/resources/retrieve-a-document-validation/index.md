@@ -1,26 +1,35 @@
-# Retrieve a Document Validation
+# 문서 검증 조회
 
-> Retrieve a specific document validation record using its unique identifier
+> 고유 식별자로 특정 문서 검증 레코드를 조회합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/retrieve-a-document-validation/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/document-validations/{id}`
 
-With this service, you can bring all Document Validations that you have created or if you only want one, you can specify the ID of the document validation and the endpoint will return only the selected validation.
+고유 ObjectId로 단일 문서 검증 레코드를 조회합니다. OCR 추출 결과, 사전 서명 이미지 URL(데이터 보관 정책 적용), 검증 상태와 선택적으로 populate된 관계가 포함됩니다.
+
+- 무료 읽기 호출(0 크레딧)
+- populates[] 지원
 
 ### Headers
 
 | Name | Value | Required |
 | :--- | :--- | :--- |
-| `Accept` | `application/json` | Yes |
+| `Content-Type` | `application/json` | Yes |
 | `Authorization` | `Bearer <token>` | Yes |
 
 ### Path Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | ID of the Document Validation that you want to bring the information. |
+| `id` | `string` | Yes | — | 조회할 문서 검증의 고유 ObjectId입니다. Example: `document_validation_123456789`. |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `populates[]` | `string[]` | No | — | 확장할 관련 객체입니다(선택 사항: `appRegistration`, `projectFlow`). Values: `appRegistration`, `projectFlow`. |
 
 ### Example Path Parameters
 
@@ -43,7 +52,9 @@ With this service, you can bring all Document Validations that you have created 
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+OCR 추출 결과와 populate된 관계가 포함된 전체 문서 검증 레코드입니다.
 
 ```json
 {
@@ -55,10 +66,9 @@ With this service, you can bring all Document Validations that you have created 
       "email": "user@example.com",
       "status": "completed"
     },
-    "backUrl": "https://example.com/back",
+    "backUrl": "https://storage.verifik.co/back.jpg?X-Amz-Signature=...",
     "client": "client_123456789",
     "country": "US",
-    "createdAt": "2024-01-15T10:30:00Z",
     "documentData": {
       "firstName": "John",
       "lastName": "Doe",
@@ -66,11 +76,7 @@ With this service, you can bring all Document Validations that you have created 
       "birthDate": "1999-01-15"
     },
     "documentType": "id",
-    "frontUrl": "https://example.com/front",
-    "images": {
-      "frontImage": "base64_encoded_image",
-      "backImage": "base64_encoded_image"
-    },
+    "frontUrl": "https://storage.verifik.co/front.jpg?X-Amz-Signature=...",
     "ocrResults": {
       "confidence": 0.95,
       "rawText": "US DRIVER LICENSE..."
@@ -81,12 +87,9 @@ With this service, you can bring all Document Validations that you have created 
       "name": "Example Flow",
       "type": "onboarding"
     },
-    "status": "completed",
-    "updatedAt": "2024-01-15T10:32:00Z",
-    "validationResults": {
-      "documentAuthenticity": "passed",
-      "dataConsistency": "passed"
-    }
+    "status": "ACTIVE",
+    "createdAt": "2024-01-15T10:30:00Z",
+    "updatedAt": "2024-01-15T10:32:00Z"
   },
   "signature": {
     "dateTime": "April 11, 2023 12:25 PM",
@@ -95,7 +98,7 @@ With this service, you can bring all Document Validations that you have created 
 }
 ```
 
-#### 404
+#### 404 Not Found
 
 ```json
 {
@@ -106,10 +109,11 @@ With this service, you can bring all Document Validations that you have created 
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/document-validations/{id}
 ```
 
-- Path params: `id`
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 경로 매개변수: `id`(필수). 쿼리 매개변수: `populates[]`(`appRegistration`, `projectFlow`).

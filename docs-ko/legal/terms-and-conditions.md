@@ -49,7 +49,7 @@ Verifik LLC(및 Say Shannon Colombia SAS 등 제휴·리셀러·연관·관계 �
 
 **서비스(Service(s)):** 사용자가 이용하는 Software as a Service 형태의 클라우드 컴퓨팅 제품, 서비스, API 및 앱(APP)을 의미하며, 시험 이용 또는 무료 제공되는 제품 및 서비스를 포함하되 이에 국한되지 않습니다:
 
-#### APIs
+#### API
 
 1. **Database Screening.** 공식 공공 데이터베이스와의 정보주체 교차 확인 및 검증.
 2. **Access.** 비밀번호를 더 강력한 인증으로 대체
@@ -57,7 +57,7 @@ Verifik LLC(및 Say Shannon Colombia SAS 등 제휴·리셀러·연관·관계 �
 4. **Scan Doc.** OCR로 문서 데이터 추출
 5. **HumanAuthn.** 암호화 및 감지를 위한 새로운 기본 기능
 
-#### APPS
+#### 앱
 
 1. **SmartCHECK.** 공식 공공 데이터베이스와의 정보주체 교차 확인 및 검증.
 2. **SmartACCESS.** 앱을 위한 비밀번호 없는 인증
@@ -121,9 +121,9 @@ Verifik 앱에 접근하면 제공되는 각 서비스마다 고유한 결제 �
 
 | **서비스** | **결제 요금제** | **크레딧 유효기간** |
 | --- | --- | --- |
-| **Database Screening** | **구독(Subscription):** Starter, Basic, Plus, Business, Enterprise | 월간 또는 연간 |
-| **Face Recognition** | **계약 / 구독(Subscription)** | 월간 또는 연간 |
-| **Scan Doc** | **계약/PAYG** | 월간 또는 연간 |
+| **데이터베이스 심사** | **구독(Subscription):** Starter, Basic, Plus, Business, Enterprise | 월간 또는 연간 |
+| **얼굴 인식** | **계약 / 구독(Subscription)** | 월간 또는 연간 |
+| **문서 스캔** | **계약/PAYG** | 월간 또는 연간 |
 | **HumanAuthn** | **계약** | 월간 또는 연간 |
 | **smartCHECK** | **구독(Subscription):** Starter, Basic, Plus, Business, Enterprise | 월간 또는 연간 |
 | **smartACCESS** | **구독(Subscription):** Free, Plus, Business, Enterprise | 월간 또는 연간 |
@@ -133,7 +133,7 @@ Verifik 앱에 접근하면 제공되는 각 서비스마다 고유한 결제 �
 
 사용자는 앱에서 구매하거나 계약에서 합의한 요금제 요율의 적용을 받습니다.&#x20;
 
-#### PAYG
+#### 종량제
 
 종량제(Pay-As-You-Go, PAYG) 요금제는 smartENROLL 서비스 내에 통합된 smartScan 및 scanDoc 서비스 모두에 적용됩니다. 사용자가 활성 구독 요금제 또는 사용 가능한 크레딧 잔액을 유지하는 경우, 두 서비스의 소비는 할인됩니다.
 
@@ -157,7 +157,7 @@ PAYG 요금제 하에서 앱을 통해 서비스에 대한 접근을 중단 없�
 
 서비스(smartCHECK, smartENROLL, smartACCESS, smartLINK) 중 어느 것에서든 프로젝트를 구성할 때 기능을 활성화하면, 기능이 소비된 직후 앱이 연결된 가격을 자동으로 청구합니다. 각 기능의 가격은 프로젝트 섹션 또는 대시보드에 표시됩니다.
 
-#### Enterprise
+#### 엔터프라이즈
 
 Verifik은 모든 서비스에 대해 Enterprise 요금제를 제공하며, Verifik 영업 담당자에게 연락하여만 취득할 수 있습니다. 요금 요율, 소비량 및 크레딧 조건의 세부 사항은 연간 계약에서 협의합니다.
 
@@ -178,7 +178,7 @@ Verifik은 사업 정책에 따라 요금 요율을 업데이트할 권리를 �
 2. **먼저 Verifik에 연락.** 은행 또는 카드 네트워크에 **차지백(chargeback)**, 결제 분쟁 또는 취소를 개시하기 전에, 사용자는 앱에서 이용 가능한 지원 채널(또는 앱에 지정된 이메일 주소)을 통해 **서면으로 Verifik에 통지**하고 성실히 협력해야 합니다. Verifik에 사전 통지 없이 카드 네트워크 분쟁을 제기하면 본 조항에 따른 구제 자격이 상실될 수 있습니다.
 
 3. **사기 청구 — 기한 및 증거.** 무단 또는 사기 청구는 사용자가 해당 활동을 **발견한 후 48시간 이내**에 제출해야 합니다. 사용자는 다음을 수행해야 합니다:
-   * Verifik이 요청하는 **신원 확인(KYC)**을 완료할 것;
+   * Verifik이 요청하는 <strong>신원 확인(KYC)</strong>을 완료할 것;
    * 은행이 **새 카드를 요청하거나 발급**했다는 문서, 경찰 신고서 또는 은행 서신 등 해당되는 **사기에 대한 합리적 증거** 및 결제 수단이 침해되었다는 증명을 제공할 것.
 
 4. **검증 후 구제.** Verifik이 거래가 정당한 계정 소유자가 아닌 제3자에 의해 이루어졌음을 확인한 경우, Verifik은 **전적인 재량**으로 **크레딧** 또는 원 결제 수단에 대한 **금전 환불**을 발급할 수 있습니다. 승인된 구제는 Verifik이 검토를 완료하고 서면으로 사용자에게 통지한 후 **30일** 이내에 처리됩니다.

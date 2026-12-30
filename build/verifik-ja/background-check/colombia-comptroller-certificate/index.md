@@ -89,4 +89,4 @@
 GET https://api.verifik.co/v2/co/contraloria/certificado
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

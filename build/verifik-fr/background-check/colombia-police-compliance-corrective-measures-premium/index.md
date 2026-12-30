@@ -1,13 +1,13 @@
 # Police RNMC premium
 
-> CC-only Policía RNMC lookup. Send the document number and Verifik resolves the issue date. Costs 1.20 credits.
+> Consultation RNMC de la Policía réservée aux CC. Envoyez le numéro du document et Verifik retrouve la date de délivrance. Coûte 1,20 crédit.
 > Canonical docs: https://docs.verifik.co/verifik-fr/background-check/colombia-police-compliance-corrective-measures-premium/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/policia/rnmc/premium`
 
-CC-only Policía RNMC lookup. Send the document number and Verifik resolves the issue date. Costs 1.20 credits.
+Consultation RNMC de la Policía réservée aux CC. Envoyez le numéro du document et Verifik retrouve la date de délivrance. Coûte 1,20 crédit.
 
 ### Headers
 
@@ -20,8 +20,8 @@ CC-only Policía RNMC lookup. Send the document number and Verifik resolves the 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | Yes | — | Must be CC. |
-| `documentNumber` | `string` | Yes | — | Citizenship card number, without spaces or dots. Example: `123456789`. |
+| `documentType` | `string` | Yes | — | Doit être CC. |
+| `documentNumber` | `string` | Yes | — | Numéro de la carte de citoyenneté, sans espaces ni points. Example: `123456789`. |
 
 ### Example Query
 
@@ -32,19 +32,19 @@ CC-only Policía RNMC lookup. Send the document number and Verifik resolves the 
 }
 ```
 
-Same corrective-measures result as [Police RNMC](/background-check/colombia-police-compliance-corrective-measures). You send a Colombian citizenship card number. Verifik resolves the issue date. You do not send `date`.
+Même résultat de mesures correctives que [Police RNMC](/verifik-fr/background-check/colombia-police-compliance-corrective-measures). Vous envoyez un numéro de carte de citoyenneté colombienne. Verifik retrouve la date de délivrance. Vous n'envoyez pas `date`.
 
-## Which lookup to use
+## Quelle consultation utiliser
 
-| | Standard RNMC | RNMC premium |
+| | RNMC standard | RNMC premium |
 | --- | --- | --- |
 | Endpoint | `GET /v2/co/policia/rnmc` | `GET /v2/co/policia/rnmc/premium` |
-| Credits | **0.30** | **1.20** |
-| Document types | `CC`, `CE`, `PPT`, `PA` | `CC` only |
-| Expedition date | You send `date` (`DD/MM/YYYY`) | Not an input. Verifik resolves it |
-| Result | Pending corrective measures | The same fields |
+| Crédits | **0.30** | **1.20** |
+| Types de documents | `CC`, `CE`, `PPT`, `PA` | `CC` uniquement |
+| Date de délivrance | Vous envoyez `date` (`DD/MM/YYYY`) | Pas un paramètre d'entrée. Verifik la retrouve |
+| Résultat | Mesures correctives en attente | Les mêmes champs |
 
-Use the standard lookup when you already have the expedition date, or when the document is `CE`, `PPT`, or `PA`. Use premium when you only have a `CC` number and want Verifik to resolve the issue date. Premium costs more because that extra resolution is included.
+Utilisez la consultation standard si vous avez déjà la date de délivrance ou si le document est `CE`, `PPT` ou `PA`. Utilisez la version premium si vous n'avez qu'un numéro `CC` et souhaitez que Verifik retrouve la date de délivrance. La version premium coûte plus cher, car cette recherche supplémentaire est incluse.
 
 Référence Markdown en texte brut
 
@@ -54,4 +54,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/policia/rnmc/premium
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

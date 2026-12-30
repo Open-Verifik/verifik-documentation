@@ -1,50 +1,51 @@
 ---
 id: create-an-app-login
-title: Create an App Login
-description: App Logins are created automatically through validation methods
+title: "アプリログインの作成"
+sidebar_label: "アプリログインの作成"
+description: "アプリログインは検証方法を通じて自動的に作成されます"
 slug: /resources/create-an-app-login
 ---
 
-### Overview
+### 概要
 
-You cannot create an instance of an `AppLogin` directly. AppLogins are generated automatically when the user performs validation methods defined in the **Project > ProjectFlow**. The AppLogin is tied to the respective validation method used during the login process.
+`AppLogin` のインスタンスを直接作成することはできません。ユーザーが **Project > ProjectFlow** で定義された検証方法を実行すると、AppLogin が自動的に生成されます。AppLogin は、ログイン時に使用された検証方法に紐づきます。
 
-### Validation Methods
+### 検証方法
 
-AppLogins are created automatically through the following validation methods:
+AppLogin は、次の検証方法を通じて自動的に作成されます。
 
-#### Email Validation
+#### メール検証
 
-The AppLogin will contain an `emailValidation` field that tracks the email-related authentication details.
+AppLogin には、メール認証の詳細を記録する `emailValidation` フィールドが含まれます。
 
-**Steps:**
+**手順:**
 
-1. User receives an OTP (One-Time Password) via email
-2. User enters the OTP on the login page or validates it via the [Validate an Email Validation](/resources/validate-an-email-validation) API
-3. Once verified, an AppLogin object is created with `type: email`
+1. ユーザーがメールで OTP（ワンタイムパスワード）を受け取ります
+2. ユーザーがログインページで OTP を入力するか、[メール検証の確認](/verifik-ja/resources/validate-an-email-validation) API で検証します
+3. 確認が完了すると、`type: email` の AppLogin オブジェクトが作成されます
 
-See: [Email Access Example](/resources/email-access-example)
+See: [Email Access Example](/verifik-ja/resources/email-access-example)
 
-#### Phone Validation
+#### 電話番号検証
 
-The AppLogin will contain a `phoneValidation` field capturing the phone authentication.
+AppLogin には、電話認証を記録する `phoneValidation` フィールドが含まれます。
 
-**Steps:**
+**手順:**
 
-1. User receives an OTP via SMS
-2. User inputs the OTP to log in or validates it via the [Validate a Phone Validation](/resources/validate-a-phone-validation) API
-3. Once the OTP is validated, an AppLogin object is created with `type: phone`
+1. ユーザーが SMS で OTP を受け取ります
+2. ユーザーが OTP を入力してログインするか、[電話検証の確認](/verifik-ja/resources/validate-a-phone-validation) API で検証します
+3. OTP が検証されると、`type: phone` の AppLogin オブジェクトが作成されます
 
-#### Biometric Validation
+#### 生体認証
 
-The AppLogin will include a `biometricValidation` field recording the biometric authentication event.
+AppLogin には、生体認証イベントを記録する `biometricValidation` フィールドが含まれます。
 
-**Steps:**
+**手順:**
 
-1. User provides biometric data (e.g., facial recognition, fingerprint)
-2. The biometric data is validated using liveness detection in the web app or via the [Validate an App Login Biometric Validation](/resources/validate-an-app-login-biometric-validation) API
-3. Upon successful validation, an AppLogin object is generated with `type: faceLiveness`
+1. ユーザーが生体データを提供（例: 顔認識、指紋）
+2. 生体データは、ウェブアプリのライブネス検知、または[アプリログインの生体認証を確認](/verifik-ja/resources/validate-an-app-login-biometric-validation)する API で検証されます
+3. 検証に成功すると、`type: faceLiveness` の AppLogin オブジェクトが生成されます
 
-### Notes
+### 注意事項
 
-Since AppLogins are automatically created during the interaction process with the **ProjectFlow**'s login methods (email, phone, or biometrics), you do not need to manually create them. Instead, focus on ensuring the correct validation methods are implemented in the login flow.
+AppLogin は **ProjectFlow** のログイン方法（メール、電話、生体認証）とのやり取りの中で自動的に作成されるため、手動で作成する必要はありません。代わりに、ログインフローに適切な検証方法が実装されていることを確認してください。

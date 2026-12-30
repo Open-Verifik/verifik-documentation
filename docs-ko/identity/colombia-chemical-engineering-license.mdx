@@ -156,10 +156,10 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 | 시나리오 | 파라미터 | 결과 |
 | :--- | :--- | :--- |
 | 원천에 기록 있음 | `documentNumber: "79876543"` | 면허와 제재 필드가 있는 200. |
-| 필수 값 누락 | `fullName: "LUIS GOMEZ"` only | 이름만으로는 받지 않아 409. |
+| 필수 값 누락 | `fullName: "LUIS GOMEZ"`만 | 이름만으로는 받지 않아 409. |
 | 알 수 없는 값 | `documentNumber: "000000000"` | CPIQ에 행이 없으면 404 NotFound. |
 
-401 when the bearer token is missing or rejected.
+Bearer 토큰이 없거나 거부되면 401을 반환합니다.
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
@@ -170,6 +170,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/co/cpiq
 ```
 
-- Query params: `documentNumber`, `licenseNumber`
+- 쿼리 매개변수: `documentNumber`, `licenseNumber`
 
 </details>

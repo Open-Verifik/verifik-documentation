@@ -168,4 +168,4 @@ Smart-Agent 代理（https://ai.verifik.co）暴露了完全相同的 /v2/... �
 POST https://api.verifik.co/v2/smart-report-templates/introspect
 ```
 
-- Body params: `sampleData`
+- 请求体参数：`sampleData`

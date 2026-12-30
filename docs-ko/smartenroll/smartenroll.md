@@ -1,7 +1,7 @@
 ---
 id: smartenroll
-title: SmartEnroll
-description: A no-code solution designed to provide secure and seamless user onboarding
+title: "SmartEnroll"
+description: "안전하고 매끄러운 사용자 온보딩을 위한 노코드 솔루션"
 slug: /smartenroll
 ---
 
@@ -9,13 +9,25 @@ import { Mail, Phone, ScanFace, FileText, Database, Palette } from 'lucide-react
 
 # SmartEnroll
 
-**SmartEnroll** is a no-code solution designed to provide secure and seamless user onboarding. This platform enables businesses to offer various onboarding checks, including email, phone, and biometric verification, document validations, AML checks, tampering checks and more. All those features are integrated into our project ensuring a user-friendly and secure experience. With SmartEnroll, companies can easily integrate these KYC solutions without the need for complex coding or infrastructure development.
+**SmartEnroll**은 안전하고 매끄러운 사용자 온보딩을 위한 노코드 솔루션입니다. 복잡한 맞춤 UI 개발 없이 이메일, 전화번호, 생체 인증, 문서 검증, AML 스크리닝, 문서 변조 확인 등을 브랜드가 적용된 하나의 플로우로 결합할 수 있습니다.
 
-## Overview
+:::tip 호스팅과 자체 호스팅 비교
+이 가이드에서는 [Smart-Agent](https://ai.verifik.co/smart-enroll/projects)에서 **호스팅 SmartEnroll 플로우**를 설정합니다. 백엔드를 완전히 제어하거나 맞춤 프런트엔드 UI가 필요하면 [SmartEnroll API 컴패니언](/verifik-ko/smartenroll/smartenroll-api-companion)과 [SmartEnroll 셀프 호스팅](/verifik-ko/smart-enroll-self-hosted)을 참조하세요.
+:::
 
-SmartEnroll provides a comprehensive KYC (Know Your Customer) solution that streamlines the user onboarding process while maintaining the highest security standards. The platform offers a complete suite of verification tools that can be customized to meet your specific business requirements.
+## 개요
 
-## Key Features
+SmartEnroll은 최고 수준의 보안 표준을 유지하면서 사용자 온보딩을 간소화하는 종합 KYC(Know Your Customer) 솔루션입니다. 2단계의 **문서 라이브니스**와 통합된 **HumanID(HumanAuthn)** 영지식 생체 자격 증명을 포함한 전체 검증 도구를 제공하며, 대시보드, REST API 또는 [Verifik MCP](/verifik-ko/ai/mcp)로 사용자 지정할 수 있습니다.
+
+:::info HumanID(HumanAuthn)가 이제 SmartEnroll에 통합되었습니다
+**HumanAuthn**이 이제 SmartEnroll ProjectFlows에 직접 내장되었습니다(`projectFlow.humanAuthn`, `projectFlow.liveness.kycType`, `projectFlow.storage.provider: "ipfs" | "cloud" | "none"`). 활성화하면 SmartEnroll 플로우 완료 시 개인정보를 보호하는 **HumanID** 자격 증명이 자동 발급되며(`AppRegistration.zelfKey`에 연결되고 `onboarding_app_registration_completed`로 전송), 별도의 제품 플로우가 필요하지 않습니다.
+:::
+
+:::tip 2단계 자동 문서 라이브니스
+`projectFlow.documents.documentLiveness`를 활성화하면 문서 촬영 중 4개 파이프라인의 제시 공격 감지(화면 재촬영, 인쇄 사본, 사진 교체, 디지털 조작)가 자동 실행됩니다. 실패하면 HTTP `409 document_liveness_failed`를 반환하기 전에 `onboarding_document_liveness_failed`를 전송하고, 통과하면 `documentLiveness` 분석 요약을 `DocumentValidation` 기록에 연결합니다.
+:::
+
+## 주요 기능
 
 <div className="row">
   <div className="col col--4">
@@ -57,7 +69,7 @@ SmartEnroll provides a comprehensive KYC (Know Your Customer) solution that stre
         <h3><FileText size={20} style={{display: 'inline', marginRight: '8px'}} />Document Scanning &amp; Liveness</h3>
       </div>
       <div className="card__body">
-        <p>Scan government-issued documents and detect screen replays, printed copies, portrait swaps, and digital edits with <a href="/resources/document-liveness">Document Liveness</a>.</p>
+        <p>Scan government-issued documents and detect screen replays, printed copies, portrait swaps, and digital edits with <a href="/verifik-ko/resources/document-liveness">Document Liveness</a>.</p>
       </div>
     </div>
   </div>
@@ -85,276 +97,277 @@ SmartEnroll provides a comprehensive KYC (Know Your Customer) solution that stre
 
 ---
 
-## Setup Guide
+## 설정 가이드
 
-Follow these 7 steps to configure your SmartEnroll project:
+다음 7단계에 따라 SmartEnroll 프로젝트를 설정하세요:
 
-### 1. Basic Configuration
+### 1. 기본 구성
 
-<img src="/img/smartenroll/smart-enroll-basic-setup.png" alt="Basic Configuration" />
+<img src="/img/smartenroll/smart-enroll-basic-setup.png" alt="기본 구성" />
 
-#### Project Information
+#### 프로젝트 정보
 
-This section is where the core project settings are configured. Each field serves a specific purpose:
+이 섹션에서 프로젝트의 핵심 설정을 구성합니다. 각 필드에는 고유한 용도가 있습니다:
 
--   **Project Name**: This is a required field where the user enters the name of their project. It will be used across all references to the project within the Verifik ecosystem.
--   **Allowed Countries**: This is where users specify which countries their KYC process will be applicable to. You can select specific countries or choose **All** (World) to allow enrollment from every country. This allow-list is separate from document acceptance (configured in the Documents step).
--   **Email**: The email address associated with the project. This is the contact point for all correspondence related to this project.
--   **Privacy Policy (URL)**: A mandatory field where users provide a link to their Privacy Policy document. This ensures compliance with local and international data protection laws.
--   **Terms and Conditions (URL)**: A field where the user provides a URL to their Terms and Conditions, which will be shown to the end users during the KYC process.
+-   **프로젝트 이름**: 필수 필드입니다. Verifik 생태계 전반에서 프로젝트를 가리킬 때 사용됩니다.
+-   **허용 국가**: KYC 과정이 적용될 국가를 지정합니다. 특정 국가를 선택하거나 모든 국가의 등록을 허용하려면 **All**(전 세계)을 선택하세요. 이 목록은 문서 허용(문서 단계에서 설정)과 별개입니다.
+-   **이메일**: 프로젝트와 연결된 이메일 주소로, 프로젝트 관련 모든 연락의 창구입니다.
+-   **개인정보 처리방침 (URL)**: 개인정보 처리방침 문서 링크를 제공하는 필수 필드로, 국내외 데이터 보호법 준수를 보장합니다.
+-   **이용 약관 (URL)**: KYC 과정에서 최종 사용자에게 표시될 이용 약관의 URL을 입력하는 필드입니다.
 
-#### Data Protection Officer (DPO) Contact Information:
+#### 데이터 보호 책임자(DPO) 연락처 정보:
 
--   **Owner's Name**: The legal representative of the project or the designated Data Protection Officer's name.
--   **Email**: The email address of the person responsible for data protection and compliance.
--   **Address**: The primary address (optional).
--   **Country, City, Postal Code**: Location details for the Data Protection Officer, which might be required for regulatory purposes.
+-   **책임자 이름**: 프로젝트의 법정 대리인 또는 지정된 데이터 보호 책임자의 이름.
+-   **이메일**: 데이터 보호 및 컴플라이언스 담당자의 이메일 주소.
+-   **주소**: 기본 주소 (선택 사항).
+-   **국가, 도시, 우편번호**: 규제 목적으로 필요할 수 있는 데이터 보호 책임자의 위치 정보.
 
-:::tip Key Note
-This setup phase ensures all legal and basic configurations are aligned before the project can proceed to the next step.
+:::tip 핵심 참고 사항
+이 설정 단계에서는 다음 단계로 넘어가기 전에 모든 법적 사항과 기본 설정이 갖춰졌는지 확인합니다.
 :::
 
 ---
 
-### 2. Signup Form
+### 2. 가입 양식
 
-<img src="/img/smartenroll/smart-enroll-signup.png" alt="Signup Form Configuration" />
+<img src="/img/smartenroll/smart-enroll-signup.png" alt="가입 양식 구성" />
 
-In this step, users configure the fields they want to collect from end-users during the signup process.
+이 단계에서는 가입 과정에서 최종 사용자에게 수집할 필드를 설정합니다.
 
--   **Full Name**: The system allows for flexibility in how names are captured. Users can choose between:
-    -   First and last names together (a single input field).
-    -   First and last names separated (two distinct input fields for each part of the name).
--   **Email**: You can opt to validate the email address by toggling between "Validate" or "Don't validate."
--   **Phone**: Users can decide if phone verification will be done via:
+-   **전체 이름**: 이름 수집 방식을 유연하게 선택할 수 있습니다:
+    -   이름과 성을 함께 입력 (하나의 입력 필드).
+    -   이름과 성을 분리 (각각 별도의 입력 필드).
+-   **이메일**: "Validate" 또는 "Don't validate"를 선택하여 이메일 주소 검증 여부를 정할 수 있습니다.
+-   **전화번호**: 전화번호 확인 방법을 선택합니다:
     -   WhatsApp
     -   SMS
-    -   Both (WhatsApp and SMS)
-    -   Don't validate (skip phone number validation).
--   **Show Terms and Conditions**: A toggle to display Terms and Conditions to the end-users during the signup process.
--   **Show Privacy Policies**: Similar to the Terms and Conditions, this toggle will show privacy policies at the signup stage.
--   **Role and Company**: The platform allows users to ask for additional optional fields like Role and Company information. These fields are toggled on or off based on the business's needs.
+    -   둘 다 (WhatsApp 및 SMS)
+    -   검증 안 함 (전화번호 확인 생략).
+-   **이용 약관 표시**: 가입 과정에서 최종 사용자에게 이용 약관을 표시하는 설정.
+-   **개인정보 처리방침 표시**: 이용 약관과 마찬가지로 가입 단계에서 개인정보 처리방침을 표시합니다.
+-   **역할 및 회사**: 역할과 회사 정보 같은 추가 선택 필드를 요청할 수 있으며, 비즈니스 요구에 따라 켜거나 끕니다.
 
-:::tip Key Note
-This step provides flexibility in data collection while ensuring necessary legal agreements (Terms & Privacy Policies) are presented to the user.
+:::tip 핵심 참고 사항
+이 단계는 데이터 수집에 유연성을 제공하면서 필요한 법적 동의(약관 및 개인정보 처리방침)가 사용자에게 표시되도록 합니다.
 :::
 
 ---
 
-### 3. Document Scanning
+### 3. 문서 스캔
 
-<img src="/img/smartenroll/smart-enroll-documents.png" alt="Document Scanning Configuration" />
+<img src="/img/smartenroll/smart-enroll-documents.png" alt="문서 스캔 설정" />
 
-In this step, the user can configure document verification for identity validation.
+이 단계에서는 신원 확인을 위한 문서 검증을 설정합니다.
 
--   **Valid Documents**: The platform supports scanning and verifying various government-issued documents. Users can select which types of documents are acceptable for their KYC process. Options typically include:
-    -   Government Identity Document
-    -   Passport
-    -   Driving License
--   **Set an Attempt Limit**: This allows users to define how many failed document scans are permitted before the process is locked. The range is customizable, from 3 up to 10 attempts. This is critical for controlling potential fraudulent attempts and ensuring efficient resource use.
+-   **유효한 문서**: 플랫폼은 다양한 정부 발급 문서의 스캔과 검증을 지원합니다. KYC에서 허용할 문서 유형을 선택하세요. 일반적인 옵션:
+    -   정부 발급 신분증
+    -   여권
+    -   운전면허증
+-   **시도 제한 설정**: 절차가 잠기기 전까지 허용할 문서 스캔 실패 횟수를 3회에서 10회까지 정할 수 있습니다. 사기 시도를 통제하고 자원을 효율적으로 사용하는 데 중요합니다.
 
-<img src="/img/smartenroll/smart-enroll-documents-verification-methods.png" alt="Document Verification Methods" />
+<img src="/img/smartenroll/smart-enroll-documents-verification-methods.png" alt="문서 검증 방법" />
 
--   **ID Verification Methods**:
-    -   **Option 1**: Upload a digital copy of an ID document.
-    -   **Option 2**: Use the device's camera to scan the physical ID for real-time verification.
--   **Data Base Screening**: Additional checks can be done against government databases. Users can add:
-    -   **ID Verification with Government Sources**: Compares the extracted information with official records to verify the authenticity of the document.
-    -   **Criminal Record Check**: Queries databases to see if the individual has a criminal record.
+-   **신분증 검증 방법**:
+    -   **옵션 1**: 신분증의 디지털 사본 업로드.
+    -   **옵션 2**: 기기 카메라로 실물 신분증을 스캔하여 실시간 검증.
+-   **데이터베이스 심사**: 정부 데이터베이스를 대상으로 추가 확인을 수행할 수 있습니다. 다음을 추가할 수 있습니다:
+    -   **정부 출처로 신분증 검증**: 추출된 정보를 공식 기록과 비교하여 문서의 진위를 확인합니다.
+    -   **범죄 기록 확인**: 데이터베이스를 조회하여 범죄 기록 여부를 확인합니다.
 
-:::tip Key Note
-This step is where the user sets up verification methods to authenticate documents with an additional layer of security via external checks.
+:::tip 핵심 참고 사항
+이 단계에서 외부 확인을 통한 추가 보안과 함께 문서 인증 방법을 설정합니다.
 :::
 
-:::info Allowed countries vs document countries
-**Allowed countries** (Basic setup) control who can enroll. **Document countries** (this step) control which countries and document categories you accept. There is no single toggle that auto-creates document configurations for every country—add one country block at a time and enable only categories that have catalog templates.
+:::info 허용 국가와 문서 국가의 차이
+**허용 국가**(Basic setup)는 누가 등록할 수 있는지 제어합니다. **문서 국가**(이 단계)는 어떤 국가와 문서 카테고리를 허용할지 제어합니다. 모든 국가의 문서 설정을 자동으로 만드는 단일 스위치는 없으므로 국가 블록을 하나씩 추가하고 카탈로그 템플릿이 있는 카테고리만 활성화하세요.
 :::
 
-:::warning Empty catalog is per category
-“No documents found for this country in the catalog” applies to a **specific category** (Government ID, License, or Passport), not necessarily the whole country. For example, the **United States** may show no Government ID templates while many **state driver licenses** are available under **License**. Leave empty categories inactive; enable License (or Passport) when those templates appear. If a country row is incomplete or the country dropdown is blank, the setup form will block save until you pick a country and keep at least one valid active category.
-:::
-
----
-
-### 4. Biometric Registration
-
-<img src="/img/smartenroll/smart-enroll-liveness.png" alt="Biometric Registration Configuration" />
-
-**Biometric Registration:** This is the biometric verification part of the flow, where a user's face is checked to confirm their presence during the onboarding process.
-
--   **Set an Attempt Limit**: Specifies how many times a user can fail liveness detection before being blocked from continuing. The allowed attempts can be customized from 3 to 10.
--   **Liveness Score:** Customize the threshold for liveness detection. This score determines how stringent the system is in verifying that the biometric input is from a live person, not a static image or video. The default recommendation is 50%, which ensures the liveness check works optimally on most devices.
--   **Compare Score:** This score sets the accuracy of comparing (1:1) the face of the end user to the document provided. A higher score means more security, stricter matching criteria, and demands a higher resemblance to the user in order to gain access. The hosted default / recommended value is **85% (`0.85`)**. Hosted SmartEnroll allows **`0.65`–`0.95`**. The direct face-recognition API accepts **`0.67`–`0.95`**. Printed ID portraits are often faded, scratched, or low-resolution — some Colombian cédulas are especially poor, and the same document-quality problem can appear in other countries. Live selfie vs printed photo scores lower than live-vs-live. Lowering toward **65% (`0.65`)** reduces false rejects of genuine users with bad document photos; it also raises false-accept risk. Keep `0.85` unless you see real users failing.
-
-:::warning Security Notice
-Higher scores provide better security but may increase false rejection rates. Test with your user base to find the optimal balance. Server-side `cropFace` is not supported on face-recognition compare APIs—send face-focused images or crop client-side.
-:::
-
-For reading scores programmatically after enrollment (populates, webhooks, thresholds), see the [SmartEnroll API Companion](/smartenroll/api-companion).
-
----
-
-### 5. Connect Database
-
-This step is critical for integrating your KYC process with external databases or using CSV files for lists, such as blacklists. This step offers flexibility based on the size, type, and frequency of updates to your data.
-
-#### Blacklist Management: Uploading a CSV or Connecting via API
-
-##### 1. Upload a Blacklist (CSV)
-
-<img src="/img/smartenroll/csv-blacklist.png" alt="CSV Blacklist Upload" />
-
--   **When to Use a CSV**:
-
-    -   **Static or Small Lists**: CSV files are ideal when you have a fixed, smaller blacklist that doesn't change frequently. This can include cases where your blacklist is composed of a few hundred entries, such as known fraudulent individuals, or blocked entities, whose data will not change over time.
-    -   **No Database or Simple System**: If your organization does not maintain a dynamic database or prefers not to deal with the complexity of database integration, a CSV upload provides an easy-to-use alternative. This is especially useful for small businesses or those with limited technical resources.
-    -   **Offline Maintenance**: In environments where internet access may be limited, or for businesses that manually track their lists (e.g., using Excel or other offline tools), uploading a CSV allows for periodic updates without the need for a connected, always-online solution.
-
--   **How it Works**:
-
-    -   Users can upload a CSV file containing up to **500 entries per load**. These entries represent the individuals or entities you want to block from accessing your system.
-    -   Once uploaded, the platform uses this blacklist to **restrict access** to anyone on the list, preventing them from completing the KYC process.
-
--   **Key Benefits**:
-    -   **Simplicity**: No need for API setup or a constantly updated database. Users can manage and upload CSVs as needed.
-    -   **Low Maintenance**: Suitable for organizations that do not expect frequent changes or updates to their blacklists.
-    -   **Cost-Effective**: No need for investing in additional infrastructure or services to manage databases dynamically.
-
-##### 2. Connect with API: Dynamic Blacklist Management
-
-<img src="/img/smartenroll/api-blacklist.png" alt="API Blacklist Connection" />
-
--   **When to Use an API**:
-
-    -   **Dynamic and Frequently Updated Lists**: APIs are ideal for larger, dynamic blacklists that are constantly changing or need real-time updates. This could be the case for organizations that deal with a large volume of customer data or want to automatically sync with third-party systems to ensure their blacklist is always up to date.
-    -   **Centralized Database**: For businesses that already maintain a centralized database or wish to connect their systems for real-time validation, API integration ensures that blacklist data is pulled and applied in real-time during the KYC process.
-    -   **Multiple Sources**: If the blacklist needs to be compiled from multiple external sources or databases, an API allows you to integrate those systems seamlessly.
-
--   **How it Works**:
-
-    -   Users provide an **API endpoint** that the system will use to dynamically pull blacklist data.
-    -   This ensures that every time a user attempts to sign up or complete the KYC process, the system queries the API to check whether that individual is on the blacklist.
-    -   The API connection ensures that any changes made to your blacklist (additions or removals) are immediately reflected in the KYC process without requiring manual intervention.
-
--   **Key Benefits**:
-    -   **Real-Time Updates**: API connections ensure that your blacklist is always up to date, reflecting any changes or new entries as soon as they happen.
-    -   **Efficiency**: For businesses that need to manage large-scale or frequently changing blacklists, APIs streamline the process, reducing manual work and potential errors.
-    -   **Scalability**: As your business grows, the API connection can scale to accommodate larger datasets and integrate with other systems, making it ideal for more complex environments.
-
-#### Integrations
-
-<img src="/img/smartenroll/smart-enroll-integrations.png" alt="Project Connections Configuration" />
-
-**Webhook Integration:**
-
--   Users can also configure a **Webhook** to receive notifications every time a new entry is added, or someone attempts to access the system who is on the blacklist. This enhances the system's capability for real-time alerts and monitoring.
-
-**Redirection URL:**
-
--   After completing the KYC process, users will be redirected to a specific URL that you configure. This URL can be customized based on your flow (e.g., redirection to a dashboard, further actions, or simply a thank-you page).
-
----
-
-### 6. Customize the Style
-
-<img src="/img/smartenroll/smart-enroll-user-interface.png" alt="Style Customization" />
-
-This section enables full customization of the KYC flow's visual elements:
-
--   **Logo**: Users can upload their company logo, which will be displayed throughout the KYC process.
--   **Image**: Users can upload additional images to accompany the KYC flow for a more personalized experience.
--   **Colors**: The interface allows users to select a color scheme to match their brand identity. Customizations include:
-    -   Title Color
-    -   Text Color
-    -   Button Color
-    -   Background Color
-    -   Right Background Color (for specific UI components).
-
-:::tip Key Note
-Customization ensures that the Verifik Client App seamlessly aligns with the user's branding guidelines.
+:::warning 빈 카탈로그는 카테고리별로 적용됩니다
+“"No documents found for this country in the catalog"는 국가 전체가 아니라 **특정 카테고리**(Government ID, License 또는 Passport)에 적용됩니다. 예를 들어 **미국**은 Government ID 템플릿이 없어도 **License**에 여러 **주 운전면허증**이 있을 수 있습니다. 빈 카테고리는 비활성으로 두고 템플릿이 있으면 License(또는 Passport)를 활성화하세요. 국가 행이 불완전하거나 국가가 선택되지 않으면, 국가를 선택하고 유효한 활성 카테고리를 하나 이상 유지할 때까지 저장이 차단됩니다.
 :::
 
 ---
 
-### 7. Invite Your Staff
+### 4. 생체 등록
 
-<img src="/img/smartenroll/smart-enroll-invite-members.png" alt="Staff Invitation" />
+<img src="/img/smartenroll/smart-enroll-liveness.png" alt="생체 등록 구성" />
 
--   **Project Members**: Users can manage their team by inviting team members to collaborate on the project. Each member can be assigned a specific role, such as "editor," allowing them certain permissions within the project.
--   **Invite Members**: This field enables users to search and invite new members from their workspace to join the project.
+**생체 등록:** 온보딩 과정에서 사용자가 실제로 있는지 얼굴로 확인하는 생체 인증 단계입니다.
 
-:::tip Key Note
-This feature provides team collaboration and role management to enhance project efficiency.
+-   **시도 제한 설정**: 차단되기 전까지 라이브니스 감지에 실패할 수 있는 횟수를 3회에서 10회까지 지정합니다.
+-   **라이브니스 점수:** 라이브니스 감지 임계값을 조정합니다. 이 점수는 입력된 생체 정보가 정지 이미지나 동영상이 아닌 실제 사람의 것인지 얼마나 엄격하게 확인할지 결정합니다. 기본 권장값은 50%이며 대부분의 기기에서 최적으로 작동합니다.
+-   **비교 점수:** 최종 사용자의 얼굴과 제공된 문서를 비교(1:1)하는 정확도를 설정합니다. 점수가 높을수록 보안이 강화되고 일치 기준이 엄격해집니다. 호스팅 기본값이자 권장값은 **85%(`0.85`)** 입니다. 호스팅 SmartEnroll은 **`0.65`~`0.95`**, 직접 호출하는 얼굴 인식 API는 **`0.67`~`0.95`** 를 허용합니다. 인쇄된 신분증 사진은 바래거나 긁히거나 해상도가 낮은 경우가 많으며, 일부 콜롬비아 cédula는 특히 상태가 나쁘고 다른 국가에서도 같은 문제가 나타날 수 있습니다. 실시간 셀피와 인쇄 사진의 비교는 실시간 이미지끼리의 비교보다 점수가 낮습니다. **65%(`0.65`)** 쪽으로 낮추면 문서 사진 상태가 나쁜 실제 사용자의 잘못된 거부가 줄지만 오수락 위험이 커집니다. 실제 사용자가 실패하는 경우가 아니라면 `0.85`를 유지하세요.
+
+:::warning 보안 안내
+점수가 높을수록 보안이 강화되지만 잘못된 거부가 늘 수 있습니다. 사용자층으로 테스트하여 최적의 균형을 찾으세요. 얼굴 비교 API에서는 서버 측 `cropFace`가 지원되지 않으므로 얼굴 중심 이미지를 보내거나 클라이언트에서 자르세요.
+:::
+
+등록 후 프로그래밍 방식으로 점수를 읽는 방법(populate, 웹훅, 임계값)은 [SmartEnroll API 컴패니언](/verifik-ko/smartenroll/smartenroll-api-companion)을 참조하세요.
+
+---
+
+### 5. 데이터베이스 연결
+
+이 단계는 KYC 과정을 외부 데이터베이스와 연동하거나 블랙리스트 같은 목록에 CSV 파일을 사용하는 데 중요합니다. 데이터의 크기, 유형, 업데이트 빈도에 따라 유연하게 선택할 수 있습니다.
+
+#### 블랙리스트 관리: CSV 업로드 또는 API 연결
+
+##### 1. 블랙리스트 업로드 (CSV)
+
+<img src="/img/smartenroll/csv-blacklist.png" alt="CSV 블랙리스트 업로드" />
+
+-   **CSV 사용 시점**:
+
+    -   **고정되거나 작은 목록**: 자주 바뀌지 않는 작은 블랙리스트에 적합합니다. 예를 들어 알려진 사기범이나 차단된 단체 등 시간이 지나도 데이터가 바뀌지 않는 수백 건 정도의 목록입니다.
+    -   **데이터베이스가 없거나 단순한 시스템**: 동적 데이터베이스가 없거나 복잡한 연동을 원하지 않는 경우 CSV 업로드가 쉬운 대안입니다. 소규모 기업이나 기술 자원이 제한된 조직에 특히 유용합니다.
+    -   **오프라인 관리**: 인터넷 접속이 제한되거나 Excel 등 오프라인 도구로 목록을 직접 관리하는 경우, 상시 연결 없이 CSV 업로드로 주기적으로 업데이트할 수 있습니다.
+
+-   **작동 방식**:
+
+    -   **한 번에 최대 500개 항목**이 포함된 CSV 파일을 업로드할 수 있습니다. 이 항목은 시스템 접근을 차단할 개인이나 단체를 나타냅니다.
+    -   업로드하면 플랫폼이 이 블랙리스트로 목록에 있는 모든 사람의 **접근을 제한**하여 KYC 완료를 막습니다.
+
+-   **주요 이점**:
+    -   **간편함**: API 설정이나 계속 업데이트되는 데이터베이스가 필요 없습니다. 필요할 때 CSV를 관리하고 업로드하세요.
+    -   **적은 유지 관리**: 블랙리스트 변경이 잦지 않은 조직에 적합합니다.
+    -   **비용 효율**: 데이터베이스를 동적으로 관리하기 위한 추가 인프라나 서비스에 투자할 필요가 없습니다.
+
+##### 2. API 연결: 동적 블랙리스트 관리
+
+<img src="/img/smartenroll/api-blacklist.png" alt="API 블랙리스트 연결" />
+
+-   **API 사용 시점**:
+
+    -   **자주 업데이트되는 동적 목록**: 끊임없이 바뀌거나 실시간 업데이트가 필요한 대규모 블랙리스트에 적합합니다. 대량의 고객 데이터를 다루거나 타사 시스템과 자동 동기화하여 항상 최신 상태를 유지하려는 조직이 해당됩니다.
+    -   **중앙 집중식 데이터베이스**: 이미 중앙 데이터베이스가 있거나 실시간 검증을 위해 시스템을 연결하려는 경우, API 연동으로 KYC 과정에서 블랙리스트 데이터를 실시간으로 가져와 적용합니다.
+    -   **여러 출처**: 여러 외부 출처나 데이터베이스에서 블랙리스트를 모아야 하는 경우 API로 매끄럽게 연동할 수 있습니다.
+
+-   **작동 방식**:
+
+    -   시스템이 블랙리스트 데이터를 동적으로 가져오는 데 사용할 **API 엔드포인트**를 제공합니다.
+    -   사용자가 가입하거나 KYC를 완료하려 할 때마다 시스템이 API를 조회하여 블랙리스트에 있는지 확인합니다.
+    -   API 연결로 블랙리스트의 변경 사항(추가 또는 삭제)이 수동 개입 없이 KYC 과정에 즉시 반영됩니다.
+
+-   **주요 이점**:
+    -   **실시간 업데이트**: 변경이나 새 항목이 발생하는 즉시 반영되어 블랙리스트가 항상 최신 상태로 유지됩니다.
+    -   **효율성**: 대규모이거나 자주 바뀌는 블랙리스트를 관리할 때 수작업과 오류 가능성을 줄여 줍니다.
+    -   **확장성**: 비즈니스가 성장함에 따라 더 큰 데이터를 수용하고 다른 시스템과 연동할 수 있어 복잡한 환경에 적합합니다.
+
+#### 연동
+
+<img src="/img/smartenroll/smart-enroll-integrations.png" alt="프로젝트 연결 구성" />
+
+**웹훅 연동:**
+
+-   새 항목이 추가되거나 블랙리스트에 있는 사람이 시스템 접근을 시도할 때마다 알림을 받도록 **웹훅**을 설정할 수도 있습니다. 실시간 알림과 모니터링 기능이 강화됩니다.
+
+**리디렉션 URL:**
+
+-   KYC 과정을 완료하면 사용자는 설정한 특정 URL로 이동합니다. 플로우에 맞게 대시보드, 추가 작업, 감사 페이지 등으로 지정할 수 있습니다.
+
+---
+
+### 6. 스타일 사용자 지정
+
+<img src="/img/smartenroll/smart-enroll-user-interface.png" alt="스타일 맞춤 설정" />
+
+이 섹션에서 KYC 플로우의 시각적 요소를 완전히 사용자 지정할 수 있습니다:
+
+-   **로고**: KYC 과정 전체에 표시될 회사 로고를 업로드할 수 있습니다.
+-   **이미지**: 더 개인화된 경험을 위해 KYC 플로우에 추가 이미지를 업로드할 수 있습니다.
+-   **색상**: 브랜드 아이덴티티에 맞는 색 구성을 선택할 수 있습니다. 사용자 지정 항목:
+    -   제목 색상
+    -   텍스트 색상
+    -   버튼 색상
+    -   배경색
+    -   오른쪽 배경색 (특정 UI 구성 요소용).
+-   **검증 화면 디자인**: 페이지 디자인을 선택하세요. 최신 디자인은 **Pass**이며 버튼 색상에서 나머지 색상을 자동으로 정합니다. [화면 보기](/verifik-ko/smartenroll/new-screens).
+
+:::tip 핵심 참고 사항
+사용자 지정을 통해 Verifik 클라이언트 앱을 브랜드 가이드라인에 자연스럽게 맞출 수 있습니다.
 :::
 
 ---
 
-## Language and emails
+### 7. 직원 초대
 
-### Enrollee UI language
+<img src="/img/smartenroll/smart-enroll-invite-members.png" alt="직원 초대" />
 
-In **Basic setup**, set **Default language** on the project (for example Spanish). New enrollees who have not chosen a language yet open SmartEnroll / SmartAccess in that locale. Users can still switch anytime with the **language selector**; the choice is stored in the browser.
+-   **프로젝트 멤버**: 팀원을 초대하여 프로젝트에서 협업할 수 있습니다. 각 멤버에게 "editor" 같은 역할을 지정하여 프로젝트 내 권한을 부여합니다.
+-   **멤버 초대**: 워크스페이스에서 새 멤버를 검색하고 프로젝트에 초대할 수 있습니다.
+
+:::tip 핵심 참고 사항
+이 기능은 팀 협업과 역할 관리로 프로젝트 효율을 높입니다.
+:::
+
+---
+
+## 언어와 이메일
+
+### 등록자 화면 언어
+
+**Basic setup**에서 프로젝트의 **Default language**(예: 스페인어)를 설정하세요. 아직 언어를 선택하지 않은 신규 등록자에게는 SmartEnroll / SmartAccess가 해당 언어로 열립니다. 사용자는 언제든지 **언어 선택기**로 바꿀 수 있으며 선택은 브라우저에 저장됩니다.
 
 Priority: saved browser preference → project default language → browser locale → English.
 
-### OTP / Verifik email language
+### OTP / Verifik 이메일 언어
 
-Selecting **Español** (or another language) in the email template editor lets you **customize copy for that locale**. It does **not** by itself force all emails to Spanish.
+이메일 템플릿 편집기에서 **Español**(또는 다른 언어)을 선택하면 **해당 언어의 문구를 사용자 지정**할 수 있습니다. 그 자체로 모든 이메일이 스페인어로 전송되지는 **않습니다**.
 
-Live OTP emails use:
+실제 OTP 이메일은 다음을 사용합니다:
 
-1. The `language` from the enrollee session / API request (SDK sends the active UI language), or
-2. The project **Default language** when `language` is omitted, or
-3. `en` as a last resort.
+1. 등록자 세션/API 요청의 `language` (SDK가 활성 UI 언어를 전송), 또는
+2. `language`가 생략된 경우 프로젝트의 **Default language**, 또는
+3. 최후의 수단으로 `en`.
 
-System Spanish defaults exist when the resolved language is `es`; custom Spanish copy under the Español tab is optional. Use **Send Test** on the Español tab to preview—that does not change production send language by itself.
+결정된 언어가 `es`이면 시스템 기본 스페인어 문구가 사용되며, Español 탭의 사용자 지정은 선택 사항입니다. Español 탭의 **Send Test**로 미리 볼 수 있지만, 그 자체로 프로덕션 발송 언어가 바뀌지는 않습니다.
 
-:::note Client account language
-Changing the client account language in the Verifik admin does **not** drive SmartEnroll OTP email language.
+:::note 클라이언트 계정 언어
+Verifik 관리자에서 클라이언트 계정 언어를 변경해도 SmartEnroll OTP 이메일 언어에는 영향을 주지 **않습니다**.
 :::
 
 ---
 
-## Resume an incomplete enrollment
+## 미완료 등록 재개
 
-If a user starts hosted SmartEnroll and leaves before finishing, store the App Registration `_id` and later call `POST /v2/app-registrations/{id}/resend-link`. Redirect them to `data.link`. Do not reuse an expired create token or submit the sign-up form again with the same email — that shows **already registered**.
+사용자가 호스팅 SmartEnroll을 시작하고 끝내기 전에 떠나면 App Registration `_id`를 저장해 두었다가 `POST /v2/app-registrations/{id}/resend-link`를 호출하고 `data.link`로 이동시키세요. 만료된 생성 토큰을 재사용하거나 같은 이메일로 가입 양식을 다시 제출하지 마세요. **already registered**가 표시됩니다.
 
-Full guide: [Resume an Incomplete Enrollment](/smartenroll/resume). API: [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link).
-
----
-
-## Best Practices
-
-### Security Recommendations
-
-1. **Set Appropriate Attempt Limits**: Configure attempt limits based on your security requirements and user experience needs.
-2. **Use Recommended Scores**: Start with the recommended biometric scores and adjust based on your testing results.
-3. **Regular Blacklist Updates**: Keep your blacklists current to maintain security effectiveness.
-4. **Monitor Webhook Alerts**: Set up proper monitoring for webhook notifications to respond quickly to security events.
-
-### User Experience Tips
-
-1. **Clear Instructions**: Provide clear instructions to users about what documents are acceptable.
-2. **Mobile Optimization**: Ensure your KYC flow works well on mobile devices since many users complete onboarding on their phones.
-3. **Brand Consistency**: Use customization options to maintain your brand identity throughout the process.
-4. **Test Thoroughly**: Test the complete flow with different user scenarios before going live.
-
-### Compliance Considerations
-
-1. **Data Protection**: Ensure your privacy policy and terms are comprehensive and compliant with local regulations.
-2. **Documentation**: Keep records of your KYC process configuration for audit purposes.
-3. **Regular Reviews**: Periodically review and update your KYC process to maintain compliance.
+전체 가이드: [미완료 등록 재개](/verifik-ko/smartenroll/resume). API: [App Registration 링크 재전송](/verifik-ko/resources/app-registrations/resend-an-app-registration-link).
 
 ---
 
-## Support
+## 모범 사례
 
-For technical support and implementation assistance, contact our support team or visit our developer portal.
+### 보안 권장 사항
 
-:::tip Pro Tip
-Start with the basic configuration and gradually add more verification steps as you become familiar with the platform.
+1. **적절한 시도 제한 설정**: 보안 요건과 사용자 경험에 맞게 시도 제한을 설정하세요.
+2. **권장 점수 사용**: 권장 생체 점수로 시작하고 테스트 결과에 따라 조정하세요.
+3. **정기적인 블랙리스트 업데이트**: 보안 효과를 유지하도록 최신 상태로 관리하세요.
+4. **웹훅 알림 모니터링**: 보안 이벤트에 신속히 대응하도록 웹훅 알림 모니터링을 구축하세요.
+
+### 사용자 경험 팁
+
+1. **명확한 안내**: 허용되는 문서를 사용자에게 명확히 안내하세요.
+2. **모바일 최적화**: 많은 사용자가 휴대폰으로 온보딩을 완료하므로 모바일에서 잘 작동하는지 확인하세요.
+3. **브랜드 일관성**: 사용자 지정 옵션으로 전 과정에서 브랜드 아이덴티티를 유지하세요.
+4. **철저한 테스트**: 게시 전에 다양한 사용자 시나리오로 전체 플로우를 테스트하세요.
+
+### 규정 준수 고려 사항
+
+1. **데이터 보호**: 개인정보 처리방침과 약관이 포괄적이고 현지 규정을 준수하는지 확인하세요.
+2. **문서화**: 감사를 위해 KYC 과정 설정 기록을 보관하세요.
+3. **정기 검토**: 컴플라이언스를 유지하도록 KYC 과정을 주기적으로 검토하고 업데이트하세요.
+
+---
+
+## 지원
+
+기술 지원과 구현 도움이 필요하면 지원팀에 문의하거나 개발자 포털을 방문하세요.
+
+:::tip 유용한 팁
+기본 설정으로 시작하고 플랫폼에 익숙해지면 검증 단계를 점차 추가하세요.
 :::
 
-:::warning Important
-Always test your KYC flow thoroughly in a sandbox environment before deploying to production.
+:::warning 중요
+프로덕션에 배포하기 전에 항상 샌드박스 환경에서 KYC 플로우를 철저히 테스트하세요.
 :::

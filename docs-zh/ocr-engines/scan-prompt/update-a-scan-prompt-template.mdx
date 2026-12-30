@@ -1,8 +1,8 @@
 ---
 id: ocr-engines-scan-prompt-update-a-scan-prompt-template
-title: Update a Scan Prompt Template
-description: Update an existing scan prompt template
-slug: /ocr-engines/scan-prompt/update-a-scan-prompt-template
+title: "更新 Scan Prompt 模板"
+sidebar_label: "更新 Scan Prompt 模板"
+description: "更新现有的 Scan Prompt 模板"
 hide_table_of_contents: true
 keywords:
   - 'v2/ocr/scan-prompt/template/:id'
@@ -21,43 +21,44 @@ keywords:
   - '/scan-prompt/template/:id'
   - 'template/:id'
   - '/template/:id'
+slug: /ocr-engines/scan-prompt/update-a-scan-prompt-template
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Update a Scan Prompt Template
+# 更新 Scan Prompt 模板
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/ocr/scan-prompt/template/{id}"
-	title="Update a Scan Prompt Template"
-	summary="Update an existing scan prompt template. Clients can update their own custom templates; system templates are protected."
+	title="更新 Scan Prompt 模板"
+	summary="更新现有的 Scan Prompt 模板。客户可以更新自己的自定义模板；系统模板受保护。"
 	badges={[
-		{ label: "Client-owned Templates Only", tone: "info" },
-		{ label: "System Templates Protected", tone: "warning" },
+		{ label: "仅限客户拥有的模板", tone: "info" },
+		{ label: "系统模板受保护", tone: "warning" },
 	]}
 	headers={[
-		{ name: "Content-Type", value: "application/json", required: true, description: "Request body encoding." },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+		{ name: "Content-Type", value: "application/json", required: true, description: "请求体编码。" },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "您的 Verifik JWT Bearer 令牌。" },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "template_id_123", description: "The unique ObjectId of the template to update." },
+		{ name: "id", type: "string", required: true, example: "template_id_123", description: "要更新的模板的唯一 ObjectId。" },
 	]}
 	bodyParams={[
-		{ name: "name", type: "string", required: false, example: "Updated CC Template", description: "Template name." },
-		{ name: "description", type: "string", required: false, example: "Updated description", description: "Template description." },
-		{ name: "prompt", type: "string", required: false, description: "The prompt text (minimum `50` characters)." },
-		{ name: "documentTypes", type: "string[]", required: false, description: "Array of document types this template applies to." },
-		{ name: "fields", type: "string[]", required: false, description: "Array of fields to extract." },
-		{ name: "format", type: "string", required: false, example: "json", description: "Output format (e.g. `json`)." },
-		{ name: "requiresBackSide", type: "boolean", required: false, description: "Whether the template requires a back side image." },
-		{ name: "active", type: "boolean", required: false, description: "Whether the template is active." },
+		{ name: "name", type: "string", required: false, example: "Updated CC Template", description: "模板名称。" },
+		{ name: "description", type: "string", required: false, example: "Updated description", description: "模板说明。" },
+		{ name: "prompt", type: "string", required: false, description: "提示词文本（至少 `50` 个字符）。" },
+		{ name: "documentTypes", type: "string[]", required: false, description: "此模板适用的证件类型数组。" },
+		{ name: "fields", type: "string[]", required: false, description: "要提取的字段数组。" },
+		{ name: "format", type: "string", required: false, example: "json", description: "输出格式（例如 `json`）。" },
+		{ name: "requiresBackSide", type: "boolean", required: false, description: "该模板是否需要背面图像。" },
+		{ name: "active", type: "boolean", required: false, description: "该模板是否处于启用状态。" },
 	]}
 	sampleParams={{ id: "template_id_123" }}
 	sampleBody={{
 		name: "Updated CC Template",
-		description: "Updated description",
+		description: "更新后的说明",
 		prompt: "From the provided image, extract the following fields: {{fields}} in {{format}} format.",
 		documentTypes: ["CC"],
 		fields: ["firstName", "lastName", "documentNumber"],
@@ -70,7 +71,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Updated Scan Prompt template.",
+			description: "更新后的 Scan Prompt 模板。",
 			body: {
 				data: {
 					_id: "template_id_123",
@@ -93,36 +94,36 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 403,
 			id: "403",
 			label: "403 Forbidden",
-			description: "Attempted to modify a system template.",
+			description: "尝试修改系统模板。",
 			body: { code: "FORBIDDEN", message: "Clients cannot update system templates" },
 		},
 		{
 			status: 404,
 			id: "404",
 			label: "404 Not Found",
-			description: "Template ID not found.",
+			description: "未找到模板 ID。",
 			body: { code: "NOT_FOUND", message: "Template not found" },
 		},
 	]}
 />
 
-## Features
+## 功能
 
-- **Template Updates**: Update existing template properties
-- **Access Control**: Clients can only update their own templates
-- **System Template Protection**: Clients cannot update system templates
-- **Flexible Updates**: Update any template property as needed
+- **模板更新**：更新现有模板属性
+- **访问控制**：客户只能更新自己的模板
+- **系统模板保护**：客户端无法更新系统模板
+- **灵活更新**：按需更新任意模板属性
 
 <details>
-<summary>Plaintext Markdown Reference</summary>
+<summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 PUT https://api.verifik.co/v2/ocr/scan-prompt/template/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Body params: `name`, `description`, `prompt`, `documentTypes`, `fields`, `format`, `requiresBackSide`, `active`.
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 路径参数：`id`（必填）。请求体参数：`name`、`description`、`prompt`、`documentTypes`、`fields`、`format`、`requiresBackSide`、`active`。
 
 </details>

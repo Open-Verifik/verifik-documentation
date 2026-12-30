@@ -117,4 +117,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/copnia/matricula
 ```
 
-- Query params: `licenseNumber`
+- Paramètres de requête : `licenseNumber`

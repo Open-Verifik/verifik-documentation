@@ -92,4 +92,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/runt/vehicle-by-vin
 ```
 
-- Query params: `vin`
+- Parâmetros de consulta: `vin`

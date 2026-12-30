@@ -1,13 +1,13 @@
-# EU Consolidated Financial Sanctions (FSF)
+# 欧盟综合金融制裁（FSF）
 
-> Screen individuals and entities against the European Union Consolidated Financial Sanctions Files (FSF) maintained by the EEAS and DG FISMA.
+> 将个人和实体与 EEAS 和 DG FISMA 维护的欧盟综合金融制裁文件（FSF）进行比对。
 > Canonical docs: https://docs.verifik.co/verifik-zh/background-check/international/eu-financial-sanctions/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/eu-financial-sanctions`
 
-Screen individuals and entities against the European Union Consolidated Financial Sanctions Files (FSF) maintained by the EEAS and DG FISMA.
+将个人和实体与 EEAS 和 DG FISMA 维护的欧盟综合金融制裁文件（FSF）进行比对。
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen individuals and entities against the European Union Consolidated Financia
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Full name or company name to search. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | Document number. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., PAS, CC, DNI, NIT). Default: CC. |
+| `fullName` | `string` | Conditional | — | 要搜索的全名或公司名称。未提供证件参数时必填。 Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | 证件号码。未提供 fullName 时必填。 |
+| `documentType` | `string` | No | `CC` | 证件类型（例如 PAS、CC、DNI、NIT）。默认：CC。 |
 
 ### Example Query
 
@@ -93,35 +93,35 @@ Screen individuals and entities against the European Union Consolidated Financia
 }
 ```
 
-The **European Union Consolidated Financial Sanctions Database (FSF)** is the official database maintained by the **European External Action Service (EEAS)** and Directorate-General for Financial Stability, Financial Services and Capital Markets Union (**DG FISMA**).
+**欧盟综合金融制裁数据库（FSF）**是由**欧洲对外行动署（EEAS）**以及金融稳定、金融服务和资本市场联盟总司（**DG FISMA**）维护的官方数据库。
 
-It contains all individuals, groups, and entities subject to EU financial sanctions under Council Regulations, including asset freezes, prohibitions on providing funds or economic resources, and sector-specific restrictions.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Mandatory EU Sanctions Screening:** Comply with European Union asset freezing orders and trade restrictions across financial institutions.
-- **Trade & Export Due Diligence:** Screen trading partners, consignees, and buyers to avoid prohibited transactions with EU-sanctioned actors.
-- **Vendor & Corporate KYC:** Screen beneficial owners and corporate entities against European restrictive measures.
+其中包含依据理事会条例受到欧盟金融制裁的所有个人、团体和实体，制裁措施包括资产冻结、禁止提供资金或经济资源以及针对特定行业的限制。
 
 ---
 
-## Sandbox Probes
+## API 参考
 
-| Subject Query | Endpoint | Expected Result |
+### 使用场景
+
+- **强制性欧盟制裁筛查：** 确保金融机构遵守欧盟的资产冻结令和贸易限制。
+- **贸易与出口尽职调查：** 筛查贸易伙伴、收货人和买方，避免与受欧盟制裁方进行被禁止的交易。
+- **供应商与企业 KYC：** 将受益所有人和企业实体与欧洲限制性措施进行比对。
+
+---
+
+## 沙盒测试
+
+| 查询对象 | 端点 | 预期结果 |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/eu-financial-sanctions` | Sanction record found (`foundInEUFinancialSanctions: true`). |
-| Even Document `10000002` | `/v2/eu-financial-sanctions` | Clean record (`foundInEUFinancialSanctions: false`). |
+| 奇数证件号 `10000001` | `/v2/eu-financial-sanctions` | 找到制裁记录（`foundInEUFinancialSanctions: true`）。 |
+| 偶数证件号 `10000002` | `/v2/eu-financial-sanctions` | 无匹配记录（`foundInEUFinancialSanctions: false`）。 |
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/eu-financial-sanctions
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- 查询参数：`fullName`、`documentNumber`、`documentType`

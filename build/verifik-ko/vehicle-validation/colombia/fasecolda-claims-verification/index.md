@@ -96,4 +96,4 @@ Fasecolda 기록에서 차량의 보험 사고·청구(sinister) 이력을 조�
 GET https://api.verifik.co/v2/co/fasecolda/sinister
 ```
 
-- Query params: `plate`
+- 쿼리 매개변수: `plate`

@@ -183,5 +183,5 @@
 PUT https://api.verifik.co/v2/batch-configurations/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `description`, `country`, `steps`, `inputFormat`, `outputFormat`, `mergeStrategy`, `notification`, `scheduleExpression`, `preferredReportTemplate`, `visitaFlow`, `isActive`, `executor`
+- 路径参数：`id`
+- 请求体参数：`name`、`description`、`country`、`steps`、`inputFormat`、`outputFormat`、`mergeStrategy`、`notification`、`scheduleExpression`、`preferredReportTemplate`、`visitaFlow`、`isActive`、`executor`

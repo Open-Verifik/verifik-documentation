@@ -175,7 +175,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 保存更改不会执行查询，也不会消耗积分。在 Smart-Agent 中，创建后国家会被锁定 — 此 API 仍接受你发送的新 `countries` 数组。
 
-### Notes
+### 备注
 
 - 未发送的字段保持原值。发送 `featureCodes` 会替换整个数组 — 不会对代码做补丁合并。
 - 合并后，Joi 仍要求 `name`。清空名称会以 `ValidationError` 失败。
@@ -193,7 +193,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 PUT https://api.verifik.co/v2/check-lists/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `countries`, `domains`, `featureCodes`, `status`
+- 路径参数：`id`
+- 请求体参数：`name`、`countries`、`domains`、`featureCodes`、`status`
 
 </details>

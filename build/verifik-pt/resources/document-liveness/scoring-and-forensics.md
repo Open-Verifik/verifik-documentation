@@ -1,53 +1,53 @@
-# Scoring, Calibrations & Forensic Analysis
+# Pontuação, calibrações e análise forense
 
-> Deep dive into Document Liveness probabilities, SOFT/REGULAR/HARD thresholds, aggregatedScore, decisionConfidence, and opt-in AI forensicAnalysis reports.
+> Análise detalhada das probabilidades da Vivacidade de documentos, limiares SOFT/REGULAR/HARD, aggregatedScore, decisionConfidence e relatórios forensicAnalysis por IA opcionais.
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/document-liveness/scoring-and-forensics/
 
-Document Liveness separates **calibrated authenticity probability** from **decision thresholds** and **qualitative forensic explanation**, giving your risk team full control over friction versus fraud prevention.
+A Vivacidade de documentos separa a **probabilidade de autenticidade calibrada** dos **limiares de decisão** e da **explicação forense qualitativa**, dando à sua equipe de risco controle total sobre o equilíbrio entre atrito e prevenção de fraudes.
 
 ---
 
-## 1. Probability & score semantics
+## 1. Significado das probabilidades e pontuações
 
-Every enabled pipeline produces a **liveness probability** between `0.0000` and `1.0000`:
+Cada pipeline habilitado produz uma **probabilidade de vivacidade** entre `0.0000` e `1.0000`:
 
-- **`1.0000`** → Strong evidence of a genuine, unaltered physical document for that check.
-- **`0.0000`** → Strong evidence of a presentation attack or tampering for that check.
-- Inside `rawResponse.pipeline_results[]`, each pipeline also reports `fraud_probability`, which is the exact complement (`1 - liveness_probability`).
+- **`1.0000`** → Forte evidência de um documento físico genuíno e inalterado nessa verificação.
+- **`0.0000`** → Forte evidência de ataque de apresentação ou adulteração nessa verificação.
+- Em `rawResponse.pipeline_results[]`, cada pipeline também informa `fraud_probability`, que é o complemento exato (`1 - liveness_probability`).
 
-### How each pipeline passes or fails
+### Como cada pipeline é aprovado ou reprovado
 
-For every enabled pipeline `p`:
+Para cada pipeline habilitado `p`:
 
 ```text
 pipeline_is_live(p) = (liveness_probability(p) >= threshold(calibration(p)))
 ```
 
-### How overall `isLive` and `aggregatedScore` are computed
+### Como `isLive` e `aggregatedScore` gerais são calculados
 
-Document Liveness uses **weakest-link aggregation** across all enabled pipelines:
+A Vivacidade de documentos usa a **agregação pelo elo mais fraco** entre todos os pipelines habilitados:
 
-1. **`aggregatedScore`** is the **minimum** `liveness_probability` among all enabled pipelines (`Math.min(...)`), rounded to 4 decimal places.
-2. **`isLive`** is `true` **if and only if every enabled pipeline passes its own calibration threshold**.
+1. **`aggregatedScore`** é a **menor** `liveness_probability` entre todos os pipelines habilitados (`Math.min(...)`), arredondada para 4 casas decimais.
+2. **`isLive`** é `true` **se, e somente se, todos os pipelines habilitados passarem no próprio limiar de calibração**.
 
-> **INFO: Why weakest-link aggregation?**
-A document that is clearly not a printed copy (`0.97`) and has no digital text edits (`0.95`), but is photographed off an iPhone screen (`0.14`), is still fraudulent. Taking the minimum ensures a single failed attack check can never be averaged away by passing checks.
+> **INFO: Por que agregar pelo elo mais fraco?**
+Um documento que claramente não é uma cópia impressa (`0.97`) e não tem edições digitais de texto (`0.95`), mas foi fotografado na tela de um iPhone (`0.14`), continua sendo fraudulento. Usar o mínimo garante que uma única verificação reprovada nunca seja diluída na média pelas aprovadas.
 
 ---
 
-## 2. Calibration levels (`SOFT`, `REGULAR`, `HARD`)
+## 2. Níveis de calibração (`SOFT`, `REGULAR`, `HARD`)
 
-Each of the four pipelines accepts its own independent calibration parameter (`screenReplayCalibration`, `printedCopyCalibration`, `portraitSubstitutionCalibration`, `digitalManipulationCalibration`):
+Cada um dos quatro pipelines aceita seu próprio parâmetro de calibração independente (`screenReplayCalibration`, `printedCopyCalibration`, `portraitSubstitutionCalibration`, `digitalManipulationCalibration`):
 
-| Calibration | Minimum Liveness Score (`isLive = true`) | Fraud Tolerance | Recommended Use Case |
+| Calibração | Pontuação mínima de prova de vida (`isLive = true`) | Tolerância a fraudes | Caso de uso recomendado |
 | :--- | :--- | :--- | :--- |
-| **`SOFT`** | `>= 0.35` | Higher convenience, lowest false-reject rate | High-conversion consumer onboarding, noisy low-light mobile cameras, or flows paired with manual review on borderline scores |
-| **`REGULAR`** *(Default)* | `>= 0.50` | Balanced conversion and fraud catch rate | General KYC, marketplaces, gig economy, and standard regulated onboarding |
-| **`HARD`** | `>= 0.70` | Strictest anti-fraud bar | Banking, crypto/fintech payouts, high-value lending, and strict compliance programs |
+| **`SOFT`** | `>= 0.35` | Maior conveniência, menor taxa de rejeição falsa | Onboarding de consumidores com alta conversão, câmeras de celular com ruído e pouca luz ou fluxos com revisão manual de pontuações limítrofes |
+| **`REGULAR`** *(padrão)* | `>= 0.50` | Equilíbrio entre conversão e taxa de detecção de fraudes | KYC geral, marketplaces, economia de bicos (gig economy) e onboarding regulado padrão |
+| **`HARD`** | `>= 0.70` | Critério antifraude mais rigoroso | Bancos, pagamentos de cripto/fintech, empréstimos de alto valor e programas de conformidade rigorosos |
 
-### Mixing calibrations per pipeline
+### Combinar calibrações por pipeline
 
-You do not have to apply the same threshold to every attack vector. A common production pattern is tightening digital/portrait tampering while keeping capture-sensitive checks balanced:
+Você não precisa aplicar o mesmo limiar a todos os vetores de ataque. Um padrão comum em produção é endurecer as verificações de adulteração digital e de retrato, mantendo equilibradas as que são sensíveis à captura:
 
 ```json
 {
@@ -63,14 +63,14 @@ You do not have to apply the same threshold to every attack vector. A common pro
 }
 ```
 
-> **NOTE: Backward-compatible alias**
-Both `screenReplayCalibration` (canonical) and the legacy spelling `sreenReplayCalibration` are accepted. If both are sent, `screenReplayCalibration` takes precedence.
+> **NOTE: Alias retrocompatível**
+Tanto `screenReplayCalibration` (canônico) quanto a grafia antiga `sreenReplayCalibration` são aceitos. Se ambos forem enviados, `screenReplayCalibration` tem precedência.
 
 ---
 
-## 3. Calibrated confidence (`decisionConfidence`)
+## 3. Confiança calibrada (`decisionConfidence`)
 
-Alongside the authenticity probability, the response includes `decisionConfidence`:
+Além da probabilidade de autenticidade, a resposta inclui `decisionConfidence`:
 
 ```json
 "decisionConfidence": {
@@ -82,25 +82,25 @@ Alongside the authenticity probability, the response includes `decisionConfidenc
 }
 ```
 
-- Each per-pipeline confidence (`0–1`) reflects how decisive the visual evidence was for that check (high when features are clear and unambiguous; lower on heavy motion blur, extreme glare, or tiny low-res crops).
-- `decisionConfidence.overall` is the minimum confidence across all enabled pipelines.
+- A confiança de cada pipeline (`0–1`) reflete quão conclusiva foi a evidência visual naquela verificação (alta quando os elementos são claros e inequívocos; mais baixa com muito desfoque de movimento, reflexo extremo ou recortes minúsculos de baixa resolução).
+- `decisionConfidence.overall` é a menor confiança entre todos os pipelines habilitados.
 
-### Using confidence to eliminate blind spots
+### Uso da confiança para eliminar pontos cegos
 
-Do not rely solely on boolean `isLive` for high-stakes flows. Combine `isLive`, `aggregatedScore`, and `decisionConfidence.overall` into a three-way routing policy:
+Não dependa apenas do booleano `isLive` em fluxos de alto risco. Combine `isLive`, `aggregatedScore` e `decisionConfidence.overall` em uma política de roteamento com três caminhos:
 
-| Condition | Recommended Action |
+| Condição | Ação recomendada |
 | :--- | :--- |
-| `isLive === true` **and** `decisionConfidence.overall >= 0.75` **and** no critical warnings | **Auto-Approve** — continue to OCR / face match / registry check |
-| `isLive === true` **and** (`decisionConfidence.overall < 0.75` **or** `aggregatedScore` within `+0.10` of threshold) | **Manual Review or Prompt Recapture** — ask user for a clearer photo or route to reviewer queue |
-| `isLive === false` **and** `aggregatedScore < 0.30` | **Auto-Reject** — clear presentation attack or forgery |
-| `isLive === false` **and** `aggregatedScore >= 0.30` | **Recapture or Review** — borderline reject; inspect `forensicAnalysis` or allow 1 recapture attempt |
+| `isLive === true` **e** `decisionConfidence.overall >= 0.75` **e** nenhum aviso crítico | **Aprovação automática** — continue para OCR / comparação facial / consulta a registros |
+| `isLive === true` **e** (`decisionConfidence.overall < 0.75` **ou** `aggregatedScore` a até `+0.10` do limiar) | **Revisão manual ou nova captura** — peça uma foto mais nítida ao usuário ou encaminhe para a fila de revisão |
+| `isLive === false` **e** `aggregatedScore < 0.30` | **Rejeição automática** — ataque de apresentação ou falsificação evidente |
+| `isLive === false` **e** `aggregatedScore >= 0.30` | **Nova captura ou revisão** — rejeição limítrofe; inspecione `forensicAnalysis` ou permita 1 nova tentativa de captura |
 
 ---
 
-## 4. Optional AI Forensic Analysis (`includeForensicReport: true`)
+## 4. Análise forense por IA opcional (`includeForensicReport: true`)
 
-Set `"includeForensicReport": true` to attach a structured, reviewer-ready **`forensicAnalysis`** object explaining *why* the document passed or failed:
+Defina `"includeForensicReport": true` para anexar um objeto **`forensicAnalysis`** estruturado e pronto para revisão, que explica *por que* o documento foi aprovado ou reprovado:
 
 ```json
 "forensicAnalysis": {
@@ -126,27 +126,27 @@ Set `"includeForensicReport": true` to attach a structured, reviewer-ready **`fo
 }
 ```
 
-### Forensic report fields
+### Campos do relatório forense
 
-| Field | Type | Description |
+| Campo | Tipo | Descrição |
 | :--- | :--- | :--- |
-| `summary` | `string` | Concise forensic narrative summarizing the visual evidence (never repeats sensitive PII from the card) |
-| `suspiciousRegions` | `Array<{ region, finding, severity }>` | Specific document areas exhibiting anomalies, each tagged `LOW`, `MEDIUM`, or `HIGH` |
-| `visualIndicators` | `string[]` | Short bulleted forensic cues observed in the image |
-| `recommendation` | `"APPROVE" \| "REVIEW" \| "REJECT"` | Reviewer-oriented disposition aligned with the pipeline verdict |
+| `summary` | `string` | Narrativa forense concisa que resume a evidência visual (nunca repete dados pessoais sensíveis do cartão) |
+| `suspiciousRegions` | `Array<{ region, finding, severity }>` | Áreas específicas do documento com anomalias, cada uma marcada como `LOW`, `MEDIUM` ou `HIGH` |
+| `visualIndicators` | `string[]` | Lista curta de indícios forenses observados na imagem |
+| `recommendation` | `"APPROVE" \| "REVIEW" \| "REJECT"` | Recomendação voltada ao revisor, alinhada ao veredito dos pipelines |
 
-### Cost, privacy, latency, and soft-fail behavior
+### Custo, privacidade, latência e comportamento em falhas parciais
 
-- **Cost**: No separate charge; you pay for the pipelines you enable.
-- **Privacy**: Processed with zero server-side retention of your document image or forensic prompt.
-- **Latency**: Standard checks complete in **~0.5–1.5s**; adding `includeForensicReport: true` runs a second sequential inspection step, bringing total latency to **~5–6.5s**.
-  - If your mobile UX enforces a strict `< 3s` capture timeout, run `includeForensicReport: false` inline during capture, or use a `>= 15s` client timeout when requesting forensic reports.
-- **Graceful soft-failure**: If the liveness decision succeeds but the optional forensic step encounters a transient error (without breaching the overall 25s deadline), the API **still returns `200 OK`** with all pipeline scores intact, sets `forensicAnalysis: null`, and appends `"FORENSIC_REPORT_UNAVAILABLE"` to `aggregateWarnings`.
+- **Custo**: sem cobrança separada; você paga pelos pipelines que habilitar.
+- **Privacidade**: processado sem nenhuma retenção no servidor da imagem do documento ou do prompt forense.
+- **Latência**: verificações padrão terminam em **~0.5–1.5 s**; adicionar `includeForensicReport: true` executa uma segunda etapa sequencial de inspeção, elevando a latência total para **~5–6.5 s**.
+  - Se a sua UX móvel impõe um tempo limite rígido de captura `< 3s`, use `includeForensicReport: false` durante a captura ou um tempo limite de cliente `>= 15s` ao solicitar relatórios forenses.
+- **Falha parcial sem interrupção**: se a decisão de vivacidade for concluída, mas a etapa forense opcional encontrar um erro temporário (sem ultrapassar o prazo total de 25 s), a API **ainda retorna `200 OK`** com todas as pontuações dos pipelines intactas, define `forensicAnalysis: null` e adiciona `"FORENSIC_REPORT_UNAVAILABLE"` a `aggregateWarnings`.
 
 ---
 
-## Next steps
+## Próximos passos
 
-- Review [Capture Guidelines, Pricing, Sandbox & Reliability](/resources/document-liveness/capture-pricing-and-reliability) before going live.
-- Inspect the complete field reference in [The Document Liveness Object](/resources/the-document-liveness-object).
-- Send a test request via [Create a Document Liveness Validation](/resources/create-a-document-liveness).
+- Consulte [Orientações de captura, preços, sandbox e confiabilidade](/verifik-pt/resources/document-liveness/capture-pricing-and-reliability) antes de entrar em produção.
+- Veja a referência completa dos campos em [O objeto Document Liveness](/verifik-pt/resources/the-document-liveness-object).
+- Envie uma requisição de teste em [Criar uma validação de Vivacidade de documentos](/verifik-pt/resources/create-a-document-liveness).

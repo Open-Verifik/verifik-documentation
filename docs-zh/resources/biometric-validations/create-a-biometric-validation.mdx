@@ -1,184 +1,118 @@
 ---
 id: create-a-biometric-validation
-title: Create a Biometric Validation
-description: Create a new biometric validation request
-slug: /resources/create-a-biometric-validation
+title: "创建生物识别验证"
+sidebar_label: "创建生物识别验证"
+description: "通过 POST /v2/biometric-validations 创建新的生物识别验证请求。"
 hide_table_of_contents: true
+keywords:
+  - POST /v2/biometric-validations
+  - v2/biometric-validations
+  - create biometric validation
+slug: /resources/create-a-biometric-validation
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create a Biometric Validation
+# 创建生物识别验证
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/biometric-validations"
-	title="Create a Biometric Validation"
-	summary="A Biometric Validation is an instance within Verifik's system that allows you to process and validate user identities through facial recognition and liveness detection. This process ensures the authenticity of users by verifying their unique biometric characteristics through advanced security technology."
+	title="创建生物识别验证"
+	summary="创建生物识别验证会话，在验证、登录、onboarding 或一次性链接流程中，通过人脸识别和被动活体检测核验用户身份。"
+	badges={[
+		{ label: "支持 SmartAccess 与 SmartEnroll", tone: "info" },
+		{ label: "可选的邮件链接与 Webhook", tone: "success" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": "Request payload format."
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": "Your Verifik JWT Bearer token."
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "请求体编码。" },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "您的 Verifik JWT Bearer 令牌。" },
 	]}
 	bodyParams={[
-		{
-			"name": "project",
-			"type": "String",
-			"required": true,
-			"description": "The unique identifier for the project where this biometric validation will be used.",
-			"example": "project_123456789"
-		},
-		{
-			"name": "projectFlow",
-			"type": "String",
-			"required": true,
-			"description": "The unique identifier for the project flow configuration.",
-			"example": "flow_123456789"
-		},
-		{
-			"name": "identifier",
-			"type": "String",
-			"required": true,
-			"description": "A unique identifier for the user or session (e.g., email, phone, or custom ID).",
-			"example": "user@example.com"
-		},
-		{
-			"name": "type",
-			"type": "String",
-			"required": true,
-			"description": "Type of validation: validation, login, onboarding, or oneTimeLink.",
-			"example": "validation"
-		},
-		{
-			"name": "expiresAt",
-			"type": "String",
-			"required": false,
-			"description": "Optional expiration date for the validation session.",
-			"example": "2024-01-15T11:30:00Z"
-		},
-		{
-			"name": "redirectUrl",
-			"type": "String",
-			"required": false,
-			"description": "Optional URL for redirect after validation.",
-			"example": "https://example.com/success"
-		},
-		{
-			"name": "webhookUrl",
-			"type": "String",
-			"required": false,
-			"description": "Optional webhook URL for validation notifications.",
-			"example": "https://example.com/webhook"
-		},
-		{
-			"name": "requires2FA",
-			"type": "Boolean",
-			"required": false,
-			"description": "Optional flag indicating if two-factor authentication is required.",
-			"example": "false"
-		},
-		{
-			"name": "ipAddress",
-			"type": "String",
-			"required": false,
-			"description": "Optional IP address of the user.",
-			"example": "192.168.1.1"
-		},
-		{
-			"name": "sendViaEmail",
-			"type": "Boolean",
-			"required": false,
-			"description": "Optional flag to send validation link via email.",
-			"example": "true"
-		},
-		{
-			"name": "email",
-			"type": "String",
-			"required": false,
-			"description": "Email address to send validation link to (required if sendViaEmail is true).",
-			"example": "user@example.com"
-		}
+		{ name: "project", type: "string", required: true, example: "project_123456789", description: "将运行此生物识别验证的项目的唯一 ObjectId。" },
+		{ name: "projectFlow", type: "string", required: true, example: "flow_123456789", description: "项目流程配置的唯一 ObjectId。" },
+		{ name: "identifier", type: "string", required: true, example: "user@example.com", description: "用户或会话的唯一标识符（邮箱、电话或自定义用户 ID）。" },
+		{ name: "type", type: "string", required: true, enum: ["validation", "login", "onboarding", "oneTimeLink"], example: "validation", description: "验证流程类型（`validation`、`login`、`onboarding` 或 `oneTimeLink`）。" },
+		{ name: "expiresAt", type: "string", required: false, example: "2026-12-15T11:30:00Z", description: "验证会话的 ISO-8601 过期时间戳（可选）。" },
+		{ name: "redirectUrl", type: "string", required: false, example: "https://example.com/success", description: "完成后的重定向 URL（可选）。" },
+		{ name: "webhookUrl", type: "string", required: false, example: "https://example.com/webhook", description: "用于接收完成通知的 Webhook URL（可选）。" },
+		{ name: "requires2FA", type: "boolean", required: false, default: false, description: "是否需要双因素身份验证。" },
+		{ name: "ipAddress", type: "string", required: false, example: "192.168.1.1", description: "最终用户的客户端 IP 地址（可选）。" },
+		{ name: "sendViaEmail", type: "boolean", required: false, default: false, description: "是否通过邮件发送验证链接的标志（可选）。" },
+		{ name: "email", type: "string", required: "conditional", example: "user@example.com", description: "收件人邮箱地址（当 `sendViaEmail` 为 `true` 时必填）。" },
+		{ name: "language", type: "string", required: false, default: "en", enum: ["en", "es"], description: "邮件模板的语言（`en` 或 `es`）。" },
 	]}
 	sampleBody={{
-		"project": "project_123456789",
-		"projectFlow": "flow_123456789",
-		"identifier": "user@example.com",
-		"type": "validation",
-		"expiresAt": "2024-01-15T11:30:00Z",
-		"redirectUrl": "https://example.com/success",
-		"webhookUrl": "https://example.com/webhook",
-		"requires2FA": false,
-		"ipAddress": "192.168.1.1",
-		"sendViaEmail": true,
-		"email": "user@example.com",
-		"language": "en"
+		project: "project_123456789",
+		projectFlow: "flow_123456789",
+		identifier: "user@example.com",
+		type: "validation",
+		expiresAt: "2026-12-15T11:30:00Z",
+		redirectUrl: "https://example.com/success",
+		webhookUrl: "https://example.com/webhook",
+		requires2FA: false,
+		ipAddress: "192.168.1.1",
+		sendViaEmail: true,
+		email: "user@example.com",
+		language: "en",
 	}}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"success": true,
-				"data": {
-					"_id": "biometric_validation_123456789",
-					"client": "client_123456789",
-					"project": "project_123456789",
-					"projectFlow": "flow_123456789",
-					"status": "new",
-					"identifier": "user@example.com",
-					"type": "validation",
-					"expiresAt": "2024-01-15T11:30:00Z",
-					"redirectUrl": "https://example.com/success",
-					"webhookUrl": "https://example.com/webhook",
-					"requires2FA": false,
-					"ipAddress": "192.168.1.1",
-					"sendViaEmail": true,
-					"email": "user@example.com",
-					"language": "en",
-					"createdAt": "2024-01-15T10:30:00Z",
-					"updatedAt": "2024-01-15T10:30:00Z"
-				}
-			}
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "已创建生物识别验证会话。",
+			body: {
+				success: true,
+				data: {
+					_id: "biometric_validation_123456789",
+					client: "client_123456789",
+					project: "project_123456789",
+					projectFlow: "flow_123456789",
+					status: "new",
+					identifier: "user@example.com",
+					type: "validation",
+					expiresAt: "2026-12-15T11:30:00Z",
+					redirectUrl: "https://example.com/success",
+					webhookUrl: "https://example.com/webhook",
+					requires2FA: false,
+					ipAddress: "192.168.1.1",
+					sendViaEmail: true,
+					email: "user@example.com",
+					language: "en",
+					createdAt: "2026-12-09T10:30:00Z",
+					updatedAt: "2026-12-09T10:30:00Z",
+				},
+			},
 		},
 		{
-			"status": 400,
-			"id": "400-1",
-			"label": "400",
-			"body": {
-				"success": false,
-				"error": "Invalid project flow",
-				"code": "INVALID_PROJECT_FLOW"
-			}
-		}
+			status: 409,
+			id: "409-missing",
+			label: "409 MissingParameter",
+			description: "缺少必填参数或参数无效。",
+			body: { code: "MissingParameter", message: '"project" is required' },
+		},
 	]}
 />
 
-### `type` Values
+## `type` 取值
 
-- `validation` - General biometric identity validation.
-- `login` - Biometric verification during user authentication.
-- `onboarding` - Biometric verification during user registration.
+- `validation` — 常规生物识别身份验证。
+- `login` — 用户身份验证时的生物识别验证。
+- `onboarding` — 用户注册时的生物识别验证。
+- `oneTimeLink` — 一次性托管生物识别验证链接。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 POST https://api.verifik.co/v2/biometric-validations
 ```
 
-- Body params: `project`, `projectFlow`, `identifier`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `requires2FA`, `ipAddress`, `sendViaEmail`, `email`
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必填请求体：`project`、`projectFlow`、`identifier`、`type`（`validation` | `login` | `onboarding` | `oneTimeLink`）。
 
 </details>

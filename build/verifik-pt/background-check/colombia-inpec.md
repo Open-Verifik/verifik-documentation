@@ -165,4 +165,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/inpec
 ```
 
-- Query params: `documentType`, `documentNumber`, `firstSurname`
+- Parâmetros de consulta: `documentType`, `documentNumber`, `firstSurname`

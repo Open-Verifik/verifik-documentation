@@ -1,121 +1,120 @@
 ---
 id: retrieve-a-document-liveness
-title: Retrieve a Document Liveness Validation
-description: Retrieve a single stored Document Liveness validation by ID with tenant scoping and time-limited presigned image URLs.
-slug: /resources/retrieve-a-document-liveness
+title: "获取证件活体检测验证"
+sidebar_label: "获取证件活体检测"
+description: "通过 ID 获取单条已存储的证件活体检测验证，限定在租户范围内，并提供限时预签名图像 URL。"
 hide_table_of_contents: true
 keywords:
   - GET /v2/document-liveness/{id}
   - retrieve document liveness
+slug: /resources/retrieve-a-document-liveness
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Document Liveness Validation
+# 获取证件活体检测验证
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-liveness/{id}"
-	title="Retrieve a Document Liveness Validation"
-	summary="Retrieves a single stored Document Liveness validation owned by your client (or active onboarding AppRegistration). If the check was created with saveImage: true and retained under your Data Retention policy, imageUrl is automatically returned as a time-limited presigned URL."
+	title="获取证件活体检测验证"
+	summary="获取您已认证客户端（或活动的 onboarding AppRegistration）所拥有的单条已存储证件活体检测验证。如果创建时使用了 saveImage: true 且图像根据您的数据保留策略仍被保留，imageUrl 会自动以限时预签名 URL 的形式返回。"
+	badges={[
+		{ label: "免费读取调用（0 额度）", tone: "success" },
+		{ label: "租户级别隔离", tone: "info" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "请求格式。" },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "客户端 JWT 或 onboarding 流程令牌。" },
 	]}
 	pathParams={[
 		{
-			"name": "id",
-			"type": "string",
-			"required": true,
-			"description": "24-character hexadecimal MongoDB ObjectId of the Document Liveness record (e.g., 69001b0d3440483cbaae2d68). Malformed IDs return 400:invalid_id."
-		}
+			name: "id",
+			type: "string",
+			required: true,
+			example: "69001b0d3440483cbaae2d68",
+			description: "证件活体检测记录的 24 位十六进制 MongoDB ObjectId。格式错误的 ID 会返回 `400:invalid_id`。",
+		},
 	]}
 	queryParams={[
 		{
-			"name": "populates[]",
-			"type": "string[]",
-			"required": false,
-			"description": "Optional related objects to expand (client, appRegistration)."
-		}
+			name: "populates[]",
+			type: "string[]",
+			required: false,
+			enum: ["client", "appRegistration"],
+			description: "要展开的关联对象（可选：`client`、`appRegistration`）。",
+		},
 	]}
-	sampleParams={{"id":"69001b0d3440483cbaae2d68"}}
+	sampleParams={{ id: "69001b0d3440483cbaae2d68" }}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200 OK",
-			"body": {
-				"data": {
-					"_id": "69001b0d3440483cbaae2d68",
-					"client": "68f18d25aafc7dbd2a0bd416",
-					"imageSaved": true,
-					"imageUrl": "https://storage.verifik.co/document-liveness/69001b0d3440483cbaae2d68.jpg?X-Amz-Signature=...",
-					"validateScreenReplay": true,
-					"validatePrintedCopy": true,
-					"validatePortraitSubstitution": true,
-					"validateDigitalManipulation": true,
-					"screenReplayProbability": 0.9412,
-					"printedCopyProbability": 0.7764,
-					"portraitSubstitutionProbability": 0.9688,
-					"digitalManipulationProbability": 0.9521,
-					"isLive": true,
-					"aggregatedScore": 0.7764,
-					"aggregateWarnings": [],
-					"decisionConfidence": {
-						"screenReplay": 0.9412,
-						"printedCopy": 0.8841,
-						"portraitSubstitution": 0.9688,
-						"digitalManipulation": 0.9521,
-						"overall": 0.8841
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "已存储的证件活体检测验证；如图像仍被保留，则附预签名 imageUrl。",
+			body: {
+				data: {
+					_id: "69001b0d3440483cbaae2d68",
+					client: "68f18d25aafc7dbd2a0bd416",
+					imageSaved: true,
+					imageUrl: "https://storage.verifik.co/document-liveness/69001b0d3440483cbaae2d68.jpg?X-Amz-Signature=...",
+					validateScreenReplay: true,
+					validatePrintedCopy: true,
+					validatePortraitSubstitution: true,
+					validateDigitalManipulation: true,
+					screenReplayProbability: 0.9412,
+					printedCopyProbability: 0.7764,
+					portraitSubstitutionProbability: 0.9688,
+					digitalManipulationProbability: 0.9521,
+					isLive: true,
+					aggregatedScore: 0.7764,
+					aggregateWarnings: [],
+					decisionConfidence: {
+						screenReplay: 0.9412,
+						printedCopy: 0.8841,
+						portraitSubstitution: 0.9688,
+						digitalManipulation: 0.9521,
+						overall: 0.8841,
 					},
-					"forensicAnalysis": null,
-					"createdAt": "2026-12-08T17:30:00.000Z",
-					"updatedAt": "2026-12-08T17:30:00.000Z"
-				}
-			}
+					forensicAnalysis: null,
+					createdAt: "2026-12-08T17:30:00.000Z",
+					updatedAt: "2026-12-08T17:30:00.000Z",
+				},
+			},
 		},
 		{
-			"status": 400,
-			"id": "400-1",
-			"label": "400 Invalid ID",
-			"body": {
-				"code": "BadRequest",
-				"message": "invalid_id"
-			}
+			status: 400,
+			id: "400-invalid",
+			label: "400 Invalid ID",
+			description: "ObjectId 参数格式错误。",
+			body: { code: "BadRequest", message: "invalid_id" },
 		},
 		{
-			"status": 404,
-			"id": "404-2",
-			"label": "404 Not Found",
-			"body": {
-				"code": "NotFound",
-				"message": "The endpoint does not contain the data requested"
-			}
-		}
+			status: 404,
+			id: "404-not-found",
+			label: "404 Not Found",
+			description: "未找到记录，或记录属于其他租户。",
+			body: { code: "NotFound", message: "The endpoint does not contain the data requested" },
+		},
 	]}
 />
+
+:::info 租户隔离
+请求严格限定于已认证客户端（或流程的 `appRegistration`）。查询属于其他租户的记录 ID 会返回 `404 Not Found`。
+:::
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/document-liveness/{id}
 ```
 
-- Path params: `id`
-- Query params: `populates[]`
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 路径参数：`id`（24 位十六进制 ObjectId，必填）
+- 查询参数：`populates[]`（`client`、`appRegistration`）
 
 </details>

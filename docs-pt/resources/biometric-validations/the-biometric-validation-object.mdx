@@ -1,169 +1,170 @@
 ---
 id: the-biometric-validation-object
-title: The Biometric Validation Object
-description: The Biometric Validation object represents the process of verifying user identities through biometric data
+title: "O objeto Biometric Validation"
+sidebar_label: "O objeto Validação biométrica"
+description: "O objeto Biometric Validation representa o processo de verificação da identidade dos usuários por meio de dados biométricos"
 slug: /resources/the-biometric-validation-object
 ---
 
-### Overview
+### Visão geral
 
-The Biometric Validation object represents the process of verifying user identities through biometric data within your Verifik projects. This object contains all the information needed to track and manage biometric verification requests, including facial recognition and liveness detection.
+O objeto Biometric Validation representa o processo de verificação da identidade dos usuários por meio de dados biométricos nos seus projetos Verifik. Ele contém todas as informações necessárias para acompanhar e gerenciar solicitações de verificação biométrica, incluindo reconhecimento facial e prova de vida.
 
-### Attributes
+### Atributos
 
 #### `client`
-Type: string (reference id)  
+Tipo: string (id de referência)  
 Required: Read-Only
 
-The client account that owns this biometric validation. This is automatically set based on your authentication token.
+A conta de cliente proprietária desta validação biométrica. É definida automaticamente com base no seu token de autenticação.
 
 #### `project`
-Type: string (reference id)  
-Required: No
+Tipo: string (id de referência)  
+Obrigatório: não
 
-The project where this biometric validation is being performed. This is the `_id` generated when creating a project.
+O projeto em que esta validação biométrica está sendo realizada. É o `_id` gerado na criação do projeto.
 
 #### `projectFlow`
-Type: string (reference id)  
-Required: Yes
+Tipo: string (id de referência)  
+Obrigatório: sim
 
-The project flow where this biometric validation is being performed. This is the `_id` generated when creating a project flow.
+O fluxo de projeto em que esta validação biométrica está sendo realizada. É o `_id` gerado na criação do fluxo de projeto.
 
 #### `livenessSession`
-Type: string (reference id)  
-Required: No
+Tipo: string (id de referência)  
+Obrigatório: não
 
-The liveness detection session associated with this biometric validation. This tracks the user's liveness verification process.
+A sessão de prova de vida associada a esta validação biométrica. Ela acompanha o processo de prova de vida do usuário.
 
 #### `appRegistration`
-Type: string (reference id)  
-Required: No
+Tipo: string (id de referência)  
+Obrigatório: não
 
-The app registration record linked to this biometric validation. This connects the validation to a specific user registration process.
+O registro de aplicativo vinculado a esta validação biométrica. Ele conecta a validação a um processo específico de registro de usuário.
 
 #### `status`
-Type: String  
-Required: Yes
+Tipo: String  
+Obrigatório: sim
 
-The current status of the biometric validation process. Can be:
+O status atual do processo de validação biométrica. Pode ser:
 
-* `"new"` - Validation request created but not yet processed (default)
-* `"pending"` - Validation is in progress
-* `"completed"` - Biometric validation completed successfully
-* `"failed"` - Biometric validation failed
-* `"expired"` - Validation session has expired
+* `"new"` - Solicitação de validação criada, mas ainda não processada (padrão)
+* `"pending"` - A validação está em andamento
+* `"completed"` - Validação biométrica concluída com sucesso
+* `"failed"` - Falha na validação biométrica
+* `"expired"` - A sessão de validação expirou
 
 #### `identifier`
-Type: String  
-Required: Yes
+Tipo: String  
+Obrigatório: sim
 
-A unique identifier for the user or session (e.g., email, phone, or custom ID).
+Um identificador único do usuário ou da sessão (por exemplo, e-mail, telefone ou ID personalizado).
 
 #### `type`
-Type: String  
-Required: Yes
+Tipo: String  
+Obrigatório: sim
 
-The type of biometric validation being performed:
+O tipo de validação biométrica realizada:
 
-* `"validation"` - General biometric identity validation
-* `"login"` - Biometric verification during user authentication
-* `"onboarding"` - Biometric verification during user registration
+* `"validation"` - Validação biométrica geral de identidade
+* `"login"` - Verificação biométrica durante a autenticação do usuário
+* `"onboarding"` - Verificação biométrica durante o cadastro do usuário
 
 #### `expiresAt`
-Type: Date  
-Required: No
+Tipo: Date  
+Obrigatório: não
 
-The expiration date and time for the validation session.
+Data e hora de expiração da sessão de validação.
 
 #### `redirectUrl`
-Type: String  
-Required: No
+Tipo: String  
+Obrigatório: não
 
-URL to redirect to after successful validation.
+URL de redirecionamento após a validação bem-sucedida.
 
 #### `webhookUrl`
-Type: String  
-Required: No
+Tipo: String  
+Obrigatório: não
 
-Webhook URL for validation status notifications.
+URL de webhook para notificações de status da validação.
 
 #### `requires2FA`
 Type: Boolean  
-Required: No
+Obrigatório: não
 
-Flag indicating if two-factor authentication is required.
+Indicador que define se a autenticação de dois fatores é obrigatória.
 
 #### `ipAddress`
-Type: String  
-Required: No
+Tipo: String  
+Obrigatório: não
 
-IP address of the user performing the validation.
+Endereço IP do usuário que faz a validação.
 
 #### `sendViaEmail`
 Type: Boolean  
-Required: No
+Obrigatório: não
 
-Flag to send validation link via email.
+Sinalizador para enviar o link de validação por e-mail.
 
 #### `email`
-Type: String  
-Required: No
+Tipo: String  
+Obrigatório: não
 
-Email address to send validation link to (required if sendViaEmail is true).
+Endereço de e-mail para envio do link de validação (obrigatório se sendViaEmail for true).
 
 #### `language`
-Type: String  
-Required: No
+Tipo: String  
+Obrigatório: não
 
-Language for email templates (en/es). Defaults to "en".
+Idioma dos modelos de e-mail (en/es). O padrão é "en".
 
 #### `biometricData`
 Type: Object  
-Required: No
+Obrigatório: não
 
-Contains the biometric data and verification results:
+Contém os dados biométricos e os resultados da verificação:
 
-* `faceImage` - Base64 encoded face image
-* `template` - Biometric template data
-* `quality` - Image quality score
-* `livenessScore` - Liveness detection score
+* `faceImage` - Imagem facial codificada em base64
+* `template` - Dados do template biométrico
+* `quality` - Pontuação de qualidade da imagem
+* `livenessScore` - Pontuação de prova de vida
 
 #### `verificationResults`
 Type: Object  
-Required: No
+Obrigatório: não
 
-Contains the verification results:
+Contém os resultados da verificação:
 
-* `livenessDetection` - Liveness detection result
-* `identityMatch` - Identity matching result
-* `qualityScore` - Overall quality score
-* `antiSpoofing` - Anti-spoofing detection result
+* `livenessDetection` - Resultado da prova de vida
+* `identityMatch` - Resultado da correspondência de identidade
+* `qualityScore` - Pontuação geral de qualidade
+* `antiSpoofing` - Resultado da detecção antifraude (anti-spoofing)
 
 #### `riskScore`
-Type: Number  
-Required: No
+Tipo: Number  
+Obrigatório: não
 
-Risk assessment score for the validation.
+Pontuação de avaliação de risco da validação.
 
 #### `createdAt`
-Type: Date  
-Required: Yes
+Tipo: Date  
+Obrigatório: sim
 
-Timestamp when the biometric validation was created.
+Data e hora de criação da validação biométrica.
 
 #### `updatedAt`
-Type: Date  
-Required: Yes
+Tipo: Date  
+Obrigatório: sim
 
-Timestamp when the biometric validation was last updated.
+Data e hora da última atualização da validação biométrica.
 
 #### `completedAt`
-Type: Date  
-Required: No
+Tipo: Date  
+Obrigatório: não
 
-Timestamp when the biometric validation was completed successfully.
+Data e hora em que a validação biométrica foi concluída com sucesso.
 
-### Example Object
+### Objeto de exemplo
 
 ```json
 {

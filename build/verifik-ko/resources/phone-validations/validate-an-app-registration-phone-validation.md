@@ -93,7 +93,7 @@
 > **WARNING**
 `App Registration Phone Validations`를 검증할 때 사용해야 하는 JWT 토큰은 `App Registration` 생성 시 제공됩니다. 이 요청을 인증하려면 [App Registration](https://docs.verifik.co/resources/app-registrations/create-an-app-registration)을 생성할 때 반환된 토큰을 사용해야 합니다.
 
-### Notes
+### 참고 사항
 
 - **온보딩 플로우**: 이 엔드포인트는 전화 검증이 온보딩 여정의 일부인 앱 등록 과정의 사용자를 위해 특별히 설계되었습니다.
 - **OTP 만료**: OTP는 제한된 수명(일반적으로 10분)을 가지며 미리 정의된 시간이 지나면 만료됩니다. 만료된 OTP는 검증할 수 없습니다.
@@ -112,4 +112,4 @@
 PUT https://api.verifik.co/v2/phone-validations
 ```
 
-- Body params: `phone`, `countryCode`, `otp`, `project`, `projectFlow`, `phoneGateway`
+- 본문 매개변수: `phone`, `countryCode`, `otp`, `project`, `projectFlow`, `phoneGateway`

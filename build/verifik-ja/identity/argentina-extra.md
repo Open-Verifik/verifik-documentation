@@ -157,4 +157,4 @@ Verifik はラテンアメリカ全域の本人確認・コンプライアンス
 GET https://api.verifik.co/v2/ar/cedula/extra
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

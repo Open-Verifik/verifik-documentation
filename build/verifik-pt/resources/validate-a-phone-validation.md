@@ -32,11 +32,11 @@ OTPs independentes são criados com [`POST /v2/phone-validations/manual`](/verif
 
 ### Parâmetros do body
 
-| Parameter | Type | Required | Description |
+| Parâmetro | Tipo | Obrigatório | Descrição |
 | --- | --- | --- | --- |
-| `phone` | string | Yes | O mesmo número nacional usado ao enviar o OTP. |
-| `countryCode` | string | Yes | Código de discagem começando com `+`. |
-| `otp` | number | Yes | Código numérico que o usuário recebeu. |
+| `phone` | string | Sim | O mesmo número nacional usado ao enviar o OTP. |
+| `countryCode` | string | Sim | Código de discagem começando com `+`. |
+| `otp` | number | Sim | Código numérico que o usuário recebeu. |
 | `phoneGateway` | string | No | `sms` ou `whatsapp` — restringe a busca quando ambos os canais foram usados. |
 | `project` | string | No | Filtro opcional de projeto para registros baseados em fluxo. |
 | `projectFlow` | string | No | Filtro opcional de fluxo de projeto (preferencial quando disponível). |
@@ -67,7 +67,7 @@ Hoje **não há limite de tentativas no servidor**. Códigos incorretos retornam
 
 ### Erros comuns
 
-| Status | Message | When |
+| Status | Mensagem | Quando |
 | --- | --- | --- |
 | 403 | `otp_does_not_match` | O código não corresponde ao OTP pendente. |
 | 412 | `phoneValidation_has_expired` | O TTL do OTP pendente (~10 minutos) expirou. |

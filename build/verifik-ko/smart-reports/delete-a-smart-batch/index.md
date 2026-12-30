@@ -119,4 +119,4 @@
 DELETE https://api.verifik.co/v2/smart-batches/{id}
 ```
 
-- Path params: `id`
+- 경로 매개변수: `id`

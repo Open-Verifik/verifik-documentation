@@ -1,193 +1,84 @@
 ---
 id: compare-with-liveness
-title: Compare with Liveness (Sequential)
-description: '1:1 comparison plus liveness detection with thresholds'
+title: "라이브니스 포함 비교(순차)"
+sidebar_label: "라이브니스 포함 비교 (순차)"
+description: "임계값을 적용한 1:1 비교 및 라이브니스 감지"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/compare-with-liveness
-  - /v2/face-recognition/compare-with-liveness
-  - v2 face-recognition compare-with-liveness
-  - api/face-recognition/compare-with-liveness
-  - /api/face-recognition/compare-with-liveness
-  - api face-recognition compare-with-liveness
-  - api.verifik.co/v2/face-recognition/compare-with-liveness
-  - 'https://api.verifik.co/v2/face-recognition/compare-with-liveness'
-  - GET v2/face-recognition/compare-with-liveness
-  - GET /v2/face-recognition/compare-with-liveness
-  - face-recognition/compare-with-liveness
-  - /face-recognition/compare-with-liveness
+  - POST /v2/face-recognition/compare-with-liveness
+slug: /biometrics/compare-with-liveness
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Compare with Liveness (Sequential)
+# 라이브니스 포함 비교(순차)
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/compare-with-liveness"
-	title="Compare with Liveness (Sequential)"
-	summary="Performs comparison first and, if the comparison meets compare_min_score (or if not provided), proceeds to liveness on the probe with liveness_min_score."
+	title="라이브니스 포함 비교(순차)"
+	summary="먼저 1:1 얼굴 비교를 실행하고, compare_min_score를 충족하거나 생략한 경우 이어서 프로브 이미지에 패시브 라이브니스 감지를 실행합니다. 갤러리는 HTTPS URL을 지원합니다."
+	badges={[
+		{ label: "순차 비교 → 라이브니스", tone: "info" },
+		{ label: "갤러리는 Base64 또는 HTTPS URL을 허용합니다", tone: "success" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "요청 본문 인코딩." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik JWT Bearer 토큰입니다." },
 	]}
 	bodyParams={[
-		{
-			"name": "probe",
-			"type": "string",
-			"required": true,
-			"description": "Base64 image string for the live capture.",
-			"example": "<base64>"
-		},
-		{
-			"name": "gallery",
-			"type": "string[]",
-			"required": true,
-			"description": "Array of base64 image strings to compare against. URLs are supported and will be fetched and converted internally."
-		},
-		{
-			"name": "searchmode",
-			"type": "string",
-			"required": true,
-			"description": "One of FAST or ACCURATE."
-		},
-		{
-			"name": "livenessminscore",
-			"type": "number",
-			"required": false,
-			"description": "Liveness threshold; default 0.6 if not provided.",
-			"default": 0.6
-		},
-		{
-			"name": "compareminscore",
-			"type": "number",
-			"required": false,
-			"description": "Optional comparison threshold (0.67–0.95). Hosted SmartEnroll default is 0.85.",
-			"default": 0.85
-		}
+		{ name: "probe", type: "string", required: true, example: "<base64>", description: "실시간 캡처의 base64 이미지 문자열." },
+		{ name: "gallery", type: "string[]", required: true, description: "base64 이미지 문자열 또는 `https` URL의 배열(내부에서 가져와 변환됨)." },
+		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "비교 엔진 모드(`FAST` 또는 `ACCURATE`)." },
+		{ name: "liveness_min_score", type: "number", required: false, default: 0.6, example: 0.6, description: "패시브 라이브니스 임계값." },
+		{ name: "compare_min_score", type: "number", required: false, example: 0.8, description: "선택적 비교 임계값(`0.67`–`0.95`). 호스팅형 SmartEnroll의 기본값은 `0.85`입니다." },
 	]}
 	sampleBody={{
-		"probe": "<base64>",
-		"gallery": [
-			"<base64>"
-		],
-		"search_mode": "FAST",
-		"liveness_min_score": 0.6,
-		"compare_min_score": 0.8
+		probe: "<base64>",
+		gallery: ["<base64>"],
+		search_mode: "FAST",
+		liveness_min_score: 0.6,
+		compare_min_score: 0.8,
 	}}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"id": "CWL01",
-				"data": {
-					"comparison": {
-						"score": 0.88
-					},
-					"liveness": {
-						"liveness_score": 0.91,
-						"min_score": 0.6,
-						"passed": true
-					}
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "비교 및 라이브니스 통합 결과.",
+			body: {
+				id: "CWL01",
+				data: {
+					comparison: { score: 0.88 },
+					liveness: { liveness_score: 0.91, min_score: 0.6, passed: true },
 				},
-				"signature": {
-					"message": "Certified by Verifik.co",
-					"dateTime": "January 16, 2024 3:44 PM"
-				}
-			}
+				signature: { message: "Certified by Verifik.co", dateTime: "January 16, 2024 3:44 PM" },
+			},
 		},
-		{
-			"status": 401,
-			"id": "401-1",
-			"label": "401/403",
-			"body": {
-				"message": "Authentication required",
-				"code": "UNAUTHORIZED"
-			}
-		},
-		{
-			"status": 401,
-			"id": "401-2",
-			"label": "401/403 (2)",
-			"body": {
-				"message": "token_expired",
-				"code": "FORBIDDEN"
-			}
-		},
-		{
-			"status": 409,
-			"id": "409-3",
-			"label": "409",
-			"body": {
-				"message": "\"search_mode\" is required",
-				"code": "MissingParameter"
-			}
-		},
-		{
-			"status": 412,
-			"id": "412-4",
-			"label": "412",
-			"body": {
-				"message": "only_images_in_base64",
-				"code": "ERROR"
-			}
-		},
-		{
-			"status": 500,
-			"id": "500-5",
-			"label": "500",
-			"body": {
-				"message": "internal_error",
-				"code": "ERROR"
-			}
-		}
+		{ status: 409, id: "409", label: "409 MissingParameter", body: { message: '"search_mode" is required', code: "MissingParameter" } },
+		{ status: 412, id: "412", label: "412 Base64 Required", body: { message: "only_images_in_base64", code: "ERROR" } },
+		{ status: 401, id: "401", label: "401 Unauthorized", body: { message: "Authentication required", code: "UNAUTHORIZED" } },
 	]}
 />
 
-### Image requirements
+## 참고
 
-This endpoint runs a liveness check as well as a comparison, so the stricter liveness capture rules apply to the live frame: a single fully visible face, a face box of at least `224x224` pixels, at least 25 pixels of border padding, at least 80 pixels between the pupils, and no more than ±30 degrees of pitch or yaw.
-
-See [Face Image Requirements](/biometrics/face-image-requirements) for the full rules, the rejection reason codes and the threshold reference.
-
-### Face-match thresholds
-
-| Context | Typical / allowed values |
-| --- | --- |
-| Hosted SmartEnroll / project flow default | **`0.85`** |
-| Direct API (`compare_min_score`) | **`0.67`–`0.95`** |
-
-Printed document faces vs live selfies often score lower than live-vs-live. Values near the API minimum (`0.67`) can be appropriate for printed-CC galleries after you validate false-accept risk. Server-side `cropFace` is **not supported** on this endpoint (ignored if sent); send face-focused images.
-
-### Notes
-
-- Comparison is executed first. Only if `compare_min_score` is not provided or met, liveness is executed on `probe`.
-- `liveness_min_score` defaults to 0.6 if not provided.
-- Gallery supports `https` URLs and will be downloaded and converted to base64 internally.
-- There is **no** `GET /v2/face-verifications/:id`. For SmartEnroll history, populate `compareFaceVerification` on the app registration (records TTL ~**90 days** in production).
+- 비교가 먼저 실행되고, `compare_min_score`를 충족하거나 생략한 경우 `probe`에 라이브니스가 실행됩니다.
+- `gallery`는 `https` URL을 지원하며, 내부에서 다운로드하여 변환합니다.
+- 캡처 지침은 [얼굴 이미지 요구 사항](/verifik-ko/biometrics/face-image-requirements)을 참고하세요.
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 POST https://api.verifik.co/v2/face-recognition/compare-with-liveness
 ```
 
-- Body params: `probe`, `gallery`, `searchmode`, `livenessminscore`, `compareminscore`
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 필수 본문: `probe`, `gallery`, `search_mode`. 선택: `liveness_min_score`(기본값 `0.6`), `compare_min_score`(`0.67`–`0.95`).
 
 </details>

@@ -1,15 +1,15 @@
-# Colombia — Pre-Litigation Conciliation & Personal Insolvency
+# Colombie — Conciliation précontentieuse et insolvabilité personnelle
 
-> Query pre-litigation conciliation records and personal insolvency filings in Colombia by document number.
+> Consultez les conciliations préalables au contentieux et les dossiers d'insolvabilité personnelle en Colombie par numéro du document.
 > Canonical docs: https://docs.verifik.co/verifik-fr/legal/colombia-sicaac-cases/
 
-Verifik provides direct access to the official Colombian statutory dispute resolution and personal insolvency registry. Under Colombian Law (Ley 640 and Ley 2220), extrajudicial conciliation is a mandatory legal prerequisite (*requisito de procedibilidad*) before filing civil, commercial, or labor lawsuits in court.
+Verifik offre un accès direct au registre officiel colombien de règlement des litiges et d'insolvabilité personnelle. En droit colombien (Ley 640 et Ley 2220), la conciliation extrajudiciaire est un préalable légal obligatoire (*requisito de procedibilidad*) avant d'introduire une action civile, commerciale ou du travail en justice.
 
-This API provides **early warning fraud prevention signals**, detecting commercial disputes and insolvency petitions **60 to 120 days before** they appear in court dockets (Rama Judicial) or credit bureaus.
+Cette API fournit des **signaux précoces de prévention de la fraude** : elle détecte les litiges commerciaux et les demandes d'insolvabilité **60 à 120 jours avant** leur apparition dans les registres des tribunaux (Rama Judicial) ou les bureaux de crédit.
 
 ---
 
-## 1. Pre-Litigation Conciliation Cases
+## 1. Dossiers de conciliation précontentieuse
 
 ### Endpoint
 
@@ -17,23 +17,23 @@ This API provides **early warning fraud prevention signals**, detecting commerci
 GET https://api.verifik.co/v2/co/sicaac/cases
 ```
 
-*Alias route:* `GET https://api.verifik.co/v2/co/legal/prelitigation`
+*Route alias :* `GET https://api.verifik.co/v2/co/legal/prelitigation`
 
-### Headers
+### En-têtes
 
-| Name          | Value              |
+| Nom          | Valeur              |
 | ------------- | ------------------ |
 | Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Autorisation | `Bearer <token>`   |
 
-### Query Parameters
+### Paramètres de requête
 
-| Parameter | Type | Required | Description |
+| Paramètre | Type | Requis | Description |
 | :--- | :--- | :--- | :--- |
-| `documentType` | string | No | Document type: `CC` (default), `CE`, `TI`, `RC`, `PAS`, `NIT`, `NIE`, `PPT`. |
-| `documentNumber` | string | **Yes** | Document number (e.g. `75086330` or `900123456`). |
+| `documentType` | string | No | Type de document : `CC` (par défaut), `CE`, `TI`, `RC`, `PAS`, `NIT`, `NIE`, `PPT`. |
+| `documentNumber` | string | **Oui** | Numéro du document (par exemple `75086330` ou `900123456`). |
 
-### Response Example
+### Exemple de réponse
 
 ```json
 {
@@ -67,9 +67,9 @@ GET https://api.verifik.co/v2/co/sicaac/cases
 
 ---
 
-## 2. Personal Insolvency Registry (*Persona Natural No Comerciante*)
+## 2. Registre d'insolvabilité personnelle (*Persona Natural No Comerciante*)
 
-Verify if an individual has filed for insolvency restructuring or liquidation under Title IV of the Colombian General Code of Process (Ley 1564 / Ley 2220).
+Vérifiez si une personne a demandé une restructuration ou une liquidation pour insolvabilité au titre du Titre IV du Code général de procédure colombien (Ley 1564 / Ley 2220).
 
 ### Endpoint
 
@@ -77,9 +77,9 @@ Verify if an individual has filed for insolvency restructuring or liquidation un
 GET https://api.verifik.co/v2/co/sicaac/insolvency
 ```
 
-*Alias route:* `GET https://api.verifik.co/v2/co/legal/insolvency`
+*Route alias :* `GET https://api.verifik.co/v2/co/legal/insolvency`
 
-### Response Example
+### Exemple de réponse
 
 ```json
 {
@@ -112,13 +112,13 @@ GET https://api.verifik.co/v2/co/sicaac/insolvency
 
 ---
 
-## Sandbox Probes
+## Tests en sandbox
 
-Test in sandbox mode using these deterministic mock profiles:
+Testez en mode sandbox avec ces profils fictifs déterministes :
 
-| Document Number | Type | Expected Behavior |
+| Numéro du document | Type | Comportement attendu |
 | :--- | :--- | :--- |
-| `75086330` | `CC` | Active dispute record as `CONVOCADO` (High Risk) / Active Insolvency (Critical). |
-| `10254228` | `CC` | Conciliation record as `CONVOCANTE` (Low Risk). |
-| `900123456` | `NIT` | Corporate commercial conciliation cases (Medium Risk). |
-| `12345678` | `CC` | Clean record (`hasRecords: false`, `totalCases: 0`). |
+| `75086330` | `CC` | Litige actif en tant que `CONVOCADO` (risque élevé) / insolvabilité active (critique). |
+| `10254228` | `CC` | Dossier de conciliation en tant que `CONVOCANTE` (risque faible). |
+| `900123456` | `NIT` | Dossiers de conciliation commerciale d'entreprises (risque moyen). |
+| `12345678` | `CC` | Aucun dossier (`hasRecords: false`, `totalCases: 0`). |

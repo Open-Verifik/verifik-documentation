@@ -1,21 +1,22 @@
 ---
 id: list-all-support-tickets
-title: List All Support Tickets
-description: Retrieve a list of all support tickets with optional filtering and pagination
-slug: /resources/list-all-support-tickets
+title: "列出所有支持工单"
+sidebar_label: "列出所有支持工单"
+description: "获取所有支持工单列表，支持可选筛选和分页"
 hide_table_of_contents: true
+slug: /resources/list-all-support-tickets
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List All Support Tickets
+# 列出所有支持工单
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/support-tickets"
-	title="List All Support Tickets"
-	summary="Retrieve a list of support tickets with optional filtering and pagination."
+	title="列出所有支持工单"
+	summary="获取支持工单列表，支持可选筛选和分页。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -35,35 +36,35 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "page",
 			"type": "number",
 			"required": false,
-			"description": "Page number for pagination.",
+			"description": "分页页码。",
 			"example": "1"
 		},
 		{
 			"name": "limit",
 			"type": "number",
 			"required": false,
-			"description": "Number of items per page.",
+			"description": "每页条目数。",
 			"example": "10"
 		},
 		{
 			"name": "status",
 			"type": "string",
 			"required": false,
-			"description": "Filter by ticket status.",
+			"description": "按工单状态筛选。",
 			"example": "open"
 		},
 		{
 			"name": "category",
 			"type": "string",
 			"required": false,
-			"description": "Filter by ticket category.",
+			"description": "按工单类别筛选。",
 			"example": "technical"
 		},
 		{
 			"name": "priority",
 			"type": "string",
 			"required": false,
-			"description": "Filter by ticket priority.",
+			"description": "按工单优先级筛选。",
 			"example": "high"
 		}
 	]}
@@ -112,7 +113,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{
 			"status": 400,
 			"id": "400-1",
-			"label": "Error",
+			"label": "错误",
 			"body": {
 				"success": false,
 				"error": "Invalid query parameters",
@@ -125,12 +126,12 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/support-tickets
 ```
 
-- Query params: `page`, `limit`, `status`, `category`, `priority`
+- 查询参数：`page`、`limit`、`status`、`category`、`priority`
 
 </details>

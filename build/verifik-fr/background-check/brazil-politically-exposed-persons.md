@@ -1,13 +1,13 @@
-# Brazil — Politically Exposed Persons (PEP / COAF Resolução 40/2021)
+# Brésil — Personnes politiquement exposées (PEP / COAF Resolução 40/2021)
 
-> Screen Brazilian CPF numbers and full names against the official PEP registry under COAF Resolution 40/2021 and Decreto 10.889/2021 with mandatory 5-year grace period lookback.
+> Recherchez des numéros CPF brésiliens et des noms complets dans le registre PEP officiel au titre de la résolution COAF 40/2021 et du Decreto 10.889/2021, avec la période rétroactive obligatoire de 5 ans.
 > Canonical docs: https://docs.verifik.co/verifik-fr/background-check/brazil-politically-exposed-persons/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/br/politically-exposed-persons`
 
-Screen Brazilian CPF numbers and full names against the official PEP registry under COAF Resolution 40/2021 and Decreto 10.889/2021 with mandatory 5-year grace period lookback.
+Recherchez des numéros CPF brésiliens et des noms complets dans le registre PEP officiel au titre de la résolution COAF 40/2021 et du Decreto 10.889/2021, avec la période rétroactive obligatoire de 5 ans.
 
 ### Headers
 
@@ -20,11 +20,11 @@ Screen Brazilian CPF numbers and full names against the official PEP registry un
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `cpf` | `string` | Conditional | — | Brazilian CPF number (11 digits, formatted 000.000.000-00 or raw digits). Required if fullName is omitted. Example: `00068093800`. |
-| `documentNumber` | `string` | Conditional | — | Alias for cpf. Peruvian/international standard document parameter. |
-| `documentType` | `string` | No | — | Document type: CPF (default). |
-| `fullName` | `string` | Conditional | — | Full legal name of the individual to screen (e.g., LUIZ INACIO LULA DA SILVA). Required if cpf / documentNumber is omitted. |
-| `includeFormer` | `boolean` | No | `s` | Include former PEPs (*ex-PEP*) within the 5-year post-cessation look-back window established by COAF Resolução 40/2021 Art. 3°. Defaults to true. Set to false to return only currently active roles. |
+| `cpf` | `string` | Conditional | — | Numéro CPF brésilien (11 chiffres, au format 000.000.000-00 ou chiffres seuls). Requis si fullName est omis. Example: `00068093800`. |
+| `documentNumber` | `string` | Conditional | — | Alias de cpf. Paramètre de document standard péruvien/international. |
+| `documentType` | `string` | No | — | Type de document : CPF (par défaut). |
+| `fullName` | `string` | Conditional | — | Nom légal complet de la personne à contrôler (par ex. LUIZ INACIO LULA DA SILVA). Requis si cpf / documentNumber est omis. |
+| `includeFormer` | `boolean` | No | `s` | Inclure les anciennes PEP (*ex-PEP*) dans la période rétroactive de 5 ans après la cessation des fonctions, établie par l'art. 3° de la COAF Resolução 40/2021. Valeur par défaut : true. Indiquez false pour ne renvoyer que les fonctions actuellement exercées. |
 
 ### Example Query
 
@@ -129,43 +129,43 @@ Screen Brazilian CPF numbers and full names against the official PEP registry un
 }
 ```
 
-Screen Brazilian **CPF** (*Cadastro de Pessoas Físicas*) numbers or **full legal names** against the consolidated Brazilian Politically Exposed Persons (PEP) registry for **PLD/FT** (*Prevenção à Lavagem de Dinheiro e ao Financiamento do Terrorismo*) compliance under:
+Recherchez des numéros **CPF** (*Cadastro de Pessoas Físicas*) ou des **noms légaux complets** brésiliens dans le registre brésilien consolidé des personnes politiquement exposées (PEP), pour la conformité **PLD/FT** (*Prevenção à Lavagem de Dinheiro e ao Financiamento do Terrorismo*), au titre des textes suivants :
 
 - **COAF Resolução N° 40/2021** (*Conselho de Controle de Atividades Financeiras*)
 - **Decreto N° 10.889/2021** (Sistema Eletrônico de Informações sobre PEP e Agentes Públicos)
-- Mandatory **5-year grace period / lookback window** (*período de carência* under Art. 3° da Resolução COAF N° 40/2021) following the cessation of public functions.
+- **Période de grâce / période rétroactive obligatoire de 5 ans** (*período de carência* selon l'Art. 3° da Resolução COAF N° 40/2021) après la cessation des fonctions publiques.
 
 ---
 
-## COAF Resolução N° 40/2021 Categories (I – IX)
+## Catégories de la COAF Resolução N° 40/2021 (I – IX)
 
-Each matched record is classified into the corresponding **COAF Resolução N° 40/2021** category:
+Chaque résultat correspondant est classé dans la catégorie applicable de la **COAF Resolução N° 40/2021** :
 
-| Category | Description (COAF Resolução N° 40/2021) |
+| Catégorie | Description (COAF Resolução N° 40/2021) |
 | :--- | :--- |
-| `I` | President and Vice-President of the Republic, Ministers of State, and equivalent Executive Branch leadership |
-| `II` | Senators, Federal Deputies, and Senior Officials of the National Congress |
-| `III` | Ministers and Senior Judges of Superior Courts (STF, STJ, TST, TSE, STM) |
-| `IV` | Attorney General of the Republic (PGR) and Senior Officials of the Federal and State Public Ministries |
-| `V` | President and Directors of the Central Bank of Brazil (BACEN) and federal regulatory agencies (CVM, SUSEP, PREVIC, ANATEL, ANVISA, etc.) |
-| `VI` | State and District Governors, Vice-Governors, State Secretaries, and State Deputies (Assembleias Legislativas) |
-| `VII` | Municipal Mayors (*Prefeitos*), Vice-Mayors, Municipal Secretaries, and City Councilors (*Vereadores*) |
-| `VIII` | Presidents, CEOs, and Executive Directors of State-Owned and Mixed-Capital Enterprises (Petrobras, Banco do Brasil, Caixa Econômica Federal, BNDES) |
-| `IX` | National Presidents, Treasurers, and Legal Representatives of registered Political Parties |
+| `I` | Président et vice-président de la République, ministres d'État et dirigeants équivalents du pouvoir exécutif |
+| `II` | Sénateurs, députés fédéraux et hauts fonctionnaires du Congrès national |
+| `III` | Ministres et hauts magistrats des tribunaux supérieurs (STF, STJ, TST, TSE, STM) |
+| `IV` | Procureur général de la République (PGR) et hauts responsables des ministères publics fédéral et des États |
+| `V` | Président et directeurs de la Banque centrale du Brésil (BACEN) et des agences fédérales de régulation (CVM, SUSEP, PREVIC, ANATEL, ANVISA, etc.) |
+| `VI` | Gouverneurs et vice-gouverneurs des États et du District fédéral, secrétaires d'État et députés des États (Assembleias Legislativas) |
+| `VII` | Maires (*Prefeitos*), maires adjoints, secrétaires municipaux et conseillers municipaux (*Vereadores*) |
+| `VIII` | Présidents, directeurs généraux et directeurs exécutifs des entreprises publiques et d'économie mixte (Petrobras, Banco do Brasil, Caixa Econômica Federal, BNDES) |
+| `IX` | Présidents nationaux, trésoriers et représentants légaux des partis politiques enregistrés |
 
 ---
 
-## Sandbox Probes
+## Tests en sandbox
 
-Use these deterministic test identifiers in sandbox environments (`isSandbox` enabled):
+Utilisez ces identifiants de test déterministes dans les environnements sandbox (`isSandbox` activé) :
 
-| CPF / Document Number | Type | Full Name | Expected Result |
+| CPF / Numéro du document | Type | Nom complet | Résultat attendu |
 | :--- | :--- | :--- | :--- |
-| `00068093800` | `CPF` | `LUIZ INACIO LULA DA SILVA` | Active PEP — President of the Federative Republic of Brazil (`isPep: true`, Category `I`) |
-| `00033117800` | `CPF` | `FERNANDO HADDAD` | Active PEP — Minister of Finance / *Ministro da Fazenda* (`isPep: true`, Category `I`) |
-| `00076850800` | `CPF` | `MIGUEL MOUBADDA HADDAD` | Former PEP (*ex-PEP* within COAF 5-year grace period: `isPep: true`, `isFormerPep: true` when `includeFormer=true`; `isPep: false` when `includeFormer=false`) |
-| `10000000009` | `CPF` | `JOAO SILVA OLIVEIRA` | Clean non-PEP record (`isPep: false`, `totalMatches: 0`) |
-| `90040401` | `CPF` | — | Returns `404 NotFound` simulation |
+| `00068093800` | `CPF` | `LUIZ INACIO LULA DA SILVA` | PEP active — Président de la République fédérative du Brésil (`isPep: true`, catégorie `I`) |
+| `00033117800` | `CPF` | `FERNANDO HADDAD` | PEP active — Ministre des Finances / *Ministro da Fazenda* (`isPep: true`, catégorie `I`) |
+| `00076850800` | `CPF` | `MIGUEL MOUBADDA HADDAD` | Ancienne PEP (*ex-PEP* dans la période de grâce COAF de 5 ans : `isPep: true`, `isFormerPep: true` lorsque `includeFormer=true` ; `isPep: false` lorsque `includeFormer=false`) |
+| `10000000009` | `CPF` | `JOAO SILVA OLIVEIRA` | Dossier sans PEP (`isPep: false`, `totalMatches: 0`) |
+| `90040401` | `CPF` | — | Renvoie une simulation de `404 NotFound` |
 
 Référence Markdown en texte brut
 
@@ -175,4 +175,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/br/politically-exposed-persons
 ```
 
-- Query params: `cpf`, `documentNumber`, `documentType`, `fullName`, `includeFormer`
+- Paramètres de requête : `cpf`, `documentNumber`, `documentType`, `fullName`, `includeFormer`

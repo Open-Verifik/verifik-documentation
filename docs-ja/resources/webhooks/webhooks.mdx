@@ -106,7 +106,7 @@ expected_hex   = HMAC-SHA256(signing_secret, signed_payload)
 1. JSON パーサーが空白やキー順を変更する前に、**正確な生リクエストボディ（raw body）のバイト列**を取得します。
 2. `X-Verifik-Signature` から `t=<timestamp>` と **すべての** `v1=<hex>` 署名を解析します（24 時間ローテーション中は 2 つの `v1` が含まれる場合があります）。
 3. リプレイ攻撃を防ぐため、`t` が現在の Unix 時刻と **300 秒**（5 分）以上乖離しているリクエストを拒否します。
-4. `HMAC-SHA256(secret, "<timestamp>.<rawBody>")` を計算し、**定数時間比較（constant-time comparison）**で各 `v1` と照合します。
+4. `HMAC-SHA256(secret, "<timestamp>.<rawBody>")` を計算し、<strong>定数時間比較（constant-time comparison）</strong>で各 `v1` と照合します。
 5. リトライによる重複処理を防ぐため、DB またはキャッシュで `X-Verifik-Event-Id` を重複排除します。
 
 <Tabs>

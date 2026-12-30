@@ -1,6 +1,6 @@
 # Verifik — Complete Core Platform Documentation (llms-full.txt)
 
-> Auto-generated single-file Markdown bundle of Verifik's core platform documentation (240+ documented country endpoints across 51 countries/regions).
+> Auto-generated single-file Markdown bundle of Verifik's core platform documentation (241+ documented country endpoints across 51 countries/regions).
 > Index: https://docs.verifik.co/llms.txt | Endpoint cheat-sheet: https://docs.verifik.co/llms-api.txt | Root Skill: https://docs.verifik.co/skill.md | OpenAPI: https://docs.verifik.co/openapi.json
 
 ---
@@ -1236,6 +1236,7 @@ This section enables full customization of the KYC flow's visual elements:
     -   Button Color
     -   Background Color
     -   Right Background Color (for specific UI components).
+-   **Verification look**: Choose a design for the pages. The newest one is **Pass**, which works out the other colors from your button color. See [its screens](/smartenroll/new-screens).
 
 > **TIP: Key Note**
 Customization ensures that the Verifik Client App seamlessly aligns with the user's branding guidelines.

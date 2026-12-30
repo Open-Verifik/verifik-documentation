@@ -1,13 +1,16 @@
-# Update a Document Validation
+# Atualizar uma validação de documento
 
-> Update an existing document validation record
+> Atualize um registro existente de validação de documento via PUT /v2/document-validations/{id}.
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/update-a-document-validation/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/document-validations/{id}`
 
-Method for updating an existing Document Validation. To make the service work, the _id parameter is required, which is generated when a Document Validation is created correctly.
+Atualize um registro existente de validação de documento pelo seu _id. Observação: no momento, atualizações genéricas retornam method_not_set; use endpoints de ação dedicados, como PUT /v2/document-validations/{id}/validate (validação de nome), para as transições de estado compatíveis.
+
+- Consulte PUT .../validate para validação de nome
+- Restrito ao tenant
 
 ### Headers
 
@@ -20,26 +23,37 @@ Method for updating an existing Document Validation. To make the service work, t
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | ObjectId único da validação de documento. Example: `document_validation_123456789`. |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `status` | `string` | No | — | Update the validation status |
-| `documentData` | `object` | No | — | Update document data fields |
+| `status` | `string` | No | — | Status de validação desejado. |
+| `documentData` | `object` | No | — | Payload de dados do documento. |
+| `riskScore` | `number` | No | — | Pontuação da avaliação de risco. |
 
 ### Example Path Parameters
 
 ```json
 {
-  "id": "id_123456"
+  "id": "document_validation_123456789"
+}
+```
+
+### Example Request Body
+
+```json
+{
+  "status": "ACTIVE"
 }
 ```
 
 ### Sample Responses
 
-#### Error
+#### 405 Not Implemented
+
+A atualização genérica de validação de documento retorna method_not_set.
 
 ```json
 {
@@ -48,28 +62,10 @@ Method for updating an existing Document Validation. To make the service work, t
 }
 ```
 
-> **WARNING**
-The Document Validation update functionality is currently not implemented in the system. This endpoint will return a "method_not_set" error if called.
-
-### Important Notes
-
-* **Update Not Available**: The Document Validation update functionality is currently not implemented in the system.
-* **Alternative Methods**: To modify document validation data, you may need to:
-  * Create a new Document Validation record
-  * Use the name validation endpoint (`PUT /document-validations/{id}/validate`) for specific validation updates
-  * Contact support for manual updates if required
-
-### Important Notes
-
-* **Update Not Available**: The Document Validation update functionality is currently not implemented in the system.
-* **Alternative Methods**: To modify document validation data, you may need to:
-  * Create a new Document Validation record
-  * Use the name validation endpoint (`PUT /document-validations/{id}/validate`) for specific validation updates
-  * Contact support for manual updates if required
-- **Alternative Methods**: Suggestions for update alternatives
-- **Multiple Languages**: Support for JavaScript, Python, PHP, and Swift
-- **Error Handling**: Appropriate error response for unimplemented method
-- **Complete Documentation**: Detailed information about limitations and alternatives
+> **WARNING: Comportamento atual da atualização**
+Atualizações genéricas em `PUT /v2/document-validations/{id}` retornam atualmente `method_not_set`. Em vez disso, use os endpoints de ação dedicados:
+- [Criar uma validação de nome](/verifik-pt/resources/create-a-name-validation) (`PUT /v2/document-validations/{id}/validate`)
+- [Criar uma validação de documento](/verifik-pt/resources/create-a-document-validation) (`POST /v2/document-validations`)
 
 Referência Markdown em texto simples
 
@@ -79,5 +75,5 @@ Referência Markdown em texto simples
 PUT https://api.verifik.co/v2/document-validations/{id}
 ```
 
-- Path params: `id`
-- Body params: `status`, `documentData`
+- Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Parâmetros de caminho: `id` (obrigatório). Observação: retorna `method_not_set`; use `PUT /v2/document-validations/{id}/validate` para validação de nome.

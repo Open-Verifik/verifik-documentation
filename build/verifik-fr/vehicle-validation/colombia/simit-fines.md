@@ -83,7 +83,7 @@ Le service Contraventions routières fournit des informations détaillées sur l
 }
 ```
 
-### Notes
+### Remarques
 
 - SIMIT est le système intégré d'infractions routières de la Colombie.
 - « Comparendo » est le terme espagnol pour contravention.
@@ -99,4 +99,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/simit/comparendos
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

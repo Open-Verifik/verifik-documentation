@@ -125,10 +125,10 @@
 | シナリオ | パラメータ | 結果 |
 | :--- | :--- | :--- |
 | 情報源に記録あり | `documentType: "CCEC"`, `documentNumber: "1700000019"` | 県、カントン、教区、フンタのある 200。 |
-| 必須値が無い | Omit `documentType` | 409 MissingParameter。 |
+| 必須値が無い | `documentType` を省略 | 409 MissingParameter。 |
 | 不明な値 | `documentNumber: "1700000092"` | 名簿に行が無いと 404 NotFound。 |
 
-401 when the bearer token is missing or rejected.
+Bearer トークンがない、または拒否された場合は 401 です。
 
 プレーンテキスト Markdown リファレンス
 
@@ -138,4 +138,4 @@
 GET https://api.verifik.co/v2/ec/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

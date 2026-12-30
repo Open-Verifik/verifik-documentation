@@ -136,4 +136,4 @@ flowchart LR
 GET https://api.verifik.co/v2/co/cedula
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 查询参数：`documentType`、`documentNumber`

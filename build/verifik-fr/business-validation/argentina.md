@@ -110,7 +110,7 @@ En vérifiant ces éléments, vous pouvez confirmer que la société est légiti
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - `documentNumber` doit comporter 11 chiffres sans tirets.
 
@@ -153,4 +153,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/ar/company
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

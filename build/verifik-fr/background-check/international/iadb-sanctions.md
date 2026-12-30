@@ -1,13 +1,13 @@
-# Inter-American Development Bank (IDB) Sanctions
+# Sanctions de la Banque interaméricaine de développement (IDB)
 
-> Screen firms and individuals sanctioned by the Inter-American Development Bank Group for corrupt, fraudulent, or coercive practices.
+> Recherchez les entreprises et personnes sanctionnées par le Groupe de la Banque interaméricaine de développement pour des pratiques de corruption, de fraude ou de coercition.
 > Canonical docs: https://docs.verifik.co/verifik-fr/background-check/international/iadb-sanctions/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/iadb-sanctions`
 
-Screen firms and individuals sanctioned by the Inter-American Development Bank Group for corrupt, fraudulent, or coercive practices.
+Recherchez les entreprises et personnes sanctionnées par le Groupe de la Banque interaméricaine de développement pour des pratiques de corruption, de fraude ou de coercition.
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen firms and individuals sanctioned by the Inter-American Development Bank G
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Full corporate or individual name to search. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | Corporate Tax ID or national identity number. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., NIT, EIN, CC, PAS). Default: CC. |
+| `fullName` | `string` | Conditional | — | Nom complet de l'entreprise ou de la personne à rechercher. Requis si les paramètres du document ne sont pas fournis. Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | Numéro fiscal de l'entreprise ou numéro d'identité national. Requis si fullName n'est pas fourni. |
+| `documentType` | `string` | No | `CC` | Type de document (par ex. NIT, EIN, CC, PAS). Par défaut : CC. |
 
 ### Example Query
 
@@ -90,28 +90,28 @@ Screen firms and individuals sanctioned by the Inter-American Development Bank G
 }
 ```
 
-The **Inter-American Development Bank (IDB / BID)** Sanctions List comprises firms and individuals that have been sanctioned by the IDB Group Sanctions Committee for engaging in prohibited practices—including fraud, corruption, collusion, and coercion—in connection with IDB-financed activities.
+La liste des sanctions de la **Banque interaméricaine de développement (IDB / BID)** regroupe les entreprises et personnes sanctionnées par le Comité des sanctions du Groupe de la BID pour des pratiques interdites, notamment la fraude, la corruption, la collusion et la coercition, en lien avec des activités financées par la BID.
 
-Sanctions imposed by the IDB Group include public debarment, conditional non-debarment, and reprimands, and are enforced globally across participating MDBs through the 2010 Cross-Debarment Agreement.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Latin American Infrastructure Due Diligence:** Screen contractors and engineering firms bidding on infrastructure projects in Latin America and the Caribbean.
-- **Cross-Debarment Verification:** Ensure compliance with multilateral bank sanctions before executing consortium or joint-venture agreements.
-- **Vendor Integrity Programs:** Maintain an automated audit trail for supplier compliance under institutional anti-corruption guidelines.
+Les sanctions imposées par le Groupe de la BID comprennent l'exclusion publique, la non-exclusion conditionnelle et les blâmes. Elles sont appliquées à l'échelle mondiale par les banques multilatérales de développement participantes en vertu de l'accord d'exclusion croisée de 2010.
 
 ---
 
-## Sandbox Probes
+## Référence de l'API
 
-| Subject Query | Endpoint | Expected Result |
+### Cas d'usage
+
+- **Vigilance sur les infrastructures en Amérique latine :** contrôlez les entrepreneurs et sociétés d'ingénierie qui soumissionnent à des projets d'infrastructure en Amérique latine et dans les Caraïbes.
+- **Vérification des exclusions croisées :** assurez-vous du respect des sanctions des banques multilatérales avant de conclure des accords de consortium ou de coentreprise.
+- **Programmes d'intégrité des fournisseurs :** conservez une piste d'audit automatisée de la conformité des fournisseurs selon les directives anticorruption institutionnelles.
+
+---
+
+## Tests en sandbox
+
+| Personne recherchée | Endpoint | Résultat attendu |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/iadb-sanctions` | Sanction record found (`foundInIADB: true`). |
-| Even Document `10000002` | `/v2/iadb-sanctions` | Clean record (`foundInIADB: false`). |
+| Document impair `10000001` | `/v2/iadb-sanctions` | Sanction trouvée (`foundInIADB: true`). |
+| Document pair `10000002` | `/v2/iadb-sanctions` | Aucune correspondance (`foundInIADB: false`). |
 
 Référence Markdown en texte brut
 
@@ -121,4 +121,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/iadb-sanctions
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- Paramètres de requête : `fullName`, `documentNumber`, `documentType`

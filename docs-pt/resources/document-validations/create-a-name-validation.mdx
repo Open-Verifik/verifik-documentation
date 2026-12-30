@@ -1,33 +1,34 @@
 ---
 id: create-a-name-validation
-title: Create a Name Validation
-description: Perform name validation by comparing names extracted from documents with official government records
+title: "Criar uma validação de nome"
+sidebar_label: "Criar uma validação de nome"
+description: "Valide nomes comparando os extraídos dos documentos com registros oficiais do governo"
 slug: /resources/create-a-name-validation
 hide_table_of_contents: true
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create a Name Validation
+# Criar uma validação de nome
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-validations/{id}/validate"
-	title="Create a Name Validation"
+	title="Criar uma validação de nome"
 	summary="This endpoint performs name validation by comparing the names extracted from a user's document with official government records. It validates that the user's provided names match their official identity records through government API integrations."
 	headers={[
 		{
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format."
+			"description": "Formato do corpo da requisição."
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Your Verifik JWT Bearer token."
+			"description": "Seu token JWT Bearer da Verifik."
 		}
 	]}
 	pathParams={[
@@ -35,7 +36,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "Unique id path parameter."
+			"description": "Parâmetro de caminho com o id único."
 		}
 	]}
 	sampleParams={{"id":"document_validation_123456789"}}
@@ -99,12 +100,12 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 Name validation is currently supported for the following regions and document types:
 
-| Region       | Document Type | Description                  |
+| Região       | Tipo de documento | Descrição                  |
 | ------------ | ------------- | ---------------------------- |
-| **Panama**   | `CCPA`        | Panama National ID Card      |
-| **Colombia** | `CC`          | Colombian National ID Card   |
-| **Colombia** | `DRCC`        | Colombian Diplomatic ID Card |
-| **Chile**    | `CL`          | Chilean National ID Card     |
+| **Panamá**   | `CCPA`        | Documento nacional de identidade do Panamá      |
+| **Colômbia** | `CC`          | Documento nacional de identidade da Colômbia   |
+| **Colômbia** | `DRCC`        | Colombian Diplomatic ID Card |
+| **Chile**    | `CL`          | Documento nacional de identidade do Chile     |
 
 :::info
 **Note**: Support for additional regions and document types may be available. Contact your account manager for the most up-to-date list of supported countries and document types.
@@ -119,6 +120,6 @@ Name validation is currently supported for the following regions and document ty
 PUT https://api.verifik.co/v2/document-validations/{id}/validate
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`
 
 </details>

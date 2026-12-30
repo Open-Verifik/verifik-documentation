@@ -106,7 +106,7 @@ Isso complementa [cidadão por documento](/identity-validation/colombia/colombia
 - Resolver NUIP/CC a partir de um serial de registro civil conhecido
 - Trilhas de auditoria que armazenam serials em vez de números de documento
 
-### Notes
+### Observações
 
 - **`serial`** contém apenas dígitos (preenchimento com zeros à esquerda é aceito).
 - **Serial de exemplo no sandbox:** `0031058170` (mapeia para números de documento sandbox na faixa **`10000001`–`10000010`**).
@@ -121,4 +121,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/registraduria/serial
 ```
 
-- Query params: `serial`
+- Parâmetros de consulta: `serial`

@@ -1,190 +1,86 @@
 ---
 id: list-all-persons
-title: List All Persons
-description: Retrieve a list of all persons in the facial recognition system
-slug: /resources/list-all-persons
+title: "列出所有人员"
+sidebar_label: "列出所有人员"
+description: "获取人脸识别系统中所有人员的列表"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/persons
-  - /v2/face-recognition/persons
-  - v2 face-recognition persons
-  - api/face-recognition/persons
-  - /api/face-recognition/persons
-  - api face-recognition persons
-  - api.verifik.co/v2/face-recognition/persons
-  - 'https://api.verifik.co/v2/face-recognition/persons'
-  - GET v2/face-recognition/persons
   - GET /v2/face-recognition/persons
-  - face-recognition/persons
-  - /face-recognition/persons
+slug: /resources/list-all-persons
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List All Persons
+# 列出所有人员
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/persons"
-	title="List All Persons"
-	summary="Returns persons stored in Verifik for your project. Supports pagination, filters, and optional population of related collections or client data."
+	title="列出所有人员"
+	summary="返回为您的客户端存储的已注册人员，支持分页、集合/状态筛选以及可选的关联数据展开。"
+	badges={[
+		{ label: "免费读取调用（0 额度）", tone: "success" },
+		{ label: "分页（每页最多 100 条）", tone: "info" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "请求格式。" },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "您的 Verifik JWT Bearer 令牌。" },
 	]}
 	queryParams={[
-		{
-			"name": "page",
-			"type": "number",
-			"required": false,
-			"description": "Page number (default: 1).",
-			"default": 1,
-			"example": "1"
-		},
-		{
-			"name": "limit",
-			"type": "number",
-			"required": false,
-			"description": "Page size (default: 10, max: 100).",
-			"default": 10,
-			"example": "10"
-		},
-		{
-			"name": "collection",
-			"type": "string",
-			"required": false,
-			"description": "Filter by collection ID."
-		},
-		{
-			"name": "status",
-			"type": "string",
-			"required": false,
-			"description": "One of active, inactive, pending.",
-			"example": "active"
-		},
-		{
-			"name": "populates[]",
-			"type": "string[]",
-			"required": false,
-			"description": "Related data to include: collections, client. Repeat the query key or pass an array per your HTTP client.",
-			"example": "collections"
-		}
+		{ name: "page", type: "number", required: false, default: 1, example: 1, description: "页码。" },
+		{ name: "limit", type: "number", required: false, default: 10, example: 10, description: "每页数量（最大 `100`）。" },
+		{ name: "collection", type: "string", required: false, description: "按集合 ID 筛选。" },
+		{ name: "status", type: "string", required: false, enum: ["active", "inactive", "pending"], example: "active", description: "按注册状态筛选。" },
+		{ name: "populates[]", type: "string[]", required: false, enum: ["collections", "client"], description: "要包含的关联数据（`collections`、`client`）。" },
 	]}
-	sampleQuery={{"page":1,"limit":10,"status":"active","populates[]":"collections"}}
+	sampleQuery={{ page: 1, limit: 10, status: "active", "populates[]": ["collections"] }}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"id": "…",
-				"data": [
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "分页的已注册人员数组。",
+			body: {
+				id: "PL7Q1",
+				data: [
 					{
-						"_id": "person_123456789",
-						"name": "John Doe",
-						"gender": "M",
-						"date_of_birth": {
-							"year": 1990,
-							"month": 1,
-							"day": 15
-						},
-						"nationality": "US",
-						"images": [
-							"<base64>",
-							"<base64>"
-						],
-						"collections": [
-							{
-								"_id": "collection_123456789",
-								"name": "VIP Customers",
-								"description": "High-value customers"
-							}
-						],
-						"notes": "VIP customer",
-						"client": "client_123456789",
-						"status": "active",
-						"createdAt": "2024-01-15T10:30:00.000Z",
-						"updatedAt": "2024-01-15T10:30:00.000Z"
-					}
+						_id: "person_123456789",
+						name: "John Doe",
+						gender: "M",
+						date_of_birth: { year: 1990, month: 1, day: 15 },
+						nationality: "US",
+						collections: [{ _id: "collection_123456789", name: "VIP Customers" }],
+						notes: "VIP customer",
+						status: "active",
+						createdAt: "2024-01-15T10:30:00.000Z",
+					},
 				],
-				"pagination": {
-					"page": 1,
-					"limit": 10,
-					"total": 1,
-					"pages": 1
-				},
-				"signature": {
-					"message": "Certified by Verifik.co",
-					"dateTime": "…"
-				}
-			}
+				pagination: { page: 1, limit: 10, total: 1, pages: 1 },
+				signature: { message: "Certified by Verifik.co", dateTime: "December 9, 2026 3:00 PM" },
+			},
 		},
-		{
-			"status": 401,
-			"id": "401-1",
-			"label": "401/403",
-			"body": {
-				"message": "Authentication required",
-				"code": "UNAUTHORIZED"
-			}
-		},
-		{
-			"status": 401,
-			"id": "401-2",
-			"label": "401/403 (2)",
-			"body": {
-				"message": "token_expired",
-				"code": "FORBIDDEN"
-			}
-		},
-		{
-			"status": 409,
-			"id": "409-3",
-			"label": "409",
-			"body": {
-				"message": "Invalid query parameters",
-				"code": "INVALID_PARAMETERS"
-			}
-		},
-		{
-			"status": 500,
-			"id": "500-4",
-			"label": "500",
-			"body": {
-				"message": "internal_error",
-				"code": "ERROR"
-			}
-		}
+		{ status: 409, id: "409", label: "409 Invalid Params", body: { message: "Invalid query parameters", code: "INVALID_PARAMETERS" } },
+		{ status: 401, id: "401", label: "401 Unauthorized", body: { message: "Authentication required", code: "UNAUTHORIZED" } },
 	]}
 />
 
-### Notes
+## 说明
 
-- Typical responses use the Verifik envelope (`id`, `data`, `signature`); list payloads may also include `pagination` at the top level—confirm the exact shape in your environment.
-- `limit` is capped at **100**; use `page` to walk large result sets.
-- Use `populates[]` when you need embedded **collections** or **client** instead of raw IDs only.
-- Each item in `data` follows [The Person Object](/resources/the-person-object) (fields may vary with population and API version).
+- `limit` 上限为 **100**；请使用 `page` 遍历较大的结果集。
+- 如果需要内嵌的 `collections` 或 `client` 对象而非原始 ID，请使用 `populates[]`。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/face-recognition/persons
 ```
 
-- Query params: `page`, `limit`, `collection`, `status`, `populates[]`
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 查询参数：`page`、`limit`、`collection`、`status`、`populates[]`。
 
 </details>

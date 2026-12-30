@@ -1,59 +1,61 @@
-# Projects
+# プロジェクト
+
+> プロジェクトは Verifik システムの基盤であり、貴社に関する重要な情報がすべて含まれています
 
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/projects/projects/
-### Overview
+### 概要
 
-Projects are the foundation of your Verifik system - they contain all the essential information about your company or organization that will be used across all your verification services. Think of them as your company profile that ensures your brand is represented correctly and legally when using Verifik's services.
+プロジェクトは Verifik システムの基盤であり、すべての検証サービスで使用される、貴社または組織に関する重要な情報がすべて含まれています。Verifik のサービスを利用する際に、ブランドが正しく適法に表示されるようにする会社プロフィールと考えてください。
 
-### How Projects Work
+### プロジェクトの仕組み
 
-Every Project serves as a container for your company's identity, branding, and legal information. When users go through verification processes, Verifik uses your Project settings to display your brand, send communications, and ensure compliance with legal requirements.
+各プロジェクトは、貴社のアイデンティティ、ブランディング、法的情報をまとめる入れ物の役割を果たします。ユーザーが検証プロセスを進める際、Verifik はプロジェクトの設定を使用して、ブランドの表示、連絡の送信、法的要件の遵守を行います。
 
-### What Projects Store
+### プロジェクトに保存される内容
 
-Projects are comprehensive company profiles that define every aspect of how your brand appears to users:
+プロジェクトは、ユーザーにブランドがどのように表示されるかをあらゆる面から定義する、包括的な会社プロフィールです。
 
-#### Company Identity
-* Your company name and contact information
-* Legal addresses and business details
-* Contact email for support and communications
-* Privacy policy and terms of service links
+#### 企業情報
+* 会社名と連絡先情報
+* 法的な住所と事業者情報
+* サポートと連絡用のメールアドレス
+* プライバシーポリシーと利用規約のリンク
 
-#### Branding & Design
-* Company logo and visual identity
-* Color schemes for buttons, text, and backgrounds
-* Custom images and positioning
-* Overall look and feel of your verification interface
+#### ブランディングとデザイン
+* 会社のロゴとビジュアルアイデンティティ
+* ボタン、テキスト、背景の配色
+* 独自の画像と配置
+* 検証画面の全体的なデザイン
 
-#### Legal & Compliance
-* Privacy policy requirements
-* Terms and conditions links
-* Data protection officer information
-* Regulatory compliance settings
+#### 法務とコンプライアンス
+* プライバシーポリシーの要件
+* 利用規約のリンク
+* データ保護責任者の情報
+* 規制遵守の設定
 
-### API Endpoints
+### API エンドポイント
 
-#### Create a Project
+#### プロジェクトを作成する
 ```
 POST https://api.verifik.co/v2/projects
 ```
 
-#### List All Projects
+#### すべてのプロジェクトを一覧表示する
 ```
 GET https://api.verifik.co/v2/projects
 ```
 
-#### Retrieve a Project
+#### プロジェクトを取得する
 ```
 GET https://api.verifik.co/v2/projects/{projectId}
 ```
 
-#### Update a Project
+#### プロジェクトを更新する
 ```
 PUT https://api.verifik.co/v2/projects/{projectId}
 ```
 
-### Project Object Structure
+### プロジェクトオブジェクトの構造
 
 ```json
 {
@@ -76,9 +78,9 @@ PUT https://api.verifik.co/v2/projects/{projectId}
 }
 ```
 
-### Use Cases
+### ユースケース
 
-- **Brand Consistency**: Ensure your brand appears correctly across all verification flows
-- **Legal Compliance**: Meet regulatory requirements for data protection
-- **User Experience**: Provide a seamless, branded experience for your users
-- **Multi-tenant Support**: Manage multiple projects for different business units
+- **ブランドの一貫性**: すべての検証フローでブランドが正しく表示されるようにします
+- **法令遵守**: データ保護に関する規制要件を満たします
+- **ユーザー体験**: ブランドを反映したスムーズな体験をユーザーに提供します
+- **マルチテナント対応**: 事業部門ごとに複数のプロジェクトを管理できます

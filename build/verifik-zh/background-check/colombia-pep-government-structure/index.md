@@ -136,10 +136,10 @@
 | 场景 | 参数 | 结果 |
 | :--- | :--- | :--- |
 | 数据源有记录 | `fullName: "MARIA LOPEZ"` | 命中时 isPEP 为 true 的 200。 |
-| 缺少必填值 | Omit every search value | 没有检索值时为 409。 |
+| 缺少必填值 | 省略所有搜索值 | 没有检索值时为 409。 |
 | 未知的值 | `fullName: "CLEAN NAME"` | isPEP 为 false 的 200。单纯未命中不是 404。 |
 
-401 when the bearer token is missing or rejected.
+缺少 Bearer 令牌或令牌被拒绝时返回 401。
 
 纯文本 Markdown 参考
 
@@ -149,4 +149,4 @@
 GET https://api.verifik.co/v2/co/pep/estructura-gobierno
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- 查询参数：`fullName`、`documentNumber`、`documentType`

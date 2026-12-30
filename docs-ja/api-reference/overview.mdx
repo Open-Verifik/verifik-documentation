@@ -68,7 +68,7 @@ Verifik の REST API は **4 つの方法** で統合できます。**ホスト�
     <Card
       eyebrow="3 · 連結・一括処理"
       icon={<Layers3 />}
-      title="SmartBatch & SmartReports"
+      title="SmartBatch と SmartReports"
       description="カタログ手順を連結し、async.verifik.co キューとスコア付き HTML/PDF レポートを実行します。"
       link="#orchestration-and-dossiers"
       cta="バッチとレポートを見る"
@@ -145,7 +145,7 @@ Verifik の REST API は **4 つの方法** で統合できます。**ホスト�
 
 | ドメイン | 主なエンドポイント | 機能 |
 | :--- | :--- | :--- |
-| **Document Liveness** | [`POST /v2/document-liveness`](/verifik-ja/resources/create-a-document-liveness) | 画面リプレイ、印刷コピー、顔写真差し替え、デジタル改ざん検知とフォレンジックレポート |
+| **書類ライブネス** | [`POST /v2/document-liveness`](/verifik-ja/resources/create-a-document-liveness) | 画面リプレイ、印刷コピー、顔写真差し替え、デジタル改ざん検知とフォレンジックレポート |
 | **顔生体認証** | [`POST /v2/face-recognition/liveness`](/verifik-ja/biometrics/liveness)<br />[`POST /v2/face-recognition/compare`](/verifik-ja/biometrics/compare)<br />[`POST /v2/face-recognition/compare-with-liveness`](/verifik-ja/biometrics/compare-with-liveness)<br />[`POST /v2/face-recognition/search`](/verifik-ja/biometrics/search) | iBeta Level 2 ライブネス、1:1 照合、1:N 検索、ZK [HumanAuthn](/verifik-ja/biometrics/humanauthn) |
 | **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/verifik-ja/ocr-engines/scan-studio)<br />[`POST /v2/ocr/scan-agent`](/verifik-ja/ocr-engines/scan-agent)<br />[`POST /v2/ocr/scan-prompt`](/verifik-ja/ocr-engines/scan-prompt) | 構造化フィールド抽出、両面書類スキャン、プロンプト抽出 |
 | **OTP 通信** | [`POST /v2/communication/email`](/verifik-ja/communication/email-otp)<br />[`POST /v2/communication/sms`](/verifik-ja/communication/sms)<br />[`POST /v2/communication/whatsapp`](/verifik-ja/communication/whatsapp) | メール・SMS・WhatsApp でのワンタイムコード送信 |

@@ -1,13 +1,13 @@
-# Update Account Retention Policy
+# 更新账户保留策略
 
-> Configure default data retention and storage modes across your entire Verifik account
+> 为您的整个 Verifik 账户配置默认的数据保留和存储模式
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/data-retention/update-client-retention-policy/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/client-settings/data`
 
-Updates the account-wide Data Retention Policy on ClientSettings.data. All projects and project flows inherit these settings unless explicitly overridden.
+更新 ClientSettings.data 上的账户级数据保留策略。除非明确覆盖，否则所有项目和项目流程都会继承这些设置。
 
 ### Headers
 
@@ -20,10 +20,10 @@ Updates the account-wide Data Retention Policy on ClientSettings.data. All proje
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `mode` | `string` | No | `storage` | Default storage mode (store, ephemeral, none) |
-| `types` | `object` | No | — | Granular settings for documentImages, faceImages, ocrExtraction, and documentLiveness |
-| `webhookHoldHours` | `number` | No | — | Webhook hold duration (24 to 72 hours) |
-| `allowManualDelete` | `boolean` | No | — | Whether manual erasure routes are enabled |
+| `mode` | `string` | No | `storage` | 默认存储模式（store、ephemeral、none） |
+| `types` | `object` | No | — | 针对 documentImages、faceImages、ocrExtraction 和 documentLiveness 的细分设置 |
+| `webhookHoldHours` | `number` | No | — | Webhook 保留时长（24 至 72 小时） |
+| `allowManualDelete` | `boolean` | No | — | 是否启用手动删除路由 |
 
 ### Sample Responses
 
@@ -68,10 +68,10 @@ Updates the account-wide Data Retention Policy on ClientSettings.data. All proje
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 PUT https://api.verifik.co/v2/client-settings/data
 ```
 
-- Body params: `mode`, `types`, `webhookHoldHours`, `allowManualDelete`
+- 请求体参数：`mode`、`types`、`webhookHoldHours`、`allowManualDelete`

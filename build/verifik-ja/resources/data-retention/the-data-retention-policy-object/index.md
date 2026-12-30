@@ -1,53 +1,53 @@
-# The Data Retention Policy Object
+# Data Retention Policy オブジェクト
 
-> The Data Retention Policy object defines storage duration, modes, and purge behavior across media types.
+> Data Retention Policy オブジェクトは、メディアの種類ごとの保存期間、モード、削除動作を定義します。
 
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/data-retention/the-data-retention-policy-object/
-### Overview
+### 概要
 
-The Data Retention Policy object represents storage rules applied to your account, projects, or individual project flows. It governs whether KYC images and personal data are kept indefinitely, stored for a specific duration, or deleted immediately upon verification.
+Data Retention Policy オブジェクトは、アカウント、プロジェクト、または個々のプロジェクトフローに適用される保存ルールを表します。KYC 画像と個人データを無期限に保持するか、一定期間保存するか、検証後すぐに削除するかを決定します。
 
-### Attributes
+### 属性
 
 #### `mode`
-**Type:** String
-**Values:** `"store"` | `"ephemeral"` | `"none"`
-**Default:** `"store"`
+**型:** String
+**値:** `"store"` | `"ephemeral"` | `"none"`
+**既定値:** `"store"`
 
-The primary storage mode for the entity. When specified at the top level, it acts as the default mode for all sub-types.
+エンティティの主要な保存モード。最上位で指定すると、すべてのサブタイプのデフォルトモードになります。
 
 #### `types`
-**Type:** Object
-**Required:** Yes
+**型:** Object
+**必須:** はい
 
-Per-media granular retention rules. Contains the following sub-objects:
+メディアごとの詳細な保持ルール。次のサブオブジェクトが含まれます。
 
-- **`types.documentImages`**: Front and back document photos.
-- **`types.faceImages`**: Facial photos and selfies captured during biometric validation.
-- **`types.ocrExtraction`**: Text data extracted from the document.
-- **`types.documentLiveness`**: Document tilt and liveness check photos.
+- **`types.documentImages`**: 書類の表面と裏面の写真。
+- **`types.faceImages`**: 生体認証検証中に撮影された顔写真と自撮り。
+- **`types.ocrExtraction`**: 書類から抽出されたテキストデータ。
+- **`types.documentLiveness`**: 書類を傾けた写真とライブネスチェックの写真。
 
-Each sub-object contains:
-* `mode` (String): `"store"` | `"ephemeral"` | `"none"`
-* `retentionHours` (Number | null): How many hours to keep stored media. `null` or omitted means keep indefinitely until manually erased.
+各サブオブジェクトには次の項目が含まれます。
+* `mode`（String）: `"store"` | `"ephemeral"` | `"none"`
+* `retentionHours`（Number または null）: 保存したメディアを保持する時間数。`null` または省略した場合、手動で消去するまで無期限に保持されます。
 
 #### `webhookHoldHours`
-**Type:** Number
-**Default:** `24`
-**Minimum:** `24`
-**Maximum:** `72`
+**型:** Number
+**既定値:** `24`
+**最小値:** `24`
+**最大値:** `72`
 
-Safety window in hours during which data in `ephemeral` or `none` mode is held to guarantee that webhook notifications and retries succeed before data is deleted.
+データの削除前に Webhook 通知とその再試行が確実に成功するよう、`ephemeral` または `none` モードのデータを保持しておく猶予時間（時間単位）。
 
 #### `allowManualDelete`
-**Type:** Boolean
-**Default:** `true`
+**型:** Boolean
+**既定値:** `true`
 
-Whether administrators and authorized API clients may call manual erasure endpoints on individual records.
+管理者および承認済みの API クライアントが、個々のレコードに対して手動消去エンドポイントを呼び出せるかどうか。
 
 ---
 
-### Example Policy Object
+### ポリシーオブジェクトの例
 
 ```json
 {

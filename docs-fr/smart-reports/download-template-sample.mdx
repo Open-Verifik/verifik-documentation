@@ -51,7 +51,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		},
 		{
 			"name": "Authorization",
-			"value": "Bearer <VERIFIKJWT>",
+			"value": "Bearer <VERIFIK_JWT>",
 			"required": true,
 			"description": ""
 		}
@@ -131,7 +131,7 @@ Générez un fichier PDF binaire à partir d'un modèle Smart Report enregistré
 
 Dans les pipelines headless et les suites de vérification CI, utilisez ce point de terminaison après avoir itéré avec [Prévisualiser le HTML d'un modèle](/verifik-fr/smart-reports/preview-template-html) pour inspecter la vraie pagination Chromium ou PDFKit, les polices personnalisées, les filigranes, les en-têtes/pieds de page et les marges sur disque avant de passer le modèle en production sur des exécutions `SmartBatch`. Les corps de requête JSON sont pris en charge jusqu'à `64MB`.
 
-### Notes
+### Remarques
 
 - N'appelez pas `res.json()` sur une réponse `200` de ce point de terminaison ; lisez la réponse comme un tampon binaire (`arraybuffer` / `bytes` / `io.Copy`) et enregistrez-la sur disque ou dans un stockage objet.
 - Si vous omettez `sampleData` et `printHtml` (par exemple en envoyant `{}`), le point de terminaison utilise le `sampleData` enregistré sur le modèle lui-même.
@@ -156,7 +156,7 @@ Dans les pipelines headless et les suites de vérification CI, utilisez ce point
 POST https://api.verifik.co/v2/smart-report-templates/{id}/download-sample
 ```
 
-- Path params: `id`
-- Body params: `sampleData`, `printHtml`
+- Paramètres de chemin : `id`
+- Paramètres du corps : `sampleData`, `printHtml`
 
 </details>

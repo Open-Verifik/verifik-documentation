@@ -1,16 +1,16 @@
-# Update a Scan Prompt Template
+# Scan Prompt テンプレートの更新
 
-> Update an existing scan prompt template
+> 既存の Scan Prompt テンプレートを更新します
 > Canonical docs: https://docs.verifik.co/verifik-ja/ocr-engines/scan-prompt/update-a-scan-prompt-template/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/ocr/scan-prompt/template/{id}`
 
-Update an existing scan prompt template. Clients can update their own custom templates; system templates are protected.
+既存の Scan Prompt テンプレートを更新します。クライアントは自分のカスタムテンプレートを更新できますが、システムテンプレートは保護されています。
 
-- Client-owned Templates Only
-- System Templates Protected
+- クライアント所有のテンプレートのみ
+- システムテンプレートを保護
 
 ### Headers
 
@@ -23,20 +23,20 @@ Update an existing scan prompt template. Clients can update their own custom tem
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique ObjectId of the template to update. Example: `template_id_123`. |
+| `id` | `string` | Yes | — | 更新するテンプレートの一意の ObjectId。 Example: `template_id_123`. |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `name` | `string` | No | — | Template name. Example: `Updated CC Template`. |
-| `description` | `string` | No | — | Template description. Example: `Updated description`. |
-| `prompt` | `string` | No | — | The prompt text (minimum `50` characters). |
-| `documentTypes` | `string[]` | No | — | Array of document types this template applies to. |
-| `fields` | `string[]` | No | — | Array of fields to extract. |
-| `format` | `string` | No | — | Output format (e.g. `json`). |
-| `requiresBackSide` | `boolean` | No | — | Whether the template requires a back side image. |
-| `active` | `boolean` | No | — | Whether the template is active. |
+| `name` | `string` | No | — | テンプレート名。 Example: `Updated CC Template`. |
+| `description` | `string` | No | — | テンプレートの説明。 Example: `Updated description`. |
+| `prompt` | `string` | No | — | プロンプトのテキスト（`50` 文字以上）。 |
+| `documentTypes` | `string[]` | No | — | このテンプレートを適用する書類の種類の配列。 |
+| `fields` | `string[]` | No | — | 抽出するフィールドの配列。 |
+| `format` | `string` | No | — | 出力形式（例: `json`）。 |
+| `requiresBackSide` | `boolean` | No | — | テンプレートに裏面画像が必要かどうか。 |
+| `active` | `boolean` | No | — | テンプレートが有効かどうか。 |
 
 ### Example Path Parameters
 
@@ -51,7 +51,7 @@ Update an existing scan prompt template. Clients can update their own custom tem
 ```json
 {
   "name": "Updated CC Template",
-  "description": "Updated description",
+  "description": "更新後の説明",
   "prompt": "From the provided image, extract the following fields: {{fields}} in {{format}} format.",
   "documentTypes": [
     "CC"
@@ -71,7 +71,7 @@ Update an existing scan prompt template. Clients can update their own custom tem
 
 #### 200 OK
 
-Updated Scan Prompt template.
+更新された Scan Prompt テンプレート。
 
 ```json
 {
@@ -101,7 +101,7 @@ Updated Scan Prompt template.
 
 #### 403 Forbidden
 
-Attempted to modify a system template.
+システムテンプレートを変更しようとしました。
 
 ```json
 {
@@ -112,7 +112,7 @@ Attempted to modify a system template.
 
 #### 404 Not Found
 
-Template ID not found.
+テンプレート ID が見つかりません。
 
 ```json
 {
@@ -121,20 +121,20 @@ Template ID not found.
 }
 ```
 
-## Features
+## 機能
 
-- **Template Updates**: Update existing template properties
-- **Access Control**: Clients can only update their own templates
-- **System Template Protection**: Clients cannot update system templates
-- **Flexible Updates**: Update any template property as needed
+- **テンプレートの更新**: 既存テンプレートのプロパティを更新
+- **アクセス制御**: クライアントは自分のテンプレートのみ更新できます
+- **システムテンプレートの保護**: クライアントはシステムテンプレートを更新できません
+- **柔軟な更新**: 必要に応じて任意のテンプレートプロパティを更新
 
-Plaintext Markdown Reference
+プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 PUT https://api.verifik.co/v2/ocr/scan-prompt/template/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Body params: `name`, `description`, `prompt`, `documentTypes`, `fields`, `format`, `requiresBackSide`, `active`.
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- パスパラメータ: `id`（必須）。本文パラメータ: `name`、`description`、`prompt`、`documentTypes`、`fields`、`format`、`requiresBackSide`、`active`。

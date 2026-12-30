@@ -77,34 +77,6 @@ Campos típicos de resposta: `expired`, `plateNumber`, `permitNumber`, `expiryDa
 
 Use este serviço para confirmar rapidamente a validade da etiqueta de placa junto ao registo governamental de Ontário. Ideal para onboarding de frotas, conformidade e verificação de veículos.
 
-## Referência da API
-
-### Solicitação
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/ca/ontario/plate", {
-  params: { plate: "BKTR456", permitNumber: "N9166001" },
-  headers: { Accept: "application/json", Authorization: `Bearer ${process.env.VERIFIK_TOKEN}` },
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import requests
-
-url = "https://api.verifik.co/v2/ca/ontario/plate"
-params = {"plate": "BKTR456", "permitNumber": "N9166001"}
-headers = {"Accept": "application/json", "Authorization": "Bearer <token>"}
-response = requests.get(url, params=params, headers=headers)
-print(response.text)
-```
-
 Referência Markdown em texto simples
 
 ### Endpoint
@@ -113,4 +85,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/ca/ontario/plate
 ```
 
-- Query params: `plate`, `permitNumber`
+- Parâmetros de consulta: `plate`, `permitNumber`

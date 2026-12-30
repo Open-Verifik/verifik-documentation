@@ -123,7 +123,7 @@ Use quando você conhece atributos de identidade pessoal, mas não o NUIP/CC, ou
 - Pré-selecionar solicitantes quando apenas dados biográficos estão disponíveis
 - Conferir a ortografia do nome com resultados do registro civil
 
-### Notes
+### Observações
 
 - Sempre inspecione **`matches`**; consultas por nome podem retornar mais de uma pessoa.
 - **`fecha`** deve ser **`DD/MM/YYYY`** (data de nascimento).
@@ -139,4 +139,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/cedula/by-name
 ```
 
-- Query params: `primerNombre`, `primerApellido`, `sexo`, `fecha`, `segundoNombre`, `segundoApellido`
+- Parâmetros de consulta: `primerNombre`, `primerApellido`, `sexo`, `fecha`, `segundoNombre`, `segundoApellido`

@@ -1,20 +1,22 @@
 ---
 id: update-client-retention-policy
-title: Update Account Retention Policy
-description: Configure default data retention and storage modes across your entire Verifik account
+title: "Mettre à jour la politique de conservation du compte"
+sidebar_label: "Mettre à jour la politique du compte"
+description: "Configurer les modes de conservation et de stockage par défaut des données pour l'ensemble de votre compte Verifik"
 hide_table_of_contents: true
+slug: /resources/data-retention/update-client-retention-policy
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Update Account Retention Policy
+# Mettre à jour la politique de conservation du compte
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/client-settings/data"
-	title="Update Account Retention Policy"
-	summary="Updates the account-wide Data Retention Policy on ClientSettings.data. All projects and project flows inherit these settings unless explicitly overridden."
+	title="Mettre à jour la politique de conservation du compte"
+	summary="Met à jour la politique de conservation des données de tout le compte dans ClientSettings.data. Tous les projets et flux de projet héritent de ces paramètres, sauf s'ils sont explicitement remplacés."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -34,26 +36,26 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "mode",
 			"type": "string",
 			"required": false,
-			"description": "Default storage mode (store, ephemeral, none)",
+			"description": "Mode de stockage par défaut (store, ephemeral, none)",
 			"default": "storage"
 		},
 		{
 			"name": "types",
 			"type": "object",
 			"required": false,
-			"description": "Granular settings for documentImages, faceImages, ocrExtraction, and documentLiveness"
+			"description": "Paramètres détaillés pour documentImages, faceImages, ocrExtraction et documentLiveness"
 		},
 		{
 			"name": "webhookHoldHours",
 			"type": "number",
 			"required": false,
-			"description": "Webhook hold duration (24 to 72 hours)"
+			"description": "Durée de conservation pour les webhooks (24 à 72 heures)"
 		},
 		{
 			"name": "allowManualDelete",
 			"type": "boolean",
 			"required": false,
-			"description": "Whether manual erasure routes are enabled"
+			"description": "Indique si les routes d'effacement manuel sont activées"
 		}
 	]}
 	responses={[
@@ -108,6 +110,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 PUT https://api.verifik.co/v2/client-settings/data
 ```
 
-- Body params: `mode`, `types`, `webhookHoldHours`, `allowManualDelete`
+- Paramètres du corps : `mode`, `types`, `webhookHoldHours`, `allowManualDelete`
 
 </details>

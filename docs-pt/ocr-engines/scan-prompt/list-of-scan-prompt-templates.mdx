@@ -1,0 +1,120 @@
+---
+id: ocr-engines-scan-prompt-list-of-scan-prompt-templates
+title: "Lista de modelos Scan Prompt"
+description: "Consulte a lista de modelos Scan Prompt disponíveis"
+slug: /ocr-engines/scan-prompt/list-of-scan-prompt-templates
+hide_table_of_contents: true
+keywords:
+  - v2/ocr/scan-prompt/templates
+  - /v2/ocr/scan-prompt/templates
+  - v2 ocr scan-prompt templates
+  - api/ocr/scan-prompt/templates
+  - /api/ocr/scan-prompt/templates
+  - api ocr scan-prompt templates
+  - api.verifik.co/v2/ocr/scan-prompt/templates
+  - 'https://api.verifik.co/v2/ocr/scan-prompt/templates'
+  - GET v2/ocr/scan-prompt/templates
+  - GET /v2/ocr/scan-prompt/templates
+  - ocr/scan-prompt/templates
+  - /ocr/scan-prompt/templates
+  - scan-prompt/templates
+  - /scan-prompt/templates
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Lista de modelos Scan Prompt
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ocr/scan-prompt/templates"
+	title="Lista de modelos Scan Prompt"
+	summary="Consulte a lista de modelos Scan Prompt disponíveis. Cada cliente vê seus próprios modelos personalizados junto com os modelos do sistema da Verifik."
+	badges={[
+		{ label: "Consulta gratuita (0 créditos)", tone: "success" },
+		{ label: "Modelos do sistema e do cliente", tone: "info" },
+	]}
+	headers={[
+		{ name: "Accept", value: "application/json", required: true, description: "Formato da resposta." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Seu token JWT Bearer da Verifik." },
+	]}
+	queryParams={[
+		{
+			name: "documentType",
+			type: "string",
+			required: false,
+			example: "CC",
+			description: "Filtro opcional por tipo de documento (por exemplo, `CC`, `DNI`).",
+		},
+	]}
+	sampleQuery={{ documentType: "CC" }}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Lista de modelos do sistema e do cliente correspondentes.",
+			body: {
+				data: [
+					{
+						_id: "template_id_123",
+						name: "CC - Escaneo de cédulas de Colombia",
+						description: "Template for scanning Colombian ID cards",
+						documentTypes: ["CC"],
+						fields: ["firstName", "lastName", "documentNumber", "dateOfBirth"],
+						prompt: "From the provided image of the legal document, extract the fields {{fields}} in {{format}} format.",
+						format: "json",
+						requiresBackSide: true,
+						system: true,
+						active: true,
+						version: 1,
+					},
+					{
+						_id: "template_id_456",
+						name: "Custom CC Template",
+						description: "Custom template for CC documents",
+						documentTypes: ["CC"],
+						fields: ["firstName", "lastName", "documentNumber"],
+						prompt: "Extract these fields from the document: {{fields}} in {{format}} format.",
+						format: "json",
+						requiresBackSide: false,
+						system: false,
+						client: "client_id_789",
+						active: true,
+						version: 1,
+					},
+				],
+			},
+		},
+		{
+			status: 401,
+			id: "401",
+			label: "401 Unauthorized",
+			description: "Token Bearer ausente ou inválido.",
+			body: { error: "Unauthorized", message: "UNAUTHORIZED" },
+		},
+	]}
+/>
+
+## Recursos
+
+- **Gestão de modelos**: consulte todos os modelos disponíveis
+- **Filtros**: filtre os modelos por tipo de documento
+- **Controle de acesso**: superadministradores veem todos os modelos; clientes veem os próprios e os do sistema
+- **Modelos do sistema**: acesso a modelos do sistema já configurados
+- **Modelos do cliente**: acesso a modelos personalizados criados pelo cliente
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ocr/scan-prompt/templates
+```
+
+- Cabeçalhos: `Accept: application/json`, `Authorization: Bearer <token>`
+- Parâmetros de consulta opcionais: `documentType`.
+
+</details>

@@ -1,6 +1,7 @@
 ---
 id: nextjs
 title: Next.js SDK (@verifik/access-nextjs)
+sidebar_label: "Next.js SDK (@verifik/access-nextjs)"
 description: 보안 우선 Next.js App Router BFF 핸들러, Edge 미들웨어, getServerSession, requireStepUp, __Host- AES-GCM HttpOnly 쿠키 및 CSRF/오픈 리디렉션 방어
 slug: /access/sdks/nextjs
 ---

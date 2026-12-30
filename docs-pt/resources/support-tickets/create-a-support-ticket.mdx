@@ -1,21 +1,22 @@
 ---
 id: create-a-support-ticket
-title: Create a Support Ticket
-description: Create a new support ticket for customer support
-slug: /resources/create-a-support-ticket
+title: "Criar um chamado de suporte"
+sidebar_label: "Criar um ticket de suporte"
+description: "Crie um novo chamado para o suporte ao cliente"
 hide_table_of_contents: true
+slug: /resources/create-a-support-ticket
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create a Support Ticket
+# Criar um chamado de suporte
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/support-tickets"
-	title="Create a Support Ticket"
-	summary="This endpoint allows you to create a new support ticket for customer support and issue tracking."
+	title="Criar um chamado de suporte"
+	summary="Este endpoint permite criar um novo chamado de suporte para atendimento ao cliente e acompanhamento de problemas."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -35,20 +36,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "title",
 			"type": "string",
 			"required": true,
-			"description": "The title or subject of the support ticket.",
+			"description": "Título ou assunto do chamado de suporte.",
 			"example": "API Integration Issue"
 		},
 		{
 			"name": "description",
 			"type": "string",
 			"required": true,
-			"description": "Detailed description of the issue or request."
+			"description": "Descrição detalhada do problema ou da solicitação."
 		},
 		{
 			"name": "priority",
 			"type": "string",
 			"required": true,
-			"description": "Priority level: low, medium, high, urgent",
+			"description": "Nível de prioridade: low, medium, high, urgent",
 			"example": "high"
 		},
 		{
@@ -62,12 +63,12 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "tags",
 			"type": "array of string",
 			"required": false,
-			"description": "Array of tags for categorizing the ticket."
+			"description": "Array de tags para categorizar o chamado."
 		}
 	]}
 	sampleBody={{
-		"title": "API Integration Issue",
-		"description": "Having trouble integrating the biometric validation API. Getting 401 errors when trying to authenticate.",
+		"title": "Problema de integração da API",
+		"description": "Problemas para integrar a API de validação biométrica. Recebo erros 401 ao tentar autenticar.",
 		"priority": "high",
 		"category": "technical",
 		"tags": [
@@ -131,7 +132,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{
 			"status": 400,
 			"id": "400-1",
-			"label": "Error",
+			"label": "Erro",
 			"body": {
 				"error": "Title is required",
 				"message": "TITLE_REQUIRED"
@@ -140,7 +141,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{
 			"status": 400,
 			"id": "400-2",
-			"label": "Error (2)",
+			"label": "Erro (2)",
 			"body": {
 				"error": "Invalid priority level",
 				"message": "INVALID_PRIORITY"
@@ -158,6 +159,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/support-tickets
 ```
 
-- Body params: `title`, `description`, `priority`, `category`, `tags`
+- Parâmetros do corpo: `title`, `description`, `priority`, `category`, `tags`
 
 </details>

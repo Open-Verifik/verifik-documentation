@@ -109,7 +109,7 @@
 
 `search`(또는 `text`)로 이름을 필터하세요. 페이지네이션 메타데이터가 필요하면 `page`를 보내세요. `page`를 생략하면 `data`에 일치하는 배열만 반환되며 `total` / `pages` 필드는 없습니다.
 
-### Notes
+### 참고 사항
 
 - 목록은 JWT의 클라이언트에 속합니다. 다른 클라이언트의 목록은 읽을 수 없습니다.
 - 정렬은 항상 최신 `updatedAt`이 먼저입니다.
@@ -126,4 +126,4 @@
 GET https://api.verifik.co/v2/check-lists
 ```
 
-- Query params: `page`, `perPage`, `limit`, `search`, `text`
+- 쿼리 매개변수: `page`, `perPage`, `limit`, `search`, `text`

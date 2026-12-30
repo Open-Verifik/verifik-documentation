@@ -105,7 +105,7 @@ Envie `fullName`, `documentNumber` ou ambos. Pelo menos um dos dois é obrigató
 - **Controles de CFT:** Use o resultado na triagem de pagamentos e em revisões de financiamento do terrorismo.
 - **Escalonamento:** Encaminhe uma correspondência à conformidade antes de seguir.
 
-### Notes
+### Observações
 
 - Envie `fullName` ou `documentNumber`. Pelo menos um é obrigatório. Se ambos faltarem, a API retorna HTTP 409 com o código `MissingParameter` e a mensagem `Either fullName or documentNumber must be provided`.
 - `foundInKazakhstanAfmSanctions` é `true` quando a consulta corresponde a um registro desta lista e `false` quando não corresponde. `details` é um objeto vazio quando não há correspondência.
@@ -122,4 +122,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/kazakhstan-afm-sanctions
 ```
 
-- Query params: `fullName`, `documentNumber`
+- Parâmetros de consulta: `fullName`, `documentNumber`

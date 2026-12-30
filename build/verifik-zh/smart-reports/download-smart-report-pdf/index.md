@@ -129,5 +129,5 @@
 GET https://api.verifik.co/v2/smart-reports/{id}/download
 ```
 
-- Path params: `id`
-- Query params: `rowIndex`
+- 路径参数：`id`
+- 查询参数：`rowIndex`

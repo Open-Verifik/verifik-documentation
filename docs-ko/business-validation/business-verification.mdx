@@ -1,68 +1,68 @@
 ---
 id: business-verification
-title: Business Verification API Guide | KYB & Company Verification
-sidebar_label: Business Verification
-description: Learn how to verify companies using Verifik's Business Verification API. Validate business registrations, tax information, legal status and KYB data through one integration.
+title: "기업 확인 API 가이드 | KYB 및 회사 확인"
+sidebar_label: "기업 확인"
+description: "Verifik의 기업 확인 API로 회사를 확인하는 방법을 알아보세요. 한 번의 연동으로 사업자 등록, 세무 정보, 법적 상태, KYB 데이터를 검증할 수 있습니다."
 slug: /business-validation/kyb-business-verification-guide
 ---
 
-# Business Verification API Guide
+# 기업 확인 API 가이드
 
-**Streamline KYB processes with instant, authoritative business intelligence.**
+**즉각적이고 신뢰할 수 있는 기업 정보로 KYB 절차를 간소화하세요.**
 
-Business registrations, also known as taxpayer registrations, tax identification numbers, and other terms, are the primary legal identifiers for companies in Latin America and Europe. These records provide information such as the company name, address, type of entity, registration date, and other relevant details.
+납세자 등록, 납세자 식별 번호 등으로도 불리는 사업자 등록은 라틴아메리카와 유럽 기업의 주요 법적 식별자입니다. 이러한 기록은 회사명, 주소, 법인 유형, 등록일 및 기타 관련 세부 정보를 제공합니다.
 
-With Verifik, you can check and validate business records in seconds through automated analysis, access to official sources (depending on the country) and anti-fraud technology designed for KYB processes.
+Verifik을 사용하면 자동 분석, 공식 출처 접근(국가에 따라 다름), KYB 절차용으로 설계된 사기 방지 기술을 통해 몇 초 만에 기업 기록을 확인하고 검증할 수 있습니다.
 
-In the digital age, this data is essential for:
+디지털 시대에 이 데이터는 다음에 필수적입니다:
 
-- Business verification
-- Digital registration
-- Fraud prevention
-- Regulatory compliance
-- Electronic signatures and contracts
-- Access to financial services, insurance, education, telecommunications, and more
+- 기업 확인
+- 디지털 등록
+- 사기 방지
+- 규정 준수
+- 전자 서명 및 계약
+- 금융 서비스, 보험, 교육, 통신 등의 이용
 
-## Comprehensive Business Intelligence
+## 종합 기업 정보
 
-A business registration number is more than an identifier; it unlocks a company's complete legal profile. By querying a business identifier, Verifik provides access to critical data points, including:
+사업자 등록 번호는 단순한 식별자가 아니라 회사의 전체 법적 프로필을 여는 열쇠입니다. 기업 식별자를 조회하면 Verifik은 다음과 같은 핵심 데이터를 제공합니다:
 
-- **Legal Entity Verification:** Confirm company name, registration date, legal status, and entity type.
-- **Tax & Compliance Status:** Validate tax identification numbers, active registrations, and regulatory standing.
-- **Corporate Structure:** Access information about business type, capital structure, and authorized activities.
-- **Administrative Data:** Verify registered addresses, contact information, and administrative status.
+- **법인 확인:** 회사명, 등록일, 법적 상태, 법인 유형을 확인하세요.
+- **세무 및 규정 준수 상태:** 납세자 식별 번호, 유효한 등록, 규제상 지위를 검증하세요.
+- **기업 구조:** 사업 유형, 자본 구조, 허가된 활동에 대한 정보를 확인하세요.
+- **행정 데이터:** 등록 주소, 연락처, 행정 상태를 확인하세요.
 
-*Note: Data availability varies by country and specific registry regulations.*
+*참고: 데이터 제공 여부는 국가와 각 등록부의 규정에 따라 다릅니다.*
 
-## Global Coverage & Regional Terminology
+## 글로벌 지원 범위 및 지역별 용어
 
-A business registration is an official identifier issued by government authorities to validate legal entities and, in some countries, individual taxpayers. In Latin America and Europe, these registrations represent the primary mechanism for officially identifying, consulting, and verifying companies.
+사업자 등록은 정부 기관이 법인과 일부 국가의 경우 개인 납세자를 확인하기 위해 발급하는 공식 식별자입니다. 라틴아메리카와 유럽에서 이러한 등록은 기업을 공식적으로 식별, 조회, 확인하는 주요 수단입니다.
 
-Although each country uses different names and formats—such as RUC, NIT, CUIT, CNPJ, CIF, or EIN—they all serve the same function: to certify the legal and tax existence of an entity before public and private bodies.
+국가마다 RUC, NIT, CUIT, CNPJ, CIF, EIN처럼 이름과 형식은 다르지만, 공공 및 민간 기관에 법인의 법적·세무상 존재를 증명한다는 기능은 모두 같습니다.
 
-Verifik standardizes these regional differences, handling local formats, historical variations, and jurisdiction-specific structures to facilitate KYB processes, compliance, and international business validation.
+Verifik은 현지 형식, 과거의 변형, 관할권별 구조를 처리하여 이러한 지역별 차이를 표준화하고, KYB 절차, 규정 준수, 국제 기업 검증을 수월하게 합니다.
 
-## Regional Business Identifier Guide
+## 지역별 기업 식별자 가이드
 
-Different countries use different terms and formats for business identification. Verifik unifies these under one search parameter:
+기업 식별에 사용하는 용어와 형식은 국가마다 다릅니다. Verifik은 이를 하나의 검색 매개변수로 통합합니다:
 
-**Identifiers by country:**
-- **RUC** (Registro Único de Contribuyente): Panama, Paraguay, Peru
-- **CUIT** (Clave Única de Identificación Tributaria): Argentina
-- **NIT** (Número de Identificación Tributaria): Bolivia, Colombia
-- **CNPJ** (Cadastro Nacional de Pessoas Jurídicas): Brazil
-- **RUT** (Rol Único Tributario): Chile
-- **NITE** (Número de Identificación Tributaria Especial): Costa Rica
-- **FME** (Folio Mercantil Electrónico): Mexico
-- **NIF** (Número de Identificación Fiscal): Spain
+**국가별 식별자:**
+- **RUC**(Registro Único de Contribuyente): 파나마, 파라과이, 페루
+- **CUIT**(Clave Única de Identificación Tributaria): 아르헨티나
+- **NIT**(Número de Identificación Tributaria): 볼리비아, 콜롬비아
+- **CNPJ**(Cadastro Nacional de Pessoas Jurídicas): 브라질
+- **RUT**(Rol Único Tributario): 칠레
+- **NITE**(Número de Identificación Tributaria Especial): 코스타리카
+- **FME**(Folio Mercantil Electrónico): 멕시코
+- **NIF**(Número de Identificación Fiscal): 스페인
 
-<img src="/img/regional-business-identifier-guide.png" alt="Complete guide to regional business identifiers: RUC (Panama, Paraguay, Peru), CUIT (Argentina), NIT (Bolivia, Colombia), CNPJ (Brazil), RUT (Chile), NITE (Costa Rica), FME (Mexico), NIF (Spain)" loading="lazy" style={{borderRadius: '16px', overflow: 'hidden', boxShadow: 'none', border: 'none'}} />
+<img src="/img/regional-business-identifier-guide.png" alt="지역별 기업 식별자 종합 가이드: RUC(파나마, 파라과이, 페루), CUIT(아르헨티나), NIT(볼리비아, 콜롬비아), CNPJ(브라질), RUT(칠레), NITE(코스타리카), FME(멕시코), NIF(스페인)" loading="lazy" style={{borderRadius: '16px', overflow: 'hidden', boxShadow: 'none', border: 'none'}} />
 
-## Which Business Records can be validated with Verifik?
+## Verifik으로 어떤 기업 기록을 검증할 수 있나요?
 
-Verifik facilitates the verification of official identity documents from 13 countries, including Argentina, Bolivia, Brazil, Canada, Chile, Colombia, Costa Rica, Mexico, Panama, Paraguay, Peru, Spain, and the United States.
+Verifik은 아르헨티나, 볼리비아, 브라질, 캐나다, 칠레, 콜롬비아, 코스타리카, 멕시코, 파나마, 파라과이, 페루, 스페인, 미국 등 13개국의 공식 신원 문서 확인을 지원합니다.
 
-## How We Do It
+## 처리 방식
 
 <div style={{
   border: '1px solid #e0e0e0',
@@ -166,7 +166,7 @@ Verifik facilitates the verification of official identity documents from 13 coun
   </div>
 </div>
 
-## Benefits
+## 장점
 
 <div style={{
   border: '1px solid #e0e0e0',
@@ -275,7 +275,7 @@ Verifik facilitates the verification of official identity documents from 13 coun
   </div>
 </div>
 
-## Use Cases
+## 사용 사례
 
 <div style={{
   border: '1px solid #e0e0e0',
@@ -442,22 +442,22 @@ Verifik facilitates the verification of official identity documents from 13 coun
   </div>
 </div>
 
-## Benefits for your company
+## 기업을 위한 이점
 
-- Reduction of business fraud
-- Verified and reliable queries
-- Regulatory compliance
-- Automatic validation
-- Faster processes
-- Operational and legal security
-- Integration with internal systems
-- Ideal for high-volume queries
+- 기업 사기 감소
+- 검증되고 신뢰할 수 있는 조회
+- 규정 준수
+- 자동 검증
+- 더 빠른 처리
+- 운영 및 법적 안전성
+- 내부 시스템 연동
+- 대량 조회에 적합
 
-## Check and validate business registrations with Verifik
+## Verifik으로 사업자 등록을 확인하고 검증하세요
 
-Accelerate your processes, reduce risks, and make safer decisions with reliable data.
+신뢰할 수 있는 데이터로 업무를 가속화하고, 위험을 줄이고, 더 안전한 결정을 내리세요.
 
-👉 [**Schedule a Demo**](https://verifik.co/agendar-sesion/)
+👉 [**데모 예약하기**](https://verifik.co/agendar-sesion/)
 
 import ServiceStructuredData from "@site/src/components/ServiceStructuredData";
 

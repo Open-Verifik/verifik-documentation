@@ -1,23 +1,24 @@
 ---
 id: chile-d80
-title: Chile - Vehicle in the transport register (D80)
-description: Confirm a Chilean taxi or D80 vehicle by plate in the Ministry of Transport (MTT) register. Returns serviceType, vehicleStatus, and service expiry from the transport vehicle endpoint.
-slug: /background-check/chile-d80
+title: "Chili - Véhicule au registre des transports (D80)"
+sidebar_label: "🇨🇱 Chili — Registre des transports (D80)"
+description: "Confirmez un taxi ou un véhicule D80 chilien par sa plaque dans le registre du ministère des Transports (MTT). Renvoie serviceType, vehicleStatus et l'expiration du service depuis l'endpoint des véhicules de transport."
 keywords:
   - D80 Chile
   - taxi Chile plate
   - MTT registro transporte
   - v2/cl/transport-vehicle
   - driver onboarding Chile
+slug: /background-check/chile-d80
 ---
 
-# Chile - Vehicle in the transport register (D80)
+# Chili - Véhicule au registre des transports (D80)
 
-Ride-hailing platforms in Chile ask drivers whether they use a private car, a taxi, or a **D80** vehicle. Taxis and D80 vehicles must be registered with the Ministry of Transport and Telecommunications (MTT).
+Au Chili, les plateformes de VTC demandent aux chauffeurs s'ils utilisent une voiture particulière, un taxi ou un véhicule **D80**. Les taxis et les véhicules D80 doivent être enregistrés auprès du ministère des Transports et des Télécommunications (MTT).
 
-Verifik checks that registration by plate with the [Chile Transport Vehicle](/vehicle-validation/chile/transport-vehicle) endpoint. You don't need a separate product.
+Verifik vérifie cet enregistrement par plaque avec l'endpoint [Véhicule de transport au Chili](/verifik-fr/vehicle-validation/chile/transport-vehicle). Vous n'avez pas besoin d'un produit distinct.
 
-## Request
+## Requête
 
 ```bash
 curl -G "https://api.verifik.co/v2/cl/transport-vehicle" \
@@ -25,23 +26,23 @@ curl -G "https://api.verifik.co/v2/cl/transport-vehicle" \
   --data-urlencode "plate=BBCC12"
 ```
 
-Send the plate without spaces, dots, or dashes.
+Envoyez la plaque sans espaces, points ni tirets.
 
-## What to check in the response
+## Ce qu'il faut vérifier dans la réponse
 
-| Field               | Use it to                                                                                  |
+| Champ               | À utiliser pour                                                                                  |
 | ------------------- | ------------------------------------------------------------------------------------------ |
-| `serviceType`       | Confirm the category the vehicle is registered for, such as `TRANSPORTE URBANO DE PASAJEROS`. Compare it with the categories your program accepts. |
-| `vehicleStatus`     | Accept only vehicles whose status is `VIGENTE`.                                            |
-| `serviceExpiryDate` | Reject or flag registrations that expire before your next review.                          |
-| `serviceResponsibleName` | Compare with the driver or the fleet owner on file.                                   |
-| `brand`, `model`, `plate` | Match the vehicle the driver declared.                                               |
+| `serviceType`       | Confirmer la catégorie pour laquelle le véhicule est enregistré, comme `TRANSPORTE URBANO DE PASAJEROS`. Comparez-la aux catégories acceptées par votre programme. |
+| `vehicleStatus`     | N'accepter que les véhicules dont le statut est `VIGENTE`.                                            |
+| `serviceExpiryDate` | Refuser ou signaler les enregistrements qui expirent avant votre prochaine révision.                          |
+| `serviceResponsibleName` | Comparer avec le chauffeur ou le propriétaire de la flotte figurant dans vos dossiers.                                   |
+| `brand`, `model`, `plate` | Vérifier la correspondance avec le véhicule déclaré par le chauffeur.                                               |
 
-A plate that isn't in the MTT register returns `404`. That means the vehicle isn't registered for passenger transport, which is the expected result for a private car.
+Une plaque absente du registre du MTT renvoie `404`. Cela signifie que le véhicule n'est pas enregistré pour le transport de passagers, ce qui est le résultat attendu pour une voiture particulière.
 
-See the [full reference](/vehicle-validation/chile/transport-vehicle) for every field and error.
+Consultez la [référence complète](/verifik-fr/vehicle-validation/chile/transport-vehicle) pour tous les champs et toutes les erreurs.
 
-## Related
+## Voir aussi
 
-- [Chile - Certificado de Antecedentes](/background-check/chile-antecedentes)
-- [Usage API](/resources/usage) to report how many checks each country ran
+- [Chili - Certificado de Antecedentes](/verifik-fr/background-check/chile-antecedentes)
+- [API d'utilisation](/verifik-fr/resources/usage) pour indiquer le nombre de vérifications effectuées par pays

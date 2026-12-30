@@ -118,7 +118,7 @@
 - **차량 기술 검사 (`v3/cl/vehicle`)**: 기술 검사 상태, 이력, 가능한 경우 기술 사양서 데이터.
 - **차량 SOAP (`v2/cl/vehicle-soap`)**: 번호판과 증권 번호로 의무 신체 상해 보험 증명서 조회.
 
-### Notes
+### 참고 사항
 
 - 일치하는 기술 데이터가 없을 때 `technicalSheet`는 `null`이거나 부분적으로만 채워질 수 있습니다.
 - `XH6640`, `FHDJ31`, `DCCH18`은 안정적인 기술 검사 프로필을 반환합니다.
@@ -132,4 +132,4 @@
 GET https://api.verifik.co/v3/cl/vehicle
 ```
 
-- Query params: `plate`
+- 쿼리 매개변수: `plate`

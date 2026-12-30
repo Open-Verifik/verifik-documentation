@@ -124,11 +124,11 @@
 
 | シナリオ | パラメータ | 結果 |
 | :--- | :--- | :--- |
-| 情報源に記録あり | the example body | コードが送られると 200。 |
-| 必須値が無い | Omit `project` | 409 MissingParameter。 |
+| 情報源に記録あり | 本文の例 | コードが送られると 200。 |
+| 必須値が無い | `project` を省略 | 409 MissingParameter。 |
 | 不明な値 | `email: "not-an-email"` | メール形式が不正だと 409。 |
 
-401 when the bearer token is missing or rejected.
+Bearer トークンがない、または拒否された場合は 401 です。
 
 プレーンテキスト Markdown リファレンス
 
@@ -138,4 +138,4 @@
 POST https://api.verifik.co/v2/communication/email
 ```
 
-- Body params: `project`, `validationMethod`, `email`, `type`
+- 本文パラメータ: `project`、`validationMethod`、`email`、`type`

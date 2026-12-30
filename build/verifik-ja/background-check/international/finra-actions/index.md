@@ -103,7 +103,7 @@ FINRAは、罰金、業務停止、排除を含め、ブローカー・ディー
 - **金融分野の確認:** コルレス、仲介者、取引先の登録時に結果を使います。
 - **手続の証拠:** 手続がこの情報源を求めるときは、認証済みレスポンスを保管します。
 
-### Notes
+### 備考
 
 - `fullName` または `documentNumber` を送ってください。少なくとも一方は必須です。両方がない場合、API は HTTP 409、コード `MissingParameter`、メッセージ `Either fullName or documentNumber must be provided` を返します。
 - `foundInFinraActions` は、このリストの記録と一致すると `true`、一致しないと `false` です。不一致のとき `details` は空のオブジェクトです。
@@ -120,4 +120,4 @@ FINRAは、罰金、業務停止、排除を含め、ブローカー・ディー
 GET https://api.verifik.co/v2/finra-actions
 ```
 
-- Query params: `fullName`, `documentNumber`
+- クエリパラメータ: `fullName`、`documentNumber`

@@ -39,7 +39,7 @@ Cria um modelo reutilizável de extração Scan Prompt com escopo de cliente def
 {
   "name": "Custom CC Template",
   "code": "custom_cc_v1",
-  "description": "Custom template for Colombian ID cards",
+  "description": "Modelo personalizado para documentos de identidade colombianos",
   "prompt": "From the provided image of the legal document, extract the fields {{fields}} in {{format}} format.",
   "documentTypes": [
     "CC"

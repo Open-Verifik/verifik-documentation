@@ -1,13 +1,13 @@
-# Spain — Tax ID Validation (NIF / NIE / CIF)
+# スペイン — 納税者番号の検証（NIF / NIE / CIF）
 
-> Validate Spanish fiscal identification codes (NIF, NIE, CIF) with cryptographic checksum validation, entity type breakdown, and VIES registration status.
+> スペインの納税者識別コード（NIF、NIE、CIF）を、暗号学的チェックサム検証、事業体の種類の判別、VIES 登録状況とともに検証します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/business-validation/spain-tax-id-validation/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/es/tax-id/validate`
 
-Validate a Spanish tax identifier against official cryptographic control formulas and the official tax authority database.
+スペインの納税者識別子を、公式の暗号学的な検証式と税務当局の公式データベースで検証します。
 
 ### Headers
 
@@ -21,8 +21,8 @@ Validate a Spanish tax identifier against official cryptographic control formula
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | `string` | Yes | — | Spanish fiscal identifier to validate (e.g., A28015865, 12345678Z, Y1234567X). |
-| `documentType` | `string` | No | — | Explicit document classification (NIF, NIE, or CIF). If omitted, the service infers type automatically from syntax. |
+| `documentNumber` | `string` | Yes | — | 検証するスペインの納税者識別子（例: A28015865、12345678Z、Y1234567X）。 |
+| `documentType` | `string` | No | — | 書類区分の明示的な指定（NIF、NIE、CIF）。省略した場合は、構文から種類を自動的に推定します。 |
 
 ### Example Query
 
@@ -95,40 +95,40 @@ Validate a Spanish tax identifier against official cryptographic control formula
 }
 ```
 
-The **Spain Tax ID Validation API** authenticates Spanish fiscal identification codes, verifying natural citizens (*NIF*), foreign residents (*NIE*), and corporate entities (*CIF*).
+**スペイン納税者番号検証 API** は、スペインの納税者識別コードを認証し、国民（*NIF*）、外国人居住者（*NIE*）、法人（*CIF*）を確認します。
 
-The service evaluates official check-digit algorithms (modulo 23 control letters for personal NIF/NIE and modulo 11 checksums for corporate CIFs), classifies the legal structure and province of incorporation, and cross-references registration in the European VIES database.
-
----
-
-## API Reference
-
-### Notes
-
-- **Entity Types in CIFs:** The initial letter designates the legal form (`A`: Sociedad Anónima, `B`: Sociedad de Responsabilidad Limitada, `C`: Sociedad Colectiva, `G`: Asociaciones, etc.).
-- **Province Determination:** The first two digits of the numerical block identify the provincial delegation of incorporation (e.g., `28` for Madrid, `08` for Barcelona).
-- **VIES Registration:** The `viesRegistered` flag indicates whether the entity has an active intra-Community VAT operator listing with the official tax authority.
+このサービスは、公式のチェックディジットアルゴリズム（個人の NIF/NIE にはモジュロ 23 の検査文字、法人の CIF にはモジュロ 11 のチェックサム）を評価し、法的形態と設立県を分類し、欧州の VIES データベースで登録状況を照合します。
 
 ---
 
-## Sandbox Probes
+## API リファレンス
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+### 注意事項
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+- **CIF の事業体の種類:** 先頭の文字は法的形態を示します（`A`: Sociedad Anónima、`B`: Sociedad de Responsabilidad Limitada、`C`: Sociedad Colectiva、`G`: Asociaciones など）。
+- **県の判定:** 数字ブロックの最初の 2 桁は、設立地の県支局を示します（例: `28` はマドリード、`08` はバルセロナ）。
+- **VIES 登録:** `viesRegistered` フラグは、その事業体が税務当局に EU 域内 VAT 事業者として有効に登録されているかどうかを示します。
+
+---
+
+## サンドボックスでのテスト
+
+サンドボックスモードで次のテスト用パラメータを使うと、本番クレジットを消費せずに各レスポンスを再現できます。
+
+| シナリオ | 渡すパラメータ | 想定される HTTP ステータスと結果 |
 | :--- | :--- | :--- |
-| **Valid Corporate CIF (Sociedad Anónima)** | `documentNumber: "A28015865"` | `200 OK` — `valid: true`, `documentType: "CIF"`, `entityTypeDescription: "Sociedad Anónima"`, `province: "Madrid"`, `businessName: "TELEFONICA SA"` |
-| **Valid Individual DNI / NIF** | `documentNumber: "12345678Z"` | `200 OK` — `valid: true`, `documentType: "NIF"`, `category: "INDIVIDUAL_DNI"` |
-| **Invalid Check Digit** | `documentNumber: "A28015860"` | `200 OK` — `valid: false`, `expectedCheckCharacter: "5"` |
-| **Not Found** | `documentNumber: "999999999"` | `404 Not Found` — `code: "NotFound"` |
-| **Missing Parameters** | Omit `documentNumber` | `409 Conflict` — `code: "MissingParameter"` |
+| **有効な法人 CIF（Sociedad Anónima）** | `documentNumber: "A28015865"` | `200 OK` — `valid: true`, `documentType: "CIF"`, `entityTypeDescription: "Sociedad Anónima"`, `province: "Madrid"`, `businessName: "TELEFONICA SA"` |
+| **有効な個人の DNI / NIF** | `documentNumber: "12345678Z"` | `200 OK` — `valid: true`, `documentType: "NIF"`, `category: "INDIVIDUAL_DNI"` |
+| **無効なチェックディジット** | `documentNumber: "A28015860"` | `200 OK` — `valid: false`, `expectedCheckCharacter: "5"` |
+| **見つかりません** | `documentNumber: "999999999"` | `404 Not Found` — `code: "NotFound"` |
+| **パラメータ不足** | `documentNumber` を省略 | `409 Conflict` — `code: "MissingParameter"` |
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/es/tax-id/validate
 ```
 
-- Query params: `documentNumber`, `documentType`
+- クエリパラメータ: `documentNumber`、`documentType`

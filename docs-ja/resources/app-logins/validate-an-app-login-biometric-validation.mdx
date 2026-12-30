@@ -1,8 +1,8 @@
 ---
 id: validate-an-app-login-biometric-validation
-title: Validate an App Login Biometric Validation
-description: Process biometric data submitted by users to verify their identity and complete the validation process
-slug: /resources/validate-an-app-login-biometric-validation
+title: "アプリログインの生体認証を確認"
+sidebar_label: "アプリログインの生体認証を検証"
+description: "ユーザーが送信した生体データを処理して本人確認を行い、検証プロセスを完了します"
 hide_table_of_contents: true
 keywords:
   - v2/biometric-validations/validate
@@ -17,18 +17,19 @@ keywords:
   - GET /v2/biometric-validations/validate
   - biometric-validations/validate
   - /biometric-validations/validate
+slug: /resources/validate-an-app-login-biometric-validation
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Validate an App Login Biometric Validation
+# アプリログインの生体認証を確認
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/biometric-validations/validate"
-	title="Validate an App Login Biometric Validation"
-	summary="Process biometric data submitted by users to verify their identity and complete the validation process"
+	title="アプリログインの生体認証を確認"
+	summary="ユーザーが送信した生体データを処理して本人確認を行い、検証プロセスを完了します"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -48,7 +49,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "image",
 			"type": "string",
 			"required": true,
-			"description": "Base64 encoded image of the user's face for biometric validation.",
+			"description": "生体認証に使用する、Base64 エンコードされたユーザーの顔画像。",
 			"example": "base64_encoded_image_data"
 		}
 	]}
@@ -113,30 +114,30 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-### Overview
+### 概要
 
-A Biometric Validation is an instance within Verifik's system that allows you to process and validate user identities through facial recognition and liveness detection. This endpoint processes the biometric data submitted by users to verify their identity and complete the validation process. This is typically used after a user has completed their liveness detection session.
+生体認証（Biometric Validation）は、顔認証とライブネス検知でユーザーの本人確認を処理・検証する、Verifik システム内のインスタンスです。このエンドポイントは、ユーザーが送信した生体データを処理して本人確認を行い、検証プロセスを完了します。通常は、ユーザーがライブネス検知セッションを完了した後に使用します。
 
-### Features
+### 機能
 
-- **Biometric Verification**: Process facial recognition and liveness detection
-- **Quality Assessment**: Analyze image quality and biometric template quality
-- **Anti-Spoofing Protection**: Advanced security against fake biometric attempts
-- **Risk Scoring**: Calculate risk scores for authentication decisions
-- **Authentication Token**: Generate secure tokens for application access
-- **Multiple Programming Languages**: Support for JavaScript, Python, PHP, and Swift
-- **Comprehensive Results**: Detailed verification results and biometric data
-- **Security Features**: Liveness session validation and secure token generation
+- **生体確認**: 顔認証とライブネス検知を処理
+- **品質評価**: 画像品質と生体テンプレートの品質を分析
+- **なりすまし対策**: 偽の生体認証の試みに対する高度なセキュリティ
+- **リスクスコア**: 認証判断のためのリスクスコアを算出
+- **認証トークン**: アプリケーションにアクセスするための安全なトークンを生成
+- **複数のプログラミング言語**: JavaScript、Python、PHP、Swift に対応
+- **包括的な結果**: 詳細な確認結果と生体データ
+- **セキュリティ機能**: ライブネスセッションの検証と安全なトークン生成
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/biometric-validations/validate
 ```
 
-- Body params: `image`
+- 本文パラメータ: `image`
 
 </details>

@@ -120,4 +120,4 @@
 GET https://api.verifik.co/v2/pe/foreigner-id/ce
 ```
 
-- Query params: `documentNumber`, `dateOfBirth`
+- クエリパラメータ: `documentNumber`、`dateOfBirth`

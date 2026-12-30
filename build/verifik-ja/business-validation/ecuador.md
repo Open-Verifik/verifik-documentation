@@ -127,7 +127,7 @@ Verifik の法人検証 API は、公的な政府データを利用してエク�
 
 ## API リファレンス
 
-### Notes
+### 備考
 
 - `documentNumber` は区切り文字なしの正確に 13 桁である必要があります。
 - サンドボックスデモ RUC: `1790008959001`（ACERO COMERCIAL ECUATORIANO S.A.）。
@@ -173,4 +173,4 @@ Verifik は、ラテンアメリカ全域における本人確認、コンプラ
 GET https://api.verifik.co/v3/ec/company
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

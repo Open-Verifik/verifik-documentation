@@ -1,112 +1,150 @@
 ---
 id: the-project-flow-object
-title: The Project Flow Object
-description: The Project Flow object represents flow configurations for projects in Verifik
+title: "L'objet Project Flow"
+sidebar_label: "L'objet Flux de projet"
+description: "L'objet Project Flow représente les configurations de flux des projets dans Verifik"
 slug: /resources/project-flows/the-project-flow-object
 ---
 
-### Overview
+### Présentation
 
-The Project Flow object represents flow configurations for projects in Verifik. Project Flows define various data points that Verifik will use to perform validations using passwordless and liveness detection technologies.
+L'objet Project Flow représente les configurations de flux des projets dans Verifik. Les flux de projet définissent les différentes données que Verifik utilise pour effectuer des validations à l'aide de technologies sans mot de passe et de détection de vivacité.
 
-### Attributes
+### Attributs
 
 #### `project`
-**Type:** string (reference id)  
-**Required:** Yes
+**Type :** string (identifiant de référence)  
+**Requis :** Oui
 
-The project is the `_id` generated when creating a project correctly.
+Le projet correspond au `_id` généré lorsqu'un projet est correctement créé.
 
 #### `type`
-**Type:** String  
-**Required:** Yes
+**Type :** String  
+**Requis :** Oui
 
-The type determines what type of service you want to generate in this project flow. Can be:
-* `"login"` - For existing users to access your system
-* `"onboarding"` - For new users to enroll and create accounts
+Le type détermine le service que vous souhaitez générer dans ce flux de projet. Valeurs possibles :
+* `"login"` - Permet aux utilisateurs existants d'accéder à votre système
+* `"onboarding"` - Permet aux nouveaux utilisateurs de s'inscrire et de créer un compte
 
 #### `status`
-**Type:** String  
-**Required:** Yes
+**Type :** String  
+**Requis :** Oui
 
-The current status of the project flow. Can be:
-* `"draft"` - Project flow is in draft mode
-* `"active"` - Project flow is active and can be used
-* `"paused"` - Project flow is paused
+Statut actuel du flux de projet. Valeurs possibles :
+* `"draft"` - Le flux de projet est à l'état de brouillon
+* `"active"` - Le flux de projet est actif et utilisable
+* `"paused"` - Le flux de projet est en pause
 
-Only "active" projects can be used.
+Seuls les projets "active" peuvent être utilisés.
 
 #### `version`
-**Type:** Number  
-**Required:** No
+**Type :** Number  
+**Requis :** Non
 
-Version number of the project flow. Defaults to 1.
+Numéro de version du flux de projet. Par défaut : 1.
 
 #### `name`
-**Type:** String  
-**Required:** Yes
+**Type :** String  
+**Requis :** Oui
 
-Name of the project flow for identification purposes.
+Nom du flux de projet, à des fins d'identification.
 
 #### `description`
-**Type:** String  
-**Required:** No
+**Type :** String  
+**Requis :** Non
 
-Description of the project flow and its purpose.
+Description du flux de projet et de son objectif.
 
 #### `configuration`
-**Type:** Object  
-**Required:** Yes
+**Type :** Object  
+**Requis :** Oui
 
-Configuration object containing flow-specific settings:
-* `emailVerification` - Email verification settings
-* `phoneVerification` - Phone verification settings
-* `biometricVerification` - Biometric verification settings
-* `documentVerification` - Document verification settings
-* `securityThresholds` - Security threshold settings
-* `searchModes` - Search mode configurations
+Objet de configuration contenant les paramètres propres au flux :
+* `emailVerification` - Paramètres de vérification d'e-mail
+* `phoneVerification` - Paramètres de vérification de téléphone
+* `biometricVerification` - Paramètres de vérification biométrique
+* `documentVerification` - Paramètres de vérification de document
+* `securityThresholds` - Paramètres des seuils de sécurité
+* `searchModes` - Configuration des modes de recherche
 
 #### `steps`
-**Type:** Array  
-**Required:** Yes
+**Type :** Array  
+**Requis :** Oui
 
-Array of steps that define the flow sequence:
-* `stepType` - Type of step (e.g., "email", "phone", "biometric", "document")
-* `order` - Order of the step in the flow
-* `required` - Whether the step is required
-* `config` - Step-specific configuration
+Tableau des étapes qui définissent la séquence du flux :
+* `stepType` - Type d'étape (par ex. "email", "phone", "biometric", "document")
+* `order` - Ordre de l'étape dans le flux
+* `required` - Indique si l'étape est requise
+* `config` - Configuration propre à l'étape
 
 #### `client`
-**Type:** string (reference id)  
-**Required:** Yes
+**Type :** string (identifiant de référence)  
+**Requis :** Oui
 
-Reference to the client who owns this project flow.
+Référence au client propriétaire de ce flux de projet.
 
 #### `createdAt`
-**Type:** Date  
-**Required:** Yes
+**Type :** Date  
+**Requis :** Oui
 
-Timestamp when the project flow was created.
+Horodatage de création du flux de projet.
 
 #### `updatedAt`
-**Type:** Date  
-**Required:** Yes
+**Type :** Date  
+**Requis :** Oui
 
-Timestamp when the project flow was last updated.
+Horodatage de la dernière mise à jour du flux de projet.
+
+#### `documents`
+**Type :** Object  
+**Requis :** Non
+
+Paramètres de capture et de vérification des documents, dont `attemptLimit`, `verificationMethods`, `documentTypes`, `informationVerification`, `criminalHistoryVerification`, `screening`, `colombianBarcodeValidation` et **`documentLiveness`** (`{ enabled, validateScreenReplay, validatePrintedCopy, validatePortraitSubstitution, validateDigitalManipulation, screenReplayCalibration, printedCopyCalibration, portraitSubstitutionCalibration, digitalManipulationCalibration, includeForensicReport, saveImage }`).
+
+#### `liveness`
+**Type :** Object  
+**Requis :** Non
+
+Paramètres de vivacité biométrique : `attemptLimit` (`1`–`5`), `minScore` (`0.52`–`0.9`), `searchMinScore` (`0.7`–`0.95`), `searchMode` (`"FAST" | "ACCURATE"`) et **`kycType`** (détermine le choix entre le KYC biométrique standard et la capture biométrique HumanID unifiée).
+
+#### `humanAuthn`
+**Type :** Object  
+**Requis :** Non
+
+Configuration unifiée **HumanID (HumanAuthn)** intégrée aux flux SmartEnroll :
+* `enabled` (`Boolean`) — Active l'émission d'un identifiant HumanID à divulgation nulle à la fin de l'inscription.
+* `mode` (`String`) — Mode d'identifiant (par exemple, `"human_id"`, `"zk_face_proof"`).
+* `outputFormat` (`String`) — Format de sortie (par exemple, `"qr_code"`, `"raw"`).
+* `tolerance` (`String`) — Tolérance de déchiffrement biométrique (`"REGULAR"`, `"SOFT"`, `"HARD"`).
+* `publicDataKeys` (`String[]`) : champs non sensibles intégrés à l'artefact HumanID sous forme de métadonnées publiques.
+* `livenessAtCreation` (`Boolean`) : impose une détection de vivacité biométrique avant de générer l'identifiant HumanID.
+
+#### `storage`
+**Type :** Object  
+**Requis :** Non
+
+Système de stockage des identifiants HumanID générés :
+* `provider` (`"ipfs" | "cloud" | "none"`) : conserve la preuve chiffrée sur IPFS (`"ipfs"`) ou dans le stockage cloud géré par Verifik (`"cloud"`), ou la renvoie de façon éphémère sans la stocker (`"none"`).
+
+#### `onboardingSettings`
+**Type :** Object  
+**Requis :** Non
+
+Comportement de l'expérience d'onboarding hébergée, options d'omission du KYC, liens de reprise et préférences de redirection en fin de parcours.
 
 #### `emailTemplates`
-**Type:** Object (map keyed by language code)  
-**Required:** No
+**Type :** Object (table indexée par code de langue)  
+**Requis :** Non
 
-Per-locale OTP email copy overrides (for example `en`, `es`). Each entry may include fields such as `subject`, `message`, and `greeting`. Editing a language in the dashboard email template editor stores overrides under that key; it does **not** set a default send language. Live OTP emails use the `language` on the registration / email-validation request (the hosted SDK sends the enrollee UI language). Preview and **Send Test** use the language selected in the editor.
+Textes personnalisés des e-mails OTP pour chaque langue (par exemple `en`, `es`). Chaque entrée peut comporter des champs comme `subject`, `message` et `greeting`. Modifier une langue dans l'éditeur de modèles d'e-mail du tableau de bord enregistre les textes sous cette clé ; cela ne définit **pas** de langue d'envoi par défaut. Les e-mails OTP réels utilisent la `language` de la demande d'inscription ou de validation d'e-mail (le SDK hébergé envoie la langue de l'interface de la personne inscrite). L'aperçu et **Envoyer un test** utilisent la langue sélectionnée dans l'éditeur.
 
 #### `emailTemplateDesign`
-**Type:** String  
-**Required:** No
+**Type :** String  
+**Requis :** Non
 
-OTP email layout variant (for example `standard` or `custom`). Applies to how template fields are rendered; language selection still comes from the request `language`.
+Variante de mise en page de l'e-mail OTP (par exemple `standard` ou `custom`). Elle détermine l'affichage des champs du modèle ; la langue dépend toujours de la valeur `language` de la requête.
 
-### Example Object
+### Exemple d'objet
 
 ```json
 {
@@ -180,6 +218,37 @@ OTP email layout variant (for example `standard` or `custom`). Applies to how te
       }
     }
   ],
+  "documents": {
+    "attemptLimit": 3,
+    "documentLiveness": {
+      "enabled": true,
+      "validateScreenReplay": true,
+      "validatePrintedCopy": true,
+      "validatePortraitSubstitution": true,
+      "validateDigitalManipulation": true,
+      "screenReplayCalibration": "REGULAR",
+      "includeForensicReport": true
+    }
+  },
+  "liveness": {
+    "attemptLimit": 3,
+    "minScore": 0.7,
+    "kycType": "standard"
+  },
+  "humanAuthn": {
+    "enabled": true,
+    "mode": "human_id",
+    "outputFormat": "qr_code",
+    "tolerance": "REGULAR",
+    "publicDataKeys": ["documentType", "country"],
+    "livenessAtCreation": true
+  },
+  "storage": {
+    "provider": "cloud"
+  },
+  "onboardingSettings": {
+    "allowResume": true
+  },
   "client": "client_123456789",
   "createdAt": "2024-01-15T10:30:00Z",
   "updatedAt": "2024-01-15T10:30:00Z"

@@ -1,11 +1,11 @@
 ---
 id: access
-title: Access API
+title: "API Access"
 description: Authentification programmatique sans mot de passe par OTP e-mail, OTP téléphone (SMS/WhatsApp), Passkeys, liens magiques, HumanID Zero-Knowledge, outils Console DX et SDKs npm officiels
 slug: /access
 ---
 
-# Access API
+# API Access
 
 L'**Access API** expose l'authentification SmartAccess par programmation afin que vous puissiez concevoir des écrans de connexion sur mesure, vérifier les sessions émises par les flux hébergés SmartAccess ou intégrer nos SDKs TypeScript et frameworks sans dépendance.
 

@@ -125,10 +125,10 @@
 | 场景 | 参数 | 结果 |
 | :--- | :--- | :--- |
 | 数据源有记录 | `documentNumber: "52987654"` | 含专业和有效标志的 200。 |
-| 缺少必填值 | Omit `documentNumber` | 409 MissingParameter。 |
+| 缺少必填值 | 省略 `documentNumber` | 409 MissingParameter。 |
 | 未知的值 | `documentNumber: "000000000"` | CPAE 没有该证时为 404 NotFound。 |
 
-401 when the bearer token is missing or rejected.
+缺少 Bearer 令牌或令牌被拒绝时返回 401。
 
 纯文本 Markdown 参考
 
@@ -138,4 +138,4 @@
 GET https://api.verifik.co/v2/co/cpae
 ```
 
-- Query params: `documentNumber`
+- 查询参数：`documentNumber`

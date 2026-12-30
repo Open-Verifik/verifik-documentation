@@ -1,13 +1,13 @@
-# Update Project Flow
+# Atualizar fluxo de projeto
 
-> Update project flow configuration for personal target flows
+> Atualize a configuração de fluxos de projeto com target pessoal
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/project-flows/project-flows-update/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v3/project-flows/{id}`
 
-Update the configuration of an existing project flow. This endpoint supports partial updates and focuses on personal target flows.
+Atualize a configuração de um fluxo de projeto existente. Este endpoint aceita atualizações parciais e é voltado a fluxos com target pessoal.
 
 ### Headers
 
@@ -20,7 +20,7 @@ Update the configuration of an existing project flow. This endpoint supports par
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the project flow to update |
+| `id` | `string` | Yes | — | O identificador único do fluxo de projeto a ser atualizado |
 
 ### Example Path Parameters
 
@@ -38,8 +38,17 @@ Update the configuration of an existing project flow. This endpoint supports par
     "attemptLimit": 5,
     "criminalHistoryVerification": true,
     "verificationMethods": [
-      "SCAN_PROMPT"
+      "SCAN_AGENT"
     ],
+    "documentLiveness": {
+      "enabled": true,
+      "validateScreenReplay": true,
+      "validatePrintedCopy": true,
+      "validatePortraitSubstitution": true,
+      "validateDigitalManipulation": true,
+      "screenReplayCalibration": "REGULAR",
+      "includeForensicReport": true
+    },
     "documentTypes": [
       {
         "country": "United States",
@@ -51,6 +60,25 @@ Update the configuration of an existing project flow. This endpoint supports par
         ]
       }
     ]
+  },
+  "liveness": {
+    "attemptLimit": 3,
+    "minScore": 0.7,
+    "kycType": "standard"
+  },
+  "humanAuthn": {
+    "enabled": true,
+    "mode": "human_id",
+    "outputFormat": "qr_code",
+    "tolerance": "REGULAR",
+    "publicDataKeys": [
+      "documentType",
+      "country"
+    ],
+    "livenessAtCreation": true
+  },
+  "storage": {
+    "provider": "cloud"
   }
 }
 ```
@@ -171,15 +199,15 @@ Update the configuration of an existing project flow. This endpoint supports par
 }
 ```
 
-### Notes
+### Notas
 
-- **Partial Updates**: You can update any combination of fields. Only the fields you specify will be updated; others will remain unchanged.
-- **Updatable Fields**: `status`, `target`, `type`, `version`, `signUpForm`, `documents`, `liveness`, `steps`, `integrations`.
-- **Document Configuration**: `verificationMethods` required when `steps.document` is not "skip". `attemptLimit` must be between 1 and 5.
-- **Liveness Configuration**: `minScore` must be between 0.52 and 0.9; `searchMinScore` between 0.7 and 0.95; `attemptLimit` between 1 and 5.
-- **Integration Configuration**: `apiUrl`, `apiTestType`, and `apiTestValue` required when `source` is "API".
-- **Active Flows**: Be cautious when updating active project flows, as changes may affect users currently going through the process.
-- **Validation**: All updates are validated against the complete project flow configuration to ensure consistency and proper functionality.
+- **Atualizações parciais**: você pode atualizar qualquer combinação de campos. Somente os campos especificados serão atualizados; os demais permanecem inalterados.
+- **Campos atualizáveis**: `status`, `target`, `type`, `version`, `signUpForm`, `documents` (incluindo `documents.documentLiveness`), `liveness` (incluindo `kycType`), `humanAuthn`, `storage` (`provider`: `"ipfs" | "cloud" | "none"`), `onboardingSettings`, `steps`, `integrations`.
+- **Configuração de documentos**: `verificationMethods` é obrigatório quando `steps.document` não é "skip". `attemptLimit` deve estar entre 1 e 5.
+- **Configuração da prova de vida**: `minScore` deve estar entre 0.52 e 0.9; `searchMinScore` entre 0.7 e 0.95; `attemptLimit` entre 1 e 5.
+- **Configuração da integração**: `apiUrl`, `apiTestType` e `apiTestValue` são obrigatórios quando `source` é "API".
+- **Fluxos ativos**: tenha cuidado ao atualizar fluxos de projeto ativos, pois as alterações podem afetar usuários que estão passando pelo processo.
+- **Validação**: todas as atualizações são validadas em relação à configuração completa do fluxo de projeto para garantir consistência e funcionamento correto.
 
 Referência Markdown em texto simples
 
@@ -189,4 +217,4 @@ Referência Markdown em texto simples
 PUT https://api.verifik.co/v3/project-flows/{id}
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`

@@ -1,13 +1,13 @@
-# Delete a Webhook
+# Webhook を削除
 
-> Permanently remove a specific webhook
+> 特定の Webhook を完全に削除します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/delete-a-webhook/
 
 ### Endpoint
 
 **DELETE** `https://api.verifik.co/v2/webhooks/{id}`
 
-To delete a specific webhook, make a DELETE request to the endpoint where {id} should be replaced with the unique identifier of the webhook you want to delete.
+特定の Webhook を削除するには、{id} を削除対象の Webhook の一意の識別子に置き換えて、DELETE リクエストを送信します。
 
 ### Headers
 
@@ -20,7 +20,7 @@ To delete a specific webhook, make a DELETE request to the endpoint where {id} s
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 一意の ID を指定するパスパラメータ。 |
 
 ### Example Path Parameters
 
@@ -41,7 +41,7 @@ To delete a specific webhook, make a DELETE request to the endpoint where {id} s
     "client": "613375a1eab2fe08527f81e2",
     "projectFlow": [],
     "isActive": true,
-    "name": "Postman sample",
+    "name": "KYC Onboarding Events",
     "url": "https://your-app.example.com/webhooks/verifik",
     "notification": {
       "success": false,
@@ -55,7 +55,7 @@ To delete a specific webhook, make a DELETE request to the endpoint where {id} s
 }
 ```
 
-#### Error
+#### エラー
 
 ```json
 {
@@ -66,10 +66,10 @@ To delete a specific webhook, make a DELETE request to the endpoint where {id} s
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 DELETE https://api.verifik.co/v2/webhooks/{id}
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`

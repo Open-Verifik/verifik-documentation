@@ -1,5 +1,6 @@
 ---
 title: Colombia
+sidebar_label: "Resumen"
 description: Servicio de validación de vehículos colombianos
 slug: /validacion-vehiculos/colombia
 ---

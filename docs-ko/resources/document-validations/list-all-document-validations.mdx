@@ -1,182 +1,82 @@
 ---
 id: list-all-document-validations
-title: List All Document Validations
-description: Retrieve a list of all document validations with optional filtering and pagination
-slug: /resources/list-all-document-validations
+title: "모든 문서 검증 목록 조회"
+sidebar_label: "전체 문서 검증 목록"
+description: "모든 문서 검증 목록을 조회합니다. 필터링과 페이지 나누기를 선택적으로 사용할 수 있습니다"
 hide_table_of_contents: true
+keywords:
+  - GET /v2/document-validations
+  - list document validations
+slug: /resources/list-all-document-validations
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List All Document Validations
+# 모든 문서 검증 목록 조회
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-validations"
-	title="List All Document Validations"
-	summary="This endpoint allows you to retrieve a list of all Document Validations within the Verifik API. You can use this to get a detailed overview of multiple document validations, including their status, associated project, validation methods, and more."
+	title="모든 문서 검증 목록 조회"
+	summary="인증된 클라이언트가 소유한 문서 검증을 페이지로 나누어 필터링 가능한 목록으로 조회합니다. status, documentType, validationMethod, type, inputMethod로 필터링하고 관련 엔터티를 populate할 수 있습니다."
+	badges={[
+		{ label: "무료 읽기 호출(0 크레딧)", tone: "success" },
+		{ label: "페이지 매김 및 필터링 지원", tone: "info" },
+	]}
 	headers={[
-		{
-			"name": "Accept",
-			"value": "application/json",
-			"required": true,
-			"description": "Response format."
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": "Your Verifik JWT Bearer token."
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "요청 형식." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik JWT Bearer 토큰입니다." },
 	]}
 	queryParams={[
-		{
-			"name": "page",
-			"type": "number",
-			"required": false,
-			"description": "Specifies the page number for pagination, starting from 1.",
-			"example": "1"
-		},
-		{
-			"name": "perPage",
-			"type": "number",
-			"required": false,
-			"description": "Defines the number of items per page for pagination.",
-			"example": "10"
-		},
-		{
-			"name": "populates[]",
-			"type": "string",
-			"required": false,
-			"description": "Populates the specified field, transforming identifier references into full objects. Available options: appRegistration, projectFlow",
-			"enum": [
-				"appRegistration",
-				"projectFlow"
-			]
-		},
-		{
-			"name": "wherestatus",
-			"type": "string",
-			"required": false,
-			"description": "Where condition to filter by status. Options: ASSESSING, ACTIVE, FAILED, NEEDS_MANUAL_VERIFICATION, NOT_FOUND, EXPIRED, ACTIVE_BUT_UNVERIFIED",
-			"enum": [
-				"ASSESSING",
-				"ACTIVE",
-				"FAILED",
-				"NEEDSMANUALVERIFICATION",
-				"NOTFOUND",
-				"EXPIRED",
-				"ACTIVEBUTUNVERIFIED"
-			]
-		},
-		{
-			"name": "wheredocumentType",
-			"type": "string",
-			"required": false,
-			"description": "Filter by document type (e.g., \"driver_license\", \"passport\", \"national_id\")"
-		},
-		{
-			"name": "wherevalidationMethod",
-			"type": "string",
-			"required": false,
-			"description": "Filter by validation method. Options: MANUAL, OCR, SCAN_PROMPT, SCAN_STUDIO",
-			"enum": [
-				"MANUAL",
-				"OCR",
-				"SCANPROMPT",
-				"SCANSTUDIO"
-			]
-		},
-		{
-			"name": "wheretype",
-			"type": "string",
-			"required": false,
-			"description": "Filter by validation type. Options: validation, login, signup, ocr, demo",
-			"enum": [
-				"validation",
-				"login",
-				"signup",
-				"ocr",
-				"demo"
-			]
-		}
+		{ name: "page", type: "number", required: false, default: 1, example: 1, description: "페이지 번호입니다(`1`부터 시작)." },
+		{ name: "perPage", type: "number", required: false, default: 25, example: 10, description: "페이지당 항목 수입니다." },
+		{ name: "populates[]", type: "string[]", required: false, enum: ["appRegistration", "projectFlow"], description: "확장할 관련 엔터티입니다." },
+		{ name: "where_status", type: "string", required: false, enum: ["ASSESSING", "ACTIVE", "FAILED", "NEEDS_MANUAL_VERIFICATION", "NOT_FOUND", "EXPIRED", "ACTIVE_BUT_UNVERIFIED"], example: "ACTIVE", description: "검증 상태로 필터링합니다." },
+		{ name: "where_documentType", type: "string", required: false, example: "driver_license", description: "문서 유형으로 필터링합니다(예: `CC`, `driver_license`, `passport`)." },
+		{ name: "where_validationMethod", type: "string", required: false, enum: ["MANUAL", "OCR", "SCAN_PROMPT", "SCAN_STUDIO", "SCAN_AGENT"], example: "OCR", description: "추출/검증 방식으로 필터링합니다." },
+		{ name: "where_type", type: "string", required: false, enum: ["validation", "login", "signup", "ocr", "demo"], description: "워크플로 유형으로 필터링합니다." },
+		{ name: "where_inputMethod", type: "string", required: false, enum: ["CAMERA", "FILE_UPLOAD", "NOT_SET"], description: "촬영 입력 방식으로 필터링합니다." },
 	]}
-	sampleQuery={{"page":1,"perPage":10,"populates[]":["appRegistration","projectFlow"],"where_status":"ACTIVE","where_documentType":"driver_license","where_validationMethod":"OCR"}}
+	sampleQuery={{ page: 1, perPage: 10, where_status: "ACTIVE", where_documentType: "driver_license", where_validationMethod: "OCR" }}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"data": [
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "페이지로 나뉜 문서 검증 레코드 목록입니다.",
+			body: {
+				data: [
 					{
-						"_id": "document_validation_123456789",
-						"age": "25",
-						"appRegistration": {
-							"_id": "reg_123456789",
-							"email": "user@example.com",
-							"status": "completed"
-						},
-						"backUrl": "https://example.com/back",
-						"client": "client_123456789",
-						"country": "US",
-						"createdAt": "2024-01-15T10:30:00Z",
-						"documentData": {
-							"firstName": "John",
-							"lastName": "Doe",
-							"documentNumber": "123456789",
-							"birthDate": "1999-01-15"
-						},
-						"documentType": "driver_license",
-						"frontUrl": "https://example.com/front",
-						"project": "project_123456789",
-						"projectFlow": {
-							"_id": "flow_123456789",
-							"name": "Example Flow",
-							"type": "onboarding"
-						},
-						"status": "ACTIVE",
-						"updatedAt": "2024-01-15T10:32:00Z",
-						"validationResults": {
-							"documentAuthenticity": "passed",
-							"dataConsistency": "passed"
-						}
-					}
+						_id: "document_validation_123456789",
+						documentType: "driver_license",
+						status: "ACTIVE",
+						validationMethod: "OCR",
+						country: "US",
+						documentData: { firstName: "John", lastName: "Doe", documentNumber: "123456789" },
+						createdAt: "2024-01-15T10:30:00Z",
+					},
 				],
-				"pagination": {
-					"page": 1,
-					"perPage": 10,
-					"total": 1,
-					"pages": 1
-				},
-				"signature": {
-					"dateTime": "April 11, 2023 12:25 PM",
-					"message": "Certified by Verifik.co"
-				}
-			}
+				total: 1,
+				limit: 10,
+				page: 1,
+				pages: 1,
+			},
 		},
-		{
-			"status": 400,
-			"id": "400-1",
-			"label": "400",
-			"body": {
-				"error": "Invalid query parameters",
-				"message": "INVALID_PARAMETERS"
-			}
-		}
+		{ status: 400, id: "400", label: "400 Invalid Params", body: { error: "Invalid query parameters", message: "INVALID_PARAMETERS" } },
 	]}
 />
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/document-validations
 ```
 
-- Query params: `page`, `perPage`, `populates[]`, `wherestatus`, `wheredocumentType`, `wherevalidationMethod`, `wheretype`
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 쿼리 매개변수: `page`, `perPage`, `populates[]`, `where_status`, `where_documentType`, `where_validationMethod`, `where_type`, `where_inputMethod`.
 
 </details>

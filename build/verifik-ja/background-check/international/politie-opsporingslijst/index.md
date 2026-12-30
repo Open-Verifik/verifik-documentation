@@ -102,7 +102,7 @@ Nationale Opsporingslijstは、オランダ警察が追跡する人を掲載し�
 - **強化デューデリジェンス:** 公開手配に一致する氏名は、先に進む前に確認します。
 - **記録:** 認証済みレスポンスをスクリーニング記録に残します。
 
-### Notes
+### 備考
 
 - `fullName` または `documentNumber` を送ってください。少なくとも一方は必須です。両方がない場合、API は HTTP 409、コード `MissingParameter`、メッセージ `Either fullName or documentNumber must be provided` を返します。
 - `foundInPolitieOpsporingslijst` は、このリストの記録と一致すると `true`、一致しないと `false` です。不一致のとき `details` は空のオブジェクトです。
@@ -119,4 +119,4 @@ Nationale Opsporingslijstは、オランダ警察が追跡する人を掲載し�
 GET https://api.verifik.co/v2/politie-opsporingslijst
 ```
 
-- Query params: `fullName`, `documentNumber`
+- クエリパラメータ: `fullName`、`documentNumber`

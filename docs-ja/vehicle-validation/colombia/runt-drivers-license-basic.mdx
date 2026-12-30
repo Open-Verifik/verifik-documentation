@@ -22,13 +22,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format."
+			"description": "レスポンス形式。"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Your Verifik JWT Bearer token."
+			"description": "Verifik の JWT Bearer トークン。"
 		}
 	]}
 	queryParams={[
@@ -101,6 +101,6 @@ curl -G "https://api.verifik.co/v3/co/runt/conductor" \
 GET https://api.verifik.co/v3/co/runt/conductor
 ```
 
-- Query params: `documentType`, `documentNumber`, `primerApellido`
+- クエリパラメータ: `documentType`、`documentNumber`、`primerApellido`
 
 </details>

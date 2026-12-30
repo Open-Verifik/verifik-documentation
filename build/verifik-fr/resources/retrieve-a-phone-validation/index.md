@@ -20,7 +20,7 @@ Ce service récupère un enregistrement de validation téléphonique spécifique
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | Paramètre de chemin avec l'identifiant unique. |
 
 ### Example Path Parameters
 
@@ -102,15 +102,15 @@ Ce service récupère un enregistrement de validation téléphonique spécifique
 
 #### `Content-Type`
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+**Type :** String
+**Requis :** Requis
+**Valeur :** `application/json`
 
 #### `Authorization`
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**Type :** String
+**Requis :** Requis
+**Valeur :** `Bearer {YOUR_ACCESS_TOKEN}`
 
 ## Fonctionnalités
 
@@ -131,4 +131,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/phone-validations/{id}
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`

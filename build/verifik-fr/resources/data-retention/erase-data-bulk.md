@@ -1,13 +1,13 @@
-# Bulk Erase Data
+# Effacer des données en masse
 
-> Trigger asynchronous bulk erasure of stored KYC media and records across projects
+> Déclencher l'effacement asynchrone en masse des médias et enregistrements KYC stockés dans les projets
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/data-retention/erase-data-bulk/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/data-retention/erase`
 
-Initiates an asynchronous bulk erasure operation. Permanently deletes stored DigitalOcean Spaces keys under the target prefix and unsets PII fields in MongoDB.
+Lance une opération asynchrone d'effacement en masse. Supprime définitivement les clés DigitalOcean Spaces stockées sous le préfixe cible et retire les champs de données personnelles dans MongoDB.
 
 ### Headers
 
@@ -20,10 +20,10 @@ Initiates an asynchronous bulk erasure operation. Permanently deletes stored Dig
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `scope` | `string` | Yes | — | Target scope: "project" or "client" Example: `<scope>`. |
-| `projectId` | `string` | Conditional | — | Required when scope is "project" |
-| `before` | `string (ISO 8601)` | No | — | Optional cutoff timestamp. Erases data created prior to this date. |
-| `types` | `array` | No | — | Optional filter for specific media types (e.g. ["documentImages", "faceImages"]) |
+| `scope` | `string` | Yes | — | Portée cible : "project" ou "client" Example: `<scope>`. |
+| `projectId` | `string` | Conditional | — | Requis lorsque scope vaut "project" |
+| `before` | `string (ISO 8601)` | No | — | Date limite facultative. Efface les données créées avant cette date. |
+| `types` | `array` | No | — | Filtre facultatif sur des types de médias précis (par ex. ["documentImages", "faceImages"]) |
 
 ### Example Request Body
 
@@ -66,4 +66,4 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/data-retention/erase
 ```
 
-- Body params: `scope`, `projectId`, `before`, `types`
+- Paramètres du corps : `scope`, `projectId`, `before`, `types`

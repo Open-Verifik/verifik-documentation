@@ -221,4 +221,4 @@
 GET https://api.verifik.co/v2/uy/politically-exposed-persons
 ```
 
-- Query params: `documentNumber`, `fullName`, `documentType`, `includeFormer`
+- 查询参数：`documentNumber`、`fullName`、`documentType`、`includeFormer`

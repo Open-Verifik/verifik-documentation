@@ -121,7 +121,7 @@
 - 既知書類に紐づく婚姻シリアルを解決
 - 伝記データのみの氏名ベース・スクリーニング
 
-### Notes
+### 備考
 
 - 検索モードは **正確に 1 つ** のみ指定してください（シリアルを書類/氏名フィールドと混在させないでください）。
 - **サンドボックス:** 文書番号 **`10000001`–`10000010`**; 氏名モードは [氏名検索](/verifik-ja/identity-validation/colombia/colombian-citizen-by-name) と同じサンドボックスプロファイルに従います。
@@ -136,4 +136,4 @@
 GET https://api.verifik.co/v2/co/registraduria/matrimonio
 ```
 
-- Query params: `documentNumber`, `sexo`, `serial`, `primerNombre`, `primerApellido`, `fecha`, `segundoNombre`, `segundoApellido`
+- クエリパラメータ: `documentNumber`、`sexo`、`serial`、`primerNombre`、`primerApellido`、`fecha`、`segundoNombre`、`segundoApellido`

@@ -79,7 +79,7 @@ Interroge le SIMIT pour connaître les suspensions ou annulations du permis de c
 }
 ```
 
-### Notes
+### Remarques
 
 - Le **SIMIT** est le registre national colombien des infractions et sanctions routières.
 - La structure exacte de **`data`** dépend du téléchargement **SIMIT** (l’exemple est indicatif).
@@ -92,4 +92,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/simit/suspensiones
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

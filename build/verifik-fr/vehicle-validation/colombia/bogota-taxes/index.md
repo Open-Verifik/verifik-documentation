@@ -101,4 +101,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/bogota/vehicle/tax
 ```
 
-- Query params: `plate`, `documentNumber`, `documentType`
+- Paramètres de requête : `plate`, `documentNumber`, `documentType`

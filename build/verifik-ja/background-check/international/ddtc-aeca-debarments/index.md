@@ -103,7 +103,7 @@ AECAデバーメントは、武器輸出管理法に基づく該当する有罪�
 - **市場参加:** このリストが対象とする活動から排除されていないか確認します。
 - **記録:** 認証済みレスポンスを調達ファイルに残します。
 
-### Notes
+### 備考
 
 - `fullName` または `documentNumber` を送ってください。少なくとも一方は必須です。両方がない場合、API は HTTP 409、コード `MissingParameter`、メッセージ `Either fullName or documentNumber must be provided` を返します。
 - `foundInDdtcAecaDebarments` は、このリストの記録と一致すると `true`、一致しないと `false` です。不一致のとき `details` は空のオブジェクトです。
@@ -120,4 +120,4 @@ AECAデバーメントは、武器輸出管理法に基づく該当する有罪�
 GET https://api.verifik.co/v2/ddtc-aeca-debarments
 ```
 
-- Query params: `fullName`, `documentNumber`
+- クエリパラメータ: `fullName`、`documentNumber`

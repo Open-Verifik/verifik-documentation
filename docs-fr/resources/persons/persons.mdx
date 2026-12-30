@@ -1,40 +1,40 @@
 ---
 id: persons
-title: Persons
+title: "Personnes"
+description: "Gérez les fiches de personnes et les données biométriques dans votre système de vérification"
 slug: /resources/persons
-description: Manage person records and biometric data in your verification system
 ---
 
-### Overview
+### Présentation
 
-The **face recognition** Persons API lets you create, list, retrieve, update, and delete person records used for enrollment, search, and verification. Each record typically includes a **name**, **images** (base64), optional demographics, **collections**, and server-side fields such as **`faceEncodings`**.
+L'API Persons de **reconnaissance faciale** vous permet de créer, lister, récupérer, mettre à jour et supprimer les fiches de personnes utilisées pour l'enrôlement, la recherche et la vérification. Chaque fiche comprend généralement un **name**, des **images** (base64), des données démographiques facultatives, des **collections** et des champs côté serveur comme **`faceEncodings`**.
 
-For the full field reference, see [The Person Object](/resources/the-person-object).
+Pour la référence complète des champs, voir [L'objet Person](/verifik-fr/resources/the-person-object).
 
-### API endpoints
+### Endpoints de l'API
 
-Base path: `https://api.verifik.co/v2/face-recognition/persons`
+Chemin de base : `https://api.verifik.co/v2/face-recognition/persons`
 
-| Action | Method & path | Documentation |
+| Action | Méthode et chemin | Documentation |
 | --- | --- | --- |
-| Create | `POST /v2/face-recognition/persons` | [Create a Person](/resources/create-a-person) |
-| Create with liveness | `POST /v2/face-recognition/persons/search-live-face` | [Create a Person with Liveness](/resources/create-a-person-with-liveness) |
-| Lookup by name | `GET /v2/face-recognition/persons/lookup` | [Lookup a Person by Name](/resources/lookup-a-person) |
-| List | `GET /v2/face-recognition/persons` | [List All Persons](/resources/list-all-persons) |
-| Retrieve | `GET /v2/face-recognition/persons/{id}` | [Retrieve a Person](/resources/retrieve-a-person) |
-| Update | `PUT /v2/face-recognition/persons/{id}` | [Update a Person](/resources/persons/update-a-person) |
-| Delete | `DELETE /v2/face-recognition/persons/{id}` | [Delete a Person](/resources/persons/delete-a-person) |
+| Créer | `POST /v2/face-recognition/persons` | [Créer une personne](/verifik-fr/resources/create-a-person) |
+| Créer avec détection de vivacité | `POST /v2/face-recognition/persons/search-live-face` | [Créer une personne avec détection de vivacité](/verifik-fr/resources/create-a-person-with-liveness) |
+| Rechercher par nom | `GET /v2/face-recognition/persons/lookup` | [Rechercher une personne par nom](/verifik-fr/resources/lookup-a-person) |
+| Lister | `GET /v2/face-recognition/persons` | [Lister toutes les personnes](/verifik-fr/resources/list-all-persons) |
+| Récupérer | `GET /v2/face-recognition/persons/{id}` | [Récupérer une personne](/verifik-fr/resources/retrieve-a-person) |
+| Mettre à jour | `PUT /v2/face-recognition/persons/{id}` | [Mettre à jour une personne](/verifik-fr/resources/persons/update-a-person) |
+| Supprimer | `DELETE /v2/face-recognition/persons/{id}` | [Supprimer une personne](/verifik-fr/resources/persons/delete-a-person) |
 
-### Person status (`status` field)
+### Statut de la personne (champ `status`)
 
-Common values on list/filter:
+Valeurs courantes pour les listes et les filtres :
 
-- **`active`** — enrolled and usable for matching flows
-- **`inactive`** — not used for new operations
-- **`pending`** — record not fully processed or approved
+- **`active`** : personne enrôlée et utilisable dans les flux de correspondance
+- **`inactive`** : non utilisée pour les nouvelles opérations
+- **`pending`** : fiche pas entièrement traitée ou approuvée
 
-### Use cases
+### Cas d'usage
 
-- **Onboarding** — enroll users from ID capture or live capture flows
-- **Deduplication** — liveness + search flows before creating a duplicate
-- **Access and fraud** — maintain a gallery per collection or project
+- **Onboarding** : enrôlez les utilisateurs à partir de la capture de leur pièce d'identité ou d'une capture en direct
+- **Déduplication** : détection de vivacité et recherche avant de créer un doublon
+- **Accès et fraude** : maintenez une galerie par collection ou par projet

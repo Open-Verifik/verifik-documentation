@@ -87,41 +87,6 @@ Consulte [RUES empresa completa (v3)](/verifik-pt/business-validation/rues-compl
 - **Cache** pode ser aplicado
 - Uma resposta Verifik **assinada**
 
-## Referência da API
-
-### Solicitação
-
-#### JavaScript
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v3/co/rues", {
-	params: {
-		documentType: "NIT",
-		documentNumber: "800096561",
-		category: "RM",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v3/co/rues"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "NIT", "documentNumber": "800096561", "category": "RM"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
 ## Recursos
 
 - Validação **somente NIT** na camada da API
@@ -149,4 +114,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v3/co/rues
 ```
 
-- Query params: `documentType`, `documentNumber`, `category`
+- Parâmetros de consulta: `documentType`, `documentNumber`, `category`

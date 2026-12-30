@@ -169,4 +169,4 @@
 GET https://api.verifik.co/v2/ofac
 ```
 
-- Query params: `documentType`, `documentNumber`, `fullName`
+- 查询参数：`documentType`、`documentNumber`、`fullName`

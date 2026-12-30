@@ -7,10 +7,10 @@
 
 **POST** `https://api.verifik.co/v2/document-validations`
 
-Create a new Document Validation record directly under your authenticated client with documentType, documentNumber, document image URL, and optional webhook/redirect metadata. For hosted SmartEnroll onboarding sessions, see POST /v2/document-validations/app-registration.
+使用 documentType、documentNumber、证件图像 URL 以及可选的 Webhook/重定向元数据，直接在您已认证的客户端下创建新的证件验证记录。对于托管的 SmartEnroll onboarding 会话，请参阅 POST /v2/document-validations/app-registration。
 
-- Direct Server-to-Server Create
-- Webhook & Redirect Support
+- 服务器到服务器直接创建
+- 支持 Webhook 与重定向
 
 ### Headers
 
@@ -23,13 +23,13 @@ Create a new Document Validation record directly under your authenticated client
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | Yes | — | Document type code (for example `CC`, `DNI`, `INE`, `PA`). |
-| `documentNumber` | `string` | No | — | Document number associated with the validation record. Example: `1234567890`. |
-| `type` | `string` | No | `validation` | Validation workflow type. Values: `validation`, `login`, `signup`, `ocr`, `demo`. Example: `validation`. |
-| `url` | `string` | No | — | Optional HTTPS URL of the document image. Example: `https://storage.verifik.co/docs/front.jpg`. |
-| `redirectUrl` | `string` | No | — | Optional redirect URL after validation completion. Example: `https://example.com/kyc/complete`. |
-| `webhookUrl` | `string` | No | — | Optional webhook callback URL. Example: `https://example.com/webhooks/verifik`. |
-| `requires2FA` | `boolean` | No | `false` | Whether two-factor authentication is required. |
+| `documentType` | `string` | Yes | — | 证件类型代码（例如 `CC`、`DNI`、`INE`、`PA`）。 |
+| `documentNumber` | `string` | No | — | 与验证记录关联的证件号码。 Example: `1234567890`. |
+| `type` | `string` | No | `validation` | 验证工作流类型。 Values: `validation`, `login`, `signup`, `ocr`, `demo`. Example: `validation`. |
+| `url` | `string` | No | — | 证件图像的 HTTPS URL（可选）。 Example: `https://storage.verifik.co/docs/front.jpg`. |
+| `redirectUrl` | `string` | No | — | 验证完成后的重定向 URL（可选）。 Example: `https://example.com/kyc/complete`. |
+| `webhookUrl` | `string` | No | — | 可选的 Webhook 回调 URL。 Example: `https://example.com/webhooks/verifik`. |
+| `requires2FA` | `boolean` | No | `false` | 是否需要双因素身份验证。 |
 
 ### Example Request Body
 
@@ -48,7 +48,7 @@ Create a new Document Validation record directly under your authenticated client
 
 #### 200 OK
 
-Newly created Document Validation record.
+新创建的证件验证记录。
 
 ```json
 {
@@ -86,12 +86,12 @@ Newly created Document Validation record.
 }
 ```
 
-## Related Endpoints
+## 相关接口
 
 - For SmartEnroll App Registration document scanning (front/back Base64 OCR + Colombian barcode cross-check), use [Create an App Registration Document Validation](/verifik-zh/resources/app-registrations/create-an-app-registration-document-validation).
-- To run official government name verification on an existing validation, use [Create a Name Validation](/verifik-zh/resources/create-a-name-validation).
+- 若要对现有验证执行政府官方姓名核验，请使用[创建姓名验证](/verifik-zh/resources/create-a-name-validation)。
 
-Plaintext Markdown Reference
+纯文本 Markdown 参考
 
 ### Endpoint
 
@@ -99,5 +99,5 @@ Plaintext Markdown Reference
 POST https://api.verifik.co/v2/document-validations
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Body params: `documentType`, `documentNumber`, `type` (`validation` | `login` | `signup` | `ocr` | `demo`), `url`, `redirectUrl`, `webhookUrl`, `requires2FA`.
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 请求体参数：`documentType`、`documentNumber`、`type`（`validation` | `login` | `signup` | `ocr` | `demo`）、`url`、`redirectUrl`、`webhookUrl`、`requires2FA`。

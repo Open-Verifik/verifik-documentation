@@ -1,13 +1,13 @@
-# Update Account Retention Policy
+# Atualizar política de retenção da conta
 
-> Configure default data retention and storage modes across your entire Verifik account
+> Configure os modos padrão de retenção e armazenamento de dados em toda a sua conta Verifik
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/data-retention/update-client-retention-policy/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/client-settings/data`
 
-Updates the account-wide Data Retention Policy on ClientSettings.data. All projects and project flows inherit these settings unless explicitly overridden.
+Atualiza a política de retenção de dados de toda a conta em ClientSettings.data. Todos os projetos e fluxos de projeto herdam essas configurações, a menos que sejam substituídas explicitamente.
 
 ### Headers
 
@@ -20,10 +20,10 @@ Updates the account-wide Data Retention Policy on ClientSettings.data. All proje
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `mode` | `string` | No | `storage` | Default storage mode (store, ephemeral, none) |
-| `types` | `object` | No | — | Granular settings for documentImages, faceImages, ocrExtraction, and documentLiveness |
-| `webhookHoldHours` | `number` | No | — | Webhook hold duration (24 to 72 hours) |
-| `allowManualDelete` | `boolean` | No | — | Whether manual erasure routes are enabled |
+| `mode` | `string` | No | `storage` | Modo de armazenamento padrão (store, ephemeral, none) |
+| `types` | `object` | No | — | Configurações detalhadas para documentImages, faceImages, ocrExtraction e documentLiveness |
+| `webhookHoldHours` | `number` | No | — | Tempo de retenção para webhooks (24 a 72 horas) |
+| `allowManualDelete` | `boolean` | No | — | Indica se as rotas de apagamento manual estão habilitadas |
 
 ### Sample Responses
 
@@ -74,4 +74,4 @@ Referência Markdown em texto simples
 PUT https://api.verifik.co/v2/client-settings/data
 ```
 
-- Body params: `mode`, `types`, `webhookHoldHours`, `allowManualDelete`
+- Parâmetros do corpo: `mode`, `types`, `webhookHoldHours`, `allowManualDelete`

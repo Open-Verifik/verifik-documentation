@@ -1,13 +1,13 @@
-# Inter-American Development Bank (IDB) Sanctions
+# 美洲开发银行（IDB）制裁
 
-> Screen firms and individuals sanctioned by the Inter-American Development Bank Group for corrupt, fraudulent, or coercive practices.
+> 筛查因腐败、欺诈或胁迫行为而受到美洲开发银行集团制裁的企业和个人。
 > Canonical docs: https://docs.verifik.co/verifik-zh/background-check/international/iadb-sanctions/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/iadb-sanctions`
 
-Screen firms and individuals sanctioned by the Inter-American Development Bank Group for corrupt, fraudulent, or coercive practices.
+筛查因腐败、欺诈或胁迫行为而受到美洲开发银行集团制裁的企业和个人。
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen firms and individuals sanctioned by the Inter-American Development Bank G
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Full corporate or individual name to search. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | Corporate Tax ID or national identity number. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., NIT, EIN, CC, PAS). Default: CC. |
+| `fullName` | `string` | Conditional | — | 要搜索的企业或个人全名。未提供证件参数时必填。 Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | 企业税号或国民身份号码。未提供 fullName 时必填。 |
+| `documentType` | `string` | No | `CC` | 证件类型（例如 NIT、EIN、CC、PAS）。默认：CC。 |
 
 ### Example Query
 
@@ -90,35 +90,35 @@ Screen firms and individuals sanctioned by the Inter-American Development Bank G
 }
 ```
 
-The **Inter-American Development Bank (IDB / BID)** Sanctions List comprises firms and individuals that have been sanctioned by the IDB Group Sanctions Committee for engaging in prohibited practices—including fraud, corruption, collusion, and coercion—in connection with IDB-financed activities.
+**美洲开发银行（IDB / BID）**制裁名单包含因在 IDB 资助的活动中从事被禁止行为（包括欺诈、腐败、串通和胁迫）而受到 IDB 集团制裁委员会制裁的企业和个人。
 
-Sanctions imposed by the IDB Group include public debarment, conditional non-debarment, and reprimands, and are enforced globally across participating MDBs through the 2010 Cross-Debarment Agreement.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Latin American Infrastructure Due Diligence:** Screen contractors and engineering firms bidding on infrastructure projects in Latin America and the Caribbean.
-- **Cross-Debarment Verification:** Ensure compliance with multilateral bank sanctions before executing consortium or joint-venture agreements.
-- **Vendor Integrity Programs:** Maintain an automated audit trail for supplier compliance under institutional anti-corruption guidelines.
+IDB 集团实施的制裁包括公开禁入、附条件不禁入和谴责，并通过 2010 年《交叉禁入协议》在各参与的多边开发银行（MDB）中全球执行。
 
 ---
 
-## Sandbox Probes
+## API 参考
 
-| Subject Query | Endpoint | Expected Result |
+### 使用场景
+
+- **拉丁美洲基础设施尽职调查：** 筛查竞标拉丁美洲和加勒比地区基础设施项目的承包商和工程公司。
+- **交叉禁入核验：** 在签订联合体或合资协议之前，确保符合多边银行的制裁规定。
+- **供应商诚信计划：** 依据机构反腐败准则，为供应商合规保留自动化审计记录。
+
+---
+
+## 沙盒测试
+
+| 查询对象 | 端点 | 预期结果 |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/iadb-sanctions` | Sanction record found (`foundInIADB: true`). |
-| Even Document `10000002` | `/v2/iadb-sanctions` | Clean record (`foundInIADB: false`). |
+| 奇数证件号 `10000001` | `/v2/iadb-sanctions` | 找到制裁记录（`foundInIADB: true`）。 |
+| 偶数证件号 `10000002` | `/v2/iadb-sanctions` | 无匹配记录（`foundInIADB: false`）。 |
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/iadb-sanctions
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- 查询参数：`fullName`、`documentNumber`、`documentType`

@@ -1,13 +1,13 @@
-# Retrieve a Credit Record
+# 获取额度记录
 
-> Retrieve a specific credit record using its unique identifier
+> 使用唯一标识符获取特定的额度记录
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/credits/retrieve-a-credit-record/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/credits/{id}`
 
-Retrieve a specific credit record by its unique identifier. This endpoint returns detailed information about a single credit transaction including its status, amount, and associated client information.
+通过唯一标识符获取特定的额度记录。此接口返回单笔额度交易的详细信息，包括状态、金额及关联的客户端信息。
 
 ### Headers
 
@@ -20,7 +20,7 @@ Retrieve a specific credit record by its unique identifier. This endpoint return
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `String` | Yes | — | The unique identifier of the credit record you want to retrieve. |
+| `id` | `String` | Yes | — | 要获取的额度记录的唯一标识符。 |
 
 ### Example Path Parameters
 
@@ -94,10 +94,10 @@ Retrieve a specific credit record by its unique identifier. This endpoint return
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/credits/{id}
 ```
 
-- Path params: `id`
+- 路径参数：`id`

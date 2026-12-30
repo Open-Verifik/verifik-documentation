@@ -137,10 +137,10 @@ A consulta de **fornecedores fictícios ou insolventes** filtra o artigo 671 da 
 | Cenário | Parâmetros | Resultado |
 | :--- | :--- | :--- |
 | Registro na fonte | `documentNumber: "900123456"` | 200 com isFictitiousSupplier true quando a fonte lista o sujeito. |
-| Valor obrigatório ausente | Omit every search value | 409 MissingParameter se nenhum valor de busca for enviado. |
+| Valor obrigatório ausente | Omita todos os valores de busca | 409 MissingParameter se nenhum valor de busca for enviado. |
 | Valor desconhecido | `documentNumber: "00000000"` | 200 com isFictitiousSupplier false. Uma ausência limpa continua HTTP 200 e não é 404. |
 
-401 when the bearer token is missing or rejected.
+401 quando o token Bearer está ausente ou é rejeitado.
 
 Referência Markdown em texto simples
 
@@ -150,4 +150,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/dian/proveedores-ficticios
 ```
 
-- Query params: `documentNumber`, `businessName`, `documentType`
+- Parâmetros de consulta: `documentNumber`, `businessName`, `documentType`

@@ -111,7 +111,7 @@ En vérifiant ces éléments, vous réduisez considérablement les risques d'usu
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - `documentType` doit être `DNIAR`.
 - `gender` est retourné en code une lettre (ex. `F` ou `M`) lorsque disponible.
@@ -157,4 +157,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/ar/cedula/extra
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

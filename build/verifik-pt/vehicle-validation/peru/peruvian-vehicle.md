@@ -94,7 +94,7 @@ Consulte um veículo peruano por plate (sem espaços nem pontos). A resposta pod
 
 O serviço peruano de informações de veículo retorna detalhes registrados para uma placa (**`plate`**): marca, modelo, ano, identificadores de motor e chassi, status, proprietários quando disponíveis e campos opcionais da ficha técnica.
 
-### Notes
+### Observações
 
 - `technicalSheet` pode ser `null` ou parcialmente preenchido quando não há dados técnicos correspondentes.
 - Placas sandbox como `ABC10001`–`ABC10010` retornam perfis de demonstração estáveis.
@@ -107,4 +107,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v3/pe/vehiculo/placa
 ```
 
-- Query params: `plate`
+- Parâmetros de consulta: `plate`

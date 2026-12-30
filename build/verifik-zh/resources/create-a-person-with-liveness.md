@@ -1,16 +1,16 @@
-# Create a Person with Liveness
+# 通过活体检测创建人员
 
-> Enroll a person with liveness verification, face search for duplicates, and optional merge into an existing match.
+> 注册人员，并进行活体检测、人脸查重搜索，还可选择合并到现有的匹配记录。
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/create-a-person-with-liveness/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/face-recognition/persons/search-live-face`
 
-Enroll a person in one atomic call combining passive face liveness verification, 1:N similarity deduplication against a target collection, and person creation.
+在一次原子调用中完成人员注册，集被动人脸活体检测、针对目标集合的 1:N 相似度去重和人员创建于一体。
 
-- Liveness + 1:N Deduplication + Enroll
-- Duplicate Guard (409)
+- 活体检测 + 1:N 去重 + 注册
+- 重复保护（409）
 
 ### Headers
 
@@ -23,15 +23,15 @@ Enroll a person in one atomic call combining passive face liveness verification,
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `name` | `string` | Yes | — | Full name (digits are stripped server-side). Example: `Jane Doe`. |
-| `images` | `string[]` | Yes | — | Raw base64 face images (no `data:` URL prefix). |
-| `gender` | `string` | Yes | — | Gender code (`M` or `F`). Values: `M`, `F`. |
-| `date_of_birth` | `string` | Yes | — | Date of birth (`YYYY-MM-DD`). Example: `1990-01-15`. |
-| `collection_id` | `string` | Yes | — | Unique `_id` of the collection to enroll into and deduplicate against. Example: `65b9592267cc4f096dbe743d`. |
-| `liveness_min_score` | `number` | Yes | — | Minimum liveness score (`0.5`–`1.0`). Example: `0.65`. |
-| `min_score` | `number` | Yes | — | Minimum face match score for internal deduplication search (`0.5`–`1.0`). Example: `0.8`. |
-| `search_mode` | `string` | Yes | — | Search engine mode (`FAST` or `ACCURATE`). Values: `FAST`, `ACCURATE`. |
-| `nationality` | `string` | No | — | Optional nationality. Example: `CO`. |
+| `name` | `string` | Yes | — | 全名（服务器端会去除数字）。 Example: `Jane Doe`. |
+| `images` | `string[]` | Yes | — | 原始 base64 人脸图像（不含 `data:` URL 前缀）。 |
+| `gender` | `string` | Yes | — | 性别代码（`M` 或 `F`）。 Values: `M`, `F`. |
+| `date_of_birth` | `string` | Yes | — | 出生日期（`YYYY-MM-DD`）。 Example: `1990-01-15`. |
+| `collection_id` | `string` | Yes | — | 要注册到并据以去重的集合的唯一 `_id`。 Example: `65b9592267cc4f096dbe743d`. |
+| `liveness_min_score` | `number` | Yes | — | 最低活体检测分数（`0.5`–`1.0`）。 Example: `0.65`. |
+| `min_score` | `number` | Yes | — | 内部去重搜索所用的最低人脸匹配分数（`0.5`–`1.0`）。 Example: `0.8`. |
+| `search_mode` | `string` | Yes | — | 搜索引擎模式（`FAST` 或 `ACCURATE`）。 Values: `FAST`, `ACCURATE`. |
+| `nationality` | `string` | No | — | 可选的国籍。 Example: `CO`. |
 
 ### Example Request Body
 
@@ -56,7 +56,7 @@ Enroll a person in one atomic call combining passive face liveness verification,
 
 #### 200 OK
 
-Liveness passed, no duplicate found, person enrolled.
+活体检测通过，未发现重复，人员已注册。
 
 ```json
 {
@@ -107,19 +107,19 @@ Liveness passed, no duplicate found, person enrolled.
 }
 ```
 
-## Notes
+## 说明
 
-- The route is `POST /v2/face-recognition/persons/search-live-face` (not `/persons/liveness`).
-- `collection_id` is a single collection `_id` (not a `collections` array).
-- `liveness_min_score` and `min_score` must be between `0.5` and `1`; `search_mode` must be `FAST` or `ACCURATE`.
+- 路由为 `POST /v2/face-recognition/persons/search-live-face`（而非 `/persons/liveness`）。
+- `collection_id` 是单个集合的 `_id`（而非 `collections` 数组）。
+- `liveness_min_score` 和 `min_score` 必须介于 `0.5` 和 `1` 之间；`search_mode` 必须为 `FAST` 或 `ACCURATE`。
 
-Plaintext Markdown Reference
+纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 POST https://api.verifik.co/v2/face-recognition/persons/search-live-face
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `name`, `images`, `gender`, `date_of_birth`, `collection_id`, `liveness_min_score`, `min_score`, `search_mode`.
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必填请求体：`name`、`images`、`gender`、`date_of_birth`、`collection_id`、`liveness_min_score`、`min_score`、`search_mode`。

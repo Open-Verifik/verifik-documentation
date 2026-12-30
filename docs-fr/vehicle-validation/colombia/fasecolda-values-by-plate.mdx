@@ -282,7 +282,7 @@ Lorsqu'une réponse est résolue par croisement entre sources, le payload inclut
 - **Données techniques et de valorisation complètes** : renvoie le code Fasecolda (`code` / `homoloCode`), la marque (`marke`), les lignes (`line1`, `line2`, `line3`), la classe (`class`), la catégorie (`category`), la cylindrée (`cylinderCapacity`), le carburant (`fuel`), la transmission (`transmission`), le prix commercial de base (`bcpp`) et les valeurs historiques par année modèle (`valueModel`).
 - **Transparence multi-sources et détail du score de confiance** : fournit un score de confiance pondéré (`0.60` à `1.00`) ainsi que l'explication détaillée de chaque pénalité (`matchDetails.penalties`) lors d'un croisement de spécifications.
 
-### Notes
+### Remarques
 
 - **Couverture à double source (voitures et motos)** : lorsque la plaque est directement indexée dans le registre primaire de valorisation, la réponse renvoie l'enregistrement exact Fasecolda (`matchSource` est omis). Lorsque la plaque n'est pas directement indexée (cas fréquent pour les motos et certains véhicules légers), Verifik vérifie les spécifications techniques auprès d'un registre officiel secondaire et les croise avec le catalogue Fasecolda (`matchSource: "runt_fallback"`).
 - **Formule de confiance (`matchConfidence` et `matchDetails`)** : les correspondances issues du croisement entre sources sont notées de `0.00` à `1.00` selon la formule `0.55 * textScore + 0.25 * ccScore + 0.20 * yearScore` (seuil minimal `0.60`).
@@ -301,6 +301,6 @@ Lorsqu'une réponse est résolue par croisement entre sources, le payload inclut
 GET https://api.verifik.co/v2/co/fasecolda/values-by-plate
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`
 
 </details>

@@ -109,7 +109,7 @@
 
 使用 `search`（或 `text`）按名称筛选。需要分页元数据时发送 `page`。省略 `page` 时，匹配的数组放在 `data` 中，不包含 `total` / `pages` 字段。
 
-### Notes
+### 备注
 
 - 列表属于 JWT 上的客户。你无法读取其他客户的列表。
 - 排序始终按最新的 `updatedAt` 在前。
@@ -126,4 +126,4 @@
 GET https://api.verifik.co/v2/check-lists
 ```
 
-- Query params: `page`, `perPage`, `limit`, `search`, `text`
+- 查询参数：`page`、`perPage`、`limit`、`search`、`text`

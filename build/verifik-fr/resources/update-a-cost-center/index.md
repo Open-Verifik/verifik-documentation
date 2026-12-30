@@ -20,7 +20,7 @@ Met à jour un centre de coût. Envoyez seulement les champs à changer. Les req
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | Paramètre de chemin avec l'identifiant unique. |
 
 ### Body Parameters
 
@@ -74,5 +74,5 @@ Référence Markdown en texte brut
 PUT https://api.verifik.co/v2/cost-centers/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `code`, `country`
+- Paramètres de chemin : `id`
+- Paramètres du corps : `name`, `code`, `country`

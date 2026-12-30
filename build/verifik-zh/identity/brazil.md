@@ -123,4 +123,4 @@ Verifik 身份核验 API 使用 **Cadastro de Pessoas Físicas（CPF）** 认证
 GET https://api.verifik.co/v2/br/cedula
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`
+- 查询参数：`documentType`、`documentNumber`、`dateOfBirth`

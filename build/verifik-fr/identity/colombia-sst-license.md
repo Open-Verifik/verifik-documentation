@@ -107,7 +107,7 @@ La consultation de **licence SST** lit les licences de sécurité au travail et 
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - `documentNumber` est obligatoire.
 - Une identité sans licence SST ni carte technique est un HTTP 404.
@@ -123,10 +123,10 @@ La consultation de **licence SST** lit les licences de sécurité au travail et 
 | Scénario | Paramètres | Résultat |
 | :--- | :--- | :--- |
 | Enregistrement à la source | `documentNumber: "52111222"` | 200 avec une ou plusieurs licences. |
-| Valeur obligatoire absente | Omit `documentNumber` | 409 MissingParameter. |
+| Valeur obligatoire absente | Omettez `documentNumber` | 409 MissingParameter. |
 | Valeur inconnue | `documentNumber: "000000000"` | 404 NotFound si aucune source n'a de ligne. |
 
-401 when the bearer token is missing or rejected.
+401 lorsque le jeton Bearer est absent ou refusé.
 
 Référence Markdown en texte brut
 
@@ -136,4 +136,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/sst/licencia
 ```
 
-- Query params: `documentNumber`
+- Paramètres de requête : `documentNumber`

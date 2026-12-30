@@ -90,9 +90,9 @@ Este serviço recupera treinamentos registrados no SISCONMP (sistema de controle
 ### Notas
 
 - SISCONMP é o sistema colombiano de controle de pessoal que transporta carga perigosa.
-- "CURSO BASICO" refers to basic training courses required for dangerous goods transportation.
-- Training certificates have specific expiration dates that must be renewed.
-- License numbers are typically the same as the document number.
+- "CURSO BASICO" refere-se aos cursos básicos obrigatórios para o transporte de produtos perigosos.
+- Os certificados de treinamento têm datas de validade específicas e devem ser renovados.
+- Os números de licença geralmente são iguais ao número do documento.
 - "inactive: No" indicates the training record is currently active.
 
 Referência Markdown em texto simples
@@ -103,4 +103,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/sisconmp/trainings
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Parâmetros de consulta: `documentType`, `documentNumber`

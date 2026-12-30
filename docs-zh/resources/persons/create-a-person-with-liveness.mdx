@@ -1,42 +1,43 @@
 ---
 id: create-a-person-with-liveness
-title: Create a Person with Liveness
-description: 'Enroll a person with liveness verification, face search for duplicates, and optional merge into an existing match.'
-slug: /resources/create-a-person-with-liveness
+title: "通过活体检测创建人员"
+sidebar_label: "创建人员（含活体检测）"
+description: "注册人员，并进行活体检测、人脸查重搜索，还可选择合并到现有的匹配记录。"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/persons/search-live-face
   - POST /v2/face-recognition/persons/search-live-face
+slug: /resources/create-a-person-with-liveness
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create a Person with Liveness
+# 通过活体检测创建人员
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/persons/search-live-face"
-	title="Create a Person with Liveness & Deduplication"
-	summary="Enroll a person in one atomic call combining passive face liveness verification, 1:N similarity deduplication against a target collection, and person creation."
+	title="通过活体检测与去重创建人员"
+	summary="在一次原子调用中完成人员注册，集被动人脸活体检测、针对目标集合的 1:N 相似度去重和人员创建于一体。"
 	badges={[
-		{ label: "Liveness + 1:N Deduplication + Enroll", tone: "info" },
-		{ label: "Duplicate Guard (409)", tone: "success" },
+		{ label: "活体检测 + 1:N 去重 + 注册", tone: "info" },
+		{ label: "重复保护（409）", tone: "success" },
 	]}
 	headers={[
-		{ name: "Content-Type", value: "application/json", required: true, description: "Request body encoding." },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+		{ name: "Content-Type", value: "application/json", required: true, description: "请求体编码。" },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "您的 Verifik JWT Bearer 令牌。" },
 	]}
 	bodyParams={[
-		{ name: "name", type: "string", required: true, example: "Jane Doe", description: "Full name (digits are stripped server-side)." },
-		{ name: "images", type: "string[]", required: true, description: "Raw base64 face images (no `data:` URL prefix)." },
-		{ name: "gender", type: "string", required: true, enum: ["M", "F"], example: "F", description: "Gender code (`M` or `F`)." },
-		{ name: "date_of_birth", type: "string", required: true, example: "1990-01-15", description: "Date of birth (`YYYY-MM-DD`)." },
-		{ name: "collection_id", type: "string", required: true, example: "65b9592267cc4f096dbe743d", description: "Unique `_id` of the collection to enroll into and deduplicate against." },
-		{ name: "liveness_min_score", type: "number", required: true, example: 0.65, description: "Minimum liveness score (`0.5`–`1.0`)." },
-		{ name: "min_score", type: "number", required: true, example: 0.8, description: "Minimum face match score for internal deduplication search (`0.5`–`1.0`)." },
-		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "Search engine mode (`FAST` or `ACCURATE`)." },
-		{ name: "nationality", type: "string", required: false, example: "CO", description: "Optional nationality." },
+		{ name: "name", type: "string", required: true, example: "Jane Doe", description: "全名（服务器端会去除数字）。" },
+		{ name: "images", type: "string[]", required: true, description: "原始 base64 人脸图像（不含 `data:` URL 前缀）。" },
+		{ name: "gender", type: "string", required: true, enum: ["M", "F"], example: "F", description: "性别代码（`M` 或 `F`）。" },
+		{ name: "date_of_birth", type: "string", required: true, example: "1990-01-15", description: "出生日期（`YYYY-MM-DD`）。" },
+		{ name: "collection_id", type: "string", required: true, example: "65b9592267cc4f096dbe743d", description: "要注册到并据以去重的集合的唯一 `_id`。" },
+		{ name: "liveness_min_score", type: "number", required: true, example: 0.65, description: "最低活体检测分数（`0.5`–`1.0`）。" },
+		{ name: "min_score", type: "number", required: true, example: 0.8, description: "内部去重搜索所用的最低人脸匹配分数（`0.5`–`1.0`）。" },
+		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "搜索引擎模式（`FAST` 或 `ACCURATE`）。" },
+		{ name: "nationality", type: "string", required: false, example: "CO", description: "可选的国籍。" },
 	]}
 	sampleBody={{
 		name: "Jane Doe",
@@ -54,7 +55,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Liveness passed, no duplicate found, person enrolled.",
+			description: "活体检测通过，未发现重复，人员已注册。",
 			body: {
 				id: "PL8A2",
 				data: {
@@ -76,22 +77,22 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Notes
+## 说明
 
-- The route is `POST /v2/face-recognition/persons/search-live-face` (not `/persons/liveness`).
-- `collection_id` is a single collection `_id` (not a `collections` array).
-- `liveness_min_score` and `min_score` must be between `0.5` and `1`; `search_mode` must be `FAST` or `ACCURATE`.
+- 路由为 `POST /v2/face-recognition/persons/search-live-face`（而非 `/persons/liveness`）。
+- `collection_id` 是单个集合的 `_id`（而非 `collections` 数组）。
+- `liveness_min_score` 和 `min_score` 必须介于 `0.5` 和 `1` 之间；`search_mode` 必须为 `FAST` 或 `ACCURATE`。
 
 <details>
-<summary>Plaintext Markdown Reference</summary>
+<summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 POST https://api.verifik.co/v2/face-recognition/persons/search-live-face
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `name`, `images`, `gender`, `date_of_birth`, `collection_id`, `liveness_min_score`, `min_score`, `search_mode`.
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必填请求体：`name`、`images`、`gender`、`date_of_birth`、`collection_id`、`liveness_min_score`、`min_score`、`search_mode`。
 
 </details>

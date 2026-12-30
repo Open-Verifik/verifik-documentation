@@ -1,13 +1,13 @@
-# U.S. State Department Terrorist Designations
+# 美国国务院恐怖主义认定
 
-> Screen against U.S. State Department Foreign Terrorist Organizations (FTO), Terrorist Exclusion List (TEL), and Executive Order 13224 designations.
+> 比对美国 Department of State 的 Foreign Terrorist Organizations（FTO）、Terrorist Exclusion List（TEL）以及 Executive Order 13224 列名对象。
 > Canonical docs: https://docs.verifik.co/verifik-zh/background-check/international/us-state-terrorists/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/us-terrorists`
 
-Screen against U.S. State Department Foreign Terrorist Organizations (FTO), Terrorist Exclusion List (TEL), and Executive Order 13224 designations.
+比对美国 Department of State 的 Foreign Terrorist Organizations（FTO）、Terrorist Exclusion List（TEL）以及 Executive Order 13224 列名对象。
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen against U.S. State Department Foreign Terrorist Organizations (FTO), Terr
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Complete entity name, group title, or individual operative name (e.g. AL-QA'IDA). Example: `AL-QAIDA`. |
-| `documentNumber` | `string` | Conditional | — | Passport or national registration number. |
-| `documentType` | `string` | No | — | Document type (e.g., PAS, CC). |
+| `fullName` | `string` | Conditional | — | 完整的实体名称、团体名称或个人成员姓名（例如 AL-QA'IDA）。 Example: `AL-QAIDA`. |
+| `documentNumber` | `string` | Conditional | — | 护照号或国家登记号。 |
+| `documentType` | `string` | No | — | 证件类型（例如 PAS、CC）。 |
 
 ### Example Query
 
@@ -95,37 +95,37 @@ Screen against U.S. State Department Foreign Terrorist Organizations (FTO), Terr
 }
 ```
 
-The **U.S. Department of State**, in coordination with the Department of Justice and the Department of the Treasury, designates individuals, groups, and charities involved in global terrorism under statutory authorities:
+**U.S. Department of State** 会同 Department of Justice 和 Department of the Treasury，依据以下法定权限对参与全球恐怖主义的个人、团体和慈善组织进行列名：
 
-1. **Foreign Terrorist Organizations (FTO)**: Designated pursuant to **Section 219 of the Immigration and Nationality Act (INA)**. It is unlawful under federal law (18 U.S.C. § 2339B) for anyone to knowingly provide material support or resources to an FTO.
-2. **Specially Designated Global Terrorists (SDGT)**: Designated pursuant to **Executive Order 13224**, blocking all property and interests in property subject to U.S. jurisdiction.
-3. **Terrorist Exclusion List (TEL)**: Created under Section 411 of the **USA PATRIOT Act**, barring affiliated individuals from entering the United States.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Statutory CFT Compliance:** Satisfy federal counter-terrorism financing mandates and avoid severe criminal liabilities under 18 U.S.C. § 2339B.
-- **Cross-Border Payments & Remittances:** Block illicit money flows to designated terrorist networks, front organizations, and illicit charities.
-- **Defense, Aerospace & Shipping:** Ensure logistics and shipping charters do not lease cargo capacity to designated organizations.
+1. **Foreign Terrorist Organizations（FTO）**：依据 **Immigration and Nationality Act（INA）第 219 条**列名。根据联邦法律（18 U.S.C. § 2339B），任何人故意向 FTO 提供物质支持或资源均属违法。
+2. **Specially Designated Global Terrorists（SDGT）**：依据 **Executive Order 13224** 列名，冻结受美国管辖的所有财产和财产权益。
+3. **Terrorist Exclusion List（TEL）**：依据 **USA PATRIOT Act** 第 411 条设立，禁止关联个人进入美国。
 
 ---
 
-## Sandbox Probes
+## API 参考
 
-| Subject Query | Expected Result |
+### 使用场景
+
+- **法定 CFT 合规：** 满足联邦反恐怖融资要求，避免 18 U.S.C. § 2339B 规定的严重刑事责任。
+- **跨境支付与汇款：** 阻断流向被列名恐怖主义网络、幌子组织和非法慈善机构的非法资金。
+- **国防、航空航天与航运：** 确保物流和船舶租赁不会将货运舱位出租给被列名组织。
+
+---
+
+## 沙盒测试
+
+| 查询对象 | 预期结果 |
 | :--- | :--- |
-| `AL-QAIDA` | Terrorist organization match (`foundInUSTerrorists: true`, FTO / SDGT). |
-| `GLOBAL TRADING LLC` | Clean record (`foundInUSTerrorists: false`). |
+| `AL-QAIDA` | 匹配恐怖组织（`foundInUSTerrorists: true`，FTO / SDGT）。 |
+| `GLOBAL TRADING LLC` | 无匹配记录（`foundInUSTerrorists: false`）。 |
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/us-terrorists
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- 查询参数：`fullName`、`documentNumber`、`documentType`

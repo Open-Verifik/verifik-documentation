@@ -93,7 +93,7 @@ Cet endpoint valide un mot de passe à usage unique (OTP) envoyé au numéro de 
 > **WARNING**
 Le jeton JWT à utiliser lors de la validation des `App Registration Phone Validations` est fourni lors de la création de l'`App Registration`. Vous devez utiliser le jeton renvoyé lors de la création d'un [App Registration](https://docs.verifik.co/resources/app-registrations/create-an-app-registration) pour authentifier cette requête.
 
-### Notes
+### Remarques
 
 - **Flux d'onboarding** : Cet endpoint est spécifiquement conçu pour les utilisateurs en cours d'enregistrement d'application, où la validation téléphonique fait partie du parcours d'onboarding.
 - **Expiration de l'OTP** : Les OTP ont une durée de vie limitée (typiquement 10 minutes) et expirent après le délai prédéfini. Les OTP expirés ne peuvent pas être validés.
@@ -112,4 +112,4 @@ Référence Markdown en texte brut
 PUT https://api.verifik.co/v2/phone-validations
 ```
 
-- Body params: `phone`, `countryCode`, `otp`, `project`, `projectFlow`, `phoneGateway`
+- Paramètres du corps : `phone`, `countryCode`, `otp`, `project`, `projectFlow`, `phoneGateway`

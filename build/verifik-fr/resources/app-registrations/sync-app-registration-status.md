@@ -1,13 +1,13 @@
-# Sync App Registration Status
+# Synchroniser le statut d'une inscription d'application
 
-> Update the status and step of an app registration process
+> Mettre à jour le statut et l'étape d'un processus d'inscription d'application
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/app-registrations/sync-app-registration-status/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/app-registrations/{id}/sync`
 
-The App Registration Sync endpoint updates the status and step of an app registration process. This endpoint is useful for syncing the registration status, especially when specific conditions or criteria have been met.
+L'endpoint App Registration Sync met à jour le statut et l'étape d'un processus d'inscription d'application. Il est utile pour synchroniser le statut de l'inscription, en particulier lorsque certaines conditions ou certains critères sont remplis.
 
 ### Headers
 
@@ -20,14 +20,14 @@ The App Registration Sync endpoint updates the status and step of an app registr
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the App Registration record you would like to sync. This is the _id returned when creating the app registration |
+| `id` | `string` | Yes | — | Identifiant unique de l'inscription d'application à synchroniser. Il s'agit du _id renvoyé lors de la création de l'inscription d'application |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `step` | `string` | Yes | — | Specifies the step to update. Valid values: skipKYC, instructions, signUpForm, basicInformation, document, liveness, form, end |
-| `status` | `string` | Yes | — | The new status of the registration. Valid values depend on the step: For skipKYC: COMPLETED_WITHOUT_KYC. For instructions, signUpForm, basicInformation, document, liveness, form: ONGOING. For end: COMPLETED, FAILED, or NEEDS_MANUAL_VERIFICATION |
+| `step` | `string` | Yes | — | Indique l'étape à mettre à jour. Valeurs valides : skipKYC, instructions, signUpForm, basicInformation, document, liveness, form, end |
+| `status` | `string` | Yes | — | Nouveau statut de l'inscription. Les valeurs valides dépendent de l'étape. Pour skipKYC : COMPLETED_WITHOUT_KYC. Pour instructions, signUpForm, basicInformation, document, liveness, form : ONGOING. Pour end : COMPLETED, FAILED ou NEEDS_MANUAL_VERIFICATION |
 
 ### Example Path Parameters
 
@@ -99,125 +99,125 @@ The App Registration Sync endpoint updates the status and step of an app registr
 ```
 
 > **WARNING**
-The JWT Token you should use when running the `Sync` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/resources/app-registrations/create-an-app-registration) to authenticate this request.
+Le jeton JWT à utiliser pour exécuter le `Sync` est fourni à la création de l'`App Registration`. Vous devez utiliser le jeton renvoyé lors de la création d'une [inscription d'application](/verifik-fr/resources/app-registrations/create-an-app-registration) pour authentifier cette requête.
 
-### Step Options and Status Combinations
+### Options d'étape et combinaisons de statuts
 
-#### `skipKYC` Step
+#### Étape `skipKYC`
 
-**Status:** `COMPLETED_WITHOUT_KYC`
+**Statut :** `COMPLETED_WITHOUT_KYC`
 
-**Description:** Skip KYC verification
+**Description :** ignorer la vérification KYC
 
-**What Happens:**
-- Validates sign-up form requirements
-- Updates status to ONGOING if KYC steps are not mandatory
-- Sends data to HubSpot integration
-- Returns sign-up form response with token
+**Déroulement :**
+- Valide les exigences du formulaire d'inscription
+- Fait passer le statut à ONGOING si les étapes KYC ne sont pas obligatoires
+- Envoie les données à l'intégration HubSpot
+- Renvoie la réponse du formulaire d'inscription avec un jeton
 
-**Note:** This step only works if all mandatory KYC steps (basicInformation, document, form, liveness) are not set to "mandatory" in the project flow configuration.
-
-> **WARNING**
-**IMPORTANT**: The `skipKYC` step is crucial for `onboarding` type flows as it provides the authentication token that users need to login to your system. This will provide your users with the token for accessing your application.
-
-#### `instructions` Step
-
-**Status:** `ONGOING`
-
-**Description:** Continue with instructions
-
-**What Happens:**
-- Updates status to ONGOING
-- Moves to next step in the flow
-
-#### `signUpForm` Step
-
-**Status:** `ONGOING`
-
-**Description:** Continue with sign-up form
-
-**What Happens:**
-- Validates sign-up form requirements
-- Updates status to ONGOING
-- Returns sign-up form response with token
-
-#### `basicInformation` Step
-
-**Status:** `ONGOING`
-
-**Description:** Continue with basic information
-
-**What Happens:**
-- Updates status to ONGOING
-- Moves to next step in the flow
-
-#### `document` Step
-
-**Status:** `ONGOING`
-
-**Description:** Continue with document verification
-
-**What Happens:**
-- Updates status to ONGOING
-- Returns sign-up form response with token
-
-#### `liveness` Step
-
-**Status:** `ONGOING`
-
-**Description:** Continue with liveness verification
-
-**What Happens:**
-- Updates status to ONGOING
-- Returns liveness response with token
-
-#### `form` Step
-
-**Status:** `ONGOING`
-
-**Description:** Continue with form completion
-
-**What Happens:**
-- Updates status to ONGOING
-- Moves to next step in the flow
-
-#### `end` Step ⭐ **CRUCIAL FOR ONBOARDING FLOWS**
-
-**Status:** `COMPLETED`, `FAILED`, or `NEEDS_MANUAL_VERIFICATION`
-
-**Description:** Complete registration successfully
-
-**What Happens:**
-- **Validates all required fields and verifications**
-- **Updates status to COMPLETED, FAILED, or NEEDS_MANUAL_VERIFICATION**
-- **Returns authentication token for user login**
-- Sends completion data to HubSpot integration
-- Triggers webhook events
+**Remarque :** cette étape ne fonctionne que si aucune étape KYC (basicInformation, document, form, liveness) n'est définie sur "mandatory" dans la configuration du flux de projet.
 
 > **WARNING**
-**IMPORTANT**: The `end` step is crucial for `onboarding` type flows as it provides the authentication token that users need to login to your system. Without completing this step, users cannot access their accounts.
+**IMPORTANT** : l'étape `skipKYC` est essentielle pour les flux de type `onboarding`, car elle fournit le jeton d'authentification dont les utilisateurs ont besoin pour se connecter à votre système. C'est ce jeton qui leur donne accès à votre application.
 
-### Notes
+#### Étape `instructions`
 
-- **Not a hosted resume URL**: This endpoint updates step and status **inside** an active session. It does not mint `https://access.verifik.co/verify/{projectId}?token=...`. To send a user back into hosted SmartEnroll, use [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link).
-- **Token Generation**: The `end` step is the only step that guarantees token generation for user authentication
-- **Validation Requirements**: Each step may have specific validation requirements that must be met
-- **KYC Skip Logic**: Skipping KYC only works if no mandatory verification steps are configured
-- **Webhook Integration**: All status changes trigger webhook events if configured in the project flow
-- **Status Flow Control**:
-  - `ONGOING` - Continues the registration process to the next step
-  - `COMPLETED` - Finalizes registration and provides full access
-  - `FAILED` - Marks registration as unsuccessful but still provides access token
-  - `NEEDS_MANUAL_VERIFICATION` - Requires human review before completion
+**Statut :** `ONGOING`
 
-### Common Use Cases
+**Description :** poursuivre avec les instructions
 
-- **Complete Registration**: Use `end` step with `COMPLETED` status to finalize user registration
-- **Skip Verification**: Use `skipKYC` step to bypass verification requirements when appropriate
-- **Manual Review**: Use `end` step with `NEEDS_MANUAL_VERIFICATION` status for flagged registrations
-- **Step Progression**: Use intermediate steps to move users through the registration flow
+**Déroulement :**
+- Fait passer le statut à ONGOING
+- Passe à l'étape suivante du flux
 
-This endpoint provides comprehensive control over the app registration process, allowing you to manage user progression, handle edge cases, and ensure proper authentication token generation for onboarding flows.
+#### Étape `signUpForm`
+
+**Statut :** `ONGOING`
+
+**Description :** poursuivre avec le formulaire d'inscription
+
+**Déroulement :**
+- Valide les exigences du formulaire d'inscription
+- Fait passer le statut à ONGOING
+- Renvoie la réponse du formulaire d'inscription avec un jeton
+
+#### Étape `basicInformation`
+
+**Statut :** `ONGOING`
+
+**Description :** poursuivre avec les informations de base
+
+**Déroulement :**
+- Fait passer le statut à ONGOING
+- Passe à l'étape suivante du flux
+
+#### Étape `document`
+
+**Statut :** `ONGOING`
+
+**Description :** poursuivre avec la vérification du document
+
+**Déroulement :**
+- Fait passer le statut à ONGOING
+- Renvoie la réponse du formulaire d'inscription avec un jeton
+
+#### Étape `liveness`
+
+**Statut :** `ONGOING`
+
+**Description :** poursuivre avec la détection de vivacité
+
+**Déroulement :**
+- Fait passer le statut à ONGOING
+- Renvoie la réponse de détection de vivacité avec un jeton
+
+#### Étape `form`
+
+**Statut :** `ONGOING`
+
+**Description :** poursuivre avec le remplissage du formulaire
+
+**Déroulement :**
+- Fait passer le statut à ONGOING
+- Passe à l'étape suivante du flux
+
+#### Étape `end` ⭐ **ESSENTIELLE POUR LES FLUX D'ONBOARDING**
+
+**Statut :** `COMPLETED`, `FAILED` ou `NEEDS_MANUAL_VERIFICATION`
+
+**Description :** terminer l'inscription avec succès
+
+**Déroulement :**
+- **Valide tous les champs et toutes les vérifications requis**
+- **Fait passer le statut à COMPLETED, FAILED ou NEEDS_MANUAL_VERIFICATION**
+- **Renvoie le jeton d'authentification pour la connexion de l'utilisateur**
+- Envoie les données de finalisation à l'intégration HubSpot
+- Déclenche les événements webhook
+
+> **WARNING**
+**IMPORTANT** : l'étape `end` est essentielle pour les flux de type `onboarding`, car elle fournit le jeton d'authentification dont les utilisateurs ont besoin pour se connecter à votre système. Tant que cette étape n'est pas terminée, ils ne peuvent pas accéder à leur compte.
+
+### Remarques
+
+- **Ce n'est pas une URL de reprise hébergée** : cet endpoint met à jour l'étape et le statut **à l'intérieur** d'une session active. Il ne génère pas `https://access.verifik.co/verify/{projectId}?token=...`. Pour renvoyer un utilisateur vers le SmartEnroll hébergé, utilisez [Renvoyer un lien d'inscription d'application](/verifik-fr/resources/app-registrations/resend-an-app-registration-link).
+- **Génération du jeton** : l'étape `end` est la seule qui garantit la génération d'un jeton pour l'authentification de l'utilisateur
+- **Exigences de validation** : chaque étape peut comporter des exigences de validation spécifiques à respecter
+- **Logique d'omission du KYC** : il n'est possible d'ignorer le KYC que si aucune étape de vérification obligatoire n'est configurée
+- **Intégration des webhooks** : tous les changements de statut déclenchent des événements webhook s'ils sont configurés dans le flux de projet
+- **Contrôle du flux de statuts** :
+  - `ONGOING` - Poursuit le processus d'inscription vers l'étape suivante
+  - `COMPLETED` - Finalise l'inscription et donne un accès complet
+  - `FAILED` - Marque l'inscription comme échouée, mais fournit tout de même un jeton d'accès
+  - `NEEDS_MANUAL_VERIFICATION` - Nécessite un examen humain avant la finalisation
+
+### Cas d'usage courants
+
+- **Terminer l'inscription** : utilisez l'étape `end` avec le statut `COMPLETED` pour finaliser l'inscription de l'utilisateur
+- **Ignorer la vérification** : utilisez l'étape `skipKYC` pour contourner les exigences de vérification lorsque c'est approprié
+- **Examen manuel** : utilisez l'étape `end` avec le statut `NEEDS_MANUAL_VERIFICATION` pour les inscriptions signalées
+- **Progression des étapes** : utilisez les étapes intermédiaires pour faire avancer les utilisateurs dans le flux d'inscription
+
+Cet endpoint offre un contrôle complet du processus d'inscription d'application : vous pouvez gérer la progression des utilisateurs, traiter les cas particuliers et garantir la bonne génération du jeton d'authentification pour les flux d'onboarding.
 
 Référence Markdown en texte brut
 
@@ -227,5 +227,5 @@ Référence Markdown en texte brut
 PUT https://api.verifik.co/v2/app-registrations/{id}/sync
 ```
 
-- Path params: `id`
-- Body params: `step`, `status`
+- Paramètres de chemin : `id`
+- Paramètres du corps : `step`, `status`

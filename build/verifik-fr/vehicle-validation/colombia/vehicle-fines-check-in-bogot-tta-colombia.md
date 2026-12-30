@@ -20,7 +20,7 @@ Ce service permet de consulter les amendes associées à un véhicule à Bogotá
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `plate` | `string` | Yes | — | Plate to consult, without spaces or points. Example: `ABC123`. |
+| `plate` | `string` | Yes | — | Plaque à consulter, sans espaces ni points. Example: `ABC123`. |
 
 ### Example Query
 
@@ -90,7 +90,7 @@ Ce service permet de consulter les amendes associées à un véhicule à Bogotá
 }
 ```
 
-### Notes
+### Remarques
 
 - Le statut « vigente » indique que l'amende est active et doit être payée.
 - Le champ `total` inclut le montant initial plus les intérêts accumulés.
@@ -104,4 +104,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/bogota/vehicle/fines
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`

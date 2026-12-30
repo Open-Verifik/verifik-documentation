@@ -130,4 +130,4 @@ ID を指定して単一の `SmartReport` を取得します。レスポンス�
 GET https://api.verifik.co/v2/smart-reports/{id}
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`

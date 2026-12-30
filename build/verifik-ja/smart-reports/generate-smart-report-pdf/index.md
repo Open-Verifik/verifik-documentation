@@ -170,5 +170,5 @@
 POST https://api.verifik.co/v2/smart-reports/{id}/generate
 ```
 
-- Path params: `id`
-- Body params: `engine`, `rowIndex`, `printHtml`, `score`, `scoreProfile`
+- パスパラメータ: `id`
+- 本文パラメータ: `engine`、`rowIndex`、`printHtml`、`score`、`scoreProfile`

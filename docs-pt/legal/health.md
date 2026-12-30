@@ -1,18 +1,19 @@
 ---
 id: health
-title: Health (Colombia)
-description: RETHUS health-professional registry and social security affiliations APIs for Colombia.
+title: "Saúde (Colômbia)"
+description: "APIs do registro RETHUS de profissionais de saúde e de filiações à seguridade social na Colômbia."
+slug: /legal/health
 ---
 
-# Health
+# Saúde
 
-## Colombia — API coverage
+## Colômbia — Cobertura da API
 
-- **[Colombia — RETHUS (health professionals registry)](/legal/colombia-rethus)** — `GET /v2/co/cedula/rethus` using **document type** (CC, CE, PPT) and **document number**.
+- **[Colômbia — RETHUS (registro de profissionais de saúde)](/verifik-pt/legal/colombia-rethus)** — `GET /v2/co/cedula/rethus` com **tipo de documento** (CC, CE, PPT) e **número do documento**.
 
-- **[Colombia — Health & social security affiliations](/legal/verify-colombian-affiliations)** — `GET /v2/co/afiliaciones` (EPS, ARL, pension, compensation funds, severance) using **document type**, **document number**, and **issue date** (`DD/MM/YYYY`).
+- **[Colômbia — Filiações à saúde e seguridade social](/verifik-pt/legal/verify-colombian-affiliations)** — `GET /v2/co/afiliaciones` (EPS, ARL, pensão, caixas de compensação, cesantías) com **tipo de documento**, **número do documento** e **data de emissão** (`DD/MM/YYYY`).
 
-## Use cases
+## Casos de uso
 
-- **Healthcare verification** and **credentialing** (RETHUS)
-- **Employment** and **benefits** checks (affiliations / RUAF)
+- **Verificação na área da saúde** e **verificação de credenciais** (RETHUS)
+- Verificações de **emprego** e **benefícios** (filiações / RUAF)

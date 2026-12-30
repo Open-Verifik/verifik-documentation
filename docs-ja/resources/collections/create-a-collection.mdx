@@ -1,131 +1,82 @@
 ---
 id: create-a-collection
-title: Create a Collection
-description: Create a new collection for storing faces generated using Verifik's Life Detection services. Collections are required for the majority of biometric services.
-slug: /resources/create-a-collection
+title: "コレクションを作成する"
+sidebar_label: "コレクションの作成"
+description: "Verifik のライブネス検知サービスで生成された顔を保存する新しいコレクションを作成します。ほとんどの生体認証サービスでコレクションが必要です。"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/collections
   - /v2/face-recognition/collections
-  - v2 face-recognition collections
-  - api/face-recognition/collections
-  - /api/face-recognition/collections
-  - api face-recognition collections
-  - api.verifik.co/v2/face-recognition/collections
-  - 'https://api.verifik.co/v2/face-recognition/collections'
-  - GET v2/face-recognition/collections
-  - GET /v2/face-recognition/collections
+  - POST /v2/face-recognition/collections
   - face-recognition/collections
-  - /face-recognition/collections
+slug: /resources/create-a-collection
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create a Collection
+# コレクションを作成する
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/collections"
-	title="Create a Collection"
-	summary="Create a new collection for storing faces generated using Verifik's Life Detection services. Collections are required for the majority of biometric services."
+	title="コレクションを作成する"
+	summary="1:N の生体検索、重複排除、ライブネス検証のワークフローに向けて、登録済みの人物を整理する新しい顔認識コレクションを作成します。"
+	badges={[
+		{ label: "顔認識の名前空間", tone: "info" },
+		{ label: "クライアント単位", tone: "success" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "リクエストボディのエンコーディング。" },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	bodyParams={[
-		{
-			"name": "name",
-			"type": "string",
-			"required": true,
-			"description": "Display name for the collection",
-			"example": "Test Example"
-		},
-		{
-			"name": "description",
-			"type": "string",
-			"required": false,
-			"description": "Optional description",
-			"example": "Example on how to create a collection"
-		}
+		{ name: "name", type: "string", required: true, example: "Test Example", description: "コレクションの表示名。" },
+		{ name: "description", type: "string", required: false, example: "Example on how to create a collection", description: "わかりやすい説明文（任意）。" },
 	]}
-	sampleBody={{
-		"name": "Test Example",
-		"description": "Example on how to create a collection"
-	}}
+	sampleBody={{ name: "Test Example", description: "コレクションの作成例" }}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"data": {
-					"__v": 0,
-					"_id": "65175da13e81e4fabc12345",
-					"code": "dac2c81b-96a6-4f19-ab54-d1a72d55b64b",
-					"name": "Test Example",
-					"client": "65175da13e81e4fabc12345",
-					"deleted": false,
-					"createdAt": "2023-09-29T23:28:33.894Z",
-					"updatedAt": "2023-09-29T23:28:33.894Z",
-					"description": "Example on how to create a collection"
-				}
-			}
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "新しく作成された顔認識コレクション。",
+			body: {
+				data: {
+					__v: 0,
+					_id: "65175da13e81e4fabc12345",
+					code: "dac2c81b-96a6-4f19-ab54-d1a72d55b64b",
+					name: "Test Example",
+					client: "65175da13e81e4fabc12345",
+					deleted: false,
+					createdAt: "2023-09-29T23:28:33.894Z",
+					updatedAt: "2023-09-29T23:28:33.894Z",
+					description: "Example on how to create a collection",
+				},
+			},
 		},
-		{
-			"status": 401,
-			"id": "401-1",
-			"label": "401/403",
-			"body": {
-				"message": "Access forbidden",
-				"code": "Forbidden"
-			}
-		},
-		{
-			"status": 409,
-			"id": "409-2",
-			"label": "409",
-			"body": {
-				"message": "Validation message from server",
-				"code": "MissingParameter"
-			}
-		},
-		{
-			"status": 400,
-			"id": "400-3",
-			"label": "400",
-			"body": {
-				"error": "Invalid request"
-			}
-		}
+		{ status: 403, id: "403", label: "401 / 403", body: { message: "Access forbidden", code: "Forbidden" } },
+		{ status: 409, id: "409", label: "409 MissingParameter", body: { message: "Validation message from server", code: "MissingParameter" } },
+		{ status: 400, id: "400", label: "400 Bad Request", body: { error: "Invalid request" } },
 	]}
 />
 
-### Notes
+## 注意事項
 
-- **Authentication**: Send a valid bearer token; the new collection is associated with your client.
-- **Name**: `name` is required; `description` is optional but recommended for organization.
-- **Errors**: `409` / `MissingParameter` typically indicates missing or invalid body fields per API validation.
+- **認証**: 有効な Bearer トークンを送信してください。新しいコレクションはお使いのクライアントに関連付けられます。
+- **名前**: `name` は必須です。`description` は任意ですが、整理のために指定することをお勧めします。
+- **エラー**: `409` / `MissingParameter` は通常、API の検証で本文のフィールドが不足しているか無効であると判断されたことを示します。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/face-recognition/collections
 ```
 
-- Body params: `name`, `description`
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- Body: `name` (required), `description` (optional).
 
 </details>

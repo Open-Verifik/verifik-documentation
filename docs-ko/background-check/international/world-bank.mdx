@@ -1,8 +1,8 @@
 ---
 id: world-bank
-title: World Bank Debarred Firms & Individuals
-description: Screen vendors, contractors, and individuals debarred from World Bank-financed contracts due to corrupt, fraudulent, or collusive practices.
-slug: /background-check/international/world-bank
+title: "세계은행 입찰 참가 제한 기업 및 개인"
+sidebar_label: "🌐 세계은행 자격 정지 목록"
+description: "부패, 사기 또는 담합 행위로 세계은행이 자금을 지원하는 계약에서 배제된 공급업체, 계약업체, 개인을 조회합니다."
 hide_table_of_contents: true
 keywords:
   - v2/world-bank
@@ -10,36 +10,37 @@ keywords:
   - world bank debarred firms
   - inhabilitados banco mundial
   - multilateral cross-debarment
+slug: /background-check/international/world-bank
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# World Bank Debarred Firms & Individuals
+# 세계은행 입찰 참가 제한 기업 및 개인
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/world-bank"
-	title="World Bank Debarred Firms & Individuals"
-	summary="Screen vendors, contractors, and individuals debarred from World Bank-financed contracts due to corrupt, fraudulent, or collusive practices."
+	title="세계은행 입찰 참가 제한 기업 및 개인"
+	summary="부패, 사기 또는 담합 행위로 세계은행이 자금을 지원하는 계약에서 배제된 공급업체, 계약업체, 개인을 조회합니다."
 	headers={[
 		{
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request format"
+			"description": "요청 형식"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "응답 형식"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "클라이언트 JWT 인증 토큰"
 		}
 	]}
 	queryParams={[
@@ -47,20 +48,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Company or individual name to search. Required if document parameters are not provided.",
+			"description": "검색할 회사명 또는 개인 이름. 문서 매개변수를 제공하지 않으면 필수입니다.",
 			"example": "MARIA ELENA LOPEZ GARCIA"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Tax registration ID or national identity number. Required if fullName is not provided."
+			"description": "세무 등록 ID 또는 국가 신분 번호. fullName을 제공하지 않으면 필수입니다."
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type (e.g., NIT, EIN, CC, PAS). Default: CC.",
+			"description": "문서 유형(예: NIT, EIN, CC, PAS). 기본값: CC.",
 			"default": "CC"
 		}
 	]}
@@ -124,38 +125,38 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **World Bank Listing of Ineligible Firms & Individuals** contains businesses and individuals that have been sanctioned and declared ineligible to be awarded World Bank-financed contracts. Debarments are adjudicated under World Bank Group Sanctions Procedures for fraudulent, corrupt, collusive, coercive, or obstructive practices.
+**World Bank Listing of Ineligible Firms & Individuals**에는 제재를 받아 세계은행 자금 지원 계약을 수주할 자격이 없다고 선언된 기업과 개인이 포함됩니다. 참여 제한은 사기, 부패, 담합, 강압 또는 방해 행위에 대해 세계은행 그룹 제재 절차에 따라 결정됩니다.
 
-Under the 2010 **Agreement for Mutual Enforcement of Debarment Decisions (Multilateral Cross-Debarment Agreement)**, debarments exceeding one year are cross-enforced by participating multilateral development banks (IDB, ADB, EBRD, and AfDB).
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Procurement & Tender Compliance:** Verify that bidding engineering firms and consultants are not subject to multilateral debarment before contract award.
-- **Multilateral Financing Compliance:** Comply with international development project guidelines prohibiting subcontracting with debarred entities.
-- **Corporate Vendor Onboarding:** Screen global suppliers and consortium partners in public works and infrastructure projects.
+2010년 **Agreement for Mutual Enforcement of Debarment Decisions(다자간 교차 참여 제한 협정)** 에 따라, 1년을 초과하는 참여 제한은 참여 다자개발은행(IDB, ADB, EBRD, AfDB)이 상호 시행합니다.
 
 ---
 
-## Sandbox Probes
+## API 참조
 
-| Subject Query | Endpoint | Expected Result |
+### 사용 사례
+
+- **조달 및 입찰 규정 준수:** 계약 낙찰 전에 입찰에 참여한 엔지니어링 회사와 컨설턴트가 다자간 참여 제한 대상이 아닌지 확인하세요.
+- **다자간 금융 규정 준수:** 참여가 제한된 단체와의 하도급을 금지하는 국제 개발 프로젝트 지침을 준수하세요.
+- **기업 공급업체 온보딩:** 공공사업 및 인프라 프로젝트의 글로벌 공급업체와 컨소시엄 파트너를 스크리닝하세요.
+
+---
+
+## 샌드박스 테스트
+
+| 대상자 쿼리 | 엔드포인트 | 예상 결과 |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/world-bank` | Debarred record found (`foundInWorldBank: true`). |
-| Even Document `10000002` | `/v2/world-bank` | Clean record (`foundInWorldBank: false`). |
+| 홀수 문서 `10000001` | `/v2/world-bank` | 참여 제한 기록 발견(`foundInWorldBank: true`). |
+| 짝수 문서 `10000002` | `/v2/world-bank` | 일치 기록 없음(`foundInWorldBank: false`). |
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/world-bank
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- 쿼리 매개변수: `fullName`, `documentNumber`, `documentType`
 
 </details>

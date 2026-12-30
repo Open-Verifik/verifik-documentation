@@ -1,7 +1,8 @@
 ---
 id: project-flows-update
-title: Update Project Flow
-description: Update project flow configuration for personal target flows
+title: "Atualizar fluxo de projeto"
+sidebar_label: "Atualizar um fluxo de projeto"
+description: "Atualize a configuração de fluxos de projeto com target pessoal"
 hide_table_of_contents: true
 keywords:
   - 'v3/project-flows/{id}'
@@ -19,18 +20,19 @@ keywords:
   - 'GET /v3/project-flows/{id}'
   - project-flows
   - /project-flows
+slug: /resources/project-flows/project-flows-update
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Update Project Flow
+# Atualizar fluxo de projeto
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v3/project-flows/{id}"
-	title="Update Project Flow"
-	summary="Update the configuration of an existing project flow. This endpoint supports partial updates and focuses on personal target flows."
+	title="Atualizar fluxo de projeto"
+	summary="Atualize a configuração de um fluxo de projeto existente. Este endpoint aceita atualizações parciais e é voltado a fluxos com target pessoal."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -50,7 +52,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "The unique identifier of the project flow to update"
+			"description": "O identificador único do fluxo de projeto a ser atualizado"
 		}
 	]}
 	sampleParams={{"id":"id_123456"}}
@@ -59,8 +61,17 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"attemptLimit": 5,
 			"criminalHistoryVerification": true,
 			"verificationMethods": [
-				"SCAN_PROMPT"
+				"SCAN_AGENT"
 			],
+			"documentLiveness": {
+				"enabled": true,
+				"validateScreenReplay": true,
+				"validatePrintedCopy": true,
+				"validatePortraitSubstitution": true,
+				"validateDigitalManipulation": true,
+				"screenReplayCalibration": "REGULAR",
+				"includeForensicReport": true
+			},
 			"documentTypes": [
 				{
 					"country": "United States",
@@ -72,6 +83,22 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 					]
 				}
 			]
+		},
+		"liveness": {
+			"attemptLimit": 3,
+			"minScore": 0.7,
+			"kycType": "standard"
+		},
+		"humanAuthn": {
+			"enabled": true,
+			"mode": "human_id",
+			"outputFormat": "qr_code",
+			"tolerance": "REGULAR",
+			"publicDataKeys": ["documentType", "country"],
+			"livenessAtCreation": true
+		},
+		"storage": {
+			"provider": "cloud"
 		}
 	}}
 	responses={[
@@ -220,15 +247,15 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-### Notes
+### Notas
 
-- **Partial Updates**: You can update any combination of fields. Only the fields you specify will be updated; others will remain unchanged.
-- **Updatable Fields**: `status`, `target`, `type`, `version`, `signUpForm`, `documents`, `liveness`, `steps`, `integrations`.
-- **Document Configuration**: `verificationMethods` required when `steps.document` is not "skip". `attemptLimit` must be between 1 and 5.
-- **Liveness Configuration**: `minScore` must be between 0.52 and 0.9; `searchMinScore` between 0.7 and 0.95; `attemptLimit` between 1 and 5.
-- **Integration Configuration**: `apiUrl`, `apiTestType`, and `apiTestValue` required when `source` is "API".
-- **Active Flows**: Be cautious when updating active project flows, as changes may affect users currently going through the process.
-- **Validation**: All updates are validated against the complete project flow configuration to ensure consistency and proper functionality.
+- **Atualizações parciais**: você pode atualizar qualquer combinação de campos. Somente os campos especificados serão atualizados; os demais permanecem inalterados.
+- **Campos atualizáveis**: `status`, `target`, `type`, `version`, `signUpForm`, `documents` (incluindo `documents.documentLiveness`), `liveness` (incluindo `kycType`), `humanAuthn`, `storage` (`provider`: `"ipfs" | "cloud" | "none"`), `onboardingSettings`, `steps`, `integrations`.
+- **Configuração de documentos**: `verificationMethods` é obrigatório quando `steps.document` não é "skip". `attemptLimit` deve estar entre 1 e 5.
+- **Configuração da prova de vida**: `minScore` deve estar entre 0.52 e 0.9; `searchMinScore` entre 0.7 e 0.95; `attemptLimit` entre 1 e 5.
+- **Configuração da integração**: `apiUrl`, `apiTestType` e `apiTestValue` são obrigatórios quando `source` é "API".
+- **Fluxos ativos**: tenha cuidado ao atualizar fluxos de projeto ativos, pois as alterações podem afetar usuários que estão passando pelo processo.
+- **Validação**: todas as atualizações são validadas em relação à configuração completa do fluxo de projeto para garantir consistência e funcionamento correto.
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -239,6 +266,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 PUT https://api.verifik.co/v3/project-flows/{id}
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`
 
 </details>

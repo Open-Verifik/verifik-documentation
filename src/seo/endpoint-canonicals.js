@@ -174,6 +174,13 @@ const CLIENT_REDIRECTS = [
 	{ from: "/verifik-es/recursos/webhooks/listar-todos-los-webhooks", to: "/verifik-es/resources/listar-todos-los-webhooks/" },
 	{ from: "/resources/project-flows-flujos-de-proyecto/the-projectflow-object-objetos-de-flujo-de-proyecto", to: "/resources/project-flows/the-project-flow-object/" },
 	{ from: "/verifik-es/apis-de-escaneo-de-documnetos/scan-studio/documentos-permitidos", to: "/verifik-es/ocr-engines/scan-agent/" },
+	// Partial-locale overview pages that now use the same path as English.
+	...["fr", "pt", "ko", "ja", "zh"].flatMap((locale) =>
+		["app-registrations", "project-flows"].map((page) => ({
+			from: `/verifik-${locale}/resources/${page}`,
+			to: `/verifik-${locale}/resources/${page}/${page}/`,
+		})),
+	),
 ];
 
 const SITEMAP_IGNORE_PATTERNS = [

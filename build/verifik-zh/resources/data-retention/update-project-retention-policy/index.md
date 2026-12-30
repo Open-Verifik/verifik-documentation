@@ -1,13 +1,13 @@
-# Update Project Retention Policy
+# 更新项目保留策略
 
-> Configure project-specific data retention and storage override settings
+> 配置项目级的数据保留和存储覆盖设置
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/data-retention/update-project-retention-policy/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/projects/{id}/data-retention`
 
-Configures a project-level data retention override. When saved, enrollments and validations conducted under this project will honor these settings instead of account defaults.
+配置项目级的数据保留覆盖设置。保存后，在此项目下进行的注册和验证将遵循这些设置，而非账户默认值。
 
 ### Headers
 
@@ -20,16 +20,16 @@ Configures a project-level data retention override. When saved, enrollments and 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the project |
+| `id` | `string` | Yes | — | 项目的唯一标识符 |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `mode` | `string` | No | — | Override storage mode (store, ephemeral, none) |
-| `types` | `object` | No | — | Granular settings for documentImages, faceImages, ocrExtraction, and documentLiveness |
-| `webhookHoldHours` | `number` | No | — | Webhook hold duration (24 to 72 hours) |
-| `allowManualDelete` | `boolean` | No | — | Whether manual erasure routes are enabled for this project |
+| `mode` | `string` | No | — | 覆盖存储模式（store、ephemeral、none） |
+| `types` | `object` | No | — | 针对 documentImages、faceImages、ocrExtraction 和 documentLiveness 的细分设置 |
+| `webhookHoldHours` | `number` | No | — | Webhook 保留时长（24 至 72 小时） |
+| `allowManualDelete` | `boolean` | No | — | 是否为此项目启用手动删除路由 |
 
 ### Example Path Parameters
 
@@ -82,11 +82,11 @@ Configures a project-level data retention override. When saved, enrollments and 
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 PUT https://api.verifik.co/v2/projects/{id}/data-retention
 ```
 
-- Path params: `id`
-- Body params: `mode`, `types`, `webhookHoldHours`, `allowManualDelete`
+- 路径参数：`id`
+- 请求体参数：`mode`、`types`、`webhookHoldHours`、`allowManualDelete`

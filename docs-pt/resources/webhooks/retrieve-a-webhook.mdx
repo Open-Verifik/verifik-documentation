@@ -1,21 +1,21 @@
 ---
 id: retrieve-a-webhook
-title: Retrieve a Webhook
-description: Retrieve a specific webhook using its unique identifier
+title: "Consultar um webhook"
+description: "Obtenha um webhook específico pelo identificador único"
 slug: /resources/retrieve-a-webhook
 hide_table_of_contents: true
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Webhook
+# Consultar um webhook
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/webhooks/{id}"
-	title="Retrieve a Webhook"
-	summary="We will query by ID any webhook that is stored in our Database."
+	title="Consultar um webhook"
+	summary="Consulta por ID qualquer webhook armazenado no nosso banco de dados."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -35,7 +35,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "Unique id path parameter."
+			"description": "Parâmetro de caminho com o id único."
 		}
 	]}
 	sampleParams={{"id":"66de320d6a5c6ef0e02d4223"}}
@@ -66,7 +66,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{
 			"status": 400,
 			"id": "400-1",
-			"label": "Error",
+			"label": "Erro",
 			"body": {
 				"code": "NotFound",
 				"message": "Record not found."
@@ -84,6 +84,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/webhooks/{id}
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`
 
 </details>

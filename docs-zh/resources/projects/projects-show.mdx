@@ -1,8 +1,8 @@
 ---
 id: projects-show
-title: Get Project
-description: Retrieve a specific project by ID
-slug: /resources/projects/retrieve-a-project
+title: "获取项目"
+sidebar_label: "获取项目"
+description: "通过 ID 获取特定项目"
 hide_table_of_contents: true
 keywords:
   - 'v3/projects/{id}'
@@ -20,18 +20,19 @@ keywords:
   - 'GET /v3/projects/{id}'
   - projects
   - /projects
+slug: /resources/projects/retrieve-a-project
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Get Project
+# 获取项目
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v3/projects/{id}"
-	title="Get Project"
-	summary="Retrieve detailed information about a specific project by its ID."
+	title="获取项目"
+	summary="通过 ID 获取特定项目的详细信息。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -51,7 +52,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "The unique identifier of the project"
+			"description": "项目的唯一标识符"
 		}
 	]}
 	sampleParams={{"id":"id_123456"}}
@@ -215,24 +216,24 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-### Notes
+### 说明
 
-- **Project Flows**: The `projectFlows` array contains all associated flows for the project. For personal targets, you'll typically see one onboarding flow.
-- **Demo Mode**: When `demoMode` is true, the project is configured for testing purposes and may have different behavior in production. The `demoOTP` field is encrypted or null if not in demo mode.
-- **Status Values**: Project status can be `draft`, `active`, or `paused`.
-- **Configuration Steps**: `currentStep` and `lastStep` indicate the project's configuration progress (0-6 steps).
-- **Branding**: Complete branding configuration including colors, logos, and images for customizing the verification UI.
-- **Data Protection**: Full data protection officer (DPO) information is included for compliance requirements.
+- **项目流程**：`projectFlows` 数组包含与项目关联的所有流程。对于面向个人的项目，通常会看到一个 onboarding 流程。
+- **演示模式**：当 `demoMode` 为 true 时，项目配置为测试用途，在生产环境中的行为可能有所不同。`demoOTP` 字段已加密；如果不处于演示模式，则为 null。
+- **状态值**：项目状态可以是 `draft`、`active` 或 `paused`。
+- **配置步骤**：`currentStep` 和 `lastStep` 表示项目的配置进度（第 0–6 步）。
+- **品牌设置**：完整的品牌配置，包括颜色、徽标和图像，用于自定义验证界面。
+- **数据保护**：包含完整的数据保护官（DPO）信息，以满足合规要求。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v3/projects/{id}
 ```
 
-- Path params: `id`
+- 路径参数：`id`
 
 </details>

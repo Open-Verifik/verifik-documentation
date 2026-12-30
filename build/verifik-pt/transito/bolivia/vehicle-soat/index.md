@@ -113,4 +113,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/bo/vehicle-soat
 ```
 
-- Query params: `plate`
+- Parâmetros de consulta: `plate`

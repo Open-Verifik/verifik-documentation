@@ -1,7 +1,8 @@
 ---
 id: smart-enroll-self-hosted
 title: "SmartEnroll: Self Hosted"
-description: Programmatic access to SmartEnroll functionality for custom KYC and onboarding flows
+sidebar_label: "SmartEnroll：自托管"
+description: "以编程方式访问 SmartEnroll 功能，构建自定义 KYC 和开户流程"
 slug: /smart-enroll-self-hosted
 ---
 
@@ -11,15 +12,15 @@ import ThemeToggle from '@site/src/components/ThemeToggle';
 
 # SmartEnroll: Self-Hosted
 
-The **SmartEnroll API** provides programmatic access to all SmartEnroll functionality, allowing you to build custom KYC and onboarding flows that integrate seamlessly with your existing systems. This solution is perfect for businesses that need more control over the user experience or want to integrate onboarding into their existing applications.
+**SmartEnroll API** 提供对 SmartEnroll 全部功能的编程访问，让您构建与现有系统无缝集成的自定义 KYC 和开户流程。适合需要更多掌控用户体验或希望将开户集成到现有应用的企业。
 
-## Overview
+## 概述
 
-The SmartEnroll API enables you to create and manage KYC (Know Your Customer) projects programmatically, offering the same powerful verification capabilities as the SmartEnroll interface but with complete API control. Version 3 introduces a streamlined, step-by-step configuration process that makes it easier to build custom onboarding flows while maintaining flexibility and control.
+SmartEnroll API 让您以编程方式创建和管理 KYC（Know Your Customer）项目，具备与 SmartEnroll 界面相同的强大核验能力，并完全由 API 控制。版本 3 引入精简的分步配置流程，在保持灵活性和可控性的同时，更易于构建自定义开户流程。
 
-Whether you're onboarding individuals (personal KYC) or businesses (business KYB), the SmartEnroll API provides a structured approach to collecting user information, verifying documents, performing biometric checks, and integrating with your existing systems.
+无论是个人（个人 KYC）还是企业（企业 KYB）开户，SmartEnroll API 都提供结构化方式来收集用户信息、核验证件、执行生物识别检查并与现有系统集成。
 
-## Key Features
+## 主要功能
 
 <div className="features-grid">
   <div className="feature-card">
@@ -86,27 +87,27 @@ Whether you're onboarding individuals (personal KYC) or businesses (business KYB
 
 ---
 
-## Getting Started
+## 快速入门
 
-### Authentication
+### 身份认证
 
-All API requests require a valid JWT token. Include the token in the Authorization header:
+所有 API 请求都需要有效的 JWT 令牌。请在 Authorization 标头中包含令牌：
 
 ```http
 Authorization: Bearer <your_jwt_token>
 ```
 
-### Base URLs
+### 基础 URL
 
--   **生产与沙箱模式**: `https://api.verifik.co`
+-   **生产环境与沙盒模式**：`https://api.verifik.co`
 
-:::tip Environment Selection
-Use the appropriate base URL based on your environment. All examples in this documentation use the production URL.
+:::tip 沙盒模式
+没有单独的预发布或沙盒主机。所有 SmartEnroll API 调用都指向 `https://api.verifik.co`。如需在不消耗额度的情况下测试，请在 Smart-Agent 中为账户开启**沙盒模式**。参阅 [MAU 计量与沙盒模式](/verifik-zh/access/usage-mau-and-sandbox)。
 :::
 
-### Quick Start Example
+### 快速入门示例
 
-Here's a simple example of how to list all projects using the API:
+以下是使用 API 列出所有项目的简单示例：
 
 <CodeExamples
 url="/v3/projects"
@@ -117,34 +118,34 @@ query={{
 }}
 />
 
-### API Resources
+### API 资源
 
-The SmartEnroll API provides two main resources:
+SmartEnroll API 提供两个主要资源：
 
-#### Projects
+#### 项目
 
-Manage your KYC projects with complete control over configuration, branding, and verification settings.
+管理 KYC 项目，全面掌控配置、品牌和核验设置。
 
--   **[List Projects](/resources/projects/list-all-projects)** - Retrieve all projects
--   **[Get Project](/resources/projects/retrieve-a-project)** - Get project details
--   **[Create Project](/resources/projects/projects-create)** - Create new projects
--   **[Update Project](/resources/projects/update-a-project)** - Update project configuration
--   **[Delete Project](/resources/projects/projects-delete)** - Remove projects
+-   **[列出项目](/verifik-zh/resources/projects/list-all-projects)** - 获取所有项目
+-   **[获取项目](/verifik-zh/resources/projects/retrieve-a-project)** - 获取项目详情
+-   **[创建项目](/verifik-zh/resources/projects/projects-create)** - 创建新项目
+-   **[更新项目](/verifik-zh/resources/projects/update-a-project)** - 更新项目配置
+-   **[删除项目](/verifik-zh/resources/projects/projects-delete)** - 移除项目
 
-#### Project Flows
+#### 项目流程
 
-Configure verification flows and manage project-specific settings.
+配置核验流程并管理项目专属设置。
 
--   **[Update Project Flow](../resources/project-flows/project-flows-update)** - Update verification flow settings
--   **[Delete Project Flow](../resources/project-flows/project-flows-delete)** - Remove project flows
+-   **[更新项目流程](../resources/project-flows/project-flows-update)** - 更新核验流程设置
+-   **[删除项目流程](../resources/project-flows/project-flows-delete)** - 移除项目流程
 
 ---
 
-## Response Format
+## 响应格式
 
-All API responses follow a consistent format:
+所有 API 响应均采用一致的格式：
 
-### Success Response
+### 成功响应
 
 ```json
 {
@@ -158,7 +159,7 @@ All API responses follow a consistent format:
 }
 ```
 
-### Error Response
+### 错误响应
 
 ```json
 {
@@ -169,47 +170,47 @@ All API responses follow a consistent format:
 
 ---
 
-## Rate Limits
+## 速率限制
 
--   **Project Operations**: 100 requests per minute per user
--   **Project Flow Operations**: 50 requests per minute per user
--   **Document Verification**: 20 requests per minute per user
--   **Biometric Verification**: 10 requests per minute per user
--   **Background Checks**: 5 requests per minute per user
-
----
-
-## Building a KYC Project
-
-SmartEnroll Version 3 provides a structured, 6-step workflow for creating personal KYC (Know Your Customer) projects. Each step builds upon the previous one, allowing you to configure your onboarding flow progressively.
-
-### Understanding Project Targets
-
-Before you begin, it's important to understand the two types of projects:
-
--   **Personal (KYC)** - For onboarding individual users
--   **Business (KYB)** - For onboarding companies and their legal representatives _(covered in separate documentation)_
-
-This guide focuses on **Personal KYC projects**.
+-   **项目操作**：每用户每分钟 100 次请求
+-   **项目流程操作**：每用户每分钟 50 次请求
+-   **证件核验**：每用户每分钟 20 次请求
+-   **生物识别核验**：每用户每分钟 10 次请求
+-   **背景调查**：每用户每分钟 5 次请求
 
 ---
 
-## Step 1: Basic Setup
+## 构建 KYC 项目
 
-The first step establishes the foundation of your KYC project. This includes basic project information, compliance details, and data protection settings required by privacy regulations.
+SmartEnroll 版本 3 为创建个人 KYC（Know Your Customer）项目提供结构化的 6 步流程。每一步都建立在前一步之上，让您逐步配置开户流程。
 
-### What You'll Configure
+### 了解项目目标对象
 
--   **Project Name** - A descriptive name for your KYC project
--   **Allowed Countries** - Countries where users can complete onboarding. Use specific country names or `"All"` to allow every country. This allow-list is separate from document acceptance (Step 3).
--   **Contact Email** - Email address for project-related communications
--   **Privacy & Terms URLs** - Links to your privacy policy and terms of service
--   **Data Protection Information** - Details about your Data Protection Officer (required for GDPR compliance)
+开始之前，请先了解两种项目类型：
+
+-   **个人（KYC）** - 用于个人用户开户
+-   **企业（KYB）** - 用于公司及其法定代表人开户 _（见单独文档）_
+
+本指南重点介绍**个人 KYC 项目**。
+
+---
+
+## 步骤 1：基本设置
+
+第一步为 KYC 项目奠定基础，包括项目基本信息、合规详情以及隐私法规要求的数据保护设置。
+
+### 您将配置的内容
+
+-   **项目名称** - KYC 项目的描述性名称
+-   **允许的国家** - 用户可完成开户的国家。使用具体国家名称，或使用 `"All"` 允许所有国家。此白名单与证件接受设置（第 3 步）相互独立。
+-   **联系邮箱** - 用于项目相关沟通的邮箱地址
+-   **隐私与条款 URL** - 隐私政策和服务条款链接
+-   **数据保护信息** - 数据保护官详情（GDPR 合规要求）
 
 ### Example: Create a Basic Project
 
 <CodeExamples
-url="/v3/projects"
+url="/projects"
 method="POST"
 body={{
     name: "Customer Onboarding - North America",
@@ -229,26 +230,26 @@ body={{
   }}
 />
 
-:::tip Data Protection Information
-The `dataProtection` field is required for compliance with privacy regulations like GDPR. Ensure you provide accurate information about your Data Protection Officer or privacy contact.
+:::tip 数据保护信息
+为符合 GDPR 等隐私法规，`dataProtection` 字段为必填。请确保提供准确的数据保护官或隐私联系人信息。
 :::
 
 ---
 
-## Step 2: Sign-Up Form
+## 步骤 2：注册表单
 
-Configure what information to collect from users when they begin the onboarding process. This step determines the initial data collection before document verification.
+配置用户开始开户时需要收集的信息。此步骤决定证件核验前的初始数据收集。
 
-### What You'll Configure
+### 您将配置的内容
 
--   **Full Name Collection** - Whether to collect user's full name (required)
--   **Name Format** - Collect name as one field or separate first/last name fields
--   **Email Collection** - Whether to collect and verify email addresses
--   **Email Gateway** - How to send verification emails (Mailgun or none)
--   **Phone Collection** - Whether to collect and verify phone numbers
--   **Phone Gateway** - How to send verification codes (SMS, WhatsApp, both, or none)
--   **Additional Fields** - Custom fields specific to your business needs
--   **Privacy & Terms Display** - Whether to show consent checkboxes
+-   **收集全名** - 是否收集用户全名（必填）
+-   **姓名格式** - 以单个字段或名/姓分开字段收集
+-   **收集邮箱** - 是否收集并验证邮箱地址
+-   **邮件网关** - 验证邮件的发送方式（Mailgun 或无）
+-   **收集电话** - 是否收集并验证电话号码
+-   **电话网关** - 验证码的发送方式（短信、WhatsApp、两者或无）
+-   **附加字段** - 针对业务需求的自定义字段
+-   **隐私与条款显示** - 是否显示同意复选框
 
 ### Example: Configure Sign-Up Form
 
@@ -277,35 +278,35 @@ body={{
   }}
 />
 
-:::info Name Format Options
+:::info 姓名格式选项
 
--   **together** - Single field for full name (e.g., "John Doe")
--   **separate** - Separate fields for first and last name
+-   **together** - 全名使用单个字段（如 "John Doe"）
+-   **separate** - 名和姓分开填写
 
-Choose based on your regional requirements and user experience preferences.
+请根据地区要求和用户体验偏好选择。
 :::
 
 ---
 
-## Step 3: Document Verification
+## 第 3 步：证件核验
 
-Configure how users will verify their identity documents. This step is crucial for KYC compliance and identity verification.
+配置用户如何核验身份证件。此步骤对 KYC 合规和身份核验至关重要。
 
-### What You'll Configure
+### 您将配置的内容
 
--   **Document Step Requirement** - Whether document verification is mandatory, optional, or skipped
--   **Attempt Limit** - Maximum number of upload attempts (1-5)
--   **Document Types** - Which documents to accept per country (government ID, passport, driver's license)
--   **Verification Methods** - How documents will be validated (scanning, upload, or both)
--   **Advanced Verification** - Additional checks like information verification, screening, or criminal history
+-   **证件步骤要求** - 证件核验为必需、可选或跳过
+-   **尝试次数限制** - 最多上传次数（1-5）
+-   **证件类型** - 各国家接受的证件（政府身份证、护照、驾照）
+-   **核验方式** - 证件的验证方式（扫描、上传或两者）
+-   **高级核验** - 信息核验、筛查或犯罪记录等附加检查
 
-### Document Categories
+### 证件类别
 
-For personal KYC, you can configure these document types:
+对于个人 KYC，您可以配置以下证件类型：
 
--   **government_id** - Government-issued identification cards
--   **passport** - International passports
--   **license** - Driver's licenses
+-   **government_id** - 政府签发的身份证件
+-   **passport** - 国际护照
+-   **license** - 驾驶证
 
 ### Example: Configure Document Verification
 
@@ -359,37 +360,37 @@ body={{
   }}
 />
 
-:::warning Document Types Per Country
-Each country must have at least one active document configuration when the document step is not skipped. Configure document types based on what's commonly used in each country. `"All"` in `allowedCountries` does **not** auto-create `documentTypes` rows—add one country block at a time.
+:::warning 各国家的证件类型
+未跳过证件步骤时，每个国家必须至少有一个启用的证件配置。请根据各国常用证件进行配置。`allowedCountries` 中的 `"All"` **不会**自动创建 `documentTypes` 行，请逐个添加国家配置块。
 :::
 
-:::info Empty catalog vs incomplete configuration
-An empty catalog message means there are no approved prompt templates for that **country + category** (including global `World` templates). For example, **United States** often has no `government_id` templates but many state driver licenses under `license`. Incomplete configuration errors mean a country row has an empty `country` value or an active category with no valid templates—pick a country on every row and leave empty categories inactive.
+:::info 目录为空与配置不完整的区别
+目录为空的提示表示该**国家 + 类别**没有已批准的提示模板（包括全局 `World` 模板）。例如，**美国**通常没有 `government_id` 模板，但在 `license` 下有许多州驾照。配置不完整的错误表示某一国家行的 `country` 为空，或启用的类别没有有效模板。请在每一行选择国家，并让空类别保持未启用。
 :::
 
-:::tip Languages and OTP emails
-Set `defaultLanguage` on the project (for example `"es"`) so new enrollees and OTP emails use that locale when `language` is omitted. When creating an app registration or email validation via API, you can still pass `language: "es"` explicitly. The hosted SmartEnroll SDK uses project default language, then sends the enrollee’s active UI language on OTP requests. Customizing Spanish copy in the email template editor only stores overrides.
+:::tip 语言与 OTP 邮件
+在项目上设置 `defaultLanguage`（例如 `"es"`），当省略 `language` 时，新注册者和 OTP 邮件将使用该语言。通过 API 创建应用注册或邮箱验证时，仍可显式传入 `language: "es"`。托管的 SmartEnroll SDK 使用项目默认语言，随后在 OTP 请求中发送注册者当前的界面语言。在邮件模板编辑器中自定义西班牙语文案只会保存覆盖内容。
 :::
 
-### Step Requirements
+### 步骤要求
 
--   **mandatory** - Users must complete document verification to proceed
--   **optional** - Users can choose to skip document verification
--   **skip** - Document verification is not included in the flow
+-   **mandatory** - 用户必须完成证件核验才能继续
+-   **optional** - 用户可选择跳过证件核验
+-   **skip** - 流程中不包含证件核验
 
 ---
 
-## Step 4: Liveness Detection
+## 步骤 4：活体检测
 
-Configure biometric verification to ensure users are physically present during onboarding. This step uses facial recognition and liveness detection to prevent fraud.
+配置生物识别核验，确保用户在开户时真人在场。此步骤使用人脸识别和活体检测来防范欺诈。
 
-### What You'll Configure
+### 您将配置的内容
 
--   **Liveness Step Requirement** - Whether biometric verification is mandatory, optional, or skipped
--   **Attempt Limit** - Maximum number of liveness verification attempts (1-5)
--   **Liveness Score** - Minimum score to confirm the user is live (0.52 - 0.90)
--   **Comparison Score** - Minimum score to match face with document photo (`0.65`–`0.95`; default `0.85`). Printed ID portraits (worn Colombian cédulas and similar documents in other countries) often score lower against a live selfie; `0.65` is the lowest hosted floor after you accept more false-accept risk.
--   **Search Mode** - Speed vs accuracy trade-off (FAST or ACCURATE)
+-   **活体检测步骤要求** - 生物识别核验为必需、可选或跳过
+-   **尝试次数限制** - 活体检测最多尝试次数（1-5）
+-   **活体分数** - 确认用户为真人的最低分数（0.52 - 0.90）
+-   **比对分数** - 人脸与证件照片匹配的最低分数（`0.65`–`0.95`，默认 `0.85`）。印刷证件照（磨损的哥伦比亚 cédula 及其他国家的类似证件）与实时自拍比对时分数通常较低；`0.65` 是托管版的最低下限，前提是您接受更高的误接受风险。
+-   **搜索模式** - 速度与准确度的权衡（FAST 或 ACCURATE）
 
 ### Example: Configure Liveness Detection
 
@@ -415,31 +416,31 @@ body={{
   }}
 />
 
-:::tip Liveness Scores
+:::tip 活体检测分数
 
--   **minScore (0.65 recommended)** - Lower scores work with low-quality cameras but may increase false positives
--   **searchMinScore (0.80 recommended)** - Higher scores provide better face-to-document matching but require better image quality
+-   **minScore（建议 0.65）** - 较低分数适用于低质量摄像头，但可能增加误报
+-   **searchMinScore（建议 0.80）** - 较高分数可提升人脸与证件的匹配效果，但要求更好的图像质量
 
-Start with recommended values and adjust based on your security requirements and user experience feedback.
+从推荐值开始，再根据安全要求和用户反馈进行调整。
 :::
 
-### Search Modes
+### 搜索模式
 
--   **FAST** - Optimized for speed, suitable for most use cases
--   **ACCURATE** - Slower but more precise, recommended for high-security applications
+-   **FAST** - 速度优化，适合大多数场景
+-   **ACCURATE** - 较慢但更精确，建议用于高安全性应用
 
 ---
 
-## Step 5: Integrations
+## 步骤 5：集成
 
-Connect your KYC project to external systems, configure webhooks for real-time notifications, and set up post-onboarding redirects.
+将 KYC 项目连接到外部系统，配置用于实时通知的 Webhook，并设置开户后的重定向。
 
-### What You'll Configure
+### 您将配置的内容
 
--   **Redirect URL** - Where to send users after completing onboarding (required)
--   **Webhook** - Endpoint to receive real-time onboarding events
--   **Blacklist Integration** - Connect to external databases to prevent enrollment
--   **API Integration** - Link to your customer database for data validation
+-   **重定向 URL** - 用户完成开户后跳转的地址（必填）
+-   **Webhook** - 接收实时开户事件的端点
+-   **黑名单集成** - 连接外部数据库以阻止注册
+-   **API 集成** - 连接您的客户数据库以验证数据
 
 ### Example: Configure Integrations
 
@@ -465,37 +466,37 @@ body={{
   }}
 />
 
-:::info Blacklist Integration
-The blacklist feature allows you to connect an external database. Users found in this database will be prevented from completing onboarding. Set `source` to "API" or "CSV" and configure the appropriate connection details.
+:::info 黑名单集成
+黑名单功能允许连接外部数据库。在该数据库中找到的用户将无法完成开户。将 `source` 设为 "API" 或 "CSV"，并配置相应的连接信息。
 :::
 
-### Integration Sources
+### 集成来源
 
--   **NONE** - No external integration
--   **API** - Connect to a RESTful API endpoint
--   **CSV** - Upload a CSV file (coming soon)
+-   **NONE** - 无外部集成
+-   **API** - 连接到 RESTful API 端点
+-   **CSV** - 上传 CSV 文件（即将推出）
 
-### Integration Strategies
+### 集成策略
 
--   **none** - Allow all users to enroll
--   **blacklist** - Prevent users found in external database from enrolling
+-   **none** - 允许所有用户注册
+-   **blacklist** - 阻止在外部数据库中找到的用户注册
 
 ---
 
-## Step 6: User Interface Customization
+## 步骤 6：用户界面自定义
 
-Customize the visual appearance of your onboarding flow to match your brand identity. This step is optional but recommended for a seamless user experience.
+自定义开户流程的外观，使其符合您的品牌形象。此步骤可选，但建议完成以获得流畅的用户体验。
 
-### What You'll Configure
+### 您将配置的内容
 
--   **Logo** - Your company logo (displayed at the top)
--   **Background Color** - Main background color
--   **Button Color** - Primary button color
--   **Button Text Color** - Text color for buttons
--   **Title Color** - Color for headings and titles
--   **Text Color** - Color for body text
--   **Image** - Background or decorative image
--   **Image Background Color** - Background color for the image area
+-   **Logo** - 公司标志（显示在顶部）
+-   **背景颜色** - 主背景颜色
+-   **按钮颜色** - 主要按钮颜色
+-   **按钮文字颜色** - 按钮上文字的颜色
+-   **标题颜色** - 标题和页眉的颜色
+-   **文字颜色** - 正文颜色
+-   **图片** - 背景或装饰图片
+-   **图片背景色** - 图片区域的背景颜色
 
 ### Example: Configure Branding
 
@@ -517,22 +518,22 @@ body={{
   }}
 />
 
-:::tip Color Guidelines
+:::tip 配色指南
 
--   Use high contrast between text and backgrounds for accessibility
--   Test your color scheme on both desktop and mobile devices
--   Ensure button colors stand out from the background
--   Consider your brand guidelines when choosing colors
+-   为保证无障碍访问，文字与背景应使用高对比度
+-   在桌面和移动设备上测试配色方案
+-   确保按钮颜色在背景中足够醒目
+-   选择颜色时参考您的品牌规范
     :::
 
 ---
 
-## Complete Project Example
+## 完整项目示例
 
-Here's a complete example showing how to create a fully configured KYC project in a single request:
+以下完整示例展示如何通过单个请求创建配置齐全的 KYC 项目：
 
 <CodeExamples
-url="/v3/projects"
+url="/projects"
 method="POST"
 body={{
     name: "Customer Onboarding - North America",
@@ -621,11 +622,11 @@ body={{
 
 ---
 
-## Project Lifecycle Management
+## 项目生命周期管理
 
-### Activating Your Project
+### 激活项目
 
-Once you've configured all steps, change the project status to make it live:
+配置完所有步骤后，更改项目状态使其上线：
 
 <CodeExamples
 url="/projects/{id}"
@@ -639,60 +640,60 @@ body={{
   }}
 />
 
-### Project Status Values
+### 项目状态值
 
--   **draft** - Project is being configured, not accessible to end users
--   **active** - Project is live and accepting user enrollments
--   **paused** - Project is temporarily disabled, no new enrollments accepted
+-   **draft** - 项目配置中，最终用户无法访问
+-   **active** - 项目已上线并接受用户注册
+-   **paused** - 项目暂时停用，不接受新注册
 
-:::warning Before Activating
-Ensure all required steps are properly configured and tested before setting status to "active". Users will not be able to complete onboarding if required steps are missing or misconfigured.
+:::warning 激活之前
+在将状态设为 "active" 之前，请确保所有必需步骤均已正确配置并测试。如果必需步骤缺失或配置错误，用户将无法完成开户。
 :::
 
 ---
 
-## Integration Patterns
+## 集成模式
 
-### Progressive Configuration
+### 渐进式配置
 
-Build your project step-by-step, matching the SmartEnroll interface workflow:
+按照 SmartEnroll 界面的流程逐步构建项目：
 
-1. **Create** the project with basic information
-2. **Configure** sign-up form fields
-3. **Set up** document verification
-4. **Enable** liveness detection
-5. **Connect** integrations and webhooks
-6. **Customize** branding and appearance
-7. **Activate** the project
+1. 使用基本信息**创建**项目
+2. **配置**注册表单字段
+3. **设置**证件核验
+4. **启用**活体检测
+5. **连接**集成和 Webhook
+6. **自定义**品牌和外观
+7. **激活**项目
 
-This approach provides better error handling and validation at each step.
+这种方式可在每一步提供更好的错误处理和验证。
 
-### Single-Request Configuration
+### 单次请求配置
 
-Create a complete project in one API call if you have all configuration details prepared. This is ideal for:
+如果已准备好全部配置，可通过一次 API 调用创建完整项目。适用于：
 
--   Automated project creation
--   Template-based deployments
--   Migration from other systems
+-   自动创建项目
+-   基于模板的部署
+-   从其他系统迁移
 
-:::tip Best Practice
-Use the progressive approach when building projects manually or through a user interface. Use the single-request approach for automation and templates.
+:::tip 最佳实践
+手动或通过界面构建项目时使用渐进方式；自动化和模板场景使用单次请求方式。
 :::
 
 ---
 
-## Support
+## 支持
 
-For technical support and API documentation assistance:
+如需技术支持和 API 文档方面的帮助：
 
--   **Documentation**: Visit our [developer portal](https://docs.verifik.co)
--   **Support**: Contact our support team
--   **Status**: Check our [API status page](https://ai.verifik.co/smart-monitor/status-check)
+-   **文档**：访问我们的[开发者门户](https://docs.verifik.co)
+-   **支持**：联系我们的支持团队
+-   **状态**：查看我们的 [API 状态页面](https://ai.verifik.co/smart-monitor/status-check)
 
-:::tip Getting Help
-When contacting support, include your project ID, API endpoint, and request/response details for faster assistance.
+:::tip 获取帮助
+联系支持时，请提供项目 ID、API 端点以及请求/响应详情，以便更快获得帮助。
 :::
 
-:::warning Important
-Always test your integration thoroughly in the development environment before deploying to production.
+:::warning 重要
+在部署到生产环境之前，请务必在开发环境中充分测试集成。
 :::
